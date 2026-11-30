@@ -8,29 +8,43 @@
   :root { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; background: #05070b; color: #e9eef8; font: 16px/1.5 system-ui, sans-serif; }
   main { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
+  button.main { font: inherit; color: inherit; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 16px; cursor: pointer; margin-right: 8px; }
   #ngs { position: relative; height: 420px; margin-top: 24px; border: 1px dashed rgba(255,255,255,.2); border-radius: 14px; overflow: hidden; }
   #ngs .target { position: absolute; padding: 6px 10px; border-radius: 8px; background: rgba(0,255,153,.12); }
-  button.main { font: inherit; color: inherit; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  #diag { white-space: pre-wrap; word-break: break-word; font: 13px/1.5 ui-monospace, Menlo, monospace; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15); border-radius: 12px; padding: 12px; margin-top: 24px; }
+  .note { opacity: .75; font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Guide voice test</h1>
-  <p>Press Play. The guide speaks the CRT-VR tour lines. The status in the box says which voice is speaking.</p>
-  <button class="main" id="go" type="button">Start the tour</button>
+  <p>Press <b>Start the tour</b>. The guide speaks the CRT-VR tour lines. The status in the dialogue says which voice is speaking, and the panel below shows the reason if the neural voice did not load.</p>
+  <p>
+    <button class="main" id="go" type="button">Start the tour</button>
+    <button class="main" id="check" type="button">Check the neural voice</button>
+  </p>
+  <p class="note">"Check the neural voice" loads the voice module and the model host without playing anything, and reports the exact error for each step.</p>
   <div id="ngs" aria-label="Tour stage">
     <div class="target" id="t1" style="left:24px;top:40px">Look anywhere</div>
     <div class="target" id="t2" style="left:24px;top:120px">The fastest display technology in the world</div>
     <div class="target" id="t3" style="left:24px;top:200px">Gaze-Cone</div>
     <div class="target" id="t4" style="left:24px;top:280px">Puretone™</div>
   </div>
+  <pre id="diag" aria-live="polite">Loading diagnostics…</pre>
 </main>
 <script src="ng-speech.js"></script>
 <script src="ng-tour.js"></script>
 <script>
 // Stand-in for the shell's guide: no dot, just timed beats that the tour can play. The voice path is the real one.
 (function () {
-  var els = {};
+  var KOKORO_URL = 'https://cdn.jsdelivr.net/npm/kokoro-js@1.2.0';
+  var HF_PROBE = 'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/config.json';
+  var diagLines = [];
+  var diag = document.getElementById('diag');
+
+  function note(line) { diagLines.push(new Date().toLocaleTimeString() + '  ' + line); if (diagLines.length > 12) diagLines.shift(); }
+  function errText(e) { return (e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)); }
+
   function target(t) {
     var n = document.querySelectorAll('#ngs .target');
     for (var i = 0; i < n.length; i++) if (n[i].textContent.indexOf(t.text) === 0) return n[i];
@@ -54,7 +68,50 @@
     },
     validate: function () { return { ok: true }; },
   };
-  document.getElementById('go').onclick = function () { NGTour.unlock && NGTour.unlock(); NGTour.play(); };
+
+  function paint() {
+    var s = {};
+    try { s = NGTour.state(); } catch (e) { s = { error: errText(e) }; }
+    var env = [
+      'page loaded: yes (' + location.pathname + ')',
+      'WebGPU available: ' + (navigator.gpu ? 'yes' : 'no'),
+      'cross-origin isolated: ' + (self.crossOriginIsolated ? 'yes' : 'no'),
+      'inside a frame: ' + (self !== top ? 'yes' : 'no'),
+      'tour module version: ' + (window.NGTour && NGTour.version),
+    ];
+    var voice = [
+      'voice in use: ' + (s.voice || 'none yet'),
+      'neural voice loaded: ' + (s.neural ? 'yes' : 'no'),
+      'neural error: ' + (s.neuralError || 'none'),
+      'status line: ' + (document.querySelector('[data-voice]') ? document.querySelector('[data-voice]').textContent : '(appears after Start)'),
+    ];
+    diag.textContent = env.concat(voice, ['', 'Log:'], diagLines).join('\n');
+  }
+  setInterval(paint, 500);
+
+  document.getElementById('go').onclick = function () {
+    note('Start pressed');
+    NGTour.unlock && NGTour.unlock();
+    NGTour.play();
+  };
+
+  // Step by step, without playing: 1) the voice module, 2) the model host.
+  document.getElementById('check').onclick = async function () {
+    note('Check: importing the voice module…');
+    try {
+      await Promise.race([import(KOKORO_URL), new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timed out after 20 s')); }, 20000); })]);
+      note('Check: voice module OK');
+    } catch (e) { note('Check: voice module FAILED: ' + errText(e)); }
+    note('Check: reaching the model host…');
+    try {
+      var r = await fetch(HF_PROBE, { method: 'HEAD', mode: 'cors' });
+      note('Check: model host answered HTTP ' + r.status);
+    } catch (e) { note('Check: model host FAILED: ' + errText(e)); }
+    paint();
+  };
+
+  note('Page ready. Press Start the tour, or Check the neural voice.');
+  paint();
 })();
 </script>
 </body>

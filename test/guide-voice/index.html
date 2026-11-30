@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide voice test</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: #05070b; color: #e9eef8; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
+  #ngs { position: relative; height: 420px; margin-top: 24px; border: 1px dashed rgba(255,255,255,.2); border-radius: 14px; overflow: hidden; }
+  #ngs .target { position: absolute; padding: 6px 10px; border-radius: 8px; background: rgba(0,255,153,.12); }
+  button.main { font: inherit; color: inherit; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Guide voice test</h1>
+  <p>Press Play. The guide speaks the CRT-VR tour lines. The status in the box says which voice is speaking.</p>
+  <button class="main" id="go" type="button">Start the tour</button>
+  <div id="ngs" aria-label="Tour stage">
+    <div class="target" id="t1" style="left:24px;top:40px">Look anywhere</div>
+    <div class="target" id="t2" style="left:24px;top:120px">The fastest display technology in the world</div>
+    <div class="target" id="t3" style="left:24px;top:200px">Gaze-Cone</div>
+    <div class="target" id="t4" style="left:24px;top:280px">Puretone™</div>
+  </div>
+</main>
+<script src="ng-speech.js"></script>
+<script src="ng-tour.js"></script>
+<script>
+// Stand-in for the shell's guide: no dot, just timed beats that the tour can play. The voice path is the real one.
+(function () {
+  var els = {};
+  function target(t) {
+    var n = document.querySelectorAll('#ngs .target');
+    for (var i = 0; i < n.length; i++) if (n[i].textContent.indexOf(t.text) === 0) return n[i];
+    return null;
+  }
+  window.NGGuide = {
+    layerHost: function () { return document.getElementById('ngs'); },
+    dotPose: function () { return { x: 360, y: 60 }; },
+    resolveCenter: function (t) { var el = target(t); if (!el) return null; var r = el.getBoundingClientRect(), h = document.getElementById('ngs').getBoundingClientRect(); return [r.left - h.left + r.width / 2, r.top - h.top + r.height / 2]; },
+    face: function () {}, mark: function () {}, release: function () {},
+    run: function (p, o) {
+      return new Promise(function (resolve) {
+        var cmds = p.program.filter(function (c) { return c.caption !== undefined; }), i = 0;
+        (function next() {
+          if (i >= cmds.length) return resolve({ ok: true });
+          var c = cmds[i++];
+          if (o && o.onStep) o.onStep(c.beat, c);
+          setTimeout(next, 800);
+        })();
+      });
+    },
+    validate: function () { return { ok: true }; },
+  };
+  document.getElementById('go').onclick = function () { NGTour.unlock && NGTour.unlock(); NGTour.play(); };
+})();
+</script>
+</body>
+</html>

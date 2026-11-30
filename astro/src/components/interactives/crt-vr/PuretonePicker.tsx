@@ -17,22 +17,50 @@ import { useAct4Tier, useVisible } from './lib/useTier';
 /** Proposed full-field peak at the faceplate (coordinator: label as proposed). */
 const PEAK_NITS = 1500;
 const WHEEL = 300;
+/** Slider runs 0–200%. 100% is the purity budget: the colour's peak from its closest pure tone(s). */
+const BOOST_MAX = 200;
+/** Hex neighbours of each subpixel (the wedge order R-Y-G-C-B-M, closed into a ring). */
+const HEX_NEIGHBOURS: Record<Key, Key[]> = { R: ['M', 'Y'], Y: ['R', 'G'], G: ['Y', 'C'], C: ['G', 'B'], B: ['C', 'M'], M: ['B', 'R'] };
 
 export default function PuretonePicker(props: Partial<VfxSlotProps>) {
   const tier = useAct4Tier(props.tier, props.reducedMotion);
   const ps = useMemo(() => buildPrimaries(), []);
   const [hue, setHue] = useState(() => hueOf(ps.by.C.xy));
   const [sat, setSat] = useState(1);
-  const [lum, setLum] = useState(0.35); // fraction of this colour's own peak
+  const [pct, setPct] = useState(50); // 0–200, where 100 = this colour's purity budget
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [rootRef, visible] = useVisible<HTMLDivElement>();
   const demo = useRef<number | null>(null);
 
   const target: XY = useMemo(() => hueSatToXy(ps, hue, sat), [ps, hue, sat]);
-  // the solver needs absolute Y; we ask it for the colour's ceiling first
-  const ceiling = useMemo(() => puretone(ps, target, PEAK_Y * 2).maxY, [ps, target]);
-  const res = useMemo(() => puretone(ps, target, Math.max(1e-6, lum * ceiling)), [ps, target, lum, ceiling]);
-  const budgetFrac = Math.min(1, res.pureBudget / ceiling);
+  // the budget is a property of the colour: the pure set's drive at 100%
+  const budget = useMemo(() => puretone(ps, target, PEAK_Y * 2), [ps, target]);
+  const base = useMemo(() => puretone(ps, target, budget.pureBudget), [ps, target, budget]);
+  const lumOf = useCallback((drive: Record<Key, number>) => ps.list.reduce((s, p) => s + drive[p.key] * ps.by[p.key].Ymax, 0), [ps]);
+
+  const res = useMemo(() => {
+    const p = Math.max(0, Math.min(BOOST_MAX, pct));
+    const drive = {} as Record<Key, number>;
+    ps.list.forEach((q) => { drive[q.key] = 0; });
+    base.pure.forEach((k) => { drive[k] = p <= 100 ? base.drive[k] * (p / 100) : base.drive[k]; });
+    let recruited: Key[] = [];
+    if (p > 100) {
+      // above the budget the pure tone stays at 100% and its hex neighbours join at the excess, symmetrically
+      const e = (p - 100) / 100;
+      recruited = Array.from(new Set(base.pure.flatMap((k) => HEX_NEIGHBOURS[k]))).filter((k) => !base.pure.includes(k));
+      recruited.forEach((k) => { drive[k] = e; });
+    }
+    // chromaticity of what is actually emitted (equals the target below the budget)
+    let X = 0, Yt = 0, Z = 0;
+    ps.list.forEach((q) => {
+      const d = drive[q.key]; if (d <= 0) return;
+      X += q.unit[0] * q.Ymax * d; Yt += q.unit[1] * q.Ymax * d; Z += q.unit[2] * q.Ymax * d;
+    });
+    const sum = X + Yt + Z;
+    const xy: XY = p > 100 && sum > 0 ? [X / sum, Yt / sum] : target;
+    const Y = budget.pureBudget * (lumOf(drive) / lumOf(base.drive));
+    return { drive, pure: base.pure, recruited, xy, Y, snapped: base.snapped, pureBudget: budget.pureBudget };
+  }, [base, budget, pct, ps, target, lumOf]);
   const tones = WEDGE_ORDER.filter((k) => res.drive[k] > 0);
 
   /* wheel raster: hue = angle around D65 in xy (same orientation as the xy chart), radius = saturation */
@@ -66,16 +94,19 @@ export default function PuretonePicker(props: Partial<VfxSlotProps>) {
   const preset = (xy: XY, l: number) => {
     stopDemo();
     const b = boundaryAt(ps, hueOf(xy));
-    setHue(hueOf(xy)); setSat(Math.min(1, dist(xy, D65) / Math.max(1e-9, dist(b, D65)))); setLum(l);
+    const h = hueOf(xy); const s = Math.min(1, dist(xy, D65) / Math.max(1e-9, dist(b, D65)));
+    // l was a fraction of the colour's ceiling; convert it to the 0–200% scale
+    const p = puretone(ps, hueSatToXy(ps, h, s), PEAK_Y * 2);
+    setHue(h); setSat(s); setPct(Math.min(BOOST_MAX, Math.round((l * p.maxY / p.pureBudget) * 100)));
   };
   const stopDemo = () => { if (demo.current) cancelAnimationFrame(demo.current); demo.current = null; };
   const runDemo = () => {
     stopDemo();
-    if (tier === 'static') { setLum(1); return; }
-    const t0 = performance.now(); const from = 0.08;
+    if (tier === 'static') { setPct(BOOST_MAX); return; }
+    const t0 = performance.now(); const from = 100;
     const step = (t: number) => {
       const k = Math.min(1, (t - t0) / 4200); const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      setLum(from + (1 - from) * e);
+      setPct(from + (BOOST_MAX - from) * e);
       if (k < 1) demo.current = requestAnimationFrame(step); else demo.current = null;
     };
     demo.current = requestAnimationFrame(step);
@@ -85,7 +116,7 @@ export default function PuretonePicker(props: Partial<VfxSlotProps>) {
 
   const mx = 0.5 + 0.5 * sat * Math.cos(hue), my = 0.5 - 0.5 * sat * Math.sin(hue);
   const swatch = css(xyzToSrgb(xyToXYZ(res.xy, 1), true));
-  const shown = xyzToSrgb(xyToXYZ(res.xy, Math.max(0.04, Math.pow(lum, 0.6))), false);
+  const shown = xyzToSrgb(xyToXYZ(res.xy, Math.max(0.04, Math.pow(pct / BOOST_MAX, 0.6))), false);
   const nits = (res.Y / PEAK_Y) * PEAK_NITS;
 
   const PRESETS: { label: string; xy: XY; l: number; k?: Key }[] = [
@@ -140,12 +171,12 @@ export default function PuretonePicker(props: Partial<VfxSlotProps>) {
           </div>
 
           <div className="x4-range pt-lum">
-            <label htmlFor="pt-lum">Luminance <output>{Math.round(lum * 100)}% of this colour’s peak</output></label>
+            <label htmlFor="pt-lum">Luminance <output>{Math.round(pct)}% of this colour’s peak</output></label>
             <div className="pt-track">
-              <input id="pt-lum" type="range" min="0" max="1" step="0.002" value={lum}
-                onChange={(e) => { stopDemo(); setLum(+e.target.value); }}
-                style={{ ['--track' as string]: `linear-gradient(90deg, #0b0f1c, ${swatch} ${budgetFrac * 100}%, #f0f4ff)`, ['--thumb' as string]: swatch }} />
-              <span className="pt-budget" style={{ left: `calc(9px + (100% - 18px) * ${budgetFrac})`, transform: `translateX(${budgetFrac > 0.8 ? -100 : budgetFrac < 0.2 ? 0 : -50}%)` }} aria-hidden="true"><i />purity budget</span>
+              <input id="pt-lum" type="range" min="0" max={BOOST_MAX} step="0.5" value={pct}
+                onChange={(e) => { stopDemo(); setPct(+e.target.value); }}
+                style={{ ['--track' as string]: `linear-gradient(90deg, #0b0f1c, ${swatch} 50%, #f0f4ff)`, ['--thumb' as string]: swatch }} />
+              <span className="pt-budget" style={{ left: 'calc(9px + (100% - 18px) * 0.5)', transform: 'translateX(-50%)' }} aria-hidden="true"><i />purity budget · 100%</span>
             </div>
             <button type="button" className="x4-chip pt-demo" onClick={runDemo}>▶ Push past the budget</button>
           </div>
@@ -153,6 +184,10 @@ export default function PuretonePicker(props: Partial<VfxSlotProps>) {
 
         <div className="pt-hex">
           <HexPixel drive={res.drive} r={120} glow={tier !== 'static'} pure={res.pure} recruited={res.recruited} idPrefix="pt" />
+          <p className="pt-status" aria-live="polite" style={{ color: res.recruited.length ? 'var(--x4-white)' : swatch }}>
+            {Math.round(pct)}% · {[...res.pure, ...res.recruited].join('+') || '—'}{res.recruited.length ? ' (boosted)' : ''}
+          </p>
+          {res.recruited.length > 0 && <p className="pt-boost-note">Past the budget the colour slightly desaturates: the joined tones are off-hue, as real physics requires.</p>}
         </div>
 
         <div className="pt-side">
@@ -197,6 +232,8 @@ export default function PuretonePicker(props: Partial<VfxSlotProps>) {
         .pt-budget i { position: absolute; left: var(--tick, 50%); top: -14px; width: 1px; height: 12px; background: var(--x4-white); }
         .pt-demo { justify-self: start; }
         .pt-hex { max-width: 380px; width: 100%; margin: 0 auto; }
+        .pt-status { margin: 8px 0 0; text-align: center; font: 500 12px/1.2 var(--x4-mono); letter-spacing: .12em; text-transform: uppercase; }
+        .pt-boost-note { margin: 6px 0 0; text-align: center; font: 400 11px/1.4 var(--x4-mono); color: var(--x4-dim); }
         .pt .hexpx-fade { transition: opacity .55s var(--x4-ease); }
         .pt-side { display: grid; gap: 12px; }
         .pt-swatch { height: 56px; border-radius: 10px; border: 1px solid var(--x4-line-b); display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px 9px; transition: background .3s; }

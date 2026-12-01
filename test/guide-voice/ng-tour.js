@@ -20,7 +20,7 @@
   'use strict';
   if (root.NGTour) return;
 
-  const KOKORO_URL = 'https://cdn.jsdelivr.net/npm/kokoro-js@1.2.0'; // same loader as ai-bench (plain ESM import, no /+esm bundle)
+  const KOKORO_URL = './vendor/kokoro.web.js'; // self-hosted bundle of kokoro-js 1.2.0 (see vendor/) // same loader as ai-bench (plain ESM import, no /+esm bundle)
   const KOKORO_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
   const VOICE = 'af_heart';
   const CHAR_MS = 34;   // typewriter pace when there is no audio clock

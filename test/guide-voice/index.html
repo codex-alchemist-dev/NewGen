@@ -38,6 +38,23 @@
   </div>
   <pre id="diag" aria-live="polite">Loading diagnostics…</pre>
 </main>
+<script>
+// Serves the Kokoro model, voice and onnxruntime files from this folder. Anything not present here falls back to the original URL.
+(function () {
+  var HF = 'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/';
+  var LOCAL = './models/onnx-community/Kokoro-82M-v1.0-ONNX/';
+  var ORT = /^https:\/\/cdn\.jsdelivr\.net\/npm\/@huggingface\/transformers@[^/]+\/dist\/(.+)$/;
+  var orig = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    var local = null;
+    if (url.indexOf(HF) === 0) local = LOCAL + url.slice(HF.length).split('?')[0];
+    var m = url.match(ORT); if (m) local = './vendor/' + m[1].split('?')[0];
+    if (!local) return orig(input, init);
+    return orig(local, init).then(function (r) { return r.ok ? r : orig(input, init); }, function () { return orig(input, init); });
+  };
+})();
+</script>
 <script src="ng-speech.js"></script>
 <script src="ng-tour.js"></script>
 <script>

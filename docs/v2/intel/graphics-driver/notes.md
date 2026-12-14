@@ -1,0 +1,33 @@
+# Intel graphics driver V2 — running notes
+Home for every driver decision (page will live under Intel, not under Eventide; Eventide, Elementalist and Druid pages will reference it).
+Only Kept and Proposed items are listed. Dropped ideas are deleted, not archived.
+Tags: Kept (Francis agreed) · Proposed (not yet confirmed) · Open. Evidence: grounded / semi-grounded / speculative.
+
+Status (Dec 14 2026): thread is a holding home. Francis will set details when the driver V2 page starts. No full research or decision cards until then.
+
+## Pillars (Francis, Dec 14)
+- Platform-agnostic core driver; per-platform optimisation and packaging only.
+- Open source under a strong copyleft licence; ethically sharable with Mesa.
+- Truly novel, forward-facing tech; not afraid to lead the industry.
+- Many industry firsts, a "CUDA moment" but open.
+
+## Open questions to settle when the page starts
+- Which "first" is actually true. Open GPU drivers already exist (Mesa, AMD and Intel Linux stacks, Intel's IGC compiler). Likely accurate claim: first major vendor shipping ONE open, copyleft driver core across Windows (incl. WDDM kernel/user-mode driver), Linux and other OSes.
+- Licence choice: GPL vs LGPL vs MPL; interaction with WDDM/Windows kernel, Mesa's MIT licensing, game anti-cheat and DRM.
+
+## Inherited from Elementalist V2 (Kept there; driver-owned)
+Source: https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
+- Shader compiles run as a HW Thread Director job class on Darkmont cores (every SKU incl. Atom/Druid). Caveat: a standalone Arc E card in a non-Eventide PC compiles on the host CPU.
+- 3-tier compilation: tier 0 prebuilt uber-shader, tier 1 fast Darkmont compile, tier 2 fully optimised.
+- Fully dynamic pipeline state in Xe5 + prolog/epilog shader parts, so PSOs that differ only in state reuse one binary (grounded; Vulkan dynamic state, RADV).
+- OoO wave dispatch lets the compiler skip most scheduling and SWSB encoding (grounded).
+- One ISA for Druid and Elementalist; caches keyed on ISA version, not driver version; one precompiled database (Intel Precompiled Shaders, Advanced Shader Delivery) covers all E-series SKUs.
+- Profile-guided recompile from hardware counters, with XeAPO per-title profiles carrying settings across launches (speculative).
+- Compiler emits register-interval marks for GRF-L4 prefetch, reuse hints for the register-file cache, and the affine-warp split (from Xe5 IPC items).
+- Open: Francis's private "compile-friendly Darkmont additions" idea (via coordinator).
+
+## Driver claims already on V1 pages (to keep consistent)
+- Eventide hub: four E1080 tiles present as one render device to drivers and games.
+- 2DKanvas: the Eventide driver stack routes 2D overlay surfaces (HUD, Steam overlay, Discord, notifications) to 2DKanvas, 3D to the GPU.
+- Elementalist: XeAPO per-title GPU tuning (bin size, VRS 3.0, SBP/KPA residency, occupancy targets) via the LPNPU co-pilot; x4 tiles with "zero driver overhead".
+- Hub audio: Intel x B&O Sound API driver stack (audio, not graphics; note only).

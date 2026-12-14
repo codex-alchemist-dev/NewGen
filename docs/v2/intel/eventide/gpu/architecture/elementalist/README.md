@@ -20,3 +20,4 @@ Status tags: **Kept** (Francis agreed) · **Proposed** (recommended, not yet con
 Order of work: shader compile → shader performance → IPC → XVE → RTU5 → feed gaps → rest of Elementalist → Elementalist as a whole.
 - `clocks.md`: clock targets, GPU V8 HyperBOOST, front-end clock domain
 - `xmx5.md`: XMX5 decisions
+- `quantum-inspired.md`: p-bits, tensor networks, annealer, randomness

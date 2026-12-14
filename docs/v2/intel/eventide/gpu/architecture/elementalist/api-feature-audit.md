@@ -48,7 +48,17 @@ Mirror of the Claude Doc "Xe5 API feature audit" (https://claude.ai/artifact/Bt7
 - Already kept: fully dynamic pipeline state.
 
 ## 7. Presentation
-- Kept (Dec 15): hardware flip metering (NVIDIA Blackwell precedent; EXT_present_timing).
+- Kept (Dec 15): hardware flip metering (NVIDIA Blackwell precedent; EXT_present_timing). Lives on the Eventide display tile, not in Elementalist.
+
+## 7b. Input-to-photon latency
+Placement (Francis, Dec 15): Elementalist and Druid have NO display engine. The display engine is its own Eventide tile, shared by all three graphics units (Elementalist, Druid, 2DKR). Scan-out-side hardware below lives on that tile; per-frame compute stays on whichever GPU rendered the frame.
+
+- Kept (Dec 15): late-warp engine on the display tile. Re-projects the finished frame with the newest camera pose right before scan-out (Reflex 2 Frame Warp precedent: 56 to 14 ms in THE FINALS). Research.
+- Kept (Dec 15): beam-raced slice warp. The display tile warps band by band as the panel scans out (Meta beam-racing patents precedent). Research.
+- Kept (Dec 15): direct input path. Mouse/controller deltas go straight to the display tile's warp unit, bypassing the CPU frame loop. Speculative.
+- Kept (Dec 15): frame generation with both extrapolation (Intel GFFE/ExtraSS, no added latency) and interpolation, selectable. XMX5 inference runs on the rendering GPU; pacing on the display tile. XeSS-thread item.
+- Kept (Dec 15): hardware XeLL. Frame scheduling (sleep + VSync alignment) moves into hardware on the display tile. Grounded precedent (XeLL, Reflex).
+- Kept (Dec 15): direct-scanout overlay planes on the display tile so games skip the compositor. Grounded (MPO precedent).
 
 ## 8. ML
 - Already kept: inline XMX5, neural texture decode. Driver: Compute Graph Compiler routing XMX5 vs HNPU.

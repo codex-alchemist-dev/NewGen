@@ -14,3 +14,4 @@ Media: the V1 Elementalist page has no media section; encode/decode live on Even
 - CORRECTION to the clocks decision: the "Unleashed +15% sustained on E1080 (2.9 GHz)" only holds with one or two tiles active. With all four tiles, power caps sustained clock near ~1.9 GHz. Bursts (V8 HyperBOOST) still apply in low-occupancy phases.
 - Even at 1.9 GHz: ~9x/tile raster, ~37x for four on paper; memory-bound titles ~6x/tile, ~24x for four. 20x holds.
 - RT (V1 4.2x raw / 6.7x eff per tile) must be re-checked at 1.9 GHz.
+- Coordinator physics check (Dec 15): holds (575 W x 5.2 x 2.5/2.4 / (3.2 x 1.3) ~ 750 W/tile; (275/700)^(1/3) ~ 0.73 -> ~1.8-1.9 GHz). Nuance: f^3 only holds while voltage scales with f; near V-min power falls ~linearly, so below ~1.5 GHz gains shrink. ~1.9 GHz is near the 4-tile efficiency sweet spot: 'wide and slow wins'.

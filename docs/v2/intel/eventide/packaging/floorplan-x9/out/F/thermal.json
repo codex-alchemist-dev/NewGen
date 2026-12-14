@@ -1,0 +1,65 @@
+{
+ "perf175_gaming": {
+  "total_W": 145.5,
+  "peak_C": 76.3,
+  "min_C": 67.5,
+  "base_peak_C": 76.3,
+  "gpu_max": 76.3,
+  "compute_max": 74.8,
+  "zam_max": null,
+  "kache_top_max": 75.1,
+  "lpisland_max": 73.6,
+  "memctrl_max": null,
+  "zam_stacks_W": 17.6,
+  "memctrl_W": 8.0,
+  "mem_side": {
+   "total_W": 25.7,
+   "peak_C": 50.4,
+   "zam_max": 50.4,
+   "memctrl_max": 50.4,
+   "cooling": "Memory module: own heat pipe + fin stack in the fan stream"
+  }
+ },
+ "perf175_cpu": {
+  "total_W": 151.1,
+  "peak_C": 87.0,
+  "min_C": 65.8,
+  "base_peak_C": 87.0,
+  "gpu_max": 81.0,
+  "compute_max": 87.0,
+  "zam_max": null,
+  "kache_top_max": 83.5,
+  "lpisland_max": 71.6,
+  "memctrl_max": null,
+  "zam_stacks_W": 12.8,
+  "memctrl_W": 5.6,
+  "mem_side": {
+   "total_W": 18.5,
+   "peak_C": 46.1,
+   "zam_max": 46.0,
+   "memctrl_max": 46.1,
+   "cooling": "Memory module: own heat pipe + fin stack in the fan stream"
+  }
+ },
+ "unleashed2000": {
+  "total_W": 1707.3,
+  "peak_C": 171.8,
+  "min_C": 54.9,
+  "base_peak_C": 171.7,
+  "gpu_max": 152.9,
+  "compute_max": 171.8,
+  "zam_max": null,
+  "kache_top_max": 149.7,
+  "lpisland_max": 113.9,
+  "memctrl_max": null,
+  "zam_stacks_W": 195.2,
+  "memctrl_W": 96.8,
+  "mem_side": {
+   "total_W": 293.6,
+   "peak_C": 88.2,
+   "zam_max": 86.2,
+   "memctrl_max": 88.2,
+   "cooling": "Memory module: own cold plate on the dock loop"
+  }
+ }
+}

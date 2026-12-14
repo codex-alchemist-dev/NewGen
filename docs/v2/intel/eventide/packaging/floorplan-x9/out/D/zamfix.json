@@ -1,0 +1,58 @@
+{
+ "w0_base": {
+  "total_W": 1999.3,
+  "peak_C": 173.3,
+  "min_C": 49.5,
+  "base_peak_C": 173.2,
+  "gpu_max": 155.3,
+  "compute_max": 173.3,
+  "zam_max": 101.6,
+  "kache_top_max": 155.8,
+  "lpisland_max": 107.9,
+  "memctrl_max": 123.1,
+  "zam_stacks_W": 195.2,
+  "memctrl_W": 96.8
+ },
+ "w2_chilled": {
+  "total_W": 1999.3,
+  "peak_C": 126.8,
+  "min_C": 29.9,
+  "base_peak_C": 126.8,
+  "gpu_max": 107.8,
+  "compute_max": 126.8,
+  "zam_max": 66.3,
+  "kache_top_max": 110.4,
+  "lpisland_max": 71.3,
+  "memctrl_max": 83.8,
+  "zam_stacks_W": 195.2,
+  "memctrl_W": 96.8
+ },
+ "w3_cap10": {
+  "total_W": 1855.3,
+  "peak_C": 171.2,
+  "min_C": 47.6,
+  "base_peak_C": 171.1,
+  "gpu_max": 152.8,
+  "compute_max": 171.2,
+  "zam_max": 95.6,
+  "kache_top_max": 153.7,
+  "lpisland_max": 100.3,
+  "memctrl_max": 112.9,
+  "zam_stacks_W": 99.2,
+  "memctrl_W": 48.8
+ },
+ "w6_chilled_peak42": {
+  "total_W": 2318.1,
+  "peak_C": 129.2,
+  "min_C": 32.0,
+  "base_peak_C": 129.1,
+  "gpu_max": 110.8,
+  "compute_max": 129.2,
+  "zam_max": 76.2,
+  "kache_top_max": 112.7,
+  "lpisland_max": 83.4,
+  "memctrl_max": 101.5,
+  "zam_stacks_W": 406.4,
+  "memctrl_W": 202.4
+ }
+}

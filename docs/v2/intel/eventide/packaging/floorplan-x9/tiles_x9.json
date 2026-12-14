@@ -75,9 +75,9 @@
     },
     {
      "what": "L3",
-     "sram_MB": 12,
+     "sram_MB": 24,
      "sram_cell": 1.0,
-     "note": "model.js says 12 MB/tile; tile-catalog.js says 24 MB (V1 conflict)"
+     "note": "24 MB/tile (Francis, Dec 15 decision card; tile-catalog value)"
     }
    ],
    "overhead": 1.25,
@@ -150,7 +150,8 @@
     "lpisland",
     "hnpu",
     "memctrl"
-   ]
+   ],
+   "note": "Its own tile, not an interposer (Francis, Dec 15 decision card)"
   },
   "lpisland": {
    "name": "LP Island (16 UHE + 16 LPE)",
@@ -284,7 +285,7 @@
     }
    ],
    "overhead": 1.1,
-   "note": "tile-catalog says 04A, hub page says 14A-E (V1 conflict)",
+   "note": "04A confirmed (Francis, Dec 15 decision card)",
    "neighbours": [
     "compute",
     "lpisland",
@@ -323,7 +324,7 @@
    "aspect": 1.24,
    "color": "#C9A227",
    "fixed_mm2": 18.0,
-   "note": "18 mm2 Klangkerne base and 7.2 mm2 SoRT (04A) hybrid-bonded on top, both stated on Tile/Klangkerne",
+   "note": "18 mm2 Klangkerne base (14A-E) with 4 SoRT dies (7.2 mm2 each, 04A) hybrid-bonded on top per V1 text for X9 (4 clusters). 4 x 7.2 = 28.8 mm2 does not fit side by side on an 18 mm2 base: modelled as two 2-high SoRT stacks (14.4 mm2 footprint). Open item for the coordinator.",
    "neighbours": [
     "gna",
     "io"
@@ -394,7 +395,7 @@
   "killers1": {
    "name": "Killer S1 (Wi-Fi 7 / 5G / BT)",
    "node": "14A-E",
-   "count": 1,
+   "count": 2,
    "aspect": 1.3,
    "color": "#D35454",
    "parts": [
@@ -413,7 +414,8 @@
    "neighbours": [
     "lpnpu",
     "io"
-   ]
+   ],
+   "note": "2 Killer S1 tiles on X9 (V1 text: '2x X1 chips, 8 bands'), per coordinator ruling"
   },
   "psm": {
    "name": "PSM (CSME 2.0, Pluton, vPro)",
@@ -509,13 +511,13 @@
    ]
   },
   "zam": {
-   "name": "ZAM stack (HBM4E-class, 256 GB, ~2.5 TB/s)",
+   "name": "ZAM stack (Intel ZAM, 128 GB, ~5.3 TB/s peak)",
    "node": "DRAM",
    "count": 8,
    "w": 11.0,
    "h": 12.0,
    "color": "#4DD9EC",
-   "note": "Dom-tron (Dec 15): 8 HBM4E-class stacks, ~2.5 TB/s each, ONE interleaved pool reached by every tile through the memory-controller tile over Foveros, plus DDR6. Footprint HBM4-class ~11 x 12 mm, ~750 um tall. Electrical HBM4E links need the stack to ABUT the memory-controller PHY (interposer trace <= ~5 mm).",
+   "note": "Coordinator ruling (Dec 15): ZAM = 1 TB = 8 stacks x 128 GB (3D DRAM layers); DDR6 is separate. ~2.5 TB/s per stack, ONE interleaved pool via the single memory-controller tile. HBM4-class footprint ~11 x 12 mm, ~750 um tall; stacks must abut the controller PHY.",
    "neighbours": [
     "memctrl"
    ]
@@ -548,7 +550,7 @@
     }
    ],
    "overhead": 1.1,
-   "note": "V2 tile (coordinator-owned spec). Shaped as a long bar so all 8 stacks abut its two long sides: needs ~8 x 9-11 mm = 72-88 mm of PHY shoreline.",
+   "note": "V2 tile, ONE tile on 14A-E (coordinator ruling: one unified pool, never split). Long bar so all 8 stacks abut its two long sides: needs ~8 x 9-11 mm = 72-88 mm of PHY shoreline.",
    "neighbours": [
     "zam",
     "kachekore"
@@ -556,5 +558,16 @@
   }
  },
  "min_tile_mm2": 4.0,
- "min_tile_note": "Floor for handling/bonding small 14A-E dies."
+ "min_tile_note": "Floor for handling/bonding small 14A-E dies.",
+ "photonic_link": {
+  "_doc": "Foveros 2.0 Photonic link model (coordinator, Dec 15): energy is flat per bit (E/O + O/E), latency adds a small per-mm flight time. Hybrid-bonded vertical hops are electrical.",
+  "pj_per_bit": 0.01,
+  "ps_per_mm": 6.7,
+  "ps_per_mm_note": "5-7 ps/mm per coordinator (low-index SiN-class waveguide); a silicon-core waveguide (n_g ~4.2) would be ~14 ps/mm",
+  "eo_oe_ns": 2.5,
+  "eo_oe_note": "assumed fixed serialise + E/O + O/E cost per hop, same for every layout",
+  "hybrid_bond_pj_per_bit": 0.05,
+  "copper_pj_per_bit_per_mm": 0.1,
+  "pj_note": "attojoule photonics stack ~10 fJ/bit (Francis KEPT Dec 15; V1 was 0.08 pJ/bit)"
+ }
 }

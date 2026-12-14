@@ -1,0 +1,72 @@
+{
+ "v0_base": {
+  "total_W": 2005.3,
+  "peak_C": 158.0,
+  "min_C": 85.8,
+  "base_peak_C": 158.0,
+  "gpu_max": 153.0,
+  "compute_max": 158.0,
+  "zam_max": 136.6,
+  "kache_top_max": 151.0,
+  "lpisland_max": 147.8,
+  "memctrl_max": 121.8,
+  "zam_stacks_W": 323.2,
+  "memctrl_W": 96.8
+ },
+ "v1_pillars": {
+  "total_W": 2005.3,
+  "peak_C": 157.7,
+  "min_C": 86.3,
+  "base_peak_C": 157.6,
+  "gpu_max": 152.8,
+  "compute_max": 157.7,
+  "zam_max": 134.0,
+  "kache_top_max": 150.7,
+  "lpisland_max": 147.6,
+  "memctrl_max": 121.3,
+  "zam_stacks_W": 323.2,
+  "memctrl_W": 96.8
+ },
+ "v2_split": {
+  "total_W": 2005.3,
+  "peak_C": 159.2,
+  "min_C": 82.7,
+  "base_peak_C": 159.2,
+  "gpu_max": 154.1,
+  "compute_max": 159.2,
+  "zam_max": 136.9,
+  "kache_top_max": 152.1,
+  "lpisland_max": 148.6,
+  "memctrl_max": 121.8,
+  "zam_stacks_W": 323.2,
+  "memctrl_W": 96.8
+ },
+ "v3_both": {
+  "total_W": 2005.3,
+  "peak_C": 158.9,
+  "min_C": 83.1,
+  "base_peak_C": 158.8,
+  "gpu_max": 153.8,
+  "compute_max": 158.9,
+  "zam_max": 134.1,
+  "kache_top_max": 151.8,
+  "lpisland_max": 148.3,
+  "memctrl_max": 121.3,
+  "zam_stacks_W": 323.2,
+  "memctrl_W": 96.8
+ },
+ "v4_both_10TBps": {
+  "total_W": 1797.3,
+  "peak_C": 154.0,
+  "min_C": 71.9,
+  "base_peak_C": 153.9,
+  "gpu_max": 149.8,
+  "compute_max": 154.0,
+  "zam_max": 118.4,
+  "kache_top_max": 143.0,
+  "lpisland_max": 143.7,
+  "memctrl_max": 96.2,
+  "zam_stacks_W": 163.2,
+  "memctrl_W": 48.8
+ }
+}

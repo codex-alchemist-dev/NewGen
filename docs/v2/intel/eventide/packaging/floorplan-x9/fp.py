@@ -55,6 +55,12 @@ class Leaf:
     def place(s, S, x, y, out):
         w, h = s.size(S); out.append(dict(tid=s.tid, inst=s.inst, x=x, y=y, w=w, h=h))
 
+class Gap:
+    """Empty keep-out space (mm)."""
+    def __init__(s, w, h): s.w, s.h = w, h
+    def size(s, S): return s.w, s.h
+    def place(s, S, x, y, out): pass
+
 class Box:
     def __init__(s, kids, align="c", gap=GAP): s.kids, s.align, s.gap = kids, align, gap
     def _off(s, free):
@@ -86,42 +92,85 @@ def membank(ids, mc=0):
     h = len(ids) // 2
     return V([zams(ids[:h]), L("memctrl", mc), zams(ids[h:])])
 
-PLATFORM_ROW = lambda: H([L("io"), L("display"), L("kanvas2d"), L("killers1"), L("psm"), L("ipu"), L("mfx"), L("gna"), L("klangkerne")], align="e")
+PLATFORM_ROW = lambda: H([L("io"), L("display"), L("kanvas2d"), L("killers1", 0), L("killers1", 1), L("psm"), L("ipu"), L("mfx"), L("gna"), L("klangkerne")], align="e")
+
+GPU_BLOCK = lambda: V([H([L("gpu", 0), L("gpu", 1)]), H([L("gpu", 2), L("gpu", 3)])])   # Francis: GPUs stay together
+def membank_v(ids, mc=0):
+    """Memory bank turned 90°: stacks in two columns either side of a vertical controller bar."""
+    h = len(ids) // 2
+    return H([V([L("zam", i, True) for i in ids[:h]]), L("memctrl", mc, True), V([L("zam", i, True) for i in ids[h:]])])
+CPU_CLUSTER = lambda: V([H([L("compute", 0), L("compute", 1)]), H([L("threaddirector"), L("hnpu"), L("lpnpu")]), H([L("compute", 2), L("compute", 3)])])
+LP_CLUSTER = lambda vert=False: (V if vert else H)([L("lpisland"), L("druid"), L("bionzxr")])
 
 def cand_A():
-    """Memory Spine: the memory-controller bar runs through the package centre with 4 ZAM
-    stacks on each side, so every client is roughly equidistant from the one pool. The CPU
-    cluster sits on a Kache Kore base die (cache stacked BELOW logic, 2nd-gen X3D style) on the
-    north side; GPUs at the four corners; LP/AI cluster south; platform tiles on the south edge."""
-    cpu = V([H([L("compute", 0), L("compute", 1)]), H([L("threaddirector"), L("hnpu")]), H([L("compute", 2), L("compute", 3)])])
-    lp = V([H([L("lpisland"), L("lpnpu")]), H([L("druid"), L("bionzxr")])])
-    root = V([H([L("gpu", 0), cpu, L("gpu", 1)]), membank(list(range(8))), H([L("gpu", 2), lp, L("gpu", 3)]), PLATFORM_ROW()])
-    return root, {"stack_kache_under": ["compute", "threaddirector", "hnpu"]}
+    """Memory Spine: a vertical memory bank (controller bar + 8 ZAM) runs down the middle,
+    between the GPU block (west) and the CPU cluster + Kache Kore + LP cluster (east). Every
+    client is one short hop from the one pool."""
+    east = V([CPU_CLUSTER(), L("kachekore"), LP_CLUSTER()])
+    return V([H([GPU_BLOCK(), membank_v(list(range(8))), east]), PLATFORM_ROW()]), {}
 
 def cand_B():
-    """Central Hub: V1's concept engineered properly. One planar 4 GB Kache Kore die in the
-    centre, the four compute tiles on its north and south faces, GPUs at the corners, the
-    memory bank (controller bar + 8 ZAM) along the north edge, platform tiles on the south edge."""
-    north = H([L("compute", 0), L("threaddirector"), L("compute", 1)])
-    south = H([L("compute", 2), L("hnpu"), L("compute", 3)])
-    west = V([L("gpu", 0), H([L("lpisland"), L("lpnpu")]), L("gpu", 2)])
-    east = V([L("gpu", 1), H([L("druid"), L("bionzxr")]), L("gpu", 3)])
-    mid = H([west, V([north, L("kachekore"), south]), east])
-    return V([membank(list(range(8))), mid, PLATFORM_ROW()]), {}
+    """Central Hub: Kache Kore is the hub; the CPU block (4 compute tiles + TD/HNPU/LPNPU) sits
+    on its north face and the LP cluster on its south face; the GPU block sits east of it; the
+    memory bank runs along the north package edge."""
+    hub = V([CPU_CLUSTER(), L("kachekore"), LP_CLUSTER()])
+    return V([membank(list(range(8))), H([hub, GPU_BLOCK()]), PLATFORM_ROW()]), {}
 
 def cand_C():
-    """Quad Mosaic: four quadrants (GPU + compute tile + 1 GB Kache Kore slice), with the memory
-    controller split into TWO halves (one interleaved pool across both, like dual-channel) in a
-    middle band between the north and south quadrant pairs, LP/AI spine between the halves."""
-    def quad(q, mirror):
-        kc = V([L("kachekore", q), L("compute", q)]) if q < 2 else V([L("compute", q), L("kachekore", q)])
-        return H([L("gpu", q), kc] if not mirror else [kc, L("gpu", q)])
-    spine = V([H([L("threaddirector"), L("lpnpu")]), L("lpisland"), H([L("hnpu"), L("druid")]), L("bionzxr")])
-    band = H([membank([0, 1, 2, 3], 0), spine, membank([4, 5, 6, 7], 1)])
-    root = V([H([quad(0, False), quad(1, True)]), band, H([quad(2, False), quad(3, True)]), PLATFORM_ROW()])
-    return root, {"split_kache": 4, "split_mc": 2}
+    """GPU Core with Kache wings (CPU grouped): the GPU block in the middle; the west wing is the
+    CPU block between two 1 GB Kache slices, the east wing is the other two Kache slices with the
+    LP cluster. Memory bank along the south edge, above the platform row."""
+    west = V([L("kachekore", 0), CPU_CLUSTER(), L("kachekore", 2)])
+    east = V([L("kachekore", 1), L("kachekore", 3), LP_CLUSTER()])
+    return V([H([west, GPU_BLOCK(), east]), membank(list(range(8))), PLATFORM_ROW()]), {"split_kache": 4}
 
-CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("Quad Mosaic", cand_C)}
+def cand_Cs():
+    """C with the CPU tiles SPLIT into the two wings (round-2 layout), kept only to show the
+    temperature cost of grouping the CPU block."""
+    west = V([L("kachekore", 0), L("compute", 0), L("compute", 2), L("kachekore", 2), H([L("threaddirector"), L("hnpu")])])
+    east = V([L("kachekore", 1), L("compute", 1), L("compute", 3), L("kachekore", 3), H([L("lpnpu"), L("lpisland")]), H([L("druid"), L("bionzxr")])])
+    return V([H([west, GPU_BLOCK(), east]), membank(list(range(8))), PLATFORM_ROW()]), {"split_kache": 4}
+
+PLATFORM_COL = lambda: V([L("io"), L("display"), L("killers1", 0), L("psm"), L("kanvas2d")])
+PLATFORM_COL2 = lambda: V([L("killers1", 1), L("ipu"), L("mfx"), L("klangkerne"), L("gna")])
+
+def logic_core():
+    hub = V([CPU_CLUSTER(), L("kachekore")])
+    return H([hub, GPU_BLOCK(), LP_CLUSTER(True)])
+
+def cand_D():
+    """ZAM Ring: the 8 stacks sit on the north and south package edges (coolest part of the
+    spreader), each behind a 2 mm keep-out moat from the logic. They link to the ONE memory
+    controller through PHOTONIC I/O in each ZAM base die, so they no longer abut the controller.
+    Platform tiles move to the east and west edges."""
+    hub = V([CPU_CLUSTER(), L("kachekore")])
+    side = V([L("memctrl"), LP_CLUSTER(True)])
+    core = H([hub, GPU_BLOCK(), side])
+    root = V([zams([0, 1, 2, 3]), Gap(1, 2.0), H([PLATFORM_COL(), core, PLATFORM_COL2()]), Gap(1, 2.0), zams([4, 5, 6, 7])])
+    return root, {"memctrl_square": True, "zam_photonic": True}
+
+def cand_E():
+    """Self-cooled ZAM (in-stack microfluidics): same floorplan as A (memory bank hugging the
+    GPU block), but every ZAM stack carries etched micro-channels between DRAM layers fed by the
+    dock / laptop liquid loop, so most of its heat never enters the shared cold plate.
+    HotSpot approximation: only 'zam_package_fraction' of ZAM power goes into the package stack."""
+    root, _ = cand_A()
+    return root, {"zam_microfluidic": True}
+
+def cand_F():
+    """Photonic off-package memory: ZAM + the memory controller live on a separate memory module
+    ~5 cm away (own photonic interposer and own cooler), joined to the compute package by optical
+    fibre (Lightmatter / Ayar Labs / Celestial AI-style disaggregated memory). The compute package
+    shrinks to logic only."""
+    return V([logic_core(), PLATFORM_ROW()]), {"memory_side": {"kind": "fibre", "link_mm": 50,
+             "cool": {"laptop_vc": "module_laptop", "laptop_quiet": "module_laptop", "dock_coldplate": "module_dock"}}}
+
+def mem_side_cand():
+    return V([zams([0, 1, 2, 3]), L("memctrl"), zams([4, 5, 6, 7])]), {}
+
+CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
+              "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
+              "F": ("Fibre-attached memory module", cand_F)}
 
 # ------------------------------------------------------------------ geometry helpers
 def bbox(rs):
@@ -157,30 +206,30 @@ def build(cfg, only):
     for tid, t in T.items():
         a, rows = tile_area(t, cfg); S[tid] = tile_box(t, a); area_rows[tid] = (a, rows)
     results = {}
-    for key, (title, fn) in CANDIDATES.items():
-        if only and key not in only: continue
-        root, meta = fn()
+    def make(title, root, meta):
         S2 = dict(S)
-        mc = T["memctrl"]; zw = T["zam"]["w"]; nmc = meta.get("split_mc", 1)
-        per_side = T["zam"]["count"] // (2 * nmc)
+        nmc = meta.get("split_mc", 1)
+        per_side = T["zam"]["count"] // (2 * nmc); zw = T["zam"]["w"]
         row = per_side * zw + (per_side - 1) * GAP
         S2["memctrl"] = (row, area_rows["memctrl"][0] / nmc / row)
+        if meta.get("memctrl_square"):
+            s = math.sqrt(area_rows["memctrl"][0] / 1.6); S2["memctrl"] = (s * 0.8, s * 2.0) if False else (math.sqrt(area_rows["memctrl"][0]), math.sqrt(area_rows["memctrl"][0]))
         if meta.get("split_kache"):
             n = meta["split_kache"]; a = area_rows["kachekore"][0] / n; s = math.sqrt(a); S2["kachekore"] = (s, s)
         rects = []; root.place(S2, MARGIN, MARGIN, rects)
-        x0, y0, x1, y1 = bbox(rects); W, Hh = x1 + MARGIN, y1 + MARGIN
+        x0, y0, x1, y1 = bbox(rects); W, Hh = math.ceil((x1 + MARGIN) * 100) / 100, math.ceil((y1 + MARGIN) * 100) / 100
         for r in rects: r["name"] = f"{r['tid']}{r['inst']}" if (T[r["tid"]].get("count", 1) > 1 or (meta.get("split_kache") and r["tid"] == "kachekore") or (meta.get("split_mc") and r["tid"] == "memctrl")) else r["tid"]
         base = []
-        if meta.get("stack_kache_under"):
-            grp = [r for r in rects if r["tid"] in meta["stack_kache_under"]]
-            gx0, gy0, gx1, gy1 = bbox(grp)
-            fp_area = (gx1 - gx0) * (gy1 - gy0)
-            layers = math.ceil(area_rows["kachekore"][0] / fp_area - 1e-9)
-            base.append(dict(name="kachekore", tid="kachekore", x=gx0, y=gy0, w=gx1 - gx0, h=gy1 - gy0, layers=layers))
-            meta["kache_layers"] = layers; meta["kache_footprint"] = fp_area
         for r in rects:
             if r["tid"] == "gpu": base.append(dict(name=f"grfl4_{r['inst']}", tid="grfl4", x=r["x"], y=r["y"], w=r["w"], h=r["h"]))
-        results[key] = dict(title=title, rects=rects, base=base, W=W, H=Hh, meta=meta, sizes=S2)
+        return dict(title=title, rects=rects, base=base, W=W, H=Hh, meta=meta, sizes=S2)
+    for key, (title, fn) in CANDIDATES.items():
+        if only and key not in only: continue
+        root, meta = fn()
+        results[key] = make(title, root, meta)
+        if meta.get("memory_side"):
+            mroot, mmeta = mem_side_cand()
+            results[key]["mem"] = make(title + " — memory side", mroot, mmeta)
     return S, area_rows, results
 
 # ------------------------------------------------------------------ drawing
@@ -213,13 +262,13 @@ def draw(cand, cfg, path, heat=None, title_extra=""):
 def write_flp(path, units):
     with open(path, "w") as f:
         for u in units:
-            f.write(f"{u['name']}\t{u['w']*1e-3:.6f}\t{u['h']*1e-3:.6f}\t{u['x']*1e-3:.6f}\t{u['y_hs']*1e-3:.6f}\t{u.get('c',1.75e6):.4e}\t{u.get('r',0.01):.5f}\n")
+            f.write(f"{u['name']}\t{u["w"]*1e-3:.9f}\t{u["h"]*1e-3:.9f}\t{u["x"]*1e-3:.9f}\t{u["y_hs"]*1e-3:.9f}\t{u.get('c',1.75e6):.4e}\t{u.get('r',0.01):.5f}\n")
 
 def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     T = cfg["tiles"]; W, Hh = cand["W"], cand["H"]
     flip = lambda r: Hh - r["y"] - r["h"]          # HotSpot y grows upward
     os.makedirs(outdir, exist_ok=True)
-    R_SI, R_DRAM, R_MOLD, R_BOND, R_BASE = 1 / 130, 1 / 45, 1 / 1.0, 1 / 60, 1 / 110
+    R_SI, R_DRAM, R_MOLD, R_BOND, R_BASE = 1 / 130, 1 / scen.get("zam_k", 45), 1 / 1.0, 1 / 60, 1 / 110
     # --- top layer: dies + ZAM + mold filler
     top = []
     for r in cand["rects"]:
@@ -230,7 +279,17 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     # --- base layer: photonic interposer, with Kache Kore / GRF-L4 regions
     bases = [dict(b) for b in cand["base"]]
     base = []
-    for b in bases: base.append(dict(name="p_" + b["name"], x=b["x"], y_hs=flip(b), w=b["w"], h=b["h"], r=R_SI))
+    tr = scen.get("base_trench_mm")
+    if tr:
+        mem = [r for r in cand["rects"] if r["tid"] in ("zam", "memctrl")]
+        x0, y0, x1, y1 = bbox(mem)
+        ring = [dict(x=x0, y=y0, w=x1 - x0, h=tr), dict(x=x0, y=y1 - tr, w=x1 - x0, h=tr),
+                dict(x=x0, y=y0 + tr, w=tr, h=y1 - y0 - 2 * tr), dict(x=x1 - tr, y=y0 + tr, w=tr, h=y1 - y0 - 2 * tr)]
+        for i, r in enumerate(ring):
+            base.append(dict(r, name=f"p_trench{i}", y_hs=Hh - r["y"] - r["h"], r=1 / 1.4))
+        bases = bases + ring
+    for b in bases:
+        if "name" in b: base.append(dict(name="p_" + b["name"], x=b["x"], y_hs=flip(b), w=b["w"], h=b["h"], r=R_SI))
     for g in fill_gaps(bases, W, Hh, "p_fab"): g["y_hs"] = Hh - g["y"] - g["h"]; g["r"] = R_BASE; base.append(g)
     # --- power
     P = {}
@@ -240,6 +299,10 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     bits = scen["zam_TBps"] * 8e12
     zam_dyn = bits * me["dram_pJ_per_bit"] * 1e-12
     zam_w = {i: (zam_dyn / act + me["stack_idle_W"]) if i < act else me["stack_selfrefresh_W"] for i in range(nz)}
+    if cand["meta"].get("zam_microfluidic"):
+        frac = me.get("zam_package_fraction", 0.25)
+        cand["power_memory_microfluidic_removed_W"] = round(sum(zam_w.values()) * (1 - frac), 1)
+        zam_w = {i: w * frac for i, w in zam_w.items()}
     mc_w = bits * me["mc_pJ_per_bit"] * 1e-12 + me["mc_idle_W"]
     cand["power_memory"] = dict(zam_stacks_W=round(sum(zam_w.values()), 1), memctrl_W=round(mc_w, 1))
     for r in cand["rects"]:
@@ -263,6 +326,24 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
         f.write("\t".join(names) + "\n" + "\t".join(f"{P[n]:.4f}" for n in names) + "\n")
     tim_r = 1 / cool["tim_k"]
     lcf = f"""0\nY\nY\n1.75e6\n{R_BASE}\n100e-6\nbase.flp\n1\nY\nN\n2.0e6\n{R_BOND}\n10e-6\nbond.flp\n2\nY\nY\n1.75e6\n{R_SI}\n750e-6\ntop.flp\n3\nY\nN\n2.5e6\n{tim_r}\n{cool['tim_um']}e-6\ntop.flp\n"""
+    cp = cool.get("coldplate_in_stack")
+    if cp:
+        # cold plate modelled as a die-sized layer so a full-depth slot can separate a memory zone
+        units = []
+        if scen.get("coldplate_split"):
+            mem = [r for r in cand["rects"] if r["tid"] in ("zam", "memctrl")]
+            x0, y0, x1, y1 = bbox(mem); m = 0.4; sw = cp["slot_mm"]
+            x0, y0, x1, y1 = max(x0 - m - sw, 0), max(y0 - m - sw, 0), min(x1 + m + sw, W), min(y1 + m + sw, Hh)
+            ring = [dict(x=x0, y=y0, w=x1 - x0, h=sw), dict(x=x0, y=y1 - sw, w=x1 - x0, h=sw),
+                    dict(x=x0, y=y0 + sw, w=sw, h=y1 - y0 - 2 * sw), dict(x=x1 - sw, y=y0 + sw, w=sw, h=y1 - y0 - 2 * sw)]
+            ring = [r for r in ring if r["w"] > 1e-6 and r["h"] > 1e-6]
+            for i, r in enumerate(ring): units.append(dict(r, name=f"c_slot{i}", r=1 / cp["slot_k"]))
+            for g in fill_gaps(ring, W, Hh, "c_cu"): g["r"] = 1 / 400; units.append(g)
+        else:
+            units.append(dict(name="c_cu0", x=0, y=0, w=W, h=Hh, r=1 / 400))
+        for u in units: u["y_hs"] = Hh - u["y"] - u["h"]
+        write_flp(f"{outdir}/coldplate.flp", units)
+        lcf += f"4\nY\nN\n3.55e6\n{1/400}\n{cp['t_mm']}e-3\ncoldplate.flp\n"
     open(f"{outdir}/stack.lcf", "w").write(lcf)
     mats = f"silicon\nsolid\n130.0\n1630300\n\ncopper\nsolid\n400.0\n3.55e6\n\nvaporchamber\nsolid\n{cool['spreader_k']}\n3.0e6\n"
     open(f"{outdir}/materials", "w").write(mats)
@@ -305,12 +386,13 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     stats = dict(total_W=round(sum(P.values()), 1), peak_C=round(float(Ttop.max()), 1), min_C=round(float(Ttop.min()), 1),
                  base_peak_C=round(float(Tbase.max()), 1),
                  gpu_max=mx("gpu"), compute_max=mx("compute"), zam_max=mx("zam"), kache_top_max=mx("kachekore"),
-                 lpisland_max=mx("lpisland"), memctrl_max=mx("memctrl"), **cand.get("power_memory", {}))
+                 lpisland_max=mx("lpisland"), memctrl_max=mx("memctrl"), **cand.get("power_memory", {}), **({"zam_heat_to_microchannels_W": cand["power_memory_microfluidic_removed_W"]} if "power_memory_microfluidic_removed_W" in cand else {}))
     for k, v in list(stats.items()):
         if isinstance(v, (float, np.floating)): stats[k] = round(float(v), 1)
     return Ttop, Tbase, stats
 
 # ------------------------------------------------------------------ links
+FABRIC = None
 def links(cand, cfg):
     R = cand["rects"]; by = lambda tid: [r for r in R if r["tid"] == tid]
     kache = by("kachekore"); base_k = [b for b in cand["base"] if b["tid"] == "kachekore"]
@@ -329,18 +411,28 @@ def links(cand, cfg):
             far = [manhattan(c, k) for c in by("compute") for k in kache if k["inst"] != c["inst"]]
             out["compute→remote Kache slice (avg, mm)"] = avg(far)
     # memory: every client reaches the ONE pool through the memory controller
-    mcs = by("memctrl")
-    def to_mc(r): return min(manhattan(r, m) for m in mcs)
+    mcs = by("memctrl"); PL = cfg["photonic_link"]
+    ms = cand["meta"].get("memory_side")
+    def to_mc(r): return min(manhattan(r, m) for m in mcs) if mcs else ms["link_mm"] + min(r["y"], cand["H"] - r["y"] - r["h"])
     out["GPU→memory controller (avg, mm)"] = avg([to_mc(g) for g in by("gpu")])
     out["compute→memory controller (avg, mm)"] = avg([to_mc(c) for c in by("compute")])
     out["all clients→memory controller (avg, mm)"] = avg([to_mc(r) for r in R if r["tid"] not in ("zam", "memctrl")])
-    out["ZAM stacks abutting a controller PHY"] = f"{sum(1 for z in by('zam') if any(edge_gap(z, m) <= GAP + 1e-6 for m in mcs))}/{len(by('zam'))}"
-    out["controller PHY shoreline (mm, both long sides)"] = round(sum(2 * m["w"] for m in mcs), 1)
-    out["PHY shoreline needed (mm, 8 stacks x 9-11)"] = "72-88"
-    out["max ZAM↔PHY trace (edge gap, mm)"] = round(max(min(edge_gap(z, m) for m in mcs) for z in by("zam")), 2)
+    if ms:
+        out["memory link"] = {"back": "through the glass-core substrate (~1.5 mm vertical)", "fibre": "optical fibre to a module ~50 mm away"}[ms["kind"]]
+    elif cand["meta"].get("zam_photonic"):
+        out["ZAM↔controller link"] = "photonic (ZAM base die has optical I/O); stacks need not abut the controller"
+        out["ZAM→controller (avg, mm)"] = avg([to_mc(z) for z in by("zam")])
+    else:
+        out["ZAM stacks abutting a controller PHY"] = f"{sum(1 for z in by('zam') if any(edge_gap(z, m) <= GAP + 1e-6 for m in mcs))}/{len(by('zam'))}"
+        out["controller PHY shoreline (mm, both long sides)"] = round(sum(2 * max(m["w"], m["h"]) for m in mcs), 1)
+    # photonic re-score: flat energy, small per-mm delay
+    lat = lambda mm: round(PL["eo_oe_ns"] + mm * PL["ps_per_mm"] / 1000, 2)
+    out["photonic latency GPU→MC (ns, avg)"] = lat(out["GPU→memory controller (avg, mm)"])
+    out["photonic latency all→MC (ns, avg)"] = lat(out["all clients→memory controller (avg, mm)"])
     # GPU <-> Kache
     tgt = base_k or kache
     out["GPU→Kache (avg, mm)"] = avg([min(manhattan(g, k) for k in tgt) for g in by("gpu")])
+    out["photonic latency GPU→Kache (ns, avg)"] = lat(out["GPU→Kache (avg, mm)"])
     gp = by("gpu"); out["GPU↔GPU (avg pair, mm)"] = avg([manhattan(a, b) for i, a in enumerate(gp) for b in gp[i + 1:]])
     out["LP Island→Kache (mm)"] = 0.0 if base_k else round(min(manhattan(by("lpisland")[0], k) for k in kache), 1)
     out["HNPU→Kache (mm)"] = 0.0 if base_k else round(min(manhattan(by("hnpu")[0], k) for k in kache), 1)
@@ -353,7 +445,7 @@ def links(cand, cfg):
         if cfg["tiles"][r["tid"]].get("edge"):
             if r["y"] + r["h"] >= Hh - MARGIN - 0.01: edge += r["w"]
     out["off-package I/O tiles on south edge (mm of edge)"] = round(edge, 1)
-    out["ZAM stacks on package perimeter"] = sum(1 for z in by("zam") if z["x"] <= MARGIN + .01 or z["y"] <= MARGIN + .01 or z["x"] + z["w"] >= W - MARGIN - .01 or z["y"] + z["h"] >= Hh - MARGIN - .01)
+    out["ZAM stacks on package perimeter"] = "n/a (off this package)" if ms else sum(1 for z in by("zam") if z["x"] <= MARGIN + .01 or z["y"] <= MARGIN + .01 or z["x"] + z["w"] >= W - MARGIN - .01 or z["y"] + z["h"] >= Hh - MARGIN - .01)
     # neighbour satisfaction
     want = got = 0
     for r in R:
@@ -363,17 +455,35 @@ def links(cand, cfg):
             want += 1
             if any(edge_gap(r, o) <= GAP + 1e-6 or (o in cand["base"] and edge_gap(r, o) == 0) for o in cands): got += 1
     out["neighbour wishes met"] = f"{got}/{want}"
+    # ---- fabric / bandwidth scoring (coordinator Dec 15: >=42 TB/s to memory, 10.5 TB/s per GPU)
+    F = FABRIC
+    if F:
+        out["link class"] = "all tile-to-tile data photonic (copper = control + power only)"
+        if not ms and not cand["meta"].get("zam_photonic"):
+            per = F["zam_TBps_per_stack_peak"] / F["phy_mm_per_stack"]
+            out["ZAM PHY edge density if ZAM abuts the MC electrically (TB/s per mm)"] = f"{per:.2f} ({per / (F['hbm4_TBps_per_stack'] / F['phy_mm_per_stack']):.1f}x HBM4); not needed if ZAM base dies are photonic like every other tile"
+        else:
+            out["ZAM PHY edge density needed at 42 TB/s (TB/s per mm)"] = "not edge-limited (optical I/O in the ZAM base die)"
+        if mcs:
+            m = mcs[0]; mc_area = m["w"] * m["h"]
+            out["MC optical client I/O needed (TB/s per mm2 of MC, 42 TB/s out)"] = round(F["mem_TBps"] / mc_area, 2)
+        agg = F["mem_TBps"] + F["gpu_bisection_TBps"] + F["kache_TBps"]
+        out["fabric demand at full load (Tbps)"] = f"{agg * 8:.0f} = {agg * 8 / F['page_fabric_Tbps'] * 100:.0f}% of the kept ~1 Pbps (V1 448 Tbps would be {agg * 8 / F['v1_fabric_Tbps']:.2f}x over)"
+        out["fabric photonic power at full load (W)"] = round(agg * 8e12 * PL["pj_per_bit"] * 1e-12, 1)
+        if ms: out["fibre power at 42 TB/s and 0.3 pJ/bit (W)"] = round(F["mem_TBps"] * 8e12 * 0.3e-12, 1)
     return out
 
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--hotspot", default="/opt/arch/HotSpot/hotspot")
     ap.add_argument("--grid", type=int, default=128); ap.add_argument("--only", default="")
+    ap.add_argument("--scen", default="", help="comma list of scenario keys to run (default all)")
+    ap.add_argument("--zamfix", action="store_true", help="run the ZAM heat-fix variants (Unleashed) instead of the scenarios")
     ap.add_argument("--redraw", action="store_true", help="re-render PNGs from saved heat_*.npy, no HotSpot")
     ap.add_argument("--out", default=os.path.join(HERE, "out")); ap.add_argument("--work", default="/tmp/fp_hs")
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(HERE, "tiles_x9.json"))); sc = json.load(open(os.path.join(HERE, "scenarios_x9.json")))
-    global SC_ENERGY; SC_ENERGY = sc["memory_energy"]
+    global SC_ENERGY, FABRIC; SC_ENERGY = sc["memory_energy"]; FABRIC = sc.get("fabric")
     only = set(a.only.split(",")) - {""}
     S, area_rows, res = build(cfg, only)
     os.makedirs(a.out, exist_ok=True)
@@ -390,11 +500,15 @@ def main():
     for key, cand in res.items():
         d = f"{a.out}/{key}"; os.makedirs(d, exist_ok=True)
         draw(cand, cfg, f"{d}/diemap.png")
+        if cand.get("mem"): draw(cand["mem"], cfg, f"{d}/diemap_mem.png")
         lk = links(cand, cfg)
         summary[key] = dict(title=cand["title"], base_mm=[round(cand["W"], 1), round(cand["H"], 1)], base_mm2=round(cand["W"] * cand["H"]),
                             meta={k: (round(v, 1) if isinstance(v, float) else v) for k, v in cand["meta"].items() if k != "stack_kache_under"}, links=lk, thermal={})
         json.dump([dict(r) for r in cand["rects"]] + [dict(b, base=True) for b in cand["base"]], open(f"{d}/placement.json", "w"), indent=1)
-        for sk, s in sc["scenarios"].items():
+        items = sc["scenarios"].items() if not a.zamfix else [(k, v) for k, v in sc["zam_fix_variants"].items() if not k.startswith("_")]
+        if a.scen: items = [(k, v) for k, v in items if k in a.scen.split(",")]
+        if a.zamfix: summary[key]["thermal"] = {}
+        for sk, s in items:
             cool = sc["cooling"][s["cooling"]]
             wd = f"{a.work}/{key}_{sk}"
             if a.redraw:
@@ -403,14 +517,22 @@ def main():
                 draw(cand, cfg, f"{d}/heat_{sk}.png", heat=Ttop, title_extra=f"\n{s['label']} · {st['total_W']} W · peak {st['peak_C']} °C\n{cool['label']}")
                 continue
             Ttop, Tbase, st = hotspot_run(cand, cfg, s, cool, a.hotspot, wd, a.grid)
+            if cand.get("mem"):
+                ms = cand["meta"]["memory_side"]; mcool = sc["cooling"][ms["cool"][s["cooling"]]]
+                s2 = dict(s, fabric_base=s["zam_TBps"] * 8e12 * cfg["photonic_link"]["pj_per_bit"] * 1e-12)
+                mT, _, mst = hotspot_run(cand["mem"], cfg, s2, mcool, a.hotspot, wd + "_mem", a.grid)
+                st["mem_side"] = {k: mst[k] for k in ("total_W", "peak_C", "zam_max", "memctrl_max")}
+                st["mem_side"]["cooling"] = mcool["label"]
+                np.save(f"{d}/heat_mem_{sk}.npy", mT)
+                draw(cand["mem"], cfg, f"{d}/heat_mem_{sk}.png", heat=mT, title_extra=f"\n{s['label']} · memory side {mst['total_W']} W · peak {mst['peak_C']} °C\n{mcool['label']}")
             summary[key]["thermal"][sk] = st
             np.save(f"{d}/heat_{sk}.npy", Ttop)
             draw(cand, cfg, f"{d}/heat_{sk}.png", heat=Ttop, title_extra=f"\n{s['label']} · {st['total_W']} W · peak {st['peak_C']} °C\n{cool['label']}")
             for fn in ("top.flp", "bond.flp", "base.flp", "power.ptrace", "stack.lcf", "hs.config", "materials"):
                 os.makedirs(f"{d}/hotspot_{sk}", exist_ok=True); shutil.copy(f"{wd}/{fn}", f"{d}/hotspot_{sk}/{fn}")
             print(key, sk, st, flush=True)
-            json.dump(summary[key]["thermal"], open(f"{d}/thermal.json", "w"), indent=1)
-    json.dump(summary, open(f"{a.out}/summary.json", "w"), indent=1)
+            json.dump(summary[key]["thermal"], open(f"{d}/{'zamfix' if a.zamfix else 'thermal'}.json", "w"), indent=1)
+    json.dump(summary, open(f"{a.out}/{'zamfix_summary' if a.zamfix else 'summary'}.json", "w"), indent=1)
     print(json.dumps(summary, indent=1))
 
 if __name__ == "__main__":

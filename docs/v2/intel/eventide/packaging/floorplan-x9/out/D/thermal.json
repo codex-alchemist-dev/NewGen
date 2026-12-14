@@ -1,0 +1,44 @@
+{
+ "perf175_gaming": {
+  "total_W": 171.1,
+  "peak_C": 83.7,
+  "min_C": 72.0,
+  "base_peak_C": 83.7,
+  "gpu_max": 83.7,
+  "compute_max": 81.9,
+  "zam_max": 78.3,
+  "kache_top_max": 81.9,
+  "lpisland_max": 79.5,
+  "memctrl_max": 80.6,
+  "zam_stacks_W": 17.6,
+  "memctrl_W": 8.0
+ },
+ "perf175_cpu": {
+  "total_W": 169.5,
+  "peak_C": 92.5,
+  "min_C": 70.0,
+  "base_peak_C": 92.4,
+  "gpu_max": 85.8,
+  "compute_max": 92.5,
+  "zam_max": 81.9,
+  "kache_top_max": 89.6,
+  "lpisland_max": 75.8,
+  "memctrl_max": 75.7,
+  "zam_stacks_W": 12.8,
+  "memctrl_W": 5.6
+ },
+ "unleashed2000": {
+  "total_W": 1999.3,
+  "peak_C": 173.3,
+  "min_C": 49.5,
+  "base_peak_C": 173.2,
+  "gpu_max": 155.3,
+  "compute_max": 173.3,
+  "zam_max": 101.6,
+  "kache_top_max": 155.8,
+  "lpisland_max": 107.9,
+  "memctrl_max": 123.1,
+  "zam_stacks_W": 195.2,
+  "memctrl_W": 96.8
+ }
+}

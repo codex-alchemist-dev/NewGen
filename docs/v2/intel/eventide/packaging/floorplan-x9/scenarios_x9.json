@@ -39,6 +39,45 @@
    "sink_side_mm": 140,
    "sink_t_mm": 3,
    "r_convec": 0.9
+  },
+  "dock_chilled": {
+   "label": "Docked, chilled loop: 20 C coolant, 0.004 K/W micro-channel cold plate",
+   "ambient_C": 20,
+   "tim_um": 25,
+   "tim_k": 30,
+   "spreader": "copper",
+   "spreader_k": 400,
+   "spreader_t_mm": 2.0,
+   "spreader_side_mm": 100,
+   "sink_side_mm": 140,
+   "sink_t_mm": 6,
+   "r_convec": 0.004
+  },
+  "module_laptop": {
+   "label": "Memory module: own heat pipe + fin stack in the fan stream",
+   "ambient_C": 35,
+   "tim_um": 25,
+   "tim_k": 30,
+   "spreader": "vaporchamber",
+   "spreader_k": 3000,
+   "spreader_t_mm": 0.6,
+   "spreader_side_mm": 70,
+   "sink_side_mm": 90,
+   "sink_t_mm": 3,
+   "r_convec": 0.5
+  },
+  "module_dock": {
+   "label": "Memory module: own cold plate on the dock loop",
+   "ambient_C": 30,
+   "tim_um": 25,
+   "tim_k": 30,
+   "spreader": "copper",
+   "spreader_k": 400,
+   "spreader_t_mm": 2.0,
+   "spreader_side_mm": 100,
+   "sink_side_mm": 140,
+   "sink_t_mm": 6,
+   "r_convec": 0.03
   }
  },
  "scenarios": {
@@ -113,19 +152,19 @@
    "zam_TBps": 1.0
   },
   "unleashed2000": {
-   "label": "Unleashed 2,000 W docked, everything lit (V8 HyperBOOST + 4x E1080)",
+   "label": "Unleashed 2,000 W docked, rebalanced to fit 2,000 W (4x E1080 at 275 W, CPU 476 W)",
    "cooling": "dock_coldplate",
    "compute": [
-    95,
-    95,
-    95,
-    95
+    119,
+    119,
+    119,
+    119
    ],
    "gpu": [
-    262,
-    262,
-    262,
-    262
+    275,
+    275,
+    275,
+    275
    ],
    "kachekore": 30,
    "lpisland": 8,
@@ -144,7 +183,7 @@
    "mfx": 1,
    "gna": 0.2,
    "grfl4_each": 8,
-   "fabric_base": 36,
+   "fabric_base": 10,
    "zam_TBps": 20.0
   },
   "battery15": {
@@ -186,10 +225,175 @@
  },
  "memory_energy": {
   "_doc": "Energy per bit moved (pJ/bit). DRAM side (stack core + IO) and controller side (PHY + controller). Coordinator note: DRAM I/O 1.5-3.5 pJ/bit.",
-  "dram_pJ_per_bit": 2.0,
+  "dram_pJ_per_bit": 1.2,
   "mc_pJ_per_bit": 0.6,
   "stack_idle_W": 0.4,
   "stack_selfrefresh_W": 0.08,
-  "mc_idle_W": 0.8
+  "mc_idle_W": 0.8,
+  "zam_package_fraction": 0.25,
+  "zam_package_fraction_note": "Candidate E only: share of ZAM heat that still enters the package stack when in-stack micro-channels carry the rest straight to the coolant (assumption; Microsoft's 2025 in-chip microfluidics reported up to 3x better heat removal than cold plates)."
+ },
+ "zam_fix_variants": {
+  "_doc": "Unleashed 2,000 W ZAM heat-fix runs (round 3, ZAM at 1.2 pJ/bit). Rounds 1-2 showed thermal pillars (-2.6 C), a split cold-plate zone (~0 C) and a 1 mm oxide trench in the base die (~0 C) do not help, so they are dropped here; see floorplan-x9.md.",
+  "w0_base": {
+   "label": "Unleashed, no fix",
+   "cooling": "dock_coldplate",
+   "compute": [
+    119,
+    119,
+    119,
+    119
+   ],
+   "gpu": [
+    275,
+    275,
+    275,
+    275
+   ],
+   "kachekore": 30,
+   "lpisland": 8,
+   "druid": 2,
+   "hnpu": 20,
+   "lpnpu": 1.4,
+   "threaddirector": 1,
+   "bionzxr": 6,
+   "klangkerne": 0.7,
+   "kanvas2d": 0.5,
+   "io": 8,
+   "display": 4,
+   "killers1": 2,
+   "psm": 0.5,
+   "ipu": 2,
+   "mfx": 1,
+   "gna": 0.2,
+   "grfl4_each": 8,
+   "fabric_base": 10,
+   "zam_TBps": 20.0
+  },
+  "w2_chilled": {
+   "label": "Own heat path: chilled dock loop (20 C, 0.004 K/W)",
+   "cooling": "dock_chilled",
+   "compute": [
+    119,
+    119,
+    119,
+    119
+   ],
+   "gpu": [
+    275,
+    275,
+    275,
+    275
+   ],
+   "kachekore": 30,
+   "lpisland": 8,
+   "druid": 2,
+   "hnpu": 20,
+   "lpnpu": 1.4,
+   "threaddirector": 1,
+   "bionzxr": 6,
+   "klangkerne": 0.7,
+   "kanvas2d": 0.5,
+   "io": 8,
+   "display": 4,
+   "killers1": 2,
+   "psm": 0.5,
+   "ipu": 2,
+   "mfx": 1,
+   "gna": 0.2,
+   "grfl4_each": 8,
+   "fabric_base": 10,
+   "zam_TBps": 20.0
+  },
+  "w3_cap10": {
+   "label": "ZAM DVFS cap at 10 TB/s",
+   "cooling": "dock_coldplate",
+   "compute": [
+    119,
+    119,
+    119,
+    119
+   ],
+   "gpu": [
+    275,
+    275,
+    275,
+    275
+   ],
+   "kachekore": 30,
+   "lpisland": 8,
+   "druid": 2,
+   "hnpu": 20,
+   "lpnpu": 1.4,
+   "threaddirector": 1,
+   "bionzxr": 6,
+   "klangkerne": 0.7,
+   "kanvas2d": 0.5,
+   "io": 8,
+   "display": 4,
+   "killers1": 2,
+   "psm": 0.5,
+   "ipu": 2,
+   "mfx": 1,
+   "gna": 0.2,
+   "grfl4_each": 8,
+   "fabric_base": 10,
+   "zam_TBps": 10.0
+  },
+  "w6_chilled_peak42": {
+   "label": "Chilled dock loop, ZAM at full 42 TB/s peak",
+   "cooling": "dock_chilled",
+   "compute": [
+    119,
+    119,
+    119,
+    119
+   ],
+   "gpu": [
+    275,
+    275,
+    275,
+    275
+   ],
+   "kachekore": 30,
+   "lpisland": 8,
+   "druid": 2,
+   "hnpu": 20,
+   "lpnpu": 1.4,
+   "threaddirector": 1,
+   "bionzxr": 6,
+   "klangkerne": 0.7,
+   "kanvas2d": 0.5,
+   "io": 8,
+   "display": 4,
+   "killers1": 2,
+   "psm": 0.5,
+   "ipu": 2,
+   "mfx": 1,
+   "gna": 0.2,
+   "grfl4_each": 8,
+   "fabric_base": 12,
+   "zam_TBps": 42.0
+  }
+ },
+ "fabric": {
+  "note": "Francis KEPT (Dec 15): ALL tile-to-tile data is photonic (~0.08 pJ/bit); copper only for control + power. V2 aggregate ~1 Pbps (125 TB/s). MC->GPU 10.5 TB/s each (42 TB/s) + 16 TB/s GPU bisection (GPU ~58 TB/s). DVFS ladder: ~0.1 Pbps battery (~8 W), ~1 Pbps docked (~80 W), up to ~8 Pbps Unleashed (<=640 W ceiling, demand-scaled). Thermals use actual traffic: Unleashed 80 W over the base. UPDATE Dec 15: attojoule photonics KEPT at ~10 fJ/bit: ~1 W battery, ~10 W docked at 1 Pbps, <=80 W at the 8 Pbps Unleashed ceiling. Unleashed thermals use 10 W (actual traffic). Unleashed rebalanced to 2,000 W per coordinator budget (GPU 250-300 W each, CPU 400-600 W, ZAM ~192 W, fabric <=80 W).",
+  "mem_TBps": 42.0,
+  "per_gpu_TBps": 10.5,
+  "gpu_bisection_TBps": 16.0,
+  "kache_TBps": 10.0,
+  "page_fabric_Tbps": 1000,
+  "v1_bisection_TBps": 3.2,
+  "hbm4_TBps_per_stack": 2.5,
+  "zam_TBps_per_stack_peak": 5.3,
+  "phy_mm_per_stack": 10.0,
+  "passage_m1000_Tbps": 114,
+  "optical_hop_ns": "2-4 (E/O + O/E)",
+  "hybrid_bond_ns": "<2",
+  "sources": [
+   "UCIe 1.1 advanced 32 GT/s ~1.3 TB/s per mm shoreline",
+   "Lightmatter Passage M1000 (Apr 2025): 114 Tbps total optical"
+  ],
+  "v1_fabric_Tbps": 448
  }
 }

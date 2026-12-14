@@ -25,13 +25,13 @@ Mirror of the Claude Doc "Xe5 API feature audit" (https://claude.ai/artifact/Bt7
 - No HW: alpha test, fog, clip planes, point sprites, provoking vertex, quads/fans (prolog/epilog parts).
 
 ## 3. Geometry
-- Candidate: VS/HS/DS/GS compiled into mesh-style shaders (AMD NGG) + small fixed tessellator.
+- Kept (Dec 15): VS/HS/DS/GS compiled into mesh-style shaders (AMD NGG) + small fixed tessellator.
 - Already kept: work-graph scheduler (mesh nodes), quad merging, micro-triangle path, visibility-buffer atomic unit.
 
 ## 4. Ray tracing
 - Already kept: compaction (SER), OMM, clustered geometry, swept spheres, BVH8+OBB, treelets, HSU.
-- Candidate: vertex positions in BVH leaves (free TriangleObjectPositions / position fetch).
-- Candidate: motion-blurred acceleration structures (NVIDIA Ampere precedent).
+- Kept (Dec 15): vertex positions in BVH leaves (free TriangleObjectPositions / position fetch).
+- Kept (Dec 15): motion-blurred acceleration structures (NVIDIA Ampere precedent).
 
 ## 5. Shader model / compute
 - Candidate: SM 6.9 long vectors mapped onto XeAVX-2048.

@@ -10,4 +10,12 @@ V1 notes to reconcile in the whole-chip pass: XMX5 section says 2x/clock vs XMX4
 - Ternary (1.58-bit) + INT2 weights via lookup-table GEMM. Research (BitNet b1.58, T-MAC).
 - FP64 emulation on INT8/FP8 XMX5 (hardware-assisted Ozaki splitting). Grounded (cuBLAS FP64 emulation).
 
-Next: LLM weight streaming (Francis), then gaming-side XMX5.
+## Kept (Francis, Dec 15) - LLM weight streaming
+- Hardware weight-stream engine: ZAM -> L3 -> XMX5, layer by layer, double-buffered, no shader involvement. Grounded (Cerebras weight streaming, TMA). X9 at ~20 TB/s streams a 70B FP4 model (~35 GB) ~570x/s.
+- Inline lossless weight decompression at line rate (~30% fewer bytes BF16, ~10-20% FP4/FP8). Grounded (DFloat11, ZipNN).
+- MoE expert prediction + prefetch (LPNPU or beside XMX5), from ZAM or DDR6/SSD for models larger than ZAM. Research (PreScope, Pre-gated MoE).
+- Hardware-paged KV cache (PagedAttention-style page walker) + FP8/FP4 KV quantization. Grounded (vLLM).
+- Weight streams bypass caches (no-allocate past a small L3 staging slice) so games keep L3/Kache Kore. Grounded.
+- One model sharded across all four tiles; each streams its slice from the shared ZAM pool, only activations cross FOveros 2.0. The pool is shared, so the gain is using the whole pool rate (one tile's link can't absorb it), not 4x bandwidth.
+
+Next: gaming-side XMX5.

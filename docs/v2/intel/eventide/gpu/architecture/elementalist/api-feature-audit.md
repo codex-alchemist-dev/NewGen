@@ -66,3 +66,11 @@ Placement (Francis, Dec 15): Elementalist and Druid have NO display engine. The 
 ## 9. Legacy
 - Driver: Eventide uses the new NewGen Intel driver (one open core, Windows + Linux; DX12 on Linux native). D3D9/D3D11 via one in-core translation path on heap-native descriptors. Driver ideas logged by the coordinator.
 - No HW: DX9 fixed-function T&L, fog, palettes.
+
+### 7c. GPU-side latency (in Elementalist itself), all Kept (Dec 15)
+- User-mode submission: hardware doorbells + firmware scheduler, no kernel round trip per submit. Grounded (AMD user queues, Windows user-mode work submission).
+- Late-latch input registers: draws read the newest camera/input when they execute, fed by the direct input path. Grounded (Oculus late latching); hardware-fed is new.
+- Real-time slice: small reserved XVE + XMX5 partition plus instruction-level preemption for frame gen, inpainting and input-critical passes. Grounded (AMD CU reservation for VR timewarp).
+- Scan-order sliced rendering: frame finished top to bottom in bands, each streamed to the Eventide display tile when done (pairs with beam-raced warp). Research; saves up to most of one frame.
+- Instant clock ramp: microsecond per-core DVFS + frame-start prediction, so frames never start slow after XeLL sleep. Grounded/research (Reflex Boost precedent).
+- End-to-end latency timestamps: hardware stamps input, submit, each GPU stage, handoff and scan-out; feeds hardware XeLL, profile-guided recompiles and a latency meter. Grounded (Reflex PC Latency, Latency Analyzer).

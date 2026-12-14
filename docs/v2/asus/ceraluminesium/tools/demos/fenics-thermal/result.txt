@@ -1,0 +1,2 @@
+Script: ../../scripts/bilayer_thermal.py (plane-strain 10 x 1.65 mm bilayer, 0.3 mm ceramic on metal, dT=-400 K, PLACEHOLDER properties)
+RESULT mean sigma_xx in ceramic skin (mid-span) MPa: -424 ; in metal: 94

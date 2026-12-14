@@ -1,0 +1,9 @@
+&control calculation='scf', prefix='Ce', pseudo_dir='/opt/pseudo/sssp_dl/share/sssp/efficiency', outdir='./tmp' /
+&system ibrav=2, celldm(1)=9.75, nat=1, ntyp=1, ecutwfc=45, ecutrho=360, occupations='smearing', smearing='mv', degauss=0.02, nspin=2, starting_magnetization(1)=0.5 /
+&electrons conv_thr=1e-7, mixing_beta=0.3 /
+ATOMIC_SPECIES
+Ce 140.1 Ce.GGA-PBE-paw-v1.0.UPF
+ATOMIC_POSITIONS crystal
+Ce 0 0 0
+K_POINTS automatic
+6 6 6 0 0 0

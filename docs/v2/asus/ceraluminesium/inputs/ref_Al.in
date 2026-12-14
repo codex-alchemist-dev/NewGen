@@ -1,0 +1,20 @@
+&control
+  calculation='scf', prefix='ref_Al', outdir='/tmp/cer/work/tmp', pseudo_dir='/usr/share/espresso/pseudo',
+  tprnfor=.true., tstress=.true., forc_conv_thr=1.0d-4, etot_conv_thr=1.0d-6, disk_io='low'
+/
+&system
+  ibrav=0, nat=1, ntyp=1, ecutwfc=60, ecutrho=480, nspin=1, occupations='smearing', smearing='mv', degauss=0.02
+/
+&electrons
+  conv_thr=1.0d-8, mixing_beta=0.4
+/
+ATOMIC_SPECIES
+  Al 26.98 Al.pz-vbc.UPF
+CELL_PARAMETERS angstrom
+  0.0000000000 2.0250000000 2.0250000000
+  2.0250000000 0.0000000000 2.0250000000
+  2.0250000000 2.0250000000 0.0000000000
+ATOMIC_POSITIONS angstrom
+  Al 0.0000000000 0.0000000000 0.0000000000
+K_POINTS automatic
+  8 8 8 0 0 0

@@ -1,0 +1,5 @@
+! ----- names for bodies -----
+$ plate = 1
+$ die = 2
+! ----- names for boundaries -----
+$ edges = 1

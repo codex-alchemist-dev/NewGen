@@ -1,0 +1,93 @@
+{
+ "A": {
+  "title": "Memory Spine",
+  "base": [
+   52.9,
+   70.6
+  ],
+  "mm2": 3734,
+  "meta": {
+   "kache_layers": 2,
+   "kache_footprint": 214.43589625048767
+  },
+  "links": {
+   "compute→Kache (centre dist, mm)": 0.0,
+   "compute→Kache link": "vertical hybrid bond (0 mm lateral; ~10 µm)",
+   "GPU→memory controller (avg, mm)": 37.7,
+   "compute→memory controller (avg, mm)": 26.7,
+   "all clients→memory controller (avg, mm)": 36.1,
+   "ZAM stacks abutting a controller PHY": "8/8",
+   "controller PHY shoreline (mm, both long sides)": 89.5,
+   "PHY shoreline needed (mm, 8 stacks x 9-11)": "72-88",
+   "max ZAM↔PHY trace (edge gap, mm)": 0.25,
+   "GPU→Kache (avg, mm)": 37.7,
+   "GPU↔GPU (avg pair, mm)": 51.4,
+   "LP Island→Kache (mm)": 0.0,
+   "HNPU→Kache (mm)": 0.0,
+   "longest tile↔tile hop (mm)": 96.8,
+   "off-package I/O tiles on south edge (mm of edge)": 22.0,
+   "ZAM stacks on package perimeter": 0,
+   "neighbour wishes met": "29/69"
+  }
+ },
+ "B": {
+  "title": "Central Hub",
+  "base": [
+   57.4,
+   75.9
+  ],
+  "mm2": 4359,
+  "meta": {},
+  "links": {
+   "compute→Kache (centre dist, mm)": 18.4,
+   "compute→Kache link": "abutting faces",
+   "GPU→memory controller (avg, mm)": 53.2,
+   "compute→memory controller (avg, mm)": 39.5,
+   "all clients→memory controller (avg, mm)": 54.7,
+   "ZAM stacks abutting a controller PHY": "8/8",
+   "controller PHY shoreline (mm, both long sides)": 89.5,
+   "PHY shoreline needed (mm, 8 stacks x 9-11)": "72-88",
+   "max ZAM↔PHY trace (edge gap, mm)": 0.25,
+   "GPU→Kache (avg, mm)": 30.1,
+   "GPU↔GPU (avg pair, mm)": 40.4,
+   "LP Island→Kache (mm)": 20.3,
+   "HNPU→Kache (mm)": 13.1,
+   "longest tile↔tile hop (mm)": 104.8,
+   "off-package I/O tiles on south edge (mm of edge)": 22.0,
+   "ZAM stacks on package perimeter": 4,
+   "neighbour wishes met": "29/74"
+  }
+ },
+ "C": {
+  "title": "Quad Mosaic",
+  "base": [
+   57.7,
+   70.7
+  ],
+  "mm2": 4077,
+  "meta": {
+   "split_kache": 4,
+   "split_mc": 2
+  },
+  "links": {
+   "compute→Kache (centre dist, mm)": 8.0,
+   "compute→Kache link": "abutting faces",
+   "compute→remote Kache slice (avg, mm)": 38.3,
+   "GPU→memory controller (avg, mm)": 27.0,
+   "compute→memory controller (avg, mm)": 27.2,
+   "all clients→memory controller (avg, mm)": 31.1,
+   "ZAM stacks abutting a controller PHY": "8/8",
+   "controller PHY shoreline (mm, both long sides)": 89.0,
+   "PHY shoreline needed (mm, 8 stacks x 9-11)": "72-88",
+   "max ZAM↔PHY trace (edge gap, mm)": 0.25,
+   "GPU→Kache (avg, mm)": 16.8,
+   "GPU↔GPU (avg pair, mm)": 55.9,
+   "LP Island→Kache (mm)": 28.4,
+   "HNPU→Kache (mm)": 26.5,
+   "longest tile↔tile hop (mm)": 99.2,
+   "off-package I/O tiles on south edge (mm of edge)": 22.0,
+   "ZAM stacks on package perimeter": 0,
+   "neighbour wishes met": "37/91"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+uhp [('Area', '2.65594'), ('Peak Dynamic', '2.57868'), ('Runtime Dynamic', '1.88367')]
+dp [('Area', '6.57926'), ('Peak Dynamic', '16.6655'), ('Runtime Dynamic', '5.41364')]
+spe [('Area', '1.10524'), ('Peak Dynamic', '0.613576'), ('Runtime Dynamic', '0.901405')]
+uhe [('Area', '2.74968'), ('Peak Dynamic', '1.96561'), ('Runtime Dynamic', '1.20699')]
+lpe [('Area', '2.60874'), ('Peak Dynamic', '1.86089'), ('Runtime Dynamic', '1.14453')]

@@ -1,0 +1,560 @@
+{
+ "_doc": "Per-tile inputs for the X9 599HKX package floorplan model (fp.py). V1 baseline from scripts/eventide-sku-model.js, Intel/Eventide/index.html and assets/tile-catalog.js, with the V2 changes known on Dec 14 2026 (Elementalist Xe5 = 16 SIMD32 XVEs, 2 MB register pool and 4 RTUs per core; LNEC V2 9-wide; DP V2 16-wide). Every area is built from parts: logic mm2 at a REAL anchor node, SRAM MB, and fixed analog/PHY mm2 that does not shrink. fp.py scales logic and SRAM to the tile's node with the NODES table. Edit numbers here and re-run fp.py. 'neighbours' = tiles this one wants to touch (used for scoring, not for placement).",
+ "nodes": {
+  "_doc": "Area shrink vs 22 nm (logic, SRAM) and switching-energy factor vs 22 nm. N4P/N3B/14A-E are grounded in public density figures; 06E and 04A are SPECULATIVE NewGen nodes (0.6 / 0.4 nm-class) and are assumptions for the coordinator to set.",
+  "22nm": {
+   "logic": 1.0,
+   "sram": 1.0,
+   "energy": 1.0,
+   "grounded": true
+  },
+  "N4P": {
+   "logic": 8.5,
+   "sram": 4.4,
+   "energy": 0.4,
+   "grounded": true
+  },
+  "N3B": {
+   "logic": 13.0,
+   "sram": 4.6,
+   "energy": 0.33,
+   "grounded": true
+  },
+  "14A-E": {
+   "logic": 16.0,
+   "sram": 4.4,
+   "energy": 0.22,
+   "grounded": "extrapolated from Intel 18A/14A"
+  },
+  "06E": {
+   "logic": 60.0,
+   "sram": 9.2,
+   "energy": 0.1,
+   "grounded": false
+  },
+  "04A": {
+   "logic": 85.0,
+   "sram": 12.3,
+   "energy": 0.08,
+   "grounded": false
+  }
+ },
+ "sram_mm2_per_MB_22nm": 1.08,
+ "sram_mm2_per_MB_22nm_source": "CACTI 7 at 22 nm: 64 MB = 69.05 mm2 (1.08 mm2/MB); 16 MB = 15.7 mm2 (0.98). See cacti_22nm.txt",
+ "tiles": {
+  "compute": {
+   "name": "Compute Tile",
+   "node": "04A",
+   "count": 4,
+   "aspect": 1.45,
+   "color": "#F0B848",
+   "parts": [
+    {
+     "what": "8x UHP Solar Eclipse (8-wide 4x2, 6.0 GHz)",
+     "logic_mm2": 35.2,
+     "anchor": "N3B",
+     "note": "1.3x Lion Cove core logic (~3.4 mm2 N3B) each"
+    },
+    {
+     "what": "6x DP Sunset Cove V2 (16-wide 4x4, SMT2)",
+     "logic_mm2": 40.8,
+     "anchor": "N3B",
+     "note": "2x Lion Cove logic each"
+    },
+    {
+     "what": "72x SPE Venusmont (8 clusters of 9, 4-wide)",
+     "logic_mm2": 57.6,
+     "anchor": "N3B",
+     "note": "0.8 mm2 N3B each (Skymont-class minus)"
+    },
+    {
+     "what": "L0+L1+L2 per core/cluster",
+     "sram_MB": 101.9,
+     "sram_cell": 1.3,
+     "note": "UHP 4.34 MB, DP 6.38 MB, SPE cluster 2.15 MB; HP cells"
+    },
+    {
+     "what": "L3",
+     "sram_MB": 12,
+     "sram_cell": 1.0,
+     "note": "model.js says 12 MB/tile; tile-catalog.js says 24 MB (V1 conflict)"
+    }
+   ],
+   "overhead": 1.25,
+   "neighbours": [
+    "kachekore",
+    "threaddirector",
+    "compute"
+   ]
+  },
+  "gpu": {
+   "name": "Elementalist E1080 (Xe5 V2)",
+   "node": "04A",
+   "count": 4,
+   "aspect": 1.0,
+   "color": "#FF6B35",
+   "parts": [
+    {
+     "what": "220 Xe5 cores logic (16 XVE SIMD32 = 512 lanes, 16 XMX5, 4 RTU5, 2x sampler)",
+     "logic_mm2": 1650,
+     "anchor": "N4P",
+     "note": "7.5 mm2 N4P per core = ~4x an RTX 5090 SM's logic"
+    },
+    {
+     "what": "Register pool 2 MB/core (V2)",
+     "sram_MB": 440,
+     "sram_cell": 2.0,
+     "note": "multi-ported RF cells ~2x HD SRAM area"
+    },
+    {
+     "what": "L1/SLM 0.5 MB/core",
+     "sram_MB": 110,
+     "sram_cell": 1.3
+    },
+    {
+     "what": "L2 (assumed)",
+     "sram_MB": 64,
+     "sram_cell": 1.0,
+     "note": "not stated on the page; RTX 5090 has 96 MB"
+    }
+   ],
+   "overhead": 1.15,
+   "neighbours": [
+    "kachekore",
+    "gpu",
+    "memctrl"
+   ],
+   "base_die": {
+    "id": "grfl4",
+    "name": "GRF-L4 SRAM (V2, hybrid-bonded)",
+    "note": "capacity open; a full-footprint 04A SRAM die would hold ~3 GB"
+   }
+  },
+  "kachekore": {
+   "name": "Kache Kore 4 GB bLLC",
+   "node": "04A",
+   "count": 1,
+   "aspect": 1.0,
+   "color": "#E0A030",
+   "parts": [
+    {
+     "what": "4 GB SRAM",
+     "sram_MB": 4096,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.15,
+   "neighbours": [
+    "compute",
+    "gpu",
+    "lpisland",
+    "hnpu",
+    "memctrl"
+   ]
+  },
+  "lpisland": {
+   "name": "LP Island (16 UHE + 16 LPE)",
+   "node": "06E",
+   "count": 1,
+   "aspect": 1.2,
+   "color": "#4CC38A",
+   "parts": [
+    {
+     "what": "16x UHE Lunar Eclipse V2 (9-wide 3x3)",
+     "logic_mm2": 54.4,
+     "anchor": "N3B",
+     "note": "Lion Cove-class 3.4 mm2 each"
+    },
+    {
+     "what": "16x LPE Darkmont (4 clusters)",
+     "logic_mm2": 17.6,
+     "anchor": "N3B",
+     "note": "Skymont-class 1.1 mm2"
+    },
+    {
+     "what": "UHE L0/L1/L2",
+     "sram_MB": 50.8,
+     "sram_cell": 1.3
+    },
+    {
+     "what": "LPE L1/L2 + LP L3 8 MB",
+     "sram_MB": 12.5,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.2,
+   "neighbours": [
+    "kachekore",
+    "druid",
+    "lpnpu",
+    "threaddirector"
+   ]
+  },
+  "druid": {
+   "name": "Arc Druid D390 LP (14 Xe4E)",
+   "node": "06E",
+   "count": 1,
+   "aspect": 1.1,
+   "color": "#6FE3A6",
+   "parts": [
+    {
+     "what": "14 Xe4E cores (256 lanes)",
+     "logic_mm2": 52.5,
+     "anchor": "N4P"
+    },
+    {
+     "what": "RF/L1/L2",
+     "sram_MB": 24,
+     "sram_cell": 1.5
+    }
+   ],
+   "overhead": 1.15,
+   "neighbours": [
+    "lpisland",
+    "display",
+    "kanvas2d"
+   ]
+  },
+  "hnpu": {
+   "name": "HNPU 256 TOPS",
+   "node": "04A",
+   "count": 1,
+   "aspect": 1.2,
+   "color": "#B07CFF",
+   "parts": [
+    {
+     "what": "MAC arrays + vector DSP",
+     "logic_mm2": 22,
+     "anchor": "N3B"
+    },
+    {
+     "what": "32 MB scratchpad",
+     "sram_MB": 32,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.15,
+   "neighbours": [
+    "kachekore",
+    "lpnpu",
+    "gpu"
+   ]
+  },
+  "lpnpu": {
+   "name": "LPNPU 88 TOPS",
+   "node": "06E",
+   "count": 1,
+   "aspect": 1.2,
+   "color": "#9E8CFF",
+   "parts": [
+    {
+     "what": "MAC arrays",
+     "logic_mm2": 9,
+     "anchor": "N3B"
+    },
+    {
+     "what": "SRAM",
+     "sram_MB": 8,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.15,
+   "neighbours": [
+    "lpisland",
+    "threaddirector",
+    "killers1"
+   ]
+  },
+  "threaddirector": {
+   "name": "Thread Director",
+   "node": "04A",
+   "count": 1,
+   "aspect": 1.0,
+   "color": "#0068B5",
+   "parts": [
+    {
+     "what": "scheduler logic",
+     "logic_mm2": 6,
+     "anchor": "N3B"
+    },
+    {
+     "what": "SRAM",
+     "sram_MB": 2,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.1,
+   "note": "tile-catalog says 04A, hub page says 14A-E (V1 conflict)",
+   "neighbours": [
+    "compute",
+    "lpisland",
+    "lpnpu"
+   ]
+  },
+  "bionzxr": {
+   "name": "QuickSync BionzXR (8 cores)",
+   "node": "06E",
+   "count": 1,
+   "aspect": 1.2,
+   "color": "#E85D9A",
+   "parts": [
+    {
+     "what": "8 media cores",
+     "logic_mm2": 30,
+     "anchor": "N3B"
+    },
+    {
+     "what": "line buffers",
+     "sram_MB": 16,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.15,
+   "neighbours": [
+    "ipu",
+    "mfx",
+    "kachekore"
+   ]
+  },
+  "klangkerne": {
+   "name": "Klangkerne + SoRT (stacked)",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.24,
+   "color": "#C9A227",
+   "fixed_mm2": 18.0,
+   "note": "18 mm2 Klangkerne base and 7.2 mm2 SoRT (04A) hybrid-bonded on top, both stated on Tile/Klangkerne",
+   "neighbours": [
+    "gna",
+    "io"
+   ]
+  },
+  "kanvas2d": {
+   "name": "2D Kanvas (2DKR)",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.0,
+   "color": "#49B7FF",
+   "fixed_mm2": 4.0,
+   "note": "~4 mm2 stated on the hub page",
+   "neighbours": [
+    "display",
+    "druid"
+   ]
+  },
+  "io": {
+   "name": "I/O (TB6, PCIe 6/7, USB4)",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.6,
+   "color": "#8B95A5",
+   "parts": [
+    {
+     "what": "controllers",
+     "logic_mm2": 40,
+     "anchor": "N3B"
+    },
+    {
+     "what": "SerDes PHYs (do not shrink)",
+     "fixed_mm2": 14
+    }
+   ],
+   "overhead": 1.1,
+   "edge": true,
+   "neighbours": [
+    "psm",
+    "display"
+   ]
+  },
+  "display": {
+   "name": "Display Engine (6 out)",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.4,
+   "color": "#5FA8D3",
+   "parts": [
+    {
+     "what": "pipes",
+     "logic_mm2": 25,
+     "anchor": "N3B"
+    },
+    {
+     "what": "DP/HDMI/eDP PHYs",
+     "fixed_mm2": 6
+    }
+   ],
+   "overhead": 1.1,
+   "edge": true,
+   "neighbours": [
+    "druid",
+    "kanvas2d",
+    "gpu"
+   ]
+  },
+  "killers1": {
+   "name": "Killer S1 (Wi-Fi 7 / 5G / BT)",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.3,
+   "color": "#D35454",
+   "parts": [
+    {
+     "what": "baseband",
+     "logic_mm2": 30,
+     "anchor": "N3B"
+    },
+    {
+     "what": "RF/analog",
+     "fixed_mm2": 6
+    }
+   ],
+   "overhead": 1.1,
+   "edge": true,
+   "neighbours": [
+    "lpnpu",
+    "io"
+   ]
+  },
+  "psm": {
+   "name": "PSM (CSME 2.0, Pluton, vPro)",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.2,
+   "color": "#7A7A9A",
+   "parts": [
+    {
+     "what": "security + PUNIT",
+     "logic_mm2": 18,
+     "anchor": "N3B"
+    },
+    {
+     "what": "SRAM/ROM",
+     "sram_MB": 4,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.1,
+   "neighbours": [
+    "io"
+   ]
+  },
+  "ipu": {
+   "name": "IPU 8.2 (201 MP)",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.2,
+   "color": "#E8A0BF",
+   "parts": [
+    {
+     "what": "ISP",
+     "logic_mm2": 30,
+     "anchor": "N3B"
+    },
+    {
+     "what": "line buffers",
+     "sram_MB": 12,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.1,
+   "neighbours": [
+    "bionzxr"
+   ]
+  },
+  "mfx": {
+   "name": "MFX QuickSync (LP)",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.1,
+   "color": "#F2B5D4",
+   "parts": [
+    {
+     "what": "decode",
+     "logic_mm2": 20,
+     "anchor": "N3B"
+    },
+    {
+     "what": "SRAM",
+     "sram_MB": 4,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.1,
+   "neighbours": [
+    "bionzxr",
+    "display"
+   ]
+  },
+  "gna": {
+   "name": "GNA 5.0",
+   "node": "14A-E",
+   "count": 1,
+   "aspect": 1.0,
+   "color": "#A3B18A",
+   "parts": [
+    {
+     "what": "accelerator",
+     "logic_mm2": 8,
+     "anchor": "N3B"
+    },
+    {
+     "what": "SRAM",
+     "sram_MB": 2,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.1,
+   "neighbours": [
+    "klangkerne"
+   ]
+  },
+  "zam": {
+   "name": "ZAM stack (HBM4E-class, 256 GB, ~2.5 TB/s)",
+   "node": "DRAM",
+   "count": 8,
+   "w": 11.0,
+   "h": 12.0,
+   "color": "#4DD9EC",
+   "note": "Dom-tron (Dec 15): 8 HBM4E-class stacks, ~2.5 TB/s each, ONE interleaved pool reached by every tile through the memory-controller tile over Foveros, plus DDR6. Footprint HBM4-class ~11 x 12 mm, ~750 um tall. Electrical HBM4E links need the stack to ABUT the memory-controller PHY (interposer trace <= ~5 mm).",
+   "neighbours": [
+    "memctrl"
+   ]
+  },
+  "memctrl": {
+   "name": "Memory Controller (8x HBM4E-class ZAM + DDR6)",
+   "node": "14A-E",
+   "count": 1,
+   "color": "#2FB8C9",
+   "bar_stacks_per_side": 4,
+   "parts": [
+    {
+     "what": "8x HBM4E-class PHY (2048-bit each; analog, does not shrink)",
+     "fixed_mm2": 96,
+     "note": "~12 mm2 per stack PHY (HBM3 PHYs are ~10-12 mm2 on N7/N5; HBM4 doubles IO count at finer bump pitch)"
+    },
+    {
+     "what": "8x channel controllers + interleave/scheduler + ECC",
+     "logic_mm2": 24,
+     "anchor": "N3B"
+    },
+    {
+     "what": "DDR6 dual-channel controller + PHY",
+     "fixed_mm2": 8
+    },
+    {
+     "what": "queues / reorder buffers",
+     "sram_MB": 16,
+     "sram_cell": 1.0
+    }
+   ],
+   "overhead": 1.1,
+   "note": "V2 tile (coordinator-owned spec). Shaped as a long bar so all 8 stacks abut its two long sides: needs ~8 x 9-11 mm = 72-88 mm of PHY shoreline.",
+   "neighbours": [
+    "zam",
+    "kachekore"
+   ]
+  }
+ },
+ "min_tile_mm2": 4.0,
+ "min_tile_note": "Floor for handling/bonding small 14A-E dies."
+}

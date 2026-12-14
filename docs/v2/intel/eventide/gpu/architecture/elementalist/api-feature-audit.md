@@ -34,25 +34,25 @@ Mirror of the Claude Doc "Xe5 API feature audit" (https://claude.ai/artifact/Bt7
 - Kept (Dec 15): motion-blurred acceleration structures (NVIDIA Ampere precedent).
 
 ## 5. Shader model / compute
-- Candidate: SM 6.9 long vectors mapped onto XeAVX-2048.
+- Kept (Dec 15): SM 6.9 long vectors mapped onto XeAVX-2048.
 - Already kept: linalg::Matrix / cooperative vectors (inline XMX5).
-- Candidate: variable groupshared memory: set SLM size (e.g. up to 512 KB per core).
-- Candidate: compute shader derivatives via quad-merge hardware.
+- Kept (Dec 15): 1 MB shared L1/SLM per Xe5 core, up to 512 KB per workgroup (V1's 192 KB was a per-lane regression vs Xe2's 256 KB).
+- Kept (Dec 15): compute shader derivatives via quad-merge hardware.
 - Already kept: 64-bit atomics (extend VisBuffer unit), Wave Crossbar, variable wave width.
 
 ## 6. Binding, memory, commands
-- Candidate: heap-native descriptors + hardware descriptor cache (VK_EXT_descriptor_heap, D3D12 bindless, DXVK/Proton).
-- Candidate: device-generated commands with pipeline switches (NVIDIA DGC).
-- Candidate: async clear/fill engines (Agility SDK 1.720 batched clears/fills).
-- Candidate: range-based cache invalidation for enhanced barriers.
+- Kept (Dec 15): heap-native descriptors + hardware descriptor cache (VK_EXT_descriptor_heap, D3D12 bindless, DXVK/Proton).
+- Kept (Dec 15): device-generated commands with pipeline switches (NVIDIA DGC).
+- Kept (Dec 15): async clear/fill engines (Agility SDK 1.720 batched clears/fills).
+- Kept (Dec 15): range-based cache invalidation for enhanced barriers.
 - Already kept: fully dynamic pipeline state.
 
 ## 7. Presentation
-- Candidate: hardware flip metering (NVIDIA Blackwell precedent; EXT_present_timing).
+- Kept (Dec 15): hardware flip metering (NVIDIA Blackwell precedent; EXT_present_timing).
 
 ## 8. ML
 - Already kept: inline XMX5, neural texture decode. Driver: Compute Graph Compiler routing XMX5 vs HNPU.
 
 ## 9. Legacy
-- Driver: D3D9/D3D11 via one DXVK-class translation path on heap-native descriptors.
+- Driver: Eventide uses the new NewGen Intel driver (one open core, Windows + Linux; DX12 on Linux native). D3D9/D3D11 via one in-core translation path on heap-native descriptors. Driver ideas logged by the coordinator.
 - No HW: DX9 fixed-function T&L, fog, palettes.

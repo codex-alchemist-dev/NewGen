@@ -1,0 +1,58 @@
+# Xe5 API feature audit (DX9 → DX12 Ultimate / SM 6.10 / DXR 2.0, Vulkan 1.4 / Roadmap 2026)
+
+Mirror of the Claude Doc "Xe5 API feature audit" (https://claude.ai/artifact/Bt7GbPQzCYujULin9Dwx2y). Tags: **Candidate** (decision card), **Already kept**, **Driver** (driver thread), **No HW** (emulation is enough).
+
+## 1. Texture filtering, LOD, formats
+- Candidate: full-rate 16x AF (multiple probes per clock + footprint cache; Xe3 already doubled AF rate).
+- Candidate: EWA high-quality mode, anisotropy up to 64x (Feline, SIGGRAPH 1999).
+- Already kept: hardware stochastic texture filtering.
+- Candidate: ray-cone LOD in the sampler (Akenine-Möller 2019/2021).
+- Candidate: native bicubic filtering (EXT_filter_cubic).
+- Candidate: BC + ASTC LDR/HDR + neural textures in one sampler.
+- No HW: DX9 legacy formats (sampler swizzle / driver repack).
+- Candidate: hardware streaming loop (sampler feedback → decompressor → tiled pages, no shader/CPU round trip).
+- Candidate: fixed-function GDeflate/Zstd DirectStorage decompressor (PS5 Kraken, Xbox Velocity precedent).
+
+## 2. Raster, depth, pixel back end
+- Candidate: hardware OIT (k-buffer in the Kachelraster bin buffer; PowerVR/Apple precedent).
+- Candidate: programmable blending / framebuffer fetch from tile memory.
+- Candidate: on-chip MSAA resolve in the bin buffer.
+- Candidate: full-rate stencil, depth bounds, early-Z with discard (Xe3: 2x stencil, 1.9-7.4x depth).
+- Candidate: fixed-function pyramid unit (Hi-Z, mip chains, bloom downsample; AMD SPD precedent).
+- Keep: VRS 3.0 (now in Vulkan Roadmap 2026); conservative raster tier 3.
+- Candidate: hardware multi-view broadcast for VR (NVIDIA SMP, view instancing tier 3).
+- Candidate: native wide/smooth/stippled lines for workstation CAD.
+- No HW: alpha test, fog, clip planes, point sprites, provoking vertex, quads/fans (prolog/epilog parts).
+
+## 3. Geometry
+- Candidate: VS/HS/DS/GS compiled into mesh-style shaders (AMD NGG) + small fixed tessellator.
+- Already kept: work-graph scheduler (mesh nodes), quad merging, micro-triangle path, visibility-buffer atomic unit.
+
+## 4. Ray tracing
+- Already kept: compaction (SER), OMM, clustered geometry, swept spheres, BVH8+OBB, treelets, HSU.
+- Candidate: vertex positions in BVH leaves (free TriangleObjectPositions / position fetch).
+- Candidate: motion-blurred acceleration structures (NVIDIA Ampere precedent).
+
+## 5. Shader model / compute
+- Candidate: SM 6.9 long vectors mapped onto XeAVX-2048.
+- Already kept: linalg::Matrix / cooperative vectors (inline XMX5).
+- Candidate: variable groupshared memory: set SLM size (e.g. up to 512 KB per core).
+- Candidate: compute shader derivatives via quad-merge hardware.
+- Already kept: 64-bit atomics (extend VisBuffer unit), Wave Crossbar, variable wave width.
+
+## 6. Binding, memory, commands
+- Candidate: heap-native descriptors + hardware descriptor cache (VK_EXT_descriptor_heap, D3D12 bindless, DXVK/Proton).
+- Candidate: device-generated commands with pipeline switches (NVIDIA DGC).
+- Candidate: async clear/fill engines (Agility SDK 1.720 batched clears/fills).
+- Candidate: range-based cache invalidation for enhanced barriers.
+- Already kept: fully dynamic pipeline state.
+
+## 7. Presentation
+- Candidate: hardware flip metering (NVIDIA Blackwell precedent; EXT_present_timing).
+
+## 8. ML
+- Already kept: inline XMX5, neural texture decode. Driver: Compute Graph Compiler routing XMX5 vs HNPU.
+
+## 9. Legacy
+- Driver: D3D9/D3D11 via one DXVK-class translation path on heap-native descriptors.
+- No HW: DX9 fixed-function T&L, fog, palettes.

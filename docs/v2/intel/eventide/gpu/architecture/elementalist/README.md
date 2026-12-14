@@ -14,6 +14,7 @@ Status tags: **Kept** (Francis agreed) · **Proposed** (recommended, not yet con
 | [ipc.md](ipc.md) | Xe5 IPC research items |
 | [xve.md](xve.md) | Xe5 core layout and XVE for gaming |
 | [rtu5.md](rtu5.md) | RTU5 ray tracing unit |
+| [api-feature-audit.md](api-feature-audit.md) | DX9 → DX12U / Vulkan feature audit for hardware opportunities |
 | [targets.md](targets.md) | V1 target check and the feed-gap fixes (pixel, texture, memory) |
 
 Order of work: shader compile → shader performance → IPC → XVE → RTU5 → feed gaps → rest of Elementalist → Elementalist as a whole.

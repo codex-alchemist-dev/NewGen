@@ -79,7 +79,7 @@ Peak °C by component:
 | Performance, all-core CPU (175 W) | peak / GPU / CPU / ZAM | 95.1 / 89.4 / 95.1 / 90.5 | 90.2 / 83.4 / 90.2 / 84.5 | 88.6 / 82.7 / 88.6 / 86.6 |
 | Unleashed docked (2,003 W) | peak / GPU / CPU / ZAM | **166.5** / 145.5 / 165.7 / **141.0** | 133.8 / 123.2 / 133.8 / 111.2 | **129.1** / 115.6 / 129.1 / 120.1 |
 | Unleashed docked | memory controller | 120.4 | 97.8 | 113.1 |
-| Battery, Efficiency, ZAM gated (15 W) | peak | 51.0 | 50.6 | see `C/thermal.json` |
+| Battery, Efficiency, ZAM gated (15 W) | peak | 51.0 | 50.6 | 50.8 |
 
 Heat maps: `<candidate>/heat_<scenario>.png`. The raw grids are in `heat_*.npy`, and the HotSpot inputs are in `hotspot_<scenario>/`.
 

@@ -42,4 +42,6 @@ Dock budget at the same moment:
 
 FALLBACK: if the data-movement factors land at only ~1.3x (first estimate), four tiles hold ~1.9 GHz, and every V1 target is still met (see above).
 
-Unleashed +15% (2.9 GHz) on E1080: power grows ~1.4x for +15% clock (V and f together), so four tiles at 2.9 GHz would be ~1.7-2.1 kW for the GPU alone. That does not fit even with the efficiency route. It holds for one or two tiles. (Card to Francis.)
+Unleashed +15% (2.9 GHz) on E1080: power grows ~1.4x for +15% clock (V and f together), so four tiles at 2.9 GHz would be ~1.7-2.1 kW for the GPU alone. That does not fit even with the efficiency route. It holds for one or two tiles.
+
+UPDATE (Francis, Dec 15): no fixed tile-count rule. HW Thread Director allocates the live budget per tile and per Xe5 slice (GPU Turbo Boost, Thermal Velocity Boost, favoured cores, V8 HyperBOOST bursts). Four tiles get a 2.5 GHz floor and climb to ~2.6-2.75 GHz when the CPU is light; one or two busy tiles reach ~2.9 GHz+. See clocks.md.

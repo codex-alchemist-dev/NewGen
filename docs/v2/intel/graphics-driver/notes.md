@@ -35,6 +35,10 @@ Source: https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
 - Proposed: present-timing support (VK_EXT_present_timing) for hardware flip metering and XeFG / Xe-MFG pacing.
 - Proposed (driver-owned plumbing for the Eventide display tile V2): direct-scanout overlay planes (MPO on Windows, KMS planes on Linux) so games skip the compositor.
 - Proposed (driver-owned plumbing for the display tile V2): direct input path, HID deltas sent straight to the tile's warp unit through a camera mapping the game registers. Needs driver and OS support.
+- Proposed: user-mode work submission (apps write GPU queues directly without a kernel call; precedent AMD user queues on Linux, Windows user-mode scheduling).
+- Proposed: end-to-end latency timestamps (input to photon) exposed to games and tools.
+- Proposed: a reserved real-time XVE/XMX5 slice with preemption, scheduled and exposed by the driver.
+- Proposed: runtime/API exposure for the LLM weight-stream engine and paged KV cache.
 - (Already listed above as Kept via Elementalist: HWTD compile class on Darkmont, 3-tier compile, ISA-keyed caches for Druid + Elementalist, profile-guided recompiles.)
 
 ## Driver claims already on V1 pages (to keep consistent)

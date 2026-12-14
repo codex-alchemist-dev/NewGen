@@ -13,3 +13,26 @@ V1 gap: the Elementalist page sets no clock target. The Eventide lineup lists su
   - Turbo Boost Max-style favoured cores: the best-binned Xe5 cores on each tile get the top clocks for the heaviest waves.
   - GPU V8 HyperBOOST bursts (~5 GHz on low-occupancy phases) stay on top, pre-scheduled by HWTD like the CPU's V8 octets.
   - Tags: mechanism grounded (Turbo Boost, TVB, Turbo Boost Max, V1 HWTD); per-slice clock islands on a GPU are research; the clock figures are speculative (depend on the efficiency route).
+
+## Clock spec sheet per SKU (Francis, Dec 15: specs must list every tier; base fixed per coordinator)
+Definitions (Intel CPU-style, applied to Elementalist):
+- **Base**: guaranteed all-core (and, for E1080, all-four-tile) sustained clock, docked / Unleashed. Equals V1's lineup "boost clock", which Francis kept as sustained. E1080 x4 holds 2.5 GHz via the efficiency route (whole-chip.md).
+- **Turbo (all-core)**: HW Thread Director headroom above base from the live budget. E1080 x4 reaches ~2.6-2.75 GHz when the CPU is light. Small SKUs are not power-bound in the dock, so their all-core turbo is set by voltage and timing (~+10%).
+- **Max Turbo (favoured cores)**: Turbo Boost Max-style; best-binned Xe5 cores at light occupancy, or one or two busy E1080 tiles. ~+15% on E1080, up to ~+25% on small SKUs, capped ~3.8 GHz by 04A timing on the standard pipeline.
+- **TVB**: Thermal Velocity Boost, +200 MHz on top of Max Turbo while the tile is below ~70 C.
+- **V8 HyperBOOST burst**: low-occupancy phases only (frame tail, barriers, small dispatches), ~2x base, capped at 6.0 GHz (the V1 P-core Max Turbo on the same node).
+- **Front-end domain**: command processor, geometry front end and raster setup, ~5-6 GHz on every SKU.
+- **Battery base** (separate row): guaranteed clock on battery / default power mode, ~80% of base.
+
+| SKU | Xe5 cores | Battery base | Base | Turbo (all-core) | Max Turbo | TVB | V8 burst |
+|---|---|---|---|---|---|---|---|
+| E1080 (per tile, x4) | 220 | 2.0 GHz | 2.5 GHz | 2.75 GHz | 2.9 GHz | 3.1 GHz | 5.0 GHz |
+| E770 | 48 | 2.6 GHz | 3.3 GHz | 3.6 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
+| E750 | 22 | 2.6 GHz | 3.2 GHz | 3.5 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
+| E580 | 18 | 2.5 GHz | 3.1 GHz | 3.45 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
+| E560 | 12 | 2.4 GHz | 3.0 GHz | 3.35 GHz | 3.75 GHz | 3.95 GHz | 6.0 GHz |
+| E390 | 10 | 2.3 GHz | 2.9 GHz | 3.2 GHz | 3.6 GHz | 3.8 GHz | 5.8 GHz |
+| E380 | 8 | 2.2 GHz | 2.8 GHz | 3.1 GHz | 3.5 GHz | 3.7 GHz | 5.6 GHz |
+| E310 | - | 2.1 GHz | 2.7 GHz | 3.0 GHz | 3.4 GHz | 3.6 GHz | 5.4 GHz |
+
+Tags: Base column is V1. Battery base at ~80% follows real GPUs (RTX 5090 base 2.01 / boost 2.41 = 83%). All other figures are speculative and depend on the efficiency route (whole-chip.md) and on deeper pipelines closing timing at 5+ GHz for V8 bursts. Druid D390 (2.4 GHz) belongs to the Druid page.

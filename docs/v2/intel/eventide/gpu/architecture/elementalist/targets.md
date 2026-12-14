@@ -21,4 +21,4 @@ Reference RTX 5090: 21,760 lanes, 176 ROPs, 680 TMUs, ~2.41 GHz, 1.79 TB/s.
 ## Memory: ZAM model (Francis) and open pool size
 - ZAM is ONE unified pool, interleaved across every chip like dual channel; every client reaches all of it through the memory controller and FOveros, plus the DDR6 controller. Never split per tile.
 - Interleaving fixes access, not total: with all 4 tiles busy, V1's 5-6 TB/s is ~1.4 TB/s each. 20x needs ~9 TB/s effective per tile.
-- **Open:** pool size is set with the V2 memory-controller tile redesign, per SKU (X9 differs). Recommended ~24 TB/s raw (8 HBM4E-class stacks) for X9.
+- **Kept (Dec 15):** 8 ZAM chips stay in one interleaved pool, each HBM4E class (2048-bit at ~10 GT/s ≈ 2.5 TB/s): ~20 TB/s raw, ~40 TB/s effective with Kache Kore serving ~half of GPU traffic (~10 TB/s per tile). DRAM I/O at 1.5-3.5 pJ/bit = 240-560 W at full rate, so full rate is docked/Unleashed only; on battery the controller gates stacks. 16 stacks rejected (I/O power). SKU ladder: X9 8, X7/U9/I9 6, mid tiers 4, C-series/low-U 2, Atom LPDDR only. Memory-controller tile spec owned by the coordinator.

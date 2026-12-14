@@ -12,3 +12,4 @@ V1: up to 4 tiles over FOveros 2.0, <2 ns, 3.2 TB/s bisection, single device. Ga
 - **Max tiles stays 4** (ZAM is already the limit).
 
 Open: floorplan thread estimates ZAM at 20 TB/s = 323 W (~2.0 pJ/bit) vs this thread's ~1.2 pJ/bit (~150-190 W); sent to coordinator to reconcile.
+- **Fabric DVFS ladder (Kept Dec 15, Francis picked the high option):** photonic links scale like a clock via lit wavelengths, symbol rate and burst (PWM-style) mode. Battery ~100 Tbps (~8 W); docked ~1 Pbps (~80 W); Unleashed ~8 Pbps (~640 W at V1's 0.08 pJ/bit, about a third of the 2,000 W dock budget). Very speculative. With only the LP Island + 2DKR awake, nearly all links go dark (lasers off, rings parked), a few low-rate lanes stay lit (well under 1 W); wake requests ride V1's copper control paths.

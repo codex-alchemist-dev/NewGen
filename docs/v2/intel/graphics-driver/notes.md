@@ -26,6 +26,15 @@ Source: https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
 - Compiler emits register-interval marks for GRF-L4 prefetch, reuse hints for the register-file cache, and the affine-warp split (from Xe5 IPC items).
 - Open: Francis's private "compile-friendly Darkmont additions" idea (via coordinator).
 
+## Proposed, inherited from the Elementalist V2 API audit (Dec 14; awaiting Francis when the driver page starts)
+- Proposed: native DX12 on Linux in the shared core (no vkd3d-proton), built on heap-native descriptor hardware.
+- Proposed: D3D9/10/11 on one in-core translation path. Legacy fixed-function (alpha test, fog, clip planes, point sprites, palettes, provoking vertex) handled as prolog/epilog shader parts plus sampler swizzle.
+- Proposed: DX11 tessellation, geometry shaders and stream-out compiled into the mesh-style (NGG-like) path plus a small tessellator.
+- Proposed: DirectX Compute Graph Compiler / linalg routing between inline XMX5 and the HNPU.
+- Proposed: exposure for device-generated commands, work graphs and the hardware streaming loop; Vulkan extensions published as KHR/EXT for Mesa parity.
+- Proposed: present-timing support (VK_EXT_present_timing) for hardware flip metering and XeFG / Xe-MFG pacing.
+- (Already listed above as Kept via Elementalist: HWTD compile class on Darkmont, 3-tier compile, ISA-keyed caches for Druid + Elementalist, profile-guided recompiles.)
+
 ## Driver claims already on V1 pages (to keep consistent)
 - Eventide hub: four E1080 tiles present as one render device to drivers and games.
 - 2DKanvas: the Eventide driver stack routes 2D overlay surfaces (HUD, Steam overlay, Discord, notifications) to 2DKanvas, 3D to the GPU.

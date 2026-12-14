@@ -7,7 +7,7 @@ V1: up to 4 tiles over FOveros 2.0, <2 ns, 3.2 TB/s bisection, single device. Ga
 - **Read-only replication** of textures, BVH top levels and model weights in each tile's 512 MB L3; writable data single-owner with NUMA-aware placement. Grounded (MI300, Ponte Vecchio).
 - **Per-frame split with load balancing:** tiles own screen regions, reassigned each frame from last frame's cost; geometry broadcast once via fabric multicast. No AFR. Grounded (SFR, multicast).
 - **In-fabric multicast and reductions** (broadcast geometry/BVH/weights; all-reduce for tensor parallel and denoiser stats). Grounded (NVLink SHARP).
-- **Load-adaptive tile count:** idle GPU tiles sleep, wake in microseconds; ZAM never gates. Grounded.
+- (Not new: V1 Thread Director tile already orchestrates tile sleep/wake in microseconds, waking GPU tiles on demand. My card duplicated it; no V2 change.)
 - **Max tiles stays 4** (ZAM is already the limit).
 
 Open: floorplan thread estimates ZAM at 20 TB/s = 323 W (~2.0 pJ/bit) vs this thread's ~1.2 pJ/bit (~150-190 W); sent to coordinator to reconcile.

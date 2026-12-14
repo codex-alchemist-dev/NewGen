@@ -33,6 +33,8 @@ Source: https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
 - Proposed: DirectX Compute Graph Compiler / linalg routing between inline XMX5 and the HNPU.
 - Proposed: exposure for device-generated commands, work graphs and the hardware streaming loop; Vulkan extensions published as KHR/EXT for Mesa parity.
 - Proposed: present-timing support (VK_EXT_present_timing) for hardware flip metering and XeFG / Xe-MFG pacing.
+- Proposed (driver-owned plumbing for the Eventide display tile V2): direct-scanout overlay planes (MPO on Windows, KMS planes on Linux) so games skip the compositor.
+- Proposed (driver-owned plumbing for the display tile V2): direct input path, HID deltas sent straight to the tile's warp unit through a camera mapping the game registers. Needs driver and OS support.
 - (Already listed above as Kept via Elementalist: HWTD compile class on Darkmont, 3-tier compile, ISA-keyed caches for Druid + Elementalist, profile-guided recompiles.)
 
 ## Driver claims already on V1 pages (to keep consistent)

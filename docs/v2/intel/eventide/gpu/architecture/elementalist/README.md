@@ -22,3 +22,4 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - `xmx5.md`: XMX5 decisions
 - `quantum-inspired.md`: p-bits, tensor networks, annealer, randomness
 - `multi-tile.md`: fabric, replication, frame split, multicast, tile sleep
+- `whole-chip.md`: whole-chip pass (targets vs power)

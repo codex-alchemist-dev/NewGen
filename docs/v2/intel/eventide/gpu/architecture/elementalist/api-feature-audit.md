@@ -14,14 +14,14 @@ Mirror of the Claude Doc "Xe5 API feature audit" (https://claude.ai/artifact/Bt7
 - Kept (Dec 15): fixed-function GDeflate/Zstd DirectStorage decompressor (PS5 Kraken, Xbox Velocity precedent).
 
 ## 2. Raster, depth, pixel back end
-- Candidate: hardware OIT (k-buffer in the Kachelraster bin buffer; PowerVR/Apple precedent).
-- Candidate: programmable blending / framebuffer fetch from tile memory.
-- Candidate: on-chip MSAA resolve in the bin buffer.
-- Candidate: full-rate stencil, depth bounds, early-Z with discard (Xe3: 2x stencil, 1.9-7.4x depth).
-- Candidate: fixed-function pyramid unit (Hi-Z, mip chains, bloom downsample; AMD SPD precedent).
+- Kept (Dec 15): hardware OIT (k-buffer in the Kachelraster bin buffer; PowerVR/Apple precedent).
+- Kept (Dec 15): programmable blending / framebuffer fetch from tile memory.
+- Kept (Dec 15): on-chip MSAA resolve in the bin buffer.
+- Kept (Dec 15): full-rate stencil, depth bounds, early-Z with discard (Xe3: 2x stencil, 1.9-7.4x depth).
+- Kept (Dec 15): fixed-function pyramid unit (Hi-Z, mip chains, bloom downsample; AMD SPD precedent).
 - Keep: VRS 3.0 (now in Vulkan Roadmap 2026); conservative raster tier 3.
-- Candidate: hardware multi-view broadcast for VR (NVIDIA SMP, view instancing tier 3).
-- Candidate: native wide/smooth/stippled lines for workstation CAD.
+- Kept (Dec 15): hardware multi-view broadcast for VR (NVIDIA SMP, view instancing tier 3).
+- Kept (Dec 15): native wide/smooth/stippled lines for workstation CAD.
 - No HW: alpha test, fog, clip planes, point sprites, provoking vertex, quads/fans (prolog/epilog parts).
 
 ## 3. Geometry

@@ -9,7 +9,16 @@ Reference RTX 5090: 21,760 lanes, 176 ROPs, 680 TMUs, ~2.41 GHz, 1.79 TB/s.
 - 2.2× IPC: met per core (512 vs 128 lanes); per XVE realistic 1.5–1.9×.
 - V1 fact fix: V1 says Xe2 has 256 shaders per core; it has 128.
 
-## Gaps and proposed fixes (Proposed — cards out to Francis)
-- **Pixel fill** (V1 800 GPix/s/tile ≈ 1.9×; need ~2.1 TPix/s): 8 px/clk per core ≈ 4.4 TPix/s (~10×), with blending inside the 2 MB Kachelraster bin buffer. Plus a hardware visibility-buffer atomic unit (packed 64-bit depth+ID atomicMin) for Feingeometrie (CuRast 2026: compute raster 2–5× faster than Vulkan on dense meshes).
-- **Texture** (V1 2,200 GT/s ≈ 1.3×; need ~8.2 TT/s): 16 TMUs per core at 2× ≈ 17.6 TT/s (~10.7×). Plus hardware stochastic texture filtering (1 texel instead of 8 for trilinear; NVIDIA 2024: 2.9×), which enables on-sample neural textures (~85% texture memory cut).
-- **Memory** (V1 ~1.4 TB/s per tile; need ~9 TB/s effective): 2 ZAM stacks per tile at HBM4E-class ~3 TB/s each = 6 TB/s raw per tile; Kache Kore 4 GB as multiplier (≈5× effective at an estimated 80% hit rate); 512 MB stacked SRAM L3 per tile; compression everywhere (~1.3×; RDNA 4 ~25% fabric cut); logic in the ZAM base die for blend/BVH refit/ray culling (speculative).
+## Feed-gap fixes (all kept by Francis, Dec 15 2026)
+- **Pixel back end:** 8 px/clk per Xe5 core, ~4.4 TPix/s per tile (~10x a 5090; V1 was 800 GPix/s), with blending inside the 2 MB Kachelraster bin buffer so overdraw never reaches memory.
+- **Visibility-buffer atomic unit:** ROP slices do packed 64-bit depth + triangle-ID atomicMin at full rate for Feingeometrie (CuRast 2026: compute raster 2-5x faster than Vulkan on dense meshes). Semi-grounded.
+- **Texture:** 16 TMUs per core (1 per XVE) at 2x rate, ~17.6 TT/s per tile (~10.7x; V1 was 2,200 GT/s).
+- **Stochastic texture filtering** in hardware: 1 texel instead of 8 for trilinear (NVIDIA 2024: 2.9x), enables on-sample neural textures (~85% texture memory cut).
+- **512 MB stacked SRAM L3 per GPU tile**, hybrid-bonded, shares the stack with GRF-L4.
+- **Lossless compression on every memory path** (~1.3x; RDNA 4 ~25% fabric cut).
+- **Logic in the ZAM base die** for blend, BVH refit and ray culling (speculative).
+
+## Memory: ZAM model (Francis) and open pool size
+- ZAM is ONE unified pool, interleaved across every chip like dual channel; every client reaches all of it through the memory controller and FOveros, plus the DDR6 controller. Never split per tile.
+- Interleaving fixes access, not total: with all 4 tiles busy, V1's 5-6 TB/s is ~1.4 TB/s each. 20x needs ~9 TB/s effective per tile.
+- **Open:** pool size is set with the V2 memory-controller tile redesign, per SKU (X9 differs). Recommended ~24 TB/s raw (8 HBM4E-class stacks) for X9.

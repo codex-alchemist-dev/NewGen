@@ -21,3 +21,4 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - `clocks.md`: clock targets, GPU V8 HyperBOOST, front-end clock domain
 - `xmx5.md`: XMX5 decisions
 - `quantum-inspired.md`: p-bits, tensor networks, annealer, randomness
+- `multi-tile.md`: fabric, replication, frame split, multicast, tile sleep

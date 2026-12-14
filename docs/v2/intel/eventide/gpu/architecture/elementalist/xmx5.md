@@ -22,3 +22,14 @@ V1 notes to reconcile in the whole-chip pass: XMX5 section says 2x/clock vs XMX4
 - Weight-stationary broadcast buffer: one tiny MLP (neural materials, radiance cache) fed to all lanes of a core. Research (RTX Neural Materials / NRC).
 - 2:4 structured weight sparsity (2x), stacking with V1 activation-sparsity skipping. Grounded (NVIDIA since Ampere).
 - Temporal tile skipping: per-tile change metrics let XMX5 reuse last frame's upscaler/denoiser output where nothing moved. Research.
+
+## Kept (Francis, Dec 15) - full workload sweep
+- Speculative-decoding verify in hardware (tree-attention masks, parallel draft verify; draft heads in real-time slice). Grounded (EAGLE-3, MTP).
+- Prefill/decode split across tiles on multi-tile SKUs; KV pages handed over the fabric. Grounded (DistServe, Splitwise).
+- Hardware MoE token router/dispatcher (top-k gating, gather/scatter, cross-tile all-to-all), feeding the expert prefetcher. Research.
+- On-device FP8/FP4 training: hardware stochastic rounding + block-scaled backward pass (LoRA fine-tuning). Grounded (FP4 All the Way 2025, Graphcore SR).
+- Block-sparse attention skipping for diffusion/video. Grounded research (Sliding Tile Attention).
+- Sparse-matrix gather mode packing irregular rows into XMX5 tiles (GNN, FEM, sparse solvers). Research (HC-SpMM).
+- Hash-grid + embedding lookup engine beside XMX5 (neural radiance caches, NeRF/Gaussians, recommenders). Research (Instant-NGP).
+- RTU5 writes hit features straight into XMX5-ready buffers for ray reconstruction. Research.
+- Native implicit-GEMM convolution + FFT-as-matmul modes. Grounded (FlashFFTConv).

@@ -1,0 +1,5 @@
+/mnt/project-files/v2-toolbox/scripts/aero_smoke.py:5: DeprecationWarning: ReactorBase.__init__: After Cantera 3.2, the default value of the `clone` argument will be `True`, resulting in an independent copy of the `phase` being created for use by this reactor. Add the `clone=False` argument to retain the old behavior of sharing `Solution` objects.
+  r = ct.IdealGasConstPressureReactor(g); net = ct.ReactorNet([r]); t, T0 = 0.0, r.T
+cantera 3.2.0: H2/air phi=1, 1000 K, 1 atm, ignition delay ~ 311.2 us
+adiabatic flame T 2381 K
+openmdao  optimum x,z = [6.667] [-7.333]

@@ -1,0 +1,3 @@
+Script: ../../scripts/calphad_smoke.py (uses pycalphad's bundled test TDBs Al-Mg_Zhong.tdb and zrlayalo.tdb)
+RESULT Al-Mg x(Mg)=0.30 600K stable: FCC_A1 + ALMG_BETA
+RESULT Al2O3-ZrO2 1:1 mol 1500K stable: CORUNDUM + TETR

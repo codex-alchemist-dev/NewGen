@@ -1,0 +1,32 @@
+&control
+  calculation='vc-relax', prefix='ref_tio2', outdir='/tmp/cer/work/tmp', pseudo_dir='/usr/share/espresso/pseudo',
+  tprnfor=.true., tstress=.true., forc_conv_thr=1.0d-4, etot_conv_thr=1.0d-6, disk_io='low'
+/
+&system
+  ibrav=0, nat=6, ntyp=2, ecutwfc=60, ecutrho=480, nspin=1, occupations='fixed'
+/
+&electrons
+  conv_thr=1.0d-8, mixing_beta=0.4
+/
+&ions
+  ion_dynamics='bfgs'
+/
+&cell
+  cell_dynamics='bfgs', press_conv_thr=0.5
+/
+ATOMIC_SPECIES
+  O 16.0 O.pz-kjpaw.UPF
+  Ti 47.867 Ti.pz-sp-van_ak.UPF
+CELL_PARAMETERS angstrom
+  4.5940000000 0.0000000000 0.0000000000
+  0.0000000000 4.5940000000 0.0000000000
+  0.0000000000 0.0000000000 2.9590000000
+ATOMIC_POSITIONS angstrom
+  Ti 0.0000000000 0.0000000000 0.0000000000
+  Ti 2.2970000000 2.2970000000 1.4795000000
+  O 1.4025482000 1.4025482000 0.0000000000
+  O 3.1914518000 3.1914518000 0.0000000000
+  O 0.8944518000 3.6995482000 1.4795000000
+  O 3.6995482000 0.8944518000 1.4795000000
+K_POINTS automatic
+  4 4 6 0 0 0

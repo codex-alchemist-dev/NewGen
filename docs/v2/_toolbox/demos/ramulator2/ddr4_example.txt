@@ -1,0 +1,32 @@
+[Ramulator::DDR4] Final timings
+  org_preset    = DDR4_8Gb_x8
+  timing_preset = DDR4_2400R
+  rate          = 2400 MT/s
+  tCK_ps        = 833 ps | 0.833 ns
+
+  nBL           =    4 nCK |      3.332 ns
+  nCL           =   16 nCK |     13.328 ns
+  nRCD          =   16 nCK |     13.328 ns
+  nRP           =   16 nCK |     13.328 ns
+  nRAS          =   39 nCK |     32.487 ns
+  nRC           =   55 nCK |     45.815 ns
+  nWR           =   18 nCK |     14.994 ns
+  nRTP          =    9 nCK |      7.497 ns
+  nCWL          =   12 nCK |      9.996 ns
+  nCCDS         =    4 nCK |      3.332 ns
+  nCCDL         =    6 nCK |      4.998 ns
+  nRRDS         =    4 nCK |      3.332 ns
+  nRRDL         =    6 nCK |      4.998 ns
+  nWTRS         =    3 nCK |      2.499 ns
+  nWTRL         =    9 nCK |      7.497 ns
+  nFAW          =   26 nCK |     21.658 ns
+  nRFC          =  421 nCK |    350.693 ns
+  nREFI         = 9363 nCK |   7799.379 ns
+  nCS           =    2 nCK |      1.666 ns
+Controller cycles:     81302
+Avg read latency:      45.2 cycles
+Read requests:         6
+Write requests:        0
+Row hits:              3
+Row misses:            3
+Row conflicts:         0

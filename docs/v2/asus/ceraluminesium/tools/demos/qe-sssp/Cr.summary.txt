@@ -1,0 +1,3 @@
+!    total energy              =    -175.49618060 Ry
+     total magnetization       =     0.00 Bohr mag/cell
+     PWSCF        :      2.64s CPU      2.83s WALL

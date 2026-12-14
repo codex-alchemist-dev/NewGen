@@ -18,4 +18,7 @@ V1 notes to reconcile in the whole-chip pass: XMX5 section says 2x/clock vs XMX4
 - Weight streams bypass caches (no-allocate past a small L3 staging slice) so games keep L3/Kache Kore. Grounded.
 - One model sharded across all four tiles; each streams its slice from the shared ZAM pool, only activations cross FOveros 2.0. The pool is shared, so the gain is using the whole pool rate (one tile's link can't absorb it), not 4x bandwidth.
 
-Next: gaming-side XMX5.
+## Kept (Francis, Dec 15) - gaming
+- Weight-stationary broadcast buffer: one tiny MLP (neural materials, radiance cache) fed to all lanes of a core. Research (RTX Neural Materials / NRC).
+- 2:4 structured weight sparsity (2x), stacking with V1 activation-sparsity skipping. Grounded (NVIDIA since Ampere).
+- Temporal tile skipping: per-tile change metrics let XMX5 reuse last frame's upscaler/denoiser output where nothing moved. Research.

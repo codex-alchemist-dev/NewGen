@@ -3,15 +3,15 @@
 Mirror of the Claude Doc "Xe5 API feature audit" (https://claude.ai/artifact/Bt7GbPQzCYujULin9Dwx2y). Tags: **Candidate** (decision card), **Already kept**, **Driver** (driver thread), **No HW** (emulation is enough).
 
 ## 1. Texture filtering, LOD, formats
-- Candidate: full-rate 16x AF (multiple probes per clock + footprint cache; Xe3 already doubled AF rate).
-- Candidate: EWA high-quality mode, anisotropy up to 64x (Feline, SIGGRAPH 1999).
+- Kept (Dec 15): full-rate 16x AF (multiple probes per clock + footprint cache; Xe3 already doubled AF rate).
+- Kept (Dec 15): EWA high-quality mode, anisotropy up to 64x (Feline, SIGGRAPH 1999).
 - Already kept: hardware stochastic texture filtering.
-- Candidate: ray-cone LOD in the sampler (Akenine-Möller 2019/2021).
-- Candidate: native bicubic filtering (EXT_filter_cubic).
-- Candidate: BC + ASTC LDR/HDR + neural textures in one sampler.
+- Kept (Dec 15): ray-cone LOD in the sampler (Akenine-Möller 2019/2021).
+- Kept (Dec 15): native bicubic filtering (EXT_filter_cubic).
+- Kept (Dec 15): BC + ASTC LDR/HDR + neural textures in one sampler.
 - No HW: DX9 legacy formats (sampler swizzle / driver repack).
-- Candidate: hardware streaming loop (sampler feedback → decompressor → tiled pages, no shader/CPU round trip).
-- Candidate: fixed-function GDeflate/Zstd DirectStorage decompressor (PS5 Kraken, Xbox Velocity precedent).
+- Kept (Dec 15): hardware streaming loop (sampler feedback → decompressor → tiled pages, no shader/CPU round trip).
+- Kept (Dec 15): fixed-function GDeflate/Zstd DirectStorage decompressor (PS5 Kraken, Xbox Velocity precedent).
 
 ## 2. Raster, depth, pixel back end
 - Candidate: hardware OIT (k-buffer in the Kachelraster bin buffer; PowerVR/Apple precedent).

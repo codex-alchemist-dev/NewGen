@@ -1,0 +1,30 @@
+&control
+  calculation='scf', prefix='host50', outdir='/tmp/cer/work/tmp', pseudo_dir='/usr/share/espresso/pseudo',
+  tprnfor=.true., tstress=.true., forc_conv_thr=1.0d-4, etot_conv_thr=1.0d-6, disk_io='low'
+/
+&system
+  ibrav=0, nat=10, ntyp=2, ecutwfc=50, ecutrho=400, nspin=1, occupations='fixed'
+/
+&electrons
+  conv_thr=1.0d-8, mixing_beta=0.4
+/
+ATOMIC_SPECIES
+  Al 26.98 Al.pz-vbc.UPF
+  O 16.0 O.pz-kjpaw.UPF
+CELL_PARAMETERS angstrom
+  2.3137886850 1.3358665200 4.2189593380
+  -2.3137886850 1.3358665200 4.2189593380
+  0.0000000000 -2.6717330400 4.2189593380
+ATOMIC_POSITIONS angstrom
+  O -0.7116999000 -1.4390326500 7.3831788400
+  O -1.6020887800 -0.1031661300 5.2736991800
+  O -0.8903888800 1.3358665200 7.3831788400
+  O 0.8903888800 -1.3358665200 5.2736991800
+  Al 0.0000000000 0.0000000000 4.4560063700
+  Al 0.0000000000 0.0000000000 1.8724326400
+  Al 0.0000000000 0.0000000000 8.2008716400
+  Al 0.0000000000 0.0000000000 10.7844453800
+  O 1.6020887800 0.1031661300 7.3831788400
+  O 0.7116999000 1.4390326500 5.2736991800
+K_POINTS automatic
+  4 4 4 0 0 0

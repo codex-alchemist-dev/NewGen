@@ -1,0 +1,21 @@
+{
+  "_doc": "Package power scenarios for the X9 599HKX (watts per tile INSTANCE unless 'total'). Envelopes are the page's AFFINITY figures (Performance 175 W on adapter, Unleashed 2,000 W docked). The split between tiles is an assumption for thermal mapping, not a page figure. 'compute' and 'gpu' list one value per instance (index 0..3). 'fabric_base' is photonic-interposer power (ring tuning, modulators, receivers) spread under the tile shorelines. 'kachekore' in the stacked candidate is dissipated in the base layer.",
+  "cooling": {
+    "laptop_vc": {"label": "Laptop: bare die, liquid-metal TIM, vapor chamber, twin-fan fin stacks", "ambient_C": 35, "tim_um": 25, "tim_k": 30, "spreader": "vaporchamber", "spreader_k": 3000, "spreader_t_mm": 0.6, "spreader_side_mm": 100, "sink_side_mm": 140, "sink_t_mm": 3, "r_convec": 0.20},
+    "dock_coldplate": {"label": "Docked: bare die, liquid-metal TIM, copper micro-fin cold plate on the dock's liquid loop", "ambient_C": 30, "tim_um": 25, "tim_k": 30, "spreader": "copper", "spreader_k": 400, "spreader_t_mm": 2.0, "spreader_side_mm": 100, "sink_side_mm": 140, "sink_t_mm": 6, "r_convec": 0.008}
+  },
+  "scenarios": {
+    "perf175_gaming": {"label": "Performance 175 W, GPU-bound game", "cooling": "laptop_vc",
+      "compute": [12, 5, 2, 2], "gpu": [24, 24, 24, 24], "kachekore": 7, "zam_total": 24, "lpisland": 1.5, "druid": 0.2,
+      "hnpu": 4, "lpnpu": 0.5, "threaddirector": 0.5, "bionzxr": 1.0, "klangkerne": 0.6, "kanvas2d": 0.3, "io": 3,
+      "display": 2.5, "killers1": 1.0, "psm": 0.3, "ipu": 0.0, "mfx": 0.2, "gna": 0.1, "grfl4_each": 1.2, "fabric_base": 6.0},
+    "perf175_cpu": {"label": "Performance 175 W, all-core CPU render", "cooling": "laptop_vc",
+      "compute": [29.5, 29.5, 29.5, 29.5], "gpu": [1.5, 1.5, 1.5, 1.5], "kachekore": 8, "zam_total": 20, "lpisland": 6, "druid": 1.0,
+      "hnpu": 0.5, "lpnpu": 0.5, "threaddirector": 0.6, "bionzxr": 0.3, "klangkerne": 0.3, "kanvas2d": 0.4, "io": 3,
+      "display": 2.5, "killers1": 1.0, "psm": 0.3, "ipu": 0.0, "mfx": 0.2, "gna": 0.1, "grfl4_each": 0.1, "fabric_base": 5.0},
+    "unleashed2000": {"label": "Unleashed 2,000 W docked, everything lit (V8 HyperBOOST + 4x E1080)", "cooling": "dock_coldplate",
+      "compute": [95, 95, 95, 95], "gpu": [322, 322, 322, 322], "kachekore": 30, "zam_total": 176, "lpisland": 8, "druid": 2,
+      "hnpu": 20, "lpnpu": 1.4, "threaddirector": 1, "bionzxr": 6, "klangkerne": 0.7, "kanvas2d": 0.5, "io": 8,
+      "display": 4, "killers1": 2, "psm": 0.5, "ipu": 2, "mfx": 1, "gna": 0.2, "grfl4_each": 8, "fabric_base": 36}
+  }
+}

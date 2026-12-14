@@ -1,0 +1,3 @@
+&projwfc
+  prefix='h_relaxed80', outdir='/tmp/cer/work/tmp', filpdos='host_pdos', degauss=0.01, DeltaE=0.05
+/

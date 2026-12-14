@@ -1,0 +1,3 @@
+RESULT Al2O3: atoms 10 E/atom -7.8622 eV  vol/atom 8.780 A^3
+RESULT MgO: atoms 2 E/atom -6.3139 eV  vol/atom 9.659 A^3
+RESULT MgAl2O4: atoms 14 E/atom -7.4870 eV  vol/atom 9.758 A^3

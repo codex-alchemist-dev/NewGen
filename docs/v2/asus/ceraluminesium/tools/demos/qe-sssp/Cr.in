@@ -1,0 +1,9 @@
+&control calculation='scf', prefix='Cr', pseudo_dir='/opt/pseudo/sssp_dl/share/sssp/efficiency', outdir='./tmp' /
+&system ibrav=3, celldm(1)=5.44, nat=1, ntyp=1, ecutwfc=45, ecutrho=360, occupations='smearing', smearing='mv', degauss=0.02, nspin=2, starting_magnetization(1)=0.5 /
+&electrons conv_thr=1e-7, mixing_beta=0.3 /
+ATOMIC_SPECIES
+Cr 52.0 cr_pbe_v1.5.uspp.F.UPF
+ATOMIC_POSITIONS crystal
+Cr 0 0 0
+K_POINTS automatic
+6 6 6 0 0 0

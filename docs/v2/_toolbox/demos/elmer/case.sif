@@ -1,0 +1,44 @@
+! Elmer steady heat: copper-like plate, 10 W/cm^3-ish volumetric source in the centre square, edges held at 25 C.
+! Placeholder textbook numbers, smoke test only.
+Header
+  Mesh DB "." "plate"
+End
+Simulation
+  Coordinate System = Cartesian 2D
+  Simulation Type = Steady state
+  Steady State Max Iterations = 1
+  Post File = "plate.vtu"
+End
+Body 1
+  Equation = 1
+  Material = 1
+End
+Body 2
+  Equation = 1
+  Material = 1
+  Body Force = 1
+End
+Material 1
+  Heat Conductivity = 400.0
+  Density = 8960.0
+End
+Body Force 1
+  Heat Source = 1.0e3
+End
+Equation 1
+  Active Solvers(1) = 1
+End
+Solver 1
+  Equation = Heat Equation
+  Variable = Temperature
+  Procedure = "HeatSolve" "HeatSolver"
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStab
+  Linear System Preconditioning = ILU0
+  Linear System Max Iterations = 500
+  Linear System Convergence Tolerance = 1.0e-10
+End
+Boundary Condition 1
+  Target Boundaries(1) = 1
+  Temperature = 298.15
+End

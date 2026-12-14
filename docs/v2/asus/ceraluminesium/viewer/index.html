@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ceraluminesium 3D Lattice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a materials lab instrument, quiet and exact, premium NewGen.
+   IDEA: a sapphire specimen under a beam: the crystal floats in a deep blue chamber.
+   PICTURE: the live 3D lattice from the real QE/ASE geometry fills the first screen.
+   COLOUR and TYPE: sapphire-black ground, ice-white text, dopants in hot accents (Fe amber, Ti ice cyan, Ni green); Sora + Inter.
+   LAYOUT: viewer left and large, a control rail right; the data caveats sit under it. */
+:root{color-scheme:dark;--bg:#05070f;--bg2:#0a1022;--line:#1b2442;--ink:#e9eefc;--mute:#8b97b8;--al:#9fb3d9;--o:#e2475a;--fe:#ffa040;--ti:#62d6ff;--ni:#5fe08a;--spin:#ffd166;--acc:#4f7dff}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 30% 0%,#0d1a44 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(30px,4vw,48px)/1.05 Sora,Inter,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1 span{font-weight:300;color:var(--mute)}
+.sub{color:var(--mute);margin:6px 0 0;max-width:62ch}
+.brand{color:var(--mute);font-size:14px}
+.brand b{color:var(--ink);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:12px max(4vw,16px) 28px}
+.stage{position:relative;height:min(78vh,820px);min-height:420px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(800px 500px at 50% 40%,#0f1c45,#04060d 75%)}
+#v{position:absolute;inset:0}
+.hud{position:absolute;left:14px;bottom:12px;right:14px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);pointer-events:none}
+.key{display:inline-flex;align-items:center;gap:6px}.key i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.tip{position:absolute;top:12px;left:14px;font-size:13px;color:var(--mute);pointer-events:none}
+#inspect{position:absolute;top:12px;right:12px;background:rgba(8,12,28,.86);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;min-width:180px;display:none;backdrop-filter:blur(6px)}
+#inspect b{font:600 15px Sora,Inter}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:linear-gradient(180deg,rgba(17,26,56,.75),rgba(8,12,28,.75));border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{font:500 17px/1.2 Sora,Inter;margin:0 0 10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tabs button{all:unset;cursor:pointer;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
+.tabs button small{color:var(--mute);font-size:12px}
+.tabs button[aria-pressed=true]{background:#1a2a62;border-color:var(--acc)}
+.tabs button:focus-visible,.tg input:focus-visible+span,input[type=range]:focus-visible,.view button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;font-size:14px;cursor:pointer}
+.tg input{position:absolute;opacity:0}
+.tg span{width:40px;height:22px;border-radius:11px;background:#222c4d;position:relative;flex:none;transition:background .2s}
+.tg span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#cfd8f5;transition:transform .2s}
+.tg input:checked+span{background:var(--acc)}.tg input:checked+span::after{transform:translateX(18px)}
+.tg[aria-disabled=true]{opacity:.4;pointer-events:none}
+.row{display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px}
+input[type=range]{flex:1;accent-color:var(--spin);height:28px}
+.view{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.view button{all:unset;cursor:pointer;padding:8px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;min-height:28px}
+.facts{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:14px;margin:0}
+.facts dt{color:var(--mute)}.facts dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.band{padding:8px max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.band h3{font:500 16px Sora,Inter;margin:0 0 6px}.band p{margin:0;color:var(--mute);font-size:14px;max-width:70ch}
+footer{padding:0 max(4vw,16px) 30px;color:var(--mute);font-size:13px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{height:62vh}}
+@media (prefers-reduced-motion:reduce){.tg span,.tg span::after{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Ceraluminesium <span>in 3D</span></h1>
+    <p class="sub">The relaxed α‑Al₂O₃ host and the doped 120‑atom supercells exactly as Quantum ESPRESSO computed them. Drag to rotate, scroll to zoom, click any atom.</p>
+  </div>
+  <div class="brand"><b>NewGen</b> materials lab</div>
+</header>
+<main>
+  <section class="stage" aria-label="3D crystal viewer">
+    <div id="v"></div>
+    <div id="load">Loading the lattice…</div>
+    <div class="tip" id="tip"></div>
+    <div id="inspect" aria-live="polite"></div>
+    <div class="hud" id="hud"></div>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>Structure</h2>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="card">
+      <h2>Display</h2>
+      <label class="tg" id="tgPoly">AlO₆ octahedra<input type="checkbox" id="poly"><span></span></label>
+      <label class="tg" id="tgFade">Fade the host<input type="checkbox" id="fade"><span></span></label>
+      <label class="tg" id="tgSpin">Spin‑moment surface<input type="checkbox" id="spin"><span></span></label>
+      <div class="row" id="isoRow"><span>Level</span><input type="range" id="iso" min="1" max="40" value="10" aria-label="Spin surface level"><span id="isoV" style="width:7ch;text-align:right"></span></div>
+      <label class="tg">Unit cell box<input type="checkbox" id="cell" checked><span></span></label>
+      <label class="tg">Bonds<input type="checkbox" id="bonds" checked><span></span></label>
+      <label class="tg">Slow spin<input type="checkbox" id="rot"><span></span></label>
+      <div class="view"><button data-v="c">Down c axis</button><button data-v="a">Along a</button><button data-v="d">Dopant close‑up</button><button data-v="r">Reset</button></div>
+    </div>
+    <div class="card">
+      <h2 id="fTitle">Computed facts</h2>
+      <dl class="facts" id="facts"></dl>
+      <p class="note" id="fNote"></p>
+    </div>
+  </aside>
+</main>
+<section class="band">
+  <div><h3>Where the geometry comes from</h3><p>Host: LDA vc‑relax at 80 Ry (BFGS, 4×4×4 k), residual pressure +0.06 kbar. Supercells: 2×2×1 of the relaxed 30‑atom hexagonal cell, Al₄₈O₇₂, with dopants on the Al nearest the cell centre and its nearest Al neighbour (2.585 Å). Nothing on this page is drawn by hand.</p></div>
+  <div><h3>What is not relaxed</h3><p>The doped supercells were single‑point SCF runs at the host positions. The dopants and their oxygen cages were never allowed to move, so local distortions (Fe²⁺ and Ni²⁺ are larger than Al³⁺) are not shown. A relax would change the cage, not the picture's topology.</p></div>
+  <div><h3>About the spin surface</h3><p>The runs kept no density grid, so the true spin density cannot be drawn. The gold surface is built from the computed per‑atom moments (QE sphere integrals, shown in the inspector), each spread as a Gaussian. It shows where the moment sits, including the small share leaking onto the oxygen ligands, not the orbital shape.</p></div>
+</section>
+<footer>Data: Quantum ESPRESSO 6.7, LDA (PZ), ASE 3.30 · Ceraluminesium computational sketch, Dec 2026 · Direction: Francis Robledo</footer>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.4/build/3Dmol-min.js"></script>
+<script>
+{
+const DATA = {"host_hex":{"cell":[[4.629638974,0.0,0.0],[-2.314819487,4.009384962,0.0],[0.0,0.0,12.662588849999999]],"atoms":[["O",1.60282,2.56968,7.38651],["O",0.712,3.90614,5.27608],["O",3.73882,1.33646,7.38651],["O",-1.424,2.67292,5.27608],["Al",0.0,0.0,4.45803],["Al",0.0,0.0,1.87326],["Al",0.0,0.0,8.20456],["Al",0.0,0.0,10.78933],["O",1.60282,0.10324,7.38651],["O",0.712,1.4397,5.27608],["O",-0.712,3.90614,11.60737],["O",0.712,1.23322,9.49694],["O",1.424,2.67292,11.60737],["O",3.20564,0.0,9.49694],["Al",2.31482,1.33646,8.6789],["Al",2.31482,1.33646,6.09412],["Al",2.31482,1.33646,12.42542],["Al",2.31482,1.33646,2.3476],["O",-0.712,1.4397,11.60737],["O",-1.60282,2.77617,9.49694],["O",-0.712,1.23322,3.16565],["O",3.02682,2.56968,1.05522],["O",1.424,-0.0,3.16565],["O",0.89082,1.33646,1.05522],["Al",-0.0,2.67292,0.23717],["Al",-0.0,2.67292,10.31499],["Al",-0.0,2.67292,3.98369],["Al",-0.0,2.67292,6.56846],["O",1.60282,2.77617,3.16565],["O",3.02682,0.10324,1.05522]]},"host_prim":{"cell":[[2.314819487,1.336461654,4.22086295],[-2.314819487,1.336461654,4.22086295],[-0.0,-2.672923308,4.22086295]],"atoms":[["O",-0.712,-1.4397,7.38651],["O",-1.60282,-0.10324,5.27608],["O",-0.89082,1.33646,7.38651],["O",0.89082,-1.33646,5.27608],["Al",0.0,0.0,4.45803],["Al",0.0,0.0,1.87326],["Al",0.0,0.0,8.20456],["Al",0.0,0.0,10.78933],["O",1.60282,0.10324,7.38651],["O",0.712,1.4397,5.27608]]},"sc_undoped":{"cell":[[9.259277948,0.0,0.0],[-4.629638974,8.018769924,0.0],[0.0,0.0,12.66258885]],"atoms":[["O",1.60282,2.56968,7.38651],["O",0.712,3.90614,5.27608],["O",3.73882,1.33646,7.38651],["O",-1.424,2.67292,5.27608],["Al",0.0,0.0,4.45803],["Al",0.0,0.0,1.87326],["Al",0.0,0.0,8.20456],["Al",0.0,0.0,10.78933],["O",1.60282,0.10324,7.38651],["O",0.712,1.4397,5.27608],["O",-0.712,3.90614,11.60737],["O",0.712,1.23322,9.49694],["O",1.424,2.67292,11.60737],["O",3.20564,0.0,9.49694],["Al",2.31482,1.33646,8.6789],["Al",2.31482,1.33646,6.09412],["Al",2.31482,1.33646,12.42542],["Al",2.31482,1.33646,2.3476],["O",-0.712,1.4397,11.60737],["O",-1.60282,2.77617,9.49694],["O",-0.712,1.23322,3.16565],["O",3.02682,2.56968,1.05522],["O",1.424,-0.0,3.16565],["O",0.89082,1.33646,1.05522],["Al",-0.0,2.67292,0.23717],["Al",-0.0,2.67292,10.31499],["Al",-0.0,2.67292,3.98369],["Al",-0.0,2.67292,6.56846],["O",1.60282,2.77617,3.16565],["O",3.02682,0.10324,1.05522],["O",-0.712,6.57907,7.38651],["O",-1.60282,7.91553,5.27608],["O",1.424,5.34585,7.38651],["O",-3.73882,6.68231,5.27608],["Al",-2.31482,4.00938,4.45803],["Al",-2.31482,4.00938,1.87326],["Al",-2.31482,4.00938,8.20456],["Al",-2.31482,4.00938,10.78933],["O",-0.712,4.11263,7.38651],["O",-1.60282,5.44909,5.27608],["O",-3.02682,7.91553,11.60737],["O",-1.60282,5.2426,9.49694],["O",-0.89082,6.68231,11.60737],["O",0.89082,4.00938,9.49694],["Al",0.0,5.34585,8.6789],["Al",0.0,5.34585,6.09412],["Al",0.0,5.34585,12.42542],["Al",0.0,5.34585,2.3476],["O",-3.02682,5.44909,11.60737],["O",-3.91764,6.78555,9.49694],["O",-3.02682,5.2426,3.16565],["O",0.712,6.57907,1.05522],["O",-0.89082,4.00938,3.16565],["O",-1.424,5.34585,1.05522],["Al",-2.31482,6.68231,0.23717],["Al",-2.31482,6.68231,10.31499],["Al",-2.31482,6.68231,3.98369],["Al",-2.31482,6.68231,6.56846],["O",-0.712,6.78555,3.16565],["O",0.712,4.11263,1.05522],["O",6.23246,2.56968,7.38651],["O",5.34164,3.90614,5.27608],["O",8.36846,1.33646,7.38651],["O",3.20564,2.67292,5.27608],["Al",4.62964,0.0,4.45803],["Al",4.62964,0.0,1.87326],["Al",4.62964,0.0,8.20456],["Al",4.62964,0.0,10.78933],["O",6.23246,0.10324,7.38651],["O",5.34164,1.4397,5.27608],["O",3.91764,3.90614,11.60737],["O",5.34164,1.23322,9.49694],["O",6.05364,2.67292,11.60737],["O",7.83528,0.0,9.49694],["Al",6.94446,1.33646,8.6789],["Al",6.94446,1.33646,6.09412],["Al",6.94446,1.33646,12.42542],["Al",6.94446,1.33646,2.3476],["O",3.91764,1.4397,11.60737],["O",3.02682,2.77617,9.49694],["O",3.91764,1.23322,3.16565],["O",7.65646,2.56968,1.05522],["O",6.05364,-0.0,3.16565],["O",5.52046,1.33646,1.05522],["Al",4.62964,2.67292,0.23717],["Al",4.62964,2.67292,10.31499],["Al",4.62964,2.67292,3.98369],["Al",4.62964,2.67292,6.56846],["O",6.23246,2.77617,3.16565],["O",7.65646,0.10324,1.05522],["O",3.91764,6.57907,7.38651],["O",3.02682,7.91553,5.27608],["O",6.05364,5.34585,7.38651],["O",0.89082,6.68231,5.27608],["Al",2.31482,4.00938,4.45803],["Al",2.31482,4.00938,1.87326],["Al",2.31482,4.00938,8.20456],["Al",2.31482,4.00938,10.78933],["O",3.91764,4.11263,7.38651],["O",3.02682,5.44909,5.27608],["O",1.60282,7.91553,11.60737],["O",3.02682,5.2426,9.49694],["O",3.73882,6.68231,11.60737],["O",5.52046,4.00938,9.49694],["Al",4.62964,5.34585,8.6789],["Al",4.62964,5.34585,6.09412],["Al",4.62964,5.34585,12.42542],["Al",4.62964,5.34585,2.3476],["O",1.60282,5.44909,11.60737],["O",0.712,6.78555,9.49694],["O",1.60282,5.2426,3.16565],["O",5.34164,6.57907,1.05522],["O",3.73882,4.00938,3.16565],["O",3.20564,5.34585,1.05522],["Al",2.31482,6.68231,0.23717],["Al",2.31482,6.68231,10.31499],["Al",2.31482,6.68231,3.98369],["Al",2.31482,6.68231,6.56846],["O",3.91764,6.78555,3.16565],["O",5.34164,4.11263,1.05522]]},"sc_Fe3_site":{"cell":[[9.259277948,0.0,0.0],[-4.629638974,8.018769924,0.0],[0.0,0.0,12.66258885]],"atoms":[["O",1.60282,2.56968,7.38651],["O",0.712,3.90614,5.27608],["O",3.73882,1.33646,7.38651],["O",-1.424,2.67292,5.27608],["Al",0.0,0.0,4.45803],["Al",0.0,0.0,1.87326],["Al",0.0,0.0,8.20456],["Al",0.0,0.0,10.78933],["O",1.60282,0.10324,7.38651],["O",0.712,1.4397,5.27608],["O",-0.712,3.90614,11.60737],["O",0.712,1.23322,9.49694],["O",1.424,2.67292,11.60737],["O",3.20564,0.0,9.49694],["Al",2.31482,1.33646,8.6789],["Al",2.31482,1.33646,6.09412],["Al",2.31482,1.33646,12.42542],["Al",2.31482,1.33646,2.3476],["O",-0.712,1.4397,11.60737],["O",-1.60282,2.77617,9.49694],["O",-0.712,1.23322,3.16565],["O",3.02682,2.56968,1.05522],["O",1.424,-0.0,3.16565],["O",0.89082,1.33646,1.05522],["Al",-0.0,2.67292,0.23717],["Al",-0.0,2.67292,10.31499],["Al",-0.0,2.67292,3.98369],["Al",-0.0,2.67292,6.56846],["O",1.60282,2.77617,3.16565],["O",3.02682,0.10324,1.05522],["O",-0.712,6.57907,7.38651],["O",-1.60282,7.91553,5.27608],["O",1.424,5.34585,7.38651],["O",-3.73882,6.68231,5.27608],["Al",-2.31482,4.00938,4.45803],["Al",-2.31482,4.00938,1.87326],["Al",-2.31482,4.00938,8.20456],["Al",-2.31482,4.00938,10.78933],["O",-0.712,4.11263,7.38651],["O",-1.60282,5.44909,5.27608],["O",-3.02682,7.91553,11.60737],["O",-1.60282,5.2426,9.49694],["O",-0.89082,6.68231,11.60737],["O",0.89082,4.00938,9.49694],["Al",0.0,5.34585,8.6789],["Al",0.0,5.34585,6.09412],["Al",0.0,5.34585,12.42542],["Al",0.0,5.34585,2.3476],["O",-3.02682,5.44909,11.60737],["O",-3.91764,6.78555,9.49694],["O",-3.02682,5.2426,3.16565],["O",0.712,6.57907,1.05522],["O",-0.89082,4.00938,3.16565],["O",-1.424,5.34585,1.05522],["Al",-2.31482,6.68231,0.23717],["Al",-2.31482,6.68231,10.31499],["Al",-2.31482,6.68231,3.98369],["Al",-2.31482,6.68231,6.56846],["O",-0.712,6.78555,3.16565],["O",0.712,4.11263,1.05522],["O",6.23246,2.56968,7.38651],["O",5.34164,3.90614,5.27608],["O",8.36846,1.33646,7.38651],["O",3.20564,2.67292,5.27608],["Al",4.62964,0.0,4.45803],["Al",4.62964,0.0,1.87326],["Al",4.62964,0.0,8.20456],["Al",4.62964,0.0,10.78933],["O",6.23246,0.10324,7.38651],["O",5.34164,1.4397,5.27608],["O",3.91764,3.90614,11.60737],["O",5.34164,1.23322,9.49694],["O",6.05364,2.67292,11.60737],["O",7.83528,0.0,9.49694],["Al",6.94446,1.33646,8.6789],["Al",6.94446,1.33646,6.09412],["Al",6.94446,1.33646,12.42542],["Al",6.94446,1.33646,2.3476],["O",3.91764,1.4397,11.60737],["O",3.02682,2.77617,9.49694],["O",3.91764,1.23322,3.16565],["O",7.65646,2.56968,1.05522],["O",6.05364,-0.0,3.16565],["O",5.52046,1.33646,1.05522],["Al",4.62964,2.67292,0.23717],["Al",4.62964,2.67292,10.31499],["Al",4.62964,2.67292,3.98369],["Al",4.62964,2.67292,6.56846],["O",6.23246,2.77617,3.16565],["O",7.65646,0.10324,1.05522],["O",3.91764,6.57907,7.38651],["O",3.02682,7.91553,5.27608],["O",6.05364,5.34585,7.38651],["O",0.89082,6.68231,5.27608],["Al",2.31482,4.00938,4.45803],["Al",2.31482,4.00938,1.87326],["Fe",2.31482,4.00938,8.20456],["Al",2.31482,4.00938,10.78933],["O",3.91764,4.11263,7.38651],["O",3.02682,5.44909,5.27608],["O",1.60282,7.91553,11.60737],["O",3.02682,5.2426,9.49694],["O",3.73882,6.68231,11.60737],["O",5.52046,4.00938,9.49694],["Al",4.62964,5.34585,8.6789],["Al",4.62964,5.34585,6.09412],["Al",4.62964,5.34585,12.42542],["Al",4.62964,5.34585,2.3476],["O",1.60282,5.44909,11.60737],["O",0.712,6.78555,9.49694],["O",1.60282,5.2426,3.16565],["O",5.34164,6.57907,1.05522],["O",3.73882,4.00938,3.16565],["O",3.20564,5.34585,1.05522],["Al",2.31482,6.68231,0.23717],["Al",2.31482,6.68231,10.31499],["Al",2.31482,6.68231,3.98369],["Al",2.31482,6.68231,6.56846],["O",3.91764,6.78555,3.16565],["O",5.34164,4.11263,1.05522]],"mag":[0.1391,0.0011,0.0014,0.0005,0.0001,0.0,0.0,0.0001,0.0046,0.0045,0.0035,0.0017,0.003,0.0003,0.001,0.002,0.0,0.0,0.0001,0.0006,0.0003,0.0001,0.0004,0.0,0.0001,0.0018,0.0,0.0021,-0.0001,-0.0002,0.0046,0.0007,0.1391,0.0007,0.0001,0.0,0.0,0.0001,0.0014,0.0007,-0.0002,0.0003,-0.0002,0.0927,0.001,0.002,0.0,0.0,-0.0002,0.0003,0.0004,0.0,0.0001,-0.0002,-0.0,0.0,0.0,0.0002,0.0004,0.0001,0.0025,0.0045,0.0025,0.0011,0.0001,0.0,0.0,0.0001,0.0025,0.0005,0.003,0.0006,0.0001,0.0006,0.0001,0.0,0.0,0.0,0.0035,0.0927,0.0001,-0.0,0.0003,-0.0,0.0001,0.0018,0.0,0.0021,0.0003,-0.0,0.0014,0.0005,0.0046,0.0045,0.0,-0.0,3.5658,0.0005,0.1391,0.0011,0.0001,0.0927,0.0035,0.0017,0.001,0.002,0.0,0.0,0.003,0.0017,-0.0001,-0.0002,-0.0001,0.0001,0.0001,0.0018,0.0,0.0021,0.0001,0.0]},"sc_TiFe_pair":{"cell":[[9.259277948,0.0,0.0],[-4.629638974,8.018769924,0.0],[0.0,0.0,12.66258885]],"atoms":[["O",1.60282,2.56968,7.38651],["O",0.712,3.90614,5.27608],["O",3.73882,1.33646,7.38651],["O",-1.424,2.67292,5.27608],["Al",0.0,0.0,4.45803],["Al",0.0,0.0,1.87326],["Al",0.0,0.0,8.20456],["Al",0.0,0.0,10.78933],["O",1.60282,0.10324,7.38651],["O",0.712,1.4397,5.27608],["O",-0.712,3.90614,11.60737],["O",0.712,1.23322,9.49694],["O",1.424,2.67292,11.60737],["O",3.20564,0.0,9.49694],["Al",2.31482,1.33646,8.6789],["Al",2.31482,1.33646,6.09412],["Al",2.31482,1.33646,12.42542],["Al",2.31482,1.33646,2.3476],["O",-0.712,1.4397,11.60737],["O",-1.60282,2.77617,9.49694],["O",-0.712,1.23322,3.16565],["O",3.02682,2.56968,1.05522],["O",1.424,-0.0,3.16565],["O",0.89082,1.33646,1.05522],["Al",-0.0,2.67292,0.23717],["Al",-0.0,2.67292,10.31499],["Al",-0.0,2.67292,3.98369],["Al",-0.0,2.67292,6.56846],["O",1.60282,2.77617,3.16565],["O",3.02682,0.10324,1.05522],["O",-0.712,6.57907,7.38651],["O",-1.60282,7.91553,5.27608],["O",1.424,5.34585,7.38651],["O",-3.73882,6.68231,5.27608],["Al",-2.31482,4.00938,4.45803],["Al",-2.31482,4.00938,1.87326],["Al",-2.31482,4.00938,8.20456],["Al",-2.31482,4.00938,10.78933],["O",-0.712,4.11263,7.38651],["O",-1.60282,5.44909,5.27608],["O",-3.02682,7.91553,11.60737],["O",-1.60282,5.2426,9.49694],["O",-0.89082,6.68231,11.60737],["O",0.89082,4.00938,9.49694],["Al",0.0,5.34585,8.6789],["Al",0.0,5.34585,6.09412],["Al",0.0,5.34585,12.42542],["Al",0.0,5.34585,2.3476],["O",-3.02682,5.44909,11.60737],["O",-3.91764,6.78555,9.49694],["O",-3.02682,5.2426,3.16565],["O",0.712,6.57907,1.05522],["O",-0.89082,4.00938,3.16565],["O",-1.424,5.34585,1.05522],["Al",-2.31482,6.68231,0.23717],["Al",-2.31482,6.68231,10.31499],["Al",-2.31482,6.68231,3.98369],["Al",-2.31482,6.68231,6.56846],["O",-0.712,6.78555,3.16565],["O",0.712,4.11263,1.05522],["O",6.23246,2.56968,7.38651],["O",5.34164,3.90614,5.27608],["O",8.36846,1.33646,7.38651],["O",3.20564,2.67292,5.27608],["Al",4.62964,0.0,4.45803],["Al",4.62964,0.0,1.87326],["Al",4.62964,0.0,8.20456],["Al",4.62964,0.0,10.78933],["O",6.23246,0.10324,7.38651],["O",5.34164,1.4397,5.27608],["O",3.91764,3.90614,11.60737],["O",5.34164,1.23322,9.49694],["O",6.05364,2.67292,11.60737],["O",7.83528,0.0,9.49694],["Al",6.94446,1.33646,8.6789],["Al",6.94446,1.33646,6.09412],["Al",6.94446,1.33646,12.42542],["Al",6.94446,1.33646,2.3476],["O",3.91764,1.4397,11.60737],["O",3.02682,2.77617,9.49694],["O",3.91764,1.23322,3.16565],["O",7.65646,2.56968,1.05522],["O",6.05364,-0.0,3.16565],["O",5.52046,1.33646,1.05522],["Al",4.62964,2.67292,0.23717],["Al",4.62964,2.67292,10.31499],["Al",4.62964,2.67292,3.98369],["Al",4.62964,2.67292,6.56846],["O",6.23246,2.77617,3.16565],["O",7.65646,0.10324,1.05522],["O",3.91764,6.57907,7.38651],["O",3.02682,7.91553,5.27608],["O",6.05364,5.34585,7.38651],["O",0.89082,6.68231,5.27608],["Al",2.31482,4.00938,4.45803],["Al",2.31482,4.00938,1.87326],["Ti",2.31482,4.00938,8.20456],["Fe",2.31482,4.00938,10.78933],["O",3.91764,4.11263,7.38651],["O",3.02682,5.44909,5.27608],["O",1.60282,7.91553,11.60737],["O",3.02682,5.2426,9.49694],["O",3.73882,6.68231,11.60737],["O",5.52046,4.00938,9.49694],["Al",4.62964,5.34585,8.6789],["Al",4.62964,5.34585,6.09412],["Al",4.62964,5.34585,12.42542],["Al",4.62964,5.34585,2.3476],["O",1.60282,5.44909,11.60737],["O",0.712,6.78555,9.49694],["O",1.60282,5.2426,3.16565],["O",5.34164,6.57907,1.05522],["O",3.73882,4.00938,3.16565],["O",3.20564,5.34585,1.05522],["Al",2.31482,6.68231,0.23717],["Al",2.31482,6.68231,10.31499],["Al",2.31482,6.68231,3.98369],["Al",2.31482,6.68231,6.56846],["O",3.91764,6.78555,3.16565],["O",5.34164,4.11263,1.05522]],"mag":[0.0044,0.0001,0.0024,0.0,-0.0,0.0001,0.0,-0.0,0.0002,-0.0002,0.0001,0.0008,0.0828,0.0002,0.0014,0.0002,0.0017,0.0,0.003,0.0001,0.0,0.0005,0.0001,0.0021,0.0014,0.0008,0.0,0.0006,0.0,0.0,0.0002,0.0001,0.0044,0.0001,-0.0,0.0001,0.0,-0.0,0.0024,0.0001,0.0014,0.0002,0.0014,0.0349,0.0014,0.0002,0.0017,0.0,0.0014,0.0002,0.0001,0.0021,0.0,0.0,-0.0,-0.0,0.0,-0.0,0.0001,0.0005,0.0001,-0.0002,0.0001,0.0001,-0.0,0.0001,0.0,-0.0,0.0001,0.0,0.0828,0.0001,0.003,0.0001,-0.0,-0.0,0.0001,-0.0,0.0001,0.0349,0.0,-0.0,0.0,-0.0,0.0014,0.0008,0.0,0.0006,0.0,-0.0,0.0024,0.0,0.0002,-0.0002,-0.0,-0.0,0.0982,2.8963,0.0044,0.0001,0.003,0.0349,0.0001,0.0008,0.0014,0.0002,0.0017,0.0,0.0828,0.0008,0.0,0.0,0.0,0.0005,0.0014,0.0008,0.0,0.0006,0.0,0.0021]},"sc_NiTi_pair":{"cell":[[9.259277948,0.0,0.0],[-4.629638974,8.018769924,0.0],[0.0,0.0,12.66258885]],"atoms":[["O",1.60282,2.56968,7.38651],["O",0.712,3.90614,5.27608],["O",3.73882,1.33646,7.38651],["O",-1.424,2.67292,5.27608],["Al",0.0,0.0,4.45803],["Al",0.0,0.0,1.87326],["Al",0.0,0.0,8.20456],["Al",0.0,0.0,10.78933],["O",1.60282,0.10324,7.38651],["O",0.712,1.4397,5.27608],["O",-0.712,3.90614,11.60737],["O",0.712,1.23322,9.49694],["O",1.424,2.67292,11.60737],["O",3.20564,0.0,9.49694],["Al",2.31482,1.33646,8.6789],["Al",2.31482,1.33646,6.09412],["Al",2.31482,1.33646,12.42542],["Al",2.31482,1.33646,2.3476],["O",-0.712,1.4397,11.60737],["O",-1.60282,2.77617,9.49694],["O",-0.712,1.23322,3.16565],["O",3.02682,2.56968,1.05522],["O",1.424,-0.0,3.16565],["O",0.89082,1.33646,1.05522],["Al",-0.0,2.67292,0.23717],["Al",-0.0,2.67292,10.31499],["Al",-0.0,2.67292,3.98369],["Al",-0.0,2.67292,6.56846],["O",1.60282,2.77617,3.16565],["O",3.02682,0.10324,1.05522],["O",-0.712,6.57907,7.38651],["O",-1.60282,7.91553,5.27608],["O",1.424,5.34585,7.38651],["O",-3.73882,6.68231,5.27608],["Al",-2.31482,4.00938,4.45803],["Al",-2.31482,4.00938,1.87326],["Al",-2.31482,4.00938,8.20456],["Al",-2.31482,4.00938,10.78933],["O",-0.712,4.11263,7.38651],["O",-1.60282,5.44909,5.27608],["O",-3.02682,7.91553,11.60737],["O",-1.60282,5.2426,9.49694],["O",-0.89082,6.68231,11.60737],["O",0.89082,4.00938,9.49694],["Al",0.0,5.34585,8.6789],["Al",0.0,5.34585,6.09412],["Al",0.0,5.34585,12.42542],["Al",0.0,5.34585,2.3476],["O",-3.02682,5.44909,11.60737],["O",-3.91764,6.78555,9.49694],["O",-3.02682,5.2426,3.16565],["O",0.712,6.57907,1.05522],["O",-0.89082,4.00938,3.16565],["O",-1.424,5.34585,1.05522],["Al",-2.31482,6.68231,0.23717],["Al",-2.31482,6.68231,10.31499],["Al",-2.31482,6.68231,3.98369],["Al",-2.31482,6.68231,6.56846],["O",-0.712,6.78555,3.16565],["O",0.712,4.11263,1.05522],["O",6.23246,2.56968,7.38651],["O",5.34164,3.90614,5.27608],["O",8.36846,1.33646,7.38651],["O",3.20564,2.67292,5.27608],["Al",4.62964,0.0,4.45803],["Al",4.62964,0.0,1.87326],["Al",4.62964,0.0,8.20456],["Al",4.62964,0.0,10.78933],["O",6.23246,0.10324,7.38651],["O",5.34164,1.4397,5.27608],["O",3.91764,3.90614,11.60737],["O",5.34164,1.23322,9.49694],["O",6.05364,2.67292,11.60737],["O",7.83528,0.0,9.49694],["Al",6.94446,1.33646,8.6789],["Al",6.94446,1.33646,6.09412],["Al",6.94446,1.33646,12.42542],["Al",6.94446,1.33646,2.3476],["O",3.91764,1.4397,11.60737],["O",3.02682,2.77617,9.49694],["O",3.91764,1.23322,3.16565],["O",7.65646,2.56968,1.05522],["O",6.05364,-0.0,3.16565],["O",5.52046,1.33646,1.05522],["Al",4.62964,2.67292,0.23717],["Al",4.62964,2.67292,10.31499],["Al",4.62964,2.67292,3.98369],["Al",4.62964,2.67292,6.56846],["O",6.23246,2.77617,3.16565],["O",7.65646,0.10324,1.05522],["O",3.91764,6.57907,7.38651],["O",3.02682,7.91553,5.27608],["O",6.05364,5.34585,7.38651],["O",0.89082,6.68231,5.27608],["Al",2.31482,4.00938,4.45803],["Al",2.31482,4.00938,1.87326],["Ni",2.31482,4.00938,8.20456],["Ti",2.31482,4.00938,10.78933],["O",3.91764,4.11263,7.38651],["O",3.02682,5.44909,5.27608],["O",1.60282,7.91553,11.60737],["O",3.02682,5.2426,9.49694],["O",3.73882,6.68231,11.60737],["O",5.52046,4.00938,9.49694],["Al",4.62964,5.34585,8.6789],["Al",4.62964,5.34585,6.09412],["Al",4.62964,5.34585,12.42542],["Al",4.62964,5.34585,2.3476],["O",1.60282,5.44909,11.60737],["O",0.712,6.78555,9.49694],["O",1.60282,5.2426,3.16565],["O",5.34164,6.57907,1.05522],["O",3.73882,4.00938,3.16565],["O",3.20564,5.34585,1.05522],["Al",2.31482,6.68231,0.23717],["Al",2.31482,6.68231,10.31499],["Al",2.31482,6.68231,3.98369],["Al",2.31482,6.68231,6.56846],["O",3.91764,6.78555,3.16565],["O",5.34164,4.11263,1.05522]],"mag":[0.0719,-0.0002,-0.0005,-0.0,0.0001,-0.0,-0.0,0.0,0.0038,0.0019,0.003,-0.0,0.0039,-0.0,-0.0001,0.0005,0.0004,0.0,0.0001,0.0001,0.0001,0.0001,0.0,-0.0,0.0002,0.001,0.0,0.0003,0.0,0.0,0.0038,-0.0,0.0719,-0.0,0.0001,-0.0,-0.0,0.0,-0.0005,-0.0,0.0001,-0.0,0.0001,0.0431,-0.0001,0.0005,0.0004,0.0,0.0001,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,-0.0,0.0002,0.0,0.0001,0.0008,0.0019,0.0008,-0.0002,0.0001,-0.0,-0.0,0.0,0.0008,-0.0,0.0039,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.003,0.0431,0.0,0.0001,0.0001,0.0001,0.0002,0.001,0.0,0.0003,0.0001,0.0001,-0.0005,-0.0,0.0038,0.0019,0.0,-0.0,1.2844,0.1163,0.0719,-0.0002,0.0001,0.0431,0.003,-0.0,-0.0001,0.0005,0.0004,0.0,0.0039,-0.0,0.0,0.0,0.0,0.0001,0.0002,0.001,0.0,0.0003,0.0,-0.0]}};
+const COL = {Al:'#9fb3d9',O:'#e2475a',Fe:'#ffa040',Ti:'#62d6ff',Ni:'#5fe08a'};
+const RAD = {Al:.30,O:.24,Fe:.46,Ti:.46,Ni:.46};
+const S = [
+ {k:'host_hex',t:'Host',s:'hex cell, 30 atoms'},
+ {k:'host_prim',t:'Host',s:'primitive, 10 atoms'},
+ {k:'sc_undoped',t:'Supercell',s:'undoped Al₄₈O₇₂'},
+ {k:'sc_Fe3_site',t:'Fe³⁺',s:'single site'},
+ {k:'sc_TiFe_pair',t:'Ti⁴⁺ / Fe²⁺',s:'charge pair'},
+ {k:'sc_NiTi_pair',t:'Ni²⁺ / Ti⁴⁺',s:'charge pair'}];
+const FACTS = {
+ host_hex:{t:'α‑Al₂O₃ host (relaxed)',f:[['Space group','R‑3c'],['a (hex)','4.630 Å (exp 4.759)'],['c (hex)','12.663 Å (exp 12.991)'],['Vol. per Al₄O₆','78.35 Å³ (−7.8%)'],['Density','4.32 g/cm³'],['Gap, Γ (LDA)','7.31 eV (exp ~8.8)']],n:'LDA overbinds, so the cell is a few percent small and the gap low.'},
+ host_prim:{t:'α‑Al₂O₃ primitive cell',f:[['Atoms','Al₄O₆'],['Rhombohedral a','4.92 Å (computed)'],['Pressure','+0.06 kbar'],['VB top','O‑2p ~94%'],['CB bottom','Al‑3p ~41%, Al‑3s ~22%']],n:'The cell the vc‑relax actually ran in.'},
+ sc_undoped:{t:'Undoped supercell',f:[['Cell','2×2×1 hex, 120 atoms'],['Volume','940.2 Å³'],['Cutoff','60 / 480 Ry, Γ only'],['VBM / CBM','8.40 / 15.71 eV'],['Moment','0 μB']],n:'The reference every dopant energy is measured from.'},
+ sc_Fe3_site:{t:'Fe³⁺ on an Al site',f:[['Total moment','5.00 μB (high spin d⁵)'],['On the Fe sphere','3.57 μB'],['On 6 O ligands','0.09–0.14 μB each'],['KS d–d gap','0.37 eV'],['Relaxed?','No, host positions']],n:'Isovalent swap. Not referenced to Fe₂O₃, so no formation energy.'},
+ sc_TiFe_pair:{t:'Ti⁴⁺ / Fe²⁺ pair',f:[['Total moment','4.00 μB (Fe²⁺ d⁶)'],['On Fe / on Ti','2.90 / 0.10 μB'],['Ti–Fe distance','2.585 Å'],['ΔE vs oxides','+3.63 eV per pair'],['KS gap, spin‑allowed','0.82 eV'],['Page IVCT claim','2.14 eV, not reproduced']],n:'Endothermic against TiO₂ + FeO. The sign is firmer than the value.'},
+ sc_NiTi_pair:{t:'Ni²⁺ / Ti⁴⁺ pair',f:[['Total moment','2.00 μB (Ni²⁺ d⁸)'],['On Ni / on Ti','1.28 / 0.12 μB'],['Ni–Ti distance','2.585 Å'],['ΔE vs oxides','+2.56 eV per pair'],['KS gap, spin‑allowed','0.96 eV']],n:'The page’s own Ti co‑doping remedy, as a neutral pair. Endothermic.'}};
+const $=id=>document.getElementById(id);
+const st = {k:'sc_TiFe_pair',poly:false,fade:true,spin:true,cell:true,bonds:true,iso:10};
+var viewer; let model, cur, shapes=[], surfs=[];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], len=a=>Math.hypot(...a);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function inv3(m){const[a,b,c]=m,d=dot(a,cross(b,c)),r=[cross(b,c),cross(c,a),cross(a,b)].map(v=>v.map(x=>x/d));return r}
+function frac(p,c,ic){return [dot(p,ic[0]),dot(p,ic[1]),dot(p,ic[2])]}
+function mic(d,c,ic){const f=frac(d,c,ic).map(x=>x-Math.round(x));return [0,1,2].map(i=>f[0]*c[0][i]+f[1]*c[1][i]+f[2]*c[2][i])}
+const isDop=s=>s==='Fe'||s==='Ti'||s==='Ni';
+function centroid(d){const dop=d.atoms.filter(a=>isDop(a[0]));const L=dop.length?dop:null;
+ if(L) return L.reduce((s,a)=>add(s,[a[1]/L.length,a[2]/L.length,a[3]/L.length]),[0,0,0]);
+ const c=d.cell;return [0,1,2].map(i=>(c[0][i]+c[1][i]+c[2][i])/2)}
+function xyzStr(d){return d.atoms.length+'\n\n'+d.atoms.map(a=>a.join(' ')).join('\n')}
+
+let mHost,mDop;
+function build(){
+  const d=cur=DATA[st.k]; viewer.clear(); shapes=[]; surfs=[];
+  const c=d.cell,ic=inv3(c), dopI=d.atoms.map((a,i)=>isDop(a[0])?i:-1).filter(i=>i>=0);
+  const hostI=d.atoms.map((a,i)=>i).filter(i=>!isDop(d.atoms[i][0]));
+  // two models so the host can fade while the dopant cage stays solid
+  const mk=list=>list.length+'\n\n'+list.map(q=>q.e+' '+q.p.join(' ')).join('\n');
+  const H=hostI.map(i=>({e:d.atoms[i][0],p:d.atoms[i].slice(1),i}));
+  mHost=viewer.addModel(mk(H),'xyz'); mHost.selectedAtoms({}).forEach((a,j)=>a.properties={i:H[j].i+1,m:d.mag?d.mag[H[j].i]:null});
+  mDop=null;
+  if(dopI.length){const D=[];dopI.forEach(i=>{const p=d.atoms[i].slice(1);D.push({e:d.atoms[i][0],p,i});
+      d.atoms.forEach((o,k)=>{if(o[0]!=='O')return;const v=mic(sub(o.slice(1),p),c,ic);if(len(v)<2.35&&!D.some(q=>q.i===k&&len(sub(q.p,add(p,v)))<.01))D.push({e:'O',p:add(p,v).map(x=>+x.toFixed(5)),i:k})})});
+    mDop=viewer.addModel(mk(D),'xyz'); mDop.selectedAtoms({}).forEach((a,j)=>a.properties={i:D[j].i+1,m:d.mag?d.mag[D[j].i]:null});}
+  style(); polys(); cellBox(); spinSurf(); facts(); hud();
+  $('tgSpin').setAttribute('aria-disabled',!d.mag); $('tgFade').setAttribute('aria-disabled',!dopI.length); $('isoRow').style.opacity=d.mag?1:.4;
+  viewer.setClickable({},true,a=>inspect(a));
+  viewer.setHoverable({},true,a=>{$('tip').textContent=a.elem+' #'+a.properties.i+(a.properties.m!=null?' · '+a.properties.m.toFixed(3)+' μB':'')},()=>{$('tip').textContent=''});
+  setView('r');
+}
+function style(){
+  const d=cur, fade=st.fade&&!!mDop, sh=st.poly?.7:1;
+  const sty=(el,op,dop)=>{const o={sphere:{radius:RAD[el]*(dop?1:sh),color:COL[el],opacity:op}};if(st.bonds)o.stick={radius:dop?.13:.09,color:COL[el],opacity:op};return o};
+  mHost.setStyle({},{});for(const el of ['Al','O'])mHost.setStyle({elem:el},sty(el,fade?.38:1,false));
+  if(mDop){mDop.setStyle({},{});for(const el of ['O','Fe','Ti','Ni'])mDop.setStyle({elem:el},sty(el,1,isDop(el)))}
+  viewer.removeAllLabels();
+  d.atoms.forEach((a,i)=>{if(isDop(a[0])) viewer.addLabel(a[0]+(d.mag?'  '+d.mag[i].toFixed(2)+' μB':''),{position:{x:a[1],y:a[2],z:a[3]},fontSize:13,fontColor:'white',backgroundColor:'#0b1130',backgroundOpacity:.8,borderColor:COL[a[0]],borderThickness:1,inFront:true,alignment:'bottomCenter',screenOffset:{x:0,y:-26}})});
+}
+function polys(){
+  shapes.forEach(s=>viewer.removeShape(s)); shapes=[];
+  if(!st.poly){viewer.render();return}
+  const d=cur,c=d.cell,ic=inv3(c), fade=st.fade&&!!mDop, spin=st.spin&&!!d.mag;
+  const O=d.atoms.filter(a=>a[0]==='O').map(a=>[a[1],a[2],a[3]]);
+  // one face mesh and one edge shape per group, so transparency sorts cleanly
+  const G={host:{va:[],na:[],fa:[],ed:[]},dop:{va:[],na:[],fa:[],ed:[],col:'#ffa040'}};
+  d.atoms.forEach(a=>{
+    if(a[0]==='O')return; const p=[a[1],a[2],a[3]];
+    const nb=O.map(o=>mic(sub(o,p),c,ic)).filter(v=>len(v)<2.35);
+    if(nb.length!==6)return; const V=nb.map(v=>add(p,v));
+    // faces of a (distorted) octahedron: triples that contain no trans pair
+    const tr=new Set();for(let i=0;i<6;i++){let far=-1,fd=0;for(let j=0;j<6;j++){const q=len(sub(V[i],V[j]));if(q>fd){fd=q;far=j}}tr.add(Math.min(i,far)+'-'+Math.max(i,far))}
+    const ok=(i,j)=>!tr.has(Math.min(i,j)+'-'+Math.max(i,j));
+    const g=isDop(a[0])?G.dop:G.host; if(isDop(a[0]))g.col=COL[a[0]];
+    for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(ok(i,j))g.ed.push([V[i],V[j],isDop(a[0])?COL[a[0]]:null]);
+    for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<6;k++){if(!(ok(i,j)&&ok(j,k)&&ok(i,k)))continue;
+      let A=V[i],B=V[j],C=V[k],n=cross(sub(B,A),sub(C,A));const ctr=sub(add(add(A,B),C).map(x=>x/3),p);if(dot(n,ctr)<0){[B,C]=[C,B];n=n.map(x=>-x)}
+      const l=len(n);n=n.map(x=>x/l);const b=g.va.length;[A,B,C].forEach(P=>{g.va.push({x:P[0],y:P[1],z:P[2]});g.na.push({x:n[0],y:n[1],z:n[2]})});g.fa.push(b,b+1,b+2)}
+  });
+  const P=v=>({x:v[0],y:v[1],z:v[2]});
+  const edges=(g,col,r,op)=>{if(!g.ed.length)return;const sh=viewer.addShape({color:col,opacity:op});g.ed.forEach(e=>sh.addCylinder({start:P(e[0]),end:P(e[1]),radius:r,color:e[2]||col,fromCap:1,toCap:1}));shapes.push(sh)};
+  // faded host: edges only; solid host: tinted faces + edges
+  if(G.host.fa.length){ if(fade) edges(G.host,'#3d5bb8',.012,.5); else {shapes.push(viewer.addCustom({vertexArr:G.host.va,normalArr:G.host.na,faceArr:G.host.fa,color:'#4f78ff',opacity:.3}));edges(G.host,'#9db4ff',.014,.9)} }
+  // dopant cages: faces only when the spin surface is off (it sits inside them)
+  if(G.dop.fa.length){ if(!spin) shapes.push(viewer.addCustom({vertexArr:G.dop.va,normalArr:G.dop.na,faceArr:G.dop.fa,color:G.dop.col,opacity:.42})); edges(G.dop,G.dop.col,.022,1) }
+  viewer.render();
+}
+function cellBox(){
+  if(!st.cell)return; const c=cur.cell, o=[0,0,0];
+  const P=[o,c[0],c[1],c[2],add(c[0],c[1]),add(c[0],c[2]),add(c[1],c[2]),add(add(c[0],c[1]),c[2])];
+  [[0,1],[0,2],[0,3],[1,4],[1,5],[2,4],[2,6],[3,5],[3,6],[4,7],[5,7],[6,7]].forEach(([i,j])=>shapes.push(viewer.addCylinder({start:{x:P[i][0],y:P[i][1],z:P[i][2]},end:{x:P[j][0],y:P[j][1],z:P[j][2]},radius:.025,color:'#8fa6ff',opacity:.7,fromCap:1,toCap:1})));
+}
+function spinSurf(){
+  surfs.forEach(s=>viewer.removeShape(s)); surfs=[];
+  const d=cur; if(!st.spin||!d.mag){viewer.render();return}
+  // Gaussian-smeared computed per-site moments (not a density grid)
+  const src=d.atoms.map((a,i)=>({p:[a[1],a[2],a[3]],m:d.mag[i],s:isDop(a[0])?.62:.5})).filter(q=>Math.abs(q.m)>.005);
+  const ctr=centroid(d), h=.16, R=5.2, n=Math.ceil(2*R/h)+1, org=ctr.map(x=>x-R);
+  const B=0.529177, vals=new Float32Array(n*n*n);
+  for(const q of src){const k=q.m/Math.pow(2*Math.PI*q.s*q.s,1.5), r=3.2*q.s;
+    const lo=q.p.map((x,ax)=>Math.max(0,Math.floor((x-r-org[ax])/h))), hi=q.p.map((x,ax)=>Math.min(n-1,Math.ceil((x+r-org[ax])/h)));
+    for(let i=lo[0];i<=hi[0];i++){const dx=org[0]+i*h-q.p[0];for(let j=lo[1];j<=hi[1];j++){const dy=org[1]+j*h-q.p[1];for(let l=lo[2];l<=hi[2];l++){const dz=org[2]+l*h-q.p[2];vals[(i*n+j)*n+l]+=k*Math.exp(-(dx*dx+dy*dy+dz*dz)/(2*q.s*q.s))}}}}
+  let txt='spin\nmoments\n1 '+org.map(x=>(x/B).toFixed(5)).join(' ')+'\n';
+  for(let ax=0;ax<3;ax++)txt+=n+' '+[0,1,2].map(b=>b===ax?(h/B).toFixed(6):'0.0').join(' ')+'\n';
+  txt+='1 0.0 '+ctr.map(x=>(x/B).toFixed(5)).join(' ')+'\n';
+  const parts=[];for(let i=0;i<vals.length;i++)parts.push(vals[i].toExponential(4));txt+=parts.join(' ');
+  const vol=new $3Dmol.VolumeData(txt,'cube'), iso=st.iso/1000;
+  surfs.push(viewer.addIsosurface(vol,{isoval:iso,color:'#ffd84a',opacity:.72,smoothness:4}));
+  if(src.some(q=>q.m<0))surfs.push(viewer.addIsosurface(vol,{isoval:-iso,color:'#b48cff',opacity:.8,smoothness:4}));
+  viewer.render();
+}
+function facts(){const F=FACTS[st.k];$('fTitle').textContent=F.t;
+  const dl=$('facts');dl.replaceChildren();for(const[a,b]of F.f){const t=document.createElement('dt');t.textContent=a;const u=document.createElement('dd');u.textContent=b;dl.append(t,u)}
+  // live Al-O bond lengths from the geometry itself
+  const d=cur,c=d.cell,ic=inv3(c),bl=[];d.atoms.forEach(a=>{if(a[0]!=='Al')return;d.atoms.forEach(o=>{if(o[0]!=='O')return;const r=len(mic(sub([o[1],o[2],o[3]],[a[1],a[2],a[3]]),c,ic));if(r<2.3)bl.push(r)})});
+  if(bl.length){bl.sort((x,y)=>x-y);const t=document.createElement('dt');t.textContent='Al–O (measured here)';const u=document.createElement('dd');u.textContent=bl[0].toFixed(3)+' / '+bl[bl.length-1].toFixed(3)+' Å';dl.append(t,u)}
+  $('fNote').textContent=F.n}
+function hud(){const els=[...new Set(cur.atoms.map(a=>a[0]))];$('hud').innerHTML=els.map(e=>`<span class="key"><i style="background:${COL[e]}"></i>${e}</span>`).join('')+(cur.mag&&st.spin?'<span class="key"><i style="background:#ffd166"></i>spin moment</span>':'')}
+function inspect(a){const b=$('inspect');b.style.display='block';const m=a.properties.m;
+  b.innerHTML='';const h=document.createElement('b');h.textContent=a.elem+'  #'+a.properties.i;b.append(h);
+  const lines=['x, y, z: '+[a.x,a.y,a.z].map(v=>v.toFixed(3)).join(', ')+' Å'];if(m!==null)lines.push('Site moment: '+m.toFixed(4)+' μB');
+  const p=[a.x,a.y,a.z],c=cur.cell,ic=inv3(c);const nn=cur.atoms.map(o=>len(mic(sub([o[1],o[2],o[3]],p),c,ic))).filter(r=>r>.1).sort((x,y)=>x-y);lines.push('Nearest neighbour: '+nn[0].toFixed(3)+' Å');
+  lines.forEach(t=>{const div=document.createElement('div');div.textContent=t;b.append(div)});
+}
+function tabs(){$('tabs').innerHTML=S.map(s=>`<button data-k="${s.k}" aria-pressed="${s.k===st.k}">${s.t}<small>${s.s}</small></button>`).join('')}
+function setView(v){
+  viewer.setView([0,0,0,0,0,0,0,1]);
+  if(v==='r'){viewer.zoomTo();viewer.rotate(-48,'x',0);viewer.rotate(18,'y',0);viewer.zoomTo();viewer.zoom(1.2,0)}
+  else if(v==='c'){viewer.zoomTo();viewer.zoom(1.3,0)}
+  else if(v==='a'){viewer.zoomTo();viewer.rotate(-90,'x',0);viewer.zoom(1.3,0)}
+  else if(v==='d'){if(mDop){viewer.zoomTo({model:mDop});viewer.rotate(-62,'x',0);viewer.rotate(24,'y',0);viewer.zoom(.8,0)}else{viewer.zoomTo();viewer.zoom(1.35,0)}}
+  viewer.render()}
+function init(){
+  viewer=$3Dmol.createViewer($('v'),{backgroundColor:'#081028',backgroundAlpha:1,antialias:true,cartoonQuality:6});
+  $('load').remove(); tabs();
+  ['poly','fade','spin','cell','bonds'].forEach(id=>$(id).checked=st[id]);
+  $('isoV').textContent=(st.iso/1000).toFixed(3);
+  build();
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.k=b.dataset.k;tabs();$('inspect').style.display='none';build()});
+  $('poly').onchange=e=>{st.poly=e.target.checked;style();polys();cellBox();spinSurf()};
+  $('fade').onchange=e=>{st.fade=e.target.checked;style();polys();cellBox();spinSurf()};
+  $('bonds').onchange=e=>{st.bonds=e.target.checked;style();viewer.render()};
+  $('cell').onchange=e=>{st.cell=e.target.checked;polys();cellBox();spinSurf()};
+  $('spin').onchange=e=>{st.spin=e.target.checked;polys();cellBox();spinSurf();hud()};
+  $('iso').oninput=e=>{st.iso=+e.target.value;$('isoV').textContent=(st.iso/1000).toFixed(3)};
+  $('iso').onchange=()=>spinSurf();
+  $('rot').onchange=e=>viewer.spin(e.target.checked?'y':false);
+  document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+}
+if(window.$3Dmol)init();else window.addEventListener('load',()=>window.$3Dmol?init():($('load').textContent='The 3D library did not load. Reload the page to try again.'));
+}
+</script>
+</body>
+</html>

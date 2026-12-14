@@ -1,0 +1,24 @@
+&control
+  calculation='scf', prefix='ref_nio', outdir='/tmp/cer/work/tmp', pseudo_dir='/usr/share/espresso/pseudo',
+  tprnfor=.true., tstress=.true., forc_conv_thr=1.0d-4, etot_conv_thr=1.0d-6, disk_io='low'
+/
+&system
+  ibrav=0, nat=2, ntyp=2, ecutwfc=60, ecutrho=480, nspin=2, occupations='smearing', smearing='mv', degauss=0.02
+  starting_magnetization(2)=0.5,
+  tot_magnetization=2
+/
+&electrons
+  conv_thr=1.0d-7, mixing_beta=0.4
+/
+ATOMIC_SPECIES
+  O 16.0 O.pz-kjpaw.UPF
+  Ni 58.693 Ni.pz-nd-rrkjus.UPF
+CELL_PARAMETERS angstrom
+  0.0000000000 2.0900000000 2.0900000000
+  2.0900000000 0.0000000000 2.0900000000
+  2.0900000000 2.0900000000 0.0000000000
+ATOMIC_POSITIONS angstrom
+  Ni 0.0000000000 0.0000000000 0.0000000000
+  O 2.0900000000 2.0900000000 2.0900000000
+K_POINTS automatic
+  6 6 6 0 0 0

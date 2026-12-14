@@ -1,0 +1,18 @@
+# Streitz-Mintmire (variable charge) alpha-Al2O3 smoke test
+units metal
+atom_style charge
+boundary p p p
+read_data corundum.data
+pair_style hybrid/overlay coul/streitz 12.0 wolf 0.31 eam/alloy
+pair_coeff * * coul/streitz AlO.streitz Al O
+pair_coeff * * eam/alloy AlO.eam.alloy Al O
+set type 1 charge 2.0
+set type 2 charge -1.333333
+fix qeq all qeq/slater 1 12.0 1e-6 100 coul/streitz
+compute q all property/atom q
+compute qO all reduce min c_q
+compute qAl all reduce max c_q
+thermo_style custom step pe press vol c_qAl c_qO
+fix br all box/relax tri 0.0 vmax 0.001
+minimize 1e-10 1e-10 2000 20000
+print "RESULT pe_per_Al2O3 $(pe/(atoms/5)) vol_per_atom $(vol/atoms) qAl $(c_qAl) qO $(c_qO) a $(lx/4) c $(lz)"

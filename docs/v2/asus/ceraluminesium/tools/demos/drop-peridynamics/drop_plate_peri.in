@@ -1,0 +1,54 @@
+# Ceraluminesium tools smoke test: corner-first drop of a monolithic ceramic plate
+# onto a rigid floor, bond-based peridynamics (PMB) in LAMMPS.
+# PLACEHOLDER material numbers (alumina-like textbook values) - not a design result.
+units           si
+boundary        s s s
+atom_style      peri
+atom_modify     map array
+neighbor        0.0005 bin
+
+variable dx     equal 0.0005          # particle spacing, m (0.5 mm)
+variable Lx     equal 0.030           # plate 30 x 30 x 2 mm
+variable Ly     equal 0.030
+variable Lz     equal 0.002
+variable rho    equal 3980            # kg/m^3
+variable E      equal 4.0e11          # Pa
+variable G0     equal 22.0            # J/m^2 fracture energy
+variable vdrop  index 5.42            # m/s  (1.5 m free fall)
+variable k      equal ${E}/(3*(1-2*0.25))
+variable delta  equal 3.015*${dx}
+variable c      equal 18*${k}/(PI*${delta}^4)
+variable s00    equal sqrt(5*${G0}/(9*${k}*${delta}))
+
+lattice         sc ${dx}
+region          plate block 0 ${Lx} 0 ${Ly} 0 ${Lz} units box
+create_box      1 plate
+create_atoms    1 region plate
+pair_style      peri/pmb
+pair_coeff      * * ${c} ${delta} ${s00} 0.25
+set             group all density ${rho}
+set             group all volume $(v_dx^3)
+
+# tilt so one corner leads (30 deg about x, then 30 deg about y) and lift above floor
+displace_atoms  all rotate 0.015 0.015 0.001 1 0 0 30 units box
+displace_atoms  all rotate 0.015 0.015 0.001 0 1 0 30 units box
+change_box      all boundary s s f z final -0.03 0.05 units box
+variable zmin   equal bound(all,zmin)
+displace_atoms  all move 0 0 $(-v_zmin+0.00005) units box
+velocity        all set 0 0 -${vdrop} units box
+
+# rigid floor: harmonic wall at z=0 (stiff penalty)
+fix             floor all wall/harmonic zlo -0.001 8.0e17 0.0 0.001 units box   # contact at z=0; PERI rmass=density so wall eps is per volume (1e8 J/m2 / dx^3)
+fix             nve all nve
+compute         dmg all damage/atom
+compute         dsum all reduce sum c_dmg
+compute         dmax all reduce max c_dmg
+variable        broken atom c_dmg>0.4
+compute         nb all reduce sum v_broken
+thermo_style    custom step time c_dmax c_dsum c_nb f_floor
+thermo          200
+timestep        1.0e-8
+dump            d all custom 500 dump.peri id x y z c_dmg
+run             4000
+run 0 post no
+print           "RESULT natoms $(count(all)) dmax $(c_dmax) n_dmg_gt_0p4 $(c_nb)"

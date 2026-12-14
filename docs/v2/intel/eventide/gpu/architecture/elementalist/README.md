@@ -1,0 +1,19 @@
+# Elementalist V2 (Xe5 · Intel 04A) — design notes
+
+Working notes from the "Design Elementalist V2" thread. Mirror of the Claude Doc
+"Elementalist: shader compile and GRF notes" (https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA).
+Only kept or proposed items are listed; dropped ideas are deleted.
+
+Status tags: **Kept** (Francis agreed) · **Proposed** (recommended, not yet confirmed) · **Open** (still being worked).
+
+| File | Topic |
+|---|---|
+| [shader-compile.md](shader-compile.md) | Real-world baseline, where compilation runs, compile-side levers |
+| [grf.md](grf.md) | Register file, dynamic pool, GRF-L4 backing tier |
+| [shader-performance.md](shader-performance.md) | Wave width, scalar path, multi-port issue, compaction |
+| [ipc.md](ipc.md) | Xe5 IPC research items |
+| [xve.md](xve.md) | Xe5 core layout and XVE for gaming |
+| [rtu5.md](rtu5.md) | RTU5 ray tracing unit |
+| [targets.md](targets.md) | V1 target check and the feed-gap fixes (pixel, texture, memory) |
+
+Order of work: shader compile → shader performance → IPC → XVE → RTU5 → feed gaps → rest of Elementalist → Elementalist as a whole.

@@ -1,0 +1,34 @@
+
+Core Ultra 500 — Eventide Family Overview
+← Back to Overview
+Product Family · High to Enthusiast
+The everyday
+Eventide flagship.
+Everything, at once — Compute Tile, full LP Island, Elementalist GPU, BionzXR, and the complete AFFINITY™ system.
+1
+Compute Tile + full LP Island
+1×
+Arc E1080 (X-suffix)
+256T
+HNPU AI
+Tile Composition
+Single Compute Tile with limited SPE cores
+Full Low Power Island — UHE + LPE
+Up to ×1 Arc® Elementalist E1080 (X-suffix only)
+Arc® Druid LP iGPU always present
+HNPU up to 256 TOPS + LPNPU always-on
+BionzXR media cores (up to 4)
+Full AFFINITY™ power system, Supersaver → Unleashed
+Z-Angle Memory + optional DDR6 expansion
+Built From
+Solar Eclipse (UHP) 
+→
+Venusmont (SPE) 
+→
+Elementalist GPU 
+→
+Arc Druid 
+→
+Thread Director 
+→
+The everyday Eventide experience. Flagship laptop tier.

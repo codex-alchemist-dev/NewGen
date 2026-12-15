@@ -1,0 +1,3 @@
+# Progress
+Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 Kache Kore · 05 ZAM + MC · 06 Elementalist · 07 Druid · 08 2D Kanvas · 09 XeSS stack · 10 HNPU · 11 LPNPU · 12 GNA · 13 IPU · 14 BionzXR + MFX · 15 Display · 16 I/O · 17 Killer S1 · 18 PSM/Pluton · 19 Klangkerne/Sonoral/AcoustX/SoRT · 20 FOveros 2.0 fabric · 21 Missing tiles survey · then loop: speculation round 2 on every tile
+- [ ] 01 CPU cores (in progress)

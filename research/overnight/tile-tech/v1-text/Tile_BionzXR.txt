@@ -1,0 +1,180 @@
+
+BionzXR — Eventide Deep Dive
+← Back to Overview
+Media Engine · QuickSync BionzXR · Intel × Sony · Intel 06E
+Camera-Grade.
+Codec-Complete.
+ The first camera-grade transcoder in a consumer mobile APU, co-engineered between Intel QuickSync and Sony's BionzXR team. Hardware-native support for AV2 encode, ProRes burst recording, and 8K cinema workflows — bridging professional imaging and consumer silicon.
+Intel × Sony
+World-First AV2 Encode
+8K ProRes
+Intel 06E
+VRV1/VRV2 Native
+8×
+BionzXR Cores
+8K120
+ProRes Encode
+8K240
+AV1 Encode
+1st
+AV2 Hardware
+BionzXR Heritage
+ Sony's imaging processors trace back two decades. What started as 
+BIONZ
+ in 2004 camcorders evolved into the industry standard for α-series cameras.
+1
+BIONZ
+2004 — Native processing engine in pro/semi-pro camcorders. Tone mapping, color science foundation.
+2
+BIONZ X
+2014 — Standard ISP in α7 III–α7R IV era. Real-time RAW processing, 12MP/s burst, Real-Time Tracking AF.
+3
+BionzXR
+2021–present — α1, α7S III, Cinema Line FX3. 14-stop dynamic range, advanced AF/AE, 4K240 & 8K60 native capture.
+ The 
+engineering challenge
+: miniaturize that silicon intelligence into a co-designed tile running inside an Intel APU package without compromising latency or power efficiency.
+QuickSync Reimagined
+ Intel's QuickSync video pipeline has delivered fixed-function hardware encode/decode since Sandy Bridge. The 
+BionzXR co-design
+ extends that proven foundation.
+A
+AV2 Encode (World-First)
+Zero prior hardware implementations. BionzXR & QuickSync jointly implemented entropy coding, RDO, and temporal analysis at full gate count.
+B
+H.266/VVC Hardware
+Complex entropy coding pipelines — competitive advantage over software-only stacks. Part of Sony cinema IP flow.
+C
+ProRes (Apple Exclusive → Intel First)
+Traditionally silicon-locked to Apple. BionzXR unlocks 8K ProRes HQ encode for PC & mobile workflows.
+ The result: a 
+codec-complete
+ media engine that respects both camera ISP intelligence and software transcoding demands.
+Codec Support Matrix
+Codec
+Encode
+Decode
+Max Resolution / Framerate
+Status & Notes
+AV2
+✓
+✓
+8K240
+World-First
+AV1
+✓
+✓
+8K240
+Full profile suite
+VRV1
+✓
+✓
+8K120 stereo
+VR-optimized AV1
+VRV2
+✓
+✓
+8K120 stereo
+VR-optimized AV2
+H.266/VVC
+✓
+✓
+8K60
+Main 10 profile
+H.265/HEVC
+✓
+✓
+8K60
+10-bit native
+H.264/AVC
+✓
+✓
+4K120
+Baseline → High
+ProRes
+✓
+✓
+8K120
+First Non-Apple
+ProRes RAW
+✓
+✓
+6K120
+Sony camera direct
+VP9
+✓
+✓
+4K120
+Profile 0 & 2
+VP8
+—
+✓
+4K60
+Legacy support
+MPEG-4 AVC
+✓
+✓
+1080p60
+Part 2 simple
+VC-1
+—
+✓
+1080p60
+Advanced profile
+Sony Camera Integration
+ When a Sony α-series camera is tethered via 
+USB-C or Thunderbolt 5
+, the IPU 8.2 and BionzXR tile establish a direct RAW pipeline. Uncompressed sensor frames arrive to the media engine with full ISP parameters — white balance, color matrices, lens distortion correction — inherited from the camera body. Real-time processing enables cinema-grade workflows that were previously desktop-only.
+①
+RAW Sensor Feed
+②
+BionzXR ISP
+③
+Hardware Encode
+④
+Storage / Stream
+Real-world use cases:
+Cinema Capture & Edit:
+ ProRes 8K@120fps recording directly to NVMe SSD, bypassing proprietary camera codecs entirely.
+Live Streaming:
+ 8K AV1 @ 240fps encoding for Dolby Vision HDR workflows, zero-latency monitoring.
+Multi-Camera Setup:
+ Synchronous tethering of 4× α1 cameras, all feeding a single IPU 8.2 transcode farm.
+RAW Archiving:
+ ProRes RAW 6K@120fps native encode for long-term professional archival.
+VRV1 & VRV2: Latency-Optimized Codecs
+VRV1
+ Intel's latency-optimized variant of AV1, designed specifically for the VR video pipeline. Implements stereo Basis Vector Hierarchy (BVH) encoding, foveal compression, and dynamic quantization zones to match gaze tracking data in real time.
+• Max 8K120 stereo (4K240 per eye)
+• Encode latency: <8ms @ 1080p120
+• Native Arc GPU interop
+• Dolby Vision HDR ready
+VRV2
+ Next-generation VR codec built on AV2 entropy coding and advanced RDO. VRV2 adds predictive frame interpolation for head motion compensation, reducing perceived motion-to-photon latency even further.
+• Max 8K120 stereo (4K240 per eye)
+• Encode latency: <6ms @ 1080p120
+• Predictive motion compensation
+• Arc GPU direct link
+Why day-one native hardware support matters:
+ VR content creation pipelines depend on sub-10ms encode latency for interactive streaming and live photogrammetry. Software stacks cannot guarantee this. Day-one hardware support in BionzXR means developers building volumetric capture systems and live XR experiences have a stable target from launch.
+Power & Process Technology
+Process Node
+Intel 06E
+ Same as LPNPU and LPE island. The 06E node was chosen for BionzXR because video encode workloads exhibit memory bandwidth patterns and thermal headroom characteristics that scale better on 06E than on 04A — particularly during burst encode sessions (8K240 AV2 sustained for >30 seconds).
+Die Size & TDP
+42 mm²
+ BionzXR occupies ~3.2% of total AP die area. Per-core power efficiency: 1.2 mW/MHz during 1080p120 AV2 encode. Full tile can sustain 18W peak without thermal throttle on APU's shared heat spreader.
+ The 06E placement also allows direct copper connections to the IPU 8.2 L3 cache, reducing memory latency for entropy tables and motion vector lookups — critical for real-time ProRes RAW @ 6K120 workflows where buffer underruns are fatal.
+Core Use Cases
+🎬
+Cinema Capture & Edit
+ProRes 8K@120fps directly from Sony α1 or FX3 to SSD. Zero transcoding needed — final delivery codec ready on ingest.
+🌐
+Live Streaming
+8K AV1 @ 240fps with Dolby Vision HDR, enabling ultra-low-latency broadcast and volumetric streaming for sports & concerts.
+🥽
+VR Content Creation
+VRV1/VRV2 native encode with <6ms latency — volumetric capture, light field streaming, and real-time photogrammetry.
+📸
+Professional Photography Tethering
+Tethered α7R V RAW workflows with on-the-fly ProRes encoding for color grading preview — monitor on Arc GPU, record to SSD.

@@ -1,0 +1,20 @@
+{
+ "A_mm2": 2.5,
+ "steady_K_per_W": 1.2251385940805282,
+ "cycle8ms_duty0.125": {
+  "peak_K_per_W": 0.6397499407507968,
+  "burst_power_multiplier": 1.91502728807248
+ },
+ "cycle8ms_duty0.375": {
+  "peak_K_per_W": 0.8615779123310158,
+  "burst_power_multiplier": 1.4219707545262992
+ },
+ "cycle40ms_duty0.125": {
+  "peak_K_per_W": 0.8564651799612228,
+  "burst_power_multiplier": 1.4304593143366287
+ },
+ "cycle40ms_duty0.375": {
+  "peak_K_per_W": 1.0136747466147655,
+  "burst_power_multiplier": 1.2086111429449735
+ }
+}

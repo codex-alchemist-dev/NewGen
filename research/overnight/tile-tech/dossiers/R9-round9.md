@@ -16,3 +16,20 @@ Status: all PROPOSED. Script sims/round9_batch1.py (+ .out.txt). A = assumption.
 | C54 | DS4 iDP-O optical link | 8K at 240 Hz and 4K at 1,000 Hz (30 bpp raw) both need ~240-250 Gbps. | Beyond copper DP80 without DSC; an optical link is justified. Dock. |
 
 Still unchecked after batch 1: A2, B1-B3, C2, D1, T1, T3, A1', L1/L2, K2, K3, Z1, Z3-Z7, R3-3, E2, E3, N4-N8, I1-I4, B1'-B3', DS1-DS3, S2-S4, F2/F4/R3-5, F5. Batch 2 next.
+
+## Batch 2 (sims/round9_batch2.py + .out.txt)
+
+| Check | Items | Result | Verdict |
+|---|---|---|---|
+| C55 | K3 Belady-trained replacement | **Trace sim**, 4,096-line cache, 200k accesses. LRU vs OPT hit rate: Zipf 58.7 vs 74.7%; scan + hot set 36.4 vs 57.6%; loop larger than the cache 0.0 vs 79.9%. | The gap is real (16-80 points). Learned policies (Hawkeye/Mockingjay) recover ~30-60% of it. Holds. Both. |
+| C56 | A2 Hot-State Handoff; B3 Continual Flow; C2 Loop Lock; D1 ISA-uniform UHE | Handoff moves 64-512 KB in 43-341 ns at 6 GHz (≪ 1 ms slot). CFP gives a ~1-2k effective window from a 128-512 ROB (ASPLOS'04 precedent). Loop Lock cuts core energy on loop code by 12-18% (A: 60% residency). Double-pumped AVX-512 = full ISA at half peak, +5-8% area (Zen 4 precedent). | All hold. B1 P-SMT and B2 Constable rest on published results (Constable +5.1%/+8.8% SMT). |
+| C57 | T1 Foresight; T3 Context Vault; L1/L2 retention + mailbox | Predictor ~50 MMAC/s (~25 µW). Vault 5.8-23 MB for 372 cores × 4 contexts. 256 KB retention ~0.13 mW. | Hold; all battery-friendly. |
+| C58 | K2 Kache Lanes; Z1; Z3-Z7; R3-3 | Way quotas in 3-6% steps (CAT/MBA precedent). Stack cores 2-5 mm² per base die = 1.2-3% of the 166 mm² ZAM die. In-stack bulk zero: 2 GB per ~0.4 ms per stack, off-fabric. Z1 IGZO stays a note: decided 06E-M kept, and IGZO density can't reach 2 TB. | Hold (Z1 = note only). |
+| C59 | E2 Gaze-Stage Render Map; DS2 foveated transport | Stage areas (A: fovea 5% full, mid 25% at 1/4, edge 70% at 1/16) → 16% of full-res shading and link payload (6.4×). | Holds; the stage fractions need CRT-VR's real map. |
+| C60 | E3 frame-deadline DVFS | 20 / 40% slack → −36 / −64% dynamic energy (V ∝ f, upper bound; the Vmin floor caps it). | Holds. Battery-led. |
+| C61 | N4 MX/ternary; N5 Loihi Lane; N6 802.11bf; N7/N8 GNA analog FE | 70B weights: MXFP4 37 GB, MXFP6 55 GB, ternary 14 GB. Spiking lane ~0.1-1 mW; Wi-Fi sensing +1-5 mW DSP; analog filterbank ~10-50 µW vs 0.5-1 mW digital. | Hold. Battery for N5-N8. |
+| C62 | I1 PCIe tether; I2 event lane; B1' JPEG AI; B3' genlock | 50 MP@120 RAW = 72 Gbps, 200 MP@30 = 84 Gbps. Event lane 32 Gbps peak. JPEG AI ~2 TMAC per 4K image, so it runs on NPU/XMX-class engines, not a fixed codec. Genlock <1 µs skew. | Hold; B1' re-scoped to an NPU lane. |
+| C63 | DS1 Puretone Mapper | 4K@240 × 6 primaries × ~20 ops ≈ 239 Gop/s per pipe. | Fixed-function sized, fine. |
+| C64 | S2 Live Proxy; S3 Motion Cue; S4 Room Fit; F2/F4/R3-5; F5 | Proxy 35M voxel/s; Motion Cue 3 MMAC/s; Room Fit offline. Spare colours 6% ring area; topology swap <1 µs. Comb standby seed fits the 0.5 W floor only at ≤5 mW (vs full comb 1-2 W). | Hold; F5 needs a ≤5 mW seed laser. |
+
+**Round 9 result:** every row in INDEX now has a check (C1-C64).

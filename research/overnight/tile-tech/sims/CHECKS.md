@@ -63,3 +63,13 @@ Scaling rule for every CACTI result here: CACTI 7's smallest node is 22 nm. I co
 | C52 | A3' Ember Link | analytic | 1 Gbps at 1-2 pJ/bit = 1-2 mW | Fits floor |
 | C53 | F3 Comb Clock | analytic | ~10 fs vs 1-2 ps electrical, 0.005% UI at 5 GHz | Jitter margin |
 | C54 | DS4 iDP-O | analytic | 8K240 / 4K1000 raw ~240-250 Gbps | Optical justified |
+| C55 | K3 Belady replacement | **trace sim** 4,096 lines, 200k refs (sims/round9_batch2.py) | LRU vs OPT: Zipf 58.7/74.7, scan+hot 36.4/57.6, loop 0/79.9 % | Gap real; learned policies recover 30-60% |
+| C56 | A2, B3, C2, D1 (+B1/B2 published) | analytic | handoff 43-341 ns; CFP ~1-2k window; Loop Lock -12-18%; AVX-512 double-pump +5-8% area | Hold |
+| C57 | T1, T3, L1/L2 | analytic | ~25 uW predictor; vault 5.8-23 MB; retention 0.13 mW | Hold |
+| C58 | K2, Z1, Z3-Z7, R3-3 | analytic | 3-6% quota steps; stack cores 1.2-3% base die; bulk zero 0.4 ms/2 GB/stack | Hold; Z1 note only |
+| C59 | E2, DS2 | analytic | 16% shading/payload (6.4x), assumed stage fractions | Hold |
+| C60 | E3 | analytic | 20/40% slack -> -36/-64% dyn energy (upper bound) | Hold |
+| C61 | N4-N8 | analytic | MXFP4 37 GB/70B; spiking 0.1-1 mW; 802.11bf +1-5 mW; analog FE 10-50 uW | Hold |
+| C62 | I1, I2, B1', B3' | analytic | RAW 72-84 Gbps; events 32 Gbps; JPEG AI ~2 TMAC/4K image | B1' -> NPU lane |
+| C63 | DS1 | analytic | ~239 Gop/s per pipe | Fine |
+| C64 | S2-S4, F2/F4/R3-5, F5 | analytic | trivial loads; spare colours 6%; seed laser must be ≤5 mW | Hold |

@@ -31,41 +31,41 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |
 |---|---|---|---|---|---|---|
 | A1 | Solar Eclipse | V8 Redline: sub-ms firing cycle (1 ms adds +6.8 K vs +39 K at 8 ms) | Extends V1 V8 HyperBOOST (8–40 ms) | S | C6, C14 + round-1 FV sim | dock |
-| A2 | Solar Eclipse | Hot-State Handoff: a thread hops cores each slot with warm state | Extends V1 V8 HyperBOOST | S | — | dock |
+| A2 | Solar Eclipse | Hot-State Handoff: a thread hops cores each slot with warm state | Extends V1 V8 HyperBOOST | S | C56 | dock |
 | A3 | Solar Eclipse | Razor Edge timing-error guardband reclaim | New | G/S | C48 | both |
 | R2-CPU-1 | Solar Eclipse | Crossplane Power: firing order alternates banks across power phases | Extends V1 Mustang firing pattern | G/S | C6 | dock |
-| B1 | Sunset Cove | P-SMT Shadow Threads | Extends V1 dual disjoint-port SMT | S | — | both |
-| B2 | big cores | Constable load elimination (+5.1%, +8.8% SMT) | New | G | — | both |
-| B3 | big cores | Continual Flow ROB | New (Intel lineage) | G | — | both |
+| B1 | Sunset Cove | P-SMT Shadow Threads | Extends V1 dual disjoint-port SMT | S | C56 | both |
+| B2 | big cores | Constable load elimination (+5.1%, +8.8% SMT) | New | G | C56 | both |
+| B3 | big cores | Continual Flow ROB | New (Intel lineage) | G | C56 | both |
 | C1 / R3-1 | Venusmont | Hardware Task Rings (40–100× finer task grain) | New | S | analytic | both |
-| C2 | Venusmont | Loop Lock | New | S | — | both |
-| D1 | Lunar Eclipse | ISA-uniform UHE (AVX-512 over 256-bit) | **Touches V1 spec line (AVX-512 struck on UHE)**: Francis only | S | — | both |
+| C2 | Venusmont | Loop Lock | New | S | C56 | both |
+| D1 | Lunar Eclipse | ISA-uniform UHE (AVX-512 over 256-bit) | **Touches V1 spec line (AVX-512 struck on UHE)**: Francis only | S | C56 | both |
 | D2 | LP Island | Per-core LDO rails | New | G | C47 | battery |
 | E1 | Darkmont | Whisper NTV mode (~2–5× energy/op) | New | G | C17 | both |
-| T1 | HWTD | Two-Speed Foresight (LPNPU trains, director predicts) | Extends V1 HWTD + decided director cores | S | — | both |
+| T1 | HWTD | Two-Speed Foresight (LPNPU trains, director predicts) | Extends V1 HWTD + decided director cores | S | C57 | both |
 | T2 / R5-2 | HWTD | Dispatch Ledger fast path (keeps <100 ns p99 in storms; ≤60 ns director service) | Extends V1 HWTD + decided director cores | G/S | C23 | both |
-| T3 | HWTD | Context Vault | New | S | — | battery |
+| T3 | HWTD | Context Vault | New | S | C57 | battery |
 | T4 / R2-HWTD-1 / R3-2 | HWTD | Thermal Twin, one per director core | New | S | C10 | both |
-| A1' | AFFINITY | Jank Ledger (measured smoothness) | Extends V1 "smoothness first" | S | — | both |
+| A1' | AFFINITY | Jank Ledger (measured smoothness) | Extends V1 "smoothness first" | S | C60 | both |
 | A2' | AFFINITY | Lane Dimmer (photonic lane power) | Extends V1 "dark fiber leaks nothing" | S | real ring costs | battery |
 | A3' | AFFINITY | Ember Link (copper always-on path) | Extends V1 copper fallback | S | C52 | battery |
-| L1 / L2 | LP Island | Island retention SRAM; Island Mailbox | New | S | — | battery |
+| L1 / L2 | LP Island | Island retention SRAM; Island Mailbox | New | S | C57 | battery |
 | K1 | Kache | Sector Tags + Tag Lens (22 MB tags) | New | S | C3, C16 | both |
-| K2 | Kache | Kache Lanes (per-client quotas) | New | S | — | both |
-| K3 | Kache | Belady-trained replacement | New | G | — | both |
+| K2 | Kache | Kache Lanes (per-client quotas) | New | S | C58 | both |
+| K3 | Kache | Belady-trained replacement | New | G | C55 | both |
 | K4 | Kache | Still Kache (IGZO retention in Supersaver) | Extends decided IGZO tiers | S | C45 | battery |
 | K5 / K6 | Kache | Compute lanes; two-level compressed residency (~1.5× hot, ~2.8× cold) | Extends V1 "cache-latency DRAM" | S | C15 | both |
-| Z1 | ZAM | IGZO "Cool Stack" (alternative to decided 06E-M) | Alternative to a decided item: Francis only | S | — | both |
+| Z1 | ZAM | IGZO "Cool Stack" (alternative to decided 06E-M) | Alternative to a decided item: Francis only | S | C58 | both |
 | R4-4 | ZAM/AFFINITY | Supersaver floor route: 06E-M ≥10× retention + TCSR + Still Kache + root-only HWTD | Keeps V1 0.5 W floor + decided 2 TB | S | C18 | battery |
 | R4-5 | Package power | Bus-to-Die IVR: single-stage on-package regulation from 12–20 V bus, ≥88% (B6c 103.4 °C at 2 kW; 85% = 106 °C, over) | Fills layer between V1 PowerVia and V1 power-delivery dock | G/S | C20, C21, C21b, C21c (92% → 100.3 °C, 95% → 98.1 °C) | dock |
 | Z2 / R2-ZAM-1 | ZAM | Cool Bank Steering + Thermal Fence (≤95 °C) | New | G | **C11 Ramulator2** | dock |
-| Z3 | ZAM | ZAM Decode Engines | Extends V1 "compute logic with DRAM stacks" | S | — | both |
-| Z4 / Z5 / Z6 / Z7 | ZAM | Bulk-move/zero; HW tiering; inline compression; QoS classes | Extends V1 MC / per-tile priority | G/S | — | both |
-| R3-3 | ZAM | Stack cores in each base die (8/6/4/2 ladder) | Extends decided base-die logic | S | — | both |
+| Z3 | ZAM | ZAM Decode Engines | Extends V1 "compute logic with DRAM stacks" | S | C58 | both |
+| Z4 / Z5 / Z6 / Z7 | ZAM | Bulk-move/zero; HW tiering; inline compression; QoS classes | Extends V1 MC / per-tile priority | G/S | C58 | both |
+| R3-3 | ZAM | Stack cores in each base die (8/6/4/2 ladder) | Extends decided base-die logic | S | C58 | both |
 | ZAM-256 | ZAM | "8-high, 4-tier ZAM" route to 256 GB/stack | Route to decided 2 TB | S | analytic | both |
 | E1 | Elementalist | Live GPU Handoff E1080→Druid at a frame boundary | New | S | C46 | both |
-| E2 | Elementalist | Gaze-Stage Render Map (CRT-VR stages) | New | S | — | both |
-| E3 | Elementalist | Frame-deadline DVFS from the Jank Ledger | Extends decided HWTD clocks | S | — | battery |
+| E2 | Elementalist | Gaze-Stage Render Map (CRT-VR stages) | New | S | C59 | both |
+| E3 | Elementalist | Frame-deadline DVFS from the Jank Ledger | Extends decided HWTD clocks | S | C60 | battery |
 | D1'–D4 | Druid | Tile Memory mode; shared BVH8 (**touches V1 "BVH2"**); Ember state; ReSTIR-lite | Extends V1 Druid | G/S | C13 (V1 consistent) | battery |
 | K1'–K6' | 2DKR | Glass Unit (inline), vector scanline, SDF corners, damage-only, linear FP16, Fluid Layer | Extends V1 2DKR | S | C9 | battery |
 | R5-1 | XeSS/Display | Event Overlay: event sprites on overlay plane at display rate (~4 ms click-to-feedback) | Extends V1 XeLL Pro+; uses decided overlay planes + HID path | S | C22 | both |
@@ -74,29 +74,29 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 | battery |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** | both |
 | N3 | HNPU/ZAM | Prefill on HNPU, decode in ZAM | New | S | C50 | both |
-| N4 | HNPU | MX / ternary formats (match XMX5) | Extends V1 precisions | G | — | both |
-| N5 | LPNPU | Loihi Lane (neuromorphic always-on) | New (Intel lineage) | S | — | battery |
-| N6 | SONAR | 802.11bf sensing | Extends V1 SONAR | G/S | — | battery |
-| N7 / N8 | GNA 5.0 | Analog feature front-end; anti-spoof voice ID | Extends V1 GNA | S | — | battery |
-| I1–I4 | IPU | PCIe tether; event lane; sensor-side AI cam; neural ISP | Extends V1 IPU 8.2 | G/S | — | both |
+| N4 | HNPU | MX / ternary formats (match XMX5) | Extends V1 precisions | G | C61 | both |
+| N5 | LPNPU | Loihi Lane (neuromorphic always-on) | New (Intel lineage) | S | C61 | battery |
+| N6 | SONAR | 802.11bf sensing | Extends V1 SONAR | G/S | C61 | battery |
+| N7 / N8 | GNA 5.0 | Analog feature front-end; anti-spoof voice ID | Extends V1 GNA | S | C61 | battery |
+| I1–I4 | IPU | PCIe tether; event lane; sensor-side AI cam; neural ISP | Extends V1 IPU 8.2 | G/S | C62 | both |
 | R2-IPU-1 | IPU | Read "1 GB eSRAM" as stacked IGZO gain-cell tiers | Reading of V1 wording: Francis only | S | **C1 CACTI** | battery |
-| B1'–B3' | BionzXR | JPEG AI lane; CRT-VR foveated VRV; multi-cam genlock | Extends V1 BionzXR | S | — | both |
+| B1'–B3' | BionzXR | JPEG AI lane; CRT-VR foveated VRV; multi-cam genlock | Extends V1 BionzXR | S | C62 | both |
 | M1 / M2 | MFX | Display-direct decode (~22–38 mW at 4K60); AV2 film grain + HDR metadata | Extends V1 AV2 | G | C25 | battery |
-| DS1 | Display | Puretone Mapper (per pipe) | Extends V1 96-bit / Puretone | S | — | both |
-| DS2 / DS3 | Display | Foveated transport; VRV2 display profile | Extends V1 VRV2 | S | — | both |
+| DS1 | Display | Puretone Mapper (per pipe) | Extends V1 96-bit / Puretone | S | C63 | both |
+| DS2 / DS3 | Display | Foveated transport; VRV2 display profile | Extends V1 VRV2 | S | C59 | both |
 | R2-DISP-1 | Display | VDC-6P six-primary stream codec (~6:1, pure-tone escape) | New | S | C8 | both |
 | DS4 / IO2 | Display/I/O | iDP-O optical link; Dock Light Port | New | S | C54 | dock |
 | IO1 / IO3 / IO4 / IO5 | I/O | PCIe 7.0; CXL dock memory; storage→ZAM direct; fabric-wide QoS | Extends V1 I/O | G/S | C49 | both |
 | W1–W4 | Killer S1 | Wi-Fi 8; NTN Sky Link; trusted proximity; deterministic slot (rTWT/MAPC, ≤1 ms jitter) | Extends V1 S1 | G/S | C26 | battery |
 | P1–P5 / R3-9 | PSM | PQC EGP; Caliptra; RoT core per tile (HW ML-DSA, MAC on wake); PUF keys; Kache side-channel fence | Extends V1 Pluton 2.1 + EGP | G/S | C24 | both |
 | S1 / R3-4 | Klangkerne | Wave Lane, one per SoRT cluster (~4–41 mW) | Answers V1 Sonoral design debts 01/02 | S | C4 | both |
-| S2 | Klangkerne | Live Proxy re-decimation | Answers V1 debt 02 | S | — | both |
-| S3 | Klangkerne | Motion Cue (front/back) | Complements V1 photogrammetry HRTF (debt 03) | G/S | — | both |
+| S2 | Klangkerne | Live Proxy re-decimation | Answers V1 debt 02 | S | C64 | both |
+| S3 | Klangkerne | Motion Cue (front/back) | Complements V1 photogrammetry HRTF (debt 03) | G/S | C64 | both |
 | S4 / S5 | Klangkerne | Room Fit; Sweet Spot Follow (crosstalk cancellation) | New | G | C51 | battery |
 | R2-AUD-1 | Klangkerne | Schroeder-adaptive crossover per zone | Extends V1 180 Hz Tiefton | G | C7 (V1 180 Hz confirmed) | both |
 | F1 | FOveros 2.0 | Wavelength Follow + Still Rings (tuning 0.2–1.6 fJ/bit) | Enables decided ~10 fJ/bit | S | C5 | both (battery-critical) |
 | F2–F4 / R3-5 | FOveros 2.0 | Topology Profiles; Comb Clock; Spare Colours; ring banks as cores | Extends V1 / decided fabric | S | C53 | both |
-| F5 | FOveros 2.0 | Comb standby seed (touches 0.5 W battery floor) | Question for Francis | S | — | battery |
+| F5 | FOveros 2.0 | Comb standby seed (touches 0.5 W battery floor) | Question for Francis | S | C64 | battery |
 
 ## Already covered by V1 or decided V2 work: NOT proposed (do not re-propose)
 - Using the idle iGPU's RTU for audio. V1 Sonoral rejected it on the record.

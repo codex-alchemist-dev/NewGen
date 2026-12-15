@@ -1,0 +1,56 @@
+== K3 Belady-trained replacement: trace sim, 3 mixes, cache 4096 lines ==
+  zipf     : LRU  58.7%  Belady(OPT)  74.7%
+  scan+hot : LRU  36.4%  Belady(OPT)  57.6%
+  loop     : LRU   0.0%  Belady(OPT)  79.9%
+  (published Hawkeye/Mockingjay learned policies recover ~30-60% of the LRU->OPT gap)
+== A2 Hot-State Handoff (Solar Eclipse) ==
+  move 64 KB warm state at 256 B/clk over shared L2/Kache: 256 clk = 43 ns at 6 GHz (slot ~1 ms A)
+  move 512 KB warm state at 256 B/clk over shared L2/Kache: 2048 clk = 341 ns at 6 GHz (slot ~1 ms A)
+== B3 Continual Flow ROB ==
+  CFP precedent (Srinivasan ASPLOS'04): 128-entry ROB + slice buffer ~ behaves like 1-2k window on misses; big-core ROB 512->effective ~2k without 4x CAM area
+== C2 Loop Lock (Venusmont) ==
+  front end 20% of core energy, gated during locked loops (A 60% residency): -12% core energy on loop code
+  front end 30% of core energy, gated during locked loops (A 60% residency): -18% core energy on loop code
+== D1 ISA-uniform UHE (AVX-512 on 256-bit datapath) ==
+  double-pumped 512-bit = half peak FLOP/clk of native but same ISA; precedent Zen 4. Area +~5-8% for 512-bit regs/masks (A)
+== T1 Two-Speed Foresight ==
+  LPNPU predictor 50k MAC per decision x 1k decisions/s = 50 MMAC/s -> ~25 uW at 0.5 pJ/MAC; director applies table in <10 ns
+== T3 Context Vault ==
+  4 KB per thread context x 10k switches/s = 40 MB/s per core (trivial); vault 372 cores x 4 ctx x 4 KB = 5.8 MB
+  16 KB per thread context x 10k switches/s = 160 MB/s per core (trivial); vault 372 cores x 4 ctx x 16 KB = 23.2 MB
+== L1/L2 Island retention SRAM + mailbox ==
+  256 KB retention at ~0.5 mW/MB (A, low-V retention) = 0.13 mW; fits Supersaver floor
+== K2 Kache Lanes ==
+  4 GB / 64 B = 67M lines; way-partition 16-32 ways -> 3-6% quota steps; set-sampling monitors <0.1% area (precedent Intel CAT/MBA)
+== Z1 IGZO Cool Stack vs decided 06E-M ==
+  alternative only; decided 06E-M kept (C29 shows 10x retention removes refresh cliff); IGZO DRAM density ~3-4x below DRAM today (A) -> 2 TB not reachable; keep as note
+== Z3-Z7 + R3-3 ZAM base-die logic ==
+  stack cores 2 mm2 per base die x 8 = 16 mm2 of 06E base area; base die 13.84x12 = 166 mm2 -> 1.2% each
+  stack cores 5 mm2 per base die x 8 = 40 mm2 of 06E base area; base die 13.84x12 = 166 mm2 -> 3.0% each
+  bulk zero at 5.3 TB/s/stack internal: 2 GB zeroed in ~0.4 ms/stack without crossing the fabric
+  inline compression 1.46-2.84x (C15) multiplies effective capacity/BW; QoS classes = arbitration table only
+== E2 Gaze-Stage Render Map ==
+  shading cost 16% of full-res -> 6.4x fewer shaded px
+== E3 frame-deadline DVFS ==
+  20% frame slack -> run at 80% f, dynamic energy ~64% (−36%)
+  40% frame slack -> run at 60% f, dynamic energy ~36% (−64%)
+== N4 MX / ternary on HNPU ==
+  MXFP4: 70B weights 37 GB
+  MXFP6: 70B weights 55 GB
+  ternary 1.58: 70B weights 14 GB
+== N5 Loihi Lane ==  spiking always-on keyword/gesture ~0.1-1 mW (precedent Loihi 2, Akida); fits Supersaver
+== N6 802.11bf sensing ==  CSI at 100 Hz on an associated link: radio already on; added DSP ~1-5 mW (A)
+== N7/N8 GNA analog front-end ==  analog MFCC/filterbank ~10-50 uW (precedent: analog FE KWS chips) vs ~0.5-1 mW digital
+== I1 IPU PCIe tether ==
+  50 MP @120 12-bit RAW: 72 Gbps
+  200 MP @30 14-bit RAW: 84 Gbps
+== I2 event lane ==  1 Gev/s x 32 bit = 32 Gbps peak, typical 10-100 Mev/s
+== B1' JPEG AI ==  decoder ~200-300 kMAC/px (A, JPEG AI CfP class) -> 4K = ~2.5 TMAC per image; HNPU/XMX-class needed, not a fixed codec
+== B3' genlock ==  shared trigger <1 us skew vs frame 8 ms: trivial
+== DS1 Puretone mapper ==  4K@240 x 6 primaries x ~20 ops = 239 Gop/s per pipe
+== DS2 foveated transport ==  stages above -> link payload 16% of full
+== S2 Live Proxy ==  re-decimate destroyed geometry: 576k voxels/30 m (dossier) updated at 60 Hz = 35M voxel/s: trivial
+== S3 Motion Cue ==  dITD/dθ gain per source x 64 sources x 48k = 3 MMAC/s: trivial
+== S4 Room Fit ==  sweep + 4 mics, 1-2 s measurement, fit 8-band absorption: offline
+== F2/F4/R3-5 ==  spare colours: 1 spare per 16 lanes = 6% ring area; topology profiles = routing table swap <1 us
+== F5 comb standby seed ==  keep a seed laser at 1-5 mW (A) vs full comb ~1-2 W: fits 0.5 W floor only at ≤5 mW

@@ -286,6 +286,23 @@ def cand_B4(gpu_tiers=2):
     meta = {"kache_under_gpu": True, "gpu_tiers": gpu_tiers, "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
     return V([top, H([west, centre, east]), membank(list(range(8)))]), meta
 
+def cand_B5():
+    """Round 12 (Dec 15): Francis rejected Kache under the E1080s; B3's central Kache Kore stays. B5 = B4 with Kache Kore
+    back in its central slot, built in place as 2 stacked 06E SRAM tiers (553 mm2 -> 2 x 276 mm2, 16.6 mm square).
+    The CPU-row spacing stays at B3's 20.34 mm; the freed width around Kache holds the small tiles (LP Island, LPNPU,
+    HNPU, Druid on the west side; BionzXR, MFX, Klangkerne, IPU on the east), with blank Si in the rest of the gap.
+    Everything else as B4: 2-tier E1080, I/O + photonic top edge, ZAM bank at the bottom."""
+    cw = lambda S: 4 * S["zam"][0] + 3 * GAP - 2 * S["gpu"][0] - 2 * GAP
+    top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
+    north = Spread([L("compute", 0), H([L("threaddirector"), L("kanvas2d")], align="e"), L("compute", 1)], cw, align="e")   # 8-core TD beside 2DKR (both touch the hub row)
+    south = Spread([L("compute", 2), L("gna"), L("compute", 3)], cw, align="s")
+    hub = Spread([V([L("hnpu"), L("lpnpu"), L("lpisland"), L("druid")], align="e"), L("kachekore"),
+                  V([L("bionzxr"), L("mfx"), L("klangkerne"), L("ipu", 0, True)], align="s")], cw)
+    centre = V([north, MinH(hub, 20.34), south])
+    west = V([L("gpu", 0), L("gpu", 2)], align="e"); east = V([L("gpu", 1), L("gpu", 3)], align="s")
+    meta = {"gpu_tiers": 2, "kache_tiers": 2, "si_fill_cpu_gap": True, "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
+    return V([top, H([west, centre, east]), membank(list(range(8)))]), meta
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
               "F": ("Fibre-attached memory module", cand_F),
@@ -294,7 +311,8 @@ CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": 
               "B2": ("Central Hub, tightened (round 4)", cand_B2), "C2": ("Quad Mosaic, one MC, tightened (round 4)", cand_C2),
               "B3": ("Central Hub, symmetric GPUs, memory at the bottom (round 5)", cand_B3),
               "B4": ("B3 re-pack: Kache under the E1080s, 2-tier E1080, I/O + photonics top edge (round 11b)", cand_B4),
-              "B4_1t": ("B4 with single-tier E1080 (fallback)", lambda: cand_B4(1))}
+              "B4_1t": ("B4 with single-tier E1080 (fallback)", lambda: cand_B4(1)),
+              "B5": ("B3 central Kache Kore (2 stacked 06E SRAM tiers in place), 2-tier E1080, I/O + photonics top edge (round 12)", cand_B5)}
 
 # ------------------------------------------------------------------ geometry helpers
 def bbox(rs):
@@ -338,6 +356,8 @@ def build(cfg, only):
         S2["memctrl"] = (row, area_rows["memctrl"][0] / nmc / row)
         if meta.get("memctrl_square"):
             s = math.sqrt(area_rows["memctrl"][0] / 1.6); S2["memctrl"] = (s * 0.8, s * 2.0) if False else (math.sqrt(area_rows["memctrl"][0]), math.sqrt(area_rows["memctrl"][0]))
+        if meta.get("kache_tiers"):   # Kache Kore built as stacked SRAM tiers in place (footprint = area / tiers)
+            a = area_rows["kachekore"][0] / meta["kache_tiers"]; S2["kachekore"] = (math.sqrt(a), math.sqrt(a))
         if meta.get("split_kache"):
             n = meta["split_kache"]; a = area_rows["kachekore"][0] / n; s = math.sqrt(a); S2["kachekore"] = (s, s)
         if meta.get("gpu_tiers", 1) == 2:   # E1080 logic split over 2 tiers: half the footprint
@@ -346,7 +366,7 @@ def build(cfg, only):
         x0, y0, x1, y1 = bbox(rects); W, Hh = math.ceil((x1 + MARGIN) * 100) / 100, math.ceil((y1 + MARGIN) * 100) / 100
         for r in rects: r["name"] = f"{r['tid']}{r['inst']}" if (T[r["tid"]].get("count", 1) > 1 or (meta.get("split_kache") and r["tid"] == "kachekore") or (meta.get("split_mc") and r["tid"] == "memctrl")) else r["tid"]
         base = []
-        if meta.get("kache_under_gpu"):   # gap between the CPU rows (for the blank-Si fill option)
+        if meta.get("kache_under_gpu") or meta.get("si_fill_cpu_gap"):   # gap between the CPU rows (for the blank-Si fill option)
             cn = [r for r in rects if r["tid"] == "compute"]
             if cn:
                 ys = sorted({r["y"] for r in cn}); top_rows = [r for r in cn if r["y"] == ys[0]]; bot = [r for r in cn if r["y"] == ys[-1]]

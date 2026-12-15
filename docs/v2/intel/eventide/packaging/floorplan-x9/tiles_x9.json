@@ -119,10 +119,10 @@
      "sram_cell": 1.3
     },
     {
-     "what": "L2 (assumed)",
-     "sram_MB": 64,
+     "what": "L2 12 MB per tile (V1, Elementalist re-read PR 195)",
+     "sram_MB": 12,
      "sram_cell": 1.0,
-     "note": "not stated on the page; RTX 5090 has 96 MB"
+     "note": "V1 states 12 MB/tile; was 64 MB assumed"
     },
     {
      "what": "V2 kept additions (2x XMX5 depth, 8 tri/clk, ray sorting, DGF, decompression, confidential computing, partitioning)",
@@ -142,8 +142,9 @@
     "note": "same 17.5x17.5 footprint under the logic die; ~7.5% of tile power"
    },
    "note_stacked": "512 MB stacked L3 per tile (V2 kept) is a stacked die like GRF-L4, so it adds no footprint here",
-   "footprint_mm2": 305,
-   "note_final": "Final (coordinator, Dec 15): ~305 mm2 04A logic die on a same-footprint hybrid-bonded 06E SRAM base die. Footprint 305 mm2."
+   "footprint_mm2": 309,
+   "note_final": "Final (coordinator, Dec 15): ~305 mm2 04A logic die on a same-footprint hybrid-bonded 06E SRAM base die. Footprint 305 mm2.",
+   "note_v1_reconcile": "Dec 15 (Elementalist V1 re-read, PR 195): net E1080 04A logic die ~309 mm2 before the 2-tier split (2 x 154.5 mm2 footprint). On the 04A logic die: 2 MB Kachelraster bin buffer per raster cluster, L0d/L0i, XMX5 512 KB L1 AI SRAM per cluster. KPA pruning ALUs sit in the 512 MB stacked L3 die. L2 = 12 MB/tile (V1)."
   },
   "kachekore": {
    "name": "Kache Kore 4 GB bLLC",
@@ -289,18 +290,18 @@
    "color": "#0068B5",
    "parts": [
     {
-     "what": "scheduler logic",
-     "logic_mm2": 6,
+     "what": "8 director cores (scheduler logic; 4x the V1-era tile, which is ASSUMED ~2-core equivalent)",
+     "logic_mm2": 24,
      "anchor": "N3B"
     },
     {
-     "what": "SRAM",
-     "sram_MB": 2,
+     "what": "SRAM (state tables, 4x)",
+     "sram_MB": 8,
      "sram_cell": 1.0
     }
    ],
    "overhead": 1.1,
-   "note": "04A confirmed (Francis, Dec 15 decision card)",
+   "note": "Dec 15 (Francis via coordinator): HW Thread Director built from scalable director cores; X9 = 8 (one per compute tile, one per E1080, one root); Atom = 1. ASSUMPTION (floorplan thread): today's tile ~2-core equivalent, so logic and SRAM scaled x4. 06E.",
    "neighbours": [
     "compute",
     "lpisland",

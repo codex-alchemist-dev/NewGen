@@ -292,3 +292,11 @@ at 2 kW (~2.1 kW holds 105 C). fp.py default.
 **Canon 2 kW updated (Dec 15, later):** the VC-fin dock is now canon and the fp.py default. It is pumpless: a flat wick loop
 (loop heat pipe), and the fins are one vapor chamber at ~37.5 C. B4 runs 95.1 C sustained at 2 kW. The pumped dock
 (100.1 C) is now a sensitivity sweep only.
+
+## 20. Round 12: B5, Kache central again (Dec 15)
+
+Francis rejected Kache under the E1080s (V1 also puts Kache "at the physical center of the package"). B5 = B4 with Kache
+back in B3's central slot as 2 stacked 06E SRAM tiers (16.6 mm square), small tiles around it, and CPU-row spacing kept.
+E1080 = 309 mm² net logic split over 2 tiers, L2 12 MB (V1). Thread Director = 8 director cores (6.8 mm², x4 assumption).
+fp.py does not inherit the tile-sizes.js 14A-E bug. 58.1 x 67.2 mm. 176 W: 81.7 / 84.8 C. 2 kW canon VC-fin dock: 93.9 C.
+V1 package is 58.5 x 51 mm: B5 is ~16 mm taller because of the bottom ZAM bank (open for Francis). Details: `out/round12/README.md`.

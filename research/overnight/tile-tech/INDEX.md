@@ -6,6 +6,22 @@ Columns:
 - **G/S:** grounded or speculative.
 - **Check:** points to sims/CHECKS.md.
 
+## TOP 10 for the morning (all PROPOSED; ranked by impact × evidence)
+1. **R4-5 Bus-to-Die IVR** (C20, C21–C21c, HotSpot on locked B6c). 2 kW is impractical without on-package regulation (board path: 2,667 A, ~356 W loss). A single on-package stage at ≥88% peaks at 103.4 °C; 92% (GaN/DrGaN) 100.3 °C; 95% 98.1 °C; 85% fails at 106 °C.
+2. **R4-4 Supersaver floor route** (C18). V1's 0.5 W floor and the decided 2 TB never-gated ZAM both hold only if 06E-M retains ≥10× JEDEC at ≤45 °C, plus Still Kache and a root-only HWTD. Requirement for Francis.
+3. **R2-ZAM-1 Cool Bank Steering + Thermal Fence** (C11, Ramulator2). Refresh loss is 10/20/40/82% by temperature band. B6c ZAM at 98.9 °C at the 42 TB/s peak delivers ~25 TB/s, so hold ZAM ≤95 °C.
+4. **F1 Wavelength Follow + Still Rings** (C5). Ring heaters would cost 60–210 fJ/bit against the decided 10 fJ/bit budget. Comb-follow + athermal + non-volatile trim brings it to 0.2–1.6 fJ/bit.
+5. **A1 V8 Redline** (C6, C14, FV sim). Sub-ms firing cuts burst overshoot from +39 K (8 ms) to +6.7 K (1 ms), confirmed with the grid model. R2-CPU-1 Crossplane Power gives the firing order a power-delivery job.
+6. **N2/R2-NPU-1 Draft & Verify by default + GEMV lane** (C12, SCALE-Sim). Verifying 8 tokens costs 1.02× one decode step; batch-1 decode uses 0.2% of the array.
+7. **T2/R5-2 Dispatch Ledger fast path** (C23). Decided director cores keep V1's <100 ns to ~100k events/s/core at ≤60 ns service. Storms need the Ledger.
+8. **S1/R3-4 Wave Lane + R2-AUD-1 Schroeder crossover** (C4, C7). Answers V1's own Sonoral design debts at ~4–41 mW. V1's 180 Hz is exactly a living room's Schroeder frequency.
+9. **R5-1 Event Overlay** (C22). Keeps V1's "≤ native" true for game events too, with ~4 ms click-to-feedback on the decided overlay planes.
+10. **R2-IPU-1 eSRAM reading** (C1, CACTI). 1.25 GB of true SRAM is ~150–310 mm². Reading "1 GB eSRAM" as stacked IGZO gain-cell tiers fits V1's wording and the 8.7 mm² footprint. Francis decides.
+
+Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
+
+## Full list
+
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check |
 |---|---|---|---|---|---|
 | A1 | Solar Eclipse | V8 Redline: sub-ms firing cycle (1 ms adds +6.8 K vs +39 K at 8 ms) | Extends V1 V8 HyperBOOST (8–40 ms) | S | C6, C14 + round-1 FV sim |
@@ -48,7 +64,7 @@ Columns:
 | K1'–K6' | 2DKR | Glass Unit (inline), vector scanline, SDF corners, damage-only, linear FP16, Fluid Layer | Extends V1 2DKR | S | C9 |
 | R5-1 | XeSS/Display | Event Overlay: event sprites on overlay plane at display rate (~4 ms click-to-feedback) | Extends V1 XeLL Pro+; uses decided overlay planes + HID path | S | C22 |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic |
-| N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | — |
+| N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** |
 | N3 | HNPU/ZAM | Prefill on HNPU, decode in ZAM | New | S | — |
 | N4 | HNPU | MX / ternary formats (match XMX5) | Extends V1 precisions | G | — |
@@ -58,14 +74,14 @@ Columns:
 | I1–I4 | IPU | PCIe tether; event lane; sensor-side AI cam; neural ISP | Extends V1 IPU 8.2 | G/S | — |
 | R2-IPU-1 | IPU | Read "1 GB eSRAM" as stacked IGZO gain-cell tiers | Reading of V1 wording: Francis only | S | **C1 CACTI** |
 | B1'–B3' | BionzXR | JPEG AI lane; CRT-VR foveated VRV; multi-cam genlock | Extends V1 BionzXR | S | — |
-| M1 / M2 | MFX | Display-direct decode; AV2 film grain + HDR metadata | Extends V1 AV2 | G | — |
+| M1 / M2 | MFX | Display-direct decode (~22–38 mW at 4K60); AV2 film grain + HDR metadata | Extends V1 AV2 | G | C25 |
 | DS1 | Display | Puretone Mapper (per pipe) | Extends V1 96-bit / Puretone | S | — |
 | DS2 / DS3 | Display | Foveated transport; VRV2 display profile | Extends V1 VRV2 | S | — |
 | R2-DISP-1 | Display | VDC-6P six-primary stream codec (~6:1, pure-tone escape) | New | S | C8 |
 | DS4 / IO2 | Display/I/O | iDP-O optical link; Dock Light Port | New | S | — |
 | IO1 / IO3 / IO4 / IO5 | I/O | PCIe 7.0; CXL dock memory; storage→ZAM direct; fabric-wide QoS | Extends V1 I/O | G/S | — |
-| W1–W4 | Killer S1 | Wi-Fi 8; NTN Sky Link; trusted proximity; deterministic slot | Extends V1 S1 | G/S | — |
-| P1–P5 / R3-9 | PSM | PQC EGP; Caliptra; RoT core per tile; PUF keys; Kache side-channel fence | Extends V1 Pluton 2.1 + EGP | G/S | — |
+| W1–W4 | Killer S1 | Wi-Fi 8; NTN Sky Link; trusted proximity; deterministic slot (rTWT/MAPC, ≤1 ms jitter) | Extends V1 S1 | G/S | C26 |
+| P1–P5 / R3-9 | PSM | PQC EGP; Caliptra; RoT core per tile (HW ML-DSA, MAC on wake); PUF keys; Kache side-channel fence | Extends V1 Pluton 2.1 + EGP | G/S | C24 |
 | S1 / R3-4 | Klangkerne | Wave Lane, one per SoRT cluster (~4–41 mW) | Answers V1 Sonoral design debts 01/02 | S | C4 |
 | S2 | Klangkerne | Live Proxy re-decimation | Answers V1 debt 02 | S | — |
 | S3 | Klangkerne | Motion Cue (front/back) | Complements V1 photogrammetry HRTF (debt 03) | G/S | — |

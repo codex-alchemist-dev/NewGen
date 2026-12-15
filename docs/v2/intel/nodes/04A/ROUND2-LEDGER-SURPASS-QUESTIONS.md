@@ -25,7 +25,7 @@ Precedents checked this round: imec / Soitec sequential low-temperature top devi
 | 15 | "The fastest-clocking x86 core Intel has ever committed to silicon" | Turbo 6.0 GHz (V1). **Conflict:** Intel's Core i9-14900KS advertises 6.2 GHz max turbo (to verify) | Raptor Lake / 14900KS | Claim fails against 6.2 GHz unless "committed" is defined | Fix |
 | 16 | "sustaining effective 10 GHz workloads" (Mustang V8 offset firing) | Interleaved firing averages the rate. A rate of 10 GHz is an average, not a clock | Interleaved multi-core scheduling | Reword as effective throughput | S |
 | 17 | "4GB bLLC … ~8 ns" (Kache) | SRAM bank + wire delay across a 414 mm² die (est.) | AMD V-Cache latency class | Measured latency not published | S |
-| 18 | "Where AMD's x3D tops out at 192 MB" **and** "64 MB or 96 MB stacked SRAM" (same page) | Internal mismatch. V1 gives both | AMD V-Cache 96 MB (product) | Fix to one value | Fix |
+| 18 | "Where AMD's x3D tops out at 192 MB" **and** "64 MB or 96 MB stacked SRAM" (same page) | Internal mismatch. Coordinator reference: Ryzen 9 9950X3D = 128 MB total L3 (96 MB V-Cache CCD + 32 MB on the other CCD); 7800X3D / 9800X3D = 96 MB. 192 and 64 removed | AMD Ryzen 9 9950X3D / 7800X3D (96 MB stacked) | Page must state 128 MB total (9950X3D) or 96 MB stacked, never 192 or 64 | Fixed to 128 MB total reference |
 | 19 | "roughly 70% lower latency than DDR6 DRAM" (bLLC) | Shorter wire path to on-package SRAM | Not sourced | Needs a number | S |
 | 20 | "Four process nodes" vs "three distinct in-house" | Ruled: 3 silicon + 1 packaging | — | None | Resolved |
 
@@ -124,3 +124,9 @@ Rule: 04A is a generational upgrade over 14A-E. Each 14A-E technology appears on
 - **"sub-0.5nm gate length" (ledger row 7):** reword to "tunnelling through the gate dielectric".
 - **AMD cache figure (ledger row 18):** the V1 page mixes two values. The real parts are the Ryzen 7 7800X3D with 96 MB L3, and the Ryzen 9 9950X3D with 128 MB total L3 (96 + 32). Check which product V1 means before the page quotes it. Until then, row 18 stays open.
 - **Q1 (fastest-clocking) and Q3 (Kache eDRAM):** with the coordinator, to take to Francis. Not decided here.
+
+## 8. Clock ruling (coordinator, Dec 15 13:20, Francis's choice)
+
+- Solar Eclipse on 04A: **6.5 GHz max turbo**, labelled **S**. This keeps "fastest-clocking x86 core" true past the 6.2 GHz i9-14900KS figure (to verify).
+- Route: backside power (less IR droop), 2-tier short wires, top-bin parts.
+- Core spec lands in the per-core work. Add to the page-rewrite fixes.

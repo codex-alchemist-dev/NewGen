@@ -6,17 +6,19 @@ Columns:
 - **G/S:** grounded or speculative.
 - **Check:** points to sims/CHECKS.md.
 
-## TOP 10 for the morning (all PROPOSED; ranked by impact × evidence)
-1. **R4-5 Bus-to-Die IVR** (C20, C21–C21c, HotSpot on locked B6c). 2 kW is impractical without on-package regulation (board path: 2,667 A, ~356 W loss). A single on-package stage at ≥88% peaks at 103.4 °C; 92% (GaN/DrGaN) 100.3 °C; 95% 98.1 °C; 85% fails at 106 °C.
-2. **R4-4 Supersaver floor route** (C18). V1's 0.5 W floor and the decided 2 TB never-gated ZAM both hold only if 06E-M retains ≥10× JEDEC at ≤45 °C, plus Still Kache and a root-only HWTD. Requirement for Francis.
-3. **R2-ZAM-1 Cool Bank Steering + Thermal Fence** (C11, Ramulator2). Refresh loss is 10/20/40/82% by temperature band. B6c ZAM runs 88.8 °C at the 42 TB/s peak (C34), so ~20% loss at JEDEC retention and ~2% with 06E-M at 10× (C29). Hold ZAM ≤95 °C.
-4. **F1 Wavelength Follow + Still Rings** (C5). Ring heaters would cost 60–210 fJ/bit against the decided 10 fJ/bit budget. Comb-follow + athermal + non-volatile trim brings it to 0.2–1.6 fJ/bit.
-5. **A1 V8 Redline** (C6, C14, FV sim). Sub-ms firing cuts burst overshoot from +39 K (8 ms) to +6.7 K (1 ms), confirmed with the grid model. R2-CPU-1 Crossplane Power gives the firing order a power-delivery job.
-6. **N2/R2-NPU-1 Draft & Verify by default + GEMV lane** (C12, SCALE-Sim). Verifying 8 tokens costs 1.02× one decode step; batch-1 decode uses 0.2% of the array.
-7. **T2/R5-2 Dispatch Ledger fast path** (C23). Decided director cores keep V1's <100 ns to ~100k events/s/core at ≤60 ns service. Storms need the Ledger.
-8. **S1/R3-4 Wave Lane + R2-AUD-1 Schroeder crossover** (C4, C7). Answers V1's own Sonoral design debts at ~4–41 mW. V1's 180 Hz is exactly a living room's Schroeder frequency.
-9. **R5-1 Event Overlay** (C22). Keeps V1's "≤ native" true for game events too, with ~4 ms click-to-feedback on the decided overlay planes.
-10. **R2-IPU-1 eSRAM reading** (C1, CACTI). 1.25 GB of true SRAM is ~150–310 mm². Reading "1 GB eSRAM" as stacked IGZO gain-cell tiers fits V1's wording and the 8.7 mm² footprint. Francis decides.
+## TOP 10 for the morning (all PROPOSED; refreshed after round 16; ranked by which V1 number each one makes true)
+1. **R4-4 06E-M ≥10× retention** (C18, C29, C65, C75). This makes V1's 0.5 W Supersaver floor and 0.8 W reading-on-the-train true with the decided 2 TB never-gated ZAM: self-refresh 1.29 → 0.13 W. At the dock it also cuts the 42 TB/s refresh loss from ~20% to ~2%. It is a requirement on 06E-M for Francis.
+2. **R15-1 Event-driven root director** (C73, C75). Taking V1's TD "~2-3W Typical" as the baseline, this brings the reading case to ~0.08 W, with wake under 2 ns, so the <100 ns claim holds. Builds on the decided director cores. Together with #1 it is 82% of the route to V1's 0.8 W.
+3. **R10-1 ZAM Fast Power-Down** (C66, C70, C72). This makes V1's 5.7 W X9 Efficiency mode true. Active idle drops 0.80 → 0.155 W/stack, every stack stays powered, and exit takes ~18 ns. The Efficiency ledger lands at ~2.5-3.0 W. R11-1 and R12-1 add margin (R12-1 is flagged against the never-gate rule).
+4. **R4-5 Bus-to-Die IVR + bypass under ~300 W** (C20, C21, C34, C39, C67). This makes V1's 2 kW Unleashed true: 2 kW at ZAM 42 TB/s holds 100.7 °C at 97% efficiency. The bypass keeps it from costing 5-25 W undocked (HotSpot 82.9 / 90.3 / 84.6 °C).
+5. **F1 Wavelength Follow + Still Rings** (C5, C30, C40, C67). Critical on both the dock and battery. Without it, parked rings cost 106 W on battery, and at 2 kW the photonic edge becomes the hotspot at 117.8 °C.
+6. **R2-ZAM-1 Cool Bank Steering + Thermal Fence** (C11, C34). Holds ZAM ≤95 °C at peak (B6c: 88.8 °C), so the refresh cliff never bites.
+7. **N2/R2-NPU-1 Draft & Verify + GEMV lane** (C12, C32, C38, C41). Tree verify costs 1.16× one decode step, cuts ZAM decode traffic 10 → 2.1 TB/s, and brings energy from 38.4 to 8.1 mJ/token.
+8. **T2/R5-2 Dispatch Ledger fast path** (C23, C33). Keeps V1's <100 ns HWTD claim through event storms (p99.9 69 ns at 1M/s/core).
+9. **R2-IPU-1 eSRAM as IGZO tiers** (C1, C42, C75). V1's "1 GB eSRAM" fits the 8.7 mm² footprint and idles at µW instead of 1.3-12.8 W. Part of the 0.8 W route.
+10. **A1 V8 Redline firing order** (C6, C14, C36). Sub-ms firing keeps V8 burst ripple to ≤0.8 K. Use one shared octet regulator (per-core regulators cost 8× conduction loss).
+
+Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay (C22); R5-3 Audio Late-Latch (6.4 → 2.2 ms wired, ~5.2 ms wireless via XB6; C43, C44); R13-1 Skeleton Fabric + R13-2 near-threshold comb (fabric 1.0 → ~0.03 W at light load; C71); K3 learned replacement (C55).
 
 **Round 6 boldest versions** (dossiers/R6-round6.md): 97% resonant/hybrid-SC IVR → B6c 96.7 °C (C28); 06E-M 10× retention → refresh loss 1/2/4/8% (C29); zero-fJ rings, 0.06 fJ/bit servo only (C30); Wave Lane to 500 Hz via ARD ~28 mW (C31); tree verify width 64 at 1.16× (C32); Ledger keeps <100 ns at 10× storms (C33).
 

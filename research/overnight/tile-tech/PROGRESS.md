@@ -27,3 +27,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 14: Efficiency CPU line McPAT-scaled (C72), ledger ~3.0 W
 - [x] Round 15: HWTD vs V1 2-3 W (C73, R15-1) + Druid V1 contradiction (C74)
 - [x] Round 16: V1 0.8 W reading ledger sourced (C75)
+- [x] Round 17: top 10 refreshed after round 16

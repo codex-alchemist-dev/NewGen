@@ -24,7 +24,7 @@ Research only, not V2. Everything is **proposed**; Francis decides.
 | **ST1** storage-DMA front-end (P2P path part) | **IO4** Storage-to-ZAM direct path (NVMe DMA into ZAM/Kache with the kept decompression engines inline) | **same** for the P2P path | ST1 narrows to **ST1b**, the decoder IP for the 97 Druid-only SKUs (~0.1 vs ~1.1 W), which IO4 does not cover. |
 | **XB1** Puretone + Skip-Scan feeder | **DS1** Puretone Mapper + **DS2** Foveated transport | **same** | Merge. CRT-VR's "scan silicon" is DS1 + DS2. |
 | **C9=W1** Wi-Fi 8 UHR | **W1** Wi-Fi 8-ready S1 | **same** | Merge. Coincidentally the same ID. |
-| **A4+PW2** on-package 48 V power delivery + DrGaN | **R4-5** Bus-to-Die IVR from a 12-20 V bus, ≥88 % (tile-tech's #4 on the 2 kW route) | **competing** | Both put regulation on the package. 48 V halves the current again (2 kW ≈ 42 A in vs ~100-170 A at 12-20 V) but needs a 48 V-rated stage. R4-5 already has HotSpot numbers (100.7 °C at 97 %). **Francis picks.** PW2 (DrGaN stages) fits either route. |
+| **A4+PW2** on-package 48 V power delivery + DrGaN | **R4-5** Bus-to-Die IVR from a 12-20 V bus, ≥88 % (tile-tech's #4 on the 2 kW route) | **one chain, or pick one** | See the addendum below. A4 is the input stage and R4-5 the last stage, so they can stack. |
 | **XB2** display-stream AV2 encoder for XCD-LED | **R2-DISP-1** VDC-6P six-primary stream codec (~6:1, pure-tone escape) | **competing** | Same job (compress the XCD-LED stream). VDC-6P is Puretone-native; AV2 reuses the V1 encoder. **Francis picks**, together with brief question 11. |
 | A5 DLB inside the HWTD | C1 Hardware Task Rings | complements (close) | DLB-class queue semantics on top of per-cluster task rings. |
 | CAM5 night-video denoise | I4 Neural ISP stages (stills only; "video keeps the classic pipe") | complements | CAM5 is the video case I4 leaves out. |
@@ -40,5 +40,24 @@ Research only, not V2. Everything is **proposed**; Francis decides.
 
 ## Effect
 - **Merged this round (5):** C5 → Z3, TH1 → T4, ST1's P2P path → IO4, XB1 → DS1/DS2, C9 → W1. Total merged overnight: **9**.
-- **Competing routes for Francis (2):** A4 vs R4-5 on package power; XB2 vs VDC-6P on the XCD-LED stream.
+- **For Francis:** package power is "one chain or pick one" (A4 + R4-5, see addendum). XB2 vs VDC-6P on the XCD-LED stream is a straight choice.
 - **Still mine and distinct:** about 45 items, led by B1, TH2, A3+MF1, G1 and MF4.
+
+## Addendum: package power as one chain (coordinator note)
+A4 and R4-5 are stages of one chain, not necessarily rivals. The chain is 48 V into the package (A4), a GaN 48 → 12 V stage, then tile-tech's on-package IVR (R4-5). Tile-tech's C21c already ran my DrGaN ~92 % stage as an upside case.
+
+Model: `power_chain.py` / `.out`. Heat uses tile-tech's C21-C21c HotSpot fit on locked B6c at 2 kW: base 94.7 °C plus ~0.034 K per W of regulator loss on the package.
+
+| Option | End-to-end eff. | On-package loss | Peak (fit) | Current into package |
+|---|---|---|---|---|
+| A4 alone: 48 V, single-stage DrGaN on package | 92.0 % | 174 W | 100.6 °C (C21c sim: 100.3) | ~45 A (~90 balls) |
+| R4-5 alone: 12-20 V bus, 97 % IVR; 48 → 16 V in dock/board at ~97 % (A) | 94.1 % | 62 W | 96.8 °C | ~129 A (~260 balls) |
+| **Chain: 48 V in, GaN 48 → 12 V at the package edge (~97.5 %, A), then R4-5** | **94.6 %** | 115 W | 98.6 °C | **~44 A (~90 balls)** |
+| Chain with the first stage on the board | 94.6 % | 62 W | 96.8 °C | ~172 A (~340 balls) |
+
+**Reading:**
+- The chain has the best end-to-end efficiency and keeps A4's low input current.
+- It pays ~1.8 K of peak for putting the first stage on the package.
+- R4-5 alone is the coolest at the package, but it needs ~3× the supply balls and a 48 V converter elsewhere.
+- So it is one chain if Francis values the input current and ball count, and R4-5 alone if he values the last few kelvin.
+- PW2 (DrGaN) is the first stage in either case.

@@ -5,7 +5,7 @@ Product research, not V2. **Every item is proposed; Francis decides.** Detail: `
 V1 already covers Xeon accelerators, TME-MK, Key Locker, Connected Standby and Refresh On Demand; none is re-proposed.
 
 ## Top proposals
-1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V; ~84 balls instead of ~5,000. Competes with tile-tech's 12-20 V IVR (R4-5): Francis picks.
+1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V; ~84 balls instead of ~5,000. With tile-tech's on-package IVR (R4-5) as one chain: 94.6 %, ~44 A in, 98.6 °C (r35).
 2. **Memory tagging in ECC bits (B1):** 0.66 mm², zero capacity cost.
 3. **KV eviction + placement in Kache gain-cell tiers (C1, extends the kept XMX5 paged FP4 KV engine):** against the kept engine, 8B @128k 732 → 1,500 tok/s (2.05×) and 84 → 42 mJ/token; 70B 1.3×.
 4. **ZAM row-grain activation (H1):** ~6-10 W saved at V1 rates, ~36-38 W at 2 kW.

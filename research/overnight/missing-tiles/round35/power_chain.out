@@ -1,0 +1,8 @@
+# Package power chain options at 2 kW
+
+| Option | End-to-end eff. | On-package loss W | Peak C (B6c, fit) | Input current A | Supply balls (~0.5 A/ball, A) |
+|---|---|---|---|---|---|
+| A4 alone: 48 V in, single-stage 48->0.8 V on package (DrGaN) | 92.0 % | 174 | 100.6 | 45 | ~91 |
+| R4-5 alone: 12-20 V bus, IVR 97 % on package (48->12-20 V in dock/board) | 94.1 % | 62 | 96.8 | 129 | ~258 |
+| Chain: 48 V in, 48->12 V GaN stage at package edge, then R4-5 IVR | 94.6 % | 115 | 98.6 | 44 | ~88 |
+| Chain, first stage on the board next to the package | 94.6 % | 62 | 96.8 | 172 | ~344 |

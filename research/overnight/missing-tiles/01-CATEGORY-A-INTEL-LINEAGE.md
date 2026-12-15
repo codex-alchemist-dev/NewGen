@@ -18,14 +18,14 @@ V1 baseline is in 00-V1-BASELINE.md. The rule from coordinator-mistakes.md appli
 **Overlap:** Elementalist V2 already KEPT a GPU-side GDeflate/Zstd/GACL/DGF decompressor (game-compression.md). That one serves the GPU sampler path only. A1 is the platform-wide engine for everything else; the two should share formats (GDeflate, Zstd, LZ4) so a page compressed by A1 can be filled by the GPU engine.
 **What must come true:** ~100-200 GB/s per complex for compression (IAA on Sapphire Rapids is ~tens of GB/s per instance; 2-4× uplift on 14A-E plus more lanes is plausible, G-leaning).
 
-## A2. Integrated Sensor Hub (ISH) — RANK 5 overall (RANK 1 for Atom)
+## A2. Integrated Sensor Hub (ISH) — RANK 6 overall (RANK 1 for Atom)
 **What:** a tiny always-on MCU + DSP that owns the physical sensors: IMU (accel/gyro), magnetometer, lid/hinge angle, ambient light + colour, proximity, barometer, fold state; runs sensor fusion, step/activity, orientation, lift-to-wake.
 **Precedent (G):** Intel ISH (Cherry Trail onward, Ice Lake, Tiger Lake, Meteor Lake). Apple Always-On Processor in A/M series. Qualcomm Sensing Hub.
 **Why:** V1 covers audio sensing (GNA), WiFi presence (SONAR on LPNPU) and camera (IPU), but no block owns the IMU and ambient sensors. Darkmont's page says LPE handles "ambient sensor processing", which means waking a CPU core for every sensor sample. A 50-200 µW hub lets even the LPE cluster sleep. For **Atom 500 phones and the foldable HF / P7 SKUs** this is not optional: hinge angle, orientation, step counting and raise-to-wake run 24/7.
 **Fit:** inside the LP Island on 06E, or a sliver next to GNA on 14A-E. Estimate 0.5-1.5 mm². Touches LPNPU (fusion models), GNA, Thread Director (wake vetoes), Display (auto-brightness, 0 Hz refresh), AFFINITY Supersaver.
 **Overlap:** LPNPU/GNA do inference; ISH does the raw sampling, batching and fusion below them. Complementary.
 
-## A3. Silicon Lifecycle Monitor (SLM / In-Field Scan / on-die telemetry) — RANK 3 overall
+## A3. Silicon Lifecycle Monitor (SLM / In-Field Scan / on-die telemetry) — RANK 7 overall
 **What:** a distributed web of on-die monitors (critical-path margin, aging, droop, temperature, leakage) in every tile, plus a controller that runs in-field scan tests on idle cores and keeps a lifetime health log.
 **Precedent (G):** Intel In-Field Scan on Sapphire/Emerald/Granite Rapids (kernel `ifs` driver), Intel Platform Monitoring Technology, Synopsys SLM, proteanTecs margin agents used by hyperscalers against silent data corruption.
 **Why:** Eventide runs 0.35 V minimum on 04A, GaNSi gates, 10 GHz V8 HyperBOOST bursts and a 2,000 W docked mode. That is exactly the regime where aging and silent data corruption show up. Also: V1 Turbo Boost Max 5.0 promises "continuous per-core voltage-frequency profiling" and the Thread Director "receives telemetry from every tile". This block is the sensor layer those promises sit on, so it is an enabler for V1 claims, not a new feature competing with them.
@@ -39,47 +39,47 @@ V1 baseline is in 00-V1-BASELINE.md. The rule from coordinator-mistakes.md appli
 **Fit (S-leaning):** a Power Delivery layer in the package base: GaN or Si power stages under each tile, coupled inductors in the substrate, deep-trench caps in the FOveros base. The 48 V (or 12 V) input comes from the dock; battery modes run from a separate low-current path. Touches Thread Director (it already pre-programs the PMIC, so this is its actuator), PSM PUNIT, every tile, FOveros 2.0 base.
 **What must come true:** ≥90% efficiency at 2.5 kA and ≥85% at 1 mA on the same package. Two regulator families (high-current vertical + low-current LDO/switched-cap on the LP Island) is the realistic route.
 
-## A5. Hardware Task Queue (DLB class) — RANK 9 overall
+## A5. Hardware Task Queue (DLB class) — RANK 17 overall
 **What:** a hardware queue manager that distributes fine-grained tasks/events across many cores with ordering and atomicity, no locks.
 **Precedent (G):** Intel Dynamic Load Balancer (Xeon 4th gen+), used for packet and event pipelines.
 **Why:** fits Francis's core principle "scalability through cores". The HWTD places *threads* on cores in <100 ns; a DLB-class queue spreads *tasks within* a thread pool across hundreds of Venusmont cores without software locks. Thread placement (HWTD) + task fan-out (queue) together make 288+ SPE cores usable by ordinary task-graph runtimes (game job systems, compilers, oneTBB).
 **Fit:** inside the Thread Director tile (14A-E) as a director-core peripheral, ~1-2 mm². Touches HWTD, Compute tiles, Kache Kore.
 **Overlap:** partly HWTD's territory. Present it as an HWTD extension, not a competing tile.
 
-## A6. Inline Memory Encryption + Confidential Compute (TME-MK / TDX class) — RANK 6 overall
+## A6. Inline Memory Encryption + Confidential Compute (TME-MK / TDX class) — RANK 12 overall
 **What:** AES-XTS (+ integrity) on every line leaving the package to ZAM/DDR6, with per-VM or per-app keys; plus link encryption (IDE) on TB6/PCIe 6.
 **Precedent (G):** Intel TME/TME-MK and TDX (Sapphire Rapids+), Diamond Rapids "Memory Encryption Engine" for DDR or CXL, TDX Connect; AMD SME/SEV-SNP; Apple SEP memory protection.
 **Why:** V1 PSM is rich (EGP, Pluton, CSME, SGX-NG, TDT) but nothing encrypts DRAM contents. Xeon 500 class with vPro + 2 TB memory is the target customer for confidential VMs. The I/O page already describes PSM ↔ I/O "dedicated, encrypted channel", so link encryption has V1 precedent internally.
 **Fit:** engines inside the ZAM controller tile, keys from PSM. Sizing (S): at 6 TB/s, ~200 AES-XTS pipelines at 32 GB/s each; estimate 5-12 mm² at 14A-E. Costs a few ns latency; Kache Kore hides it (plain-text inside the package). Option: encrypt only DDR6 + off-package, keep ZAM (on photonic substrate, inside the package) in plain text to save power.
 **Overlap:** PSM key vault, SGX-NG. Pure addition.
 
-## A7. Vision & XR Processing Unit (Movidius VPU / RealSense lineage) — RANK 4 overall
+## A7. Vision & XR Processing Unit (Movidius VPU / RealSense lineage) — RANK 9 overall
 **What:** classic computer vision in fixed function + vector DSP: stereo depth, feature detection/tracking, optical flow, 6DoF SLAM, hand tracking pre-processing, lens/IMU sync.
 **Precedent (G):** Intel Movidius Myriad X (SHAVE vector cores, stereo depth engine, used in DJI drones, Google Clips), Intel RealSense D4 vision processor, Apple R1 (Vision Pro sensor processor), Qualcomm XR2 CV engines.
 **Why:** NewGen sells CRT-VR (panel takes gaze for foveation; headset makers ShallXR and Play For Dream ship it), and BionzXR already carries VRV1/VRV2 VR video. Eventide is the obvious brain for a tethered or integrated headset, but V1 has no SLAM/tracking silicon: IPU is photography ISP, HNPU is general NN. Doing SLAM on HNPU wastes the big NPU and adds latency. A dedicated vision unit is what Apple added (R1) to hit 12 ms photon-to-photon.
 **Fit:** 06E (always-on capable), next to IPU and LPNPU. Estimate 4-8 mm². Touches IPU, LPNPU/HNPU, Display Engine (late-latch reprojection), Druid, XeLL Pro+ frame warp (V1 already has input-driven frame warp; this feeds it head pose).
 **Overlap:** IPU 8.2 has an optical-flow blur estimator; XeLL Pro+ does warp. A7 supplies the pose and depth those don't compute.
 
-## A8. Infrastructure / Network Processing (Mount Evans IPU, Gaudi RoCE class) — RANK 10 overall
+## A8. Infrastructure / Network Processing (Mount Evans IPU, Gaudi RoCE class) — RANK 20 overall
 **What:** on-package high-speed Ethernet (100-800 GbE or optical), RDMA, packet processing cores, NVMe-oF.
 **Precedent (G):** Intel IPU E2000 "Mount Evans", Gaudi 2/3 (24× 200 GbE RoCE on die), NVIDIA BlueField.
 **Why:** the docked X9 is called a "mobile supercomputer" with 2 TB memory, but the fastest wired link is TB6 and 2.5GbE. Clustering two docked X9s, or feeding them from network storage, has no high-speed path. Pairs naturally with C-category photonic external I/O (FOveros light leaving the package).
 **Fit:** dock-class SKUs only; 14A-E; 10-20 mm². Touches I/O, PSM (crypto offload with A1), ZAM.
 **Overlap:** none in V1; partial with Killer S1 (wireless only).
 
-## A9. Camera Privacy Engine (Intel Partner Security Engine class) — RANK 11 overall
+## A9. Camera Privacy Engine (Intel Partner Security Engine class) — RANK 22 overall
 **What:** a secure enclave on the camera path so raw frames never reach the OS unless allowed; hardware privacy indicator; on-sensor/face-attention processing stays inside.
 **Precedent (G):** Lunar Lake Partner Security Engine (camera/ISP security), Apple's camera-indicator path through the Secure Enclave.
 **Fit:** small (<1 mm²) block on IPU or PSM, 14A-E. Touches IPU 8.2, PSM, LPNPU. Natural as a PSM/IPU addition, not its own tile.
 
-## A10. Cache & Bandwidth QoS for Kache Kore (RDT class) — RANK 12 overall
+## A10. Cache & Bandwidth QoS for Kache Kore (RDT class) — RANK 23 overall
 **What:** per-tile / per-process cache allocation, bandwidth monitoring and throttling (CAT, CMT, MBA).
 **Precedent (G):** Intel Resource Director Technology on Xeon.
 **Why:** Kache Kore is one 4 GB pool shared by CPU, 4 GPU tiles and NPUs. Without partitioning, a GPU streaming pass can evict a game's CPU working set. V1 says HWTD "dynamically routes hot data"; RDT-class hardware is how that is enforced. A feature of Kache Kore + HWTD, not a tile.
 
 ---
 
-## Category A ranking
+## Category A ranking (within category; the overall order is in 04-RANKED-SHORTLIST.md)
 1. A4 Integrated Power Delivery (needed for both 2,000 W dock and 0.5 W Supersaver)
 2. A1 Data Streaming & Compression Engine (V1 already ships ENQCMD with nothing to talk to)
 3. A3 Silicon Lifecycle Monitor (sensor layer under TBM 5.0 + HWTD telemetry)

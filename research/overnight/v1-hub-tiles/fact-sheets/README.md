@@ -26,3 +26,18 @@ The sheets were extracted mechanically from the HTML (label/value pairs, tables 
 | PSM | [psm.md](psm.md) |
 | Klangkerne + SoRT | [klangkerne.md](klangkerne.md) |
 | FOveros 2.0 | [foveros2.md](foveros2.md) |
+
+## Families and GPU lineups
+
+Each family sheet has the family page verbatim, the hub family card verbatim and a summary computed from `skus.json`. The lineup sheets have the hub lineup cards side by side, the GPU page tables and which model names the SKUs actually carry.
+
+| Sheet | File |
+|---|---|
+| Core 500 | [family-core500.md](family-core500.md) |
+| Core i500 | [family-core-i500.md](family-core-i500.md) |
+| Core Ultra 500 | [family-core-ultra500.md](family-core-ultra500.md) |
+| Core Xeon 500 | [family-core-xeon500.md](family-core-xeon500.md) |
+| Atom 500 | [family-atom500.md](family-atom500.md) |
+| Atom Ultra 500 | [family-atom-ultra500.md](family-atom-ultra500.md) |
+| Elementalist E-series lineup | [lineup-elementalist.md](lineup-elementalist.md) |
+| Druid D-series lineup | [lineup-druid.md](lineup-druid.md) |

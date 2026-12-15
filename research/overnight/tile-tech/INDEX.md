@@ -32,6 +32,8 @@ Columns:
 
 **Round 13 fabric below the rung** (dossiers/R13-round13.md, C71): at light load the fabric is all static. The comb pump (~0.3 W, A) is the hidden floor. Skeleton Fabric + near-threshold comb take the fabric 1.0 → ~0.03 W and Efficiency mode 4.61 → ~3.64 W.
 
+**Round 14 CPU line** (dossiers/R14-round14.md, C72, McPAT-scaled): 2 light-load Darkmont cores draw ~0.1-0.3 W (V1's 0.18 W/core is consistent), so the Efficiency ledger is ~3.0 W against V1's 5.7 W. ZAM is ~44% of it.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list

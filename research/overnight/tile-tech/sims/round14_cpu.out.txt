@@ -1,0 +1,11 @@
+McPAT A9 0.8 V 2000 MHz: 1.19 W/core at 22 nm -> Darkmont-class 06E est 1.25 W/core at full activity
+McPAT A9 0.7 V 1610 MHz: 0.65 W/core at 22 nm -> Darkmont-class 06E est 0.69 W/core at full activity
+McPAT A9 0.6 V 1188 MHz: 0.34 W/core at 22 nm -> Darkmont-class 06E est 0.36 W/core at full activity
+  2 cores, 20% busy, 0.18 W/core when busy, 15 mW/core idle retention (A): 0.10 W
+  2 cores, 20% busy, 0.36 W/core when busy, 15 mW/core idle retention (A): 0.17 W
+  2 cores, 40% busy, 0.18 W/core when busy, 15 mW/core idle retention (A): 0.16 W
+  2 cores, 40% busy, 0.36 W/core when busy, 15 mW/core idle retention (A): 0.31 W
+With proposed Whisper NTV (E1, C17 0.48x at 0.6 V): busy power x0.48
+  2 cores 40% busy at 0.36 W -> 0.16 W
+Efficiency ledger with CPU 0.45 W: 3.19 W (V1 5.7 W)
+Efficiency ledger with CPU 0.3 W: 3.04 W (V1 5.7 W)

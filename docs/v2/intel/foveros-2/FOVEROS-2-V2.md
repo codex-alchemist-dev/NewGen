@@ -49,8 +49,8 @@ Energy (CALC):
 | Item | Value | Note |
 |---|---|---|
 | Ring modulator power | 1 mW (Lightmatter M1000 deck, slide 16) | 17.9 fJ/bit at 56 Gb/s, 8.9 at 112, 5.0 at 200 |
-| Laser per fibre | 100 mW (M1000 deck, slide 32) | 112 fJ/bit at 16 λ × 56 Gb/s, before wall-plug losses |
-| Wall-plug efficiency | not in the deck; 10 to 20% assumed | puts the laser at 0.56 to 1.1 pJ/bit |
+| Laser per fibre | 100 mW, read as optical output (M1000 deck, slide 32) | 112 fJ/bit at 16 λ × 56 Gb/s, before wall-plug losses |
+| Wall-plug efficiency | not in the deck; 10 to 20% assumed | puts the laser at 0.56 to 1.1 pJ/bit, 5 to 10x the optical figure |
 | Electrical UCIe-A | 0.25 pJ/bit, 5.2 Tb/s/mm (UCIe primer) | 1 Pbps = 250 W and 192 mm of shoreline |
 | Floorplan fabric | 10 fJ/bit at 1 Pbps | 10 W, if the laser is shared and wall-plug losses are small |
 
@@ -103,11 +103,12 @@ A Ge detector bonded to the receiving gate (about 1 fF) swings the logic node di
 - Must be true: responsivity at 1310 nm for a sub-µm Ge detector; dark current at the gate; the logic node reliably switches on about 5,000 electrons (CALC) at the target rate; bond capacitance held near 1 fF at hybrid-bond pitch.
 
 **5.5 Shared comb laser bus and 200 Gb/s wavelengths** — SPECULATIVE
+What must come true also includes native-parallel optical I/O without SerDes. Shipping parts (M1000, 1,024 SerDes at 112G PAM4) serialise today, so this is an open requirement, not a precedent.
 Share one laser across many tiles, cutting laser energy per bit. Push lanes to about 200 Gb/s per wavelength so 1 Pbps needs about 312 fibres at 16 λ (CALC), not 2,000+.
 - Must be true: wall-plug efficiency of the shared source (10 to 20% assumed); a modulator at 200 GHz class at about 1 mW (5 fJ/bit at 200 Gb/s, CALC); the fibre count and edge density fit the package.
 
-**5.6 Cool optics rule** — CONSTRAINT, from precedent
-M1000 modulators are stable only to 105 °C with feedback. The floorplan has ZAM at 115.6 °C (normal dock) and GPU at 140 °C at 2 kW (round 8, B3). **Any photonic layer must sit off the hot logic, or the stack must be cooled below 105 °C at the optical layer.** This affects where the glass layer and modulators can go in the B3 layout. It is a downstream impact (section 9).
+**5.6 Thermally isolated photonic layer** — MUST COME TRUE, from precedent
+M1000 modulators are stable only to 105 °C with feedback. The floorplan has ZAM at 115.6 °C (normal dock) and GPU at 140 °C at 2 kW (round 8, B3). What must come true: the photonic layer is thermally isolated from the hot logic, or it runs below 105 °C. This shapes where the glass layer and modulators can go in the B3 layout. It is a downstream impact (section 9).
 
 **5.7 Dual-rail fallback (electrical sub-mm bridge + optical beyond)** — GROUNDED, breaks "always"
 Electrical sub-mm links (EMIB-T-style bridges) win below the crossover distance if P is small. Optical takes over above it. This is the honest route if F stays above P. It is the strongest electrical competitor named in ARCHITECTURE item 3.
@@ -148,8 +149,8 @@ The phrase "always" holds only if F ≤ P. Current precedent has F in the nanose
 ## 9. Downstream impacts (for the coordinator)
 
 - **Floorplan X9 (`docs/v2/intel/eventide/packaging/floorplan-x9.md`)**: the 2.6 to 2.9 ns hop figures include router and fabric time. Re-model with F in the tens of ps and a separate router term. Results will shift.
-- **Floorplan B3 layout**: the cool-optics rule (5.6) means the glass light layer and modulators cannot sit under the 115 to 140 °C logic. Check the bottom ZAM edge placement.
-- **ZAM (`Intel/Eventide/Tile/ZAM`)**: V1 says ~5 to 6 TB/s. Floorplan is 42 TB/s peak, 1.2 pJ/bit. At 42 TB/s, ZAM power alone is about 400 W (CALC), which is not in the fabric's 10 W. Needs an accounting decision.
+- **Floorplan B3 layout**: 5.6 needs the glass light layer and modulators thermally isolated from the 115 to 140 °C logic. Check the bottom ZAM edge placement.
+- **ZAM (`Intel/Eventide/Tile/ZAM`)**: V1 says ~5 to 6 TB/s. Floorplan is 42 TB/s peak at 1.2 pJ/bit. The floorplan already counts ZAM array power (1.2 pJ/bit) and memory-controller power (0.6 pJ/bit) separately from the 10 W fabric, so there is no conflict. Keep that split visible in any power budget.
 - **Eventide index and tile catalog**: "0.08 pJ/bit", "448 Tbps", "−70%", "PAM-8" are V1 claims. V2 changes them to targets, so the V1 pages need a V2 note, not an edit.
 - **Kache Kore (`tile-catalog.js`)**: the centre hub idea (5.2) makes Kache the optical circuit hub. Its own V2 page must reflect this.
 - **Killer S1 and Klangkerne (SoRT)**: "Foveros 2.0 hybrid bond at 0.4 µm" is a vertical bond claim. Separate it from the photonic fabric wording (5.8).

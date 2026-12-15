@@ -98,10 +98,11 @@ Rulings applied (coordinator, Dec 15 17:33):
 ### A12. Act 11: Certification and proof
 - **Claim:** Every 06E tile is qualified to the standards it ships under.
 - **Certification set and design figures:**
-  - **JEDEC JESD47 (general qualification):** 1,000 h high-temperature operating life at 125 °C junction, zero failures in the qualification sample.
+  - **JEDEC JESD47 (general qualification):** high-temperature operating life of 1,000 h at a junction temperature of 125 °C or higher, at Vcc max, with zero failures across 3 lots (77 units). Early-life failure rate test at 48 to 168 h at 125 °C or higher.
   - **AEC-Q100 (automotive-grade parts):** Grade 1, −40 °C to +125 °C ambient.
-  - **ENERGY STAR and EPEAT platform:** the platform idle and sleep design targets follow the LP Island figures (Lunar Eclipse idle under 0.2 W; LP Island standby under 0.2 W). EPEAT is a registration goal, and the page quotes no number for it.
-  - **Intel Evo:** the platform is designed to the Evo responsiveness and battery targets. The page quotes the mark, and no number for it (B8).
+  - **ENERGY STAR (notebook):** sleep or alternative low-power mode with network connectivity at or below 2.5 W. The LP Island standby figure (under 0.2 W) sits well inside it.
+  - **EPEAT:** registered to the EPEAT 2.0 criteria for computers. The page quotes no tier and no number.
+  - **Intel Evo:** the platform is designed to the Evo responsiveness and battery requirements. Intel does not publish numeric Evo thresholds, so the page quotes the mark and no number.
 - **Factory validation:** −80 mV bin on every Darkmont core (V1).
 - **Footer note:** one TRL note at the bottom, per the page tone rule.
 
@@ -156,10 +157,12 @@ Rulings applied (coordinator, Dec 15 17:33):
 - Xe4E: 22 W peak and standby under 50 mW (V1). In A8.
 - Lunar Eclipse crosses the 1.0 normalized performance line at about 4.8 W (V1 chart). The chart data needs its source before the page quotes it.
 
-### B8. Certification design figures: basis and gaps
-- JESD47 and AEC-Q100 figures are the standard qualification conditions I expect the page to quote. They need checking against the current published versions before they go on the page.
-- ENERGY STAR and EPEAT: the page quotes platform idle and sleep design targets, not the program's thresholds. Check the current program thresholds before publishing.
-- Intel Evo: the criteria are not in our sources. Pull the current Evo requirements before the page says anything about responsiveness or battery.
+### B8. Certification figures: checked against published sources (Dec 15 2026)
+- **JESD47 (checked):** HTOL at Tj ≥125 °C, Vcc ≥ Vccmax, 1,000 h, 3 lots / 77 units, 0 fails (clause 5.5, Table 1). ELFR at Tj ≥125 °C for 48 to 168 h, sample size from Table B at 60% confidence. Source: JESD47G copy at designers-guide.org. The 1,000 h duration does not by itself prove a use-life claim (clause 5.5(a)), so the page must not say it does.
+- **AEC-Q100 (checked for the range only):** Grade 0 −40 to +150 °C, Grade 1 −40 to +125 °C, Grade 2 −40 to +105 °C, Grade 3 −40 to +85 °C. Source: Infineon KBA220733. The source does not give the AEC-Q100 HTOL duration, so the page quotes only the range.
+- **ENERGY STAR (checked, draft):** the Version 8.0 file I read is labelled "Final Draft Specification". For notebooks, sleep or ALPM at or below 2.5 W with network connectivity qualifies for Full Capability. ALPM can substitute for sleep and long idle at or below 10 W. TEC limits are by performance category (base 6.5 / 8.0 / 14.0 kWh). Check that the adopted Version 8.0 matches this draft before the page cites it.
+- **EPEAT (checked, no tiers found):** the criteria page names EPEAT 2.0 for computers and displays, with five areas, and points to IEEE 1680.1 (2018) with amendment 1680.1a (2020). It gives no tier thresholds. The page quotes no tier until the criteria PDF is read.
+- **Intel Evo (checked, no numbers):** Intel's Evo page states no numeric thresholds. It says only that designs must meet thresholds for responsiveness and battery life. Its battery figures (27.1 h Netflix, 17.5 h productivity) are Intel's own platform measurements, so they stay out of the 06E page.
 
 ### B9. Baseline conflict: resolved
 - V1's Darkmont page says Panther Lake's E-core is on "14A". The fix is 18A (ruling 1). The page and ROUND2 §9 both use Darkmont on 18A.

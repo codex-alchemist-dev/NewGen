@@ -86,6 +86,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 28: POWER-DENSITY real-chip anchors web-checked (GB202 761.56 mm², B580 190 W TBP, X Elite 98.5 W package) and E1080 heat-path basis fixed (coordinator check).
 - Round 29: [FABRIC-LOAD.md](FABRIC-LOAD.md) (448 Tbps × 0.08 pJ/bit = 35.8 W; V1's stated flows fill only 16–21% (≈71–93 Tbps); Kache bandwidth is the missing owner of the headroom; V2 inputs already exceed 448 → ~1 Pbps at 10 fJ/bit ≈ 10 W).
 - Round 30: [KACHE-BANDWIDTH.md](KACHE-BANDWIDTH.md) (real LLC refs web-checked: V-Cache 2.5 TB/s per CCD, MI300 Infinity Cache 17 TB/s; V1-implied big cores + GPUs ≈270–295 Tbps fit the ~355 Tbps headroom; adding 320 small cores overflows 448 → fits V2's 1 Pbps).
+- Round 31: [PACKAGE-BY-FAMILY.md](PACKAGE-BY-FAMILY.md) (V1 boxes per family vs real classes: Atom/Atom Ultra 3–5× a flagship phone SoC; Core Ultra silicon ≈0.76–0.86× a whole HX package (37.5×30.2 mm); fixed tiles (421 mm²) dominate small families).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

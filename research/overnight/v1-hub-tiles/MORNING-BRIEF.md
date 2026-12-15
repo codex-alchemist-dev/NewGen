@@ -8,6 +8,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **Consistency and numbers:** [CROSS-CHECKS](CROSS-CHECKS.md) · [DERIVED-NUMBERS](DERIVED-NUMBERS.md) · [POWER-BUDGET](POWER-BUDGET.md) · [AREA-AUDIT](AREA-AUDIT.md) · [FAMILY-MATRIX](FAMILY-MATRIX.md) · [CATALOG-AUDIT](CATALOG-AUDIT.md)
 - **Real-world checks (web-sourced):** [COMPETITOR-CLAIMS](COMPETITOR-CLAIMS.md) · [SUPERLATIVES](SUPERLATIVES.md) · [PARTNER-CHECKS](PARTNER-CHECKS.md)
 - **Reference:** [GLOSSARY](GLOSSARY.md) · [TILE-CONNECTIONS](TILE-CONNECTIONS.md) · [IMPLIED-BLOCKS](IMPLIED-BLOCKS.md) · [V1-FRAMING-QUOTES](V1-FRAMING-QUOTES.md)
+- **[RECONCILIATION](RECONCILIATION.md)**: lines these findings up with the sibling CPU/GPU/SKU and missing-tiles folders (no contradictions).
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

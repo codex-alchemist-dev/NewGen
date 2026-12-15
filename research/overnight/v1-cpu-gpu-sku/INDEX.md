@@ -27,6 +27,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | XeSS | `gpu/04-xess-suite.md` | XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 / XeLL Pro+ |
 | Families | `families/families.md` | all 6 families: page vs overview vs SKU reality |
 | SKUs | `skus/skus.md` | naming, tier + suffix constants, all formulas, page sections, 35 SKU-vs-arch conflicts |
+| Model intent | `skus/model-intent-notes.md` | the generator's own comments on intent; explains TD-6, H4, TD-12 |
 | SKU matrix | `skus/sku-matrix.md`, `.csv` | 47 columns × 107 SKUs |
 | Thread Director + AFFINITY | `technology/thread-director-affinity.md` | TD data sheet, latency ladder, MESH/BVH vs tiers, AFFINITY bands across 3 sources, TD-1…TD-12 |
 | Die-map | `die-map/die-map.md`, `die-map-areas-table.md`, `.csv` | tile list rule, rendered mm² per tile for all 107 SKUs, package fit, DM-1…DM-10 |

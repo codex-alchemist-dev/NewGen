@@ -43,3 +43,13 @@ Hop table (Foveros 2.0 V2): GPU->MC 51.6 mm 0.39 ns circuit / 0.89 ns packet; al
 - Thermal spec: **drop TCASE**. Page fix: X9 SKU package specs list Tj max 105 C, and the thermal solution becomes "laptop vapor
   chamber (176 W); VC-fin cooling dock, pumpless wick loop (2 kW)". This replaces "TCASE 81°C" and "Datacenter liquid / air, OEM-specified".
 - Package size (V1 58.5 x 51 mm vs B5 58.1 x 67.2 mm): **open, with Francis**.
+
+## Package-size options (for Francis, geometry only)
+`package_options_side_by_side.png` (same mm scale):
+- **Option 1, B5:** 58.1 x 67.2 mm (3,904 mm²), ZAM bank at the bottom.
+- **Option 2, B5w:** ZAM moved to the sides (4 dies per side, one controller bar per side), with the logic block unchanged:
+  **88.6 x 50.8 mm (4,495 mm²)**. That meets V1's 51 mm height, but it is 30 mm wider than V1's 58.5 mm.
+- V1's 58.5 x 51 mm cannot hold this logic block plus 8 ZAM dies at 13.8 x 12.0 mm: the logic alone is ~55 x 38.6 mm, which
+  leaves ~10.7 mm of width or ~10.4 mm of height, less than one ZAM die (12 mm). Hitting 58.5 x 51 would need fewer, taller
+  ZAM stacks or smaller ZAM dies (that breaks the one-size rule).
+No HotSpot was run for option 2.

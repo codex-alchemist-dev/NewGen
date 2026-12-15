@@ -303,6 +303,23 @@ def cand_B5():
     meta = {"gpu_tiers": 2, "kache_tiers": 2, "si_fill_cpu_gap": True, "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
     return V([top, H([west, centre, east]), membank(list(range(8)))]), meta
 
+def cand_B5w():
+    """Package-size option 2 (Dec 15, geometry only): B5's locked logic block unchanged, ZAM moved off the bottom edge to
+    the two sides (4 dies per side, stacked vertically) to try to meet V1's 58.5 x 51 mm. Each side column gets its own
+    controller bar (one ZAM controller per row of 4, as on V1; the DDR controller is split across the two bars here)."""
+    cw = 6.0 + 16.6 + 6.5 + 2 * GAP          # narrowest centre that still holds the B5 hub row
+    top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
+    north = Spread([L("compute", 0), H([L("threaddirector"), L("kanvas2d")], align="e"), L("compute", 1)], cw, align="e")
+    south = Spread([L("compute", 2), L("gna"), L("compute", 3)], cw, align="s")
+    hub = Spread([V([L("hnpu"), L("lpnpu"), L("lpisland"), L("druid")], align="e"), L("kachekore"),
+                  V([L("bionzxr"), L("mfx"), L("klangkerne"), L("ipu", 0, True)], align="s")], cw)
+    centre = V([north, MinH(hub, 20.34), south])
+    logic = V([top, H([V([L("gpu", 0), L("gpu", 2)], align="e"), centre, V([L("gpu", 1), L("gpu", 3)], align="s")])])
+    wz = H([zams([0, 1, 2, 3], vertical=True), L("memctrl", 0, True)]); ez = H([L("memctrl", 1, True), zams([4, 5, 6, 7], vertical=True)])
+    meta = {"gpu_tiers": 2, "kache_tiers": 2, "split_mc": 2, "mc_bar_len": 4 * 12.0 + 3 * GAP, "si_fill_cpu_gap": True,
+            "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
+    return H([wz, logic, ez]), meta
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
               "F": ("Fibre-attached memory module", cand_F),
@@ -312,6 +329,7 @@ CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": 
               "B3": ("Central Hub, symmetric GPUs, memory at the bottom (round 5)", cand_B3),
               "B4": ("B3 re-pack: Kache under the E1080s, 2-tier E1080, I/O + photonics top edge (round 11b)", cand_B4),
               "B4_1t": ("B4 with single-tier E1080 (fallback)", lambda: cand_B4(1)),
+              "B5w": ("Package option 2: B5 with ZAM on the sides (geometry only)", cand_B5w),
               "B5": ("B3 central Kache Kore (2 stacked 06E SRAM tiers in place), 2-tier E1080, I/O + photonics top edge (round 12)", cand_B5)}
 
 # ------------------------------------------------------------------ geometry helpers
@@ -353,6 +371,7 @@ def build(cfg, only):
         nmc = meta.get("split_mc", 1)
         per_side = T["zam"]["count"] // (2 * nmc); zw = T["zam"]["w"]
         row = per_side * zw + (per_side - 1) * GAP
+        if meta.get("mc_bar_len"): row = meta["mc_bar_len"]   # controller bar runs along a vertical ZAM column
         S2["memctrl"] = (row, area_rows["memctrl"][0] / nmc / row)
         if meta.get("memctrl_square"):
             s = math.sqrt(area_rows["memctrl"][0] / 1.6); S2["memctrl"] = (s * 0.8, s * 2.0) if False else (math.sqrt(area_rows["memctrl"][0]), math.sqrt(area_rows["memctrl"][0]))
@@ -373,7 +392,8 @@ def build(cfg, only):
                 fx0 = min(r["x"] for r in cn); fx1 = max(r["x"] + r["w"] for r in cn)
                 meta["si_fill_box"] = dict(x=fx0, y=top_rows[0]["y"], w=fx1 - fx0, h=bot[0]["y"] + bot[0]["h"] - top_rows[0]["y"])
         if meta.get("photonic_zone_tids"):
-            pzr = [r for r in rects if r["tid"] in meta["photonic_zone_tids"] and r["y"] < MARGIN + 0.01]
+            pz0 = [r for r in rects if r["tid"] in meta["photonic_zone_tids"]]; ymin = min(r["y"] for r in pz0)
+            pzr = [r for r in pz0 if r["y"] < ymin + 1.0]   # the top-edge I/O row
             zx0, zy0, zx1, zy1 = bbox(pzr); meta["photonic_zone"] = dict(x=zx0, y=zy0, w=zx1 - zx0, h=zy1 - zy0)
         if meta.get("stack_kache_under"):   # original A: Kache Kore as a 2-layer base die under the CPU cluster
             grp = [r for r in rects if r["tid"] in meta["stack_kache_under"]]

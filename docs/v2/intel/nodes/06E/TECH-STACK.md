@@ -42,9 +42,9 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Efficiency cells.** The low-power standard-cell library of 06E. Based on 22FFL's low-power families.
 
-**Cold-state registers.** Registers that keep state across sleep in a ferroelectric polarization state, with no standby power. Based on FeRAM in production microcontrollers.
+**Cold-state registers.** Registers that keep state across sleep in a ferroelectric polarization state, with no standby power. Based on FeRAM in production microcontrollers. Sequential logic state in the same blocks is held by the retention flip-flops below.
 
-**Retention flip-flops.** Ferroelectric flip-flops in the core and the LP Island keep their state through sleep with zero standby power. A core resumes in microseconds from the state it retained, and its standby power sits near zero. Built on the same HZO stack as Inversa.
+**Retention flip-flops.** Ferroelectric flip-flops in the core and the LP Island keep their state through sleep with zero standby power. A core resumes in microseconds from the state it retained, and its standby power sits near zero. Built on the same HZO stack as Inversa. Register arrays keep their state through the cold-state registers above; this row covers the sequential logic state.
 
 **Private L1 and L2.** Lunar Eclipse's 128 KB private L1 and 3 MB private L2, on 06E. V1 Lunar Eclipse.
 

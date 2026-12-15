@@ -1,0 +1,70 @@
+# V1 internal inconsistencies: CPU, GPU, families, SKUs (ranked)
+
+Each row: what conflicts, and where each side says it. "Impact" = how much it would confuse a reader or a V2 thread. None of these have been changed anywhere. Details and verbatim quotes are in the dossier named in the last column.
+
+## High impact
+
+| # | Conflict | Side A | Side B | Dossier |
+|---|---|---|---|---|
+| H1 | GPU model identities | Overview lineup: E580 = 18 Xe5-cores, E770 = 48, no E980; D-series D390/D380/D310 | SKU pages: "E580" 150, "E770" 176, "E980" 200; Druid D330/D360 on 40+ SKUs; D380 on none | gpu/00, skus |
+| H2 | Max unified memory (X9) | Overview ZAM tile: 1 TB ZAM + 1 TB DDR6 = 2 TB | X9 SKU: 2 TB ZAM + 1 TB DDR6 = 3 TB; Elementalist: 2 TB + 2 TB = 4 TB | gpu/01, skus |
+| H3 | First-assignment core class | Lunar Eclipse: UHE "Class 0 — First Assignment", "Every thread begins its life on the LP Island" (UHE) | Darkmont: "Darkmont handles everything it can before any other core wakes up", escalate LPE → UHE → Compute | cpu/04, cpu/05 |
+| H4 | V8 HyperBOOST core count | "all 8 UHP cores", octet, 10 GHz | SKUs print the same text on parts with 2, 4, 6, 16, 32 UHP; HK bins V8 to 9.9 GHz | cpu/01, skus |
+| H5 | Atom Ultra foldable | Family page, overview card, overview intro: "P7 7-core foldable (2 UHE + 5 LPE)" | Model: P7 = 2+8 = 10 cores; foldable = P9-599HF 3+6; 7-core part is P3 | families |
+| H6 | UHE parity claim | "≥ PTL P-core (ST)", chart crosses 1.0 at 4.8 W | "+52% ST vs PTL LP-E" with LP-E peak ≈ 0.6× P-core → 0.91× | cpu/04 |
+| H7 | ZAM name | Overview: "Zettascale Attached Memory" | Elementalist, families, SKU glossary: "Z-Angle Memory" (also the real Intel name) | gpu/01 |
+| H8 | Who does scan-out | 2DKR page: "Display scanout → 2DKR (final output compositing)" | Display Engine: one centralised controller for all GPUs incl. 2DKR | gpu/03 |
+| H9 | LP Island presence | SKU pages: "The LP Island is present on every Eventide SKU" | Core i500: "No Low Power Island" (yet carries Druid, an 06E LP-Island GPU) | families, skus |
+| H10 | Core Ultra NPU | Family: "HNPU up to 256 TOPS + LPNPU always-on" (88 elsewhere) | SKUs: HNPU max 237; LPNPU 20–32 TOPS | families |
+
+## Medium impact
+
+| # | Conflict | Side A | Side B | Dossier |
+|---|---|---|---|---|
+| M1 | 06E vs 14A node efficiency | Lunar Eclipse, overview: +54% PPW | Darkmont: +48% | cpu/00 |
+| M2 | "Widest decode" | Solar Eclipse hero + SVG: 8-wide "widest on compute tile" / "widest on chip" | Sunset Cove 10-wide; Solar Eclipse prose admits it | cpu/01 |
+| M3 | TBM 5.0 ownership | Solar Eclipse: exclusive | Sunset Cove SVG "TBM 5.0 · dual-thread"; overview "continuous per-core profiling" | cpu/00 |
+| M4 | Kache Kore size/latency | All arch pages: 4 GB, ~8 ns | SKUs: 0.5–4 GB by tier (X7 3 GB), "9 ns typical" (12 ns without Compute Tile) | skus |
+| M5 | XMX5 uplift | "2× per clock vs XMX4E" (prose; lineup math agrees: 9.63 vs 4.94 TOPS/unit) | stat "2× TOPS/unit vs XMX2"; gen-on-gen "+340% vs XMX2" | gpu/01 |
+| M6 | Atom clock ladder | "2.6–4.0 GHz (A3→A9)"; Atom Ultra "peak 5.0 GHz" | SKUs: A9 ≤3.6, A3 LPE 2.3–2.4; P9 DXL/DXXL 5.1 | families |
+| M7 | Atom core counts | "0–2 UHE + 6–8 LPE"; "2× UHE + 5–8 LPE" | A9 3+5; P9 4+6; HF 3+6 | families |
+| M8 | Druid floor | "3W sustained active floor", "Min active 3W (single EU)" | D380 2–15 W, D310 1–8 W; SKU Druid "max ~3W active" | gpu/02 |
+| M9 | Druid/E1080 clocks | D390 2.4 GHz, E1080 2.5 GHz | SKUs: Druid 1.69–1.87, E1080 2.31–2.46 | gpu/00 |
+| M10 | APIs | Overview: DirectX 13, OpenCL 3.1, XeSS 5.0 | SKUs: DX12 Ultimate FL12_2/12_1, OpenCL 3.0, "XeSS 3" | skus |
+| M11 | iDP link | Overview: 16K@1200 over PCIe 6.0 ×16×3 | SKU: 15,360×9,600@1200 over PCIe 7.0 ×16×3 | skus |
+| M12 | Venusmont AVX-512 | Venusmont: full-width AVX-512, "sized identically to those in the DP core" | SKU ISA row: "AVX-512 (UHP/DP only)" | cpu/03, skus |
+| M13 | DP single-thread width | "Both threads … at full execution width", "does not degrade single-thread" | each thread owns 10 of 20 ports (hard split as drawn) | cpu/02 |
+| M14 | "+22% IPC from node" | Darkmont: identical pipeline, IPC gain "comes entirely from 06E" | the same comparison table adds a shared L1 and an 8 MB L3 the PTL part lacked | cpu/05 |
+| M15 | Unleashed eligibility | AFFINITY Docked = "V8 HyperBOOST, all 4× E1080 tiles" | HK parts on i500/Core Ultra: 300 W Unleashed with no GPU tile and 2–8 UHP | skus |
+| M16 | XeSS multipliers | XeFG 3.0 "w/ XeSS combined up to 7×" | Xe-MFG 2.0 "4× (with XeSS 5.0) — the most aggressive" | gpu/04 |
+| M17 | XeSS engine | "powered by HNPU XMX5" | Elementalist: XMX5 generates frames; HNPU card: HNPU runs XeSS | gpu/04 |
+| M18 | Xeon form factor | "Mobile supercomputer", "mobile chassis", vertical "Mobile (HKX)" | SKU: FCLGA-Eventide-X workstation/server socket, 1S–8S, UPI, datacenter cooling | families, skus |
+| M19 | LPE cluster size | "1 MB / 4-core cluster", "128 KB / 4-core cluster" | 57 SKUs carry 2, 3, 5 or 6 LPE | skus |
+| M20 | NPU total | Overview: "344 TOPS COMBINED"; hero "256 TOPS NPU" | X9 SKU: "352 TOPS AI (NPU)" (adds GNA 8) | skus |
+| M21 | L0 definition | Solar Eclipse prose: L0 "sitting between L1 and the private 4 MB L2"; called "extra-LLC" | cache diagrams put L0 above L1; SKUs split L0 into "96 KB instruction + 64 KB data" | cpu/00, skus |
+| M22 | 2DKR resolution | 8K60 per output | platform 16K@1200; Supersaver "2DKR: Sole display renderer" | gpu/03 |
+| M23 | Druid PPW bar | label "+58% PPW vs B390" | bar B390 39% vs D390 100% (= +156%) | gpu/00 |
+
+## Low impact (wording, naming, typos)
+
+- L1 "8W Decode Width" / "10W Decode Width" hero stats read as watts.
+- L2 SPE expansion: "Spammable Performance E-Core" / "Spammable E-Core" / "SPammable E-Core".
+- L3 2D Kanvas naming: "2D Kanvas Renderer", "2DKanvas", "2DKR", "Kanvas".
+- L4 bLLC expansion: "beyond-Last-Level Cache" (overview) vs "bandwidthLLC" (Elementalist).
+- L5 "X500 SKU" (Venusmont, Sunset Cove) vs family "Core Xeon 500"; no SKU is called X500.
+- L6 Overview "Four process nodes. One package." while listing three nodes + FOveros; text says "three distinct in-house Intel process nodes and a photonic tile interconnect".
+- L7 Thread Director label mismatch: overview "THROUGHPUT → DP" vs DP page "Class 2 — IPC-Bound MT".
+- L8 "−70%" used for four different things (bLLC vs DRAM latency, DRAM round-trips, tile-to-tile vs Foveros 1.0, Elementalist "vs copper"); Elementalist fabric "−65% vs EMIB".
+- L9 2DKR hero "14A-E · Intel efficiency node" (14A-E is the mature/cost node).
+- L10 Overview suffix reference lists bare "X" (no SKU uses it) and omits "T" (4 SKUs, and the filter lists T).
+- L11 Overview AI bar chart for E1080 ×4 vs RTX 5090/PRO 6000 is not to scale.
+- L12 Flat ~9.63 TOPS per XMX5 unit at every clock (2.5–3.3 GHz).
+- L13 SKU subtitle "48MB Cache" vs hero "~56 MB + 4 GB" on the same X9 page.
+- L14 Performance power 176 W (SKU) vs 175 W (model comment / references).
+- L15 OS name: "Alloy OS" (SKU security cards) vs "Eventide OS" (overview PSM) vs "NewGen's custom OS" (AFFINITY).
+- L16 Wi-Fi: "X1 chips" (SKUs) vs "Killer SignalBoost S1".
+- L17 USB: "USB4 Gen 4×2" / "Gen 3×2" (SKUs) vs "USB4 Gen 5 (80 Gbps)" (overview I/O).
+- L18 MFX: "~35% lower power than BionzXR" (SKU) vs "−35% vs PTL QuickSync" (overview).
+- L19 Generator header says "58-SKU catalog"; there are 107.
+- L20 Druid page: D390 "no shutdown" power state vs "GPU-switch Safe (instant on/off)".
+- L21 X9-598HK is cheaper and lower-power (Performance 129 W, $8,080) than X9-597HX (146 W, $8,680) though HK is the unlocked tier.

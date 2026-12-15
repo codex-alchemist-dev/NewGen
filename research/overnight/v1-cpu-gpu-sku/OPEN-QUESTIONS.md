@@ -1,0 +1,47 @@
+# Open questions from the V1 CPU / GPU / SKU read (for Francis, via the coordinator)
+
+Nothing here is decided. Each question names the V1 conflict it comes from (see `INCONSISTENCIES.md`).
+
+## CPU cores
+
+1. **First assignment** (H3): is the first-choice class UHE (Lunar Eclipse "Class 0") or LPE (Darkmont "handles everything first")? Or does the AFFINITY profile decide (Supersaver = LPE first, Balanced = UHE first)?
+2. **UHE parity** (H6): raise UHE ST gain vs PTL LP-E to ≥ +67% so "≥ PTL P-core" holds, or soften the parity claim?
+3. **V8 octets** (H4): one octet per Compute Tile (X9 = four octets, 32 UHP) or one per package? What happens on parts with 2/4/6 UHP: smaller sequences, or no V8?
+4. **V8 firing order** (R14): keep 1-4-6-3-8-5-7-2 or use a real Ford order?
+5. **+67% peak clock** (R4): vs PTL turbo, or V8 10 GHz vs own 6.0 GHz turbo?
+6. **DP P-SMT** (M13): hard 10/10 port split, or can a lone thread use all 20 ports?
+7. **Darkmont +22% IPC** (M14): credit the node, or the new cluster L1 + LP L3?
+8. **LPE clusters** (M19): should LPE always come in whole 4-core clusters?
+9. **Node PPW** (M1): 06E vs 14A = +54% or +48%?
+10. **TBM 5.0** (M3): UHP-exclusive, or all P-class cores?
+11. **Panther Lake node** (R1): V1 says PTL is 14A everywhere; real PTL is 18A. Keep (in-universe) or correct?
+
+## GPU
+
+12. **Canon GPU lineup** (H1): overview E/D tables, or the SKU generator's per-tier models? Add E980/D330/D360, or rename SKU GPUs to existing models?
+13. **XMX5 uplift** (M5): 2× vs XMX4E, 4.4× vs XMX2, or state the chain?
+14. **TOPS vs clock** (L12): should each E-model's TOPS scale with its boost clock?
+15. **Druid floor** (M8): 3 W for D390 only, with lower floors for D380/D310?
+16. **Druid RT "first"** (R11): reframe as "first on an always-on 06E GPU"?
+17. **2DKR scan-out** (H8, M22): 2DKR or the Display Engine? (V2 floorplan already chose no scan-out on 2DKR.)
+18. **XeSS** (M16, M17): who runs it (XMX5, HNPU, split) and is the headline 4× or 7×? What runs it on parts with no Elementalist/HNPU?
+19. **APIs** (M10): DirectX 13 / OpenCL 3.1 / XeSS 5.0 (overview) or DX12U / OpenCL 3.0 / XeSS 3 (SKU sheets)?
+
+## Memory and platform
+
+20. **Max memory** (H2): 2 TB, 3 TB or 4 TB for X9? ZAM 1 TB or 2 TB max?
+21. **ZAM name** (H7, R13): Z-Angle Memory (real Intel name, already used on Elementalist/families) or Zettascale Attached Memory?
+22. **Kache Kore per tier** (M4): fixed 4 GB everywhere (arch pages) or 0.5–4 GB by tier (SKUs)? 8 ns or 9 ns?
+23. **NPU headline** (M20): 256 / 344 / 352 TOPS?
+24. **OS name** (L15): Alloy OS, Eventide OS, or NewGen's custom OS?
+
+## Families and SKUs
+
+25. **Atom core counts** (H5, M7): family text (0–2 UHE; Atom Ultra 2 UHE; P7 = 7-core foldable) or model (A9 3 UHE; P9 4 UHE; foldable = P9 HF 3+6)?
+26. **Atom clocks** (M6): should a suffix reach the published 4.0 / 5.0 GHz peaks, and should DXL/DXXL exceed 5.0?
+27. **Core i500 Druid** (H9): where does Druid live without an LP Island?
+28. **Core Ultra NPUs** (H10): LPNPU 88 TOPS like everywhere else? Should some U SKU reach the claimed 256 TOPS HNPU?
+29. **Core Ultra GPU** (H1): "up to ×1 E1080" on all HX, or a ladder of smaller tiles?
+30. **Unleashed** (M15): only for parts with Elementalist/V8, or any unlocked part?
+31. **Xeon form factor** (M18): mobile, socketed workstation (1S–8S, UPI), or both?
+32. **Suffix reference** (L10): drop bare "X", add "T"?

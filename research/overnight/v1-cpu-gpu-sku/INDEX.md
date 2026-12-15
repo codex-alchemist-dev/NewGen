@@ -1,0 +1,37 @@
+# V1 Eventide CPU / GPU / SKU analysis: index
+
+Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here changes a page, and nothing here is a V2 decision. Source: `main` at e240fba. Locations: branch `claude/project-thread-pd4zom` → `research/overnight/v1-cpu-gpu-sku/`, mirrored at `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`.
+
+## Start here
+
+1. `INCONSISTENCIES.md`: every V1-vs-V1 conflict found, ranked, with where each side says it.
+2. `OPEN-QUESTIONS.md`: questions only Francis can settle, grouped by product.
+3. `REAL-WORLD-CHECKS.md`: places where V1 states a real-world fact that web sources contradict (never auto-corrected).
+4. `MASTER-SKU-TABLE.md`: family summary + all 107 SKUs in one table.
+
+## Dossiers
+
+| Area | File | What's in it |
+|---|---|---|
+| CPU ladder | `cpu/00-cpu-ladder.md` | All 5 cores side by side, Thread Director facts |
+| UHP | `cpu/01-solar-eclipse-uhp.md` | Spec table, cache, V8 HyperBOOST, gen-on-gen |
+| DP | `cpu/02-sunset-cove-dp.md` | P-SMT port split, 720 ROB |
+| SPE | `cpu/03-venusmont-spe.md` | 9× density, 288+ cores |
+| UHE | `cpu/04-lunar-eclipse-uhe.md` | PPW chart, Class 0 |
+| LPE | `cpu/05-darkmont-lpe.md` | workload map, comparison table |
+| Arc lineup | `gpu/00-arc-lineup.md` | E-series and D-series tables + arithmetic checks |
+| Elementalist | `gpu/01-elementalist-xe5.md` | Xe5, raster compounding, XMX5, RTU5, memory, fabric, cross-ref |
+| Druid | `gpu/02-druid-xe4e.md` | Xe4E, XMX4E, RTU4, 06E node, cross-ref |
+| 2D Kanvas | `gpu/03-2d-kanvas-renderer.md` | blitter pipeline, API routing |
+| XeSS | `gpu/04-xess-suite.md` | XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 / XeLL Pro+ |
+| Families | `families/families.md` | all 6 families: page vs overview vs SKU reality |
+| SKUs | `skus/skus.md` | naming, tier + suffix constants, all formulas, page sections, 35 SKU-vs-arch conflicts |
+| SKU matrix | `skus/sku-matrix.md`, `.csv` | 47 columns × 107 SKUs |
+| Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
+
+## Method
+
+- Page text extracted with BeautifulSoup (scripts/styles/SVG removed, SVG `<text>` labels appended); struck-through ISA pills recovered from HTML classes.
+- SKU pages: regenerated from `scripts/generate-eventide-skus.js` in a scratch copy; output is byte-identical to main, so the model is the SKU truth. Matrix built by running `buildModel()` on all 107 codes.
+- Real-world facts checked by web search on Dec 15 2026; sources linked in each dossier.
+- Physics judgements are left to the coordinator: where a V1 number looks physically hard, the dossier gives the numbers only.

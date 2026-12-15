@@ -106,5 +106,5 @@ Sources: [wccftech PTL deep dive](https://wccftech.com/intel-panther-lake-deep-d
 
 - Is V8 a per-tile octet (8 UHP per Compute Tile, so 4 octets on X9) or one octet per package? What do SKUs with 2/4/6 UHP do under V8 (smaller "V4/V6" sequences, or no V8)?
 - Is "+67% peak clock vs PTL" meant as V8 10 GHz vs PTL, or turbo 6.0 vs PTL?
-- Real Ford V8 firing orders: Coyote 5.0 = 1-5-4-8-6-3-7-2; classic 5.0 HO = 1-3-7-2-6-5-4-8. V1's 1-4-6-3-8-5-7-2 doesn't match either; is it meant to be an Intel-specific order "inspired by" Ford, or should it be Ford's actual order?
+- Real Ford V8 firing orders: Coyote 5.0 = 1-5-4-8-6-3-7-2 (confirmed, [rerev](https://rerev.com/firing-orders/ford/5-0l/)); classic 5.0 HO = 1-3-7-2-6-5-4-8 (general knowledge). V1's 1-4-6-3-8-5-7-2 doesn't match either; is it meant to be an Intel-specific order "inspired by" Ford, or should it be Ford's actual order?
 - ROB size, ports, branch predictor: V1 is silent; the V2 CPU-core thread will need numbers.

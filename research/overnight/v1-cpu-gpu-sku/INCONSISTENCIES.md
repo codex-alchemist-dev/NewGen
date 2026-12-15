@@ -125,3 +125,13 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 ## Prices vs real market (details in `prices/prices.md`)
 - PR-6 (Medium) V1 MSRPs sit below the real chips they out-spec: Core 500 $197 vs Wildcat Lake $309; X9-599HKX $9,480 vs Xeon 6980P $12,460 (after cut).
 - PR-7 (Medium) Atom Ultra $543–994 vs flagship phone SoCs ~$240–280 (V1 includes on-package LPDDR6X in the price).
+
+## GD: GPU derived numbers (gpu/05-derived-numbers.md)
+
+- **GD-1 (M)** The lineup tier names ("rivals RTX 5090", "5070 Ti tier"...) track FP32 (~1.2–1.3×); pixel fill is ~0.3× the named part from E750 down; E1080's "~5× raster" = shader×clock (5.4×), fill is 1.9×.
+- **GD-2 (M)** Every Elementalist SKU boost (2.04–2.45 GHz, generator) is below the lineup boost for the same model name (2.5–3.3 GHz).
+- **GD-3 (L)** GPU TOPS per XMX5 unit is 9.6 in the generator vs ~9.635 on the lineup: X9 67,584 vs ~67,830.
+- **GD-4 (H, extends H1)** The SKU "E580" has 313 TFLOPS vs the lineup E580's 57.
+- **GD-5 (data)** ZAM bandwidth is suffix-driven, so bytes/FLOP falls 6× from U3 (15.4 B/kFLOP) to X9-599HKX (2.5); RTX 5090 ≈ 17.
+- **GD-6 (M)** Druid SKU boost tops out at 1.87 GHz vs the lineup/Druid page's 2.4 GHz.
+- **GD-7 (L)** D380 is lineup-only; D330/D360 are SKU-only.

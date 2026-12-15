@@ -1,0 +1,13 @@
+const m=require("/home/user/NewGen/scripts/eventide-sku-model.js");const fs=require("fs");
+const d=fs.readdirSync("/home/user/NewGen/Intel/Eventide/SKU").filter(x=>/^[A-Z]\d-/.test(x));
+const rows=d.map(x=>m.buildModel(x)).filter(r=>r.gpuTiles>0);
+const lineup={E1080:{c:220,clk:2.5},E770:{c:48,clk:3.3},E750:{c:22,clk:3.2},E580:{c:18,clk:3.1},E560:{c:12,clk:3.0},E390:{c:10,clk:2.9},E380:{c:8,clk:2.8},E310:{c:6,clk:2.7}};
+const out=[];
+for(const r of rows.sort((a,b)=>a.code.localeCompare(b.code))){
+ const L=lineup[r.gpuModel];
+ const tf=r.shaderTotal*2*r.gpuBoostClock/1000;
+ const tmu=r.xe5Total*4, rop=Math.round(r.xe5Total*320/220);
+ out.push([r.code,r.gpuModel,r.gpuTiles,r.xe5PerTile,L?L.c:"-",r.gpuBoostClock,L?L.clk:"-",tf.toFixed(0),(tmu*r.gpuBoostClock).toFixed(0),r.gpuTOPS,(r.gpuTOPS/r.xe5Total/8).toFixed(2),r.zamBandwidthGBs,(r.zamBandwidthGBs/tf).toFixed(1)].join(" | "));
+}
+console.log(out.join("\n"));
+console.log("count",rows.length);

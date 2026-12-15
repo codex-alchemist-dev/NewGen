@@ -45,3 +45,4 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 - SKU pages: regenerated from `scripts/generate-eventide-skus.js` in a scratch copy; output is byte-identical to main, so the model is the SKU truth. Matrix built by running `buildModel()` on all 107 codes.
 - Real-world facts checked by web search on Dec 15 2026; sources linked in each dossier.
 - Physics judgements are left to the coordinator: where a V1 number looks physically hard, the dossier gives the numbers only.
+| GPU derived | `gpu/05-derived-numbers.md`: lineup unit rules, FP32/fill vs RTX 50, SKU vs lineup clocks, bytes/FLOP, Druid (GD-1..GD-7) |

@@ -108,4 +108,4 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - AI-1 (Medium) System TOPS totals (344 / 352) add INT2 HNPU TOPS to LPNPU and GNA TOPS of unstated precision.
 - AI-2 (Medium) At INT4 the "primary" HNPU (180) is ~3× below the always-on Druid D390 (~553 INT4).
 - AI-3 (Low) Elementalist/E-series/D-series TOPS (except D390) have no stated precision.
-- AI-4 (Medium) Copilot+ "6.4× minimum 40 TOPS" uses the INT2 figure; Microsoft's bar is INT8, where the HNPU is 120 TOPS (3×).
+- AI-4 (Medium) Copilot+ "6.4× minimum 40 TOPS" uses the INT2 figure; at INT8 (the usual NPU convention; Microsoft's text names no precision) the HNPU is 120 TOPS (3×).

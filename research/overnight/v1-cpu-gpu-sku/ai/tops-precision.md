@@ -25,10 +25,10 @@ Sources: overview (`../verbatim/Overview.txt`), Tile/HNPU (page text, quoted), G
 - Druid's own comparison chart (L249–L278) already says "These TOPS are not the same silicon category … The bars are not like-for-like", and lists Snapdragon X2 Elite Extreme 80 TOPS and Strix ~50 TOPS next to D390's ~553.
 - E1080 per-unit throughput (~9.63 TOPS/XMX5 unit at 2.5 GHz, see `gpu/00-arc-lineup.md`) has no stated precision. If it is INT2 like the HNPU headline, the INT4 figure would be lower; if it is INT4 like Druid, Elementalist vs Druid compares like-for-like. V1 doesn't say which.
 - HNPU page internal: INT2 "achieves 4× the effective throughput of INT4 at the same silicon area", but its own table gives 256 / 180 = 1.42× (HN-1).
-- Real-world: the HNPU's "+112% vs Lunar Lake 120 TOPS" compares against Lunar Lake's platform total; Lunar Lake NPU is 48 TOPS (R18). NPU TOPS in industry marketing (Copilot+ "40+ TOPS") are INT8.
+- Real-world: the HNPU's "+112% vs Lunar Lake 120 TOPS" compares against Lunar Lake's platform total; Lunar Lake NPU is 48 TOPS (R18). Vendor NPU TOPS (Intel, AMD, Qualcomm) are normally quoted at INT8. Microsoft's own Copilot+ "40 TOPS" requirement text checked in this session names no precision (Qualcomm one-pager), so the INT8 reading is common practice, not a sourced rule.
 
 ## Open questions (via coordinator)
 
 1. What precision are the E-series and D-series XMX TOPS (other than D390's INT4)?
 2. Should system "TOPS AI (NPU)" totals add INT2 HNPU TOPS to LPNPU/GNA TOPS, or quote one precision?
-3. Copilot+ comparison ("256 TOPS = 6.4× minimum 40 TOPS requirement", Tile/HNPU): Microsoft's 40 TOPS bar is INT8, where the HNPU table gives 120 TOPS (3×).
+3. Copilot+ comparison ("256 TOPS = 6.4× minimum 40 TOPS requirement", Tile/HNPU) uses the INT2 figure. Read at INT8, the usual NPU convention, the HNPU table gives 120 TOPS (3×).

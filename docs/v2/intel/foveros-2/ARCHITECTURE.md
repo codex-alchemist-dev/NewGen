@@ -17,7 +17,7 @@ Flight time is not the problem. Light moves at about 7 ps/mm in SiN and about 13
 
 ## Latency budget (coordinator model, TARGET)
 - Optical lateral hop: about 25 to 30 ps fixed + about 7 ps/mm (SiN).
-- Electrical lateral hop: PHY latency + about 50 ps/mm (optimally repeated on-package copper, 30 to 70+ ps/mm).
+- Electrical lateral hop: UCIe-A PHY latency (about 1 to 2 ns TX+RX, coordinator target, not measured here) + about 50 ps/mm (optimally repeated on-package copper, 30 to 70+ ps/mm).
 - Floorplan hop figures (2.6 to 2.9 ns) must be updated to sub-100 ps of link latency plus router time.
 
 ## Physics check (coordinator, Dec 15)
@@ -26,7 +26,7 @@ Flight time is not the problem. Light moves at about 7 ps/mm in SiN and about 13
 - The 1 Pbps and 10 fJ/bit figures are Francis's targets, labelled speculative.
 
 ## Caveats the reviewer should weigh (added by the research thread)
-1. The crossover claim compares optical fixed cost against electrical wire delay only. The electrical side also has a PHY, which UCIe targets in the single-digit-ns range. Including the PHY moves the crossover far beyond 1 mm and makes the win more robust, but the comparison must state which electrical PHY number is used.
+1. The electrical side is fixed at UCIe-A PHY (about 1 to 2 ns TX+RX, coordinator target) plus about 50 ps/mm of optimally repeated wire. An earlier draft compared optical fixed cost against wire delay only, which left out the PHY. With the PHY included, the crossover moves far beyond 1 mm, so the lateral win is more robust. The 1 to 2 ns figure is a target, not a measurement, and must be cited before it counts as grounded.
 2. The optical 25 to 30 ps fixed budget is aggressive. It stacks receiverless O-E, direct-drive E-O and clock-forwarding skew. Each item needs a measured number before the sum counts as grounded.
 3. A direct sub-mm electrical bridge with no PHY (wire only) is the strongest electrical competitor. It is outside the 1 mm lateral case and should be stated as such.
 4. Shipping precedent today is CPO at under 10 ns per hop and 4.6 to 7 pJ/bit (Lightmatter, Ayar, Broadcom, NVIDIA, Intel OCI). The sub-100 ps target is a large jump and needs its own page of evidence.

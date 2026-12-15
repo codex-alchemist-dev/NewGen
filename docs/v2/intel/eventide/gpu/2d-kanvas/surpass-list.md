@@ -1,4 +1,4 @@
-# 2D Kanvas V2 surpass list (14A-E, 2DKR, 9.6 mm²)
+# 2D Kanvas V2 surpass list (14A-E, 2DKR; area pending Francis: V1 ~4 mm², proposed 9.6 mm²)
 
 Goal: make the "under a watt" claim hold for real content, not only for a static desktop. The surpass list is built to make K2 and K3 in the ledger true by design.
 
@@ -19,7 +19,7 @@ Goal: make the "under a watt" claim hold for real content, not only for a static
 ## What this list does not do
 - It does not add scan-out to 2DKR. Display stays on its own tile.
 - It does not add 3D. Zero 3D ALUs stays.
-- It does not change the 9.6 mm² ruling.
+- It does not change the area; the 9.6 mm² proposal awaits Francis.
 
 ## Open for the coordinator (OPEN-QUESTIONS.md, Q1 and Q2)
 - Whether the page states "under a watt" only for damage-limited composition, with the full-screen worst case as a separate row.

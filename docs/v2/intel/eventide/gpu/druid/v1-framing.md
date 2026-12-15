@@ -46,7 +46,24 @@ Source: `Intel/Eventide/GPU/Druid/index.html` (page: "Druid — Eventide Deep Di
 - "Both nodes share the same metallization pitch in their upper interconnect layers, enabling the LP Island (06E) to bond directly to the Compute Tile (04A) through FOveros 2.0 without impedance-matching bridge logic."
 - Table: "Vt variants: Multi-Vt (high-Vt dominant)", "ABB: Adaptive Body Bias", "Standby draw: <50mW (full Xe4E die)", "Co-designed with Intel 04A team".
 
-## Cross-reference (D390 vs Snapdragon X2 and Strix)
+## Cross-reference (D390 vs Snapdragon X2 and Strix)  [V1 verbatim, Druid page]
+- "D390 competes in the thin-and-light efficiency tier, but the parts it sits beside solve the AI and RT problems with different silicon. The comparison below labels those category differences explicitly rather than flattening them into one number — and every efficiency percentage stays tagged as its own vendor's within-family claim."
+- "These TOPS are not the same silicon category. D390's ~553 TOPS come from XMX4E — a GPU-coupled matrix engine that runs inference on the Druid tile alongside rendering. The Snapdragon and Strix figures come from dedicated NPU dies (Hexagon, XDNA2) that do nothing else. Read the bars as "what runs where," not as a like-for-like throughput race."
+- "Reading The Efficiency Claims: +58% (D390) and 2.3× (Snapdragon) are each measured against that vendor's own prior generation — Intel vs B390, Qualcomm vs X1 Elite. They are not a shared axis, and nothing here implies a direct D390-vs-Snapdragon perf/watt race. Strix's efficiency is vendor-specific and not expressed on a comparable basis at all."
+- "Not independently cross-benchmarked · shapes illustrative"
+
+Competitor table, as published on the Druid page:
+
+| Metric | D390 (Druid) | Snapdragon X2 Elite Extreme | Strix Point/Halo-class |
+|---|---|---|---|
+| AI compute | ~553 TOPS XMX4E, GPU-coupled | 80 TOPS Hexagon NPU die | ~50 TOPS XDNA2 NPU, approx. |
+| Hardware RT | RTU4 · dedicated HW BVH + area-light sampling | none at this tier | none at this tier |
+| Raster target | RTX 5060M-class | Integrated — not a discrete-GPU-class target | RDNA 3.5 iGPU · up to ~40 CUs (top config) |
+| Efficiency claim basis | +58% PPW vs prior-gen B390 — within-family | 2.3× PPW vs prior-gen X1 Elite Adreno — within-family | Vendor-specific · not directly comparable |
+| Process | Intel 06E | TSMC 3nm | TSMC N4 |
+
+Note: the page's Strix row is the "Strix Point/Halo-class" column as written. Chart labels on the page: "D390 · XMX4E (GPU-coupled)", "Snapdragon X2 · Hexagon NPU", "Strix Point/Halo · XDNA2 NPU".
+
 - "D390 competes in the thin-and-light efficiency tier, but the parts it sits beside solve the AI and RT problems with different silicon."
 - "Every efficiency percentage stays tagged as its own vendor's within-family claim."
 - "These TOPS are not the same silicon category."

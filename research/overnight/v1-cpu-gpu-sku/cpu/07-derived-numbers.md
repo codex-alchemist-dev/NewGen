@@ -39,7 +39,7 @@ Finding **DN-1 (Medium)**: by V1's own IPC and clock claims, **DP (1.41×) match
 | V8 HyperBOOST | 10 GHz ("10 GHz. All 8.") | 8.6 – 10.0 | 8.6, 8.8, 9.0, 9.5, 9.7, 9.8, 9.9, 10.0 | — |
 
 - **DN-3 (Medium)**: the phone tier runs UHE and LPE above their page maximums (UHE 5.1 vs 4.8; LPE 3.1 vs 3.0) through Atom tier `uheTurbo` overrides and DXL/DXXL `clockMult` > 1.0. The phone UHE (5.1) matches the real PTL P-core turbo.
-- **DN-4 (High)**: **locked SKUs print a V8 HyperBOOST clock.** 46 SKUs carry a V8 value; only 20 are unlocked (HK/HKX). Example: U9-594H subtitle "up to 5.7 GHz (9.5 GHz HyperBOOST)", I3-537T "(8.6 GHz HyperBOOST)", and a "UHP V8 HyperBOOST (peak)" row. V1 says V8 is "Unleashed AFFINITY™ only" and Unleashed is "only exposed on unlocked SKUs". (Their AFFINITY grid correctly shows V8 "—" for locked parts, so the same page contradicts itself.)
+- **DN-4 (High)**: **locked SKUs print a V8 HyperBOOST clock.** 46 SKUs carry a V8 value; only 12 are unlocked (10 HK + 2 HKX). Example: U9-594H subtitle "up to 5.7 GHz (9.5 GHz HyperBOOST)", I3-537T "(8.6 GHz HyperBOOST)", and a "UHP V8 HyperBOOST (peak)" row. V1 says V8 is "Unleashed AFFINITY™ only" and Unleashed is "only exposed on unlocked SKUs". (Their AFFINITY grid correctly shows V8 "—" for locked parts, so the same page contradicts itself.)
 - **DN-5 (Low)**: V8 is binned (8.6–10.0 GHz), but every page says "10 GHz" and "effective 10 GHz throughput"; only X7-579HKX and X9-599HKX reach 10.
 - **DN-6 (Low)**: Core i500 subtitles print "4 TOPS AI (NPU)" (the GNA alone) while the family is defined as "NO NPU".
 - Header intent vs binning: see `skus/model-intent-notes.md` (fixed clocks per the header, turbo binned per the later comment).

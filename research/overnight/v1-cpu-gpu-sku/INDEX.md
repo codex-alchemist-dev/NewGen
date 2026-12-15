@@ -55,6 +55,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Second verbatim sweep | `gpu/09-second-sweep.md` | number-coverage check over all lane pages (2 uncovered tokens); SW-1 Xe5 L1 vs real Xe2, SW-2 XMX5 per-unit chain rebuilt from B580 |
 | Extend ledger | `EXTEND-LEDGER.md` | all 25 Extend openings ranked A–D, with V2 status (settled / open / partly / none) |
 | SPE AVX-512 FLOPS | `cpu/10-spe-avx512-flops.md` | per-tile and X9 FP32 peak under 1 or 2 FMA ports; Server Farm backed on any reading |
+| TD impact bases | `technology/td-impact-bases.md` | one-line basis for +48% PPW (~half the work moved), 97% retention (~9% power trim), −34% throttling (name the metric) |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

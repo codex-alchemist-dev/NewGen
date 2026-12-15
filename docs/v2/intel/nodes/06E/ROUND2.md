@@ -137,3 +137,26 @@ Open for Francis:
 3. `Sony/ILCE-0/index.html` (~line 1233): "0.6nm effective gate pitch". Remove. 0.6 nm is a marketing node name, not a length. Gate pitch for 18A is 50 nm contacted poly pitch.
 4. `Intel/Eventide/CPU/Darkmont/index.html` (~line 338, 485): "+22% IPC" on the 06E vs 14A basis. Held for Francis (the reframe is his call).
 5. `Intel/Eventide/GPU/Druid/index.html` (~line 755): "below TSMC N5" with no number. Add the standby current and Vdd, or cut.
+
+## 9. Node-enabled rIPC budget (Francis: +22% from the node, not from caches)
+
+**Definition used here.** rIPC = IPC of the 06E core ÷ IPC of the baseline core at the same clock and the same microarchitecture. Only the node may change: device speed, wire delay, SRAM access time, leakage and density. Anything that adds structure (bigger caches, bigger ROB) is not node-driven and is not counted.
+
+**Status of the numbers.** The literature search returned sources but no per-cycle sensitivity I could cite with a number, so every input below is an assumption (E) to be replaced by a gem5 run or a measured trace. The arithmetic is the point of this section; the inputs are the thing to check.
+
+| Line | Mechanism | Assumptions (E) | Node-only? | Effect on CPI | rIPC (low / mid / high) | Label |
+|---|---|---|---|---|---|---|
+| (a) Shallower pipeline, mispredict penalty 17 → 13 cycles | faster logic lets the same clock use fewer stages | branch MPKI 5 (low) to 8 (high); baseline CPI 1.0 | yes (fewer stages at the same clock needs faster logic) | 4 cycles × MPKI/1000 = 0.020 (low) to 0.032 (high) | 2.0% / 2.5% / 3.2% | E |
+| (b) L1 load-to-use 5 → 4 cycles | faster SRAM access in ns; the cycle count drops only if the access crosses a cycle boundary | loads 30% of instructions; fraction of load latency exposed to the pipeline 5% (low) to 15% (high) | yes | 1 cycle × 0.30 × exposure = 0.015 (low) to 0.045 (high) | 1.5% / 3.0% / 4.5% | E |
+| (c) L2 latency 17 → 12 cycles (latency only, not size) | faster SRAM and wires; Lunar's private L1/L2 are on 06E | L1 misses to L2 at MPKI 20; exposed fraction 50% | yes (latency only) | 5 × 20/1000 × 0.5 = 0.05 CPI | ~5% (mid); 2–5% range | E |
+| (d) 2-tier monolithic, single-cycle bypass across 3 clusters | shorter wires | none credible yet | packaging, not node | not counted | 0 counted | S, no precedent |
+| (e) Low-leakage ROB, PRF and predictor growth | more structure at the same power | none | no: structure growth, the same argument as bigger caches | not counted | 0 counted | excluded (microarchitecture) |
+
+**Total counted (a)+(b)+(c):** low 5.5%, mid about 9%, high about 12.5%. Individual lines overlap, so the sum is an upper bound.
+
+**Verdict.** Under these assumptions, node-only levers reach roughly 5–13% rIPC, not 22%. The two lines that would reach 22% are (d) and (e), and neither is a node effect: (d) is packaging with no precedent, and (e) is structure growth, which is the argument Francis rejected for caches. To reach 22% from the node, the node has to cut more latency cycles than the mid case, which needs (i) a 06E L2 latency much lower than 5 cycles, or (ii) a clock that is set by the efficiency point with a deeper cycle budget. Neither is grounded.
+
+**Needed to settle it:**
+1. A gem5 run (toolbox, `docs/v2/_toolbox`) on the baseline and on each latency change, to replace the E inputs with measured sensitivities.
+2. Francis's definition of the baseline: V1 says "+22% IPC" for Darkmont (06E) over Panther Lake's core, not Lunar Eclipse over 18A. The baseline sets the number.
+3. Whether structure growth enabled by low leakage (line e) counts as node-enabled. This is the decision to bring to Francis.

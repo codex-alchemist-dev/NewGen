@@ -32,6 +32,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | GPU derived | `gpu/05-derived-numbers.md` | lineup unit rules, FP32/fill vs RTX 50, SKU vs lineup clocks, bytes/FLOP, Druid; GD-1…GD-7 |
 | Display + I/O | `gpu/06-display-io.md` | display ladder per SKU, iDP link arithmetic, TB/USB; DI-1…DI-5 |
 | SKU clock readings | `gpu/07-sku-clock-readings.md` | readings that reconcile SKU GPU clocks with the lineup (sustained / binned / battery) |
+| Media + IPU | `media/media-ipu.md` | IPU MP / BionzXR / MFX ladders vs overview; MD-1…MD-4 |
 | Families | `families/families.md` | all 6 families: page vs overview vs SKU reality |
 | SKUs | `skus/skus.md` | naming, tier + suffix constants, all formulas, page sections, 35 SKU-vs-arch conflicts |
 | Model intent | `skus/model-intent-notes.md` | the generator's own comments on intent; explains TD-6, H4, TD-12 |

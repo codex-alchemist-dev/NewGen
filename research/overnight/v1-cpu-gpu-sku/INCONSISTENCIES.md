@@ -161,3 +161,9 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - AI-6 (Low, extends H10) The LPNPU is 88 TOPS on Core 500 and phones but 20–32 on Core Ultra.
 
 - **NM-1 (Low, spelling only)** V1 writes the fabric both as "FOveros 2.0" (the canon, FiberOptic-VEROS) and as "Foveros 2.0". The latter appears in the Elementalist page L380 and L523, the SKU SoRT text "Foveros 2.0 hybrid bond · 0.4µm pitch", and the Thread Director page L134. Recorded only as a V1 spelling variant, not as an error in either form.
+
+## MD: media / IPU (media/media-ipu.md)
+
+- **MD-1 (L)** The IPU card relies on LPNPU co-processing, but Core i500 has an IPU and no LPNPU (same pattern as TD-5).
+- **MD-2 (L)** The IPU card says Thunderbolt 5 twice; everywhere else says Thunderbolt 6 (extends DI-3).
+- **MD-3 (reading)** The 14A-E node card lists Wake-on-Voice, while the LPNPU (06E) does wake-on-voice. This reconciles as a 14A-E mic front end feeding the LPNPU.

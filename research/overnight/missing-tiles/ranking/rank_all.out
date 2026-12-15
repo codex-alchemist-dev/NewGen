@@ -23,41 +23,43 @@
 | 21 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | r7,r10 | 2.0 | 6 | 1.0 | 0.8 | 1.60 | N |
 | 22 | P2 | Secure biometric mode on LPNPU | r5 | 1.5 | 4 | 0.5 | 0.8 | 1.60 | N |
 | 23 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh) | r10,r18 | 2.0 | 3 | 0.5 | 0.7 | 1.40 | N |
-| 24 | B5 | Integrated SIM in the PSM | r1,r9 | 1.0 | 4.5 | 0.5 | 0.9 | 1.35 | N |
-| 25 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | r7,r12 | 2.5 | 4 | 1.0 | 0.8 | 1.33 | N |
-| 26 | ST1 | Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
-| 27 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | r24 | 2.0 | 4 | 0.5 | 0.5 | 1.33 | N |
-| 28 | C6=G1+N1 | Dual-frequency GNSS + NR-NTN satellite messaging | r1,r9 | 3.5 | 5 | 2.0 | 0.9 | 1.31 | N |
-| 29 | C9=W1 | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | r1,r9,r18 | 2.1 | 6 | 1.5 | 0.9 | 1.26 | N |
-| 30 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | r1,r3,r18 | 3.4 | 4.5 | 1.5 | 0.7 | 1.19 | E |
-| 31 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | r14 | 2.0 | 5 | 1.0 | 0.7 | 1.17 | N |
-| 32 | XB1 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | r14 | 3.0 | 5 | 1.5 | 0.7 | 1.17 | E |
-| 33 | PW3+PW4 | Charge-aware AFFINITY + bypass charging | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
-| 34 | PW1 | Dual-EPR input aggregation | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
-| 35 | B6=AUD3 | Audio-haptic waveform engine | r1,r8 | 0.8 | 4.5 | 0.5 | 0.9 | 1.08 | N |
-| 36 | P3 | HNPU partitions as HWTD-schedulable cores | r5 | 2.0 | 4 | 1.0 | 0.8 | 1.07 | E |
-| 37 | H1 | ZAM row-grain activation | r3 | 4.0 | 3 | 1.5 | 0.8 | 1.07 | N |
-| 38 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | r6 | 3.5 | 3 | 1.5 | 0.9 | 1.05 | E |
-| 39 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | r1,r9 | 2.5 | 5 | 2.0 | 0.9 | 0.94 | N |
-| 40 | PH1 | Phone-tier budget inside V1 Connected Standby | r7 | 3.5 | 2 | 1.0 | 0.8 | 0.93 | N |
-| 41 | DSP3 | Display-pipe scaler/colour engine | r8 | 1.0 | 6 | 1.0 | 0.8 | 0.80 | N |
-| 42 | CAM1 | In-chassis multi-sensor camera ports | r8 | 3.5 | 3 | 2.0 | 0.9 | 0.79 | N |
-| 43 | C5 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | r1,r18 | 3.5 | 3 | 1.5 | 0.6 | 0.70 | E |
-| 44 | A5 | DLB inside the HWTD for every family | r1 | 1.5 | 3.5 | 1.0 | 0.8 | 0.70 | N |
-| 45 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | r1 | 3.0 | 4 | 2.0 | 0.7 | 0.70 | E |
-| 46 | CAM5 | Per-pixel night-video denoise | r8 | 2.5 | 3 | 1.5 | 0.7 | 0.58 | N |
-| 47 | C7 | MRAM state retention for non-06E tiles | r1 | 2.7 | 5 | 2.5 | 0.6 | 0.54 | E |
-| 48 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.6 | 0.50 | N |
-| 49 | C4 | CXL 3.2 / 4.0 | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | N |
-| 50 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | r3,r18 | 2.0 | 2 | 1.0 | 0.6 | 0.40 | N |
-| 51 | A4+PW2 | On-package 48 V power delivery with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.7 | 0.36 | E |
-| 52 | ST2 | NVMe Computational Programs + near-storage filter | r10 | 1.5 | 2 | 1.5 | 0.7 | 0.23 | N |
-| 53 | DSP1 | One-lane iDP Lite (low priority) | r8 | 1.0 | 2 | 1.0 | 0.7 | 0.23 | N |
-| 54 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | r5,r18 | 2.0 | 1.5 | 1.5 | 0.6 | 0.20 | E |
-| 55 | D2 | Compressed 2DKR layer surfaces (extends floorplan FB compression) | r24 | 0.5 | 2 | 1.0 | 0.8 | 0.13 | E |
-| 56 | A1 | Home tile for Xeon accelerators | r1,r6 | 4.0 | 1 | 4.0 | 0.8 | 0.13 | N |
-| 57 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | r1,r6,r18 | 3.6 | 1.5 | 5.0 | 0.7 | 0.13 | N |
-| 58 | A8 | High-speed Ethernet / RDMA NIC | r1 | 1.7 | 2 | 4.0 | 0.7 | 0.10 | N |
+| 24 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | r26 | 1.5 | 4 | 0.5 | 0.7 | 1.40 | N |
+| 25 | B5 | Integrated SIM in the PSM | r1,r9 | 1.0 | 4.5 | 0.5 | 0.9 | 1.35 | N |
+| 26 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | r7,r12 | 2.5 | 4 | 1.0 | 0.8 | 1.33 | N |
+| 27 | ST1 | Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
+| 28 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | r24 | 2.0 | 4 | 0.5 | 0.5 | 1.33 | N |
+| 29 | C6=G1+N1 | Dual-frequency GNSS + NR-NTN satellite messaging | r1,r9 | 3.5 | 5 | 2.0 | 0.9 | 1.31 | N |
+| 30 | C9=W1 | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | r1,r9,r18 | 2.1 | 6 | 1.5 | 0.9 | 1.26 | N |
+| 31 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | r1,r3,r18 | 3.4 | 4.5 | 1.5 | 0.7 | 1.19 | E |
+| 32 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | r14 | 2.0 | 5 | 1.0 | 0.7 | 1.17 | N |
+| 33 | XB1 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | r14 | 3.0 | 5 | 1.5 | 0.7 | 1.17 | E |
+| 34 | PW3+PW4 | Charge-aware AFFINITY + bypass charging | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
+| 35 | PW1 | Dual-EPR input aggregation | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
+| 36 | B6=AUD3 | Audio-haptic waveform engine | r1,r8 | 0.8 | 4.5 | 0.5 | 0.9 | 1.08 | N |
+| 37 | P3 | HNPU partitions as HWTD-schedulable cores | r5 | 2.0 | 4 | 1.0 | 0.8 | 1.07 | E |
+| 38 | H1 | ZAM row-grain activation | r3 | 4.0 | 3 | 1.5 | 0.8 | 1.07 | N |
+| 39 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | r6 | 3.5 | 3 | 1.5 | 0.9 | 1.05 | E |
+| 40 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | r1,r9 | 2.5 | 5 | 2.0 | 0.9 | 0.94 | N |
+| 41 | PH1 | Phone-tier budget inside V1 Connected Standby | r7 | 3.5 | 2 | 1.0 | 0.8 | 0.93 | N |
+| 42 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | r26 | 1.0 | 3 | 0.5 | 0.8 | 0.80 | E |
+| 43 | DSP3 | Display-pipe scaler/colour engine | r8 | 1.0 | 6 | 1.0 | 0.8 | 0.80 | N |
+| 44 | CAM1 | In-chassis multi-sensor camera ports | r8 | 3.5 | 3 | 2.0 | 0.9 | 0.79 | N |
+| 45 | C5 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | r1,r18 | 3.5 | 3 | 1.5 | 0.6 | 0.70 | E |
+| 46 | A5 | DLB inside the HWTD for every family | r1 | 1.5 | 3.5 | 1.0 | 0.8 | 0.70 | N |
+| 47 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | r1 | 3.0 | 4 | 2.0 | 0.7 | 0.70 | E |
+| 48 | CAM5 | Per-pixel night-video denoise | r8 | 2.5 | 3 | 1.5 | 0.7 | 0.58 | N |
+| 49 | C7 | MRAM state retention for non-06E tiles | r1 | 2.7 | 5 | 2.5 | 0.6 | 0.54 | E |
+| 50 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.6 | 0.50 | N |
+| 51 | C4 | CXL 3.2 / 4.0 | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | N |
+| 52 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | r3,r18 | 2.0 | 2 | 1.0 | 0.6 | 0.40 | N |
+| 53 | A4+PW2 | On-package 48 V power delivery with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.7 | 0.36 | E |
+| 54 | ST2 | NVMe Computational Programs + near-storage filter | r10 | 1.5 | 2 | 1.5 | 0.7 | 0.23 | N |
+| 55 | DSP1 | One-lane iDP Lite (low priority) | r8 | 1.0 | 2 | 1.0 | 0.7 | 0.23 | N |
+| 56 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | r5,r18 | 2.0 | 1.5 | 1.5 | 0.6 | 0.20 | E |
+| 57 | D2 | Compressed 2DKR layer surfaces (extends floorplan FB compression) | r24 | 0.5 | 2 | 1.0 | 0.8 | 0.13 | E |
+| 58 | A1 | Home tile for Xeon accelerators | r1,r6 | 4.0 | 1 | 4.0 | 0.8 | 0.13 | N |
+| 59 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | r1,r6,r18 | 3.6 | 1.5 | 5.0 | 0.7 | 0.13 | N |
+| 60 | A8 | High-speed Ethernet / RDMA NIC | r1 | 1.7 | 2 | 4.0 | 0.7 | 0.10 | N |
 
 ## Impact-led view (impact x reach/6 x confidence, cost ignored)
 | # | ID | Proposal | Score |
@@ -109,17 +111,19 @@
 | 45 | C4 | CXL 3.2 / 4.0 | 0.75 |
 | 46 | A5 | DLB inside the HWTD for every family | 0.70 |
 | 47 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh) | 0.70 |
-| 48 | B5 | Integrated SIM in the PSM | 0.68 |
-| 49 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
-| 50 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | 0.63 |
-| 51 | B6=AUD3 | Audio-haptic waveform engine | 0.54 |
-| 52 | A1 | Home tile for Xeon accelerators | 0.53 |
-| 53 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | 0.40 |
-| 54 | A8 | High-speed Ethernet / RDMA NIC | 0.40 |
-| 55 | ST2 | NVMe Computational Programs + near-storage filter | 0.35 |
-| 56 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | 0.30 |
-| 57 | DSP1 | One-lane iDP Lite (low priority) | 0.23 |
-| 58 | D2 | Compressed 2DKR layer surfaces (extends floorplan FB compression) | 0.13 |
+| 48 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.70 |
+| 49 | B5 | Integrated SIM in the PSM | 0.68 |
+| 50 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
+| 51 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | 0.63 |
+| 52 | B6=AUD3 | Audio-haptic waveform engine | 0.54 |
+| 53 | A1 | Home tile for Xeon accelerators | 0.53 |
+| 54 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | 0.40 |
+| 55 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | 0.40 |
+| 56 | A8 | High-speed Ethernet / RDMA NIC | 0.40 |
+| 57 | ST2 | NVMe Computational Programs + near-storage filter | 0.35 |
+| 58 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | 0.30 |
+| 59 | DSP1 | One-lane iDP Lite (low priority) | 0.23 |
+| 60 | D2 | Compressed 2DKR layer surfaces (extends floorplan FB compression) | 0.13 |
 
 ## Dropped as already decided in V2
 - MF2+MF3: foveros-2/PROPOSED-TECHNOLOGIES.md #3 Known-good stack gate, #4 Optical loopback test (decided)

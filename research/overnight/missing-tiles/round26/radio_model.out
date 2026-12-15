@@ -1,0 +1,13 @@
+# Round 26 model output
+
+| Day | Radio Wh | R1 batching | R2 link parking | R3 call uplink | All 3 | % of day |
+|---|---|---|---|---|---|---|
+| Phone typical | 1.82 | 0.226 | 0.245 | 0.000 | 0.47 | 3.7% |
+| Phone heavy | 2.80 | 0.279 | 0.258 | 0.000 | 0.54 | 1.9% |
+| 594H work day | 2.80 | 0.128 | 0.511 | 0.112 | 0.75 | 1.2% |
+| 594H heavy day | 3.40 | 0.147 | 0.582 | 0.150 | 0.88 | 1.0% |
+| X9 battery day | 2.10 | 0.104 | 0.394 | 0.075 | 0.57 | 0.6% |
+
+Standby is not in this table: the round 7 floor (18.9 mW) already holds modem DRX and Wi-Fi beacon listening.
+Sensitivity, not counted: phone standby background sync at 12 cellular wakes/h, each ~2 s RRC tail at ~0.6 W (A) = 4.0 mW avg;
+batching to 3 wakes/h saves 3.0 mW = 0.051 Wh over 17 h typical standby (0.4% of the day).

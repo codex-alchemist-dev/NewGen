@@ -233,3 +233,6 @@ V1 already has Refresh On Demand to 0 Hz, TD ROD coordination, 2DKR inline compo
 
 ## Round 25: panel-watt sensitivity (`round25/37-PANEL-WATT-SENSITIVITY.md`)
 Sweep: phone 1.0-1.8 W, 594H 2-4.5 W, X9 3-6 W. Robust: phone typical always fits and heavy never does, X9 never fits, and memory leads on the X9 at every panel watt. Sensitive: the 594H work day fits only below ~3.8 W panel, and on the phone the display levers overtake memory above ~1.35 W. The missing input is a panel power figure per SKU (V1 has none).
+
+## Round 26: radio energy from the SoC side (`round26/38-RADIO-ENERGY-SOC.md`)
+V1 gives the S1 link intelligence (AI LinkBoost, Killer Prioritization Engine, Full MLO) but not *when* the SoC asks it to work. Proposed: R1 tail-aware traffic batching (N), R2 MLO link parking (E), R3 uplink-aware call encoding (mostly covered). Day savings 0.47-0.88 Wh (0.6-3.7 %), smallest of the three energy areas. R1's real value is standby: ~3 mW of the 18.9 mW phone floor.

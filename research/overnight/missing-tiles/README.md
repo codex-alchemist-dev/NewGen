@@ -85,3 +85,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round23/`: X7 at 1,100 W first thermal estimate (`x7_thermal_budget.py`, `35-X7-1100W-THERMAL-ESTIMATE.md`); budget arithmetic from B6c 2 kW HotSpot + VC-fin dock preset, floorplan files untouched.
 - `round24/`: display energy from the SoC side (D1-D4), `display_model.py/.out`, `36-DISPLAY-ENERGY-SOC.md`.
 - `round25/`: panel-watt sensitivity of the day budgets, `panel_sensitivity.py/.out`, `37-PANEL-WATT-SENSITIVITY.md`.
+- `round26/`: radio energy from the SoC side (R1-R3), `radio_model.py/.out`, `38-RADIO-ENERGY-SOC.md`.

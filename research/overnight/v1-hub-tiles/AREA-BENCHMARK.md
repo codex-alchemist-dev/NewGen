@@ -52,7 +52,7 @@ Research, not V2, not a page. Requested by the coordinator (22:21Z). It gives th
 
 ## 4. Caveats
 - Die-shot areas are annotation estimates. They often differ by ±10–20% between analysts. The Wccftech PTL page even conflicts with itself (Darkmont 1.09 vs 0.95).
-- The 04A 85× and 06E 60× factors are decided fiction (not grounded). Every scaled number inherits them.
+- The 04A 85× and 06E 60× factors are decided NewGen node factors (04A/06E V2, approved). Every scaled number inherits them.
 - Scaling a whole core as logic ignores pads, fill and analog that don't shrink. Real shrinks of a core across a node are usually below the logic-density ratio.
 
 ## Sources

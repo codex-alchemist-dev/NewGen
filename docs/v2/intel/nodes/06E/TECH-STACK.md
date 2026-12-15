@@ -24,13 +24,19 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 ## Body bias and clocking
 
-**Adaptive body bias (ABB).** Per-cluster body bias raises the threshold in light phases and lowers it for turbo. Based on FD-SOI body bias (22FDX) and V1 Lunar Eclipse.
+**Adaptive body bias (ABB).**
+
+
+**Self-referenced Vt ladder.** A critical-path replica sets each path's body bias, so the threshold tracks the actual process corner. Per-cluster body bias raises the threshold in light phases and lowers it for turbo. Based on FD-SOI body bias (22FDX) and V1 Lunar Eclipse.
 
 **06E-DVFS.** Voltage and frequency scaled per cluster, finer than the LP Island domain. V1 Lunar Eclipse.
 
 **Resonant clock mesh.** LC-resonant clock distribution that recovers clock energy. V1 Lunar Eclipse.
 
-**Adiabatic clock lane.** Charge-recovering clocking for slow always-on blocks. Based on adiabatic logic research (2LAL, PFAL).
+**Adiabatic clock lane.**
+
+
+**Resonant reset tree.** Reset is distributed on the resonant clock mesh, so it adds no separate power. Charge-recovering clocking for slow always-on blocks. Based on adiabatic logic research (2LAL, PFAL).
 
 ## SRAM and memory
 
@@ -42,7 +48,13 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Private L1 and L2.** Lunar Eclipse's 128 KB private L1 and 3 MB private L2, on 06E. V1 Lunar Eclipse.
 
-**Wide structures at low power.** Large reorder buffer, register file and predictor tables that cost little power at low leakage and low supply voltage.
+**Wide structures at low power.**
+
+**Ferro-gated read port.** The read port of the signature cell is gated by a PolarFET, which lowers the bit-line swing a sense decision needs.
+
+**Charge-shared bit line.** Bit lines are precharged from charge recovered from the previous read.
+
+**Pulse-latched cold registers.** Cold-state registers hold their value in the ferroelectric polarization, which is bistable, so holding costs no current. Large reorder buffer, register file and predictor tables that cost little power at low leakage and low supply voltage.
 
 ## Lithography and interconnect
 
@@ -56,7 +68,10 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Single-cycle wakeup and select.** Wakeup and select close in one cycle across the 9-wide window, because the efficiency clock leaves room for the full loop in one cycle.
 
-**Shallow front end.** A shorter fetch-to-rename pipeline, so a branch mispredict costs fewer cycles.
+**Shallow front end.**
+
+
+**Subthreshold predictor tables.** Branch predictor tables run in subthreshold, where slow reads stay off the critical path and cost little energy. A shorter fetch-to-rename pipeline, so a branch mispredict costs fewer cycles.
 
 **AVX-512 exclusion.** No 512-bit vector unit on the UHE core, keeping idle power low. V1 Lunar Eclipse.
 
@@ -77,17 +92,3 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 **Omni MIM decoupling.** High-density MIM capacitance for the always-on regulator and PLL. Based on Omni MIM on 18A, 397 fF/µm².
 
 **Cross-node Foveros base.** 06E serves as the SRAM base die under another node's logic die. Based on V-Cache and Clearwater Forest on an Intel 3-T base die.
-
-## Bold inventions
-
-**Ferro-gated read port.** The read port of the signature cell is gated by a PolarFET, which lowers the bit-line swing a sense decision needs.
-
-**Charge-shared bit line.** Bit lines are precharged from charge recovered from the previous read.
-
-**Self-referenced Vt ladder.** A critical-path replica sets each path's body bias, so the threshold tracks the actual process corner.
-
-**Pulse-latched cold registers.** Cold-state registers hold their value in the ferroelectric polarization, which is bistable, so holding costs no current.
-
-**Resonant reset tree.** Reset is distributed on the resonant clock mesh, so it adds no separate power.
-
-**Subthreshold predictor tables.** Branch predictor tables run in subthreshold, where slow reads stay off the critical path and cost little energy.

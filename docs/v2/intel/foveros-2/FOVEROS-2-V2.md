@@ -43,7 +43,7 @@ Flight (group index from the research memo and ARCHITECTURE):
 Lateral crossover (CALC). Optical total = F + 7 ps/mm × L. Electrical total = P + 50 ps/mm × L, with F the optical fixed overhead and P the electrical PHY latency. Optical wins when F − P < 43 ps/mm × L. So:
 - If F ≤ P, optical wins at every distance.
 - Each 1 ns of F above P moves the crossover out by about 23 mm.
-- The electrical PHY P is the number to pin down. UCIe primers say single-digit ns as a target. ARCHITECTURE uses 1 to 2 ns as a coordinator target, not a measurement. **P has no sourced measured value yet.**
+- The electrical comparator P is now sourced as a bound: the UCIe SNIA SDC23 deck (slide 35) gives under 2 ns TX+RX, including the D2D adapter and PHY (FDI to bump and back), for both package types. That is a bound, not a PHY-only figure, so the true PHY number is at or below it. The earlier 1 to 2 ns number was a coordinator target and is replaced by this bound.
 
 Energy (CALC):
 | Item | Value | Note |
@@ -72,6 +72,7 @@ Photon energy at 1310 nm is 1.52e-19 J (CALC). A 1 fF receiver swing at 0.8 V is
 | Ayar Labs TeraPHY | 8.192 Tbps bidirectional per chiplet; end-to-end latency under 25 ns; 2:1 gearbox; 16 λ DWDM | Hot Chips 2025 deck (Stojanovic) | GROUNDED, vendor spec |
 | CPO shipping energy | 4.6 to 7 pJ/bit; ~10 ns per hop | research memo, simpletechtrend review of Nature Electronics 2026 | GROUNDED, secondary |
 | UCIe | single-digit ns target; 0.25 pJ/bit advanced package up to 2 mm; 5.2 Tb/s/mm | UCIe primer (ecrionix) | GROUNDED, spec target |
+| UCIe D2D latency | under 2 ns TX+RX incl. adapter and PHY; reach up to 2 mm advanced, 25 mm standard | UCIe SNIA SDC23 deck, slide 35 | GROUNDED, bound |
 | TSMC SoIC | 9 µm (2023), 6 µm (2025), 4.5 µm (2029); face-to-face 14,000 signals/mm² | Tom's Hardware, TSMC 2026 symposium | GROUNDED |
 | Intel Foveros Direct | sub-10 µm pitch, up to 10x microbump density; Clearwater Forest at 9 µm, next gen 3 µm; high-volume 1H 2026 on 18A | Intel tech brief (2025-11); Tom's Hardware | GROUNDED |
 | Hybrid bonding and thermal | Samsung claims >20% lower thermal resistance vs thermocompression; bond at 200 to 300 °C | Tom's Hardware, GTC claim | GROUNDED, vendor claim |
@@ -79,6 +80,11 @@ Photon energy at 1310 nm is 1.52e-19 J (CALC). A 1 fF receiver swing at 0.8 V is
 | Glass core substrates | Absolics mass production targeted end 2026 (slipped from 2024); Intel glass core Windows boot 2025; CTE 3 to 10 ppm/°C; TGV 6 µm at aspect ratio over 15:1; Georgia Tech 220 GHz at 0.3 dB; Intel CPO prototypes on glass (Rio Rancho) | Tom's Hardware glass roadmap; ECTC 2025 | GROUNDED for substrate; optical waveguide loss on glass not given |
 | Backside power | Intel PowerVia (search results only, not fetched) | Intel newsroom and Tom's Hardware search hits | Ships per search titles; no numbers pulled in this pass |
 | 3D stack thermal | Tasa paper: up to 5.6 to 9.4 °C peak reduction from bandwidth sharing, no absolute limits | arXiv 2508.07252 | partial. Need the full paper for absolute limits |
+
+**Hop model for the floorplan (replaces the 2.6 to 2.9 ns hop, pending the floorplan update):**
+- Optical lateral hop = F + 7 ps/mm × L (SiN) + router time, with F the fixed overhead (headline target 25 to 30 ps, unmeasured).
+- Electrical lateral hop = P + 50 ps/mm × L + router time, with P under 2 ns (SNIA bound).
+- Per-hop link time is tens of ps for optics at floorplan scales (2 to 10 mm). Router time then dominates. The floorplan must model router time separately.
 
 Gaps in precedent, explicitly: no shipping data on the receiverless detector, no measured laser wall-plug figure, no measured electrical PHY latency sourced here, no optical waveguide loss on glass, no sub-100 ps optical link anywhere in the sources.
 
@@ -208,6 +214,7 @@ The phrase "always" holds only if F ≤ P. Current precedent has F in the nanose
 - Tom's Hardware, glass substrate roadmap, `tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined`
 - UCIe primer (ecrionix) as cited in `initial-latency-research.md`. UCIe 3.0 overview: search result only, not fetched.
 - Tasa, arXiv 2508.07252 (partial; abstract only)
+- UCIe SNIA SDC23 deck (DasSharma), slide 35 KPI table, `snia.org/sites/default/files/2025-05/SNIA-SDC23-DasSharma-SoC-Construction-Using-UCIe.pdf`
 - NewGen V1 pages: `Intel/Eventide/index.html`, `Intel/Eventide/Tile/ZAM/index.html`, `Intel/Eventide/Tile/KillerS1/index.html`, `Intel/Eventide/assets/tile-catalog.js`
 
 Not verified in this pass: the optical circuit switching precedent in 5.2 (named generically, no source pulled); PowerVia numbers (Intel newsroom page failed to load); UCIe 3.0 spec text.

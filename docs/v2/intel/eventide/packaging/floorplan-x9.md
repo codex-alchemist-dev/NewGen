@@ -285,3 +285,6 @@ B4 (`cand_B4`): Kache = 4 x 06E SRAM tiers under the E1080s; E1080 on 2 logic ti
 filled with low-power tiles; I/O + photonic E/O zone on the top edge; 58.1 x 67.3 mm (3,911 mm²). 176 W: 80.6 / 84.2 C.
 2 kW: 120.9-137.4 C (0.006-0.010 K/W, 40 C coolant); B3 119.0 at 0.008. Holding 105 C at 2 kW needs ~0.002 K/W, or a
 ~1.4-1.6 kW sustained cap with 2 kW bursts. Full table, hop table and thermal-gate spec: `floorplan-x9/out/round11/README.md`.
+
+**Canon 2 kW (Dec 15 ruling):** V1 cooling dock (dry contact), 30 C coolant, 0.004 K/W, blank-Si fill: B4 100.1 C sustained
+at 2 kW (~2.1 kW holds 105 C). fp.py default.

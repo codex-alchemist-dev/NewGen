@@ -119,7 +119,7 @@
    "r_convec": 0.006
   },
   "dock_dry30_r004": {
-   "label": "V1 cooling dock (dry contact), coolant 30 C (big radiator + fans, ~5 K over 25 C room) (S), lid->coolant 0.004 K/W (S)",
+   "label": "V1 cooling dock (dry contact) CANON (coordinator, Dec 15): dock radiator loop at 30 C (~4x480 mm radiator, strong fans, 25 C room; G-leaning), lid->coolant 0.004 K/W = VC across the full 300 cm2 contact, ~1.2 K cm2/W, h ~8,000 W/m2K on the dock cold plate (G-leaning: microchannel plates reach 10-50k)",
    "ambient_C": 30,
    "tim_um": 25,
    "tim_k": 30,
@@ -204,8 +204,8 @@
    "zam_TBps": 1.0
   },
   "unleashed2000": {
-   "label": "Unleashed 2,000 W docked (V1 cooling dock, dry contact, nominal 0.008 K/W, 40 C coolant)",
-   "cooling": "dock_dry_r008",
+   "label": "Unleashed 2,000 W docked: CANON V1 cooling dock (dry contact, 30 C coolant, 0.004 K/W) + blank-Si fill",
+   "cooling": "dock_dry30_r004",
    "compute": [
     119,
     119,
@@ -236,7 +236,8 @@
    "gna": 0.2,
    "grfl4_each": 20.62,
    "fabric_base": 10,
-   "zam_TBps": 20.0
+   "zam_TBps": 20.0,
+   "si_fill": true
   },
   "battery15": {
    "label": "On battery ~15 W (Efficiency), ZAM gated to 1 active stack, Kache Kore as main memory",
@@ -276,7 +277,7 @@
   },
   "unleashed2000_r006": {
    "label": "Unleashed 2,000 W docked (V1 cooling dock, dry contact, sweep 0.006 K/W, 40 C coolant)",
-   "cooling": "dock_dry_r006",
+   "cooling": "dock_dry30_r006",
    "compute": [
     119,
     119,
@@ -503,7 +504,7 @@
   "_doc": "Unleashed ZAM heat checks. Dec 15: Francis rejected the 30 C 'normal dock' and there is no chiller; the only 2 kW cooling is the V1 cooling dock (dry contact, radiator loop ~40 C). Earlier chilled-loop results are void.",
   "w6_dock_peak42": {
    "label": "V1 cooling dock (dry contact), ZAM at full 42 TB/s peak",
-   "cooling": "dock_dry_r008",
+   "cooling": "dock_dry30_r004",
    "compute": [
     119,
     119,
@@ -534,7 +535,8 @@
    "gna": 0.2,
    "grfl4_each": 20.62,
    "fabric_base": 12,
-   "zam_TBps": 42.0
+   "zam_TBps": 42.0,
+   "si_fill": true
   }
  },
  "fabric": {
@@ -559,5 +561,5 @@
  },
  "gpu_split_note": "Dec 15: E1080 = logic die + 06E SRAM base die. 'gpu' = logic-die watts (92.5% of tile), 'grfl4_each' = base-die SRAM watts (7.5%). Tile total unchanged (e.g. 275 W at 2,000 W).",
  "energy_note_06E": "Dec 15 (coordinator): 06E efficiency-point energy ~0.052 (0.65x 04A) for always-on tiles; LP Island, LPNPU, Thread Director watts scaled by 0.052/0.1 = 0.52 from the previous hand-set values.",
- "_doc_cooling_dec15": "2 kW cooling = V1 cooling dock (dry contact): no coolant enters the laptop; dock = big radiator loop (Francis). Coolant 40 C nominal (35-45 sweep = shift all temps by -5/+5 K, HotSpot is linear), lid->coolant 0.006/0.008/0.010 K/W (ASSUMPTION, coordinator)."
+ "_doc_cooling_dec15": "CANON 2 kW (coordinator ruling Dec 15): V1 cooling dock (dry contact): 30 C radiator loop, 0.004 K/W lid->coolant, blank-Si fill between CPU rows -> B4 100.1 C at 2 kW sustained. Sweep presets dock_dry_r006/r008/r010 (40 C) and dock_dry30_r006/r008 kept for sensitivity."
 }

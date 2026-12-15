@@ -8,14 +8,14 @@ Overnight research dossier, product research only. **G** grounded, **S** specula
 - ZAM vs GDDR7: "+~3×" bandwidth, "−75%" power, "+~2.5×" BW density, raw latency "+40%" ("bandwidth-optimised, not latency-optimised"), masked by Kache "~8 ns".
 - Controller: per-tile hardware priority ("GPU texture fetches get bandwidth priority; CPU cache-line fills get latency priority"), HWTD classification feeds the scheduler, per-channel sleep, write coalescing, HW coherency over FOveros "<2 ns signalling", Smart Memory Tiling, transparent page migration.
 - DirectStorage 2.0: NVMe → DDR6 staging → ZAM → Kache, "Zero stutter", "Shader stall freq −95%".
-- Decided in floorplan work (Francis kept): ZAM 1.2 pJ/bit, 8×128 GB = 1 TB, ~42 TB/s peak, one MC on 14A-E, ZAM never on/under compute; ZAM bank at bottom edge; floorplan runs show ZAM 115–134 °C at 2 kW with normal dock, 77–91 °C with chilled loop.
+- Decided in floorplan / Elementalist work (Francis kept): ZAM 1.2 pJ/bit, 8 stacks, ~42 TB/s peak, DVFS never gate; **X9 ZAM capacity updated to 2 TB = 256 GB/stack × 8** (Francis "double it"); ZAM cells on Intel 06E-M (low-leakage DRAM variant, long retention), base die 06E; ZAM base-die logic for blend, BVH refit, ray culling already kept by the Elementalist thread; compression on every path kept; one MC on 14A-E, ZAM never on/under compute; ZAM bank at bottom edge; floorplan runs show ZAM 115–134 °C at 2 kW with normal dock, 77–91 °C with chilled loop.
 
 ## Real-world lineage (big find)
 Intel and SoftBank's Saimemory announced **Z-Angle Memory** for real in Feb 2026; the stack (HB3DM) was set for VLSI 2026: **9 layers (1 logic base + 8 DRAM), hybrid bonded, ~13,700 TSVs per layer, ~1.125 GB per layer ≈ 10 GB per module, ~0.25 Tb/s/mm² ≈ 5.3 TB/s per 171 mm² module**; market target 2029. Sources: [TPU HB3DM](https://www.techpowerup.com/news-tags/HB3DM), [TPU Feb 2026](https://www.techpowerup.com/345929/intel-and-softbank-subsidiary-saimemory-partner-on-next-gen-z-angle-memory), [TechRadar](https://www.techradar.com/pro/arms-owner-and-intel-say-their-z-angle-memory-hbm-rival-will-hit-the-market-in-2029-but-i-hope-it-wont-be-another-optane-3d-xpoint-one-that-caused-micron-to-lose-millions).
 
 Check against decisions (sim: `sims/kache_tags_zam_refresh.py`):
 - Bandwidth: decided 42 TB/s / 8 modules = **5.25 TB/s per module, matching real HB3DM almost exactly (G).**
-- Capacity: decided 128 GB/module is **12.8× real HB3DM** (10 GB). What must be true: ~3× more layers (24–32) and ~4× denser DRAM layers, or a hybrid stack (see Z1). This is the single biggest stretch in the memory story; flag it, don't hide it.
+- Capacity: decided 256 GB/stack is **~25× the first real HB3DM** (10 GB), but Intel's own stated ZAM target is **up to 512 GB per chip**, and the Elementalist thread already set the route (monolithic 3D DRAM layers, NEO 3D X-DRAM ~10× density precedent, 06E-M cells). So this is a stretch with Intel's own roadmap behind it, not an outlier. Still the biggest stretch in the memory story.
 - V1's "2–3 TB/s per controller" is conservative vs real ZAM per module; no conflict.
 
 ## Speculation loops
@@ -32,14 +32,14 @@ DRAM refresh overhead (all-bank upper bound, 32 Gb-class die, tRFC ≈ 410 ns):
 
 So the floorplan's 115–134 °C ZAM case is not just a reliability issue, it eats bandwidth. The chilled dock loop (77–91 °C) keeps ZAM in the ≤21% band.
 
-**Invention Z1 · IGZO-layer ZAM, "Cool Stack" (S).** Replace some or all DRAM layers with **IGZO capacitor-less cells**, the same family Francis already chose for Kache's tiers. IGZO's wide bandgap gives ~10³ s retention (imec), orders of magnitude above DRAM's 64 ms, so refresh overhead stays near zero even hot, and IGZO is BEOL-stackable, which helps the 128 GB/module capacity gap. Must be true: IGZO read/write speed at ZAM bandwidths (achieved writes are ns-class) and density at 3D scale. Cross-pollinates a decided Eventide technology.
+**Option Z1 · IGZO-layer ZAM, "Cool Stack" (S, alternative to the decided 06E-M cells).** The decided 06E-M cells already target long retention. As a further option, replace some or all DRAM layers with **IGZO capacitor-less cells**, the same family Francis already chose for Kache's tiers. IGZO's wide bandgap gives ~10³ s retention (imec), orders of magnitude above DRAM's 64 ms, so refresh overhead stays near zero even hot, and IGZO is BEOL-stackable, which helps the 128 GB/module capacity gap. Must be true: IGZO read/write speed at ZAM bandwidths (achieved writes are ns-class) and density at 3D scale. Cross-pollinates a decided Eventide technology.
 
 **Invention Z2 · Thermal-aware refresh steering (G).** Per-bank temperature sensors on the ZAM logic base; refresh only where hot, with same-bank refresh hiding it behind traffic (DDR5/LPDDR5 already do per-bank refresh). Cheap and real.
 
 ### Loop 2 · Flesh out V1's "compute logic with DRAM stacks"
 V1 already says ZAM is near-memory with compute logic. Real HB3DM has a logic base die. Proposed content for that logic:
 
-**Invention Z3 · ZAM Decode Engines (S, grounded parts).** GEMV + attention engines in each module's logic base for LLM token decode, which is bandwidth-bound: every token reads all weights once. With 1 TB and 42 TB/s, a 400 B-parameter FP4 model (200 GB) can be read ~210×/s in the stack instead of crossing the fabric. Precedent: Samsung HBM-PIM, SK hynix AiM, AttAcc (ASPLOS 2024), PAPI (2025). The HNPU keeps prefill (compute-bound); ZAM does decode. Ties to HNPU dossier.
+**Invention Z3 · ZAM Decode Engines (S, grounded parts; adds to the already-kept blend/BVH/ray-cull base-die logic).** GEMV + attention engines in each module's logic base for LLM token decode, which is bandwidth-bound: every token reads all weights once. With 1 TB and 42 TB/s, a 400 B-parameter FP4 model (200 GB) can be read ~210×/s in the stack instead of crossing the fabric. Precedent: Samsung HBM-PIM, SK hynix AiM, AttAcc (ASPLOS 2024), PAPI (2025). The HNPU keeps prefill (compute-bound); ZAM does decode. Ties to HNPU dossier.
 
 **Invention Z4 · Bulk-move and zero engines (G).** RowClone-style in-DRAM copy/initialize and ECC scrub in the base die; DSA-class descriptors from any tile.
 
@@ -53,8 +53,8 @@ V1 already says ZAM is near-memory with compute logic. Real HB3DM has a logic ba
 ## Verdicts
 | # | Item | Type | Strength |
 |---|---|---|---|
-| — | Capacity gap 128 GB vs real 10 GB/module | finding | Flag to coordinator |
-| Z1 | IGZO-layer Cool Stack | S | Strong, reuses Kache decision |
+| — | 256 GB/stack vs first real HB3DM 10 GB; Intel targets 512 GB/chip | finding | Stretch, but on Intel's roadmap |
+| Z1 | IGZO-layer Cool Stack | S | Option vs decided 06E-M cells |
 | Z2 | Thermal-aware refresh | G | Strong, cheap |
 | Z3 | ZAM Decode Engines | S (G parts) | Strong, fits V1 "compute logic" |
 | Z4 | Bulk-move engines | G | Medium |

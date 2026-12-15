@@ -32,4 +32,7 @@ Research only, not V2. **Extend** means V1's own numbers or a real baseline supp
 | 24 | D | 2DKR tile ~4 mm² stated vs 72 mm² drawn; the small size is the pitch | gpu/08 | Partly: V2 floorplan sized 2DKR ~10 mm² (proposed) |
 | 25 | D | E1080 SKU boost (2.30/2.45) vs lineup 2.5–3.3 | gpu/07 | Settled in V2 (clock spec sheet: base 2.5, turbo, max 4.0, TVB, V8) |
 
-**Count:** 25 openings. 5 are settled in V2, 1 is open in V2 (awaiting Francis), 4 are partly touched, and 15 have no V2 coverage. The 15 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.
+| 26 | D | SPE L2 0.22 MB/core vs real Darkmont ~1 MB (CC-1) | cpu/11 | — |
+| 27 | D | LPE L2 1 MB/4-core vs real PTL LP-E 4 MB (CC-2) | cpu/11 | — |
+
+**Count:** 27 openings (26–27 added 23:40Z, no V2 coverage). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 4 are partly touched, and 15 have no V2 coverage. The 15 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.

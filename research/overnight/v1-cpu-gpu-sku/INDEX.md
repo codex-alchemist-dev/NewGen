@@ -61,6 +61,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Tile count check | `skus/tile-count-check.md` | Total Tiles on Package rebuilt for all 107 (all match); 12–18 tile types, up to 24 tiles; TC-1 "12 Discrete Tile Domains", TC-2 SoRT, TC-3 Atom LPDDR counted |
 | Reading map | `READING-MAP.md` | per product: which files to read first + top 3 items each |
 | AFFINITY ladder | `power/affinity-ladder.md` | all six V1 rungs (incl. Performance+, Supersaver) vs 107 SKUs; order holds on all; Performance+ unprinted (AF-1), HK 300 W = Perf+ ceiling (AF-2) |
+| Cache vs real cores | `cpu/11-cache-vs-real.md` | per-core L0/L1/L2 vs Lion Cove / real Darkmont (R26): UHP/DP above real; SPE 0.22×, LPE 0.25× L2 per core (Extend) |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

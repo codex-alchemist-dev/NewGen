@@ -51,3 +51,7 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 ## R25: Panther Lake Arc B390 (for the Druid +58% PPW baseline)
 
 - 12 Xe3 cores, 1,536 shaders, 2.50 GHz, 7.68 TFLOPS FP32, XMX up to ~120 TOPS ([cpu-monkey](https://www.cpu-monkey.com/en/igpu-intel_arc_b390); 12 Xe3 cores also in [Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/intel-doubles-down-on-gaming-with-panther-lake-claims-76-percent-faster-gaming-performance-new-x-series-chips-deliver-up-to-12-xe3-cores)). D390 is 2.24× its FP32 at the lineup clock (`gpu/10-druid-ppw.md`).
+
+## R26: Lion Cove cache hierarchy (for UHP/DP/UHE cache context)
+
+- L0 data 48 KB (4 cycles), new L1 192 KB (9 cycles), L2 up to 3 MB per core (17 cycles) ([Chips and Cheese](https://chipsandcheese.com/2024/06/03/intels-lion-cove-architecture-preview)). V1 UHP 96/256 KB/4 MB, DP 128/256 KB/6 MB, UHE 48/128 KB/3 MB (`cpu/11-cache-vs-real.md`).

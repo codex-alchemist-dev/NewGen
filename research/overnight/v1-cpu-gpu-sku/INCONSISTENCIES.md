@@ -195,3 +195,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **AF-1 (M)** Performance+ (TD page, dock 175–300 W) is not printed on any of the 107 SKU pages, which list five profiles.
 - **AF-2 (L)** All 8 Core i500/Ultra HK SKUs print Unleashed = 300 W, the top of the Performance+ band; 2,000 W Unleashed is Xeon-only.
 - **AF-3 (L)** "Casual" (TD page) vs "Efficiency" (overview, SKUs) for the same battery rung (= TD-10).
+
+## CC: per-core cache vs real (cpu/11-cache-vs-real.md)
+
+- **CC-1 (L, Extend)** SPE L2 per core 0.22 MB vs ~1 MB for a real Darkmont E-core.
+- **CC-2 (L, Extend)** LPE L2 1 MB per 4-core cluster vs real PTL LP-E 4 MB (ties to CA-4/R20).

@@ -94,3 +94,11 @@ Each row: what conflicts, and where each side says it. "Impact" = how much it wo
 ## Druid model names vs configs (found Dec 15, overnight)
 
 - DR-1 (Medium) A Druid model name doesn't fix its configuration. Cores come from `round(4 + 1.1·tier.n)` and boost from `1.6 + 0.03·tier.n`, not from the model. On Atom Ultra the model is one step up from the tier number, so the same name carries a different config than everywhere else: D330 = 10 cores / 1.75 GHz on C5/I5/U5/A5 but 7 / 1.69 on P3; D360 = 12 / 1.81 on C7/I7/U7/A7 but 10 / 1.75 on P5; D390 = 14 / 1.87 on C9/I9/U9/A9/P9/X9 but 12 / 1.81 on P7 and X7 ("D390 LP").
+
+## Memory pass (Kache / ZAM / DDR6 across CPU, GPU, SKU pages)
+
+Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 ns vs 0.5–4 GB / 9 ns), skus.md #8 (DDR6-9600+ vs formula 7,800–9,400). New items:
+- ME-1 (Low) The DirectStorage 2.0 capability card, "a staged data path from DDR6 through ZAM to the Kache Kore bLLC", prints on every SKU, including Atom/Atom Ultra (no DDR6, ZAM or Kache Kore; the same page says "no Kache Kore staging tier on this line") and Core i500 (no ZAM).
+- ME-2 (Low, matrix caveat) `zamBandwidthGBs` is computed for Atom/Atom Ultra too (3,575–5,088 GB/s), but their pages don't print it. The matrix column "ZAM GB/s" is model-internal for the phone lines and should not be read as LPDDR6X bandwidth.
+- ME-3 (Note for DM-7) Elementalist gives each GPU tile "a new 24 MB tile-level L3" (L429–L430, table "L3 per tile 24 MB (new)"). The tile-catalog's "per-tile 24MB L3 slice" on the CPU Compute Tile matches the GPU tile figure, not the CPU pages' 12 MB.
+- ME-4 (Medium) ZAM bandwidth: Elementalist "2–3 TB/s per controller · 5–6 TB/s total" and overview "5–6 TB/s effective". Generator: 5,500 × (0.5 + 0.5·tdpMult) GB/s, so every non-HKX SKU sits below 5 TB/s (3,575 on U/T suffixes, 4,125 on H, 4,813 on HX, 5,088 on HK). Only HKX reaches 5.5 TB/s.

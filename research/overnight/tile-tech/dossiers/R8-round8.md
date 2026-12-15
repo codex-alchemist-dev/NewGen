@@ -24,3 +24,12 @@ floorplan baseline plus ~0.28 K/W (49 K rise per 175 W) for added heat. Marked (
 2. **New conflict:** an always-in-path IVR costs 5-24 W and 1.5-6.7 K undocked where the board VRs are already fine. Proposed fix: IVR bypass mode under ~300 W, so the dock gain stays and the laptop pays nothing. Check: needs a bypass switch per tile rail (series R ≤ ~0.05 mΩ to beat the IVR loss at 233 A).
 3. 176 W headroom (15.9 K at the CPU-heavy case) is large enough that none of the battery-led items are thermally gated; they are energy items.
 4. Observation only (not my file): the floorplan's battery15 scenario gates ZAM to 1 stack, which conflicts with Francis's never-gate rule; R4-4 (retention) is the route that keeps all 8 stacks in self-refresh.
+
+## HotSpot confirmation (B6c, laptop VC cooling, grid 32; sims/r8_hotspot/*.json)
+| Case | Total W | Peak °C | Compute | GPU | ZAM |
+|---|---|---|---|---|---|
+| r8_g175_base (board VRs) | 169.1 | 82.9 | 82.8 | 82.0 | 79.2 |
+| r8_g175_88 (IVR 88%) | 194.1 | **90.3 (+7.4 K)** | 90.1 | 89.3 | 85.7 |
+| r8_g175_97 (IVR 97%) | 174.7 | **84.6 (+1.7 K)** | 84.4 | 83.7 | 80.7 |
+
+These confirm the estimates (+6.7 K / +1.5 K). All three cases stay under 105 °C, so the IVR off the dock is an energy and battery-life cost (5.6-25 W), not a thermal limit. The IVR-bypass proposal stands. Grid 32 vs the floorplan's grid 64 baseline (83.5 °C gaming) agrees within ~0.6 K.

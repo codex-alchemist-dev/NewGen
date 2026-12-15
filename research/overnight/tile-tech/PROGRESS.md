@@ -18,5 +18,5 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 2 speculation + sim checks C1-C13 (dossiers/R2-round2.md, sims/CHECKS.md)
 - [x] Round 3: scalability-through-cores pass (dossiers/R3-round3.md)
 - [x] Rounds 4-7: R4-R7 dossiers, checks C14-C38
-- [x] Round 8: battery (176 W) vs dock tags, R8-round8.md, C39-C42; HotSpot r8_g175 runs pending
+- [x] Round 8: battery (176 W) vs dock tags, R8-round8.md, C39-C42; HotSpot confirmed (82.9 / 90.3 / 84.6 °C)
 - [x] Round 9: every INDEX row checked (C45-C64, R9-round9.md)

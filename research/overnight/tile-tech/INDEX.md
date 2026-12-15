@@ -22,7 +22,7 @@ Columns:
 
 **Round 7 interactions** (dossiers/R7-round7.md): compounding = 97% IVR + 06E-M 10× retention (42 TB/s at 101 °C, ~2% refresh loss), Redline + rings, tree verify cutting ZAM decode traffic ~5×. Conflicts = 88% IVR + ZAM peak overruns Tj (107.7 °C), so the floor rises to ≥92% for X9 Unleashed; per-cylinder regulators cost 8× conduction loss, so use one octet regulator with power gates (C34–C38).
 
-**Round 8 off the dock** (dossiers/R8-round8.md, Case column below; 176 W, Tj 105 °C): dock-only = R4-5 IVR, R2-ZAM-1, A1 Redline. Battery = R4-4 Supersaver floor, R2-IPU-1 IGZO eSRAM. Both, battery-led = F1 rings (parked rings 106 W heaters vs 0.06 W athermal), N2 tree verify (8.1 vs 38.4 mJ/token from ZAM), R5-1 Event Overlay. New conflict: an always-in-path 88% IVR adds 23.9 W (~+6.7 K) at 176 W, so IVR bypass under ~300 W is proposed (C39–C42).
+**Round 8 off the dock** (dossiers/R8-round8.md, Case column below; 176 W, Tj 105 °C): dock-only = R4-5 IVR, R2-ZAM-1, A1 Redline. Battery = R4-4 Supersaver floor, R2-IPU-1 IGZO eSRAM. Both, battery-led = F1 rings (parked rings 106 W heaters vs 0.06 W athermal), N2 tree verify (8.1 vs 38.4 mJ/token from ZAM), R5-1 Event Overlay. New conflict: an always-in-path 88% IVR adds 23.9 W (HotSpot +7.4 K, 90.3 °C) at 176 W, so IVR bypass under ~300 W is proposed (C39–C42).
 
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 

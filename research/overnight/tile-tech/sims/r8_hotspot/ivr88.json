@@ -1,0 +1,21 @@
+{
+ "r8_g175_88": {
+  "total_W": 194.1,
+  "peak_C": 90.3,
+  "top_peak_C": 90.3,
+  "stack_max_C": 89.3,
+  "photonic_zone_max_C": 88.2,
+  "photonic_zone_mean_C": 87.0,
+  "lower_tier_peak_C": 90.2,
+  "min_C": 76.0,
+  "base_peak_C": 90.2,
+  "gpu_max": 89.3,
+  "compute_max": 90.1,
+  "zam_max": 85.7,
+  "kache_top_max": 89.4,
+  "lpisland_max": 89.0,
+  "memctrl_max": 82.5,
+  "zam_stacks_W": 20.8,
+  "memctrl_W": 8.0
+ }
+}

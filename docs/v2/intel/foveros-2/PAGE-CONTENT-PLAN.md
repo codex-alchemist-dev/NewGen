@@ -52,7 +52,7 @@ Named technologies:
 
 ### A4. Energy and power
 
-Headline claim: Fabric power follows demand. Battery operation draws about 1 W; the full fabric runs at 1 Pbps on docked and Unleashed platforms.
+Headline claim: Fabric power follows demand. Battery operation draws about 1 W. Docked platforms run at 1 Pbps, and Unleashed platforms at 8 Pbps.
 Specs:
 - Energy per bit: 10 fJ/bit target on the attojoule link stack
 - Power at 1 Pbps: 10 W at 10 fJ/bit

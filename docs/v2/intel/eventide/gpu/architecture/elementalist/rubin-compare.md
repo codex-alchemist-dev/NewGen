@@ -19,7 +19,7 @@ Francis: "We're at the cusp of Rubin, so compare Elementalist to Rubin and impro
 
 ## Where Rubin narrows the lead
 1. **Path tracing:** RTX 6090's ~2x PT halves our lead to ~20x, below V1's ~27x story. RTU5 has no explicit ray/hit sorting unit and only 4 triangle tests per clock.
-2. **AI:** CORRECTION (Dec 15): R200's 50 PF is a sparse figure, so the like-for-like lead is ~1.9x dense and ~2.7x sparse, not 1.4x. Francis still wants ~100-120 PF dense for four tiles: see ai-pf-target.md.
+2. **AI:** CORRECTION (Dec 15): R200's 50 PF is a sparse figure, so the like-for-like lead is ~1.9x dense and ~2.7x sparse, not 1.4x. Sources disagree: NVIDIA's blog frames 50 PF as NVFP4 inference "with adaptive compression", not 2:4 sparsity; the 1.9x/2.7x split rests on Tom's Hardware's "with sparsity" label. Francis still wants ~100-120 PF dense for four tiles: see ai-pf-target.md.
 Everything else (raster, memory, capacity, FP64) stays far ahead.
 
 ## Proposed fixes (cards to Francis)

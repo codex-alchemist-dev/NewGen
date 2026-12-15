@@ -26,3 +26,8 @@ Francis: "Anything else in Xe5? RTU5? XMX5? Elementalist as a whole? Let's pin i
 | **Total** | **+8-14% (~+30-50 mm2), ~390-410 mm2 per tile** | |
 
 Reticle note (coordinator, Dec 15): ~410 mm2 sits within ~5% of the ~429 mm2 High-NA single-exposure field. Any further per-tile additions must be paid for by removals elsewhere or a tile split.
+
+## DECIDED (Francis cards, Dec 15)
+- GPU confidential computing: KEPT.
+- MIG-style hardware partitioning: KEPT.
+Both optional area items are now in: E1080 tile ~390-410 mm2. Elementalist V2 design is pinned down.

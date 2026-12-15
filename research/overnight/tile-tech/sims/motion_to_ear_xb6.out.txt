@@ -1,0 +1,4 @@
+SoC rotation over XB6: earbud IMU 2 kHz age 0.50 + pose uplink (Wi-Fi 7 rTWT, C26 <=1 ms) 1.00 + fuse 0.10 + rotate+decode 32-smp sub-block 0.67 + output sub-block 0.67 + downlink (wH105 claim, sub-2 ms) 2.00 + earbud DAC 0.30 = 5.23 ms
+Earbud rotation (bus streamed over XB6): earbud IMU 2 kHz age 0.50 + rotate+decode in earbud, 32-smp 0.67 + output sub-block 0.67 + earbud DAC 0.30 = 2.13 ms
+Payload: stereo 96k/24 = 4.6 Mbps (XB6 4.6 incl. overhead); 3rd-order ambisonic bus 16 ch 48k/24 = 18.4 Mbps
+Reference: V1 wired 6.4 ms; Bluetooth LE Audio path ~24-26 ms

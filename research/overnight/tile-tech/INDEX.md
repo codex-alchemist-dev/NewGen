@@ -69,7 +69,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | D1'–D4 | Druid | Tile Memory mode; shared BVH8 (**touches V1 "BVH2"**); Ember state; ReSTIR-lite | Extends V1 Druid | G/S | C13 (V1 consistent) | battery |
 | K1'–K6' | 2DKR | Glass Unit (inline), vector scanline, SDF corners, damage-only, linear FP16, Fluid Layer | Extends V1 2DKR | S | C9 | battery |
 | R5-1 | XeSS/Display | Event Overlay: event sprites on overlay plane at display rate (~4 ms click-to-feedback) | Extends V1 XeLL Pro+; uses decided overlay planes + HID path | S | C22 | both |
-| R5-3 | Klangkerne/SoRT | Audio Late-Latch: keep 128-smp IR updates, apply head-pose rotation + binaural decode in 32-smp sub-blocks with a 2 kHz IMU; motion-to-ear 6.4 → ~2.2 ms (~0.4 GMAC/s, ~0.4 mW) | Extends V1 Sonoral 6.4 ms (V1 has no sub-block pose path) | G | C43 | both |
+| R5-3 | Klangkerne/SoRT | Audio Late-Latch: keep 128-smp IR updates, apply head-pose rotation + binaural decode in 32-smp sub-blocks with a 2 kHz IMU; motion-to-ear 6.4 → ~2.2 ms (~0.4 GMAC/s, ~0.4 mW) | Extends V1 Sonoral 6.4 ms (V1 has no sub-block pose path); wireless via XB6 pose back-channel ~5.2 ms with rotation on the SoC | G | C43, C44 | both |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic | both |
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 | battery |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** | both |

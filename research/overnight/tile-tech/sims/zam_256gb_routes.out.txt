@@ -1,0 +1,14 @@
+footprint 166.1 mm2, target 2048 Gb -> 12.33 Gb/mm2 of stack footprint
+A  more layers at real-HB3DM density
+    0.053 Gb/mm2/die -> 1.1 GB/die -> 235 dies, array stack ~940 um
+B  planar commodity-class array (~0.45 Gb/mm2 x 0.75 array eff.)
+    0.338 Gb/mm2/die -> 7.0 GB/die -> 37 dies, array stack ~148 um
+C  4F2 vertical-gate cells (SK hynix VLSI'26) planar, 0.75 eff.
+    0.506 Gb/mm2/die -> 10.5 GB/die -> 25 dies, array stack ~100 um
+D  monolithic 3D DRAM die, 16 cell tiers (Samsung VS-DRAM VLSI'26), 4F2, 0.7 eff.
+    7.560 Gb/mm2/die -> 156.9 GB/die -> 2 dies, array stack ~12 um
+E  IGZO 4F2 BEOL tiers, 8 tiers per die, 0.6 eff. (Cool Stack)
+    3.240 Gb/mm2/die -> 67.3 GB/die -> 4 dies, array stack ~20 um
+through-stack dT for 8 layers at 14.5 W/cm2: 0.25 K
+through-stack dT for 34 layers at 14.5 W/cm2: 1.08 K
+through-stack dT for 228 layers at 14.5 W/cm2: 7.25 K

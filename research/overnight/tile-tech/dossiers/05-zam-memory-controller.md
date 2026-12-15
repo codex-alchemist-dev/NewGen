@@ -61,3 +61,24 @@ V1 already says ZAM is near-memory with compute logic. Real HB3DM has a logic ba
 | Z5 | Hardware tier engine | G | Strong |
 | Z6 | Inline compression | S | Medium |
 | Z7 | Class-of-service lanes | S | Medium |
+
+## Addendum · Routes to the fixed 256 GB per stack (coordinator ask, 18:50 UTC)
+Fixed: 2 TB = 8 × 256 GB; die footprint 13.84 × 12.0 mm = 166 mm². Target = **12.3 Gb per mm² of stack footprint**. Sim: `sims/zam_256gb_routes.py`.
+
+New real data (VLSI 2026 T17-5, SAIMEMORY + Intel + PSMC + AP Memory, via [Mynavi](https://news.mynavi.jp/techplus/article/vlsi2026-5/)): 9-layer stack (1 logic + 8 DRAM), **~3 µm of silicon per DRAM die**, fusion-bonded "via-in-one" TSVs, ~13.7K per die, 1.125 GB per layer, 0.25 Tb/s/mm². Same session: Samsung **16-layer VS-DRAM** (monolithic stacked cells, GAA cell transistors, Peri-on-Cell bonding) and SK hynix **4F² vertical-gate DRAM** bonded to periphery. Density assumption below: planar commodity array ~0.45 Gb/mm² (public estimates for 1β/1γ-class DDR5; not verified from a paywalled source).
+
+| Route | Gb/mm² per die | GB per die | Dies for 256 GB | Array height |
+|---|---|---|---|---|
+| A · more layers at real HB3DM density | 0.053 | 1.1 | 235 | ~940 µm |
+| B · commodity-class planar array (0.75 array eff.) | 0.34 | 7.0 | 37 | ~150 µm |
+| C · 4F² vertical-gate planar (SK hynix) | 0.51 | 10.5 | 25 | ~100 µm |
+| D · monolithic 3D die, 16 cell tiers (Samsung VS-DRAM) | 7.6 | 157 | 2 | ~12 µm |
+| E · IGZO 4F² BEOL, 8 tiers/die (Cool Stack) | 3.2 | 67 | 4 | ~20 µm |
+
+Thermal through the stack is a non-issue even for tall stacks: at 24 W/stack (14.5 W/cm²) the bond+silicon column adds 0.25 K (8 layers), 1.1 K (34), 7 K (228). Heat is a lateral/package problem (floorplan), not a stack-height problem.
+
+**Recommended route · "8-high, 4-tier ZAM" (S, every part has 2026 silicon precedent).** Keep the real HB3DM shape Francis's stack already mirrors (1 logic base + 8 DRAM layers, ~3 µm dies, same TSV count so the ~5.3 TB/s per stack is untouched), and make each DRAM layer a **4-tier monolithic 4F² die** (Samsung VS-DRAM tiers + SK hynix 4F² cell): 0.45 × 1.5 × 0.75 × 4 ≈ 2.0 Gb/mm² → **~42 GB per layer → ~335 GB per stack**, 30% margin over 256 GB for yield/sparing. Peri-on-Cell bonding puts row/column periphery on the 06E base side (matches the decided 06E base die and 06E-M cells).
+- Option: same 8 layers with IGZO tiers (route E) if retention-at-heat wins over speed; 4 IGZO tiers per layer gives ~34 GB/layer ≈ 270 GB.
+- Why not route A/B: 37–235 dies multiplies TSV yield loss and per-layer bonding steps; bandwidth does not grow with layer count, only capacity does.
+- Hybrid-bond pitch: not the limiter. 13.7K TSVs per die is trivial vs V1's ASSI 2.0 0.4 µm pitch (~6 M bonds/mm²); fine pitch matters for Peri-on-Cell bonding, which needs sub-µm (Samsung/SK hynix already fusion-bond cell to periphery).
+- Must come true: monolithic 4-tier DRAM yield at ~3 µm thinning; refresh at stack temperature (06E-M cells / IGZO); sparing via the logic base (spare rows/tiers remapped, standard in HBM).

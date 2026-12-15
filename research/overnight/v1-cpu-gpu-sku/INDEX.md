@@ -28,13 +28,14 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Druid | `gpu/02-druid-xe4e.md` | Xe4E, XMX4E, RTU4, 06E node, cross-ref |
 | 2D Kanvas | `gpu/03-2d-kanvas-renderer.md` | blitter pipeline, API routing |
 | XeSS | `gpu/04-xess-suite.md` | XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 / XeLL Pro+ |
+| GPU derived | `gpu/05-derived-numbers.md` | lineup unit rules, FP32/fill vs RTX 50, SKU vs lineup clocks, bytes/FLOP, Druid; GD-1…GD-7 |
 | Families | `families/families.md` | all 6 families: page vs overview vs SKU reality |
 | SKUs | `skus/skus.md` | naming, tier + suffix constants, all formulas, page sections, 35 SKU-vs-arch conflicts |
 | Model intent | `skus/model-intent-notes.md` | the generator's own comments on intent; explains TD-6, H4, TD-12 |
 | SKU matrix | `skus/sku-matrix.md`, `.csv` | 47 columns × 107 SKUs |
 | Thread Director + AFFINITY | `technology/thread-director-affinity.md` | TD data sheet, latency ladder, MESH/BVH vs tiers, AFFINITY bands across 3 sources, TD-1…TD-12 |
 | Die-map | `die-map/die-map.md`, `die-map-areas-table.md`, `.csv` | tile list rule, rendered mm² per tile for all 107 SKUs, package fit, DM-1…DM-10 |
-| Prices | `prices/prices.md` | MSRP formulas, family ranges, PR-1…PR-5 |
+| Prices | `prices/prices.md` | MSRP formulas, family ranges, real 2026 market prices; PR-1…PR-7 |
 | Framing | `FRAMING.md` | every page's eyebrow, tagline, badges and stats, verbatim, in one file |
 | AI TOPS | `ai/tops-precision.md` | precision of every TOPS figure, where mixed precisions are summed |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
@@ -45,4 +46,3 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 - SKU pages: regenerated from `scripts/generate-eventide-skus.js` in a scratch copy; output is byte-identical to main, so the model is the SKU truth. Matrix built by running `buildModel()` on all 107 codes.
 - Real-world facts checked by web search on Dec 15 2026; sources linked in each dossier.
 - Physics judgements are left to the coordinator: where a V1 number looks physically hard, the dossier gives the numbers only.
-| GPU derived | `gpu/05-derived-numbers.md`: lineup unit rules, FP32/fill vs RTX 50, SKU vs lineup clocks, bytes/FLOP, Druid (GD-1..GD-7) |

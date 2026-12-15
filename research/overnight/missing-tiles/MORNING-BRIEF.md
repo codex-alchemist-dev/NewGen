@@ -7,7 +7,7 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 ## Top proposals
 1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,400 A; ~84 balls instead of ~5,000. +2.8 °C; +2.5-8 % V8 burst.
 2. **Memory tagging in ECC bits (B1):** 0.66 mm², zero capacity cost.
-3. **LLM context engine on Kache gain-cell tiers (C1):** 8B @128k 289 → 1,240 tok/s.
+3. **KV placement in Kache gain-cell tiers (C1, extends the kept XMX5 paged-KV engine):** 8B @128k 289 → 1,240 tok/s.
 4. **ZAM row-grain activation (H1):** ~6-10 W saved at V1 rates, ~36 W at 2 kW.
 5. **PQC engine in the PSM (C2):** 0.4 mm².
 6. **Phone positioning + radios (G1/U1/N1):** V1's Killer S1 has no GNSS, UWB or satellite; ~3-4 mm² 14A-E.

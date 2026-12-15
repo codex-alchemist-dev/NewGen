@@ -1,10 +1,10 @@
 # FOveros 2.0 named technology roster
 
-Twenty-four named technologies for FOveros 2.0, with the physical idea behind each.
+Twenty-seven named technologies for FOveros 2.0, with the physical idea behind each.
 
 | # | Name | What it does | Physical idea | Numbers | Based on |
 |---|---|---|---|---|---|
-| 1 | FOveros 2.0 Photonic Substrate | Carries all tile-to-tile data as light; copper carries control and power | Silicon photonic waveguides in the package | About 1 Pbps aggregate fabric | V1 KillerS1 and Eventide index; Lightmatter photonic fabric |
+| 1 | FOveros 2.0 Photonic Substrate | Carries all tile-to-tile data as light; copper carries control and power | Silicon photonic waveguides in the package | 448 Tbps first generation; 1 Pbps second tier | V1 KillerS1 and Eventide index; Lightmatter photonic fabric |
 | 2 | Glass Light Layer | Glass substrate carries the waveguides between tiles | Glass core with through-glass vias; low thermal expansion (3–10 ppm/°C) | Under 0.1 dB/cm loss | Ion-exchange glass waveguides; Absolics glass core; Georgia Tech stacked glass |
 | 3 | Kache Circuit Hub | Kache Kore's ports switch shared-slice traffic between tiles | Central optical switching node beside the bLLC slices | Hop cost set by row 16 | V1 Kache Kore; multi-tile fabric |
 | 4 | Pass-Through Light | Light crosses a tile without a conversion step | Waveguide routed beneath or through a tile to a stacked neighbour | Fixed overhead no greater than the electrical PHY | FOveros 2.0 stacking |
@@ -16,7 +16,7 @@ Twenty-four named technologies for FOveros 2.0, with the physical idea behind ea
 | 10 | TFLN Dual-Pol Lane | Thin-film lithium niobate modulator carries the top tier | Dual-polarisation Mach-Zehnder modulator | 512 Gb/s per wavelength (256 per polarisation); 3 dB bandwidth above 110 GHz; Vπ 4 V | PMC12714062 |
 | 11 | Copper Fallback Rail | Electrical lanes carry the traffic beyond the optical loss budget | Reserved electrical rail on the same bump map | Used past the loss budget | FOveros 2.0 dual-rail design |
 | 12 | Stackception | FOveros 2.0 stacks stacked dies with no architectural tier limit | Die on die on die; stack depth set by heat and power delivery | Depth set by the W/mm² limit | 04A monolithic stacking; FOveros 2.0 cross-node stacking |
-| 13 | Attojoule Link Stack | Optical links at about 10 fJ/bit | Comb laser, ring modulators, receiverless landing, wide-slow lanes | 10 W per 1 Pbps | Comb laser; ring modulators; receiverless landing |
+| 13 | Attojoule Link Stack | Optical links at about 10 fJ/bit | Comb laser, ring modulators, receiverless landing, wide-slow lanes | 10 W per 1 Pbps (10 fJ = 10,000 aJ) | Comb laser; ring modulators; receiverless landing |
 | 14 | Microcomb Pump | One pump drives the whole comb | Single-pump microcomb | 350 mW pump; 1.45 Tbps over 40 km, FEC-free | Microcomb demonstration (arXiv 2111.00895) |
 | 15 | Wide-Slow Lanes | Many slow lanes in place of fast SerDes | Silicon ring modulators carry the first generation (448 Tbps over 140 fibres); TFLN carries the 1 Pbps tier | 448 Tbps first generation; 1 Pbps second tier over 122 fibres at 512 Gb/s | Silicon ring modulators; TFLN demonstration |
 | 16 | Light-Hop Router | Optical routing with a fixed hop cost | Packet routing with no circuit setup | 0.5 ns per packet; 0 ns circuit | FOveros 2.0 hop model |
@@ -24,17 +24,12 @@ Twenty-four named technologies for FOveros 2.0, with the physical idea behind ea
 | 18 | Thirty-Eight Micron Stack Profile | Sets the total height the photonic and hybrid-bond layers add to the package | Layer thickness budget | 38 µm total | V1 Klangkerne |
 | 19 | Zero-Copy Coherent Fabric | Every tile reads every other tile's memory with no copy | Hardware coherency across the photonic fabric | Under 8 ns coherent access | V1 Elementalist |
 | 20 | Photonic Ray Mesh | Ray and BVH traffic moves over the light mesh | Mesh topology shared by all graphics tiles | Mesh rate follows the fabric ladder (row 21) | V1 Elementalist |
-| 21 | Fabric DVFS Ladder | Fabric power follows demand in steps | Battery, docked and Unleashed rate steps | Battery 0.1 Pbps; docked 1 Pbps; Unleashed 8 Pbps | Multi-tile fabric |
+| 21 | Fabric DVFS Ladder | Fabric power follows demand in steps | Battery and docked rate steps | Battery 0.1 Pbps; docked 1 Pbps (top tier) | Multi-tile fabric |
 | 22 | Dark Links | Optical lanes power off in low-power mode and wake on the copper rail | Lanes dark until a copper wake signal arrives | Battery tier 0.1 Pbps at about 1 W; silicon ring lanes at gen 1, TFLN lanes for the 1 Pbps tier | V1 copper control and power; multi-tile fabric |
 | 23 | In-Fabric Multicast and Reduce | One send reaches many tiles; partial sums reduce in the fabric | Broadcast waveguide splitters with reduce nodes | One send, many receives | Multi-tile fabric |
-| 24 | Per-Frame SFR Balance | Split-frame rendering load rebalances every frame across the fabric | Frame-level work moves between tiles on the photonic mesh | Rebalanced each frame | Multi-tile fabric |
-
-## Proposed, not decided
-
-These three rows were added by the coordinator to cover V1 claims. They are not decided and are not in the roster count.
-
-| # | Name | What it does | Physical idea | Numbers | Based on |
-|---|---|---|---|---|---|
+| 24 | Per-Frame Tile Balance | Hardware work distribution rebalances tile load every frame across the fabric | Frame-level work moves between tiles on the photonic mesh | Rebalanced each frame | Multi-tile fabric |
 | 25 | Photonic Coherence Fabric | Keeps every tile's cache coherent across the mesh | Coherency messages ride the photonic mesh | Under 2 ns signalling | V1 SKU coherency line |
 | 26 | Photonic Scheduling Bus | Thread Director decisions travel on the light mesh | Scheduling messages share the fabric with data | Sub-100 ns arbitration (Thread Director) | V1 Thread Director |
 | 27 | Cross-Die Bond | Bonds the 04A and 06E dies with no bridge chip | Direct die-to-die bond at shared metallization pitch | Bond pitch set by the 0.4 µm class | V1 Druid |
+
+Rows 25–27 are V1 canon: the photonic scheduling bus (V1 core section), the coherency line (V1 SKU generator), and the cross-die bond with no bridge chip (V1 Druid page).

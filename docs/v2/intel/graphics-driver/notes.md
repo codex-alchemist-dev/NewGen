@@ -47,6 +47,8 @@ Source: https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
   - **Kept (firm):** DGF decode exposed in DXR and Vulkan ray tracing.
   - Peer-to-peer NVMe → GPU transfers.
   - Links to the kept async bulk-load engine, in-sampler neural texture decompression and the LLM weight-stream engine.
+- Proposed (depends on Elementalist PR 136, pending Francis): a Gaussian splat primitive exposed as a D3D/Vulkan extension, for Elementalist's splat engine.
+- Proposed (depends on Elementalist PR 136, pending Francis): shading-cache invalidation hints in the API, for Elementalist's hardware shading cache.
 - (Already listed above as Kept via Elementalist: HWTD compile class on Darkmont, 3-tier compile, ISA-keyed caches for Druid + Elementalist, profile-guided recompiles.)
 
 ## Driver claims already on V1 pages (to keep consistent)

@@ -91,3 +91,27 @@ Items 1, 3, 7, 8, 11, 13 are speculative (S). Items 2, 4, 9 (FeRAM), 12 are grou
 - Intel foundry power-delivery white paper (2026-08), not fetched in full: https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-08/foundry-power-delivery-white-paper.pdf
 - 22FFL (IEDM 2017): https://fuse.wikichip.org/news/567/iedm-2017-intel-details-22ffl-a-relaxed-14nm-process-for-foundry-customers-targets-mobile-and-rf-apps/2
 - Intel 18A and 18A-P, PowerVia and Intel 3 comparison (Tom's Hardware, Oct 2026): see README section 8.
+
+## 5. Carry-over from 14A-E (Francis's rule, Dec 15)
+
+Rule: 04A is a generational upgrade over 14A-E, so every 14A-E technology carries into the 06E line at parity or as a newer generation. Source: section 14.2 of `docs/v2/intel/nodes/14A-E/README.md` on v2-docs, and section 14.4 rulings (b) and (c).
+
+| 14A-E technology (section 14.2) | 06E status | Carry-over | Note |
+|---|---|---|---|
+| 1. PowerDirect backside power (2nd-gen PowerVia) | parity | take PowerDirect; the 06E island gating (surpass item 4) is the newer generation | G |
+| 2. High-NA EUV on 14A (first node) | parity / TBD | 14A-E EUV is "TBD"; 06E should not assume High-NA | open for Francis |
+| 3. RibbonFET 2, four stacked nanosheets | parity | take it. The sheet count is a low-leakage choice on 06E (fewer sheets is a candidate, S) | must be checked |
+| 4. 14A Turbo Cells (max frequency) | not carried | efficiency node does not need a max-frequency cell; the low-power cell replaces it | design choice |
+| 5. Omni MIM 397 fF/µm² (18A) | parity | take it for the always-on LDO and PLL decoupling. 14A-E MIM is an assumption (ruling 6) | G (18A), S (06E) |
+| 6. 18A-P design-rule compatibility | parity | take it. Shared upper pitch with 04A (V1) is this rule | G |
+| 7. 18A-PT Foveros Direct base die | parity | take it; the 06E stack uses the same bond (README 4.7) | G |
+| 8. Analog does not scale | applies | the always-on analog (LDO, POR, bias) stays on the non-leading node or a 06E analog variant | G |
+| 9. SRAM 4.4× (14A-E, 18A cell) | newer generation | 06E claims 9.2× (section 3). Must be shown, not assumed. Signature cell (4A.4) is the newer generation | S |
+| 10. 14A performance (+15% perf/W over 18A, Intel SPIE 2024) | newer generation | 06E efficiency point is the newer generation for perf/W at low Vdd (README section 3) | E |
+| 11. 18A vs Intel 3 track record (−38% energy at 0.75 V) | precedent | the grounded basis for 06E's efficiency-point figure | G |
+
+Carry-over items that are newer generations on 06E (surpass list, section 2): items 4 (backside power gating), 2 (ultra-low-Vdd SRAM), 3 (assist-free signature cell), 6 (multi-Vt ABB range), and 5 (stacked LP Island).
+
+Open for Francis:
+- **EUV for 06E.** Options: A) TBD, as 14A-E; B) use High-NA (as 14A), which raises cost; C) DUV only for 06E. *Pick: A*, since 14A-E EUV is TBD and the 06E cost case depends on it.
+- **Turbo cells.** Options: A) drop them; B) keep a low-power equivalent; C) keep the max-frequency cell for the Druid tiles. *Pick: B.*

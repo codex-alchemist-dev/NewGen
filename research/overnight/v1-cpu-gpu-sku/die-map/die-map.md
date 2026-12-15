@@ -30,8 +30,8 @@ The density factor multiplies width and height, so area grows by 1.32× on 06E a
 | I9-595HK | 613 | none | 613 | 1,050 | 0.58 |
 | U9-595HX | 987 | 2 ZAM (120) | 1,106 | 1,050 | **1.05** |
 | X9-599HKX | 1,968 | 8 ZAM (479) | 2,447 | 58.5 × 51 = 2,983.5 | 0.82 |
-| A3-533U | 371 | 1 LPDDR6X (28) | 404 | 12 × 10 = 120 | **3.36** |
-| P9-599HF | 316 | 4 LPDDR6X (110) | 405+ | 120 | up to **5.83** in the family |
+| A3-533U | 376 | 1 LPDDR6X (28) | 404 | 12 × 10 = 120 | **3.36** |
+| P9-599HF | 405 | 4 LPDDR6X (110) | 515 | 120 | **4.29** (family max 5.83) |
 
 Family ranges of total silicon: Core 500 662–686; Core i500 583–613; Core Ultra 500 784–1,106; Core Xeon 500 1,381–2,447; Atom 500 404–589; Atom Ultra 500 440–700 mm².
 

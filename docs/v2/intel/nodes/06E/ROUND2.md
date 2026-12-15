@@ -41,7 +41,7 @@ Each: precedent, numbers it buys, G or S.
 2. **Ultra-low-Vdd SRAM with assists.** Precedent: a 3 nm nanosheet SRAM macro functional to a **0.45 V** cell supply with supply boost, read and write assist, dual supply, and a high-density cell of **0.026 µm²** (IEEE OJSSCS, Jan 2025). Buys: the SRAM base die runs at the logic's low Vdd. **G** at 0.45 V with assists.
 3. **Assist-free 6T signature cell at one shared low Vdd (coordinator signature).** Needs about 0.010 µm² (README section 3). That is **2.6× smaller** than the 0.026 µm² research cell above, and the research cell still needs assists. Buys: the 9.2× SRAM figure. **S.** Fallback: 0.026 µm² gives about 3.5× SRAM against 22 nm (0.092 µm²), not 9.2×.
 4. **Backside power with per-island power gating (PowerVia / Super Power Rail).** Precedent: Intel PowerVia (droop up to 10× lower, +8–10% density, 18A); TSMC A16 Super Power Rail (2026). Buys: lower IR drop for always-on islands, which lets them run at lower Vdd. **G.**
-5. **Stacked LP Island with its own SRAM base die.** Precedent: V-Cache (SRAM bonded under logic); Clearwater Forest (18A compute on Intel 3-T base); Foveros Direct 9 µm (production) and 3 µm (2nd gen). Buys: LP Island with cache outside its own footprint. **G** packaging, **S** for logic-on-logic with 06E. Gated on the floorplan study.
+5. **Cross-node stacking on a 06E base die (not native stacking).** 06E does not stack its own dies (Francis, Dec 15). A 04A logic die on a 06E SRAM base die is the only case. Precedent: V-Cache (SRAM bonded under logic); Clearwater Forest (18A compute on Intel 3-T base); Foveros Direct 9 µm (production) and 3 µm (2nd gen). **G** packaging, **S** for 06E as the base at 3 µm. Gated on the floorplan study.
 6. **On-die integrated voltage regulator for the always-on island.** Precedent: Intel Fivr (Haswell, 2013, on-package and on-die regulation for CPU domains). Buys: a per-island rail matched to the island's Vdd (the efficiency point). Efficiency at light load is the risk. **G** for the technique, **E** for 06E numbers (verify against the Intel foundry power-delivery white paper, 2026-08).
 7. **Back-gate bias via backside metal.** Precedent: FD-SOI back-bias (22FDX); back-gated SRAM papers. Buys: run-time Vt control on a GAA device (README 4.4). **S** on GAA.
 8. **Adiabatic / charge-recovery logic for slow always-on blocks.** Precedent: adiabatic logic (2LAL, PFAL) in research; resonant clock mesh (V1, G). Buys: energy recovered at low clock rates, where the ramp time is affordable. Not usable on the fast paths. **S** at scale.
@@ -79,7 +79,7 @@ Items 1, 3, 7, 8, 11, 13 are speculative (S). Items 2, 4, 9 (FeRAM), 12 are grou
 *Pick A, with the fallback shown next to it.*
 
 **Q5. Which surpass items go into the V2 page as headline features.**
-- A. Assist-free signature SRAM (S), backside-power islands (G), stacked LP Island (G packaging, S logic-on-logic). *(Pick.)*
+- A. Assist-free signature SRAM (S), backside-power islands (G), IPC-focused latency set (S, measured in section 9). *(Pick.)*
 - B. Add the 2D-channel roadmap (G research, S for 06E before 2033).
 - C. Add the NCFET steep-slope gate (S for production).
 *Why A:* the grounded items carry the page, and the signature is the one clean-sheet bet.
@@ -104,13 +104,13 @@ Rule: 04A is a generational upgrade over 14A-E, so every 14A-E technology carrie
 | 4. 14A Turbo Cells (max frequency) | not carried | efficiency node does not need a max-frequency cell; the low-power cell replaces it | design choice |
 | 5. Omni MIM 397 fF/µm² (18A) | parity | take it for the always-on LDO and PLL decoupling. 14A-E MIM is an assumption (ruling 6) | G (18A), S (06E) |
 | 6. 18A-P design-rule compatibility | parity | take it. Shared upper pitch with 04A (V1) is this rule | G |
-| 7. 18A-PT Foveros Direct base die | parity | take it; the 06E stack uses the same bond (README 4.7) | G |
+| 7. 18A-PT Foveros Direct base die | parity | take it for cross-node use, with 06E as the base die under another node's die (README 4.7) | G |
 | 8. Analog does not scale | applies | the always-on analog (LDO, POR, bias) stays on the non-leading node or a 06E analog variant | G |
 | 9. SRAM 4.4× (14A-E, 18A cell) | newer generation | 06E claims 9.2× (section 3). Must be shown, not assumed. Signature cell (4A.4) is the newer generation | S |
 | 10. 14A performance (+15% perf/W over 18A, Intel SPIE 2024) | newer generation | 06E efficiency point is the newer generation for perf/W at low Vdd (README section 3) | E |
 | 11. 18A vs Intel 3 track record (−38% energy at 0.75 V) | precedent | the grounded basis for 06E's efficiency-point figure | G |
 
-Carry-over items that are newer generations on 06E (surpass list, section 2): items 4 (backside power gating), 2 (ultra-low-Vdd SRAM), 3 (assist-free signature cell), 6 (multi-Vt ABB range), and 5 (stacked LP Island).
+Carry-over items that are newer generations on 06E (surpass list, section 2): items 4 (backside power gating), 2 (ultra-low-Vdd SRAM), 3 (assist-free signature cell), and 6 (multi-Vt ABB range).
 
 Open for Francis:
 - **EUV for 06E.** Options: A) TBD, as 14A-E; B) use High-NA (as 14A), which raises cost; C) DUV only for 06E. *Pick: A*, since 14A-E EUV is TBD and the 06E cost case depends on it.
@@ -121,7 +121,7 @@ Open for Francis:
 - **Headline:** keep Francis's wording, with the scope footnote (docs only).
 - **Leakage:** write standby Ioff in pA/µm at a stated Vdd and temperature. The V1 pages that say "gate leakage" (XCD-LED) and "standby leakage" in nA/µm (Lunar) need matching wording. Those V1 page edits are not part of this PR. Raise them as a separate PR.
 - **SRAM:** 9.2× stays canon, marked speculative (S). 3.5× (0.026 µm² research cell against 22 nm) is the documented fallback. Docs only, not on the page.
-- **Headline features:** the pick in section 3, Q5 (signature SRAM, backside-power islands, stacked LP Island).
+- **Headline features:** the pick in section 3, Q5 (signature SRAM, backside-power islands, IPC-focused latency set).
 - **"0.6 nm":** a marketing node name, never a physical length. The "0.6 nm effective gate pitch" on ILCE-0 is to be fixed (V1 page, separate PR).
 - **"+22% IPC":** on hold; the reframe goes to Francis.
 
@@ -137,3 +137,26 @@ Open for Francis:
 3. `Sony/ILCE-0/index.html` (~line 1233): "0.6nm effective gate pitch". Remove. 0.6 nm is a marketing node name, not a length. Gate pitch for 18A is 50 nm contacted poly pitch.
 4. `Intel/Eventide/CPU/Darkmont/index.html` (~line 338, 485): "+22% IPC" on the 06E vs 14A basis. Held for Francis (the reframe is his call).
 5. `Intel/Eventide/GPU/Druid/index.html` (~line 755): "below TSMC N5" with no number. Add the standby current and Vdd, or cut.
+
+## 9. IPC-focused rIPC budget (canon, Francis, Dec 15)
+
+**Canon.** 06E is an IPC-focused efficiency node. Its devices and wires are tuned for the lowest delay at a moderate target clock, not for peak GHz. Each cycle therefore fits more FO4 of logic. That gives fewer pipeline stages, more single-cycle structures and lower cycle latencies. Low leakage and low Vdd make wide multi-ported SRAM and register files cheap in power, so structure growth is node-native (line e).
+
+**Baseline.** Darkmont on 18A (V1's baseline, coordinator ruling). V1's Darkmont page compares against "Panther Lake's 14A node", which is the V1 error in ROUND2 section 1, row 22. Use the 18A baseline. rIPC = IPC of the 06E core ÷ IPC of the baseline core at the same clock. Target ≥22%.
+
+**Status.** Every input below is an assumption (E) until the gem5 run in this section is done. The gem5 O3 sweeps (mispredict, L1, L2, each alone and combined) replace the E inputs. Lines (e) and (f) are not yet in any run.
+
+| Line | Mechanism | Assumptions (E) | Effect | rIPC (low / high) | Label |
+|---|---|---|---|---|---|
+| (a) Shallower front end, mispredict 17 → 13 cycles | fewer stages at the same clock, from more FO4 per cycle | branch MPKI 5 (low) to 8 (high); baseline CPI 1.0 | 4 × MPKI/1000 = 0.020 to 0.032 CPI | 2.0% / 3.2% | E |
+| (b) L1 load-to-use 5 → 4 cycles | faster SRAM access in ns crosses a cycle boundary | loads 30% of instructions; exposed 5% (low) to 15% (high) | 0.015 to 0.045 CPI | 1.5% / 4.5% | E |
+| (c) L2 latency 17 → 12 cycles (latency only) | faster SRAM and wires on 06E private L1/L2 | L1-miss MPKI 20; exposed 50% | 0.05 CPI | ~4% / ~5% | E |
+| (e) Structure growth at the same power: larger ROB, PRF, predictor | low leakage and low Vdd make wide structures cheap in power | ROB and PRF grow at the same cycle latency; diminishing returns on IPC | ROB and PRF steps; predictor step | 3% / 6% | E |
+| (f) Single-cycle wakeup, select and bypass across the 9-wide window | more FO4 per cycle lets the wakeup-select loop close in one cycle | dependent-instruction fraction; baseline has a two-cycle wakeup-select loop | 1 cycle removed from the dependent-chain critical path | 3% / 8% | E |
+
+**Total (a)+(b)+(c)+(e)+(f), E inputs:** low about 11.5%, high about 25.5%. The 22% target sits inside that range, in its upper half. Lines overlap, so the sum is an upper bound.
+
+**Verdict on the current inputs.** 22% is reachable only in the high case, which needs the upper end of every line. The gem5 run decides which end is real.
+
+**gem5 plan.** Build `build/X86/gem5.opt` (stable branch). Use an O3 core with Darkmont-like parameters. Workloads: the static C kernels compiled with gcc (matmul, pointer chase, branchy sort, hash table, string search), since SPEC is not available here. Sweep, each separately and then combined: mispredict 17 → 13 (front-end depth), L1 load-to-use 5 → 4, L2 17 → 12, ROB and PRF growth at the same latency, and single-cycle wakeup-select. Report IPC for each configuration and the rIPC against the baseline. Build status and results are added here when the run finishes.
+

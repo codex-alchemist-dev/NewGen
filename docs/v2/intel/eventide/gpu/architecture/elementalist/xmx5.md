@@ -33,3 +33,4 @@ V1 notes to reconcile in the whole-chip pass: XMX5 section says 2x/clock vs XMX4
 - Hash-grid + embedding lookup engine beside XMX5 (neural radiance caches, NeRF/Gaussians, recommenders). Research (Instant-NGP).
 - RTU5 writes hit features straight into XMX5-ready buffers for ray reconstruction. Research.
 - Native implicit-GEMM convolution + FFT-as-matmul modes. Grounded (FlashFFTConv).
+- **Rubin pass (Dec 15, kept):** doubled FP4/FP6 K-depth per XMX5, own XMX5 clock domain with AI-mode power shift (~3.2 GHz), packed FP4 on XeAVX lanes. Four tiles ~187 PF FP4 dense. See ai-pf-target.md.

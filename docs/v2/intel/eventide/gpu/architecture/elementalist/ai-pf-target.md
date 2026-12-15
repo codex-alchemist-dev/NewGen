@@ -15,3 +15,6 @@ Today: 1,760 XMX5 per tile, ~3,850 FP4 ops/clk each (V1's 16,958 TOPS/tile at 2.
 - **A + C (no new area):** 67.8 x 1.25 + 18 = ~100 PF dense. Hits the bottom of the target; gaming untouched.
 - **B (area):** 135.6 PF dense at base clock (~150 at 2.75 GHz). Overshoots 120; also helps neural rendering.
 - **A + B + C:** ~190 PF dense, ~380 PF sparse. Power: FP4 energy/op is low, and A only reallocates tile power the GPU already has.
+
+## DECIDED (Francis card, Dec 15): All of it
+A (AI-mode power shift + XMX5 clock domain ~3.2 GHz) + B (doubled FP4/FP6 K-depth per XMX5) + C (packed FP4 on XeAVX lanes): ~187 PF FP4 dense, ~356 PF sparse on four tiles (coordinator check: XMX5 67.8 x 2 x 1.25 = ~169 dense, x2 sparse = ~338, + 18 PF XeAVX packed FP4 which has no sparsity hardware). Per tile ~47 PF dense. Gaming gets B (neural rendering at FP4/FP6); A is AI-mode only; C only when lanes are free.

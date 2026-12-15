@@ -94,7 +94,7 @@ Branch `claude/project-thread-7ij8m4`, PR into `v2-docs` (draft). No merge until
 
 ## 6. Coordinator rulings (Dec 15) — these supersede the sections above
 
-1. Latencies stated on the page as two figures: HWTD decision about 10–50 µs; OS scheduler about 1 ms. The "sub-100 ns" line in V1 is superseded. Clock switching can still be quoted separately (ns-class, S) in the docs.
+1. Record: HWTD decision latency is <100 ns (V1 figure, kept as the record). OS scheduler tick about 1 ms. Proposed by coordinator, awaiting Francis (not confirmed): HWTD decision about 10–50 µs. Clock switching can still be quoted separately (ns-class, S) in the docs.
 2. Core count is 376 (32 UHP + 24 DP + 288 SPE + 32 LP).
 3. Process nodes: "four process nodes" (04A, 06E, 14A-E, FOveros 2.0). Fix "three in-house" wherever it appears.
 4. "Measured Impact" becomes a figure set without the word "Measured" on the page. The docs must carry the rig or method note: the page's PPW and retention figures have no rig on file, so each needs a stated workload, baseline and test length before it can stay. Until then they are labelled as targets in the docs only.

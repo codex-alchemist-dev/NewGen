@@ -1,0 +1,19 @@
+const m=require("/home/user/NewGen/scripts/eventide-sku-model.js");const fs=require("fs");
+const d=fs.readdirSync("/home/user/NewGen/Intel/Eventide/SKU").filter(x=>/^[A-Z]\d-/.test(x));
+const rows=d.map(x=>m.buildModel(x)).sort((a,b)=>a.code.localeCompare(b.code));
+const out=[];let flags={perfOver175:[],perfUnder55onAdapter:[],gpuW:[],unlockedLess:[]};
+for(const r of rows){const t=r.tdp;
+ const gpuShare=r.gpuTiles*15;
+ const cpuPerf=t.performance-gpuShare;
+ const wPerCore=(cpuPerf/r.totalPhysicalCores);
+ const unlW=t.unleashed?(t.unleashed/(r.totalPhysicalCores)):null;
+ if(t.performance>175)flags.perfOver175.push(r.code+" "+t.performance);
+ if(t.unleashed&&t.unleashed<=t.performance)flags.unlockedLess.push(r.code);
+ out.push([r.code,r.totalPhysicalCores,r.computeTiles,r.gpuTiles,t.efficiency,t.balanced,t.performance,t.unleashed??"",wPerCore.toFixed(2),r.gpuTiles?(r.shaderTotal*2*r.gpuBoostClock/1000/gpuShare).toFixed(1):""].join(" | "));}
+fs.writeFileSync("/tmp/work/power.md",out.join("\n"));
+console.log(JSON.stringify(flags,null,0));
+// families range
+const fam={};for(const r of rows){const f=r.line;fam[f]=fam[f]||{e:[1e9,0],b:[1e9,0],p:[1e9,0],u:[1e9,0]};const F=fam[f],t=r.tdp;
+for(const [k,v] of [["e",t.efficiency],["b",t.balanced],["p",t.performance],["u",t.unleashed]])if(v!=null){F[k][0]=Math.min(F[k][0],v);F[k][1]=Math.max(F[k][1],v)}}
+console.log(JSON.stringify(fam));
+for(const c of ["X9-599HKX","X9-597HX","X7-579HKX","U9-595HX","U3-535HX","I9-995HK","A3-533U","P9-599HF"]){const r=rows.find(x=>x.code===c);if(r)console.log(c,JSON.stringify(r.tdp),r.gpuTiles,r.computeTiles)}

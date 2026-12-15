@@ -149,3 +149,10 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **DI-2 (data)** 16K@1200 = 4.25–17 Tbps raw vs 3.07 (PCIe 6.0 ×16×3) / 6.14 (7.0). The headline always needs VRV compression, but the page frames compression as only for modes beyond 16K@1200.
 - **DI-3 (L)** The Sony α section says Thunderbolt 5; everywhere else says Thunderbolt 6.
 - **DI-4 (L)** USB: Core 500 40 Gbps, all others 80 Gbps; the overview says "Gen 5" (see L17).
+
+## PW: power per tier (power/power-per-tier.md)
+
+- **PW-1 (M)** In Core Ultra, every Elementalist SKU (HX) is locked at 35–53 W and every Unleashed SKU (HK, 300 W) has no Elementalist. X9-597HX runs 4 E1080 tiles locked at 146 W.
+- **PW-2 (data)** The Performance formula gives 15 W per Elementalist tile, which implies ~21–37 FP32 TFLOPS/W (RTX 5090 ≈ 0.18). Unleashed's 350 W/tile implies ~1.5–1.6.
+- **PW-3 (L)** The Efficiency profile is flat within each family (0.3 / 1.7 / 1.8 W).
+- **PW-5 (L)** U3-536HK steps 23 W → 300 W Unleashed (13×).

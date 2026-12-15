@@ -51,3 +51,4 @@ Scaling rule for every CACTI result here: CACTI 7's smallest node is 22 nm. I co
 | C40 | Round 8: parked-ring power | analytic, 31,250 rings | heaters 106 W / undercut 15.6 W / athermal+NV trim 0.06 W | F1 battery-critical |
 | C41 | Round 8: Draft & Verify energy/token | analytic 8B INT4, Kache 0.15 / ZAM 1.2 pJ/bit | Kache 4.8 -> 1.0 mJ, ZAM 38.4 -> 8.1 mJ | Battery-led |
 | C42 | Round 8: IPU eSRAM idle | analytic 1-10 mW/MB | SRAM 1.3-12.8 W vs IGZO ~µW | Battery |
+| C43 | Motion-to-ear waterfall vs V1 Sonoral 6.4 ms | analytic chain (sims/motion_to_ear.py) | V1 reads as IMU 1 + fuse 0.1 + block 2.67 + output 2.67 + codec 0.3 = 6.7 ms worst (≈ V1 6.4 avg; consistent). Late-latch 32 smp + 2 kHz IMU: 2.2 ms; 16 smp + 4 kHz: 1.3 ms. Wired speakers + Hallraum FIR: 8.6 ms. LE Audio headsets add ~17-20 ms unless tracking runs in the earbud | V1 consistent; R5-3 proposed |

@@ -1,0 +1,6 @@
+V1 reading: IMU 1 kHz, IR 128, out 128: IMU 1.00 + fuse 0.10 + compute 2.67 + out 2.67 + codec 0.30 = 6.73 ms
+Audio late-latch: IR 128 kept, pose rotation in 32-smp sub-blocks, IMU 2 kHz: IMU 0.50 + fuse 0.10 + compute 0.67 + out 0.67 + codec 0.30 = 2.23 ms
+Late-latch at 16 smp, IMU 4 kHz: IMU 0.25 + fuse 0.10 + compute 0.33 + out 0.33 + codec 0.30 = 1.32 ms
+Wired speakers + Hallraum 1,024-tap FIR (V1 +1.9 ms): V1 chain -> 8.63 ms
+BT LE Audio LC3 headset, 7.5 ms frame + ~10 ms link/jitter: adds ~17-20 ms -> ~24-26 ms; head tracking should run in the earbud IMU path or the gain is lost
+Rotation + binaural decode cost: 0.41 GMAC/s per listener (fits a small fixed unit; ~0.4 mW at 1 pJ/MAC)

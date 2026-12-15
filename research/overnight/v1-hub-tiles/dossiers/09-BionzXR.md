@@ -45,7 +45,7 @@ IPU (RAW feed; "IPU 8.2 and BionzXR tile establish a direct RAW pipeline"), MFX 
 
 ## 6. Inconsistencies & errors
 1. **AV1 8K240: encode or decode?** Hub prose "AV1 decode at 8K240"; hub spec "Encode Peak 8K120 ProRes · 8K240 AV1"; tile stat "8K240 AV1 Encode".
-2. **Heritage dates need a web check** (rule: verify before overruling): my recollection is BIONZ debuted ~2006 in α100/Cyber-shot, BIONZ X ~2013 with α7/α7R, BIONZ XR 2020 with α7S III. V1's 2004 / 2014 / 2021 may all be off; "12MP/s burst" is not a meaningful spec. Sony writes "BIONZ XR"; V1 writes "BionzXR".
+2. **Heritage dates are each off by a year or more** (web check, [Wikipedia: BIONZ](https://en.wikipedia.org/wiki/Bionz)): first BIONZ in the **DSLR-A700, 2007** (V1: 2004, camcorders); BIONZ X introduced **2013** with α7/α7R (V1: 2014); BIONZ XR introduced **2020** with α7S III (V1: 2021). "12MP/s burst" is not a meaningful spec. Sony writes "BIONZ XR"; V1 writes "BionzXR" (keep as the product name if intended).
 3. **"MPEG-4 AVC … Part 2 simple"** — AVC is H.264 (MPEG-4 Part 10); Part 2 Simple Profile is MPEG-4 Visual. Should read "MPEG-4 Part 2".
 4. **"ProRes — First Non-Apple"** — false in the real world: many cameras/recorders (Atomos, Blackmagic, Panasonic, DJI…) encode ProRes in hardware. Defensible version: "first PC/mobile APU with ProRes hardware encode outside Apple silicon".
 5. **"BVH" reused** for "Basis Vector Hierarchy" in VRV1 while BVH means bounding volume hierarchy everywhere else (RTU5, SoRT).

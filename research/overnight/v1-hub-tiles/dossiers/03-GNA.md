@@ -44,11 +44,11 @@ Ice Lake GNA 1.0 → Meteor Lake/Arrow Lake GNA 3.5 → "appeared to be deprecat
 
 ## 6. Inconsistencies & errors
 1. **Year mismatch**: timeline says "Eventide (2026)"; the hub and all footers say **2028** (`HUB.txt:3,1697`).
-2. **Real-world history needs a web check** before any rewrite (coordinator rule): my recollection is GNA 1.0 shipped in Gemini Lake/Cannon Lake (2017–18), GNA 2.0 in Ice Lake/Tiger Lake, GNA 3.0 in Alder Lake, GNA 3.5 in Meteor Lake; and Intel announced GNA's deprecation after Meteor Lake. V1's "Ice Lake (GNA 1.0)" and "through Arrow Lake (GNA 3.5)" may both be off.
+2. **Real-world history — V1 is backed** (web check, [TechInsights](https://www.techinsights.com/blog/intel-gna-engine-adds-vision)): GNA 1.0 "officially launched as part of the Ice Lake processor for laptop PCs"; GNA 2.0 with Tiger Lake; GNA 3.0 with Alder Lake; GNA 3.1 in the standalone Clover Falls chip, which "can process inputs from visual sensors". So V1's "Ice Lake (GNA 1.0)" is right, and V1's "vision inference" for GNA 5.0 has a real precedent (GNA 3.1). The 2.0/3.0 steps are just skipped in V1's 3-step timeline; GNA 3.5 for Meteor Lake/Arrow Lake was not checked here.
 3. **Power unit drift**: hub "sub-milliwatt power" for the full task list; tile page 45 mW active, <1 mW idle; TD page "microwatt-class"/"microwatt cost"; catalog "milliwatt-class". Four different magnitudes.
 4. **Tile or block?** Catalog has a separate GNA tile (14A-E, 3.8×4.6 mm box before density), the tile page says "Integration: Klangkerne tile (direct coupling on uncore)". Hub tile count is "12 Discrete Tile Domains" — see master index for whether GNA is counted.
 5. **Wake-word duplication** with LPNPU ("Phoneme extraction & Gaussian Mixture Model keyword detection").
-6. **"Vision inference"** on an audio co-processor is introduced once and never used again.
+6. **"Vision inference"** on an audio co-processor is introduced once and never used again (it has real precedent in GNA 3.1 / Clover Falls).
 7. **Hub 14A-E list** names "SmartSound, Wake-on-Voice" but never "GNA" — the GNA's node is only implied there.
 
 ## 7. Derived numbers

@@ -1,0 +1,37 @@
+# Round 2 speculation: every tile (sim-checked items marked C#, see sims/CHECKS.md)
+
+## R2-CPU-1 · Crossplane Power (adds to V1 V8 HyperBOOST)
+- **Check C6:** the firing order does not change peak temperature (<0.2 K across three orders). The thermal benefit comes from duty and cycle length.
+- **So the order can do a second job:** spread current steps across the power-delivery network.
+  - Assign bank A (cylinders 1–4) and bank B (5–8) to separate backside power phases or FIVR groups.
+  - The Ford Coyote order 1-3-7-2-6-5-4-8 alternates banks on 4 of 7 transitions, which halves consecutive di/dt on any one phase group compared with a same-bank sequence.
+- **Payoff:** smaller decap and lower voltage guardband at sub-ms firing (V8 Redline from dossier 01). Each 10 mV of guardband is about 1.5–2% of frequency at the same Vmax.
+- **Precedent:** multi-phase VR interleaving, and Intel FIVR per-domain rails.
+- **Verdict: KEEP.** It also turns V1's Mustang story into real engineering, not just branding.
+
+## R2-CPU-2 · Redline confirmed by a second tool
+- HotSpot (C6) agrees with the round-1 finite-volume model. At 1 ms cycles the overshoot is 6.8 K, against 39 K at 8 ms. V8 Redline (firing under 1 ms) stays the main CPU recommendation.
+
+## R2-IPU-1 · "1 GB eSRAM" as stacked gain-cell tiers (check C1)
+- 1.25 GB of true SRAM would take ~150–310 mm². Reading V1's "eSRAM" as embedded IGZO 2T0C gain-cell tiers stacked under the IPU fits both the V1 wording and the V2 footprint:
+  - This is Francis's chosen Kache tier technology.
+  - 4 tiers come to about 20–25 mm².
+- The 256 MB hot SRAM becomes one stacked SRAM tier.
+- **For Francis** (a reading of V1, not a change to it).
+
+## R2-AUD-1 · Schroeder-adaptive crossover (check C7)
+- V1's 180 Hz crossover is the Schroeder frequency of a living room. Make the Tiefton / Wave Lane crossover per reverb zone instead, f_s = 2000·√(T60/V):
+  - Car cabins (Ford lineage) need ~330 Hz.
+  - Large game halls need <50 Hz.
+- **Cost:** Wave Lane cost scales as f³·V and f_s ∝ √(T60/V), so cost ∝ T60^1.5/√V. Big spaces get cheaper. A 3 m³ cabin at 330 Hz is ~1 k cells, which is trivial.
+- The bake tool already computes T60 per zone (from the Tiefton FEM), so the input already exists.
+- **Verdict: KEEP.** Grounded acoustics. No new hardware beyond the Wave Lane.
+
+## R2-DISP-1 · VDC-6P: a six-primary display stream codec (check C8)
+- The iDP math needs ~6:1. DSC does ~3:1 and VDC-M ~4:1.
+- **Proposal:** a VESA-track codec for 6 × 16-bit Puretone streams:
+  - Predict each primary from its hex neighbours (RGB↔MCY correlation is very high, since M ≈ R+B in content).
+  - Code the residuals with DSC/VDC-M-style ICH (indexed colour history) and transform modes.
+- Precedent: VESA's open AR/VR compression call.
+- **Puretone integrity:** the codec has to be exact for single-primary pixels. Pure C must decode to pure C with zero leakage into the neighbours. Add a "pure-tone escape" mode that sends exact codes for pixels where 5 of 6 channels are zero.
+- **Verdict: KEEP (medium).** The 6:1 figure is plausible but not demonstrated.

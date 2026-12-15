@@ -1,0 +1,6 @@
+car cabin 3 m3, T60 0.08           f_s =     327 Hz
+small bedroom 30 m3, T60 0.4       f_s =     231 Hz
+living room 60 m3, T60 0.5         f_s =     183 Hz
+studio 150 m3, T60 0.3             f_s =      89 Hz
+game hall 2,000 m3, T60 1.2        f_s =      49 Hz
+cathedral 20,000 m3, T60 4         f_s =      28 Hz

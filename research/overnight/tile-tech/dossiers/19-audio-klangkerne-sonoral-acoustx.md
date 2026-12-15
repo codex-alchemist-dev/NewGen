@@ -47,7 +47,7 @@
   | 250 Hz, 30×30×10 m | 1.2 M | 46 | 9.6 MB | ~41 mW |
   | 400 Hz, 30×30×10 m | 4.9 M | 300 | 39 MB | ~270 mW (too much; geometric rays already cover this band) |
 
-- **Verdict: STRONG.** The 200 Hz room window costs about 4% of Klangkerne's 412 mW peak.
+- **Verdict: STRONG.** (CACTI check C4: 4.9 MB local SRAM would take ~0.8–1.7 mm², 11–24% of the SoRT die, so streaming from Kache is the default.) The 200 Hz room window costs about 4% of Klangkerne's 412 mW peak.
   - State can stream from Kache at ~25 GB/s, so it needs little or no new local SRAM. That is consistent with V1's "one cache, one exception" rule.
   - Retires Debt 01 for dynamic scenes and shrinks Debt 02. Tiefton biquads become the output format the Wave Lane fits each block.
 - **Based on:** FDTD/ARD room acoustics, and Project Acoustics (which bakes the same physics offline).

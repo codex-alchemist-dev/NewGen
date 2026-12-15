@@ -20,24 +20,28 @@ Limits of the precedent, to say on the page: the best 2D result is a 30 nm gate,
 
 ## 3. What it buys (S)
 
-- **Cell density:** about 2× from CFET (n and p stacked in one footprint). This is the coordinator's figure and is labelled S. The imec roadmap already has CFET at A7 (2033) with cell height 80 nm; the 04A number is a target, not a published one.
-- **Electrostatics:** 2D channels hold their gate control at very short lengths, where silicon fins and nanosheets lose it. The 2D result is 28–30 nm today.
-- **Leakage:** a thin channel with a high-band-gap material lowers off-state current. Imec reports on/off above 1e5. Leakage numbers at 04A are not published.
+- **Cell density:** about 2× from CFET (n and p stacked in one footprint). Coordinator figure, labelled S. The imec roadmap has CFET at A7 (2033); the 04A number is a target.
+- **Electrostatics:** 2D channels keep gate control at very short lengths. Today's 2D results: 28 nm channel (imec, 2026) and 30 nm gate (Intel, 2024).
+- **Sub-10 nm gate, target (S):** no 2D CFET at that size exists yet. The physics precedent is Desai et al., *Science* 2016, a MoS₂ transistor with a 1 nm carbon-nanotube gate, which shows that 2D channels resist short-channel effects at that scale. The page must say "target, S", not "shown".
+- **Leakage:** thin channel plus high-band-gap material. Imec reports on/off above 1e5. 04A leakage numbers are not published.
 
-**Correction for the coordinator:** the brief says "gate length below 10 nm". The precedent does not reach that (30 nm today). The page should say "scaling below the silicon limit, target 10 nm class, S", not state the sub-10 nm gate as shown.
+## 4. How it backs 85x (per tier footprint, vs Intel 22 nm)
 
-## 4. How it backs 85x
+Anchor (from the 04A README, to verify): Intel 22 nm logic ≈16.5 MTr/mm² (Intel disclosure); N2 ≈313 MTr/mm² (TSMC public claim). Ratio 22 nm → N2 ≈ 19×. So 85× needs **≈4.5× beyond N2**.
 
-The 85x figure is the logic scaling factor in `fp.py` (vs 22 nm), and it is not a sum of parts. CFET's 2× density is one input to that factor. The 2D channel supports the lower operating voltage and leakage that the energy factor (0.08 per op) depends on. Before the page quotes 85x as "backed by CFET", the coordinator must decide whether the 85x decomposition is in scope. This doc does not split the 85x.
+| Lever beyond N2 | Factor (S unless stated) | Source / note |
+|---|---|---|
+| CFET (2D channels), n over p in one footprint | ≈2.0× | Coordinator figure |
+| Backside power and signal, cell-height gain | ≈1.1–1.25× | Coordinator range |
+| Pitch scaling (CPP, M0) and DTCO track reduction | **needed: ≈1.8–2.05×** | Not yet derived; this is the open term |
 
-## 5. Coexistence with the 2 monolithic tiers (coordinator ruling Q4)
+Product check: 2.0 × (1.10 to 1.25) = 2.2 to 2.5×. To reach 4.5× the pitch and DTCO term must supply 4.5 / (2.2 to 2.5) = **≈1.8 to 2.05×**. That term is the least supported one: the imec roadmap goes from N2 to A3 in 3.25× total cell area (2038), so ~2× from pitch and DTCO after N2 is more than the published roadmap shows. **Shortfall to report:** if pitch and DTCO deliver only the roadmap's ~1.5×, the per-footprint total is about 3.3–3.8× beyond N2, i.e. about 63–72× vs 22 nm instead of 85×.
 
-This needs a ruling. CFET already stacks n over p inside one logic die. The "2 monolithic tiers" ruling stacks logic tiers in one die. Two readings:
+Tiers are **not** in this number. Monolithic tiers multiply on top as a per-footprint figure (section 5), and are kept separate.
 
-- **A.** The two monolithic tiers are the CFET n and p device layers. Then the 2 tiers and the CFET are one structure. (Pick, for simplicity.)
-- **B.** CFET is the lower pair, and a second monolithic logic tier sits above it. That is 4 device layers, and the thermal budget for the upper tier must stay under the imec top-device limit (below 525 C, Ion 220 uA/um, SS 72 mV/dec).
+## 5. Coexistence with the 2 monolithic tiers (coordinator ruling, reading B)
 
-Thermal note: a 2D channel made after the CFET lower layer must be formed below that limit. The imec transfer flow does this, because the channel is transferred and not grown.
+Reading B, ruled by the coordinator. Native stacking in Francis's canon is logic-on-logic tiers, separate from the CFET. Each monolithic tier is its own 2D CFET layer pair (n over p). The upper tier is built under the ~525 °C budget (imec top device: Ion 220 µA/µm, SS 72 mV/dec, 10-year NBTI/PBTI at 125 °C). The 2D channel transfer and low-temperature growth help here, because the upper tier's channel is transferred and formed below that limit.
 
 ## 6. Key risks (S)
 
@@ -53,7 +57,13 @@ Thermal note: a 2D channel made after the CFET lower layer must be formed below 
 - Controllable doping for both nFET and pFET.
 - Reliability data at 125 C (10-year NBTI/PBTI).
 
-## 8. Open for the coordinator
+## 8. Rulings (coordinator, Dec 15 13:35)
+
+1. Sub-10 nm gate kept as a target, labelled S, citing Desai et al., *Science* 2016 (1 nm gate).
+2. Reading B for coexistence (section 5).
+3. 85× decomposed per footprint (section 4); the shortfall is reported, not hidden.
+
+## 9. Open (for the coordinator)
 
 - Name: "RibbonFET 3 / 2D CFET" is the proposal.
 - Ruling on Q4 reading (A or B above).

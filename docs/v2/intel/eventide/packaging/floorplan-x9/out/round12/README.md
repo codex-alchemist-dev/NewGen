@@ -36,3 +36,10 @@ Hop table (Foveros 2.0 V2): GPU->MC 51.6 mm 0.39 ns circuit / 0.89 ns packet; al
 3. **2DKR area.** Hub: "~4 mm²". fp.py: 10.8 mm² (sized from parts after Francis said 2DKR was too small). Flagged.
 4. **Thermal spec.** V1: "TCASE 81°C", "Thermal Solution Specification Datacenter liquid / air, OEM-specified". The canon
    dock is lidless (no IHS), so TCASE has no meaning in V2. Flagged.
+
+## Rulings (coordinator, Dec 15) and V1 page-fix list
+- Compute L3: **keep 24 MB per tile** (Francis's rule overrides V1). Page fix: X9 SKU "L3 per Tile 12 MB / Total 48 MB" -> 24 MB / 96 MB.
+- 2DKR: **keep 10.8 mm²** (Francis asked for it bigger). Page fix: hub "~4 mm²" -> ~11 mm².
+- Thermal spec: **drop TCASE**. Page fix: X9 SKU package specs list Tj max 105 C, and the thermal solution becomes "laptop vapor
+  chamber (176 W); VC-fin cooling dock, pumpless wick loop (2 kW)". This replaces "TCASE 81°C" and "Datacenter liquid / air, OEM-specified".
+- Package size (V1 58.5 x 51 mm vs B5 58.1 x 67.2 mm): **open, with Francis**.

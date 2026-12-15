@@ -189,3 +189,7 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 
 ## Round 16: Xeon package fit
 - X7 (V1 58.5x51): 53-59 % base, <=63 % with all adds (Xeon-only ~116 mm², C3 66 of it). X9 on B6c: 73 % base, 77 % with all (A1 x2). X9 tile set on V1 58.5x51 = 103 % (ZAM bank), already known from the floorplan thread and settled by B6c.
+- ±30 % sweep (round16/sensitivity.out): Atom needs stacking at any size, (a) fits 50-85 %; i9/X7/X9-B6c fit throughout; U9 HX 1 ZAM + 4-tier Kache 64-103 % (only size-sensitive case).
+
+## Round 17: tiles of 2032 (round17/27-TILES-OF-2032.md)
+- V1 zero hits for all five. OX1 Lumen Core photonic tensor (extends C13; Lightmatter Nature 2025, MIT 2024). OX2 Stochastic Core p-bit annealer (Fujitsu DA, Toshiba SQBM+, Extropic X0; 10,000x is a company claim). OX3 Scent Core gas array + GNA (BME688). OX4 QRNG (Galaxy Quantum/IDQ) + chip QKD on photonic dock link. OX5 Ebb Core adiabatic always-on logic on the approved resonant clock (Vaire Ice River ~50 % recovery). Rank: OX4 > OX3 > OX5 > OX1 > OX2.

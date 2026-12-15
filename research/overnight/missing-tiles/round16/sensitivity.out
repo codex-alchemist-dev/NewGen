@@ -1,0 +1,10 @@
+case                                      -30%    base    +30%   (fill incl. all adds; >100% = does not fit)
+Atom P9-599HF planar                      128%    174%    220%
+Atom P9-599HF 2-level (14A-E base)         94%    125%    157%
+Atom P9-599HF 3-level (a)                  50%     67%     85%
+Core i9                                    41%     58%     75%
+U9 HX 2 ZAM, Kache 4 tiers                 83%    103%    122%
+U9 HX 1 ZAM, Kache 4 tiers                 64%     84%    103%
+U9 HX 1 ZAM, Kache 2 tiers                 75%     98%    122%
+X7 worst (2 E1080, 4 ZAM)                  52%     63%     75%
+X9 on B6c                                  64%     77%     90%

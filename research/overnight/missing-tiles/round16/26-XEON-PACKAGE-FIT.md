@@ -47,3 +47,25 @@ This is research only, not V2. B6c and the tile-node table were read from v2-doc
 | Xeon X9 B6c 58.4 × 71.3 | 77 % | none (already locked) |
 
 **Conclusion.** None of tonight's proposals changes a package. The two real package questions are about V1's own tile sets: Atom (Q12) and U9 HX (Q13).
+
+## ±30 % area sensitivity (rounds 15 and 16; `sensitivity.py`, `sensitivity.out`)
+Every estimated area was scaled by 0.7× and 1.3×. Two areas were held fixed: the V1-stated Klangkerne (18 mm²) and the one NewGen ZAM die (13.84 × 12.0 mm). Fill includes all the proposed adds.
+
+| Case | −30 % | Base | +30 % | Survives? |
+|---|---|---|---|---|
+| Atom 599HF planar | 128 % | 174 % | 220 % | **Yes: Atom needs stacking at any size** |
+| Atom 2-level | 94 % | 125 % | 157 % | Fits only if areas are ~30 % smaller |
+| Atom 3-level (a) | 50 % | 67 % | 85 % | **Yes: (a) fits across the range** |
+| Core i9 | 41 % | 58 % | 75 % | Yes: fits |
+| U9 HX, 2 ZAM, Kache 4 tiers | 83 % | 103 % | 122 % | Uncertain |
+| U9 HX, 1 ZAM, Kache 4 tiers | 64 % | 84 % | 103 % | Fits unless areas run high |
+| U9 HX, 1 ZAM, Kache 2 tiers | 75 % | 98 % | 122 % | Uncertain |
+| X7 worst | 52 % | 63 % | 75 % | Yes: fits |
+| X9 on B6c | 64 % | 77 % | 90 % | Yes: fits |
+
+**Robust conclusions:**
+- Atom needs a stacked build, and option (a) works.
+- Core i500, X7 and X9 on B6c fit at any size in the range.
+- None of the proposals changes any of this.
+
+**Size-dependent:** whether the U9 HX fits in 35 × 30 mm. Q13 should be asked as it is, and the U9 HX is the one place where a real floorplan, rather than an area sum, would settle the question.

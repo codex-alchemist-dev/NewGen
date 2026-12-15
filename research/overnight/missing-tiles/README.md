@@ -69,3 +69,7 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 
 ## Round 16 (Dec 16)
 - round16/26-XEON-PACKAGE-FIT.md + xeon_fit.py/.out (X7 on V1 58.5x51, X9 on locked B6c read-only, Xeon-only adds A1/C3/C4/C8/A8)
+- round16/sensitivity.py/.out (±30 % area sweep)
+
+## Round 17 (Dec 16)
+- round17/27-TILES-OF-2032.md (OX1-OX5 speculative tiles, G/S labelled)

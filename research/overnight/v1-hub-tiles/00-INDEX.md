@@ -71,3 +71,4 @@ Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.*
 - Round 15: [COMPETITOR-2028.md](COMPETITOR-2028.md) (V1 headline leads vs reported 2028 rivals, with source solidity A/B/C; 11 hold clearly, 5 thin = extend).
 - Round 16: [TILE-NUMBERS.md](TILE-NUMBERS.md) (all 272 numeric V1 rows from the 20 tile sheets in one table, sorted by unit, plus a list of categories each tile never states).
 - Round 17: [INNOVATION-INVENTORY.md](INNOVATION-INVENTORY.md) (196 named V1 technologies with verbatim claim, source page, real precedent and which overnight proposals extend each; 23 V1 firsts).
+- Round 18: [TILE-LATENCY-REFERENCE.md](TILE-LATENCY-REFERENCE.md) (grounded reference latencies for the tiles without one, with a hop model and measured precedent; corrects the TILE-NUMBERS gap list) and [FIRSTS-CHECK.md](FIRSTS-CHECK.md) (web check of the 23 V1 firsts: 6 hold, 7 firsts in form, 4 have precedent, 6 names/terms).

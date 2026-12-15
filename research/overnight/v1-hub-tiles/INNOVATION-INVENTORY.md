@@ -13,6 +13,9 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 
 ## Summary
 
+**Web check (Round 18):** the 23 "no precedent" items were checked in [FIRSTS-CHECK](FIRSTS-CHECK.md). 6 hold as firsts, 7 are firsts in form, 4 have real precedent (V1 extends them), and 6 are names or terms. The precedent cells below are updated and marked [web-checked].
+
+
 - **196 items** across 24 groups.
 - **23 items have no known real-world precedent** (V1 firsts): Photonic Ray Mesh (multi-tile RT), Effective 10 GHz in 8–40 ms bursts, Latency-ranked ring placement of tiles, Kache Kore Prune Array (near-memory RT pruning), Sixth GPU-coupled dispatch class for RT/BVH, LPNPU / GNA co-pilot prediction, Predictive core preparation, GPU / network / power channels ("Seeing The Future"), V8 HyperBOOST sequencer, 0.5 W – 2,000 W envelope, Smoothness-first arbitration, Raster compounding, Silhouette Fixed Resolver, Hardware-level API routing (DWM/DComp to 2DKR), HNPU × XeSS 5.0 co-execution, Hardware Thread Director co-pilot, Binaural Divergence Unit, Acoustic BLAS, 0.0% GPU frame cost, Sonoral design debts published, 94% lower power vs software, Intel Need Technologies collaboration, EGP path for Alloy OS.
 - **85 items are extended by tile-tech proposals** and **13 by missing-tiles proposals**. I mapped the proposals that their own indexes mark as extending V1. Proposals those indexes mark as "New" do not appear here, because V1 has nothing they extend.
@@ -37,7 +40,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 3 | ~0.08 pJ/bit signal power | 0.08 pJ/bit vs ~2.5 pJ/bit electrical at equivalent bandwidth Modulation PAM-8 silicon photonic ring modulators; 1310nm wavelength Electrical fallback Hybrid copper+photonic; copper used for low-latency control paths GPU multi-tile sync Enables 4× E1080 tiles to present as … | `Intel/Eventide/ (hub)` | Lightmatter/Ayar ~1-5 pJ/bit 2025-26; comb MRA-MZM 10 fJ/bit lab | TT F1 |
 | 4 | Electrical fallback path | Electrical fallback: Hybrid copper+photonic; copper used for low-latency control paths | `Intel/Eventide/ (hub)` | Copper Foveros/EMIB | TT A3' |
 | 5 | Multi-tile GPU unification over photonics | On multi-tile SKUs, up to four Elementalist tiles are stitched into a single logical render device over the FOveros 2.0 photonic interconnect — invisible to the OS and to games. | `tile-catalog.js` | Apple UltraFusion; AMD MI300 Infinity Fabric | TT E1 |
-| 6 | Photonic Ray Mesh (multi-tile RT) | Residency and the Photonic Ray Mesh — keeping the intersection hardware at peak. Motion vectors, GI probe evaluation, contact shadows and multi-bounce proxy rays each run on a dedicated fixed-resolver, moving closed-form math out of shader code and into silicon. | `Intel/Eventide/GPU/Elementalist/` | none known (V1 first) |  |
+| 6 | Photonic Ray Mesh (multi-tile RT) | Residency and the Photonic Ray Mesh — keeping the intersection hardware at peak. Motion vectors, GI probe evaluation, contact shadows and multi-bounce proxy rays each run on a dedicated fixed-resolver, moving closed-form math out of shader code and into silicon. | `Intel/Eventide/GPU/Elementalist/` | none found (V1 first) [web-checked] |  |
 | 7 | Sub-2 ns tile-to-tile latency | on-package silicon photonic waveguides to deliver sub-2-nanosecond tile-to-tile latency at over 3.2 TB/s aggregate bisection bandwidth. The operating system and application see one GPU, one memory space, one command queue. Shader work distribution across tiles, | `Intel/Eventide/GPU/Elementalist/` | UCIe ~2 ns class die-to-die |  |
 | 8 | SoRT hybrid-bonded on Klangkerne at 0.4 µm pitch | s base die, bonded at 0.4µm pitch — for scheduling purposes, Foveros 2.0 makes the two dies effectively one. | `tile-catalog.js` | Intel Foveros Direct (~9 µm → 3 µm roadmap); TSMC SoIC |  |
 
@@ -47,7 +50,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 |---|---|---|---|---|---|
 | 1 | Solar Eclipse UHP core | Solar Eclipse (UHP) is the flagship single-thread core, home to V8 HyperBOOST | `tile-catalog.js` | Intel P-core lineage (Lion Cove, Cougar Cove) | TT A1-A3 |
 | 2 | V8 HyperBOOST (Mustang firing order 1-4-6-3-8-5-7-2) | Solar Eclipse (UHP) is the flagship single-thread core, home to V8 HyperBOOST — all 8 UHP cores firing in a Ford Mustang V8-inspired offset sequence (1-4-6-3-8-5-7-2) to sustain an effective 10 GHz across 8–40ms burst windows. Unleashed AFFINITY™ only; auto-disabled on battery. | `tile-catalog.js` | Intel Turbo Boost Max 3.0 favoured cores; activity migration research | TT A1, A2, R2-CPU-1 |
-| 3 | Effective 10 GHz in 8–40 ms bursts | Solar Eclipse (UHP) is the flagship single-thread core, home to V8 HyperBOOST — all 8 UHP cores firing in a Ford Mustang V8-inspired offset sequence (1-4-6-3-8-5-7-2) to sustain an effective 10 GHz across 8–40ms burst windows. Unleashed AFFINITY™ only; auto-disabled on battery. | `tile-catalog.js` | none known (V1 first); computational sprinting (Raghavan 2012) | TT A1 |
+| 3 | Effective 10 GHz in 8–40 ms bursts | Solar Eclipse (UHP) is the flagship single-thread core, home to V8 HyperBOOST — all 8 UHP cores firing in a Ford Mustang V8-inspired offset sequence (1-4-6-3-8-5-7-2) to sustain an effective 10 GHz across 8–40ms burst windows. Unleashed AFFINITY™ only; auto-disabled on battery. | `tile-catalog.js` | first in form; lineage: activity migration (MIT 2003), computational sprinting (2012) [web-checked] | TT A1 |
 | 4 | Turbo Boost Max 5.0 telemetry | TBM 5.0 Telemetry: Per-core voltage-frequency profiling in real time. V8 burst windows modulated before thermal ceilings are reached. | `Intel/Eventide/CPU/SolarEclipse/` | Intel Turbo Boost Max 3.0 | MT A3 |
 | 5 | No SMT by design on UHP | Hyper-Threading is absent from the UHP core. This is not a cost cut — it is an architectural necessity. | `Intel/Eventide/CPU/SolarEclipse/` | Lion Cove drops HT (2024) |  |
 | 6 | 8-wide decode front-end | 8-Wide Decode Front-End: V8 HyperBOOST · Exclusive | `Intel/Eventide/CPU/SolarEclipse/` | Apple Firestorm 8-wide; Lion Cove 8-wide |  |
@@ -88,10 +91,10 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 1 | Kache Kore 4 GB bLLC | beyond-Last-Level Cache: tile built on Intel 04A, directly connected | `Intel/Eventide/ (hub)` | AMD 3D V-Cache 64-192 MB; Nova Lake bLLC (reported) | TT K1-K6; MT C1 |
 | 2 | "Cache-latency DRAM" framing | 4GB bLLC / L4 cache on Intel 04A. Central cache for all tiles. Acts as cache-latency DRAM for the APU — eliminates DRAM round-trips for hot working sets. | `Intel/Eventide/ (hub)` | Intel Crystal Well eDRAM L4 (2013) | TT K5, K6 |
 | 3 | Central placement, every tile attaches directly | Kache Kore sits at the physical center of the Eventide package. Every tile — Compute, LP Island, GPU, HNPU, ZAM, and every ancillary die — attaches to it directly over the FOveros 2.0 fabric, rather than routing through a neighbor tile. | `tile-catalog.js` | AMD MI300 IOD; Intel Adamantine base-die cache patents |  |
-| 4 | Latency-ranked ring placement of tiles | lacement on the package is not arbitrary: tiles that are most latency-sensitive to Kache Kore (Compute, LP Island, HNPU, ZAM) sit in the innermost ring around it. Tiles with looser latency budgets (wireless, camera, security, display) sit in the outer ring, furthest from the … | `tile-catalog.js` | none known (V1 first) |  |
+| 4 | Latency-ranked ring placement of tiles | lacement on the package is not arbitrary: tiles that are most latency-sensitive to Kache Kore (Compute, LP Island, HNPU, ZAM) sit in the innermost ring around it. Tiles with looser latency budgets (wireless, camera, security, display) sit in the outer ring, furthest from the … | `tile-catalog.js` | none found (first as stated principle) [web-checked] |  |
 | 5 | ~8 ns Kache Kore latency | ~8 ns Kache Kore Latency (hero stat) | `Intel/Eventide/Tile/ZAM/` | L3 ~10 ns class |  |
 | 6 | Shared CPU/GPU/NPU zero-copy cache | Shared across CPU, GPU and NPU tiles simultaneously, letting a texture written by a GPU tile or an activation written by HNPU be read by a Compute Tile without leaving the cache hierarchy. | `tile-catalog.js` | Apple SLC; AMD Infinity Cache | TT K2 |
-| 7 | Kache Kore Prune Array (near-memory RT pruning) | instead — the Symbiotic BVH Pipeline, the Kache Kore Prune Array, Persistent Hierarchy Residency and the Photonic Ray Mesh — keeping the intersection hardware at peak. Motion vectors, GI probe evaluation, contact shadows and multi-bounce proxy rays each run on a | `Intel/Eventide/GPU/Elementalist/` | none known (V1 first); near-memory BVH research |  |
+| 7 | Kache Kore Prune Array (near-memory RT pruning) | instead — the Symbiotic BVH Pipeline, the Kache Kore Prune Array, Persistent Hierarchy Residency and the Photonic Ray Mesh — keeping the intersection hardware at peak. Motion vectors, GI probe evaluation, contact shadows and multi-bounce proxy rays each run on a | `Intel/Eventide/GPU/Elementalist/` | none found (V1 first); nearest: TTP RT prefetcher 2026 [web-checked] |  |
 | 8 | How Intel Beats x3D | How Intel Beats x3D: AMD's 3D V-Cache stacks extra SRAM on top of the CPU die. Kache Kore™ is Intel's counter-strike — | `Intel/Eventide/ (hub)` | AMD 3D V-Cache |  |
 
 ## Thread Director (15)
@@ -101,15 +104,15 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 1 | Dedicated Thread Director tile | Dedicated Scheduler Silicon · Hardware Thread Director · AFFINITY™ | `Intel/Eventide/Technology/ThreadDirector/` | Intel Thread Director (Alder Lake, in-core) | TT T1-T4 |
 | 2 | Sub-100 ns hardware dispatch | Sub-100ns Dispatch Advantage: Pre-staging eliminates OS scheduler latency entirely | `Intel/Eventide/Technology/ThreadDirector/` | OS scheduler tick 1-15 ms | TT T2 |
 | 3 | 5-class core arbitration | 5-Class Core Arbitration: Real-time selection between UHP, DP, SPE, UHE, and LPE based on workload profile, thermal | `Intel/Eventide/Technology/ThreadDirector/` | ITD classes 0-3 |  |
-| 4 | Sixth GPU-coupled dispatch class for RT/BVH | Hardware-native 5-class core scheduling (UHP/DP/SPE/UHE/LPE) plus a sixth GPU-coupled dispatch class for RT/BVH work. | `tile-catalog.js` | none known (V1 first) |  |
+| 4 | Sixth GPU-coupled dispatch class for RT/BVH | Hardware-native 5-class core scheduling (UHP/DP/SPE/UHE/LPE) plus a sixth GPU-coupled dispatch class for RT/BVH work. | `tile-catalog.js` | none found (V1 first) [web-checked] |  |
 | 5 | BVH top-tree rebuild on CPU cores | Top-Tree Rebuild / Resort: Gates RTU5 dispatch — wants IPC and clock, not core count. Routed to | `Intel/Eventide/Technology/ThreadDirector/` | CPU BVH builders (Embree) |  |
 | 6 | Leaf-level bounding-box refit | Leaf-Level Bounding-Box Refit: Thousands of independent per-object updates for skinned / deforming geometry — no single leaf | `Intel/Eventide/Technology/ThreadDirector/` | BVH refit (DXR/Vulkan update) |  |
-| 7 | LPNPU / GNA co-pilot prediction | LPNPU / GNA Prediction: The LPNPU co-pilot runs Intel's on-chip workload prediction model; the GNA continuously | `Intel/Eventide/Technology/ThreadDirector/` | none known in shipping schedulers | TT T1 |
+| 7 | LPNPU / GNA co-pilot prediction | LPNPU / GNA Prediction: The LPNPU co-pilot runs Intel's on-chip workload prediction model; the GNA continuously | `Intel/Eventide/Technology/ThreadDirector/` | first in form; lineage: Lunar Lake ML-based workload classification [web-checked] | TT T1 |
 | 8 | Thermal Monitor Mesh | Thermal Monitor Mesh: LPNPU Co-Pilot · GNA Assist | `Intel/Eventide/Technology/ThreadDirector/` | Intel DTS sensors | TT T4 |
 | 9 | Thermal Foresight | Thermal Foresight: Avoids violations through prediction, not reaction | `Intel/Eventide/Technology/ThreadDirector/` | model-predictive thermal control research | TT T4 |
-| 10 | Predictive core preparation | Predictive Core Preparation: Frequency and voltage targets set before the thread arrives | `Intel/Eventide/Technology/ThreadDirector/` | none known in shipping silicon |  |
-| 11 | GPU / network / power channels ("Seeing The Future") | independent prediction channels — so cores are awake, scaled, and cache-warm the moment work lands. | `Intel/Eventide/Technology/ThreadDirector/` | none known (V1 first) |  |
-| 12 | V8 HyperBOOST sequencer | Director targets UHP for burst compute, game physics, and V8 HyperBOOST sequencing. | `Intel/Eventide/Technology/ThreadDirector/` | none known | TT A1 |
+| 10 | Predictive core preparation | Predictive Core Preparation: Frequency and voltage targets set before the thread arrives | `Intel/Eventide/Technology/ThreadDirector/` | precedent: Lunar Lake ML frequency control, Apple CLPC (V1 extends) [web-checked] |  |
+| 11 | GPU / network / power channels ("Seeing The Future") | independent prediction channels — so cores are awake, scaled, and cache-warm the moment work lands. | `Intel/Eventide/Technology/ThreadDirector/` | first in form; lineage: Apple CLPC deadline control [web-checked] |  |
+| 12 | V8 HyperBOOST sequencer | Director targets UHP for burst compute, game physics, and V8 HyperBOOST sequencing. | `Intel/Eventide/Technology/ThreadDirector/` | none found (V1 first) [web-checked] | TT A1 |
 | 13 | GPU/NPU escalation ladder | Detects workloads better served by an accelerator and escalates to Arc E1080, Druid, | `Intel/Eventide/Technology/ThreadDirector/` | Windows NPU/GPU offload (DirectML) |  |
 | 14 | Tile sleep / wake orchestration | Tile Sleep / Wake Orchestration: Full power-cut of idle tiles in microseconds, proactive wake from LPNPU predictions. | `Intel/Eventide/Technology/ThreadDirector/` | Intel PUnit; AMD SMU | MT C7 |
 | 15 | System quiescence ("The OS Stops Ticking") | The OS Stops Ticking: On NewGen's custom OS, the kernel itself goes fully tickless: between events the system | `Intel/Eventide/Technology/ThreadDirector/` | tickless kernels (NO_HZ) | TT R4-4 |
@@ -120,10 +123,10 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 |---|---|---|---|---|---|
 | 1 | System AFFINITY™ hardware-enforced power identity | The active power identity is enforced in silicon: wake vetoes, envelope caps, and profile … | `Intel/Eventide/Technology/ThreadDirector/` | Windows power modes; Apple Low Power Mode | TT A1'-A3' |
 | 2 | Four profiles Supersaver/Casual/Performance/Unleashed | Battery · Supersaver 0.8W / Battery · Casual / Adapter · Performance / Dock · Unleashed (profile cards) | `Intel/Eventide/Technology/ThreadDirector/` | OEM power profiles |  |
-| 3 | 0.5 W – 2,000 W envelope | Up to 2,000W envelope: Specialized cooling + power-delivery dock: V8 HyperBOOST, all 4× E1080 tiles, All-Cores Unleashed — | `Intel/Eventide/ (hub)` | none known (V1 first) | TT R4-5 |
+| 3 | 0.5 W – 2,000 W envelope | Up to 2,000W envelope: Specialized cooling + power-delivery dock: V8 HyperBOOST, all 4× E1080 tiles, All-Cores Unleashed — | `Intel/Eventide/ (hub)` | none found (V1 first) [web-checked] | TT R4-5 |
 | 4 | True tile power-cut | True Tile Power-Cut: FOveros 2.0 doesn't clock-gate idle tiles — it | `Intel/Eventide/Technology/ThreadDirector/` | Meteor Lake compute-tile power-off | MT C7 |
 | 5 | Refresh On Demand (0 Hz between changes) | Refresh On Demand: The display pipeline drops below the industry's 1Hz floor — to | `Intel/Eventide/Technology/ThreadDirector/` | PSR/PSR2, LTPO 1 Hz panels |  |
-| 6 | Smoothness-first arbitration | Smoothness-First Arbitration: Under any envelope, UI threads outrank everything. 2D Kanvas composites scrolling while | `Intel/Eventide/Technology/ThreadDirector/` | none known | TT A1' |
+| 6 | Smoothness-first arbitration | Smoothness-First Arbitration: Under any envelope, UI threads outrank everything. 2D Kanvas composites scrolling while | `Intel/Eventide/Technology/ThreadDirector/` | precedent: Android ADPF, Apple CLPC (V1 extends in hardware) [web-checked] | TT A1' |
 | 7 | V8 HyperBOOST needs external PSU + cooler | External PSU + Cooler Required: Inspired by the iconic firing order of a V8 engine — the same offset cylinder ignition sequence | `Intel/Eventide/CPU/SolarEclipse/` | desktop-replacement docks | TT R4-5 |
 
 ## Elementalist (20)
@@ -138,14 +141,14 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 6 | VRS 3.0 | VRS 3.0: VRS 3.0 varies shading rate from 1×1 to 4×4 per Kachelraster tile, selected by the | `Intel/Eventide/GPU/Elementalist/` | DirectX VRS Tier 2 |  |
 | 7 | Sampler Feedback Streaming | Sampler Feedback Streaming: Sampler Feedback Streaming loads only the mip levels and texture regions the frame actually | `Intel/Eventide/GPU/Elementalist/` | DirectX 12 Ultimate SFS |  |
 | 8 | Per-title GPU tuning | Where APO tunes only CPU thread scheduling, XeAPO extends the same per-title profile | `Intel/Eventide/GPU/Elementalist/` | driver game profiles |  |
-| 9 | Raster compounding | Raster Compounding — Where the 5× comes from. Each contributor is a measured multiplier, not a headline. | `Intel/Eventide/GPU/Elementalist/` | none known (V1 term) |  |
+| 9 | Raster compounding | Raster Compounding — Where the 5× comes from. Each contributor is a measured multiplier, not a headline. | `Intel/Eventide/GPU/Elementalist/` | n/a (framing term) |  |
 | 10 | XMX5 matrix engines with sparse activation | and hardware sparse-activation skipping detects and bypasses zero-valued elements for up to | `Intel/Eventide/GPU/Elementalist/` | Intel XMX; NVIDIA 2:4 sparsity |  |
 | 11 | RTU5 ray-tracing units | Each Elementalist tile carries Xe5-cores, XMX5 matrix (AI) engines and RTU5 ray-tracing units. | `tile-catalog.js` | Intel RTU (Alchemist+) | TT X3 |
 | 12 | Stereo BVH / VR-native caching | fraction of a brute-force budget, and stereo BVH caching that re-traverses one structure for both eyes in VR. BVH construction, refit, pruning and residency run on dedicated silicon instead — the Symbiotic BVH Pipeline, the Kache Kore Prune Array, Persistent Hierarchy | `Intel/Eventide/GPU/Elementalist/` | single-pass stereo (NVIDIA SPS) | TT E2 |
 | 13 | Persistent Hierarchy Residency | discards missing rays in-cache. Persistent Hierarchy Residency pins static geometry across frames. And the Photonic Ray Mesh lets four tiles trade ray and node work as one engine over the photonic fabric. | `Intel/Eventide/GPU/Elementalist/` | BVH caching across frames (research) |  |
 | 14 | Free Motion Vectors | Free Motion Vectors: RTU5 traversal already computes high-precision hit distance per ray for BVH4. Retaining that | `Intel/Eventide/GPU/Elementalist/` | motion vectors from RT/rasterizer | TT X2 |
 | 15 | SH Probe Resolver | SH Probe Resolver: Fixed-function spherical-harmonic matrix multiply for irradiance-probe evaluation — a | `Intel/Eventide/GPU/Elementalist/` | DDGI probes (NVIDIA RTXGI) |  |
-| 16 | Silhouette Fixed Resolver | Silhouette Fixed Resolver: Closed-form geometric term for contact shadows and silhouette softening at flagged edges | `Intel/Eventide/GPU/Elementalist/` | none known (V1 first) |  |
+| 16 | Silhouette Fixed Resolver | Silhouette Fixed Resolver: Closed-form geometric term for contact shadows and silhouette softening at flagged edges | `Intel/Eventide/GPU/Elementalist/` | V1 term; not searched |  |
 | 17 | GI-Proxy Decimated BLAS | GI-Proxy Decimated BLAS: A coarse, decimated proxy tree for multi-bounce indirect rays — which don't need | `Intel/Eventide/GPU/Elementalist/` | proxy geometry for GI (Lumen surface cache) |  |
 | 18 | Smart Memory Tiling | Smart Memory Tiling automatically pins frequently-accessed texture mipmap levels and shader constants in Kache Kore, ensuring that bandwidth-critical data stays on-package. | `Intel/Eventide/GPU/Elementalist/` | NUMA page placement | MT C5 |
 | 19 | VRV1/VRV2 VR codec blocks on every tile | VR-native output hardware (VRV1/VRV2 codec blocks) ships on every Elementalist tile — the first Arc generation designed around native VR from the silicon up. | `tile-catalog.js` | VR wireless codecs (Quest Link, VirtualLink) | TT B2' |
@@ -166,7 +169,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 1 | Dedicated 2D silicon, zero shaders | Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt. | `Intel/Eventide/GPU/2DKanvas/` | 2D blitters (Amiga Blitter, ATI 2D) | TT K1'-K6' |
 | 2 | Modernised Blitter Engine | at the core of the 2DKR is a direct descendant of the blitter hardware that powered every PC from the IBM PC/AT onward — re-engineered for 8K HDR composition with hardware alpha blending, gamma-correct sub-pixel anti-aliasing, and a 16-layer overlay compositor. | `Intel/Eventide/GPU/2DKanvas/` | Amiga/legacy blitters |  |
 | 3 | 16 hardware overlay layers | Overlay layers: 16 hardware layers (spec row) | `Intel/Eventide/GPU/2DKanvas/` | display planes (Intel 4-7 planes) | TT R5-1 |
-| 4 | Hardware-level API routing (DWM/DComp to 2DKR) | hardware-level API routing — that separates 2D and 3D rendering at the command level. | `Intel/Eventide/GPU/2DKanvas/` | none known (V1 first) |  |
+| 4 | Hardware-level API routing (DWM/DComp to 2DKR) | hardware-level API routing — that separates 2D and 3D rendering at the command level. | `Intel/Eventide/GPU/2DKanvas/` | first in form; lineage: Windows MPO hardware composition [web-checked] |  |
 | 5 | Zero-3D-GPU idle desktop | Enables true zero-3D-GPU idle states: full desktop responsiveness with every Elementalist tile and Arc Druid completely powered off. | `tile-catalog.js` | PSR idle |  |
 
 ## HNPU (5)
@@ -176,7 +179,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 1 | INT2 matrix multiplication | INT2 matrix multiplication — is the cornerstone of the HNPU's breakthrough throughput. | `Intel/Eventide/Tile/HNPU/` | BitNet b1.58 ternary; TOM accelerator | TT N4 |
 | 2 | Tile-array NPU architecture | Tile-Array NPU Architecture — The HNPU employs a distributed tile-array architecture optimized for sustained AI inference and model execution. | `Intel/Eventide/Tile/HNPU/` | Intel NPU4 tiles; AMD XDNA spatial array |  |
 | 3 | 32 MB on-die scratchpad | 32 MB on-die scratchpad SRAM — eliminates external memory round-trips for model weight staging and temporary activations, drastically reducing power consumption during inference. | `Intel/Eventide/Tile/HNPU/` | Lunar Lake NPU 4 on-die SRAM (smaller) |  |
-| 4 | HNPU × XeSS 5.0 co-execution | HNPU × XeSS 5.0 Pipeline — The HNPU seamlessly integrates with the Elementalist GPU's XeSS 5.0 upscaling engine, decoupling AI-driven temporal frame reconstruction from traditional rasterization latency. | `Intel/Eventide/Tile/HNPU/` | none known (V1 first) | TT X1 |
+| 4 | HNPU × XeSS 5.0 co-execution | HNPU × XeSS 5.0 Pipeline — The HNPU seamlessly integrates with the Elementalist GPU's XeSS 5.0 upscaling engine, decoupling AI-driven temporal frame reconstruction from traditional rasterization latency. | `Intel/Eventide/Tile/HNPU/` | precedent: Microsoft Auto SR NPU upscaling (2024; Intel Series 3 Sep 2026) (V1 extends) [web-checked] | TT X1 |
 | 5 | Three-level AI escalation (LPNPU → HNPU → XMX5) | Level 1: LPNPU — Always-on, low-power background AI. | `Intel/Eventide/Tile/HNPU/` | Windows ML EP fallback | TT N2, N3 |
 
 ## LPNPU (4)
@@ -184,7 +187,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | # | Innovation | Claim (V1 verbatim) | Source | Precedent | Extended by |
 |---|---|---|---|---|---|
 | 1 | Always-on inference NPU | Always-On Inference — Continuous, zero-CPU wake-on-voice keyword detection using Gaussian Mixture Model (GMM) phoneme analysis. | `Intel/Eventide/Tile/LPNPU/` | Qualcomm sensing hub micro-NPU | TT N1, N5; MT A2 |
-| 2 | Hardware Thread Director co-pilot | Hardware Thread Director Co-Pilot — Predictive task dispatch co-processor running lightweight AI models to forecast task runqueue states before threads become schedulable. | `Intel/Eventide/Tile/LPNPU/` | none known | TT T1 |
+| 2 | Hardware Thread Director co-pilot | Hardware Thread Director Co-Pilot — Predictive task dispatch co-processor running lightweight AI models to forecast task runqueue states before threads become schedulable. | `Intel/Eventide/Tile/LPNPU/` | first in form; lineage: Lunar Lake ML workload classification [web-checked] | TT T1 |
 | 3 | Wake-on-Voice execution stack | Continuous, zero-CPU wake-on-voice keyword detection using Gaussian Mixture Model (GMM) phoneme analysis. | `Intel/Eventide/Tile/LPNPU/` | Intel GNA wake-on-voice |  |
 | 4 | Predictive app dispatch | Predictive task dispatch co-processor running lightweight AI models to forecast task runqueue states before threads become schedulable. | `Intel/Eventide/Tile/LPNPU/` | Android Adaptive Battery app prediction |  |
 
@@ -221,19 +224,19 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 1 | SoRT sound ray tracing die | Real acoustic ray tracing, hybrid-bonded onto Klangkerne, for 0.0% frame cost. | `tile-catalog.js` | AMD TrueAudio Next (GPU); Steam Audio; no dedicated silicon | TT S1, S2 |
 | 2 | Traversal Engine | SoRT carries the Traversal Engine, Diffraction Unit, Binaural Divergence Unit and IR Assembler — a fixed-function pipeline computing real acoustic reflection, diffraction and occlusion, not a shader approximation. | `tile-catalog.js` | GPU RT cores |  |
 | 3 | Diffraction Unit (UTD edge diffraction) | UTD Edge Diffraction — The Uniform Theory of Diffraction reduces an edge to a closed-form coefficient per band, given geometry the bake already flagged. | `Intel/Eventide/Technology/Sonoral/` | UTD (Kouyoumjian-Pathak 1974) |  |
-| 4 | Binaural Divergence Unit | SoRT carries the Traversal Engine, Diffraction Unit, Binaural Divergence Unit and IR Assembler … (same catalog line as Traversal Engine) | `tile-catalog.js` | none known (V1 first) |  |
+| 4 | Binaural Divergence Unit | SoRT carries the Traversal Engine, Diffraction Unit, Binaural Divergence Unit and IR Assembler … (same catalog line as Traversal Engine) | `tile-catalog.js` | first in form; lineage: PS5 Tempest, FPGA binaural renderers [web-checked] |  |
 | 5 | IR Assembler | SoRT carries the Traversal Engine, Diffraction Unit, Binaural Divergence Unit and IR Assembler … (same catalog line as Traversal Engine) | `tile-catalog.js` | convolution reverb |  |
 | 6 | 2.67 ms hard real-time deadline | Every acoustic block is computed at a hard 2.67ms real-time deadline (the Sonoral™ runtime | `tile-catalog.js` | game audio buffers 5-10 ms |  |
-| 7 | Acoustic BLAS | The acoustic BLAS lives in shared bLLC (Kache Kore) beside the graphics BVH it was decimated from; HRTF sets, transducer profiles and IR history ride the central memory controller and ZAM bandwidth. The design duplicates nothing — except one 8 KB table, on … | `Intel/Eventide/Technology/Sonoral/` | none known (V1 first) | TT S2 |
-| 8 | 0.0% GPU frame cost | s render path, its ray tracing costs 0.0% GPU frame time — unlike time-slicing audio rays on the GPU | `tile-catalog.js` | none known |  |
-| 9 | Sonoral design debts published | Every architecture carries debts. | `Intel/Eventide/Technology/Sonoral/` | none known | TT S1, S2, S3 |
+| 7 | Acoustic BLAS | The acoustic BLAS lives in shared bLLC (Kache Kore) beside the graphics BVH it was decimated from; HRTF sets, transducer profiles and IR history ride the central memory controller and ZAM bandwidth. The design duplicates nothing — except one 8 KB table, on … | `Intel/Eventide/Technology/Sonoral/` | first in form; lineage: Steam Audio / Meta XR software acoustic BVH [web-checked] | TT S2 |
+| 8 | 0.0% GPU frame cost | s render path, its ray tracing costs 0.0% GPU frame time — unlike time-slicing audio rays on the GPU | `tile-catalog.js` | precedent: PS5 Tempest off-GPU 3D audio (V1 extends) [web-checked] |  |
+| 9 | Sonoral design debts published | Every architecture carries debts. | `Intel/Eventide/Technology/Sonoral/` | n/a (page practice) | TT S1, S2, S3 |
 
 ## AcoustX (2)
 
 | # | Innovation | Claim (V1 verbatim) | Source | Precedent | Extended by |
 |---|---|---|---|---|---|
 | 1 | AcoustX open acoustic RT specification | The open, royalty-free API for hardware acoustic ray tracing. | `Intel/Eventide/Technology/AcoustX/` | OpenXR, Vulkan open specs |  |
-| 2 | 94% lower power vs software | 94% lower power — — traversal, distance resolution and material filtering have left the CPU. | `Intel/Eventide/Technology/AcoustX/` | none known |  |
+| 2 | 94% lower power vs software | 94% lower power — — traversal, distance resolution and material filtering have left the CPU. | `Intel/Eventide/Technology/AcoustX/` | n/a (claim) |  |
 
 ## Display (8)
 
@@ -274,7 +277,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 3 | NVMe 3.0 at ~24 GB/s | ~24 GB/s · NVMe 3.0 Sequential Read (hero stat) | `Intel/Eventide/Tile/IO/` | PCIe 5.0 SSD ~14 GB/s | TT IO4 |
 | 4 | QoS by design, latency-critical priority stack | is a proprietary QoS (Quality-of-Service) framework built into the I/O Controller tile. | `Intel/Eventide/Tile/IO/` | PCIe TC/VC | TT IO5 |
 | 5 | Per-port isolation + TB6 DMA security | Per-Port Isolation: Each TB6 and PCIe port has its own VT-d domain context. If one port is compromised, the others remain isolated. | `Intel/Eventide/Tile/IO/` | Kernel DMA Protection |  |
-| 6 | Intel Need Technologies collaboration | Intel Need Technologies: ensuring bandwidth is always allocated to what matters most. | `Intel/Eventide/Tile/IO/` | none known (V1 name) |  |
+| 6 | Intel Need Technologies collaboration | Intel Need Technologies: ensuring bandwidth is always allocated to what matters most. | `Intel/Eventide/Tile/IO/` | n/a (name) |  |
 
 ## Killer S1 (9)
 
@@ -323,7 +326,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 |---|---|---|---|---|---|
 | 1 | Platform Security & Management tile | Security Beneath the Software — Security hardware that runs independent of any OS, any firmware, any attack surface — isolated in its own tile with its own power domain. | `Intel/Eventide/Tile/PSM/` | Intel CSME; AMD PSP | TT P1-P5; MT C2 |
 | 2 | Parallel dual-root (EGP + Pluton) | parallel dual-root architecture — — EGP for Alloy OS deployments and Microsoft Pluton 2.1 for Windows compatibility. | `Intel/Eventide/Tile/PSM/` | Microsoft Pluton; Caliptra | TT P1, P2 |
-| 3 | EGP path for Alloy OS | EGP Path (Alloy OS) — Eventide Guardian Protocol — Intel-developed silicon root of trust exclusive to the PSM tile for Alloy OS security models. | `Intel/Eventide/Tile/PSM/` | none known (V1 name) | TT P1 |
+| 3 | EGP path for Alloy OS | EGP Path (Alloy OS) — Eventide Guardian Protocol — Intel-developed silicon root of trust exclusive to the PSM tile for Alloy OS security models. | `Intel/Eventide/Tile/PSM/` | n/a (name) | TT P1 |
 | 4 | On-tile key vault | On-Tile Key Vault — AES-256 master keys stored in non-volatile memory within the PSM tile. | `Intel/Eventide/Tile/PSM/` | Apple Secure Enclave | TT P4 |
 | 5 | Per-app attestation | Per-App Attestation — Applications request hardware-signed proofs of their execution environment — CPU state, loaded kernel modules, memory layout. | `Intel/Eventide/Tile/PSM/` | Android Key Attestation | TT P3 |
 | 6 | Measurement cache | Measurement Cache — Attestation measurements are cached in EGP memory, enabling rapid proof generation without re-measuring on every request. | `Intel/Eventide/Tile/PSM/` | TPM PCR logs |  |

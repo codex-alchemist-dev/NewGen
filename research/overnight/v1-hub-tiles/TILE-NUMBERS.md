@@ -29,7 +29,7 @@ Rows sorted: 272. Cells that say "—" have no stated V1 number in that category
 
 ## Gaps: core categories with no stated V1 number
 
-These are gaps on the tile's own page and hub card. Most missing areas do have a value in `tile-catalog.js`; see [AREA-AUDIT](AREA-AUDIT.md) for those. A latency gap means V1 gives no time figure for that tile.
+These are gaps on the tile's own page and hub card. Most missing areas do have a value in `tile-catalog.js`; see [AREA-AUDIT](AREA-AUDIT.md) for those. A latency gap means no time figure sits in that tile's spec tables. **Correction (Round 18):** 8 of these 13 tiles do state a time in the page text (2DKR, BionzXR, Compute, Elementalist, HNPU, I/O, Killer S1, LP Island; see [TILE-LATENCY-REFERENCE](TILE-LATENCY-REFERENCE.md)). The true gaps are Display, Druid, GNA, MFX, PSM, the Sunset Cove core and every CPU cache level.
 
 - 2D Kanvas Renderer (2DKR): Latency
 - BionzXR: Area, Power, Latency

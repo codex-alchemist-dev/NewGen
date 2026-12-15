@@ -142,3 +142,8 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 7. Night-video denoise: grow the IPU's own neural fabric, or stream through the LPNPU?
 8. Claim Wi-Fi 8 (standard 2028) and "6G-ready" (first spec Rel-21), or keep V1's Wi-Fi 7 / 5G-Advanced?
 9. Battery-backed persistence (ST3): hide ~1 Wh below 0 % so memory survives power loss?
+
+## Round 11: power delivery, battery, charging (round11/20-POWER-BATTERY-CHARGING.md)
+- V1: PowerVia 2.0, PMIC pre-programmed from predicted load, AFFINITY adapter 15–175 W, dock 2 kW. Zero V1 hits: USB PD/EPR, GaN, fuel gauge, battery health, wireless/reverse charging, 48 V.
+- PW1 dual-EPR aggregation (1 EPR: ~221 W system at Performance, ~19 W left to charge; 2 EPR: 1C charge + Performance). PW2 GaN charger + DrGaN stages in A4 (~99 W saved at 2 kW, ~9 W at 176 W, A). PW3 charge-aware AFFINITY (80 W charge = ~4.7 W of a ~5 W skin budget). PW4 bypass charging. PW5 impedance-tracking fuel gauge + SoH on GNA, feeds PH5 (phone 10 %/0 °C ~19 W limit).
+- ST1 re-scope (Elementalist V2 already has the decompression engine; only 6 Xeon SKUs list an Elementalist tile) recorded in round10.

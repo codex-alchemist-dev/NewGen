@@ -1,0 +1,20 @@
+== X9 laptop on one USB-C EPR input (240 W max, G: USB PD 3.1+) ==
+Performance: package 176 W -> system ~221 W; EPR headroom for charging 19 W
+99 Wh pack at 19 W: ~5.1 h (CC-equivalent) -> charging effectively pauses under Performance
+2x EPR inputs (480 W): 259 W free -> 1C (99 W) charge alongside full Performance
+
+== Phone: charge + compute share one skin budget ==
+30 W charge: heat in phone ~1.1 W -> SoC can keep 3.9 W of the ~5.0 W skin budget
+55 W charge: heat in phone ~2.7 W -> SoC can keep 2.3 W of the ~5.0 W skin budget
+80 W charge: heat in phone ~4.7 W -> SoC can keep 0.3 W of the ~5.0 W skin budget
+V1 Performance on charger is 10 W (Atom Ultra) -> needs PW3 charge-aware arbitration
+
+== Fuel gauge -> PH5 brownout limit ==
+phone 1S, 10% SoC, 0 C: Imax 6.2 A -> 19 W at the terminal (A: R from impedance tracking)
+phone 1S, 50% SoC, 25 C: Imax 26.7 A -> 80 W at the terminal (A: R from impedance tracking)
+laptop 4S, 10% SoC, 0 C: Imax 33.3 A -> 400 W at the terminal (A: R from impedance tracking)
+
+== GaN power stage (Intel DrGaN, IEDM 2023, G) ==
+176 W load: Si 24 W loss vs GaN 15 W loss -> saves 9 W
+2000 W load: Si 273 W loss vs GaN 174 W loss -> saves 99 W
+2 kW at 48 V into the dock contacts: 41.7 A (A4: ~84 balls in-package)

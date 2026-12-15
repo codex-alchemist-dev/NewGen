@@ -24,6 +24,8 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 - **Wireless:** Thread, NFC + integrated SIM in the PSM. Wi-Fi 8 fits Killer; 6G horizon only.
 - **Storage:** P2P storage → GPU path feeding the already-approved Elementalist decompression engine, plus the same decoder IP for the 101 SKUs with no Elementalist (ST1); inline storage crypto + one-command crypto-erase (ST4/5); battery-backed persistence domain (ST3).
 
+- **Power/charging:** one 240 W USB-C EPR runs X9 Performance but leaves ~19 W to charge → dual-EPR input (PW1); GaN from charger to A4's on-package 48 V stage via Intel DrGaN (PW2, ~99 W saved at 2 kW); charge-aware AFFINITY + bypass charging on phones (PW3/4, OPPO SUPERVOOC lineage); fuel gauge feeding the brownout limit (PW5).
+
 ## Withdrawn overnight
 "Doze" (V1 has Connected Standby), A2's standby %, panel self-refresh (V1 has Refresh On Demand), and ST1 as a separate engine (Elementalist V2 has one).
 

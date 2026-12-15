@@ -48,3 +48,7 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 
 ## Round 10 (Dec 16)
 - round10/19-STORAGE-AND-MEMORY-ADJACENT.md + storage_model.py/.out
+
+## Round 11 (Dec 16)
+- ST1 re-scoped to the storage-DMA side; brief trimmed to one page (previous brief kept in the appendix)
+- round11/20-POWER-BATTERY-CHARGING.md + power_model.py/.out

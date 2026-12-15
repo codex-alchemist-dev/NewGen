@@ -15,5 +15,5 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] 19 Audio: Klangkerne/Sonoral/AcoustX/SoRT
 - [x] 20 FOveros 2.0 fabric
 - [~] 21 missing-tile survey: SKIPPED (coordinator, owned by research-overnight/missing-tiles/)
-- [ ] Round 2 speculation (all tiles) + sim checks (in progress)
-- [ ] Round 3 speculation (all tiles)
+- [x] Round 2 speculation + sim checks C1-C13 (dossiers/R2-round2.md, sims/CHECKS.md)
+- [ ] Round 3: scalability-through-cores pass (in progress, dossiers/R3-round3.md)

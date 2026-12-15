@@ -36,3 +36,17 @@
 | ISSCC 2026 chiplet trends (MAIA 200 decap, Rebellions decap chiplets) | [secondary](https://fundaai.substack.com/p/deepheterogeneous-integration-and) | ❌ | Not relied on; the items were already covered by V2 and not proposed. |
 | Intel Razer / Titan / Serpent Lake | [rumour](https://hardwaretimes.com/intel-cpu-roadmap-2027-29-razer-lake-titan-lake-serpent-lake-with-nvidia-rtx-igpu/) | ❌ | Leak; not relied on. |
 | "Loihi 3" (2026) | — | ❌ | Already marked not relied on in file 03. |
+
+## Rounds 24-28 (display, radio, gaming context)
+| Claim | Source | Checked live? |
+|---|---|---|
+| Variable refresh saves "up to 22%" display power vs fixed 120 Hz | [Samsung Display, Note20 VRR](https://news.samsung.com/us/samsung-display-commercializes-new-variable-refresh-rate-technology-for-increasing-smartphone-power-savings-galaxy-note20/) | Search result title/snippet only (vendor max) |
+| eDP 1.5 adds Panel Replay / selective update | VESA eDP 1.5 announcement (search result) | Search result only |
+| Perceptually lossless OLED dimming ~10-25 % | PARVAI (NUS), ShutPix-class user studies (search results) | Not opened; low end used |
+| Cellular RRC tail energy dominates small background transfers | TailEnder-class measurement studies | From background knowledge, not re-checked tonight |
+| Wi-Fi 7 EMLSR single-radio listen | IEEE 802.11be | From background knowledge, not re-checked tonight |
+| V1: Refresh On Demand to 0 Hz; 2DKR direct output-buffer scanout, <100 mW static | V1 hub + 2DKR sections (repo grep) | Yes (repo) |
+| V1: Killer S1 Wi-Fi 7 Full MLO, BT 6.2, 5G, SONAR <10 mW, idle <50 mW | V1 Killer S1 tile + SKU pages | Yes (repo) |
+| V1: phone D390 "max ~3W active"; Druid "Min active 3W (single EU)", "Max active 22W" | SKU/P9-599HF, GPU/Druid | Yes (repo) |
+| V1: XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 "Powered by HNPU + Xe5" | V1 hub AI rendering section | Yes (repo) |
+| V1: TD Druid frame classification and DVFS pre-scale | Technology/ThreadDirector | Yes (repo) |

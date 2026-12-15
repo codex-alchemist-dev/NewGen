@@ -67,7 +67,7 @@ Scaling rule for every CACTI result here: CACTI 7's smallest node is 22 nm. I co
 | C56 | A2, B3, C2, D1 (+B1/B2 published) | analytic | handoff 43-341 ns; CFP ~1-2k window; Loop Lock -12-18%; AVX-512 double-pump +5-8% area | Hold |
 | C57 | T1, T3, L1/L2 | analytic | ~25 uW predictor; vault 5.8-23 MB; retention 0.13 mW | Hold |
 | C58 | K2, Z1, Z3-Z7, R3-3 | analytic | 3-6% quota steps; stack cores 1.2-3% base die; bulk zero 0.4 ms/2 GB/stack | Hold; Z1 note only |
-| C59 | E2, DS2 | analytic | 16% shading/payload (6.4x), assumed stage fractions | Hold |
+| C59 | E2, DS2 on CRT-VR canon | analytic on the CRT-VR page shared model (sims/e2_crtvr_stages.py) | dots per pass 52.9% (227 Hz) → 14.4% (836) → 4-5% (motion, 2,400-3,000 Hz); shading every pass = always full-res@120 rate (~69 Gpx/s/eye); 240 Hz content + late warp 5-26 Gpx/s/eye | Foveation is spent on refresh; GPU load is flat, not cut. Rate choice = Francis |
 | C60 | E3 | analytic | 20/40% slack -> -36/-64% dyn energy (upper bound) | Hold |
 | C61 | N4-N8 | analytic | MXFP4 37 GB/70B; spiking 0.1-1 mW; 802.11bf +1-5 mW; analog FE 10-50 uW | Hold |
 | C62 | I1, I2, B1', B3' | analytic | RAW 72-84 Gbps; events 32 Gbps; JPEG AI ~2 TMAC/4K image | B1' -> NPU lane |

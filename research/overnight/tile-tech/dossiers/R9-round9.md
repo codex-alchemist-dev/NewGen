@@ -33,3 +33,17 @@ Still unchecked after batch 1: A2, B1-B3, C2, D1, T1, T3, A1', L1/L2, K2, K3, Z1
 | C64 | S2 Live Proxy; S3 Motion Cue; S4 Room Fit; F2/F4/R3-5; F5 | Proxy 35M voxel/s; Motion Cue 3 MMAC/s; Room Fit offline. Spare colours 6% ring area; topology swap <1 µs. Comb standby seed fits the 0.5 W floor only at ≤5 mW (vs full comb 1-2 W). | Hold; F5 needs a ≤5 mW seed laser. |
 
 **Round 9 result:** every row in INDEX now has a check (C1-C64).
+
+## C59 redone on CRT-VR canon (coordinator request)
+Source: Sony/CRT-VR page on main, read-only. Shared model: refresh = 120 Hz × 3,024 grid dots ÷ dots scanned (72×42, marked illustrative on the page). Stages: 1 full-res core, 2 interlaced mid-zone, 3 low-res non-interlaced edge. Under MAFR the whole screen goes to stage 3 in fast motion and the fovea snaps back as motion slows. Script: sims/e2_crtvr_stages.py. Resolution per eye assumed ~24K × 24K = 576 MP (A).
+
+| Mode (page figure) | Dots per pass | Render every pass | 240 Hz content + scan-out reuse |
+|---|---|---|---|
+| Still, mild (227 Hz) | 52.9% | 69.1 Gpx/s/eye | 73.1 |
+| Still, demo (637 Hz) | 18.8% | 69.1 | 26.0 |
+| Still, stage demo (836 Hz: core 156 + mid 240 + edge 38) | 14.4% | 69.1 | 19.8 |
+| Slowing (1,423 Hz) | 8.4% | 69.1 | 11.7 |
+| Motion, all stage 3 (2,400 Hz) | 5.0% | 69.1 | 6.9 |
+| Motion, max (3,000 Hz) | 4.0% | 69.1 | 5.5 |
+
+**Finding:** in CRT-VR's own model the foveation saving is spent on refresh. If the GPU shades fresh content for every scan pass, its pixel rate is **always exactly the full-res 120 Hz rate** (~69 Gpx/s per eye, ~138 for two eyes) in every mode, still or moving. So E2 does not cut GPU load. It holds the load flat while the refresh climbs 2-25×, and it tells the GPU which dots to shade on each pass. Rendering content at a lower rate (e.g. 240 Hz) with late warp on the display tile (decided) cuts shading to 5-26 Gpx/s/eye, except in the mild case. The cost is that in-motion passes reuse warped content, which weakens the motion-clarity story. The trade-off is Francis's call. My earlier assumed-fraction row (16%, 6.4×) is replaced.

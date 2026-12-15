@@ -1,0 +1,8 @@
+Full res per eye (A): 576 MP; full-field 120 Hz = 69.1 Gpx/s per eye
+  Still, mild foveation (page 227 Hz): dots/pass  52.9% of full (1599/3024); render every pass -> 69.1 Gpx/s/eye (always = full@120); render content at 240 Hz + scan-out reuse -> 73.1 Gpx/s/eye
+  Still, page demo (637 Hz): dots/pass  18.8% of full (570/3024); render every pass -> 69.1 Gpx/s/eye (always = full@120); render content at 240 Hz + scan-out reuse -> 26.0 Gpx/s/eye
+  Still, scan-stage demo 836 Hz (core 156 + mid 240 + edge 38 = 434): dots/pass  14.4% of full (434/3024); render every pass -> 69.1 Gpx/s/eye (always = full@120); render content at 240 Hz + scan-out reuse -> 19.8 Gpx/s/eye
+  Slowing: fovea full, rest stage 3 (1,423 Hz): dots/pass   8.4% of full (255/3024); render every pass -> 69.1 Gpx/s/eye (always = full@120); render content at 240 Hz + scan-out reuse -> 11.7 Gpx/s/eye
+  Motion, all stage 3, min aggressiveness (2,400 Hz): dots/pass   5.0% of full (151/3024); render every pass -> 69.1 Gpx/s/eye (always = full@120); render content at 240 Hz + scan-out reuse -> 6.9 Gpx/s/eye
+  Motion, max (3,000 Hz): dots/pass   4.0% of full (121/3024); render every pass -> 69.1 Gpx/s/eye (always = full@120); render content at 240 Hz + scan-out reuse -> 5.5 Gpx/s/eye
+  Whip demo (3,456 Hz): dots/pass   3.5% of full (105/3024); render every pass -> 69.1 Gpx/s/eye (always = full@120); render content at 240 Hz + scan-out reuse -> 4.8 Gpx/s/eye

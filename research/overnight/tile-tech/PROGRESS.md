@@ -16,4 +16,6 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] 20 FOveros 2.0 fabric
 - [~] 21 missing-tile survey: SKIPPED (coordinator, owned by research-overnight/missing-tiles/)
 - [x] Round 2 speculation + sim checks C1-C13 (dossiers/R2-round2.md, sims/CHECKS.md)
-- [ ] Round 3: scalability-through-cores pass (in progress, dossiers/R3-round3.md)
+- [x] Round 3: scalability-through-cores pass (dossiers/R3-round3.md)
+- [x] Rounds 4-7: R4-R7 dossiers, checks C14-C38
+- [x] Round 8: battery (176 W) vs dock tags, R8-round8.md, C39-C42; HotSpot r8_g175 runs pending

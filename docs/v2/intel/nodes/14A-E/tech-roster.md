@@ -34,3 +34,26 @@ Page-facing copy for the Eventide 14A-E page. Real Intel technologies only. Each
 
 11. **Intel 18A-P derivative.** 9% more performance at the same power, or 18% less power at the same performance.
     Based on: Intel 18A-P, in risk production since June 2026.
+
+## Proposed additions (research round, Dec 15; awaiting coordinator review)
+
+Status: proposed. Not on any page. Each entry says what Intel published and where, so the line between Intel-stated and inherited is visible.
+
+P1. **14A process status.** Intel 14A PDK 0.9 is silicon-validated and generally available. PDK 1.0 is due Q1 2027. Risk production for Intel products is H2 2027; high-volume manufacturing 2028. Based on: [Intel PDK 0.9 explainer, Nov 2026](https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/what-is-the-intel-14a-pdk-0-9-and-why-it-matters.html) and [Tom's Hardware, PDK 0.9](https://www.tomshardware.com/tech-industry/semiconductors/intel-14a-moves-closer-to-production-as-pdk-0-9-becomes-available-process-design-kit-gives-developers-important-production-milestone-ahead-of-1-0-in-2027).
+    Conflict to record: [TweakTown](https://www.tweaktown.com/news/111778/intels-14a-node-will-enter-risk-production-in-2028-while-10a-and-7a-nodes-are-on-the-roadmap/index.html) headlines 14A risk production as 2028, and [TrendForce](https://www.trendforce.com/news/2025/04/30/news-intel-ramps-up-foundry-race-14a-risk-production-in-2027-18a-variants-drop-in-2026-and-2028/) says 2027. Intel's own Nov 2026 text says H2 2027.
+
+P2. **Turbo Cells.** Standard cells for timing-critical paths, giving designers more room to trade performance against efficiency. Intel-stated. Based on: the Intel PDK 0.9 explainer above. This closes the open item in §2 (the Tom's headline is now backed by the article body).
+
+P3. **Direct Connect 2025 14A figures.** 15–20% higher performance per watt than 18A; 1.3× chip density of 18A; 25–35% lower power than 18A. Intel-stated at Direct Connect 2025. Based on: [TweakTown, 14A](https://www.tweaktown.com/news/104895/intel-details-14a-node-2nd-gen-ribbonfet-15-20-perf-per-watt-increase-uses-high-na-euv/index.html). The roster's item 8 ("more than 15%") is consistent with this range.
+
+P4. **14A-E figure.** About 5% more performance than 14A. Not Intel's own release in what I could read. Source: [Wccftech, 14A-E +5%](https://wccftech.com/intel-14a-process-node-15-percent-higher-performance-per-watt-14a-e-5-percent-boost/amp/), citing the Kelleher SPIE 2024 talk. Keep it attributed.
+
+P5. **14A-P.** Intel says enhancements for 14A-E and 14A-P are planned after the initial node, and exact schedules are not known. Intel publishes no 14A-P figures. One line only, as a sibling variant.
+
+P6. **18A analog and passive kit (inherited by the 14A family).** Omni MIM capacitors for power integrity. High-density MIM capacitors and varactors in a rich passive library. High-Q inductors enabled by thick backside metals. Electrostatic isolation for sensitive analog blocks, without deep N-well structures. Multi-Vt devices. Based on: [Intel Foundry ADG platform brief, Feb 2026](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-02/intel-foundry-adg-platform-brief.pdf). Intel says 14A builds on the 18A architecture. The 14A-specific passive and device list is not published.
+
+P7. **Direct RF converter figures (18A).** Sampling up to 60 GSps. Analog bandwidth 30 GHz. 70 dBc SFDR. Per-channel power from 5 W to 1 W, which Intel calls an expectation. Based on: the same ADG platform brief. Mark as 18A, not 14A.
+
+P8. **PHY and SerDes on the 18A family.** 224G long-reach SerDes (for UALink and Ultra Ethernet). 112G extended long-reach SerDes. 64G multi-protocol PHY (PCIe 6.0, CXL 3.0, 56G Ethernet). 10G multi-protocol PHY (PCIe 3.0, DisplayPort, Ethernet). DDR5 at 12.8G with MRDIMM Gen2. LPDDR5X at 8533 Mbps. UCIe 1.1 at 48G (UCIe 1.0 at 16G). eUSB2 v2.0. MIPI SoundWire I3S. Based on: [Cadence, 18A and 18A-P IP, Apr 2025](https://www.businesswire.com/news/home/20250429446890/en/Cadence-Expands-Design-IP-Portfolio-Optimized-for-Intel-18A-and-Intel-18A-P-Technologies-Advancing-AI-HPC-and-Mobility-Applications). These are IP for 18A and 18A-P, not 14A.
+
+**Not published by Intel, for 14A or 14A-E (proposal space only):** thick-oxide high-voltage I/O, ESD protection, SerDes-optimised devices, precision analog, OTP and eFuse, 14A RF passives and high-Q values, PLL, ADC and bandgap IP. For the Killer, display, Klangkerne, I/O and PSM tiles, these need either a design proposal from NewGen or a reference to the 18A family, labelled as such. Nothing in this list should go on a page as Intel's.

@@ -69,7 +69,7 @@ Reading B, ruled by the coordinator. Native stacking in Francis's canon is logic
 0. Name: "RibbonFET 3" as the brand, "2D CFET" as the descriptor.
 1. Sub-10 nm gate kept as a target, labelled S, citing Desai et al., *Science* 2016 (1 nm gate).
 2. Reading B for coexistence (section 5).
-3. 85× decomposed per footprint (section 4): holds as S at the upper end of the cell-height range, with the 2D CPP term as the key bet. The shortfall is reported, not hidden.
+3. 85× decomposed per footprint (section 4): holds as S at the upper end of the cell-height range, with the 2D CPP term as the key bet. The result is stated as a range (4.0 to 4.55×) against the 4.5× needed.
 
 ## 9. Name and status
 

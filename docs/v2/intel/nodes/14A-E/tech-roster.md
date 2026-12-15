@@ -42,11 +42,11 @@ Status: proposed. Not on any page. Each entry says what Intel published and wher
 P1. **14A process status.** Intel 14A PDK 0.9 is silicon-validated and generally available. PDK 1.0 is due Q1 2027. Risk production for Intel products is H2 2027; high-volume manufacturing 2028. Based on: [Intel PDK 0.9 explainer, Nov 2026](https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/what-is-the-intel-14a-pdk-0-9-and-why-it-matters.html) and [Tom's Hardware, PDK 0.9](https://www.tomshardware.com/tech-industry/semiconductors/intel-14a-moves-closer-to-production-as-pdk-0-9-becomes-available-process-design-kit-gives-developers-important-production-milestone-ahead-of-1-0-in-2027).
     Conflict to record: [TweakTown](https://www.tweaktown.com/news/111778/intels-14a-node-will-enter-risk-production-in-2028-while-10a-and-7a-nodes-are-on-the-roadmap/index.html) headlines 14A risk production as 2028, and [TrendForce](https://www.trendforce.com/news/2025/04/30/news-intel-ramps-up-foundry-race-14a-risk-production-in-2027-18a-variants-drop-in-2026-and-2028/) says 2027. Intel's own Nov 2026 text says H2 2027.
 
-P2. **Turbo Cells.** Standard cells for timing-critical paths, giving designers more room to trade performance against efficiency. Intel-stated. Based on: the Intel PDK 0.9 explainer above. This closes the open item in §2 (the Tom's headline is now backed by the article body).
+P2. **Turbo Cells.** Standard cells for timing-critical paths, giving designers more room to trade performance against efficiency. Intel-stated. Based on: the Intel PDK 0.9 explainer above. Confirmed against the article body; the §2 entry stands.
 
 P3. **Direct Connect 2025 14A figures.** 15–20% higher performance per watt than 18A; 1.3× chip density of 18A; 25–35% lower power than 18A. Intel-stated at Direct Connect 2025. Based on: [TweakTown, 14A](https://www.tweaktown.com/news/104895/intel-details-14a-node-2nd-gen-ribbonfet-15-20-perf-per-watt-increase-uses-high-na-euv/index.html). The roster's item 8 ("more than 15%") is consistent with this range.
 
-P4. **14A-E figure.** About 5% more performance than 14A. Not Intel's own release in what I could read. Source: [Wccftech, 14A-E +5%](https://wccftech.com/intel-14a-process-node-15-percent-higher-performance-per-watt-14a-e-5-percent-boost/amp/), citing the Kelleher SPIE 2024 talk. Keep it attributed.
+P4. **14A-E figure.** About 5% more performance than 14A. Intel's own release was not located. Source: [Wccftech, 14A-E +5%](https://wccftech.com/intel-14a-process-node-15-percent-higher-performance-per-watt-14a-e-5-percent-boost/amp/), citing the Kelleher SPIE 2024 talk. Keep it attributed.
 
 P5. **14A-P.** Intel says enhancements for 14A-E and 14A-P are planned after the initial node, and exact schedules are not known. Intel publishes no 14A-P figures. One line only, as a sibling variant.
 
@@ -91,6 +91,6 @@ These are not published by Intel for 14A or 14A-E. Each is a proposal in product
 - **ADC.** GNA (microphone and sensor sampling), Klangkerne (audio capture). Proposed.
 - **Bandgap reference.** Every analog tile, with a shared low-noise reference for the memory controller PHY. Proposed.
 
-## Correction to the risk-production line
+## Risk-production date (Intel-stated)
 
-Intel's Nov 2026 text puts 14A risk production for Intel products in H2 2027. TrendForce's 2027 matches it. The TweakTown 2028 headline is not Intel's figure and is not used on any page.
+Intel's Nov 2026 text puts 14A risk production for Intel products in H2 2027, and TrendForce's 2027 matches it. The TweakTown 2028 headline is a press variant and is not used on any page.

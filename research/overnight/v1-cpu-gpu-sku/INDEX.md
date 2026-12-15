@@ -31,6 +31,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Thread Director + AFFINITY | `technology/thread-director-affinity.md` | TD data sheet, latency ladder, MESH/BVH vs tiers, AFFINITY bands across 3 sources, TD-1…TD-12 |
 | Die-map | `die-map/die-map.md`, `die-map-areas-table.md`, `.csv` | tile list rule, rendered mm² per tile for all 107 SKUs, package fit, DM-1…DM-10 |
 | Prices | `prices/prices.md` | MSRP formulas, family ranges, PR-1…PR-5 |
+| Framing | `FRAMING.md` | every page's eyebrow, tagline, badges and stats, verbatim, in one file |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

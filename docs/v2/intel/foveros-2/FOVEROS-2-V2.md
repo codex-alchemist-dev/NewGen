@@ -31,6 +31,27 @@ All figures marked TARGET are design targets, not measurements. Numbers that I c
 | SoRT hybrid-bonded on Klangkerne at 0.4 µm pitch, called "Foveros 2.0" | `assets/tile-catalog.js` | Mixes two things: a vertical bond and the photonic fabric. Flag for the coordinator |
 | Foveros 2.0 "photonic" and "hybrid bond" used interchangeably | ZAM, KillerS1, catalog | V2 should split these into two named layers (section 5) |
 
+## 2A. V1 framing (verbatim) and consistency
+
+Every V1 Foveros 2.0 line is in `V1-FRAMING.md` (182 unique lines, 130 files scanned, with file paths). V2 copy must stay consistent with these words. Key V1 wordings:
+
+- Name and identity: "FOveros 2.0 — FiberOptic-VEROS — is the result of a deep engineering collaboration between Intel and Lightmatter USA" (`Intel/Eventide/index.html`). Badge: "Silicon Photonic IP", "World-First Consumer", "PAM-8 · 1310nm".
+- Tagline on every SKU: "Replaces copper die-to-die links with on-package optical signaling" (107 SKU pages, the `Package Interconnect` row).
+- Headline claims: "448 Tbps aggregate photonic bandwidth", "0.08 pJ/bit (vs ~2.5 pJ/bit electrical)", "×31 Signal efficiency vs copper at bandwidth" (`Intel/Eventide/index.html`).
+- Hop and handoff: "FOveros 2.0 zero-copy · <8 ns" (`Intel/Eventide/GPU/Elementalist/index.html`), "Hardware cache coherency across all tiles via FOveros 2.0 · <2ns signalling · zero-copy CPU↔GPU↔NPU" (`scripts/generate-eventide-skus.js`).
+- Cross-die: "Cross-die bond FOveros 2.0 (no bridge chip)" (`Intel/Eventide/GPU/Druid/index.html`); "This is not SLI" (Elementalist).
+- SoRT bond: "Foveros 2.0 hybrid bond · ASSI 2.0 signalling, 0.4 µm pitch", "+38µm package height", "hybrid-bond handoff ... 0.02 ms" (`Intel/Eventide/Tile/KillerS1`, `Klangkerne`, `assets/tile-catalog.js`).
+- Physics framing: "Foveros 2.0 riding actual photons between tiles instead of electrons through copper" (`data/quotes.json`).
+
+### Conflicts V2 must resolve
+
+1. **"−70%" has three baselines.** Venusmont: "−70% latency vs DRAM". Solar Eclipse: "roughly 70% lower latency than DDR6 DRAM". Eventide index: "−70% Tile-to-tile latency vs Cu Foveros 1.0", and "~70% lower tile-to-tile signaling latency vs Foveros 1.0 copper". The first two compare against memory, the last two against tile links. V2 must name one baseline per claim.
+2. **Hop latency is stated three ways.** "<8 ns zero-copy" (Elementalist), "<2ns signalling" (SKU template), and "Foveros 2.0 at 0.4 µm pitch makes the two dies ... one" (Klangkerne, 0.02 ms handoff). V2 must state one hop figure per reach (section 6).
+3. **Vertical bond pitch.** V1 says 0.4 µm for the SoRT bond. TSMC SoIC is 6 µm (2025) and Foveros Direct is 9 µm (Clearwater Forest), 3 µm next. 0.4 µm is far finer than any shipping bond, so V2 must either give it as a target (SPECULATIVE) or move it to the 5A.1 pillar.
+4. **Photonic and vertical bond are mixed.** V1 calls the SoRT vertical bond "Foveros 2.0" and the cross-tile fabric "Foveros 2.0 photonic" with the same name. V2 splits these into two named layers (5.1 fabric, 5A.1 bond).
+5. **PAM-8 and "no SerDes".** V1 says "PAM-8 · 1310nm" (`Intel/Eventide/index.html`). Section 5.5 says no SerDes. Shipping parts serialise (M1000, 1,024 SerDes). V2 wording must be consistent with a serialised first generation and an unserialised target.
+6. **"Foveros 2.0 uses photons" is loose.** Speed comes from fewer conversion steps, not photon speed. V2 copy must say conversion overhead, not light speed.
+
 ## 3. Physics frame
 
 Hop latency = flight + conversion (E-O, O-E) + framing/FEC/CDR + serialisation + router.

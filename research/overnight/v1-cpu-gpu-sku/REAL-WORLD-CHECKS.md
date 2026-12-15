@@ -25,3 +25,7 @@ Per the project rule ("Never overrule V1 on a real-world fact without a web sear
 | R19 | Darkmont comparison table: PTL E-core max turbo "2.8 GHz" | Core Ultra X9 388H: Darkmont E-core up to **4.0 GHz**, LP-E up to 3.7 GHz | [Notebookcheck X9 388H](https://www.notebookcheck.net/Intel-Core-Ultra-X9-388H-Processor-Benchmarks-and-Specs.1148259.0.html). Verified Dec 15 |
 
 Confirmed correct (for reference): Cougar Cove = PTL P-core; Darkmont = PTL E-core and LP-E; Arc B390 = PTL iGPU (12 Xe3 cores); RTX 5090 32 GB GDDR7 ~1.8 TB/s ~105 TFLOPS on 4N; RX 9070 XT 16 GB GDDR6 on N4; Snapdragon X2 Elite Extreme NPU 80 TOPS; Adreno X2-90 228 GB/s on 3 nm; Strix Point XDNA2 ~50 TOPS; Strix Halo 40 CUs; AMD 3D V-Cache 64/96 MB, and 192 MB exists (9950X3D2, per coordinator-mistakes note); Lion Cove removed SMT on client.
+
+## R20: Panther Lake LP-E cache (Darkmont page comparison column)
+
+V1 (`CPU_Darkmont.txt` L185–L191) lists PTL LP-E with "L1 cache: None" and "L2 cache: 1 MB / 4-core". Real: PTL's LP-E cluster L2 is 4 MB ("The L2 cache for the LP-E cores is also doubled now to 4 MB"); E-cores have their own L1 (Darkmont per-cluster listing "4 MB L2 + 96 KB L1"); P-cores have 3 MB L2 each; L3 is 18 MB; the SoC tile has an 8 MB memory-side cache. Source: [Wccftech PTL deep dive](https://wccftech.com/intel-panther-lake-deep-dive-18a-compute-tile-cougar-cove-p-cores-darkmont-e-cores/). Note: the same column's "Max turbo 2.8 GHz" is R19.

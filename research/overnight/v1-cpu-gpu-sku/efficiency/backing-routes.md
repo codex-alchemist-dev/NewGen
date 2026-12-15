@@ -115,4 +115,4 @@ V1: "≥ PTL P-Core ST Performance", and the chart crosses 1.0 "at approximately
 | Druid 553 TOPS @ 3–5 W | 110–185 INT4 TOPS/W | CIM-style XMX4E + 3 nm macro results + 06E | XMX4E built as CIM |
 | E1080 15 W/tile Performance | ~35 FP32 TFLOPS/W as printed | sustained low-V/f reading: ~0.75 GHz, ~169 TFLOPS/tile | near-threshold V on 04A |
 | LPNPU 88 TOPS @ <1.4 W | ~63 TOPS/W | same CIM route, easier | TOPS quoted at INT4 |
-| UHE = PTL P-core ST @ ~4.8 W | ~3× P-core PPW | 06E PPW + ~6% IPC; P9 bin gives clock parity | UHE IPC ≥ 1.06× Cougar Cove |
+| UHE = PTL P-core ST @ ~4.8 W | ~2.5–3× P-core PPW (assuming a P-core at ~12–15 W single-core turbo; general knowledge, S) | 06E PPW + ~6% IPC; P9 bin gives clock parity | UHE IPC ≥ 1.06× Cougar Cove |

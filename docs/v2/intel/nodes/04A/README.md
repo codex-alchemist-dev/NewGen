@@ -23,7 +23,7 @@ There is no standalone 04A page on `main`. The node is described only through th
 
 **Intel**
 - 18A is the first Intel node with RibbonFET (GAA) and PowerVia. Versus Intel 3 (same Arm sub-block): +25% performance at iso-voltage, −36% power at iso-frequency, 0.72x area. High-performance cell height 240→180 CH, high-density 210→160 CH. Source: Intel 18A details (Tom's Hardware).
-- 14A is the next node and uses High-NA EUV. Intel says production starts in 2026-era planning, with risk production on the roadmap around 2028. Current status must be rechecked before publishing.
+- 14A is the next node and uses High-NA EUV. Intel's stated timing is risk production in 2027 (ruling, Dec 15).
 - 10A (1 nm class): development starts late 2027. Intel has named no technologies for it.
 
 **TSMC**
@@ -49,11 +49,11 @@ Cell area is CPP × cell height, computed from the imec numbers. CPP stops scali
 
 **SRAM**
 - The stall is real. N5/N3 bitcell 0.021 µm², N2 0.0175 µm². That is about 17% smaller in one generation.
-- 22 nm SRAM bitcell is about **0.092 µm²** (Intel 22 nm, from memory, est.). That gives 0.092/0.0175 = **5.3x** SRAM density to N2.
+- 22 nm SRAM bitcell is **0.092 µm²** (Intel 22 nm HD disclosure). That gives 0.092/0.0175 = **5.3x** SRAM density to N2.
 
 ## 3. Checking the fp.py figures
 
-**Logic 85x vs 22 nm.** From memory (est.): Intel 22 nm HD logic ~16 MTr/mm², N2 ~313 MTr/mm² (TSMC). Ratio ~19x for 22 nm → N2.
+**Logic 85x vs 22 nm.** Intel 22 nm logic is **≈16.5 MTr/mm²** (Intel 22 nm disclosure); N2 ~313 MTr/mm² (TSMC public claim). Ratio ~19x for 22 nm → N2.
 - 85x therefore needs about **4.5x more** beyond N2.
 - imec's A3 path gives 3.25x cell-area over N2 (2038). If 04A gets a second CFET tier on top of A3 cells (est. up to ~2x more transistors per footprint), the sum is ~6.5x. That is the only published-roadmap route I can find that reaches 85x, and it lands after 2038.
 - **Verdict:** plausible only as a late-2030s / 2040s node with two CFET tiers. Speculative. Roadmap-anchored estimate ≈ 19x × 3.25x ≈ **62x** if 04A were only A3-cell plus a single tier.
@@ -114,8 +114,7 @@ The floorplan model's ZAM, fabric and 06E LP island numbers do not depend on 04A
 2. Is moving SRAM to a stacked tier (G1) acceptable on the 04A page, given it changes the Kache Kore tile?
 3. Replace the "GaN-Si / 3x thermal conductivity" claim with the backside diamond spreader (G2, speculative), or drop the thermal claim?
 
-## 7. Open items for the coordinator
+## 7. Open items
 
-- Check every "est." number above.
-- Confirm Intel 14A production timing (sources differ: "2026 production start" vs. "risk production 2028").
-- Confirm the 22 nm SRAM bitcell and 22 nm logic density from primary Intel 2012 disclosure.
+- Resolved (Dec 15): Intel 14A risk production 2027; 22 nm density and SRAM figures cite Intel's own 22 nm disclosures.
+- Still open: every remaining "est." number. Stacking: see STACKING.md section 7. Spreader calc: RULINGS-AND-SPREADER.md.

@@ -76,3 +76,22 @@ with 0.008 K/W ~1.65 kW (all with 30 C coolant). So the full 2 kW sustained need
 **CANON 2 kW case (coordinator ruling, Dec 15):** the full combo, i.e. V1 cooling dock (dry contact), 30 C coolant,
 0.004 K/W, blank-Si fill. B4 = **100.1 C sustained at 2 kW** (E1080 lower tier), so ~5 K under Tj max. This is the fp.py default
 for `unleashed2000`; the other dock presets stay only as sensitivity sweeps.
+
+## Variant: "VC-fin dock", pumpless (Francis idea, Dec 15) | G-leaning
+The whole dock radiator is one vapor chamber: an evaporator under the contact pad boils at ~1e5 W/m²K over 300 cm², and the
+fins are near-isothermal condenser surfaces. Francis's ruling: **flat, wick-driven loop** (a loop heat pipe, from the ROG
+vapor-chamber lineage), with no gravity tower. 2 kW wick capacity is G-leaning (spacecraft loop heat pipes are flown at kW scale).
+3D vapor chambers and thermosiphons are the precedent for the fins. The thermal gate is unchanged.
+Model: ambient = vapor temperature T_v = 25 + 2000/(h·A); lid-side resistance = contact->vapor R (0.001-0.002, S) + LHP
+0.0005 + CNT TIM 0.0003 K/W; blank-Si fill on.
+
+| Point | h (W/m²K) | A (m²) | T_v | R | B4 2 kW peak |
+|---|---|---|---|---|---|
+| **Base** | 80 | 2.0 | 37.5 C | 0.0015 | **95.1 C** (run; CPU 88.3, ZAM 79.4, photonic zone 66.6) |
+| Best corner | 100 | 2.5 | 33.0 C | 0.001 | 85.8 C (from runs) |
+| Mixed | 100 | 2.5 | 33.0 C | 0.002 | 95.4 C (from runs) |
+| Mixed | 60 | 1.5 | 47.2 C | 0.001 | 100.0 C (from runs) |
+| Worst corner | 60 | 1.5 | 47.2 C | 0.002 | 109.0 C (run) |
+
+Only the worst corner exceeds 105 C, and there it holds 105 C at ~1.88 kW sustained (T_v also falls with power).
+The base point beats the canon pumped dock (100.1 C) by 5 K.

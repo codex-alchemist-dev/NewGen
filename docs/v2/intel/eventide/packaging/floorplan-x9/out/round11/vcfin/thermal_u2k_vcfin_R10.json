@@ -1,0 +1,21 @@
+{
+ "u2k_vcfin_R10": {
+  "total_W": 1963.1,
+  "peak_C": 87.0,
+  "top_peak_C": 84.3,
+  "stack_max_C": 87.0,
+  "photonic_zone_max_C": 60.3,
+  "photonic_zone_mean_C": 58.2,
+  "lower_tier_peak_C": 86.8,
+  "min_C": 47.0,
+  "base_peak_C": 87.0,
+  "gpu_max": 87.0,
+  "compute_max": 80.2,
+  "zam_max": 71.8,
+  "kache_top_max": null,
+  "lpisland_max": 80.4,
+  "memctrl_max": 58.4,
+  "zam_stacks_W": 196.0,
+  "memctrl_W": 96.8
+ }
+}

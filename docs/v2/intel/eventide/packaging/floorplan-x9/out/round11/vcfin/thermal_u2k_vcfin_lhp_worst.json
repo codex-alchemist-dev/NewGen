@@ -1,0 +1,21 @@
+{
+ "u2k_vcfin_lhp_worst": {
+  "total_W": 1963.1,
+  "peak_C": 109.0,
+  "top_peak_C": 106.2,
+  "stack_max_C": 109.0,
+  "photonic_zone_max_C": 79.9,
+  "photonic_zone_mean_C": 77.0,
+  "lower_tier_peak_C": 108.8,
+  "min_C": 60.0,
+  "base_peak_C": 109.0,
+  "gpu_max": 109.0,
+  "compute_max": 102.2,
+  "zam_max": 93.1,
+  "kache_top_max": null,
+  "lpisland_max": 102.6,
+  "memctrl_max": 77.3,
+  "zam_stacks_W": 196.0,
+  "memctrl_W": 96.8
+ }
+}

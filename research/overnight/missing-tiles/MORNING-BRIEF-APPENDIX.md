@@ -222,3 +222,8 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 - V1 X7 ceiling is 1,100 W docked (2 kW is X9). Day: render 3 h at 1.1 kW, build 2 h, 70B serving 3 h (batch 32, 8k), office 4 h → 6.5 kWh package.
 - All proposals −36 %: C1 + C5 on serving −28 % (9,090 → 46,519 tok/s, 5.1×; C1 alone 1.6×), PW2 + A4 −4.9 %, H1 −2.5 %. Heat freed at the ceiling: X7 85 W (7.7 %), X9 137 W (6.9 %).
 - Rendering (half the day) has no proposal here; it belongs to Elementalist V2.
+- Summary of rounds 19-22 in one table: round22/34-DAY-BUDGETS-SUMMARY.md (memory is the lever at every tier: H2 phone, PH1-Z laptops, C1+C5 workstation).
+
+## Round 23: X7 at 1,100 W, first thermal number (round23/35-X7-1100W-THERMAL-ESTIMATE.md)
+- X9's Unleashed per-tile watts at X7's V1 tile counts (2 compute, 2 E1080, 6 ZAM stacks) sum to 1,112 W, matching V1's 1,100 W ceiling.
+- Canon VC-fin dock base 34.4 °C at 1.1 kW (vs 42.1 °C at 2 kW). Block peaks from B6c 2 kW rises: CPU block 80-87 °C, E1080 78-85, ZAM 70-76. Margin 18-25 K to Tj 105 °C; each compute tile could take ~160 W at 105 °C (upper case). No HotSpot run, no floorplan file touched; a drawn X7 layout would replace it.

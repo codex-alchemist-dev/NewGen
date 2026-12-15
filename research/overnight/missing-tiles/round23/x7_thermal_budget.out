@@ -1,0 +1,11 @@
+X9 unleashed2000 inputs sum: 1959 W (ZAM 192, MC 97)
+X7 same per-tile watts, 2 compute + 2 E1080, ZAM 6 stacks at 15.9 TB/s: 1112 W (ZAM 153, MC 77) vs V1 ceiling 1,100 W
+Dock base (T_vapor + P*R_chain): X9 2,000 W 42.1 C; X7 1,100 W 34.4 C (vapor 31.9 C)
+| Block | X9 2 kW (B6c, HotSpot) | local rise | X7 1.1 kW upper (rise held) | X7 lower (30 % crosstalk scaled) |
+|---|---|---|---|---|
+| CPU block (119 W / 43 mm2) | 94.7 | 52.6 | 87.0 | 79.9 |
+| E1080 | 92.5 | 50.4 | 84.8 | 78.0 |
+| ZAM | 83.3 | 41.2 | 75.6 | 70.0 |
+| MC | 66.4 | 24.3 | 58.7 | 55.4 |
+Margin to Tj 105 C at the hottest block: 18-25 K
+CPU block headroom (upper case): rise scales ~linearly with block watts -> 160 W per compute tile at 105 C (vs 119 W)

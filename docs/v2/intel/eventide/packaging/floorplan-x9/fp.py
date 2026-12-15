@@ -233,11 +233,11 @@ def cand_B3():
     top = H([L("io"), L("psm"), L("killers1", 0)], align="s")
     north = H([L("compute", 0), V([L("threaddirector"), L("kanvas2d")]), L("compute", 1)], align="e")
     south = H([L("compute", 2), L("hnpu"), L("compute", 3)], align="s")
-    centre = V([top, H([L("druid"), L("klangkerne")]), north, L("kachekore"), south])
-    wstrip = H([Gap(0.01, strip_h), L("display"), L("lpisland"), V([L("lpnpu"), L("gna")])])
+    centre = V([top, H([L("druid"), L("klangkerne")]), north, L("kachekore"), south], align="s")
+    wstrip = H([Gap(0.01, strip_h), L("display"), V([L("lpnpu"), L("gna")]), L("lpisland")])   # LP Island touches Kache (Francis)
     estrip = H([V([L("mfx"), L("bionzxr")]), L("ipu", 0, True), L("killers1", 1, True), Gap(0.01, strip_h)])
-    west = V([L("gpu", 0), wstrip, L("gpu", 2)])
-    east = V([L("gpu", 1), estrip, L("gpu", 3)])
+    west = V([L("gpu", 0), wstrip, L("gpu", 2)], align="e")
+    east = V([L("gpu", 1), estrip, L("gpu", 3)], align="s")
     return V([H([west, centre, east]), membank(list(range(8)))]), {}
 
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),

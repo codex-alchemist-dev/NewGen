@@ -1,0 +1,9 @@
+   10000/s/core  c=1 S=60 ns: util  0.22  p50   60.0  p99  152.8  p99.9  208.4 ns
+   10000/s/core  c=8 S=60 ns: util  0.03  p50   60.0  p99   60.0  p99.9   60.0 ns
+   10000/s/core  c=8 S=90 ns: util  0.04  p50   90.0  p99   90.0  p99.9   90.0 ns
+  100000/s/core  c=1 S=60 ns: util 2.23 -> unstable
+  100000/s/core  c=8 S=60 ns: util  0.28  p50   60.0  p99   60.0  p99.9   68.2 ns
+  100000/s/core  c=8 S=90 ns: util  0.42  p50   90.0  p99  103.0  p99.9  129.6 ns
+  300000/s/core  c=1 S=60 ns: util 6.70 -> unstable
+  300000/s/core  c=8 S=60 ns: util  0.84  p50   61.8  p99  154.4  p99.9  223.9 ns
+  300000/s/core  c=8 S=90 ns: util 1.26 -> unstable

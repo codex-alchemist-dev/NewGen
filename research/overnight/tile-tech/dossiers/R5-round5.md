@@ -10,3 +10,10 @@
 - **Precedent:** the hardware cursor plane (why the mouse pointer never lags), and NVIDIA Reflex 2 Frame Warp (camera only).
 - **V1 coverage:** extends XeLL Pro+. It doesn't touch the frame-gen choices.
 - **Verdict: PROPOSED.**
+
+## R5-2 · Director cores need a fast path at storm load (check C23)
+- With 372 cores, the decided ~8 director cores hold V1's <100 ns p99 up to ~100k scheduling events/s/core, provided each decision takes ≤60 ns.
+- At 300k/s/core (interrupt storms, thread-pool bursts) the tail grows to ~220 ns, and 90 ns decisions go unstable.
+- **Refinement of T2 Dispatch Ledger:** each director keeps per-class hardware run-queues. Routine wakeups (same class, same tile, idle core available) are served by the Ledger in ~10 ns without a director decision. Directors handle only migrations and DVFS/thermal calls, which cuts their load by an estimated 5–10× (assumption).
+- **Scaling:** the director count per SKU (decided) sets throughput. The Ledger keeps every SKU's tail under 100 ns.
+- **Verdict: PROPOSED.** Sim-backed requirement: ≤60 ns service plus a Ledger fast path.

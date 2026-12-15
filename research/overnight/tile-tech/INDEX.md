@@ -21,7 +21,7 @@ Columns:
 | D2 | LP Island | Per-core LDO rails | New | G | — |
 | E1 | Darkmont | Whisper NTV mode (~2–5× energy/op) | New | G | C17 |
 | T1 | HWTD | Two-Speed Foresight (LPNPU trains, director predicts) | Extends V1 HWTD + decided director cores | S | — |
-| T2 | HWTD | Dispatch Ledger (hardware run-queues) | Extends V1 HWTD | G/S | — |
+| T2 / R5-2 | HWTD | Dispatch Ledger fast path (keeps <100 ns p99 in storms; ≤60 ns director service) | Extends V1 HWTD + decided director cores | G/S | C23 |
 | T3 | HWTD | Context Vault | New | S | — |
 | T4 / R2-HWTD-1 / R3-2 | HWTD | Thermal Twin, one per director core | New | S | C10 |
 | A1' | AFFINITY | Jank Ledger (measured smoothness) | Extends V1 "smoothness first" | S | — |

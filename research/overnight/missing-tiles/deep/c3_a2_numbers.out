@@ -1,0 +1,8 @@
+UPI est: 576 Gb/s per link per direction, 4 links = 2.30 Tbps/dir; FOveros 448 Tbps is 194x
+1x L200-class 34 Tbps = 34 Tbps (15x UPI est.); 1 pJ/b -> 34 W 2 pJ/b -> 68 W 5 pJ/b -> 170 W
+1x L200-class 64 Tbps = 64 Tbps (28x UPI est.); 1 pJ/b -> 64 W 2 pJ/b -> 128 W 5 pJ/b -> 320 W
+2x L200-class 64 Tbps = 128 Tbps (56x UPI est.); 1 pJ/b -> 128 W 2 pJ/b -> 256 W 5 pJ/b -> 640 W
+LPE woken 50 Hz x 1 ms: 9.0 mW = 18% of Atom 0.05 W Supersaver
+LPE woken 100 Hz x 1 ms: 18.0 mW = 36% of Atom 0.05 W Supersaver
+LPE woken 200 Hz x 0.5 ms: 18.0 mW = 36% of Atom 0.05 W Supersaver
+Sensor hub (ISH/AOP class): ~0.1-0.5 mW continuous = 0.2-1% of budget

@@ -26,3 +26,6 @@ V1 framing to keep (verbatim): "One architecture. Now in your pocket." / "Two ra
 
 ## How it fits V1's Atom story
 All four land in tiles Atom already carries (LP Island, Killer S1, PSM), so the 14-tile count on 599HF does not change. That keeps V1's phone framing intact and only fills the table-stakes holes.
+
+## Power check for the sensor hub (A2), from c3_a2_numbers.out
+V1 Darkmont minimum is 0.18 W per core. If the LPE handles sensors by waking at 50-200 Hz for 0.5-1 ms bursts, that alone is 9-18 mW, i.e. **18-36% of the 599HF's 0.05 W Supersaver budget** (and that ignores wake/sleep overheads). A dedicated hub runs at ~0.1-0.5 mW continuous (0.2-1% of the budget). This is the strongest single number for adding A2 to Atom.

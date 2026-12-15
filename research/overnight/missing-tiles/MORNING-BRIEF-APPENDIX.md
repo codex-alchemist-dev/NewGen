@@ -210,5 +210,10 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 
 ## Round 20: Core Ultra 9 594H laptop day (round20/31-CORE-ULTRA-LAPTOP-DAY.md)
 - V1 70 Wh; runtimes exclude display and radios; no sleep power on V1. Work day 62.7 Wh (90 %); heavy day 87.6 Wh (125 %).
-- All proposals: −11.6 % work day, −13.5 % heavy (~1.5 h more office use). New top lever: PH1-Z, partial-array self-refresh on ZAM in sleep (full 512 GB refresh ~322 mW ≈ 4.8 Wh a night; saving −6.5 %). Trade-off: Francis's "stacks are never gated" rule (his call). Then C10 (S), CAM1, H1, C5 (heavy AI days), C1.
+- All proposals: −11.3 % work day, −13.3 % heavy (~1.5 h more office use). Top lever PH1-Z: full 512 GB ZAM refresh in sleep ~322 mW ≈ 4.8 Wh a night. Route (a), which keeps the never-gate rule: decided 06E-M cells retain ≥10× JEDEC + temperature-compensated refresh (tile-tech C18/C29/C65) → ~32 mW, −6.2 %. Route (b), partial-array refresh, only if (a) falls short and Francis allows it. Then C10 (S), CAM1, H1, C5 (heavy AI days), C1.
 - LLM per token on the laptop: 52.7 → 14.2 mJ with H1 + C1 + C5.
+
+## Round 21: X9 599HKX laptop day (round21/32-X9-LAPTOP-DAY.md)
+- V1 70 Wh, Efficiency 5.7 W. Battery day 93 Wh (133 %); sleep alone is 19.4 Wh (28 %) because 2 TB ZAM self-refresh draws 1.29 W, 2.6× V1's 0.5 W Supersaver floor. Lid-closed: ~2.3 days to empty, ~22 days with route (a).
+- PH1-Z (a) (06E-M ≥10× retention + temperature-compensated refresh, all data kept; fits "Stacks are never gated (Francis): DVFS keeps the full capacity" as written) saves 17.4 Wh (−25 %). All proposals −29 %.
+- New flag: floorplan ZAM idle 0.80 W × 8 = 6.4 W exceeds V1's 5.7 W Efficiency package. Needs a low-power active idle on battery (stacks stay powered), or V1's 5.7 W excludes memory (open).

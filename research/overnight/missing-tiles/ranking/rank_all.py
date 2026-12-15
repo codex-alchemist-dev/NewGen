@@ -59,7 +59,7 @@ rows=[
 ("XB2","Display-stream AV2 encoder for XCD-LED (link question open)","r14",2.5,4,2.0,0.6),
 ("XB4","Hexa RAW 6-channel path in IPU 8.2 (alpha0)","r14",2.0,5,1.0,0.7),
 ("XB6","Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose","r14",1.5,6,0.5,0.8),
-("PH1-Z","Partial-array self-refresh on ZAM in sleep (laptops; 512 GB full refresh ~322 mW, r20)","r7,r20",3.0,3,0.5,0.6),
+("PH1-Z","Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20)","r7,r20",3.0,3,0.5,0.6),
 # withdrawn r18: ("XB7","Ruby-lifetime chassis thermometer","r14",0.8,3,1.0,0.4),
 ]
 # v2-docs cross-check (Dec 16, read-only): N = new, E = extends a kept V2 decision, D = already decided (dropped from ranking)
@@ -68,7 +68,7 @@ STATUS={"A4+PW2":"E foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine
 "ST1":"E elementalist/game-compression.md (kept engine)","R1-R7":"E foveros-2/PROPOSED-TECHNOLOGIES.md #7 Lane spare map covers R5 sparing","P1":"E elementalist/final-sweep.md kept GPU confidential computing",
 "TH1":"E nodes/06E/TECH-PROPOSALS.md #3 Island Sense Mesh","A7":"E elementalist/api-feature-audit.md kept late-warp + beam-raced slice warp","C7":"E nodes/06E/TECH-PROPOSALS.md #1 Vault Ferro (NV flops)",
 "P3":"E elementalist/final-sweep.md kept MIG-style partitioning","XB1":"E elementalist/api-feature-audit.md kept beam-raced slice warp on the display tile",
-"DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","C5":"E elementalist/targets.md kept feed-gap fix: Logic in the ZAM base die","P4":"E nodes/14A-E/tech-roster.md approved UCIe 1.1 48G (Klangkerne/PSM to photonic base)"}
+"DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","PH1-Z":"E research-overnight/tile-tech C18/C29/C65 (06E-M retention requirement; 06E-M ZAM cells kept in elementalist/targets.md)","C5":"E elementalist/targets.md kept feed-gap fix: Logic in the ZAM base die","P4":"E nodes/14A-E/tech-roster.md approved UCIe 1.1 48G (Klangkerne/PSM to photonic base)"}
 rows=[r for r in rows if not STATUS.get(r[0],"N").startswith("D")]
 
 out=[]

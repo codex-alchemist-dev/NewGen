@@ -1,0 +1,24 @@
+## X9 laptop day on battery (sleep 15.0 h, office 4.0 h, calls 1.0 h, video 1.0 h, llm 1.0 h; 40,000 tokens; rest on adapter/dock)
+| Activity | Wh (V1 + model) | share |
+|---|---|---|
+| office | 40.00 | 43% |
+| sleep | 19.41 | 21% |
+| calls | 12.60 | 14% |
+| video | 10.80 | 12% |
+| llm | 10.39 | 11% |
+| **Total** | **93.2** | 133% of 70 Wh |
+
+| Proposal | Wh/day | % of battery |
+|---|---|---|
+| PH1-Z(a) 06E-M >=10x JEDEC retention + TCSR, all 2 TB kept (tile-tech C18) | -17.39 | -24.8% |
+| C10 attention dimming (S) | -1.40 | -2.0% |
+| H1 ZAM row-grain activation, background traffic | -0.65 | -0.9% |
+| CAM1 in-chassis webcam port | -0.56 | -0.8% |
+| C5 GEMV in kept ZAM base-die logic | -0.31 | -0.4% |
+| C1 KV eviction + Kache placement | -0.12 | -0.2% |
+| **All** | **-20.4** | -29.2% |
+
+Sleep alone: 19.3 Wh over 15 h = 28% of the pack (V1 Supersaver floor is 0.5 W; ZAM SR 1.29 W is 2.6x it). With (a): 1.93 Wh.
+PASR alt (b), 32 GB live: 19.0 Wh saved; needs Francis's ruling.
+Lid-closed days before 0 % from full: V1-style 2.3 days; with (a) 21.6 days.
+Active-idle check: floorplan ZAM idle 6.4 W (8 x 0.80) alone exceeds V1 Efficiency 5.7 W package power -> ZAM needs a low-power active idle on battery, or V1's 5.7 W excludes ZAM (open).

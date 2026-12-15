@@ -62,7 +62,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 16 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | r8,r14 | 1.5 | 4 | 0.5 | 0.95 | 1.90 | N |
 | 17 | C10 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | r1,r18 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | N |
 | 18 | CAM2-4 | Genlock, S-Log3 preset, APV codec | r8 | 1.5 | 4 | 0.5 | 0.9 | 1.80 | N |
-| 19 | PH1-Z | Partial-array self-refresh on ZAM in sleep (laptops; 512 GB full refresh ~322 mW, r20) | r7,r20 | 3.0 | 3 | 0.5 | 0.6 | 1.80 | N |
+| 19 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | r7,r20 | 3.0 | 3 | 0.5 | 0.6 | 1.80 | E |
 | 20 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | r7,r10 | 2.0 | 6 | 1.0 | 0.8 | 1.60 | N |
 | 21 | P2 | Secure biometric mode on LPNPU | r5 | 1.5 | 4 | 0.5 | 0.8 | 1.60 | N |
 | 22 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh) | r10,r18 | 2.0 | 3 | 0.5 | 0.7 | 1.40 | N |
@@ -142,7 +142,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 37 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.93 |
 | 38 | C10 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
 | 39 | CAM2-4 | Genlock, S-Log3 preset, APV codec | 0.90 |
-| 40 | PH1-Z | Partial-array self-refresh on ZAM in sleep (laptops; 512 GB full refresh ~322 mW, r20) | 0.90 |
+| 40 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.90 |
 | 41 | CAM5 | Per-pixel night-video denoise | 0.88 |
 | 42 | P2 | Secure biometric mode on LPNPU | 0.80 |
 | 43 | DSP3 | Display-pipe scaler/colour engine | 0.80 |

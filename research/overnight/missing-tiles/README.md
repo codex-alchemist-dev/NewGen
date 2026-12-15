@@ -80,3 +80,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round18/`: C1 re-run against the kept XMX5 paged-KV engine (`c1_rerun.py`) and speculation loop 2 on the 10 lowest-confidence new items (`28-SPECULATION-LOOP-2.md`, `loop2_model.py`): 3 withdrawn, 7 upgraded or re-scoped.
 - `round19/`: Atom Ultra 9 599HF day-in-the-life energy budget (`day_model.py`, `30-ATOM-ULTRA-DAY-IN-THE-LIFE.md`); brief consistency log in `round18/29-BRIEF-CONSISTENCY.md`.
 - `round20/`: Core Ultra 9 594H laptop day budget (`laptop_day_model.py`, `31-CORE-ULTRA-LAPTOP-DAY.md`).
+- `round21/`: X9 599HKX laptop day on battery (`x9_day_model.py`, `32-X9-LAPTOP-DAY.md`).

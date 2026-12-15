@@ -12,7 +12,7 @@
 
 | Proposal | Wh/day | % of battery |
 |---|---|---|
-| PASR Partial-array self-refresh on ZAM in sleep (PH1 idea extended to ZAM; 32 GB kept live) (R7 idea; see trade-off) | -4.528 | -6.47% |
+| PH1-Z(a) 06E-M ZAM cells retain >=10x JEDEC + temperature-compensated SR; all contents kept (tile-tech C18/C29/C65) (S; keeps never-gate rule) | -4.347 | -6.21% |
 | C10 Event-sensor attention dimming (5 % of screen-on time) (S) | -1.350 | -1.93% |
 | CAM1 In-chassis camera port instead of USB4/TB-class webcam link (A) | -0.840 | -1.20% |
 | H1 ZAM row-grain activation on background traffic (R4 ~18.6 % of ZAM I/O) | -0.837 | -1.20% |
@@ -21,9 +21,10 @@
 | H1(llm) ZAM row-grain activation on LLM decode traffic (R4) | -0.107 | -0.15% |
 | AUD1 Call beamforming on GNA (A) | -0.105 | -0.15% |
 | C10cost Event sensor always on (G) | +0.001 | +0.00% |
-| **All (C5 replaces H1 on LLM traffic)** | **-8.09** | -11.6% |
+| **All (C5 replaces H1 on LLM traffic)** | **-7.91** | -11.3% |
+| (alt) PH1-Z(b) partial-array self-refresh, 32 GB live; needs Francis's ruling on never-gate (not in total) | -4.528 | -6.47% |
 
-V1 62.7 Wh -> 54.6 Wh; left at bedtime 7.3 -> 15.4 Wh; = 84 min more office use.
+V1 62.7 Wh -> 54.8 Wh; left at bedtime 7.3 -> 15.2 Wh; = 82 min more office use.
 
 ## Heavy day (sleep 13.0 h, office 5.0 h, calls 2.0 h, video 1.0 h, llm 1.5 h, build 1.0 h, game 0.5 h; 150,000 LLM tokens)
 | Activity | Wh (V1) | share |
@@ -39,7 +40,7 @@ V1 62.7 Wh -> 54.6 Wh; left at bedtime 7.3 -> 15.4 Wh; = 84 min more office use.
 
 | Proposal | Wh/day | % of battery |
 |---|---|---|
-| PASR Partial-array self-refresh on ZAM in sleep (PH1 idea extended to ZAM; 32 GB kept live) (R7 idea; see trade-off) | -3.924 | -5.61% |
+| PH1-Z(a) 06E-M ZAM cells retain >=10x JEDEC + temperature-compensated SR; all contents kept (tile-tech C18/C29/C65) (S; keeps never-gate rule) | -3.767 | -5.38% |
 | C10 Event-sensor attention dimming (5 % of screen-on time) (S) | -1.650 | -2.36% |
 | C5 GEMV in the kept ZAM base-die logic (LLM decode) (S: 0.4 pJ/bit internal) | -1.173 | -1.68% |
 | CAM1 In-chassis camera port instead of USB4/TB-class webcam link (A) | -1.120 | -1.60% |
@@ -48,12 +49,10 @@ V1 62.7 Wh -> 54.6 Wh; left at bedtime 7.3 -> 15.4 Wh; = 84 min more office use.
 | H1(llm) ZAM row-grain activation on LLM decode traffic (R4) | -0.401 | -0.57% |
 | AUD1 Call beamforming on GNA (A) | -0.140 | -0.20% |
 | C10cost Event sensor always on (G) | +0.001 | +0.00% |
-| **All (C5 replaces H1 on LLM traffic)** | **-9.46** | -13.5% |
+| **All (C5 replaces H1 on LLM traffic)** | **-9.30** | -13.3% |
+| (alt) PH1-Z(b) partial-array self-refresh, 32 GB live; needs Francis's ruling on never-gate (not in total) | -3.924 | -5.61% |
 
-V1 87.6 Wh -> 78.2 Wh; left at bedtime -17.6 -> -8.2 Wh; = 98 min more office use.
+V1 87.6 Wh -> 78.3 Wh; left at bedtime -17.6 -> -8.3 Wh; = 96 min more office use.
 
 LLM per token (8B INT4, 32k ctx): V1 52.7 mJ; +H1 43.1; +C1 42.3; +C5 24.6; C5+C1 14.2 mJ.
 Sleep floor: V1-style full ZAM self-refresh 322 mW -> 15 h = 4.83 Wh (6.9% of 70 Wh); 2 TB X9 1288 mW.
-06E-M retention gain 1x: 512 GB SR 322 mW, 15 h 4.83 Wh; PASR saving 4.53 Wh
-06E-M retention gain 2x: 512 GB SR 161 mW, 15 h 2.42 Wh; PASR saving 2.26 Wh
-06E-M retention gain 4x: 512 GB SR 80 mW, 15 h 1.21 Wh; PASR saving 1.13 Wh

@@ -1,0 +1,21 @@
+{
+ "r11_ivr88_heaters": {
+  "total_W": 2641.2,
+  "peak_C": 122.5,
+  "top_peak_C": 110.0,
+  "stack_max_C": 106.2,
+  "photonic_zone_max_C": 122.5,
+  "photonic_zone_mean_C": 103.3,
+  "lower_tier_peak_C": 120.1,
+  "min_C": 54.9,
+  "base_peak_C": 122.5,
+  "gpu_max": 106.2,
+  "compute_max": 110.0,
+  "zam_max": 94.5,
+  "kache_top_max": 99.5,
+  "lpisland_max": 94.6,
+  "memctrl_max": 81.4,
+  "zam_stacks_W": 409.6,
+  "memctrl_W": 202.4
+ }
+}

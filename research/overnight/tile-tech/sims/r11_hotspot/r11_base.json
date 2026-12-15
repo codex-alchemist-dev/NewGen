@@ -1,0 +1,21 @@
+{
+ "r11_base": {
+  "total_W": 2345.7,
+  "peak_C": 100.7,
+  "top_peak_C": 100.7,
+  "stack_max_C": 98.8,
+  "photonic_zone_max_C": 85.3,
+  "photonic_zone_mean_C": 80.5,
+  "lower_tier_peak_C": 100.6,
+  "min_C": 54.1,
+  "base_peak_C": 100.6,
+  "gpu_max": 98.8,
+  "compute_max": 100.7,
+  "zam_max": 89.5,
+  "kache_top_max": 89.5,
+  "lpisland_max": 87.8,
+  "memctrl_max": 78.8,
+  "zam_stacks_W": 409.6,
+  "memctrl_W": 202.4
+ }
+}

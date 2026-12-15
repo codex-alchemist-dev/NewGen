@@ -1,0 +1,5 @@
+fast PD (C66)               : PHY  45.0 mW/stack, stack 155.0 mW, x8 1.24 W, exit ~18 ns
+A: drivers off, clock kept  : PHY  16.9 mW/stack, stack 126.9 mW, x8 1.02 W, exit ~20-50 ns
+B: bias off                 : PHY  14.1 mW/stack, stack 124.1 mW, x8 0.99 W, exit ~0.5 us
+Efficiency ZAM with C66: 1.76 W
+Efficiency ZAM with A: 1.55 W

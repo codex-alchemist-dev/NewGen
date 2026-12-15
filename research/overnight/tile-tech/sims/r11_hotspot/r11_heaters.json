@@ -1,0 +1,21 @@
+{
+ "r11_heaters": {
+  "total_W": 2451.7,
+  "peak_C": 117.8,
+  "top_peak_C": 103.7,
+  "stack_max_C": 100.1,
+  "photonic_zone_max_C": 117.8,
+  "photonic_zone_mean_C": 99.1,
+  "lower_tier_peak_C": 115.4,
+  "min_C": 54.2,
+  "base_peak_C": 117.8,
+  "gpu_max": 100.1,
+  "compute_max": 103.9,
+  "zam_max": 90.3,
+  "kache_top_max": 94.2,
+  "lpisland_max": 90.2,
+  "memctrl_max": 79.3,
+  "zam_stacks_W": 409.6,
+  "memctrl_W": 202.4
+ }
+}

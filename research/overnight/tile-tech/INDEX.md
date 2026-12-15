@@ -26,6 +26,8 @@ Columns:
 
 **Round 10 Supersaver ledger** (dossiers/R10-round10.md, C65): all battery-tagged proposals together come to ~248 mW, about half of V1's 0.5 W floor. ZAM self-refresh with 06E-M ≥10× retention is the biggest line (129 mW) and the one requirement the floor rests on. Efficiency mode (5.7 W): ZAM Fast Power-Down R10-1 cuts ZAM active idle 6.4 → ~1.8 W (C66).
 
+**Round 11 dock ledger** (dossiers/R11-round11.md, C67, HotSpot): 2 kW + ZAM 42 TB/s holds 100.7 °C only with IVR 97% + F1 rings + retention. Classic ring heaters make the photonic edge the hotspot at 117.8 °C, so F1 is critical on the dock as well as battery. Worst case (IVR 88% + heaters) 122.5 °C.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -73,6 +75,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | R5-1 | XeSS/Display | Event Overlay: event sprites on overlay plane at display rate (~4 ms click-to-feedback) | Extends V1 XeLL Pro+; uses decided overlay planes + HID path | S | C22 | both |
 | R5-3 | Klangkerne/SoRT | Audio Late-Latch: keep 128-smp IR updates, apply head-pose rotation + binaural decode in 32-smp sub-blocks with a 2 kHz IMU; motion-to-ear 6.4 → ~2.2 ms (~0.4 GMAC/s, ~0.4 mW) | Extends V1 Sonoral 6.4 ms (V1 has no sub-block pose path); wireless via XB6 pose back-channel ~5.2 ms with rotation on the SoC | G | C43, C44 | both |
 | R10-1 | ZAM | ZAM Fast Power-Down: precharge-style power-down with PHY lock kept, all stacks powered; 0.80 → 0.155 W/stack, exit ~18 ns (inside HWTD <100 ns); Efficiency-mode ZAM 6.4 → ~1.8 W | Not in V1 (no power-down or self-refresh text on the ZAM tile or hub pages); floorplan idle 0.80 W/stack | G | C66 | battery |
+| R11-1 | ZAM | Per-channel PHY sleep inside fast power-down (lane drivers off, stack clock kept): PHY 45 → 17 mW/stack, exit ~20-50 ns; Efficiency ZAM 1.76 → 1.55 W | Not in V1 | G/S | C68 | battery |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic | both |
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 | battery |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** | both |
@@ -97,7 +100,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | S3 | Klangkerne | Motion Cue (front/back) | Complements V1 photogrammetry HRTF (debt 03) | G/S | C64 | both |
 | S4 / S5 | Klangkerne | Room Fit; Sweet Spot Follow (crosstalk cancellation) | New | G | C51 | battery |
 | R2-AUD-1 | Klangkerne | Schroeder-adaptive crossover per zone | Extends V1 180 Hz Tiefton | G | C7 (V1 180 Hz confirmed) | both |
-| F1 | FOveros 2.0 | Wavelength Follow + Still Rings (tuning 0.2–1.6 fJ/bit) | Enables decided ~10 fJ/bit | S | C5 | both (battery-critical) |
+| F1 | FOveros 2.0 | Wavelength Follow + Still Rings (tuning 0.2–1.6 fJ/bit) | Enables decided ~10 fJ/bit | S | C5 | both (critical on both: battery C40, dock C67) |
 | F2–F4 / R3-5 | FOveros 2.0 | Topology Profiles; Comb Clock; Spare Colours; ring banks as cores | Extends V1 / decided fabric | S | C53 | both |
 | F5 | FOveros 2.0 | Comb standby seed (touches 0.5 W battery floor) | Question for Francis | S | C64 | battery |
 

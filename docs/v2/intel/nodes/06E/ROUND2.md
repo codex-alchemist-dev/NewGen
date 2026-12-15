@@ -115,3 +115,12 @@ Carry-over items that are newer generations on 06E (surpass list, section 2): it
 Open for Francis:
 - **EUV for 06E.** Options: A) TBD, as 14A-E; B) use High-NA (as 14A), which raises cost; C) DUV only for 06E. *Pick: A*, since 14A-E EUV is TBD and the 06E cost case depends on it.
 - **Turbo cells.** Options: A) drop them; B) keep a low-power equivalent; C) keep the max-frequency cell for the Druid tiles. *Pick: B.*
+
+## 6. Coordinator rulings on round 2 (Dec 15)
+
+- **Headline:** keep Francis's wording, with the scope footnote (docs only).
+- **Leakage:** write standby Ioff in pA/µm at a stated Vdd and temperature. The V1 pages that say "gate leakage" (XCD-LED) and "standby leakage" in nA/µm (Lunar) need matching wording. Those V1 page edits are not part of this PR. Raise them as a separate PR.
+- **SRAM:** 9.2× stays canon, marked speculative (S). 3.5× (0.026 µm² research cell against 22 nm) is the documented fallback. Docs only, not on the page.
+- **Headline features:** the pick in section 3, Q5 (signature SRAM, backside-power islands, stacked LP Island).
+- **"0.6 nm":** a marketing node name, never a physical length. The "0.6 nm effective gate pitch" on ILCE-0 is to be fixed (V1 page, separate PR).
+- **"+22% IPC":** on hold; the reframe goes to Francis.

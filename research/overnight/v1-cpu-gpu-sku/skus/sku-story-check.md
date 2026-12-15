@@ -16,7 +16,7 @@ Research only, not V2; numbers only. Script: `skus/sku-story-check.py.txt`, run 
 
 | # | Mismatch | SKUs | Already logged? |
 |---|---|---|---|
-| SS-1 | **"Total Cache" hero counts L3 only.** The hero "~N MB" and the "Total SRAM Cache (approx.)" row are the L3 sum (model `totalSRAM = l3Total + l3LPIsland`). They leave out the L0/L1/L2 that the same page totals in "Total L0 / L1 / L2 (approx.)". Examples: X9-599HKX hero ~56 MB vs L0–L3 ~472 MB; I9 ~12 vs ~98 MB; U9 ~20 vs ~100+ MB; A3 ~8 vs ~10 MB. | **all 107** | New |
+| SS-1 | **"Total Cache" hero counts L3 only.** The hero "~N MB" and the "Total SRAM Cache (approx.)" row are the L3 sum (model `totalSRAM = l3Total + l3LPIsland`). They leave out the L0/L1/L2 that the same page totals in "Total L0 / L1 / L2 (approx.)". Examples: X9-599HKX hero ~56 MB vs L0–L3 ~472 MB; I9 ~12 vs ~98 MB; U9 ~20 vs ~103 MB; X7 ~32 vs ~268 MB; A3 ~8 vs ~10 MB. | **all 107** | New |
 | SS-2 | **Subtitle cache ≠ hero cache.** The subtitle prints compute-tile L3 only; the hero adds LP Island L3: U-line 12 vs 20 MB, X7 24 vs 32, X9 48 vs 56. | 26 (20 U + 6 X) | L13 logged for X9 only; this extends it to 26 |
 | SS-3 | **HyperBOOST in the headline of a locked part.** The subtitle prints "(N GHz HyperBOOST)" while the table says "Overclocking: No — locked multiplier". Affected: 16 i500 (H/HX/F/T), 16 Ultra (U/H/HX/V), X7-577HX, X9-597HX. | 34 | DN-4 (adds: it's in the headline, not just the table) |
 | SS-4 | **"NPU" TOPS on parts with no NPU.** Core i500 badges "4/5 TOPS AI (NPU)" and hero "NPU AI TOPS 4–5", but the table has no NPU (HNPU 0, LPNPU 0). The number is the GNA alone. | 20 (all i500) | AI-5 context; the headline wording is new |

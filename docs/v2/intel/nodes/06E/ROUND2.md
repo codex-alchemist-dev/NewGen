@@ -155,7 +155,7 @@ Open for Francis:
 - Arithmetic: 0.30 × 0.25 = 7.5%, 0.30 × 0.35 = 10.5%. 0.35 × 0.25 = 8.75%, 0.45 × 0.35 = 15.75%, rounded to 9 to 16%.
 - The 25 to 35% clock share is an assumption, not a fetched figure. It needs a published source or a power model before it goes on a page.
 - gem5 does not give power, so the saving cannot be measured in the O3 sweeps. It is a model number.
-- Risk: the LC tank's recovery efficiency depends on its Q. At the bottom of the UHE clock range the recovery is smallest, so the saving is lower at the 2.6 GHz end.
+- Operating point: the recovery depends on the LC tank's Q. The saving is smaller at the bottom of the UHE clock range, at the 2.6 GHz end.
 - Not a total-power figure. The total saving is smaller after leakage and idle power are added.
 
 **Not re-proposed.** Media decode, background tasks and always-on sensing are fully specced in V1 (LPNPU, always-on media, GNA). Nothing from them is added here.

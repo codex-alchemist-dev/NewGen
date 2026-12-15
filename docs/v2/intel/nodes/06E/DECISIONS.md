@@ -31,11 +31,11 @@ Scope note: this log records discussion and decisions only. It carries no page s
 These came out of the page-plan round. None of them is decided until Francis confirms.
 
 - Panther Lake IPC baseline: Darkmont on 18A, not 14A. Replaces V1's "14A" mention.
-- Backside power named PowerDirect, with one lineage line back to PowerVia. Retires V1's "PowerVia 1.5" on 06E.
+- Backside power named PowerDirect, with one lineage line back to PowerVia. Replaces V1's "PowerVia 1.5" name on 06E.
 - FinFlex dropped as a name, since it is TSMC's.
 - Performance per watt: +54% vs 14A at node level, consistent with −35% power at equal performance.
 - Idle leakage: −61% vs 14A, quoted as a ratio.
-- Standby leakage quoted at 0.30 V and 25 °C, plus an 85 °C figure. V1's "under 0.3 nA/µm" retired.
+- Standby leakage quoted at 0.30 V and 25 °C, plus an 85 °C figure. V1's "under 0.3 nA/µm" is restated in pA/µm at stated conditions (the V1 value equals 300 pA/µm).
 - IPC: +22% at equal voltage and frequency, in product voice. The gem5 test continues in internal notes.
 - Lunar Eclipse core spec: max turbo 5.0 GHz, matching the top flagship SKU.
 - Retention: flip-flops resume in under 10 µs and hold under 1 µW per always-on island.

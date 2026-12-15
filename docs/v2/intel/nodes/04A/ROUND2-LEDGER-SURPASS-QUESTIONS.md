@@ -35,16 +35,16 @@ Each: precedent, numbers it buys, tag. "buys" is the effect on the X9 model.
 
 1. **Monolithic 2-tier logic (sequential low-temperature top tier).** Precedent: imec/Soitec top device below 525 °C, Ion 220 µA/µm, SS 72 mV/dec, 10-yr NBTI/PBTI at 125 °C. Buys: up to 2× devices per footprint, the base of the 85× logic route. **G** (device) / **S** (04A integration).
 2. **CFET (stacked n and p in one device).** Precedent: imec roadmap, CFET ~A7 (2033), cell area 1.89× N2 at A7 per imec CPP and height. Buys: the 85× logic path past A3. **G** (roadmap) / **S** (04A).
-3. **Backside power and backside signal.** Precedent: Intel PowerVia (18A), TSMC A16 Super Power Rail (2026). Backside signal is research. Buys: 18A cell height −25% (V-I: 240 to 180 CH). **G** for power, **S** for signal.
+3. **Backside power and backside signal.** Precedent: Intel PowerVia (18A), TSMC A16 Super Power Rail (2026). Backside signal is research. Buys: 18A high-performance cell height 240 → 180 CH (−25%). **G** for power, **S** for signal.
 4. **Ru local interconnect at M0.** Precedent: imec Ru lines, 16 nm pitch, 656 Ω/µm. Buys: lower M0 RC for the 2-tier cells. **G** (demo) / **S** (volume).
 5. **High-NA EUV for 14A and 04A.** Precedent: EXE:5200B installed for 14A (Dec 2025). Buys: single-exposure patterning at tight pitch, the basis for the 2-tier cells. **G**.
 6. **Hyper-NA EUV (next scanner generation).** No product. Buys: tighter pitch for the 2040s node. **S**.
 7. **2D channels on the 06E LP island first.** Precedent: complementary MoS2/WSe2 at 50 nm CPP, on/off > 1e5, 94% yield (imec/ASML/TSMC, 2026). Buys: lower leakage on the LP island. Integration gaps: transfer, contacts, doping. **S**; IRDS 2034, imec 2041.
 8. **Bonded diamond spreader.** Precedent: GaN-on-diamond bonding. Buys: 3× Si (450) at diamond fraction 0.16–0.35. **G** (3× Si route) / **S** (850, boundary resistance).
 9. **Stacked SRAM on a 06E base.** Precedent: AMD 3D V-Cache, TSMC SoIC, Foveros Direct. Buys: 04A stops carrying the SRAM (8 to 12× over N2 at 04A is avoided). Ruled: 06E base. **G**.
-10. **Gain-cell eDRAM for the 4 GB Kache tier.** Precedent: Intel 22 nm eDRAM (128 MB "Crystal Well", 2013), IBM POWER eDRAM in production. Buys: gain-cell is about 2–3× denser per bit than 6T SRAM (est., to verify at 04A), so 4 GB fits a smaller stacked tier. **G** (precedent) / **S** (04A density).
+10. **Gain-cell eDRAM for the 4 GB Kache tier.** Precedent: Intel Crystal Well (128 MB eDRAM L4 on 22 nm, 2013, from memory, to verify); IBM POWER eDRAM in production. Buys: gain-cell is about 2–3× denser per bit than 6T SRAM (est., to verify at 04A), so 4 GB fits a smaller stacked tier. **G** (precedent) / **S** (04A density).
 11. **Near-threshold logic and SRAM assist at 0.35 V.** Precedent: NTV research; SRAM redundancy and assist in production. Buys: energy/op ∝ V², 0.29× from 0.65 V to 0.35 V. **G** (research) / **S** (04A Vmin).
-12. **Wafer-to-wafer hybrid bond at 0.4 µm for same-size dies.** Precedent: imec/EVG 200 nm W2W (research). Buys: 0.4 µm pitch is about 225× the 1 µm connection density... (1/0.4² ÷ 1/1²) ≈ 6.25× the connections of 1 µm. **S**.
+12. **Wafer-to-wafer hybrid bond at 0.4 µm for same-size dies.** Precedent: imec/EVG 200 nm W2W (research). Buys: connection density scales as 1/pitch², so 0.4 µm gives (1/0.4²) ÷ (1/1²) ≈ 6.25× the connections of 1 µm. **S**.
 13. **Microfluidic cooling inside logic tiers.** Precedent: in-chip microfluidics shown in logic dies (Microsoft 2025, cited in V1-era notes). Buys: removes the stacked-tier heat cap (STACKING §3, R5). **S**.
 
 ## 3. Open questions for Francis (coordinator brings them over)

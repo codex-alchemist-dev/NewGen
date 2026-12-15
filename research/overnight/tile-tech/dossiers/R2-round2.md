@@ -50,3 +50,12 @@
 - A full-package RC twin needs ~0.4 GFLOP/s, so one director core can run it at 10 µs steps.
 - **Extension:** the twin's predicted per-core temperature drives the V8 Redline slot length directly. It shortens slots when the predicted overshoot crosses about 5 K (the overshoot values come from the C6 sweep).
 - **Verdict: KEEP.**
+
+## R2-ZAM-1 · Ramulator2 confirms the refresh cliff (check C11)
+- **Delivered bandwidth vs temperature:** 100% at ≤85 °C. At 95–105 °C only ~60% gets through. At 105–115 °C only ~18% gets through, and read latency is 4.5×.
+- **What this means for the locked B6c layout:** at the 42 TB/s peak the ZAM runs at 98.9 °C (floorplan round 14), so it would deliver ~25 TB/s. At the DVFS ~20 TB/s operating point the ZAM is cooler, so this matters mostly for the peak case.
+- **Proposals:**
+  1. **Cool Bank Steering** (refines Z2). The controller tracks per-stack temperature, stripes hot pages onto the coolest stacks, and issues REFpb only to banks with no queued requests (refresh-aware FR-FCFS). Naive per-bank refresh loses 55% at ×4, so the gain has to come from the scheduler.
+  2. **Thermal Fence.** HWTD caps ZAM DVFS so the hottest stack stays ≤95 °C. Losing ~20% of bandwidth is better than overrunning into the ~40% band.
+  3. **Ask the floorplan owner** whether the dock case can hold ZAM ≤85–95 °C at 42 TB/s.
+- **Verdict:** a real constraint for the coordinator and floorplan owner, backed by a sim. It doesn't change any decided number, because 42 TB/s stays a peak. It sets the temperature at which that peak is real.

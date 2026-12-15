@@ -31,6 +31,7 @@ for tid, t in cfg["tiles"].items():
         k = "compute" if tid == "compute" else ("gpu" if tid == "gpu" else tid)
         pg, pc, pu = w(G, k), w(C, k), w(U, k)
         if tid == "gpu": pg += f" +{G['grfl4_each']:g} base"; pc += f" +{C['grfl4_each']:g} base"; pu += f" +{U['grfl4_each']:g} base"
+    if tid == "kanvas2d": note = "size PROPOSED, awaiting Francis (V1 record ~4 mm²; parts-based 10.8)"
     if tid == "klangkerne": note = "SoRT hybrid-bonded on top (V1); see open item on SoRT count"
     L.append(f"| {t['name']} | {t['node']} | {n} | {sil:.1f} | {foot:.1f} | {pg} / {pc} | {pu} | {note} |")
     if t["node"] != "DRAM": tot[t["node"]] = tot.get(t["node"], 0) + sil * n

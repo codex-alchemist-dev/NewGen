@@ -10,8 +10,8 @@ Layout unchanged (B6c, LOCKED, 58.4 x 71.3 mm). Only the tile/node table and the
 | PSM EGP only, no Pluton | applied in round 14, then **REVERTED after audit 06**: tile is "PSM (CSME 2.0, Pluton 2.1 + EGP, vPro)", the V1 dual root of trust. Area and watts unchanged. |
 
 **14A-E area.** The model's 14A-E total is **384 mm²**, not ~359: MC 143.2, I/O 56.3, Killer S1 2 x 37.2, display 32.1, MFX 21.5,
-PSM 19.5, Klangkerne 18.0, 2DKR 10.8, GNA 8.7 (see `areas.md`). The ~25 mm² gap is about the size of 2DKR's growth (V1 ~4 -> 10.8,
-Francis) plus rounding. IPU is not in it.
+PSM 19.5, Klangkerne 18.0, 2DKR 10.8, GNA 8.7 (see `areas.md`). The ~25 mm² gap is about the size of 2DKR's growth (V1 ~4 -> 10.8 proposed, awaiting Francis;
+not a Francis number) plus rounding. IPU is not in it.
 
 | Case | Peak | E1080 | CPU | ZAM | MC | ZAM stacks W | MC W |
 |---|---|---|---|---|---|---|---|

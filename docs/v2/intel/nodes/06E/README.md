@@ -54,6 +54,28 @@ Framing and exact words matter as much as the specs. Quotes below are copied fro
 5. **Node name:** "0.6nm" is used on every page. The Druid text says 06E is "developed in parallel" with 04A, and Eventide says 06E and 04A "share the same metallization pitch". This is the bond-compatible metal rule in section 4.7.
 6. **Druid standby:** "<50mW (full Xe4E die)" is a number on the Druid page only. No other page uses it.
 
+## 1d. V2 core framing (proposed, pending coordinator and Francis)
+
+**Headline (Francis, Dec 15):** 06E is the world's first node built from the ground up for efficiency. Intel's A-series and TSMC's N-series are generational lineages that began and stay performance-first. Intel went back to the drawing board for 06E.
+
+Reconciling the V1 lines under this headline:
+- "#2 node" (ILCE-0): #2 in density, behind 04A (model: 85× logic and 12.3× SRAM for 04A, 60× and 9.2× for 06E). #1 in efficiency-first design.
+- "beyond any third-party foundry" (ILCE-0): still true under this headline, because it is about efficiency design, not density.
+- "developed in parallel" and "shared upper metal pitch with 04A" (Druid): the clean-sheet story is about the device and power choices. The metal pitch is a shared constraint for bonding (4.7), so the story should not claim a fully separate back end.
+
+**Precedent check (the claim needs this to be defensible).** Intel's 22FFL (IEDM 2017) was built for low power, with an ultra-low-leakage family ("sub-1 pA/µm", up to 75× leakage cut) and a 0.7 V supply. It is described as a "relaxed 14nm process", so it was derived from 14nm, not drawn from scratch. GlobalFoundries 22FDX (FD-SOI) is also low-power-first, but on a different substrate. So "first built from the ground up for efficiency" holds only if it is defined as: no performance-first ancestor, with efficiency as the first design goal at every layer. Francis or the coordinator should confirm the wording before it goes on a page. A safer line: "the first node drawn from the ground up for efficiency".
+
+## 4A. Clean-sheet choices (what an efficiency-first node does differently)
+
+Each choice is labelled G (grounded precedent), E (extrapolated), or S (speculative).
+
+1. **Device and Vt menu [G, V1 canon].** V1 Druid: "high-Vt variants", "longer gate lengths where timing closure permits". A clean-sheet menu is high-Vt by default, with a few low-Vt cells for timing. The 22FFL precedent shows three families (high-performance, low-power, ultra-low-power) on one node, so a three-tier menu is grounded in one shipped node.
+2. **Vdd range [E].** V1 claims "lowest operating voltage". The 4.6 energy curve should show the Vdd range the device is designed for, not only one point. The clean-sheet choice is to design the SRAM and logic to the same low Vdd, so no level shifters sit between them.
+3. **Leakage [G precedent, V1 number].** V1 gives "<0.3 nA/µm" (Lunar) and "below TSMC N5 at standby" (Druid). 22FFL reached "sub-1 pA/µm" on its ultra-low-leakage family, so the V1 number is in range of one shipped precedent. Use the number in V2, with the comparison as a footnote.
+4. **SRAM cell for low Vmin [S].** The 9.2× SRAM figure needs a cell far smaller than N2's (section 3). A clean-sheet cell would be designed for low Vmin from the start (for example a cell with read-stability assist, or a separate array rail, 4.2). 22FFL's HCC SRAM was a modified 14nm cell with Vmin about 440–490 mV, which shows what a low-Vmin cell costs. Must be true: a cell at about 0.010 µm² with Vmin at the target Vdd.
+5. **Metal stack [E].** Shared upper pitch with 04A (V1) is a bonding constraint (4.7), not a clean-sheet choice. A clean-sheet choice is a lower-capacitance lower stack for the efficiency logic, with the upper pitch fixed for bonding. Must be true: the lower-stack capacitance saving has to be measured against the bond pitch plan.
+6. **Body bias [G, V1 canon].** V1 Lunar and Druid use multi-Vt ABB. 22FDX and FD-SOI use body bias as a main tool, so the technique is grounded. The back-gate version in 4.4 is S.
+
 ## 2. Precedent, grounded
 
 - **Intel 18A RibbonFET (GAA)** [G]: 4 nanoribbons per device. Eight logic Vt (4 NMOS, 4 PMOS) across a 180 mV range by dipole work-function tuning. 18A vs Intel 3 at 1.1 V: +25% speed, −36% power, ~1.3× density (article says "about 30%", ~28% less area). At 0.75 V: +18% speed, −38% energy. Source: Tom's Hardware 18A technical article (fetched Oct 27 2026).

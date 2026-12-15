@@ -6,7 +6,7 @@ Status: proposal to the coordinator, from Francis's choice (Dec 15 13:34). Not m
 
 Stacked n/p CFET with atom-thin channels: MoS2 nFET over WSe2 pFET (WS2 as an alternative pFET). It is the successor to 14A's RibbonFET 2.
 
-**Proposed name:** "RibbonFET 3 / 2D CFET". The word "RibbonFET" continues the Intel line, and "2D CFET" says what changed. The coordinator picks the final name.
+**Proposed name:** "RibbonFET 3 / 2D CFET". The word "RibbonFET" continues the Intel line, and "2D CFET" says what changed.
 
 ## 2. Precedent (what exists today)
 
@@ -33,9 +33,16 @@ Anchor (from the 04A README, to verify): Intel 22 nm logic ≈16.5 MTr/mm² (Int
 |---|---|---|
 | CFET (2D channels), n over p in one footprint | ≈2.0× | Coordinator figure |
 | Backside power and signal, cell-height gain | ≈1.1–1.25× | Coordinator range |
-| Pitch scaling (CPP, M0) and DTCO track reduction | **needed: ≈1.8–2.05×** | Not yet derived; this is the open term |
+| 2D-specific CPP shrink (Lg ≈ 5–10 nm holds electrostatics; Si nanosheets stall near 12–14 nm) | ≈1.3× (CPP −25–30%) | Coordinator ruling; 2D-specific, not in the Si roadmap |
+| Hyper/High-NA metal pitch and DTCO track reduction | ≈1.4× | Coordinator ruling |
+| **Pitch × DTCO (the two rows above)** | **≈1.8× (1.3 × 1.4)** | Coordinator ruling; the key bet |
 
-Product check: 2.0 × (1.10 to 1.25) = 2.2 to 2.5×. To reach 4.5× the pitch and DTCO term must supply 4.5 / (2.2 to 2.5) = **≈1.8 to 2.05×**. That term is the least supported one: the imec roadmap goes from N2 to A3 in 3.25× total cell area (2038), so ~2× from pitch and DTCO after N2 is more than the published roadmap shows. **Shortfall to report:** if pitch and DTCO deliver only the roadmap's ~1.5×, the per-footprint total is about 3.3–3.8× beyond N2, i.e. about 63–72× vs 22 nm instead of 85×.
+Product check: 2.0 × (1.10 to 1.25) × 1.8 = **4.0 to 4.55×** beyond N2, against the 4.5× needed for 85×.
+
+- At the top of the cell-height range (1.25×), the product reaches 85× (≈4.55 vs 4.5).
+- At the bottom (1.1×), it gives about **76×** (85 × 4.0 / 4.5).
+
+So 85× holds as S at the upper end of the range, with the 2D-specific CPP shrink named as the key bet. Without the 2D CPP term (roadmap-only pitch and DTCO, ~1.5×), the total is about 3.3–3.8× beyond N2, or roughly 63–72× vs 22 nm.
 
 Tiers are **not** in this number. Monolithic tiers multiply on top as a per-footprint figure (section 5), and are kept separate.
 
@@ -59,12 +66,13 @@ Reading B, ruled by the coordinator. Native stacking in Francis's canon is logic
 
 ## 8. Rulings (coordinator, Dec 15 13:35)
 
+0. Name: "RibbonFET 3" as the brand, "2D CFET" as the descriptor.
 1. Sub-10 nm gate kept as a target, labelled S, citing Desai et al., *Science* 2016 (1 nm gate).
 2. Reading B for coexistence (section 5).
-3. 85× decomposed per footprint (section 4); the shortfall is reported, not hidden.
+3. 85× decomposed per footprint (section 4): holds as S at the upper end of the cell-height range, with the 2D CPP term as the key bet. The shortfall is reported, not hidden.
 
-## 9. Open (for the coordinator)
+## 9. Name and status
 
-- Name: "RibbonFET 3 / 2D CFET" is the proposal.
-- Ruling on Q4 reading (A or B above).
-- Whether the 85x decomposition is in scope for the page.
+- **Brand:** "RibbonFET 3", with "2D CFET" as the descriptor (coordinator ruling).
+- **Status:** S. The page must say "target" for the sub-10 nm gate and for the 85× figure.
+- **Key bet:** the 2D-specific CPP shrink (≈1.3×). If atom-thin channels do not hold electrostatics at Lg ≈ 5–10 nm, the 85× falls to about 63–72×.

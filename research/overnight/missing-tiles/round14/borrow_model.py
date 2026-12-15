@@ -6,7 +6,7 @@ G=1e9; T=1e12
 link=768*G
 print("== XB2: XCD-LED input (AV2 over eDP 2.5 over PCIe 6.0 x16x3)")
 w,h=15360,9600; hz=125_000; bpc=10; ch=3   # XCD-LED: "16K @ 125 kHz @ 10-bit"; AV2 carries a 3-ch frame, Meridian splits to 6 primaries
-raw=w*h*hz*bpc*ch
+raw=w*h*hz*bpc*ch   # 15360 x 9600 px x 125,000 Hz x 10 bit x 3 ch (XCD-LED page figures)
 print(f" raw 16K@125kHz 10-bit 3ch = {raw/T:,.0f} Tbps -> needs {raw/link:,.0f}:1 average over 768 Gbps")
 for content_hz in (240,1200):     # V1 iDP max refresh 1200 Hz; ASSUMPTION renderer delivers new frames at this rate
     new=w*h*content_hz*bpc*ch

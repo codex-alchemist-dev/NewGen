@@ -163,3 +163,7 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 - Read CRT-VR, XCD-LED, ILCE-0, wH105, Ceraluminesium, STARSCRAMMER on main (read-only); V1 grep over 137 Eventide pages first.
 - XB1 Puretone + Skip-Scan feeder (CRT-VR: "Intel Eventide brings the link and the scan silicon"); extends DSP3, pairs with A7. XB2 display-stream AV2 encoder for XCD-LED's "AV2 over eDP 2.5" input (553 Tbps raw; ~6.9:1 on new frames at 1,200 Hz). XB3 SDR->HDR stays software (XCD-LED says host-side). XB4 Hexa RAW spectral path in IPU 8.2 (V1 IPU is Bayer-only). XB5 = evidence for AUD2 (wH105 credits Klangkerne with driver-aware DSP). XB6 Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head-pose back-channel. XB7 ruby-lifetime chassis thermometer (optional, low).
 - Covered by V1: HRTF photogrammetry personalisation, LE Audio/Auracast. Already proposed: NFC (B4/F1).
+
+## Round 15: Atom package fit (round15/25-ATOM-PACKAGE-FIT.md)
+- V1: 12 x 10 mm, 13/14 tiles, only Klangkerne 18 + SoRT 7.2 mm² stated; tile-sizes.js boxes are render boxes (~430 mm² summed for 599HF), not used.
+- X9 parts-based areas scaled to Atom: 599HF 145 mm², A3 130 mm² vs ~89 usable; 14A-E = 104 mm². Adds +9.8 mm². 2-level stack 112 mm² still over; (a) 3-level (two 14A-E tiers ~56 + 06E/04A 43) fits at 63 %; (b) Atom-only re-node of 14A-E digital to 06E -> 107 mm², ~60 % with 2 levels. Heat ~0.08 W/mm², not a limit.

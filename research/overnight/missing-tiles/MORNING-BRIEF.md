@@ -32,10 +32,12 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 
 - **Cross-NewGen (round 14):** CRT-VR names Eventide as its "scan silicon": Puretone mapper + Skip-Scan dot packer in the Display Engine (XB1, link carries ~4.9 % of a 24K field at 226 Hz). XCD-LED expects AV2 over eDP 2.5: display-stream AV2 encoder, ~6.9:1 on new frames at 1,200 Hz, repeats as skip frames (XB2). α0 Hexa RAW (6-ch, 2.42 GB/frame) into IPU 8.2 (XB4). wH105 Wi-Fi 7 direct audio + head pose (XB6).
 
+- **Atom fit (round 15):** all proposed Atom adds = +9.8 mm² (+7 %), mostly inside existing tiles. The real constraint is V1's own 13-14 tiles (~130-145 mm² by X9-derived parts) on a 12 × 10 mm package (~89 mm² usable): Atom needs a stacked build, which V1 already uses (LPDDR6X, SoRT).
+
 **Full ranking of all ~53 live proposals:** `ranking/23-CONSOLIDATED-RANKING.md`. My top 5 there: B1, C2, A3+MF1, MF2+MF3, TH2.
 
 ## Withdrawn overnight
 "Doze" (V1 has Connected Standby), A2's standby %, panel self-refresh (V1 has Refresh On Demand), and ST1 as a separate engine (Elementalist V2 has one).
 
 ## Questions for Francis
-1. C1 logic in the Kache tier stack? 2. DLB in the HWTD for every family, or Xeon only? 3. Xeon-only new tiles (C3, C8, A1) in the product? 4. UCIe partner-chiplet port over FOveros? 5. Spare ZAM die per stack? 6. Phone chassis ≤3.3 K/W (Ceraluminesium back)? 7. Night-video denoise on the IPU's neural fabric or the LPNPU? 8. Claim Wi-Fi 8 / "6G-ready"? 9. Battery-backed persistence with ~1 Wh hidden below 0 %? 10. Should the 97 Druid-only SKUs (all but Xeon and Core Ultra HX) get the decoder IP (ST1b)? 11. XCD-LED link: AV2 payload over iDP 1.0, or add the eDP 2.5 the XCD-LED page names (XB2)?
+1. C1 logic in the Kache tier stack? 2. DLB in the HWTD for every family, or Xeon only? 3. Xeon-only new tiles (C3, C8, A1) in the product? 4. UCIe partner-chiplet port over FOveros? 5. Spare ZAM die per stack? 6. Phone chassis ≤3.3 K/W (Ceraluminesium back)? 7. Night-video denoise on the IPU's neural fabric or the LPNPU? 8. Claim Wi-Fi 8 / "6G-ready"? 9. Battery-backed persistence with ~1 Wh hidden below 0 %? 10. Should the 97 Druid-only SKUs (all but Xeon and Core Ultra HX) get the decoder IP (ST1b)? 11. XCD-LED link: AV2 payload over iDP 1.0, or add the eDP 2.5 the XCD-LED page names (XB2)? 12. Atom package: 3-level stack keeping nodes, or Atom-only re-node of 14A-E digital to 06E?

@@ -1,0 +1,45 @@
+== P9-599HF: 14 logic dies (+SoRT stacked)
+     19.5  PSM
+     18.0  Klangkerne (V1: 18 mm2, SoRT stacked)
+     17.5  I/O compact
+     16.7  Killer S1 compact
+     13.4  Druid D390
+     12.2  Display (2 ports)
+      8.7  IPU 8.2
+      8.7  GNA 5.0
+      8.5  LP Island (3 UHE + 6 LPE, V1 HF)
+      7.2  MFX 2 cores
+      5.0  BionzXR 1 core
+      4.0  LPNPU 88 TOPS
+      4.0  2DKR (V1 record ~4)
+      1.4  Thread Director (1 director core)
+  silicon 144.8 mm2 vs planar usable ~89 mm2 of the 120 mm2 package -> fill 163%
+  + all proposed Atom adds 9.8 mm2 (+6.8%) -> 154.6 mm2, fill 174%
+  14A-E share 103.8 mm2; 06E/04A share 41.1 mm2
+  2-level option: 14A-E base tier 111.6 mm2 under 06E/04A top tier 43.0 mm2 -> footprint 111.6 mm2 (126% of usable)
+== A3-533U: 13 logic dies (+SoRT stacked)
+     19.5  PSM
+     18.0  Klangkerne (V1: 18 mm2, SoRT stacked)
+     17.5  I/O compact
+     16.7  Killer S1 compact
+     12.2  Display (2 ports)
+      8.7  IPU 8.2
+      8.7  GNA 5.0
+      7.2  MFX 2 cores
+      6.7  Druid D310 (7 Xe4E)
+      5.0  LP Island (0 UHE + 6 LPE)
+      4.0  LPNPU 88 TOPS
+      4.0  2DKR (V1 record ~4)
+      1.4  Thread Director (1 director core)
+  silicon 129.6 mm2 vs planar usable ~89 mm2 of the 120 mm2 package -> fill 146%
+  + all proposed Atom adds 9.8 mm2 (+7.6%) -> 139.4 mm2, fill 157%
+  14A-E share 103.8 mm2; 06E/04A share 25.8 mm2
+  2-level option: 14A-E base tier 111.6 mm2 under 06E/04A top tier 27.8 mm2 -> footprint 111.6 mm2 (125% of usable)
+
+Phone power density check (ASSUMPTION ~8 W sustained peak on P9 HF): 8 W / 100 mm2 = 0.08 W/mm2, two orders below the X9 CPU 2-tier case (5.6 W/mm2), so stacking is thermally easy here.
+LPDDR6X (V1: 'Foveros-stacked directly on the Atom package') must also sit somewhere: on top of the logic stack (PoP-like) or beside it.
+
+== Ways to close it (P9-599HF + all adds; all ASSUMPTIONS, Francis's call)
+ (a) 3-level stack: 14A-E split into 2 tiers of ~56 mm2 + 06E/04A top 43 mm2 -> footprint ~56 mm2 = 63% of usable; LPDDR6X stays on top (PoP-like) or beside in the ~33 mm2 left
+ (b) Atom-only re-node of 14A-E digital logic to 06E: 14A-E 104 -> 42 analog/PHY + 14.5 06E logic; total 107 mm2 = 120% planar fill; with a 2-level stack ~60%
+     (b) conflicts with Francis's node rule (14A-E = analog/RF/PHY + unimportant non-scaling tiles) only if he wants the same node per tile across families; it is his call.

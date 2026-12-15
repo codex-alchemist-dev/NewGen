@@ -12,7 +12,7 @@ Labels used below:
 
 - **[GROUNDED]** Intel's public material names **14A** (risk production 2027, first node with High-NA EUV, PowerDirect backside power, "RibbonFET 2" with four stacked nanosheets). Source: Tom's Hardware, Intel 14A coverage (2026).
 - **[GROUNDED]** Intel 14A: 1.3x transistor density over 18A; 15–20% perf/W over 18A, or up to 35% lower power at the same performance; three standard-cell library heights; a wider Vt range.
-- **[GROUNDED, not found]** I found **no public Intel source for "14A-E"** in the Intel 18A, 18A-P, 18A-PT and 14A pages I read. The "extended yield variant with wider design rules" description is NewGen's own (V1 Eventide page). Treat every 14A-E number as NewGen's extrapolation until Intel publishes one.
+- **[CORRECTED Dec 15]** 14A-E is Intel's real variant (Francis: "literally those nodes"). Intel-side coverage (Wccftech, citing Ann Kelleher at SPIE 2024) gives 14A-E about **+5% performance over 14A**, with 14A-E targeted for 2027. The earlier line that no public source exists was wrong. 14A-P did not turn up in public material I searched; treat it as unverified until a source is found.
 
 ## 2. Precedent that the model can be checked against
 
@@ -76,7 +76,7 @@ Plausibility checks:
 
 ## 7. Checks on the V1 14A-E claims (coordinator)
 
-1. **Stat block "+62% perf/mm² vs 14A, −48% active power vs 14A"** sits in the Intel 14A-E section of the Eventide page. There is no source. A variant with wider rules gaining perf/mm² over its parent is unusual, so it needs a source or a re-label.
+1. **Stat block "+62% Perf/mm² vs 14A, −48% Active power vs 14A"** is NOT on the 14A-E card. It sits on the **04A** card (`Intel/Eventide/index.html`, "Tiles built on 04A ... HNPU +62% Perf/mm² vs 14A −48% Active power vs 14A +38% Max clock headroom"). The earlier note was wrong. The 04A-vs-14A claim is V1 framing to keep, not a 14A-E claim.
 2. **"+54% PPW vs Intel 14A, −61% idle leakage vs 14A, +22% IPC"** sits next to the 06E Low Power Island text on the same card. Check which node these figures describe.
 3. **2DKR area.** V1 Eventide page says ~4 mm². The floorplan (floorplan-x9.md) has 9.6 mm² on 14A-E (3.1 × 3.1 mm). One of them must change.
 4. **Hybrid-bond pitch 0.4 µm** on the Klangkerne page. See S3.
@@ -118,3 +118,159 @@ Francis's direction: in V2, anything can stack through Foveros 2.0 across nodes,
 - **Role 3: logic-on-logic cap.** A 14A-E tile can carry a stacked 04A or 06E tile on top, but the bond pitch and thermal limits (§6, S3) become the binding constraint. Must come true: a stacked-die thermal budget for a 14A-E base die, which is not yet modelled. Micron notes the base die is typically the hottest part of the stack, which is a real constraint.
 
 Downstream: the X9 floorplan and the Klangkerne and ZAM stack pages should show the stacking direction (which tile is the base), since the footprint is set by the base die (fp.py already models stacked tiles as footprint = top logic die).
+
+## 11. Re-anchored numbers (coordinator decision, Dec 15)
+
+Decision: **re-anchor** to Intel's published 14A figures instead of keeping NewGen extrapolations. 14A-E is Intel's node, so its numbers should come from Intel, with a stated haircut for the E variant's relaxed rules. Francis: 14A-E is cheap and reliable, and we place no important or size-scaling tiles on it. The method below supersedes the 16x / 4.4x / 0.22 values in §3 once approved.
+
+### Method
+
+1. **Logic density, 14A = 1.3 x 18A.** Grounded: Intel, 14A is 1.3x transistor density over 18A (Tom's Hardware, Intel 14A coverage).
+2. **Logic density, 18A vs 22 nm.** **Not published by Intel** (Intel and TSMC have not disclosed MTr/mm² for 18A in the sources I read). This is the single open input. Working value: **18A logic = 12x vs 22 nm (ASSUMPTION, to be confirmed).**
+3. **14A-E logic = 14A x (1 - h).** Haircut h for the relaxed rules is an assumption: **h = 10%**.
+   - 14A = 1.3 x 12 = 15.6x
+   - 14A-E = 15.6 x 0.90 = **14.0x** (provisional; replaces 16x)
+   - Coordinator's expectation was about 15x. 14.0x is within range; the gap is set by h.
+4. **SRAM.** Keep **4.4x** (the 18A HD cell, 0.021 µm² vs 0.092 µm² at 22 nm). Intel has not published a 14A cell area (grounded: no source found). A relaxed-rules cell would be larger, so 4.4x is optimistic; keep it and flag it until a 14A-E cell is published.
+5. **Switching energy from Intel's perf/W claims.**
+   - 14A vs 18A: "over 15% performance per watt" (grounded, Kelleher SPIE 2024). Energy at iso-perf factor = 1/1.15 = **0.87x of 18A**.
+   - 14A-E vs 14A: "another 5%" performance (grounded). Treated as ~5% perf/W for the energy factor (ASSUMPTION): 0.95x.
+   - 14A-E energy factor = E(18A) x 0.87 x 0.95 = **0.83 x E(18A)**.
+   - E(18A) vs 22 nm is **not published** (open input). The old model value of 0.22 for 14A-E implies E(18A) = 0.22 / 0.83 = 0.27 vs 22 nm. **Keep 0.22 as provisional** until E(18A) is set.
+
+### Table (re-anchored)
+
+| Factor | Old (model, §3) | Re-anchored | Basis |
+|---|---|---|---|
+| Logic density vs 22 nm | 16x | **14.0x** | 1.3 x 18A (12x assumed) x 0.90 |
+| SRAM density vs 22 nm | 4.4x | 4.4x (kept) | 18A HD cell; no 14A cell published |
+| Switching energy vs 22 nm | 0.22 | 0.22 (provisional) | 0.83 x E(18A); E(18A) unpublished |
+
+### Open inputs (for the coordinator)
+
+- 18A absolute logic density vs 22 nm (assumed 12x).
+- 18A absolute switching-energy factor vs 22 nm (implied 0.27 by the old 0.22).
+- Haircut h for 14A-E relaxed rules (assumed 10%).
+- 14A-P: not found in public material; do not cite until a source is found.
+
+### Downstream
+
+Logic area at 14.0x vs 16x: logic tiles grow by 16/14 = **+14%** (smaller than the +33% for a drop to 12x). The PHY and analog stay on the non-scaling rule (§4). Update fp.py tiles_x9.json 14A-E row, the ZAM/I/O/Killer S1/IPU/Display area pages, and every 14A-E power number on the energy factor once E(18A) is set.
+
+## 12. V1 framing (verbatim, Dec 15, per Francis via coordinator)
+
+Francis: framing and exact words matter as much as specs. Every V1 14A-E tagline, claim, stat and badge is quoted below with its file. V2 must stay consistent with these, or the conflicts in §12.3 must be settled first.
+
+### 12.1 Verbatim V1 text
+
+**Eventide overview card** (`Intel/Eventide/index.html`)
+- Hero: "Intel 04A · 0.4nm  Intel 06E · 0.6nm  Intel 14A-E" (14A-E has no nm figure; 04A and 06E do)
+- "Intel 14A-E Extended Mature Node" / "Battle-proven 14A for cost-optimal, reliable ancillary tiles"
+- "Process generation: 14A architecture, extended yield variant (14A-E)"
+- "RibbonFET generation: 3rd-gen RibbonFET with Backside Power Delivery"
+- "Extension differences: Wider design rules for higher yield; SRAMs optimized for density"
+- "Cost role: Most cost-efficient node on package; reduces BOM on non-critical tiles"
+- "Tiles built on 14A-E: MFX QuickSync, IPU 8.2, 2DKR, vPro/Pluton, Network I/O, SmartSound, Wake-on-Voice, Display partial logic"
+- Badge: "Mature · High-yield baseline"
+- Thread Director: "Process node Intel 14A-E (scheduler logic)"
+- 2DKR card: "2DKR · Intel 14A-E · Dedicated 2D Silicon"; "Process Intel 14A-E · ~4 mm²"
+
+**2DKanvas page** (`Intel/Eventide/GPU/2DKanvas/index.html`)
+- "Ancillary Tile · Intel 14A-E · 2DKR · Architecture Deep Dive"
+- "Intel 14A-E Modernised Blitter Engine"; "Sub-ms UI Latency"; "<1W Active"
+- "Die area ~4 mm² (Intel 14A-E)"
+- "By moving all 2D composition to a dedicated tile built on Intel 14A-E, the Eventide APU achieves something no competitor can: the desktop is completely invisible to the 3D GPU."
+
+**Memory controller / ZAM** (`Intel/Eventide/Tile/ZAM/index.html`)
+- "Intel 14A-E Controller"; "CONTROLLER SILICON · INTEL 14A-E PROCESS"
+- "The 14A-E process choice — rather than the 04A used for compute tiles — is deliberate: memory controllers are not frequency-bound workloads."
+- "14A-E efficiency process node"; "Process Intel 14A-E"
+
+**Klangkerne** (`Intel/Eventide/Tile/Klangkerne/index.html`)
+- "Intel 14A-E + 04A"; "18 mm² Base die · Intel 14A-E"; "7.2 mm² SoRT die · Intel 04A"
+- "joined by a Foveros 2.0 hybrid bond at 0.4 µm pitch"; "Foveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch"
+- "2.1B transistors" (on the base die)
+
+**GNA** (`Intel/Eventide/Tile/GNA/index.html`)
+- "Intel 14A-E (enhanced for minimum leakage)"; "14A-E process node for minimum leakage power and always-on viability"
+
+**IPU** (`Intel/Eventide/Tile/IPU/index.html`)
+- "Intel 14A-E (Lunar Lake / Meteor Lake era)"
+
+**MFX** (`Intel/Eventide/Tile/MFX/index.html`)
+- "MFX QuickSync Low-Power on Intel 14A-E is the architectural heart of efficient media consumption"
+- "MFX QuickSync Low-Power on 14A-E delivers up to 35% lower power consumption than Panther Lake's previous-gen QuickSync"
+- Chart: "1.85W PTL QuickSync (Previous Generation) · 1.2W MFX QuickSync LP (Intel 14A-E) · 1.15W BionzXR (Decode)"
+
+**Killer S1** (`Intel/Eventide/Tile/KillerS1/index.html`)
+- "Wireless · Killer SignalBoost S1 · Intel × OPPO · Intel 14A-E"
+- "The S1 re-engineers these OPPO innovations for Intel's 14A-E Eventide APU package"
+- "all converge in a single FOveros 2.0-integrated tile on Intel 14A-E"
+- "Package FOveros 2.0 Photonic Substrate Interconnect · Lightmatter photonic fabric · unified memory"
+
+**Display, I/O, PSM** (`Intel/Eventide/Tile/Display/index.html`, `.../IO/index.html`, `.../PSM/index.html`)
+- "Unified Display Engine · Intel 14A-E"; "One Controller. Six Displays. No Limits."
+- "I/O Controller · Intel 14A-E"; "Every Wire. Every Protocol. One Tile."
+- "Platform Security & Management · PSM Tile · Intel 14A-E"; "Security Beneath the Software"
+
+**Tile catalogue and sizing** (`Intel/Eventide/assets/tile-catalog.js`, `assets/tile-sizes.js`)
+- Catalogue taglines: MFX "Streaming, without the power tax."; GNA "The engine that never sleeps."; I/O "Every wire, every protocol, one tile."; PSM "Security beneath the software."; Killer "Eight bands. One intelligence."; IPU "201 megapixels. Zero compromise."; Display "One controller. Six displays. No limits."; 2DKanvas "Purpose-built 2D silicon. Zero shaders. Zero waste."
+- tile-sizes.js comment: "real 14A's headline advantage over 18A is power delivery (2nd-gen "PowerDirect" backside power), not raw density, which is why fabs keep I/O-class logic on cheaper/older nodes ... 14A-E (every ancillary tile ...) is the least dense and sized up accordingly."
+- Code: `NODE_DENSITY = { "04A": 1.0, "06E": 1.15, "14A-E": 1.4 }` with comment "least dense — every ancillary/fixed-function tile"
+
+**SKU pages** (`Intel/Eventide/SKU/*/index.html`, 107 files, generated by `scripts/generate-eventide-skus.js`)
+- "Lithography (Ancillary): Intel 14A-E · MFX, IPU, 2DKR, I/O, Klangkerne, PSM, Killer S1, Display, GNA"
+- "Base Die: 18 mm² · Intel 14A-E"; "Node: Intel 14A-E" (2DKR); "IPU Version: Intel IPU 8.2 (Intel 14A-E)"
+
+**Adjacent V1 pages that name 14A (not 14A-E)** (`CPU/Darkmont`, `CPU/LunarEclipse`, `Intel/Eventide/index.html`)
+- "Darkmont on 06E delivers +22% IPC over the identical architecture on Panther Lake's 14A node"
+- "+54% PPW over Intel 14A" (06E card), "−61% Idle leakage vs 14A"
+- "+62% Perf/mm² vs 14A, −48% Active power vs 14A" (04A card)
+
+### 12.2 What V1 frames (to keep in V2)
+
+- 14A-E is a **cost and reliability** node: "cost-optimal, reliable ancillary tiles", "most cost-efficient node on package", "reduces BOM on non-critical tiles", "Mature / High-yield baseline".
+- It is **not** the performance node: 04A carries compute; 14A-E carries "every ancillary tile".
+- Its choice is **deliberate** for memory: "memory controllers are not frequency-bound workloads".
+- It is **least dense** (tile-sizes.js): the sizing model treats 14A-E as the least dense of the three nodes.
+
+### 12.3 Conflicts V2 must settle (coordinator)
+
+1. **Density.** V1 says 14A-E is "least dense" (tile-sizes.js, factor 1.4 vs 04A 1.0). The floorplan's node table says 14A-E is **16x** logic and **4.4x** SRAM vs 22 nm, which is denser than N3B (13x). The two cannot both stand. The re-anchored 14.0x (§11) is still denser than N3B, so it conflicts with "least dense" too.
+2. **Panther Lake's node.** V1 says Panther Lake runs on "14A" (Darkmont "on 14A", "Panther Lake's 14A node"). Public Intel material I have read says Panther Lake is on 18A, with 14A due in 2027. Needs a V1 fix or a justification.
+3. **Ancillary tile in the 2027 node.** V1 IPU badge "Intel 14A-E (Lunar Lake / Meteor Lake era)" dates 14A-E to older products. Those shipped on older nodes. Wording error or real claim; needs a fix.
+4. **2DKR area.** V1 says "~4 mm²" (2DKanvas page, Eventide index). Coordinator: the floorplan's 9.6 mm² is the current figure. V1 is stale.
+5. **Hybrid-bond pitch.** V1 says "0.4 µm pitch" (Klangkerne, twice). Intel's public Foveros Direct figure is "less than 5 µm" (press). Keep as a NewGen target and say so, or change.
+6. **Hero nm labels.** "Intel 04A · 0.4nm" and "Intel 06E · 0.6nm" carry nm figures; "Intel 14A-E" does not. Add one, or drop both.
+7. **Thread Director node.** The Eventide card says "Process node Intel 14A-E (scheduler logic)". The Thread Director page (`Intel/Eventide/Technology/ThreadDirector/index.html`) places the P-cores on 04A and names no node for the scheduler itself. Check which node the scheduler logic is on.
+
+### 12.4 Consistency rules for V2
+
+- Keep "cost-optimal, reliable ancillary tile" and "least dense" as the framing unless §12.3(1) is settled as "not least dense".
+- Keep the memory-controller rationale verbatim in spirit: "not frequency-bound".
+- Don't call 14A-E a performance node anywhere.
+
+### 12.5 Coordinator rulings (Dec 15)
+
+Rule: V1 wording is canon wherever a route can back it. Only real-world factual errors are corrected.
+
+1. **"Least dense"**: no conflict. It means least dense of NewGen's three nodes (14x < 60x < 85x). Keep the words.
+2. **Panther Lake's node**: V1 "14A" is a factual slip. Panther Lake ships on Intel 18A. V2 says 18A. Corrected in V2 text.
+3. **IPU "Lunar Lake / Meteor Lake era"**: unsettled. No route found that backs a 14A-E IPU in those products. Coordinator to decide.
+4. **2DKR area (~4 mm² in V1 vs 9.6 mm² in the floorplan)**: the coordinator has the 9.6 mm² figure as the current one, sized from V1 parts. Unsettled whether to change V1 or keep both. Coordinator to decide.
+5. **0.4 µm hybrid-bond pitch**: a NewGen design value, so V1 wording is canon. Intel's published figure (<5 µm, press) is noted here as a real-world reference, not a correction.
+6. **nm labels (04A 0.4nm, 06E 0.6nm, 14A-E none)**: unsettled. No route for a 14A-E nm value. Coordinator to decide.
+7. **Thread Director scheduler node**: unsettled. V1 Eventide card says 14A-E; ThreadDirector page places P-cores on 04A and names no node for the scheduler. Coordinator to decide.
+
+### 12.6 Coordinator rulings, round 2 (Dec 15)
+
+- **2DKR = 9.6 mm²** (sized from V1 parts in the floorplan). The V1 "~4 mm²" was a placeholder. Use 9.6 mm² in V2.
+- **Thread Director and IPU 8.2 move to 06E in V2** (Francis approved). Both leave the 14A-E tile list in V2. They stay on V1 pages as written.
+- **IPU era wording and nm labels**: waiting on the coordinator's ruling. Exact V1 quotes and options are in the coordinator message for this round.
+
+### 12.7 Coordinator rulings, round 3 (Dec 15)
+
+- **IPU era wording retired.** The IPU moves to 06E in V2, so the 14A-E line "Intel 14A-E (Lunar Lake / Meteor Lake era)" (`Intel/Eventide/Tile/IPU/index.html`) is retired. Record that real Meteor Lake and Lunar Lake IPUs sat on TSMC N6 and N3B-era SoC tiles, so V1's claim was a slip.
+- **V1 pages are not edited now.** V2 uses 9.6 mm² for 2DKR. V1 pages get updated when the V2 pages are written.
+- **nm label added.** 14A-E = "1.4nm-class", matching Intel's real 14A naming, alongside 0.4 nm (04A) and 0.6 nm (06E).
+- **Thread Director node = 06E in V2** (Francis approved). This supersedes both V1 statements (the Eventide card's "14A-E (scheduler logic)" and the ThreadDirector page's silence on the scheduler node).

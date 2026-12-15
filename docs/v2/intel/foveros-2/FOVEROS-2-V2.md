@@ -31,6 +31,27 @@ All figures marked TARGET are design targets, not measurements. Numbers that I c
 | SoRT hybrid-bonded on Klangkerne at 0.4 µm pitch, called "Foveros 2.0" | `assets/tile-catalog.js` | Mixes two things: a vertical bond and the photonic fabric. Flag for the coordinator |
 | Foveros 2.0 "photonic" and "hybrid bond" used interchangeably | ZAM, KillerS1, catalog | V2 should split these into two named layers (section 5) |
 
+## 2A. V1 framing (verbatim) and consistency
+
+Every V1 Foveros 2.0 line is in `V1-FRAMING.md` (182 unique lines, 130 files scanned, with file paths). V2 copy must stay consistent with these words. Key V1 wordings:
+
+- Name and identity: "FOveros 2.0 — FiberOptic-VEROS — is the result of a deep engineering collaboration between Intel and Lightmatter USA" (`Intel/Eventide/index.html`). Badge: "Silicon Photonic IP", "World-First Consumer", "PAM-8 · 1310nm".
+- Tagline on every SKU: "Replaces copper die-to-die links with on-package optical signaling" (107 SKU pages, the `Package Interconnect` row).
+- Headline claims: "448 Tbps aggregate photonic bandwidth", "0.08 pJ/bit (vs ~2.5 pJ/bit electrical)", "×31 Signal efficiency vs copper at bandwidth" (`Intel/Eventide/index.html`).
+- Hop and handoff: "FOveros 2.0 zero-copy · <8 ns" (`Intel/Eventide/GPU/Elementalist/index.html`), "Hardware cache coherency across all tiles via FOveros 2.0 · <2ns signalling · zero-copy CPU↔GPU↔NPU" (`scripts/generate-eventide-skus.js`).
+- Cross-die: "Cross-die bond FOveros 2.0 (no bridge chip)" (`Intel/Eventide/GPU/Druid/index.html`); "This is not SLI" (Elementalist).
+- SoRT bond: "Foveros 2.0 hybrid bond · ASSI 2.0 signalling, 0.4 µm pitch", "+38µm package height", "hybrid-bond handoff ... 0.02 ms" (`Intel/Eventide/Tile/KillerS1`, `Klangkerne`, `assets/tile-catalog.js`).
+- Physics framing: "Foveros 2.0 riding actual photons between tiles instead of electrons through copper" (`data/quotes.json`).
+
+### Conflicts V2 must resolve
+
+1. **"−70%" has three baselines.** Venusmont: "−70% latency vs DRAM". Solar Eclipse: "roughly 70% lower latency than DDR6 DRAM". Eventide index: "−70% Tile-to-tile latency vs Cu Foveros 1.0", and "~70% lower tile-to-tile signaling latency vs Foveros 1.0 copper". The first two compare against memory, the last two against tile links. V2 must name one baseline per claim.
+2. **Hop latency is stated three ways.** "<8 ns zero-copy" (Elementalist), "<2ns signalling" (SKU template), and "Foveros 2.0 at 0.4 µm pitch makes the two dies ... one" (Klangkerne, 0.02 ms handoff). V2 must state one hop figure per reach (section 6).
+3. **Vertical bond pitch.** V1 says 0.4 µm for the SoRT bond. TSMC SoIC is 6 µm (2025) and Foveros Direct is 9 µm (Clearwater Forest), 3 µm next. 0.4 µm is far finer than any shipping bond, so V2 must either give it as a target (SPECULATIVE) or move it to the 5A.1 pillar.
+4. **Photonic and vertical bond are mixed.** V1 calls the SoRT vertical bond "Foveros 2.0" and the cross-tile fabric "Foveros 2.0 photonic" with the same name. V2 splits these into two named layers (5.1 fabric, 5A.1 bond).
+5. **PAM-8 and "no SerDes".** V1 says "PAM-8 · 1310nm" (`Intel/Eventide/index.html`). Section 5.5 says no SerDes. Shipping parts serialise (M1000, 1,024 SerDes). V2 wording must be consistent with a serialised first generation and an unserialised target.
+6. **"Foveros 2.0 uses photons" is loose.** Speed comes from fewer conversion steps, not photon speed. V2 copy must say conversion overhead, not light speed.
+
 ## 3. Physics frame
 
 Hop latency = flight + conversion (E-O, O-E) + framing/FEC/CDR + serialisation + router.
@@ -43,7 +64,7 @@ Flight (group index from the research memo and ARCHITECTURE):
 Lateral crossover (CALC). Optical total = F + 7 ps/mm × L. Electrical total = P + 50 ps/mm × L, with F the optical fixed overhead and P the electrical PHY latency. Optical wins when F − P < 43 ps/mm × L. So:
 - If F ≤ P, optical wins at every distance.
 - Each 1 ns of F above P moves the crossover out by about 23 mm.
-- The electrical PHY P is the number to pin down. UCIe primers say single-digit ns as a target. ARCHITECTURE uses 1 to 2 ns as a coordinator target, not a measurement. **P has no sourced measured value yet.**
+- The electrical comparator P is now sourced as a bound: the UCIe SNIA SDC23 deck (slide 35) gives under 2 ns TX+RX, including the D2D adapter and PHY (FDI to bump and back), for both package types. That is a bound, not a PHY-only figure, so the true PHY number is at or below it. The earlier 1 to 2 ns number was a coordinator target and is replaced by this bound.
 
 Energy (CALC):
 | Item | Value | Note |
@@ -72,6 +93,7 @@ Photon energy at 1310 nm is 1.52e-19 J (CALC). A 1 fF receiver swing at 0.8 V is
 | Ayar Labs TeraPHY | 8.192 Tbps bidirectional per chiplet; end-to-end latency under 25 ns; 2:1 gearbox; 16 λ DWDM | Hot Chips 2025 deck (Stojanovic) | GROUNDED, vendor spec |
 | CPO shipping energy | 4.6 to 7 pJ/bit; ~10 ns per hop | research memo, simpletechtrend review of Nature Electronics 2026 | GROUNDED, secondary |
 | UCIe | single-digit ns target; 0.25 pJ/bit advanced package up to 2 mm; 5.2 Tb/s/mm | UCIe primer (ecrionix) | GROUNDED, spec target |
+| UCIe D2D latency | under 2 ns TX+RX incl. adapter and PHY; reach up to 2 mm advanced, 25 mm standard | UCIe SNIA SDC23 deck, slide 35 | GROUNDED, bound |
 | TSMC SoIC | 9 µm (2023), 6 µm (2025), 4.5 µm (2029); face-to-face 14,000 signals/mm² | Tom's Hardware, TSMC 2026 symposium | GROUNDED |
 | Intel Foveros Direct | sub-10 µm pitch, up to 10x microbump density; Clearwater Forest at 9 µm, next gen 3 µm; high-volume 1H 2026 on 18A | Intel tech brief (2025-11); Tom's Hardware | GROUNDED |
 | Hybrid bonding and thermal | Samsung claims >20% lower thermal resistance vs thermocompression; bond at 200 to 300 °C | Tom's Hardware, GTC claim | GROUNDED, vendor claim |
@@ -79,6 +101,11 @@ Photon energy at 1310 nm is 1.52e-19 J (CALC). A 1 fF receiver swing at 0.8 V is
 | Glass core substrates | Absolics mass production targeted end 2026 (slipped from 2024); Intel glass core Windows boot 2025; CTE 3 to 10 ppm/°C; TGV 6 µm at aspect ratio over 15:1; Georgia Tech 220 GHz at 0.3 dB; Intel CPO prototypes on glass (Rio Rancho) | Tom's Hardware glass roadmap; ECTC 2025 | GROUNDED for substrate; optical waveguide loss on glass not given |
 | Backside power | Intel PowerVia (search results only, not fetched) | Intel newsroom and Tom's Hardware search hits | Ships per search titles; no numbers pulled in this pass |
 | 3D stack thermal | Tasa paper: up to 5.6 to 9.4 °C peak reduction from bandwidth sharing, no absolute limits | arXiv 2508.07252 | partial. Need the full paper for absolute limits |
+
+**Hop model for the floorplan (replaces the 2.6 to 2.9 ns hop, pending the floorplan update):**
+- Optical lateral hop = F + 7 ps/mm × L (SiN) + router time, with F the fixed overhead (headline target 25 to 30 ps, unmeasured).
+- Electrical lateral hop = P + 50 ps/mm × L + router time, with P under 2 ns (SNIA bound).
+- Per-hop link time is tens of ps for optics at floorplan scales (2 to 10 mm). Router time then dominates. The floorplan must model router time separately.
 
 Gaps in precedent, explicitly: no shipping data on the receiverless detector, no measured laser wall-plug figure, no measured electrical PHY latency sourced here, no optical waveguide loss on glass, no sub-100 ps optical link anywhere in the sources.
 
@@ -149,7 +176,27 @@ Stacking is not limited to cache. Francis: anything can stack on 04A, and across
 
 Downstream: 04E and 04A stacking rules, the floorplan B3 layout (tiers, not just a flat plane), and the GPU compute tiles all need to use this pillar. The coordinator should route the stacking rules to those threads.
 
+## 5B. Energy target (Francis, Dec 15 2026)
+
+**Decision: keep 10 fJ/bit (0.01 pJ/bit) as the 1 Pbps fabric target, labelled SPECULATIVE.** At 1 Pbps that is about 10 W (CALC: 10^15 bit/s × 10^-14 J/bit). The alternatives on the card were 0.25 pJ/bit (about 250 W, UCIe-A class) and 0.08 pJ/bit (about 80 W, V1 claim).
+
+What must come true: a shared laser with low wall-plug loss, and about 200 Gb/s per wavelength (section 5.5). The modulator alone is about 5 fJ/bit at 200 Gb/s (CALC), so the laser sets the result.
+
 ## 6. The route to "always faster than electrical"
+
+**Decision (Francis, Dec 15 2026): option B, per-reach targets, with a deliberately impossible goal.** His words: "beat electrical's ass in latency by reducing E-O/O-E conversion to basically nothing. It's the only reason FO gets beat by silicon in these small ranges." And: "Yes, set an impossible goal. This is Eventide." So the target is aggressive on purpose. Headline target (coordinator, from ARCHITECTURE.md): about 25 to 30 ps total E-O/O-E overhead, so optics beat electrical from the first millimetre. Precedent is nanoseconds today (Ayar under 25 ns end-to-end; CPO under 10 ns per hop). The gap is recorded, not used to lower the goal.
+
+**Inventive route to the headline (each item needs what must come true):**
+1. **Direct drive from the last logic stage.** The modulator is driven straight from the final logic gate, with no SerDes and no driver chain. Must come true: modulator drive voltage and bandwidth compatible with core-voltage CMOS at 100 GHz class; no serialiser in the hop.
+2. **Receiverless landing.** A Ge detector bonded to the receiving gate (about 1 fF) swings the logic node directly. No TIA, no CDR. Must come true: responsivity and dark current at the gate; about 5,000 electrons per bit (CALC) reliably switching the node.
+3. **Pass-through light.** Tiles forward light without conversion and convert only at the endpoints. Must come true: pass-through loss budget across the package; a bypass per tile that adds no conversion.
+4. **Circuit hub through Kache Kore.** Predicted traffic gets a light path set up in advance, so there is no router on the path. Must come true: set-up time short against kernel launch; hub bandwidth at 16 TB/s GPU bisection.
+
+Fixed overhead budget: 25 to 30 ps is the sum of items 1 to 3 (ARCHITECTURE item 2 caveat: each needs a measured number). If the sum misses, the crossover rule in section 3 gives the distance where electrical wins again.
+
+
+
+
 
 Target bands, not one number (proposed):
 
@@ -194,6 +241,7 @@ The phrase "always" holds only if F ≤ P. Current precedent has F in the nanose
 - Tom's Hardware, glass substrate roadmap, `tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined`
 - UCIe primer (ecrionix) as cited in `initial-latency-research.md`. UCIe 3.0 overview: search result only, not fetched.
 - Tasa, arXiv 2508.07252 (partial; abstract only)
+- UCIe SNIA SDC23 deck (DasSharma), slide 35 KPI table, `snia.org/sites/default/files/2025-05/SNIA-SDC23-DasSharma-SoC-Construction-Using-UCIe.pdf`
 - NewGen V1 pages: `Intel/Eventide/index.html`, `Intel/Eventide/Tile/ZAM/index.html`, `Intel/Eventide/Tile/KillerS1/index.html`, `Intel/Eventide/assets/tile-catalog.js`
 
 Not verified in this pass: the optical circuit switching precedent in 5.2 (named generically, no source pulled); PowerVia numbers (Intel newsroom page failed to load); UCIe 3.0 spec text.

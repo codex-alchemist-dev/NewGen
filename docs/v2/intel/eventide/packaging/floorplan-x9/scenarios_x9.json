@@ -738,12 +738,12 @@
   "_doc": "Energy per bit moved (pJ/bit). DRAM side (stack core + IO) and controller side (PHY + controller). Coordinator note: DRAM I/O 1.5-3.5 pJ/bit.",
   "dram_pJ_per_bit": 1.2,
   "mc_pJ_per_bit": 0.6,
-  "stack_idle_W": 0.503,
-  "stack_selfrefresh_W": 0.101,
+  "stack_idle_W": 0.8,
+  "stack_selfrefresh_W": 0.161,
   "mc_idle_W": 0.8,
   "zam_package_fraction": 0.25,
   "zam_package_fraction_note": "Candidate E only: share of ZAM heat that still enters the package stack when in-stack micro-channels carry the rest straight to the coolant (assumption; Microsoft's 2025 in-chip microfluidics reported up to 3x better heat removal than cold plates).",
-  "capacity_note": "idle/self-refresh scaled x1.258 with the bigger ZAM die (Dec 15)"
+  "capacity_note": "Dec 15: idle/self-refresh scaled with capacity, 128 GB basis x2.0 for 256 GB/stack (2 TB); was x1.258 for 161 GB. Dynamic power is bandwidth-based (1.2 pJ/bit), unchanged."
  },
  "zam_fix_variants": {
   "_doc": "Unleashed ZAM heat checks. Dec 15: Francis rejected the 30 C 'normal dock' and there is no chiller; the only 2 kW cooling is the V1 cooling dock (dry contact, radiator loop ~40 C). Earlier chilled-loop results are void.",

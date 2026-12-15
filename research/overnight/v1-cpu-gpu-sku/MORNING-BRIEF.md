@@ -72,4 +72,4 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 
 ## What is still in flight
 
-Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next pass: a hero-numbers sheet for the 6 family flagships.
+Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Done: `skus/hero-numbers.md` (6 family flagships side by side). Next pass: a second verbatim sweep for numbers not yet cross-checked.

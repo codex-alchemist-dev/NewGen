@@ -51,6 +51,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Efficiency routes | `efficiency/backing-routes.md` | G/S routes for Druid 553 TOPS @3–5 W, E1080 15 W/tile, LPNPU 88 TOPS @<1.4 W, UHE parity @4.8 W |
 | CPU claim routes | `efficiency/cpu-backing-routes.md` | G/S routes for DP 720 ROB, V8 8.6–10 GHz, SPE 288 in a laptop, LPE 0.18 W, HWTD <100 ns |
 | GPU/RT claim routes | `efficiency/gpu-backing-routes.md` | G/S routes for Photonic Ray Mesh, 26.8× RT, 4-tile one GPU, 67,830 TOPS, 16 TMUs at 2× (not V1) |
+| Flagship hero numbers | `skus/hero-numbers.md` | The 6 family flagships side by side, one hero line each vs today's parts, caveats to know before quoting |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

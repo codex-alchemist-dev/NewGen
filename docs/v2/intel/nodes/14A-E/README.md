@@ -353,3 +353,10 @@ Format: V1 quote (file) | Intel public source | Gap.
 2. **"Up to 35% lower power" on MFX**. Intel's 35% is 14A vs 18A. Options: A) keep as a NewGen MFX target, labelled; B) replace with Intel's 14A-vs-18A figure and reword; C) drop it. **Pick: A**, labelled as a NewGen target with the method (1.2 W vs 1.85 W).
 3. **"3rd-gen RibbonFET"**. Options: A) keep the V1 wording; B) use Intel's "RibbonFET 2"; C) "RibbonFET 2 (3rd-gen NewGen naming)". **Pick: B.**
 4. **14A-E +5% performance**. Options: A) show it as Intel's "+5% performance over 14A"; B) show it as NewGen's +5% perf/W assumption; C) omit. **Pick: A**, with our perf/W use labelled separately.
+
+### 14.4 Coordinator rulings on section 14 (Dec 15)
+
+- **(a) "Battle-proven 14A" kept.** The product is set after 14A reaches volume production (risk production 2027, then years of volume before Eventide ships). V1 wording is canon wherever a route backs it. The route here is the timeline, so the wording stands.
+- **(b) RibbonFET naming.** Fix "3rd-gen" to Intel's "RibbonFET 2" for 14A.
+- **(c) MFX "up to 35%".** Kept as a NewGen figure. Wording must not read as Intel's 14A-vs-18A number. Use "NewGen MFX target" with the method (1.2 W vs 1.85 W on the chart).
+- **(d) +5% over 14A.** Shown as Intel's figure ("+5% performance over 14A, Intel, SPIE 2024"). NewGen's perf/W use of the same number stays a separate labelled assumption.

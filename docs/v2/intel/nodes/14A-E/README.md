@@ -249,3 +249,15 @@ Francis: framing and exact words matter as much as specs. Every V1 14A-E tagline
 - Keep "cost-optimal, reliable ancillary tile" and "least dense" as the framing unless §12.3(1) is settled as "not least dense".
 - Keep the memory-controller rationale verbatim in spirit: "not frequency-bound".
 - Don't call 14A-E a performance node anywhere.
+
+### 12.5 Coordinator rulings (Dec 15)
+
+Rule: V1 wording is canon wherever a route can back it. Only real-world factual errors are corrected.
+
+1. **"Least dense"**: no conflict. It means least dense of NewGen's three nodes (14x < 60x < 85x). Keep the words.
+2. **Panther Lake's node**: V1 "14A" is a factual slip. Panther Lake ships on Intel 18A. V2 says 18A. Corrected in V2 text.
+3. **IPU "Lunar Lake / Meteor Lake era"**: unsettled. No route found that backs a 14A-E IPU in those products. Coordinator to decide.
+4. **2DKR area (~4 mm² in V1 vs 9.6 mm² in the floorplan)**: the coordinator has the 9.6 mm² figure as the current one, sized from V1 parts. Unsettled whether to change V1 or keep both. Coordinator to decide.
+5. **0.4 µm hybrid-bond pitch**: a NewGen design value, so V1 wording is canon. Intel's published figure (<5 µm, press) is noted here as a real-world reference, not a correction.
+6. **nm labels (04A 0.4nm, 06E 0.6nm, 14A-E none)**: unsettled. No route for a 14A-E nm value. Coordinator to decide.
+7. **Thread Director scheduler node**: unsettled. V1 Eventide card says 14A-E; ThreadDirector page places P-cores on 04A and names no node for the scheduler. Coordinator to decide.

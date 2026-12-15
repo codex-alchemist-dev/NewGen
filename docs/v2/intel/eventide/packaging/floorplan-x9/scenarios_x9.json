@@ -14,19 +14,6 @@
    "sink_t_mm": 3,
    "r_convec": 0.2
   },
-  "dock_coldplate": {
-   "label": "Docked: bare die, liquid-metal TIM, copper micro-fin cold plate on the dock's liquid loop",
-   "ambient_C": 30,
-   "tim_um": 25,
-   "tim_k": 30,
-   "spreader": "copper",
-   "spreader_k": 400,
-   "spreader_t_mm": 2.0,
-   "spreader_side_mm": 100,
-   "sink_side_mm": 140,
-   "sink_t_mm": 6,
-   "r_convec": 0.008
-  },
   "laptop_quiet": {
    "label": "Laptop on battery: same vapor chamber, fans at low speed",
    "ambient_C": 35,
@@ -39,19 +26,6 @@
    "sink_side_mm": 140,
    "sink_t_mm": 3,
    "r_convec": 0.9
-  },
-  "dock_chilled": {
-   "label": "Docked, chilled loop: 20 C coolant, 0.004 K/W micro-channel cold plate",
-   "ambient_C": 20,
-   "tim_um": 25,
-   "tim_k": 30,
-   "spreader": "copper",
-   "spreader_k": 400,
-   "spreader_t_mm": 2.0,
-   "spreader_side_mm": 100,
-   "sink_side_mm": 140,
-   "sink_t_mm": 6,
-   "r_convec": 0.004
   },
   "module_laptop": {
    "label": "Memory module: own heat pipe + fin stack in the fan stream",
@@ -78,6 +52,45 @@
    "sink_side_mm": 140,
    "sink_t_mm": 6,
    "r_convec": 0.03
+  },
+  "dock_dry_r006": {
+   "label": "V1 cooling dock (dry contact): laptop vapor chamber lid->300 cm2 underside plate, TIM pad, dock radiator loop at 40 C (no chiller, 25 C room). ASSUMED lid->coolant 0.006 K/W (coordinator, range 0.006-0.010; coolant 35-45 C)",
+   "ambient_C": 40,
+   "tim_um": 25,
+   "tim_k": 30,
+   "spreader": "vaporchamber",
+   "spreader_k": 3000,
+   "spreader_t_mm": 1.0,
+   "spreader_side_mm": 140,
+   "sink_side_mm": 173,
+   "sink_t_mm": 2,
+   "r_convec": 0.006
+  },
+  "dock_dry_r008": {
+   "label": "V1 cooling dock (dry contact): laptop vapor chamber lid->300 cm2 underside plate, TIM pad, dock radiator loop at 40 C (no chiller, 25 C room). ASSUMED lid->coolant 0.008 K/W (coordinator, range 0.006-0.010; coolant 35-45 C)",
+   "ambient_C": 40,
+   "tim_um": 25,
+   "tim_k": 30,
+   "spreader": "vaporchamber",
+   "spreader_k": 3000,
+   "spreader_t_mm": 1.0,
+   "spreader_side_mm": 140,
+   "sink_side_mm": 173,
+   "sink_t_mm": 2,
+   "r_convec": 0.008
+  },
+  "dock_dry_r010": {
+   "label": "V1 cooling dock (dry contact): laptop vapor chamber lid->300 cm2 underside plate, TIM pad, dock radiator loop at 40 C (no chiller, 25 C room). ASSUMED lid->coolant 0.01 K/W (coordinator, range 0.006-0.010; coolant 35-45 C)",
+   "ambient_C": 40,
+   "tim_um": 25,
+   "tim_k": 30,
+   "spreader": "vaporchamber",
+   "spreader_k": 3000,
+   "spreader_t_mm": 1.0,
+   "spreader_side_mm": 140,
+   "sink_side_mm": 173,
+   "sink_t_mm": 2,
+   "r_convec": 0.01
   }
  },
  "scenarios": {
@@ -97,11 +110,11 @@
     20.81
    ],
    "kachekore": 7,
-   "lpisland": 1.5,
+   "lpisland": 0.78,
    "druid": 0.2,
    "hnpu": 4,
-   "lpnpu": 0.5,
-   "threaddirector": 0.5,
+   "lpnpu": 0.26,
+   "threaddirector": 0.26,
    "bionzxr": 1.0,
    "klangkerne": 0.6,
    "kanvas2d": 0.3,
@@ -132,11 +145,11 @@
     1.39
    ],
    "kachekore": 8,
-   "lpisland": 6,
+   "lpisland": 3.12,
    "druid": 1.0,
    "hnpu": 0.5,
-   "lpnpu": 0.5,
-   "threaddirector": 0.6,
+   "lpnpu": 0.26,
+   "threaddirector": 0.312,
    "bionzxr": 0.3,
    "klangkerne": 0.3,
    "kanvas2d": 0.4,
@@ -152,8 +165,8 @@
    "zam_TBps": 1.0
   },
   "unleashed2000": {
-   "label": "Unleashed 2,000 W docked, rebalanced to fit 2,000 W (4x E1080 at 275 W, CPU 476 W)",
-   "cooling": "dock_coldplate",
+   "label": "Unleashed 2,000 W docked (V1 cooling dock, dry contact, nominal 0.008 K/W, 40 C coolant)",
+   "cooling": "dock_dry_r008",
    "compute": [
     119,
     119,
@@ -167,11 +180,11 @@
     254.38
    ],
    "kachekore": 30,
-   "lpisland": 8,
+   "lpisland": 4.16,
    "druid": 2,
    "hnpu": 20,
-   "lpnpu": 1.4,
-   "threaddirector": 1,
+   "lpnpu": 0.728,
+   "threaddirector": 0.52,
    "bionzxr": 6,
    "klangkerne": 0.7,
    "kanvas2d": 0.5,
@@ -204,11 +217,11 @@
    "kachekore": 1.5,
    "zam_TBps": 0.05,
    "zam_active_stacks": 1,
-   "lpisland": 3,
+   "lpisland": 1.56,
    "druid": 1.0,
    "hnpu": 0,
-   "lpnpu": 0.5,
-   "threaddirector": 0.2,
+   "lpnpu": 0.26,
+   "threaddirector": 0.104,
    "bionzxr": 0,
    "klangkerne": 0.2,
    "kanvas2d": 0.3,
@@ -221,6 +234,76 @@
    "gna": 0.1,
    "grfl4_each": 0.0,
    "fabric_base": 1.0
+  },
+  "unleashed2000_r006": {
+   "label": "Unleashed 2,000 W docked (V1 cooling dock, dry contact, sweep 0.006 K/W, 40 C coolant)",
+   "cooling": "dock_dry_r006",
+   "compute": [
+    119,
+    119,
+    119,
+    119
+   ],
+   "gpu": [
+    254.38,
+    254.38,
+    254.38,
+    254.38
+   ],
+   "kachekore": 30,
+   "lpisland": 4.16,
+   "druid": 2,
+   "hnpu": 20,
+   "lpnpu": 0.728,
+   "threaddirector": 0.52,
+   "bionzxr": 6,
+   "klangkerne": 0.7,
+   "kanvas2d": 0.5,
+   "io": 8,
+   "display": 4,
+   "killers1": 2,
+   "psm": 0.5,
+   "ipu": 2,
+   "mfx": 1,
+   "gna": 0.2,
+   "grfl4_each": 20.62,
+   "fabric_base": 10,
+   "zam_TBps": 20.0
+  },
+  "unleashed2000_r010": {
+   "label": "Unleashed 2,000 W docked (V1 cooling dock, dry contact, sweep 0.010 K/W, 40 C coolant)",
+   "cooling": "dock_dry_r010",
+   "compute": [
+    119,
+    119,
+    119,
+    119
+   ],
+   "gpu": [
+    254.38,
+    254.38,
+    254.38,
+    254.38
+   ],
+   "kachekore": 30,
+   "lpisland": 4.16,
+   "druid": 2,
+   "hnpu": 20,
+   "lpnpu": 0.728,
+   "threaddirector": 0.52,
+   "bionzxr": 6,
+   "klangkerne": 0.7,
+   "kanvas2d": 0.5,
+   "io": 8,
+   "display": 4,
+   "killers1": 2,
+   "psm": 0.5,
+   "ipu": 2,
+   "mfx": 1,
+   "gna": 0.2,
+   "grfl4_each": 20.62,
+   "fabric_base": 10,
+   "zam_TBps": 20.0
   }
  },
  "memory_energy": {
@@ -235,10 +318,10 @@
   "capacity_note": "idle/self-refresh scaled x1.258 with the bigger ZAM die (Dec 15)"
  },
  "zam_fix_variants": {
-  "_doc": "Unleashed 2,000 W ZAM heat-fix runs (round 3, ZAM at 1.2 pJ/bit). Rounds 1-2 showed thermal pillars (-2.6 C), a split cold-plate zone (~0 C) and a 1 mm oxide trench in the base die (~0 C) do not help, so they are dropped here; see floorplan-x9.md.",
-  "w0_base": {
-   "label": "Unleashed, no fix",
-   "cooling": "dock_coldplate",
+  "_doc": "Unleashed ZAM heat checks. Dec 15: Francis rejected the 30 C 'normal dock' and there is no chiller; the only 2 kW cooling is the V1 cooling dock (dry contact, radiator loop ~40 C). Earlier chilled-loop results are void.",
+  "w6_dock_peak42": {
+   "label": "V1 cooling dock (dry contact), ZAM at full 42 TB/s peak",
+   "cooling": "dock_dry_r008",
    "compute": [
     119,
     119,
@@ -252,116 +335,11 @@
     254.38
    ],
    "kachekore": 30,
-   "lpisland": 8,
+   "lpisland": 4.16,
    "druid": 2,
    "hnpu": 20,
-   "lpnpu": 1.4,
-   "threaddirector": 1,
-   "bionzxr": 6,
-   "klangkerne": 0.7,
-   "kanvas2d": 0.5,
-   "io": 8,
-   "display": 4,
-   "killers1": 2,
-   "psm": 0.5,
-   "ipu": 2,
-   "mfx": 1,
-   "gna": 0.2,
-   "grfl4_each": 20.62,
-   "fabric_base": 10,
-   "zam_TBps": 20.0
-  },
-  "w2_chilled": {
-   "label": "Own heat path: chilled dock loop (20 C, 0.004 K/W)",
-   "cooling": "dock_chilled",
-   "compute": [
-    119,
-    119,
-    119,
-    119
-   ],
-   "gpu": [
-    254.38,
-    254.38,
-    254.38,
-    254.38
-   ],
-   "kachekore": 30,
-   "lpisland": 8,
-   "druid": 2,
-   "hnpu": 20,
-   "lpnpu": 1.4,
-   "threaddirector": 1,
-   "bionzxr": 6,
-   "klangkerne": 0.7,
-   "kanvas2d": 0.5,
-   "io": 8,
-   "display": 4,
-   "killers1": 2,
-   "psm": 0.5,
-   "ipu": 2,
-   "mfx": 1,
-   "gna": 0.2,
-   "grfl4_each": 20.62,
-   "fabric_base": 10,
-   "zam_TBps": 20.0
-  },
-  "w3_cap10": {
-   "label": "ZAM DVFS cap at 10 TB/s",
-   "cooling": "dock_coldplate",
-   "compute": [
-    119,
-    119,
-    119,
-    119
-   ],
-   "gpu": [
-    254.38,
-    254.38,
-    254.38,
-    254.38
-   ],
-   "kachekore": 30,
-   "lpisland": 8,
-   "druid": 2,
-   "hnpu": 20,
-   "lpnpu": 1.4,
-   "threaddirector": 1,
-   "bionzxr": 6,
-   "klangkerne": 0.7,
-   "kanvas2d": 0.5,
-   "io": 8,
-   "display": 4,
-   "killers1": 2,
-   "psm": 0.5,
-   "ipu": 2,
-   "mfx": 1,
-   "gna": 0.2,
-   "grfl4_each": 20.62,
-   "fabric_base": 10,
-   "zam_TBps": 10.0
-  },
-  "w6_chilled_peak42": {
-   "label": "Chilled dock loop, ZAM at full 42 TB/s peak",
-   "cooling": "dock_chilled",
-   "compute": [
-    119,
-    119,
-    119,
-    119
-   ],
-   "gpu": [
-    254.38,
-    254.38,
-    254.38,
-    254.38
-   ],
-   "kachekore": 30,
-   "lpisland": 8,
-   "druid": 2,
-   "hnpu": 20,
-   "lpnpu": 1.4,
-   "threaddirector": 1,
+   "lpnpu": 0.728,
+   "threaddirector": 0.52,
    "bionzxr": 6,
    "klangkerne": 0.7,
    "kanvas2d": 0.5,
@@ -397,5 +375,7 @@
   ],
   "v1_fabric_Tbps": 448
  },
- "gpu_split_note": "Dec 15: E1080 = logic die + 06E SRAM base die. 'gpu' = logic-die watts (92.5% of tile), 'grfl4_each' = base-die SRAM watts (7.5%). Tile total unchanged (e.g. 275 W at 2,000 W)."
+ "gpu_split_note": "Dec 15: E1080 = logic die + 06E SRAM base die. 'gpu' = logic-die watts (92.5% of tile), 'grfl4_each' = base-die SRAM watts (7.5%). Tile total unchanged (e.g. 275 W at 2,000 W).",
+ "energy_note_06E": "Dec 15 (coordinator): 06E efficiency-point energy ~0.052 (0.65x 04A) for always-on tiles; LP Island, LPNPU, Thread Director watts scaled by 0.052/0.1 = 0.52 from the previous hand-set values.",
+ "_doc_cooling_dec15": "2 kW cooling = V1 cooling dock (dry contact): no coolant enters the laptop; dock = big radiator loop (Francis). Coolant 40 C nominal (35-45 sweep = shift all temps by -5/+5 K, HotSpot is linear), lid->coolant 0.006/0.008/0.010 K/W (ASSUMPTION, coordinator)."
 }

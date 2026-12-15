@@ -91,7 +91,7 @@ class Spread(Box):
     """Row as wide as tile `ref`: first kid flush left, last kid flush right, the rest centred."""
     def __init__(s, kids, ref, align="c"): super().__init__(kids, align); s.ref = ref
     def size(s, S):
-        hs = [k.size(S)[1] for k in s.kids]; w = S[s.ref][0]
+        hs = [k.size(S)[1] for k in s.kids]; w = S[s.ref][0] if isinstance(s.ref, str) else (s.ref(S) if callable(s.ref) else s.ref)
         return max(w, sum(k.size(S)[0] for k in s.kids) + GAP * (len(s.kids) - 1)), max(hs)
     def place(s, S, x, y, out):
         W, Hh = s.size(S); ks = s.kids; sz = [k.size(S) for k in ks]
@@ -103,6 +103,13 @@ class Spread(Box):
             cx = x + (W - mw) / 2
             for i, k in enumerate(mid, 1):
                 k.place(S, cx, y + s._off(Hh - sz[i][1]), out); cx += sz[i][0] + GAP
+
+class MinH(Box):
+    """One kid, padded to at least height h (kid placed per align)."""
+    def __init__(s, kid, h, align="c"): super().__init__([kid], align); s.h = h
+    def size(s, S): w, h = s.kids[0].size(S); return w, max(h, s.h)
+    def place(s, S, x, y, out):
+        w, h = s.kids[0].size(S); s.kids[0].place(S, x, y + s._off(max(h, s.h) - h), out)
 
 def L(tid, i=0, rot=False): return Leaf(tid, i, rot)
 def zams(ids, vertical=False, rot=False):
@@ -183,7 +190,7 @@ def cand_F():
     fibre (Lightmatter / Ayar Labs / Celestial AI-style disaggregated memory). The compute package
     shrinks to logic only."""
     return V([logic_core(), PLATFORM_ROW()]), {"memory_side": {"kind": "fibre", "link_mm": 50,
-             "cool": {"laptop_vc": "module_laptop", "laptop_quiet": "module_laptop", "dock_coldplate": "module_dock"}}}
+             "cool": {"laptop_vc": "module_laptop", "laptop_quiet": "module_laptop", "dock_liquid": "module_dock"}}}
 
 def mem_side_cand():
     return V([zams([0, 1, 2, 3]), L("memctrl"), zams([4, 5, 6, 7])]), {}
@@ -260,13 +267,34 @@ def cand_B3():
     east = V([L("gpu", 1), estrip, L("gpu", 3)], align="s")
     return V([H([west, centre, east]), membank(list(range(8)))]), {}
 
+def cand_B4(gpu_tiers=2):
+    """Round 11b re-pack of B3 (coordinator rulings + Francis, Dec 15, after the stacking study):
+    Kache Kore leaves the top layer and becomes 4 x 06E SRAM tiers, one under each E1080; the E1080
+    logic is split across 2 tiers (half footprint) on its 06E SRAM base (Francis). The CPU rows keep
+    their B3 spacing (20.3 mm, the old Kache height), and the gap between them is filled with low-power
+    tiles. Off-package I/O (Killer x2, display, I/O, PSM) form the top edge row, which also carries the
+    Foveros 2.0 photonic E/O zone (coolest edge). ZAM bank stays at the bottom; the centre column takes
+    whatever width the ZAM row leaves after the two E1080 columns, so CPU tiles spread wider."""
+    cw = lambda S: 4 * S["zam"][0] + 3 * GAP - 2 * S["gpu"][0] - 2 * GAP
+    top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
+    north = Spread([L("compute", 0), V([L("threaddirector"), L("kanvas2d")]), L("compute", 1)], cw, align="e")
+    south = Spread([L("compute", 2), L("gna"), L("compute", 3)], cw, align="s")
+    fill = V([Spread([L("lpisland"), L("lpnpu"), L("hnpu")], cw), Spread([L("druid"), L("klangkerne"), L("mfx")], cw),
+              Spread([L("bionzxr"), L("ipu", 0, True)], cw)])
+    centre = V([north, MinH(fill, 20.34), south])            # 20.34 mm = B3 Kache height: CPU-row spacing kept
+    west = V([L("gpu", 0), L("gpu", 2)], align="e"); east = V([L("gpu", 1), L("gpu", 3)], align="s")
+    meta = {"kache_under_gpu": True, "gpu_tiers": gpu_tiers, "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
+    return V([top, H([west, centre, east]), membank(list(range(8)))]), meta
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
               "F": ("Fibre-attached memory module", cand_F),
               "oA": ("ORIGINAL Memory Spine (Kache base die, GPUs at corners)", cand_oA), "oB": ("ORIGINAL Central Hub (GPUs at corners)", cand_oB),
               "oC": ("ORIGINAL Quad Mosaic (split MC, GPUs at corners)", cand_oC),
               "B2": ("Central Hub, tightened (round 4)", cand_B2), "C2": ("Quad Mosaic, one MC, tightened (round 4)", cand_C2),
-              "B3": ("Central Hub, symmetric GPUs, memory at the bottom (round 5)", cand_B3)}
+              "B3": ("Central Hub, symmetric GPUs, memory at the bottom (round 5)", cand_B3),
+              "B4": ("B3 re-pack: Kache under the E1080s, 2-tier E1080, I/O + photonics top edge (round 11b)", cand_B4),
+              "B4_1t": ("B4 with single-tier E1080 (fallback)", lambda: cand_B4(1))}
 
 # ------------------------------------------------------------------ geometry helpers
 def bbox(rs):
@@ -312,18 +340,30 @@ def build(cfg, only):
             s = math.sqrt(area_rows["memctrl"][0] / 1.6); S2["memctrl"] = (s * 0.8, s * 2.0) if False else (math.sqrt(area_rows["memctrl"][0]), math.sqrt(area_rows["memctrl"][0]))
         if meta.get("split_kache"):
             n = meta["split_kache"]; a = area_rows["kachekore"][0] / n; s = math.sqrt(a); S2["kachekore"] = (s, s)
+        if meta.get("gpu_tiers", 1) == 2:   # E1080 logic split over 2 tiers: half the footprint
+            gw, gh = S2["gpu"]; S2["gpu"] = (gw / math.sqrt(2), gh / math.sqrt(2))
         rects = []; root.place(S2, MARGIN, MARGIN, rects)
         x0, y0, x1, y1 = bbox(rects); W, Hh = math.ceil((x1 + MARGIN) * 100) / 100, math.ceil((y1 + MARGIN) * 100) / 100
         for r in rects: r["name"] = f"{r['tid']}{r['inst']}" if (T[r["tid"]].get("count", 1) > 1 or (meta.get("split_kache") and r["tid"] == "kachekore") or (meta.get("split_mc") and r["tid"] == "memctrl")) else r["tid"]
         base = []
+        if meta.get("photonic_zone_tids"):
+            pzr = [r for r in rects if r["tid"] in meta["photonic_zone_tids"] and r["y"] < MARGIN + 0.01]
+            zx0, zy0, zx1, zy1 = bbox(pzr); meta["photonic_zone"] = dict(x=zx0, y=zy0, w=zx1 - zx0, h=zy1 - zy0)
         if meta.get("stack_kache_under"):   # original A: Kache Kore as a 2-layer base die under the CPU cluster
             grp = [r for r in rects if r["tid"] in meta["stack_kache_under"]]
             gx0, gy0, gx1, gy1 = bbox(grp); fp_area = (gx1 - gx0) * (gy1 - gy0)
             layers = math.ceil(area_rows["kachekore"][0] / fp_area - 1e-9)
             base.append(dict(name="kachekore", tid="kachekore", x=gx0, y=gy0, w=gx1 - gx0, h=gy1 - gy0, layers=layers))
             meta["kache_layers"] = layers; meta["kache_footprint"] = fp_area
+        ng = sum(1 for r in rects if r["tid"] == "gpu")
         for r in rects:
-            if r["tid"] == "gpu": base.append(dict(name=f"grfl4_{r['inst']}", tid="grfl4", x=r["x"], y=r["y"], w=r["w"], h=r["h"]))
+            if r["tid"] == "gpu":
+                base.append(dict(name=f"grfl4_{r['inst']}", tid="grfl4", x=r["x"], y=r["y"], w=r["w"], h=r["h"],
+                                 kache_share=(1 / ng if meta.get("kache_under_gpu") else 0)))
+                if meta.get("gpu_tiers", 1) == 2: r["tier2_frac"] = meta.get("gpu_tier2_frac", 0.4); r["stacked"] = True
+        if meta.get("kache_under_gpu"):
+            meta["kache_mm2_per_gpu"] = round(area_rows["kachekore"][0] / ng, 1)
+            meta["kache_tiers_per_gpu"] = math.ceil(area_rows["kachekore"][0] / ng / (S2["gpu"][0] * S2["gpu"][1]) - 1e-9)
         return dict(title=title, rects=rects, base=base, W=W, H=Hh, meta=meta, sizes=S2)
     for key, (title, fn) in CANDIDATES.items():
         if only and key not in only: continue
@@ -399,6 +439,10 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
         bases = bases + ring
     for b in bases:
         if "name" in b: base.append(dict(name="p_" + b["name"], x=b["x"], y_hs=flip(b), w=b["w"], h=b["h"], r=R_SI))
+    pz = cand["meta"].get("photonic_zone")
+    if pz:
+        z = dict(pz, name="photonic"); bases = bases + [z]
+        base.append(dict(name="p_photonic", x=z["x"], y_hs=flip(z), w=z["w"], h=z["h"], r=R_BASE))
     for g in fill_gaps(bases, W, Hh, "p_fab"): g["y_hs"] = Hh - g["y"] - g["h"]; g["r"] = R_BASE; base.append(g)
     # --- power
     P = {}
@@ -425,9 +469,11 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
         else: add("t_" + r["name"], scen.get(tid, 0))
     for b in cand["base"]:
         if b["tid"] == "kachekore": add("p_" + b["name"], scen["kachekore"])
-        if b["tid"] == "grfl4": add("p_" + b["name"], scen["grfl4_each"])
-    fab = [u for u in base if u["name"].startswith("p_fab")]; fa = sum(u["w"] * u["h"] for u in fab)
-    for u in fab: add(u["name"], scen["fabric_base"] * u["w"] * u["h"] / fa)
+        if b["tid"] == "grfl4": add("p_" + b["name"], scen["grfl4_each"] + scen["kachekore"] * b.get("kache_share", 0))
+    if pz: add("p_photonic", scen["fabric_base"])   # Foveros 2.0 photonic E/O + lasers in the coolest edge zone
+    else:
+        fab = [u for u in base if u["name"].startswith("p_fab")]; fa = sum(u["w"] * u["h"] for u in fab)
+        for u in fab: add(u["name"], scen["fabric_base"] * u["w"] * u["h"] / fa)
     for n, fr in tierd.items():
         P["m_" + n[2:]] = P.get(n, 0) * fr; P[n] = P.get(n, 0) * (1 - fr)
     rem = scen.get("interlayer_remove_frac", 0.0)
@@ -522,9 +568,13 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
             for G in (Ttop, Tmid, Tbase):
                 if G is not None: vals.append(float(G[r0:r1, c0:c1].max()))
         return round(max(vals), 1) if vals else None
+    if pz:
+        c0, c1 = int(pz["x"] / W * grid), max(int(pz["x"] / W * grid) + 1, int((pz["x"] + pz["w"]) / W * grid))
+        r0, r1 = int(pz["y"] / Hh * grid), max(int(pz["y"] / Hh * grid) + 1, int((pz["y"] + pz["h"]) / Hh * grid))
+        cand["photonic_zone_C"] = (round(float(Tbase[r0:r1, c0:c1].max()), 1), round(float(Tbase[r0:r1, c0:c1].mean()), 1))
     pk = float(max(Ttop.max(), Tmid.max() if Tmid is not None else -1e9, Tbase.max()))
     stats = dict(total_W=round(sum(P.values()), 1), peak_C=round(pk, 1), top_peak_C=round(float(Ttop.max()), 1),
-                 stack_max_C=smax(), **({"lower_tier_peak_C": round(float(Tmid.max()), 1)} if Tmid is not None else {}),
+                 stack_max_C=smax(), **({"photonic_zone_max_C": cand["photonic_zone_C"][0], "photonic_zone_mean_C": cand["photonic_zone_C"][1]} if pz else {}), **({"lower_tier_peak_C": round(float(Tmid.max()), 1)} if Tmid is not None else {}),
                  **({"interlayer_removed_W": cand["interlayer_removed_W"], "interlayer_remove_frac": rem} if rem else {}), min_C=round(float(Ttop.min()), 1),
                  base_peak_C=round(float(Tbase.max()), 1),
                  gpu_max=mx("gpu"), compute_max=mx("compute"), zam_max=mx("zam"), kache_top_max=mx("kachekore"),
@@ -538,6 +588,7 @@ FABRIC = None
 def links(cand, cfg):
     R = cand["rects"]; by = lambda tid: [r for r in R if r["tid"] == tid]
     kache = by("kachekore"); base_k = [b for b in cand["base"] if b["tid"] == "kachekore"]
+    if cand["meta"].get("kache_under_gpu"): kache = by("gpu")   # Kache quarters sit under the E1080s: distance to the nearest E1080
     out = {}
     def avg(pairs): return round(sum(pairs) / len(pairs), 1) if pairs else None
     # compute <-> Kache

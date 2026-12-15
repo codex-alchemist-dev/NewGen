@@ -31,7 +31,8 @@
    "logic": 60.0,
    "sram": 9.2,
    "energy": 0.1,
-   "grounded": false
+   "grounded": false,
+   "energy_efficiency_point": 0.052
   },
   "04A": {
    "logic": 85.0,
@@ -146,7 +147,7 @@
   },
   "kachekore": {
    "name": "Kache Kore 4 GB bLLC",
-   "node": "04A",
+   "node": "06E",
    "count": 1,
    "aspect": 1.0,
    "color": "#E0A030",
@@ -165,7 +166,7 @@
     "hnpu",
     "memctrl"
    ],
-   "note": "Its own tile, not an interposer (Francis, Dec 15 decision card)"
+   "note": "V2 (coordinator ruling Dec 15, after the stacking study): 4 GB SRAM as 06E SRAM tiers, split in 4, one quarter hybrid-bonded under each E1080 (below its 06E SRAM base). No longer a top-layer tile."
   },
   "lpisland": {
    "name": "LP Island (16 UHE + 16 LPE)",

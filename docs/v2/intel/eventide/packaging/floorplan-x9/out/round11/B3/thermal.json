@@ -1,0 +1,18 @@
+{
+ "unleashed2000": {
+  "total_W": 1963.1,
+  "peak_C": 119.0,
+  "top_peak_C": 119.0,
+  "stack_max_C": null,
+  "min_C": 67.5,
+  "base_peak_C": 118.9,
+  "gpu_max": 113.9,
+  "compute_max": 119.0,
+  "zam_max": 109.8,
+  "kache_top_max": 111.5,
+  "lpisland_max": 109.0,
+  "memctrl_max": 95.0,
+  "zam_stacks_W": 196.0,
+  "memctrl_W": 96.8
+ }
+}

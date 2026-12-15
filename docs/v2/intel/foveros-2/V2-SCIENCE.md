@@ -30,6 +30,16 @@ Each row: the V1 wording (verbatim, file), the physical mechanism, the real prec
 
 Physics readout (CALC): the V1 headline (448 Tbps at 0.08 pJ/bit) is about 36 W, and the ×31 ratio collapses to about 3× against UCIe-A. The V1 stats are internally consistent but compare against the wrong baselines. The stretch V2 numbers are: 1 Pbps at 10 fJ/bit (10 W), against UCIe-A at 250 W (rows 2 and 3 of Part 2 use the same comparison).
 
+### Part 1 addendum: surrounding V1 pages (read Dec 15, standing rule: V1 outranks research)
+
+Read in context, not just by line scan:
+
+- **Druid** (`Intel/Eventide/GPU/Druid/index.html`): "Both nodes share the same metallization pitch in their upper interconnect layers, enabling the LP Island (06E) to bond directly to the Compute Tile (04A) through FOveros 2.0 without impedance-matching bridge logic. Data flows between the 04A and 06E dies at full fabric speed, with no protocol translation or bandwidth penalty." Table row: "Cross-die bond | FOveros 2.0 (no bridge chip)". This is an electrical hybrid bond under the Foveros 2.0 name, the 04A to 06E vertical path. V2 puts it under pillar 5A.1 and 5A.4, not the photonic fabric.
+- **KillerS1** (`Intel/Eventide/Tile/KillerS1/index.html`): "Package: FOveros 2.0 Photonic Substrate. Interconnect: Lightmatter photonic fabric · unified memory." The Killer tile sits on Intel 14A-E and is attached to the photonic fabric. V2 treats it as a fabric client, not a bond.
+- **Klangkerne** (`Intel/Eventide/Tile/Klangkerne/index.html`): "Stack height · Foveros 2.0", "Foveros 2.0 hybrid bond, ASSI 2.0 signalling, 0.4 µm pitch", "Total height added to the package: thirty-eight microns". Consistent with rows 8 to 10. "Motion-to-ear" and "412 mW" are not fabric claims.
+
+Standing rule for this doc: V1 wording is the floor, and V2 may beat it but may not contradict it without saying so. Where research and V1 differ, both are shown.
+
 ## Part 2: surpass list
 
 Ten technologies past V1. Each has precedent, the number it buys, and G (grounded in shipping or published silicon) or S (speculative at this scale). Numbers are from the sources cited.

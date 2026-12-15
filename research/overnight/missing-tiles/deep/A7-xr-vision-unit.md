@@ -15,7 +15,7 @@
 Intel Movidius Myriad X (SHAVE vector DSPs + stereo depth engine, ~1 W), Intel RealSense D4 vision processor, Apple R1, Qualcomm XR2 Gen 2 CV engines, Meta's on-headset tracking ASICs, NVIDIA Optical Flow Accelerator.
 
 ## Fit
-- Node 06E (always-on capable, efficiency-first), next to IPU 8.2 and LPNPU; 4-8 mm² estimate (Myriad X is ~70 mm² on 16 nm including 16 SHAVEs, DDR PHY and I/O; the CV core subset scaled to 06E is far smaller, S on exact number).
+- Node 06E (always-on capable, efficiency-first), next to IPU 8.2 and LPNPU; 4-8 mm² estimate (Myriad X is a whole SoC with 16 SHAVE DSPs, memory and I/O; only its CV-engine subset is needed here, so the size is an estimate, S).
 - Touches: IPU 8.2 (camera ingest), A2 (IMU), Display Engine (per-band warp), Druid/Elementalist (render with predicted pose), XeLL Pro+ (V1 frame warp), HWTD (kHz deadline class).
 - Boundary kept: eye-tracking hardware is its own future page (project rule). A7 only consumes "gaze from the headset" as an input to foveation, the same way the CRT-VR panel does.
 

@@ -90,3 +90,7 @@ Each row: what conflicts, and where each side says it. "Impact" = how much it wo
 - DM-5/DM-6 (Medium/Low) Kache Kore and HNPU drawn at one size for every capacity / TOPS.
 - DM-7 (Medium) Compute Tile L3 12 MB (CPU pages, model) vs 24 MB (tile-catalog).
 - DM-9 (Medium) Class names: DP "Dense Performance" vs "Data Path"; SPE "Spatial Processing Engine" vs "Scalar Parallel Engine".
+
+## Druid model names vs configs (found Dec 15, overnight)
+
+- DR-1 (Medium) A Druid model name doesn't fix its configuration. Cores come from `round(4 + 1.1·tier.n)` and boost from `1.6 + 0.03·tier.n`, not from the model. On Atom Ultra the model is one step up from the tier number, so the same name carries a different config than everywhere else: D330 = 10 cores / 1.75 GHz on C5/I5/U5/A5 but 7 / 1.69 on P3; D360 = 12 / 1.81 on C7/I7/U7/A7 but 10 / 1.75 on P5; D390 = 14 / 1.87 on C9/I9/U9/A9/P9/X9 but 12 / 1.81 on P7 and X7 ("D390 LP").

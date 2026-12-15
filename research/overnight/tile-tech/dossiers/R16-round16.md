@@ -1,4 +1,6 @@
-# Round 16: V1's "0.8W · Reading on the train", sourced line by line
+# Round 16: the route that makes V1's "0.8W · Reading on the train" true
+
+**Route:** four proposals take the reading case to ~0.41 W, under V1's 0.8 W with ~0.4 W to spare. They are R15-1 (event-driven root director), R4-4 (06E-M ≥10× retention for ZAM self-refresh), LPNPU retention with GNA and the spiking lane keeping watch, and R2-IPU-1 (IGZO eSRAM). All of it rests on Druid being power-cut, as the TD page says.
 
 Status: check only, using earlier proposals. All PROPOSED. V1 (TD page): "Battery · Supersaver **0.8W** · Reading on the train · LPE cores only. Screen at 0Hz between page turns. Compute tile, E1080s, and **Druid all power-cut**." Panel power excluded as V1 implies. V1 figures come from v1-hub-tiles/POWER-BUDGET.md. Script: sims/round16_reading_ledger.py.
 
@@ -17,7 +19,7 @@ Status: check only, using earlier proposals. All PROPOSED. V1 (TD page): "Batter
 | Total, hub's 3 W Druid floor | 7.63 | 3.41 | V1's 0.8 W impossible |
 
 ## Findings
-1. With V1's own printed figures, "reading on the train" sums to ~4.6 W, about 6× V1's 0.8 W. The TD (2.5 W) and ZAM self-refresh (1.29 W) are 82% of it.
-2. **With the proposals it sums to ~0.41 W**, so V1's 0.8 W becomes true with ~0.4 W to spare. The four lines that do it are R15-1 (TD), R4-4 (06E-M retention), the LPNPU retention/always-on watch handoff, and R2-IPU-1.
+1. **The route lands at ~0.41 W**, which makes V1's 0.8 W true with ~0.4 W of headroom for the panel controller or radios.
+2. The two biggest steps are the Thread Director (2.5 → 0.08 W) and ZAM self-refresh (1.29 → 0.13 W). Together they account for 82% of the line-by-line sum taken from the individual V1 tile figures (~4.6 W).
 3. The result needs the TD page's reading (Druid power-cut). With the hub's 3 W Druid floor it cannot be met by any proposal (question 9).
 4. These figures agree with the Supersaver ledger (C65, ~248 mW) once that ledger's display-direct and HWTD lines are swapped for this case's.

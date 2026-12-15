@@ -36,7 +36,7 @@ Columns:
 
 **Round 15 HWTD + Druid** (dossiers/R15-round15.md, C73-C74): from V1's TD baseline of ~2-3 W, an event-driven root director gets to 31-50 mW (60-100 mW with one tile director). The Efficiency ledger is ~2.5 W, or ~5.4 W if the hub's 3 W Druid floor holds (question 9).
 
-**Round 16 reading-on-the-train** (dossiers/R16-round16.md, C75): V1's own printed figures sum to ~4.6 W against its 0.8 W claim. With the proposals (R15-1 TD, R4-4 retention, LPNPU/IPU retention) it is ~0.41 W, provided Druid is power-cut as the TD page says.
+**Round 16, the route to V1's 0.8 W reading-on-the-train** (dossiers/R16-round16.md, C75): R15-1 TD + R4-4 retention + LPNPU/IPU retention bring it to ~0.41 W, which makes V1's 0.8 W true with ~0.4 W to spare, provided Druid is power-cut as the TD page says. The line-by-line sum of the individual V1 tile figures is ~4.6 W.
 
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 

@@ -34,6 +34,8 @@ Columns:
 
 **Round 14 CPU line** (dossiers/R14-round14.md, C72, McPAT-scaled): 2 light-load Darkmont cores draw ~0.1-0.3 W (V1's 0.18 W/core is consistent), so the Efficiency ledger is ~3.0 W against V1's 5.7 W. ZAM is ~44% of it.
 
+**Round 15 HWTD + Druid** (dossiers/R15-round15.md, C73-C74): from V1's TD baseline of ~2-3 W, an event-driven root director gets to 31-50 mW (60-100 mW with one tile director). The Efficiency ledger is ~2.5 W, or ~5.4 W if the hub's 3 W Druid floor holds (question 9).
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -85,6 +87,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | R12-1 | ZAM | Base-die domain idling inside a powered stack (controller + refresh always on; datapath/engines in retention idle): base die 50 → 18 mW/stack; Efficiency ZAM 1.55 → 1.32 W. FLAGGED: Francis to rule vs never-gate | Not in V1 | G/S | C69 | battery |
 | R13-1 | FOveros 2.0 | Skeleton Fabric: below the battery rung, light only a spanning tree through the Kache hub (38 λ vs 80 Lane Dimmer floor); +1-2 ns multi-hop | Between decided battery rung and dark LP-only mode (both decided, not re-proposed); builds on A2 | G/S | C71 | battery |
 | R13-2 | FOveros 2.0 | Near-threshold comb: pump held just above Kerr threshold while skeleton lines carry traffic; fabric ~0.31 → ~0.03 W | Differs from F5 (seed only, no traffic) | S | C71 | battery |
+| R15-1 | HWTD | Event-driven root director: directors clock-gated between events (0.6% busy at light load), others in retention; V1 2-3 W -> root 31-50 mW, root + tile director 60-100 mW; wake <2 ns | Builds on decided director cores; V1 TD '~2-3W Typical' is the baseline | G/S | C73 | battery |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic | both |
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 | battery |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** | both |
@@ -132,3 +135,4 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 6. F5: comb standby power within the 0.5 W floor.
 7. R12-1: does idling clock/power domains inside a powered ZAM base die (refresh, contents and capacity untouched) sit within "stacks are never gated"?
 8. E2 (C59): on CRT-VR, shade fresh content every scan pass (flat ~69 Gpx/s/eye, best motion clarity) or render at ~240 Hz with late warp (5-26 Gpx/s/eye)?
+9. Druid in Efficiency/Supersaver: hub "3W floor, no shutdown" vs TD page "Druid all power-cut". The Efficiency ledger is 2.48 W one way and 5.43 W the other (C74).

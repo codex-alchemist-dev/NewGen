@@ -25,3 +25,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 12: base-die domain idling (C69, flagged) + Efficiency 5.7 W ledger (C70)
 - [x] Round 13: fabric below battery rung (C71; R13-1 Skeleton, R13-2 near-threshold comb)
 - [x] Round 14: Efficiency CPU line McPAT-scaled (C72), ledger ~3.0 W
+- [x] Round 15: HWTD vs V1 2-3 W (C73, R15-1) + Druid V1 contradiction (C74)

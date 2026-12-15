@@ -1,0 +1,14 @@
+V1 2-3 W spread over 8 director cores (decided V2 structure) = 250-375 mW per director when fully clocked
+Efficiency event load 1e+05/s x 60 ns = 0.6% of one director
+  root director event-driven (leak 5% of active): 31 mW; root + 1 tile director: 62 mW; other 6 in retention ~1 mW each
+  root director event-driven (leak 10% of active): 50 mW; root + 1 tile director: 100 mW; other 6 in retention ~1 mW each
+  wake from clock-gate = a few cycles (<2 ns), inside the <100 ns decision budget
+Route: V1 2-3 W (all directors clocked) -> 0.3 W (one director clocked) -> ~60-100 mW (root + 1 tile director event-driven, rest retained; root alone 31-50 mW) ; hub research condition 'TD root <= ~50 mW' met
+
+Druid in Efficiency mode (2DKR composites the desktop):
+  hub '3W floor', no shutdown           : 3.00 W
+  ledger assumption                     : 0.40 W
+  retention idle, 2DKR composites (A)   : 0.05 W
+  TD page: power-cut                    : 0.00 W
+Efficiency ledger with TD 0.09 W and Druid retention: 2.48 W (V1 5.7 W)
+Efficiency ledger with TD 0.09 W and hub 3 W floor: 5.43 W (V1 5.7 W)

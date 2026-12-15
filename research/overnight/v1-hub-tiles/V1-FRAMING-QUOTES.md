@@ -1,0 +1,36 @@
+# V1 Eventide: framing quote bank (verbatim)
+
+Overnight research (not V2). Project rule: every V2 thread must quote V1's framing (taglines, rankings, badges) verbatim in a "V1 framing" section. This file collects those words in one place, copied exactly, for the hub-adjacent tiles and technologies. Source: `tile-catalog.js` `tagline`/`codename`/`category`, and the opening block of each page (main @ e240fba). Line breaks in headlines are shown as " / ".
+
+| Tile | Catalog tagline | Catalog codename · category | Page eyebrow | Page headline | Hero badges / stats (in order) | Partner line |
+|---|---|---|---|---|---|---|
+| Compute Tile | "The heterogeneous performance core cluster." | "Solar Eclipse + Sunset Cove + Venusmont" · CPU | (CPU pages, sibling thread) | — | — | — |
+| LP Island | "Always-on. Always present. The tile that never sleeps." | "Lunar Eclipse + Darkmont" · CPU · Efficiency | — | — | — | — |
+| Arc Druid | "Always-on. Never asked to spin up anything else." | "LP iGPU · Xe4E" · GPU · Efficiency | (GPU page, sibling thread) | — | — | — |
+| Elementalist | "Discrete-class graphics, integrated on package." | "Arc® Elementalist (E-series)" · GPU | (GPU page, sibling thread) | — | — | — |
+| BionzXR | "The flagship media engine. AV2, first to ship." | "QuickSync BionzXR · Intel × Sony" · Media · Efficiency | "Media Engine · QuickSync BionzXR · Intel × Sony · Intel 06E" | "Camera-Grade. / Codec-Complete." | "Intel × Sony" · "World-First AV2 Encode" · "8K ProRes" · "Intel 06E" | Intel × Sony |
+| HNPU | "The world's most advanced node, built for matrix math." | "High-Performance Neural Processing Unit" · AI / NPU | "AI Compute · HNPU · Intel 04A" | "256 TOPS. On the World's Most Advanced Node." | "Intel 04A" · "256 TOPS" · "INT2→FP32" · "OpenVINO 5.0" · "XeSS 5.0" | "Sole Intel IP" |
+| LPNPU | **no catalog entry** | — | "Always-On Intelligence · LPNPU · Intel 06E" | "88 TOPS. / Under One and a Half Watts." | "Intel 06E" · "88 TOPS" · "Always-On" · "Wake-on-Voice" · "SONAR" | — |
+| 2DKR | "Purpose-built 2D silicon. Zero shaders. Zero waste." | "2DKR — 2D Kanvas Renderer" · GPU · Ancillary | (GPU page, sibling thread) | — | hub: "Zero 3D ALUs. Zero shaders. Zero Z-buffers." | — |
+| ZAM | "Memory, mounted vertically, on package." | "Z-Angle Memory" · Memory | "Memory Architecture · Intel Z-Angle Memory · Deep Dive" | "Z-ANGLE / MEMORY" | "FOveros 2.0 Substrate-Mounted" · "5–6 TB/s Total Bandwidth" · "Vertical-Stack" · "AI-Optimized" · "Up to 2 TB Unified" · "Inline ECC · Xeon 500 Class" · "Intel 14A-E Controller" | (hub: "Lightmatter × Intel") |
+| Klangkerne | "The base of Eventide's audio stack — DSP first, ray tracing bonded on top." | "Audio DSP Base Die" · Audio | "Audio Engine · Intel × Bang & Olufsen · Intel 14A-E + 04A" | "Klangkerne™ / Ray traced. / In silicon." | "Intel × Bang & Olufsen" · "SoRT — Sound Ray Tracing" … | Intel × Bang & Olufsen |
+| SoRT | "Real acoustic ray tracing, hybrid-bonded onto Klangkerne, for 0.0% frame cost." | "Sound Ray Tracing Die" · Audio · Ray Tracing | (inside Klangkerne / Sonoral) | — | Sonoral: "Intel 04A · 7.2 mm²" · "AcoustX Conformant" | — |
+| I/O | "Every wire, every protocol, one tile." | "Platform I/O Controller" · I/O | "I/O Controller · Intel 14A-E" | "Every Wire. Every Protocol. One Tile." | lede: "Thunderbolt 6, PCIe 6.0, NVMe 3.0, USB4 Gen 5, and 2.5GbE … Intel Need Technologies" | "Intel Collaboration" |
+| PSM | "Security beneath the software." | "Platform Security & Management" · Security | "Platform Security & Management · PSM Tile · Intel 14A-E" | "Security Beneath the Software" | "Intel (Primary)" · "Microsoft Pluton 2.1" · "EGP (In-House)" · "Dual Root of Trust" | Intel (Primary) + Microsoft Pluton |
+| Killer S1 | "Eight bands. One intelligence." | "Killer™ S1 Wireless" · Wireless (catalog name "Killer SignalBoost S1") | "Wireless · Killer SignalBoost S1 · Intel × OPPO · Intel 14A-E" | "Eight Bands. / One Intelligence." | "INTEL × OPPO" | Intel × OPPO |
+| IPU | "201 megapixels. Zero compromise." | "Image Processing Unit 8.2" · Imaging | "Image Processing Unit · IPU 8.2 · Intel × Sony · Intel 14A-E" | "201 Megapixels. Zero Compromise." | "201 MP Max Resolution" · "Thunderbolt 5 Native Sony TB5" · "8 Stages" | Intel × Sony |
+| MFX | "Streaming, without the power tax." | "MFX QuickSync (Low-Power)" · Media · LP | "LP Media Engine · MFX QuickSync · Intel 14A-E" | "Streaming Without the Tax." | "−35% Power vs PTL" · "AV2 Decode Ready" … | "Intel — Sole Partner" |
+| GNA | "The engine that never sleeps." | "Gaussian & Neural Accelerator 5.0" · AI · Audio | "Audio Intelligence · GNA 5.0 · Intel 14A-E" | "The Engine That Never Sleeps" | "Sub-mW Idle Power" · "GMM + DNN Dual Pipeline" … | — |
+| Display | "One controller. Six displays. No limits." | "Unified Display Engine" · Display | "Unified Display Engine · Intel 14A-E" | "One Controller. Six Displays. No Limits." | "6 Simultaneous Displays" · "16K@1200Hz Max Resolution (iDP)" · "96-bit" … | — |
+| Thread Director | "Intelligence that never waits." | "Dedicated Scheduler Silicon" · Platform | "Dedicated Scheduler Silicon · Hardware Thread Director · AFFINITY™" | "Intelligence That / Never Waits." | "Dedicated Tile" · "Sub-100ns" · "5-Class Scheduling" · "LPNPU + GNA Co-Pilots" · "AFFINITY™ 0.5W → 2,000W" | — |
+| Kache Kore™ | "Every tile's shortest path to everywhere else." | "L4 / bLLC Shared Cache Interposer" · Cache · Fabric Hub | hub: "Cache Architecture · Intel 04A" | hub: "How Intel Beats x3D" | hub: "4 GB bLLC — 40× AMD V-Cache size" | — |
+| Sonoral™ | — | — | "Intel Technology · Acoustic Compute" | "Sonoral™" | "DXR is the spec; RTX is the machine. Same architecture of trust, applied to sound." | Intel |
+| AcoustX | — | — | "Open Industry Specification · v1.2" | "AcoustX" / "The open, royalty-free API for hardware acoustic ray tracing." | "Open Specification" · "acx.dll / libacx.so" · "Royalty-free" | "AcoustX Working Group · Specification v1.2" (footer) |
+
+## Framing notes (observations, no changes proposed)
+1. **"Never sleeps" is used three times** for three different blocks: LP Island ("The tile that never sleeps"), GNA ("The engine that never sleeps") and LPNPU ("intelligence layer that never sleeps"). TD's "never waits" and Druid's "Always-on. Never asked to spin up anything else." use the same pattern. V2 copy will need to choose which block owns "never sleeps".
+2. **The LPNPU has no catalog entry**, so it has no catalog tagline, unlike every other tile (and it also has no render box, AREA-AUDIT §2.5).
+3. **Catalog taglines vs page headlines** differ slightly for MFX ("Streaming, without the power tax." vs "Streaming Without the Tax.") and BionzXR (catalog "AV2, first to ship." vs page "Camera-Grade. Codec-Complete.").
+4. **Partner lines are inconsistent in form**: "Intel × Sony", "Intel × OPPO", "Intel × Bang & Olufsen", "Intel Collaboration", "Intel — Sole Partner", "Sole Intel IP", "Intel (Primary)".
+5. **Killer naming**: catalog name "Killer SignalBoost S1" vs codename "Killer™ S1 Wireless", with "X1" in one catalog sentence.
+6. The **"first"** wordings of BionzXR differ: page "The first camera-grade transcoder in a consumer mobile APU", hub "The world's first camera-grade media engine integrated in a consumer…", catalog "AV2, first to ship." (see SUPERLATIVES).

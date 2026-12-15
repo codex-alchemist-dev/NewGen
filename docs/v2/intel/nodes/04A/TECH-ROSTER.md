@@ -16,7 +16,7 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 
 **6. Near-threshold operation at 0.35 V.** Sub-threshold threshold-voltage control of ±2 mV lets logic run at 0.35 V. Energy per switch falls with V², so this is 0.29× the energy of 0.65 V. Based on near-threshold logic research and SRAM assist in production.
 
-**7. Shared-gate vertical wire.** In a two-tier stack, one gate runs through to the other tier as a local vertical wire. This removes a routing layer per tier and shortens the path between tiers, freeing routing for density.
+**7. Shared-gate vertical wire.** In a two-tier stack, one gate runs through to the other tier as a local vertical wire. This removes a routing layer per tier and shortens the path between tiers, freeing routing for density. Stacked tiers share the gate and this vertical wire, so the two-tier cell needs no separate contact layer.
 
 **8. Valley-logic channel.** A logic bit is stored in the valley index of a MoS₂ channel, so one device carries state that a conventional device spends two transistors on. Based on valley-physics device research.
 
@@ -72,4 +72,4 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 
 **29. Analog and PHY on mature nodes.** Analog circuits and PHY stay on 14A-E and 06E. 04A carries digital logic only, so its area goes to logic. Based on analog scaling practice.
 
-**30. Shared-gate stacking rule.** Stacked tiers share the gate and the vertical wire defined in item 7, so the two-tier cell needs no separate contact layer.
+**30. Per-sheet work-function tuning.** Each of the four nanosheets receives its own gate metal stack, so the lower sheets run as a low-threshold device and the upper sheets as a high-threshold device within one footprint. Based on multi-threshold metal-gate work on FinFET and nanosheet nodes.

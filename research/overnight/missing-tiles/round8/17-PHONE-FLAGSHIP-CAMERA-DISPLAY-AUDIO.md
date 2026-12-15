@@ -1,5 +1,7 @@
 # Round 8: camera, display and audio tiles from a phone-flagship angle (all proposed)
 
+> **V1 re-check (after coordinator note).** Every round-8 item was re-grepped across all V1 page text and all 107 SKU pages (scripts stripped). **DSP2 is WITHDRAWN.** V1 already has it. Thread Director page: "🖥️ Refresh On Demand — The display pipeline drops below the industry's 1Hz floor — to zero. The panel simply does not refresh until content changes. A static page costs the display engine nothing at all." Hub page: "the display drops below the industry 1Hz floor to true refresh-on-demand". That also removes DSP1's idle-floor argument: with refresh-on-demand and FOveros 2.0 "True Tile Power-Cut", an idle link isn't the problem. DSP1 is demoted to a low-priority active-power and pin-count note. Confirmed absent from V1 (zero hits): MIPI/CSI/DSI, genlock/timecode/frame-sync, any log curve, APV, speaker protection/excursion/smart amp, haptic/vibration, mic beamforming, per-pixel video denoise, touch sampling, LHDC. Ambisonic encode exists on Sonoral (rendering side only), as already stated.
+
 Research only, not V2. Every "proposed" item is for Francis to decide. V1 quotes are verbatim from the V1 Eventide tile pages and SKU pages. The numbers come from `phone_flagship_model.py` / `.out`. **A** marks my assumption; **G** marks a public or V1 figure.
 
 ## Flagship reference points (checked live)
@@ -41,8 +43,8 @@ Taken from the SKU pages (Atom A3/A9 and Atom Ultra P3/P9):
 
 | Flagship feature | V1 coverage | Verdict | Proposed addition |
 |---|---|---|---|
-| Phone panel link (~13.6 Gbps for 2868×1320 @120 Hz, 30 bpp; ~4.5 Gbps after DSC) | iDP 1.0 "over PCIe 6.0 ×16×3", eDP 1.6, DSC 1.2a | **Partial.** Bandwidth is huge, but nothing is sized for a phone link's idle floor | **DSP1. "iDP Lite": an iDP 1.0 profile on one lane** (64 GT/s ≫ 13.6 Gbps) with deep link sleep. A lane-idle floor of ~5 mW against ~80 mW for an x16 link held up (A) is what matters on a phone. This extends iDP and does not replace it. |
-| LTPO 1–120 Hz, Always-On display | "Full VRR … No upper refresh cap"; 2DKR static "<0.1 W" | **Partial.** V1 gives no low-refresh floor and no panel self-refresh | **DSP2. Panel self-refresh + 1 Hz always-on path.** The panel holds the frame; 2DKR + Display Engine wake ~10 ms per minute to redraw the clock (A), which is ~50 µW on the SoC side. Pairs with PH1 (Connected Standby phone budget): it keeps the 2DKR's "<0.1 W" static ceiling out of the screen-on-but-idle case. |
+| Phone panel link (~13.6 Gbps for 2868×1320 @120 Hz, 30 bpp; ~4.5 Gbps after DSC) | iDP 1.0 "over PCIe 6.0 ×16×3", eDP 1.6, DSC 1.2a; refresh-on-demand + tile power-cut cover idle | **Covered for idle; open for active** | **DSP1 (low priority). One-lane "iDP Lite" profile:** while scrolling it saves ~35 mW (55 vs 20 mW at 13.6 Gbps, A pJ/b) and the pins/area of ×16×3 PHYs on a 12 × 10 mm package. It extends iDP. |
+| LTPO 1–120 Hz, Always-On display | **V1: "Refresh On Demand … below the industry's 1Hz floor — to zero"** (Thread Director + hub pages) | **Covered (exceeds)** | ~~DSP2~~ **withdrawn.** |
 | Privacy Display (S26 Ultra) | Not in V1 | **Not a tile.** It is panel optics | Note only. It needs per-region control signals from the Display Engine, which V1's per-display independence already implies. |
 | ProScaler / mDNIe-class display-side scaling and colour | V1 HDR "via BionzXR tone-mapping"; no display-pipe scaler named | **Partial (small)** | **DSP3. Display-pipe AI scaler + colour engine** in the Display Engine so video and UI scale without waking BionzXR or a GPU. Small; 14A-E is fine. |
 | Touch at 240 Hz sampling | Not named | **Partial** | Fold into the **A2 sensor front-end** (raw I/O and batching), with touch-to-photon handled by 2DKR. No new tile. |
@@ -60,7 +62,7 @@ Taken from the SKU pages (Atom A3/A9 and Atom Ultra P3/P9):
 ## Short read
 
 - **The biggest phone-specific addition is CAM1** (native multi-sensor ports). It doesn't conflict with V1: V1's USB-C/TB tethering is the pro-camera story, and CAM1 adds the in-chassis phone cameras.
-- **DSP1 + DSP2 are the display side of PH1.** A one-lane iDP profile and panel self-refresh keep the display path in the milliwatt range when the phone sits idle.
+- **Display is essentially covered by V1** (refresh-on-demand below 1 Hz, per-display VRR). DSP2 is withdrawn; DSP1 (one-lane iDP) is a low-priority pin and active-power note.
 - **Audio needs almost no silicon.** V1's GNA, Klangkerne and Sonoral already hold the pieces. AUD1 names the capture path; AUD2 and AUD3 are small DSP additions.
 - **Not tiles:** Privacy Display (panel), generative edits (NPU software), ZSL at 200 MP (memory policy).
 - **Area:** everything here fits inside existing tiles (IPU, Display, Klangkerne, BionzXR) except the CAM1 PHY, which is ~1–2 mm² of 14A-E (A). On Atom's 12 × 10 mm package that still needs a fit check; it is not done yet.

@@ -83,7 +83,13 @@ Source status for every cited patent and paper: `SOURCES-VERIFICATION.md`. Unver
 ## Round 8: phone-flagship camera, display, audio (round8/17-PHONE-FLAGSHIP-CAMERA-DISPLAY-AUDIO.md)
 - Reference phones (checked live): iPhone 17 Pro (3× 48 MP, ProRes RAW, Apple Log 2, Genlock, 4 mics), Galaxy S26 Ultra (200 MP, APV, 1–120 Hz, Privacy Display), Find X9 Pro (200 MP tele, 4K120).
 - CAM1 native multi-sensor ports on the IPU (~55 Gbps, 3 C-PHY trios, ~82 mW Rx, A). CAM2 genlock/timecode shared with Klangkerne. CAM3 S-Log3 preset. CAM4 APV in BionzXR. CAM5 per-pixel night-video denoise, 10–25 TOPS at 4K60.
-- DSP1 one-lane "iDP Lite" (13.6 Gbps panel vs 64 GT/s lane). DSP2 panel self-refresh + 1 Hz always-on (~50 µW SoC side, A). DSP3 display-pipe scaler/colour.
+- DSP2 WITHDRAWN: V1 Thread Director page already has "Refresh On Demand" below the 1 Hz floor "to zero". DSP1 one-lane "iDP Lite" demoted to low priority (~35 mW active saving, pins). DSP3 display-pipe scaler/colour.
 - AUD1 named capture path (beamform → GNA → ambisonic, timestamped). AUD2 speaker protection. AUD3 audio-haptic engine.
 - Covered by V1: Dual Capture (BionzXR multi-camera), ProRes RAW / Dolby Vision, voice isolation (GNA), LC3/LDAC (Killer S1).
 - Standby correction: "Doze" withdrawn; PH1 = phone-tier budget inside V1's Connected Standby; A2 = sensor front-end feeding GNA; PH2 = cold/update boots only.
+
+## Round 9: wireless vs Killer S1 (round9/18-WIRELESS-VS-KILLER-S1.md)
+- V1 zero hits: UWB, NTN, 6G, Wi-Fi 8, Thread/Matter, 11bf, GNSS, eSIM, NFC, Channel Sounding.
+- G1 dual-freq GNSS (~15 mW continuous, ~1.5 mW batched via A2). N1 NR-NTN Rel-19 (LEO Doppler ±40–50 kHz, FSPL 154–162 dB, PC3 23 dBm → messaging/low-rate). U1 UWB 802.15.4ab (+18 to +30 dB, ~0.5–5 mW ranging; sensing extends SONAR). T1 Thread 1.4 on S1's 2.4 GHz FE (~0.2 mm²). F1 NFC + SE in PSM. iSIM in PSM.
+- W1 Wi-Fi 8 UHR = MAC/baseband rev, fits Killer (ratification Sept 2028). X6 6G = horizon (Rel-21 first normative spec). Channel Sounding covered by V1's BT 6.2 version; 11bf ≈ SONAR.
+- Round-8 V1 re-check: DSP2 WITHDRAWN (V1 "Refresh On Demand" below 1 Hz); every other round-8 item confirmed absent from V1.

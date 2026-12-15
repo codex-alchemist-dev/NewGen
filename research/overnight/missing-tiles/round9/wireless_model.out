@@ -1,0 +1,25 @@
+== NTN (LEO direct-to-device) ==
+f=2.0 GHz: max Doppler ~ +/-50 kHz -> needs own-position + ephemeris pre-compensation (GNSS)
+f=1.6 GHz: max Doppler ~ +/-40 kHz -> needs own-position + ephemeris pre-compensation (GNSS)
+FSPL @2 GHz, 600 km: 154 dB  (vs ~120-130 dB terrestrial cell edge, A)
+FSPL @2 GHz, 1500 km: 162 dB  (vs ~120-130 dB terrestrial cell edge, A)
+UE PA: power class 3 = 23 dBm (G, 3GPP NTN reuses PC3) -> data rates ~kbps-low Mbps; messaging/voice-lite
+
+== GNSS ==
+GNSS continuous: 15.0 mW -> 150% of the PH1 ~10 mW standby budget
+GNSS batched 10%: 1.5 mW -> 15% of the PH1 ~10 mW standby budget
+
+== UWB (802.15.4ab) ==
+ranging 1 Hz: 0.50 mW avg
+ranging 10 Hz: 5.00 mW avg
+4ab link budget +18 dB (single MMS) to +30 dB vs 4z (G, ST/ABI white paper) -> range x8 to x30 in free space
+  free-space range factor: +18 dB -> x7.9, +30 dB -> x31.6
+Area: UWB transceiver ~1.5 mm2 on 14A-E incl. 2-3 Rx chains for AoA (A)
+
+== Thread (802.15.4, 2.4 GHz) ==
+Border-router always-listening: 9 mW -> only on charger/laptop; sleepy-end-device on phone ~uW
+Area: 15.4 PHY/MAC shares the S1 2.4 GHz front-end, ~0.2 mm2 (A)
+
+== Wi-Fi 8 (802.11bn UHR) ==
+Same peak PHY as Wi-Fi 7 (G: TechSpot). Gains are reliability/latency: Co-BF, Co-SR, dRU, UEQM, SMD roaming.
+V1 S1 = 5.8 Gbps/chip, 320 MHz, 4K-QAM, MLO; UHR is mostly MAC + a few PHY modes -> firmware+baseband rev, no new RF (A).

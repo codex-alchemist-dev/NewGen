@@ -41,3 +41,7 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 ## Round 8 (Dec 16)
 - Standby correction across rounds 3-7 ("Doze" withdrawn; V1 Connected Standby + GNA sensor streams credited)
 - round8/17-PHONE-FLAGSHIP-CAMERA-DISPLAY-AUDIO.md + phone_flagship_model.py/.out
+
+## Round 9 (Dec 16)
+- round8 V1 re-check (DSP2 withdrawn)
+- round9/18-WIRELESS-VS-KILLER-S1.md + wireless_model.py/.out

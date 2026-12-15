@@ -73,3 +73,5 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 **29. Analog and PHY on mature nodes.** Analog circuits and PHY stay on 14A-E and 06E. 04A carries digital logic only, so its area goes to logic. Based on analog scaling practice.
 
 **30. Per-sheet work-function tuning.** Each of the four nanosheets receives its own gate metal stack, so the lower sheets run as a low-threshold device and the upper sheets as a high-threshold device within one footprint. Based on multi-threshold metal-gate work on FinFET and nanosheet nodes.
+
+**31. Per-tier power gating.** Each tier of the monolithic stack has its own power gate, so an upper tier can sleep while the lower tier keeps running. Based on power-island gating in the 06E design.

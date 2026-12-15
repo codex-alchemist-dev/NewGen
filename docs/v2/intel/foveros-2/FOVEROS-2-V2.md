@@ -194,6 +194,14 @@ Downstream: 04E and 04A stacking rules, the floorplan B3 layout (tiers, not just
 
 What must come true: a shared laser with low wall-plug loss, and about 200 Gb/s per wavelength (section 5.5). The modulator alone is about 5 fJ/bit at 200 Gb/s (CALC), so the laser sets the result.
 
+## 5C. Coordinator rulings (Dec 15 2026)
+
+- **(a) Headline holds at every reach.** The 25 to 30 ps is the fixed E-O/O-E overhead at every reach. Flight time (about 7 ps/mm in SiN) adds on top. So the headline holds from 2 mm to 10 mm and beyond, with flight added.
+- **(b) No architectural stack limit.** Per Francis there is no tier cap. The practical depth comes from the thermal model, stated as a power-density limit in W/mm² (R5), not as a tier count. Section 5A.5 stands with that reading.
+- **All eight proposals in section 5 and 5A are accepted as written.** Dual-rail (5.7) stays in reserve.
+- **5.6 placement.** The floorplan is asked to put the photonic layer on the coolest region of B3, the I/O edge, away from the CPU and GPU blocks, in its next round.
+- **Lane count.** About 312 fibres at 16 λ × 200 Gb/s for 1 Pbps (CALC) is accepted.
+
 ## 6. The route to "always faster than electrical"
 
 **Decision (Francis, Dec 15 2026): option B, per-reach targets, with a deliberately impossible goal.** His words: "beat electrical's ass in latency by reducing E-O/O-E conversion to basically nothing. It's the only reason FO gets beat by silicon in these small ranges." And: "Yes, set an impossible goal. This is Eventide." So the target is aggressive on purpose. Headline target (coordinator, from ARCHITECTURE.md): about 25 to 30 ps total E-O/O-E overhead, so optics beat electrical from the first millimetre. Precedent is nanoseconds today (Ayar under 25 ns end-to-end; CPO under 10 ns per hop). The gap is recorded, not used to lower the goal.

@@ -13,6 +13,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 
 | Area | File | What's in it |
 |---|---|---|
+| **Start here** | `MORNING-BRIEF.md` | one-page summary: what V1 is, top 12 conflicts, real-world errors |
 | CPU ladder | `cpu/00-cpu-ladder.md` | All 5 cores side by side, Thread Director facts |
 | UHP | `cpu/01-solar-eclipse-uhp.md` | Spec table, cache, V8 HyperBOOST, gen-on-gen |
 | DP | `cpu/02-sunset-cove-dp.md` | P-SMT port split, 720 ROB |

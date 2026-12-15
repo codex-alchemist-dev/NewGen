@@ -267,3 +267,29 @@ The node rule (Francis's decision card, coordinator reasoning):
 - **14A-E:** analog-, RF- and PHY-heavy tiles (I/O, Display, Killer S1, PSM, MFX, GNA, 2DKR, Klangkerne), plus the **memory controller**, which is 82% PHY.
 
 Effects: the IPU shrinks from 30.1 to 8.7 mm² (3.2 × 2.7 mm) and stays beside BionzXR as an imaging pair. The Thread Director stays at the 4 mm² minimum tile. Watts are unchanged, as instructed. The package is still 58.1 × 71.3 mm. HotSpot matches round 9 to within 0.1 °C: 80.6 / 87.7 °C at 175 W, 138.7 °C at 2 kW, and ZAM at 92.7 °C on the chilled loop. Files: `out/round10/`.
+
+## 18. Round 11a: stacking study, Foveros 2.0 V2 hop model, 14A-E update (Dec 15)
+
+**Stacking study** (B3 not re-packed; full table and findings in `floorplan-x9/out/stacking/README.md`, driver `stack_study.py`):
+Kache Kore as SRAM tiers is nearly free (under the CPU rows +1.5 C, under the E1080s ~0 C) and frees 414 mm²,
+but closing the freed slot up costs +23-28 C (the Kache die spreads heat between the CPU rows). A 2-tier CPU
+(5.6 W/mm² per footprint) runs +26 C: 125.9 C at 2 kW even on the chilled dock, so it needs ~150 W/cm² interlayer
+cooling (only possible in a Foveros die stack, not monolithic tiers). A 2-tier E1080 (1.8 W/mm²) holds 102.3 C
+chilled and frees 610 mm². Photonic base under the I/O edge: 59-91 C mean, under 105 C.
+
+**Hop model** (Foveros 2.0 V2, PR 150): optical = F + 7 ps/mm x L + router (F 27.5 ps, 25-30), electrical fallback
+= P + 50 ps/mm x L + router (P 2 ns bound). Router: 0 ns on a pre-set circuit through the Kache hub, 0.5 ns per
+packet router (ASSUMPTION, 2 cycles at ~4 GHz). B3 (Manhattan centre distances):
+
+| Path | mm | optical link | + circuit | + 1 packet router | electrical fallback |
+|---|---|---|---|---|---|
+| GPU -> MC (avg) | 54.1 | 406 ps | 0.41 ns | 0.91 ns | 5.2 ns |
+| all -> MC (avg) | 48.0 | 364 ps | 0.36 ns | 0.86 ns | 4.9 ns |
+| GPU -> Kache (avg) | 31.6 | 249 ps | 0.25 ns | 0.75 ns | 4.1 ns |
+| GPU <-> GPU (avg) | 42.1 | 322 ps | 0.32 ns | 0.82 ns | 4.6 ns |
+| longest | 95.0 | 693 ps | 0.69 ns | 1.19 ns | 7.3 ns |
+
+With F in the tens of ps, flight time now dominates (7 ps/mm), so distance matters again: ~7 ps per mm saved.
+
+**14A-E logic 16x -> 14.0x** (PR 152): 14A-E tiles grow (MC 143 mm², I/O 56, Killer 37, display 32); B3 becomes
+59.2 x 72.0 mm (4,261 mm², +119). Thermals not re-run at the new size (stacking study used round 10 sizes).

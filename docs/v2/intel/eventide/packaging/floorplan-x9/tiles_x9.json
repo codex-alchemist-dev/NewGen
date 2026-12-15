@@ -21,10 +21,11 @@
    "grounded": true
   },
   "14A-E": {
-   "logic": 16.0,
+   "logic": 14.0,
    "sram": 4.4,
    "energy": 0.22,
-   "grounded": "extrapolated from Intel 18A/14A"
+   "grounded": "extrapolated from Intel 18A/14A",
+   "note": "14A-E V2 (coordinator, PR 152, Dec 15): logic 16x -> 14.0x vs 22 nm; SRAM 4.4x; energy 0.22 provisional"
   },
   "06E": {
    "logic": 60.0,
@@ -633,14 +634,26 @@
  "min_tile_mm2": 4.0,
  "min_tile_note": "Floor for handling/bonding small 14A-E dies.",
  "photonic_link": {
-  "_doc": "Foveros 2.0 Photonic link model (coordinator, Dec 15): energy is flat per bit (E/O + O/E), latency adds a small per-mm flight time. Hybrid-bonded vertical hops are electrical.",
+  "_doc": "Foveros 2.0 V2 hop model (coordinator, PR 150, docs/v2/intel/foveros-2/FOVEROS-2-V2.md): optical hop = F + 7 ps/mm x L + router; electrical fallback = P + 50 ps/mm x L + router. Router time is its own term. Hybrid-bonded vertical hops are electrical.",
   "pj_per_bit": 0.01,
-  "ps_per_mm": 6.7,
-  "ps_per_mm_note": "5-7 ps/mm per coordinator (low-index SiN-class waveguide); a silicon-core waveguide (n_g ~4.2) would be ~14 ps/mm",
-  "eo_oe_ns": 2.5,
-  "eo_oe_note": "assumed fixed serialise + E/O + O/E cost per hop, same for every layout",
+  "ps_per_mm": 7.0,
+  "ps_per_mm_note": "SiN-class waveguide (FOVEROS-2-V2.md)",
   "hybrid_bond_pj_per_bit": 0.05,
   "copper_pj_per_bit_per_mm": 0.1,
-  "pj_note": "attojoule photonics stack ~10 fJ/bit (Francis KEPT Dec 15; V1 was 0.08 pJ/bit)"
+  "pj_note": "attojoule photonics stack ~10 fJ/bit (Francis KEPT Dec 15; V1 was 0.08 pJ/bit)",
+  "F_ps": 27.5,
+  "F_ps_range": [
+   25,
+   30
+  ],
+  "F_note": "fixed E/O+O/E+framing overhead, headline target, unmeasured",
+  "elec_P_ns": 2.0,
+  "elec_P_note": "upper bound, P < 2 ns (UCIe, SNIA SDC23)",
+  "elec_ps_per_mm": 50.0,
+  "router_ns": {
+   "circuit": 0.0,
+   "packet": 0.5
+  },
+  "router_note": "ASSUMPTION (floorplan thread): circuit-switched light path through the Kache hub = no router; packet router ~2 cycles at ~4 GHz = 0.5 ns per router traversal. Coordinator to confirm."
  }
 }

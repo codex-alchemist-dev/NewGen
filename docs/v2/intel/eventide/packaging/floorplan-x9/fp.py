@@ -378,6 +378,13 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     for g in fill_gaps(cand["rects"], W, Hh, "t_mold"): g["y_hs"] = Hh - g["y"] - g["h"]; g["r"] = R_MOLD; top.append(g)
     # --- bond layer (hybrid bond under dies, underfill/mold in gaps)
     bond = [dict(u, name=u["name"].replace("t_", "b_", 1), r=(R_MOLD if "mold" in u["name"] else R_BOND)) for u in top]
+    # --- optional logic-on-logic stack (stacking study, Dec 15): a thinned lower logic tier + tier bond
+    #     under the top dies. Rects with "tier2_frac" put that share of their power in the lower tier;
+    #     every other die simply continues as plain silicon through these two thin layers.
+    tierd = {"t_" + r["name"]: r["tier2_frac"] for r in cand["rects"] if r.get("tier2_frac") is not None}
+    TIER_UM = cand["meta"].get("tier_um", 30); R_TB = 1 / cand["meta"].get("tier_bond_k", 60)
+    mid = [dict(u, name=u["name"].replace("t_", "m_", 1), r=(R_MOLD if "mold" in u["name"] else R_SI)) for u in top] if tierd else []
+    tb = [dict(u, name=u["name"].replace("t_", "q_", 1), r=(R_MOLD if "mold" in u["name"] else (R_TB if u["name"] in tierd else R_SI))) for u in top] if tierd else []
     # --- base layer: photonic interposer, with Kache Kore / GRF-L4 regions
     bases = [dict(b) for b in cand["base"]]
     base = []
@@ -409,6 +416,7 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     cand["power_memory"] = dict(zam_stacks_W=round(sum(zam_w.values()), 1), memctrl_W=round(mc_w, 1))
     for r in cand["rects"]:
         tid, i = r["tid"], r["inst"]
+        if r.get("dummy"): continue      # stacking study: freed slot held by unpowered silicon
         if tid == "compute": add("t_" + r["name"], scen["compute"][i])
         elif tid == "gpu": add("t_" + r["name"], scen["gpu"][i])
         elif tid == "zam": add("t_" + r["name"], zam_w[i])
@@ -420,14 +428,30 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
         if b["tid"] == "grfl4": add("p_" + b["name"], scen["grfl4_each"])
     fab = [u for u in base if u["name"].startswith("p_fab")]; fa = sum(u["w"] * u["h"] for u in fab)
     for u in fab: add(u["name"], scen["fabric_base"] * u["w"] * u["h"] / fa)
-    for L_ in (top, bond, base):
+    for n, fr in tierd.items():
+        P["m_" + n[2:]] = P.get(n, 0) * fr; P[n] = P.get(n, 0) * (1 - fr)
+    rem = scen.get("interlayer_remove_frac", 0.0)
+    if rem:
+        # heat taken out by coolant flowing BETWEEN the tiers of the stacked tiles (never reaches the cold plate)
+        sn = {r["name"] for r in cand["rects"] if r.get("stacked")}
+        sb = {b["name"] for b in cand["base"] if b.get("stacked")}
+        keys = [k for k in P if (k[:2] in ("t_", "m_") and k[2:] in sn) or (k[:2] == "p_" and k[2:] in sb)]
+        cand["interlayer_removed_W"] = round(sum(P[k] for k in keys) * rem, 1)
+        for k in keys: P[k] *= (1 - rem)
+    for L_ in (top, bond, base, mid, tb):
         for u in L_: P.setdefault(u["name"], 0.0)
     write_flp(f"{outdir}/top.flp", top); write_flp(f"{outdir}/bond.flp", bond); write_flp(f"{outdir}/base.flp", base)
-    names = [u["name"] for u in base + top]   # only power-dissipating layers go in the trace
+    if tierd: write_flp(f"{outdir}/mid.flp", mid); write_flp(f"{outdir}/tb.flp", tb)
+    names = [u["name"] for u in base + mid + top]   # only power-dissipating layers go in the trace
     with open(f"{outdir}/power.ptrace", "w") as f:
         f.write("\t".join(names) + "\n" + "\t".join(f"{P[n]:.4f}" for n in names) + "\n")
     tim_r = 1 / cool["tim_k"]
-    lcf = f"""0\nY\nY\n1.75e6\n{R_BASE}\n100e-6\nbase.flp\n1\nY\nN\n2.0e6\n{R_BOND}\n10e-6\nbond.flp\n2\nY\nY\n1.75e6\n{R_SI}\n750e-6\ntop.flp\n3\nY\nN\n2.5e6\n{tim_r}\n{cool['tim_um']}e-6\ntop.flp\n"""
+    if tierd:
+        TOPL = 4
+        lcf = f"""0\nY\nY\n1.75e6\n{R_BASE}\n100e-6\nbase.flp\n1\nY\nN\n2.0e6\n{R_BOND}\n10e-6\nbond.flp\n2\nY\nY\n1.75e6\n{R_SI}\n{TIER_UM}e-6\nmid.flp\n3\nY\nN\n2.0e6\n{R_TB}\n10e-6\ntb.flp\n4\nY\nY\n1.75e6\n{R_SI}\n{750 - TIER_UM - 10}e-6\ntop.flp\n5\nY\nN\n2.5e6\n{tim_r}\n{cool['tim_um']}e-6\ntop.flp\n"""
+    else:
+        TOPL = 2
+        lcf = f"""0\nY\nY\n1.75e6\n{R_BASE}\n100e-6\nbase.flp\n1\nY\nN\n2.0e6\n{R_BOND}\n10e-6\nbond.flp\n2\nY\nY\n1.75e6\n{R_SI}\n750e-6\ntop.flp\n3\nY\nN\n2.5e6\n{tim_r}\n{cool['tim_um']}e-6\ntop.flp\n"""
     cp = cool.get("coldplate_in_stack")
     if cp:
         # cold plate modelled as a die-sized layer so a full-depth slot can separate a memory zone
@@ -445,7 +469,7 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
             units.append(dict(name="c_cu0", x=0, y=0, w=W, h=Hh, r=1 / 400))
         for u in units: u["y_hs"] = Hh - u["y"] - u["h"]
         write_flp(f"{outdir}/coldplate.flp", units)
-        lcf += f"4\nY\nN\n3.55e6\n{1/400}\n{cp['t_mm']}e-3\ncoldplate.flp\n"
+        lcf += f"{TOPL + 2}\nY\nN\n3.55e6\n{1/400}\n{cp['t_mm']}e-3\ncoldplate.flp\n"
     open(f"{outdir}/stack.lcf", "w").write(lcf)
     mats = f"silicon\nsolid\n130.0\n1630300\n\ncopper\nsolid\n400.0\n3.55e6\n\nvaporchamber\nsolid\n{cool['spreader_k']}\n3.0e6\n"
     open(f"{outdir}/materials", "w").write(mats)
@@ -468,7 +492,8 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
         if line.startswith("Layer"): cur = int(p[1].rstrip(":")); layers[cur] = []
         elif len(p) == 2 and cur is not None: layers[cur].append(float(p[1]))
     g = lambda k: (np.array(layers[k][:grid * grid]).reshape(grid, grid) - 273.15)
-    Ttop, Tbase = g(2), g(0)
+    Ttop, Tbase = g(TOPL), g(0)
+    Tmid = g(2) if tierd else None
     # block temps from the steady file
     blk = {}
     for line in open(f"{outdir}/steady.txt"):
@@ -484,8 +509,23 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
             c0, c1 = int(r["x"] / W * grid), max(int(r["x"] / W * grid) + 1, int((r["x"] + r["w"]) / W * grid))
             r0, r1 = int(r["y"] / Hh * grid), max(int(r["y"] / Hh * grid) + 1, int((r["y"] + r["h"]) / Hh * grid))
             vals.append(Ttop[r0:r1, c0:c1].max())
+            if Tmid is not None: vals.append(Tmid[r0:r1, c0:c1].max())
+            if prefix_tid == "gpu" or cand["meta"].get("kache_in_base_under"):
+                vals.append(Tbase[r0:r1, c0:c1].max())   # SRAM / Kache base tier under the tile
         return max(vals) if vals else None
-    stats = dict(total_W=round(sum(P.values()), 1), peak_C=round(float(Ttop.max()), 1), min_C=round(float(Ttop.min()), 1),
+    def smax():
+        vals = []
+        for r in cand["rects"]:
+            if not r.get("stacked"): continue
+            c0, c1 = int(r["x"] / W * grid), max(int(r["x"] / W * grid) + 1, int((r["x"] + r["w"]) / W * grid))
+            r0, r1 = int(r["y"] / Hh * grid), max(int(r["y"] / Hh * grid) + 1, int((r["y"] + r["h"]) / Hh * grid))
+            for G in (Ttop, Tmid, Tbase):
+                if G is not None: vals.append(float(G[r0:r1, c0:c1].max()))
+        return round(max(vals), 1) if vals else None
+    pk = float(max(Ttop.max(), Tmid.max() if Tmid is not None else -1e9, Tbase.max()))
+    stats = dict(total_W=round(sum(P.values()), 1), peak_C=round(pk, 1), top_peak_C=round(float(Ttop.max()), 1),
+                 stack_max_C=smax(), **({"lower_tier_peak_C": round(float(Tmid.max()), 1)} if Tmid is not None else {}),
+                 **({"interlayer_removed_W": cand["interlayer_removed_W"], "interlayer_remove_frac": rem} if rem else {}), min_C=round(float(Ttop.min()), 1),
                  base_peak_C=round(float(Tbase.max()), 1),
                  gpu_max=mx("gpu"), compute_max=mx("compute"), zam_max=mx("zam"), kache_top_max=mx("kachekore"),
                  lpisland_max=mx("lpisland"), memctrl_max=mx("memctrl"), **cand.get("power_memory", {}), **({"zam_heat_to_microchannels_W": cand["power_memory_microfluidic_removed_W"]} if "power_memory_microfluidic_removed_W" in cand else {}))
@@ -528,7 +568,13 @@ def links(cand, cfg):
         out["ZAM stacks abutting a controller PHY"] = f"{sum(1 for z in by('zam') if any(edge_gap(z, m) <= GAP + 1e-6 for m in mcs))}/{len(by('zam'))}"
         out["controller PHY shoreline (mm, both long sides)"] = round(sum(2 * max(m["w"], m["h"]) for m in mcs), 1)
     # photonic re-score: flat energy, small per-mm delay
-    lat = lambda mm: round(PL["eo_oe_ns"] + mm * PL["ps_per_mm"] / 1000, 2)
+    # Foveros 2.0 V2 hop model (PR 150): optical F + 7 ps/mm·L + router; electrical P + 50 ps/mm·L + router
+    RT = PL["router_ns"]
+    def hop(mm):
+        o = PL["F_ps"] / 1000 + mm * PL["ps_per_mm"] / 1000; e = PL["elec_P_ns"] + mm * PL["elec_ps_per_mm"] / 1000
+        return {"mm": mm, "optical_link_ps": round(o * 1000, 1), "optical_circuit_ns": round(o + RT["circuit"], 3),
+                "optical_packet_ns": round(o + RT["packet"], 3), "electrical_packet_ns": round(e + RT["packet"], 2)}
+    lat = lambda mm: hop(mm)["optical_circuit_ns"]
     out["photonic latency GPU→MC (ns, avg)"] = lat(out["GPU→memory controller (avg, mm)"])
     out["photonic latency all→MC (ns, avg)"] = lat(out["all clients→memory controller (avg, mm)"])
     # GPU <-> Kache
@@ -540,6 +586,8 @@ def links(cand, cfg):
     out["HNPU→Kache (mm)"] = 0.0 if base_k else round(min(manhattan(by("hnpu")[0], k) for k in kache), 1)
     # worst photonic hop on the package (corner to corner of base)
     out["longest tile↔tile hop (mm)"] = round(max(manhattan(a, b) for a in R for b in R), 1)
+    out["hop table (Foveros 2.0 V2)"] = {k: hop(out[m]) for k, m in (("GPU→MC", "GPU→memory controller (avg, mm)"), ("all→MC", "all clients→memory controller (avg, mm)"),
+                                        ("GPU→Kache", "GPU→Kache (avg, mm)"), ("GPU↔GPU", "GPU↔GPU (avg pair, mm)"), ("longest", "longest tile↔tile hop (mm)")) if out.get(m) is not None}
     # package edge shoreline for off-package I/O tiles
     W, Hh = cand["W"], cand["H"]
     edge = 0.0

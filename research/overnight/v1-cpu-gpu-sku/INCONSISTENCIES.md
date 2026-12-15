@@ -114,3 +114,10 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - CH-1 (Medium) DP frequency curve reaches 7.33 GHz vs 5.2 GHz max turbo.
 - CH-2 (Medium) UHP curve is one continuous core curve to 10 GHz at 20 W; V1 defines 10 GHz as an octet V8 burst.
 - CH-3/CH-4/CH-5 (Low) SPE curve tops 3.78 vs 3.6; chart IPC DP/UHP 1.06 vs page-implied 1.17; per-core watts on the chart exceed page power facts.
+
+## CPU derived numbers (details in `cpu/07-derived-numbers.md`)
+- DN-4 (High) 46 SKUs print a V8 HyperBOOST clock (e.g. "up to 5.7 GHz (9.5 GHz HyperBOOST)") though only the 20 unlocked parts can reach Unleashed, where V8 lives.
+- DN-2 (High) One DP thread's 10-port half (4 INT, 2 FP) is narrower than Lion Cove (6 INT, 4 SIMD), yet claims +38% IPC over the P-core.
+- DN-1 (Medium) By V1's own IPC × clock, DP (1.41× PTL P-core) matches or beats UHP (1.39×) in ST at max turbo.
+- DN-3 (Medium) Atom Ultra runs UHE to 5.1 GHz (page max 4.8) and LPE to 3.1 (page max 3.0).
+- DN-5, DN-6 (Low) V8 binned 8.6–10 GHz vs "10 GHz" everywhere; Core i500 prints "4 TOPS AI (NPU)" though it has no NPU.

@@ -87,3 +87,31 @@ Q6. "10 GHz effective" (Mustang V8).
 ## 5. Limits of this round
 - Numbers marked "to verify" were not checked against a primary source in this round.
 - eDRAM density (2–3×) and the 6.2 GHz figure are estimates or memory-based, and need checking before the page uses them.
+
+## 6. 14A-E parity map: every 14A-E technology on 04A (Francis's rule, Dec 15)
+
+Rule: 04A is a generational upgrade over 14A-E. Each 14A-E technology appears on 04A at parity, or as its next generation. The 14A-E list is section 14.2 of `docs/v2/intel/nodes/14A-E/README.md` on v2-docs. Names are the 14A-E names. Tags: **G** = precedent exists; **S** = speculative.
+
+| # | 14A-E technology (14.2) | 04A successor | Precedent | What it buys on 04A | Tag |
+|---|---|---|---|---|---|
+| 1 | PowerDirect backside power (source and drain) | **PowerDirect 2**: backside power to source and drain, plus backside signal routing | PowerVia on 18A (worst-case droop ~10× lower vs frontside, Intel 18A brief); PowerDirect on 14A | Lower droop; front routing freed for signal | G (power) / S (backside signal) |
+| 2 | High-NA EUV (first on 14A) | **Hyper-NA EUV** for the 04A pitch; High-NA multipatterning as the grounded fallback | EXE:5200B installed for 14A (Dec 2025) | Tighter M0 and 2-tier cell patterning | G (High-NA) / S (Hyper-NA) |
+| 3 | RibbonFET 2 (four stacked nanosheets, fully gated) | **RibbonFET 3**: four nanosheets, plus a monolithic 2-tier (CFET) option | RibbonFET 2 on 14A; imec CFET roadmap (~A7, 2033) | 2 device tiers per footprint, the basis of the 85× logic route | G (RibbonFET 2) / S (RibbonFET 3 with CFET) |
+| 4 | 14A Turbo Cells (max CPU and GPU frequency) | **Turbo Cells 2** on 04A cores, tied to V8 HyperBOOST and TBM 5.0 | 14A Turbo Cells (Intel headline; **verify the article body before citing**) | Higher peak frequency inside thermal budget | S (verify) |
+| 5 | Omni MIM on 18A (397 fF/µm²) | **Omni MIM 2** on 04A, with a density target above 397 fF/µm² (no number set) | Omni MIM 18A (Intel 18A brief); 14A-E MIM is an assumption (coordinator ruling 6) | More decap per area for the stacked tiers | G (18A) / S (04A target) |
+| 6 | 18A-P design-rule compatibility | **04A-P**: a derivative on the same rules, so IP reuses without redesign | 18A-P design-rule compatible with 18A (Intel VLSI 2026) | IP reuse across the 04A family | G (18A-P) / S (04A-P name) |
+| 7 | 18A-PT base die on Intel 3-T (Foveros Direct, pitch "less than 5 µm", ~9× die-to-die density) | **06E / 14A-E base die** under 04A logic (already the round 8 SRAM base); 1 µm hybrid bond as the grounded step, 0.4 µm stretch | Foveros Direct (Clearwater Forest); base die on mature node | Mature-node base carries leakage-heavy SRAM | G (base die) / S (0.4 µm) |
+| 8 | Analog does not scale with digital (poly resistor, LC inductor) | **Analog and PHY stay on 14A-E / 06E.** 04A carries digital only | Siemens EDA, SemiEngineering | Keeps 04A area for logic | G |
+| 9 | 14A >15% perf/W over 18A (Kelleher, SPIE 2024) | **04A step over 14A**: V1's "+62% perf/mm² vs 14A" and "−48% active power vs 14A" (04A card, XCD-LED/index), restated as a labelled target | 14A vs 18A (15% perf/W) | Per-generation step | G (14A vs 18A) / S (04A vs 14A) |
+| 10 | 18A vs Intel 3 track record (1.3× density, −38% power at iso-perf, 18% perf/W at iso-power) | **04A vs 14A track record**: a published-style table, labelled S until 14A numbers exist | Intel 18A brief | The lineage argument | G (track record) / S (04A step) |
+| 11 | 18A-P status (risk production June 2026; 9% perf at iso-power, or 18% less power at iso-perf) | **04A-P cadence**: derivative risk production about 2 years after 04A | Intel VLSI 2026 newsroom | Shows the derivative rhythm | G (18A-P) / S (04A cadence) |
+| 12 | 14A-E "extended mature" (+5% over 14A, SPIE 2024) | **04A-E**: the same extension on the 04A family, +5% over 04A (target) | Kelleher, SPIE 2024 (14A-E) | Yield variant for ancillary tiles | G (14A-E) / S (04A-E) |
+| 13 | Foveros Direct hybrid bond "less than 5 µm" | **0.4 µm hybrid bond (04A)**, with 1 µm as the grounded step | Foveros Direct (press); imec/EVG 200 nm W2W (research) | 12× finer than Foveros Direct | G (Foveros) / S (0.4 µm) |
+
+### What this changes in the surpass list
+- Items 1, 3 and 7 in section 2 are now the named 04A successors: PowerDirect 2, RibbonFET 3 and the 06E base die.
+- Items 5, 9, 10 and 11 need a labelled target, because the 04A numbers are not public. The page must say so.
+
+### Open for the coordinator
+- Rows 4 and 9 depend on sources not yet read in full (Turbo Cells article body; the 14A vs 18A figure).
+- Row 5 (Omni MIM 2) needs an number set before the page quotes it.

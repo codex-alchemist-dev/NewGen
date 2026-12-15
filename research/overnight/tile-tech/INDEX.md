@@ -46,6 +46,7 @@ Columns:
 | E3 | Elementalist | Frame-deadline DVFS from the Jank Ledger | Extends decided HWTD clocks | S | — |
 | D1'–D4 | Druid | Tile Memory mode; shared BVH8 (**touches V1 "BVH2"**); Ember state; ReSTIR-lite | Extends V1 Druid | G/S | C13 (V1 consistent) |
 | K1'–K6' | 2DKR | Glass Unit (inline), vector scanline, SDF corners, damage-only, linear FP16, Fluid Layer | Extends V1 2DKR | S | C9 |
+| R5-1 | XeSS/Display | Event Overlay: event sprites on overlay plane at display rate (~4 ms click-to-feedback) | Extends V1 XeLL Pro+; uses decided overlay planes + HID path | S | C22 |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic |
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | — |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** |

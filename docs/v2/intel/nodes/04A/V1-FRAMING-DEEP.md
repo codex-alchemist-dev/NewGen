@@ -62,3 +62,15 @@ So the V1 argument is that Kache is a flat, cost-efficient tile, and stacking is
 1. "Four process nodes." vs "three distinct in-house Intel process nodes." (Eventide index)
 2. "Half-Nanometer Performance Node" vs "0.4nm-class." (Eventide index)
 3. Kache Kore as a flat tile (V1 "How Intel Beats x3D") vs stacked Kache (option C). Routes A and B above.
+
+## 7. "World's first" and "first" lines touching 04A (for Francis's framing, Dec 15)
+
+- **"World-First AV2 Encode"**: Eventide index, badge in the "COMPUTE / INTEL 04A" context next to "Arc Elementalist Xe5 / 256 TOPS NPU". The label sits with 04A, but which tile carries the encode engine should be checked on its own page (media engine block, `Intel/Eventide/index.html` around the "world-first AV2 hardware encode" lines). This is the only explicit "world-first" I found in a 04A-tagged context.
+- **"world's most advanced mobile node"**: Eventide Elementalist card ("the world's most advanced mobile node"). Keep, per the coordinator.
+- **"The most advanced transistor node Intel has ever mass-produced"**: Eventide index spec card. Keep.
+- **"For the first time, server-grade thread counts"**: Venusmont (04A SPE). "first time" framing, not "world's first".
+- **"the core that reintroduces Hyper-Threading to Intel's P-core class for the first time since Lion Cove removed it"**: Sunset Cove (04A DP).
+- **"the first iGPU to decisively surpass dedicated desktop flagships"**: Eventide index and Elementalist (04A).
+- **"the fastest-clocking x86 core Intel has ever committed to silicon"**: Solar Eclipse (04A UHP).
+
+Not 04A (for the record): "enabling a world-first scenario where the system draws as little as 1–5W" is about Darkmont LPE on 06E. "The world's first hexa-spectral medium format sensor" is ILCE-0, not 04A.

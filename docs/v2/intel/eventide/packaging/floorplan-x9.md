@@ -288,3 +288,7 @@ filled with low-power tiles; I/O + photonic E/O zone on the top edge; 58.1 x 67.
 
 **Canon 2 kW (Dec 15 ruling):** V1 cooling dock (dry contact), 30 C coolant, 0.004 K/W, blank-Si fill: B4 100.1 C sustained
 at 2 kW (~2.1 kW holds 105 C). fp.py default.
+
+**Canon 2 kW updated (Dec 15, later):** the VC-fin dock is now canon and the fp.py default. It is pumpless: a flat wick loop
+(loop heat pipe), and the fins are one vapor chamber at ~37.5 C. B4 runs 95.1 C sustained at 2 kW. The pumped dock
+(100.1 C) is now a sensitivity sweep only.

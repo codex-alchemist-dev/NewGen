@@ -73,11 +73,10 @@ tiles would help lateral spreading. Kache's old "touches LP Island / BionzXR / H
 Sustained power that holds 105 C (linear scaling of the 2 kW mix): best combo (d2) **~2.10 kW**; with 0.006 K/W ~1.82 kW;
 with 0.008 K/W ~1.65 kW (all with 30 C coolant). So the full 2 kW sustained needs every S step to come true, with ~5 K of margin.
 
-**CANON 2 kW case (coordinator ruling, Dec 15):** the full combo, i.e. V1 cooling dock (dry contact), 30 C coolant,
-0.004 K/W, blank-Si fill. B4 = **100.1 C sustained at 2 kW** (E1080 lower tier), so ~5 K under Tj max. This is the fp.py default
-for `unleashed2000`; the other dock presets stay only as sensitivity sweeps.
+**Pumped-dock case (canon until the VC-fin ruling, now a SENSITIVITY sweep):** the full combo, i.e. V1 cooling dock (dry contact), 30 C coolant,
+0.004 K/W, blank-Si fill. B4 = **100.1 C sustained at 2 kW** (E1080 lower tier), so ~5 K under Tj max. Superseded as default by the VC-fin dock below.
 
-## Variant: "VC-fin dock", pumpless (Francis idea, Dec 15) | G-leaning
+## CANON 2 kW: "VC-fin dock", pumpless (Francis idea, Dec 15; coordinator ruling = canon + fp.py default) | G-leaning
 The whole dock radiator is one vapor chamber: an evaporator under the contact pad boils at ~1e5 W/m²K over 300 cm², and the
 fins are near-isothermal condenser surfaces. Francis's ruling: **flat, wick-driven loop** (a loop heat pipe, from the ROG
 vapor-chamber lineage), with no gravity tower. 2 kW wick capacity is G-leaning (spacecraft loop heat pipes are flown at kW scale).

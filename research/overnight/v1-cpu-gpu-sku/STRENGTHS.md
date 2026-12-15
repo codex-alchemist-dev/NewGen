@@ -45,3 +45,4 @@ The counterweight to `INCONSISTENCIES.md`. Everything here was checked against t
 - **Sub-0.5 nm gate length has real precedent** (R21). The Solar Eclipse line "sub-0.5nm gate lengths" sits next to a demonstrated 0.34 nm graphene-edge-gated MoS2 transistor (Nature 2022).
 - **SKU vs lineup GPU clocks reconcile** under V1's own sustained/binned framing (`gpu/07-sku-clock-readings.md`).
 - **Sunset Cove's return of Hyper-Threading anticipates real Intel** (R22). Intel has confirmed SMT returns with Coral Rapids (2028).
+- **XMX5 per-unit TOPS is internally rebuildable** (SW-2). Start from real B580 XMX2 (512 INT8 ops/clk) and apply V1's own multipliers: 2× per clock, 2× for FP4, 1.8× for sparsity. At 2.5 GHz that gives 9.22 TOPS/unit vs the lineup's 9.635. The text's "2× XMX4E" also holds against the SKU data: 9.635 / 4.94 = 1.95×.

@@ -1,0 +1,119 @@
+# Intel 06E (NewGen efficiency node): V2 research pass
+
+Status: research draft, Dec 15 2026. Owner thread: "Design the 06E process node V2". Not reviewed by the coordinator yet.
+Scope: the node itself. Downstream pages are listed in section 7 and are NOT edited here.
+
+Labels used throughout: **[G]** grounded (public precedent with a number), **[E]** extrapolated (our arithmetic on grounded numbers), **[S]** speculative (NewGen invention, needs the listed conditions to hold).
+
+## 1. What V1 says about 06E
+
+| Claim | Where in the repo | Note |
+|---|---|---|
+| "0.6 nm-class", FinFlex GAA, efficiency-first | `Sony/XCD-LED`, `Intel/Eventide/CPU/LunarEclipse`, `Darkmont` | Name implies ~6 Å. No silicon channel exists at that scale (Si lattice constant is 0.543 nm). Treat the name as branding unless a physical gate-length story is added. |
+| +54% PPW vs 14A, +22% IPC (Darkmont on 06E vs Panther Lake E-core) | XCD-LED footnote, Darkmont | Source of the IPC figure is V1 Darkmont. Not reproduced here. |
+| Gate leakage < 0.3 nA/µm | XCD-LED footnote | Gate leakage only. Sub-threshold leakage, the main standby term, is not stated anywhere. |
+| Model: 60× logic, 9.2× SRAM, 0.10 energy/op vs 22 nm | `docs/v2/intel/eventide/floorplan/tiles_x9.json` → `nodes.06E` (flagged `grounded: false`) | The three numbers that drive every 06E area in the X9 floorplan. |
+| Tiles on 06E | `tiles_x9.json`: LP Island (16 UHE + 16 LPE), Druid D390 LP, LPNPU 88 TOPS, BionzXR (8 cores); E1080 SRAM base die | See section 7. |
+
+## 2. Precedent, grounded
+
+- **Intel 18A RibbonFET (GAA)** [G]: 4 nanoribbons per device. Eight logic Vt (4 NMOS, 4 PMOS) across a 180 mV range by dipole work-function tuning. 18A vs Intel 3 at 1.1 V: +25% speed, −36% power, ~1.3× density (article says "about 30%", ~28% less area). At 0.75 V: +18% speed, −38% energy. Source: Tom's Hardware 18A technical article (fetched Oct 27 2026).
+- **Intel 18A-P** [G]: +9% performance at the same power, or −18% power at the same performance, vs 18A. "5+ logic VT pairs" (up from 4). Skew corner tightened ~30%. Contacted poly pitch and library heights unchanged, so **no density gain**. No leakage or Vmin numbers were published. Source: Tom's Hardware 18A-P article (Oct 16 2026).
+- **PowerVia (Intel backside power)** [G]: +8–10% transistor density. Front-side metal RC about 12% better. Via resistance down 24–49%. Voltage droop up to 10× lower than Intel 3.
+- **TSMC A16 Super Power Rail** [G]: GAA nanosheet with backside power that connects to source and drain directly. Versus N2P: +8–10% performance at the same voltage, −15–20% power at the same frequency, +7–10% density. Mass production target late 2026. Article warns of new PDN, IR-drop and thermal hot-spot problems under the wires. No leakage or low-power variant numbers given.
+- **TSMC N2 SRAM** [G]: high-density bitcell about 0.0175 µm², about 38 Mb/mm².
+- **Intel 18A SRAM** [G]: high-density bitcell 0.021 µm², about 31.8 Mb/mm². Intel 4 bitcell 0.024 µm². So the 18A cell is only about 14% smaller than Intel 4.
+- **Hybrid bonding pitch** [G]: TSMC SoIC 9 → 6 µm (2023 → 2025), 4.5 µm targeted for 2029. Intel Foveros Direct 9 µm Cu–Cu in production, a second generation targets 3 µm. Research: wafer-to-wafer 200 nm, die-to-wafer 1 µm (CEA-Leti, ECTC 2026). HBM hybrid bonding not expected before HBM4E/HBM5 (~2027 to end of decade). Hybrid bonding can cut thermal resistance more than 20% vs thermo-compression (Samsung claim, GTC March). Die-to-wafer throughput about 1,600–2,000 placements/hour.
+- **AMD V-Cache** [G]: SRAM die hybrid-bonded onto a logic die (the closest shipping precedent for an SRAM base die under logic).
+- **SRAM Vmin** [G, qualitative]: SRAM Vmin is usually the limit on low-voltage logic, because bitcell read/write stability and variability set the minimum array voltage. Standard fixes are separate array supply rails and assist circuits. Techniques are published; no 2026 Vmin number for GAA was found in this pass.
+
+## 3. Checking the V1 model (tiles_x9.json → nodes)
+
+Anchors: 22 nm SRAM density from CACTI 7 is 1.08 mm²/MB, which is about 7.4 Mb/mm².
+
+| Node | SRAM shrink (model) | SRAM density implied | Check |
+|---|---|---|---|
+| N4P | 4.4× | ~33 Mb/mm² | No direct check here |
+| N3B | 4.6× | ~34 Mb/mm² | No direct check here |
+| 14A-E | 4.4× | ~33 Mb/mm² | Extrapolated |
+| 18A | (not in table) | 31.8 Mb/mm² → **4.3×** | [G] |
+| N2 | (not in table) | 38 Mb/mm² → **5.1×** | [G] |
+| **06E** | **9.2×** | **~68 Mb/mm²** | **[E] see below** |
+
+**SRAM [E].** 9.2× needs about 68 Mb/mm². That is 1.8× N2's density and 2.1× the model's own 14A-E figure (4.4×) in one node. Our own Intel 4 → 18A bitcell step was only 1.14×. Using 0.092 µm² for the 22 nm 6T cell (from memory of the Intel 22 nm IEDM 2012 paper, **not yet verified**), 9.2× implies a bitcell of about **0.010 µm²**, roughly 43% smaller than N2's 0.0175 µm² and 2.1× smaller than 18A's 0.021 µm². That is the single most aggressive number in the model. It is not impossible in principle, but no shipping node is near it. Verify the 22 nm cell figure before using this in a page.
+
+**Logic [E].** 60× logic vs 22 nm. 14A-E is 16×, so 06E asks for 3.75× logic density in one step. The only grounded density step in this pass is 18A vs Intel 3 at about 1.3×. No logic transistor-density (MTr/mm²) figure for N2, 18A or A16 was retrieved in this pass, so the 60× cannot yet be checked. Next step: get MTr/mm² figures for N2, 18A, A16 and 22 nm and recompute.
+
+**Energy/op [E].** 0.10 vs 22 nm. The chain in the model is N4P 0.40 → N3B 0.33 → 14A-E 0.22 → 06E 0.10. The last step is a 55% cut (0.45×). Grounded single-node cuts are −38% energy at 0.75 V (18A vs Intel 3), −36% power at 1.1 V, −18% (18A-P), and −15–20% (A16 vs N2P). So the 06E step is about 1.5× the best grounded cut and about 3× a typical one.
+
+**Energy must be quoted at a voltage.** Dynamic energy scales as C·V². Going 0.22 → 0.10 with capacitance at about 0.8× needs V² to fall to about 0.57×, so Vdd near 0.75 × the 14A-E operating point (for example about 0.55–0.6 V if 14A-E is about 0.75 V). That is a near-threshold-adjacent point. The 0.10 is physically coherent only as an **efficiency-point number at a stated low Vdd and frequency**, not as a peak-performance number. This is the central physics item for the coordinator.
+
+## 4. V2 innovations
+
+Each entry says what is grounded and what must be true.
+
+### 4.1 Vt ladder for always-on logic [G techniques, S application]
+Use 18A-P-style multi-Vt pairs (5+ pairs) with an ultra-low-Vt pair reserved for LP Island and LPNPU, and a high-Vt pair for standby-gated blocks.
+- Grounded: 8 Vt via dipole work-function tuning on 18A; 5+ pairs on 18A-P.
+- Must be true: the ultra-low-Vt pair must keep sub-threshold leakage at or below the V1 gate-leakage claim. That needs a published sub-threshold figure, which no source gives yet.
+
+### 4.2 Split-rail SRAM base die [G technique, S application]
+Run the hybrid-bonded SRAM base die (E1080 L1/SLM, L2, cold registers, GRF-L4) on its own array rail, held at or above Vmin, while logic runs lower.
+- Grounded: separate array supply and assist circuits are standard SRAM practice.
+- Must be true: an array Vmin at the target voltage, and the die-to-die power transfer cost across the bond. This is the constraint that decides whether the energy figure is real.
+
+### 4.3 Backside power for the always-on island [G technique, S placement]
+Use PowerVia / Super Power Rail for LP Island, Druid LP, LPNPU and BionzXR, where low-voltage IR droop matters most.
+- Grounded: up to 10× lower droop (Intel), and +8–10% density.
+- Must be true: a PDN that handles the thermal hot spots A16 warns about, since always-on blocks are the ones that run warm when they are not supposed to.
+
+### 4.4 Back-gate bias through the backside metal [S]
+Use the backside power network as a back-gate plane to set Vt per block at run time, the way FD-SOI does with body bias.
+- Grounded precedent: FD-SOI body bias and back-gated SRAM papers (research only).
+- Must be true: a buried conductive plane or a backside gate contact on GAA that does not short the power rails. No shipping GAA node has this. This is the most speculative item and is the one that would buy the most energy headroom.
+
+### 4.5 Three-pitch hybrid bonding plan for the SRAM base die [G roadmap]
+Plan the base-die bond at 9 µm (Foveros Direct, now) and 6 µm (SoIC, now), and reserve 3–4.5 µm for the 06E-II refresh.
+- Numbers, per die area, using bond density = 1/pitch²:
+  - 305 mm² base die at 9 µm: about 3.8 M connections
+  - at 6 µm: about 8.5 M
+  - at 4.5 µm: about 15 M
+  - at 3 µm: about 34 M
+- Must be true: the connection budget is set by what the logic die needs to read from L2 and GRF-L4. The coordinator should check whether 9 µm already meets the Elementalist bandwidth figure. If it does, the 3 µm plan is a cost item, not a need.
+
+### 4.6 Publish energy as a curve, not a point [honesty item]
+Replace the single 0.10 with an energy-per-op curve over Vdd (0.5 / 0.6 / 0.75 / 0.9 V) with stated frequency and activity. It will make the physics checkable and is how the grounded nodes are quoted.
+
+## 5. What has to come true, in order of risk
+1. Array Vmin at the target voltage for the 68 Mb/mm² SRAM (sections 3 and 4.2). Highest risk.
+2. Logic density 3.75× over 14A-E in one step (section 3). No grounded precedent.
+3. Energy 0.10 at a stated Vdd (section 3). Possible only as a low-voltage efficiency number.
+4. Back-gate bias (4.4). Speculative, high payoff.
+5. Hybrid bond pitch at 3–4.5 µm for the 2029-era refresh (4.5).
+6. Name: "0.6 nm-class" needs a story or a rename.
+
+## 6. Open questions for Dom-tron (decision card)
+- Should 06E keep the "0.6 nm-class" name, or move to a name that is not a physical length?
+- Is 0.10 energy/op meant as a low-voltage efficiency point (as this doc assumes) or as a peak number?
+- Is the E1080 base die the only SRAM base die on 06E, or should the LP Island get one too?
+
+## 7. Downstream impacts (for the coordinator)
+Pages and tiles that depend on the 06E figures. Not edited here.
+- `docs/v2/intel/eventide/floorplan/tiles_x9.json`: the 06E node row and the tiles on it (LP Island 16+16, Druid, LPNPU, BionzXR). All areas recompute if 9.2× or 60× move.
+- `docs/v2/intel/eventide/packaging/floorplan-x9/fp.py` and `floorplan-x9.md`: the 06E/04A table and every area and HotSpot result (sets, A–F, Cs).
+- `Intel/Eventide/CPU/Darkmont/index.html` (V1 page): "+22% IPC", "−72% min power", "06E −80mV" claims, cache sizes and the 06E vs 14A efficiency bars.
+- `Intel/Eventide/CPU/LunarEclipse/index.html` (V1 page): "Intel 06E · 0.6nm-class FinFlex", "06E-DVFS".
+- `Sony/XCD-LED/index.html` (footnote and fabrication block): "+54% PPW vs 14A", "<0.3 nA/µm gate leakage", "+22% IPC".
+- `BangOlufsen/wH105/index.html`: "AON node: Intel 06E (0.6 nm)" and "Efficiency node: Intel 06E". The SilCa cell is managed by the 06E efficiency core.
+- Elementalist V2 (E1080 base die on 06E, hybrid bond, L2/GRF-L4 placement) and Eventide X9 floorplan.
+- Intel graphics driver V2 (Druid and E1080 power states depend on the Vt and rail choices in 4.1 and 4.2).
+- Any page that claims "0.6 nm" or the 06E energy figure.
+
+## 8. Sources (fetched Dec 15 2026 unless noted)
+- Intel 18A technical article: https://www.tomshardware.com/tech-industry/semiconductors/intel-details-18a-process-technology-boosts-performance-by-25-percent-or-lowers-power-consumption-by-36-percent
+- Intel 18A-P article: https://www.tomshardware.com/tech-industry/semiconductors/intel-details-18a-p-process-node-touts-higher-performance-lower-power-and-better-thermals-9-percent-more-performance-thermal-conductivity-improved-by-50-percent
+- TSMC A16 update: https://www.tomshardware.com/tech-industry/tsmc-1-6nm-update-tangible-improvements-but-new-challenges-emerge
+- N2 vs 18A SRAM: https://www.tomshardware.com/tech-industry/tsmcs-n2-process-has-a-major-advantage-over-intels-18a-sram-density
+- Hybrid bonding roadmap 2026: https://www.tomshardware.com/uk/tech-industry/semiconductors/hybrid-bonding-roadmap-examined
+- Intel Foveros Direct brief (not fetched in full): https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-11/foveros-direct-3d-tech-brief.pdf
+- Intel 22 nm IEDM 2012 (cell size to verify): https://www.doi.org/10.1109/IEDM.2012.6478969

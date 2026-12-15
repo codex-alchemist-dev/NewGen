@@ -1,0 +1,192 @@
+# VERBATIM text extract: Intel/Eventide/CPU/SunsetCove/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Sunset Cove — Eventide Deep Dive
+L   3  ← Back to Overview
+L   4  Compute Tile · Intel 04A · DP Core · Architecture Deep Dive
+L   5  SUNSET
+L   6  COVE
+L   7  The IPC workhorse of the Eventide generation. The highest instruction-per-clock throughput of any core in the lineup — and the core that reintroduces Hyper-Threading to Intel's P-core class for the first time since Lion Cove removed it.
+L   8  Intel 04A · 0.4nm-class GAA
+L   9  P-SMT · 2T Per Core · Returns
+L  10  10-Wide Decode — Widest On-Chip
+L  11  720-Entry ROB
+L  12  20 Disjoint Execution Ports
+L  13  No V8 HyperBOOST
+L  14  +38%
+L  15  IPC Over PTL P-Core
+L  16  highest IPC in lineup
+L  17  10W
+L  18  Decode Width
+L  19  widest on-chip
+L  20  720
+L  21  ROB Entries
+L  22  deepest OOO window
+L  23  +92%
+L  24  MT Throughput vs PTL
+L  25  P-SMT · 2T · disjoint ports
+L  26  Design Philosophy · IPC and Thread Density Over Frequency
+L  27  The IPC 
+L  28  Workhorse
+L  29   The Sunset Cove Dense Performance core takes the opposite architectural bet from the UHP Solar Eclipse. Where Solar Eclipse pursues frequency headroom at the expense of instruction-level depth, 
+L  30  Sunset Cove maximizes IPC — instructions per clock cycle — across every execution unit in the design.
+L  31   It is the core in the Eventide lineup that extracts the most useful computation from every cycle that elapses, regardless of what that clock frequency is.
+L  32   The headline numbers reflect this: 
+L  33  +38% IPC over the Panther Lake P-core
+L  34   (Cougar Cove), which was itself a significant IPC improvement over its predecessors. At the same operating frequency, a Sunset Cove core completes 38% more work per cycle than the last-generation flagship. This is an architectural achievement that comes from three compounding decisions: the widest decode front-end on the chip, the deepest out-of-order execution window, and the most ambitious multi-porting strategy in recent x86 history.
+L  35   The Sunset Cove is also the core that makes one of the most architecturally significant reversals in recent Intel history: 
+L  36  the reintroduction of Hyper-Threading to the P-core class.
+L  37   Intel removed SMT from its Performance cores starting with Lion Cove in Lunar Lake, citing the latency and execution port contention problems that traditional SMT introduced. Sunset Cove re-adds it — but with a fundamentally re-engineered implementation that specifically addresses those prior criticisms.
+L  38  FULL CORE SPECIFICATION
+L  39  Core class
+L  40  DP — Dense Performance
+L  41  Codename
+L  42  Sunset Cove
+L  43  Process node
+L  44  Intel 04A · 0.4nm-class GAA
+L  45  Base clock
+L  46  2.1 GHz
+L  47  Max turbo
+L  48  5.2 GHz
+L  49  SMT
+L  50  P-SMT · 2 threads/core
+L  51  Logical threads
+L  52  2× physical core count
+L  53  Decode pipeline width
+L  54  10-wide (widest on-chip)
+L  55  OOO ROB depth
+L  56  720 entries
+L  57  Execution ports
+L  58  20 — dual-thread aware
+L  59  Port allocation model
+L  60  Disjoint — no thread contention
+L  61  L0 extra-LLC cache
+L  62  128 KB / core
+L  63  L2 private cache
+L  64  6 MB / core (largest on-chip)
+L  65  V8 HyperBOOST
+L  66  Not supported
+L  67  IPC class
+L  68  Highest on-chip
+L  69  TD dispatch class
+L  70  Class 2 — IPC-Bound MT
+L  71  P-SMT 2T
+L  72  AVX-512
+L  73  AMX
+L  74  VNNI2
+L  75  CET
+L  76  ENQCMD
+L  77  TSX-NI
+L  78  CLDEMOTE
+L  79  P-SMT · Hyper-Threading Reinvented
+L  80  P-SMT
+L  81   Returns — Zero Port Contention
+L  82  Why Intel Removed SMT — And Why It's Back
+L  83   Intel's original Hyper-Threading, as implemented through Alder Lake and prior generations, shared execution ports between the two hardware threads on each P-core. When both threads were running instructions that needed the same execution unit at the same time, one thread had to wait. The result was a technology that provided genuine multi-thread throughput in some workloads, but introduced latency unpredictability in others — particularly in latency-sensitive gaming scenarios where thread contention caused frame time variance. 
+L  84  Lion Cove in Lunar Lake removed SMT entirely from P-cores for this reason.
+L  85   The simplification improved single-thread predictability and reduced power, and for Lunar Lake's efficiency-first mission, that was the right call.
+L  86   Sunset Cove re-adds SMT, but with a different design: 
+L  87  P-SMT uses disjoint execution port allocation.
+L  88   The two hardware threads on a Sunset Cove core do not share execution ports. Each thread is assigned a dedicated subset of the 20-port execution array. There is no runtime arbitration between threads for port access, no contention latency, and no head-of-line blocking. The result is SMT that genuinely behaves like having two narrower cores within one core's die footprint — the instruction throughput per mm² is exceptional, without the latency pathologies that got SMT removed in the first place.
+L  89  THREAD 0 — DEDICATED PORTS
+L  90  Integer ALU (×4 dedicated)
+L  91  FP / Vector units (×2)
+L  92  Load port (×2)
+L  93  Store port (×1)
+L  94  AGU (×1)
+L  95  THREAD 1 — DEDICATED PORTS
+L  96  Integer ALU (×4 dedicated)
+L  97  FP / Vector units (×2)
+L  98  Load port (×2)
+L  99  Store port (×1)
+L 100  AGU (×1)
+L 101  20 execution ports total · no inter-thread contention · disjoint allocation enforced in hardware
+L 102   The 20-port execution array is the physical implementation of the P-SMT promise. At 20 ports across a dual-thread design, each thread effectively has access to the equivalent of a 10-port out-of-order engine — which, for reference, is wider than the execution arrays of most prior-generation Intel P-cores. 
+L 103  This is not a compromise configuration. This is a dual high-performance execution engine housed in a single core.
+L 104   The 
+L 105  720-entry Reorder Buffer
+L 106   is the other key enabler. The ROB is the OOO window — it defines how many instructions ahead of the current commit point the processor can speculatively execute. A 720-entry ROB means the Sunset Cove can have 720 in-flight micro-operations at once across both hardware threads. This deep speculative window allows the core to continue finding work to do even when individual threads are waiting on memory accesses, branch misprediction recovery, or long-latency instructions. For multi-threaded workloads where both threads are executing non-trivially, this is where the +92% MT throughput figure comes from.
+L 107   The 
+L 108  128 KB L0 extra-LLC
+L 109   is the largest on-chip L0 in the Eventide lineup — larger than the Solar Eclipse's 96 KB — because a 10-wide decode front-end serving two threads simultaneously has proportionally higher instruction fetch bandwidth requirements. The 
+L 110  6 MB private L2
+L 111   is similarly the largest per-core L2 in the lineup, reflecting the working set pressure that two active threads generate.
+L 112  Pipeline Architecture · The Deepest OOO Window in the Lineup
+L 113  10-Wide Decode, 
+L 114  720-Entry ROB
+L 115  SUNSET COVE · P-SMT PIPELINE DIAGRAM
+L 116  Cache Hierarchy · Sunset Cove
+L 117  The Sunset Cove carries the largest private cache of any core in the Eventide lineup. The 
+L 118  128 KB L0 extra-LLC
+L 119  , the 
+L 120  256 KB private L1
+L 121  , and the 
+L 122  6 MB private L2
+L 123   are all sized for the bandwidth requirements of two active hardware threads simultaneously feeding a 10-wide decode front-end. L2 misses are absorbed first by the 
+L 124  12 MB Compute Tile shared L3
+L 125   before reaching the photonic fabric.
+L 126  L0
+L 127  L0 Extra-LLC
+L 128  128 KB / core
+L 129  Largest L0 in lineup — feeds 10-wide decode under dual-thread load
+L 130  ↓ miss
+L 131  L1
+L 132  L1 I-Cache + D-Cache
+L 133  256 KB / core
+L 134  ↓ miss
+L 135  L2
+L 136  Private L2 Cache
+L 137  6 MB / core
+L 138  Largest per-core L2 on-chip — 6 MB shared across 2 hardware threads
+L 139  ↓ miss
+L 140  L3
+L 141  Compute Tile Shared L3
+L 142  12 MB / tile · 48 MB total
+L 143  Shared across all UHP + DP + SPE cores on Compute Tile — 4 tiles × 12 MB
+L 144  ↓ miss → FOveros 2.0 photonic
+L 145  L4
+L 146  Kache Kore™ bLLC
+L 147  4 GB · APU-shared
+L 148  Shared across all CPU + GPU + NPU tiles via photonic fabric
+L 149  Gen-on-Gen Performance · vs Panther Lake P-Core (Cougar Cove)
+L 150  IPC — single-thread
+L 151  +38%
+L 152  MT throughput
+L 153  +92%
+L 154  Perf/W (multi-thread)
+L 155  +44%
+L 156  ROB depth increase
+L 157  +2.4×
+L 158  Workload Scenarios · Where DP Dominates
+L 159  Where 
+L 160  IPC
+L 161   Is Everything
+L 162   The Sunset Cove core is the Hardware Thread Director's choice for workloads that are IPC-bound and multi-threaded simultaneously — scenarios where raw instruction throughput per core matters more than frequency headroom or core density. These are the workloads where the 720-entry ROB, 20-port disjoint execution array, and P-SMT combine into a result that no single-threaded or density-optimized core can match.
+L 163  ⚙️
+L 164  Thread Director Classification
+L 165  Class 2 — IPC-Bound MT. Thread Director routes threads here when instruction-level parallelism is high and working set fits in the large L2 hierarchy.
+L 166  🧵
+L 167  P-SMT Always Active
+L 168  Unlike prior SMT implementations, P-SMT does not degrade single-thread performance due to disjoint port allocation. Both threads can run simultaneously at full execution width.
+L 169  📐
+L 170  Deep OOO Window
+L 171  720-entry ROB finds useful work across 720 in-flight instructions, masking memory latency and long-latency operations far more aggressively than shallower OOO designs.
+L 172  🧮
+L 173  AMX + AVX-512 Full Width
+L 174  Both hardware threads have dedicated access to full-width VNNI2 and AMX matrix acceleration units. No sharing, no throughput division — full acceleration for both threads simultaneously.
+L 175  💼
+L 176  Productivity Workloads
+L 177  Spreadsheet computation, document processing, and background application load all benefit from IPC. Highest throughput per active cycle of any core.
+L 178  🐍
+L 179  Runtimes & Scripting
+L 180  Python, Node.js, Ruby — interpreted and JIT environments are IPC-bound. The deep OOO window handles irregular instruction patterns that frustrate shallower designs.
+L 181  📊
+L 182  Local AI Inference
+L 183  Token generation in LLM inference is memory-bandwidth and IPC limited. P-SMT + AMX + 6 MB L2 + Kache Kore™ bLLC create an optimal local inference environment.
+L 184  🏗️
+L 185  Server-Class MT
+L 186  With P-SMT active, the X500 SKU's Sunset Cove population delivers server-grade multi-thread density in a mobile chassis. Enterprise workloads that expect Xeon-class MT now have a mobile answer.
+
+## SVG diagram labels
+--- svg 0: INST FETCH | TBM 5.0 · dual-thread | BRANCH PRED | per-thread predictor | 10-WIDE DECODE | 10 instr/cycle → µOPs | widest on-chip ↑ | µOP CACHE / LOOP STREAM DETECTOR · DUAL-THREAD AWARE | 128KB L0 feeds both threads simultaneously | P-SMT THREAD ARBITER | Thread 0 + Thread 1 · disjoint port allocation · no contention | RENAME T0 / ROB | 720-entry · shared window | RENAME T1 / ROB | shares 720-entry ROB pool | T0 EXEC PORTS (10 disjoint) | ALU·FP·Vec·Ld·St · no sharing | T1 EXEC PORTS (10 disjoint) | ALU·FP·Vec·Ld·St · no sharing | RETIRE / WRITEBACK — UNIFIED | in-order commit from 720-entry ROB · both threads | L2 PRIVATE CACHE · 6 MB / CORE (LARGEST IN LINEUP) | miss → Kache Kore™ bLLC via FOveros 2.0

@@ -1,0 +1,1626 @@
+# VERBATIM text extract: Intel/Eventide/index.html (overview), hexdump decoration removed
+L   1  
+L   2  Intel Eventide — Next-Generation Processor Architecture
+L   3  Intel® Core™ Architecture · Generation Eventide · 2028
+L   4  EVENTIDE
+L   5  Core Ultra 500 / Xeon 500 Series
+L   6   The most architecturally ambitious APU Intel has ever built. Eventide doesn't iterate — it redefines the
+L   7   boundary between compute, graphics, AI, signal processing, and power at the process node level.
+L   8   A spiritual successor to Lunar Lake's efficiency ethos and Panther Lake's performance ambition,
+L   9   Eventide collapses six specialized silicon eras into a single, vertically integrated package.
+L  10  Intel 04A · 0.4nm
+L  11  Intel 06E · 0.6nm
+L  12  Intel 14A-E
+L  13  FOveros 2.0 Photonic
+L  14  V8 HyperBOOST
+L  15  Arc Elementalist Xe5
+L  16  256 TOPS NPU
+L  17  World-First AV2 Encode
+L  18  Silicon Foundation
+L  19  Four process nodes.
+L  20  One package.
+L  21   Eventide is the first consumer chip to leverage three distinct in-house Intel process nodes and a
+L  22   photonic tile interconnect simultaneously. Every tile is assigned its optimal manufacturing process —
+L  23   delivering performance, efficiency, and cost advantages that no monolithic design could achieve.
+L  24  Intel 04A
+L  25  Half-Nanometer Performance Node
+L  26  The most advanced transistor node Intel has ever mass-produced
+L  27  Process generation
+L  28  0.4nm-class GAA w/ GaNSi gate material
+L  29  Transistor architecture
+L  30  Gate-All-Around nanosheet, 4-stack
+L  31  GaNSi advantage
+L  32  Thermal conductivity 3× Si, near-zero tunnelling at sub-0.5nm
+L  33  Interconnect metal
+L  34  Ruthenium local interconnect, MoSi² contact
+L  35  Power delivery
+L  36  PowerVia 2.0 backside PDN + Hybrid Bonding
+L  37  3D stacking
+L  38  Advanced Stacked Silicon Interconnect (ASSI) 2.0 — 0.4µm pitch hybrid bond
+L  39  Voltage scaling
+L  40  0.35V min operating; sub-threshold Vt control ±2mV
+L  41  Heat distribution
+L  42  GaNSi substrate lateral thermal spreading; peak 850 W/m·K
+L  43  Tiles built on 04A
+L  44  Compute, Kache Kore™, iGPU (Arc E1080), HNPU
+L  45  +62%
+L  46  Perf/mm² vs 14A
+L  47  −48%
+L  48  Active power vs 14A
+L  49  +38%
+L  50  Max clock headroom
+L  51  Intel 06E
+L  52  Efficiency-First Node
+L  53  Ground-up design for Performance Per Watt, not raw clocks
+L  54  Process generation
+L  55  0.6nm-class FinFlex GAA, efficiency-biased Vt
+L  56  Design philosophy
+L  57  IPC and PPW maximized; frequency ceiling deliberately soft-capped
+L  58  Leakage control
+L  59  Ultra-low standby leakage: <0.3nA/µm gate leakage
+L  60  Clock network
+L  61  Multi-Vt adaptive body biasing; resonant clock mesh
+L  62  Power delivery
+L  63  PowerVia 1.5 backside PDN; granular per-cluster DVFS
+L  64  Idle power state
+L  65  Clockgate + power gate in <1ns; sub-µW idle per cluster
+L  66  IPC advantage
+L  67  +22% IPC uplift vs 14A at same frequency
+L  68  Tiles built on 06E
+L  69  Low Power Island (UHE+LPE), LPiGPU (Arc Druid), QuickSync BionzXR, LPNPU
+L  70  +54%
+L  71  PPW vs Intel 14A
+L  72  −61%
+L  73  Idle leakage vs 14A
+L  74  +22%
+L  75  IPC vs 14A node
+L  76  Intel 14A-E
+L  77  Extended Mature Node
+L  78  Battle-proven 14A for cost-optimal, reliable ancillary tiles
+L  79  Process generation
+L  80  14A architecture, extended yield variant (14A-E)
+L  81  RibbonFET generation
+L  82  3rd-gen RibbonFET with Backside Power Delivery
+L  83  Extension differences
+L  84  Wider design rules for higher yield; SRAMs optimized for density
+L  85  Cost role
+L  86  Most cost-efficient node on package; reduces BOM on non-critical tiles
+L  87  Tiles built on 14A-E
+L  88  MFX QuickSync, IPU 8.2, 2DKR, vPro/Pluton, Network I/O, SmartSound, Wake-on-Voice, Display partial logic
+L  89  Mature
+L  90  High-yield baseline
+L  91  Min
+L  92  BOM contribution
+L  93  >98%
+L  94  Tile yield rate
+L  95  FOveros 2.0
+L  96  FiberOptic-VEROS Photonic Interconnect
+L  97  World-first photonic tile interconnect in a consumer package
+L  98  Co-developed with
+L  99  Lightmatter USA (photonic interconnect IP)
+L 100  Interconnect medium
+L 101  Silicon photonic waveguides; on-package optical mesh
+L 102  Bandwidth (tile-to-tile)
+L 103  Up to 448 Tbps aggregate photonic bandwidth
+L 104  Latency vs copper
+L 105  ~70% lower tile-to-tile signaling latency vs Foveros 1.0 copper
+L 106  Signal power
+L 107  ~0.08 pJ/bit vs ~2.5 pJ/bit electrical at equivalent bandwidth
+L 108  Modulation
+L 109  PAM-8 silicon photonic ring modulators; 1310nm wavelength
+L 110  Electrical fallback
+L 111  Hybrid copper+photonic; copper used for low-latency control paths
+L 112  GPU multi-tile sync
+L 113  Enables 4× E1080 tiles to present as single render device via hardware arbitration
+L 114  448
+L 115  Tbps photonic BW
+L 116  −70%
+L 117  Tile-to-tile latency
+L 118  ×31
+L 119  Signal efficiency vs Cu
+L 120  Photonic Tile Interconnect · Co-developed with Lightmatter USA
+L 121  FOveros 2.0
+L 122  Photonic
+L 123  Lightmatter USA
+L 124  Silicon Photonic IP
+L 125  World-First Consumer
+L 126  PAM-8 · 1310nm
+L 127   FOveros 2.0 — 
+L 128  FiberOptic-VEROS
+L 129   — is the result of a deep engineering collaboration between Intel and
+L 130  Lightmatter USA
+L 131  , the photonic interconnect IP company.
+L 132   Every tile-to-tile data path inside Eventide runs on silicon photonic waveguides, not copper.
+L 133   Light replaces wire. The result: 448 Tbps of aggregate bandwidth at 0.08 pJ/bit — a 31× efficiency gain
+L 134   over equivalent electrical links. And because photons travel faster through the waveguide medium
+L 135   than electrons through copper at scale, tile-to-tile signaling latency drops by ~70%.
+L 136   This is what makes the 4× E1080 GPU multi-tile configuration possible — and what makes
+L 137   Kache Kore™ an effective bLLC for the entire SoC at once.
+L 138  448
+L 139  Tbps aggregate photonic bandwidth
+L 140  −70%
+L 141  Tile-to-tile latency vs Cu Foveros 1.0
+L 142  ×31
+L 143  Signal efficiency vs copper at bandwidth
+L 144  0.08
+L 145  pJ/bit (vs ~2.5 pJ/bit electrical)
+L 146  ON-PACKAGE PHOTONIC MESH — FOVEROS 2.0
+L 147  COMPUTE
+L 148  INTEL 04A · UHP+DP+SPE
+L 149  ⟺
+L 150  KACHE KORE™
+L 151  L4 4GB bLLC
+L 152  ARC E1080
+L 153  ×4 TILES · XE5
+L 154  ⟺
+L 155  LP ISLAND
+L 156  INTEL 06E · UHE+LPE
+L 157  HNPU + LPNPU
+L 158  344 TOPS TOTAL
+L 159  ⟺
+L 160  MEDIA + I/O
+L 161  BIONZXR + IPU
+L 162   PAM-8 ring modulators · 1310 nm wavelength
+L 163  Copper hybrid fallback for low-latency control paths
+L 164  4× E1080 MULTI-TILE UNIFICATION
+L 165   FOveros 2.0 photonic arbitration + HW Thread Director allow four discrete Arc E1080 tiles
+L 166   to present as a single render device to drivers and games — unified command queues,
+L 167   unified framebuffer. Impossible with copper interconnects at this scale.
+L 168  Core Architecture
+L 169  Five core types.
+L 170  One unified vision.
+L 171   Eventide introduces the most segmented core architecture in x86 history — each core type purpose-built for
+L 172   a specific performance regime. Complexity is managed by the dedicated Thread Director tile and FOveros 2.0
+L 173   photonic scheduling bus, not software.
+L 174  — COMPUTE TILE · INTEL 04A —
+L 175  Compute Tile · UHP Core
+L 176  SOLAR ECLIPSE
+L 177  Ultra High Performance · P-core Evolution
+L 178   The UHP is Intel's fastest-clocking x86 core ever. Built wide for heat dispersion, it sacrifices peak IPC density
+L 179   in favor of raw frequency headroom. V8 HyperBOOST allows octets of UHP cores to fire in sequential bursts using
+L 180   a Ford Mustang V8 cylinder-offset firing pattern, sustaining effective 10 GHz workloads across thermally aware
+L 181   hardware scheduling windows. No SMT — threads are power, not sharing.
+L 182  Base Clock
+L 183  2.4 GHz
+L 184  Max Turbo (TBM 5.0)
+L 185  6.0 GHz
+L 186  V8 HyperBOOST
+L 187  10 GHz
+L 188  Burst Duration
+L 189  ~8–40ms / cycle
+L 190  SMT
+L 191  None
+L 192  Process
+L 193  Intel 04A
+L 194  Pipeline width
+L 195  8-wide decode
+L 196  L0 extra-LL cache
+L 197  96 KB/core
+L 198  L2 cache
+L 199  4 MB/core
+L 200  Octet burst grouping
+L 201  8-core V8 firing
+L 202  HW scheduler use
+L 203  Pre-distributed
+L 204  Core size
+L 205  Large (thermal)
+L 206  GEN-ON-GEN vs PANTHER LAKE P-CORE
+L 207  Peak clock
+L 208  +67%
+L 209  IPC (ST)
+L 210  +18%
+L 211  ST Perf burst
+L 212  +210%
+L 213  Compute Tile · DP Core
+L 214  SUNSET COVE
+L 215  Dense Performance · SMT P-Core
+L 216   The DP core is the IPC workhorse of Eventide — the highest IPC uplift of any core in this generation's lineup.
+L 217   It reintroduces Hyper-Threading to the P-core class (removed since Lion Cove) with a new 2-thread-per-core
+L 218   implementation featuring disjoint execution ports, minimizing thread contention. While it cannot match the UHP's
+L 219   raw clock ceiling, its instruction throughput per mm² is unmatched in the x86 landscape.
+L 220  Base Clock
+L 221  2.1 GHz
+L 222  Max Turbo
+L 223  5.2 GHz
+L 224  SMT
+L 225  2T / core (P-SMT)
+L 226  Logical threads
+L 227  2× core count
+L 228  Pipeline width
+L 229  10-wide decode
+L 230  OOO ROB depth
+L 231  720 entries
+L 232  L0 extra-LL cache
+L 233  128 KB/core
+L 234  L2 cache
+L 235  6 MB/core
+L 236  Execution ports
+L 237  20 (dual-thread aware)
+L 238  Process
+L 239  Intel 04A
+L 240  V8 HyperBOOST
+L 241  Not supported
+L 242  IPC class
+L 243  Highest on-chip
+L 244  GEN-ON-GEN vs PANTHER LAKE P-CORE
+L 245  IPC (ST)
+L 246  +38%
+L 247  MT throughput
+L 248  +92%
+L 249  Perf/W (MT)
+L 250  +44%
+L 251  Compute Tile · SPE Core
+L 252  VENUSMONT
+L 253  SPammable E-Core · Extreme Density
+L 254   Nine SPE cores fit in the same die footprint as a single UHP core. Designed for massively parallel
+L 255   workloads traditionally requiring server infrastructure: scientific compute, AI data prep, parallel
+L 256   compilation, simulation. The X500 SKU can house hundreds of SPE cores across four compute tiles,
+L 257   delivering server-grade thread counts in a mobile chassis.
+L 258  Core density
+L 259  9× per UHP footprint
+L 260  Base Clock
+L 261  1.8 GHz
+L 262  Max Turbo
+L 263  3.6 GHz
+L 264  SMT
+L 265  None
+L 266  Pipeline width
+L 267  4-wide decode
+L 268  L0 cache
+L 269  24 KB/core shared
+L 270  Shared L2
+L 271  2 MB / 9-SPE cluster
+L 272  Process
+L 273  Intel 04A
+L 274  Max in X500
+L 275  288+ cores
+L 276  Power state
+L 277  Per-core fine gate
+L 278  ISA extensions
+L 279  AVX-512, VNNI2
+L 280  Scheduling
+L 281  HW Thread Director
+L 282  GEN-ON-GEN vs PANTHER LAKE E-CORE
+L 283  Core density
+L 284  +320%
+L 285  MT throughput
+L 286  +280%
+L 287  Perf/W
+L 288  +38%
+L 289  — LOW POWER ISLAND · INTEL 06E —
+L 290  Low Power Island · UHE Core
+L 291  LUNAR ECLIPSE
+L 292  Ultra High Efficiency · Next-Gen Lunar Lake Heir
+L 293   The UHE is the spiritual successor to the Lunar Lake efficiency core — but now manufactured on Intel 06E,
+L 294   a purpose-built efficiency node. The result is a core that meets or exceeds last-generation P-core performance
+L 295   while operating at dramatically lower voltages. As in Lunar Lake's philosophy, the system preferentially
+L 296   delegates all workloads to UHE cores before escalating to the Compute Tile. The Low Power Island
+L 297   can sustain all typical productivity, browsing, streaming, and communication tasks indefinitely with
+L 298   the Compute tile fully powered off.
+L 299  Base Clock
+L 300  1.6 GHz
+L 301  Max Turbo
+L 302  4.8 GHz
+L 303  Performance target
+L 304  ≥ PTL P-core (ST)
+L 305  TDP operating range
+L 306  1.2W – 8W
+L 307  SMT
+L 308  None
+L 309  L2 cache
+L 310  3 MB/core
+L 311  Shared with
+L 312  Kache Kore™ L4
+L 313  Process
+L 314  Intel 06E
+L 315  Pipeline width
+L 316  6-wide decode
+L 317  Idle power
+L 318  <0.2W (gate off)
+L 319  GEN-ON-GEN vs PANTHER LAKE LP-E CORE
+L 320  ST perf
+L 321  +52%
+L 322  PPW (active)
+L 323  +68%
+L 324  Min operating W
+L 325  −55%
+L 326  Low Power Island · LPE Core
+L 327  DARKMONT
+L 328  Low Power Efficiency · Rebinned E-Core on 06E
+L 329   Darkmont takes the last-generation E-core architecture from Panther Lake and rebins it onto Intel 06E,
+L 330   achieving a dramatic reduction in operating power. At slight undervolting, LPE cores operate in fractions
+L 331   of a watt — enabling a world-first scenario where the system draws as little as 1–5W total under active
+L 332   light use. Video playback, Zoom calls, web browsing, and background tasks are all within the LPE's
+L 333   sustained operational envelope without touching the UHE or Compute Tile.
+L 334  Base Clock
+L 335  0.8 GHz
+L 336  Max Turbo
+L 337  3.0 GHz
+L 338  Min operating power
+L 339  0.18W / core
+L 340  System draw (LPE only)
+L 341  1–5W active
+L 342  SMT
+L 343  None
+L 344  Architecture base
+L 345  PTL E-core, 06E rebin
+L 346  L2 (shared cluster)
+L 347  1 MB / 4-core cluster
+L 348  Process
+L 349  Intel 06E
+L 350  Primary use case
+L 351  BG tasks, video, calls
+L 352  Undervolt certified
+L 353  −80mV bin
+L 354  GEN-ON-GEN vs PANTHER LAKE E-CORE
+L 355  Min power/core
+L 356  −72%
+L 357  System idle W
+L 358  −60%
+L 359  IPC (same Vf)
+L 360  +22%
+L 361  Kache Kore™
+L 362  4GB bLLC / L4 cache on Intel 04A. Central cache for all tiles. Acts as cache-latency DRAM for the APU — eliminates DRAM round-trips for hot working sets.
+L 363  V8 HyperBOOST 1.0
+L 364  Octets of UHP cores fire in Ford Mustang V8 offset sequence. Hardware Thread Director pre-schedules burst windows. Sustains effective 10 GHz throughput for frequency-bound tasks within thermal budget.
+L 365  Turbo Boost Max 5.0
+L 366  Next evolution of Intel's binning-based boost algorithm. Continuous per-core voltage-frequency profiling. Feeds V8 HyperBOOST with real-time thermal headroom data.
+L 367  Thread Director Tile
+L 368  Dedicated silicon scheduler tile. Handles 5-class core arbitration, tile sleep/wake, GPU escalation, NPU offload decisions, and thermal budget allocation — all in hardware, at sub-100ns latency.
+L 369  Sonoral™
+L 370  Intel's implementation of AcoustX: SoRT acoustic ray-tracing silicon stacked on the Klangkerne tile. Hardware BVH traversal, UTD diffraction and binaural rendering at 0.0% frame cost — 118mW for what costs a CPU 1.8W.
+L 371  AcoustX
+L 372  The open, royalty-free acoustic ray-tracing API (acx.dll / libacx.so). listener.h for native listener-out rendering; compat.h recompiles Steam-Audio-era titles at 94% lower power. Sonoral is the first conformant implementation.
+L 373  L3 CACHE CONTENTS · 96MB · 1,572,864 CACHE LINES · 64B/LINE
+L 446  Cache Architecture · Intel 04A
+L 447  Kache Kore™
+L 448  How Intel Beats x3D
+L 449   AMD's 3D V-Cache stacks extra SRAM on top of the CPU die. Kache Kore™ is Intel's counter-strike —
+L 450   a dedicated 4 GB 
+L 451  beyond-Last-Level Cache
+L 452   tile built on Intel 04A, directly connected
+L 453   to every tile on the SoC via FOveros 2.0 photonic short-path. It's not just more cache — it's
+L 454   cache at a scale that functions as 
+L 455  cache-latency DRAM
+L 456   for the entire APU.
+L 457   The 4 GB bLLC holds entire game working sets, eliminating DRAM round-trips entirely for hot data.
+L 458   Where AMD's x3D tops out at 192 MB, Kache Kore™ delivers over 4,000 MB — and it's shared
+L 459   across CPU, GPU, and NPU simultaneously.
+L 460  AMD 3D V-CACHE
+L 461  3D V-Cache
+L 462  · 64 MB or 96 MB stacked SRAM
+L 463  · CPU-only benefit
+L 464  · Does not help GPU workloads
+L 465  · High cost: stacked silicon process
+L 466  · Fixed allocation, no dynamic sharing
+L 467  INTEL KACHE KORE™ bLLC
+L 468  Kache Kore™
+L 469  · 
+L 470  4 GB
+L 471   bLLC — 40× AMD V-Cache size
+L 472  · CPU, GPU, NPU 
+L 473  all
+L 474   benefit
+L 475  · Shared across all APU tiles via photonics
+L 476  · Intel 04A — cost-efficient at 0.4nm
+L 477  · HW Thread Director dynamically routes hot data
+L 478  4 GB
+L 479  bLLC on Intel 04A
+L 480  ×40
+L 481  vs AMD 3D V-Cache size
+L 482  100%
+L 483  APU-unified (CPU + GPU + NPU)
+L 484  −70%
+L 485  DRAM round-trips for hot worksets
+L 486  GAMING IMPACT
+L 487  1% low frametime stability
+L 488  Near-eliminated stutter
+L 489  Open world streaming
+L 490  Full zone held in bLLC
+L 491  GPU framebuffer caching
+L 492  bLLC reduces VRAM pressure
+L 493  AI model inference
+L 494  Model weights cached in bLLC
+L 495  Dedicated Scheduler Silicon · HW Thread Director
+L 496  Thread Director
+L 497  Unified Intelligence.
+L 498   The Hardware Thread Director is not firmware. It is 
+L 499  dedicated silicon
+L 500   — a purpose-built scheduling
+L 501   tile that operates independently of all CPU cores, making real-time arbitration decisions at sub-100ns latency.
+L 502   With Eventide's 5-class heterogeneous core architecture (UHP, DP, SPE, UHE, LPE) spanning two process nodes,
+L 503   software schedulers simply cannot respond fast enough. The Thread Director tile monitors every core's thermal
+L 504   headroom, instruction profile, and priority class simultaneously, and reassigns threads in hardware without OS
+L 505   intervention.
+L 506   A new capability in Eventide: the HW Thread Director now operates in 
+L 507  co-pilot mode with the LPNPU
+L 508  .
+L 509   The always-on Low Power NPU (88 TOPS, Intel 06E) runs a lightweight on-chip AI scheduling model that
+L 510   predicts workload class in advance — feeding predictive dispatch decisions to the Thread Director
+L 511   before threads even become runnable. The result: smarter core selection, fewer thermal missteps,
+L 512   and better sustained performance over time.
+L 513   The Thread Director is also the enforcement engine behind 
+L 514  System AFFINITY™
+L 515   —
+L 516   Eventide's hardware power identities. The same physical chip glides at 0.5W on battery and, on high-end
+L 517   SKUs, scales to a 2,000W monster in its dock, with the Thread Director holding smoothness constant across
+L 518   the entire range.
+L 519   Open Thread Director Technology Page 
+L 520  →
+L 521  🎯
+L 522  5-Class Core Arbitration
+L 523  Real-time assignment across UHP, DP, SPE (04A) and UHE, LPE (06E) based on instruction class, priority, and thermal head
+L 524  🧠
+L 525  LPNPU Co-Pilot (AI-Assisted Scheduling)
+L 526  Always-on LPNPU runs predictive workload classification — pre-routes threads to optimal core class before scheduling window opens
+L 527  ⚡
+L 528  V8 HyperBOOST Sequencer
+L 529  Pre-schedules UHP burst firing windows using TBM 5.0 thermal data — coordinates the 1-4-6-3-8-5-7-2 offset sequence
+L 530  💡
+L 531  Tile Sleep / Wake Orchestration
+L 532  Powers down entire compute tiles in microseconds. Wakes GPU, NPU, BionzXR tiles on-demand — below OS visibility
+L 533  🔀
+L 534  GPU Escalation + NPU Offload
+L 535  Identifies AI and graphics tasks in CPU instruction stream; offloads to HNPU or Arc E1080 without driver round-trip
+L 536  THREAD CLASSIFICATION → CORE DISPATCH
+L 537  LATENCY
+L 538  → UHP Solar Eclipse (04A)
+L 539  THROUGHPUT
+L 540  → DP Sunset Cove (04A)
+L 541  PARALLEL
+L 542  → SPE Venusmont (04A)
+L 543  BALANCED
+L 544  → UHE Lunar Eclipse (06E)
+L 545  BACKGROUND
+L 546  → LPE Darkmont (06E)
+L 547  AI TASK
+L 548  → HNPU/LPNPU (silicon offload)
+L 549  GRAPHICS
+L 550  → Arc E1080 / Druid
+L 551  LPNPU CO-PILOT
+L 552   The LPNPU (88 TOPS, <1.4W, always-on) runs Intel's on-chip workload prediction model.
+L 553   It classifies upcoming instruction patterns and feeds pre-routing signals to the Thread Director —
+L 554   allowing proactive core preparation before threads become runnable.
+L 555  Scheduling latency
+L 556  <100ns hardware
+L 557  Core classes managed
+L 558  5 (UHP, DP, SPE, UHE, LPE)
+L 559  Process node
+L 560  Intel 14A-E (scheduler logic)
+L 561  LPNPU AI assist
+L 562  Yes — predictive dispatch
+L 563  OS dependency
+L 564  None — fully hardware-native
+L 565  UHP
+L 566  SOLAR ECLIPSE
+L 567  DP
+L 568  SUNSET COVE
+L 569  SPE
+L 570  VENUSMONT
+L 571  UHE
+L 572  LUNAR ECLIPSE
+L 573  LPE
+L 574  DARKMONT
+L 575  Thread Director Analytics · Architecture Efficiency
+L 576  Core Architecture
+L 577  Comparison.
+L 578   Five core classes, five distinct power envelopes. These graphs illustrate how each architecture occupies its own
+L 579   region of the performance-efficiency curve — enabling the Thread Director to make optimal dispatch decisions
+L 580   based on workload characteristics and thermal budget.
+L 581  PERFORMANCE PER WATT · ALL CORE CLASSES
+L 582  CLOCKS PER WATT · FREQUENCY vs POWER
+L 583  IPC PER WATT · INSTRUCTIONS PER CYCLE
+L 584  Graphics Architecture · Eventide
+L 585  Three GPU architectures.
+L 586  One for everything.
+L 587   Eventide houses three distinct graphics architectures: Arc Elementalist for extreme performance,
+L 588   Arc Druid for sustained efficiency, and the 2D Kanvas Renderer for zero-cost desktop composition.
+L 589   Each operates on dedicated silicon — freeing every transistor to do exactly what it was designed for.
+L 590  Intel® Arc · 1000 Series
+L 591  Elementalist
+L 592  Xe5 Architecture · Intel 04A · Performance iGPU
+L 593   The fifth-generation Xe architecture — the widest shader core, deepest wave dispatch, and first native-FP64
+L 594   execution unit Intel has ever shipped. XMX5 matrix acceleration with sub-byte INT2/FP4 precision. RTU5 ray
+L 595   tracing with BVH4 traversal and VR stereo BVH caching. Up to four tiles fused via FOveros 2.0 photonic
+L 596   fabric into one GPU — the first iGPU to decisively surpass dedicated desktop flagships.
+L 597  Shader generation
+L 598  Xe5 · 5th-gen unified shader · 2.2× IPC over Xe2
+L 599  AI compute
+L 600  XMX5 · INT2 / FP4 / INT8 / FP8 / BF16 native
+L 601  Ray tracing
+L 602  RTU5 · BVH4 · ReSTIR · VR stereo BVH
+L 603  Process
+L 604  Intel 04A · FOveros 2.0 photonic · up to ×4 tiles
+L 605  Featured GPU
+L 606  Arc E1080 · see GPU Lineup section ↓
+L 607  vs XE2 (BATTLEMAGE)
+L 608  Shader IPC
+L 609  +120%
+L 610  AI TOPS/unit
+L 611  +340%
+L 612  RT rays/clock
+L 613  +200%
+L 614  Intel® Arc · Eventide LP
+L 615  Druid
+L 616  Xe4E Architecture · Intel 06E · Efficiency LP iGPU
+L 617   A purpose-built efficiency variant of the Xe4 desktop architecture, re-fabbed on Intel 06E.
+L 618   Per-shader power gating — each EU powers off completely when idle, not just clock-gated.
+L 619   Adaptive clock stepping adjusts voltage-frequency per-core every 100μs. XMX4E GPU matrix acceleration for high-throughput Windows AI workloads. Hardware RTU4 ray tracing at LP TDPs. 3W sustained active floor.
+L 620  Shader generation
+L 621  Xe4E · per-shader power gating · 3W floor
+L 622  AI compute
+L 623  XMX4E · GPU-coupled · ~553 TOPS (D390)
+L 624  Ray tracing
+L 625  RTU4 · hardware BVH · area-light sampling
+L 626  Process
+L 627  Intel 06E · −35% power/transistor vs 04A
+L 628  Featured GPU
+L 629  Arc D390 · see GPU Lineup section ↓
+L 630  vs PANTHER LAKE iGPU
+L 631  Perf-per-watt
+L 632  +58%
+L 633  AI TOPS (always-on)
+L 634  +280%
+L 635  Active power floor
+L 636  −62%
+L 637  Intel® · Ancillary Tile
+L 638  2D Kanvas Renderer
+L 639  2DKR · Intel 14A-E · Dedicated 2D Silicon
+L 640   Purpose-built silicon for all desktop GUI composition. Zero 3D ALUs. Zero shaders. Zero Z-buffers.
+L 641   The 2DKR handles every pixel you see when you're not gaming — windows, taskbar, overlays, scrolling —
+L 642   at sub-millisecond latency and under a watt. During gaming, it renders all 2D overlays with zero GPU
+L 643   overhead, freeing the Arc Elementalist and Druid entirely for 3D workloads.
+L 644  Architecture
+L 645  Modernised Blitter Engine · scanline pipeline
+L 646  3D capability
+L 647  None — pure 2D acceleration
+L 648  Power
+L 649  <1W active · <0.1W idle · 0W GPU overhead
+L 650  Process
+L 651  Intel 14A-E · ~4 mm²
+L 652  Role
+L 653  Desktop composition · game overlays · API routing
+L 654  vs GPU-BASED DESKTOP COMPOSITION
+L 655  Desktop idle W
+L 656  −85%
+L 657  UI frame latency
+L 658  −92%
+L 659  GPU freed for 3D
+L 660  100%
+L 661  AI Rendering Technology · Powered by HNPU + Xe5
+L 662  XeSS 5.0
+L 663  NEXT IN AI RENDERING
+L 664   Eventide's Xe5 architecture and 256-TOPS HNPU combine to deliver Intel's most advanced AI rendering
+L 665   suite yet — XeSS 5.0 upscaling, XeFG 3.0 frame generation, Xe-MFG 2.0 multi-frame generation,
+L 666   and the new XeLL Pro+ latency compensation system. Together they transform raw GPU performance
+L 667   into the highest-quality, lowest-latency gaming experience on any mobile platform.
+L 668  HNPU-Accelerated
+L 669  Xe5 Architecture
+L 670  4× Frame Multiplier
+L 671  XeSS 5.0 · AI UPSCALING
+L 672  XeSS 5.0
+L 673  Xe Super Sampling — 5th Generation
+L 674  5th-gen AI upscaler powered by HNPU XMX5. Near-native image quality at Performance preset. Temporal stability improvements rival native rendering in motion clarity and fine detail.
+L 675  Quality mode
+L 676  Near-native IQ
+L 677  Perf uplift
+L 678  Up to 3.5× framerate
+L 679  Acceleration
+L 680  HNPU XMX5 units
+L 681  SDK
+L 682  OpenXeSS 5.0 API
+L 683  XeFG 3.0 · FRAME GENERATION
+L 684  XeFG 3.0
+L 685  Xe Frame Generation — 3rd Generation
+L 686  AI frame interpolation generating synthetic frames between rendered frames. 3rd-gen model improves motion handling and ghosting elimination by 60% vs XeFG 2.0.
+L 687  Multiplier
+L 688  Up to 2× per frame
+L 689  w/ XeSS combined
+L 690  Up to 7× effective fps
+L 691  Motion quality
+L 692  +60% vs XeFG 2.0
+L 693  API
+L 694  DX12 / Vulkan
+L 695  Xe-MFG 2.0 · MULTI-FRAME
+L 696  Xe-MFG 2.0
+L 697  Xe Multi-Frame Generation — 2nd Generation
+L 698  Generates multiple AI frames per single rendered output. Combined with XeSS 5.0, achieves up to 4× frame multiplication — the most aggressive frame gen Intel has shipped.
+L 699  Max multiplier
+L 700  4× (with XeSS 5.0)
+L 701  AI engine
+L 702  HNPU + Xe5 XMX5
+L 703  Min native fps
+L 704  30 fps for quality
+L 705  Frames generated
+L 706  2–4 per render
+L 707  XeLL Pro+ · LATENCY
+L 708  XeLL Pro+
+L 709  Xe Low Latency Pro+
+L 710  Anti-latency system with hardware frame warp. Reads mouse and controller input at the hardware level, shifts the completed frame in the direction of motion before it reaches the display, then runs an HNPU edge-regeneration pass to AI-inpaint the newly revealed screen borders — eliminating the perceptual lag introduced by frame generation entirely.
+L 711  Frame shift
+L 712  Input-driven motion warp
+L 713  Edge regen
+L 714  HNPU AI border inpainting
+L 715  Effective latency
+L 716  ≤ native w/ 4× MFG
+L 717  Works with
+L 718  XeFG 3.0 + Xe-MFG 2.0
+L 719  Arc GPU Family · Performance Tiers
+L 720  The Arc 1000 Series.
+L 721  A new tier is born.
+L 722   Intel Arc is structured around performance tiers from everyday to extreme. The 1000 Series is the
+L 723   first tier to leave dedicated desktop flagships behind — in every metric.
+L 724  300
+L 725  Entry Level
+L 726  Everyday computing, streaming, and light gaming for thin-and-light platforms.
+L 727  500
+L 728  Midrange
+L 729  Capable 1440p gaming and strong AI assist for mainstream performance laptops.
+L 730  700
+L 731  High End
+L 732  4K gaming and ray tracing headroom. Near-dedicated GPU performance for premium content creation.
+L 733  1000
+L 734  Elementalist · Xe5 · Enthusiast
+L 735   The first Arc tier to decisively surpass dedicated desktop flagships. Xe5 shader architecture,
+L 736   XMX5 matrix acceleration, and RTU5 ray tracing on Intel 04A — the world's most advanced
+L 737   mobile node. Up to ×4 FOveros tiles, unified as a single render device.
+L 738  Xe5 Architecture
+L 739  XMX5 AI
+L 740  RTU5 Ray Tracing
+L 741  Intel 04A
+L 742  Arc 1000 Series · GPU Lineup
+L 743  Choose your
+L 744  performance tier.
+L 745   E-series carries Elementalist Xe5 from the flagship ×4-tile E1080 down to the budget E310.
+L 746   D-series carries Druid Xe4E for thermally-constrained LP mobile platforms.
+L 747  Intel® Arc · E-Series · Flagship
+L 748  E1080
+L 749  Elementalist · Xe5 · Intel 04A · Up to ×4 Tiles
+L 750   Purpose-built for multi-tile iGPU. A single E1080 tile delivers ~5× the raster performance
+L 751   of the RTX 5090 desktop. Four tiles on the X500 via FOveros 2.0 deliver ~20× RTX 5090
+L 752   raster performance and ~67,830 combined AI TOPS.
+L 753  Xe5-cores (per tile)
+L 754  220 · 112,640 shaders
+L 755  XMX5 AI units (per tile)
+L 756  1,760 units · ~16,958 TOPS/tile
+L 757  XMX5 combined (×4 tiles)
+L 758  7,040 units · ~67,830 TOPS
+L 759  RTU5 (per tile)
+L 760  880 units
+L 761  ROPs (per tile)
+L 762  320
+L 763  TMUs (per tile)
+L 764  880 · 4 per Xe5-core
+L 765  Pixel fill rate
+L 766  800 GPix/s/tile · 3.2 TPix/s ×4
+L 767  Texture fill rate
+L 768  2,200 GT/s/tile · 8.8 TT/s ×4
+L 769  GPU boost clock
+L 770  2.5 GHz
+L 771  Max tile config (X500)
+L 772  ×4 · single render device
+L 773  Memory
+L 774  Kache Kore™ L4 (4 GB bLLC) + ZAM (FOveros-mounted)
+L 775  VR support
+L 776  VRV1 / VRV2 · stereo BVH caching
+L 777  API
+L 778  DirectX 13, Vulkan 1.4, OpenCL 3.1
+L 779  PERFORMANCE vs COMPETITION — ×4 TILE
+L 780  AI TOPS (×4 tiles)
+L 781  RTX 5090
+L 782  PRO 6000
+L 783  Arc E1080
+L 784  Raster single tile vs RTX 5090
+L 785  RTX 5090
+L 786  Arc E1080
+L 787  Intel® Arc · Eventide LP · Efficiency Flagship
+L 788  D390
+L 789  Druid · Xe4E · Intel 06E · LP Mobile
+L 790   The flagship Druid efficiency GPU. RTX 5060M-class raster at 22W peak. Always-on in
+L 791   Eventide — handling sub-threshold GPU tasks without waking Elementalist tiles, keeping the
+L 792   system responsive at near-zero power cost.
+L 793  Xe4E-cores
+L 794  14 · 3,584 shaders
+L 795  XMX4E AI units
+L 796  112 units · ~553 TOPS
+L 797  RTU4 ray trace units
+L 798  56 units
+L 799  GPU boost clock
+L 800  2.4 GHz
+L 801  TDP range
+L 802  3W – 22W (adaptive)
+L 803  Target performance
+L 804  RTX 5060M equivalent
+L 805  PPW vs B390
+L 806  +58% performance-per-watt
+L 807  Power states
+L 808  Standby · low-activity · full (no shutdown)
+L 809  API
+L 810  DirectX 13, Vulkan 1.4, OpenCL 3.1
+L 811  GEN-ON-GEN vs PANTHER LAKE ARC B390
+L 812  Raster vs RTX 5060M
+L 813  RTX 5060M
+L 814  B390
+L 815  Arc D390
+L 816  Performance-per-watt
+L 817  B390
+L 818  Arc D390
+L 819  Arc E-Series · Elementalist Xe5 · Extended Lineup
+L 820  Intel® Arc
+L 821  E770
+L 822  Elementalist · Xe5 · rivals RTX 5090
+L 823  Xe5-cores
+L 824  48
+L 825  Shaders
+L 826  24,576
+L 827  XMX5 units
+L 828  384 · ~3,700 TOPS
+L 829  RTU5 units
+L 830  192
+L 831  ROPs
+L 832  70
+L 833  TMUs
+L 834  192
+L 835  Pixel fill
+L 836  231 GPix/s
+L 837  Texture fill
+L 838  634 GT/s
+L 839  Boost clock
+L 840  3.3 GHz
+L 841  Process
+L 842  Intel 04A
+L 843  Intel® Arc
+L 844  E750
+L 845  Elementalist · Xe5 · RTX 5080 tier
+L 846  Xe5-cores
+L 847  22
+L 848  Shaders
+L 849  11,264
+L 850  XMX5 units
+L 851  176 · ~1,696 TOPS
+L 852  RTU5 units
+L 853  88
+L 854  ROPs
+L 855  32
+L 856  TMUs
+L 857  88
+L 858  Pixel fill
+L 859  102 GPix/s
+L 860  Texture fill
+L 861  282 GT/s
+L 862  Boost clock
+L 863  3.2 GHz
+L 864  Process
+L 865  Intel 04A
+L 866  Intel® Arc
+L 867  E580
+L 868  Elementalist · Xe5 · RTX 5070Ti tier
+L 869  Xe5-cores
+L 870  18
+L 871  Shaders
+L 872  9,216
+L 873  XMX5 units
+L 874  144 · ~1,387 TOPS
+L 875  RTU5 units
+L 876  72
+L 877  ROPs
+L 878  26
+L 879  TMUs
+L 880  72
+L 881  Pixel fill
+L 882  81 GPix/s
+L 883  Texture fill
+L 884  223 GT/s
+L 885  Boost clock
+L 886  3.1 GHz
+L 887  Process
+L 888  Intel 04A
+L 889  Intel® Arc
+L 890  E560
+L 891  Elementalist · Xe5 · RTX 5070 tier
+L 892  Xe5-cores
+L 893  12
+L 894  Shaders
+L 895  6,144
+L 896  XMX5 units
+L 897  96 · ~925 TOPS
+L 898  RTU5 units
+L 899  48
+L 900  ROPs
+L 901  18
+L 902  TMUs
+L 903  48
+L 904  Pixel fill
+L 905  54 GPix/s
+L 906  Texture fill
+L 907  144 GT/s
+L 908  Boost clock
+L 909  3.0 GHz
+L 910  Process
+L 911  Intel 04A
+L 912  Intel® Arc
+L 913  E390
+L 914  Elementalist · Xe5 · RTX 5060Ti tier
+L 915  Xe5-cores
+L 916  10
+L 917  Shaders
+L 918  5,120
+L 919  XMX5 units
+L 920  80 · ~771 TOPS
+L 921  RTU5 units
+L 922  40
+L 923  ROPs
+L 924  14
+L 925  TMUs
+L 926  40
+L 927  Pixel fill
+L 928  41 GPix/s
+L 929  Texture fill
+L 930  116 GT/s
+L 931  Boost clock
+L 932  2.9 GHz
+L 933  Process
+L 934  Intel 04A
+L 935  Intel® Arc
+L 936  E380
+L 937  Elementalist · Xe5 · RTX 5060 tier
+L 938  Xe5-cores
+L 939  8
+L 940  Shaders
+L 941  4,096
+L 942  XMX5 units
+L 943  64 · ~617 TOPS
+L 944  RTU5 units
+L 945  32
+L 946  ROPs
+L 947  12
+L 948  TMUs
+L 949  32
+L 950  Pixel fill
+L 951  34 GPix/s
+L 952  Texture fill
+L 953  90 GT/s
+L 954  Boost clock
+L 955  2.8 GHz
+L 956  Process
+L 957  Intel 04A
+L 958  Intel® Arc
+L 959  E310
+L 960  Elementalist · Xe5 · RTX 5050 tier
+L 961  Xe5-cores
+L 962  6
+L 963  Shaders
+L 964  3,072
+L 965  XMX5 units
+L 966  48 · ~462 TOPS
+L 967  RTU5 units
+L 968  24
+L 969  ROPs
+L 970  8
+L 971  TMUs
+L 972  24
+L 973  Pixel fill
+L 974  22 GPix/s
+L 975  Texture fill
+L 976  65 GT/s
+L 977  Boost clock
+L 978  2.7 GHz
+L 979  Process
+L 980  Intel 04A
+L 981  Arc D-Series · Druid Xe4E · Eventide LP Mobile Lineup
+L 982  Intel® Arc · Eventide LP
+L 983  D380
+L 984  Druid · Xe4E · RTX 5050M tier
+L 985  Xe4E-cores
+L 986  10
+L 987  Shaders
+L 988  2,560
+L 989  XMX4E units
+L 990  80 · ~395 TOPS
+L 991  RTU4 units
+L 992  40
+L 993  TDP
+L 994  2W – 15W
+L 995  Process
+L 996  Intel 06E
+L 997  Intel® Arc · Eventide LP
+L 998  D310
+L 999  Druid · Xe4E · Budget Mobile
+L1000  Xe4E-cores
+L1001  6
+L1002  Shaders
+L1003  1,536
+L1004  XMX4E units
+L1005  48 · ~237 TOPS
+L1006  RTU4 units
+L1007  24
+L1008  TDP
+L1009  1W – 8W
+L1010  Process
+L1011  Intel 06E
+L1012  Platform Architecture · Tile Mosaic
+L1013   Every function.
+L1014   Its own 
+L1015  silicon.
+L1016   Eventide is not a monolithic processor. It is an orchestrated mosaic of purpose-built tiles — each 
+L1017   manufactured on the process node optimal for its function, each operating independently or in concert. 
+L1018   From always-on neural inference to 16K display output to zero-latency audio — this is what it means 
+L1019   to build a complete platform from the silicon up.
+L1020  Intel 04A · 06E · 14A-E
+L1021  FOveros 2.0 Photonic Fabric
+L1022  12 Discrete Tile Domains
+L1023  Multi-Collab Engineering
+L1024   ◆   AI Compute Tiles
+L1025  High-Performance NPU · Intel 04A
+L1026  HNPU
+L1027  Neural Processing Unit · Intel 04A · Compute Tile
+L1028   The flagship neural processor in the Eventide lineup. Built on Intel's most advanced node, 
+L1029   the HNPU delivers 256 TOPS with full INT2 through FP32 precision coverage and 32 MB of 
+L1030   tightly-coupled on-die scratchpad SRAM for model weight staging. Handles Copilot+ AI features, 
+L1031   real-time XeSS 5.0, LLM inference, and heavy background AI workloads — coordinated with the 
+L1032   LPNPU by the Hardware Thread Director.
+L1033  AI Throughput
+L1034  256 TOPS
+L1035  Precision Modes
+L1036  INT2/4/8, FP8, BF16, FP16, FP32
+L1037  On-die SRAM
+L1038  32 MB scratchpad
+L1039  Frameworks
+L1040  OpenVINO 5.0, ONNX, TFLite, PyTorch
+L1041  Process
+L1042  Intel 04A
+L1043  256
+L1044  TOPS
+L1045  32
+L1046  MB SRAM
+L1047  7
+L1048  Precisions
+L1049  Low-Power NPU · Intel 06E
+L1050  LPNPU
+L1051  Always-On Neural Processor · Intel 06E · LP Island
+L1052   Eventide's always-on intelligence layer. Running at under 1.4W peak, the LPNPU never sleeps — 
+L1053   monitoring ambient audio for wake-on-voice, co-piloting the Hardware Thread Director with 
+L1054   predictive AI task dispatch, and running SONAR presence detection from WiFi signal analysis. 
+L1055   Combined system TOPS reach 344 across both NPUs.
+L1056  AI Throughput
+L1057  88 TOPS
+L1058  Peak Power Draw
+L1059  < 1.4W at full TOPS
+L1060  Precision Modes
+L1061  INT4, INT8, FP8, BF16
+L1062  Key Roles
+L1063  Wake-on-Voice · SONAR · TD Co-Pilot
+L1064  Process
+L1065  Intel 06E
+L1066  ALWAYS-ON
+L1067  344 TOPS COMBINED
+L1068   ◆   Media & Codec Tiles
+L1069  High-Performance Media · Intel × Sony · 06E
+L1070  QuickSync BionzXR
+L1071  8-Core Camera-Grade Transcoder · Intel 06E · Co-developed with Sony Semiconductor
+L1072   The world's first camera-grade media engine integrated in a consumer mobile processor. 
+L1073   Co-engineered between Intel QuickSync and Sony Semiconductor's BionzXR imaging silicon 
+L1074   teams — the same BIONZ lineage found in Sony's α-series and Cinema Line cameras — the 
+L1075   BionzXR Cores bring broadcast-grade transcoding directly to the APU package.
+L1076   Delivers 
+L1077  world-first AV2 hardware encode
+L1078  , full ProRes hardware encode 
+L1079   at 8K120, AV1 decode at 8K240, and native VRV1/VRV2 for VR video pipelines. 
+L1080   Sony USB-C/Thunderbolt plug-and-play: connect an α-series camera and immediately 
+L1081   stream or encode RAW frames with zero software overhead.
+L1082  Cores (X500)
+L1083  8× BionzXR cores
+L1084  World-First
+L1085  AV2 hardware encode
+L1086  Encode Peak
+L1087  8K120 ProRes · 8K240 AV1
+L1088  Encode Codecs
+L1089  AV2, AV1, H.266/VVC, H.265, H.264, VP9, ProRes, VRV1, VRV2
+L1090  Decode Codecs
+L1091  All encode + VP8, MPEG-4, VC-1
+L1092  Camera Integration
+L1093  Sony USB-C / TB5 plug-and-play RAW ISP
+L1094  Process
+L1095  Intel 06E
+L1096  INTEL × SONY SEMICONDUCTOR
+L1097  BIONZXR LINEAGE
+L1098  CAMERA-GRADE
+L1099  LP Media Engine · Intel 14A-E
+L1100  MFX QuickSync
+L1101  Low-Power Decode Engine · Intel 14A-E · LP Island
+L1102   Always-on low-power decode for streaming, playback, and background media tasks. 
+L1103   Offloads BionzXR from routine decode work, freeing the full codec engine for encode 
+L1104   and capture pipelines. Runs the entire video decode stack at up to 35% lower power 
+L1105   than the previous-generation QuickSync on Panther Lake.
+L1106  Decode Codecs
+L1107  AV2, AV1, H.266/VVC, H.265, H.264, VP9, VP8
+L1108  Encode (limited)
+L1109  H.265, AV1, H.264
+L1110  Power Uplift
+L1111  −35% vs PTL QuickSync
+L1112  Process
+L1113  Intel 14A-E
+L1114   ◆   Vision & Imaging
+L1115  Image Processing Unit · Intel × Sony · 14A-E
+L1116  Intel IPU 8.2
+L1117  201MP Camera Pipeline · Intel 14A-E · Sony Native Integration
+L1118   Eventide's Image Processing Unit supports up to 201 megapixel camera input, with 
+L1119   Sony α-series and Cinema Line plug-and-play via USB-C and Thunderbolt 5. The ISP 
+L1120   pipeline includes RAW demosaic, multi-frame HDR tone mapping, multi-band noise 
+L1121   reduction, and lens distortion correction — all with LPNPU co-processing for 
+L1122   real-time scene classification and computational photography.
+L1123  Max Input
+L1124  Up to 201 MP
+L1125  Camera Integration
+L1126  Sony USB-C / TB5 native
+L1127  ISP Pipeline
+L1128  RAW demosaic · HDR · NR · Lens correction
+L1129  AI Co-processing
+L1130  LPNPU real-time scene AI
+L1131  Process
+L1132  Intel 14A-E
+L1133  INTEL × SONY SEMICONDUCTOR
+L1134  α-SERIES NATIVE
+L1135   ◆   Audio
+L1136  Audio Engine · Intel × Bang & Olufsen · 14A-E
+L1137  Klangkerne™
+L1138  Intel® Klangkerne™ Audio Engine · Intel 14A-E · Co-developed with Bang & Olufsen
+L1139   The first fully vertically integrated audio stack on a consumer APU. 
+L1140   Where every prior PC audio solution stacked Intel silicon → Realtek codec → 
+L1141   WinAPI/DirectSound with multiplying latency at each handoff, the Klangkerne 
+L1142   collapses that chain to a single in-package tile, co-engineered with 
+L1143   Bang & Olufsen's acoustic DSP and tuning teams.
+L1144   Built on Intel 14A-E, the Klangkerne implements the 
+L1145  Intel × B&O Sound API
+L1146   — 
+L1147   a purpose-built audio runtime exposing hardware-direct pathways to the 
+L1148   Eventide OS, with WinAPI and DirectSound compatibility headers for Windows 
+L1149   installations. Supports Dolby Atmos, DTS:X, B&O Beosonic spatial sound tuning, 
+L1150   and multi-zone audio routing.
+L1151  Architecture
+L1152  Vertically integrated — no external codec
+L1153  Process
+L1154  Intel 14A-E
+L1155  Spatial Audio
+L1156  Dolby Atmos · DTS:X · B&O Beosonic
+L1157  Driver Stack
+L1158  Intel × B&O Sound API (native OS)
+L1159  Compat. Headers
+L1160  WinAPI · DirectSound (Windows mode)
+L1161  Key Design Goals
+L1162  Latency · Efficiency · Sound Excellence
+L1163  INTEL × BANG & OLUFSEN
+L1164  BEOSONIC TUNING
+L1165  DOLBY ATMOS
+L1166  DTS:X
+L1167  GNA 5.0 · Audio AI Path
+L1168  GNA 5.0
+L1169  Gaussian & Neural Accelerator · Intel 14A-E
+L1170   The Klangkerne works in tight coupling with the GNA 5.0 to deliver a completely 
+L1171   hardware-offloaded audio intelligence pipeline. GNA handles always-on speech recognition, 
+L1172   acoustic noise suppression, speaker identification, and wake-word detection — all at 
+L1173   sub-milliwatt power, with results fed directly to the Klangkerne for immediate audio 
+L1174   response without CPU involvement.
+L1175  Always-On Tasks
+L1176  Speech · Noise · Wake-Word · Speaker ID
+L1177  Coupling
+L1178  Direct hardware path to Klangkerne
+L1179  CPU Overhead
+L1180  Zero — fully offloaded
+L1181  Process
+L1182  Intel 14A-E
+L1183   ◆   Display Engine
+L1184  Unified Display Controller · 14A-E
+L1185  Eventide Display Engine
+L1186  Unified Multi-GPU Display Controller · Intel 14A-E · No MUX Required
+L1187   The Eventide Display Engine unifies all display output from every GPU tier — 
+L1188   Elementalist, Druid, and 2DKR — through a single centralised controller tile. 
+L1189   No GPU-to-GPU frame copies, no MUX switch, no awkward GPU ownership per display. 
+L1190   Any GPU handles any display simultaneously: Wallpaper Engine on LPiGPU, 
+L1191   desktop UI on 2DKR, and a game on HPiGPU — all concurrently, with zero contention.
+L1192   The flagship output interface is 
+L1193  iDP 1.0
+L1194   (Intel Display Protocol, 
+L1195   an in-house eDP derivative over PCIe 6.0 ×16×3), capable of 16K at 1200Hz 
+L1196   on a single cable — the backbone of the Sony XCDLED display ecosystem. 
+L1197   Codec signal transport (VRV1/VRV2) allows resolutions that would exceed 
+L1198   PCIe 6.0 ×16×3 raw bandwidth to be carried compressed without quality loss.
+L1199  Architecture
+L1200  Unified — no MUX, no GPU-GPU copy
+L1201  iDP 1.0
+L1202  Up to 16K@1200Hz · PCIe 6.0 ×16×3
+L1203  iDP Color Depth
+L1204  Up to 96-bit (RGB+MCY)
+L1205  DisplayPort
+L1206  DP 2.1b UHBR20
+L1207  eDP
+L1208  eDP 1.6
+L1209  HDMI
+L1210  HDMI 2.2
+L1211  Max Displays
+L1212  6 simultaneous native
+L1213  iDP Count
+L1214  Up to 2× iDP ports
+L1215  VRR
+L1216  Full VRR · XCD-LED DIAC · HDR10+ Ultra · Dolby Vision 2
+L1217  Codec Transport
+L1218  VRV1 / VRV2 over iDP for >raw bandwidth resolutions
+L1219  Process
+L1220  Intel 14A-E
+L1221  16K
+L1222  iDP Max Res
+L1223  1200
+L1224  Hz (iDP)
+L1225  6
+L1226  Simultaneous Displays
+L1227  96
+L1228  Bit Color (iDP)
+L1229   ◆   Memory Subsystem
+L1230  Memory Controller Tile · Lightmatter × Intel · FOveros-Mounted
+L1231  ZAM Memory Controller
+L1232  Zettascale Attached Memory Controllers · FOveros 2.0 Photonic Interconnect · Intel × Lightmatter
+L1233   Eventide's memory subsystem is built around Lightmatter's photonic fabric and Intel's 
+L1234   ZAM (Zettascale Attached Memory) architecture — a near-memory solution combining 
+L1235   compute logic with DRAM stacks on the FOveros 2.0 base tile, delivering bandwidth 
+L1236   fundamentally beyond conventional LPDDR or HBM solutions.
+L1237   Base configurations ship with 2× dual-channel ZAM controllers for 5–6 TB/s effective 
+L1238   bandwidth. Higher SKUs add a third DDR6/LPDDR6X dual-channel controller for 
+L1239   capacity-prioritised workloads, bringing maximum unified memory to 2 TB. 
+L1240   All tiles — CPU, GPU, NPU, audio, display — share this unified memory space via 
+L1241   the photonic fabric, with the 4 GB Kache Kore™ bLLC acting as L4 cache to mask ZAM latency.
+L1242  ZAM Controllers
+L1243  2× dual-channel (base) · 3× (higher SKU)
+L1244  ZAM Bandwidth
+L1245  5–6 TB/s effective
+L1246  ZAM Max Capacity
+L1247  Up to 1 TB ZAM
+L1248  DDR6 Controller
+L1249  Dual-channel · DDR6-9600+ / LPDDR6X-10400
+L1250  DDR6 Max Capacity
+L1251  Up to 1 TB DDR6
+L1252  Max Unified Memory
+L1253  Up to 2 TB (ZAM + DDR6)
+L1254  bLLC (Kache Kore)
+L1255  4 GB L4 — masks ZAM latency
+L1256  ECC
+L1257  Yes — Xeon 500 class inline ECC
+L1258  Interconnect
+L1259  Lightmatter photonic FOveros 2.0 fabric
+L1260  INTEL × LIGHTMATTER
+L1261  PHOTONIC FABRIC
+L1262  APU UNIFIED MEMORY
+L1263  6
+L1264  TB/s Bandwidth
+L1265  2
+L1266  TB Max Unified
+L1267  4
+L1268  GB bLLC Cache
+L1269  ECC
+L1270  Inline Error Correction
+L1271   ◆   Connectivity Tiles
+L1272  Wireless · Intel × OPPO/BBK · 14A-E
+L1273  Killer SignalBoost S1
+L1274  Intel® Killer™ × OPPO SignalBoost S1 · Intel 14A-E · Up to 2× chips
+L1275   The result of Intel Killer's gaming-intelligence stack meeting OPPO Semiconductor's 
+L1276   signal engineering expertise. The S1 delivers quad-band WiFi 7 per chip, with 
+L1277   dual-chip configurations giving Eventide X500-class systems eight simultaneous 
+L1278   frequency bands, 360° Intel LinkBoost antenna coverage, and an integrated 5G modem.
+L1279   The OPPO-derived 
+L1280  AI LinkBoost
+L1281   and the Intel 
+L1282  Killer Prioritization Engine
+L1283   work in tandem: 
+L1284   hardware-level gaming traffic prioritisation combined with dynamic multi-band 
+L1285   signal optimisation — maintaining consistent <30ms gaming latency even under 
+L1286   maximum network contention.
+L1287  WiFi Standard
+L1288  WiFi 7 (802.11be) · Quad-band per chip
+L1289  Max Configuration
+L1290  2× S1 — 8 total bands
+L1291  Max Throughput
+L1292  Up to 11.5 Gbps combined
+L1293  Cellular
+L1294  5G Sub-6 + mmWave · 4G LTE · VoLTE
+L1295  Bluetooth
+L1296  Bluetooth Core 6.2
+L1297  SONAR Presence
+L1298  WiFi-signal proximity detection · LPNPU-powered
+L1299  Process
+L1300  Intel 14A-E
+L1301  INTEL KILLER
+L1302  OPPO SEMICONDUCTOR
+L1303  BBK ELECTRONICS
+L1304  8
+L1305  WiFi bands (2× chip)
+L1306  7
+L1307  WiFi Generation
+L1308  360°
+L1309  LinkBoost Antenna
+L1310  Platform I/O Controller · Intel 14A-E
+L1311  I/O Controller
+L1312  Thunderbolt 6 · PCIe 6.0 · USB4 Gen 5 · NVMe 3.0 · 2.5GbE · Intel 14A-E
+L1313   The centralised I/O tile governing all wired external connectivity. Houses the 
+L1314   Thunderbolt 6 controller (160 Gbps symmetric), the PCIe 6.0 root complex, 
+L1315   USB4 Gen 5 (80 Gbps), NVMe 3.0 storage interface, and Intel 2.5GbE Ethernet — 
+L1316   all coordinated from a single tile on Intel 14A-E. Thunderbolt 6's 
+L1317   Bandwidth Boost mode delivers up to 240 Gbps unidirectional for display-intensive 
+L1318   workloads, and PCIe 6.0 ×4 feeds NVMe at up to ~24 GB/s sequential read.
+L1319   The TB6 controller carries Intel Need Technologies — the platform's QoS arbitration 
+L1320   framework that prioritises latency-critical tunnels (display, audio) over 
+L1321   PCIe/USB bulk transfers when bandwidth is contested.
+L1322  Thunderbolt
+L1323  Thunderbolt 6 · 160 Gbps sym · 240 Gbps boost
+L1324  TB6 Ports
+L1325  Up to 4× TB6 / USB4 Gen 5 ports
+L1326  PCIe
+L1327  PCIe 6.0 root complex (storage / peripherals)
+L1328  NVMe
+L1329  NVMe 3.0 · PCIe 6.0 ×4 · ~24 GB/s
+L1330  USB
+L1331  USB4 Gen 5 (80 Gbps) · USB 3.2 Gen 2×2
+L1332  Ethernet
+L1333  Intel 2.5GbE on-package
+L1334  TB6 Compat.
+L1335  Backward compat. TB4, TB5, USB4, USB-C
+L1336  Process
+L1337  Intel 14A-E
+L1338  160
+L1339  Gbps TB6 (sym)
+L1340  240
+L1341  Gbps TB6 Boost
+L1342  24
+L1343  GB/s NVMe
+L1344   ◆   Platform Security & Management
+L1345  Platform Security & Management · Intel 14A-E
+L1346  PSM Tile
+L1347  Intel® CSME 2.0 · Silicon Security Engine · Intel® EGP · Microsoft Pluton · vPro® · Intel 14A-E
+L1348   Eventide's Platform Security & Management tile consolidates all hardware-rooted 
+L1349   security, management, and power control functions onto a dedicated 14A-E tile — 
+L1350   isolating the security domain entirely from compute paths.
+L1351   The tile implements Intel's 
+L1352  Eventide Guardian Protocol (EGP)
+L1353  , 
+L1354   an in-house alternative to Microsoft Pluton providing a silicon root of trust 
+L1355   with on-tile key management, attestation, and anti-rollback firmware validation 
+L1356   — purpose-built for the Eventide OS security model. Pluton 2.1 is also included 
+L1357   for Windows ecosystem compatibility. 
+L1358   The CSME 2.0 provides out-of-band management (Intel AMT), hardware DRM, 
+L1359   and secure boot chain, while the Silicon Security Engine handles 
+L1360   on-tile certification authority and FW signing.
+L1361  In-House Security
+L1362  Eventide Guardian Protocol (EGP)
+L1363  EGP Functions
+L1364  Silicon RoT · On-tile key vault · Anti-rollback · Attestation
+L1365  Microsoft Pluton
+L1366  Pluton 2.1 · Hardware TPM 2.1
+L1367  Intel CSME
+L1368  CSME 2.0 · AMT · Hardware DRM · Secure Boot
+L1369  SSE
+L1370  Silicon Security Engine · On-tile CA · FW signing
+L1371  Intel vPro®
+L1372  Yes — Xeon 500 class; HW-rooted vPro
+L1373  DMA Protection
+L1374  Intel VT-d · DMA remapping · CET shadow stack
+L1375  Threat Detection
+L1376  Intel TDT AI · MITRE ATT&CK / ATLAS mapped
+L1377  Power Management
+L1378  Platform PUNIT · all-tile sleep/wake sequencing
+L1379  Process
+L1380  Intel 14A-E
+L1381  Unified Platform Fabric
+L1382  All tiles. One fabric. Zero boundaries.
+L1383   Every tile in the Eventide Tile Mosaic is interconnected by the Lightmatter photonic FOveros 2.0 
+L1384   fabric — providing coherent, low-latency access to the ZAM unified memory pool from CPU, 
+L1385   GPU, NPU, audio, display, and I/O domains simultaneously. No discrete architecture compromises. 
+L1386   Full deep-dives on each tile follow.
+L1387  TILE COUNT
+L1388  12
+L1389  DISTINCT SILICON DOMAINS
+L1390  Product Family
+L1391  One generation.
+L1392  Four tiers. Zero compromise.
+L1393   Eventide is a unique one-off generation — not a platform. Each tier is purpose-engineered for a specific
+L1394   use profile, from the ultra-portable Core 500 to the no-limits Core Xeon 500.
+L1395  Core 500
+L1396  Essential / Mainstream
+L1397  No Compute Tile
+L1398  No High-Performance iGPU
+L1399  Low Power Island (UHE + LPE)
+L1400  LPiGPU (Arc Druid) only
+L1401  LPNPU AI (88 TOPS)
+L1402  2DKR, MFX QuickSync
+L1403  HNPU (low config)
+L1404  No BionzXR cores
+L1405  Fanless designs; ultra-thin; extreme battery life.
+L1406  Core 
+L1407  i
+L1408  500
+L1409  Mid to Enthusiast
+L1410  Compute Tile (UHP + DP only)
+L1411  No SPE cores
+L1412  No Low Power Island
+L1413  LPiGPU only (no E1080)
+L1414  No NPU (AI disabled)
+L1415  2DKR, MFX QuickSync, IPU
+L1416  No BionzXR
+L1417  F-suffix: no GPU at all
+L1418  Classic Intel performance tier; gaming + workstation without LP complexity.
+L1419  Core Ultra 500
+L1420  High to Enthusiast / U500
+L1421  Single Compute Tile
+L1422  Limited SPE cores
+L1423  Full Low Power Island
+L1424  Up to ×1 Arc E1080
+L1425  LPiGPU (Arc Druid)
+L1426  HNPU 256 TOPS + LPNPU
+L1427  BionzXR (up to 4 cores)
+L1428  Full Affinity system
+L1429  The everyday Eventide experience. Flagship laptop tier.
+L1430  Core Xeon 500
+L1431  X500 · Ultimate
+L1432  Up to 4× Compute Tiles
+L1433  288+ SPE cores
+L1434  Full Low Power Island
+L1435  Up to 4× Arc E1080
+L1436  LPiGPU (Arc Druid)
+L1437  HNPU 256 T + LPNPU 88T
+L1438  8× BionzXR cores
+L1439  Full Affinity + vPro + Pluton
+L1440  No-compromise. Mobile supercomputer.
+L1441  SKU Suffix Reference
+L1442  U
+L1443  Ultra-low power mobile
+L1444  H
+L1445  Mobile standard TDP
+L1446  HX
+L1447  Mobile with higher end GPU
+L1448  HK
+L1449  Unlocked mobile
+L1450  HKX
+L1451  Unlocked mobile with higher end GPU
+L1452  F
+L1453  No iGPU (i-SKU primarily)
+L1454  V
+L1455  Efficiency-specialised (LNL-style)
+L1456  X
+L1457  Higher end GPU
+L1458  Product Family · Phone
+L1459  One architecture.
+L1460  Now in your pocket.
+L1461   Intel Atom returns as Eventide's phone/mobile SoC tier — the same LP Island, Arc Druid and Thread Director
+L1462   architecture as Core 500, rescaled for a phone chassis. No Compute Tile, no Elementalist GPU, no Kache Kore —
+L1463   just 2DKR-first efficiency and, on Atom Ultra 500, a signature dual-Killer-S1 8-band WiFi bonding trick.
+L1464   Unlike the rest of Eventide, Atom bins by clock as well as core count: an 8-tier ladder running from the
+L1465   LPE-only Atom 500 A3 floor (2.6 GHz, no Lunar Eclipse cores at all) up to the Atom Ultra 500 P9 flagship
+L1466   (5.0 GHz) — with a dedicated 7-core config (P7, 2 UHE + 5 LPE) tuned for foldables along the way.
+L1467  Atom 500
+L1468  Mainstream Phone
+L1469  No Compute Tile, no Elementalist GPU
+L1470  0-2× Lunar Eclipse (UHE, 2.6-4.0 GHz) + 6-8× Darkmont (LPE)
+L1471  A3: LPE-only floor SKU — no UHE cores at all
+L1472  Compact LPiGPU (Arc Druid) + 2DKR compositor
+L1473  LPNPU AI (88 TOPS, always-on)
+L1474  No HNPU, no Kache Kore, no BionzXR
+L1475  LPDDR6X primary memory (8-24 GB)
+L1476  QuickSync MFX camera pipeline (2 cores, compact)
+L1477  Single, compact Killer S1 (4 bands)
+L1478  Everyday mainstream phones; extreme battery life.
+L1479  Atom Ultra 500
+L1480  Flagship Phone
+L1481  No Compute Tile, no Elementalist GPU
+L1482  2× Lunar Eclipse (UHE, 4.3-5.0 GHz) + 5-8× Darkmont (LPE)
+L1483  P7: 7-core foldable config (2 UHE + 5 LPE)
+L1484  Bigger LPiGPU (Arc Druid) class + 2DKR
+L1485  LPNPU AI (88 TOPS, always-on)
+L1486  No HNPU, no Kache Kore
+L1487  LPDDR6X primary memory (12-28 GB)
+L1488  Single BionzXR core (tiny) + QuickSync MFX
+L1489  DX suffix: full-size dual Killer S1 (8 bands)
+L1490  Signature dual-ISP WiFi bonding; the top phone tier.
+L1491  Atom Suffix Reference
+L1492  U
+L1493  Ultra-low power (Atom 500)
+L1494  UL
+L1495  Ultra-low power, +RAM tier (Atom 500)
+L1496  UXL
+L1497  Ultra-low power, max RAM tier (Atom 500)
+L1498  V
+L1499  Efficiency-specialised (Atom 500)
+L1500  VL
+L1501  Efficiency-specialised, +RAM tier (Atom 500)
+L1502  VXL
+L1503  Efficiency-specialised, max RAM tier (Atom 500)
+L1504  H
+L1505  Standard TDP (Atom Ultra 500)
+L1506  HL
+L1507  Standard TDP, +RAM tier (Atom Ultra 500)
+L1508  HXL
+L1509  Standard TDP, max RAM tier (Atom Ultra 500)
+L1510  DX
+L1511  Flagship dual-ISP (Atom Ultra 500 only)
+L1512  DXL
+L1513  Flagship dual-ISP, +RAM tier (Atom Ultra 500 only)
+L1514  DXXL
+L1515  Flagship dual-ISP, max RAM tier (Atom Ultra 500 only)
+L1516  HF
+L1517  Foldable — 9-core 3+6 (Atom Ultra 9 only)
+L1518  Intelligent Power Management
+L1519  The AFFINITY™ System
+L1520   Eventide's AFFINITY™ System is 
+L1521  dynamic and user-choosable at the same time
+L1522   — the AI and the
+L1523   human share the wheel. Profiles are generated in real-time by the Hardware Thread Director working in tandem
+L1524   with the system AI (LPNPU co-pilot model); on NewGen's custom OS, users can pin, tailor, or hand-tune any
+L1525   profile and the HW-TD + LPNPU keep refining it at runtime. Enforcement happens in silicon — sub-millisecond
+L1526   transitions, wake vetoes, envelope caps.
+L1527   AFFINITY is also 
+L1528  context-aware
+L1529  : the machine carries a completely different profile set
+L1530   depending on whether it runs on battery, on a power adapter, or docked. And it is
+L1531  not a TDP throttle
+L1532   — profiles optimize for 
+L1533  smoothness first
+L1534  , combining OS, hardware,
+L1535   and software tuning: 2D Kanvas keeps scrolling silky while GPUs sleep, FOveros 2.0 cuts power to entire tiles
+L1536   (dark fiber-optic interconnects leak nothing), the display drops below the industry 1Hz floor to true
+L1537   refresh-on-demand, and the OS itself stops ticking until the next event. Even the monstrous Core™ Xeon® 9 can
+L1538   AFFINITY down to 0.5–5W — then wake up in its dock as a 2,000W machine.
+L1539  🔋 On Battery
+L1540  0.5W – 45W envelope
+L1541   Supersaver + Efficiency first; Balanced capped. LP Island leads, compute and GPU tiles power-cut.
+L1542  🔌 On Adapter
+L1543  15W – 175W envelope
+L1544   Balanced and Performance unlock full turbo residency and sustained all-core work.
+L1545  🧊 Docked
+L1546  Up to 2,000W envelope
+L1547   Specialized cooling + power-delivery dock: V8 HyperBOOST, all 4× E1080 tiles, All-Cores Unleashed —
+L1548   up to 2,000W on the top Core™ Xeon® 9.
+L1549  SUPERSAVER
+L1550  Battery · maximum quiescence
+L1551  LPNPU + GNA managed
+L1552  Active silicon
+L1553  LPE cores only
+L1554  All other tiles
+L1555  Full power-cut
+L1556  Display
+L1557  0Hz refresh-on-demand
+L1558  OS kernel
+L1559  Fully tickless (event-driven)
+L1560  2DKR
+L1561  Sole display renderer
+L1562  Typical TDP
+L1563  0.5–5W
+L1564  EFFICIENCY
+L1565  Battery · casual daily use
+L1566  LPNPU solo managed
+L1567  Compute Tile
+L1568  Full shutdown
+L1569  UHE + LPE
+L1570  Primary; background tasks
+L1571  Arc E1080
+L1572  Full shutdown
+L1573  Arc Druid
+L1574  Ultra-low standby
+L1575  2DKR
+L1576  Primary display renderer
+L1577  Typical TDP
+L1578  1–12W
+L1579  BALANCED
+L1580  Intelligent AI-driven arbitration
+L1581  HW-TD + LPNPU managed
+L1582  UHP cores
+L1583  Boost on-demand only
+L1584  V8 HyperBOOST
+L1585  Disabled
+L1586  Low Power Island
+L1587  UHE primary; LPE overflow
+L1588  Arc E1080
+L1589  1 tile; others sleep
+L1590  HNPU
+L1591  Shared HNPU + LPNPU
+L1592  Typical TDP
+L1593  15–45W
+L1594  PERFORMANCE
+L1595  Max throughput · plugged in
+L1596  HW-TD + LPNPU managed
+L1597  UHP cores
+L1598  All active; max turbo
+L1599  V8 HyperBOOST
+L1600  Off on battery; dock unlocks
+L1601  DP + SPE
+L1602  All active; full SMT
+L1603  Arc E1080
+L1604  1–2 tiles; scalable
+L1605  HNPU
+L1606  Full 256 TOPS
+L1607  Typical TDP
+L1608  55–95W
+L1609  UNLEASHED
+L1610  Docked · all cores · all GPUs
+L1611  HW-TD + System AI profile
+L1612  UHP cores
+L1613  All active; V8 HyperBOOST
+L1614  DP + SPE
+L1615  All active; full SMT
+L1616  Arc E1080
+L1617  All 4 tiles; 20× RTX 5090
+L1618  LP Island
+L1619  Active (assist)
+L1620  HNPU + LPNPU
+L1621  Full 344 TOPS
+L1622  Envelope
+L1623  Up to 2,000W (X9 · dock)
+L1624  ⚡ COOLING + POWER-DELIVERY DOCK REQUIRED · TOP CORE™ XEON® 9 REACHES FULL 2,000W
+L1625   Full AFFINITY™ + Thread Director Deep Dive 
+L1626  →
+L1627  SKU Selector
+L1628  Eventide SKU Library
+L1629   Filter Eventide SKUs by product family, series, suffix, and target price range. Select any SKU card to inspect
+L1630   a detailed summary, then open its full deep-dive specification sheet.
+L1631  Series
+L1632  All Series
+L1633  Series 3
+L1634  Series 5
+L1635  Series 7
+L1636  Series 9
+L1637  Suffix
+L1638  All Suffixes
+L1639  U
+L1640  H
+L1641  HX
+L1642  HK
+L1643  HKX
+L1644  F
+L1645  V
+L1646  X
+L1647  T
+L1648  Price Range (USD)
+L1649  $85
+L1650  to
+L1651  $10,999
+L1652  All Families
+L1653  Core 500
+L1654  Core i500
+L1655  Core Ultra 500
+L1656  Core Xeon 500
+L1657  Showing 0 SKUs
+L1658  Reset Filters
+L1659  SKU Selector · Phone
+L1660  Atom SKU Library
+L1661   Filter Atom / Atom Ultra phone SKUs by series, suffix, and target price range. Select any SKU card to inspect
+L1662   a detailed summary, then open its full deep-dive specification sheet.
+L1663  Series
+L1664  All Series
+L1665  Series 3
+L1666  Series 5
+L1667  Series 7
+L1668  Series 9
+L1669  Suffix
+L1670  All Suffixes
+L1671  U
+L1672  UL
+L1673  UXL
+L1674  V
+L1675  VL
+L1676  VXL
+L1677  H
+L1678  HL
+L1679  HXL
+L1680  DX
+L1681  DXL
+L1682  DXXL
+L1683  HF
+L1684  Price Range (USD)
+L1685  $85
+L1686  to
+L1687  $500
+L1688  All Atom Families
+L1689  Atom 500
+L1690  Atom Ultra 500
+L1691  Showing 0 SKUs
+L1692  Reset Filters
+L1693   Intel, the Intel logo, Core, Core Ultra, Xeon, Arc, Thunderbolt, Killer, vPro, QuickSync, Thread Director, PowerVia, Foveros, and Turbo Boost are trademarks of Intel Corporation or its subsidiaries.
+L1694   Sony, BionzXR are trademarks of Sony Group Corporation. Lightmatter FiberOptic integration is proprietary to the Intel-Lightmatter joint photonic development program.
+L1695   Killer SignalBoost S1 developed in collaboration with OPPO Semiconductor Division and Intel Wireless Products Group.
+L1696   Specifications subject to change. Performance numbers represent theoretical maximums under ideal conditions.
+L1697   Eventide SKU Library · Intel Corporation 2028 · All rights reserved.

@@ -1,0 +1,148 @@
+# VERBATIM text extract: Intel/Eventide/GPU/2DKanvas/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  2D Kanvas — Eventide Deep Dive
+L   3  ← Back to Overview
+L   4  Ancillary Tile · Intel 14A-E · 2DKR · Architecture Deep Dive
+L   5  2D KANVAS
+L   6  RENDERER
+L   7  Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt.
+L   8  Intel 14A-E
+L   9  Modernised Blitter Engine
+L  10  Zero 3D ALUs
+L  11  Sub-ms UI Latency
+L  12  <1W Active
+L  13  <1W
+L  14  Active Power Draw
+L  15  Entire tile under load
+L  16  0
+L  17  3D ALUs
+L  18  Pure 2D silicon
+L  19  <0.3ms
+L  20  Frame Latency
+L  21  Desktop composition
+L  22  14A-E
+L  23  Process Node
+L  24  Intel efficiency node
+L  25  Design Philosophy · Separation of Concerns
+L  26  WHY DEDICATED
+L  27  2D SILICON
+L  28   Every modern GPU — from integrated to discrete — wastes significant silicon area and power budget on desktop composition. Window borders, taskbar animations, scrolling text, and notification overlays all compete for the same 3D pipeline used by games and compute workloads. 
+L  29  This is architectural waste.
+L  30   The 2D Kanvas Renderer eliminates it entirely. By moving all 2D composition to a dedicated tile built on 
+L  31  Intel 14A-E
+L  32  , the Eventide APU achieves something no competitor can: 
+L  33  the desktop is completely invisible to the 3D GPU.
+L  34   During gaming, the Arc Elementalist Xe5 dedicates 100% of its shader array, memory bandwidth, and thermal budget to the 3D workload — while the 2DKR silently handles the Steam overlay, the Discord notification, the taskbar clock, and the FPS counter. 
+L  35  No context switches. No shader preemption. No stolen cycles.
+L  36  Process
+L  37  Intel 14A-E
+L  38  Architecture
+L  39  Scanline-based 2D pipeline
+L  40  3D ALUs
+L  41  None (0)
+L  42  Shaders
+L  43  None (0)
+L  44  Z-buffer
+L  45  None
+L  46  Blitter engine
+L  47  Modernised, hardware-accelerated
+L  48  Alpha blend units
+L  49  8 parallel
+L  50  Overlay layers
+L  51  16 hardware layers
+L  52  Max resolution
+L  53  8K60 per output
+L  54  Active power
+L  55  <1W (full desktop load)
+L  56  Idle power
+L  57  <0.1W (static desktop)
+L  58  Die area
+L  59  ~4 mm² (Intel 14A-E)
+L  60  Pipeline Architecture · Modernised Blitter Engine
+L  61  THE SCANLINE
+L  62  MACHINE
+L  63   The 2DKR operates on a fundamentally different rendering model than any GPU. Where GPUs tile-rasterize triangles in parallel, the 2DKR processes rectangles scanline-by-scanline — the natural unit of 2D window composition. 
+L  64  This isn't a compromise; it's an optimization.
+L  65   Desktop windows are axis-aligned rectangles. Scrolling is a vertical shift. Text rendering is a horizontal blit. The scanline model processes these operations in 
+L  66  a single clock cycle per line
+L  67  , with zero triangle setup overhead. The 
+L  68  Modernised Blitter Engine
+L  69   at the core of the 2DKR is a direct descendant of the blitter hardware that powered every PC from the IBM PC/AT onward — re-engineered for 8K HDR composition with hardware alpha blending, gamma-correct sub-pixel anti-aliasing, and a 16-layer overlay compositor.
+L  70   The overlay compositor supports 
+L  71  16 hardware layers
+L  72   — each independently scrollable, alpha-blendable, and addressable. The taskbar, notification center, Start menu, and in-game overlays each occupy their own layer. Layer switching is instantaneous (no framebuffer rebuild), and the display controller reads directly from the overlay compositor's output buffer — 
+L  73  eliminating the copy-to-framebuffer step
+L  74   that plagues GPU-based composition.
+L  75  Power Efficiency · Desktop Without Cost
+L  76  INVISIBLE
+L  77  POWER
+L  78   The 2DKR consumes 
+L  79  less than one watt
+L  80   under full desktop composition load — rendering windows, compositing alpha-blended overlays, running smooth 120Hz scrolling, and driving animated taskbar elements. Under static desktop (no movement), power drops below 
+L  81  100 milliwatts
+L  82  .
+L  83   Compare this to GPU-based desktop composition on competing platforms: a discrete GPU in "desktop idle" still draws 
+L  84  5–12 watts
+L  85   maintaining its 3D pipeline, shader array, and memory controller in a ready state. The 2DKR has no 3D pipeline to power, no shader array to idle, no high-bandwidth memory to keep warm. It draws only what 2D composition demands — and 
+L  86  2D composition demands almost nothing.
+L  87   The result: during gaming, the desktop overlay adds 
+L  88  zero watts
+L  89   to the GPU power budget. The FPS counter, the Discord overlay, the stream chat widget — all rendered by the 2DKR, all invisible to the Arc Elementalist's thermal envelope.
+L  90  vs GPU-BASED DESKTOP COMPOSITION
+L  91  Desktop idle W
+L  92  −85%
+L  93  UI frame latency
+L  94  −92%
+L  95  GPU freed for 3D
+L  96  100%
+L  97  Overlay GPU cost
+L  98  0W
+L  99  Full composition load
+L 100  <1W
+L 101  Static desktop
+L 102  <0.1W
+L 103  Overlay during gaming
+L 104  0W GPU overhead
+L 105  120Hz scroll smoothing
+L 106  <0.5W
+L 107  Peak (all 16 layers, 8K, HDR)
+L 108  ~0.8W
+L 109  API Routing · Game Header Split
+L 110  TWO PIPELINES,
+L 111  ZERO CONTENTION
+L 112   The Eventide driver stack implements 
+L 113  hardware-level API routing
+L 114   that separates 2D and 3D rendering at the command level. When a game runs, the driver identifies 2D overlay surfaces — HUD elements, Steam overlay, Discord chat, system notifications, video capture widgets — and routes them to the 2DKR's command queue. 3D draw calls, compute dispatches, and ray tracing commands route to the Arc GPU pipeline.
+L 115   This split happens at the API layer, before command buffer submission, with 
+L 116  zero latency overhead
+L 117  . The game sees a single GPU; Windows sees a single display adapter. But internally, two independent silicon pipelines execute simultaneously, each optimized for its workload class. 
+L 118  No mode switches. No shader preemption. No pipeline stalls. No resource contention.
+L 119  DirectComposition / DWM
+L 120  →
+L 121  2DKR (all desktop compositing)
+L 122  DXGI overlay surfaces
+L 123  →
+L 124  2DKR (game overlays, stream widgets)
+L 125  Windows.UI.Composition
+L 126  →
+L 127  2DKR (UWP/WinUI animations)
+L 128  Direct3D 11/12
+L 129  →
+L 130  Arc Xe5 / Xe4E (3D rendering)
+L 131  Vulkan
+L 132  →
+L 133  Arc Xe5 / Xe4E (3D rendering)
+L 134  DirectCompute / OpenCL
+L 135  →
+L 136  Arc Xe5 / Xe4E (GPU compute)
+L 137  Video decode (H.266/AV1)
+L 138  →
+L 139  Media Engine (shared)
+L 140  Display scanout
+L 141  →
+L 142  2DKR (final output compositing)
+
+## SVG diagram labels
+--- svg 0: STAGE 1 | CMD FETCH | Command ring | buffer read | STAGE 2 | RECT DISPATCH | Rectangle | decomposition | STAGE 3 | SCANLINE RAST | Line-by-line | rasterization | STAGE 4 | ALPHA BLEND | 8-unit parallel | alpha composite | STAGE 5 | OVERLAY COMP | 16-layer | overlay stack | STAGE 6 | DISPLAY OUT | Direct scanout | to panel

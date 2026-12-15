@@ -1,0 +1,40 @@
+# VERBATIM text extract: Intel/Eventide/Family/Core500/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Core 500 — Eventide Family Overview
+L   3  ← Back to Overview
+L   4  Product Family · Essential / Mainstream
+L   5  Fanless by design.
+L   6  Nothing to spare.
+L   7  The entry point into Eventide — LP Island only, Arc Druid iGPU, and a die small enough to go fanless.
+L   8  0
+L   9  Compute Tiles
+L  10  2
+L  11  Cores present (UHE + LPE)
+L  12  88T
+L  13  LPNPU AI
+L  14  Tile Composition
+L  15  No Compute Tile — LP Island only
+L  16  No high-performance iGPU (no Elementalist)
+L  17  Low Power Island: Lunar Eclipse (UHE) + Darkmont (LPE)
+L  18  Arc® Druid low-power iGPU + 2DKanvas compositor
+L  19  LPNPU AI, 88 TOPS always-on
+L  20  HNPU present in a low-power configuration
+L  21  No BionzXR media cores
+L  22  Z-Angle Memory (ZAM), on-package, fanless
+L  23  Built From
+L  24  Lunar Eclipse (UHE) 
+L  25  →
+L  26  Darkmont (LPE) 
+L  27  →
+L  28  Arc Druid 
+L  29  →
+L  30  2DKanvas 
+L  31  →
+L  32  ZAM 
+L  33  →
+L  34  Fanless ultra-thin designs, extreme battery life, everyday computing.
+
+## SVG diagram labels
+

@@ -1,0 +1,40 @@
+# VERBATIM text extract: Intel/Eventide/Family/CoreI500/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Core i500 — Eventide Family Overview
+L   3  ← Back to Overview
+L   4  Product Family · Mid to Enthusiast
+L   5  The classic tier.
+L   6  No LP complexity.
+L   7  A conventional high-clock CPU tier — Compute Tile only, no LP Island, no NPU, no ZAM. Gaming and workstation performance without the efficiency architecture.
+L   8  1
+L   9  Compute Tile
+L  10  UHP+DP
+L  11  Core mix, no SPE
+L  12  DDR6
+L  13  Conventional memory
+L  14  Tile Composition
+L  15  Compute Tile — Solar Eclipse (UHP) + Sunset Cove (DP) only
+L  16  No SPE (Venusmont) cores in the Compute Tile
+L  17  No Low Power Island — classic always-on design
+L  18  Arc Druid iGPU only — no Elementalist (F-suffix removes it entirely)
+L  19  No NPU — HNPU and LPNPU both disabled
+L  20  2DKanvas, MFX QuickSync, IPU camera pipeline
+L  21  No BionzXR
+L  22  Conventional DDR6 — no Z-Angle Memory
+L  23  Built From
+L  24  Solar Eclipse (UHP) 
+L  25  →
+L  26  Sunset Cove (DP) 
+L  27  →
+L  28  Arc Druid 
+L  29  →
+L  30  MFX Tile 
+L  31  →
+L  32  IPU Tile 
+L  33  →
+L  34  Classic Intel performance tier — gaming and workstation without LP Island complexity.
+
+## SVG diagram labels
+

@@ -1,0 +1,40 @@
+# VERBATIM text extract: Intel/Eventide/Family/CoreXeon500/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Core Xeon 500 — Eventide Family Overview
+L   3  ← Back to Overview
+L   4  Product Family · X500 · Ultimate
+L   5  No compromise.
+L   6  Mobile supercomputer.
+L   7  Up to 4× Compute Tiles, 4× Arc E1080, 288+ SPE cores. The top of the Eventide stack — vPro, Pluton, full AFFINITY™.
+L   8  4×
+L   9  Compute Tiles (max)
+L  10  4×
+L  11  Arc E1080 (max)
+L  12  2000W
+L  13  Unleashed, docked
+L  14  Tile Composition
+L  15  Up to 4× Compute Tiles
+L  16  288+ SPE (Venusmont) cores
+L  17  Full Low Power Island
+L  18  Up to 4× Arc® Elementalist E1080
+L  19  Arc® Druid LP iGPU always present
+L  20  HNPU 256 TOPS + LPNPU 88 TOPS
+L  21  8× BionzXR media cores
+L  22  Full AFFINITY™ + vPro + Pluton, up to 2,000W docked
+L  23  Built From
+L  24  Solar Eclipse (UHP) 
+L  25  →
+L  26  Venusmont (SPE) 
+L  27  →
+L  28  Elementalist GPU 
+L  29  →
+L  30  Kache Kore 
+L  31  →
+L  32  Killer S1 
+L  33  →
+L  34  No-compromise. Mobile supercomputer, OEM/SI workstation channel.
+
+## SVG diagram labels
+

@@ -1,0 +1,40 @@
+# VERBATIM text extract: Intel/Eventide/Family/CoreUltra500/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Core Ultra 500 — Eventide Family Overview
+L   3  ← Back to Overview
+L   4  Product Family · High to Enthusiast
+L   5  The everyday
+L   6  Eventide flagship.
+L   7  Everything, at once — Compute Tile, full LP Island, Elementalist GPU, BionzXR, and the complete AFFINITY™ system.
+L   8  1
+L   9  Compute Tile + full LP Island
+L  10  1×
+L  11  Arc E1080 (X-suffix)
+L  12  256T
+L  13  HNPU AI
+L  14  Tile Composition
+L  15  Single Compute Tile with limited SPE cores
+L  16  Full Low Power Island — UHE + LPE
+L  17  Up to ×1 Arc® Elementalist E1080 (X-suffix only)
+L  18  Arc® Druid LP iGPU always present
+L  19  HNPU up to 256 TOPS + LPNPU always-on
+L  20  BionzXR media cores (up to 4)
+L  21  Full AFFINITY™ power system, Supersaver → Unleashed
+L  22  Z-Angle Memory + optional DDR6 expansion
+L  23  Built From
+L  24  Solar Eclipse (UHP) 
+L  25  →
+L  26  Venusmont (SPE) 
+L  27  →
+L  28  Elementalist GPU 
+L  29  →
+L  30  Arc Druid 
+L  31  →
+L  32  Thread Director 
+L  33  →
+L  34  The everyday Eventide experience. Flagship laptop tier.
+
+## SVG diagram labels
+

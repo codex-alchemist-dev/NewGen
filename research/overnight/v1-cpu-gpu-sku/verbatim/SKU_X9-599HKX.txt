@@ -1,0 +1,867 @@
+# VERBATIM text extract: Intel/Eventide/SKU/X9-599HKX/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Intel® Core™ Xeon® 9 599HKX Processor — Eventide Deep Dive
+L   3  ← Back to Overview
+L   4  Intel Corporation · Eventide Architecture · 2028
+L   5  Intel® Core™ Xeon® 9 599HKX Processor
+L   6  Intel® Core™ Xeon® 500 Series Processors · Eventide Generation · 48MB Cache, up to 6 GHz (10 GHz HyperBOOST)
+L   7  Core Xeon 500
+L   8  HKX · Unlocked Mobile Xtreme
+L   9  FOveros 2.0 Photonic
+L  10  352 TOPS AI (NPU)
+L  11  6 GHz
+L  12  Max Turbo
+L  13  376
+L  14  Physical Cores
+L  15  352
+L  16  NPU AI TOPS
+L  17  ~56 MB + 4 GB
+L  18  Total Cache
+L  19  Interactive Die Map — hover to inspect, click to drill in
+L  20  ← All Tiles
+L  21  Essentials
+L  22  ▲
+L  23  Product Collection
+L  24  Intel® Core™ Xeon® 500 Series Processors (Eventide)
+L  25  Code Name
+L  26  Eventide 
+L  27  · one-off generation, spiritual successor to Lunar Lake + Panther Lake
+L  28  Processor Number
+L  29  Intel® Core™ Xeon® 9 599HKX
+L  30  Vertical Segment
+L  31  Mobile (HKX — Overclocked, Unlocked, Xtreme)
+L  32  Status
+L  33  Launched
+L  34  Launch Date
+L  35  Q2 2028
+L  36  Lithography (Primary — Compute)
+L  37  Intel 04A (0.4nm-class GaNSi GAA) 
+L  38  · Compute Tiles, HNPU, Elementalist GPU
+L  39  Lithography (Efficiency — LP Island) 
+L  40  ?
+L  41  QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder.
+L  42  Intel 06E (0.6nm-class FinFlex GAA) 
+L  43  · LP Island cores, Arc Druid, BionzXR, LPNPU
+L  44  Lithography (Ancillary) 
+L  45  ?
+L  46  2D Kanvas Renderer — a shader-free 2D compositing tile that lets 3D GPU tiles power down entirely at idle.
+L  47  Intel 14A-E 
+L  48  · MFX, IPU, 2DKR, I/O, Klangkerne, PSM, Killer S1, Display, GNA
+L  49  Package Interconnect 
+L  50  ?
+L  51  Intel's photonic tile-to-tile interconnect, co-developed with Lightmatter (USA). Replaces copper die-to-die links with on-package optical signaling.
+L  52  Intel FOveros 2.0 (FiberOptic-VEROS) — photonic; co-developed with Lightmatter (USA)
+L  53  Total Tiles on Package
+L  54  24
+L  55  Recommended Customer Price
+L  56  $9,480 USD
+L  57  Supplemental Information
+L  58  ▼
+L  59  Marketing Status
+L  60  Launched
+L  61  Embedded Options Available
+L  62  No
+L  63  Use Conditions
+L  64  Workstation Laptop / Workstation
+L  65  Datasheet
+L  66  Contact Intel / OEM
+L  67  CPU Specifications
+L  68  ▲
+L  69  Total Physical Cores
+L  70  376
+L  71  Total Logical Threads
+L  72  400
+L  73  Compute Tiles
+L  74  4
+L  75  Total UHP Cores (Solar Eclipse)
+L  76  32
+L  77  Total DP Cores (Sunset Cove)
+L  78  24
+L  79  Total SPE Cores (Venusmont)
+L  80  288
+L  81  Total UHE Cores (Lunar Eclipse)
+L  82  16
+L  83  Total LPE Cores (Darkmont)
+L  84  16
+L  85  UHP Base / Max Turbo
+L  86  2.4 GHz / 6 GHz
+L  87  UHP V8 HyperBOOST (peak) 
+L  88  ?
+L  89  V8 HyperBOOST — an 8–40ms hardware-scheduled burst clock above sustained Max Turbo, thermally gated and scheduled entirely by Thread Director.
+L  90  10 GHz 
+L  91  · all 8 UHP cores, Ford-inspired V8 firing sequence 1-4-6-3-8-5-7-2, 8–40ms burst window, Unleashed AFFINITY™ only — requires external PSU + cooler, auto-disabled on battery
+L  92  DP Base / Max Turbo
+L  93  2.1 GHz / 5.2 GHz
+L  94  SPE Base / Max Turbo
+L  95  1.8 GHz / 3.6 GHz
+L  96  UHE Base / Max Turbo
+L  97  1.6 GHz / 4.8 GHz
+L  98  LPE Base / Max Turbo
+L  99  0.8 GHz / 3 GHz
+L 100  Overclocking
+L 101  Yes — UHP, DP, SPE; per-tile granular multiplier unlock
+L 102  Instruction Set Extensions
+L 103  AVX2, AVX-512 (UHP/DP only), AMX-Tile, AMX-INT8, AMX-BF16, AES-NI, SHA-NI
+L 104  Instruction Set
+L 105  64-bit
+L 106  Intel® 64
+L 107  Yes
+L 108  Thread Director Scheduling Classes 
+L 109  ?
+L 110  A dedicated in-fabric scheduling tile making hardware-native, sub-100ns core/GPU/NPU placement decisions.
+L 111  5 hardware classes (UHP/DP/SPE/UHE/LPE) + GPU-coupled RT/BVH dispatch class
+L 112  Total L2 Cache
+L 113  388 MB
+L 114  Processor Base Power
+L 115  55W
+L 116  Maximum Turbo Power
+L 117  176W
+L 118  Intel® Deep Learning Boost (CPU)
+L 119  Yes — AMX-INT8, AMX-BF16
+L 120  AI Software Frameworks Supported (CPU)
+L 121  OpenVINO, DirectML, WindowsML, PyTorch, TensorFlow
+L 122  Intel® UPI Speed
+L 123  24 GT/s
+L 124  Max # of UPI Links
+L 125  4
+L 126  High Priority Cores
+L 127  94
+L 128  High Priority Core Frequency
+L 129  6 GHz
+L 130  Low Priority Cores
+L 131  282
+L 132  Low Priority Core Frequency
+L 133  3.6 GHz
+L 134  Compute Tile — Solar Eclipse + Sunset Cove + Venusmont
+L 135  ▼
+L 136  Every Compute Tile on this SKU is identical — a single reticle carrying three purpose-built core designs side by side. This SKU carries 4 of them.
+L 137  Tile Instances
+L 138  4
+L 139  Cores per Tile (UHP + DP + SPE)
+L 140  8 + 6 + 72 = 86
+L 141  UHP (Solar Eclipse) per Tile
+L 142  8
+L 143  DP (Sunset Cove) per Tile
+L 144  6
+L 145  SPE (Venusmont) per Tile
+L 146  72
+L 147  Process Node
+L 148  Intel 04A (0.4nm-class GaNSi GAA)
+L 149  L3 per Tile (shared)
+L 150  12 MB
+L 151  L3 Total (all tiles)
+L 152  48 MB
+L 153  UHP Max Turbo / HyperBOOST 
+L 154  ?
+L 155  V8 HyperBOOST — an 8–40ms hardware-scheduled burst clock above sustained Max Turbo, thermally gated and scheduled entirely by Thread Director.
+L 156  6 GHz / 10 GHz
+L 157  Tile-to-Fabric Interconnect 
+L 158  ?
+L 159  Intel's photonic tile-to-tile interconnect, co-developed with Lightmatter (USA). Replaces copper die-to-die links with on-package optical signaling.
+L 160  FOveros 2.0 photonic · direct link to Kache Kore™ and Thread Director
+L 161  LP Island Tile
+L 162  ▼
+L 163  The LP Island is present on every Eventide SKU — even fanless, GPU-less parts — and is the last domain to power down. It bundles efficiency cores, the always-on Arc Druid iGPU, BionzXR media encode, and LPNPU inferencing into a single tile.
+L 164  UHE Cores (Lunar Eclipse)
+L 165  16
+L 166  LPE Cores (Darkmont)
+L 167  16
+L 168  UHE Base / Max Turbo
+L 169  1.6 GHz / 4.8 GHz
+L 170  LPE Base / Max Turbo
+L 171  0.8 GHz / 3 GHz
+L 172  Process Node
+L 173  Intel 06E (0.6nm-class FinFlex GAA)
+L 174  L3 (LP Island, shared)
+L 175  8 MB
+L 176  Integrated LP iGPU
+L 177  Arc® Druid D390 LP 
+L 178  · see dedicated Graphics — Arc Druid section
+L 179  Integrated Media Engine 
+L 180  ?
+L 181  QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder.
+L 182  QuickSync BionzXR, 8 cores 
+L 183  · see Media & Imaging section
+L 184  Integrated NPU
+L 185  LPNPU, 88 TOPS 
+L 186  · see AI — LPNPU section
+L 187  Minimum Assured Power (Supersaver)
+L 188  0.5W
+L 189  Cache Specifications
+L 190  ▼
+L 191  L0 (UHP, per core)
+L 192  96 KB instruction + 64 KB data
+L 193  L0 (DP, per core)
+L 194  128 KB instruction + 80 KB data
+L 195  L0 (UHE, per core)
+L 196  48 KB instruction buffer
+L 197  L1 (UHP/DP, per core)
+L 198  256 KB
+L 199  L1 (SPE, per 9-core cluster)
+L 200  128 KB shared
+L 201  L1 (UHE, per core)
+L 202  128 KB
+L 203  L1 (LPE, per 4-core cluster)
+L 204  128 KB shared
+L 205  L2 (UHP, per core)
+L 206  4 MB
+L 207  L2 (DP, per core)
+L 208  6 MB
+L 209  L2 (SPE, per 9-core cluster)
+L 210  2 MB shared
+L 211  L2 (UHE, per core)
+L 212  3 MB
+L 213  L2 (LPE, per 4-core cluster)
+L 214  1 MB shared
+L 215  Total L0 / L1 / L2 (approx.)
+L 216  7680 KB / 20992 KB / 388 MB
+L 217  L3 (Compute Tile, shared)
+L 218  12 MB per tile · 48 MB total (4 tiles)
+L 219  L3 (LP Island, shared) 
+L 220  ?
+L 221  A large shared L4 / bLLC cache pool acting as latency-hiding DRAM for hot working sets, shared across CPU, GPU and NPU tiles.
+L 222  8 MB (Kache Kore™ shared)
+L 223  Kache Kore™ L4 / bLLC 
+L 224  ?
+L 225  A large shared L4 / bLLC cache pool acting as latency-hiding DRAM for hot working sets, shared across CPU, GPU and NPU tiles.
+L 226  4 GB 
+L 227  · shared cache interposer at the physical center of the package
+L 228  Total SRAM Cache (approx.)
+L 229  ~56 MB SRAM + 4 GB L4 bLLC
+L 230  Kache Kore™ Round-Trip Latency 
+L 231  ?
+L 232  A large shared L4 / bLLC cache pool acting as latency-hiding DRAM for hot working sets, shared across CPU, GPU and NPU tiles.
+L 233  9 ns typical
+L 234  Memory Specifications
+L 235  ▼
+L 236  Primary Memory Type 
+L 237  ?
+L 238  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 239  Intel® Z-Angle Memory (ZAM) · FOveros-mounted on-package memory
+L 240  ZAM Architecture 
+L 241  ?
+L 242  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 243  Vertical-stack, TSV-interconnected chips mounted directly on the FOveros 2.0 substrate
+L 244  ZAM Controllers 
+L 245  ?
+L 246  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 247  2× dual-channel ZAM controllers, 2–3 TB/s each
+L 248  Max ZAM Capacity 
+L 249  ?
+L 250  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 251  2 TB + inline ECC
+L 252  ZAM Bandwidth 
+L 253  ?
+L 254  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 255  5,500 GB/s aggregate
+L 256  ZAM Latency (raw) 
+L 257  ?
+L 258  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 259  ~+40% vs GDDR7 
+L 260  · masked for hot data by Kache Kore™ (~8ns)
+L 261  DDR6 / LPDDR6X Support
+L 262  3rd dual-channel controller — Core Ultra 500 / Xeon 500 only
+L 263  Max DDR6 Capacity
+L 264  1 TB
+L 265  DDR6 Speed
+L 266  DDR6-9400 / LPDDR6X-10200
+L 267  Max Total Memory 
+L 268  ?
+L 269  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 270  Up to 3 TB unified (ZAM + DDR6)
+L 271  Max # of Memory Channels 
+L 272  ?
+L 273  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 274  2× ZAM + 1× DDR6/LPDDR6X (3 total)
+L 275  Memory Coherency 
+L 276  ?
+L 277  Intel's photonic tile-to-tile interconnect, co-developed with Lightmatter (USA). Replaces copper die-to-die links with on-package optical signaling.
+L 278  Hardware cache coherency across all tiles via FOveros 2.0 · <2ns signalling · zero-copy CPU↔GPU↔NPU
+L 279  Intel DirectStorage 2.0 
+L 280  ?
+L 281  Intel DirectStorage 2.0 — a staged data path from DDR6 through ZAM to the Kache Kore bLLC for fast asset streaming.
+L 282  NVMe → DDR6 staging → ZAM runtime → Kache Kore™ bLLC hot data
+L 283  ECC Memory Support 
+L 284  ?
+L 285  Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem.
+L 286  Yes — inline ECC correction on both ZAM and DDR6 paths
+L 287  Graphics — Elementalist GPU Tile
+L 288  ▼
+L 289  Arc® Elementalist E1080 — the primary high-performance graphics tile. This SKU carries 4 instances, presented to the OS as a single logical GPU over FOveros 2.0.
+L 290  Graphics Tile
+L 291  Intel® Arc® Elementalist E1080
+L 292  Tile Instances
+L 293  4
+L 294  Process Node
+L 295  Intel 04A
+L 296  Xe5-Cores per Tile
+L 297  220
+L 298  Total Xe5-Cores
+L 299  880 (4× 220)
+L 300  Shading Units (total)
+L 301  450,560
+L 302  GPU Boost Clock
+L 303  2.45 GHz
+L 304  XMX5 AI Units (total) 
+L 305  ?
+L 306  Fifth-generation Xe Matrix eXtensions — the matrix/AI acceleration units embedded in each Elementalist GPU tile.
+L 307  7,040 
+L 308  · 67,584 AI TOPS combined
+L 309  RTU5 Ray Tracing Units (total) 
+L 310  ?
+L 311  Fifth-generation Ray Tracing Units — dedicated BVH traversal and intersection hardware on each Elementalist GPU tile.
+L 312  3,520
+L 313  Render Slices (total)
+L 314  110
+L 315  Xe Vector Engines (total)
+L 316  14,080
+L 317  Multi-Tile Presentation 
+L 318  ?
+L 319  Intel's photonic tile-to-tile interconnect, co-developed with Lightmatter (USA). Replaces copper die-to-die links with on-package optical signaling.
+L 320  4× E1080 appear as a single render device via FOveros 2.0 + Thread Director
+L 321  Device ID
+L 322  0xE10904
+L 323  VR Support
+L 324  Yes — native VRV1 / VRV2 codec hardware
+L 325  DirectX Support
+L 326  DirectX 12 Ultimate (FL 12_2)
+L 327  OpenGL / Vulkan Support
+L 328  OpenGL 4.6 / Vulkan 1.4
+L 329  OpenCL Support
+L 330  OpenCL 3.0
+L 331  oneAPI Support
+L 332  Yes — Intel oneAPI / Level Zero
+L 333  OpenVINO Support
+L 334  Yes
+L 335  Intel® XeSS Support 
+L 336  ?
+L 337  Fifth-generation Xe Matrix eXtensions — the matrix/AI acceleration units embedded in each Elementalist GPU tile.
+L 338  Yes — XeSS 3 (XMX5-accelerated)
+L 339  Media Profiles 
+L 340  ?
+L 341  QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder.
+L 342  Same codec set as BionzXR — AV2, AV1, H.266/VVC, H.265, H.264, VP9 decode; hardware VR codec transport (VRV1/VRV2)
+L 343  VESA Adaptive Sync
+L 344  Yes — Full VRR
+L 345  Max Displays Supported
+L 346  6
+L 347  Graphics — Arc Druid (LP)
+L 348  ▼
+L 349  Arc® Druid is the low-power iGPU — a dedicated Xe4E tile capable of driving the full desktop and light 3D without ever spinning up a Compute Tile or an Elementalist GPU tile. On Core i500 it is the ONLY graphics on the package (no Elementalist); the F-suffix removes it entirely, requiring a discrete GPU.
+L 350  Graphics Tile
+L 351  Intel® Arc® Druid D390 LP
+L 352  Process Node
+L 353  Intel 06E
+L 354  Xe4E-Cores
+L 355  14
+L 356  Shading Units
+L 357  3,584
+L 358  Boost Clock
+L 359  1.87 GHz
+L 360  Function
+L 361  Always-on low-power 3D + desktop composition fallback
+L 362  DirectX Support
+L 363  DirectX 12 Ultimate (FL 12_1)
+L 364  Power Envelope
+L 365  Min 0.3W standby, max ~3W active
+L 366  Graphics — 2DKanvas (2D)
+L 367  ▼
+L 368  2DKanvas (2DKR) is purpose-built 2D silicon — zero 3D ALUs, zero shaders, zero Z-buffers. Every transistor is dedicated to rendering the desktop at sub-millisecond latency for well under a watt, so the 3D GPU tiles can power down entirely at idle.
+L 369  Tile 
+L 370  ?
+L 371  2D Kanvas Renderer — a shader-free 2D compositing tile that lets 3D GPU tiles power down entirely at idle.
+L 372  2DKanvas (2DKR)
+L 373  Process Node
+L 374  Intel 14A-E
+L 375  Function
+L 376  Dedicated 2D/GUI compositor; no 3D ALUs
+L 377  Blitter Engine
+L 378  Modernised hardware blend/scale/composite pipeline
+L 379  Typical Power
+L 380  < 1W sustained desktop composition
+L 381  Enables
+L 382  Full desktop responsiveness with every 3D GPU tile powered off
+L 383  Display Engine
+L 384  ▼
+L 385  Max Displays Supported
+L 386  6 simultaneous native
+L 387  iDP (Intel Display Protocol) 1.0
+L 388  Up to 15,360×9,600 @ 1200 Hz 
+L 389  · in-house eDP derivative over PCIe 7.0 ×16×3 · up to 2× ports
+L 390  iDP Color Depth
+L 391  Up to 96-bit (RGB+MCY)
+L 392  DisplayPort
+L 393  DP 2.1b UHBR20
+L 394  eDP
+L 395  eDP 1.6
+L 396  HDMI
+L 397  HDMI 2.2
+L 398  Codec Transport
+L 399  VRV1 / VRV2 over iDP — carries resolutions exceeding raw link bandwidth compressed, without quality loss
+L 400  Variable Refresh Rate
+L 401  Full VRR · XCD-LED DIAC
+L 402  HDR Support 
+L 403  ?
+L 404  QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder.
+L 405  HDR10+ Ultra, Dolby Vision 2 (via BionzXR tone-mapping)
+L 406  Display Stream Compression
+L 407  VESA DSC 1.2a
+L 408  Unified Display Engine
+L 409  Any GPU tile (Elementalist, Druid, 2DKanvas) can drive any output — no MUX switching, no GPU-to-GPU frame copy
+L 410  AI — HNPU
+L 411  ▼
+L 412  HNPU is the primary high-throughput AI inference tile, fabricated on Intel's leading-edge 04A node, separate from both CPU and GPU tiles.
+L 413  Tile
+L 414  HNPU (High-Performance NPU)
+L 415  Process Node
+L 416  Intel 04A
+L 417  Peak Throughput
+L 418  256 TOPS
+L 419  Supported Datatypes
+L 420  INT2, INT4, INT8, FP8, BF16, FP16, FP32
+L 421  Function
+L 422  Primary system AI inference — generative models, vision, background tasks
+L 423  Coordination 
+L 424  ?
+L 425  Fifth-generation Xe Matrix eXtensions — the matrix/AI acceleration units embedded in each Elementalist GPU tile.
+L 426  Scheduled by Thread Director alongside LPNPU and GPU XMX5 engines
+L 427  AI — LPNPU
+L 428  ▼
+L 429  LPNPU delivers always-on inferencing — wake-on-voice, presence sensing, and Thread Director's predictive co-pilot — within a sub-1.5W envelope, and never powers down.
+L 430  Tile
+L 431  LPNPU (Always-On NPU)
+L 432  Process Node
+L 433  Intel 06E
+L 434  Peak Throughput
+L 435  88 TOPS
+L 436  Power Envelope
+L 437  < 1.5W, always-on
+L 438  Function 
+L 439  ?
+L 440  A dedicated in-fabric scheduling tile making hardware-native, sub-100ns core/GPU/NPU placement decisions.
+L 441  Wake-on-voice, presence sensing, Thread Director predictive co-pilot
+L 442  AI — GNA (Audio NPU)
+L 443  ▼
+L 444  GNA is a milliwatt-class always-on inference tile dedicated to audio intelligence — noise suppression, wake word, and speaker isolation.
+L 445  Tile 
+L 446  ?
+L 447  Gaussian & Neural Accelerator — a milliwatt-class always-on inference tile dedicated to audio intelligence.
+L 448  GNA 5.0 (Gaussian & Neural Accelerator)
+L 449  Process Node
+L 450  Intel 14A-E
+L 451  Peak Throughput
+L 452  8 TOPS
+L 453  Function 
+L 454  ?
+L 455  Intel's always-on audio DSP pipeline, accelerated by the GNA tile for noise suppression and wake-word detection.
+L 456  Intel® Smart Sound Technology acceleration — noise suppression, wake word, speaker isolation
+L 457  Power Envelope
+L 458  < 100 mW typical
+L 459  Audio — Klangkerne
+L 460  ▼
+L 461  Klangkerne is the base die of Eventide's audio stack — an 18mm² DSP die carrying the mixer/DSP grid, the Tiefton resonator bank and the Hallraum output stage, co-engineered with Bang & Olufsen's acoustic engineering group in Copenhagen.
+L 462  Tile
+L 463  Klangkerne (Audio DSP Base Die)
+L 464  Die Size
+L 465  18 mm²
+L 466  Process Node
+L 467  Intel 14A-E
+L 468  Mixer / DSP Grid
+L 469  Multi-channel real-time mixing and effects DSP
+L 470  Tiefton Resonator Bank
+L 471  Physical-modeling resonance synthesis for spatial reverb
+L 472  Hallraum Output Stage
+L 473  Final transducer-matched rendering + codec bridge
+L 474  Stacked Die 
+L 475  ?
+L 476  Sound Ray Tracing — a dedicated die stacked on the Klangkerne audio tile via Foveros 2.0, computing hardware-accelerated acoustic reflection and diffraction.
+L 477  SoRT (Sound Ray Tracing) — hybrid-bonded on top 
+L 478  · see dedicated SoRT section
+L 479  Intel® Smart Sound Technology 
+L 480  ?
+L 481  Intel's always-on audio DSP pipeline, accelerated by the GNA tile for noise suppression and wake-word detection.
+L 482  Yes — accelerated by the GNA tile
+L 483  Intel® High Definition Audio
+L 484  Yes
+L 485  Audio — SoRT (Sound Ray Tracing)
+L 486  ▼
+L 487  SoRT (Sound Ray Tracing) is a dedicated 7.2mm² die hybrid-bonded onto Klangkerne via Foveros 2.0 — the world's first shipping consumer sound-ray-tracing silicon, computing real acoustic reflection and diffraction fields in hardware.
+L 488  Tile 
+L 489  ?
+L 490  Sound Ray Tracing — a dedicated die stacked on the Klangkerne audio tile via Foveros 2.0, computing hardware-accelerated acoustic reflection and diffraction.
+L 491  SoRT (Sound Ray Tracing Die)
+L 492  Die Size
+L 493  7.2 mm²
+L 494  Process Node
+L 495  Intel 04A
+L 496  Bond to Klangkerne
+L 497  Foveros 2.0 hybrid bond · 0.4µm pitch · +38µm package height
+L 498  SoRT Clusters 
+L 499  ?
+L 500  Sound Ray Tracing — a dedicated die stacked on the Klangkerne audio tile via Foveros 2.0, computing hardware-accelerated acoustic reflection and diffraction.
+L 501  ×4 
+L 502  · fixed-function pipeline, no shader cores — feature-uniform across tiers, ray budget quantity-scaled
+L 503  Traversal Engine (per cluster)
+L 504  96M ray-steps/s · 210 mW peak
+L 505  Diffraction Unit (per cluster)
+L 506  2.4M UTD edge-diffraction evaluations/s
+L 507  Binaural Divergence Unit (per cluster)
+L 508  512 paths/frame forked · 1.08× ray overhead
+L 509  IR Assembler (per cluster)
+L 510  8-frame history · 2,048-tap staging buffer
+L 511  Material LUT (per cluster)
+L 512  64 × 8 bands × 16-bit SRAM · 1-cycle access
+L 513  Ray Budget (total)
+L 514  24,576 ray-paths per 128-sample audio block
+L 515  Max Concurrent Sources
+L 516  256
+L 517  Real-Time Deadline 
+L 518  ?
+L 519  Intel's audio ray-tracing platform brand — the software/driver layer that programs the SoRT die.
+L 520  2.67 ms hard deadline per acoustic block (Sonoral™ runtime contract)
+L 521  Typical Power
+L 522  ~118 mW 
+L 523  · vs. 1.8W+ for a CPU-software approximation of the same field
+L 524  Ray-Traced Frame Cost
+L 525  0.0% — never shares the GPU render path
+L 526  Hybrid-Bond Handoff Latency 
+L 527  ?
+L 528  Sound Ray Tracing — a dedicated die stacked on the Klangkerne audio tile via Foveros 2.0, computing hardware-accelerated acoustic reflection and diffraction.
+L 529  0.02 ms (SoRT parametric IR → Klangkerne convolution engine)
+L 530  Programmed By 
+L 531  ?
+L 532  Intel's audio ray-tracing platform brand — the software/driver layer that programs the SoRT die.
+L 533  Sonoral™ runtime, under the AcoustX™ platform brand
+L 534  Audio — Sonoral™ & AcoustX™ Platform
+L 535  ▼
+L 536  🎧
+L 537  Sonoral™ Runtime
+L 538  The software/driver layer that programs the SoRT die — enforces the 2.67ms real-time acoustic block deadline and hands parametric impulse responses to Klangkerne.
+L 539  🔊
+L 540  AcoustX™ Platform
+L 541  Intel's acoustic ray-tracing platform brand, covering SoRT hardware and the Sonoral runtime together — the marketed name for Eventide's spatial audio stack.
+L 542  🎚️
+L 543  Intel® Smart Sound Technology
+L 544  Always-on audio DSP pipeline, accelerated by the GNA tile for continuous noise suppression and wake-word detection.
+L 545  🎙️
+L 546  Intel® High Definition Audio
+L 547  Standard multi-channel HD audio codec interface, layered beneath Klangkerne's DSP pipeline.
+L 548  Media & Imaging
+L 549  ▼
+L 550  QuickSync BionzXR Cores 
+L 551  ?
+L 552  QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder.
+L 553  8 cores (Intel 06E) — co-developed with Sony Semiconductor
+L 554  BionzXR Encode Codecs 
+L 555  ?
+L 556  QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder.
+L 557  AV2 (world-first hardware encoder), AV1, H.266/VVC, H.265, H.264, VRV1, VRV2, ProRes
+L 558  BionzXR Decode Codecs 
+L 559  ?
+L 560  QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder.
+L 561  All encode codecs + VP9, VP8, MPEG-4, VC-1
+L 562  Max Encode Resolution
+L 563  8K120 ProRes; 8K240 AV1; 4K480 AV2
+L 564  MFX QuickSync (Low-Power) 
+L 565  ?
+L 566  QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder.
+L 567  AV2, AV1, H.266, H.265, H.264, VP9 decode 
+L 568  · ~35% lower power than BionzXR for sustained playback
+L 569  IPU Version 
+L 570  ?
+L 571  Image Processing Unit — Intel × Sony's camera pipeline tile, supporting up to 201MP native sensor input.
+L 572  Intel IPU 8.2 (Intel 14A-E)
+L 573  Max Camera Input
+L 574  201 MP — native USB-C / Thunderbolt sensor ingestion
+L 575  Intel® Gaussian & Neural Accelerator 
+L 576  ?
+L 577  Gaussian & Neural Accelerator — a milliwatt-class always-on inference tile dedicated to audio intelligence.
+L 578  Yes (GNA 5.0) 
+L 579  · see AI — GNA section
+L 580  Expansion Options
+L 581  ▼
+L 582  PCIe Revision
+L 583  PCIe 7.0 (primary GPU tile interconnect); PCIe 6.0 (storage / peripherals)
+L 584  PCI Express Configurations
+L 585  1×16, 2×8, 4×4, 8×2
+L 586  Max # of PCI Express Lanes
+L 587  64
+L 588  Thunderbolt Version
+L 589  Thunderbolt 6 
+L 590  · 160 Gbps symmetric / 240 Gbps boost; supports Intel×Sony eDP 2.0 tunnel
+L 591  Thunderbolt Ports
+L 592  Up to 4
+L 593  USB Specification
+L 594  USB4 Gen 4×2 (80 Gbps), USB 3.2 Gen 2×2
+L 595  Intel® DirectStorage Storage Path 
+L 596  ?
+L 597  Intel DirectStorage 2.0 — a staged data path from DDR6 through ZAM to the Kache Kore bLLC for fast asset streaming.
+L 598  PCIe 6.0 NVMe · ~24 GB/s sustained via I/O tile
+L 599  Scalability
+L 600  1S / 2S / 4S / 8S
+L 601  Wireless & Connectivity
+L 602  ▼
+L 603  WiFi Specification 
+L 604  ?
+L 605  Intel × OPPO's Killer SignalBoost S1 wireless tile — Wi-Fi 7, Bluetooth 6.2 and 5G cellular with SONAR presence sensing.
+L 606  Intel® Killer™ Wi-Fi 7 (802.11be) — via Killer SignalBoost S1
+L 607  WiFi Chips
+L 608  2× X1 chips (8 bands total)
+L 609  Bluetooth
+L 610  Bluetooth Core 6.2
+L 611  Cellular
+L 612  5G Sub-6 / mmWave, 4G LTE, VoLTE
+L 613  Antenna Support
+L 614  Up to 2× 360° Intel LinkBoost antennae; SONAR user presence via WiFi signal
+L 615  Intel® Wake on Voice
+L 616  Yes (LPNPU-powered; always-on)
+L 617  Intel® Wake on Wi-Fi (SONAR)
+L 618  Yes
+L 619  Security & Manageability
+L 620  ▼
+L 621  🛡️
+L 622  Intel® vPro® Eligibility
+L 623  Hardware-rooted vPro for Xeon-class manageability and fleet security.
+L 624  🕵️
+L 625  Intel® Threat Detection Technology (TDT)
+L 626  NPU + hardware performance-monitor anomaly detection on the PSM tile — 150+ MITRE ATT&CK behaviors, ransomware and cryptojacking detection below the OS.
+L 627  📡
+L 628  Intel® Active Management Technology (AMT)
+L 629  Out-of-band remote management via CSME 2.0 — works even when the OS is crashed, hung, or powered off.
+L 630  🔐
+L 631  Microsoft Pluton 2.1
+L 632  Hardware TPM 2.1 + Pluton security processor, integrated into the PSM tile as a root of trust below the OS — parallel to Alloy OS's EGP root.
+L 633  🧩
+L 634  Eventide Guardian Protocol (EGP)
+L 635  Intel-developed silicon root of trust for Alloy OS — on-tile AES-256 key vault, per-app hardware attestation, anti-rollback firmware enforcement.
+L 636  🔑
+L 637  Intel® Total Memory Encryption — Multi-Key
+L 638  Full-memory AES-XTS encryption across ZAM and DDR6 paths, keyed per boot; multi-key variant isolates VM/container memory domains.
+L 639  🗝️
+L 640  Intel® Key Locker
+L 641  AES key handles stored in silicon — applications reference handles instead of plaintext keys, preventing memory-dump key extraction.
+L 642  🧷
+L 643  Intel® Secure Key
+L 644  Hardware digital random number generator (RDRAND / RDSEED).
+L 645  🧱
+L 646  Intel® Control-Flow Enforcement Technology (CET)
+L 647  Hardware shadow stack + indirect branch tracking — blocks ROP / JOP exploitation.
+L 648  🥾
+L 649  Intel® Boot Guard
+L 650  Cryptographically-verified UEFI boot — bootkits and unsigned firmware cannot execute.
+L 651  🏛️
+L 652  Intel® Trusted Execution Technology (TXT)
+L 653  Hardware-measured launch environment, verified against the PSM root of trust.
+L 654  🚫
+L 655  Execute Disable Bit
+L 656  Hardware NX enforcement, preventing code execution from data pages.
+L 657  🛑
+L 658  Intel® OS Guard (SMEP/SMAP)
+L 659  Blocks kernel-mode execution of user-space code and unauthorized kernel access to user memory.
+L 660  🎯
+L 661  Mode-based Execute Control (MBEC)
+L 662  Hypervisor-enforced per-page execute permissions, hardening VM-based security products.
+L 663  ⚙️
+L 664  Intel® VT-x / VT-d / VT-x with EPT
+L 665  Hardware virtualization, directed I/O (IOMMU) and extended page tables, exposed across all active Compute Tiles.
+L 666  🛰️
+L 667  Intel® Virtualization Technology with Redirect Protection (VT-rp)
+L 668  Hardware protection against hypervisor-level redirection attacks.
+L 669  🧮
+L 670  AES-NI / SHA-NI
+L 671  Hardware-accelerated cryptographic instruction extensions on UHP and DP cores.
+L 672  🧰
+L 673  Intel® Stable IT Platform Program (SIPP)
+L 674  Guaranteed 15-month image-stability window for enterprise deployment.
+L 675  🔒
+L 676  Intel® Trust Domain Extensions (Intel® TDX)
+L 677  Hardware-isolated confidential-computing VMs, encrypted and inaccessible to the hypervisor.
+L 678  🏰
+L 679  Intel® Software Guard Extensions (Intel® SGX)
+L 680  Hardware enclaves for confidential workloads. Default max EPC size: 1 TB.
+L 681  🚑
+L 682  Intel® Run Sure Technology
+L 683  RAS feature set for mission-critical uptime — machine-check recovery, memory mirroring, and rank-sparing.
+L 684  Advanced Technologies
+L 685  ▼
+L 686  🧠
+L 687  Intel® Thread Director
+L 688  Dedicated in-fabric scheduling tile making sub-100-nanosecond core, GPU and NPU placement decisions — not a software layer.
+L 689  ⚡
+L 690  AFFINITY™ Power System
+L 691  Supersaver / Efficiency / Balanced / Performance / Unleashed profiles, hardware-enforced by Thread Director and the LPNPU co-pilot.
+L 692  💡
+L 693  FOveros 2.0
+L 694  Photonic tile-to-tile interconnect, co-developed with Lightmatter (USA), replacing copper die-to-die links with on-package optical signaling.
+L 695  🔗
+L 696  ASSI 2.0
+L 697  Advanced Stacked Silicon Interconnect — the 0.4µm-pitch hybrid bond used to stack SoRT on Klangkerne.
+L 698  💾
+L 699  Intel DirectStorage 2.0
+L 700  Staged data path from DDR6 through ZAM to the Kache Kore bLLC for fast asset streaming.
+L 701  🚀
+L 702  V8 HyperBOOST
+L 703  All 8 UHP (Solar Eclipse) cores run a Ford Mustang V8-inspired offset firing sequence (1-4-6-3-8-5-7-2) to sustain an effective 10 GHz across 8–40ms burst windows — Unleashed AFFINITY™ only, requires external PSU + cooler, auto-disabled the instant the system goes on battery. Exclusive to UHP; no other core class supports it.
+L 704  🎛️
+L 705  Intel® Speed Shift Technology
+L 706  Hardware-controlled P-state selection, removing OS DVFS latency.
+L 707  🌙
+L 708  Idle States
+L 709  Full ACPI C-state support across all five core classes.
+L 710  📉
+L 711  Enhanced Intel SpeedStep® Technology
+L 712  Dynamic voltage/frequency scaling per core class.
+L 713  🌡️
+L 714  Thermal Monitoring Technologies
+L 715  Per-core and per-tile digital thermal sensors feeding Thread Director's burst and throttle decisions.
+L 716  🧭
+L 717  Intel® Volume Management Device (VMD)
+L 718  Hardware-level NVMe RAID and hot-plug management via the I/O tile.
+L 719  🎙️
+L 720  Intel® Gaussian & Neural Accelerator (GNA)
+L 721  Milliwatt-class always-on audio inference — see AI — GNA section.
+L 722  🧩
+L 723  Intel® Deep Learning Boost
+L 724  AMX-INT8 / AMX-BF16 matrix acceleration on UHP/DP cores, complementing HNPU and XMX5.
+L 725  🔗
+L 726  Intel® UPI (Ultra Path Interconnect)
+L 727  24 GT/s coherent socket-to-socket fabric for multi-socket Xeon 500 scale-out, up to 4 links per socket.
+L 728  🚀
+L 729  Intel® QuickAssist Technology (QAT)
+L 730  Hardware-accelerated cryptography and lossless compression, offloaded from the compute tiles.
+L 731  ⚖️
+L 732  Intel® Dynamic Load Balancer (DLB)
+L 733  Hardware work-queue balancing across cores for packet-processing and event-driven workloads.
+L 734  📊
+L 735  Intel® Data Streaming Accelerator (DSA)
+L 736  Hardware-accelerated data movement and transformation, offloading memcpy-class operations.
+L 737  🔎
+L 738  Intel® In-Memory Analytics Accelerator (IAA)
+L 739  Hardware-accelerated analytics primitives — filtering, compression, decompression for in-memory databases.
+L 740  🧮
+L 741  Intel® Advanced Matrix Extensions (AMX)
+L 742  Tile-based matrix multiply units on DP cores for INT8/BF16 inference and training acceleration.
+L 743  🎚️
+L 744  Intel® Speed Select Technology — Performance Profile (SST-PP)
+L 745  Per-core-count, per-frequency performance profiles selectable at boot for workload-tuned configurations.
+L 746  ⚡
+L 747  Intel® Speed Select Technology — Core Power (SST-CP)
+L 748  Prioritized power allocation to high-priority core groups under contention.
+L 749  🔺
+L 750  Intel® Speed Select Technology — Turbo Frequency (SST-TF)
+L 751  Elevated turbo ceilings for designated high-priority cores at the expense of the rest.
+L 752  🧊
+L 753  Intel® Speed Select Technology — Base Frequency (SST-BF)
+L 754  Guaranteed base frequency for high-priority cores under sustained AVX-heavy load.
+L 755  📐
+L 756  Intel® Resource Director Technology (Intel® RDT)
+L 757  Cache and memory-bandwidth allocation/monitoring per VM or container — prevents noisy-neighbor contention.
+L 758  🔁
+L 759  Intel® Transactional Synchronization Extensions
+L 760  Hardware lock elision for high-concurrency data structures.
+L 761  Package Specifications
+L 762  ▼
+L 763  Sockets Supported
+L 764  FCLGA-Eventide-X (workstation/server)
+L 765  Package Carrier
+L 766  FCLGA
+L 767  Package Size
+L 768  58.5mm × 51mm
+L 769  Thermal Solution Specification
+L 770  Datacenter liquid / air, OEM-specified
+L 771  Max Operating Temperature
+L 772  105°C
+L 773  T Junction Max
+L 774  105°C
+L 775  DTS Max
+L 776  105°C
+L 777  TCASE
+L 778  81°C
+L 779  Max CPU Configuration
+L 780  1S / 2S / 4S / 8S — see Scalability
+L 781  ECC Memory Supported
+L 782  Yes
+L 783  Power & AFFINITY™
+L 784  ▼
+L 785  AFFINITY™ Profile
+L 786  Package Power
+L 787  Context
+L 788  Behavior
+L 789  Runtime / Duty
+L 790  Cooling Requirement
+L 791  Supersaver
+L 792  0.5W
+L 793  Battery
+L 794  LP Island only — UHE/LPE cores idle-parked, screen dimmed, Compute/GPU tiles fully power-gated. The assured minimum running power on battery.
+L 795  ~140h on a 70Wh battery
+L 796  Fanless
+L 797  Efficiency
+L 798  5.7W
+L 799  Battery
+L 800  LP Island active for everyday light use — Compute Tiles and GPU tiles stay parked unless woken by Thread Director.
+L 801  ~12.3h on a 70Wh battery
+L 802  Fanless / passive
+L 803  Balanced
+L 804  55W
+L 805  Adapter
+L 806  Sustained cTDP with Compute Tiles and iGPU active under typical mixed load.
+L 807  Plugged in — not battery-optimized
+L 808  Standard laptop fan
+L 809  Performance
+L 810  176W
+L 811  Adapter
+L 812  Sustained Max Turbo across all active tiles — Compute, GPU and HNPU boosted, thermally gated by Thread Director.
+L 813  Plugged in — sustained ceiling
+L 814  Active laptop cooling, fans audible
+L 815  Unleashed
+L 816  2000W
+L 817  Docked
+L 818  Dock-fed ceiling with liquid-assisted cooling. Scales with Compute Tile and Elementalist GPU tile count — requires a compatible power-delivery dock.
+L 819  Dock power delivery only
+L 820  Liquid-assisted power-delivery dock required
+L 821  Package power is derived from tile composition (Compute Tiles, Elementalist GPU tiles, HNPU throughput) under Intel's AFFINITY™ power-profile model. Supersaver's 0.5W floor is the assured minimum running power while on battery with the display active; it is not a full system-off state. Unleashed requires a compatible cooling + power-delivery dock and is only exposed on unlocked SKUs. Battery-life figures assume a representative 70Wh laptop pack and do not model display or radio power.
+L 822  Tile Power State by AFFINITY™ Profile
+L 823  Tile / Domain
+L 824  Supersaver
+L 825  Efficiency
+L 826  Balanced
+L 827  Performance
+L 828  Unleashed
+L 829  LP Island (UHE/LPE + Druid + BionzXR + LPNPU)
+L 830  Active
+L 831  Active
+L 832  Active
+L 833  Active
+L 834  Active
+L 835  Compute Tiles ×4
+L 836  Parked
+L 837  Parked
+L 838  Active
+L 839  Turbo
+L 840  Max
+L 841  Elementalist GPU ×4
+L 842  Parked
+L 843  Parked
+L 844  Idle
+L 845  Active
+L 846  Max
+L 847  HNPU
+L 848  Parked
+L 849  Idle
+L 850  Active
+L 851  Active
+L 852  Max
+L 853  V8 HyperBOOST
+L 854  Off
+L 855  Off
+L 856  Off
+L 857  Off
+L 858  10 GHz
+L 859  Intel, the Intel logo, Core, Core Ultra, Xeon, Arc, Thunderbolt, Killer, vPro, QuickSync, Thread Director, PowerVia, Foveros, and Turbo Boost are trademarks of Intel Corporation or its subsidiaries. Klangkerne, SoRT, Sonoral and AcoustX are trademarks used under the Eventide co-engineering program.
+L 860  Specifications subject to change. Performance and power numbers represent theoretical maximums under ideal conditions; AFFINITY™ power figures are derived from tile composition.
+L 861  Intel® Core™ Xeon® 9 599HKX Processor · Eventide Generation · Intel Corporation 2028 · All rights reserved.
+
+## SVG diagram labels
+--- svg 0: 1W | 10W | 100W | 1000W | 2000W | Supersaver | BATTERY | 0.5W | Efficiency | BATTERY | 5.7W | Balanced | ADAPTER | 55W | Performance | ADAPTER | 176W | Unleashed | DOCKED | 2000W

@@ -1,0 +1,295 @@
+# VERBATIM text extract: Intel/Eventide/CPU/Darkmont/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Darkmont — Eventide Deep Dive
+L   3  ← Back to Overview
+L   4  Low Power Island · Intel 06E · LPE Core
+L   5  DARKMONT — 
+L   6  LOW POWER EFFICIENCY
+L   7  0.18W per core. The always-on heartbeat of the Eventide APU — handling background tasks, notifications, and ambient intelligence while the rest of the chip sleeps.
+L   8  0.18W / CORE
+L   9  INTEL 06E LP ISLAND
+L  10  PTL E-CORE REBIN
+L  11  −80mV UNDERVOLT BIN
+L  12  SUB-µW IDLE / CLUSTER
+L  13  LOWEST POWER x86 CORE IN PRODUCTION
+L  14  0.18W
+L  15  Min Power / Core
+L  16  Lowest in lineup
+L  17  1–5W
+L  18  System Active Draw
+L  19  LPE island only
+L  20  3.0 GHz
+L  21  Max Turbo
+L  22  on Intel 06E node
+L  23  −72%
+L  24  Min Power vs PTL E-Core
+L  25  Same IPC class, fraction of power
+L  26  Part 1 — The Always-On Philosophy
+L  27  The Core That 
+L  28  Never Sleeps
+L  29  SUB-WATT OPERATION
+L  30   Darkmont is not a performance core that happens to be efficient — it is an 
+L  31  efficiency core purpose-built for always-on operation
+L  32  . Based on the proven Panther Lake E-core architecture, Darkmont is rebinned onto Intel 06E with a 
+L  33  certified −80mV undervolt bin
+L  34  , achieving power floors that redefine what an x86 core can do at idle. At 0.18W per core, entire clusters of Darkmont cores consume less power than a single status LED.
+L  35  The Eventide power management hierarchy operates on a simple principle: 
+L  36  Darkmont handles everything it can before any other core wakes up
+L  37  . The Hardware Thread Director classifies incoming work and routes background tasks, system telemetry, notification polling, audio playback, and ambient sensor processing to the LPE island. Only when a task exceeds Darkmont’s throughput ceiling does the system escalate to the UHE Lunar Eclipse cores on the same Low Power Island, and only genuinely compute-intensive work ever reaches the Compute Tile.
+L  38  This isn’t just about saving battery — it’s about 
+L  39  thermal silence
+L  40  . When the system runs entirely on Darkmont cores, there is no fan activation, no thermal throttling, no audible noise whatsoever. The 1–5W total system draw during LPE-only operation means passively cooled operation is the default state, not an exception. For users in meetings, libraries, or quiet environments, the laptop is indistinguishable from being powered off.
+L  41  The −80mV undervolt certification is not a user-applied overclock — it is a 
+L  42  factory-validated bin
+L  43  . Every Darkmont core in every Eventide APU is tested and certified to operate stably at this reduced voltage, extracting the full benefit of Intel 06E’s low-leakage transistor library. Combined with per-cluster DVFS granularity and sub-nanosecond power gating, the result is a core that spends the vast majority of its time in near-zero-power states, waking only in microsecond bursts to service interrupts and background tasks.
+L  44  ARCHITECTURE BASE
+L  45  PTL E-Core (Darkmont) rebin
+L  46  PROCESS NODE
+L  47  Intel 06E (Low Power)
+L  48  TILE
+L  49  Low Power Island
+L  50  BASE CLOCK
+L  51  0.8 GHz
+L  52  MAX TURBO
+L  53  3.0 GHz
+L  54  UNDERVOLT BIN
+L  55  −80mV certified
+L  56  MIN POWER / CORE
+L  57  0.18W
+L  58  SYSTEM ACTIVE DRAW
+L  59  1–5W (LPE island)
+L  60  L2 CACHE
+L  61  1 MB / 4-core cluster
+L  62  IDLE POWER
+L  63  sub-µW / cluster
+L  64  POWER GATE LATENCY
+L  65  <1ns
+L  66  SMT
+L  67  None
+L  68  V8 HYPERBOOST
+L  69  Not supported
+L  70  KACHE KORE ACCESS
+L  71  via FOveros 2.0
+L  72  LPNPU CO-PILOT
+L  73  Connected
+L  74  SSE4.2
+L  75  AVX2
+L  76  VNNI
+L  77  CET
+L  78  AVX-512
+L  79  AMX
+L  80  P-SMT
+L  81  TBM 5.0
+L  82  Struck-through extensions are not available on the LPE core — efficiency node tradeoff.
+L  83  Part 2 — What Darkmont Handles
+L  84  The 
+L  85  Always-On
+L  86   Workload Map
+L  87  The following workloads run 
+L  88  entirely on Darkmont LPE cores
+L  89   without waking any other core on the chip. Each tile shows the task category and approximate power draw when handled exclusively by the LPE island. This is what sub-5W total system draw looks like in practice:
+L  90  🔄
+L  91  Background Sync
+L  92  ~0.3W
+L  93  📧
+L  94  Email Checking
+L  95  ~0.2W
+L  96  🎵
+L  97  Music Playback
+L  98  ~0.4W
+L  99  ⏰
+L 100  Clock / Timers
+L 101  ~0.18W
+L 102  🎙️
+L 103  Wake-on-Voice
+L 104  ~0.5W
+L 105  🔔
+L 106  Notifications
+L 107  ~0.2W
+L 108  🌡️
+L 109  Thermal Management
+L 110  ~0.18W
+L 111  📊
+L 112  System Telemetry
+L 113  ~0.25W
+L 114  Part 3 — Pipeline Architecture & Power States
+L 115  Rebinned for 
+L 116  Minimum Power
+L 117  Darkmont’s pipeline is architecturally identical to the Panther Lake E-core — the same decode width, the same execution backend, the same proven microarchitecture. What changes is the 
+L 118  process node and voltage floor
+L 119  . By rebinning onto Intel 06E with a certified −80mV undervolt, Intel extracts dramatically lower power at every operating point without sacrificing IPC.
+L 120  At the same voltage and frequency, Darkmont on 06E delivers 
+L 121  +22% IPC
+L 122   over the identical architecture on Panther Lake’s 14A node. This improvement comes entirely from 06E’s superior transistor characteristics: lower interconnect resistance, tighter gate control, and reduced parasitic capacitance. The architecture doesn’t need to change when the node does this much of the heavy lifting.
+L 123  The pipeline explicitly omits AVX-512, AMX, and P-SMT — these are 
+L 124  deliberate exclusions
+L 125  , not limitations. Each of those features adds die area and leakage current that would undermine the core’s purpose. Darkmont exists to be small, cold, and always ready. The silicon saved by omitting wide vector units is spent on deeper power gating logic and finer-grained clock distribution.
+L 126  A dashed connection to the 
+L 127  LPNPU co-pilot
+L 128   represents the always-on neural processing link. Wake-on-voice triggers, predictive app dispatch, and AI-assisted power state management flow through this connection, allowing Darkmont to pre-stage workloads before the user even touches the keyboard. The LPNPU and Darkmont together form the “ambient intelligence layer” of the Eventide APU.
+L 129  The power state timeline below illustrates Darkmont’s operational cadence during typical background workloads. The core spends the overwhelming majority of its time in 
+L 130  power-gated (sub-µW)
+L 131   or 
+L 132  clock-gated (<0.01W)
+L 133   states, waking in brief microsecond bursts to service interrupts before returning to deep sleep. With <1ns gate transitions, these state changes are invisible to software and introduce zero latency penalty to interrupt response times.
+L 134  DARKMONT LPE · PTL E-CORE REBIN · INTEL 06E −80mV
+L 135  POWER STATE TIMELINE · TYPICAL BACKGROUND WORKLOAD
+L 136   ACTIVE (0.18W)
+L 137   CLOCK-GATE (<0.01W)
+L 138   POWER-GATE (sub-µW)
+L 139  Core spends >90% of time in gate-off states · <1ns transition latency · zero software-visible penalty
+L 140  Part 4 — Comparison, Cache Hierarchy & Gen-on-Gen
+L 141  Darkmont in 
+L 142  Context
+L 143  Understanding Darkmont’s role requires seeing it alongside its closest relatives. The comparison table below places 
+L 144  Darkmont on 06E
+L 145   against its direct predecessor (
+L 146  Darkmont on 14A
+L 147   in Panther Lake) and the sibling 
+L 148  UHE Lunar Eclipse
+L 149   core that shares the same Low Power Island. The pattern is clear: Darkmont trades absolute performance ceiling for dramatically lower power floors.
+L 150  Against its Panther Lake predecessor, the 06E rebin delivers 
+L 151  −72% minimum power per core
+L 152   and 
+L 153  −60% system idle power
+L 154  , while simultaneously gaining +22% IPC at equivalent voltage and frequency points. This is the compound benefit of a superior process node: you get more performance and less power simultaneously, not a tradeoff between them.
+L 155  The cache hierarchy reflects Darkmont’s cluster-oriented architecture. Four LPE cores share a 
+L 156  128 KB L1 cluster cache
+L 157   and a 
+L 158  1 MB L2 cluster cache
+L 159   — small by modern standards, but adequate for the interrupt-driven, bursty workloads this core handles. L2 misses are first absorbed by the 
+L 160  8 MB LP Island shared L3
+L 161   (shared with the UHE Lunar Eclipse cores on the same 06E tile) before reaching the 
+L 162  4 GB Kache Kore™ bLLC
+L 163   via FOveros 2.0 photonic fabric, ensuring that even cache-miss-heavy background tasks don’t need to wake the Compute Tile for DRAM bandwidth.
+L 164  The gen-on-gen performance bars tell the efficiency story at a glance. The 
+L 165  −72% min power
+L 166   headline is the standout figure, but the 
+L 167  +22% IPC
+L 168   gain matters too — it means Darkmont on 06E completes background tasks faster, returning to deep sleep sooner, compounding the power savings through reduced active time. Less time awake at lower power per unit time: the efficiency gains are multiplicative.
+L 169  Spec
+L 170  LPE Darkmont (06E)
+L 171  LPE Darkmont (PTL 14A)
+L 172  UHE Lunar Eclipse (06E)
+L 173  Min power / core
+L 174  0.18W
+L 175  0.65W
+L 176  1.2W
+L 177  Max turbo
+L 178  3.0 GHz
+L 179  2.8 GHz
+L 180  4.8 GHz
+L 181  IPC (relative)
+L 182  1.22×
+L 183  1.0×
+L 184  Different arch
+L 185  L1 cache
+L 186  128 KB / 4-core
+L 187  None
+L 188  128 KB / core
+L 189  L2 cache
+L 190  1 MB / 4-core
+L 191  1 MB / 4-core
+L 192  3 MB / core
+L 193  L3 cache
+L 194  8 MB (LP Island shared)
+L 195  None
+L 196  8 MB (LP Island shared)
+L 197  Primary role
+L 198  Always-on heartbeat
+L 199  Background E-core
+L 200  Efficiency P-core
+L 201  Undervolt bin
+L 202  −80mV
+L 203  None
+L 204  None
+L 205  L1
+L 206  Shared L1 Cluster Cache
+L 207  128 KB / 4-core cluster
+L 208  Cluster-shared instruction + data L1 — first private tier for all 4 LPE cores
+L 209  ↓ miss
+L 210  L2
+L 211  Shared L2 Cluster Cache
+L 212  1 MB / 4-core cluster
+L 213  Compact cluster cache — sized for interrupt-driven bursty workloads. 4 LPE cores share one L2 partition.
+L 214  ↓ miss
+L 215  L3
+L 216  LP Island Shared L3
+L 217  8 MB · LP Island shared
+L 218  Shared across UHE + LPE cores on LP Island (Intel 06E tile)
+L 219  ↓ miss → FOveros 2.0 photonic fabric
+L 220  L4
+L 221  Kache Kore™ bLLC
+L 222  4 GB · APU-shared
+L 223  Full bLLC access from LP Island — no bandwidth penalty for background tasks that exceed L2 working set.
+L 224  ↓ miss → DRAM
+L 225  Gen-on-Gen · vs Panther Lake E-Core (Darkmont on 14A)
+L 226  Min power / core
+L 227  −72%
+L 228  System idle draw
+L 229  −60%
+L 230  IPC (same Vf)
+L 231  +22%
+L 232  Node efficiency (06E vs 14A)
+L 233  +48%
+L 234  Gate-off leakage
+L 235  sub-µW
+L 236  LPNPU CO-PILOT INTEGRATION
+L 237  Darkmont maintains a dedicated low-latency link to the 
+L 238  88 TOPS always-on LPNPU
+L 239  . Wake-on-voice triggers, predictive app dispatch, and AI-assisted power state management flow through this connection. The LPNPU and Darkmont together form the ambient intelligence layer — 
+L 240  the system is aware and responsive even when every other core is powered off
+L 241  .
+L 242  Part 5 — Architectural Features
+L 243  Efficiency by 
+L 244  Design
+L 245  Every architectural decision in Darkmont serves one goal: 
+L 246  minimize power while maintaining responsiveness
+L 247  . The features below are not performance enhancements — they are power engineering achievements that make sub-watt x86 operation possible. From certified undervolt bins to sub-microsecond power gating, each feature contributes to the core’s ability to be always-on without being always-consuming.
+L 248  The −80mV undervolt bin is particularly significant. Traditional undervolting is a user-applied overclock that voids warranties and risks instability. Intel’s factory certification means 
+L 249  every Eventide APU ships with Darkmont cores validated at this reduced voltage
+L 250  , extracting maximum benefit from 06E’s low-leakage transistor library without any risk to system stability. The result is a power floor that previous-generation E-cores simply could not achieve.
+L 251  The cluster-level architecture enables 
+L 252  surgical power management
+L 253  . Individual 4-core clusters can be independently clock-gated or power-gated based on workload demand. During typical background operation, most clusters remain power-gated while a single cluster handles all active tasks. The Thread Director dynamically consolidates work onto the fewest possible clusters, maximizing the number of clusters in deep sleep at any given moment.
+L 254  ⚡
+L 255  −80mV Factory Undervolt
+L 256  Certified voltage reduction on every Darkmont core. Not user-applied — factory-validated for stable sub-watt operation on Intel 06E.
+L 257  🔌
+L 258  Sub-Nanosecond Power Gating
+L 259  <1ns clock-gate and power-gate transitions. Core enters deep sleep between instruction bursts with zero latency penalty.
+L 260  🧊
+L 261  Sub-µW Idle Per Cluster
+L 262  Power-gated clusters draw sub-microwatt leakage. Entire LPE island idles below measurable thresholds during deep sleep.
+L 263  🎯
+L 264  Per-Cluster DVFS Granularity
+L 265  Independent voltage/frequency scaling per 4-core cluster. Active cluster turbos while neighbors stay gated.
+L 266  🤖
+L 267  LPNPU Wake-on-Voice
+L 268  Always-on neural processor monitors audio stream. Darkmont wakes only on confirmed voice trigger — no polling, no wasted cycles.
+L 269  📡
+L 270  Predictive App Dispatch
+L 271  AI-assisted pre-staging of workloads based on usage patterns. Darkmont + LPNPU anticipate user intent before input arrives.
+L 272  🛡️
+L 273  CET Shadow Stack
+L 274  Full Control-flow Enforcement Technology. Hardware ROP/JOP mitigation even on the lowest-power core — no security compromise.
+L 275  🌊
+L 276  FOveros 2.0 Photonic Access
+L 277  Full-bandwidth photonic fabric to Kache Kore bLLC. Background tasks get same memory hierarchy as Compute Tile cores.
+L 278  🔇
+L 279  Background Apps & Sync
+L 280  Cloud sync, file indexing, update checks, antivirus scans — all handled silently on LPE without waking performance cores. Zero fan noise, zero thermal impact.
+L 281  🎵
+L 282  Audio Playback
+L 283  Music and podcast streaming at ~0.4W total CPU draw. Hours of playback from milliwatt-class power consumption. The rest of the APU sleeps entirely.
+L 284  💬
+L 285  Always-On Voice & Presence
+L 286  LPNPU co-pilot monitors ambient audio; Darkmont wakes on confirmed trigger. Presence detection keeps screen state intelligent without polling.
+L 287  🌙
+L 288  Connected Standby
+L 289  Modern standby with full network connectivity at sub-2W system draw. Instant wake, fresh notifications, zero boot delay. The laptop is always ready.
+
+## SVG diagram labels
+--- svg 0: INST FETCH | PTL E-Core arch base | BRANCH PREDICTOR | area-optimized TAGE | DECODE | PTL E-core width | uOP CACHE / LOOP STREAM DETECTOR | RENAME / ALLOC | efficiency-sized | REORDER BUFFER | compact OOO window | SCHEDULER | minimal dispatch width | INT EXECUTION | ALU · AGU · branch | FP / VECTOR | AVX2 · VNNI · SSE4.2 | LOAD / STORE | L2 1MB → bLLC 4GB | RETIRE / WRITEBACK | NO V8 HYPERBOOST | NO P-SMT | NO AVX-512 | SHARED L2 CACHE · 1 MB / 4-CORE CLUSTER | LPNPU CO-PILOT CONNECTION | −80mV UNDERVOLT BIN

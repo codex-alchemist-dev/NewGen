@@ -1,0 +1,251 @@
+# VERBATIM text extract: Intel/Eventide/CPU/SolarEclipse/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Solar Eclipse — Eventide Deep Dive
+L   3  ← Back to Overview
+L   4  Compute Tile · Intel 04A · UHP Core · Architecture Deep Dive
+L   5  SOLAR
+L   6  ECLIPSE
+L   7  The fastest-clocking x86 core Intel has ever committed to silicon. Designed from the ground up to push frequency ceilings that the laws of physics said were impossible — made achievable by the thermal properties of Intel 04A's GaNSi gate material and the architectural intelligence of V8 HyperBOOST.
+L   8  Intel 04A · 0.4nm-class GAA
+L   9  8-Wide Decode Front-End
+L  10  V8 HyperBOOST · Exclusive
+L  11  6.0 GHz Max Turbo (TBM 5.0)
+L  12  4 MB Private L2
+L  13  No SMT — By Design
+L  14  6.0
+L  15  GHz Max Turbo
+L  16  TBM 5.0 · single core
+L  17  8W
+L  18  Decode Width
+L  19  widest on compute tile
+L  20  4MB
+L  21  L2 Per Core
+L  22  + 96 KB L0 extra-LLC
+L  23  +67%
+L  24  Peak Clock vs PTL
+L  25  vs Panther Lake P-Core
+L  26  Design Philosophy · Why Frequency Over IPC Density
+L  27  The Case for 
+L  28  Width and Speed
+L  29   The Solar Eclipse core breaks cleanly from the direction Intel's P-core lineage has taken for the past two generations. Lion Cove and Cougar Cove — the P-cores in Lunar Lake and Panther Lake — pursued IPC efficiency obsessively: narrower and more intelligent decode, eliminated Hyper-Threading, deeper speculation with better instruction scheduling. These were the right calls for the efficiency-first era of thin-and-light computing. But they left a gap. 
+L  30  No Intel core since the late Alder Lake era has pushed the frequency boundary as an explicit design goal.
+L  31   The UHP Solar Eclipse fills that gap — deliberately, with architectural trade-offs made with open eyes. The core chooses an 
+L  32  8-wide decode front-end
+L  33   over a deeper OOO engine, because a wider front-end enables more µOPs dispatched per cycle during favorable instruction windows, reducing the number of cycles required to complete a given workload, and therefore reducing the thermal time-integral. This allows the clock to stay higher for longer without accumulating a thermal debt that would force throttling.
+L  34   Hyper-Threading is absent from the UHP core. This is not a cost cut — it is an architectural necessity. At the frequency levels the Solar Eclipse targets, a second hardware thread would introduce memory bandwidth contention and instruction arbitration overhead that would degrade the single-thread throughput the whole core exists to maximize. 
+L  35  The Solar Eclipse has one job. Everything about it is optimized for that job.
+L  36   The Intel 04A node is an equal partner in this design. Its Gate-All-Around nanosheet transistors built on GaNSi gate material have a thermal conductivity 
+L  37  3× that of conventional silicon
+L  38   and near-zero quantum tunneling at sub-0.5nm gate lengths. This is not just a process node — it is the thermal foundation that makes the Solar Eclipse's frequency targets physically achievable in a mobile chassis. The core was co-designed with the 04A node's thermal spreading characteristics in mind from the very first layout pass. The PowerVia 2.0 backside power delivery network further decouples the power delivery infrastructure from the signal routing, eliminating the IR drop and inductive noise that historically constrain high-frequency designs.
+L  39  FULL CORE SPECIFICATION
+L  40  Core class
+L  41  UHP — Ultra High Performance
+L  42  Codename
+L  43  Solar Eclipse
+L  44  Process node
+L  45  Intel 04A · 0.4nm-class GAA
+L  46  Transistor type
+L  47  GaNSi nanosheet, 4-stack
+L  48  Power delivery
+L  49  PowerVia 2.0 backside PDN
+L  50  Base clock
+L  51  2.4 GHz
+L  52  Max turbo (TBM 5.0)
+L  53  6.0 GHz
+L  54  V8 HyperBOOST effective
+L  55  10 GHz (sustained burst)
+L  56  SMT
+L  57  None — by architectural decision
+L  58  Decode pipeline width
+L  59  8-wide
+L  60  L0 extra-LLC cache
+L  61  96 KB / core
+L  62  L2 private cache
+L  63  4 MB / core
+L  64  Burst duration (V8)
+L  65  8–40 ms / cycle window
+L  66  Octet grouping
+L  67  8-core V8 firing sequence
+L  68  TD dispatch class
+L  69  Class 1 — Frequency-Bound
+L  70  Physical core size
+L  71  Large (thermal spread layout)
+L  72  Voltage floor (04A)
+L  73  0.35V minimum operating
+L  74  Thermal conductivity
+L  75  GaNSi · peak 850 W/m·K
+L  76  V8 HyperBOOST
+L  77  TBM 5.0
+L  78  AVX-512
+L  79  AMX
+L  80  VNNI2
+L  81  TSX-NI
+L  82  CET
+L  83  ENQCMD
+L  84  CLDEMOTE
+L  85  Pipeline Architecture · Front-End to Retire
+L  86  The 
+L  87  8-Wide
+L  88   Machine
+L  89   The front-end of the Solar Eclipse defines its character as a processor. 
+L  90  8-wide decode
+L  91   means the processor can accept and convert up to 8 x86 instructions per cycle into micro-operations and route them into the back-end scheduler simultaneously. This is not the widest on-chip — the DP Sunset Cove core has a 10-wide decode — but the Solar Eclipse pairs its 8-wide front-end with a deliberately streamlined out-of-order engine rather than the ultra-deep ROB and extensive execution port array of the DP. The result is a pipeline that can be clocked fundamentally higher because the critical path length through the chip is shorter.
+L  92   The µOP Cache and Loop Stream Detector work hand-in-hand with the wide front-end. Once the processor identifies a hot loop, it begins serving the decoded µOPs from the µOP cache, bypassing the decode stage entirely. This does two things: it eliminates the power draw of the decode hardware during loop execution, and it reduces front-end latency to near-zero since the µOPs are already decoded. In frequency-bound workloads where the same code paths are repeatedly hot, this is where a large fraction of the Solar Eclipse's performance comes from — not from raw decode width alone, but from decode width combined with aggressive loop caching.
+L  93   The 
+L  94  96 KB L0 extra-LLC
+L  95   is an additional on-core cache layer unique to the UHP tier that feeds the wide decode front-end without starving it. Even at 8-wide dispatch rates, the L1 instruction cache alone can become a bottleneck in working sets that slightly exceed it. The L0 extra-LLC, sitting between L1 and the private 4 MB L2, acts as a second-level instruction buffer that keeps the front-end fed at maximum decode rate across longer code paths.
+L  96  SOLAR ECLIPSE · SIMPLIFIED PIPELINE DIAGRAM
+L  97  Cache Hierarchy · L0 through bLLC
+L  98  Feed the 
+L  99  Front-End
+L 100   A wide front-end is only as useful as the memory system that feeds it. The Solar Eclipse carries a four-tier cache hierarchy — a dedicated 
+L 101  96 KB L0 extra-LLC
+L 102  , 256 KB private L1, 4 MB private L2, and a 12 MB Compute Tile shared L3 — that ensures the 8-wide decode is never instruction-starved, even in large working-set workloads that would exceed the private caches alone.
+L 103   The 
+L 104  96 KB L0 extra-LLC
+L 105   is the outermost ring of the core's personal cache, serving as a second-level instruction buffer between L1 and the 4 MB L2. During high-frequency operation — especially at the 6.0 GHz turbo ceiling — instruction fetch bandwidth requirements grow proportionally with clock. Without the L0, the 8-wide decode would routinely stall waiting for L2 misses at high frequencies. The L0 absorbs these misses at near-zero additional latency, keeping the decode stage filled on every cycle.
+L 106   The 
+L 107  4 MB private L2
+L 108   is substantially larger than prior P-core generations. Larger L2 reduces the frequency of falls-through to shared cache or DRAM, and for the Solar Eclipse specifically, reduces the frequency of FOveros 2.0 photonic fabric accesses to Kache Kore™ — which, while fast, are not zero latency. For workloads with working sets under ~4 MB per thread, the Solar Eclipse can execute almost entirely from private cache.
+L 109   When working sets exceed the private hierarchy, the 
+L 110  Kache Kore™ 4 GB bLLC
+L 111   acts as a shared, APU-wide fourth tier. Accessed via FOveros 2.0 photonic fabric at roughly 70% lower latency than DDR6 DRAM, the bLLC eliminates most DRAM round-trips for hot working sets. For the Solar Eclipse specifically, this matters during V8 HyperBOOST burst windows: the burst sequence depends on all 8 UHP cores having rapid access to their working sets simultaneously — the bLLC makes this possible without each core competing for DRAM bandwidth.
+L 112  L0
+L 113  L0 Extra-LLC
+L 114  96 KB / core
+L 115  First-level instruction buffer — feeds 8-wide decode under high-freq load
+L 116  ↓ miss
+L 117  L1
+L 118  L1 I-Cache + D-Cache
+L 119  256 KB / core
+L 120  Private instruction + data cache — second tier above L2
+L 121  ↓ miss
+L 122  L2
+L 123  Private L2 Cache
+L 124  4 MB / core
+L 125  Covers most per-thread working sets — reduces L3 and bLLC fabric accesses
+L 126  ↓ miss
+L 127  L3
+L 128  Compute Tile Shared L3
+L 129  12 MB / tile · 48 MB total
+L 130  Shared across all UHP + DP + SPE cores on Compute Tile — 4 tiles × 12 MB
+L 131  ↓ miss → FOveros 2.0 photonic fabric
+L 132  L4
+L 133  Kache Kore™ bLLC
+L 134  4 GB · APU-shared
+L 135  Shared across all CPU, GPU, and NPU tiles — −70% latency vs DRAM
+L 136  ↓ miss → ZAM / DDR6
+L 137  Gen-on-Gen Performance · vs Panther Lake P-Core (Cougar Cove)
+L 138  Peak single-core clock
+L 139  +67%
+L 140  IPC — single-thread
+L 141  +18%
+L 142  ST burst (V8 HyperBOOST)
+L 143  +210%
+L 144  Perf / mm² on 04A
+L 145  +62%
+L 146  Active power reduction
+L 147  −48%
+L 148  Hardware Thread Director · Dispatch Classification
+L 149  Class 1
+L 150   — Frequency-Bound Dispatch
+L 151   The UHP Solar Eclipse cores occupy 
+L 152  Class 1 — Frequency-Bound
+L 153   in the Hardware Thread Director's five-class dispatch taxonomy. This classification means the Thread Director will route a thread here only when it has determined — through instruction profiling and workload telemetry — that the thread's performance is genuinely constrained by clock frequency rather than core count or instruction width.
+L 154   The Thread Director tile is dedicated silicon, not firmware. It operates at sub-100ns arbitration latency and monitors every core's thermal headroom continuously via Turbo Boost Max 5.0 telemetry. During V8 HyperBOOST burst sequences, the Thread Director pre-emptively modulates each core's burst window duration based on real-time thermal readings — distributing thermal budget across the 8-core firing sequence before any core approaches its safe ceiling. This predictive pre-emption is what distinguishes V8 HyperBOOST from a conventional turbo boost: it does not react to throttle events, it prevents them.
+L 155   The LPNPU co-pilot — the always-on 88 TOPS neural inference engine on Intel 06E — runs a lightweight on-chip AI model that continuously classifies inbound thread characteristics and predicts their dispatch class before they become runnable. This gives the Thread Director a predictive advantage: by the time a thread reaches the scheduler, its destination core class has already been decided, and the target UHP core has pre-staged its TBM 5.0 frequency target accordingly.
+L 156  🎯
+L 157  Class 1 Dispatch
+L 158  Only frequency-bound threads routed to UHP. Thread Director classifies by instruction profile, not manual hints.
+L 159  🌡️
+L 160  TBM 5.0 Telemetry
+L 161  Per-core voltage-frequency profiling in real time. V8 burst windows modulated before thermal ceilings are reached.
+L 162  🤖
+L 163  LPNPU Co-Pilot
+L 164  88 TOPS always-on AI model predicts dispatch class before threads are runnable. UHP cores pre-stage frequency targets.
+L 165  ⚡
+L 166  Sub-100ns Arbitration
+L 167  Thread Director tile operates independently of all CPU cores. Hardware-native — no OS scheduler round-trip.
+L 168  🎮
+L 169  Competitive Gaming
+L 170  Game render threads are the canonical frequency-bound workload. UHP + V8 HyperBOOST delivers responsiveness that no multi-core parallelism strategy can substitute.
+L 171  🎬
+L 172  Video Export
+L 173  Software-path video rendering scales directly with single-core clock. The Solar Eclipse at 6.0 GHz cuts export timelines in proportion — and V8 HyperBOOST mode compresses them further still.
+L 174  🔧
+L 175  Build & Compilation
+L 176  Critical-path compilation units are hard sequential bottlenecks. UHP drives the critical path while SPE Venusmont handles the parallel translation unit flood in tandem.
+L 177  🎯
+L 178  Real-Time Signal Processing
+L 179  Audio DSP, RF processing, and real-time control loops require deterministic low-latency response at every cycle. A wide, fast, uncontested core is the only architecture for this.
+L 180  ↓
+L 181   Solar Eclipse is the 
+L 182  only core in the Eventide lineup
+L 183   that participates in V8 HyperBOOST. The complete V8 HyperBOOST deep-dive — the 8-cylinder firing sequence, thermally orchestrated burst window architecture, Ford Motor Company powertrain thermal engineering collaboration, and the physics of sustained 10 GHz throughput — is detailed in the section immediately below.
+L 184  V8 HyperBOOST ↓
+L 185  CPU Boost Technology · Intel 04A
+L 186  V8 HyperBOOST
+L 187  10 GHz. All 8.
+L 188  Ford Motor Company Collab
+L 189  UHP Solar Eclipse Exclusive
+L 190  External PSU + Cooler Required
+L 191   Inspired by the iconic firing order of a V8 engine — the same offset cylinder ignition sequence
+L 192   that makes a 
+L 193  Ford Mustang V8
+L 194   sound and perform the way it does — Intel's V8 HyperBOOST
+L 195   technology operates all 8 UHP Solar Eclipse cores in a hardware-scheduled sequential burst pattern.
+L 196   Rather than all cores simultaneously drawing maximum power (which no mobile thermal system could sustain),
+L 197   V8 HyperBOOST staggers each core's peak-demand window in a thermally orchestrated firing sequence —
+L 198   maintaining effective 
+L 199  10 GHz throughput
+L 200   across sustained, frequency-bound single-threaded
+L 201   and near-single-threaded workloads.
+L 202   Ford's powertrain thermal engineering contributed critical insights on heat distribution
+L 203   and sustained-power management under cyclic maximum load — directly informing the thermal model
+L 204   used by the HW Thread Director's burst scheduler.
+L 205  10
+L 206  GHz effective throughput
+L 207  8
+L 208  UHP cores in V8 sequence
+L 209  8–40
+L 210  ms per burst window cycle
+L 211   ⚡ 
+L 212  External PSU + External Cooler Required.
+L 213   V8 HyperBOOST is a Unleashed-profile feature only.
+L 214   Sustained 10 GHz burst across 8 UHP cores exceeds the thermal and power envelope of any mobile battery configuration.
+L 215   The Hardware Thread Director automatically disables V8 HyperBOOST when running on battery.
+L 216  V8 FIRING ORDER — UHP CORES 1–8
+L 217  1
+L 218  FIRE
+L 219  2
+L 220  COOL
+L 221  3
+L 222  COOL
+L 223  4
+L 224  FIRE
+L 225  5
+L 226  WIND
+L 227  6
+L 228  FIRE
+L 229  7
+L 230  WIND
+L 231  8
+L 232  COOL
+L 233  FIRING SEQ: 1-4-6-3-8-5-7-2 (offset thermal spread)
+L 234  Max turbo (any 1 core)
+L 235  6.00 GHz
+L 236  V8 HyperBOOST clock
+L 237  10.00 GHz
+L 238  Burst window
+L 239  8–40 ms per cycle
+L 240  Scheduler
+L 241  HW Thread Director
+L 242  Thermal data source
+L 243  TBM 5.0 real-time
+L 244  Power requirement
+L 245  External PSU + cooler
+
+## SVG diagram labels
+--- svg 0: INST FETCH | TBM 5.0 thermal-aware | BRANCH PREDICTOR | indirect + cond. hybrid | 8-WIDE DECODE | 8 instr/cycle → µOPs | widest on chip ↑ | µOP CACHE / LOOP STREAM DETECTOR | hot loops bypass decode → thermal relief during sustained workloads | RENAME / ALLOC | register rename · alloc | REORDER BUFFER | OOO · thermally-limited | SCHEDULER | µOP dispatch queue | INT EXECUTION PORTS | ALU · AGU · shift · branch | FP / VECTOR PORTS | AVX-512 · AMX · VNNI2 | LOAD / STORE PORTS | L0 96KB → L2 4MB → bLLC | RETIRE / WRITEBACK | architectural state commit · V8 burst window tracking | L2 PRIVATE CACHE · 4 MB / CORE | feeds L0 96KB extra-LLC · miss → Kache Kore™ bLLC via FOveros 2.0

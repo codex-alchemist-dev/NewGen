@@ -1,0 +1,242 @@
+# VERBATIM text extract: Intel/Eventide/CPU/LunarEclipse/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Lunar Eclipse — Eventide Deep Dive
+L   3  ← Back to Overview
+L   4  Low Power Island · Intel 06E · UHE Core · Architecture Deep Dive
+L   5  LUNAR
+L   6  ECLIPSE
+L   7  Last-generation P-core performance. E-core power consumption. The Lunar Eclipse UHE core on Intel 06E is the spiritual successor to Lunar Lake's efficiency-first philosophy, evolved to its logical conclusion: a core that makes the Compute Tile an optional upgrade, not the baseline.
+L   8  Intel 06E · 0.6nm-class FinFlex GAA
+L   9  +68% PPW vs Panther Lake LP-E
+L  10  ≥ PTL P-Core ST Performance
+L  11  4.8 GHz Max Turbo
+L  12  1.2W – 8W TDP Range
+L  13  Compute Tile Optional — LP Island Handles All Typical Work
+L  14  4.8
+L  15  GHz Max Turbo
+L  16  ≥ PTL P-core single-thread
+L  17  +68%
+L  18  PPW vs PTL LP-E
+L  19  performance per watt
+L  20  1.2W
+L  21  Min TDP Operating
+L  22  Compute Tile off
+L  23  −55%
+L  24  Min Operating Power
+L  25  vs Panther Lake LP-E
+L  26  Design Philosophy · Efficiency-First Scheduling
+L  27  The 
+L  28  LP Island
+L  29   Is First Choice, Not Fallback
+L  30  The Lunar Lake Principle — Carried Forward
+L  31   Lunar Lake introduced a scheduling philosophy that was, at the time, a significant departure from Intel's prior approach: 
+L  32  the efficiency cores are the primary execution tier, not a background offload engine.
+L  33   In Lunar Lake, the LP island handled all typical user workloads — browsing, documents, video calls, light photo editing — with the performance tile remaining powered off entirely until the system was genuinely pushed. The result was battery life that surprised everyone who benchmarked it.
+L  34   The Lunar Eclipse UHE core on Intel 06E takes this philosophy and extends it with a more powerful core and a more advanced process node. The UHE is not just an efficiency core that handles light tasks — 
+L  35  it is a core that meets or exceeds the single-threaded performance of the last-generation flagship P-core (Cougar Cove on Panther Lake), while operating at a fraction of the power.
+L  36   For the first time, the efficiency tier is performance-competitive with the prior generation's performance tier. This changes the calculus entirely: the Compute Tile with its UHP and DP cores is no longer a baseline requirement for productive work — it is an upgrade you invoke for demanding workloads, not the tier you're running on by default.
+L  37   The Intel 06E process node is the foundation for this. Purpose-designed for efficiency-first operation — FinFlex GAA architecture, efficiency-biased Vt (threshold voltage), ultra-low standby leakage under 0.3 nA/µm — it provides 
+L  38  +54% performance per watt over Intel 14A
+L  39   at node level alone. Combined with the architectural improvements of the UHE core design, the +68% PPW figure over Panther Lake LP-E cores reflects both the node improvement and the microarchitectural improvement compounding together.
+L  40   The Thread Director's dispatch classification underlines the philosophical point. UHE cores sit at 
+L  41  Class 0 — First Assignment
+L  42  , the highest-priority dispatch tier. Every thread begins its life on the LP Island. Only when the Thread Director's instruction profiler identifies that a thread genuinely requires the wider pipeline of a DP core (IPC-bound workloads), the higher clock of a UHP core (frequency-bound workloads), or the massive parallelism of the SPE cluster (throughput-bound workloads) does it migrate the thread to the Compute Tile. If none of those conditions are met — and for the vast majority of user-visible tasks, they are not — the thread stays on Lunar Eclipse for its entire lifetime. The Compute Tile remains powered off, drawing zero active power.
+L  43  FULL CORE SPECIFICATION
+L  44  Core class
+L  45  UHE — Ultra High Efficiency
+L  46  Codename
+L  47  Lunar Eclipse
+L  48  Process node
+L  49  Intel 06E · 0.6nm-class FinFlex
+L  50  Base clock
+L  51  1.6 GHz
+L  52  Max turbo
+L  53  4.8 GHz
+L  54  Performance target
+L  55  ≥ PTL P-core (ST)
+L  56  TDP operating range
+L  57  1.2W – 8W
+L  58  Idle power (gate off)
+L  59  <0.2W
+L  60  SMT
+L  61  None
+L  62  Pipeline decode width
+L  63  6-wide
+L  64  L2 cache
+L  65  3 MB / core
+L  66  Kache Kore™ access
+L  67  Full — FOveros 2.0 photonic
+L  68  TD dispatch priority
+L  69  Class 0 — First Assignment
+L  70  DVFS granularity
+L  71  Per-cluster · multi-Vt ABB
+L  72  Clock network
+L  73  Resonant mesh · multi-Vt ABB
+L  74  V8 HyperBOOST
+L  75  Not supported
+L  76  AVX2
+L  77  VNNI
+L  78  CET
+L  79  06E-DVFS
+L  80  SSE4.2
+L  81  AVX-512
+L  82  AMX
+L  83  P-SMT
+L  84  Strikethrough = not available on UHE tier. AVX-512 excluded — 06E efficiency tradeoff.
+L  85  Pipeline Architecture · 6-Wide, Efficiency-Biased
+L  86  6-Wide Balance: Speed 
+L  87  Without Waste
+L  88   The 6-wide decode front-end of the Lunar Eclipse is a deliberate balance point. Wider than the SPE Venusmont's 4-wide (reflecting the UHE's higher per-core performance ambitions), but narrower than the compute tile cores' 8 and 10-wide decoders (reflecting the 06E node's efficiency-first bias toward leaner decode circuitry). A 6-wide front-end provides enough instruction dispatch bandwidth to sustain the 4.8 GHz turbo clock target without requiring the circuit complexity — and therefore the power budget — of wider designs.
+L  89   The efficiency argument is not just about fewer transistors in the decode stage, though that is part of it. A wider decode pipeline requires proportionally wider rename/allocate logic, a larger physical register file, and a wider issue window — each of which adds active power draw that scales super-linearly with width. The 6-wide UHE design sits at the bend in this power curve: it captures the majority of single-thread IPC available from wider issue (because real-world instruction streams rarely sustain more than 5–6 useful instructions per cycle anyway) while avoiding the steep power escalation that comes with the 8-wide and 10-wide designs on the Compute Tile.
+L  90   The 
+L  91  resonant clock mesh
+L  92   is a key enabling technology at the circuit level. Rather than driving the clock network with a brute-force tree of buffers — which is the standard approach and which consumes a significant fraction of a core's dynamic power — the resonant mesh uses on-die inductors that form LC oscillator circuits with the intrinsic capacitance of the clock network. The result is clock distribution that recycles a portion of the energy each cycle rather than dissipating it. On the 06E node, Intel reports that the resonant mesh reduces clock network power by approximately 30% compared to a conventional mesh at equivalent frequency — a non-trivial contribution to the overall PPW figure of the UHE core.
+L  93  Multi-Vt adaptive body biasing (ABB)
+L  94   provides per-cluster dynamic leakage control. As voltage and frequency scale down during light workloads, the ABB circuitry reverse-biases the transistor body terminals to increase the effective threshold voltage, reducing sub-threshold leakage. When frequency ramps up for turbo, the bias reverses to lower the threshold voltage, enabling faster switching at the cost of higher leakage — a tradeoff that is acceptable during short burst windows. This dynamic leakage management, combined with the 06E node's inherently low leakage floor (<0.3 nA/µm), is what enables the UHE core's 
+L  95  <0.2W gate-off idle power
+L  96   and sub-nanosecond clock gating transitions.
+L  97   The 
+L  98  per-cluster granular DVFS
+L  99   (Dynamic Voltage and Frequency Scaling) operates at a finer granularity than previous-generation efficiency cores. Rather than scaling the entire LP Island as a single power domain, the 06E island allows individual UHE clusters to operate at independent voltage-frequency points. This means a cluster handling an active foreground thread can turbo to 4.8 GHz while adjacent clusters handling background tasks remain at base frequency or below — avoiding the penalty of dragging the entire island to a higher power state for one active thread.
+L 100  LUNAR ECLIPSE UHE · 6-WIDE PIPELINE · EFFICIENCY-BIASED
+L 101  Performance-per-Watt Curve · The Defining Chart
+L 102  P-Core Performance at 
+L 103  E-Core Power
+L 104   This is the chart that defines the Lunar Eclipse UHE core's value proposition. The two curves show relative single-threaded performance (Y-axis) plotted against active power consumption (X-axis) for two cores: the 
+L 105  Panther Lake LP-E core (Darkmont on Intel 14A)
+L 106   and the 
+L 107  UHE Lunar Eclipse on Intel 06E
+L 108  .
+L 109   The Panther Lake LP-E curve (gray dashed line) rises steadily with power — it needs roughly 8W to reach its peak performance level, which tops out at approximately 0.6× normalized performance (where 1.0 = Panther Lake P-core single-thread performance). It never reaches P-core parity regardless of how much power you give it. This is the fundamental limitation of the prior-generation LP-E architecture: it was a genuinely different, lower-IPC microarchitecture designed for background tasks, not for performance-competitive workloads.
+L 110   The Lunar Eclipse UHE curve (teal solid line) tells a different story entirely. It 
+L 111  starts higher at low power
+L 112   — at 1.2W, the UHE already delivers meaningful performance because the 06E node's efficiency floor is dramatically lower. As power increases, the UHE curve rises steeply, reaching and 
+L 113  crossing the 1.0 normalized performance line
+L 114   at approximately 4.8W — which means at 4.8W active draw, the UHE core on the LP Island matches or exceeds the single-threaded performance that the Panther Lake P-core delivered at its full power envelope. The shaded teal region represents the UHE's normal operating zone: the vast majority of the time, the core is operating between 1.2W and 5W, delivering between 0.4× and 1.0× P-core-equivalent performance. The Compute Tile's UHP and DP cores only need to engage for workloads that require sustained performance 
+L 115  above
+L 116   the prior-gen P-core level.
+L 117   The 
+L 118  +68% PPW improvement
+L 119   is derived from comparing the two curves at equivalent performance points: at any given performance level, the UHE reaches it at significantly lower power — or equivalently, at any given power budget, the UHE delivers substantially more performance. The 06E node's process-level efficiency (+54% PPW over 14A) accounts for the majority of this gap, with the architectural improvements of the UHE microarchitecture (wider pipeline, resonant clock mesh, per-cluster DVFS, multi-Vt ABB) contributing the remaining delta.
+L 120  PERFORMANCE vs POWER · UHE LUNAR ECLIPSE vs PTL LP-E (DARKMONT)
+L 121  Cache Hierarchy · LP Island to Kache Kore™
+L 122  Full 
+L 123  System Cache
+L 124   Access
+L 125   Despite living on the Low Power Island — a physically separate tile manufactured on the Intel 06E node — the Lunar Eclipse UHE cores carry a 
+L 126  48 KB L0 extra-LLC
+L 127   and 
+L 128  128 KB private L1
+L 129   feeding a 
+L 130  3 MB private L2
+L 131  , with full, first-class access to the 
+L 132  4 GB Kache Kore™ L4 bLLC
+L 133  . L2 misses are first served by the 
+L 134  8 MB LP Island shared L3
+L 135   before reaching the FOveros 2.0 photonic fabric. This is a critical architectural decision: it means UHE cores do not pay a memory bandwidth or latency penalty when their working sets exceed the private caches compared to what the Compute Tile cores experience.
+L 136   The 
+L 137  3 MB private L2 per core
+L 138   is sized for the typical working-set footprint of productivity, browsing, and communication workloads. Web browsers, document editors, email clients, video conferencing — these applications typically have active working sets well under 3 MB per thread, meaning the UHE core can execute almost entirely from private L2 without touching the inter-tile photonic fabric. This is the ideal power efficiency scenario: the FOveros 2.0 fabric, while faster than any off-die interconnect, still draws more power per access than the on-die L2.
+L 139   When workloads do exceed the L2 — a large spreadsheet recalculation, a moderately-sized compilation task, or a JavaScript-heavy web application — the L2 miss path first reaches the 
+L 140  8 MB LP Island L3
+L 141   (shared with LPE cores on the same 06E tile), then continues through FOveros 2.0 to the shared Kache Kore™ bLLC. At 4 GB, the bLLC covers working sets that would otherwise require DRAM access, and FOveros 2.0's photonic latency is roughly 
+L 142  70% lower than DDR6 DRAM round-trip latency
+L 143  . The result is that even when the UHE core's working set spills past the L2, the performance penalty is far smaller than traditional cache-miss-to-DRAM scenarios.
+L 144   This flat cache access model — where every core in the system, regardless of tile, sees the same bLLC latency through the photonic fabric — is what allows the Thread Director to make clean dispatch decisions without worrying about cache residency. A thread can migrate from a UHE core on the LP Island to a DP core on the Compute Tile (or vice versa) without paying a cache coherency penalty at the bLLC level, because the bLLC is shared and the coherency protocol operates at the system level through the photonic fabric.
+L 145  L0
+L 146  L0 Extra-LLC
+L 147  48 KB / core
+L 148  Instruction buffer — efficiency-optimized for LP Island workloads
+L 149  ↓ miss
+L 150  L1
+L 151  L1 I-Cache + D-Cache
+L 152  128 KB / core
+L 153  Private instruction + data cache per UHE core
+L 154  ↓ miss
+L 155  L2
+L 156  Private L2 Cache
+L 157  3 MB / core
+L 158  Covers typical productivity working sets — browser, docs, comms
+L 159  ↓ miss
+L 160  L3
+L 161  LP Island Shared L3
+L 162  8 MB · LP Island shared
+L 163  Shared across UHE + LPE cores on LP Island (Intel 06E tile)
+L 164  ↓ miss → FOveros 2.0 photonic fabric
+L 165  L4
+L 166  Kache Kore™ bLLC
+L 167  4 GB · APU-shared
+L 168  Shared across all CPU, GPU, and NPU tiles — −70% latency vs DRAM
+L 169  ↓ miss → ZAM / DDR6
+L 170  Gen-on-Gen Performance · vs Panther Lake LP-E Core (Darkmont on 14A)
+L 171  ST performance
+L 172  +52%
+L 173  Performance per watt
+L 174  +68%
+L 175  Min operating power
+L 176  −55%
+L 177  Process node PPW (06E vs 14A)
+L 178  +54%
+L 179  Idle power (gate-off)
+L 180  <0.2W
+L 181  Kache Kore™ Integration Note
+L 182   Despite residing on the Low Power Island (Intel 06E), UHE cores have 
+L 183  full, first-class access to the 4 GB Kache Kore™ L4 bLLC
+L 184   via FOveros 2.0 photonic fabric. There is 
+L 185  no memory bandwidth penalty
+L 186   versus Compute Tile cores for working-set-sized workloads. Thread migration between UHE and Compute Tile cores incurs no cache coherency penalty at the bLLC level — the coherency protocol operates system-wide through the photonic fabric.
+L 187  Architectural Highlights · What Makes the UHE Different
+L 188  Efficiency Is an 
+L 189  Architecture
+L 190  , Not a Compromise
+L 191   The Lunar Eclipse UHE core is not simply a "smaller P-core" or a "faster E-core." It is a purpose-designed architecture for a specific role: handling the workloads that constitute 80–90% of what most users do with their computers, and doing so at a power level that allows the entire Compute Tile to remain off. Every architectural decision — from the 6-wide decode to the resonant clock mesh to the per-cluster DVFS to the multi-Vt ABB — is oriented toward this role.
+L 192   The absence of certain capabilities is equally deliberate. 
+L 193  AVX-512 is not present
+L 194   on the UHE core. This is an explicit 06E efficiency tradeoff: AVX-512 execution units are physically large, consume significant power even when idle due to leakage through wide datapaths, and are rarely needed for the productivity workloads the UHE targets. When a workload genuinely requires AVX-512 (ML inference, scientific compute, media encoding), the Thread Director will route it to UHP, DP, or SPE cores on the Compute Tile, where AVX-512 support is full-width.
+L 195   Similarly, 
+L 196  AMX (Advanced Matrix Extensions) and P-SMT are absent
+L 197  . AMX matrix tiles are dedicated to the DP core's compute-intensive workloads. P-SMT would add thread arbitration complexity that conflicts with the UHE's single-thread efficiency optimization. And 
+L 198  V8 HyperBOOST is not supported
+L 199   — the thermal burst architecture requires the GaNSi substrate of the 04A node, not available on the 06E LP Island.
+L 200  🔋
+L 201  Per-Cluster Granular DVFS
+L 202  Individual UHE clusters operate at independent V/F points. Active thread turbos to 4.8 GHz while neighbors idle at base — no penalty for mixed load.
+L 203  ⏱️
+L 204  Resonant Clock Mesh
+L 205  LC oscillator clock distribution recycles energy each cycle. −30% clock network power vs conventional mesh at equivalent frequency.
+L 206  🧬
+L 207  Multi-Vt Adaptive Body Biasing
+L 208  Dynamic leakage control adjusts transistor threshold voltage in real-time. Low leakage at idle, fast switching during turbo bursts.
+L 209  🎯
+L 210  TD Class 0 — First Assignment
+L 211  Thread Director routes all new threads to UHE first. Compute Tile cores only engage when profiling confirms the thread needs more.
+L 212  🌊
+L 213  FOveros 2.0 Photonic Access
+L 214  Full-bandwidth photonic fabric connection to Kache Kore™ bLLC. No memory penalty despite being on a separate tile and process node.
+L 215  ⚡
+L 216  Sub-Nanosecond Power Gating
+L 217  <1ns clock-gate and power-gate transitions. Core can enter and exit deep sleep between instruction bursts without visible latency.
+L 218  🛡️
+L 219  CET Shadow Stack
+L 220  Control-flow Enforcement Technology active on UHE. Full hardware-assisted ROP/JOP mitigation without performance overhead.
+L 221  🤖
+L 222  LPNPU Co-Pilot Ready
+L 223  Deep integration with the 88 TOPS always-on LPNPU. Wake-on-voice, predictive dispatch, and AI-assisted power state management.
+L 224  💼
+L 225  Sustained Productivity
+L 226  Spreadsheets, documents, email, and office applications run entirely on the LP Island. The Compute Tile stays off — battery life scales directly with UHE efficiency. Full workdays on a single charge.
+L 227  🌐
+L 228  Web Browsing
+L 229  JavaScript-heavy web applications, multiple browser tabs, WebAssembly workloads — the UHE's 4.8 GHz turbo handles modern web complexity without waking the performance tile. Smooth scrolling, fast page loads.
+L 230  📹
+L 231  Video Conferencing
+L 232  Zoom, Teams, WebRTC — video decode, audio processing, screen sharing, and background blur all run comfortably within the UHE's power envelope. No fan noise, no thermal throttling.
+L 233  🔋
+L 234  Battery-Critical Mobile
+L 235  Long flights, conference days, field work — when battery life is the constraint, the UHE core delivers usable, responsive performance at 1.2W minimum TDP. The 06E efficiency floor changes what “all-day battery” means.
+
+## SVG diagram labels
+--- svg 0: INST FETCH | 06E resonant mesh clk | BRANCH PREDICTOR | efficiency-tuned TAGE | 6-WIDE DECODE | 6 instr/cycle → µOPs | balanced width ↑ | µOP CACHE / LOOP STREAM DETECTOR | hot loops bypass decode → power savings during sustained workloads | RENAME / ALLOC | 6-wide register rename | REORDER BUFFER | OOO · efficiency-sized | SCHEDULER | µOP dispatch queue | INT EXECUTION PORTS | ALU · AGU · branch | FP / VECTOR PORTS | AVX2 · VNNI · SSE4.2 | LOAD / STORE PORTS | L2 3MB → bLLC 4GB | RETIRE / WRITEBACK | architectural state commit · per-cluster DVFS feedback | DVFS / ABB | per-cluster | <1ns gate | L2 PRIVATE CACHE · 3 MB / CORE | miss → Kache Kore™ bLLC via FOveros 2.0 photonic fabric | RESONANT CLOCK MESH · −30% clock power vs conventional · LC oscillator energy recycle | MULTI-Vt ADAPTIVE BODY BIASING · dynamic leakage control · <0.3 nA/µm standby
+--- svg 1: 0 | 0.2× | 0.4× | 0.6× | 0.8× | 1.0× | PTL P-core parity | 0W | 2W | 4W | 6W | 8W | ACTIVE POWER (WATTS) | RELATIVE ST PERF | PTL LP-E | (Darkmont 14A) | UHE Lunar Eclipse | P-CORE PERF ACHIEVED | ~4.8W · Compute Tile still off | UHE OPERATING ZONE (1.2–5W) | +68% PERF-PER-WATT vs PTL LP-E at equivalent performance points

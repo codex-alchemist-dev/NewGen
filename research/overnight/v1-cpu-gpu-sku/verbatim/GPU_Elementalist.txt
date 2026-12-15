@@ -1,0 +1,741 @@
+# VERBATIM text extract: Intel/Eventide/GPU/Elementalist/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Elementalist — Eventide Deep Dive
+L   3  ← Back to Overview
+L   4  Arc Elementalist · Xe5 · RTU5
+L   5  ELEMENTALIST
+L   6  Xe5
+L   7   Arc Elementalist is Intel's Xe5 flagship GPU architecture. It scales as a single coherent render
+L   8   device — from one tile in a thin-and-light to four E1080 tiles in a 2,000 W workstation
+L   9   — joined over FOveros 2.0 photonic fabric and built on Intel 04A. 512-shader Xe5 cores
+L  10   with out-of-order wave dispatch and the XeAVX-2048 vector ISA. XMX5 matrix acceleration with native
+L  11   FP64. RTU5 hardware ray tracing. Across four tiles it delivers up to 
+L  12  20× the raster
+L  13   performance of the RTX 5090
+L  14   and 
+L  15  ~27× the ray tracing
+L  16  .
+L  17  01
+L  18  SHADER ARCHITECTURE · GENERATION 5
+L  19  Xe5 Core
+L  20   The Xe5 shader core is the widest, deepest execution unit Intel has ever built for graphics.
+L  21   Each Xe5-core contains 512 unified shaders — double the 256-shader Xe4E — organised
+L  22   into 32-wide wavefronts with out-of-order wave dispatch. The front-end decodes up to
+L  23   4 instructions per clock per wavefront, feeding a 512-entry reorder buffer so waves execute
+L  24   non-sequentially by data readiness — a CPU-microarchitecture technique that lets a wave
+L  25   stalled on a cache miss yield to a wave with data ready, eliminating the pipeline bubbles that
+L  26   plague in-order GPU schedulers. Feeding those lanes is a new 
+L  27  16 KB private L0-data
+L  28   cache
+L  29   per core, straight into the 32-wide wavefront ports, backed by a
+L  30  192 KB L1
+L  31   (up from 128 KB) and the per-16-core-cluster L0 instruction
+L  32   cache.
+L  33   Riding those same ALUs is 
+L  34  XeAVX-2048
+L  35   — a 2048-bit-wide vector ISA extension,
+L  36   distinct from the matrix-only XMX5, that spans the entire precision range in one unit. At the low
+L  37   end it packs FP8 / INT8 / FP16 at 2×/4× rate per lane for shadows, particles and
+L  38   post-process; at the high end it runs 
+L  39  native FP64 at 1/2 FP32 rate
+L  40  , not
+L  41   emulated through FP32 pairs. That width is what makes the E1080's double-precision throughput
+L  42   workstation-real rather than a checkbox: the same silicon that shades a game frame runs HPC-class
+L  43   FP64 vector math, no discrete compute card required. Against the Xe2 generation in Battlemage, the
+L  44   Xe5 core retires 2.2× the instructions per clock.
+L  45  2.2× IPC
+L  46  vs Xe2 generation
+L  47  512 shaders/core
+L  48  vs 256 in Xe2/Xe4E
+L  49  XeAVX-2048
+L  50  2048-bit vector ISA · FP8→FP64
+L  51  native FP64
+L  52  1/2 FP32 rate · via XeAVX-2048
+L  53  GEN-ON-GEN vs XE2 (BATTLEMAGE)
+L  54  Shader IPC
+L  55  +120%
+L  56  Shaders per core
+L  57  +100%
+L  58  FP32 throughput/W
+L  59  +85%
+L  60  XE5 CORE SPECIFICATIONS
+L  61  Execution width
+L  62  32-wide wavefronts
+L  63  Wave dispatch
+L  64  Out-of-order
+L  65  ROB depth
+L  66  512 entries
+L  67  Vector ISA
+L  68  XeAVX-2048 (2048-bit)
+L  69  XeAVX precisions
+L  70  FP8/INT8/FP16 packed → FP64
+L  71  FP64 rate
+L  72  1/2 FP32 native (via XeAVX)
+L  73  L0 data / L0 instr
+L  74  16 KB private / per cluster
+L  75  L1 per core
+L  76  192 KB
+L  77  ISA compat
+L  78  Xe4E backwards
+L  79  Process
+L  80  Intel 04A
+L  81  02
+L  82  Xe5 Raster · The Architecture Behind The Number
+L  83  5× per tile is no longer an assertion.
+L  84   Xe5 raster delivers 
+L  85  ~5× per tile — 20× across four
+L  86   through five
+L  87   compounding engines: a tile-based binning rasterizer, Nanite-class virtualized geometry, predictive
+L  88   variable-rate shading, feedback-streamed textures, and a wide shader vector ISA. Each contributes a
+L  89   measured multiplier.
+L  90  Tile-Based Binning Rasterizer
+L  91  Kachelraster Engine
+L  92   The Kachelraster Engine bins geometry into 64×64px tiles and culls overdraw
+L  93  before shading
+L  94  , against a 2 MB on-die bin buffer per raster cluster
+L  95   (shared with L2). Occluded fragments never reach the shader array — 
+L  96  ~40% less
+L  97   overdraw
+L  98   and 
+L  99  ~35% less bandwidth
+L 100   than immediate-mode rendering.
+L 101  64×64px
+L 102  bin size
+L 103  2 MB
+L 104  bin buffer / raster cluster (shared w/ L2)
+L 105  ~40%
+L 106  overdraw reduction
+L 107  ~35%
+L 108  bandwidth savings
+L 109  Immediate-mode · shade-then-discard
+L 110  4 shaded layers
+L 111   per pixel in the overlap — three are thrown away after shading.
+L 112  Kachelraster · cull-then-shade
+L 113  1 shaded layer
+L 114   per pixel — occluded fragments are discarded per 64×64 bin, before the shader runs.
+L 115  Mesh / Task Shaders · Virtualized Geometry
+L 116  Feingeometrie Engine
+L 117   The Feingeometrie Engine clusters micro-triangles roughly 
+L 118  128 to a group
+L 119   for
+L 120   Nanite-class geometry virtualization, with the full cluster hierarchy resident on-package in Kache
+L 121   Kore's 4 GB bLLC. It shares 
+L 122  PHR's residency mechanism
+L 123   with RT's BVH caching
+L 124   — one cache infrastructure, two consumers.
+L 125  ~128 tris
+L 126  per micro-cluster
+L 127  on-package
+L 128  cluster hierarchy in 4 GB bLLC
+L 129  shared PHR
+L 130  residency reused from RT BVH caching
+L 131  Shading, Texture & Dispatch Efficiency
+L 132  Four more multipliers.
+L 133  Variable-Rate Shading
+L 134  VRS 3.0
+L 135   VRS 3.0 varies shading rate from 1×1 to 4×4 per Kachelraster tile, selected by the
+L 136  LPNPU co-pilot's predictive model
+L 137   — the same silicon that drives Thread
+L 138   Director's dispatch. Saliency- and motion-aware, on existing hardware.
+L 139  1×1 → 4×4
+L 140  Texture Streaming
+L 141  Sampler Feedback Streaming
+L 142   Sampler Feedback Streaming loads only the mip levels and texture regions the frame actually
+L 143   samples into Kache Kore, 
+L 144  cutting effective VRAM pressure
+L 145   and the ZAM
+L 146   bandwidth spent on speculative residency.
+L 147  SFS
+L 148  The raster end of Xe5 Core's XeAVX-2048
+L 149  XeAVX-2048 · Raster Path
+L 150   XeAVX-2048 — the Xe5 Core vector ISA — runs packed INT8 / FP8 / FP16 at
+L 151  2×/4× rate per lane
+L 152   for low-precision raster work: shadows,
+L 153   particles, post-process. The same 2048-bit unit that delivers native FP64.
+L 154  2×/4× per lane
+L 155  Per-Title GPU Tuning
+L 156  XeAPO
+L 157   A GPU extension of Intel Application Optimization (part of Dynamic Tuning, working with Thread
+L 158   Director). Where APO tunes only CPU thread scheduling, XeAPO extends the same per-title profile
+L 159   system to GPU dispatch — 
+L 160  Kachelraster bin size, VRS 3.0 aggressiveness, SBP/KPA
+L 161   cache residency policy, wavefront occupancy targets
+L 162   — run through the same LPNPU
+L 163   predictive co-pilot, not a separate system.
+L 164  XeAPO
+L 165  Raster Compounding
+L 166  Where the 5× comes from.
+L 167   Each contributor is a measured multiplier, not a headline. They compound — and the product lands
+L 168   on the same 
+L 169  ~4.8–5×/tile
+L 170   the platform already publishes, which becomes
+L 171  20× across ×4 tiles
+L 172  .
+L 173  Raw shader / ROP / clock scale 
+L 174  (Xe5 core width, Intel 04A headroom)
+L 175  2.1×
+L 176  Kachelraster Engine 
+L 177  (overdraw elimination)
+L 178  1.35×
+L 179  Kache Kore bandwidth absorption
+L 180  1.25×
+L 181  VRS 3.0 + Sampler Feedback Streaming
+L 182  1.3×
+L 183  2DKR offload
+L 184  1.04×
+L 185  Compounded
+L 186  ~4.8–5×
+L 187  2DKR Contribution · Minor, Honest Multiplier
+L 188   The 2D Kanvas Renderer pulls UI, HUD and overlay compositing out of the 3D pipeline entirely.
+L 189   That is worth a real but small 
+L 190  +3–5% effective 3D throughput
+L 191   — the
+L 192   1.04× term above. It is listed as its own line precisely because it should not be folded
+L 193   into the larger multipliers to inflate them.
+L 194  03
+L 195  AI MATRIX ACCELERATION · GENERATION 5
+L 196  XMX5
+L 197   XMX5 makes a discrete AI accelerator unnecessary. Each unit delivers 2× the per-clock
+L 198   throughput of XMX4E at equal precision, and adds native INT2 and FP4 — sub-byte formats
+L 199   that quadruple effective throughput on quantized models. For XeSS 5.0 it generates whole
+L 200   intermediate frames from a temporal neural network at native resolution. A dedicated
+L 201   512 KB L1 AI SRAM per cluster keeps model weights local, off the memory-bandwidth wall,
+L 202   and hardware sparse-activation skipping detects and bypasses zero-valued elements for up to
+L 203   1.8× on the 40–60% sparsity real models carry.
+L 204  2× TOPS/unit
+L 205  vs XMX2 per clock
+L 206  INT2 / FP4
+L 207  native sub-byte precision
+L 208  512 KB
+L 209  L1 AI SRAM per cluster
+L 210  GEN-ON-GEN vs XMX2 (BATTLEMAGE)
+L 211  AI TOPS per unit
+L 212  +340%
+L 213  New precision fmts
+L 214  +3
+L 215  AI SRAM
+L 216  512KB
+L 217  XMX5 PRECISION SUPPORT
+L 218  INT2
+L 219  native
+L 220  FP4
+L 221  native
+L 222  INT4
+L 223  native
+L 224  INT8
+L 225  native
+L 226  FP8 (E4M3/E5M2)
+L 227  native
+L 228  BF16
+L 229  native
+L 230  TF32
+L 231  native
+L 232  FP16
+L 233  native
+L 234  FP32
+L 235  accumulate
+L 236  Sparse activation
+L 237  1.8× effective
+L 238  L1 AI SRAM
+L 239  512KB/cluster
+L 240  Framework
+L 241  DirectML, OneAPI, ONNX
+L 242  04
+L 243  RAY TRACING · GENERATION 5
+L 244  RTU5
+L 245   RTU5 performs only ray–AABB and ray–triangle intersection — it never builds
+L 246   trees. It runs fourth-order bounding volume hierarchy (BVH4) traversal, four children per node
+L 247   instead of the industry-standard two, halving tree depth for the same scene, with hardware
+L 248   ReSTIR resampling hundreds of candidate light paths into converged global illumination on a
+L 249   fraction of a brute-force budget, and stereo BVH caching that re-traverses one structure for
+L 250   both eyes in VR. BVH construction, refit, pruning and residency run on dedicated silicon
+L 251   instead — the Symbiotic BVH Pipeline, the Kache Kore Prune Array, Persistent Hierarchy
+L 252   Residency and the Photonic Ray Mesh — keeping the intersection hardware at peak. Motion
+L 253   vectors, GI probe evaluation, contact shadows and multi-bounce proxy rays each run on a
+L 254   dedicated fixed-resolver, moving closed-form math out of shader code and into silicon.
+L 255  4.2× / 6.7×
+L 256  raw / effective, single tile vs RTX 5090
+L 257  BVH4
+L 258  intersection only — never builds trees
+L 259  Stereo BVH
+L 260  VR-native caching
+L 261  RT Performance vs RTX 5090 · DXR 1.2 / Vulkan RT 1.4
+L 262  Both
+L 263  Raw
+L 264  Effective
+L 265  SINGLE TILE
+L 266  Raw
+L 267  4.2×
+L 268  Effective
+L 269  6.7×
+L 270  ×4 TILES · PHOTONIC RAY MESH
+L 271  Raw
+L 272  16.8×
+L 273  Effective
+L 274  ~27×
+L 275  Raw
+L 276   is RTU5 silicon only — driver/API-measurable
+L 277   intersection throughput. 
+L 278  Effective
+L 279   adds SBP / KPA / PHR eliminating BVH build and refit overhead from the frame. Both figures are
+L 280   labeled permanently; neither collapses into a single headline number.
+L 281  RTU5 RT performance — anchored to RTX 5090
+L 282  Single tile
+L 283  ×4 tiles · Photonic Ray Mesh
+L 284  Raw hardware
+L 285  RTU5 silicon only · DXR 1.2 / Vulkan RT 1.4
+L 286  4.2×
+L 287  16.8×
+L 288  Effective
+L 289  + SBP / KPA / PHR eliminating build & refit overhead
+L 290  6.7×
+L 291  ~27×
+L 292  RTU5 SPECIFICATIONS
+L 293  BVH structure
+L 294  4-wide (BVH4)
+L 295  RTU5 role
+L 296  ray–AABB / ray–triangle only
+L 297  Tree build / refit
+L 298  offloaded to SBP
+L 299  Ray culling
+L 300  KPA (near-memory)
+L 301  Static BVH residency
+L 302  PHR (Kache Kore 4 GB)
+L 303  Multi-tile RT
+L 304  Photonic Ray Mesh
+L 305  ReSTIR
+L 306  hardware
+L 307  Fixed resolvers
+L 308  motion / SH-GI / silhouette / proxy
+L 309  VR ray dispatch
+L 310  stereo BVH
+L 311  API
+L 312  DXR 1.2, Vulkan RT 1.4
+L 313  RTU5 · BVH Offload Pipeline
+L 314  Traversal stays on RTU5.
+L 315  The rest runs on dedicated silicon.
+L 316   BVH work splits into two problems with different latency profiles. The Symbiotic BVH Pipeline routes
+L 317   the tree-critical path and the bulk leaf refit to separate core classes. The Kache Kore Prune Array
+L 318   discards missing rays in-cache. Persistent Hierarchy Residency pins static geometry across frames. And
+L 319   the Photonic Ray Mesh lets four tiles trade ray and node work as one engine over the photonic fabric.
+L 320  Symbiotic BVH Pipeline · Two-Stage, Profile-Aware Routing
+L 321  Stage 1 · Critical path
+L 322  Top-tree rebuild / resort
+L 323  DP · Sunset Cove
+L 324  Performance / Unleashed AFFINITY — wants IPC + clock
+L 325  Fallback when DP/UHP gated
+L 326  UHE · Lunar Eclipse
+L 327  Balanced / Efficiency AFFINITY
+L 328  Stage 2 · Bulk parallel
+L 329  Leaf-level bbox refit
+L 330  SPE · Venusmont
+L 331  Thousands of independent per-object updates
+L 332  Fallback on tiers w/o SPE
+L 333  LPE · Darkmont
+L 334  Feature-uniform, quantity-scaled
+L 335  FOveros 2.0
+L 336  zero-copy · <8 ns
+L 337  Completed nodes stream to
+L 338  Kache Kore
+L 339  4 GB bLLC · no PCIe round trip
+L 340  Intersection only
+L 341  RTU5
+L 342  ray–AABB / ray–triangle
+L 343  Ray misses AABB
+L 344  Ray hits AABB
+L 345   Before dispatch, the 
+L 346  KPA
+L 347   pruning ALUs test each ray
+L 348   against bounding boxes inside Kache Kore's SRAM bitlines. Misses are discarded in-cache;
+L 349   only survivors reach RTU5 traversal — the visible hit/miss branch of the pipeline.
+L 350  Tier-Scalability · Feature-Uniform, Quantity-Scaled
+L 351   Per the Eventide family table, Core 500 has no Compute Tile, Core i500 has a Compute Tile but no
+L 352   SPE cores, and Core Ultra 500 carries only limited SPE. SBP Stage 2 is therefore
+L 353  not SPE-exclusive
+L 354  : on tiers without SPE it falls back to idle
+L 355  LPE (Darkmont)
+L 356   cores. Every tier runs the same SBP behavior — same two-stage
+L 357   split, same profile-aware routing — with less parallel throughput lower down the stack, never
+L 358   a different or absent feature. Stage 1's target likewise follows the active AFFINITY profile
+L 359   (DP under Performance/Unleashed, UHE under Balanced/Efficiency), an extension of Thread Director's
+L 360   existing profile-aware dispatch rather than a new mechanism.
+L 361  Near-Memory Compute
+L 362  Kache Kore Prune Array
+L 363   The Kache Kore Prune Array embeds low-precision ray–AABB pruning ALUs directly in Kache
+L 364   Kore's SRAM bitlines. Rays that miss their bounding box are 
+L 365  discarded in-cache
+L 366   at
+L 367   the tile-level L3, ahead of an L4 miss, before reaching an RTU5 execution unit.
+L 368  KPA
+L 369  Cross-Frame Residency
+L 370  Persistent Hierarchy Residency
+L 371   Persistent Hierarchy Residency pins the static world-geometry BVH in Kache Kore's 4 GB across
+L 372   frames; only dynamic subtrees are refit by SBP each frame. The 
+L 373  same residency
+L 374   mechanism
+L 375   backs Feingeometrie's cluster caching and the GI-proxy BLAS — one cache
+L 376   infrastructure, several pipelines.
+L 377  PHR
+L 378  Multi-Tile Coherence
+L 379  Photonic Ray Mesh
+L 380   Photonic Ray Mesh extends Foveros 2.0's tile arbitration — already unifying the raster
+L 381   framebuffer and command queue across ×4 E1080 tiles — to ray and BVH-node dispatch, so
+L 382   all four tiles trade work as 
+L 383  one coherent RT engine
+L 384  . On the existing fabric:
+L 385   448 Tbps, −70% latency vs copper, 0.08 pJ/bit.
+L 386  Photonic Ray Mesh
+L 387  Fixed-Resolver Additions
+L 388  Closed-form math, moved to dedicated silicon.
+L 389   The same design principle the platform already applies to fixed-function acoustic compute —
+L 390   closed-form geometric terms evaluated in dedicated silicon rather than shader code — applied here
+L 391   to graphics. Each resolver replaces a screen-space approximation or a redundant pass with an exact,
+L 392   near-free evaluation.
+L 393  Motion · from path length
+L 394  Free Motion Vectors
+L 395   RTU5 traversal already computes high-precision hit distance per ray for BVH4. Retaining that
+L 396   value's frame-to-frame derivative gives XeFG 3.0 / XeSS 5.0 a motion-vector source with
+L 397  no separate G-buffer motion pass
+L 398  .
+L 399  Indirect lighting
+L 400  SH Probe Resolver
+L 401   Fixed-function spherical-harmonic matrix multiply for irradiance-probe evaluation — a
+L 402   direction-to-SH-weights operation evaluated in 
+L 403  dedicated silicon
+L 404   rather than
+L 405   shader code, for indirect-lighting probes.
+L 406  Contact / silhouette
+L 407  Silhouette Fixed Resolver
+L 408   Closed-form geometric term for contact shadows and silhouette softening at flagged edges
+L 409   — 
+L 410  flagged at bake time, evaluated only where flagged
+L 411   — replacing
+L 412   the screen-space multi-sample approximations (PCF-style hacks, SSAO) most engines use here.
+L 413  Multi-bounce indirect
+L 414  GI-Proxy Decimated BLAS
+L 415   A coarse, decimated proxy tree for multi-bounce indirect rays — which don't need
+L 416   triangle-level fidelity — 
+L 417  cached via PHR
+L 418   alongside the full-fidelity
+L 419   primary-ray BVH.
+L 420  05
+L 421  MEMORY ARCHITECTURE · KACHE KORE + ZAM
+L 422  Unified Memory
+L 423   Elementalist addresses the platform's unified memory as VRAM. Six tiers — L0 through the
+L 424   Kache Kore L4 and out to terabyte-class ZAM — form one coherent hierarchy with no PCIe wall.
+L 425   The centerpiece is Kache Kore: a 4 GB bLLC (bandwidthLLC) fabricated on Intel 04A alongside
+L 426   the compute tiles. For
+L 427   the GPU, Kache Kore acts as an enormous L4 cache that absorbs the working set of most
+L 428   1440p and many 4K game frames entirely on-package, eliminating the latency penalty of DRAM
+L 429   round-trips. Each Xe5 tile maintains its own L2 cache (12 MB/tile, 48 MB total
+L 430   across ×4 E1080) plus a new 24 MB tile-level L3 shared across the Xe5-core clusters,
+L 431   RTU5 and XMX5 — where the KPA pruning logic sits before a miss falls through to Kache Kore
+L 432   — with hardware cache coherency across tiles via FOveros 2.0.
+L 433   When a tile's L2 misses, the request hits Kache Kore at ~8 ns latency —
+L 434   comparable to dedicated GDDR7 on discrete GPUs — before falling through to Intel Z-Angle
+L 435   Memory (ZAM) mounted directly on the FOveros 2.0 photonic substrate. Unlike conventional
+L 436   DDR6/LPDDR6, ZAM is bandwidth and density-optimized for sustained high-throughput workloads,
+L 437   delivering 2–3 TB/s per controller and an effective 5–6 TB/s across
+L 438   both dual-channel ZAM controllers — dwarfing the bandwidth envelope of any discrete GDDR7 stack.
+L 439   Smart Memory Tiling automatically pins frequently-accessed texture mipmap levels and shader
+L 440   constants in Kache Kore, ensuring that bandwidth-critical data stays on-package.
+L 441  4 GB bLLC
+L 442  Kache Kore L4
+L 443  48 MB
+L 444  L2 across ×4 tiles
+L 445  ~8 ns
+L 446  Kache Kore latency
+L 447  ZAM vs DEDICATED GDDR7 (DISCRETE GPU)
+L 448  Peak bandwidth vs GDDR7
+L 449  +~3×
+L 450  Cache-miss latency (raw ZAM)
+L 451  +~40%
+L 452  Memory power draw
+L 453  −75%
+L 454   ZAM trades raw latency for exceptional bandwidth and power efficiency. Cache-miss latency disadvantage is largely masked by Kache Kore's 4 GB bLLC for hot working sets.
+L 455  MEMORY HIERARCHY
+L 456  L0d per Xe5-core
+L 457  16 KB (new)
+L 458  L1 per Xe5-core
+L 459  192 KB
+L 460  L2 per tile
+L 461  12 MB
+L 462  L3 per tile
+L 463  24 MB (new)
+L 464  L3 total (×4)
+L 465  96 MB
+L 466  Kache Kore bLLC (L4)
+L 467  4 GB
+L 468  Kache Kore latency
+L 469  ~8 ns
+L 470  ZAM controllers
+L 471  2× dual-channel
+L 472  ZAM bandwidth
+L 473  2–3 TB/s/ctrl · 5–6 TB/s total
+L 474  Smart Memory Tiling
+L 475  automatic
+L 476  Coherency
+L 477  HW via FOveros
+L 478  Address space
+L 479  unified CPU+GPU
+L 480  GPU Cache Hierarchy
+L 481  Two new tiers. Two bumps.
+L 482   Click a tier to see what it holds and why it was added. The prior hierarchy was L0-instruction only,
+L 483   128 KB L1, 8 MB L2 and the Kache Kore L4 — with no L0-data and no tile-level L3.
+L 484  L0i
+L 485  Instruction cache
+L 486  per 16-core cluster · unchanged this generation
+L 487  existing
+L 488  L0d
+L 489  Data cache 
+L 490  NEW
+L 491  private, feeds 32-wide wavefront ports directly
+L 492  16 KB / core
+L 493  L1
+L 494  Per-core L1 
+L 495  BUMP
+L 496  128 KB → 192 KB per core
+L 497  192 KB / core
+L 498  L2
+L 499  Per-tile L2 
+L 500  BUMP
+L 501  8 MB → 12 MB per tile
+L 502  12 MB / tile · 48 MB ×4
+L 503  L3
+L 504  Tile-level L3 
+L 505  NEW
+L 506  shared across Xe5 clusters + RTU5 + XMX5
+L 507  24 MB / tile · 96 MB ×4
+L 508  L4
+L 509  Kache Kore bLLC
+L 510  4 GB on-package · unchanged this generation
+L 511  4 GB · ~8 ns
+L 512  L0d · 16 KB/core, private (NEW).
+L 513   A dedicated data cache that feeds the
+L 514   32-wide wavefront ports directly. Previously the hierarchy had no L0-data tier at all — the
+L 515   nearest data lived in L1. L0d shortens the path from cache to lane, keeping the wide shader
+L 516   front-end fed without an L1 round trip on every access.
+L 517  L1 · 192 KB/core (bumped from 128 KB).
+L 518   Per-core private cache, grown 50% to
+L 519   match the wider Xe5 core (512 shaders/core) and the deeper wave dispatch. More resident working set
+L 520   per core means fewer spills to L2 under the wide-wavefront workloads Xe5 is built for.
+L 521  L2 · 12 MB/tile, 48 MB across ×4 (bumped from 8 MB / 32 MB).
+L 522   Per-tile
+L 523   shared cache, coherent across tiles via Foveros 2.0. Also backs the Kachelraster Engine's 2 MB bin
+L 524   buffer per raster cluster.
+L 525  L3 · 24 MB/tile, 96 MB across ×4 (NEW).
+L 526   A new tile-level tier shared
+L 527   across the Xe5-core clusters, RTU5, and XMX5 within the tile. 
+L 528  This is where the KPA pruning
+L 529   logic sits
+L 530   — rays are tested against bounding boxes here, before a miss ever falls
+L 531   through to Kache Kore L4. It is the seam between the compute tiers and the on-package bLLC.
+L 532  L4 · Kache Kore, 4 GB bLLC (unchanged).
+L 533   The on-package bandwidth LLC at
+L 534   ~8 ns. It absorbs whole 1440p and many 4K frame working sets, holds PHR's pinned static BVH and
+L 535   Feingeometrie's cluster hierarchy, and is the destination SBP streams completed nodes into.
+L 536  Showing L3 — select any tier above.
+L 537  06
+L 538  PROCESS NODE · MULTI-TILE PHOTONIC FABRIC
+L 539  Intel 04A + FOveros 2.0
+L 540   The Xe5 GPU tiles are built on Intel 04A, the same node as the Eventide Compute Tile, and
+L 541   joined by FOveros 2.0 — a second-generation photonic interconnect that binds up to
+L 542   four GPU tiles into a single coherent device: one memory space, one command queue, over
+L 543   on-package silicon photonic waveguides. Unlike organic substrate interconnects that
+L 544   measure latency in nanoseconds and bandwidth in hundreds of GB/s, FOveros 2.0 uses
+L 545   on-package silicon photonic waveguides to deliver sub-2-nanosecond tile-to-tile latency
+L 546   at over 3.2 TB/s aggregate bisection bandwidth. The operating system and application
+L 547   see one GPU, one memory space, one command queue. Shader work distribution across tiles,
+L 548   cross-tile L2 cache coherency, and synchronized display output are all handled in hardware
+L 549   by the FOveros tile controller — with zero driver overhead. This is not SLI. This is
+L 550   not CrossFire. This is one GPU, built from four tiles, with single-GPU programming semantics.
+L 551  ×4 tiles
+L 552  single coherent device
+L 553  <2 ns
+L 554  tile-to-tile latency
+L 555  3.2 TB/s
+L 556  bisection bandwidth
+L 557  GEN-ON-GEN vs EMIB (PRIOR GEN)
+L 558  Tile-to-tile latency
+L 559  −65%
+L 560  Bisection bandwidth
+L 561  +4×
+L 562  Max tile count
+L 563  +2×
+L 564  FOVEROS 2.0 SPECIFICATIONS
+L 565  Interconnect
+L 566  silicon photonic
+L 567  Tiles per device
+L 568  up to 4
+L 569  Tile-to-tile latency
+L 570  <2 ns
+L 571  Bisection BW
+L 572  3.2 TB/s
+L 573  Cache coherency
+L 574  hardware
+L 575  Work distribution
+L 576  hardware
+L 577  PCIe presentation
+L 578  single device
+L 579  Driver overhead
+L 580  zero
+L 581  Compatible tiles
+L 582  Xe5 GPU only
+L 583  Elementalist · Cross-Reference
+L 584  E1080 ×4, to scale.
+L 585   The E1080 is the hero of its own chart: switch the metric, scale the tile count from ×1 to ×4,
+L 586   and watch it lead the field on a log axis that keeps every competitor visible instead of flattening them.
+L 587   Raw and effective RT figures stay labeled separately, exactly as on the RTU5 chart above, and any
+L 588   transitively-derived number carries its derivation on the number itself — never a footnote.
+L 589  Arc E1080 (hero)
+L 590  RTX 5090 · baseline 1×
+L 591  RX 9070 XT · derived
+L 592  Metric
+L 593  Raster
+L 594  RT · raw
+L 595  RT · effective
+L 596  E1080 tiles
+L 597  ×1
+L 598  ×2
+L 599  ×3
+L 600  ×4
+L 601  Interactive performance chart — enable JavaScript to scale it. Every figure is also in the table below.
+L 602  ▲
+L 603  Log scale, and why RX 9070 XT is derived.
+L 604   The E1080 ×4 leads by so much that a
+L 605   linear axis would flatten every competitor to a sliver — so the bars use a log scale, and the E1080's
+L 606   real multiple is printed on its bar. There is no flagship-tier RX part to benchmark this generation
+L 607   — AMD has not fielded one, by choice — so the RX 9070 XT figure is transitively derived from
+L 608   its ~2.2× standing below the RTX 5090. Adreno X2-90 (an SoC iGPU) is a different category and is
+L 609   cross-referenced on efficiency/TOPS only, never on this discrete-tier scale.
+L 610  Cross-Reference · Bolt Zeus
+L 611  A real-time GPU, next to an offline accelerator.
+L 612   Bolt's Zeus is an offline rendering and simulation accelerator: a discrete card built to path-trace
+L 613   scenes and hold very large datasets, not to drive frames in real time. Elementalist is built for the
+L 614   frame — real-time hardware ray tracing, XeSS 5.0, and unified-tile raster for games and
+L 615   creation. Two different products for two different jobs, shown here on the same axes for reference.
+L 616   On the two specifications Zeus markets hardest, the top Eventide platform holds the line: its unified
+L 617   memory reaches up to 
+L 618  4 TB
+L 619   (2 TB on-package ZAM plus up to 2 TB DDR6)
+L 620   against Zeus's 2.25 TB LPDDR5X, and 
+L 621  XeAVX-2048
+L 622   delivers native FP64 on the
+L 623   shader ALUs. On real-time ray tracing — the E1080's purpose — it leads decisively. Every
+L 624   Zeus figure below is Bolt's own published claim.
+L 625  Interactive · Photonic Ray Mesh · Multi-Tile Scaling
+L 626  Tiles
+L 627  ×4
+L 628  Ray Mesh
+L 629  Siloed
+L 630  Illustration of tile-level work distribution — not a cycle-accurate model
+L 631  Presents to the OS as
+L 632  1 device
+L 633  Four tiles, one coherent RT engine.
+L 634  Effective RT vs RTX 5090
+L 635  ~27×
+L 636  6.7× per tile, near-linear over the fabric
+L 637  Photonic fabric
+L 638  448 Tbps
+L 639  −70% latency vs copper · 0.08 pJ/bit
+L 640  Cross-tile work trading
+L 641  yes
+L 642  Idle tiles absorb neighbours’ overflow.
+L 643  Arc E1080 ×4 · real-time RT
+L 644  Bolt Zeus · offline path tracing (claim)
+L 645  RTX 5090 · baseline
+L 646  Interactive chart — enable JavaScript.
+L 647   Both bars read against the RTX 5090, but they measure different things: the E1080's
+L 648  ~27×
+L 649   is real-time hardware ray tracing inside a game frame; Bolt's 
+L 650  ~10×
+L 651   is
+L 652   an offline path-tracing / rendering claim for a compute-class board. Not a like-for-like race.
+L 653  Memory capacity · E1080 platform leads
+L 654  up to 4 TB
+L 655  Zeus's 2.25 TB is its whole memory pool. The E1080's 4 GB is 
+L 656  cache
+L 657   (Kache Kore bLLC). Its actual VRAM is the top X9 platform's unified memory: up to 2 TB on-package ZAM 
+L 658  plus up to 2 TB DDR6
+L 659   = up to 4 TB, addressed by the 4× E1080 as VRAM. More pool than Zeus, before the cache.
+L 660  Memory bandwidth · E1080 platform leads
+L 661  5–6 TB/s
+L 662  ZAM is FOveros-mounted on-package memory at 
+L 663  5–6 TB/s
+L 664   — a faster class than Zeus's 
+L 665  LPDDR5X
+L 666  . Capacity Zeus can match on paper; on-package bandwidth is not a fight it set up to win.
+L 667  FP64 · XeAVX-2048 answers it
+L 668  2048-bit vector
+L 669  Zeus leans on FP64 as an HPC part — but the E1080 fights that on the shader ALUs with 
+L 670  XeAVX-2048
+L 671  , a 2048-bit-wide vector ISA running 
+L 672  native FP64 at ½ FP32 rate
+L 673  , not emulated through FP32 pairs. FP64 isn't a capability the E1080 lacks; it's a lane it runs wide.
+L 674  Addressable memory pool (VRAM) · log scale
+L 675  Interactive chart — enable JavaScript.
+L 676  The E1080's 4 GB is 
+L 677  cache
+L 678   (Kache Kore bLLC), not its memory ceiling. Its VRAM is the top X9 platform's unified pool: up to 
+L 679  2 TB on-package ZAM (5–6 TB/s)
+L 680   plus up to 
+L 681  2 TB DDR6
+L 682   — up to 4 TB, addressed by the 4× E1080. More capacity than Zeus's 2.25 TB, on a faster memory class (ZAM vs LPDDR5X), with the 4 GB bLLC on top.
+L 683  ◆
+L 684  Zeus figures are Bolt's published claims.
+L 685   The ~10× path-tracing number and the
+L 686   2.25 TB LPDDR5X ceiling are vendor marketing figures, not independently benchmarked, for an
+L 687   offline rendering / simulation accelerator — a different product category from a real-time
+L 688   gaming GPU. Shown for context and labeled as claims; the top Eventide platform meets or beats both,
+L 689   and neither is blended into the E1080's real-time multiples.
+L 690  Elementalist E1080 cross-reference · competitor specs shown as fact, not callout
+L 691  Metric
+L 692  RTX 5090
+L 693  RX 9070 XT
+L 694  Bolt Zeus
+L 695  Adreno X2-90
+L 696  Raster · vs E1080 ×4
+L 697  baseline → 20×
+L 698  ~44× 
+L 699  derived
+L 700  not a raster-first part
+L 701  not comparable tier
+L 702  RT / path tracing · vs RTX 5090
+L 703  1× (RT baseline)
+L 704  ~0.45× 
+L 705  derived
+L 706  ~10× PT 
+L 707  offline · claim
+L 708  not comparable tier
+L 709  E1080 ×4 RT vs part
+L 710  16.8× raw / ~27× eff
+L 711  ~37× raw / ~59× eff 
+L 712  derived
+L 713  different workload (offline PT)
+L 714  not comparable tier
+L 715  FP32 compute
+L 716  ~105 TFLOPS
+L 717  mid-range tier
+L 718  rendering/HPC-class · native FP64
+L 719  LP tier
+L 720  Process node
+L 721  TSMC 4N-class
+L 722  TSMC N4
+L 723  TSMC (announced)
+L 724  TSMC 3nm
+L 725  Memory
+L 726  32 GB GDDR7 · ~1.8 TB/s
+L 727  16 GB GDDR6
+L 728  up to 2.25 TB LPDDR5X 
+L 729  claim · below the X9 platform's up-to-4 TB unified ZAM+DDR6
+L 730  228 GB/s LPDDR5X (SoC-shared)
+L 731  Category
+L 732  Real-time gaming flagship
+L 733  No flagship-tier part this gen, by choice
+L 734  Offline rendering / simulation accelerator (vendor claims)
+L 735  SoC iGPU — TOPS/efficiency cross-reference only
+
+## SVG diagram labels
+

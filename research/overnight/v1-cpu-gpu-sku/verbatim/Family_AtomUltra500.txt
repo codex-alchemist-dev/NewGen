@@ -1,0 +1,41 @@
+# VERBATIM text extract: Intel/Eventide/Family/AtomUltra500/index.html (main @ e240fba)
+# Line numbers below are extract lines (L###), used as locations in the dossiers. SVG diagram labels at end.
+
+L   1  
+L   2  Atom Ultra 500 — Eventide Family Overview
+L   3  ← Back to Overview
+L   4  Product Family · Phone · Flagship
+L   5  Two radios.
+L   6  One phone.
+L   7  Atom's flagship tier adds a bigger Arc Druid class, UHE clocks up to 5.0GHz, and the signature DX suffix: dual Killer S1 controllers running independent quad-band WiFi 7 MLO stacks — 8 bands total.
+L   8  5.0
+L   9  GHz peak (P9 flagship)
+L  10  7
+L  11  cores on P7 (foldable)
+L  12  8
+L  13  WiFi 7 bands, DX suffix
+L  14  Tile Composition
+L  15  No Compute Tile, no Elementalist GPU, no Kache Kore
+L  16  2× Lunar Eclipse (UHE, 4.3-5.0GHz) + 5-8× Darkmont (LPE)
+L  17  P7 is a dedicated 7-core config (2 UHE + 5 LPE) tuned for foldables
+L  18  Bigger Arc® Druid class than Atom 500 + 2DKanvas
+L  19  LPNPU AI, 88 TOPS always-on
+L  20  No HNPU on this line
+L  21  LPDDR6X primary memory, higher capacity than Atom 500
+L  22  BionzXR + QuickSync ISP camera pipeline
+L  23  DX suffix: 2× Killer S1 controllers, independent quad-band MLO — 8 bands total, phone appears as two devices
+L  24  Built From
+L  25  Killer S1 
+L  26  →
+L  27  Arc Druid 
+L  28  →
+L  29  2DKanvas 
+L  30  →
+L  31  Thread Director 
+L  32  →
+L  33  Darkmont (LPE) 
+L  34  →
+L  35  The top phone tier — dual-ISP WiFi bonding is the signature, headline feature.
+
+## SVG diagram labels
+

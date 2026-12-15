@@ -16,7 +16,7 @@ Francis: read the V1 page and the surrounding V1 pages thoroughly; V1 outranks o
 - "512 shaders/core vs 256 in Xe2/Xe4E": Xe4E (Druid, 256/core) is right; Xe2 Battlemage is 128/core.
 - RTU5 "BVH4 ... instead of the industry-standard two": V2 is BVH8 + OBB; Xe2 is already 6-wide.
 - FOveros "3.2 TB/s bisection" vs hub 448 Tbps: V2 all-photonic ~1 Pbps, ~16 TB/s GPU bisection.
-- ZAM "2 dual-channel controllers, 5-6 TB/s" and "2 TB ZAM + 2 TB DDR6": V2 8 ZAM stacks ~42 TB/s, 1 TB ZAM (Francis) + DDR6.
+- ZAM "2 dual-channel controllers, 5-6 TB/s" and "2 TB ZAM + 2 TB DDR6": V2 8 ZAM stacks ~42 TB/s, 2 TB X9 ZAM (Francis: 256 GB/stack x 8, floorplan ruling) + DDR6 (+2 TB per V1 Elementalist vs +1 TB per V1 ZAM page: V1 internal conflict, awaiting Francis).
 - L3 24 MB/tile -> V2 512 MB stacked. L1 192 KB -> V2 1 MB L1/SLM per core.
 - Competitor table (RTX 5090, RX 9070 XT, Bolt Zeus, Adreno X2-90) needs the Rubin generation (RTX 6090 rumoured, R200) added.
 - "Synchronized display output" by the FOveros tile controller: per V2 rule, output belongs to the Eventide display tile.
@@ -25,3 +25,14 @@ Francis: read the V1 page and the surrounding V1 pages thoroughly; V1 outranks o
 - **Druid page:** says RTU5 uses "multi-level BVH4 traversal" (now BVH8 + OBB); XMX5 role text is fine.
 - **Eventide hub:** GPU lineup "RTU5 BVH4", "RT rays/clock +200%", E1080 card (800 GPix/s, 2,200 GT/s, 4 TMUs/core, ~16,958 TOPS/tile, "GPU boost clock 2.5 GHz"), FOveros text; per-SKU clocks now need the base/turbo/max/TVB/V8 columns.
 - **ZAM tile page:** "two dual-channel controllers, 2-3 TB/s each" (coordinator owns the memory-controller spec).
+
+## V1 content carried forward verbatim (audit batch 7, Dec 15)
+These V1 Elementalist lines were missing from the V2 docs. They stand as written unless a later V2 note says otherwise.
+- Xe5 core specs: "ROB depth 512 entries" (V2 adds OoO memory returns on top; the 512-entry ROB stays).
+- Gen-on-gen vs Xe2 (Battlemage): "Shader IPC +120% · Shaders per core +100% · FP32 throughput/W +85%". The +85% perf/W is V1's figure. It has not been re-derived for the V2 efficiency route (whole-chip.md).
+- XMX5 precision support: "... BF16 native · TF32 native · FP16 native · FP32 accumulate". TF32 stays native.
+- "Framework DirectML, OneAPI, ONNX" (also relevant to the driver thread).
+- FOveros 2.0 box: "GEN-ON-GEN vs EMIB (PRIOR GEN) · Tile-to-tile latency −65% · Bisection bandwidth +4× · Max tile count +2×". Any V2 latency-cut figure uses V1's −65%.
+- Shader Binary Prefetch: "SBP Stage 2 is therefore not SPE-exclusive: on tiers without SPE it falls back to idle LPE (Darkmont) cores."
+- Multi-tile: "This is not SLI. This is not CrossFire. This is one GPU, built from four tiles, with single-GPU programming semantics." V2's per-frame load balancing (multi-tile.md) is internal work distribution under one device, never "SFR" in page wording.
+- API: "DXR 1.2, Vulkan RT 1.4". The V2 API audit (DXR 2.0, Vulkan 1.4 / Roadmap 2026) supersedes these upward; they are not dropped.

@@ -1,5 +1,7 @@
 # XMX5: road to 100-120 PF FP4 dense on four tiles (Francis, Dec 15)
 
+> XMX5 count OPEN (audit G1, awaiting Francis): xve.md keeps 16 XMX5 per core (1:1 with XVEs); V1 TOPS math assumes 8 per core (1,760 per tile). TOPS below use the V1 1,760 basis and are not recomputed yet.
+
 Today: 1,760 XMX5 per tile, ~3,850 FP4 ops/clk each (V1's 16,958 TOPS/tile at 2.5 GHz), so ~67.8 PF dense / ~135.7 PF sparse on four tiles. Target: 100-120 PF dense (1.5-1.8x).
 
 ## Methods researched

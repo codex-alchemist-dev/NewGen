@@ -34,7 +34,7 @@ Result: ~300-375 W per tile at 2.5 GHz, so ~1.2-1.5 kW for four tiles.
 Dock budget at the same moment:
 - GPU, four tiles at 2.5 GHz: 1,200-1,500 W
 - CPU: 400-600 W at full Unleashed, shared under V8's rotating boost
-- ZAM: ~192 W at the DVFS operating point (floorplan thread's 323 W at 20 TB/s is still an open conflict with the coordinator)
+- ZAM: ~192 W at the DVFS operating point (CLOSED Dec 15: floorplan now models ~196 W at 20 TB/s, 1.2 pJ/bit)
 - Fabric: 10-80 W (attojoule stack)
 - NPUs, Kache, misc: ~100 W
 - Total: ~1.9-2.5 kW. It fits 2,000 W at the efficient end, and when the CPU and GPU do not both peak at once. That is what V1's Unleashed and V8 rotation already imply: a GPU-bound game does not also max every CPU core.

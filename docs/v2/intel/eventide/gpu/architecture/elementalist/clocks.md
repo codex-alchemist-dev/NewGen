@@ -20,7 +20,7 @@ Definitions (Intel CPU-style, applied to Elementalist):
 - **Turbo (all-core)**: HW Thread Director headroom above base from the live budget. E1080 x4 reaches ~2.6-2.75 GHz when the CPU is light. Small SKUs are not power-bound in the dock, so their all-core turbo is set by voltage and timing (~+10%).
 - **Max Turbo (favoured cores)**: Turbo Boost Max-style; best-binned Xe5 cores at light occupancy, or one or two busy E1080 tiles. up to ~+25% on small SKUs, capped ~3.8 GHz by 04A timing on the standard pipeline; E1080 flagship bin 4.0 GHz (see flagship rule).
 - **TVB**: Thermal Velocity Boost, +200 MHz on top of Max Turbo while the tile is below ~70 C.
-- **V8 HyperBOOST burst**: low-occupancy phases only (frame tail, barriers, small dispatches), ~2x base, capped at 6.0 GHz (the V1 P-core Max Turbo on the same node).
+- **V8 HyperBOOST burst**: low-occupancy phases only (frame tail, barriers, small dispatches), ~2x base, capped at 6.0 GHz on small SKUs and 6.2 GHz on E1080, below the 6.5 GHz CPU P-core peak (04A node doc moved it from V1's 6.0 GHz).
 - **Front-end domain**: command processor, geometry front end and raster setup, ~5-6 GHz on every SKU.
 - **Battery base** (separate row): guaranteed clock on battery / default power mode, ~80% of base.
 

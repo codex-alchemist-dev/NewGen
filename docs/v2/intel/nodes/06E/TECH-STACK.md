@@ -24,8 +24,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 ## Body bias and clocking
 
-**Adaptive body bias (ABB).**
-
+**Adaptive body bias (ABB).** Forward body bias on the always-on islands raises the threshold at light load, and reverse bias lowers it for bursts. Based on FD-SOI body biasing (22FDX).
 
 **Self-referenced Vt ladder.** A critical-path replica sets each path's body bias, so the threshold tracks the actual process corner. Per-cluster body bias raises the threshold in light phases and lowers it for turbo. Based on FD-SOI body bias (22FDX) and V1 Lunar Eclipse.
 
@@ -33,8 +32,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Resonant clock mesh.** LC-resonant clock distribution that recovers clock energy. V1 Lunar Eclipse.
 
-**Adiabatic clock lane.**
-
+**Adiabatic clock lane.** A clock lane that returns its charge to the resonant mesh instead of dumping it to ground, so each transition is partly recovered. Based on adiabatic logic research (2LAL, PFAL).
 
 **Resonant reset tree.** Reset is distributed on the resonant clock mesh, so it adds no separate power. Charge-recovering clocking for slow always-on blocks. Based on adiabatic logic research (2LAL, PFAL).
 
@@ -48,13 +46,13 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Private L1 and L2.** Lunar Eclipse's 128 KB private L1 and 3 MB private L2, on 06E. V1 Lunar Eclipse.
 
-**Wide structures at low power.**
+**Wide structures at low power.** The large reorder buffer, register file and predictor tables cost little power at low leakage and low supply voltage.
 
 **Ferro-gated read port.** The read port of the signature cell is gated by an Inversa, which lowers the bit-line swing a sense decision needs.
 
 **Charge-shared bit line.** Bit lines are precharged from charge recovered from the previous read.
 
-**Pulse-latched cold registers.** Cold-state registers hold their value in the ferroelectric polarization, which is bistable, so holding costs no current. Large reorder buffer, register file and predictor tables that cost little power at low leakage and low supply voltage.
+**Pulse-latched cold registers.** Cold-state registers hold their value in the ferroelectric polarization, which is bistable, so holding costs no current.
 
 ## Lithography and interconnect
 
@@ -68,8 +66,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Single-cycle wakeup and select.** Wakeup and select close in one cycle across the 9-wide window, because the efficiency clock leaves room for the full loop in one cycle.
 
-**Shallow front end.**
-
+**Shallow front end.** Fetch, decode and rename run in fewer stages, so a branch mispredict costs fewer cycles. Based on the 06E core pipeline.
 
 **Subthreshold predictor tables.** Branch predictor tables run in subthreshold, where slow reads stay off the critical path and cost little energy. A shorter fetch-to-rename pipeline, so a branch mispredict costs fewer cycles.
 

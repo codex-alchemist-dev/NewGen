@@ -83,6 +83,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
   - The subtitle and hero caches differ (26).
   - Locked parts print HyperBOOST (34).
   - i500 calls the GNA an "NPU" (20).
+- **Tile count check** (`skus/tile-count-check.md`): "Total Tiles on Package" rebuilds exactly on all 107 SKUs (12–24 tiles, 12–18 types). The overview's "12 Discrete Tile Domains" undersells the 18 types (TC-1, Extend).
 - **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
 
 ## Where it lives

@@ -58,6 +58,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | TD impact bases | `technology/td-impact-bases.md` | one-line basis for +48% PPW (~half the work moved), 97% retention (~9% power trim), −34% throttling (name the metric) |
 | Druid PPW | `gpu/10-druid-ppw.md` | D390 vs real B390 (R25): 2.24× FP32; +58% (full load) and 2.56× (efficiency peak) both Backed as two operating points |
 | SKU story check | `skus/sku-story-check.md` | headline vs own table on all 107 SKUs: 5 checks clean; mismatches SS-1 (Total Cache = L3 only, all 107), SS-2 (26), SS-3 (34), SS-4 (20) |
+| Tile count check | `skus/tile-count-check.md` | Total Tiles on Package rebuilt for all 107 (all match); 12–18 tile types, up to 24 tiles; TC-1 "12 Discrete Tile Domains", TC-2 SoRT, TC-3 Atom LPDDR counted |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

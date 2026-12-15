@@ -183,3 +183,9 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **SS-2 (L)** Subtitle cache (compute L3) ≠ hero cache (+LP L3) on 26 U/X SKUs (extends L13).
 - **SS-3 (L)** HyperBOOST printed in the subtitle of 34 locked SKUs (extends DN-4).
 - **SS-4 (L)** i500 headline says "NPU" TOPS, but its 4–5 TOPS is the GNA alone (20 SKUs).
+
+## TC: tile counts (skus/tile-count-check.md)
+
+- **TC-1 (L)** Overview "12 Discrete Tile Domains" vs 12–18 tile types per SKU (18 on U-HX/X).
+- **TC-2 (L)** SoRT is labelled "see separate tile" but isn't in the tile list (it is stacked on Klangkerne).
+- **TC-3 (L)** The Atom/Atom Ultra LPDDR6X module counts as a package tile ("zam" entry).

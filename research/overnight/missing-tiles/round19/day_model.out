@@ -1,0 +1,59 @@
+## Typical day (standby 17.0 h, light 3.5 h, camera 0.4 h, gaming 0.0 h, llm 0.6 h, nav 0.5 h, music 2.0 h; 20,000 LLM tokens)
+| Activity | Wh (V1) | share |
+|---|---|---|
+| light | 7.00 | 55% |
+| camera | 1.59 | 13% |
+| nav | 1.51 | 12% |
+| llm | 1.35 | 11% |
+| music | 0.90 | 7% |
+| standby | 0.32 | 3% |
+| gaming | 0.00 | 0% |
+| **Total** | **12.68** | 69% of 18.5 Wh |
+
+| Proposal | Wh/day | % of battery |
+|---|---|---|
+| XB6 Killer S1 -> Klangkerne direct audio (LP cores stay gated; NewGen headphones only) ((A, S)) | -0.500 | -2.70% |
+| C10 Event-sensor attention dimming (display off when not looked at, 5% of screen-on time) ((S)) | -0.228 | -1.23% |
+| CAM1 In-chassis camera ports (C-PHY) instead of USB4/TB-class sensor links (C-PHY ~2-3 pJ/bit at 15 Gbps (A)) | -0.224 | -1.21% |
+| H2 LPDDR6-PIM for on-device LLM decode (3B INT4) (memory term -70% (G vendor)) | -0.187 | -1.01% |
+| PH1+A2 Connected Standby floor via partial-array SR + MRAM retention + sensor hub (R7: 18.9 -> 10.2 mW) | -0.148 | -0.80% |
+| AUD1 Capture path beamform on GNA, not CPU ((A)) | -0.028 | -0.15% |
+| G1 On-die dual-frequency GNSS vs external module (R9: 15 mW continuous) | -0.005 | -0.03% |
+| ST1b Decoder IP for Druid-only SKUs (asset decompression) (R10: ~0.1 vs ~1.1 W while streaming) | -0.000 | -0.00% |
+| C10cost Event sensor always on (GenX320 ULP) (R18 (G)) | +0.001 | +0.00% |
+| OX3cost Gas sensor ULP (R17 (G)) | +0.003 | +0.01% |
+| **All proposals** | **-1.32** | -7.1% |
+
+V1 baseline 12.68 Wh -> with proposals 11.36 Wh. Battery left at bedtime: +5.82 -> +7.14 Wh. Equivalent extra screen-on light use: 39 min.
+
+## Heavy day (standby 14.5 h, light 3.5 h, camera 0.75 h, gaming 1.5 h, llm 1.0 h, nav 1.25 h, music 1.5 h; 60,000 LLM tokens)
+| Activity | Wh (V1) | share |
+|---|---|---|
+| gaming | 10.37 | 37% |
+| light | 7.00 | 25% |
+| nav | 3.78 | 14% |
+| camera | 2.98 | 11% |
+| llm | 2.61 | 9% |
+| music | 0.68 | 2% |
+| standby | 0.27 | 1% |
+| **Total** | **27.69** | 150% of 18.5 Wh |
+
+| Proposal | Wh/day | % of battery |
+|---|---|---|
+| H2 LPDDR6-PIM for on-device LLM decode (3B INT4) (memory term -70% (G vendor)) | -0.560 | -3.03% |
+| CAM1 In-chassis camera ports (C-PHY) instead of USB4/TB-class sensor links (C-PHY ~2-3 pJ/bit at 15 Gbps (A)) | -0.420 | -2.27% |
+| XB6 Killer S1 -> Klangkerne direct audio (LP cores stay gated; NewGen headphones only) ((A, S)) | -0.375 | -2.03% |
+| C10 Event-sensor attention dimming (display off when not looked at, 5% of screen-on time) ((S)) | -0.228 | -1.23% |
+| ST1b Decoder IP for Druid-only SKUs (asset decompression) (R10: ~0.1 vs ~1.1 W while streaming) | -0.150 | -0.81% |
+| PH1+A2 Connected Standby floor via partial-array SR + MRAM retention + sensor hub (R7: 18.9 -> 10.2 mW) | -0.126 | -0.68% |
+| AUD1 Capture path beamform on GNA, not CPU ((A)) | -0.053 | -0.28% |
+| G1 On-die dual-frequency GNSS vs external module (R9: 15 mW continuous) | -0.013 | -0.07% |
+| C10cost Event sensor always on (GenX320 ULP) (R18 (G)) | +0.001 | +0.00% |
+| OX3cost Gas sensor ULP (R17 (G)) | +0.002 | +0.01% |
+| **All proposals** | **-1.92** | -10.4% |
+
+V1 baseline 27.69 Wh -> with proposals 25.77 Wh. Battery left at bedtime: -9.19 -> -7.27 Wh. Equivalent extra screen-on light use: 58 min.
+
+LLM energy per token: V1 48.6 mJ, with H2 15.0 mJ (3B INT4, 4 pJ/bit LPDDR6X assumed).
+Display share: typical 6.85 Wh = 54% of the day; heavy 11.58 Wh = 42%.
+Without XB6 (ordinary Bluetooth headphones): typical -0.82 Wh (-4.4%); heavy -1.55 Wh (-8.4%).

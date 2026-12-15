@@ -11,6 +11,7 @@ Scope note: this log records discussion and decisions only. It carries no page s
 - **Cross-node stacking only:** 06E is not a stacking node. Only the 04A die may sit on a 06E base. Francis, Dec 15 (canon; README §4.7).
 - **Transistor name:** Inversa, replacing PolarFET. Francis, Dec 15. Renamed in PR 199.
 - **Resonant clock mesh:** tuned for the Lunar Eclipse core's moderate clock range, with per-cluster gating. Francis, Dec 15 (PR 206).
+- **Thread Director cores (eight) and IPU 8.2 on 06E:** moved to 06E. Francis, Dec 15, on a card (relayed by the coordinator). The card is not in the repo. The V1 IPU page still lists 14A-E.
 - **Energy figure:** published as a curve, not a single point. Francis chose this option, Dec 15 (ROUND2 §3).
 
 ## Proposed by coordinator, awaiting Francis

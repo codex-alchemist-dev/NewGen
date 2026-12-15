@@ -176,3 +176,10 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **RM-1 (data)** ZAM capacity scales with tier; bandwidth scales only with suffix (32 GB and 512 GB parts both get 3,713 GB/s).
 - **RM-2 (L)** DDR6 is flat per family: i500 256 GB on all tiers, Ultra 1 TB on all tiers (same as Xeon).
 - **RM-5 (L)** Atom Ultra's "L" RAM step is 1.57–1.67× depending on tier.
+
+## SS: SKU headline vs own table (skus/sku-story-check.md)
+
+- **SS-1 (M)** Hero "Total Cache" and "Total SRAM Cache" count L3 only and exclude L0–L2, on all 107 SKUs (X9: ~56 vs ~472 MB).
+- **SS-2 (L)** Subtitle cache (compute L3) ≠ hero cache (+LP L3) on 26 U/X SKUs (extends L13).
+- **SS-3 (L)** HyperBOOST printed in the subtitle of 34 locked SKUs (extends DN-4).
+- **SS-4 (L)** i500 headline says "NPU" TOPS, but its 4–5 TOPS is the GNA alone (20 SKUs).

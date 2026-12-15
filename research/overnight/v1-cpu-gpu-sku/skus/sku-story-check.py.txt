@@ -1,0 +1,38 @@
+import json,re
+from collections import defaultdict
+d=json.load(open('/tmp/work/skurows.json'))
+def num(s):
+    m=re.search(r'[\d,]+(?:\.\d+)?',s or ''); return float(m.group(0).replace(',','')) if m else None
+iss=defaultdict(list)
+for sku,x in d.items():
+    r={k.split(' ?')[0]:v for k,v in x['rows'].items()}; st=x['stats']; sub=x['sub']
+    turbos=[num(v.split('/')[1]) for k,v in r.items() if k.endswith('Base / Max Turbo') and '/' in v]
+    mt=max(turbos) if turbos else None
+    hero_mt=num(st.get('Max Turbo'))
+    if hero_mt!=mt: iss['A hero Max Turbo != highest class turbo'].append(f"{sku}: hero {hero_mt} vs table {mt}")
+    if sub and num(sub[1])!=hero_mt: iss['B subtitle up-to GHz != hero'].append(f"{sku}: {sub[1]} vs {hero_mt}")
+    v8=r.get('UHP V8 HyperBOOST (peak)')
+    if sub and sub[2]:
+        if v8 is None: iss['C subtitle HyperBOOST but no V8 row'].append(sku)
+        elif num(v8)!=float(sub[2]): iss['C subtitle HyperBOOST != V8 row'].append(f"{sku}: {sub[2]} vs {v8}")
+        oc=r.get('Overclocking','')
+        if oc.lower().startswith('no'): iss['D HyperBOOST in headline on a locked part'].append(f"{sku} (Overclocking: {oc[:40]})")
+    tc=num(r.get('Total Physical Cores'))
+    if num(st.get('Physical Cores'))!=tc: iss['E hero cores != table'].append(sku)
+    cls=sum(num(v) or 0 for k,v in r.items() if re.match(r'Total (UHP|DP|SPE|UHE|LPE) Cores',k))
+    if cls and cls!=tc: iss['F class sum != Total Physical Cores'].append(f"{sku}: {cls} vs {tc}")
+    ht=num(st.get('NPU AI TOPS'))
+    if x['badge'] and num(x['badge'])!=ht: iss['G badge TOPS != hero'].append(sku)
+    l3=num(r.get('L3 Total (all tiles)')) or 0; lp=num(r.get('L3 (LP Island, shared)')) or 0
+    if sub:
+        exp=l3 or lp
+        if num(sub[0])!=exp: iss['H subtitle cache != L3 row'].append(f"{sku}: {sub[0]} vs {exp}")
+    sram=num(st.get('Total Cache'))
+    tl=r.get('Total L0 / L1 / L2 (approx.)')
+    if tl:
+        parts=[num(p) for p in tl.split('/')]
+        l2mb=parts[2] if 'MB' in tl.split('/')[2] else parts[2]/1024
+        allsram=parts[0]/1024+parts[1]/1024+l2mb+l3+lp
+        if sram is not None and allsram>sram*1.05: iss['I hero "Total Cache" SRAM excludes L0-L2'].append(f"{sku}: hero ~{sram:g} MB vs L0-L3 sum {allsram:.0f} MB")
+for k in sorted(iss):
+    print(f"## {k} ({len(iss[k])})"); print("\n".join(iss[k]))

@@ -24,9 +24,21 @@ Each needs one sentence of basis to land. Below, each one is rebuilt from V1's o
 
 ## 34% throttling reduction
 
-- **G (page):** TD is proactive ("vs reactive throttling") at <100 ns. A reactive loop works on firmware or OS ticks, on the order of 1 ms (general knowledge).
-- **Gap:** "throttling" has no metric on the page. The number could mean time spent below base clock, the count of PROCHOT events, or the depth of clock drops.
-- **Basis line (suggested definition):** "34% less time spent below base clock in a 10-minute sustained run, vs the same silicon on a reactive firmware loop." Defining the metric is the Extend; the value can stay as V1 states it.
+**Named metric (proposed): Time Below Base (TBB).** TBB is the share of a 10-minute sustained all-core run during which any active core runs below its rated base clock. It is measured on the same silicon twice: once with HWTD proactive control, once with a reactive firmware loop. −34% means TBB falls by a third (for example 15% of the run → 10%).
+
+Basis, step by step:
+
+| Step | | Basis |
+|---|---|---|
+| A reactive loop sees a thermal or power excursion only after its sample tick, ~1 ms, and then drops a whole P-state step | G (general knowledge) | firmware/OS power-limit loops run at ms ticks; P-state steps are ~100 MHz |
+| HWTD decides in <100 ns, ~10,000× sooner, and its first move is migration or spreading across 5 classes and up to 4 Compute Tiles, not a clock cut | G (page) | TD page "<100ns", "thermal budget allocation", "Proactive thermal management vs reactive throttling" |
+| Throttle time has two parts: fast transients (load spikes shorter than the reactive tick plus its settling time) and slow saturation (the heatsink filling up) | S | standard split for sustained-load traces |
+| HWTD removes the transient part by acting before the excursion lands; slow saturation still needs a clock trim, and the 97% retention claim already budgets that at ~9% power | S | ties to the 97% line above |
+| So −34% TBB = transients are about a third of reactive throttle time | S | the one number that a measured trace would have to confirm |
+
+**Basis line:** "34% less time below base clock in a 10-minute sustained run. HWTD catches the fast spikes ~10,000× sooner than a reactive loop and moves work instead of cutting clocks; only slow heat soak still trims clocks."
+
+Mark: **Backed with a reading.** The page's own <100 ns and migration story produces the effect. The metric (TBB) and the one-third transient share are the parts the page would add.
 
 ## Summary
 
@@ -34,6 +46,6 @@ Each needs one sentence of basis to land. Below, each one is rebuilt from V1's o
 |---|---|---|
 | +48% PPW | ~half the work moved to 2.5× PPW classes | one-line workload mix |
 | 97% retention | ~9% power trim under a cube law | name the run length and chassis |
-| −34% throttling | proactive <100 ns vs ~ms reactive loop | name the metric |
+| −34% throttling | Time Below Base: transients ≈ 1/3 of reactive throttle time, removed by <100 ns migration | print the TBB metric |
 
 All three are **Backed with a reading**: V1's own class numbers and timing make each value reachable without any new hardware.

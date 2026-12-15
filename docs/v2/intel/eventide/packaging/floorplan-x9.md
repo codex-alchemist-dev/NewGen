@@ -224,3 +224,18 @@ This is within 0.5 °C of round 5 everywhere except the LP Island itself, which 
 | 2,000 W (normal dock) | 139.4 | 122.4 | 139.4 | 114.4 | 116.7 |
 
 Files: `out/round7/`.
+
+## 15. Round 8 (Dec 15): B3 with the final E1080
+
+- **E1080 final** (coordinator, from the Elementalist thread): a ~305 mm² 04A logic die (**17.5 × 17.5 mm**) hybrid-bonded onto a same-footprint 06E SRAM base die that holds L1/SLM, L2, cold registers and GRF-L4. It is modelled as one tile column: 92.5% of tile power in the logic die and 7.5% in the base die (`scenarios_x9.json` → `gpu` + `grfl4_each`, so tile totals are unchanged). A 400 mm² interim run was superseded and is not kept. `tiles_x9.json` gains a `footprint_mm2` override for stacked tiles.
+- The display tile is rotated in the west strip so both GPU columns are the same width; the GPUs sit 1 mm from each side edge, mirrored.
+- **Package: 58.1 × 71.9 mm (4,179 mm²)**, down from 4,574.
+- The 2,000 W total is now 1,967 W, because GRF-L4 is part of each GPU's 275 W instead of an extra 8 W per tile.
+
+| B3 r8 | Peak | GPU | CPU | ZAM | LP Island |
+|---|---|---|---|---|---|
+| Gaming 175 W | 80.5 | 79.5 | 80.5 | 77.7 | 79.4 |
+| CPU 175 W | 87.7 | 82.7 | 87.7 | 85.9 | 83.2 |
+| 2,000 W (normal dock) | 140.2 | 126.0 | 140.2 | 128.8 | 118.1 |
+
+The smaller package puts ZAM closer to the GPUs: 128.8 °C at 2,000 W on the normal dock plate, up from 114 °C. The chilled-loop fix has not been re-run for this package (round 5 B3: 77.7 °C). Files: `out/round8/`.

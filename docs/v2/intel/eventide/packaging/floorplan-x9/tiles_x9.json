@@ -121,6 +121,11 @@
      "sram_MB": 64,
      "sram_cell": 1.0,
      "note": "not stated on the page; RTX 5090 has 96 MB"
+    },
+    {
+     "what": "V2 kept additions (2x XMX5 depth, 8 tri/clk, ray sorting, DGF, decompression, confidential computing, partitioning)",
+     "logic_mm2": 30,
+     "anchor": "N4P"
     }
    ],
    "overhead": 1.15,
@@ -131,10 +136,12 @@
    ],
    "base_die": {
     "id": "grfl4",
-    "name": "GRF-L4 SRAM (V2, hybrid-bonded)",
-    "note": "capacity open; a full-footprint 04A SRAM die would hold ~3 GB"
+    "name": "06E SRAM base die (hybrid-bonded): L1/SLM, L2, cold registers, GRF-L4",
+    "note": "same 17.5x17.5 footprint under the logic die; ~7.5% of tile power"
    },
-   "note_stacked": "512 MB stacked L3 per tile (V2 kept) is a stacked die like GRF-L4, so it adds no footprint here"
+   "note_stacked": "512 MB stacked L3 per tile (V2 kept) is a stacked die like GRF-L4, so it adds no footprint here",
+   "footprint_mm2": 305,
+   "note_final": "Final (coordinator, Dec 15): ~305 mm2 04A logic die on a same-footprint hybrid-bonded 06E SRAM base die. Footprint 305 mm2."
   },
   "kachekore": {
    "name": "Kache Kore 4 GB bLLC",

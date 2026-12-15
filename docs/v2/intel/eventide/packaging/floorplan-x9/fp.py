@@ -40,6 +40,9 @@ def tile_area(t, cfg):
             a = p["fixed_mm2"]
         rows.append((p["what"], a)); tot += a
     tot *= t.get("overhead", 1.0)
+    if "footprint_mm2" in t:   # stacked tile: footprint is set by the top logic die (parts list = whole stack)
+        rows.append((f"STACK FOOTPRINT (logic die; parts above total {tot:.0f} mm2 across both dies)", t["footprint_mm2"]))
+        return t["footprint_mm2"], rows
     return max(tot, cfg.get("min_tile_mm2", 0)), rows
 
 def tile_box(t, area):
@@ -251,7 +254,7 @@ def cand_B3():
     north = Spread([L("compute", 0), V([L("threaddirector"), L("kanvas2d")]), L("compute", 1)], "kachekore", align="e")   # CPU 0 flush left, CPU 1 flush right
     south = Spread([L("compute", 2), L("gna"), L("compute", 3)], "kachekore", align="s")
     centre = V([top, H([L("druid"), L("klangkerne"), L("mfx")]), north, L("kachekore"), south], align="s")
-    wstrip = H([Gap(0.01, strip_h), L("display"), L("hnpu"), L("lpnpu"), L("lpisland")])   # NPU pair; LPNPU touches LP Island, which touches Kache   # LP Island touches Kache (Francis)
+    wstrip = H([Gap(0.01, strip_h), L("display", 0, True), L("hnpu"), L("lpnpu"), L("lpisland")])   # NPU pair; LPNPU touches LP Island, which touches Kache   # LP Island touches Kache (Francis)
     estrip = H([L("bionzxr"), L("ipu", 0, True), L("killers1", 1, True), Gap(0.01, strip_h)])   # BionzXR touches Kache
     west = V([L("gpu", 0), wstrip, L("gpu", 2)], align="e")
     east = V([L("gpu", 1), estrip, L("gpu", 3)], align="s")

@@ -91,10 +91,10 @@
     2
    ],
    "gpu": [
-    22.5,
-    22.5,
-    22.5,
-    22.5
+    20.81,
+    20.81,
+    20.81,
+    20.81
    ],
    "kachekore": 7,
    "lpisland": 1.5,
@@ -112,7 +112,7 @@
    "ipu": 0.0,
    "mfx": 0.2,
    "gna": 0.1,
-   "grfl4_each": 1.2,
+   "grfl4_each": 1.69,
    "fabric_base": 6.0,
    "zam_TBps": 1.5
   },
@@ -126,10 +126,10 @@
     28.5
    ],
    "gpu": [
-    1.5,
-    1.5,
-    1.5,
-    1.5
+    1.39,
+    1.39,
+    1.39,
+    1.39
    ],
    "kachekore": 8,
    "lpisland": 6,
@@ -147,7 +147,7 @@
    "ipu": 0.0,
    "mfx": 0.2,
    "gna": 0.1,
-   "grfl4_each": 0.1,
+   "grfl4_each": 0.11,
    "fabric_base": 5.0,
    "zam_TBps": 1.0
   },
@@ -161,10 +161,10 @@
     119
    ],
    "gpu": [
-    275,
-    275,
-    275,
-    275
+    254.38,
+    254.38,
+    254.38,
+    254.38
    ],
    "kachekore": 30,
    "lpisland": 8,
@@ -182,7 +182,7 @@
    "ipu": 2,
    "mfx": 1,
    "gna": 0.2,
-   "grfl4_each": 8,
+   "grfl4_each": 20.62,
    "fabric_base": 10,
    "zam_TBps": 20.0
   },
@@ -245,10 +245,10 @@
     119
    ],
    "gpu": [
-    275,
-    275,
-    275,
-    275
+    254.38,
+    254.38,
+    254.38,
+    254.38
    ],
    "kachekore": 30,
    "lpisland": 8,
@@ -266,7 +266,7 @@
    "ipu": 2,
    "mfx": 1,
    "gna": 0.2,
-   "grfl4_each": 8,
+   "grfl4_each": 20.62,
    "fabric_base": 10,
    "zam_TBps": 20.0
   },
@@ -280,10 +280,10 @@
     119
    ],
    "gpu": [
-    275,
-    275,
-    275,
-    275
+    254.38,
+    254.38,
+    254.38,
+    254.38
    ],
    "kachekore": 30,
    "lpisland": 8,
@@ -301,7 +301,7 @@
    "ipu": 2,
    "mfx": 1,
    "gna": 0.2,
-   "grfl4_each": 8,
+   "grfl4_each": 20.62,
    "fabric_base": 10,
    "zam_TBps": 20.0
   },
@@ -315,10 +315,10 @@
     119
    ],
    "gpu": [
-    275,
-    275,
-    275,
-    275
+    254.38,
+    254.38,
+    254.38,
+    254.38
    ],
    "kachekore": 30,
    "lpisland": 8,
@@ -336,7 +336,7 @@
    "ipu": 2,
    "mfx": 1,
    "gna": 0.2,
-   "grfl4_each": 8,
+   "grfl4_each": 20.62,
    "fabric_base": 10,
    "zam_TBps": 10.0
   },
@@ -350,10 +350,10 @@
     119
    ],
    "gpu": [
-    275,
-    275,
-    275,
-    275
+    254.38,
+    254.38,
+    254.38,
+    254.38
    ],
    "kachekore": 30,
    "lpisland": 8,
@@ -371,7 +371,7 @@
    "ipu": 2,
    "mfx": 1,
    "gna": 0.2,
-   "grfl4_each": 8,
+   "grfl4_each": 20.62,
    "fabric_base": 12,
    "zam_TBps": 42.0
   }
@@ -395,5 +395,6 @@
    "Lightmatter Passage M1000 (Apr 2025): 114 Tbps total optical"
   ],
   "v1_fabric_Tbps": 448
- }
+ },
+ "gpu_split_note": "Dec 15: E1080 = logic die + 06E SRAM base die. 'gpu' = logic-die watts (92.5% of tile), 'grfl4_each' = base-die SRAM watts (7.5%). Tile total unchanged (e.g. 275 W at 2,000 W)."
 }

@@ -36,5 +36,5 @@ Sys TOPS on the SKU pages = HNPU + LPNPU + GNA. It excludes the Elementalist (XM
 - X9 GPU TOPS prints 67,584 on the SKU but 67,830 on the lineup (GD-4: 9.6 vs 9.635 per unit).
 - E1080 SKU boost (2.30 / 2.45) sits below the lineup's 2.5–3.3 GHz. The reading is sustained in-package vs rated tile boost (`gpu/07-sku-clock-readings.md`).
 - I9 has an HNPU of 0 and Sys TOPS of 5, so it is the lowest-AI flagship despite costing more than C9. Its AI is Druid XMX4E only (AI-5/AI-6 context).
-- The 16K@1200 output holds only on X9 (and X7) (DI-1).
+- The 16K@1200 output holds on only 2 SKUs, X9-597HX and X9-599HKX (DI-1).
 - The Atom "ZAM GB/s" field is model-internal; its pages don't print bandwidth (ME-2).

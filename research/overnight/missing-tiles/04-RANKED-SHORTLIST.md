@@ -40,3 +40,15 @@ Not ranked, question for Francis: C12 automotive safety island (Ford is a member
 
 ## Naming
 No product names proposed; working labels only. Names are Francis's call.
+
+## Overlap with V2 thread work (read-only check of branch v2-docs, Dec 15 evening)
+I did not touch docs/v2. Reading it shows some candidates already have partial homes in V2 proposals or decisions. The coordinator should route these to those threads rather than treat them as new:
+| Candidate | V2 doc | Status there | What stays new here |
+|---|---|---|---|
+| C1 context engine | elementalist/xmx5.md: "Hardware-paged KV cache (PagedAttention-style page walker) + FP8/FP4 KV quantization", weight-stream engine, prefill/decode split | **KEPT by Francis (Dec 15), GPU only** | A shared Kache-side engine for HNPU/LPNPU/Druid too; importance eviction; decay-aware refresh on the IGZO gain-cell tier. Reframe C1 as "extend Elementalist's kept paged KV to the whole package". |
+| A4 power delivery | nodes/06E TECH-STACK + ROUND2: "On-die regulator per island" (FIVR precedent); foveros-2 PROPOSED: per-tier switched-capacitor regulators in backside metal | proposed, awaiting Francis | The high-current layer: dock 48/12 V input, ~2,400 A vertical conversion, efficiency → heat numbers, gating the big bank in Supersaver. Complements both. |
+| A3 lifecycle monitor | nodes/04A ROUND3-PROPOSALS item 39: "Ageing and droop monitors guarding Frame-Time Lanes" (Razor, silicon odometers) | proposed | Package-wide in-field scan + health log + healthiest-octet V8 + PQ-signed health (06 #4, #7). |
+| A8 / C4 network + CXL | nodes/14A-E tech-roster P8: 224G SerDes for UALink/Ultra Ethernet, 64G PHY for PCIe 6.0/CXL 3.0/56G Ethernet on the I/O tile | proposed | Mostly covered there as PHYs; what stays is the RDMA/NIC logic and CXL memory-tier role. |
+| C3 photonic external I/O | foveros-2 PROPOSED items 2 and 10: external laser module (ELSFP) at the faceplate, edge-coupler array | proposed | Those bring LASER LIGHT IN. C3 sends DATA OUT (dock/multi-package link). Related, not the same; same fibre/edge-coupler hardware could serve both. |
+
+Note on numbers: my C1/C5 models use V1's ZAM 6 TB/s. The Elementalist and floorplan threads use ~20 TB/s (X9) and 42 TB/s peak as kept V2 inputs; at those rates every tok/s figure in deep/C1 scales up ~3.3-7×, and the relative gains are unchanged.

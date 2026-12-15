@@ -103,3 +103,9 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - ME-3 (Note for DM-7) Elementalist gives each GPU tile "a new 24 MB tile-level L3" (L429–L430, table "L3 per tile 24 MB (new)"). The tile-catalog's "per-tile 24MB L3 slice" on the CPU Compute Tile matches the GPU tile figure, not the CPU pages' 12 MB.
 - ME-4 (Medium) ZAM bandwidth: Elementalist "2–3 TB/s per controller · 5–6 TB/s total" and overview "5–6 TB/s effective". Generator: 5,500 × (0.5 + 0.5·tdpMult) GB/s, so every non-HKX SKU sits below 5 TB/s (3,575 on V, 3,713 on U, 4,125 on H, 4,730 on HF, 4,813 on HX, 5,088 on HK and DX). Only HKX reaches 5.5 TB/s.
 - DM-11 (Low) X-line prints "2× X1 chips (8 bands total)" but the die-map draws one Killer S1 tile; the model comment calls this deliberate ("X-line's dual-chip claim stays text-only"). See skus/model-intent-notes.md.
+
+## AI TOPS precision (details in `ai/tops-precision.md`)
+- AI-1 (Medium) System TOPS totals (344 / 352) add INT2 HNPU TOPS to LPNPU and GNA TOPS of unstated precision.
+- AI-2 (Medium) At INT4 the "primary" HNPU (180) is ~3× below the always-on Druid D390 (~553 INT4).
+- AI-3 (Low) Elementalist/E-series/D-series TOPS (except D390) have no stated precision.
+- AI-4 (Medium) Copilot+ "6.4× minimum 40 TOPS" uses the INT2 figure; Microsoft's bar is INT8, where the HNPU is 120 TOPS (3×).

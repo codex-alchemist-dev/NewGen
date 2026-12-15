@@ -33,6 +33,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Die-map | `die-map/die-map.md`, `die-map-areas-table.md`, `.csv` | tile list rule, rendered mm² per tile for all 107 SKUs, package fit, DM-1…DM-10 |
 | Prices | `prices/prices.md` | MSRP formulas, family ranges, PR-1…PR-5 |
 | Framing | `FRAMING.md` | every page's eyebrow, tagline, badges and stats, verbatim, in one file |
+| AI TOPS | `ai/tops-precision.md` | precision of every TOPS figure, where mixed precisions are summed |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

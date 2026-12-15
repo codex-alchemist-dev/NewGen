@@ -1,0 +1,37 @@
+{
+ "S0": {
+  "title": "B3 as locked (no new stacks)",
+  "saved_mm2": 0.0,
+  "note": "baseline"
+ },
+ "S1": {
+  "title": "S1 Kache Kore under the CPU block (2 SRAM tiers, 226 mm\u00b2 footprint)",
+  "saved_mm2": 413.6,
+  "note": "Kache 414 mm\u00b2 as 2 tiers under the 226 mm\u00b2 CPU block"
+ },
+ "S2": {
+  "title": "S2 Kache Kore as 4 SRAM tiers, one under each E1080 (103 mm\u00b2 each)",
+  "saved_mm2": 413.6,
+  "note": "Kache split 4 ways, each quarter one SRAM tier under an E1080 (under its 06E SRAM base)"
+ },
+ "S3": {
+  "title": "S3 CPU compute split across 2 logic tiers (60/40, hot tier on top)",
+  "saved_mm2": 85.4,
+  "note": "each compute tile 42.7 -> 21.4 mm\u00b2 footprint"
+ },
+ "S4": {
+  "title": "S4 E1080 logic split across 2 tiers on its SRAM base (60/40, hot tier on top)",
+  "saved_mm2": 610.0,
+  "note": "each E1080 305 -> 152.5 mm\u00b2 footprint (3 tiers: 06E SRAM base, 04A logic, 04A logic)"
+ },
+ "S1b": {
+  "title": "S1b Kache Kore under the CPU rows in place (2 SRAM tiers, 221 mm\u00b2); old Kache slot = blank Si",
+  "saved_mm2": 413.6,
+  "note": "Kache as 2 tiers under the two CPU rows (221 mm\u00b2), CPU tiles not moved"
+ },
+ "S2b": {
+  "title": "S2b Kache Kore as 4 SRAM tiers under the E1080s; old Kache slot = blank Si",
+  "saved_mm2": 413.6,
+  "note": "as S2 but CPU tiles not moved"
+ }
+}

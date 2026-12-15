@@ -2,6 +2,15 @@
 
 Nothing here is decided. Each question names the V1 conflict it comes from (see `INCONSISTENCIES.md`).
 
+**Refresh (Dec 15, 22:05Z).** The 53 questions now group as follows:
+- **Settled in V2:** 17, 34, 40, 46, 52.
+- **Partly settled in V2:** 20, 21.
+- **Open in V2:** 13 (merged with 51).
+- **Research context gathered:** 2, 4, 5, 6, 7, 15, 18, 30, 31 (table at the end).
+- **Still open with no coverage:** everything else.
+
+V2 status comes from the project's V2 memory notes, not from reading v2-docs (blocked for this thread). The coordinator will verify it in the morning. Duplicates: 13 = 51 (merged); 33 is EXTEND-LEDGER #1; 4 is EXTEND-LEDGER #16.
+
 ## CPU cores
 
 1. **First assignment** (H3): is the first-choice class UHE (Lunar Eclipse "Class 0") or LPE (Darkmont "handles everything first")? Or does the AFFINITY profile decide (Supersaver = LPE first, Balanced = UHE first)?
@@ -19,18 +28,18 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 ## GPU
 
 12. **Canon GPU lineup** (H1): overview E/D tables, or the SKU generator's per-tier models? Add E980/D330/D360, or rename SKU GPUs to existing models?
-13. **XMX5 uplift** (M5): 2× vs XMX4E, 4.4× vs XMX2, or state the chain?
+13. **XMX5 uplift** (M5): 2× vs XMX4E, 4.4× vs XMX2, or state the chain? (Merged with 51.) → **Open in V2**: XMX5 TOPS basis and the FP4 vs INT4 headline are awaiting Francis.
 14. **TOPS vs clock** (L12): should each E-model's TOPS scale with its boost clock?
 15. **Druid floor** (M8): 3 W for D390 only, with lower floors for D380/D310?
 16. **Druid RT "first"** (R11): reframe as "first on an always-on 06E GPU"?
-17. **2DKR scan-out** (H8, M22): 2DKR or the Display Engine? (V2 floorplan already chose no scan-out on 2DKR.)
+17. **2DKR scan-out** (H8, M22): 2DKR or the Display Engine? (V2 floorplan already chose no scan-out on 2DKR.) → **Settled in V2**: no GPU (Elementalist, Druid, 2DKR) has a display engine; the display engine is its own tile.
 18. **XeSS** (M16, M17): who runs it (XMX5, HNPU, split) and is the headline 4× or 7×? What runs it on parts with no Elementalist/HNPU?
 19. **APIs** (M10): DirectX 13 / OpenCL 3.1 / XeSS 5.0 (overview) or DX12U / OpenCL 3.0 / XeSS 3 (SKU sheets)?
 
 ## Memory and platform
 
-20. **Max memory** (H2): 2 TB, 3 TB or 4 TB for X9? ZAM 1 TB or 2 TB max?
-21. **ZAM name** (H7, R13): Z-Angle Memory (real Intel name, already used on Elementalist/families) or Zettascale Attached Memory?
+20. **Max memory** (H2): 2 TB, 3 TB or 4 TB for X9? ZAM 1 TB or 2 TB max? → **Partly settled in V2**: ZAM 2 TB (Francis approved, Dec 16). The DDR6 +1 vs +2 TB question is still open in V2.
+21. **ZAM name** (H7, R13): Z-Angle Memory (real Intel name, already used on Elementalist/families) or Zettascale Attached Memory? → **Partly settled in V2**: V2 uses Intel's real ZAM as the basis, so it reads as Z-Angle Memory; the name itself isn't recorded as decided.
 22. **Kache Kore per tier** (M4): fixed 4 GB everywhere (arch pages) or 0.5–4 GB by tier (SKUs)? 8 ns or 9 ns?
 23. **NPU headline** (M20): 256 / 344 / 352 TOPS?
 24. **OS name** (L15): Alloy OS, Eventide OS, or NewGen's custom OS?
@@ -48,7 +57,7 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 
 ## Thread Director / AFFINITY
 33. **X9 core count** (TD-1): 376 (generator) or 372 (TD page)?
-34. **TD node** (TD-4): 04A or 14A-E?
+34. **TD node** (TD-4): 04A or 14A-E? → **Settled in V2**: Thread Director on 06E (Francis card).
 35. **Performance+ and Casual** (TD-10): real profiles, or TD-page-only wording?
 36. **Core i500 scheduling** (TD-2, TD-5): how do MESH/BVH and the LPNPU co-pilot work without LP Island or LPNPU?
 37. **AFFINITY bands** (TD-7, TD-12): are the overview's "Typical TDP" bands X9-only?
@@ -56,7 +65,7 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 ## Die-map
 38. **Package vs tiles** (DM-1, DM-2): do the stated package sizes have to hold every drawn tile?
 39. **Stated die areas** (DM-3): should the die-map use Klangkerne 18, BionzXR 42, 2DKanvas ~4 mm²?
-40. **Compute Tile L3** (DM-7): 12 or 24 MB per tile?
+40. **Compute Tile L3** (DM-7): 12 or 24 MB per tile? → **Settled in V2**: 24 MB L3 (floorplan rules).
 41. **Class names** (DM-9): DP = Dense Performance or Data Path? SPE = Spatial Processing Engine or Scalar Parallel Engine?
 
 ## Prices
@@ -67,12 +76,12 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 
 44. **V8 on locked SKUs** (DN-4): 34 locked SKUs print a V8 HyperBOOST clock. Show V8 only on K (unlocked) parts?
 45. **DP vs UHP single-thread** (DN-1): DP comes out at 1.41× and UHP at 1.39× PTL at turbo. Claim DP as "fastest sustained ST", or is UHP meant to lead without V8?
-46. **SKU GPU clock label** (GD-2, GD-6; gpu/07): label the SKU figure as the sustained in-package clock and the lineup figure as the rated boost?
+46. **SKU GPU clock label** (GD-2, GD-6; gpu/07): label the SKU figure as the sustained in-package clock and the lineup figure as the rated boost? → **Settled in V2**: Elementalist clock spec sheet (base 2.5 / all-core turbo / max turbo / TVB / V8).
 47. **Display ladder** (DI-1): should "16K@1200 / 6 displays" depend on the number of Elementalist tiles, when the display engine is its own tile?
 48. **ZAM bandwidth vs capacity** (RM-1): bandwidth follows suffix only. Should it also scale with capacity (stack count)?
 49. **Core Ultra halo** (PW-1, naming story): add a U-line HKX (E1080 + Unleashed)?
 50. **XMX4E / LPNPU build** (efficiency/backing-routes.md): is the CIM-style weight-stationary route acceptable as the story behind 553 TOPS @ 3–5 W and 88 TOPS @ <1.4 W?
-51. **XMX5 basis** (gpu/09-second-sweep.md SW-2): should the "+340% AI TOPS/unit vs Xe2" and "2× vs XMX2/XMX4E" lines state precision and sparsity, and should the baseline be XMX4E (text) or XMX2 (badge)?
+51. **XMX5 basis** (merged into 13; gpu/09-second-sweep.md SW-2): should the "+340% AI TOPS/unit vs Xe2" and "2× vs XMX2/XMX4E" lines state precision and sparsity, and should the baseline be XMX4E (text) or XMX2 (badge)?
 52. ~~**Xe5 L1** (SW-1)~~ **Settled in V2**: 1 MB L1/SLM per Xe5 core (Francis, Elementalist V2).
 53. **SPE FMA ports** (cpu/10-spe-avx512-flops.md): 1 or 2 512-bit FMA per SPE? That sets X9 AVX-512 at 16.6–66.4 TFLOPS FP32.
 

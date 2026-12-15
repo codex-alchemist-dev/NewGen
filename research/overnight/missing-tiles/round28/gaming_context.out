@@ -1,0 +1,17 @@
+# Round 28 gaming context
+
+Heavy day with all proposals: 24.1 Wh vs 18.5 Wh pack -> over by 5.6 Wh. Gaming is 10.4 Wh of it (1.5 h x 6.91 W).
+(1) Gaming SoC watts that would fit 1.5 h: 1.29 W (vs 5.0 W assumed; -74%).
+(2) Gaming time that fits at 5.0 W SoC: 42 min.
+(3) Gaming time that fits at V1's ~3 W D390 cap + ~1 W rest-of-SoC (A): 49 min.
+
+## Generic lever arithmetic (illustrative multipliers, A; not Druid proposals)
+| Levers applied | Druid W | NPU W | Rest of SoC W | SoC total | Fits 1.5 h? | Minutes that fit |
+|---|---|---|---|---|---|---|
+| V1-ish baseline (Druid at ~3 W cap) | 3.00 | 0.00 | 2.00 | 5.00 | no | 42 |
+| Frame cap 90 -> 60 fps (V1 VRR + TD DVFS pre-scale exist) | 2.01 | 0.00 | 1.70 | 3.71 | no | 51 |
+| Render at ~0.5x pixels + temporal upscale (upscaler home on Atom: unstated in V1) | 1.80 | 0.20 | 1.90 | 3.90 | no | 50 |
+| Both of the above | 1.20 | 0.20 | 1.60 | 3.00 | no | 59 |
+| Both + 2x frame generation (render 30, show 60) | 0.66 | 0.35 | 1.40 | 2.41 | no | 67 |
+
+Display alone is 2.25 Wh of the gaming block; Wi-Fi + streaming 0.61 Wh.

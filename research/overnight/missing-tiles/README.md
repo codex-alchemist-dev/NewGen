@@ -87,3 +87,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round25/`: panel-watt sensitivity of the day budgets, `panel_sensitivity.py/.out`, `37-PANEL-WATT-SENSITIVITY.md`.
 - `round26/`: radio energy from the SoC side (R1-R3), `radio_model.py/.out`, `38-RADIO-ENERGY-SOC.md`.
 - `round27/`: energy-lever map per product, `lever_map.py/.out`, `39-ENERGY-LEVER-MAP.md`.
+- `round28/`: phone gaming energy context for question 14 (no Druid proposals), `gaming_context.py/.out`, `40-PHONE-GAMING-CONTEXT.md`.

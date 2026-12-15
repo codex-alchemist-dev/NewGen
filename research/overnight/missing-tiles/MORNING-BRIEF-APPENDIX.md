@@ -239,3 +239,6 @@ V1 gives the S1 link intelligence (AI LinkBoost, Killer Prioritization Engine, F
 
 ## Round 27: energy-lever map (`round27/39-ENERGY-LEVER-MAP.md`)
 All proposals together: phone typical 69 -> 54 %, phone heavy 150 -> 130 %, 594H work 90 -> 73 %, 594H heavy 125 -> 106 %, X9 133 -> 99 % of the pack (X9 fits only with panel <= ~4 W; ~103 % without speculative items). Memory leads on laptops/X9, ties display on the phone. Panel watts per SKU is the input that moves most verdicts. Round 24 display items alone: ~10 % of display energy.
+
+## Round 28: phone gaming context for question 14 (`round28/40-PHONE-GAMING-CONTEXT.md`)
+Context only, no Druid proposals (Druid V2 is Francis's topic). V1: phone D390 "max ~3W active"; Druid page "Min active 3W (single EU)"; XeSS on HNPU, and Atom has no HNPU, so the phone's upscaler home is unstated. Heavy day with all proposals is 5.6 Wh over; fitting 1.5 h of gaming needs ~1.3 W SoC. Existing lever types (frame cap, upscale, frame gen) reach ~2.4 W = ~67 min. So question 14 is a framing call: on-battery gaming profile with stated session length, charger gaming, or a bigger pack.

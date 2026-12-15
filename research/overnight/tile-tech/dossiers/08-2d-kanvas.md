@@ -25,7 +25,7 @@ Overnight research dossier, product research only. **G** grounded, **S** specula
 
 **K6 · Fluid Layer blending (S, NewGen lineage).** A smooth-min (metaball) blend between up to N layer masks so liquid "drip out / drain back" transitions, like NewGen's own Ferrofluid UI, render in hardware at constant cost instead of on a GPU. Cheap: per-pixel smooth-min of a few distance fields.
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | K1 | Glass Unit | S (G math) | Strong, modern UIs need it |

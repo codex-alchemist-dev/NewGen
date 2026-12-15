@@ -50,7 +50,7 @@ V1 already says ZAM is near-memory with compute logic. Real HB3DM has a logic ba
 
 **Invention Z7 · Class-of-service channels (S).** V1's per-tile priority extended to a fixed latency lane for display, audio and HWTD traffic so a 4×E1080 frame can never starve Klangkerne or scan-out (matches V1's "Intel Need Technologies" QoS idea on the I/O tile).
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | — | 256 GB/stack vs first real HB3DM 10 GB; Intel targets 512 GB/chip | finding | Stretch, but on Intel's roadmap |

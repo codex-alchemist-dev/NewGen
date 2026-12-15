@@ -39,7 +39,7 @@ Overnight research dossier, product research only. **G** grounded, **S** specula
 
 **P5 · Shared-cache side-channel fence (S).** Tie PSM domains to Kache Lanes (04 dossier K2) so different security domains never share Kache ways, the cache-level counterpart of the kept domain-isolated CPU predictors.
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | W1 | Wi-Fi 8-ready | G | Strong |

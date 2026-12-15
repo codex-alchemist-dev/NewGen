@@ -32,7 +32,7 @@ Overnight research dossier, product research only. **G** grounded, **S** specula
 
 **D5 · Inherited from Elementalist (not new, list only):** dynamic register pool (Apple Dynamic Caching equivalent), per-shader gating is Druid's own V1 idea that Elementalist adopted.
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | D1 | Tile Memory mode | G | Strong on Atom, medium on Core |

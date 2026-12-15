@@ -49,7 +49,7 @@ IGZO 2T0C retention is ~10³ s (imec). DRAM needs refresh every 32–64 ms. So t
 
 **Invention K6 · Compressed residency (S, grounded parts).** Base-Delta-Immediate style compression on the IGZO tiers for GPU and NPU data (published compressed-cache work commonly reports 1.5–2× effective capacity on compressible data). "4 GB" stays the physical figure; effective capacity is a separate line, if Francis wants it.
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | K1 | Sector Tags + Tag Lens | S (G parts) | Strong, it is required for ~8 ns at 4 GB |

@@ -42,7 +42,7 @@ Overnight research dossier, product research only. **G** grounded, **S** specula
 
 **IO5 · Need Technologies on the photonic fabric (S).** Extend V1's 5-tier QoS from the I/O tile to every on-package flow (display, audio, HWTD control first), matching ZAM class-of-service lanes (05 dossier Z7).
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | — | Page math (18.1 Tbps, 3.07 Tbps/dir, 6 × 16-bit) | finding | Fix at page time |

@@ -45,7 +45,7 @@
    - The leftover process offset is trimmed once at test, then re-trimmed occasionally, with a non-volatile ferroelectric (BTO) or phase-change trim that holds at zero static power.
 3. **Result:** ~0.2–1.6 fJ/bit of tuning, which leaves the 10 fJ/bit budget for the modulator and receive path. Rings stay on-resonance while dark, so wake from the LP-only dark mode needs no re-lock search.
 
-- **Verdict: STRONG (enabler).** Grounded: athermal claddings, BTO trimmers and comb locking are all demonstrated. Integrating all three is the speculative part. This adds to the decided budget and makes it hold.
+- **Verdict: PROPOSED (strong, enabler).** Grounded: athermal claddings, BTO trimmers and comb locking are all demonstrated. Integrating all three is the speculative part. This adds to the decided budget and makes it hold.
 
 ### F2 · Topology Profiles: optical circuit reconfiguration per AFFINITY profile
 - **Idea:** the fabric's circuit-mode switches (V2 router "0 ns circuit") get preset wavelength and route maps per AFFINITY profile:
@@ -54,19 +54,19 @@
   - **Battery:** LP Island↔Kache only, everything else dark.
 - **Mechanism:** HWTD switches profile maps in about 1 µs (thermo-optic switch); MEMS would be ms, which is too slow.
 - **Based on:** Google Apollo OCS and the Lightmatter Passage reconfigurable interposer.
-- **Verdict: KEEP (medium).** It reuses AFFINITY and HWTD. No new tile.
+- **Verdict: PROPOSED (medium).** It reuses AFFINITY and HWTD. No new tile.
 
 ### F3 · Comb Clock: the comb laser as the package time base
 - **Idea:** the comb's repetition rate is an ultra-low-jitter reference. Distribute it as the forwarded clock on every link, so receivers need no clock-data recovery (CDR) and no lock time.
 - **Side benefits:** one global timestamp domain for the kept end-to-end latency timestamps, and the V8 firing windows can align across tiles.
 - **Based on:** optical clock distribution research and forwarded-clock links (UCIe also forwards its clock).
-- **Verdict: KEEP (medium).** It complements the decided "receiverless" path.
+- **Verdict: PROPOSED (medium).** It complements the decided "receiverless" path.
 
 ### F4 · Spare Colours: wavelength sparing for yield and aging
 - **Idea:** each bank carries 1–2 spare comb lines and spare rings. A lane with a failing ring or modulator is remapped to a spare colour at boot or at runtime, by HWTD.
 - **Cost:** about 3–6% extra rings.
 - **Benefit:** fabric yield no longer hinges on 30k+ rings all passing.
-- **Verdict: KEEP.** Standard redundancy practice, applied per wavelength.
+- **Verdict: PROPOSED.** Standard redundancy practice, applied per wavelength.
 
 ### F5 · Comb standby
 - **Problem:** a Kerr soliton comb takes ms to s to re-form. A fully off comb would break the <1 µs wake the V1 AFFINITY story implies.

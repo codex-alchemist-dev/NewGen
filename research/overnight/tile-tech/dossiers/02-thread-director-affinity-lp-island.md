@@ -59,7 +59,7 @@ V1 facts: 06E, UHE + LPE, 8 MB shared L3, "Compute Tile fully powered off" for a
 
 **Invention L2 · Island Mailbox (S).** Direct hardware mailboxes from Klangkerne, GNA, LPNPU, Killer S1 and the Display Engine into LPE cores (UINTR-style), so an audio buffer refill or a notification wakes exactly one Darkmont core without an interrupt controller round trip. Ties into Ember Link.
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 
 | # | Item | Type | Strength |
 |---|---|---|---|

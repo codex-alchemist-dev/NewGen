@@ -47,7 +47,7 @@
   | 250 Hz, 30×30×10 m | 1.2 M | 46 | 9.6 MB | ~41 mW |
   | 400 Hz, 30×30×10 m | 4.9 M | 300 | 39 MB | ~270 mW (too much; geometric rays already cover this band) |
 
-- **Verdict: STRONG.** (CACTI check C4: 4.9 MB local SRAM would take ~0.8–1.7 mm², 11–24% of the SoRT die, so streaming from Kache is the default.) The 200 Hz room window costs about 4% of Klangkerne's 412 mW peak.
+- **Verdict: PROPOSED (strong).** (CACTI check C4: 4.9 MB local SRAM would take ~0.8–1.7 mm², 11–24% of the SoRT die, so streaming from Kache is the default.) The 200 Hz room window costs about 4% of Klangkerne's 412 mW peak.
   - State can stream from Kache at ~25 GB/s, so it needs little or no new local SRAM. That is consistent with V1's "one cache, one exception" rule.
   - Retires Debt 01 for dynamic scenes and shrinks Debt 02. Tiefton biquads become the output format the Wave Lane fits each block.
 - **Based on:** FDTD/ARD room acoustics, and Project Acoustics (which bakes the same physics offline).
@@ -58,12 +58,12 @@
   - The TE gets a voxel-DDA traversal mode alongside BVH.
 - **Why it works:** above ~1.4 kHz the wavelength is under 0.25 m, where fine geometry matters less to the energy response. Below that, the Wave Lane handles it.
 - **Scale:** a 30 m window at 0.25 m is 576 k voxels, about 432 KB at 6 bits. That is trivial.
-- **Verdict: KEEP (medium).** Needs an AcoustX v1.3 hook (`acxSceneNotifyDestruction`).
+- **Verdict: PROPOSED (medium).** Needs an AcoustX v1.3 hook (`acxSceneNotifyDestruction`).
 
 ### S3 · Motion Cue: front/back disambiguation from head micro-motion (Debt 03)
 - **Idea:** the BDU already re-forks per head pose, and the 6.4 ms motion-to-ear latency is below the ~30–60 ms threshold for dynamic-cue integration. Add a small listener-motion-coupled ITD-rate emphasis: a slight gain on dITD/dθ for sources near the cone of confusion.
 - **Why:** humans resolve front/back confusion by how the cues change as the head turns, not by the static HRTF.
-- **Verdict: KEEP as an option** (user-selectable, off for reference/studio).
+- **Verdict: PROPOSED as an option** (user-selectable, off for reference/studio).
   - Grounded in psychoacoustics. The size of the gain needs listening tests.
   - Complements the photogrammetry layer and does not replace it.
 
@@ -74,13 +74,13 @@
   - Mixed-reality sources that sound like they are in your room.
   - The same fitted model feeds Tiefton.
 - **Cost:** one IR measurement takes about 1 s. Fitting is a small least-squares problem (48 materials × 8 bands) and runs on LPNPU/CPU in well under a second.
-- **Verdict: KEEP.** Real precedent: Trueplay and Room-Aware EQ.
+- **Verdict: PROPOSED.** Real precedent: Trueplay and Room-Aware EQ.
 
 ### S5 · Sweet Spot Follow: head-tracked crosstalk cancellation on laptop speakers
 - **Idea:** Hallraum gains a head-tracked crosstalk-cancellation filter stage, so full binaural rendering (UTD and BDU output) reaches the listener over the built-in speakers rather than only headphones.
   - Head position comes from the IPU (webcam pose), at ~1 mW on the always-on path.
 - **Why:** BACCH and Apple's laptop spatial audio prove the effect. Head tracking removes the narrow sweet spot.
-- **Verdict: KEEP (strong for the laptop SKUs).**
+- **Verdict: PROPOSED (strong for the laptop SKUs).**
 
 ### Rejected in loop
 - Sharing GPU RTUs: V1 already rejected it, for reasons on the record.

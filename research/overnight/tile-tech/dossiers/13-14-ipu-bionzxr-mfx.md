@@ -48,7 +48,7 @@ V1's "World-First AV2 encode" now has a finished real spec to point at (G).
 
 **M2 · AV2 film-grain and HDR metadata in hardware (G).** AV2 carries film-grain synthesis and HDR metadata; synthesizing grain at decode lets streams ship smaller. Pure codec-completeness item.
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | I1 | PCIe tether | G/S | Strong, numbers show 3× |

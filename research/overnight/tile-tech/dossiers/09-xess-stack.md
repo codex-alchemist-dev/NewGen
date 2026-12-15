@@ -42,7 +42,7 @@ Rough model: a frame-generation network costs on the order of a few hundred GOPs
 ### Loop 3 · Where it runs
 V1 places XeSS on "HNPU XMX5" while the Elementalist thread kept frame gen on XMX5 inside the rendering GPU. Both work physically: a 4K RGBA16F frame is ~66 MB; even 4 buffers at 120 fps ≈ 32 GB/s, a sliver of the photonic fabric. Suggested split for Francis: upscaling + frame gen on the GPU's XMX5 (lowest latency), HNPU runs XeLL edge regeneration and ray regeneration when GPU XMX5 is saturated, XMX4E on battery. This is a reconciliation note, not a ruling.
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | — | V1 4× MFG now below DLSS 4.5 6× | finding | Raise ceiling in V2 |

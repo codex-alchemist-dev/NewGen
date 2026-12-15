@@ -51,7 +51,7 @@ LLM decode is bandwidth-bound. 13B INT4 ≈ 6.5 GB of weights per token. HNPU co
 
 **N8 · Anti-spoof voice ID (S).** Liveness/anti-replay model on GNA for Speaker ID, results signed into the PSM tile so voice can be a real authentication factor.
 
-## Verdicts
+## Verdicts (proposals, Francis decides)
 | # | Item | Type | Strength |
 |---|---|---|---|
 | N1 | CIM Weight Banks (LPNPU) | G/S | Strong, grounds V1's 63 TOPS/W |

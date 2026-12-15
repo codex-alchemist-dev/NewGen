@@ -7,13 +7,13 @@ Theme: Francis's Eventide core principle. A hardware scheduler good enough that 
   - OS dispatch at ~2–5 µs per hop needs tasks of ≥20–50 µs.
   - A hardware ring hop at ~50 ns (V1 HWTD decides in <100 ns) needs tasks of only ≥0.5 µs.
 - That is a **40–100× finer grain**, so fine-grained work (physics islands, audio voices, ECS systems) can spread across all 5 core classes and every octet. More cores keep paying off instead of stalling on dispatch.
-- **Verdict: KEEP.** This is the CPU-side half of "the scheduler is never the problem".
+- **Verdict: PROPOSED.** This is the CPU-side half of "the scheduler is never the problem".
 
 ## R3-2 · HWTD: one Thermal Twin per director core
 - C10 shows a full-package twin costs ~0.4 GFLOP/s. Splitting it per director core (one per compute tile, one per GPU, and the root core) gives each a local twin of its own tile.
 - The root core couples boundary temperatures every ~100 µs.
 - **Scaling:** Atom (1 director) runs one small twin; X9 (~8 directors) runs 8 twins plus the root.
-- **Verdict: KEEP.** It follows the decided director-core hierarchy.
+- **Verdict: PROPOSED.** It follows the decided director-core hierarchy.
 
 ## R3-3 · ZAM: "stack cores" in the base die (refines Z2/Z3/Z5 and R2-ZAM-1)
 - Each ZAM stack's base die gets a small controller core that owns that stack's:
@@ -22,7 +22,7 @@ Theme: Francis's Eventide core principle. A hardware scheduler good enough that 
   - tiering counters.
 - **Scaling:** the decided capacity ladder (X9 8 stacks, X7/U9/I9 6, mid 4, C/low-U 2) gives 8/6/4/2 stack cores with no SKU-specific logic.
 - The MC tile's two ZAM controllers become the schedulers that coordinate the stack cores, rather than doing every job themselves.
-- **Verdict: KEEP.** It matches the decided "ZAM base-die logic kept".
+- **Verdict: PROPOSED.** It matches the decided "ZAM base-die logic kept".
 
 ## R3-4 · Klangkerne: one Wave Lane per SoRT cluster
 - V1 rule: "feature-uniform · quantity-scaled", 1/2/4 clusters by tier. Put one Wave Lane in every cluster so every tier has live low-frequency wave acoustics. Only the window size scales (sims/audio_wave_lane.py):
@@ -33,25 +33,25 @@ Theme: Francis's Eventide core principle. A hardware scheduler good enough that 
   | Laptop | ×2 | 30×30×10 m at 200 Hz | ~17 mW |
   | Xeon 500 | ×4 | 30×30×10 m at 250 Hz, or a 60×60×20 m hall at 200 Hz | ~41 mW, or ~135 mW for the hall |
 
-- **Verdict: KEEP.** The same determinism argument V1 makes for rays.
+- **Verdict: PROPOSED.** The same determinism argument V1 makes for rays.
 
 ## R3-5 · FOveros 2.0: ring banks as cores
 - Each tile's photonic port is a bank with its own Wavelength Follow loop, its own Spare Colours and its own trim table. A tile adds bandwidth by adding banks, and every bank is identical.
 - **Scaling:** Atom with no photonic zone has 0 banks and copper only. X9 has dozens.
-- **Verdict: KEEP.** Bank count becomes a SKU knob, like core count.
+- **Verdict: PROPOSED.** Bank count becomes a SKU knob, like core count.
 
 ## R3-6 · HNPU/LPNPU: GEMV lanes sized to bandwidth (refines R2-NPU-1)
 - **Sizing rule:** lanes = weight bandwidth × weights per byte ÷ clock.
   - Weights from Kache at ~1 TB/s in INT4 (2 weights/byte) at 2 GHz → **1,024 MAC lanes**, about a 32×32 block (~1–2% of a 128×128 array's MACs).
   - LPNPU at ~0.2 TB/s → ~200 lanes.
 - **Scaling:** GEMV lanes scale with the memory port, not with TOPS. Each NPU gets exactly as much decode compute as its bandwidth can feed.
-- **Verdict: KEEP.**
+- **Verdict: PROPOSED.**
 
 ## R3-7 · Display / 2DKR / XeSS: per-pipe cores
 - **Puretone Mapper** (dossier 15): one per display pipe. V1 has 6 simultaneous displays, so 6 mappers on X9 and fewer on small SKUs.
 - **Glass Unit** (R2-2DKR-1): one per composition plane.
 - **Refresh-locked frame generation** (dossier 09): one generation context per display, each tied to that display's own refresh clock. This is what makes mixed-refresh multi-monitor setups work.
-- **Verdict: KEEP.** The pipe count is already V1's scaling unit, so this adds no new SKU complexity.
+- **Verdict: PROPOSED.** The pipe count is already V1's scaling unit, so this adds no new SKU complexity.
 
 ## R3-8 · IPU / BionzXR / MFX: per-stream cores
 - **IPU:** one ISP context core per sensor, with multi-camera genlock across them (dossier 13).
@@ -63,4 +63,4 @@ Theme: Francis's Eventide core principle. A hardware scheduler good enough that 
   - Caliptra-class, measuring and attesting its own tile over TDISP.
   - Pluton 2.1 + EGP (V1 dual root) stays the platform root that collects the measurements.
 - **Scaling:** tile count drives RoT core count. Atom has few, X9 has ~40.
-- **Verdict: KEEP.**
+- **Verdict: PROPOSED.**

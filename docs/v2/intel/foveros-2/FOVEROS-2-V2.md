@@ -151,6 +151,20 @@ Downstream: 04E and 04A stacking rules, the floorplan B3 layout (tiers, not just
 
 ## 6. The route to "always faster than electrical"
 
+**Decision (Francis, Dec 15 2026): option B, per-reach targets, with a deliberately impossible goal.** His words: "beat electrical's ass in latency by reducing E-O/O-E conversion to basically nothing. It's the only reason FO gets beat by silicon in these small ranges." And: "Yes, set an impossible goal. This is Eventide." So the target is aggressive on purpose. Headline target (coordinator, from ARCHITECTURE.md): about 25 to 30 ps total E-O/O-E overhead, so optics beat electrical from the first millimetre. Precedent is nanoseconds today (Ayar under 25 ns end-to-end; CPO under 10 ns per hop). The gap is recorded, not used to lower the goal.
+
+**Inventive route to the headline (each item needs what must come true):**
+1. **Direct drive from the last logic stage.** The modulator is driven straight from the final logic gate, with no SerDes and no driver chain. Must come true: modulator drive voltage and bandwidth compatible with core-voltage CMOS at 100 GHz class; no serialiser in the hop.
+2. **Receiverless landing.** A Ge detector bonded to the receiving gate (about 1 fF) swings the logic node directly. No TIA, no CDR. Must come true: responsivity and dark current at the gate; about 5,000 electrons per bit (CALC) reliably switching the node.
+3. **Pass-through light.** Tiles forward light without conversion and convert only at the endpoints. Must come true: pass-through loss budget across the package; a bypass per tile that adds no conversion.
+4. **Circuit hub through Kache Kore.** Predicted traffic gets a light path set up in advance, so there is no router on the path. Must come true: set-up time short against kernel launch; hub bandwidth at 16 TB/s GPU bisection.
+
+Fixed overhead budget: 25 to 30 ps is the sum of items 1 to 3 (ARCHITECTURE item 2 caveat: each needs a measured number). If the sum misses, the crossover rule in section 3 gives the distance where electrical wins again.
+
+
+
+
+
 Target bands, not one number (proposed):
 
 | Reach | Electrical comparator | Optical route | Grade |

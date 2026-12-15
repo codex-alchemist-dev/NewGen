@@ -70,3 +70,4 @@ Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.*
 - Round 14: [SPECULATION-LOOP-2.md](SPECULATION-LOOP-2.md) (2026 papers/products for the 8 most speculative headline routes: 5 moved toward grounded, 2 partly, 1 unchanged). HEADLINE-ROUTES §17 now gives 16K@1200 at 20/24/30 bpp.
 - Round 15: [COMPETITOR-2028.md](COMPETITOR-2028.md) (V1 headline leads vs reported 2028 rivals, with source solidity A/B/C; 11 hold clearly, 5 thin = extend).
 - Round 16: [TILE-NUMBERS.md](TILE-NUMBERS.md) (all 272 numeric V1 rows from the 20 tile sheets in one table, sorted by unit, plus a list of categories each tile never states).
+- Round 17: [INNOVATION-INVENTORY.md](INNOVATION-INVENTORY.md) (196 named V1 technologies with verbatim claim, source page, real precedent and which overnight proposals extend each; 23 V1 firsts).

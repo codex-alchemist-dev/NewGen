@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (41), `REAL-WORLD-CHECKS.md` (R1–R17).
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (43), `REAL-WORLD-CHECKS.md` (R1–R19). What V1 gets right: `STRENGTHS.md`.
 
 ## What V1 actually is (one paragraph)
 
@@ -23,8 +23,16 @@ Five CPU core classes (UHP Solar Eclipse, DP Sunset Cove, SPE Venusmont on 04A C
 
 ## Real-world facts V1 gets wrong (web-checked, sources in REAL-WORLD-CHECKS.md)
 
-Panther Lake is 18A, not 14A (R1). PTL top P-core turbo is 5.1 GHz (R4). Xe2 Xe-core is 128 lanes, not 256 (R9). binary BVH isn't the "industry standard" V1 calls it: Xe2's RTU is 6-wide and AMD uses BVH4/BVH8 (R10). Ford Coyote firing order is 1-5-4-8-6-3-7-2 (R14). The IBM PC/AT had no blitter (R12). DirectX 12 Ultimate is FL 12_2, but the Druid SKU section says FL 12_1 (R17). The i9-14900KS hit 6.2 GHz in 2024, which bears on the "no Intel core since late Alder Lake pushed frequency" line (R7).
+Panther Lake is 18A, not 14A (R1). PTL top P-core turbo is 5.1 GHz (R4). Xe2 Xe-core is 128 lanes, not 256 (R9). binary BVH isn't the "industry standard" V1 calls it: Xe2's RTU is 6-wide and AMD uses BVH4/BVH8 (R10). Ford Coyote firing order is 1-5-4-8-6-3-7-2 (R14). The IBM PC/AT had no blitter (R12). DirectX 12 Ultimate is FL 12_2, but the Druid SKU section says FL 12_1 (R17). Lunar Lake's 120 TOPS is the platform total; its NPU alone is 48 (R18). Real PTL E-cores turbo to 4.0 GHz and LP-E to 3.7 GHz; V1 Darkmont says 2.8 (R19). The i9-14900KS hit 6.2 GHz in 2024, which bears on the "no Intel core since late Alder Lake pushed frequency" line (R7).
+
+## Newest passes (derived numbers, prices, strengths)
+
+- **CPU derived numbers** (`cpu/07-derived-numbers.md`): IPC × clock vs a real PTL Cougar Cove P-core gives UHP 1.39×, DP 1.41× and V8 2.31× single-thread. So the DP core edges out the "ultra high performance" UHP core in ST (DN-1). DP's 20 ports are split per thread (4 INT / 2 FP / 2 load / 1 store / 1 AGU), which is narrower per thread than Lion Cove's 6 INT / 4 SIMD (DN-2). The overview chart draws the DP frequency curve to 7.33 GHz against a 5.2 GHz turbo (`cpu/06-overview-core-charts.md`).
+- **Clocks across SKUs**: Atom Ultra parts clock UHE to 5.1 GHz and LPE to 3.1 GHz, above the core pages' 4.8 / 3.0 (DN-3). 46 SKUs print a V8 HyperBOOST clock, but only 12 are unlocked (10 HK + 2 HKX) (DN-4). V8 is binned 8.6–10 GHz rather than a flat 10 (DN-5).
+- **Prices vs the 2026 market** (`prices/prices.md` PR-6/PR-7): the X9 flagship at $9,480 sits ~24% under a Xeon 6980P's $12,460 list price. The Atom Ultra top part is ~$870 even with RAM removed, against a ~$240–280 Snapdragon 8 Elite Gen 5. The C/I/U ladders land near Core Ultra 285K ($589) / 9950X3D ($699) / PTL ($500–1,000+).
+- **AI TOPS precision** (`ai/tops-precision.md`): HNPU 256 TOPS is INT2 (180 INT4, 120 INT8). Druid's 553 is INT4. The E-series GPU precision is never stated.
+- **Strengths** (`STRENGTHS.md`): every model invariant holds on all 107 SKUs (cores sum, threads = cores + DP, SPE in 9s, shader formula, system TOPS sum, Unleashed ≤ 2,000 W, price rises with tier within each family and suffix). The TD 500× and 1,000–10,000× ratios check out. Many real-world anchors are right, and the product structure is coherent. These are the parts V2 can keep as they are.
 
 ## What is still in flight
 
-Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next passes: per-core clock and cache ladders vs every SKU tier; the price model; display/IO numbers vs the GPU pages.
+Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next passes: cache ladders per SKU tier, display/IO numbers vs the GPU pages, and GPU derived numbers (TFLOPS, fill, bandwidth per shader) checked against each SKU.

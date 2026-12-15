@@ -20,6 +20,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | SPE | `cpu/03-venusmont-spe.md` | 9× density, 288+ cores |
 | UHE | `cpu/04-lunar-eclipse-uhe.md` | PPW chart, Class 0 |
 | LPE | `cpu/05-darkmont-lpe.md` | workload map, comparison table |
+| Core charts | `cpu/06-overview-core-charts.md` | overview PPW / frequency / IPC charts read back to numbers; CH-1…CH-7 |
 | Arc lineup | `gpu/00-arc-lineup.md` | E-series and D-series tables + arithmetic checks |
 | Elementalist | `gpu/01-elementalist-xe5.md` | Xe5, raster compounding, XMX5, RTU5, memory, fabric, cross-ref |
 | Druid | `gpu/02-druid-xe4e.md` | Xe4E, XMX4E, RTU4, 06E node, cross-ref |

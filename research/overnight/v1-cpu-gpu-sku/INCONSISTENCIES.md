@@ -109,3 +109,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - AI-2 (Medium) At INT4 the "primary" HNPU (180) is ~3× below the always-on Druid D390 (~553 INT4).
 - AI-3 (Low) Elementalist/E-series/D-series TOPS (except D390) have no stated precision.
 - AI-4 (Medium) Copilot+ "6.4× minimum 40 TOPS" uses the INT2 figure; at INT8 (the usual NPU convention; Microsoft's text names no precision) the HNPU is 120 TOPS (3×).
+
+## Overview core charts (details in `cpu/06-overview-core-charts.md`)
+- CH-1 (Medium) DP frequency curve reaches 7.33 GHz vs 5.2 GHz max turbo.
+- CH-2 (Medium) UHP curve is one continuous core curve to 10 GHz at 20 W; V1 defines 10 GHz as an octet V8 burst.
+- CH-3/CH-4/CH-5 (Low) SPE curve tops 3.78 vs 3.6; chart IPC DP/UHP 1.06 vs page-implied 1.17; per-core watts on the chart exceed page power facts.

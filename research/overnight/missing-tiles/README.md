@@ -27,3 +27,6 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 
 ## Round 4 (Dec 16)
 - round4/13-H-ITEMS-POWER-AREA-LADDER.md: power, area and family-ladder scaling for H1-H5 (round4/h_items_model.py)
+
+## Round 5 (Dec 16)
+- round5/14-COMPETITOR-TILES-AND-IO.md: Secure Enclave, XDNA, sensing hub, NVLink-C2C, and CXL/UCIe/USB4v2 checked against V1

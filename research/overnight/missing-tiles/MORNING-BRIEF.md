@@ -37,7 +37,19 @@ Product research, not V2 and not page work. **Every item below is proposed. Noth
 
 Source status for every cited patent and paper: `SOURCES-VERIFICATION.md`. Unverified items are marked, and no proposal rests on one alone.
 
+## Competitor blocks and I/O (round 5, proposed)
+- **Covered by V1:** NVLink-C2C-style coherence inside the package (V1 has hardware coherency across all tiles over FOveros 2.0, which is far wider) and USB4 v2 (TB6 is built on it).
+- **Gaps, with proposals:**
+  - Sensor hub (already A2).
+  - CXL. **Proposed:** CXL 3.2 on the existing PCIe 6.0 lanes everywhere, CXL 4.0 at 128 GT/s on Xeon.
+- **Partial, small additions proposed:**
+  - P1, a memory protection engine for the PSM with integrity and anti-replay, Secure Enclave-style.
+  - P2, a secure biometric mode on LPNPU.
+  - P3, HNPU spatial partitions scheduled by the HWTD, XDNA-style.
+- **Francis's call:** P4, a UCIe protocol port for partner chiplets, only over FOveros photonics, because an electrical UCIe PHY would break the all-photonic rule.
+
 ## Open questions for Francis
 1. Should C1's logic go into the Kache tiers (footprint unchanged)?
 2. DLB inside the HWTD for every family, or Xeon only as in V1?
 3. Do any of the three Xeon-only new tiles (C3, C8, A1) belong in the product at all?
+4. A UCIe port for partner chiplets (P4) over FOveros, or none?

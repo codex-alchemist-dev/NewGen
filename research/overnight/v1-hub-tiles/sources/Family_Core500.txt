@@ -1,0 +1,34 @@
+
+Core 500 — Eventide Family Overview
+← Back to Overview
+Product Family · Essential / Mainstream
+Fanless by design.
+Nothing to spare.
+The entry point into Eventide — LP Island only, Arc Druid iGPU, and a die small enough to go fanless.
+0
+Compute Tiles
+2
+Cores present (UHE + LPE)
+88T
+LPNPU AI
+Tile Composition
+No Compute Tile — LP Island only
+No high-performance iGPU (no Elementalist)
+Low Power Island: Lunar Eclipse (UHE) + Darkmont (LPE)
+Arc® Druid low-power iGPU + 2DKanvas compositor
+LPNPU AI, 88 TOPS always-on
+HNPU present in a low-power configuration
+No BionzXR media cores
+Z-Angle Memory (ZAM), on-package, fanless
+Built From
+Lunar Eclipse (UHE) 
+→
+Darkmont (LPE) 
+→
+Arc Druid 
+→
+2DKanvas 
+→
+ZAM 
+→
+Fanless ultra-thin designs, extreme battery life, everyday computing.

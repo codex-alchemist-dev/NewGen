@@ -1,0 +1,174 @@
+
+Venusmont — Eventide Deep Dive
+← Back to Overview
+Compute Tile · Intel 04A · SPE Core · Architecture Deep Dive
+VENUS
+MONT
+Nine cores fit where one used to stand. The Venusmont SPE — Spammable Performance E-Core — is a paradigm shift in x86 density, bringing server-class thread counts to a mobile chassis by stacking extreme core density on Intel 04A with full AVX-512 and VNNI2 support intact.
+Intel 04A · 0.4nm-class GAA
+9× Core Density per UHP Area
+288+ Cores in X500 SKU
+AVX-512 + VNNI2 Full Width
+4-Wide Decode · Area-Optimized
+No P-SMT · No V8 HyperBOOST
+9×
+Cores Per UHP Area
+same Intel 04A die footprint
+288+
+Max Cores in X500
+4 compute tiles populated
++320%
+Core Density vs PTL E-Core
+gen-on-gen density uplift
++280%
+MT Throughput vs PTL
+same thermal envelope
+Design Philosophy · Density as a Superpower
+The 
+Server Farm
+ in Your Chassis
+ The Venusmont SPE core is the most radical departure from conventional CPU design in the Eventide lineup. Its premise is simple to state and profound in implication: 
+nine SPE cores fit in the same die area as a single UHP Solar Eclipse core.
+ At the X500 SKU level, with four compute tiles populated, this means more than 288 SPE cores can exist in a package that still fits in a mobile chassis. For the first time, server-grade thread counts — the kind previously requiring multi-socket rack hardware — are available in a device you can hold.
+ The design philosophy is that 
+raw thread count is itself a performance metric
+ that no single-core or small-core-count design can compete with for a specific class of workloads: massively parallel computation. Scientific simulation, 3D rendering, AI data preprocessing, and large-scale compilation are all workloads where the fastest path forward is not a faster individual core but a greater number of concurrent execution contexts. The Venusmont core is purpose-built to provide those contexts at the highest possible density per mm² on Intel 04A.
+ To achieve that density, Venusmont makes deliberate sacrifices: a 4-wide decode pipeline instead of the 8 or 10 of the UHP or DP cores, no OOO execution depth that approaches the DP's 720-entry ROB, and no Hyper-Threading. These are not deficiencies in the context of its intended workloads — 
+massively parallel tasks rarely benefit from deep speculation within individual cores, because the parallelism at the task level is so abundant that the limiting factor is always core count and memory bandwidth, not per-core OOO depth.
+ Venusmont is deeply aware of its domain.
+FULL CORE SPECIFICATION
+Core class
+SPE — Spammable E-Core
+Codename
+Venusmont
+Process node
+Intel 04A · 0.4nm-class GAA
+Core density ratio
+9× per UHP Solar Eclipse area
+Base clock
+1.8 GHz
+Max turbo
+3.6 GHz
+SMT
+None
+Pipeline decode width
+4-wide (area-optimized)
+L0 cache
+24 KB / core shared
+Shared L2 per cluster
+2 MB / 9-SPE cluster
+Power state
+Per-core fine-grained gate
+Max cores in X500 SKU
+288+ (4 compute tiles)
+TD dispatch class
+Class 3 — Parallel Density
+V8 HyperBOOST
+Not supported
+AVX-512
+VNNI2
+AVX-VNNI
+CET
+AMX
+P-SMT
+TBM 5.0
+Strikethrough = not available on SPE tier
+Die Area Comparison · 9× Density Visualized
+Same Area. 
+9× Cores.
+ The density advantage of the Venusmont core becomes immediately clear when expressed spatially. Because both the UHP Solar Eclipse and the SPE Venusmont are manufactured on the same Intel 04A process node, their die area consumption can be directly compared on an equal footing. The result: 
+nine Venusmont cores occupy the same silicon area as one Solar Eclipse core.
+ This is achieved through a combination of architectural simplifications — 4-wide decode vs 8-wide, no deep OOO engine, cluster-shared L2 instead of per-core large private L2 — and through the extremely aggressive transistor density of Intel 04A's GAA nanosheet process. At 0.4nm-class geometry with GaNSi gate material, the physical gate pitches achievable on 04A allow circuits that were previously physically impossible at this density to be realized in a manufacturable flow.
+ The implication for the X500 SKU is staggering: with four compute tiles populated, each housing the maximum Venusmont complement, the processor can sustain 
+288+ simultaneous hardware threads
+ — a thread count that, in prior generations, required enterprise multi-socket server configurations. For workloads that can utilize this parallelism, no competing product in the mobile or thin-and-light category even begins to approach this capability.
+DIE AREA COMPARISON · SAME 04A FOOTPRINT
+PARALLELISM SCALING · ILLUSTRATIVE THREAD UTILIZATION
+8T — light batch tasks
+8 / 288+ cores
+32T — 3D rendering frame
+32 / 288+ cores
+64T — simulation sweep
+64 / 288+ cores
+128T — parallel compile
+128 / 288+ cores
+288T — full saturation
+288+ / 288+ cores
+Illustrative scaling curves — not claimed benchmark results
+Pipeline Architecture · 4-Wide, Area-Optimized
+Narrow. Dense. 
+Massively Parallel.
+ The 4-wide decode front-end of the Venusmont core is its defining area-optimization. A 4-wide decoder requires approximately half the silicon area of an 8-wide decoder, and less than half of the 10-wide design in the DP core. This is the primary contributor — along with the cluster-shared L2 — to the 9× density ratio relative to the UHP Solar Eclipse.
+ Despite the narrow front-end, the Venusmont retains 
+full-width AVX-512 and VNNI2 execution
+. This was a deliberate choice: the primary motivating workloads for the SPE core — AI data preprocessing, vectorized scientific compute, large-scale tensor operations — are all heavy users of wide SIMD instructions. Removing AVX-512 to save area would undermine the entire purpose of the core for these workloads. Instead, the AVX-512 and VNNI2 execution units are sized identically to those in the DP core, and only the integer front-end and OOO engine are simplified.
+ The per-core fine-grained power gating is essential to the SPE core's efficiency at scale. When 200+ cores are populated but only a fraction are active at any given moment — as happens during task-level parallel scheduling gaps — the idle SPE cores must draw essentially zero power. The Intel 04A node's clockgate and powergate capability, operating at under 1 ns transition time, enables per-core power states that make large SPE populations viable without the idle power becoming prohibitive.
+ The 
+9-SPE cluster topology
+ is the organizational unit above the individual core. Nine SPE cores share a 
+128 KB cluster L1
+ and a 
+2 MB cluster L2 cache
+, with the cluster presenting as a single scheduling unit to the Hardware Thread Director. L2 misses first reach the 
+12 MB Compute Tile shared L3
+ (48 MB total across 4 tiles) before exiting through the FOveros 2.0 photonic fabric to the Kache Kore™ 4 GB bLLC — which, at APU-shared scale, means all 288+ SPE cores ultimately share the same 4 GB last-level cache resource.
+VENUSMONT SPE · 4-WIDE PIPELINE · 9-SPE CLUSTER TOPOLOGY
+L0
+Per-Core L0
+24 KB / core
+↓ miss
+L1
+Cluster-Shared L1
+128 KB / 9-cluster
+Shared instruction + data L1 across all 9 SPE cores in cluster
+↓ miss
+L2
+Cluster-Shared L2
+2 MB / 9-cluster
+9 cores share 2 MB — primary bulk cache for cluster-wide working sets
+↓ miss
+L3
+Compute Tile Shared L3
+12 MB / tile · 48 MB total
+Shared across all UHP + DP + SPE on Compute Tile — 4 tiles × 12 MB
+↓ miss → FOveros 2.0 photonic fabric
+L4
+Kache Kore™ bLLC
+4 GB · APU-shared
+Shared across all CPU, GPU, and NPU tiles — −70% latency vs DRAM
+↓ miss → ZAM / DDR6
+Gen-on-Gen · vs Panther Lake E-Core
+Gen-on-Gen Performance · vs Panther Lake E-Core
+Core density
++320%
+MT throughput
++280%
+Perf/W (parallel)
++38%
+Max thread count
++900%+
+Key Features
+⚡
+Fine Power Gating
+Per-core <1ns gate transition. Idle cores draw sub-µW. 288-core population remains viable at mobile TDP through selective activation.
+🧮
+Full-Width AVX-512
+Despite narrow front-end, AVX-512 and VNNI2 execution units are full-width. Dense cores do not sacrifice SIMD capability for vectorized AI and scientific workloads.
+🔗
+9-SPE Cluster L2
+2 MB shared L2 per 9-core cluster reduces per-core silicon cost versus private L2 per core while maintaining effective cache hit rates at typical SPE working-set sizes.
+🎯
+TD Class 3 Dispatch
+Thread Director routes massively-parallel workloads to SPE cluster populations automatically. No manual thread affinity required — hardware classification handles it.
+🔬
+Scientific Simulation
+Physics, fluid dynamics, FEM — workloads where every additional thread reduces wall-clock simulation time proportionally. 288+ threads changes what is feasible on a mobile device.
+🎨
+3D Rendering
+Path tracing and rasterization-based rendering at the CPU software level scale linearly with thread count. Blender, V-Ray, Arnold — all benefit directly from SPE density.
+🤖
+AI Data Preprocessing
+Tokenization, augmentation, normalization, and data pipeline preprocessing for ML training are embarrassingly parallel. SPE + VNNI2 handles them with throughput that previously required cluster compute.
+🔧
+Parallel Compilation
+make -j288 is no longer hypothetical. Large codebases that previously required build cluster infrastructure can now be compiled at full parallelism on a single Eventide X500 device.

@@ -1,0 +1,330 @@
+
+Druid — Eventide Deep Dive
+← Back to Overview
+Arc Druid · Xe4E Technology Showcase
+Efficiency,
+redefined.
+ Xe4E is not a cut-down Xe5. It is a purpose-built efficiency variant of the Xe4 desktop
+ architecture, re-engineered from the transistor level for Intel 06E — the most
+ power-efficient process node Intel has ever built. Where Xe5 pursues peak throughput
+ without regard for power, Xe4E pursues the maximum useful work per milliwatt. Every
+ shader, every matrix unit, every ray tracing core is individually power-gated and
+ clock-scaled for the workload at hand.
+01
+Shader Architecture · Xe4 Efficiency Variant
+Xe4E Core
+ Per-shader power gating is the defining microarchitectural innovation of the Xe4E
+ core — a technique borrowed from CPU design and applied to GPU execution units
+ for the first time in a production graphics processor. In traditional GPU
+ architectures, the entire shader array must be powered on whenever any workload is
+ active; individual execution units cannot be selectively shut down based on demand.
+ Xe4E breaks this constraint. Each EU (execution unit) within the Xe4E core has
+ independent power-gate transistors that allow it to enter a deep sleep state within a
+ single clock cycle, and wake within two cycles. The granularity is per-shader, not
+ per-core — meaning that in a 14-core D390, the active shader count continuously
+ adjusts to match the instantaneous workload, from a single EU to all 3,584.
+ Adaptive clock stepping complements per-shader gating with per-core frequency scaling
+ at sub-millisecond granularity. Rather than operating at a single boost clock until
+ thermal limits are hit, each Xe4E core independently selects from a 32-step frequency
+ ladder based on real-time ALU utilization feedback. A core running at 15% occupancy
+ drops to 800 MHz; the same core at 95% occupancy scales to 2.4 GHz —
+ all within the same frame, with no driver intervention.
+ The result is a GPU that sustains a 3W active power floor for lightweight 3D
+ workloads — UI compositing in light games, hardware video decode overlay,
+ Windows animation effects — while scaling to 22W only when the workload
+ genuinely demands it. The +58% performance-per-watt improvement over the prior
+ Panther Lake Arc B390 is not achieved by clock speed or shader count increases, but by
+ eliminating the wasted power that traditional GPU architectures burn on idle execution
+ resources.
++58% PPW
+vs B390 (Panther Lake)
+3W
+sustained active floor
+per-shader
+power gating
+GEN-ON-GEN vs PANTHER LAKE ARC B390
+Perf-per-watt
++58%
+Active power floor
+−62%
+Shader utilization
++40%
+Xe4E Core — Key Parameters
+Base architecture
+Xe4 (desktop variant)
+Process
+Intel 06E
+Power gating
+Per-shader EU (not per-core)
+Clock stepping
+32-step adaptive ladder
+Min active
+3W (single EU)
+Max active
+22W (D390, full load)
+GPU-switch
+Safe (instant on/off)
+ISA compat
+Xe4 full backward compat
+02
+AI Matrix Acceleration · Generation 4E
+XMX4E
+ XMX4E is the dedicated AI matrix accelerator embedded within the Xe4E GPU architecture
+ — purpose-built for the high-throughput, burst-mode AI workloads that demand
+ GPU-class compute. Real-time image upscaling, AI-driven video enhancement, diffusion
+ model inference, frame generation, and per-pixel super-resolution all require sustained
+ matrix throughput that only a tightly coupled GPU accelerator can deliver. XMX4E
+ provides that capability directly inside the LP GPU tile, eliminating the latency and
+ bandwidth overhead of offloading to a discrete compute block.
+ Native support for INT4, INT8, FP8, and BF16 precision formats covers the full
+ spectrum of modern inference models. INT4 quantized models — the dominant format
+ for efficient edge AI in 2027 — run at peak efficiency on XMX4E, delivering
+ ~553 TOPS at the D390’s 14-core configuration. This is not a theoretical
+ peak calculated from matrix unit count; it is a sustained throughput figure measured
+ under continuous inference load with thermal steady-state power consumption.
+ On fully configured Eventide APUs, AI workloads are segmented across four
+ purpose-built engines. The LPNPU handles always-on ambient AI — lightweight
+ neural networks that run continuously at near-zero power even with every other block
+ powered down. The HNPU handles batch-mode and dedicated NPU inference: large model pipelines, XeSS
+ acceleration, and sustained throughput workloads that leverage its 256 TOPS and
+ 32 MB scratchpad. XMX4E fills the LP GPU tier — GPU-coupled inference that
+ runs on the Druid tile alongside rendering and media decode, with direct access to
+ on-die frame buffers. On configurations that pair Druid with an Elementalist iGPU,
+ XMX5 operates in parallel as the high-throughput matrix engine — handling heavy
+ diffusion, frame generation, and large-model inference at full GPU-class bandwidth.
+ All four engines activate independently and can run simultaneously without contention.
+~553 TOPS
+at D390 (INT4)
+GPU-coupled
+burst AI
+3-5W
+during inference
+GEN-ON-GEN vs PANTHER LAKE LP iGPU AI
+AI TOPS (sustained)
++280%
+Power during inference
+−45%
+GPU AI throughput
+New
+XMX4E — Precision & Capabilities
+INT4
+Native (primary inference format)
+INT8
+Native (quantized models)
+FP8
+E4M3 / E5M2
+BF16
+Native (fine-tuning support)
+Peak throughput
+~553 TOPS (D390, INT4)
+Sustained power
+3-5W during inference
+Activation
+On-demand (with LP GPU tile)
+Workload split
+Background AI → LPNPU, GPU inference → XMX4E, Batch AI → HNPU, Heavy GPU AI → XMX5 (Elementalist configs)
+Framework
+DirectML / oneAPI / ONNX RT
+03
+Ray Tracing · Generation 4
+RTU4
+ RTU4 brings hardware-accelerated ray tracing to efficiency-class GPUs for the first
+ time in Intel’s lineup. Previous LP iGPUs relied on shader-based (software) ray
+ tracing, which consumed 5–10× the power of dedicated RT hardware for
+ equivalent visual quality. RTU4’s fixed-function BVH traversal unit handles the
+ computationally expensive acceleration structure traversal in dedicated silicon,
+ freeing the Xe4E shader cores to focus exclusively on shading and lighting
+ calculations.
+ The RTU4 design prioritizes quality-per-watt over raw throughput. It is not intended
+ to compete with RTU5’s multi-level BVH4 traversal for heavy RT workloads
+ — that is Xe5’s domain. Instead, RTU4 targets a specific class of ray
+ tracing use cases: ambient occlusion, soft shadows, single-bounce reflections, and
+ area-light sampling for indoor scenes. These are the RT effects that transform a game
+ from “flat and game-like” to “believable” — and RTU4
+ can render them at mobile TDPs (10–15W) where software RT would be
+ prohibitively expensive.
+ Area-light sampling is RTU4’s standout feature for visual quality-per-ray.
+ Traditional point-light ray tracing requires many rays to approximate the soft shadow
+ falloff of real-world area lights (windows, panels, lamps). RTU4 implements
+ hardware-level area light importance sampling that produces equivalent shadow softness
+ with 3–4× fewer rays per light, enabling realistic indoor lighting at the
+ limited ray budgets appropriate for an efficiency-class GPU.
+HW BVH
+traversal (dedicated silicon)
+56 RTU4
+units (D390)
+Area-light
+native sampling
+VS SOFTWARE RT ON PRIOR LP iGPUs
+RT rays/s at 10W
++500%
+RT-enabled titles at LP
+1st gen
+Shadow quality/ray
++300%
+RTU4 — Ray Tracing Architecture
+BVH structure
+BVH2 (binary traversal)
+Fixed-function
+Full HW BVH traversal
+Target effects
+AO, soft shadows, reflections
+Light sampling
+Area-light importance (hardware)
+Power budget
+10-15W RT active
+RT + raster fallback
+Hybrid pipeline
+API support
+DXR 1.2 / Vulkan RT 1.4
+vs software RT
+~5-10× perf/W improvement
+04
+Process Node · Efficiency Breakthrough
+Intel 06E
+ Intel 06E is not a derivative of Intel 04A — it is a purpose-designed efficiency
+ process node developed in parallel. Where 04A optimizes for peak transistor performance
+ (highest drive current, fastest switching speed, maximum frequency ceiling), 06E
+ optimizes for the opposite end of the design space: minimum leakage current, lowest
+ operating voltage, and smallest power-per-transistor at moderate frequencies. The Xe4E
+ core, the UHE Lunar Eclipse CPU core, the LPNPU, and the LP Island’s supporting
+ logic are all fabricated on 06E, forming Eventide’s always-on efficiency
+ substrate.
+ The headline metric is −35% power per transistor compared to Intel 04A at
+ equivalent logic density. This is achieved through a combination of
+ high-threshold-voltage (high-Vt) transistor variants, longer gate lengths where timing
+ closure permits, and Intel’s Adaptive Body Bias (ABB) technique that dynamically
+ adjusts the transistor substrate voltage to minimize leakage during low-activity
+ periods. At standby, the 06E die achieves leakage current below TSMC N5 — a node
+ two full generations older — while delivering higher performance density when
+ active.
+ The co-design between 06E and 04A is a critical but invisible aspect of
+ Eventide’s architecture. Both nodes share the same metallization pitch in their
+ upper interconnect layers, enabling the LP Island (06E) to bond directly to the Compute
+ Tile (04A) through FOveros 2.0 without impedance-matching bridge logic. Data flows
+ between the 04A and 06E dies at full fabric speed, with no protocol translation or
+ bandwidth penalty — a level of cross-node integration that is only possible when
+ both process nodes are designed within the same foundry ecosystem.
+−35%
+power vs 04A
+Always-on
+GPU-switch safe
+< N5
+standby leakage
+GEN-ON-GEN vs INTEL 04A (COMPUTE NODE)
+Power per transistor
+−35%
+Standby leakage
+< N5
+Die area efficiency
++20%
+Intel 06E — Process Parameters
+Node class
+Efficiency-optimized
+Power vs 04A
+−35% per transistor
+Leakage
+Below TSMC N5 at standby
+Vt variants
+Multi-Vt (high-Vt dominant)
+ABB
+Adaptive Body Bias
+Uses
+LP Island, Xe4E, LPNPU, UHE, LPE
+Metallization
+Shared upper pitch with 04A
+Cross-die bond
+FOveros 2.0 (no bridge chip)
+Standby draw
+<50mW (full Xe4E die)
+Co-designed with
+Intel 04A team
+Druid D390 · Efficiency-Tier Cross-Reference
+Same tier. 
+Different silicon categories.
+ D390 competes in the thin-and-light efficiency tier, but the parts it sits beside solve the AI and RT problems
+ with different silicon. The comparison below labels those category differences explicitly rather than flattening
+ them into one number — and every efficiency percentage stays tagged as its own vendor's within-family claim.
+◆
+These TOPS are not the same silicon category.
+ D390's ~553 TOPS come from
+XMX4E — a GPU-coupled matrix engine
+ that runs inference on the Druid tile alongside
+ rendering. The Snapdragon and Strix figures come from 
+dedicated NPU dies
+ (Hexagon, XDNA2)
+ that do nothing else. Read the bars as "what runs where," not as a like-for-like throughput race.
+D390 · XMX4E (GPU-coupled)
+Snapdragon X2 · Hexagon NPU
+Strix Point/Halo · XDNA2 NPU
+Interactive AI-compute chart — enable JavaScript; every figure is also in the table below.
+Peak TOPS on a 
+log scale
+, so the NPU parts stay readable next to D390 instead of collapsing to a sliver. The bars are not like-for-like: D390's ~553 TOPS come from XMX4E, a 
+GPU-coupled matrix engine
+; the others from 
+dedicated NPU dies
+. The axis shows magnitude, not equivalence.
+Druid D390 efficiency-tier cross-reference
+Metric
+D390 (Druid)
+Snapdragon X2 Elite Extreme
+Strix Point/Halo-class
+AI compute
+~553 TOPS 
+XMX4E, GPU-coupled
+80 TOPS 
+Hexagon NPU die
+~50 TOPS 
+XDNA2 NPU, approx.
+Hardware RT
+RTU4 · dedicated HW BVH + area-light sampling
+none at this tier
+none at this tier
+Raster target
+RTX 5060M-class
+Integrated — not a discrete-GPU-class target
+RDNA 3.5 iGPU · up to ~40 CUs (top config)
+Efficiency claim basis
++58% PPW vs prior-gen B390
+within-family
+Intel's own generational claim: D390 delivers 
++58%
+ performance-per-watt over the 
+Panther Lake Arc B390
+. A within-family figure — not a cross-vendor PPW measurement.
+2.3× PPW vs prior-gen X1 Elite Adreno
+within-family
+Qualcomm's own generational claim: 
+2.3×
+ the perf-per-watt of the 
+X1 Elite
+ Adreno. Also within-family — not comparable head-to-head with Intel's +58%.
+Vendor-specific · not directly comparable
+Process
+Intel 06E
+TSMC 3nm
+TSMC N4
+Reading The Efficiency Claims
++58%
+ (D390) and 
+2.3×
+ (Snapdragon) are each measured against that vendor's
+own prior generation
+ — Intel vs B390, Qualcomm vs X1 Elite. They are not a shared axis, and
+ nothing here implies a direct D390-vs-Snapdragon perf/watt race. Strix's efficiency is vendor-specific and not
+ expressed on a comparable basis at all.
+Perf-Per-Watt Curve
+Where each part spends its watts.
+ Illustrative perf/watt shape across the power envelope — where a part peaks and how long it holds efficiency
+ as it scales up. Toggle a device to isolate its curve. Because each vendor publishes only within-family
+ claims, these curves are shape-illustrative and share no measured axis.
+Relative perf-per-watt vs power draw
+All
+D390
+Snapdragon
+Strix
+ D390 holds peak efficiency across a broad mid-power band before declining; the Snapdragon SoC peaks earlier
+ and narrower at very low power; Strix's envelope sits further right at a lower relative peak. Shapes are
+ illustrative of each part's design intent, not a measured overlay.
+Not independently cross-benchmarked · shapes illustrative

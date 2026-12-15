@@ -1,0 +1,95 @@
+
+GNA — Eventide Deep Dive
+← Back to Overview
+Audio Intelligence · GNA 5.0 · Intel 14A-E
+The Engine That Never Sleeps
+ GNA 5.0 is the ultra-low-power Gaussian and neural inference co-processor dedicated to continuous audio and speech workloads.
+ The intelligence backbone of the Klangkerne audio stack—always-on, always-listening, always-aware.
+Sub-mW
+Idle Power
+GMM + DNN
+Dual Pipeline
+HW Offload
+Zero CPU Cost
+14A-E
+Process Node
+What Is GNA?
+Gaussian Mixture Model (GMM) co-processors
+ have been integral to Intel silicon since 
+Ice Lake (GNA 1.0)
+ through 
+Arrow Lake (GNA 3.5)
+.
+ As the NPU gained prominence, GNA appeared to be deprecated—until Eventide's audio-first architecture revived the concept.
+ Where 
+GNA 3.5
+ focused purely on audio inference with INT8 precision, 
+GNA 5.0
+ expands the charter:
+BF16 & INT8 support
+ for wider model compatibility
+Vision inference
+ for audio-visual context detection
+Klangkerne integration
+ for seamless audio processing
+14A-E process node
+ for minimum leakage power and always-on viability
+1
+Ice Lake (2019)
+GNA 1.0 enters mainstream Intel client
+2
+Meteor Lake (2023)
+GNA 3.5 refines INT8 inference; NPU emerges
+3
+Eventide (2026)
+GNA 5.0 revived as dedicated audio co-processor
+The Klangkerne Pipeline
+Input
+Microphone Array
+AI Inference
+GNA 5.0
+Processing
+Klangkerne Audio Engine
+Output
+Speakers / Headphones
+ ⚡ Real-time audio AI processing: 
+no CPU in the loop
+. GNA 5.0 executes noise suppression, speaker ID, and wake-word detection independently,
+ offloading the system CPU entirely for other workloads.
+Specifications & Compatibility
+Attribute
+Details
+Precision Support
+INT8, BF16
+Operation Types
+GMM (Gaussian Mixture Model), 1D Convolution, 2D Convolution
+Max Power (Active)
+45 mW (sustained audio processing)
+Idle Power
+<1 mW (always-on standby)
+Process Node
+Intel 14A-E (enhanced for minimum leakage)
+Integration
+Klangkerne tile (direct coupling on uncore)
+OpenVINO Support
+OpenVINO 5.0 GNA Plugin (optimized kernel library)
+Key Use Cases
+Noise cancellation, wake-word detection, speaker ID, acoustic context
+Always-On Audio AI in Action
+🔇
+Neural Noise Cancellation
+ Real-time suppression of background noise, wind, and environmental interference—
+ powered by trained DNN models executing on GNA 5.0 without CPU overhead.
+🎙️
+Wake-Word Detection
+ Always-listening for custom wake phrases. GNA 5.0 monitors microphone input continuously,
+ waking the CPU only when activated—critical for low-power always-on assistants.
+👥
+Speaker ID & Separation
+ Identify speakers and separate concurrent voices in multi-party conversations.
+ Audio-visual context awareness enables personalization without high power cost.
+🎵
+Acoustic Context Awareness
+ Classify audio environment (office, car, outdoors, music playback) to tune
+ processing parameters dynamically—all on-device, in real-time, autonomously.
+ Intel (Sole)

@@ -1,0 +1,6 @@
+4K60 10-bit 4:2:0 (Netflix)   0.93 GB/s per pass | saved 3 passes @ Kache/fabric ~1 pJ/bit (A):   22.4 mW
+4K60 10-bit 4:2:0 (Netflix)   0.93 GB/s per pass | saved 3 passes @ ZAM 1.2 pJ/bit + fabric (DEC+A):   38.1 mW
+1080p30 8-bit (Zoom)          0.09 GB/s per pass | saved 3 passes @ Kache/fabric ~1 pJ/bit (A):    2.2 mW
+1080p30 8-bit (Zoom)          0.09 GB/s per pass | saved 3 passes @ ZAM 1.2 pJ/bit + fabric (DEC+A):    3.8 mW
+8K60 10-bit                   3.73 GB/s per pass | saved 3 passes @ Kache/fabric ~1 pJ/bit (A):   89.6 mW
+8K60 10-bit                   3.73 GB/s per pass | saved 3 passes @ ZAM 1.2 pJ/bit + fabric (DEC+A):  152.3 mW

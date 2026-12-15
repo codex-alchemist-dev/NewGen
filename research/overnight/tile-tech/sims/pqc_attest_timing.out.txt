@@ -1,0 +1,4 @@
+MLDSA65PrivateKey: sign 997 us, verify 174 us, sig 3309 B
+ECDSA P-384: sign 166 us, verify 477 us, sig 104 B
+X9 boot/wake attestation, 40 tiles: parallel per-tile sign 997 us + serial root verify 6.97 ms (software, one container core)
+evidence traffic 129 KB

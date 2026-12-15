@@ -1,0 +1,5 @@
+per-packet airtime 106 us; 1 kHz -> 10.6% airtime
+worst wait behind a 0.0 ms neighbour TXOP: 0.13 ms
+worst wait behind a 2.5 ms neighbour TXOP: 2.63 ms
+worst wait behind a 5.0 ms neighbour TXOP: 5.13 ms
+with rTWT / 802.11bn coordinated service period: wait bounded by SP spacing, e.g. 1 ms grid -> <=1 ms jitter, no neighbour TXOP overlap inside the SP

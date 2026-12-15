@@ -37,13 +37,13 @@ V1 gives the S1 its link intelligence (LinkBoost, prioritisation). It says nothi
 
 **Standby, shown separately and not counted:**
 - Assume 12 cellular background wakes per hour, each with a ~2 s tail at ~0.6 W (A). That averages ~4 mW, about **21 % of the round 7 phone standby floor** (18.9 mW).
-- R1 batching to 3 wakes per hour saves ~3 mW. That is small in Wh (0.05 Wh/day) but a large share of standby: it is the difference between ~370 h and ~450 h of pure standby on 18.5 Wh.
+- R1 batching to 3 wakes per hour saves ~3 mW. That is small in Wh (0.05 Wh/day) but a large share of standby: on 18.5 Wh it moves pure standby from ~810 h (18.9 + 4 mW) to ~930 h (18.9 + 1 mW).
 - Recommendation: include R1 in the PH1 standby story.
 
 ## What it says
 1. **Radios are small next to display and memory.** All three items save 0.6-3.7 % of the day, against ~3-7 % for display (round 24) and up to 25 % for memory (rounds 20-21).
 2. **The phone gains most** because cellular tails are expensive and the phone is on cellular more. On laptops R2 (link parking) carries it.
-3. **R1 matters most in standby, not in the day total.** Its value is the standby-hours headline, which V1 already leads with (Supersaver ~370 h).
+3. **R1 matters most in standby, not in the day total.** Its value is standby hours (~+15 %), a headline V1 already leads with (Supersaver ~370 h at 0.05 W).
 
 ## Trade-offs, up front
 - **R1** delays background data by up to the batching window (seconds to minutes). Messages and calls must bypass it (push-priority classes). It needs an app/OS contract for "deferrable".

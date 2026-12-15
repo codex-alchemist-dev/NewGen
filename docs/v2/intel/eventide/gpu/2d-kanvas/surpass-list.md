@@ -13,6 +13,7 @@ Goal: make the "under a watt" claim hold for real content, not only for a static
 | Z7 | **Line-streamed hand-off to the display tile** | Elementalist scan-order sliced rendering (api-feature-audit.md) | Sub-ms line latency. Whole-frame 0.3 ms is not claimed | S |
 | Z8 | **Dirty-layer scheduling**: a layer only enters the blend chain when it changes | Multi-plane overlay (MPO) | Cuts the 16-layer worst case to the number of changed layers (est.) | G (method) |
 | Z9 | **Gaming overlay path**: HUD, Steam, Discord and capture overlays go to 2DKR; their cost to the GPU is 0 GPU watts | MPO and game overlays | Keeps overlays off the Elementalist clock and tile power | G (design) / S (driver split, see K14) |
+| Z11 | **Worst-case traffic route** (coordinator ruling Q1): lossless layer compression, static-layer residency in on-tile SRAM or Kache, and damage tracking in HW | Same as Z1 and Z2 | Cuts the 127 to 255 GB/s worst case, about 1.2 to 2.4 W at ZAM's 1.2 pJ/bit. Worst case stays a separate row | G (method) / S (numbers) |
 | Z10 | **Flip and presentation timing counters on the display tile** (not 2DKR) | Elementalist api-feature-audit.md (kept, display tile) | Keeps the 2DKR free of scan-out logic | G (design) |
 
 ## What this list does not do

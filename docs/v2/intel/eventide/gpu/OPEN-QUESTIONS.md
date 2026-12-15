@@ -2,6 +2,12 @@
 
 Each question has options and this thread's pick. Physics items are for the coordinator to check; this thread has not settled them.
 
+## Rulings (coordinator, Dec 15)
+- Q1: A. Checked by coordinator: 8K60 x 16 layers is about 32 G layer-px/s; 4-8 B/px gives 127-255 GB/s, about 1.2-2.4 W at ZAM's 1.2 pJ/bit alone. Keep "<1 W" for damage-limited compositing, add a worst-case row, and add the route: lossless layer compression, static-layer residency in on-tile SRAM or Kache, damage tracking in HW.
+- Q2: A.
+- Q3: A. Interpolation states its added latency (about half a frame minus what late-warp recovers).
+- Q4: split by state. Wake from clock-gated state: 1-2 cycles (V1 claim, real). Wake from power-gated state: about 1 us, with staged rails.
+
 ## Physics (coordinator)
 
 **Q1. 2DKR power at 8K60, 16 layers, HDR.** V1 says "<1W" at full load and "~0.8W" at peak (ledger K2).

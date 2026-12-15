@@ -12,4 +12,5 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] 13-14 IPU + BionzXR + MFX
 - [x] 15-16 Display + I/O
 - [x] 17-18 Killer S1 + PSM
-- [ ] 19 Audio: Klangkerne/Sonoral/AcoustX/SoRT (in progress)
+- [x] 19 Audio: Klangkerne/Sonoral/AcoustX/SoRT
+- [ ] 20 FOveros 2.0 fabric (in progress)

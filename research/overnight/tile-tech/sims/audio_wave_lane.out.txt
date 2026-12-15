@@ -1,0 +1,5 @@
+{'fmax': 200, 'dom': '20x20x5 m', 'dx_m': 0.245, 'cells': 135997, 'steps_per_s': 2552, 'gflops': 4.2, 'sram_MB': 1.09, 'power_mW': 3.7}
+{'fmax': 200, 'dom': '30x30x10 m', 'dx_m': 0.245, 'cells': 611989, 'steps_per_s': 2552, 'gflops': 18.7, 'sram_MB': 4.9, 'power_mW': 16.9}
+{'fmax': 250, 'dom': '30x30x10 m', 'dx_m': 0.196, 'cells': 1195292, 'steps_per_s': 3190, 'gflops': 45.8, 'sram_MB': 9.56, 'power_mW': 41.2}
+{'fmax': 400, 'dom': '30x30x10 m', 'dx_m': 0.123, 'cells': 4895919, 'steps_per_s': 5104, 'gflops': 299.9, 'sram_MB': 39.17, 'power_mW': 269.9}
+{'fmax': 200, 'dom': '60x60x20 m', 'dx_m': 0.245, 'cells': 4895919, 'steps_per_s': 2552, 'gflops': 150.0, 'sram_MB': 39.17, 'power_mW': 135.0}

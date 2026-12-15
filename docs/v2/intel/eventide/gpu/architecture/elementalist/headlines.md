@@ -1,0 +1,24 @@
+# Elementalist V2: headline numbers re-derived (Dec 15)
+
+Basis: every kept V2 feature; clocks per clocks.md (E1080 base 2.5 GHz all four tiles, all-core turbo ~2.75 GHz). Reference RTX 5090: 21,760 lanes, 2.41 GHz, 1.79 TB/s, ~3,350 FP4 sparse TOPS (NVIDIA spec). All V2 figures are Targeted / speculative.
+
+| Headline | V1 | V2 per tile | V2 x4 tiles | Main reasons |
+|---|---|---|---|---|
+| Raster vs RTX 5090 | ~5x / 20x | ~12x compute-bound at base (~13x turbo) | ~30x typical (memory-bound), up to ~45x compute-bound | 5.4x lanes x clock, 8 px/clk/core fill (~10x), 16 TMU/core (~11x), V1 arch factors 2.28x; 4 tiles share ZAM 42 TB/s (~23x a 5090) x ~1.3 compression + 512 MB L3/tile; SFR ~90-95% scaling |
+| Real-time RT vs RTX 5090 | 6.7x / ~27x | ~10x at base (~11x turbo) | ~40x | V1 6.7x x BVH8 + oriented boxes (~1.3x fewer node visits; AMD RDNA 4 precedent) x treelet prefetch (~1.2x, research) x 2.75/2.5 turbo; OMM adds up to ~2x more on alpha-heavy scenes (not in headline); BVH fits in 512 MB L3 |
+| AI TOPS | ~16,958 / ~67,830 (precision unstated) | FP4 dense ~16,958; FP4 2:4 sparse ~33,900 (~37,300 turbo) | FP4 sparse ~135,700 (~149,000 turbo); ~40x a 5090 | Same 1,760 XMX5/tile; V2 adds 2:4 weight sparsity (2x), FP6 at FP4 rate, MXFP block scaling; V1 1.8x activation skipping stays on top as "effective" |
+| IPC vs Xe2 core | 2.2x | >=2.2x held; ~2.6-3.1x with V2 IPC features | same | 512 vs 128 lanes/core; 4-issue, OoO memory returns, RF cache, thread compaction, VWS (est. 1.2-1.4x per XVE, speculative) |
+
+Notes
+- V1 states AI TOPS without a precision. V2 spec sheet should list dense and sparse per precision (FP4, FP6, FP8, INT8, BF16), like NVIDIA's sheets. I assumed V1's 16,958 is dense FP4 at 2.5 GHz (9.6 TOPS per XMX5 unit).
+- Raster "typical" is memory-bound: ZAM 42 TB/s peak shared by four tiles, ~1.3x from compression, L3 hit rates lift it further. Compute-bound titles scale to ~45x.
+- Fallback: if the efficiency route (whole-chip.md) fails and four tiles run ~1.9 GHz, raster ~24x/~37x, RT ~30x, AI ~103,000 sparse. V1's 20x / 27x still hold.
+
+## V1 contradictions that V2 already settles (for the page rewrite)
+- L3 12 MB vs 24 MB (V1 pages disagree): V2 = 512 MB stacked SRAM L3 per tile.
+- ZAM 2 TB (Elementalist page) vs 1 TB (Eventide): V2 = 1 TB X9 ZAM (Francis) + DDR6.
+- Xe2 "256 shaders per core": wrong, Xe2 has 128.
+- RTU "industry-standard BVH4/two-wide" line: wrong (Xe2 is 6-wide); V2 = BVH8 + OBB.
+- 3.2 TB/s tile bisection vs 448 Tbps FOveros: V2 = all-photonic ~1 Pbps aggregate, ~16 TB/s bisection.
+- 800 GPix/s and 2,200 GT/s per tile: V2 = ~4.4 TPix/s and ~17.6 TT/s.
+- ZAM 5-6 TB/s: V2 = 8 stacks, ~42 TB/s peak.

@@ -23,3 +23,4 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - `quantum-inspired.md`: p-bits, tensor networks, annealer, randomness
 - `multi-tile.md`: fabric, replication, frame split, multicast, tile sleep
 - `whole-chip.md`: whole-chip pass (targets vs power)
+- [headlines.md](headlines.md): V2 headline numbers (raster, RT, AI TOPS, IPC) + V1 contradictions settled

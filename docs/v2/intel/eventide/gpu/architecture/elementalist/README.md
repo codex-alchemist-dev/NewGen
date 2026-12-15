@@ -24,3 +24,4 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - `multi-tile.md`: fabric, replication, frame split, multicast, tile sleep
 - `whole-chip.md`: whole-chip pass (targets vs power)
 - [headlines.md](headlines.md): V2 headline numbers (raster, RT, AI TOPS, IPC) + V1 contradictions settled
+- [rubin-compare.md](rubin-compare.md): E1080 x4 vs Rubin R200 / RTX 6090, gaps and fixes

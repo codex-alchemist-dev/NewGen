@@ -81,3 +81,12 @@ Envelope chart: "4,000× Dynamic Range", "ONE PHYSICAL CHIP · EVERY PROFILE · 
 ## 5. Back-up
 
 Branch `claude/project-thread-7ij8m4`, PR into `v2-docs` (draft). No merge until the coordinator approves.
+
+## 6. Coordinator rulings (Dec 15) — these supersede the sections above
+
+1. Five modes are accepted: Supersaver, Casual, Balanced, Performance, Unleashed. Performance+ and V8 HyperBOOST sit inside Unleashed. The Efficiency set is a per-profile toggle.
+2. Performance tier uses 176 W (the X9 SKU page figure), not 175 W.
+3. The replacement closing sentence for the broken hub line is approved: "Even the Core™ Xeon® 9 runs AFFINITY from 0.5 W to 2,000 W in one chip."
+4. "Dark link" wording: "the link draws no power when its tile is off" (accepted).
+5. "Measured" is dropped on the page. Figures carry a method note in the docs, as in the Thread Director doc.
+6. Latency wording follows the Thread Director rulings (HWTD about 10–50 µs; OS about 1 ms).

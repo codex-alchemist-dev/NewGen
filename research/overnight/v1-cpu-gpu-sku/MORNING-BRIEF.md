@@ -39,6 +39,19 @@ Panther Lake is 18A, not 14A (R1). PTL top P-core turbo is 5.1 GHz (R4). Xe2 Xe-
 - **SKU vs lineup GPU clocks reconcile** (`gpu/07-sku-clock-readings.md`): read the SKU figure as V1's "Sustained Max Turbo across all active tiles" (15 W/tile in Performance) and the lineup figure as the tile's rated boost (350 W/tile Unleashed). The ratio then follows package power (U3 0.66×, X9-599HKX 0.98×). Druid works the same way.
 - **New real-world positives**: Solar Eclipse's "sub-0.5nm gate lengths" has a 0.34 nm MoS2 precedent (R21), and Sunset Cove's return of Hyper-Threading matches Intel's confirmed Coral Rapids SMT (R22).
 
+## Top Extend openings (where V1's own numbers support a bigger pitch)
+
+From `cpu/09-core-story.md` and `gpu/08-gpu-and-family-story.md`. Most V1 pitches are **Backed** by V1's own numbers (SPE 288 exact, LPE −72% exact, DP #1 IPC, Elementalist 4.79× compounding and 27× RT, 67,830 TOPS, 7× XeSS, Xeon "mobile supercomputer"). These are the openings:
+
+1. **UHP**: "+67% peak clock" against the real PTL 5.1 GHz becomes +96% with V8, which is also +61% over the 6.2 GHz all-time stock record.
+2. **DP**: claim "fastest sustained single thread in the lineup" outright (1.41× vs UHP 1.39×).
+3. **Elementalist**: the real Xe2 core is 128 lanes, so "512 vs 256" is really a 4× step.
+4. **Core Ultra**: a U-line HKX (E1080 + Unleashed) would make "Everything, at once" literal on one SKU.
+5. **XeSS**: Xe-MFG 2.0 needs a step past the 4× that real XeSS 3 already ships.
+6. **UHE**: align the "+52% ST" line with its own chart's P-core parity at ~4.8 W.
+7. **SPE**: give AVX-512 a FLOPS figure.
+8. **Druid**: one PPW headline (badge +58% vs chart 2.56×), and RT pitched as "first at a 3 W floor".
+
 ## What is still in flight
 
 Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next passes: power-per-tier arithmetic (TDP bands vs core and GPU counts), NPU/AI SKU ladder, and a second sweep of the verbatim text for numbers not yet cross-checked.

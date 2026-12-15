@@ -439,9 +439,16 @@ Recorded from the discussion. The page structure from the removed page plan is n
 | Dec 15 | High-NA EUV. 14A-P is one line, no figures. | Coordinator |
 | Dec 15 | MFX 35% kept as a NewGen figure, worded so it does not read as Intel's. +5% (14A-E over 14A) is shown as Intel's figure. | Coordinator (round 5) |
 | Dec 15 | ZAM 2 TB (8 × 256 GB). Display 18.1 Tbps. PCIe 6.0 ×16 = 128 GB/s per direction. TB6 16K60 via DSC about 4:1. EGP only, Pluton dropped. GNA 5.0 everywhere. | Coordinator (fix list, §16) |
-| Dec 15 17:33 | Certificate claims kept, with design figures and no certificate numbers. | Coordinator, agreeing with this node thread |
 | Dec 15 17:33 | Floorplan table to be brought in line on IPU, Thread Director, logic factor, ZAM and PSM (flags F1–F5). | Coordinator |
 | Dec 15 17:54 | The page plan was out of scope. Removed from v2-docs. Node docs keep decisions, roster, sources and assets only. | Francis, via coordinator |
+
+### 17.1 Proposed by coordinator, awaiting Francis (not decided)
+
+These came from the page-plan round. Francis has not reviewed them.
+
+- Yield and BOM figures (derived: defect density × area, D0 0.09 per cm²; tile yield above 98% under about 20 mm²; 14A-E share under 9% of package silicon).
+- ZAM vs GDDR7 comparison method (DRAM-only about −73% at 1.2 vs 4.5 pJ/bit; about −60% with controller; about 10.4 Gbps per wire).
+- Certification claims kept, with design figures and no certificate numbers (coordinator agreed on Dec 15 at 17:33; Francis has not confirmed).
 
 ## 18. Sources and assets (kept)
 

@@ -129,7 +129,7 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 ## GD: GPU derived numbers (gpu/05-derived-numbers.md)
 
 - **GD-1 (M)** The lineup tier names ("rivals RTX 5090", "5070 Ti tier"...) track raw FP32 (~1.2–1.3×), with pixel fill at ~0.3× from E750 down. The E1080's "~5×" is reached two ways: raw FP32 5.4×, or the page's own 2.1× raw (≈ fill 1.9×) × 2.28× efficiency terms. The smaller cards get no efficiency terms.
-- **GD-2 (M)** Every Elementalist SKU boost (2.04–2.45 GHz, generator) is below the lineup boost for the same model name (2.5–3.3 GHz).
+- **GD-2 (M)** Every Elementalist SKU boost (2.04–2.45 GHz, generator) is below the lineup boost for the same model name (2.5–3.3 GHz). It reconciles if the SKU figure is read as the sustained in-package / mobile-binned clock and the lineup figure as the tile's rated boost; see gpu/07-sku-clock-readings.md.
 - **GD-3 (L)** GPU TOPS per XMX5 unit is 9.6 in the generator vs ~9.635 on the lineup: X9 67,584 vs ~67,830.
 - **GD-4 (H, extends H1)** The SKU "E580" has 313 TFLOPS vs the lineup E580's 57.
 - **GD-5 (data)** ZAM bandwidth is suffix-driven, so bytes/FLOP falls 6× from U3 (15.4 B/kFLOP) to X9-599HKX (2.5); RTX 5090 ≈ 17.

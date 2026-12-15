@@ -31,6 +31,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | XeSS | `gpu/04-xess-suite.md` | XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 / XeLL Pro+ |
 | GPU derived | `gpu/05-derived-numbers.md` | lineup unit rules, FP32/fill vs RTX 50, SKU vs lineup clocks, bytes/FLOP, Druid; GD-1…GD-7 |
 | Display + I/O | `gpu/06-display-io.md` | display ladder per SKU, iDP link arithmetic, TB/USB; DI-1…DI-5 |
+| SKU clock readings | `gpu/07-sku-clock-readings.md` | readings that reconcile SKU GPU clocks with the lineup (sustained / binned / battery) |
 | Families | `families/families.md` | all 6 families: page vs overview vs SKU reality |
 | SKUs | `skus/skus.md` | naming, tier + suffix constants, all formulas, page sections, 35 SKU-vs-arch conflicts |
 | Model intent | `skus/model-intent-notes.md` | the generator's own comments on intent; explains TD-6, H4, TD-12 |

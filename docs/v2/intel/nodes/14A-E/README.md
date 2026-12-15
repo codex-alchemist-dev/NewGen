@@ -274,3 +274,30 @@ Rule: V1 wording is canon wherever a route can back it. Only real-world factual 
 - **V1 pages are not edited now.** V2 uses 9.6 mm² for 2DKR. V1 pages get updated when the V2 pages are written.
 - **nm label added.** 14A-E = "1.4nm-class", matching Intel's real 14A naming, alongside 0.4 nm (04A) and 0.6 nm (06E).
 - **Thread Director node = 06E in V2** (Francis approved). This supersedes both V1 statements (the Eventide card's "14A-E (scheduler logic)" and the ThreadDirector page's silence on the scheduler node).
+
+## 13. Coordinator rulings, round 4 (Dec 15)
+
+Status of the open inputs and proposals, as ruled.
+
+**Open inputs**
+1. **18A logic density vs 22 nm = 12x.** Kept as a labelled assumption. Intel publishes no MTr/mm² for 18A.
+2. **Switching energy.** Kept at **0.22, provisional**. It implies E(18A) = 0.27 vs 22 nm, which is unpublished.
+3. **Relaxed-rules haircut = 10%.** Accepted.
+4. **14A-P.** Intel's sibling variant, named per Francis. **No public figures.** No specs are cited in V2 text.
+5. **+5% performance over 14A.** Treated as ~+5% perf/W for the energy factor. Labelled as an assumption.
+6. **Omni MIM on 14A-E.** Assumed offered on 14A-E. Labelled as an assumption, not confirmed.
+7. **0.4 µm hybrid-bond pitch.** Kept as **NewGen canon**, a stretch target against Intel's published <5 µm.
+8. **Foveros 2.0 stacking strength (04A strongest, 14A-E weaker).** **Confirmed by Francis** ("less strong"). It is no longer a design claim.
+
+**Proposals**
+- **Accepted:** G1 (analog host plus dense base die), G2 (Omni MIM for PHY/PLL decoupling), G3 (quiet rail via PowerDirect), G4 (wide-Vt high-Vt analog set), G5 (design-rule compatibility), S1 (SRAM 3.5–4.4x range), S2 (memory PHY with the DSP equaliser off-tile).
+- **Rejected:** S4 (monolithic photonics on the 14A-E I/O die). Accepted in favour of the Lightmatter-style photonic chiplet on an optical interposer.
+
+**Stacking roles (§10), as ruled**
+- Role 1 (I/O/PHY base die under denser tiers): accepted.
+- Role 2 (ZAM controller base): **not adopted as a separate base die.** The memory controller stays on 14A-E with its PHY, which is about **82% PHY** by area. The 06E thread is not adding a ZAM base die.
+- Role 3 (logic-on-logic cap): stays open. Thermal is not modelled.
+
+**Downstream**
+- 06E sibling thread: no ZAM base die from 06E.
+- All 14A-E area figures use the non-scaling rule for PHY (82%) and the logic factor for the remaining logic.

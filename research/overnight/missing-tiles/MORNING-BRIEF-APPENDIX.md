@@ -260,3 +260,6 @@ Merged this round: C5 -> Z3 (ZAM Decode Engines), TH1 -> T4 (Thermal Twin), ST1'
 
 ## Round 36: dedupe against v1-hub-tiles and v1-cpu-gpu-sku (`round36/46-V1-ANALYSIS-DEDUPE.md`)
 Those folders mostly analyse V1; their only proposals (REACH-DOWN R1-R10) are GPU/CPU reach-down and don't duplicate mine (R9 docked envelope and R10 dual S1 complement PW1/PW3 and B4/G1). Per their INNOVATION-INVENTORY, A2, A1, C3 and B5 extend V1 items: re-labelled N -> E. No new merges.
+
+## Round 37: consolidated questions (`round37/47-QUESTIONS-FOR-FRANCIS.md`)
+All 21 open questions grouped (memory, power/thermal, packaging/families, display/camera/wireless) with context file and the default this research assumes. New: 17 chipkill ZAM ECC vs B1 tags, 18 package power chain, 19 panel watts per SKU, 20 phone D390 on the Druid ladder, 21 AV2 vs VDC-6P for XCD-LED.

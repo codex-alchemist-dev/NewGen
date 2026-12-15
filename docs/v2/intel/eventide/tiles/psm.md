@@ -24,7 +24,7 @@
 | P12 | "NIST SP800-193 compliant" | PROPOSED (awaiting Francis) | Compliance, not a feature. Say "designed to" until audited |
 
 ## Ruling
-- Q13 B: Pluton renamed to an Intel platform root of trust (TPM 2.1 compatible). Microsoft is not a NewGen member.
+- Q13 withdrawn (coordinator, Dec 15): Pluton stays as V1. Q14 withdrawn: TDT stays on the PSM, as V1 has it.
 
 ## Kept decisions that touch PSM
 - None directly. PSM monitors DMA and throttles I/O (I/O page). The PSM tile is 14A-E.
@@ -33,3 +33,8 @@
 1. Two root-of-trust paths (EGP and Pluton) on one tile (S, with P1 resolved). Lineage: none.
 2. Hardware attestation for AI inference (S). Precedent: confidential computing attestation is G in server parts.
 3. NPU-assisted anomaly detection on the PSM (S). Needs a second accelerator decision (Q14).
+
+## V1 verbatim additions (audit item 4)
+- "On-tile AES-256 key vault"; "AES-256 master keys stored in non-volatile memory within the PSM tile."
+- "vPro is Intel's managed platform certification, mandatory for Xeon 500 class deployments."
+- "For Xeon 500 class deployments, this dual-root model is essential."

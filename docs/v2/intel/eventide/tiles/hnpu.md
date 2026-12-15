@@ -34,3 +34,9 @@
 
 ## Open items for coordinator
 - See OPEN-QUESTIONS Q7 (HNPU numbers).
+
+## V1 verbatim additions (audit item 4)
+- XeSS timing: "~0.5–1.2 ms per frame (independent of GPU load)"; target resolutions "1440p → 4K, 1080p → 4K, 720p → 1440p native".
+- Engine support: "Unreal Engine 5.5+, custom pipelines via OpenVINO"; "XeSS 5.0 is production-ready across AAA titles".
+## Record
+- V1 headline "64 TOPS (FP16)" and V1 table "FP16 48T" both stand as the record. Proposed fix awaits Francis (Q7).

@@ -41,3 +41,9 @@
 
 ## Note for the coordinator
 - The "−75% vs GDDR7" and "1.2 pJ/bit" can both hold only if GDDR7 is ~4.8 pJ/bit at the system level. That is plausible, but the GDDR7 reference is not cited anywhere on the page. Cite it or drop it.
+
+## V1 verbatim additions (audit item 4)
+- "Higher-SKU Eventide processors — Core Ultra 500 and Xeon 500 — add a third dual-channel memory controller supporting standard DDR6-9600+ or LPDDR6X-10400 memory, providing up to an additional 1 TB of conventional DRAM for a total unified capacity of 2 TB."
+- "DDR6-9600 vs DDR5-6400 (PRIOR GEN)": "Transfer rate +50%", "BW per channel +50%".
+- Pipeline: "The pipeline has four tiers : NVMe storage streams game assets at PCIe 6.0 speeds into DDR6 staging memory. The memory scheduler pre-fetches anticipated assets from DDR6 into ZAM runtime memory based on the application's access patterns."
+- Badges: "4-tier data pipeline", "Zero stutter, predictive pre-fetch".

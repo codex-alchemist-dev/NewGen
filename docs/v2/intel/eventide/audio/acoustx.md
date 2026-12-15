@@ -28,3 +28,7 @@
 
 ## Open items
 - X4 wording (fixed to a sixteenth in the page copy) and X7 licence check.
+
+## V1 verbatim additions (audit item 4)
+- "Material coefficient fetch .ablx 48-preset library"
+- "Competitive titles that want the 2.9 ms raw path simply don't make the call."

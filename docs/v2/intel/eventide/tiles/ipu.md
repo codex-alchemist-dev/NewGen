@@ -35,3 +35,8 @@
 
 ## Open items
 - I3 changes the IPU area story. Coordinator needs the 06E IPU area to re-check the floorplan.
+
+## V1 verbatim additions (audit item 4)
+- Lens support: "Sony E-mount, RF-mount, PL-mount via LUT; 200+ factory profiles included".
+## Record
+- V1 canon: "1 GB eSRAM (LUT storage, AI models)" stands as the record. The proposed move to ZAM awaits Francis (Q21). The 06E kept decision is unchanged.

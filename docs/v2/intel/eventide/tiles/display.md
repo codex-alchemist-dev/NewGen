@@ -31,3 +31,7 @@
 2. Photonic display fabric, so 16K-class bandwidth is not limited by electrical PCIe (S).
 3. 96-bit transport for 6-primary panels (S). Lineage: Sony XCD-LED and CRT-VR's PureTone 6-primary principle (NewGen internal).
 4. Late-warp and beam-raced slice warp in the display tile: cuts motion-to-photon for VR output (S). Lineage: CRT-VR's motion-adaptive rendering (NewGen internal).
+
+## V1 verbatim additions (audit item 4)
+- Output row: "HDMI 2.2 | 10K (10240×4320) | 120 Hz | 32-bit (RGB) | Dolby Vision, HDR10+ | HDMI VRR".
+- "iDP 1.0 over PCIe 6.0 ×16×3 is the native path; DP 2.1b UHBR20 and HDMI 2.2 serve as fallback bridges to legacy display ecosystems."

@@ -35,3 +35,11 @@
 
 ## Open items
 - S5, S6, S7 must be fixed before a page is built.
+
+## V1 verbatim additions (audit item 4)
+- HRTF row: "HRTF set 720 directions × 2 ears × 256-tap FIR @ 24-bit ≈ 1.1 MB/profile · ZAM load <0.2 ms".
+- "With a generic 720-direction HRTF set, front/back confusion remains the realism ceiling."
+- Spherical spreading: "Spherical spreading (1/r) plus ISO 9613 per-band atmospheric absorption, held in ROM."
+- Material LUT: "6-bit material index into the local 8 KB LUT: 8 absorption bands × 16-bit, single-cycle."
+- Tiefton crossover (Klangkerne page): "the crossover to geometric ray tracing sits at 180 Hz".
+- Traversal Engine: "96M ray-steps/s @ 210 mW peak".

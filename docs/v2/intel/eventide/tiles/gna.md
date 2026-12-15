@@ -21,3 +21,8 @@
 1. Always-on speech at sub-mW idle (S). Precedent: GNA 1.0 to 3.5 are G, always-on audio blocks are common.
 2. GNA + LPNPU split: GNA owns continuous audio, LPNPU owns wake-on-voice intent (G-style split; keep the boundary clear in both pages).
 3. Lineage: Intel's own GNA line (G).
+
+## V1 verbatim additions (audit item 4)
+- "BF16 & INT8 support for wider model compatibility"
+## Record
+- V1 history line "Meteor Lake (2023) GNA 3.5" stands as the record. The proposed change awaits Francis (OPEN-QUESTIONS Q10).

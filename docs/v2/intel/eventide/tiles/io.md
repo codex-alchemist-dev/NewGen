@@ -27,3 +27,8 @@
 1. Photonic internal fabric so the I/O tile is never a bandwidth bottleneck between tiles (S). Lineage: Lightmatter (NewGen member, photonic fabric).
 2. Frame-locked display QoS tier at the top of the priority stack (S). Lineage: CRT-VR's frame-locked motion rules (NewGen internal).
 3. Lineage: Thunderbolt and USB4 are Intel-led standards (G for TB5).
+
+## V1 verbatim additions (audit item 4)
+- "Each port supports full backward compatibility with Thunderbolt 3, 4, 5, and USB4 v1.0 devices."
+- "PCIe 6.0 introduces PAM4 (Pulse Amplitude Modulation 4-level) signalling and achieves 64 GT/s per lane"
+- Interfaces: "M.2 2280 / U.2 Form-Factor"; "USB 3.2 Gen 2x2 / Alt Mode"; "PCIe Gen 4 tunnelling (32 Gbps per ×4)"; "DP 2.0 UHBR13.5 support".

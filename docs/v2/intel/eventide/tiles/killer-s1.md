@@ -38,3 +38,10 @@
 2. Presence radar from WiFi Doppler (S). Precedent: WiFi sensing research exists (G as research). Keep the privacy line: no camera, no audio.
 3. Two-chip failover and +6 dB diversity (S).
 4. Lineage: OPPO's signal-source changer (V1 claim, verify, see K12).
+
+## V1 verbatim additions (audit item 4)
+- Band plan per chip: "2× 5 GHz, 1× 2.4 GHz, 1× 6 GHz"; dual chip "8 total".
+- "320 MHz Channel Width: Up from WiFi 6E's 160 MHz max, doubling available spectrum per band."
+- "4K-QAM Modulation: Higher modulation density (vs WiFi 6E's 1024-QAM) packs more data per symbol, reaching 5.8 Gbps per chip theoretical maximum."
+- Codecs: "aptX Lossless: Qualcomm's truly lossless codec, ~350 kbps."; "LDAC: Sony's high-resolution codec, up to 990 kbps (vs. SBC baseline 128–345 kbps). Supports Hi-Res Audio (up to 32-bit/96 kHz)."; "SBC (Baseline): Classic Sub-band Coding, 128–345 kbps."
+- "5G Sub-6 GHz: Nationwide coverage (up to ~300 Mbps in real-world conditions)."

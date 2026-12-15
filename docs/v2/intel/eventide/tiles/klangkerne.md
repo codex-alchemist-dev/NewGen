@@ -47,3 +47,9 @@
 
 ## Physics notes for the coordinator
 - The 412 mW peak is for the whole tile (base die plus one SoRT die). With 4 SoRT dies (kept), the SoRT share scales with the number of powered dies. Gate the unused dies, so Core 500 draws one SoRT die's share.
+
+## V1 verbatim additions (audit item 4)
+- "A standard library ships 48 material presets"; "288 bytes per zone."
+- Hallraum table: "Full 1,024-tap FIR inversion + phase correction + individualized HRTF slot" (1.9 ms).
+- Sonica: "Direct hardware-native PCM buffers (44.1kHz–384kHz/8–32-bit) with zero-copy ring-buffer management and jitter suppression."
+- Spec rows: "Traversal Engine 96M ray-steps/s 210 mW peak"; "Diffraction Unit 2.4M UTD edge evaluations/s"; "Binaural Divergence Unit 512 paths/frame forked 1.08× ray overhead"; "the hybrid-bond handoff ... is 0.02 ms".

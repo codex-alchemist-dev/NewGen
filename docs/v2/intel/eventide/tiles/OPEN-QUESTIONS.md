@@ -6,14 +6,23 @@
 - Q12 (Need Technologies name): with Francis.
 - Fixes go into the docs as proposed page fixes (display 16K raw rate, IPU eSRAM).
 
-## Settled by me (answers to the coordinator's batch, all following the picks below)
-- Q2 06E for IPU (kept). Q7 HNPU 48 TOPS FP16, about 1.4x INT4, LLM weights from ZAM. Q8 keep 18 W until thermal run; AP die area requested (Q22). Q9 "first AV2 encode" on BionzXR only. Q10 real timeline: Meteor Lake GNA 3.0. Q11 LC3 as LE Audio (BT 5.2). Q14 TDT on LPNPU. Q15 transducer handshake on Killer S1. Q16 125 dB marked as design target. Q17 Dolby Vision 2 claim dropped until confirmed. Q21 IPU LUTs and models to ZAM.
+## Proposed, awaiting Francis (not applied to the V1 canon)
+- Q2 IPU 06E: kept decision, stands.
+- Q7 HNPU FP16: V1 headline 64 and table 48 stay as the record. Proposed: 48, about 1.4x INT4, LLM weights from ZAM. Awaiting Francis.
+- Q8 BionzXR 18 W: keep until a thermal run. Awaiting Francis.
+- Q9 "first AV2 encode" on BionzXR only. Awaiting Francis.
+- Q10 GNA history: V1 line "Meteor Lake (2023) GNA 3.5" stays as the record. Proposed change awaits Francis.
+- Q15 transducer handshake on Killer S1. Awaiting Francis.
+- Q16 125 dB as design target. Awaiting Francis.
+- Q17 Dolby Vision 2 "enhanced" claim: awaiting Dolby confirmation and Francis.
+- Q21 IPU 1 GB eSRAM: V1 canon stays as the record. Proposed move of LUTs and models to ZAM awaits Francis.
 
 ## Still open
+- Q11 LC3: V1 error kept. LC3 is the LE Audio codec from Bluetooth 5.2, not 6.2.
 - Q12 Need Technologies name (with Francis).
 - Q22 AP total die area (needed to recompute the BionzXR 3.2% share).
 
-## Proposed page fixes (from the ledgers)
+## Proposed page fixes (awaiting Francis)
 - Display: raw 16K@1200 Hz 96-bit = 18.1 Tbps (not 4.7); PCIe 6.0 x16 is ~128 GB/s per direction; state the VRV2 compression ratio needed (about 23x for the 786 Gbps fabric as V1 states it, to be recomputed on the photonic fabric).
 - IPU: drop the 1 GB eSRAM line; LUTs and models in ZAM.
 - Sonoral: fix the "22 ray-steps" fetch line (about 0.9 steps at 9 ns; use 8 ns Kache Kore).
@@ -86,16 +95,9 @@ Q12. "Need Technologies" name.
 - B: Rename, for example "Intel Need-QoS".
 - Pick: A until Francis confirms.
 
-Q13. "Microsoft Pluton 2.1" on the PSM tile.
-- Pluton is a Microsoft IP block. V1 says it is integrated into Intel's CPU die and FIPS-certified.
-- A: Keep Pluton only if a partner agreement exists.
-- B: Rename to "Intel platform root of trust (TPM 2.1 compatible)" and keep the TPM 2.1 and BitLocker functions.
-- Pick: B. The rest of the security story does not need Pluton.
+Q13. WITHDRAWN (coordinator, Dec 15): Pluton stays as V1. The Xeon 500 dual root depends on it.
 
-Q14. The second NPU on PSM (TDT).
-- A: Run TDT on the LPNPU (no new accelerator on the package).
-- B: A dedicated TDT NPU on the PSM tile (V1).
-- Pick: A. Keeps the tile count.
+Q14. WITHDRAWN (coordinator, Dec 15): threat detection (TDT) stays on the PSM, as V1 has it.
 
 Q15. "OPPO networking tile" in Klangkerne.
 - No such tile exists in the set. The handshake for transducer profiles is most likely on Killer S1.
@@ -109,16 +111,22 @@ Q21. IPU "1 GB eSRAM".
 Q22. AP total die area.
 - Needed to recompute BionzXR's "3.2%" share. The floorplan has the total; please send it.
 
-## Facts I fixed without a decision (no reply needed)
-- Motion-to-ear: 6.4 ms (Sonoral) and 6.5 ms (Klangkerne). Using 6.4 ms.
-- Kache Kore latency: 8 ns (ZAM page) vs 9 ns (Sonoral). Using 8 ns.
-- Sonoral's "~22 ray-steps per 9 ns fetch" is arithmetic-wrong: 96M steps/s is about 0.9 steps in 9 ns. Fixed in the doc, page copy must change.
-- Klangkerne ITD readout (312 µs at 45°) does not match Woodworth with the AcoustX head radius (~381 µs). Flagged for the demo fix.
-- MFX "Max Resolution 8K @ 60 fps" vs codec table "8K120": using 8K120.
-- "Ford × B&O ... F-150": Mach-E is a verified B&O partnership; F-150 is not confirmed. Dropping F-150 until checked.
-- Killer S1: "WLAN-6", "WiFi-5 approved channels" wording is garbled. Rewording.
-- Display "LPiGPU / HPiGPU": using Druid and Elementalist.
+## Real V1 errors kept (flagged, arithmetic or factual)
+- Sonoral: "22 ray-steps per 9 ns" is arithmetic-wrong (96M steps/s is about 0.9 steps in 9 ns).
+- LC3 is the LE Audio codec (Bluetooth 5.2), not new in Bluetooth 6.2.
+- Display 96-bit: the V1 breakdown is 128 bits. The 6 x 16 reading matches the 6-primary model.
+- Display 16K@1200 Hz raw is 18.1 Tbps (page says 4.7). PCIe and fabric arithmetic also flagged.
+
+## Proposed changes awaiting Francis (V1 values stay until he decides)
+- Motion-to-ear: 6.4 ms (Sonoral) vs 6.5 ms (Klangkerne).
+- Kache Kore latency: 8 ns (ZAM page) vs 9 ns (Sonoral).
+- Klangkerne ITD readout 312 µs at 45°, against Woodworth with the AcoustX head radius (about 381 µs).
+- MFX "Max Resolution 8K @ 60fps" vs codec table "8K120".
+- "Ford x B&O ... F-150": Mach-E verified, F-150 not confirmed.
+- Killer S1 "WLAN-6" and "WiFi-5 approved channels" wording.
+- Display "LPiGPU / HPiGPU" names (V1 names; Druid and Elementalist proposed).
+- Removal or "mark S" of V1 claims: MFX battery life, ZAM percentages, PSM FIPS/EAL, Dolby Vision 2, Klangkerne 125 dB and "world's first".
 
 ## Audio-specific (for Sonoral and Klangkerne)
-- Q16. Dynamic range and SNR "125 dB" (Klangkerne). Above current DAC silicon. Pick: mark as design target (S).
-- Q17. Dolby Vision 2 "enhanced" in Alloy OS: needs Dolby confirmation. Pick: drop from V2 copy until confirmed.
+- Q16 (proposed). Dynamic range and SNR "125 dB" (Klangkerne). Above current DAC silicon. Pick: mark as design target (S).
+- Q17 (proposed). Dolby Vision 2 "enhanced" in Alloy OS: needs Dolby confirmation. Pick: drop from V2 copy until confirmed.

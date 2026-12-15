@@ -35,3 +35,8 @@
 
 ## Lineage
 Sony BIONZ XR (co-engineered team). Use Sony's camera names only where the camera is a NewGen Sony product or the claim is verified.
+
+## V1 verbatim additions (audit item 4)
+- "14-stop dynamic range, advanced AF/AE, 4K240 & 8K60 native capture."
+- "H.266/VVC Hardware": "Complex entropy coding pipelines — competitive advantage over software-only stacks. Part of Sony cinema IP flow."
+- Codec row: "H.266/VVC — Encode ✓ Decode ✓ 8K60 — Main 10 profile".

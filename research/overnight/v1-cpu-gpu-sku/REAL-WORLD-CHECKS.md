@@ -37,3 +37,8 @@ V1 (`CPU_SolarEclipse.txt` L38) says "near-zero quantum tunneling at sub-0.5nm g
 ## R22: Sunset Cove "reintroduction of Hyper-Threading", which real Intel now matches
 
 V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to the P-core class. Intel removed SMT from its Performance cores starting with Lion Cove in Lunar Lake…". Real: Lion Cove client parts (Lunar Lake, Arrow Lake) dropped HT, while Xeon 6 P-cores kept it, so the "removed" line is true for client only. In July 2025 Intel's CEO said SMT would return, and Intel has since confirmed HT returns with Coral Rapids Xeon in 2028 ([TechPowerUp, Jul 2025](https://www.techpowerup.com/339266/intel-ceo-confirms-smt-to-return-to-future-cpus); [HotHardware](https://hothardware.com/news/intel-confirms-coral-rapids-hyperthreading)). Reports also have client Hammer Lake bringing it back ([Notebookcheck](https://notebookcheck.net/Intel-Hammer-Lake-brings-Hyper-Threading-back-to-LGA1954.1472899.0.html)). Sunset Cove's P-SMT lines up with where real Intel is going.
+
+## R23: CPU frequency record and the largest E-core Xeon (for V8 and SPE context)
+
+- Frequency record: 9,206 MHz on an i9-14900KF (one P-core, liquid helium, wytiwx, 18 May 2026; [digitec](https://www.digitec.ch/en/page/9206-mhz-new-world-record-in-overclocking-with-liquid-helium-42658)). It superseded 9.12 GHz (Dec 2024) and 9.13 GHz. V1's V8 bins (8.6–10 GHz) span 0.93–1.09× of it.
+- Intel® Xeon® 6990E+ (Clearwater Forest): 288 cores, 2.8 GHz all-core, 450 W, Intel 18A ([Intel ARK](https://www.intel.com/content/www/us/en/products/sku/246074/intel-xeon-6990e-processor-576m-cache-2-20-ghz/specifications.html)). That is real precedent for V1's 288 SPE.

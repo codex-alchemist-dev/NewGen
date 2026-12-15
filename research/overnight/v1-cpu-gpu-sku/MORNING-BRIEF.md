@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (43), `REAL-WORLD-CHECKS.md` (R1–R22). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (43), `REAL-WORLD-CHECKS.md` (R1–R23). What V1 gets right: `STRENGTHS.md`.
 
 ## What V1 actually is (one paragraph)
 
@@ -61,7 +61,7 @@ From `efficiency/backing-routes.md` and `efficiency/cpu-backing-routes.md`. Ever
 - **LPNPU 88 TOPS @ <1.4 W**: the same CIM route, and easier.
 - **UHE = PTL P-core ST**: the P9 bin already reaches clock parity (5.1 GHz). At ~4.8 W it needs ~1.06× Cougar Cove IPC plus 06E PPW.
 - **DP 720 ROB @ 5.2 GHz**: +25% over Lion Cove's 576 at 5.7 GHz.
-- **V8 8.6–10 GHz**: today's helium record is 9.2 GHz. V1's rotated 8–40 ms bursts are what make it dock-coolable.
+- **V8 8.6–10 GHz**: today's helium record is 9,206 MHz (18 May 2026, R23). V1's rotated 8–40 ms bursts are what make it dock-coolable.
 - **SPE 288 in a laptop**: Xeon 6990E+ ships 288 E-cores at 450 W, so the full clock is the docked mode.
 - **LPE 0.18 W**: V/f scaling alone gives ~0.1–0.13 W.
 - **HWTD <100 ns**: 200–300 cycles for a table-driven decision.

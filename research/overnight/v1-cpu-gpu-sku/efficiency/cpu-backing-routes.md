@@ -28,7 +28,7 @@ V1: "10 GHz. All 8." · "Octets of UHP cores fire in Ford Mustang V8 offset sequ
 
 | Step | Number | Label |
 |---|---|---|
-| Real frequency record | i9-14900KF at **9.2 GHz** under liquid helium (2026, [Notebookcheck](https://notebookcheck.net/intel-core-i9-14900kf-reaches-9-2ghz-setting-a-new-cpu-frequency-world-record.1298605.0.html)); 9.13 GHz earlier ([Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/core-i9-14900kf-overclocked-to-9-13-ghz-to-become-the-highest-clocked-cpu-of-all-time-13-mhz-faster-than-the-previous-record-holder)) | G |
+| Real frequency record | **9,206 MHz**, i9-14900KF, one P-core, liquid helium, by overclocker wytiwx, **18 May 2026** ([digitec](https://www.digitec.ch/en/page/9206-mhz-new-world-record-in-overclocking-with-liquid-helium-42658); [Notebookcheck](https://notebookcheck.net/intel-core-i9-14900kf-reaches-9-2ghz-setting-a-new-cpu-frequency-world-record.1298605.0.html)). Earlier records were 9.12 GHz (Dec 2024, [TechSpot](https://www.techspot.com/news/106317-overclocker-pushes-intel-i9-14900kf-912-ghz-setting.html)) and 9.13 GHz ([Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/core-i9-14900kf-overclocked-to-9-13-ghz-to-become-the-highest-clocked-cpu-of-all-time-13-mhz-faster-than-the-previous-record-holder)) | G |
 | Real stock record | i9-14900KS 6.2 GHz (R7) | G |
 | V1's bins | 8.6–10 GHz = 0.93–1.09× today's helium record, on a 2028 node, ambient-cooled in a dock | arithmetic |
 | Rotation | Each core fires for a window, then rests while the next fires (V1's V8 sequence). A core's hotspot has a thermal time constant of a few ms, so short windows use the silicon's thermal capacitance instead of steady-state cooling. | G (mechanism) / S (window sizing) |
@@ -47,7 +47,7 @@ V1: "288+ Cores in X500 SKU" · "make -j288 is no longer hypothetical" · "+280%
 
 | Step | Number | Label |
 |---|---|---|
-| Real 288 E-core part | Xeon 6990E+ (Clearwater Forest, 18A): **288 Darkmont cores, 2.8 GHz all-core, 450 W TDP** ([Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/intel-xeon-6-clearwater-forest-puts-18a-in-the-data-center-with-up-to-288-cores-576-mb-of-l3-cache-new-xeon-6990e-is-30-percent-faster-per-thread-than-192-core-amd-epyc-9965-says-intel)) | G |
+| Real 288 E-core part | Intel® Xeon® 6990E+ (Clearwater Forest): **288 cores / 288 threads, 2.2 GHz base, 2.8 GHz all-core, 3.2 GHz max turbo, 576 MB cache, 450 W TDP, Intel 18A** ([Intel ARK](https://www.intel.com/content/www/us/en/products/sku/246074/intel-xeon-6990e-processor-576m-cache-2-20-ghz/specifications.html); [Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/intel-xeon-6-clearwater-forest-puts-18a-in-the-data-center-with-up-to-288-cores-576-mb-of-l3-cache-new-xeon-6990e-is-30-percent-faster-per-thread-than-192-core-amd-epyc-9965-says-intel)) | G |
 | Per-core budget, real | 450 / 288 = 1.56 W per core, including 12-channel DDR5 and uncore | arithmetic |
 | V1 under Unleashed | 288 × ~1.5 W ≈ 430 W for SPE at all-core clocks, well inside the 2,000 W dock envelope | arithmetic (S on per-core W) |
 | V1 under Performance (176 W, shared with UHP/DP/GPU) | ~100 W for SPE → ~0.35 W/core. At P ∝ f·V², that's roughly 1.5–2 GHz all-core | S |
@@ -98,7 +98,7 @@ V1: "<100ns Decision Latency" · "1,000–10,000× faster than any scheduler tic
 | Claim | Real precedent | Status | Biggest S item |
 |---|---|---|---|
 | DP 720 ROB @ 5.2 GHz | Lion Cove 576 @ 5.7 GHz | Backed | clustered scheduler timing on 04A |
-| V8 8.6–10 GHz | 9.2 GHz helium record (2026) | Backed with a reading (rotated bursts) | 04A FO4 ~5–7 ps at burst V |
+| V8 8.6–10 GHz | 9,206 MHz helium record (18 May 2026) | Backed with a reading (rotated bursts) | 04A FO4 ~5–7 ps at burst V |
 | SPE 288 in a laptop | Xeon 6990E+ 288 cores @ 450 W | Backed with a reading (full clock docked) | per-core W on 04A |
 | LPE 0.18 W/core | V/f from a shipping-class E-core | Backed | ~0.55 V at 0.8 GHz on 06E |
 | HWTD <100 ns | per-cycle HW decisions in every OoO core | Backed | local tables (no memory waits) |

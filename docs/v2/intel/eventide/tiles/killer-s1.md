@@ -16,19 +16,19 @@
 |---|---|---|---|
 | K1 | "8 WiFi bands" dual chip | KEEP | 4 per chip × 2 = 8. Arithmetic OK |
 | K2 | "11.5 Gbps dual", "5.8 Gbps single" | KEEP (S) | 2 × 5.8 = 11.6, so 11.5 is fine after overhead |
-| K3 | "WiFi 5 approved channels" on 5 GHz; "WiFi-6 band" on 6 GHz; "WLAN-6 standard" | FLAG | Garbled. 5 GHz and 6 GHz are the bands. Drop the "WiFi-5/WiFi-6 band" wording |
-| K4 | "Bluetooth Core 6.2 (approved 2024)" | FLAG | BT 6.2 was adopted in late 2025 per the Bluetooth SIG release. Correct the year |
+| K3 | "WiFi 5 approved channels" on 5 GHz; "WiFi-6 band" on 6 GHz; "WLAN-6 standard" | PROPOSED (awaiting Francis) | Garbled. 5 GHz and 6 GHz are the bands. Drop the "WiFi-5/WiFi-6 band" wording |
+| K4 | "Bluetooth Core 6.2 (approved 2024)" | PROPOSED (awaiting Francis) | BT 6.2 was adopted in late 2025 per the Bluetooth SIG release. Correct the year |
 | K5 | "LC3 ... Bluetooth 6.2's new mandatory codec" | FLAG | LC3 came with LE Audio in Bluetooth 5.2. It is not new in 6.2. Fix |
-| K6 | "BT LE min latency 2–4 ms vs ~7.5 ms" | FLAG (S) | Unsourced. Mark S with the test |
-| K7 | "Low-Latency LE (LLL)" profile; "−35% RX power" | FLAG | Could not confirm the LLL name in the 6.2 release notes. Verify before publishing |
+| K6 | "BT LE min latency 2–4 ms vs ~7.5 ms" | PROPOSED (awaiting Francis) | Unsourced. Mark S with the test |
+| K7 | "Low-Latency LE (LLL)" profile; "−35% RX power" | PROPOSED (awaiting Francis) | Could not confirm the LLL name in the 6.2 release notes. Verify before publishing |
 | K8 | "Bluetooth hops ... 1600 times per second" | KEEP | BT classic hop rate. Correct for BR/EDR |
-| K9 | "40 channels 2402–2480 MHz" | FLAG (minor) | BR/EDR uses 79 channels, LE uses 40. Say which |
+| K9 | "40 channels 2402–2480 MHz" | PROPOSED (awaiting Francis) | BR/EDR uses 79 channels, LE uses 40. Say which |
 | K10 | "~30 ms gaming latency" vs "<30 ms" | KEEP (S) | |
 | K11 | "+25% TX power ... 115 m" | KEEP (S) | Check regulatory EIRP limits per region before any page claims range |
-| K12 | "OPPO Reno13 (2024) X1 SignalBoost chip" | FLAG | Verify the product and chip name before publishing. Reads as a real product claim |
-| K13 | "AT&T + T-Mobile roaming integration" carrier aggregation | FLAG | Confusing and possibly wrong. Remove |
+| K12 | "OPPO Reno13 (2024) X1 SignalBoost chip" | PROPOSED (awaiting Francis) | Verify the product and chip name before publishing. Reads as a real product claim |
+| K13 | "AT&T + T-Mobile roaming integration" carrier aggregation | PROPOSED (awaiting Francis) | Confusing and possibly wrong. Remove |
 | K14 | "SONAR ~3 m, Doppler, <10 mW on LPNPU" | KEEP (S) | Conflicts with LPNPU's "<1.4 W" tile figure. Both fine if SONAR is a sub-block. Say so |
-| K15 | "Intel's 15+ years" vs "over a decade" | FLAG (minor) | Pick one |
+| K15 | "Intel's 15+ years" vs "over a decade" | PROPOSED (awaiting Francis) | Pick one |
 | K16 | "Killer Prioritization ... ~30 ms" under load | KEEP (S) | |
 | K17 | "Power Draw (Active WiFi 7) ~800–1200 mW" | KEEP (S) | |
 | K18 | "Mesh 3–5 devices deep", "<100 ms coordination" | KEEP (S) | |

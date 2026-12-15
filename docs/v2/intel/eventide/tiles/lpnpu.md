@@ -16,9 +16,9 @@
 | L3 | Idle <0.3 W | KEEP | |
 | L4 | "Darkmont" LPE ~8 W; "5.7× more power" | KEEP | 8/1.4 = 5.7, correct |
 | L5 | DP cores ~22 W, "15.7×" | KEEP | 22/1.4 = 15.7, correct. Label DP is UHP/Sunset Cove, check name |
-| L6 | "sub-100ns arbitration advantage over OS scheduler latency" | FLAG | No measurement. Mark S, give the test |
-| L7 | GMM phoneme analysis on the NPU | FLAG (minor) | GMM is a CPU/GNA-style workload. Say GNA-style or NPU fixed-function. Coordinate with GNA page |
-| L8 | SONAR on "WiFi 6 / 6E" band | FLAG | Killer S1 page says SONAR uses 5/6 GHz and "<10 mW" on LPNPU. LPNPU page says "<1.4 W" for the whole tile. Both can be true, but the tile power must be split |
+| L6 | "sub-100ns arbitration advantage over OS scheduler latency" | PROPOSED (awaiting Francis) | No measurement. Mark S, give the test |
+| L7 | GMM phoneme analysis on the NPU | PROPOSED (awaiting Francis) | GMM is a CPU/GNA-style workload. Say GNA-style or NPU fixed-function. Coordinate with GNA page |
+| L8 | SONAR on "WiFi 6 / 6E" band | PROPOSED (awaiting Francis) | Killer S1 page says SONAR uses 5/6 GHz and "<10 mW" on LPNPU. LPNPU page says "<1.4 W" for the whole tile. Both can be true, but the tile power must be split |
 | L9 | "Runs on the same LP Island as the LPE cores and 2DKR tile" | KEEP | Matches the doc tree (LP Island) |
 
 ## Kept decisions that touch LPNPU

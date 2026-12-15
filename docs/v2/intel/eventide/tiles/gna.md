@@ -10,10 +10,10 @@
 ## Claims ledger
 | ID | V1 claim | Status | Note |
 |---|---|---|---|
-| G1 | "GNA 3.5 through Arrow Lake" in the body text | FLAG | The same page puts GNA 3.5 on Meteor Lake in the timeline. Pick one. Public record: Meteor Lake shipped GNA 3.0; verify before publishing |
+| G1 | "GNA 3.5 through Arrow Lake" in the body text | PROPOSED (awaiting Francis) | The same page puts GNA 3.5 on Meteor Lake in the timeline. Pick one. Public record: Meteor Lake shipped GNA 3.0; verify before publishing |
 | G2 | "Sub-mW idle" vs "<1 mW" | KEEP | Same claim, two phrasings |
 | G3 | 45 mW active | KEEP (S) | |
-| G4 | "OpenVINO 5.0 GNA Plugin" | FLAG (minor) | OpenVINO version naming follows V1 across the tile set. Confirm once |
+| G4 | "OpenVINO 5.0 GNA Plugin" | PROPOSED (awaiting Francis) | OpenVINO version naming follows V1 across the tile set. Confirm once |
 | G5 | "Vision inference for audio-visual context" in GNA 5.0 | KEEP (S) | Scope creep for a GMM/DNN block; note it |
 | G6 | 14A-E for minimum leakage | KEEP | |
 

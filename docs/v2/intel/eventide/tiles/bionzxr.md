@@ -16,13 +16,13 @@
 | ID | V1 claim | Status | Note |
 |---|---|---|---|
 | B1 | "8× BionzXR cores", 42 mm2 | CHANGED | 8 cores, 35 mm2 (kept) |
-| B2 | "~3.2% of total AP die area" | FLAG | Needs the AP area. 42/0.032 = 1,312 mm2; at 35 mm2 it becomes ~2.7% only if the total is unchanged. Re-derive |
-| B3 | "Full tile can sustain 18 W peak" | FLAG | Power density 18 W/35 mm2 = 0.51 W/mm2 (was 0.43 at 42 mm2). Coordinator to check against the floorplan |
+| B2 | "~3.2% of total AP die area" | PROPOSED (awaiting Francis) | Needs the AP area. 42/0.032 = 1,312 mm2; at 35 mm2 it becomes ~2.7% only if the total is unchanged. Re-derive |
+| B3 | "Full tile can sustain 18 W peak" | PROPOSED (awaiting Francis) | Power density 18 W/35 mm2 = 0.51 W/mm2 (was 0.43 at 42 mm2). Coordinator to check against the floorplan |
 | B4 | "1.2 mW/MHz during 1080p120 AV2 encode" | KEEP (S) | Test condition given |
-| B5 | "8K240 AV2 encode, sustained >30 s" on 06E | FLAG | Sustained 8K240 needs the thermal model. Label S |
+| B5 | "8K240 AV2 encode, sustained >30 s" on 06E | PROPOSED (awaiting Francis) | Sustained 8K240 needs the thermal model. Label S |
 | B6 | "direct copper connections to the IPU 8.2 L3 cache" | CHANGED | Copper is gone. Tile-to-tile is photonic (kept). Rewrite as "photonic link to IPU L3" (S) |
-| B7 | "ProRes ... First Non-Apple" | FLAG | Apple licenses ProRes. Confirm licence status before publishing "first" |
-| B8 | "AV2 Encode (World-First)" | FLAG | AV2 status and first-hardware claims must be checked against the AOM spec release. Label G/S accordingly |
+| B7 | "ProRes ... First Non-Apple" | PROPOSED (awaiting Francis) | Apple licenses ProRes. Confirm licence status before publishing "first" |
+| B8 | "AV2 Encode (World-First)" | PROPOSED (awaiting Francis) | AV2 status and first-hardware claims must be checked against the AOM spec release. Label G/S accordingly |
 | B9 | Codec matrix: "AV2 8K240", "AV1 8K240", "VRV1 8K120 stereo", "ProRes RAW 6K120" | KEEP (S) | Consistent with the page. Not verified in silicon |
 | B10 | "Synchronous tethering of 4× α1 cameras" | KEEP (S) | Use case |
 | B11 | "Latency <8 ms @1080p120" (VRV1), "<6 ms" (VRV2) | KEEP (S) | |

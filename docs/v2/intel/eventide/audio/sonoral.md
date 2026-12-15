@@ -18,8 +18,8 @@
 | S3 | Ray budget 6,144 / 12,288 / 24,576 paths per block | KEEP | Ratio check: 6,144 × 2 = 12,288, × 4 = 24,576, correct |
 | S4 | "Max concurrent sources 64 / 128 / 256" | KEEP | |
 | S5 | "a 9 ns bLLC round-trip would cost ~22 potential ray-steps per fetch" | FLAG | Arithmetic error. 96M steps/s = 0.096 steps/ns. 9 ns is ~0.9 steps, not 22. Fix |
-| S6 | "bLLC round-trip from SoRT 9 ns" | FLAG | ZAM page says Kache Kore ~8 ns. Pick one, 8 ns |
-| S7 | "Motion-to-ear 6.4 ms" | FLAG | Klangkerne says 6.5 ms. Pick 6.4 |
+| S6 | "bLLC round-trip from SoRT 9 ns" | PROPOSED (awaiting Francis) | ZAM page says Kache Kore ~8 ns. Pick one, 8 ns |
+| S7 | "Motion-to-ear 6.4 ms" | PROPOSED (awaiting Francis) | Klangkerne says 6.5 ms. Pick 6.4 |
 | S8 | Material LUT "8 KB · 1-cycle · 0.4 ns" | KEEP (S) | 1 cycle at ~2.5 GHz = 0.4 ns |
 | S9 | Acoustic BLAS "14–60 MB/scene vs 400 MB–1.2 GB graphics BLAS" | KEEP (S) | Ratio of 2.1M to 8.4k triangles is 250, so the BLAS size gap is plausible |
 | S10 | "Bake ~4 s per reverb zone for the Tiefton FEM solve on a Core 500 dev machine" | KEEP (S) | |

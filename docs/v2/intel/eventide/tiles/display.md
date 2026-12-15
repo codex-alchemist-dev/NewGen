@@ -16,7 +16,7 @@
 | D3 | "~256 GB/s per ×16 lane" | FLAG | PCIe 6.0 x16 is ~128 GB/s per direction (256 GB/s bidirectional). Say which |
 | D4 | "Three lanes sum to ~768 Gbps raw" | FLAG | Mixes GB/s and Gb/s. Redo from D2 |
 | D5 | "96-bit color: 32-bit RGB + 16-bit C + 16-bit Y" | FLAG | That is 32×3 + 16×2 = 128 bits. Also the badge says "RGB + MCY" but the page lists only C and Y, no M. My pick: 96 bits = six primaries at 16 bits each (R, G, B, M, C, Y), which matches the 6-primary model. Coordinator to confirm (Q6) |
-| D6 | "Sony XCDLED ... native RGB with independent cyan and yellow subpixels" | FLAG | XCD-LED is 6-primary (RGBMCY, PureTone) on the NewGen page. This page says C and Y only. Align with XCD-LED page |
+| D6 | "Sony XCDLED ... native RGB with independent cyan and yellow subpixels" | PROPOSED (awaiting Francis) | XCD-LED is 6-primary (RGBMCY, PureTone) on the NewGen page. This page says C and Y only. Align with XCD-LED page |
 | D7 | Protocol table: iDP 16K 1200 Hz 96-bit; DP 2.1b UHBR20 16K 480 Hz 32-bit | KEEP (S) | |
 | D8 | "LPiGPU" and "HPiGPU" names | CHANGED | Use Druid (06E, Xe4E) and Elementalist (04A, Xe5) |
 | D9 | "PCIe 6.0 ×16×3" as the display fabric | CHANGED | Kept decision: tile-to-tile is photonic. Fabric becomes photonic, edge outputs stay electrical (Q1) |

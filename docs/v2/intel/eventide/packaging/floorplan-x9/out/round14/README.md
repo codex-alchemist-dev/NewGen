@@ -7,11 +7,11 @@ Layout unchanged (B6c, LOCKED, 58.4 x 71.3 mm). Only the tile/node table and the
 | Thread Director on 06E | already 06E since round 10; 8 director cores since round 12 (6.8 mm²) |
 | 14A-E logic 14.0x | already applied in round 11a |
 | ZAM 2 TB, 256 GB per stack | **applied now**: tile renamed; idle 0.80 W and self-refresh 0.161 W per stack (x2.0 vs the 128 GB basis; was x1.258 for 161 GB). Dynamic power stays bandwidth-based (1.2 pJ/bit). |
-| PSM EGP only, no Pluton | **applied now**: tile "PSM (CSME 2.0, EGP, vPro)" |
+| PSM EGP only, no Pluton | applied in round 14, then **REVERTED after audit 06**: tile is "PSM (CSME 2.0, Pluton 2.1 + EGP, vPro)", the V1 dual root of trust. Area and watts unchanged. |
 
 **14A-E area.** The model's 14A-E total is **384 mm²**, not ~359: MC 143.2, I/O 56.3, Killer S1 2 x 37.2, display 32.1, MFX 21.5,
-PSM 19.5, Klangkerne 18.0, 2DKR 10.8, GNA 8.7 (see `areas.md`). The ~25 mm² gap is about the size of 2DKR's growth (V1 ~4 -> 10.8,
-Francis) plus rounding. IPU is not in it.
+PSM 19.5, Klangkerne 18.0, 2DKR 10.8, GNA 8.7 (see `areas.md`). The ~25 mm² gap is about the size of 2DKR's growth (V1 ~4 -> 10.8 proposed, awaiting Francis;
+not a Francis number) plus rounding. IPU is not in it.
 
 | Case | Peak | E1080 | CPU | ZAM | MC | ZAM stacks W | MC W |
 |---|---|---|---|---|---|---|---|

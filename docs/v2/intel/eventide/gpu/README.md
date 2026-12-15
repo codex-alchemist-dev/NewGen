@@ -17,7 +17,7 @@ Labels used in these files:
 - One ISA for Druid and Elementalist, with ISA-keyed caches.
 - Neither GPU has a display engine. Display is its own tile, shared by Elementalist, Druid and 2DKR.
 - Frame generation offers extrapolation and interpolation, selectable. The model work belongs to XeSS.
-- 2DKR no scan-out (kept). Area 9.6 mm² vs V1 "~4 mm²" is a proposal awaiting Francis (see OPEN-QUESTIONS).
+- 2DKR has no scan-out (kept). Area: V1's "~4 mm²" is the record; 9.6 mm² is proposed, awaiting Francis.
 - Eventide uses the NewGen driver. Driver ideas go to the coordinator.
 
 ## Files

@@ -1,6 +1,6 @@
 # 2D Kanvas V1 claims ledger
 
-Area is fixed at **9.6 mm²** on 14A-E (coordinator ruling; V1's "~4 mm²" is superseded). Scan-out is **not** in the 2DKR (kept decision: display is its own tile).
+Area: V1 record is **~4 mm²** on 14A-E. **9.6 mm²** is proposed by the coordinator, awaiting Francis. Scan-out is **not** in the 2DKR (kept decision: display is its own tile).
 
 ## Arithmetic used in this ledger
 - 8K = 7680 × 4320 = 33.2 Mpx. At 60 Hz that is 1.99 Gpx/s.
@@ -32,4 +32,4 @@ Area is fixed at **9.6 mm²** on 14A-E (coordinator ruling; V1's "~4 mm²" is su
 ## Summary for the coordinator
 - K2 and K3 are the two items that change a number on the page. K7 changes an architecture claim.
 - K11 is a history line to fix before publishing.
-- The 9.6 mm² area is used everywhere in V2. Do not reuse 4 mm².
+- Area is pending Francis: V1 record ~4 mm², proposed 9.6 mm². Change only after his decision.

@@ -44,7 +44,7 @@ Arithmetic used here:
 
 Note on XP5 and XP6: they change what the XMX units do, so the XeSS thread should confirm the model side. This file only gives the Eventide-side view.
 
-## 2D Kanvas (2DKR, 14A-E, 9.6 mm²): 12 techs
+## 2D Kanvas (2DKR, 14A-E; area pending Francis): 12 techs
 
 | # | Tech | Precedent | Numbers it buys | Label |
 |---|---|---|---|---|

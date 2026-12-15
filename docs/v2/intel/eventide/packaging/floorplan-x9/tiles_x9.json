@@ -369,7 +369,7 @@
    "count": 1,
    "aspect": 1.0,
    "color": "#49B7FF",
-   "note": "Sized from V1 2DKanvas spec (Dec 15, coordinator-checked); V1 stated ~4 mm2. No scan-out stage: V2 puts scan-out on the shared Display tile.",
+   "note": "PROPOSED, awaiting Francis: V1 ~4 mm2 (Eventide hub) is the record. Parts-based size from the V1 2DKanvas spec (Dec 15, coordinator-checked), 10.8 mm2 at 14A-E 14.0x. No scan-out stage: V2 puts scan-out on the shared Display tile.",
    "neighbours": [
     "display",
     "druid"
@@ -492,14 +492,14 @@
    "note": "2 Killer S1 tiles on X9 (V1 text: '2x X1 chips, 8 bands'), per coordinator ruling"
   },
   "psm": {
-   "name": "PSM (CSME 2.0, EGP, vPro)",
+   "name": "PSM (CSME 2.0, Pluton 2.1 + EGP, vPro)",
    "node": "14A-E",
    "count": 1,
    "aspect": 1.2,
    "color": "#7A7A9A",
    "parts": [
     {
-     "what": "security (Eventide Guardian Protocol, EGP only; no Pluton) + PUNIT",
+     "what": "security (dual root of trust: Pluton 2.1 + Eventide Guardian Protocol) + PUNIT",
      "logic_mm2": 18,
      "anchor": "N3B"
     },
@@ -513,7 +513,7 @@
    "neighbours": [
     "io"
    ],
-   "note": "Dec 15 ruling (14A-E V2 thread, page-fix list): EGP only, Pluton dropped."
+   "note": "V1 dual root of trust restored (audit 06, Dec 15): Pluton 2.1 + EGP. The earlier EGP-only ruling had no V1 or Francis backing and is withdrawn. Area unchanged (same 18 mm2 N3B security block)."
   },
   "ipu": {
    "name": "IPU 8.2 (201 MP)",
@@ -597,17 +597,17 @@
    "neighbours": [
     "memctrl"
    ],
-   "note_size": "Francis Dec 15: ONE ZAM die size across NewGen, sized to X9 (a row of 4 spans the B3 logic block). 13.838 x 12.0 mm = 166 mm2 (+26% vs 11x12). Capacity scales with area at the same bit density: 161 GB/stack, 1.26 TB on X9. Per-product capacity varies by stack height (HBM-style)."
+   "note_size": "Francis Dec 15: ONE ZAM die size across NewGen, sized to X9 (a row of 4 spans the B3 logic block). 13.838 x 12.0 mm = 166 mm2 (+26% vs 11x12). Capacity scales with area at the same bit density: 161 GB/stack, 1.26 TB on X9. Per-product capacity varies by stack height (HBM-style). SUPERSEDED for capacity: Francis rounded up (\"double it\") to 256 GB/stack = 2 TB on X9; die size unchanged."
   },
   "memctrl": {
-   "name": "Memory Controller (8x HBM4E-class ZAM + DDR6)",
+   "name": "Memory Controller (2x ZAM ctrl, 8 ZAM PHYs + DDR6)",
    "node": "14A-E",
    "count": 1,
    "color": "#2FB8C9",
    "bar_stacks_per_side": 4,
    "parts": [
     {
-     "what": "8x HBM4E-class PHY (2048-bit each; analog, does not shrink)",
+     "what": "8x ZAM PHY (Intel ZAM, 2048-bit each, sized like an HBM4-width PHY; analog, does not shrink)",
      "fixed_mm2": 96,
      "note": "~12 mm2 per stack PHY (HBM3 PHYs are ~10-12 mm2 on N7/N5; HBM4 doubles IO count at finer bump pitch)"
     },

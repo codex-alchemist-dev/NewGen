@@ -186,3 +186,6 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 
 - **Package fit (round 15):** all proposed adds are +7 % on Atom and ~1-2 points on Core Ultra; they don't decide anything. V1's own Atom tiles (~130-145 mm²) need a stacked 12 × 10 mm build (3-level with nodes kept fits at ~63 %; re-noding 14A-E to 06E gains little). Core i500 fits easily (≤56 %). Core Ultra U9 HX (E1080) fits 35 × 30 mm only with one taller 512 GB ZAM stack and 4-tier Kache (~82 %).
 
+
+## Round 16: Xeon package fit
+- X7 (V1 58.5x51): 53-59 % base, <=63 % with all adds (Xeon-only ~116 mm², C3 66 of it). X9 on B6c: 73 % base, 77 % with all (A1 x2). X9 tile set on V1 58.5x51 = 103 % (ZAM bank), already known from the floorplan thread and settled by B6c.

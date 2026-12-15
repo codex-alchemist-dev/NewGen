@@ -66,3 +66,6 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 
 ## Round 15 (Dec 16)
 - round15/25-PACKAGE-FIT.md + atom_fit.py/.out + core_fit.py/.out (Atom 12x10, Core i500 + Core Ultra 35x30 package fit)
+
+## Round 16 (Dec 16)
+- round16/26-XEON-PACKAGE-FIT.md + xeon_fit.py/.out (X7 on V1 58.5x51, X9 on locked B6c read-only, Xeon-only adds A1/C3/C4/C8/A8)

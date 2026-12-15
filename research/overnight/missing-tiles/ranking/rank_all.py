@@ -40,7 +40,7 @@ rows=[
 ("CAM5","Per-pixel night-video denoise","r8",2.5,3,1.5,0.7),
 ("A5","DLB inside the HWTD for every family","r1",1.5,3.5,1.0,0.8),
 ("CAM2-4","Genlock, S-Log3 preset, APV codec","r8",1.5,4,0.5,0.9),
-("AUD2","Speaker-protection DSP","r8",1.5,4,0.5,0.9),
+("AUD2(+XB5)","Speaker-protection DSP (wH105 page credits Klangkerne with it)","r8,r14",1.5,4,0.5,0.95),
 ("B5","Integrated SIM in the PSM","r1,r9",1.0,4.5,0.5,0.9),
 ("B6=AUD3","Audio-haptic waveform engine","r1,r8",0.8,4.5,0.5,0.9),
 ("P2","Secure biometric mode on LPNPU","r5",1.5,4,0.5,0.8),
@@ -55,6 +55,11 @@ rows=[
 ("C8","CGRA / eFPGA fabric tile","r1,r6",2.3,1.5,5.0,0.5),
 ("C3","Photonic external I/O chiplet","r1,r6",3.6,1.5,5.0,0.5),
 ("X6","6G-ready front-end headroom","r9",1.0,4,2.0,0.3),
+("XB1","Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon)","r14",3.0,5,1.5,0.7),
+("XB2","Display-stream AV2 encoder for XCD-LED (link question open)","r14",2.5,4,2.0,0.6),
+("XB4","Hexa RAW 6-channel path in IPU 8.2 (alpha0)","r14",2.0,5,1.0,0.7),
+("XB6","Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose","r14",1.5,6,0.5,0.8),
+("XB7","Ruby-lifetime chassis thermometer","r14",0.8,3,1.0,0.4),
 ]
 out=[]
 for r in rows:

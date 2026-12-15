@@ -47,8 +47,9 @@ n14=103.8; top=S-n14; adds_base=A*0.8; adds_top=A*0.2
 # (a) two 14A-E tiers (always-on PSM/GNA/Klangkerne/Killer base; I/O/Display/MFX/2DKR second) under the 06E/04A tier
 base=(n14+adds_base)/2
 print(f" (a) 3-level stack: 14A-E split into 2 tiers of ~{base:.0f} mm2 + 06E/04A top {top+adds_top:.0f} mm2 -> footprint ~{max(base,top+adds_top):.0f} mm2 = {max(base,top+adds_top)/u*100:.0f}% of usable; LPDDR6X stays on top (PoP-like) or beside in the ~{u-max(base,top+adds_top):.0f} mm2 left")
-# (b) Atom-only re-node: move the digital part of 14A-E tiles to 06E; ASSUMPTION 60% of 14A-E area is digital logic; 06E/14A-E logic density 60/14
-dig=n14*0.6; ana=n14-dig; dig06=dig*14/60
-tot_b=ana+dig06+top+A
-print(f" (b) Atom-only re-node of 14A-E digital logic to 06E: 14A-E {n14:.0f} -> {ana:.0f} analog/PHY + {dig06:.1f} 06E logic; total {tot_b:.0f} mm2 = {tot_b/u*100:.0f}% planar fill; with a 2-level stack ~{tot_b/2/u*100:.0f}%")
-print("     (b) conflicts with Francis's node rule (14A-E = analog/RF/PHY + unimportant non-scaling tiles) only if he wants the same node per tile across families; it is his call.")
+# (b) Atom-only re-node: move the digital part of 14A-E tiles to 06E; 14A-E is mostly analog/RF/PHY (floorplan MC ~82% PHY) -> digital share 20-40% (coordinator range); 06E/14A-E logic density 60/14
+for share in (0.2,0.3,0.4):
+    dig=n14*share; ana=n14-dig; dig06=dig*14/60
+    tot_b=ana+dig06+top+A
+    print(f" (b) re-node {share*100:.0f}% digital: 14A-E {n14:.0f} -> {ana:.0f} analog/PHY + {dig06:.1f} 06E logic; total {tot_b:.0f} mm2 = {tot_b/u*100:.0f}% planar fill (saves {dig-dig06:.0f} mm2); 2-level {max(ana+A*0.8, dig06+top+A*0.2)/u*100:.0f}%")
+print("     (b) saves only ~16-32 mm2 and still needs a stack, while bending the node rule: it gains little over (a).")

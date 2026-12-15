@@ -65,4 +65,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - round14/24-CROSS-NEWGEN-BORROW.md + borrow_model.py/.out (XB1-XB7, cross-NewGen borrow pass)
 
 ## Round 15 (Dec 16)
-- round15/25-ATOM-PACKAGE-FIT.md + atom_fit.py/.out (Atom 12x10 mm package fit check)
+- round15/25-PACKAGE-FIT.md + atom_fit.py/.out + core_fit.py/.out (Atom 12x10, Core i500 + Core Ultra 35x30 package fit)

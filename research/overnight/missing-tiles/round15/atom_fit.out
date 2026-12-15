@@ -41,5 +41,7 @@ LPDDR6X (V1: 'Foveros-stacked directly on the Atom package') must also sit somew
 
 == Ways to close it (P9-599HF + all adds; all ASSUMPTIONS, Francis's call)
  (a) 3-level stack: 14A-E split into 2 tiers of ~56 mm2 + 06E/04A top 43 mm2 -> footprint ~56 mm2 = 63% of usable; LPDDR6X stays on top (PoP-like) or beside in the ~33 mm2 left
- (b) Atom-only re-node of 14A-E digital logic to 06E: 14A-E 104 -> 42 analog/PHY + 14.5 06E logic; total 107 mm2 = 120% planar fill; with a 2-level stack ~60%
-     (b) conflicts with Francis's node rule (14A-E = analog/RF/PHY + unimportant non-scaling tiles) only if he wants the same node per tile across families; it is his call.
+ (b) re-node 20% digital: 14A-E 104 -> 83 analog/PHY + 4.8 06E logic; total 139 mm2 = 156% planar fill (saves 16 mm2); 2-level 102%
+ (b) re-node 30% digital: 14A-E 104 -> 73 analog/PHY + 7.3 06E logic; total 131 mm2 = 147% planar fill (saves 24 mm2); 2-level 91%
+ (b) re-node 40% digital: 14A-E 104 -> 62 analog/PHY + 9.7 06E logic; total 123 mm2 = 138% planar fill (saves 32 mm2); 2-level 79%
+     (b) saves only ~16-32 mm2 and still needs a stack, while bending the node rule: it gains little over (a).

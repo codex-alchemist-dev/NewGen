@@ -164,6 +164,25 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 - XB1 Puretone + Skip-Scan feeder (CRT-VR: "Intel Eventide brings the link and the scan silicon"); extends DSP3, pairs with A7. XB2 display-stream AV2 encoder for XCD-LED's "AV2 over eDP 2.5" input (553 Tbps raw; ~6.9:1 on new frames at 1,200 Hz). XB3 SDR->HDR stays software (XCD-LED says host-side). XB4 Hexa RAW spectral path in IPU 8.2 (V1 IPU is Bayer-only). XB5 = evidence for AUD2 (wH105 credits Klangkerne with driver-aware DSP). XB6 Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head-pose back-channel. XB7 ruby-lifetime chassis thermometer (optional, low).
 - Covered by V1: HRTF photogrammetry personalisation, LE Audio/Auracast. Already proposed: NFC (B4/F1).
 
-## Round 15: Atom package fit (round15/25-ATOM-PACKAGE-FIT.md)
+## Round 15: Atom package fit (round15/25-PACKAGE-FIT.md)
 - V1: 12 x 10 mm, 13/14 tiles, only Klangkerne 18 + SoRT 7.2 mm² stated; tile-sizes.js boxes are render boxes (~430 mm² summed for 599HF), not used.
 - X9 parts-based areas scaled to Atom: 599HF 145 mm², A3 130 mm² vs ~89 usable; 14A-E = 104 mm². Adds +9.8 mm². 2-level stack 112 mm² still over; (a) 3-level (two 14A-E tiers ~56 + 06E/04A 43) fits at 63 %; (b) Atom-only re-node of 14A-E digital to 06E -> 107 mm², ~60 % with 2 levels. Heat ~0.08 W/mm², not a limit.
+
+## Brief as it stood before the final one-page pass (Dec 16)
+
+- **I/O + Xeon:** CXL is the real gap; Xeon order C4 > A1 > C3 > C8; RAS adds poison, patrol scrub, chipkill ZAM ECC, lockstep HWTD root, FOveros retry.
+- **Phones:** phone budget inside V1's Connected Standby ~19 → ~10 mW (PH1); verified cold boot ~262 → ~59 ms via UFS 5.0 inline hashing; skin-aware throttle; brownout limit.
+- **Camera/display/audio:** genlock, S-Log3 preset, APV codec, night-video denoise, speaker protection, haptics. Display and most audio already covered by V1.
+- **Wireless:** Thread, NFC + integrated SIM in the PSM. Wi-Fi 8 fits Killer; 6G horizon only.
+- **Storage:** P2P storage → GPU path feeding the already-approved Elementalist decompression engine, plus the same decoder IP for the 97 SKUs with no Elementalist tile (ST1; Elementalist is on 6 Xeon + 4 Core Ultra HX); inline storage crypto + one-command crypto-erase (ST4/5); battery-backed persistence domain (ST3).
+
+- **Power/charging:** one 240 W USB-C EPR runs X9 Performance but leaves ~19 W to charge → dual-EPR input (PW1); GaN from charger to A4's on-package 48 V stage via Intel DrGaN (PW2, ~99 W saved at 2 kW); charge-aware AFFINITY + bypass charging on phones (PW3/4, OPPO SUPERVOOC lineage); fuel gauge feeding the brownout limit (PW5).
+
+- **Thermal sensing:** V1 already has per-core/per-tile DTS + a Thermal Monitor Mesh. Adds: virtual hotspot sensors (TH1), online TIM/VC/dock-contact resistance from power steps (TH2, also gates the 2 kW dock ramp), skin-temp limits (TH3), fan masked under room noise via GNA (TH4, up to ~45 % more cooling).
+
+- **Test/debug/manufacturing:** V1 implies test ("factory-validated bin", ">98% tile yield") but never names it. Adds: in-field scan on idle cores (MF1), photonic IEEE 1838-style test access + known-good-die stage (MF2/3: a 24-tile X9 goes from ~62 % to ~99.5 % good packages), trace hub (DBG1), signed RMA black box (MF4).
+
+- **Cross-NewGen (round 14):** CRT-VR names Eventide as its "scan silicon": Puretone mapper + Skip-Scan dot packer in the Display Engine (XB1, link carries ~4.9 % of a 24K field at 226 Hz). XCD-LED expects AV2 over eDP 2.5: display-stream AV2 encoder, ~6.9:1 on new frames at 1,200 Hz, repeats as skip frames (XB2). α0 Hexa RAW (6-ch, 2.42 GB/frame) into IPU 8.2 (XB4). wH105 Wi-Fi 7 direct audio + head pose (XB6).
+
+- **Package fit (round 15):** all proposed adds are +7 % on Atom and ~1-2 points on Core Ultra; they don't decide anything. V1's own Atom tiles (~130-145 mm²) need a stacked 12 × 10 mm build (3-level with nodes kept fits at ~63 %; re-noding 14A-E to 06E gains little). Core i500 fits easily (≤56 %). Core Ultra U9 HX (E1080) fits 35 × 30 mm only with one taller 512 GB ZAM stack and 4-tier Kache (~82 %).
+

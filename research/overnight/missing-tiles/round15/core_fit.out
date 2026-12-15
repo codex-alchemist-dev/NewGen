@@ -1,0 +1,56 @@
+
+######## ZAM at 256 GB per die stack
+== I3 (Kache 2 tiers): 14 dies; silicon 382 mm2; footprint 313 mm2 vs usable ~952 -> 33%; + adds ~15 -> 34%
+        69.1  Kache Kore 1 GB
+        56.3  I/O
+        37.2  Killer S1
+        32.1  Display
+        21.5  MFX (6 cores)
+        20.0  Memory controller (not a V1 tile)
+== I3 (Kache 4 tiers): 14 dies; silicon 382 mm2; footprint 279 mm2 vs usable ~952 -> 29%; + adds ~15 -> 31%
+== I9 (Kache 2 tiers): 14 dies; silicon 812 mm2; footprint 535 mm2 vs usable ~952 -> 56%; + adds ~15 -> 58%
+       276.5  Kache Kore 4 GB
+        56.3  I/O
+        37.2  Killer S1
+        32.1  Display
+        21.5  MFX (6 cores)
+        20.0  Memory controller (not a V1 tile)
+== I9 (Kache 4 tiers): 14 dies; silicon 812 mm2; footprint 397 mm2 vs usable ~952 -> 42%; + adds ~15 -> 43%
+== U3 (Kache 2 tiers): 18 dies; silicon 721 mm2; footprint 583 mm2 vs usable ~947 -> 62%; + adds ~15 -> 63%
+       166.1  ZAM x1 (64 GB)
+       138.2  Kache Kore 2 GB
+        56.3  I/O
+        37.2  Killer S1
+        32.7  Memory controller (not a V1 tile)
+        32.1  Display
+== U3 (Kache 4 tiers): 18 dies; silicon 721 mm2; footprint 514 mm2 vs usable ~947 -> 54%; + adds ~15 -> 56%
+== U3 HX (Kache 2 tiers): 19 dies; silicon 933 mm2; footprint 689 mm2 vs usable ~946 -> 73%; + adds ~15 -> 74%
+       166.1  ZAM x1 (64 GB)
+       138.2  Kache Kore 2 GB
+       105.3  Elementalist (150 Xe5)
+        56.3  I/O
+        37.2  Killer S1
+        32.7  Memory controller (not a V1 tile)
+== U3 HX (Kache 4 tiers): 19 dies; silicon 933 mm2; footprint 620 mm2 vs usable ~946 -> 66%; + adds ~15 -> 67%
+== U9 (Kache 2 tiers): 18 dies; silicon 1217 mm2; footprint 940 mm2 vs usable ~947 -> 99%; + adds ~15 -> 101%
+       332.2  ZAM x2 (512 GB)
+       276.5  Kache Kore 4 GB
+        56.3  I/O
+        47.4  Memory controller (not a V1 tile)
+        37.2  Killer S1
+        32.1  Display
+== U9 (Kache 4 tiers): 18 dies; silicon 1217 mm2; footprint 802 mm2 vs usable ~947 -> 85%; + adds ~15 -> 86%
+== U9 HX (Kache 2 tiers): 19 dies; silicon 1527 mm2; footprint 1096 mm2 vs usable ~946 -> 116%; + adds ~15 -> 117%
+       332.2  ZAM x2 (512 GB)
+       276.5  Kache Kore 4 GB
+       154.5  Elementalist (220 Xe5)
+        56.3  I/O
+        47.4  Memory controller (not a V1 tile)
+        37.2  Killer S1
+== U9 HX (Kache 4 tiers): 19 dies; silicon 1527 mm2; footprint 957 mm2 vs usable ~946 -> 101%; + adds ~15 -> 103%
+
+######## ZAM as ONE taller stack (capacity by stack height, Francis rule)
+== U9 (Kache 2 tiers): 18 dies; silicon 1036 mm2; footprint 760 mm2 vs usable ~947 -> 80%; + adds ~15 -> 82%
+== U9 (Kache 4 tiers): 18 dies; silicon 1036 mm2; footprint 621 mm2 vs usable ~947 -> 66%; + adds ~15 -> 67%
+== U9 HX (Kache 2 tiers): 19 dies; silicon 1346 mm2; footprint 915 mm2 vs usable ~946 -> 97%; + adds ~15 -> 98%
+== U9 HX (Kache 4 tiers): 19 dies; silicon 1346 mm2; footprint 777 mm2 vs usable ~946 -> 82%; + adds ~15 -> 84%

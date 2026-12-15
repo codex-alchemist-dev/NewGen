@@ -70,6 +70,21 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **4 tiles = one GPU**: B200, M-series Ultra and MI300X all ship it. Extend: the 3.2 TB/s GPU bisection uses only ~6% of the 56 TB/s fabric.
 - **67,830 TOPS**: reads as FP4 with sparsity (NVIDIA's basis), so each XMX5 is ~1.9× a Blackwell tensor core per clock. This matches the page's "2× per unit".
 
-## What is still in flight
+## Late-night passes (Dec 15, 21:50–22:45Z)
 
-Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Done: `skus/hero-numbers.md` (6 family flagships side by side). Done: second verbatim sweep (`gpu/09-second-sweep.md`). Every number on the CPU/GPU/Family/TD pages is now cross-checked except 2, both resolved there. V1's own XMX5 multipliers rebuild 9.22 vs 9.635 TOPS/unit from real B580 data. Xe5 L1 192 KB sits below real Xe2's 256 KB (already settled in V2 at 1 MB). `EXTEND-LEDGER.md` ranks all 25 Extend openings with V2 status: 5 settled, 1 open, 4 partly touched, 15 uncovered. SPE AVX-512 now has numbers: X9 at 16.6–66.4 TFLOPS FP32, depending on the FMA port count (OQ 53); "Server Farm" is Backed on any reading. The three TD impact numbers each have a basis: +48% PPW ≈ half the work moved to efficient classes, 97% retention ≈ a 9% power trim, and −34% throttling now has a named metric, Time Below Base, and a basis: transients are ~1/3 of reactive throttle time and are removed by <100 ns migration (`technology/td-impact-bases.md`). Druid D390 is 2.24× the real Arc B390's FP32 (R25), so its +58% (full load) and 2.56× (efficiency peak) are two operating points, not a conflict (`gpu/10-druid-ppw.md`). SKU story check (all 107): every headline number matches its own table on 5 checks. The 4 mismatches are definitions: "Total Cache" counts L3 only (all 107), the subtitle and hero caches differ (26), locked parts print HyperBOOST (34), and i500 calls the GNA an "NPU" (20) (`skus/sku-story-check.md`).
+- **Hero numbers** (`skus/hero-numbers.md`): the 6 family flagships side by side, with one hero line each against today's parts.
+- **Second verbatim sweep** (`gpu/09-second-sweep.md`): every number on the CPU/GPU/Family/TD pages is cross-checked except 2, and both are resolved there. Starting from the real B580, V1's own XMX5 multipliers rebuild 9.22 vs 9.635 TOPS/unit. Xe5 L1 at 192 KB is below the real Xe2's 256 KB; this is already settled in V2 at 1 MB.
+- **Extend ledger** (`EXTEND-LEDGER.md`): all 25 Extend openings, ranked. 5 are settled in V2, 1 is open, 4 are partly touched and 15 are uncovered. The V2 status comes from memory notes; the coordinator verifies it in the morning.
+- **SPE AVX-512** (`cpu/10-spe-avx512-flops.md`): X9 has 16.6–66.4 TFLOPS FP32, depending on the FMA port count (OQ 53). "Server Farm" is Backed on any reading.
+- **TD impact numbers** (`technology/td-impact-bases.md`): +48% PPW ≈ half the work moved to efficient classes. 97% retention ≈ a 9% power trim. −34% now has a named metric, Time Below Base: transients make up ~1/3 of reactive throttle time and are removed by <100 ns migration.
+- **Druid PPW** (`gpu/10-druid-ppw.md`): D390 has 2.24× the FP32 of the real Arc B390 (R25). So +58% (full load) and 2.56× (efficiency peak) are two operating points.
+- **SKU story check, all 107** (`skus/sku-story-check.md`): every headline number matches its own table on 5 checks. The 4 mismatches are definitions:
+  - "Total Cache" counts L3 only (all 107).
+  - The subtitle and hero caches differ (26).
+  - Locked parts print HyperBOOST (34).
+  - i500 calls the GNA an "NPU" (20).
+- **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
+
+## Where it lives
+
+Branch claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`. The family-page headline checks were already done in `families/families.md` (conflicts (a)–(e) per family).

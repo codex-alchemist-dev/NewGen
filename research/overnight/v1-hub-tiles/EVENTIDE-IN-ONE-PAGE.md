@@ -56,3 +56,5 @@ One chip, many identities: **0.5 W → 2,000 W** ("4,000×"). Three contexts —
 - **0.8 W Supersaver doesn't add up** from V1's own idle figures (≈0.84 W before the TD's 2–3 W). Druid is "no shutdown, 3 W floor" on the hub but "power-cut" on the TD page ([POWER-BUDGET](POWER-BUDGET.md)).
 - **Real-world anchors confirmed:** ZAM is a real Intel + SoftBank program (Z-Angle Memory, prototypes FY2028). Beosonic is a real Ford B&O feature. GNA 1.0 was Ice Lake. Panther Lake is on 18A (V1's Darkmont page says 14A).
 - **Names:** bLLC is expanded two ways ("beyond-Last-Level" vs "bandwidthLLC"), 2DKR is spelled three ways, and 14 instances of "Foveros 2.0" should be FOveros 2.0 ([GLOSSARY](GLOSSARY.md)).
+- **The catalog's "every SKU" claims don't survive the data.** HNPU, ZAM, LP Island and Druid are each missing from some families (69 of 107 SKUs have no ZAM) ([CATALOG-AUDIT](CATALOG-AUDIT.md)).
+- **Some GPU SKUs exist only in data.** E980 is only in skus.json, and D330/D360 likewise. D380 is on the hub but in no SKU. Core Ultra HX carries E580/E770/E980/E1080 ×1 ([FAMILY-MATRIX](FAMILY-MATRIX.md)).

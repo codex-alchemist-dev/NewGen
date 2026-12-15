@@ -84,6 +84,23 @@ class V(Box):
         for k in s.kids:           # first child on TOP (y measured downward here)
             w, h = k.size(S); k.place(S, x + s._off(W - w), y, out); y += h + s.gap
 
+class Spread(Box):
+    """Row as wide as tile `ref`: first kid flush left, last kid flush right, the rest centred."""
+    def __init__(s, kids, ref, align="c"): super().__init__(kids, align); s.ref = ref
+    def size(s, S):
+        hs = [k.size(S)[1] for k in s.kids]; w = S[s.ref][0]
+        return max(w, sum(k.size(S)[0] for k in s.kids) + GAP * (len(s.kids) - 1)), max(hs)
+    def place(s, S, x, y, out):
+        W, Hh = s.size(S); ks = s.kids; sz = [k.size(S) for k in ks]
+        ks[0].place(S, x, y + s._off(Hh - sz[0][1]), out)
+        ks[-1].place(S, x + W - sz[-1][0], y + s._off(Hh - sz[-1][1]), out)
+        mid = ks[1:-1]
+        if mid:
+            mw = sum(sz[i][0] for i in range(1, len(ks) - 1)) + GAP * (len(mid) - 1)
+            cx = x + (W - mw) / 2
+            for i, k in enumerate(mid, 1):
+                k.place(S, cx, y + s._off(Hh - sz[i][1]), out); cx += sz[i][0] + GAP
+
 def L(tid, i=0, rot=False): return Leaf(tid, i, rot)
 def zams(ids, vertical=False, rot=False):
     ks = [L("zam", i, rot) for i in ids]; return V(ks) if vertical else H(ks)
@@ -229,13 +246,13 @@ def cand_B3():
     to the BOTTOM package edge, Lunar Lake-style. Off-package I/O (io, PSM, Killer 0) moves to the
     top edge above the hub; display on the west edge, Killer 1 on the east edge. 2DKR still
     touches Kache Kore's north face under the Thread Director."""
-    strip_h = 7.25
+    strip_h = 6.6
     top = H([L("io"), L("psm"), L("killers1", 0)], align="s")
-    north = H([L("compute", 0), V([L("threaddirector"), L("kanvas2d")]), L("compute", 1)], align="e")
-    south = H([L("compute", 2), L("hnpu"), L("compute", 3)], align="s")
-    centre = V([top, H([L("druid"), L("klangkerne")]), north, L("kachekore"), south], align="s")
-    wstrip = H([Gap(0.01, strip_h), L("display"), V([L("lpnpu"), L("gna")]), L("lpisland")])   # LP Island touches Kache (Francis)
-    estrip = H([V([L("mfx"), L("bionzxr")]), L("ipu", 0, True), L("killers1", 1, True), Gap(0.01, strip_h)])
+    north = Spread([L("compute", 0), V([L("threaddirector"), L("kanvas2d")]), L("compute", 1)], "kachekore", align="e")   # CPU 0 flush left, CPU 1 flush right
+    south = Spread([L("compute", 2), L("gna"), L("compute", 3)], "kachekore", align="s")
+    centre = V([top, H([L("druid"), L("klangkerne"), L("mfx")]), north, L("kachekore"), south], align="s")
+    wstrip = H([Gap(0.01, strip_h), L("display"), L("hnpu"), L("lpnpu"), L("lpisland")])   # NPU pair; LPNPU touches LP Island, which touches Kache   # LP Island touches Kache (Francis)
+    estrip = H([L("bionzxr"), L("ipu", 0, True), L("killers1", 1, True), Gap(0.01, strip_h)])   # BionzXR touches Kache
     west = V([L("gpu", 0), wstrip, L("gpu", 2)], align="e")
     east = V([L("gpu", 1), estrip, L("gpu", 3)], align="s")
     return V([H([west, centre, east]), membank(list(range(8)))]), {}

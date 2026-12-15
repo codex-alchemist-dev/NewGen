@@ -209,3 +209,18 @@ B3 with the round-3 ZAM fix (chilled dock loop, 20 °C water, 0.004 K/W), 2,000 
 | 2,000 W (normal dock) | 142.3 | 123.1 | 142.3 | 115.9 | 113.2 |
 
 This is within 0.5 °C of round 5 everywhere except the LP Island itself, which now sits beside the hot Kache. At 2,000 W the LP Island idles while the big cores run, so its 113 °C is inherited heat; at 175 W it is 80–83 °C. Files: `out/round6/`.
+
+## 14. Round 7 (Dec 15): B3 clean-up per Francis
+
+- **BionzXR resized.** Each core is a whole Sony BIONZ XR-class imaging chip. Per core (N3B): RAW ISP 4, multi-codec engines 6, image/AI engines 3, plus 8 MB of line buffers; one shared scheduler/DMA/RAW-ingest block adds 2 mm² N3B. X9 has 8 cores on 06E, which gives **35 mm² (6.5 × 5.4 mm)**, up from 9.6. This is coordinator-checked. It now touches Kache Kore's east face. MFX is unchanged and moved into the hub's top row.
+- **CPU block is mirror-clean.** CPU 0/2 sit flush with Kache's left edge and CPU 1/3 flush with its right edge (new `Spread` container in `fp.py`).
+- **The NPU pair sits together.** HNPU and LPNPU are side by side in the west strip, with LPNPU touching the LP Island (always-on domain), which touches Kache. GNA moved between CPU 2 and CPU 3.
+- The package is 61.1 × 74.9 mm (4,574 mm²). Scenario power per tile is unchanged, so BionzXR is still modelled at its old wattage.
+
+| B3 r7 | Peak | GPU | CPU | ZAM | LP Island |
+|---|---|---|---|---|---|
+| Gaming 175 W | 81.5 | 80.4 | 81.5 | 78.5 | 80.4 |
+| CPU 175 W | 87.8 | 82.4 | 87.8 | 83.9 | 83.2 |
+| 2,000 W (normal dock) | 139.4 | 122.4 | 139.4 | 114.4 | 116.7 |
+
+Files: `out/round7/`.

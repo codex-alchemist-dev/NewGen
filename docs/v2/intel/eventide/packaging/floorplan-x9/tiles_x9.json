@@ -306,13 +306,28 @@
    "color": "#E85D9A",
    "parts": [
     {
-     "what": "8 media cores",
-     "logic_mm2": 30,
+     "what": "8x RAW ISP pipeline (per core 4.0)",
+     "logic_mm2": 32.0,
      "anchor": "N3B"
     },
     {
-     "what": "line buffers",
-     "sram_MB": 16,
+     "what": "8x multi-codec encode+decode engines (AV2/AV1/VVC/HEVC/ProRes...; per core 6.0)",
+     "logic_mm2": 48.0,
+     "anchor": "N3B"
+    },
+    {
+     "what": "8x image engines: NR, demosaic, AI subject recognition (per core 3.0)",
+     "logic_mm2": 24.0,
+     "anchor": "N3B"
+    },
+    {
+     "what": "shared transcode scheduler + DMA + camera RAW ingest",
+     "logic_mm2": 2.0,
+     "anchor": "N3B"
+    },
+    {
+     "what": "line buffers 8 MB/core",
+     "sram_MB": 64,
      "sram_cell": 1.0
     }
    ],
@@ -321,7 +336,8 @@
     "ipu",
     "mfx",
     "kachekore"
-   ]
+   ],
+   "note": "Each core is a whole Sony BIONZ XR-class imaging chip (Francis, Dec 15); rebuilt per core, coordinator-checked. X9 = 8 cores on 06E (V1 hub page)."
   },
   "klangkerne": {
    "name": "Klangkerne + SoRT (stacked)",

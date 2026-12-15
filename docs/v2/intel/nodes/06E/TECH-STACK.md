@@ -4,7 +4,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 ## Transistor and device
 
-**PolarFET.** A gate-all-around nanosheet transistor with a ferroelectric HfZrO layer in the gate stack. The polarization gives the gate a negative-capacitance boost, so the transistor switches more steeply than a standard MOSFET and reaches full swing at low supply voltage. Based on negative-capacitance research (Salahuddin and Datta) and HZO ferroelectrics in production FeRAM and FeFET. See POLARFET.md.
+**Inversa.** A gate-all-around nanosheet transistor with a ferroelectric HfZrO layer in the gate stack. The polarization gives the gate a negative-capacitance boost, so the transistor switches more steeply than a standard MOSFET and reaches full swing at low supply voltage. Based on negative-capacitance research (Salahuddin and Datta) and HZO ferroelectrics in production FeRAM and FeFET. See INVERSA.md.
 
 **RibbonFET 2.** Four stacked nanosheets, fully surrounded by the gate. Based on Intel's RibbonFET 2 for 14A.
 
@@ -50,7 +50,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Wide structures at low power.**
 
-**Ferro-gated read port.** The read port of the signature cell is gated by a PolarFET, which lowers the bit-line swing a sense decision needs.
+**Ferro-gated read port.** The read port of the signature cell is gated by an Inversa, which lowers the bit-line swing a sense decision needs.
 
 **Charge-shared bit line.** Bit lines are precharged from charge recovered from the previous read.
 

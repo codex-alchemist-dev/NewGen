@@ -1,4 +1,4 @@
-# PolarFET
+# Inversa
 
 The 06E transistor. A gate-all-around nanosheet with a ferroelectric gate stack.
 
@@ -10,7 +10,7 @@ The result is full switching at a low supply voltage, with the drive current the
 
 ## Why it matters for 06E
 
-- **Efficiency.** Switching energy follows the square of the supply voltage. A PolarFET reaches full swing at 0.3 to 0.4 V, which sets the efficiency point of the node.
+- **Efficiency.** Switching energy follows the square of the supply voltage. An Inversa reaches full swing at 0.3 to 0.4 V, which sets the efficiency point of the node.
 - **IPC.** At low voltage, each cycle holds more logic. The short pipeline and single-cycle wakeup-select in the 06E core rely on that.
 - **Leakage.** The gate stack keeps the off-state current in the ultra-low-leakage family.
 

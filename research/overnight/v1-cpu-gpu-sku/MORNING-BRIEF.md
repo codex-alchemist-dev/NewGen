@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (43, several now answered by readings; see `gpu/07`, `efficiency/`), `REAL-WORLD-CHECKS.md` (R1–R23). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (50, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R23). What V1 gets right: `STRENGTHS.md`.
 
 ## What V1 actually is (one paragraph)
 

@@ -2,7 +2,7 @@
 
 Status: DRAFT for coordinator review. Internal doc. G/S/TRL labels live here only, never on the page.
 Thread: Design Kache, Thread Director and AFFINITY V2.
-Kept by coordinator (do not re-ask): Kache in V2 is **native stacking**: 4 SRAM tiers on 06E, under the E1080 GPUs in layout B4. Its x3D section is reframed as native stacking (PR 162).
+Kept by coordinator (do not re-ask): Kache in V2 is **native stacking**: SRAM tiers on 06E, built in place in the **central** position of the locked B3 layout (Kache Kore stays central; it is not under the GPUs). Its x3D section is reframed as native stacking (PR 162).
 
 ## 1. V1 framing (quoted verbatim from the V1 pages)
 
@@ -45,14 +45,16 @@ Product tiering: Kache is absent from Atom ("no Kache Kore"), present on Core 50
 
 ## 3. Surpass list (concrete technologies, numbers, labels)
 
+Footprint and tier numbers below are arithmetic on the floorplan model. Final geometry follows the B3 layout owned by the floorplan thread.
+
 Labels: G = grounded (existing precedent), S = speculative, TRL in internal notes only.
 
-**S1. Native SRAM stacking on 06E under the GPU block (kept V2 base).**
-- Mechanism: 4 GB of SRAM split into 4 tiers, hybrid-bonded over the four E1080 tiles (layout B4).
-- Area: CACTI 7 at 22 nm gives ~1.08 mm²/MB for large SRAM (floorplan doc). 06E SRAM shrink 9.2× vs 22 nm (speculative node). So 1.08 / 9.2 ≈ 0.117 mm²/MB, and 4,096 MB ≈ 480 mm² raw, before overhead.
-- Per GPU tile: 1 GB ≈ 120 mm² raw. An E1080 tile footprint is 17.3 × 17.3 mm ≈ 300 mm². So 1 GB is about 40% of one tile footprint, or ~30 mm² per tier across 4 tiers. This fits the footprint on paper.
-- Grounding: G for the stacking idea (AMD 3D V-Cache on CPU, Foveros Direct hybrid bonding on Intel products). S for 06E density and for 4-tier SRAM under a hot GPU.
-- What must be true: (a) 06E SRAM density near the assumed 9.2×; (b) SRAM under a GPU stays inside its thermal limit. A GPU tile at peak sits under the 95 °C hold in the dock, and SRAM leakage rises with temperature. Needs a HotSpot run with the stacked tiers in place. The floorplan `out/B4` set is the place to add it.
+**S1. Native SRAM stacking on 06E, central in B3 (kept V2 base).**
+- Mechanism: 4 GB of SRAM built as stacked tiers in place at the centre of B3, shared by all four GPU tiles and the CPU block through the photonic base die.
+- Area: CACTI 7 at 22 nm gives ~1.08 mm²/MB for large SRAM (floorplan doc). 06E SRAM shrink 9.2× vs 22 nm (speculative node). So 1.08 / 9.2 ≈ 0.117 mm²/MB, and 4,096 MB ≈ 480 mm² raw, before overhead. Spread over 4 tiers that is ~120 mm² of SRAM per tier before overhead.
+- Check against B3: the central block must hold ~480 mm² of raw SRAM plus overhead. The floorplan thread confirms the exact central footprint; this doc does not fix it.
+- Grounding: G for the stacking idea (AMD 3D V-Cache on CPU, Foveros Direct hybrid bonding on Intel products). S for 06E density and for the tier count.
+- What must be true: (a) 06E SRAM density near the assumed 9.2×; (b) the central stack stays inside its thermal limit next to the CPU block and GPU blocks. SRAM leakage rises with temperature. Needs a HotSpot run on B3 with the stacked tiers in place. The floorplan thread owns that run.
 - Gain it buys: GPU and CPU share one 4 GB pool at a distance of one hybrid-bond hop, instead of a photonic round trip. Needs the latency number (see open questions).
 
 **S2. Kache as a shared bLLC with per-client partitions.**
@@ -76,7 +78,7 @@ Labels: G = grounded (existing precedent), S = speculative, TRL in internal note
 
 ## 4. Open questions for the coordinator
 
-1. **Floorplan conflict.** `floorplan-x9.md` (kept list) says "Kache Kore as its own tile" and the tiles file puts Kache on 04A at 414 mm². The kept decision now says native stacking on 06E under the GPUs. Which replaces the other in the floorplan? My pick: the stacked version (B4), and I will update `tiles_x9.json` and note the change in `floorplan-x9.md`.
+1. **Floorplan conflict (resolved by coordinator).** Kache stays central in B3, built as stacked SRAM tiers. The floorplan thread owns `tiles_x9.json` and `floorplan-x9.md`; this doc does not edit them.
 2. **Latency figure.** Hub says "sub-8ns" (Thread Director section) and the floorplan model says 2.6–2.9 ns per photonic hop. For the stacked version the link is a hybrid bond, not photonics. Options: (a) quote a hybrid-bond hop (~1 ns, S); (b) keep the photonic number for the far tiles only; (c) run CACTI and report a measured-array latency. My pick: (c) plus (a) as the labelled target.
 3. **"192 MB" line.** Keep it with a source, rephrase as two stacked CCDs, or drop. My pick: drop from the page, keep it in the docs.
 4. **04A vs 06E on the page.** V1 says "built on Intel 04A". Confirm the page should say "built on Intel 06E" with 4 stacked SRAM tiers.
@@ -89,7 +91,7 @@ Branch `claude/project-thread-7ij8m4`, PR into `v2-docs` (draft). No merge until
 
 ## 6. Coordinator rulings (Dec 15) — these supersede the sections above
 
-1. Kache is stacked under the GPUs. That is already done in floorplan B4, owned by the floorplan thread. Do not edit `tiles_x9.json`. The "own tile on 04A" line in sections 1–2 is superseded.
+1. Kache stays CENTRAL, as in the locked B3 layout, built as stacked SRAM tiers in place. It is NOT under the GPUs. The "own tile on 04A" line in sections 1–2 is superseded. Do not edit `tiles_x9.json`; the floorplan thread owns it.
 2. Hub claim stays "sub-8 ns", defined as measured load-to-use. The CACTI and photonic-hop numbers are kept here as the model side: hop 2.6–2.9 ns (floorplan model), CACTI 22 nm used for ratios only.
 3. Process nodes on the page: "four process nodes" (04A, 06E, 14A-E, Foveros 2.0). Where V1 says "three in-house nodes", the fix is "four".
 4. Comparison baseline is the 9950X3D: 128 MB total L3, of which 96 MB is stacked on one CCD. The "192 MB" line is dropped.

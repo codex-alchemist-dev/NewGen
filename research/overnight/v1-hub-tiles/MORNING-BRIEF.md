@@ -23,6 +23,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **Family reach:** [FAMILY-TECH-MAP](FAMILY-TECH-MAP.md). Atom and Atom Ultra have no Kache, ZAM or HNPU, so ideas built on those don't reach phones. Only Xeon 500 carries 2–4 E1080s and the 2,000 W profile. SoRT reaches all 107 SKUs.
 - **Reach-down (proposed):** [REACH-DOWN](REACH-DOWN.md). 10 routes bring Xeon/HX-only tech to more families. The strongest is Kache Ray Mesh: Druid sends rays to the Prune Array already in Kache, taking it from 10 SKUs to 54 at about zero area.
 - **Hub numbers all check out:** [OVERVIEW-TOKENS](OVERVIEW-TOKENS.md). Every handed-over hub figure holds or rounds correctly. 11.5 Gbps = exactly two real Wi-Fi 7 BE200 radios; ×31 = 2.5/0.08 pJ/bit; RT +200% rays/clock vs Xe2 is plausible.
+- **Real-silicon area anchors** ([AREA-BENCHMARK](AREA-BENCHMARK.md), reference only): Oryon, M4, Lion Cove and Cougar Cove cores scale to 0.25–0.63 mm² on 04A. fp.py's anchors sit at the top of the real spread, consistent with wider V1 cores. NPU, media, display and I/O have no public mm², so they stay on hand-set anchors.
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

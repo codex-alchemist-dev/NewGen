@@ -28,3 +28,6 @@ Everything else (raster, memory, capacity, FP64) stays far ahead.
 - **Neural radiance cache + neural path guiding on XMX5** (research, NVIDIA RTX Kit NRC shipping in SDK): fewer bounces per path for the same quality, ~1.5-2x effective PT.
 - **XMX5 adaptive compression for MXFP4/NVFP4-class inference** (grounded: Rubin TE3 ships it): ~1.4x inference throughput, matches R200's trick on top of our 2:4 sparsity.
 Combined RT effect (speculative): ~40x -> ~80-120x 5090, i.e. ~40-60x a 6090.
+
+## Decisions (Francis, Dec 15)
+- Ray/hit sorting unit in every RTU5: KEPT.

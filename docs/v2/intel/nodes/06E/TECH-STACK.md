@@ -10,7 +10,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Multi-Vt set.** A ladder of threshold-voltage pairs on one node, from ultra-low-leakage to low-threshold for timing-critical paths. Based on Intel 18A-P's five-plus Vt pairs and 22FFL's three device families.
 
-**Ultra-low-leakage family.** High-threshold, long-gate devices for standby. Standby leakage (Ioff) in pA/µm at a stated supply voltage and temperature. Based on 22FFL's ultra-low-leakage family.
+**Ultra-low-leakage family.** High-threshold, long-gate devices for standby, with long gate lengths where timing closure permits (V1 Druid). Standby leakage (Ioff) in pA/µm at a stated supply voltage and temperature. Based on 22FFL's ultra-low-leakage family.
 
 ## Power delivery
 
@@ -18,7 +18,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Power islands.** Each always-on island has its own backside power network and gate, so it sleeps independently of the rest of the die. Based on PowerDirect.
 
-**Cluster power gating.** Sub-microwatt idle per cluster. Based on V1 Darkmont and the 06E leakage floor.
+**Cluster power gating.** Clockgate and power gate in under 1 ns, with sub-microwatt idle per cluster. Based on V1 Darkmont and the 06E leakage floor.
 
 **On-die regulator per island.** A regulator sized to each always-on island, held at its efficiency voltage. Based on Intel's on-die regulation (Fivr).
 
@@ -30,7 +30,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **06E-DVFS.** Voltage and frequency scaled per cluster, finer than the LP Island domain. V1 Lunar Eclipse.
 
-**Resonant clock mesh.** LC-resonant clock distribution tuned for the Lunar Eclipse core's moderate clock range. The mesh recovers clock energy each cycle, and a cluster drops out of the mesh when it is gated. V1 Lunar Eclipse.
+**Resonant clock mesh.** LC-resonant clock distribution tuned for the Lunar Eclipse core's moderate clock range, with −30% clock network power against a conventional mesh at equal frequency (V1 Lunar Eclipse). The mesh recovers clock energy each cycle, and a cluster drops out of the mesh when it is gated. V1 Lunar Eclipse.
 
 **Adiabatic clock lane.** A clock lane that returns its charge to the resonant mesh instead of dumping it to ground, so each transition is partly recovered. Based on adiabatic logic research (2LAL, PFAL).
 
@@ -66,6 +66,8 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 ## Core and IPC
 
+**Darkmont (LPE).** The efficiency core on the LP Island: 16 cores in 4-core clusters, 128 KB L1 and 1 MB L2 per cluster, and an 8 MB shared L3. Factory-validated −80 mV undervolt bin. V1 Darkmont.
+
 **Single-cycle wakeup and select.** Wakeup and select close in one cycle across the 9-wide window, because the efficiency clock leaves room for the full loop in one cycle.
 
 **Shallow front end.** Fetch, decode and rename run in fewer stages, so a branch mispredict costs fewer cycles. Based on the 06E core pipeline.
@@ -77,6 +79,8 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 **Thread Director Class 0.** UHE cores are the first dispatch target for every thread. V1 Lunar Eclipse.
 
 ## Accelerators and graphics
+
+**QuickSync BionzXR.** Eight high-performance cores on 06E for encode and AI upscaling. Streaming decode stays on the efficiency MFX cores, and a copper link carries entropy tables to the IPU 8.2 L3. V1 BionzXR.
 
 **LPNPU.** An always-on 88 TOPS neural engine with an on-chip co-pilot model for thread placement. V1 LPNPU and Solar Eclipse.
 

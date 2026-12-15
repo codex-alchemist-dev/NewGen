@@ -1,0 +1,13 @@
+    129.00 mW  ZAM 8 stacks self-refresh with 06E-M >=10x retention (R4-4, C18/C29)
+      5.00 mW  Kache IGZO tiers kept, hot tier flushed (K4, C45) incl. periphery (A)
+      1.00 mW  IPU 1.25 GB eSRAM as IGZO (R2-IPU-1, C42)
+     60.00 mW  FOveros rings parked, athermal + NV trim servo (F1, C30/C40)
+      5.00 mW  Comb standby seed laser (F5, C64)
+      2.00 mW  Ember Link copper control (A3', C52)
+      0.13 mW  LP Island retention SRAM + mailbox (L1/L2, C57)
+     20.00 mW  HWTD root director awake (V1 ~2-3 W typical active; standby slice A)
+      0.03 mW  Foresight predictor on LPNPU (T1, C57)
+      4.05 mW  Always-on sensing: Loihi lane + GNA analog FE + 802.11bf (N5-N7, C61)
+     22.00 mW  Event Overlay / display-direct static panel refresh (R5-1, C25 lower)
+  total 248 mW of the 500 mW Supersaver floor (50%), leaving 252 mW for CPU cluster, PMIC/VR quiescent, Wi-Fi keepalive
+  Without the proposals: ZAM SR 1,290 + rings parked w/ heaters 106,000 (or dark: µs wake lost) + SRAM Kache 4,100-41,000 + IPU SRAM 1,300-12,800 mW

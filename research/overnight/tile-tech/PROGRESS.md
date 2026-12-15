@@ -20,3 +20,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Rounds 4-7: R4-R7 dossiers, checks C14-C38
 - [x] Round 8: battery (176 W) vs dock tags, R8-round8.md, C39-C42; HotSpot confirmed (82.9 / 90.3 / 84.6 °C)
 - [x] Round 9: every INDEX row checked (C45-C64, R9-round9.md)
+- [x] Round 10: Supersaver ledger (C65, R10-round10.md)

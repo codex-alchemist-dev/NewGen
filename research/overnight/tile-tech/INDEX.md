@@ -24,6 +24,8 @@ Columns:
 
 **Round 8 off the dock** (dossiers/R8-round8.md, Case column below; 176 W, Tj 105 °C): dock-only = R4-5 IVR, R2-ZAM-1, A1 Redline. Battery = R4-4 Supersaver floor, R2-IPU-1 IGZO eSRAM. Both, battery-led = F1 rings (parked rings 106 W heaters vs 0.06 W athermal), N2 tree verify (8.1 vs 38.4 mJ/token from ZAM), R5-1 Event Overlay. New conflict: an always-in-path 88% IVR adds 23.9 W (HotSpot +7.4 K, 90.3 °C) at 176 W, so IVR bypass under ~300 W is proposed (C39–C42).
 
+**Round 10 Supersaver ledger** (dossiers/R10-round10.md, C65): all battery-tagged proposals together come to ~248 mW, about half of V1's 0.5 W floor. ZAM self-refresh with 06E-M ≥10× retention is the biggest line (129 mW) and the one requirement the floor rests on.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list

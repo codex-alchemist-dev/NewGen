@@ -1,0 +1,22 @@
+{
+ "total_W": 2007.1,
+ "peak_C": 95.2,
+ "top_peak_C": 95.2,
+ "stack_max_C": 93.1,
+ "photonic_zone_max_C": 89.5,
+ "photonic_zone_mean_C": 78.1,
+ "lower_tier_peak_C": 95.2,
+ "min_C": 48.3,
+ "base_peak_C": 95.1,
+ "gpu_max": 93.1,
+ "compute_max": 95.2,
+ "zam_max": 84.2,
+ "kache_top_max": 87.8,
+ "lpisland_max": 87.0,
+ "memctrl_max": 67.7,
+ "zam_stacks_W": 238.4,
+ "memctrl_W": 96.8,
+ "variant": "c5only",
+ "scenario": "u2k_vcfin_lhp_base",
+ "grid": 64
+}

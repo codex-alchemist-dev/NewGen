@@ -1,0 +1,22 @@
+{
+ "total_W": 169.1,
+ "peak_C": 84.0,
+ "top_peak_C": 83.0,
+ "stack_max_C": 82.1,
+ "photonic_zone_max_C": 84.0,
+ "photonic_zone_mean_C": 80.2,
+ "lower_tier_peak_C": 83.8,
+ "min_C": 70.8,
+ "base_peak_C": 84.0,
+ "gpu_max": 82.1,
+ "compute_max": 82.8,
+ "zam_max": 79.5,
+ "kache_top_max": 82.7,
+ "lpisland_max": 82.4,
+ "memctrl_max": 76.5,
+ "zam_stacks_W": 20.8,
+ "memctrl_W": 8.0,
+ "variant": "base",
+ "scenario": "perf175_gaming",
+ "grid": 64
+}

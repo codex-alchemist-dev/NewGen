@@ -12,3 +12,9 @@ Read in this order:
 7. `deep/` — numeric deep dives: A4 power delivery, C1 context engine (+ C5 PIM), A1/B1/C2 notes, Atom phone gap vs Snapdragon 8 Elite Gen 5, A7 XR vision unit, C3 photonic external I/O. Scripts (*.py) and outputs (*.out) alongside.
 
 Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM context engine on the IGZO gain-cell Kache tiers; post-quantum crypto engine; Atom sensor hub.
+
+## Round 2 (Dec 15-16)
+- 08-ALL-26-CARDS.md: sizing, node, power, links and latency for all 26 (fit/candidates.py, fit/cards.py)
+- fit/FIT-STUDY.md: B6c slack, placements, host growth, 17 HotSpot runs (fit/fit_study.py, fit/fit_hosts.py, fit/out/)
+- 09-PER-FAMILY-FIT.md: which candidates belong in which family, from the 107 SKU pages
+- loops/10-SPECULATION-LOOPS.md: two first-principles loops on each of the 9 pushes (loops/pushes_model.py)

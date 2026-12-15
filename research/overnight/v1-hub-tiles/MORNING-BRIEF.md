@@ -15,6 +15,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **[STORY-ARC](STORY-ARC.md)**: how V1 pitches Eventide end to end, verbatim, in 11 acts.
 - **[UNITS-AND-MARKS](UNITS-AND-MARKS.md)** and **[TRADEMARK-STYLING](TRADEMARK-STYLING.md)**: units and ™/® consistency, plus owner-published styling for every real mark.
 - **[HEADLINE-ROUTES](HEADLINE-ROUTES.md)**: how each of V1's 28 boldest headlines comes true (precedent, route, what must come true).
+- **[SPECULATION-LOOP-2](SPECULATION-LOOP-2.md)**: 2026 evidence that moves the boldest routes toward grounded (IEDM 2026 IGZO eDRAM with AMD, ZAM 5.3 TB/s per stack, ISSCC 2026 CIM, 2028 M1000 timing).
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

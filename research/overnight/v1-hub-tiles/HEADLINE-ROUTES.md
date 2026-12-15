@@ -1,5 +1,7 @@
 # Headline routes: how V1's boldest claims come true
 
+*2026 evidence for the 8 most speculative routes (1, 3, 4, 9, 10, 23, 24, 25) is in [SPECULATION-LOOP-2.md](SPECULATION-LOOP-2.md).*
+
 Overnight research (not V2). This is internal ammunition: for each bold V1 headline, the most inventive grounded route that makes it true. Each one gives:
 - the real precedent it builds on
 - how hard it pushes
@@ -116,7 +118,12 @@ Labels: **(G)** = grounded (real, shipped or published); **(S)** = speculative (
 
 ### 17. "16K at 1200Hz on a single cable" (Hub, Display)
 - **Precedent (G):** VESA Display Stream Compression (visually lossless, ~3:1) is shipped.
-- **Route:** 16,384 × 9,600 × 1,200 Hz × 24 bpp ≈ 4.5 Tbps raw. At DSC 3:1 that's ≈ 1.5 Tbps, which fits the 3.07 Tbps of PCIe 6.0 ×16×3 that V1 names (G arithmetic).
+- **Route:** active pixel rate is 16,384 × 9,600 × 1,200 Hz = 188.7 Gpx/s. That gives:
+  - **3.77 Tbps** at 20 bpp (10-bit 4:2:2)
+  - **4.53 Tbps** at 24 bpp (8-bit RGB)
+  - **5.66 Tbps** at 30 bpp (10-bit RGB)
+  - Blanking adds a few percent on top (CVT reduced blanking).
+  - With DSC 3:1, even 30 bpp is ≈1.9 Tbps, which fits V1's 3.07 Tbps PCIe 6.0 ×16×3 (G arithmetic).
 - **Push (S):** a single optical cable using the FOveros WDM lineage carries it uncompressed.
 - **Must come true:** a monitor that accepts it.
 

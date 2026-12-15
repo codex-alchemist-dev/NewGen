@@ -19,7 +19,7 @@ Product research, not V2. **Every item is proposed; Francis decides.** Detail: `
 ## By area (one line each)
 - **I/O + Xeon:** CXL is the real gap; Xeon order C4 > A1 > C3; a RAS bundle.
 - **Phones:** Connected Standby budget ~19 → ~10 mW (PH1); cold boot ~262 → ~59 ms via UFS 5.0 inline hashing; skin-aware throttle; brownout limit.
-- **Camera/audio:** genlock, S-Log3, APV, night denoise, speaker protection, haptics. **Wireless:** Thread, NFC, iSIM; Wi-Fi 8 fits Killer.
+- **Camera/audio:** S-Log3, APV, night denoise, speaker protection, haptics. **Wireless:** Thread, NFC, iSIM; Wi-Fi 8 fits Killer.
 - **Storage:** P2P storage → the approved Elementalist decompression engine + decoder IP for the 97 Druid-only SKUs (ST1); inline crypto + crypto-erase (ST4/5); hibernate reserve (ST3).
 - **Power:** dual-EPR input (one 240 W EPR leaves ~19 W to charge X9, PW1); DrGaN stages, ~99 W saved at 2 kW (PW2); fuel gauge → brownout limit (PW5).
 - **Thermal:** virtual hotspots, online TIM/dock resistance, skin limits, noise-masked fan (TH1-4).

@@ -61,8 +61,8 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 15 | P1 | PSM memory integrity + anti-replay | r5 | 2.5 | 6 | 1.0 | 0.8 | 2.00 | E |
 | 16 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | r8,r14 | 1.5 | 4 | 0.5 | 0.95 | 1.90 | N |
 | 17 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | r24 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | E |
-| 18 | C10 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | r1,r18 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | N |
-| 19 | CAM2-4 | Genlock, S-Log3 preset, APV codec | r8 | 1.5 | 4 | 0.5 | 0.9 | 1.80 | N |
+| 18 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | r1,r18 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | N |
+| 19 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | r8 | 1.5 | 4 | 0.5 | 0.9 | 1.80 | N |
 | 20 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | r7,r20 | 3.0 | 3 | 0.5 | 0.6 | 1.80 | E |
 | 21 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | r7,r10 | 2.0 | 6 | 1.0 | 0.8 | 1.60 | N |
 | 22 | P2 | Secure biometric mode on LPNPU | r5 | 1.5 | 4 | 0.5 | 0.8 | 1.60 | N |
@@ -144,8 +144,8 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 35 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | 0.95 |
 | 36 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.93 |
 | 37 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | 0.93 |
-| 38 | C10 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
-| 39 | CAM2-4 | Genlock, S-Log3 preset, APV codec | 0.90 |
+| 38 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
+| 39 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
 | 40 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.90 |
 | 41 | CAM5 | Per-pixel night-video denoise | 0.88 |
 | 42 | P2 | Secure biometric mode on LPNPU | 0.80 |

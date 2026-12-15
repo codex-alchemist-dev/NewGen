@@ -91,3 +91,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round31/`: speculation loop 3 on the top 5 (C2 and C6-NTN merged into tile-tech items), `loop3_top5.py/.out`, `41-SPECULATION-LOOP-3-TOP5.md`.
 - `round32/`: speculation loop on ranks 6-10, `loop_ranks6_10.py/.out`, `42-SPECULATION-LOOP-RANKS-6-10.md`.
 - `round33/`: speculation loop on ranks 11-15 (B1/P1 ECC-bit conflict), `loop_ranks11_15.py/.out`, `43-SPECULATION-LOOP-RANKS-11-15.md`.
+- `round34/`: speculation loop on ranks 16-20 (C10 and genlock merged into tile-tech), `loop_ranks16_20.py/.out`, `44-SPECULATION-LOOP-RANKS-16-20.md`.

@@ -251,3 +251,6 @@ ST4+ST5 re-labelled E (V1 PSM already isolates BitLocker keys in Pluton; inline 
 
 ## Round 33: loop on ranks 11-15 (`round33/43-SPECULATION-LOOP-RANKS-11-15.md`)
 No status changes. New conflict: B1 tags (16 bits) + a TDX-style P1 MAC (~28) overflow ECC spare bits if ZAM uses chipkill-class correction (76 > ~64, A). Resolution: P1 (PSM spill regions only) uses a small separate MAC + counter table (~2.6 MB per 16 MB protected), leaving ECC bits to B1. Open question: chipkill-class ZAM ECC would push B1 to a carve-out. TH4 extended to the VC-fin dock fans (3.9 K lower at 2 kW). A9 paired with tile-tech I3 (sealed camera chain). A2 is the shared front-end for six proposals.
+
+## Round 34: loop on ranks 16-20 (`round34/44-SPECULATION-LOOP-RANKS-16-20.md`)
+C10 duplicates tile-tech I2 (event lane): merged, my sizing goes with it. Genlock (CAM2) duplicates tile-tech B3: merged; S-Log3 and APV stay. D1 paired with tile-tech A1 Jank Ledger as its judder guard. AUD2: ~+3.5-6 dB low-frequency SPL from model-tracked excursion (A). PH1-Z unchanged.

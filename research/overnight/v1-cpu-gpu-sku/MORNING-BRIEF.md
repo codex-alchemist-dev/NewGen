@@ -23,7 +23,7 @@ Five CPU core classes (UHP Solar Eclipse, DP Sunset Cove, SPE Venusmont on 04A C
 
 ## Real-world facts V1 gets wrong (web-checked, sources in REAL-WORLD-CHECKS.md)
 
-Panther Lake is 18A, not 14A (R1). PTL top P-core turbo is 5.1 GHz (R4). Xe2 Xe-core is 128 lanes, not 256 (R9). Xe2's RTU isn't binary-BVH "industry standard" (R10). Ford Coyote firing order is 1-5-4-8-6-3-7-2 (R14). The IBM PC/AT had no blitter (R12). DirectX 12 Ultimate is FL 12_2, but the Druid SKU section says FL 12_1 (R17). The i9-14900KS hit 6.2 GHz in 2024, which bears on the "no Intel core since late Alder Lake pushed frequency" line (R7).
+Panther Lake is 18A, not 14A (R1). PTL top P-core turbo is 5.1 GHz (R4). Xe2 Xe-core is 128 lanes, not 256 (R9). binary BVH isn't the "industry standard" V1 calls it: Xe2's RTU is 6-wide and AMD uses BVH4/BVH8 (R10). Ford Coyote firing order is 1-5-4-8-6-3-7-2 (R14). The IBM PC/AT had no blitter (R12). DirectX 12 Ultimate is FL 12_2, but the Druid SKU section says FL 12_1 (R17). The i9-14900KS hit 6.2 GHz in 2024, which bears on the "no Intel core since late Alder Lake pushed frequency" line (R7).
 
 ## What is still in flight
 

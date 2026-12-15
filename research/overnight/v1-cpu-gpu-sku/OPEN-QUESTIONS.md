@@ -58,3 +58,7 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 39. **Stated die areas** (DM-3): should the die-map use Klangkerne 18, BionzXR 42, 2DKanvas ~4 mm²?
 40. **Compute Tile L3** (DM-7): 12 or 24 MB per tile?
 41. **Class names** (DM-9): DP = Dense Performance or Data Path? SPE = Spatial Processing Engine or Scalar Parallel Engine?
+
+## Prices
+42. **E1080 price** (PR-1): +$260 on Core Ultra vs +$700 on Xeon for the same tile. One price?
+43. **Phone vs laptop** (PR-2): Atom Ultra flagship $994 > Core Ultra flagship $800. Intended?

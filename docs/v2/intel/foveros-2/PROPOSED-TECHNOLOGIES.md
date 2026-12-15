@@ -2,7 +2,9 @@
 
 Status: proposed, not decided. Items here are not in the decided roster (TECH-ROSTER.md, 24 items) and are not in DECISIONS.md. Each item lists its mechanism, numbers where precedent gives them, and "Based on" lines for precedent. Where a number is not sourced, the row says so.
 
-Sources are listed at the end.
+Sources are listed at the end. Numbers marked **derived** are not sourced; each one shows its arithmetic and assumptions. They are not measurements.
+
+Decision note: item 2 is a second route beside ruling R3 (integrated laser for generation 1). Francis decides between them.
 
 ## 1. Glass core carrier
 
@@ -30,7 +32,9 @@ Numbers:
 - Wavelength: 1311 nm, O-band.
 - Reliability: 9 FIT at 60% confidence, 23 FIT at 90% confidence. Production rating 20 FIT at 400 mW. OIF target 50 FIT for laser sources.
 - Raman heritage: about 30,000 hours life test at 35 °C and 600 mW.
-- Not sourced: wall-plug efficiency, fibre count per module, operating temperature range.
+- Wall-plug efficiency (derived): the photon voltage bound at 1310 nm is hν/e = 0.95 V. At a 1.5–2.0 V operating point that caps wall-plug at 47–63%. With realistic slope efficiency and threshold, assume 25%. Then 400 mW out needs 1.6 W in.
+- Fibres per module (derived): −12 dBm receiver sensitivity at 200 Gb/s, plus a 13 dB link budget, gives 1.26 mW launch per wavelength. 400 mW feeds about 318 wavelengths, or about 20 fibres at 16 wavelengths.
+- Operating case (derived): up to about 70 °C, so the laser junction stays under 100 °C with the 13 °C rise in the source.
 
 Based on: OIF-ELSFP-01.0 external laser small form factor pluggable (ELSFP) implementation agreement; ELSFP as a faceplate pluggable for co-packaged optics; Lumentum UHP laser reliability white paper (June 2026).
 
@@ -45,7 +49,9 @@ Numbers:
 - Alignment accuracy for stacked-die test: single-digit microns.
 - Parallel test sites: 64 to 128 for DRAM; tester capacity up to 128 devices in parallel.
 - Probe card cost saving: up to 80% (HBM precedent).
-- Not sourced: bond yield per pad, stack yield, test escape rate.
+- Die yield (derived): with 10⁶ pads per die and a per-pad bond failure rate of 10⁻⁷, die yield is exp(−0.1) = 90.5%.
+- Stack yield (derived): at 99.9% per bond interface, a 7-interface stack yields 99.3% and an 11-interface stack 98.9%.
+- Test escape (derived): raw defects at 1,000 DPPM and 99% test coverage leave 10 DPPM per insertion, or 30 DPPM over three insertions.
 
 Based on: IEEE 1838 die wrappers, IEEE 1149.1 boundary scan and IEEE 1687 IJTAG (Cadence KGD strategy note); HBM stacked-die test (SemiEngineering); latent TSV, micro-bump and hybrid-bond defects that appear after stacking or reflow (Cadence).
 
@@ -53,7 +59,7 @@ Based on: IEEE 1838 die wrappers, IEEE 1149.1 boundary scan and IEEE 1687 IJTAG 
 
 Mechanism: the photonic fabric tests itself. A pass-through path returns light to the sender, so each bond and each optical lane is checked through the same route that carries data. This covers the 0.4 µm bond face, where a probe cannot reach.
 
-Numbers: none sourced. The design test is a loopback at each bond step, in the same insertion count as row 3.
+Numbers (derived): a loopback over 10 mm adds about 140 ps round trip (7 ps/mm each way). That is about five times the 25–30 ps conversion budget, so loopback runs as a test mode and stays out of the data path. The loopback runs at each bond step, in the same insertion count as item 3.
 
 Based on: optical loopback in co-packaged optics links (general practice; no sourced figure). Pass-through light (TECH-ROSTER row 4).
 
@@ -67,7 +73,8 @@ Numbers:
 - Off-chip buck with backside power: settling 100 ns. BEOL IVR with backside power: settling 10.3 ns.
 - Regulator topology: switched-capacitor 2:1, 1.4 V to 0.7 V at 400 MHz.
 - TSV current density above 2.5 A/mm² (Lightmatter thermal test chip, M1000 deck).
-- Not sourced: conversion efficiency, current density for stacked tiers.
+- Current density (derived): a 100 mm² tier at 300 W and 1 V draws 3 A/mm². That is above the 2.5 A/mm² TSV rating, so the array needs about 1.2× the TSV area, or a higher rail voltage.
+- Conversion efficiency (derived): assume 85% per regulator. Each tier then dissipates 15% of its regulated power as heat, which the thermal model must carry.
 
 Based on: BEOL IVR study (Rahman et al., ISLPED 2025); buried power rails and nano-TSVs in backside PDN; Lightmatter thermal test chip TSV rating.
 
@@ -75,7 +82,7 @@ Based on: BEOL IVR study (Rahman et al., ISLPED 2025); buried power rails and na
 
 Mechanism: each modulator ring has a heater that holds its resonance on its wavelength. A control loop reads the ring's optical power and trims the heater. Each ring is trimmed on its own.
 
-Numbers: none sourced for heater power. The M1000 stays stable to 105 °C with feedback.
+Numbers: heater power (derived): silicon shifts about 0.09 nm per K near 1310 nm, so ±1 nm of trim needs about 11 K. With an assumed thermal resistance of 3 K/mW, that is about 4 mW per ring. The M1000 stays stable to 105 °C with feedback.
 
 Based on: Lightmatter M1000 thermal feedback (stable to 105 °C).
 
@@ -83,7 +90,7 @@ Based on: Lightmatter M1000 thermal feedback (stable to 105 °C).
 
 Mechanism: spare wavelengths and fibres sit in each link. A fault table remaps a failed lane to a spare at boot or in service, without retraining the link.
 
-Numbers: none sourced.
+Numbers (derived): one spare wavelength per 16 gives 6.25% overhead.
 
 Based on: lane sparing in SerDes and DRAM repair (general practice, no optical figure sourced).
 
@@ -91,7 +98,7 @@ Based on: lane sparing in SerDes and DRAM repair (general practice, no optical f
 
 Mechanism: the comb's line spacing is a stable frequency reference. The package distributes that reference over the same light paths that carry data, so each tile can lock its clock to the comb without a separate clock tree.
 
-Numbers: the demonstrated comb gives 145 lines at 10 Gb/s NRZ, 1.45 Tbps, 40 km, FEC-free (arXiv 2111.00895). Line spacing for clocking is not sourced.
+Numbers: the demonstrated comb gives 145 lines at 10 Gb/s NRZ, 1.45 Tbps, 40 km, FEC-free (arXiv 2111.00895). Line spacing (derived): a 1 GHz spacing is a design choice that matches tile clocks directly.
 
 Based on: microcomb demonstration (arXiv 2111.00895).
 
@@ -107,7 +114,7 @@ Based on: link calibration in co-packaged optics and the M1000 feedback loop.
 
 Mechanism: an array of edge couplers takes fibre from the faceplate module (item 2) into the glass carrier (item 1). The array is aligned in one pass for all fibres.
 
-Numbers: none sourced for coupling loss.
+Numbers (derived): a bare facet with a 9.2 µm fibre mode against a 3 µm silicon mode loses 4.6 dB, from mode overlap. A spot-size converter that matches the mode to within 10% brings the loss to about 0.04 dB per facet.
 
 Based on: fibre-to-chip edge coupling in silicon photonics (general practice).
 

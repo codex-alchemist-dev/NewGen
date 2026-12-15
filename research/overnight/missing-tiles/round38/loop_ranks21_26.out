@@ -1,0 +1,5 @@
+# Round 38 numbers
+
+ST3 X9: with PH1-Z(a) (129 mW), 5% of 70 Wh = 3.5 Wh holds suspend for 27 h before hibernate is needed; hibernate itself ~0.9 Wh / 83 s (r18).
+ST3 X9: with PH1-Z(a) (129 mW), 10% of 70 Wh = 7.0 Wh holds suspend for 54 h before hibernate is needed; hibernate itself ~0.9 Wh / 83 s (r18).
+ST3 X9 without PH1-Z(a) (1.29 W): 5% holds only 2.7 h.

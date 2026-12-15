@@ -263,3 +263,6 @@ Those folders mostly analyse V1; their only proposals (REACH-DOWN R1-R10) are GP
 
 ## Round 37: consolidated questions (`round37/47-QUESTIONS-FOR-FRANCIS.md`)
 All 21 open questions grouped (memory, power/thermal, packaging/families, display/camera/wireless) with context file and the default this research assumes. New: 17 chipkill ZAM ECC vs B1 tags, 18 package power chain, 19 panel watts per SKU, 20 phone D390 on the Druid ladder, 21 AV2 vs VDC-6P for XCD-LED.
+
+## Round 38: loop on ranks 21-26 (`round38/48-SPECULATION-LOOP-RANKS-21-26.md`)
+PH2 and P2 re-labelled E (V1 Boot Guard; V1 Hello root in Pluton). ST3 read with PH1-Z(a): a 5 % reserve then covers 27 h of 2 TB suspend (2.7 h without), so the hibernate reserve becomes a last-resort rule. R1 rides tile-tech R15-1's director event wakes; PH3+TH3 complements T4 (skin vs die time scales).

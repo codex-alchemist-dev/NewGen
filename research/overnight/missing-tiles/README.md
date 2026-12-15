@@ -95,3 +95,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round35/`: full dedupe against tile-tech (9 merges, 2 competing routes), `45-TILE-TECH-DEDUPE.md`.
 - `round36/`: dedupe against v1-hub-tiles and v1-cpu-gpu-sku (4 N->E re-labels), `46-V1-ANALYSIS-DEDUPE.md`.
 - `round37/`: all 21 open questions for Francis with defaults, `47-QUESTIONS-FOR-FRANCIS.md`.
+- `round38/`: speculation loop on ranks 21-26, `loop_ranks21_26.py/.out`, `48-SPECULATION-LOOP-RANKS-21-26.md`.

@@ -58,3 +58,6 @@ Intel ME/CSME, Pluton (first in Meteor Lake/Lunar Lake era client chips), vPro, 
 2. Does PSM own power (PUNIT) or does Thread Director?
 3. Keep the TDT NPU and count it?
 4. Which families get vPro, Pluton, EGP?
+
+## Web-check addendum (Dec 15 night)
+There is no "TPM 2.1". TCG has one TPM 2.0 Library spec with revisions (v1.84 by March 2025; v1.85 adds ML-KEM/ML-DSA post-quantum) ([Wikipedia](https://en.wikipedia.org/wiki/Trusted_Platform_Module)). For a 2028 product, "TPM 2.1" can stand as a future name, but a grounded alternative is "TPM 2.0 (rev 1.85+, post-quantum)". Francis's call. FIPS 140-3 L2 scope is still unverified.

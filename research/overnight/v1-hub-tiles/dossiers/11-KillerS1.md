@@ -52,3 +52,7 @@ Intel Killer ("over a decade"; "15+ years"); OPPO "Reno13 series (2024) introduc
 2. Fix MIMO/stream math (2×2 per chip, or real 4×4/8×8 with higher Gbps)?
 3. SONAR owner and bands (Killer RF + LPNPU compute)?
 4. Single vs dual chip by family?
+
+## Web-check addendum (Dec 15 night)
+- 320 MHz channels exist only in **6 GHz** ([Zebra](https://docs.zebra.com/us/en/mobile-computers/software/wi-fi-7-android-devices-in-cisco-wlan-infrastructure/c-wifi7-wi-fi-7-devices-capabilities-and-features/c-wifi7-320-mhz-channels.html)). §6.3 confirmed.
+- Bluetooth Core 6.2 was released in **November 2025**, after 6.1 in May 2025 ([CNX Software](https://www.cnx-software.com/2025/11/05/bluetooth-6-2-gets-more-responsive-improves-security-usb-communication-and-testing-capabilities)). Its real features are shorter connection intervals down to 375 µs, Channel Sounding amplitude-attack resilience, USB bulk serialization for LE Audio, and an over-the-air test mode. LC3 dates from Bluetooth 5.2 / LE Audio (CES 2020) ([Wikipedia](https://en.wikipedia.org/wiki/LC3_(codec))). §6.4 confirmed. 6.2's 375 µs interval is a real hook for the low-latency audio story.

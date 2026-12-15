@@ -63,3 +63,7 @@ Foveros 1.0 (copper; Lakefield, Meteor Lake), EMIB; Lightmatter Passage (real ph
 3. Which latency baseline (Foveros 1.0 or EMIB)?
 4. Reconcile 448 Tbps aggregate with 3.2 TB/s GPU bisection (V2 already moved to ~1 Pbps / 16 TB/s).
 5. Final node assignment per tile (TD, SoRT, memory controller, GNA, Klangkerne).
+
+## Web-check addendum (Dec 15 night)
+- Panther Lake is on **Intel 18A** ([Intel newsroom](https://newsroom.intel.com/client-computing/intel-unveils-panther-lake-architecture-first-ai-pc-platform-built-on-18a)). §6.11 confirmed for the Darkmont page wording only.
+- GaN bulk κ ≈ **130–230 W/m·K** at 300 K ([TU Wien, Vitanov](https://www.iue.tuwien.ac.at/phd/vitanov/node55.html)). GaNSi "3× Si / peak 850 W/m·K" needs a composite story (e.g. diamond in the stack) to hold. §6.9 is now backed by a source.

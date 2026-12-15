@@ -1,0 +1,30 @@
+== P2 V8 Redline ripple reaching the photonic rings ==
+  cycle  40.0 ms: core ripple  54.8 K, diffusion length 0.66 mm, at  3 mm from core ~  0.5951 K
+  cycle  40.0 ms: core ripple  54.8 K, diffusion length 0.66 mm, at  6 mm from core ~  0.0065 K
+  cycle  40.0 ms: core ripple  54.8 K, diffusion length 0.66 mm, at 10 mm from core ~  0.0000 K
+  cycle   8.0 ms: core ripple  39.2 K, diffusion length 0.30 mm, at  3 mm from core ~  0.0016 K
+  cycle   8.0 ms: core ripple  39.2 K, diffusion length 0.30 mm, at  6 mm from core ~  0.0000 K
+  cycle   8.0 ms: core ripple  39.2 K, diffusion length 0.30 mm, at 10 mm from core ~  0.0000 K
+  cycle   1.0 ms: core ripple   6.8 K, diffusion length 0.10 mm, at  3 mm from core ~  0.0000 K
+  cycle   1.0 ms: core ripple   6.8 K, diffusion length 0.10 mm, at  6 mm from core ~  0.0000 K
+  cycle   1.0 ms: core ripple   6.8 K, diffusion length 0.10 mm, at 10 mm from core ~  0.0000 K
+  cycle   0.2 ms: core ripple   1.4 K, diffusion length 0.05 mm, at  3 mm from core ~  0.0000 K
+  cycle   0.2 ms: core ripple   1.4 K, diffusion length 0.05 mm, at  6 mm from core ~  0.0000 K
+  cycle   0.2 ms: core ripple   1.4 K, diffusion length 0.05 mm, at 10 mm from core ~  0.0000 K
+  -> rings in the top-edge photonic zone (several mm from CPU cores) see a 1 ms or 0.2 ms ripple of <1e-4 K. Long 40 ms cycles reach mK level, still under the 131 pm linewidth with athermal clad (5 pm/K).
+== P3 Regulator conduction loss under V8 pulsed load ==
+  per-core converter (duty 1/8)             : I_rms^2 / I_avg^2 = 8x conduction loss vs steady
+  per-bank converter, 4 cores (duty 1/2)    : I_rms^2 / I_avg^2 = 2x conduction loss vs steady
+  shared octet converter (duty 1)           : I_rms^2 / I_avg^2 = 1x conduction loss vs steady
+  -> pulsed per-core regulators raise conduction loss 8x; the octet must share one multi-phase regulator (always one cylinder firing = constant load) with per-core power gates. Crossplane then applies to the gate di/dt and phase interleave inside the shared regulator, not to separate regulators.
+== P5 Regulator heat x ring in-bank gradient (B6c HotSpot maps) ==
+  board VRs : top-band grad median 1.43 p95 4.53 K/mm; band T 52.6-87.4 C; worst in-bank drift (0.5 mm, athermal 5 pm/K) 11.3 pm
+  IVR 88%   : top-band grad median 1.66 p95 5.24 K/mm; band T 55.0-95.4 C; worst in-bank drift (0.5 mm, athermal 5 pm/K) 13.1 pm
+  IVR 97%   : top-band grad median 1.48 p95 4.67 K/mm; band T 53.2-89.2 C; worst in-bank drift (0.5 mm, athermal 5 pm/K) 11.7 pm
+== P4 Tree Draft&Verify x ZAM bandwidth/refresh ==
+  400B FP4 at 20 tok/s: plain decode reads 4.0 TB/s of ZAM; tree verify (5.5 tok/pass, 1.16x cost) 0.84 TB/s
+  400B FP4 at 50 tok/s: plain decode reads 10.0 TB/s of ZAM; tree verify (5.5 tok/pass, 1.16x cost) 2.11 TB/s
+cycle 40 ms: periodic decay length 1.06 mm; ripple at 3/6 mm: 3.220 / 0.1893 K
+cycle 8 ms: periodic decay length 0.47 mm; ripple at 3/6 mm: 0.069 / 0.0001 K
+cycle 1 ms: periodic decay length 0.17 mm; ripple at 3/6 mm: 0.000 / 0.0000 K
+cycle 0.2 ms: periodic decay length 0.07 mm; ripple at 3/6 mm: 0.000 / 0.0000 K

@@ -9,7 +9,7 @@ Columns:
 ## TOP 10 for the morning (all PROPOSED; ranked by impact × evidence)
 1. **R4-5 Bus-to-Die IVR** (C20, C21–C21c, HotSpot on locked B6c). 2 kW is impractical without on-package regulation (board path: 2,667 A, ~356 W loss). A single on-package stage at ≥88% peaks at 103.4 °C; 92% (GaN/DrGaN) 100.3 °C; 95% 98.1 °C; 85% fails at 106 °C.
 2. **R4-4 Supersaver floor route** (C18). V1's 0.5 W floor and the decided 2 TB never-gated ZAM both hold only if 06E-M retains ≥10× JEDEC at ≤45 °C, plus Still Kache and a root-only HWTD. Requirement for Francis.
-3. **R2-ZAM-1 Cool Bank Steering + Thermal Fence** (C11, Ramulator2). Refresh loss is 10/20/40/82% by temperature band. B6c ZAM at 98.9 °C at the 42 TB/s peak delivers ~25 TB/s, so hold ZAM ≤95 °C.
+3. **R2-ZAM-1 Cool Bank Steering + Thermal Fence** (C11, Ramulator2). Refresh loss is 10/20/40/82% by temperature band. B6c ZAM runs 88.8 °C at the 42 TB/s peak (C34), so ~20% loss at JEDEC retention and ~2% with 06E-M at 10× (C29). Hold ZAM ≤95 °C.
 4. **F1 Wavelength Follow + Still Rings** (C5). Ring heaters would cost 60–210 fJ/bit against the decided 10 fJ/bit budget. Comb-follow + athermal + non-volatile trim brings it to 0.2–1.6 fJ/bit.
 5. **A1 V8 Redline** (C6, C14, FV sim). Sub-ms firing cuts burst overshoot from +39 K (8 ms) to +6.7 K (1 ms), confirmed with the grid model. R2-CPU-1 Crossplane Power gives the firing order a power-delivery job.
 6. **N2/R2-NPU-1 Draft & Verify by default + GEMV lane** (C12, SCALE-Sim). Verifying 8 tokens costs 1.02× one decode step; batch-1 decode uses 0.2% of the array.
@@ -19,6 +19,8 @@ Columns:
 10. **R2-IPU-1 eSRAM reading** (C1, CACTI). 1.25 GB of true SRAM is ~150–310 mm². Reading "1 GB eSRAM" as stacked IGZO gain-cell tiers fits V1's wording and the 8.7 mm² footprint. Francis decides.
 
 **Round 6 boldest versions** (dossiers/R6-round6.md): 97% resonant/hybrid-SC IVR → B6c 96.7 °C (C28); 06E-M 10× retention → refresh loss 1/2/4/8% (C29); zero-fJ rings, 0.06 fJ/bit servo only (C30); Wave Lane to 500 Hz via ARD ~28 mW (C31); tree verify width 64 at 1.16× (C32); Ledger keeps <100 ns at 10× storms (C33).
+
+**Round 7 interactions** (dossiers/R7-round7.md): compounding = 97% IVR + 06E-M 10× retention (42 TB/s at 101 °C, ~2% refresh loss), Redline + rings, tree verify cutting ZAM decode traffic ~5×. Conflicts = 88% IVR + ZAM peak overruns Tj (107.7 °C), so the floor rises to ≥92% for X9 Unleashed; per-cylinder regulators cost 8× conduction loss, so use one octet regulator with power gates (C34–C38).
 
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 

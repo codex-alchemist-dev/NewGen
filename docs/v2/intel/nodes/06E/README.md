@@ -54,7 +54,7 @@ Framing and exact words matter as much as the specs. Quotes below are copied fro
 5. **Node name:** "0.6nm" is used on every page. The Druid text says 06E is "developed in parallel" with 04A, and Eventide says 06E and 04A "share the same metallization pitch". This is the bond-compatible metal rule in section 4.7.
 6. **Druid standby:** "<50mW (full Xe4E die)" is a number on the Druid page only. No other page uses it.
 
-## 1d. V2 core framing (proposed, pending coordinator and Francis)
+## 1d. V2 core framing (approved by Francis, Dec 16 02:31 PH)
 
 **Headline (Francis, Dec 15):** 06E is the world's first node built from the ground up for efficiency. Intel's A-series and TSMC's N-series are generational lineages that began and stay performance-first. Intel went back to the drawing board for 06E.
 
@@ -166,7 +166,7 @@ Grounded packaging facts (Intel Foveros roadmap, fetched Dec 15 2026):
 What 06E can do in a stack:
 1. **06E as the base die.** The E1080 SRAM base die already does this (section 4.2). Clearwater Forest does the same with Intel 3-T. A 06E base die is the best fit for SRAM, L2, and the always-on logic that sits under the hot compute die.
 
-2. **06E as a same-node pair (proposed, awaiting Francis).** Two 06E dies can bond die-on-die through FOveros 2.0 for a split LP Island. Francis ruled out native monolithic tiers. He did not rule out FOveros 2.0 die-on-die stacking. This has no grounded precedent for logic at 3–9 µm.
+2. **06E as a same-node pair (approved by Francis, Dec 16 02:31 PH).** Two 06E dies can bond die-on-die through FOveros 2.0 for a split LP Island. Francis ruled out native monolithic tiers. He did not rule out FOveros 2.0 die-on-die stacking. This has no grounded precedent for logic at 3–9 µm.
 
 Constraints specific to 06E:
 - **Bond-compatible metal stack.** The top metal of the 06E die must match the bond pad pitch and the pad layer of the partner. A 9 µm bond can use the existing 06E stack. A 3 µm bond needs a finer top-metal plan.

@@ -53,3 +53,13 @@ Scaling rule for every CACTI result here: CACTI 7's smallest node is 22 nm. I co
 | C42 | Round 8: IPU eSRAM idle | analytic 1-10 mW/MB | SRAM 1.3-12.8 W vs IGZO ~µW | Battery |
 | C43 | Motion-to-ear waterfall vs V1 Sonoral 6.4 ms | analytic chain (sims/motion_to_ear.py) | V1 reads as IMU 1 + fuse 0.1 + block 2.67 + output 2.67 + codec 0.3 = 6.7 ms worst (≈ V1 6.4 avg; consistent). Late-latch 32 smp + 2 kHz IMU: 2.2 ms; 16 smp + 4 kHz: 1.3 ms. Wired speakers + Hallraum FIR: 8.6 ms. LE Audio headsets add ~17-20 ms unless tracking runs in the earbud | V1 consistent; R5-3 proposed |
 | C44 | R5-3 × XB6 wireless motion-to-ear | analytic (sims/motion_to_ear_xb6.py) | SoC rotation over XB6 ~5.2 ms (IMU 0.5 + uplink 1.0 + fuse 0.1 + 2×0.67 + downlink 2.0 + DAC 0.3); earbud rotation ~2.1 ms (bus 18.4 vs 4.6 Mbps) vs LE Audio ~24-26 ms | Rotation can stay on the SoC; earbud tier optional |
+| C45 | K4 Still Kache in Supersaver | analytic (sims/round9_batch1.py) | 4 GB SRAM 4-41 W vs IGZO tiers ~0.02 mW refresh | Policy on decided tiers: flush hot tier to IGZO; battery |
+| C46 | E1 live GPU handoff | analytic | 464 MB 4K state: 0.46 ms at 1 TB/s, 0.04 ms at 10.5; ZAM-resident = no copy | Fits one frame |
+| C47 | D2 per-core LDO | analytic | 75% at 0.8->0.6 V, 94% at 0.8->0.75 V | Trim only |
+| C48 | A3 Razor reclaim | analytic | 5/10% margin -> -10/-19% dyn energy or +8/+15% f | Holds |
+| C49 | IO1 PCIe 7.0, IO3 CXL dock | analytic | ~248 GB/s/dir; CXL 190-270 ns vs ZAM ~100 | Capacity tier |
+| C50 | N3 prefill/decode split | analytic | 4k prompt 8B 66 TFLOP: 0.13-0.66 s; decode BW-bound | Sound |
+| C51 | S5 crosstalk cancellation | analytic | ~98 MMAC/s | Trivial |
+| C52 | A3' Ember Link | analytic | 1 Gbps at 1-2 pJ/bit = 1-2 mW | Fits floor |
+| C53 | F3 Comb Clock | analytic | ~10 fs vs 1-2 ps electrical, 0.005% UI at 5 GHz | Jitter margin |
+| C54 | DS4 iDP-O | analytic | 8K240 / 4K1000 raw ~240-250 Gbps | Optical justified |

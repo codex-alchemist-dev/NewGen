@@ -19,3 +19,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 3: scalability-through-cores pass (dossiers/R3-round3.md)
 - [x] Rounds 4-7: R4-R7 dossiers, checks C14-C38
 - [x] Round 8: battery (176 W) vs dock tags, R8-round8.md, C39-C42; HotSpot r8_g175 runs pending
+- [~] Round 9: check unchecked proposals, batch 1 done (C45-C54, R9-round9.md)

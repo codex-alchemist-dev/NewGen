@@ -1,0 +1,38 @@
+== K4 Still Kache: 4 GB Kache kept in Supersaver (V1 floor 0.5-5 W) ==
+  SRAM 4096 MB at 1 mW/MB: 4.1 W  (whole floor is 0.5 W)
+  SRAM 4096 MB at 10 mW/MB: 41.0 W  (whole floor is 0.5 W)
+  IGZO tiers refresh every 1 s: 0.0 mW
+  IGZO tiers refresh every 10 s: 0.0 mW
+  -> only the IGZO tiers can hold Kache warm on battery; SRAM hot tier must flush to IGZO on entry
+== E1 Live GPU handoff E1080 -> Druid at a frame boundary ==
+  464 MB over 1.0 TB/s: 0.46 ms (frame at 120 Hz = 8.33 ms)
+  464 MB over 10.5 TB/s: 0.04 ms (frame at 120 Hz = 8.33 ms)
+  resources in shared ZAM need no copy: only on-die caches/bin buffers flush (~tens of MB) -> <0.1 ms
+== D2 per-core LDO rails on LP Island ==
+  LDO 0.8->0.6 V: efficiency 75%
+  LDO 0.8->0.7 V: efficiency 87%
+  LDO 0.8->0.75 V: efficiency 94%
+  -> LDO only wins when cores sit within ~50-100 mV of the shared rail; use as trim, not as DVFS
+== A3 Razor guardband reclaim (Solar Eclipse) ==
+  remove 5% V guardband: dynamic energy -10%, or ~+8% f at same V (A: f~V^1.5 near nominal)
+  remove 10% V guardband: dynamic energy -19%, or ~+15% f at same V (A: f~V^1.5 near nominal)
+== IO1 PCIe 7.0 x16 ==
+  128 GT/s PAM4 x16: ~248 GB/s per direction (FLIT ~97%)
+== IO3 CXL dock memory latency ==
+  CXL.mem load ~170 ns + cable/retimer ~20 ns vs ZAM ~100 ns (A): 190 ns -> tier-2 capacity, not bandwidth
+  CXL.mem load ~250 ns + cable/retimer ~20 ns vs ZAM ~100 ns (A): 270 ns -> tier-2 capacity, not bandwidth
+== N3 prefill on HNPU, decode in ZAM ==
+  prefill 4k tokens 8B: 66 TFLOP at 100 TOPS eff -> 655 ms
+  prefill 4k tokens 8B: 66 TFLOP at 500 TOPS eff -> 131 ms
+  decode 8B INT4 at 1 TB/s near-ZAM: ~250 tok/s (4 GB/token pass); compute-bound prefill vs BW-bound decode split is sound
+== S5 Sweet Spot Follow (crosstalk cancellation) ==
+  2x2 CTC filters 512 taps, update per head pose: 98 MMAC/s; head-tracked via camera at 60 Hz
+== A3' Ember Link (copper always-on path) ==
+  1 Gbps control traffic at 1 pJ/bit copper: 1 mW (vs photonic laser+ring floor if lit)
+  1 Gbps control traffic at 2 pJ/bit copper: 2 mW (vs photonic laser+ring floor if lit)
+== F3 Comb Clock ==
+  Kerr comb line spacing locked to a reference: fs-class jitter (precedent: comb clock distribution <10 fs);
+  at 5 GHz period 200 ps, 10 fs = 0.005% UI -> removes clock-tree jitter budget (~1-2 ps on electrical trees)
+== DS4 iDP-O optical display link ==
+  7680x4320@240 30 bpp raw: 239 Gbps
+  3840x2160@1000 30 bpp raw: 249 Gbps

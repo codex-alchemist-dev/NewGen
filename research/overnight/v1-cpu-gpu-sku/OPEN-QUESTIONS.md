@@ -62,3 +62,27 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 ## Prices
 42. **E1080 price** (PR-1): +$260 on Core Ultra vs +$700 on Xeon for the same tile. One price?
 43. **Phone vs laptop** (PR-2): Atom Ultra flagship $994 > Core Ultra flagship $800. Intended?
+
+## New from the later passes (Dec 15 night)
+
+44. **V8 on locked SKUs** (DN-4): 34 locked SKUs print a V8 HyperBOOST clock. Show V8 only on K (unlocked) parts?
+45. **DP vs UHP single-thread** (DN-1): DP comes out at 1.41× and UHP at 1.39× PTL at turbo. Claim DP as "fastest sustained ST", or is UHP meant to lead without V8?
+46. **SKU GPU clock label** (GD-2, GD-6; gpu/07): label the SKU figure as the sustained in-package clock and the lineup figure as the rated boost?
+47. **Display ladder** (DI-1): should "16K@1200 / 6 displays" depend on the number of Elementalist tiles, when the display engine is its own tile?
+48. **ZAM bandwidth vs capacity** (RM-1): bandwidth follows suffix only. Should it also scale with capacity (stack count)?
+49. **Core Ultra halo** (PW-1, naming story): add a U-line HKX (E1080 + Unleashed)?
+50. **XMX4E / LPNPU build** (efficiency/backing-routes.md): is the CIM-style weight-stationary route acceptable as the story behind 553 TOPS @ 3–5 W and 88 TOPS @ <1.4 W?
+
+## Research context now available for earlier questions (nothing decided)
+
+| Q | Context gathered tonight |
+|---|---|
+| 2 (UHE parity) | The P9 bin already gives clock parity (5.1 GHz). Parity at ~4.8 W needs ~1.06× Cougar Cove IPC + 06E PPW (`efficiency/backing-routes.md` §4) |
+| 4 (firing order) | The real Coyote order is 1-5-4-8-6-3-7-2 (R14) |
+| 5 (+67% clock) | vs real 5.1 GHz: turbo +18%, V8 +96%; V8 vs the 9,206 MHz helium record: +9% (R4, R23) |
+| 6 (P-SMT ports) | +92% MT works with ~1.39× SMT yield (`cpu/09`) |
+| 7 (Darkmont +22%) | The comparison table already credits cluster L1 + LP L3 (`cpu/09` §5) |
+| 15 (Druid floor) | The Druid page's 32-step 0.8–2.4 GHz ladder (`gpu/07` addendum) |
+| 18 (XeSS) | 7× = 3.5 × 2. The Druid page names four AI engines with roles (`gpu/02` addendum). Real XeSS 3 already ships 4× MFG |
+| 30 (Unleashed) | In Core Ultra, Unleashed parts have no GPU and GPU parts are locked (PW-1) |
+| 31 (Xeon form) | A real 288-core part is 450 W (R23); SPE full clock = docked (`efficiency/cpu-backing-routes.md` §3) |

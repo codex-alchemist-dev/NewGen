@@ -28,6 +28,8 @@ Columns:
 
 **Round 11 dock ledger** (dossiers/R11-round11.md, C67, HotSpot): 2 kW + ZAM 42 TB/s holds 100.7 °C only with IVR 97% + F1 rings + retention. Classic ring heaters make the photonic edge the hotspot at 117.8 °C, so F1 is critical on the dock as well as battery. Worst case (IVR 88% + heaters) 122.5 °C.
 
+**Round 12 Efficiency ledger** (dossiers/R12-round12.md, C70): V1's X9 5.7 W Efficiency mode sums to ~4.6 W with the ZAM power-down proposals (R10-1/R11-1/R12-1) and ~9.7 W without them. The fabric battery rung (1.0 W) is the next biggest line.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -76,6 +78,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | R5-3 | Klangkerne/SoRT | Audio Late-Latch: keep 128-smp IR updates, apply head-pose rotation + binaural decode in 32-smp sub-blocks with a 2 kHz IMU; motion-to-ear 6.4 → ~2.2 ms (~0.4 GMAC/s, ~0.4 mW) | Extends V1 Sonoral 6.4 ms (V1 has no sub-block pose path); wireless via XB6 pose back-channel ~5.2 ms with rotation on the SoC | G | C43, C44 | both |
 | R10-1 | ZAM | ZAM Fast Power-Down: precharge-style power-down with PHY lock kept, all stacks powered; 0.80 → 0.155 W/stack, exit ~18 ns (inside HWTD <100 ns); Efficiency-mode ZAM 6.4 → ~1.8 W | Not in V1 (no power-down or self-refresh text on the ZAM tile or hub pages); floorplan idle 0.80 W/stack | G | C66 | battery |
 | R11-1 | ZAM | Per-channel PHY sleep inside fast power-down (lane drivers off, stack clock kept): PHY 45 → 17 mW/stack, exit ~20-50 ns; Efficiency ZAM 1.76 → 1.55 W | Not in V1 | G/S | C68 | battery |
+| R12-1 | ZAM | Base-die domain idling inside a powered stack (controller + refresh always on; datapath/engines in retention idle): base die 50 → 18 mW/stack; Efficiency ZAM 1.55 → 1.32 W. FLAGGED: Francis to rule vs never-gate | Not in V1 | G/S | C69 | battery |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic | both |
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 | battery |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** | both |
@@ -121,3 +124,5 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 4. Display: "96-bit" (6 × 16) vs the 5-channel figure shown on the page.
 5. R2-ZAM-1: hold ZAM at ≤95 °C at the 42 TB/s peak (floorplan).
 6. F5: comb standby power within the 0.5 W floor.
+7. R12-1: does idling clock/power domains inside a powered ZAM base die (refresh, contents and capacity untouched) sit within "stacks are never gated"?
+8. E2 (C59): on CRT-VR, shade fresh content every scan pass (flat ~69 Gpx/s/eye, best motion clarity) or render at ~240 Hz with late warp (5-26 Gpx/s/eye)?

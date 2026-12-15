@@ -1,0 +1,18 @@
+base die in fast PD today (clock-gated 20%): 50 mW/stack
+domain idling: controller clock-gated 12 + datapath retention 2.7 + engines retention 3.0 = 17.7 mW/stack
+saving 32 mW/stack, x8 = 0.26 W; datapath wake ~50 ns (A, fine-grain header switches) inside HWTD 100 ns; engines ~0.5 us, off the first-access path
+ZAM stack in PD: 127 -> 95 mW; Efficiency-mode ZAM 1.55 -> 1.32 W
+
+== Efficiency mode (V1 X9 5.7 W) package ledger, light work (reading/web), A where marked ==
+   1.32 W  ZAM, 8 stacks, R10-1 + R11-1 + R12-1
+   0.90 W  CPU: 2 LP-E / Darkmont cores light load (A)
+   0.30 W  HWTD director cores (A, V1 2-3 W typical is active)
+   0.15 W  Kache IGZO tiers + hot tier small (A)
+   0.04 W  Display engine + Event Overlay path (C25)
+   0.40 W  Druid idle/2DKR compositing (A)
+   1.00 W  FOveros fabric ~0.1 Pbps battery rung at 10 fJ/bit (decided ladder)
+   0.10 W  LP Island, LPNPU, GNA, sensing (C61, A)
+   0.25 W  I/O + Killer keepalive (A)
+   0.15 W  PMIC/VR quiescent (A)
+  total 4.61 W vs V1 5.7 W -> margin 1.09 W
+  without ZAM proposals (active idle 6.4 W): 9.69 W -> over by 3.99 W

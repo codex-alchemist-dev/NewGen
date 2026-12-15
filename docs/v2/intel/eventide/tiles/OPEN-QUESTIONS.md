@@ -1,5 +1,27 @@
 # Eventide V2 tiles and audio: open questions for the coordinator
 
+## Rulings received (coordinator, Dec 15)
+- Q1 A, Q3 A, Q4 A, Q5 A, Q6 A, Q13 B (Pluton renamed; Microsoft is not a NewGen member).
+- Q4: 42 TB/s peak is a burst (about 403 W at 1.2 pJ/bit); sustained about 20 TB/s (about 192 W).
+- Q12 (Need Technologies name): with Francis.
+- Fixes go into the docs as proposed page fixes (display 16K raw rate, IPU eSRAM).
+
+## Settled by me (answers to the coordinator's batch, all following the picks below)
+- Q2 06E for IPU (kept). Q7 HNPU 48 TOPS FP16, about 1.4x INT4, LLM weights from ZAM. Q8 keep 18 W until thermal run; AP die area requested (Q22). Q9 "first AV2 encode" on BionzXR only. Q10 real timeline: Meteor Lake GNA 3.0. Q11 LC3 as LE Audio (BT 5.2). Q14 TDT on LPNPU. Q15 transducer handshake on Killer S1. Q16 125 dB marked as design target. Q17 Dolby Vision 2 claim dropped until confirmed. Q21 IPU LUTs and models to ZAM.
+
+## Still open
+- Q12 Need Technologies name (with Francis).
+- Q22 AP total die area (needed to recompute the BionzXR 3.2% share).
+
+## Proposed page fixes (from the ledgers)
+- Display: raw 16K@1200 Hz 96-bit = 18.1 Tbps (not 4.7); PCIe 6.0 x16 is ~128 GB/s per direction; state the VRV2 compression ratio needed (about 23x for the 786 Gbps fabric as V1 states it, to be recomputed on the photonic fabric).
+- IPU: drop the 1 GB eSRAM line; LUTs and models in ZAM.
+- Sonoral: fix the "22 ray-steps" fetch line (about 0.9 steps at 9 ns; use 8 ns Kache Kore).
+- Klangkerne: ITD readout to match head radius 0.0875 m (about 381 µs at 45°), or change the radius.
+- PSM: rename Pluton to a platform root of trust; drop FIPS/EAL claims until certified.
+
+## Original question list
+
 Each question has options and my pick. Answer with the number and the choice (for example "Q3 B"). Picks are my default if you say nothing.
 
 ## Decisions needed

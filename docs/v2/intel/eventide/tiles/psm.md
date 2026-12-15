@@ -23,6 +23,9 @@
 | P11 | "Power Domain: Dedicated; remains active in suspend" | KEEP (S) | |
 | P12 | "NIST SP800-193 compliant" | FLAG | Compliance, not a feature. Say "designed to" until audited |
 
+## Ruling
+- Q13 B: Pluton renamed to an Intel platform root of trust (TPM 2.1 compatible). Microsoft is not a NewGen member.
+
 ## Kept decisions that touch PSM
 - None directly. PSM monitors DMA and throttles I/O (I/O page). The PSM tile is 14A-E.
 

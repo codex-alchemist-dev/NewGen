@@ -1,0 +1,7 @@
+# Round 32 numbers
+
+TH1: recovering 3 K of between-sensor guard band = ~8 W more on a 119 W CPU block (7 %), ~2-3 % clock at P~f^2-3 (A).
+TH1: recovering 6 K of between-sensor guard band = ~16 W more on a 119 W CPU block (13 %), ~4-7 % clock at P~f^2-3 (A).
+ST4 X9 PCIe 6.0 x4 ~24 GB/s: fixed-function AES-XTS at ~3 pJ/B (A) = 0.072 W; CPU AES-NI at ~60 pJ/B (A) = 1.44 W.
+ST4 phone UFS 5.0 ~4.6 GB/s (A): fixed-function AES-XTS at ~3 pJ/B (A) = 0.014 W; CPU AES-NI at ~60 pJ/B (A) = 0.28 W.
+ST5: crypto-erase = drop one 256-bit key (<1 ms); overwriting 4 TB at 24 GB/s takes 2.8 min.

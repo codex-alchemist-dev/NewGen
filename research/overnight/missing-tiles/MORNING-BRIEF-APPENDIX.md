@@ -245,3 +245,6 @@ Context only, no Druid proposals (Druid V2 is Francis's topic). V1: phone D390 "
 
 ## Round 31: speculation loop 3 on the top 5 (`round31/41-SPECULATION-LOOP-3-TOP5.md`)
 C2 (PQC in PSM) duplicates tile-tech P1 Quantum-safe EGP: merged. C6 split: NTN half merged into tile-tech W2 Sky Link, G1 GNSS stays (and is W2's Doppler prerequisite). B1 widened to tag checks at the MC for every engine (13.8 mW fabric cost at 5.5 TB/s). A3+MF1: HWTD masks a core that fails scan and reschedules onto its class; a failing director fails over to a decided spare director (~17 mWh/day scan on X9). TH2 gains an HWTD "thermal ping" (20 W step shows a 10 % TIM/VC rise as 0.3-0.8 K), so it works undocked. New top 5: B1, TH2, A3+MF1, G1, MF4.
+
+## Round 32: loop on ranks 6-10 (`round32/42-SPECULATION-LOOP-RANKS-6-10.md`)
+ST4+ST5 re-labelled E (V1 PSM already isolates BitLocker keys in Pluton; inline AES-XTS ~0.07 W vs ~1.4 W on CPU at 24 GB/s). DBG1 re-labelled E and narrowed to the hub (the global timestamp domain is tile-tech's FOveros 2.0 fabric item). TH1 stays E (recovering 3-6 K of guard band = ~8-16 W on a CPU block). XB6 stays, paired with tile-tech R5-3 (~5.2 ms motion-to-ear). PW5+PH5 stays. Correction: TH2's r31 "thermal ping" was already round 12's step method; only the undocked single-tile variant is new.

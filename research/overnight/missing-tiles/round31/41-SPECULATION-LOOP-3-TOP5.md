@@ -45,7 +45,7 @@ The top 5 from the brief are B1, C2, A3+MF1, C6 and TH2. For each item I did thr
 - **Check:** passive monitoring only works docked.
   - At 2 kW on the canon dock chain (0.0023 K/W), a 10 % degradation shows as 0.46 K. That is detectable with ~0.1 K sensors (A).
   - At 176 W it is 0.04 K, which is not detectable.
-- **Push: a "thermal ping".** HWTD runs a known 20 W step on one idle tile and reads the transient.
+- **Push: a "thermal ping"** (round 32 note: round 12 already used a 50 W step; the addition is a ~20 W step on one idle tile, undocked). HWTD runs a known 20 W step on one idle tile and reads the transient.
   - With ~0.15 K/W die-to-VC per small tile (A), a 10 % rise in TIM or VC resistance shows as 0.30 K.
   - On a ZAM stack (~0.4 K/W, A) it shows as 0.80 K.
   - The time constant separates TIM (fast) from VC (slower) from dock contact (slowest).

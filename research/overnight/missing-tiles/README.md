@@ -89,3 +89,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round27/`: energy-lever map per product, `lever_map.py/.out`, `39-ENERGY-LEVER-MAP.md`.
 - `round28/`: phone gaming energy context for question 14 (no Druid proposals), `gaming_context.py/.out`, `40-PHONE-GAMING-CONTEXT.md`.
 - `round31/`: speculation loop 3 on the top 5 (C2 and C6-NTN merged into tile-tech items), `loop3_top5.py/.out`, `41-SPECULATION-LOOP-3-TOP5.md`.
+- `round32/`: speculation loop on ranks 6-10, `loop_ranks6_10.py/.out`, `42-SPECULATION-LOOP-RANKS-6-10.md`.

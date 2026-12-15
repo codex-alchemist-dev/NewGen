@@ -94,7 +94,7 @@ Grounded packaging facts (Intel Foveros roadmap, fetched Dec 15 2026):
 - Clearwater Forest puts 18A compute dies on an Intel 3-T base die. This is the closest shipping case of a leading-edge logic die on an older base die.
 - Direct bonding supports face-to-back and face-to-face stacks, and logic-on-logic across different process nodes in one SiP.
 - Intel's own roadmap uses EMIB 3.5D for lateral links between stacked modules, and Diamond Rapids uses Foveros Direct 3D vertically with UCIe-S laterally.
-- I could not verify the name "Foveros 2.0". Sources describe logic-on-logic in Foveros Direct 3D. The coordinator's note says "Foveros 2.0 (less strong than 04A)". Use the name the coordinator confirms.
+- "Foveros 2.0" is NewGen's own name for the V2 packaging page, not an Intel product name. The Intel figures above are precedent for it. Its logic-on-logic reach is weaker than 04A's (see 4.7 for the stacking rules).
 
 What 06E can do in a stack:
 1. **06E as the base die.** The E1080 SRAM base die already does this (section 4.2). Clearwater Forest does the same with Intel 3-T. A 06E base die is the best fit for SRAM, L2, and the always-on logic that sits under the hot compute die.
@@ -103,8 +103,9 @@ What 06E can do in a stack:
 
 Constraints specific to 06E:
 - **Bond-compatible metal stack.** The top metal of the 06E die must match the bond pad pitch and the pad layer of the partner. A 9 µm bond can use the existing 06E stack. A 3 µm bond needs a finer top-metal plan.
-- **Backside power conflict.** If 06E uses PowerVia or PowerDirect (4.3), its backside is the power network, and face-to-back bonding needs that backside. The choice is one or the other, unless the bond is face-to-face. This must be decided with 4.3.
-- **Thermal.** The paper and the articles give no stack-height limit. Stacking raises power density ("pushes power density dramatically higher"). Direct bonding helps heat spread ("more continuous thermal paths"), but buried heat is named as a challenge. A >20% resistance cut vs thermo-compression is a Samsung claim, not an Intel number.
+- **Backside power is a design constraint, not a conflict.** Intel 18A-PT combines PowerVia backside power with Foveros Direct, so the bond pads go through backside TSVs or pads that are interleaved with the power grid. The cost is pad area shared with power. Any 06E die with backside power (4.3) must reserve that area in its bond plan.
+- **Cooling order.** The hottest die sits nearest the cold plate, and a cooler 06E die sits away from it. The thermal limit is set by the heat path, not by a published stack height.
+- **Thermal.** No stack-height limit is published. Thermal sets the limit. Stacking raises power density ("pushes power density dramatically higher"). Direct bonding helps heat spread ("more continuous thermal paths"), but buried heat is named as a challenge. A >20% resistance cut vs thermo-compression is a Samsung claim, not an Intel number.
 
 Downstream: any stacked 06E tile (E1080 base die, LP Island as a top die, X9 hub) changes the HotSpot results in `floorplan-x9`. The thermal limits in the X9 floorplan (w0 through w6) need a re-run before the stacking role is final.
 

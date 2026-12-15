@@ -36,7 +36,7 @@ This is overnight research for the product: not V2, and not pages. Nothing here 
 - **Numbers:** [NUMBERS-TABLE](NUMBERS-TABLE.md) · [DERIVED-NUMBERS](DERIVED-NUMBERS.md) · [OVERVIEW-TOKENS](OVERVIEW-TOKENS.md) (every hub figure holds or rounds) · [AREA-AUDIT](AREA-AUDIT.md) · [FAMILY-MATRIX](FAMILY-MATRIX.md)
 - **Real-world anchors (reference only):**
   - [TILE-LATENCY-REFERENCE](TILE-LATENCY-REFERENCE.md) covers V1's latency gaps: Display, Druid, GNA, MFX, PSM, Sunset Cove and the CPU caches.
-  - [AREA-BENCHMARK](AREA-BENCHMARK.md): real big cores scale to 0.25–0.63 mm² on 04A, and fp.py's anchors sit at the top of that spread.
+  - [AREA-BENCHMARK](AREA-BENCHMARK.md): real big cores scale to 0.25–0.63 mm² on 04A, and fp.py's anchors sit at the top of that spread. [AREA-CROSSCHECK](AREA-CROSSCHECK.md) sets V1's own boxes against those ranges: E1080 sits in range, and only Kache and the IPU are far too small.
   - [PARTNER-CHECKS](PARTNER-CHECKS.md) · [SUPERLATIVES](SUPERLATIVES.md)
 - **Routes and evidence:** [HEADLINE-ROUTES](HEADLINE-ROUTES.md) (28 headlines) · [SPECULATION-LOOP-2](SPECULATION-LOOP-2.md) (2026 evidence: IGZO eDRAM, ZAM 5.3 TB/s per stack, ISSCC 2026 CIM) · [RESOLUTION-OPTIONS](RESOLUTION-OPTIONS.md)
 - **Names and marks:** [GLOSSARY](GLOSSARY.md) · [UNITS-AND-MARKS](UNITS-AND-MARKS.md) · [TRADEMARK-STYLING](TRADEMARK-STYLING.md)

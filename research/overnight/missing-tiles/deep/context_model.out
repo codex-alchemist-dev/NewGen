@@ -1,0 +1,20 @@
+8B GQA   ctx   8,000 FP16 KV, no engine         KV   1.05 GB  read/token   5.05 GB  ~  1188 tok/s    51.7 mJ/token memory energy
+8B GQA   ctx   8,000 4-bit KV                   KV   0.26 GB  read/token   4.26 GB  ~  1408 tok/s    43.6 mJ/token memory energy
+8B GQA   ctx   8,000 4-bit + keep 20% (evict)   KV   0.05 GB  read/token   4.05 GB  ~  1481 tok/s    41.5 mJ/token memory energy
+8B GQA   ctx  32,000 FP16 KV, no engine         KV   4.19 GB  read/token   8.19 GB  ~   732 tok/s    83.9 mJ/token memory energy
+8B GQA   ctx  32,000 4-bit KV                   KV   1.05 GB  read/token   5.05 GB  ~  1188 tok/s    51.7 mJ/token memory energy
+8B GQA   ctx  32,000 4-bit + keep 20% (evict)   KV   0.21 GB  read/token   4.21 GB  ~  1425 tok/s    43.1 mJ/token memory energy
+8B GQA   ctx 128,000 FP16 KV, no engine         KV  16.78 GB  read/token  20.78 GB  ~   289 tok/s   212.8 mJ/token memory energy
+8B GQA   ctx 128,000 4-bit KV                   KV   4.19 GB  read/token   8.19 GB  ~   732 tok/s    83.9 mJ/token memory energy
+8B GQA   ctx 128,000 4-bit + keep 20% (evict)   KV   0.84 GB  read/token   4.84 GB  ~  1240 tok/s    49.5 mJ/token memory energy
+
+70B GQA  ctx   8,000 FP16 KV, no engine         KV   2.62 GB  read/token  37.62 GB  ~   159 tok/s   385.2 mJ/token memory energy
+70B GQA  ctx   8,000 4-bit KV                   KV   0.66 GB  read/token  35.66 GB  ~   168 tok/s   365.1 mJ/token memory energy
+70B GQA  ctx   8,000 4-bit + keep 20% (evict)   KV   0.13 GB  read/token  35.13 GB  ~   171 tok/s   359.7 mJ/token memory energy
+70B GQA  ctx  32,000 FP16 KV, no engine         KV  10.49 GB  read/token  45.49 GB  ~   132 tok/s   465.8 mJ/token memory energy
+70B GQA  ctx  32,000 4-bit KV                   KV   2.62 GB  read/token  37.62 GB  ~   159 tok/s   385.2 mJ/token memory energy
+70B GQA  ctx  32,000 4-bit + keep 20% (evict)   KV   0.52 GB  read/token  35.52 GB  ~   169 tok/s   363.8 mJ/token memory energy
+70B GQA  ctx 128,000 FP16 KV, no engine         KV  41.94 GB  read/token  76.94 GB  ~    78 tok/s   787.9 mJ/token memory energy
+70B GQA  ctx 128,000 4-bit KV                   KV  10.49 GB  read/token  45.49 GB  ~   132 tok/s   465.8 mJ/token memory energy
+70B GQA  ctx 128,000 4-bit + keep 20% (evict)   KV   2.10 GB  read/token  37.10 GB  ~   162 tok/s   379.9 mJ/token memory energy
+

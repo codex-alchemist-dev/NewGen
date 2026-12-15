@@ -37,3 +37,19 @@ Target: an effective lateral value of **850 W/m·K** for a diamond + GaN/Si comp
 
 ## 4. Status
 - Calc numbers are arithmetic from the formulas above. The k_d range and the 400 °C film value are not measured. Both are open for the coordinator to check.
+
+## 5. Ruling (coordinator, Dec 15, after checking the calc)
+- The series bound (0.97 / 0.92 / 0.89) is confirmed.
+- BEOL (≤400 °C) diamond is nanocrystalline at roughly **100–300 W/m·K** (coordinator figure, not verified here). It cannot reach 850.
+- **The page leads with "3× Si".** The 850 figure is labelled **S** and goes through the transfer route in section 3: high-temperature CVD diamond on a separate substrate, then transferred and bonded under the device layer.
+
+## 6. Check added after the ruling: "3× Si" also needs the transfer route
+- In the parallel bound, a composite cannot exceed its diamond conductivity. "3× Si" is 450 W/m·K. At nanocrystalline 100–300 W/m·K, even f = 1 falls short, so **3× Si is not reachable with BEOL-grown diamond either**.
+- The lead claim therefore also depends on the transfer route. The page should label "3× Si" **S** too, unless the film reaches above 450 W/m·K at ≤400 °C.
+- The coordinator should confirm this before the page leads with it.
+
+## 7. Revised ruling (coordinator, Dec 15, supersedes section 5's route)
+- **Both claims use bonded diamond.** A high-temperature CVD poly-diamond wafer (k ≈ 1,500–2,000 W/m·K) is joined to the device layer by a low-temperature bond (surface-activated bonding at or near room temperature). The BEOL never sees the growth temperature.
+- **3× Si (450 W/m·K) leads the page, labelled grounded-route.** Precedent: GaN-on-diamond bonding. From the parallel bound at k_d 1,500–2,000, it needs a diamond fraction of 0.16–0.22, so the film is thin relative to the device layer (see section 2 thickness table).
+- **850 W/m·K stays S.** The risk is the thermal boundary resistance at the bond, which the calc above does not include. The page must say so.
+- **Section 6 still holds:** BEOL-grown diamond (100–300 W/m·K) cannot reach 450, so both claims need the bonded route.

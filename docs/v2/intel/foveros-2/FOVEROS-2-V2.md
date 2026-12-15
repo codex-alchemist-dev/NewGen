@@ -155,6 +155,12 @@ Stacking is not limited to cache. Francis: anything can stack on 04A, and across
 
 Downstream: 04E and 04A stacking rules, the floorplan B3 layout (tiers, not just a flat plane), and the GPU compute tiles all need to use this pillar. The coordinator should route the stacking rules to those threads.
 
+## 5B. Energy target (Francis, Dec 15 2026)
+
+**Decision: keep 10 fJ/bit (0.01 pJ/bit) as the 1 Pbps fabric target, labelled SPECULATIVE.** At 1 Pbps that is about 10 W (CALC: 10^15 bit/s × 10^-14 J/bit). The alternatives on the card were 0.25 pJ/bit (about 250 W, UCIe-A class) and 0.08 pJ/bit (about 80 W, V1 claim).
+
+What must come true: a shared laser with low wall-plug loss, and about 200 Gb/s per wavelength (section 5.5). The modulator alone is about 5 fJ/bit at 200 Gb/s (CALC), so the laser sets the result.
+
 ## 6. The route to "always faster than electrical"
 
 **Decision (Francis, Dec 15 2026): option B, per-reach targets, with a deliberately impossible goal.** His words: "beat electrical's ass in latency by reducing E-O/O-E conversion to basically nothing. It's the only reason FO gets beat by silicon in these small ranges." And: "Yes, set an impossible goal. This is Eventide." So the target is aggressive on purpose. Headline target (coordinator, from ARCHITECTURE.md): about 25 to 30 ps total E-O/O-E overhead, so optics beat electrical from the first millimetre. Precedent is nanoseconds today (Ayar under 25 ns end-to-end; CPO under 10 ns per hop). The gap is recorded, not used to lower the goal.

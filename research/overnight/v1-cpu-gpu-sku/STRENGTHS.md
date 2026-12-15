@@ -1,0 +1,43 @@
+# Strengths ledger: what V1 gets right (CPU, GPU, families, SKUs)
+
+The counterweight to `INCONSISTENCIES.md`. Everything here was checked against the V1 pages, the SKU model, or a web source. Research only; physics judgements stay with the coordinator.
+
+## 1. The SKU system is sound engineering
+
+- **One source of truth.** All 107 SKU pages and `skus.json` regenerate byte-for-byte from `scripts/eventide-sku-model.js` + `generate-eventide-skus.js`. Nothing is hand-edited, and the overview library reads the same manifest ("so the library can never drift").
+- **Model invariants hold on all 107 SKUs** (checked on the matrix): cores = UHP + DP + SPE + UHE + LPE; threads = cores + DP (only Sunset Cove has SMT); SPE counts are always whole 9-core clusters; shaders = Xe5 cores × 512 × tiles; system TOPS = HNPU + LPNPU + GNA; Unleashed never exceeds 2,000 W; within each family and suffix, price rises with tier.
+- **Design intent is written down** in 28 comment blocks (`skus/model-intent-notes.md`): why Core i500 is "a conventional CPU, not a full NoC", why Atom has no Kache Kore, why "X" is the only thing that changes GPU tile count, why the U9 Kache was raised to keep the ladder monotonic.
+- **The flagship is internally consistent across pages**: X9-599HKX's 32 / 24 / 288 / 16 / 16 cores match the Thread Director page's class-by-class list, the overview's "288+" SPE and "4×8-core" UHP, and the 2,000 W / 0.5 W = 4,000× envelope.
+- **Rounding, not error**: the one-watt gap (176 vs 175 W) is the formula rounding 175.5 up; the model's stated intent is 175 W.
+
+## 2. Arithmetic that checks out
+
+- Arc lineup: every E-series part is 512 shaders / 8 XMX5 / 4 RTU5 / 4 TMU per Xe5 core; pixel and texture fill = units × clock on every row; TOPS per XMX5 unit is flat (~9.63) across the lineup; Druid is 256 shaders and ~4.94 TOPS per unit; XMX5 at "2× per clock vs XMX4E" matches 9.63 / 4.94.
+- Elementalist raster compounding: 2.1 × 1.35 × 1.25 × 1.3 × 1.04 = 4.79×, which V1 rounds to "~5× per tile" and shows its work for.
+- Thread Director latency ratios are each right for their own baseline: 1 ms tick / 100 ns–1 µs = 1,000–10,000×; 50 µs OS decision / 100 ns = 500×.
+- Kache, L2 and L3 totals on SKU sheets are the per-core / per-cluster sizes multiplied out correctly (`totalL2MB` uses the 9-core and 4-core cluster sharing).
+- HNPU "+112% vs 120 TOPS" is the right arithmetic (256 / 120 = 2.13), even though the baseline is the wrong Lunar Lake number (R18).
+
+## 3. Real-world facts V1 states correctly (web-checked)
+
+- Cougar Cove is the Panther Lake P-core; Darkmont is the PTL E-core and LP-E; Arc B390 is the PTL iGPU with 12 Xe3 cores.
+- Lion Cove dropped SMT on client parts (Lunar Lake, Arrow Lake), the premise of Sunset Cove's "Why Intel Removed SMT — And Why It's Back".
+- Intel ZAM = Z-Angle Memory (Elementalist, families, SKUs use the real name; only the overview says "Zettascale").
+- Competitor specs: RTX 5090 (32 GB GDDR7, ~1.8 TB/s, ~105 TFLOPS, TSMC 4N); RX 9070 XT (16 GB GDDR6, N4); Snapdragon X2 Elite Extreme NPU 80 TOPS; Adreno X2-90 228 GB/s on 3 nm; Strix Point XDNA2 ~50 TOPS; Strix Halo 40 CUs.
+- 192 MB of L3 on a desktop chip exists (Ryzen 9 9950X3D2), as V1's Kache comparisons assume.
+- DirectX 12 Ultimate is FL 12_2 on the Elementalist section (the Druid section is the one that slips to 12_1).
+
+## 4. Honest labelling V1 already does
+
+- Druid AI chart: "These TOPS are not the same silicon category … The bars are not like-for-like"; PPW curve "shape-illustrative and share no measured axis".
+- Elementalist: RX 9070 XT gap marked "derived"; Bolt Zeus "~10× PT" and "2.25 TB" marked as vendor "claim"; "2DKR Contribution · Minor, Honest Multiplier".
+- Elementalist splits RT into "Raw is RTU5 silicon only … Effective adds SBP / KPA / PHR", so raw and effective are never blurred.
+- The comparison table on the TD page gives the OS scheduler a ✓ for core-class awareness instead of claiming every row.
+
+## 5. Product structure that reads as a real lineup
+
+- Six families with clear roles: Core 500 fanless LP-only, Core i500 classic CPU, Core Ultra everyday flagship, Core Xeon mobile supercomputer, Atom and Atom Ultra phones. The suffix system (U/H/HX/HK/HKX/V/F/T + phone RAM tiers, DX dual radio, HF foldable) mirrors how Intel and phone vendors actually bin parts.
+- Clock binning by suffix (`clockMult`) follows real practice: a 0.35×-TDP U part gives up turbo, the unlocked HKX is the top bin.
+- The core ladder is ordered sensibly by job: turbo UHP 6.0 > DP 5.2 > UHE 4.8 > SPE 3.6 > LPE 3.0; decode DP 10 > UHP 8 > UHE 6 > SPE 4; L2 per core DP 6 > UHP 4 > UHE 3.
+- MESH/BVH routing is defined as a dispatch class on existing cores, not a new core, and works as written on Core 500, Core Ultra, Xeon and Atom Ultra (the gap is only Core i500 and A3, TD-2/TD-3).
+- AFFINITY is one consistent idea across the TD page, overview and every SKU sheet (battery / adapter / dock contexts, hardware-enforced, smoothness first); the disagreements are in band edges and names, not in the concept.

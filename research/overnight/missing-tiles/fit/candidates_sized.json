@@ -1,0 +1,262 @@
+{
+ "A4": {
+  "name": "Integrated power delivery (vertical VR layer)",
+  "node": "14A-E",
+  "host": "base layer",
+  "mm2": 0.0,
+  "w176": 9,
+  "w2k": 106,
+  "lat": "load-step response <1 \u00b5s (pre-charged by HWTD schedule); DVFS setpoint change ~1 \u00b5s",
+  "note": "not a tile: 600-2,400 mm2 under tiles; watts = conversion loss at 95%"
+ },
+ "B1": {
+  "name": "Hardware memory tagging",
+  "node": "04A",
+  "host": "compute (+all cores)",
+  "mm2": 0.66,
+  "w176": 1,
+  "w2k": 4,
+  "lat": "0 added cycles async; tag fetch hidden (tags ride with the line, AmpereOne)",
+  "note": "tags in ECC bits: 0 capacity"
+ },
+ "C1": {
+  "name": "LLM context engine (KV manager)",
+  "node": "06E",
+  "host": "kachekore",
+  "mm2": 1.23,
+  "w176": 0.5,
+  "w2k": 2,
+  "lat": "page lookup + quantise per token <1 \u00b5s vs 1-10 ms token time",
+  "note": "locked B6c puts Kache on 06E"
+ },
+ "C2": {
+  "name": "Post-quantum crypto engine",
+  "node": "14A-E",
+  "host": "psm",
+  "mm2": 0.4,
+  "w176": 0.05,
+  "w2k": 0.1,
+  "lat": "ML-DSA-87 verify tens of \u00b5s at ~1 GHz; boot chain ~ms total",
+  "note": ""
+ },
+ "A2": {
+  "name": "Integrated sensor hub + micro-NPU",
+  "node": "06E",
+  "host": "lpisland",
+  "mm2": 0.75,
+  "w176": 0.0003,
+  "w2k": 0.0003,
+  "lat": "sample-to-event <1 ms; IMU batching 1-4 kHz",
+  "note": "0.1-0.5 mW"
+ },
+ "A1": {
+  "name": "Home tile: QAT+DSA+IAA+DLB complex",
+  "node": "14A-E",
+  "host": "new",
+  "mm2": 9.09,
+  "w176": 3,
+  "w2k": 10,
+  "lat": "ENQCMD submit <1 \u00b5s; copy at ~200 GB/s per complex",
+  "note": "x2 on X9"
+ },
+ "A3": {
+  "name": "Silicon lifecycle monitor (controller)",
+  "node": "14A-E",
+  "host": "psm",
+  "mm2": 0.8,
+  "w176": 0.05,
+  "w2k": 0.1,
+  "lat": "margin agents read every ~1 ms; in-field scan ~10-100 ms per idle core",
+  "note": "+~0.3% area in every tile for agents"
+ },
+ "C3": {
+  "name": "Photonic external I/O chiplet (L200-class)",
+  "node": "14A-E",
+  "host": "new",
+  "mm2": 66.0,
+  "w176": 2,
+  "w2k": 128,
+  "lat": "~ns SerDes + 5 ns/m fibre; UPI-class coherence",
+  "note": "128 W = 64 Tbps at 2 pJ/bit, dock only"
+ },
+ "A7": {
+  "name": "Vision & XR processing unit",
+  "node": "06E",
+  "host": "new",
+  "mm2": 2.28,
+  "w176": 1.5,
+  "w2k": 2,
+  "lat": "IMU\u2192pose <0.5 ms at 1-4 kHz; camera\u2192VIO <5 ms",
+  "note": ""
+ },
+ "C5": {
+  "name": "ZAM logic-layer PIM",
+  "node": "DRAM",
+  "host": "zam",
+  "mm2": 0.0,
+  "w176": 0,
+  "w2k": 40,
+  "lat": "GEMV in-stack; no fabric hop",
+  "note": "+~5 W per stack in decode (est.), duty-limited"
+ },
+ "C6": {
+  "name": "GNSS triple-band + NB-NTN",
+  "node": "14A-E",
+  "host": "killers1",
+  "mm2": 1.27,
+  "w176": 0.02,
+  "w2k": 0.02,
+  "lat": "TTFF hot <1 s; NTN text seconds",
+  "note": ""
+ },
+ "B3": {
+  "name": "Integrated NAND controller + per-file keys",
+  "node": "14A-E",
+  "host": "io",
+  "mm2": 5.09,
+  "w176": 1,
+  "w2k": 2,
+  "lat": "NAND read ~50 \u00b5s dominated by flash; controller <5 \u00b5s",
+  "note": ""
+ },
+ "C7": {
+  "name": "MRAM state retention (per tile)",
+  "node": "14A-E",
+  "host": "all tiles",
+  "mm2": 2.7,
+  "w176": 0,
+  "w2k": 0,
+  "lat": "save/restore ~10-100 \u00b5s per tile at power-cut",
+  "note": "0 W retention"
+ },
+ "B4": {
+  "name": "UWB + Thread + NFC radios",
+  "node": "14A-E",
+  "host": "killers1",
+  "mm2": 2.0,
+  "w176": 0.05,
+  "w2k": 0.05,
+  "lat": "UWB ranging ~ms per exchange",
+  "note": ""
+ },
+ "C8": {
+  "name": "CGRA fabric tile",
+  "node": "06E",
+  "host": "new",
+  "mm2": 27.5,
+  "w176": 5,
+  "w2k": 15,
+  "lat": "reconfigure ~\u00b5s-ms; streaming per-cycle",
+  "note": "top SKUs only"
+ },
+ "C9": {
+  "name": "Wi-Fi 8 readiness",
+  "node": "14A-E",
+  "host": "killers1",
+  "mm2": 1.34,
+  "w176": 0.2,
+  "w2k": 0.2,
+  "lat": "same as Wi-Fi 7 MLO",
+  "note": ""
+ },
+ "C10": {
+  "name": "Neuromorphic event-vision core",
+  "node": "06E",
+  "host": "new",
+  "mm2": 0.62,
+  "w176": 0.01,
+  "w2k": 0.01,
+  "lat": "event\u2192decision <1 ms",
+  "note": ""
+ },
+ "A8": {
+  "name": "High-speed Ethernet / RDMA NIC",
+  "node": "14A-E",
+  "host": "io",
+  "mm2": 12.18,
+  "w176": 2,
+  "w2k": 8,
+  "lat": "RDMA ~1-2 \u00b5s",
+  "note": "PHYs proposed in 14A-E roster P8"
+ },
+ "A5": {
+  "name": "DLB inside HWTD",
+  "node": "06E",
+  "host": "threaddirector",
+  "mm2": 0.49,
+  "w176": 0.2,
+  "w2k": 0.5,
+  "lat": "enqueue/dequeue ~100 ns",
+  "note": "locked B6c puts TD on 06E"
+ },
+ "C4": {
+  "name": "CXL home agent",
+  "node": "14A-E",
+  "host": "memctrl",
+  "mm2": 1.34,
+  "w176": 0.5,
+  "w2k": 2,
+  "lat": "CXL load ~200-300 ns",
+  "note": ""
+ },
+ "A9": {
+  "name": "Camera privacy engine",
+  "node": "06E",
+  "host": "ipu",
+  "mm2": 0.08,
+  "w176": 0.01,
+  "w2k": 0.01,
+  "lat": "per-frame gate",
+  "note": ""
+ },
+ "B5": {
+  "name": "iSIM",
+  "node": "14A-E",
+  "host": "psm",
+  "mm2": 0.2,
+  "w176": 0.001,
+  "w2k": 0.001,
+  "lat": "auth ms",
+  "note": ""
+ },
+ "B6": {
+  "name": "Haptic waveform engine",
+  "node": "14A-E",
+  "host": "klangkerne",
+  "mm2": 0.2,
+  "w176": 0.02,
+  "w2k": 0.02,
+  "lat": "<1 ms touch\u2192click",
+  "note": ""
+ },
+ "B9": {
+  "name": "AMT over 5G",
+  "node": "-",
+  "host": "psm+killers1",
+  "mm2": 0.0,
+  "w176": 0,
+  "w2k": 0,
+  "lat": "-",
+  "note": "wiring/firmware only"
+ },
+ "C11": {
+  "name": "Contactless health sensing",
+  "node": "-",
+  "host": "lpnpu",
+  "mm2": 0.0,
+  "w176": 0,
+  "w2k": 0,
+  "lat": "breath/HR update ~1 s",
+  "note": "models only"
+ },
+ "C13": {
+  "name": "Photonic compute (moonshot)",
+  "node": "-",
+  "host": "foveros",
+  "mm2": 0.0,
+  "w176": 0,
+  "w2k": 0,
+  "lat": "-",
+  "note": "not sized"
+ }
+}

@@ -47,3 +47,9 @@ Target: an effective lateral value of **850 W/m·K** for a diamond + GaN/Si comp
 - In the parallel bound, a composite cannot exceed its diamond conductivity. "3× Si" is 450 W/m·K. At nanocrystalline 100–300 W/m·K, even f = 1 falls short, so **3× Si is not reachable with BEOL-grown diamond either**.
 - The lead claim therefore also depends on the transfer route. The page should label "3× Si" **S** too, unless the film reaches above 450 W/m·K at ≤400 °C.
 - The coordinator should confirm this before the page leads with it.
+
+## 7. Revised ruling (coordinator, Dec 15, supersedes section 5's route)
+- **Both claims use bonded diamond.** A high-temperature CVD poly-diamond wafer (k ≈ 1,500–2,000 W/m·K) is joined to the device layer by a low-temperature bond (surface-activated bonding at or near room temperature). The BEOL never sees the growth temperature.
+- **3× Si (450 W/m·K) leads the page, labelled grounded-route.** Precedent: GaN-on-diamond bonding. From the parallel bound at k_d 1,500–2,000, it needs a diamond fraction of 0.16–0.22, so the film is thin relative to the device layer (see section 2 thickness table).
+- **850 W/m·K stays S.** The risk is the thermal boundary resistance at the bond, which the calc above does not include. The page must say so.
+- **Section 6 still holds:** BEOL-grown diamond (100–300 W/m·K) cannot reach 450, so both claims need the bonded route.

@@ -63,3 +63,8 @@ GNA 5.0 (hub: "tight coupling" — **but the Klangkerne page never mentions GNA*
 3. Does SoRT share the GPU BVH or use its own .ablx BLAS (or both: .ablx built from the GPU BLAS)?
 4. Keep in-package analog output (DAC/amp) or move analog to a companion?
 5. Rename the SoRT bond (ASSI 2.0 hybrid bond) vs FOveros 2.0 photonic?
+
+
+## Web-check addendum (Dec 15 night), with a correction to §6.8
+- **B&O in Ford is Harman-licensed** (confirmed). Harman bought B&O's automotive business in 2015 and paid "for an exclusive licence for Harman to use the Bang & Olufsen and B&O Play brands" ([What Hi-Fi](https://www.whathifi.com/news/ford-and-harman-team-bo-play-in-car-sound-systems)).
+- **Correction: "Beosonic" IS a Ford feature.** Ford's media centre describes it as a feature of the B&O Sound System in Ford cars that "enables drivers and passengers to adjust the sound exactly as they want with one touch", with Bright/Energetic/Relaxed/Warm moods, on EcoSport, Fiesta, Focus, Kuga and Puma ([Ford Media Center, 2021](https://media.ford.com/content/fordmedia/feu/en/news/2021/04/07/ford-and-b-o-beosonic-put-perfect-sound-at-your-fingertips-.html)). V1's use of the name in a Ford context is backed. My earlier note that it was only a headphone-app EQ was wrong.

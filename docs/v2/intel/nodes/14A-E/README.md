@@ -406,3 +406,19 @@ Read end to end: `Intel/Eventide/index.html` (hub, including the 14A-E tile card
 **Confirmed, not a conflict:** the `tile-sizes.js` comment says 14A's headline advantage over 18A is power delivery, not raw density, and calls 14A-E "the least dense" of the three nodes. That matches §4 and §11 of this doc, and the coordinator has already ruled it is not a conflict.
 
 **Next:** fold these into the §14.1 ledger in a later V2 pass (no V1 page edits). The coordinator has already OK'd this PR's merge.
+
+## 16. Page fix list (from the full V1 read, Dec 15; coordinator rulings applied)
+
+Rulings: ZAM is 2 TB in V2 (8 × 256 GB, Francis). The page-facing roster is `tech-roster.md` in this folder.
+
+1. **ZAM capacity.** Change "Up to 1 TB ZAM" (hub ZAM card) to 2 TB (8 × 256 GB). Keep "Max Unified Memory" consistent with it.
+2. **Display bit rate.** Ruling: 18.1 Tbps (16384 × 9600 × 1200 Hz × 96 bit), replacing "~4.7 Terabits per second".
+3. **PCIe 6.0 ×16 figures.** Ruling: PCIe 6.0 ×16 = 128 GB/s per direction. Restate "~786 Gbps" and "768 Gbps raw" to the same base (64 GT/s × 16 lanes ≈ 1,024 Gbps raw). "×16×3" still needs a meaning before publishing.
+4. **16K60 over TB6.** Ruling: DSC at about 4:1 carries uncompressed 16K60 (about 905 Gbps) at about 226 Gbps, under TB6's 240 Gbps boost. State the DSC step on the page.
+5. **Density factor.** Ruling: fix per-area versus per-edge in the V2 build, not in V1. The floorplan carries it.
+6. **Pluton vs EGP.** Ruling: EGP only. Drop Pluton from the 14A-E PSM copy.
+7. **GNA generation.** Ruling: GNA 5.0 everywhere, including the timeline line that says GNA 3.5.
+8. **Interface names.** "NVMe 3.0" and "USB4 Gen 5" are not published spec names; "USB4 v2" is the 80 Gbps standard.
+9. **Node count.** Hub hero says "three distinct in-house Intel process nodes"; headline says "Four process nodes". Pick one.
+10. **Unified-memory bandwidth.** Hub says 5–6 TB/s and a 6 TB/s stat; ZAM card says 2–3 TB/s per controller. Align the stat to the card.
+11. **Kache Kore role.** The ZAM card calls Kache Kore an L4 for ZAM. Kache is on 04A, so keep it off the 14A-E page.

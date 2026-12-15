@@ -11,6 +11,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **[RECONCILIATION](RECONCILIATION.md)**: lines these findings up with the sibling CPU/GPU/SKU and missing-tiles folders (no contradictions).
 - **[NUMBERS-TABLE](NUMBERS-TABLE.md)**: a pick sheet with every V1 value and the pages that state it.
 - **[RESOLUTION-OPTIONS](RESOLUTION-OPTIONS.md)**: 2–3 ways to settle each top finding, and what each keeps from V1.
+- **[fact-sheets/](fact-sheets/README.md)**: one sheet per tile (20) with V1 specs verbatim and the page each comes from.
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

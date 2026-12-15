@@ -63,3 +63,4 @@ Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.*
 - Round 6 / 7: [PARTNER-CHECKS.md](PARTNER-CHECKS.md) (real-world partner and product claims, web-checked), [STRENGTHS.md](STRENGTHS.md) (24 things V1 does best, to keep in V2), **[MORNING-BRIEF.md](MORNING-BRIEF.md) (start here: one-page summary)**.
 - Round 8: [RECONCILIATION.md](RECONCILIATION.md) (findings lined up against the sibling v1-cpu-gpu-sku and missing-tiles folders; no contradictions found).
 - Round 9: [NUMBERS-TABLE.md](NUMBERS-TABLE.md) (one row per V1 value, every page that states it, blank Pick column for Francis) and [RESOLUTION-OPTIONS.md](RESOLUTION-OPTIONS.md) (2–3 ways to settle each of the top 10 findings, and what each keeps from V1).
+- Round 10: [fact-sheets/](fact-sheets/README.md) (20 per-tile V1 fact sheets: verbatim specs with source, pointers to NUMBERS-TABLE rows).

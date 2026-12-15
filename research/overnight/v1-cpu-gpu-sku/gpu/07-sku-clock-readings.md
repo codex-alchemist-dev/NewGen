@@ -27,3 +27,7 @@ The SKU Druid clock (1.69–1.87 GHz, `1.6 + 0.03·n`) vs the D390 card's 2.4 GH
 ## What would make it explicit (product data, not page work)
 
 V1 already has both numbers. What it doesn't have is a label saying which state each one describes. The V2 Elementalist clock work (repo clocks.md: base / all-core turbo / max turbo / TVB / burst rows) gives a place for both kinds of number. Mapping V1's SKU clock and lineup clock onto those rows is a call for Francis and the coordinator.
+
+## Addendum (Druid page sweep)
+
+The Druid page backs the sustained reading directly. Each Xe4E core "independently selects from a 32-step frequency ladder … A core running at 15% occupancy drops to 800 MHz; the same core at 95% occupancy scales to 2.4 GHz" (`GPU_Druid.txt` L28–L30). So 2.4 GHz is the top rung of a per-core ladder that starts at 0.8 GHz, and the SKU's 1.69–1.87 GHz sits inside that ladder. It reads naturally as the typical sustained rung for the always-on role.

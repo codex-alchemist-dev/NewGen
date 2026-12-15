@@ -73,3 +73,9 @@ PPW curve: "shape-illustrative and share no measured axis"; "Not independently c
 - Keep "first hardware RT on efficiency-class Intel GPUs" (contradicts real Meteor/Lunar/Panther Lake), or reframe as first on an *always-on 06E* GPU?
 - Floor: 3W for D390 only, or 1–2W floors for lower parts (and fix the "3W sustained floor" wording)?
 - Druid models D330/D360 used on SKUs: add to lineup?
+
+## Addendum: sweep notes (Dec 15 night)
+
+- The 553 TOPS is pitched as sustained, not peak: "it is a sustained throughput figure measured under continuous inference load with thermal steady-state power consumption" (L83–L84). Read with the stat "3-5W during inference", that implies ~110–185 INT4 TOPS/W sustained. This is a data point for the coordinator, not a ruling.
+- Per-core DVFS ladder: 32 steps, 800 MHz at 15% occupancy → 2.4 GHz at 95% (L28–L30). This backs the SKU-clock reading in `gpu/07`.
+- Four AI engines are named on this page: LPNPU (ambient), HNPU (batch, "256 TOPS and 32 MB scratchpad"), XMX4E (LP GPU tier), XMX5 (heavy, with Elementalist) (L85–L93). This is the clearest single statement of AI ownership in V1, and it's useful for M17 (XeSS owner).

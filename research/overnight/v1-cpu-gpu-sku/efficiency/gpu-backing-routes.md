@@ -37,6 +37,8 @@ The 100 Grays/s used above was a placeholder. Here is a ray rate built from the 
 
 **Basis line:** "448 Tbps forwards up to 1.2 trillion rays per second between tiles, about one in five, at ~36 W."
 
+**V2 context note (coordinator, Dec 15 22:36Z; the V1 reading above stands):** the decided FOveros 2.0 V2 fabric is ~1 Pbps docked and up to ~8 Pbps Unleashed, against V1's 448 Tbps. At 48 B per ray that is ~2.6 Trays/s docked (~2.2× V1, about half of the ×4 E1080's ~5.2 Trays/s) and ~21 Trays/s Unleashed (~18× V1, above the total ray rate). Under V2 the mesh has ~2–18× headroom.
+
 ## 2. 26.8× RT (×4 E1080 vs RTX 5090)
 
 | Step | | Basis |

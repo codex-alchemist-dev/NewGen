@@ -56,6 +56,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Extend ledger | `EXTEND-LEDGER.md` | all 25 Extend openings ranked A–D, with V2 status (settled / open / partly / none) |
 | SPE AVX-512 FLOPS | `cpu/10-spe-avx512-flops.md` | per-tile and X9 FP32 peak under 1 or 2 FMA ports; Server Farm backed on any reading |
 | TD impact bases | `technology/td-impact-bases.md` | one-line basis for +48% PPW (~half the work moved), 97% retention (~9% power trim), −34% throttling (name the metric) |
+| Druid PPW | `gpu/10-druid-ppw.md` | D390 vs real B390 (R25): 2.24× FP32; +58% (full load) and 2.56× (efficiency peak) both Backed as two operating points |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

@@ -47,3 +47,7 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 
 - L1/SLM per Xe core: Alchemist 192 KB, Battlemage Xe2 256 KB ([Chips and Cheese](https://chipsandcheese.com/p/intels-battlemage-architecture)). V1 says Xe5 was "bumped from 128 KB" to 192 KB (GD-10).
 - B580: 20 Xe cores, 160 XMX engines, 4,096 INT8 ops/clk per core (= 512 per XMX), 233 INT8 TOPS at 2.85 GHz ([Tom's Hardware](https://tomshardware.com/pc-components/gpus/intel-announces-the-arc-b580-and-arc-b570-gpus)). V1's own multipliers rebuild 9.22 vs 9.635 TOPS/XMX5 (SW-2).
+
+## R25: Panther Lake Arc B390 (for the Druid +58% PPW baseline)
+
+- 12 Xe3 cores, 1,536 shaders, 2.50 GHz, 7.68 TFLOPS FP32, XMX up to ~120 TOPS ([cpu-monkey](https://www.cpu-monkey.com/en/igpu-intel_arc_b390); 12 Xe3 cores also in [Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/intel-doubles-down-on-gaming-with-panther-lake-claims-76-percent-faster-gaming-performance-new-x-series-chips-deliver-up-to-12-xe3-cores)). D390 is 2.24× its FP32 at the lineup clock (`gpu/10-druid-ppw.md`).

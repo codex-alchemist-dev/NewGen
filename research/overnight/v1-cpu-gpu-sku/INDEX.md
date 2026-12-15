@@ -24,6 +24,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Core charts | `cpu/06-overview-core-charts.md` | overview PPW / frequency / IPC charts read back to numbers; CH-1…CH-7 |
 | CPU derived | `cpu/07-derived-numbers.md` | ST from IPC × clock, width/ROB/ports vs claims, clocks across SKUs; DN-1…DN-6 |
 | Cache ladders | `cpu/08-cache-ladders.md` | per-core caches, L2-vs-L3 per tier, Kache per tier; CA-1…CA-4 |
+| CPU core story | `cpu/09-core-story.md` | each core's pitch verbatim + backing numbers, Backed / Extend marks |
 | Arc lineup | `gpu/00-arc-lineup.md` | E-series and D-series tables + arithmetic checks |
 | Elementalist | `gpu/01-elementalist-xe5.md` | Xe5, raster compounding, XMX5, RTU5, memory, fabric, cross-ref |
 | Druid | `gpu/02-druid-xe4e.md` | Xe4E, XMX4E, RTU4, 06E node, cross-ref |

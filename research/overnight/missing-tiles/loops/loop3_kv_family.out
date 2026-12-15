@@ -1,0 +1,7 @@
+| Family (Kache GB) | IGZO KV room (GB, INT4 MLC) | 8B (Llama-3-8B class, 32 L, 8 KV heads) max ctx | 70B (80 L, 8 KV heads) max ctx |
+|---|---|---|---|
+| Core 500 low (0.5) | 3 | 89k tokens | 36k tokens |
+| Core 500 top (3) | 18 | 536k tokens | 215k tokens |
+| Core i500 (4) | 24 | 715k tokens | 286k tokens |
+| Core Ultra (4) | 24 | 715k tokens | 286k tokens |
+| Xeon X9 (4) | 24 | 715k tokens | 286k tokens |

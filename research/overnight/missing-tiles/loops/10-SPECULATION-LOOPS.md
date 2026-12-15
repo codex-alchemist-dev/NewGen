@@ -26,3 +26,16 @@ Research only, not V2. Two loops per push: **L1** is the naive first-principles 
 ## Loop 3 candidates (next round, if wanted)
 - Push 1 × push 4: schedule-aware regulators plus healthiest-octet picking may stack (+3.7 % and +2.5-8 %), but both spend the same thermal headroom. The fit-study heat map would have to show where.
 - Push 2: run the KV capacity math for every family's Kache size (0.5-4 GB) to see where a 128k context stops fitting.
+
+## Loop 3 (push 2): KV capacity per family (`loop3_kv_family.py`)
+IGZO tiers are taken at 3× the SRAM Kache size (Francis's card says 3-4×), at 2 bits per cell, holding INT4 KV. Kache sizes are from the V1 SKU pages. Atom families have no Kache, so their KV stays in LPDDR6X.
+
+| Family (Kache GB) | IGZO KV room (GB, INT4 MLC) | 8B (Llama-3-8B class, 32 L, 8 KV heads) max ctx | 70B (80 L, 8 KV heads) max ctx |
+|---|---|---|---|
+| Core 500 low (0.5) | 3 | 89k tokens | 36k tokens |
+| Core 500 top (3) | 18 | 536k tokens | 215k tokens |
+| Core i500 (4) | 24 | 715k tokens | 286k tokens |
+| Core Ultra (4) | 24 | 715k tokens | 286k tokens |
+| Xeon X9 (4) | 24 | 715k tokens | 286k tokens |
+
+Reading: every Kache-equipped family except the smallest Core 500 holds a full 128k context for a 70B-class model in the gain-cell tiers. The weights (~35 GB at INT4) stay in ZAM, or in DDR6 on i500. **Caveat:** Core i500 has no NPU, so its KV engine would serve the GPU (Druid) or CPU, as file 09 notes.

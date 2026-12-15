@@ -32,7 +32,7 @@ One chip, many identities: **0.5 W → 2,000 W** ("4,000×"). Three contexts —
 | **Core 500** (12) | No Compute Tile; LP Island + Druid + 2DKR + MFX + LPNPU; small ZAM (32–72 GB) + 0.5–3 GB Kache; fanless |
 | **Core i500** (20) | Compute Tile (UHP+DP only); no LP Island, no NPU, no ZAM (DDR6 ≤256 GB); Druid only; F = no GPU |
 | **Core Ultra 500** (20) | 1 Compute Tile, limited SPE, 4+4 LP Island, ≤1 E1080, HNPU+LPNPU, BionzXR ≤4 cores, ZAM 64–512 GB + DDR6 |
-| **Core Xeon 500** (6) | Up to 4 Compute Tiles, 288 SPE, 16+16 LP Island, 4× E1080, 8 BionzXR, vPro + Pluton, 1–2 TB ZAM + DDR6, 2,000 W docked; X9-599HKX $9,480 |
+| **Core Xeon 500** (6) | 2 Compute Tiles (X7: 16/12/144) or 4 (X9: 32/24/288), 16+16 LP Island, 1–4× E1080, 8 BionzXR, vPro + Pluton, 1–2 TB ZAM + DDR6, 2,000 W docked; X9-599HKX $9,480 |
 | **Atom 500** (24) | Phone: LP Island + compact Druid + 2DKR + LPNPU, LPDDR6X, single compact Killer S1 |
 | **Atom Ultra 500** (25) | Flagship phone: 2+ UHE, bigger Druid, 1 tiny BionzXR core, DX = dual Killer S1, HF foldable |
 
@@ -47,3 +47,12 @@ One chip, many identities: **0.5 W → 2,000 W** ("4,000×"). Three contexts —
 8. HNPU precision ladder and Copilot+ maths at INT8.
 9. AFFINITY profile names and ranges; Thread Director always-on power.
 10. Year (2028) and removal of "Not a real product" footers (Francis's page-tone rule applies to V2 pages).
+
+## Later findings (Dec 15 night), from the deeper passes
+- **AI numbers use three different precisions.** E1080 TOPS = exactly 5.06 × RTX 5090's 3,352 FP4-sparse TOPS, so Elementalist's numbers are FP4-sparse. HNPU's headline is INT2. Copilot+ is INT8. Labelling precision per number dissolves several apparent conflicts ([COMPETITOR-CLAIMS](COMPETITOR-CLAIMS.md)).
+- **Implicit GPU numbers V1 never prints:** E1080 = 563 TFLOPS FP32 and ~281 TFLOPS FP64 per tile (×4 = 2.25 / 1.1 PFLOPS) ([DERIVED-NUMBERS](DERIVED-NUMBERS.md)).
+- **SKU data is the most consistent source.** X9 L1/L2/L3 rebuild exactly from the core pages. The family cards trail it: Core 500 has Kache, the X7 has 144 SPE, and Atom memory reaches 48/56 GB.
+- **Memory ceiling has four values:** 2 TB (hub, ZAM page), 3 TB (skus.json: 2 ZAM + 1 DDR6), 4 TB (Elementalist: 2 + 2) ([CROSS-CHECKS](CROSS-CHECKS.md) §2).
+- **0.8 W Supersaver doesn't add up** from V1's own idle figures (≈0.84 W before the TD's 2–3 W). Druid is "no shutdown, 3 W floor" on the hub but "power-cut" on the TD page ([POWER-BUDGET](POWER-BUDGET.md)).
+- **Real-world anchors confirmed:** ZAM is a real Intel + SoftBank program (Z-Angle Memory, prototypes FY2028). Beosonic is a real Ford B&O feature. GNA 1.0 was Ice Lake. Panther Lake is on 18A (V1's Darkmont page says 14A).
+- **Names:** bLLC is expanded two ways ("beyond-Last-Level" vs "bandwidthLLC"), 2DKR is spelled three ways, and 14 instances of "Foveros 2.0" should be FOveros 2.0 ([GLOSSARY](GLOSSARY.md)).

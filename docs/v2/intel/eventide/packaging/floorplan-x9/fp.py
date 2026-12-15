@@ -320,6 +320,42 @@ def cand_B5w():
             "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
     return H([wz, logic, ez]), meta
 
+def _b6_parts():
+    K = L("kachekore")
+    north = Spread([L("compute", 0), L("compute", 1)], "kachekore", align="e")      # CPU 0/1 abut Kache's north face
+    south = Spread([L("compute", 2), L("compute", 3)], "kachekore", align="s")      # CPU 2/3 abut Kache's south face
+    whub = V([H([L("druid"), L("threaddirector")], align="s"), L("hnpu"), H([L("lpnpu"), L("lpisland")], align="e"), L("kanvas2d")], align="e")
+    ehub = V([H([L("bionzxr"), L("ipu", 0, True)], align="s"), L("mfx"), H([L("klangkerne"), L("gna")], align="s")], align="s")
+    return K, north, south, whub, ehub
+
+def cand_B6():
+    """Round 13 (Dec 15, Francis): B3's locked rule restored on B5. Every E1080 touches a Kache Kore corner (diagonally,
+    across one GAP) and every CPU tile abuts Kache (north / south faces). The small tiles sit in the side slots between
+    the GPU pairs, against Kache's west/east faces: LP Island, HNPU, 2DKR and the Thread Director (also at CPU 0's corner)
+    on the west; BionzXR (with IPU), MFX and Klangkerne + GNA on the east. Everything else as B5: Kache = 2 stacked 06E
+    tiers, 2-tier E1080, top-edge I/O row with the photonic zone, ZAM bank at the bottom."""
+    K, north, south, whub, ehub = _b6_parts()
+    kh = lambda S: S["kachekore"][1]
+    west = V([L("gpu", 0), MinH(whub, 16.62, align="c"), L("gpu", 2)], align="e")
+    east = V([L("gpu", 1), MinH(ehub, 16.62, align="c"), L("gpu", 3)], align="s")
+    centre = V([north, K, south])
+    top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
+    meta = {"gpu_tiers": 2, "kache_tiers": 2, "si_fill_cpu_gap": True, "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
+    return V([top, H([west, centre, east]), membank(list(range(8)))]), meta
+
+def cand_B6c():
+    """B6, compact: I/O + PSM drop into the slot above CPU 0/1 (between the GPU tops, still the package top edge); the two
+    Killer S1 and the display move to the outer left/right package edges beside the GPU columns. Photonic zone under I/O + PSM."""
+    K, north, south, whub, ehub = _b6_parts()
+    west = V([L("gpu", 0), MinH(whub, 16.62, align="c"), L("gpu", 2)], align="e")
+    east = V([L("gpu", 1), MinH(ehub, 16.62, align="c"), L("gpu", 3)], align="s")
+    centre = V([MinH(H([L("io"), L("psm")], align="s"), 12.43 - 5.4 - GAP, align="s"), north, K, south])
+    lfill = V([L("killers1", 0), L("display")], align="s"); rfill = V([L("killers1", 1)], align="e")
+    meta = {"gpu_tiers": 2, "kache_tiers": 2, "si_fill_cpu_gap": True, "photonic_zone_tids": ["io", "psm"]}
+    return V([H([lfill, west, centre, east, rfill], align="s"), membank(list(range(8)))]), meta
+
+LOCKED = "B6c"   # LOCKED X9 layout (Francis decision card, Dec 15): B6 compact, 58.4 x 71.3 mm
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
               "F": ("Fibre-attached memory module", cand_F),
@@ -329,6 +365,8 @@ CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": 
               "B3": ("Central Hub, symmetric GPUs, memory at the bottom (round 5)", cand_B3),
               "B4": ("B3 re-pack: Kache under the E1080s, 2-tier E1080, I/O + photonics top edge (round 11b)", cand_B4),
               "B4_1t": ("B4 with single-tier E1080 (fallback)", lambda: cand_B4(1)),
+              "B6": ("B5 tightened: E1080s on Kache corners, CPUs abut Kache (round 13)", cand_B6),
+              "B6c": ("B6 compact: I/O+PSM above the CPUs, Killers + display on the side edges (round 13)", cand_B6c),
               "B5w": ("Package option 2: B5 with ZAM on the sides (geometry only)", cand_B5w),
               "B5": ("B3 central Kache Kore (2 stacked 06E SRAM tiers in place), 2-tier E1080, I/O + photonics top edge (round 12)", cand_B5)}
 
@@ -737,6 +775,8 @@ def main():
     cfg = json.load(open(os.path.join(HERE, "tiles_x9.json"))); sc = json.load(open(os.path.join(HERE, "scenarios_x9.json")))
     global SC_ENERGY, FABRIC; SC_ENERGY = sc["memory_energy"]; FABRIC = sc.get("fabric")
     only = set(a.only.split(",")) - {""}
+    if not only: only = {LOCKED}          # default = the locked X9 layout; pass --only all for every candidate
+    if only == {"all"}: only = set()
     S, area_rows, res = build(cfg, only)
     os.makedirs(a.out, exist_ok=True)
     # area table

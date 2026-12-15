@@ -300,3 +300,10 @@ back in B3's central slot as 2 stacked 06E SRAM tiers (16.6 mm square), small ti
 E1080 = 309 mm² net logic split over 2 tiers, L2 12 MB (V1). Thread Director = 8 director cores (6.8 mm², x4 assumption).
 fp.py does not inherit the tile-sizes.js 14A-E bug. 58.1 x 67.2 mm. 176 W: 81.7 / 84.8 C. 2 kW canon VC-fin dock: 93.9 C.
 V1 package is 58.5 x 51 mm: B5 is ~16 mm taller because of the bottom ZAM bank (open for Francis). Details: `out/round12/README.md`.
+
+## 21. Round 13: B6, E1080s at Kache's corners and CPUs touching Kache (Dec 15)
+
+Francis picked option 1 (ZAM at the bottom) and restored the B3 lock: E1080s at Kache's corners, CPUs touching Kache.
+B6 is 58.1 x 77.5 mm, B6c (compact: I/O + PSM above the CPUs, Killers + display on the side edges) is 58.4 x 71.3 mm.
+176 W CPU 89.2 / 89.1 C, 2 kW VC-fin dock 93.4 / 94.6 C. Details: `out/round13/README.md`.
+**LOCKED: B6c (Francis, Dec 15), 58.4 x 71.3 mm, fp.py default.**

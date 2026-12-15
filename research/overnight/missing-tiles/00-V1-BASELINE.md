@@ -33,7 +33,16 @@ Research only, not V2, not a page plan. Source: `Intel/Eventide/index.html` + al
 | PSM | 14A-E | EGP root of trust + Pluton 2.1 + CSME 2.0/AMT + SSE + vPro + TDT (with its own NPU) + Boot Guard, CET, Key Locker, VT-d, SGX-NG, FIPS 140-3 L2, SP800-193. Platform PUNIT (all-tile sleep/wake). |
 | FOveros 2.0 | photonic | Lightmatter, 448 Tbps, 0.08 pJ/bit, PAM-8 1310 nm, copper fallback for control. |
 
-## What V1 does NOT have (gaps found by keyword sweep of every V1 page)
-None of these words appear anywhere in V1: decompression (platform-wide), QAT/QuickAssist, post-quantum/ML-KEM, memory encryption (TME/TDX), FPGA/CGRA/reconfigurable, sensor hub/ISH, UWB, satellite/NTN/GNSS, haptics, health/biometric sensors (only Windows Hello mention), CXL (only in an AcoustX code token), NVLink-style scale-out, DSA/IAA/DLB data accelerators, RAS beyond ECC, integrated voltage regulators (FIVR/DLVR; only "PMIC pre-programmed"), Silicon Lifecycle Management/telemetry tile, PUF, KV-cache/transformer engine, neuromorphic, processing-in-memory, Movidius/VPU, storage controller on package, NFC, photonic external I/O.
+## Technologies V1 lists only on SKU pages (not on hub or tile pages)
+Found by reading all 107 SKU pages. Families: A=Atom, C=Core 500, I=Core i500, P=Atom Ultra, U=Core Ultra, X=Core Xeon.
+- Every family: TME-MK (full-memory AES-XTS over ZAM + DDR6, multi-key), AMT, Boot Guard, CET, Key Locker, Secure Key, TXT, OS Guard, VT-x/VT-d/EPT, VT-rp, VMD, TDT, SIPP, Speed Shift, Smart Sound, Wake on Voice, Wake on Wi-Fi (SONAR), Deep Learning Boost.
+- Xeon 500 (X7/X9) only: **QAT, DSA, IAA, DLB, RDT, TDX, SGX, TSX, Run Sure (MCA recovery, mirroring, rank sparing), Speed Select (PP/CP/TF/BF), AMX, UPI 24 GT/s up to 4 links, 1S/2S/4S/8S**. X9 599HKX package 58.5 × 51 mm FCLGA.
+- Atom phones: UFS 5.0 storage (~7 GB/s), LPDDR6X, in-band ECC, 14 tiles on package (599HF), 12 × 10 mm package.
+None of the Xeon-only accelerators has a tile, node or size anywhere in V1.
+
+## What V1 does NOT have (gaps found by keyword sweep of every V1 page incl. SKUs)
+None of these appear anywhere in V1 (hub, tiles, tech pages or SKUs): post-quantum crypto, memory tagging, FPGA/CGRA, sensor hub/ISH, UWB, Thread/802.15.4, NFC, GNSS/satellite, haptics, CXL, integrated voltage regulators (only "PMIC pre-programmed"), in-field scan / aging monitors, PUF, KV-cache engine, neuromorphic, processing-in-memory (ZAM "compute logic" is named but undefined), Movidius/VPU-style vision unit, on-package NAND controller, photonic external I/O, high-speed Ethernet/RDMA, Wi-Fi 8, MRAM.
+
+(First version of this list wrongly included QAT/DSA/IAA/DLB, memory encryption and RAS; those are on the SKU pages. Corrected after the full SKU read.)
 
 These are the candidate pool for the missing-tiles list (files 01-03).

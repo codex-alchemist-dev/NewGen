@@ -9,4 +9,5 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] 08 2D Kanvas
 - [x] 09 XeSS
 - [x] 10-12 HNPU + LPNPU + GNA
-- [ ] 13 IPU + 14 BionzXR/MFX (in progress)
+- [x] 13-14 IPU + BionzXR + MFX
+- [ ] 15 Display + 16 I/O (in progress)

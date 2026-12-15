@@ -44,3 +44,4 @@ The counterweight to `INCONSISTENCIES.md`. Everything here was checked against t
 
 - **Sub-0.5 nm gate length has real precedent** (R21). The Solar Eclipse line "sub-0.5nm gate lengths" sits next to a demonstrated 0.34 nm graphene-edge-gated MoS2 transistor (Nature 2022).
 - **SKU vs lineup GPU clocks reconcile** under V1's own sustained/binned framing (`gpu/07-sku-clock-readings.md`).
+- **Sunset Cove's return of Hyper-Threading anticipates real Intel** (R22). Intel has confirmed SMT returns with Coral Rapids (2028).

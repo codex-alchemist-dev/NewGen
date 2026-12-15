@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (43), `REAL-WORLD-CHECKS.md` (R1–R20). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (43), `REAL-WORLD-CHECKS.md` (R1–R22). What V1 gets right: `STRENGTHS.md`.
 
 ## What V1 actually is (one paragraph)
 
@@ -36,6 +36,8 @@ Panther Lake is 18A, not 14A (R1). PTL top P-core turbo is 5.1 GHz (R4). Xe2 Xe-
 - **Cache ladders** (`cpu/08-cache-ladders.md`): the fixed 12 MB Compute Tile L3 is 1.8–7× smaller than the summed L2 under it. Kache Kore is 3 GB on X7, below U9/I9's 4 GB (CA-1, CA-2). The Darkmont page's PTL LP-E column gets L1/L2 wrong (R20).
 - **Display/IO** (`gpu/06-display-io.md`): the platform's "16K@1200, 6 displays" holds on only 2 of 107 SKUs (DI-1). 16K@1200 needs 4.25–17 Tbps raw against 3.07 (PCIe 6.0 ×16×3), so the headline always rides on VRV compression (DI-2).
 - **Power** (`power/power-per-tier.md`): the Performance profile gives each Elementalist tile 15 W (≈35 FP32 TFLOPS/W at SKU boost). In Core Ultra every GPU SKU is locked and every Unleashed SKU has no GPU (PW-1, PW-2).
+- **SKU vs lineup GPU clocks reconcile** (`gpu/07-sku-clock-readings.md`): read the SKU figure as V1's "Sustained Max Turbo across all active tiles" (15 W/tile in Performance) and the lineup figure as the tile's rated boost (350 W/tile Unleashed). The ratio then follows package power (U3 0.66×, X9-599HKX 0.98×). Druid works the same way.
+- **New real-world positives**: Solar Eclipse's "sub-0.5nm gate lengths" has a 0.34 nm MoS2 precedent (R21), and Sunset Cove's return of Hyper-Threading matches Intel's confirmed Coral Rapids SMT (R22).
 
 ## What is still in flight
 

@@ -74,6 +74,7 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 50. **XMX4E / LPNPU build** (efficiency/backing-routes.md): is the CIM-style weight-stationary route acceptable as the story behind 553 TOPS @ 3–5 W and 88 TOPS @ <1.4 W?
 51. **XMX5 basis** (gpu/09-second-sweep.md SW-2): should the "+340% AI TOPS/unit vs Xe2" and "2× vs XMX2/XMX4E" lines state precision and sparsity, and should the baseline be XMX4E (text) or XMX2 (badge)?
 52. ~~**Xe5 L1** (SW-1)~~ **Settled in V2**: 1 MB L1/SLM per Xe5 core (Francis, Elementalist V2).
+53. **SPE FMA ports** (cpu/10-spe-avx512-flops.md): 1 or 2 512-bit FMA per SPE? That sets X9 AVX-512 at 16.6–66.4 TFLOPS FP32.
 
 ## Research context now available for earlier questions (nothing decided)
 

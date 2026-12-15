@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (52, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R24). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (53, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R24). What V1 gets right: `STRENGTHS.md`.
 
 ## What V1 actually is (one paragraph)
 
@@ -72,4 +72,4 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 
 ## What is still in flight
 
-Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Done: `skus/hero-numbers.md` (6 family flagships side by side). Done: second verbatim sweep (`gpu/09-second-sweep.md`). Every number on the CPU/GPU/Family/TD pages is now cross-checked except 2, both resolved there. V1's own XMX5 multipliers rebuild 9.22 vs 9.635 TOPS/unit from real B580 data. Xe5 L1 192 KB sits below real Xe2's 256 KB (already settled in V2 at 1 MB). `EXTEND-LEDGER.md` ranks all 25 Extend openings with V2 status: 5 settled, 1 open, 4 partly touched, 15 uncovered.
+Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Done: `skus/hero-numbers.md` (6 family flagships side by side). Done: second verbatim sweep (`gpu/09-second-sweep.md`). Every number on the CPU/GPU/Family/TD pages is now cross-checked except 2, both resolved there. V1's own XMX5 multipliers rebuild 9.22 vs 9.635 TOPS/unit from real B580 data. Xe5 L1 192 KB sits below real Xe2's 256 KB (already settled in V2 at 1 MB). `EXTEND-LEDGER.md` ranks all 25 Extend openings with V2 status: 5 settled, 1 open, 4 partly touched, 15 uncovered. SPE AVX-512 now has numbers: X9 at 16.6–66.4 TFLOPS FP32, depending on the FMA port count (OQ 53); "Server Farm" is Backed on any reading.

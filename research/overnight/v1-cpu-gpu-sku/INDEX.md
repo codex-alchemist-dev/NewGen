@@ -54,6 +54,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Flagship hero numbers | `skus/hero-numbers.md` | The 6 family flagships side by side, one hero line each vs today's parts, caveats to know before quoting |
 | Second verbatim sweep | `gpu/09-second-sweep.md` | number-coverage check over all lane pages (2 uncovered tokens); SW-1 Xe5 L1 vs real Xe2, SW-2 XMX5 per-unit chain rebuilt from B580 |
 | Extend ledger | `EXTEND-LEDGER.md` | all 25 Extend openings ranked A–D, with V2 status (settled / open / partly / none) |
+| SPE AVX-512 FLOPS | `cpu/10-spe-avx512-flops.md` | per-tile and X9 FP32 peak under 1 or 2 FMA ports; Server Farm backed on any reading |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

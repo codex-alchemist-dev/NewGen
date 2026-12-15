@@ -1,0 +1,18 @@
+python3.12                               lines   65536  BDI ratio 1.13x
+libc.so.6                                lines   33272  BDI ratio 1.04x
+libstdc++.so.6.0.33                      lines   40503  BDI ratio 1.03x
+python object heap (pickled entities)    lines   53269  BDI ratio 1.00x
+int32 index buffer (mesh-like)           lines   65536  BDI ratio 2.67x
+fp32 vertex positions (noisy)            lines   65536  BDI ratio 1.06x
+fp16 weights (random normal)             lines   65536  BDI ratio 1.00x
+sparse fp32 buffer (1/7 nonzero)         lines   65536  BDI ratio 1.14x
+geomean 1.19x
+--- 4b ---
+python3.12                               hot BDI+ZVC 1.15x | cold 1KB-LZ 1.74x
+libc.so.6                                hot BDI+ZVC 1.06x | cold 1KB-LZ 1.57x
+python object heap (pickled)             hot BDI+ZVC 1.03x | cold 1KB-LZ 3.18x
+int32 index buffer                       hot BDI+ZVC 2.67x | cold 1KB-LZ 4.72x
+fp32 vertex positions                    hot BDI+ZVC 1.06x | cold 1KB-LZ 1.20x
+fp16 weights                             hot BDI+ZVC 1.00x | cold 1KB-LZ 1.01x
+sparse fp32 (1/7)                        hot BDI+ZVC 4.00x | cold 1KB-LZ 29.62x
+geomean hot 1.46x  cold 2.84x

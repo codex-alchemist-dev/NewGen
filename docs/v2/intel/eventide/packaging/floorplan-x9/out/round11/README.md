@@ -7,11 +7,11 @@ B3's general layout, re-packed with the stacking rulings:
   `B4_1t` = single-tier fallback.
 - The CPU rows keep B3's spacing (20.3 mm). The gap holds the low-power tiles: LP Island, LPNPU, HNPU, Druid, Klangkerne,
   MFX, BionzXR, IPU. CPUs stay on 1 logic tier (ruling; ~95 W/tile monolithic 2-tier cap noted).
-- Off-package I/O (Killer x2, display, I/O, PSM) forms the top edge. The Foveros 2.0 photonic E/O zone sits in the base
+- Off-package I/O (Killer x2, display, I/O, PSM) forms the top edge. The FOveros 2.0 photonic E/O zone sits in the base
   under the I/O tile at the coolest edge, and all fabric power goes there.
 - ZAM bank at the bottom as before. The centre column takes the width the ZAM row leaves, so the CPUs spread wider.
 - Inputs: 14A-E logic 14.0x; 06E always-on energy 0.052 (LP Island, LPNPU, Thread Director watts x0.52);
-  Foveros 2.0 V2 hop model (router 0 ns circuit / 0.5 ns packet, confirmed).
+  FOveros 2.0 V2 hop model (router 0 ns circuit / 0.5 ns packet, confirmed).
 
 Package: **B4 58.1 x 67.3 mm = 3,911 mm²** (B4_1t 58.1 x 70.7 = 4,107). B3 at round 10 was 4,142 mm² (4,261 with
 14A-E at 14.0x). With Kache on 06E but kept flat, B3 would be 4,580 mm².
@@ -48,7 +48,7 @@ about 0.002 K/W lid-to-coolant (0.0034 at 35 C coolant). That is 3-4x better tha
 ~1.42 kW at 0.008 (~1.58 kW at 0.006), with 2 kW as a burst from the dock + VC thermal mass, under HW Thread Director.
 That is a call for Francis / the coordinator.
 
-## Hop table (B4, Foveros 2.0 V2: F 27.5 ps + 7 ps/mm + router)
+## Hop table (B4, FOveros 2.0 V2: F 27.5 ps + 7 ps/mm + router)
 | Path | mm | link | circuit | 1 packet router | electrical fallback |
 |---|---|---|---|---|---|
 | GPU -> MC (avg) | 51.6 | 389 ps | 0.39 ns | 0.89 ns | 5.1 ns |

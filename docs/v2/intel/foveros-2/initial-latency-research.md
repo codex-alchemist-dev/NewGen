@@ -1,4 +1,4 @@
-# Foveros 2.0: initial research on E-O/O-E latency vs electrical links (Dec 15 2026)
+# FOveros 2.0: initial research on E-O/O-E latency vs electrical links (Dec 15 2026)
 
 Status: first pass, web sources only. Physics check pending from the coordinator.
 

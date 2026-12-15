@@ -637,7 +637,7 @@
  "min_tile_mm2": 4.0,
  "min_tile_note": "Floor for handling/bonding small 14A-E dies.",
  "photonic_link": {
-  "_doc": "Foveros 2.0 V2 hop model (coordinator, PR 150, docs/v2/intel/foveros-2/FOVEROS-2-V2.md): optical hop = F + 7 ps/mm x L + router; electrical fallback = P + 50 ps/mm x L + router. Router time is its own term. Hybrid-bonded vertical hops are electrical.",
+  "_doc": "FOveros 2.0 V2 hop model (coordinator, PR 150, docs/v2/intel/foveros-2/FOVEROS-2-V2.md): optical hop = F + 7 ps/mm x L + router; electrical fallback = P + 50 ps/mm x L + router. Router time is its own term. Hybrid-bonded vertical hops are electrical.",
   "pj_per_bit": 0.01,
   "ps_per_mm": 7.0,
   "ps_per_mm_note": "SiN-class waveguide (FOVEROS-2-V2.md)",

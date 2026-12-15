@@ -28,7 +28,7 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 
 **11. Backside signal routing.** A second routing layer under the transistors gives signal wires a path that does not compete with the front stack. Cell height falls by 1.1 to 1.25 times as a result.
 
-**12. Photonic clock spine.** The clock travels as light through silicon nitride waveguides on the die, with no skew from wire RC. Built on the photonic layer of Foveros 2.0. Based on silicon nitride waveguides in photonic research.
+**12. Photonic clock spine.** The clock travels as light through silicon nitride waveguides on the die, with no skew from wire RC. Built on the photonic layer of FOveros 2.0. Based on silicon nitride waveguides in photonic research.
 
 ## Interconnect and patterning
 

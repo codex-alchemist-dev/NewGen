@@ -3,7 +3,7 @@
 ## V1 framing (verbatim)
 - "Ray traced. In silicon."
 - "The world's first fully vertically integrated audio stack on a consumer APU — now carrying SoRT, a dedicated sound-ray-tracing die, stacked directly on top. Co-engineered between Intel's silicon teams and Bang & Olufsen's acoustic engineering groups in Copenhagen."
-- Badges: "Intel × Bang & Olufsen", "SoRT — Sound Ray Tracing", "Foveros 2.0 · ASSI 2.0", "Dolby Atmos", "DTS:X", "B&O Beosonic", "Hallraum Output Stage", "Tiefton Modal Correction", "AcoustX Native", "No External Codec"
+- Badges: "Intel × Bang & Olufsen", "SoRT — Sound Ray Tracing", "FOveros 2.0 · ASSI 2.0", "Dolby Atmos", "DTS:X", "B&O Beosonic", "Hallraum Output Stage", "Tiefton Modal Correction", "AcoustX Native", "No External Codec"
 - "Klangkerne began as the codec that ended codecs."
 - "Bang & Olufsen already ships Beosonic audio tuning in Ford vehicles — Mustang Mach-E and F-150 among others."
 - Stats: "18 mm² Base die · Intel 14A-E", "7.2 mm² SoRT die · Intel 04A", "+38 µm Stack height", "412 mW Peak combined power", "31 mW Raw mode", "1.8 mW Idle leakage"

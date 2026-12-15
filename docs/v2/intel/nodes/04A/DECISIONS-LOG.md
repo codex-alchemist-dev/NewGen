@@ -54,7 +54,7 @@ These come from the page-plan round. The coordinator ruled on them, and they are
 - **Energy per operation 0.08 (1.0×) and 0.36× of 14A-E:** from the X9 model and the 14A-E figure.
 - **+38% clock, −48% active power, +62% perf/mm²:** derivations confirmed by the coordinator (17:34): 6.5 ÷ 4.7 GHz; 0.36× energy at iso-clock; core-level perf/mm².
 - **Kache comparison:** 32× AMD V-Cache, against the 9950X3D's 128 MB total L3 (17:32).
-- **Kache location:** the Kache Kore die is 04A-built, with control logic and hot SRAM tier on 04A. Its capacity tiers are 06E SRAM and IGZO gain-cell, stacked through Foveros 2.0 (17:33).
+- **Kache location:** the Kache Kore die is 04A-built, with control logic and hot SRAM tier on 04A. Its capacity tiers are 06E SRAM and IGZO gain-cell, stacked through FOveros 2.0 (17:33).
 - **Bonded-diamond composite:** an effective 850 W/m·K, stated in composite wording (17:32).
 - **GPU headline figures:** about 12× per tile (compute-bound), about 30× typical and about 45× peak for four tiles; about 187 PF FP4 dense (about 47 PF per tile). Taken from the Elementalist headlines (17:32).
 - **HNPU:** 256 TOPS and 32 MB, carried from V1 (17:32).

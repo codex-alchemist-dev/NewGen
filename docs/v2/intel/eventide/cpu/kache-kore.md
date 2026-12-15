@@ -91,7 +91,7 @@ Branch `claude/project-thread-7ij8m4`, PR into `v2-docs` (draft). No merge until
 
 1. Kache is stacked under the GPUs. That is already done in floorplan B4, owned by the floorplan thread. Do not edit `tiles_x9.json`. The "own tile on 04A" line in sections 1–2 is superseded.
 2. Hub claim stays "sub-8 ns", defined as measured load-to-use. The CACTI and photonic-hop numbers are kept here as the model side: hop 2.6–2.9 ns (floorplan model), CACTI 22 nm used for ratios only.
-3. Process nodes on the page: "four process nodes" (04A, 06E, 14A-E, Foveros 2.0). Where V1 says "three in-house nodes", the fix is "four".
+3. Process nodes on the page: "four process nodes" (04A, 06E, 14A-E, FOveros 2.0). Where V1 says "three in-house nodes", the fix is "four".
 4. Comparison baseline is the 9950X3D: 128 MB total L3, of which 96 MB is stacked on one CCD. The "192 MB" line is dropped.
 5. Tier technology (SRAM, SRAM + IGZO gain-cell hybrid, or eDRAM) is with Francis. Held. Sections 3 S1 and 4 are written for SRAM and stay provisional on that choice.
 6. No page specs yet. Pages come after the nodes are finished.

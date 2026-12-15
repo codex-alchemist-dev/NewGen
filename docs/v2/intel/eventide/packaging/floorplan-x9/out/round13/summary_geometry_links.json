@@ -45,7 +45,7 @@
    "LP Island\u2192Kache (mm)": 13.0,
    "HNPU\u2192Kache (mm)": 12.5,
    "longest tile\u2194tile hop (mm)": 102.1,
-   "hop table (Foveros 2.0 V2)": {
+   "hop table (FOveros 2.0 V2)": {
     "GPU\u2192MC": {
      "mm": 49.5,
      "optical_link_ps": 374.0,
@@ -137,7 +137,7 @@
    "LP Island\u2192Kache (mm)": 13.0,
    "HNPU\u2192Kache (mm)": 12.6,
    "longest tile\u2194tile hop (mm)": 106.5,
-   "hop table (Foveros 2.0 V2)": {
+   "hop table (FOveros 2.0 V2)": {
     "GPU\u2192MC": {
      "mm": 49.5,
      "optical_link_ps": 374.0,

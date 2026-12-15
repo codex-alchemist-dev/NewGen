@@ -110,9 +110,9 @@ Plausibility checks:
 
 ## 10. Stacking role (added Dec 15, per Francis via coordinator)
 
-Francis's direction: in V2, anything can stack through Foveros 2.0 across nodes, and the strongest stacking is on 04A. Logic-on-logic is allowed, not just cache-only stacking. Stacking was part of how V1 packed so much performance into one die, and most compute and GPU tiles were meant to be stackable. 14A-E is "less strong than 04A" for stacking, but it can still take a stack.
+Francis's direction: in V2, anything can stack through FOveros 2.0 across nodes, and the strongest stacking is on 04A. Logic-on-logic is allowed, not just cache-only stacking. Stacking was part of how V1 packed so much performance into one die, and most compute and GPU tiles were meant to be stackable. 14A-E is "less strong than 04A" for stacking, but it can still take a stack.
 
-- **[NEWGEN DESIGN CLAIM, not Intel-public]** Foveros 2.0 stacking strength by node: 04A strongest, 14A-E weaker. Intel's public material does not give stacking strength per node, so the ranking is ours. Must come true: Intel publishes or confirms Foveros 2.0 bond limits for 14A-E.
+- **[NEWGEN DESIGN CLAIM, not Intel-public]** FOveros 2.0 stacking strength by node: 04A strongest, 14A-E weaker. Intel's public material does not give stacking strength per node, so the ranking is ours. Must come true: Intel publishes or confirms FOveros 2.0 bond limits for 14A-E.
 - **Role 1: I/O / PHY base die under denser tiers.** 14A-E hosts the analog and PHY, and a denser tile stacks on top. This mirrors Klangkerne (18 mm², 14A-E base die) under SoRT (7.2 mm², 04A). Grounded in the analog-does-not-scale point in §4 and in the Clearwater Forest precedent in §2.
 - **Role 2: memory-controller base for ZAM.** The ZAM controller sits on 14A-E with its PHY, and dense ZAM stacks sit above it. This depends on the 06E ZAM base-die decision (§8), so both threads must agree.
 - **Role 3: logic-on-logic cap.** A 14A-E tile can carry a stacked 04A or 06E tile on top, but the bond pitch and thermal limits (§6, S3) become the binding constraint. Must come true: a stacked-die thermal budget for a 14A-E base die, which is not yet modelled. Micron notes the base die is typically the hottest part of the stack, which is a real constraint.
@@ -188,7 +188,7 @@ Francis: framing and exact words matter as much as specs. Every V1 14A-E tagline
 
 **Klangkerne** (`Intel/Eventide/Tile/Klangkerne/index.html`)
 - "Intel 14A-E + 04A"; "18 mm² Base die · Intel 14A-E"; "7.2 mm² SoRT die · Intel 04A"
-- "joined by a Foveros 2.0 hybrid bond at 0.4 µm pitch"; "Foveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch"
+- "joined by a FOveros 2.0 hybrid bond at 0.4 µm pitch"; "FOveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch"
 - "2.1B transistors" (on the base die)
 
 **GNA** (`Intel/Eventide/Tile/GNA/index.html`)
@@ -287,7 +287,7 @@ Status of the open inputs and proposals, as ruled.
 5. **+5% performance over 14A.** Treated as ~+5% perf/W for the energy factor. Labelled as an assumption.
 6. **Omni MIM on 14A-E.** Assumed offered on 14A-E. Labelled as an assumption, not confirmed.
 7. **0.4 µm hybrid-bond pitch.** Kept as **NewGen canon**, a stretch target against Intel's published <5 µm.
-8. **Foveros 2.0 stacking strength (04A strongest, 14A-E weaker).** **Confirmed by Francis** ("less strong"). It is no longer a design claim.
+8. **FOveros 2.0 stacking strength (04A strongest, 14A-E weaker).** **Confirmed by Francis** ("less strong"). It is no longer a design claim.
 
 **Proposals**
 - **Accepted:** G1 (analog host plus dense base die), G2 (Omni MIM for PHY/PLL decoupling), G3 (quiet rail via PowerDirect), G4 (wide-Vt high-Vt analog set), G5 (design-rule compatibility), S1 (SRAM 3.5–4.4x range), S2 (memory PHY with the DSP equaliser off-tile).
@@ -321,7 +321,7 @@ Format: V1 quote (file) | Intel public source | Gap.
 9. "MFX QuickSync Low-Power on 14A-E delivers up to 35% lower power consumption than Panther Lake's previous-gen QuickSync" (`Tile/MFX`) | Intel's "up to 35% lower power" is 14A vs 18A at iso-perf (Tom's) | **Gap:** the 35% is attributed to a different comparison. Risk of mis-attribution.
 10. Chart "1.85W PTL QuickSync · 1.2W MFX QuickSync LP (Intel 14A-E) · 1.15W BionzXR" (`Tile/MFX`) | none | Gap: internal measurement, no method.
 11. "18 mm² Base die · Intel 14A-E", "2.1B transistors" (`Tile/Klangkerne`) | none | Gap: no transistor count source.
-12. "Foveros 2.0 hybrid bond at 0.4 µm pitch" / "ASSI 2.0 0.4 µm pitch" (`Tile/Klangkerne`) | Intel 18A-PT Foveros Direct: "less than 5 µm" (press) | **Gap:** about 12x finer than published. Canon, stretch target (ruling 7).
+12. "FOveros 2.0 hybrid bond at 0.4 µm pitch" / "ASSI 2.0 0.4 µm pitch" (`Tile/Klangkerne`) | Intel 18A-PT Foveros Direct: "less than 5 µm" (press) | **Gap:** about 12x finer than published. Canon, stretch target (ruling 7).
 13. "memory controllers are not frequency-bound workloads" / "14A-E efficiency process node" (`Tile/ZAM`) | none | Gap: NewGen design rationale, labelled as such.
 14. "14A-E process node for minimum leakage power and always-on viability" / "Intel 14A-E (enhanced for minimum leakage)" (`Tile/GNA`) | none | Gap: "enhanced" implies a variant Intel has not published.
 15. "Intel 14A-E (Lunar Lake / Meteor Lake era)" (`Tile/IPU`) | Lunar Lake and Meteor Lake shipped on older nodes | **Factual error.** Retired (ruling 3, round 3).
@@ -372,7 +372,7 @@ Standing rule (Francis): read the V1 page and the surrounding V1 pages before mo
 1. ZAM: "CONTROLLER SILICON · INTEL 14A-E PROCESS" and "14A-E efficiency process node". Rationale: "memory controllers are not frequency-bound workloads. 14A-E offers lower leakage current and lower power per transistor." Source: none. Gap: NewGen rationale.
 2. ZAM: "Higher-SKU Eventide processors — Core Ultra 500 and Xeon 500 — add a third controller" (DDR6, lower power than full DDR6). Source: none. Gap: internal product claim.
 3. ZAM: "Power vs GDDR7 −75%" and "Raw latency vs GDDR7 +~40%". Source: none. Gap: internal comparison, no method.
-4. Klangkerne: "Foveros 2.0 at 0.4 µm pitch makes the two dies, for scheduling purposes, one." Source: Intel 18A-PT Foveros Direct "less than 5 µm" (press). Gap: same as ledger row 12, plus a scheduling claim with no source.
+4. Klangkerne: "FOveros 2.0 at 0.4 µm pitch makes the two dies, for scheduling purposes, one." Source: Intel 18A-PT Foveros Direct "less than 5 µm" (press). Gap: same as ledger row 12, plus a scheduling claim with no source.
 5. Klangkerne: "The hybrid-bond handoff ... is 0.02 ms." Source: none. Gap: internal figure.
 6. Klangkerne power domains: "Peak combined power 412 mW", "Raw-mode power 31 mW", "Idle 1.8 mW", "210 mW peak" (AcoustX block), "48 biquad resonators · 0.9 mW". Source: none. Gap: internal measurements, no method.
 
@@ -430,7 +430,7 @@ Recorded from the discussion. The page structure from the removed page plan is n
 | Date (2026, PH) | Decision | Decided by |
 |---|---|---|
 | Dec 15 | 14A-E is Intel's real 14A-E and 14A-P. Cheap and reliable. Used only for tiles that do not scale with size and are not important. | Francis, via coordinator |
-| Dec 15 | Foveros 2.0 stacking on 14A-E is less strong than on 04A. Anything can stack through Foveros 2.0. | Francis, via coordinator |
+| Dec 15 | FOveros 2.0 stacking on 14A-E is less strong than on 04A. Anything can stack through FOveros 2.0. | Francis, via coordinator |
 | Dec 15 | Keep "Battle-proven 14A" in V1 framing. Fix "3rd-gen RibbonFET" to "RibbonFET 2". | Coordinator |
 | Dec 15 | Re-anchor logic to 14.0× (1.3 × 12 × 0.90). SRAM 4.4× kept. Energy 0.22 provisional. | Coordinator |
 | Dec 15 | ZAM controller stays on 14A-E (about 82% PHY). No 06E base die. | Coordinator (round 4) |

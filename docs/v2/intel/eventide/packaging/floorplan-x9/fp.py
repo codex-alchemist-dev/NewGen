@@ -273,7 +273,7 @@ def cand_B4(gpu_tiers=2):
     logic is split across 2 tiers (half footprint) on its 06E SRAM base (Francis). The CPU rows keep
     their B3 spacing (20.3 mm, the old Kache height), and the gap between them is filled with low-power
     tiles. Off-package I/O (Killer x2, display, I/O, PSM) form the top edge row, which also carries the
-    Foveros 2.0 photonic E/O zone (coolest edge). ZAM bank stays at the bottom; the centre column takes
+    FOveros 2.0 photonic E/O zone (coolest edge). ZAM bank stays at the bottom; the centre column takes
     whatever width the ZAM row leaves after the two E1080 columns, so CPU tiles spread wider."""
     cw = lambda S: 4 * S["zam"][0] + 3 * GAP - 2 * S["gpu"][0] - 2 * GAP
     top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
@@ -559,7 +559,7 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     for b in cand["base"]:
         if b["tid"] == "kachekore": add("p_" + b["name"], scen["kachekore"])
         if b["tid"] == "grfl4": add("p_" + b["name"], scen["grfl4_each"] + scen["kachekore"] * b.get("kache_share", 0))
-    if pz: add("p_photonic", scen["fabric_base"])   # Foveros 2.0 photonic E/O + lasers in the coolest edge zone
+    if pz: add("p_photonic", scen["fabric_base"])   # FOveros 2.0 photonic E/O + lasers in the coolest edge zone
     else:
         fab = [u for u in base if u["name"].startswith("p_fab")]; fa = sum(u["w"] * u["h"] for u in fab)
         for u in fab: add(u["name"], scen["fabric_base"] * u["w"] * u["h"] / fa)
@@ -708,7 +708,7 @@ def links(cand, cfg):
         out["ZAM stacks abutting a controller PHY"] = f"{sum(1 for z in by('zam') if any(edge_gap(z, m) <= GAP + 1e-6 for m in mcs))}/{len(by('zam'))}"
         out["controller PHY shoreline (mm, both long sides)"] = round(sum(2 * max(m["w"], m["h"]) for m in mcs), 1)
     # photonic re-score: flat energy, small per-mm delay
-    # Foveros 2.0 V2 hop model (PR 150): optical F + 7 ps/mm·L + router; electrical P + 50 ps/mm·L + router
+    # FOveros 2.0 V2 hop model (PR 150): optical F + 7 ps/mm·L + router; electrical P + 50 ps/mm·L + router
     RT = PL["router_ns"]
     def hop(mm):
         o = PL["F_ps"] / 1000 + mm * PL["ps_per_mm"] / 1000; e = PL["elec_P_ns"] + mm * PL["elec_ps_per_mm"] / 1000
@@ -726,7 +726,7 @@ def links(cand, cfg):
     out["HNPU→Kache (mm)"] = 0.0 if base_k else round(min(manhattan(by("hnpu")[0], k) for k in kache), 1)
     # worst photonic hop on the package (corner to corner of base)
     out["longest tile↔tile hop (mm)"] = round(max(manhattan(a, b) for a in R for b in R), 1)
-    out["hop table (Foveros 2.0 V2)"] = {k: hop(out[m]) for k, m in (("GPU→MC", "GPU→memory controller (avg, mm)"), ("all→MC", "all clients→memory controller (avg, mm)"),
+    out["hop table (FOveros 2.0 V2)"] = {k: hop(out[m]) for k, m in (("GPU→MC", "GPU→memory controller (avg, mm)"), ("all→MC", "all clients→memory controller (avg, mm)"),
                                         ("GPU→Kache", "GPU→Kache (avg, mm)"), ("GPU↔GPU", "GPU↔GPU (avg pair, mm)"), ("longest", "longest tile↔tile hop (mm)")) if out.get(m) is not None}
     # package edge shoreline for off-package I/O tiles
     W, Hh = cand["W"], cand["H"]

@@ -161,7 +161,7 @@ Grounded packaging facts (Intel Foveros roadmap, fetched Dec 15 2026):
 - Clearwater Forest puts 18A compute dies on an Intel 3-T base die. This is the closest shipping case of a leading-edge logic die on an older base die.
 - Direct bonding supports face-to-back and face-to-face stacks, and logic-on-logic across different process nodes in one SiP.
 - Intel's own roadmap uses EMIB 3.5D for lateral links between stacked modules, and Diamond Rapids uses Foveros Direct 3D vertically with UCIe-S laterally.
-- "Foveros 2.0" is NewGen's own name for the V2 packaging page, not an Intel product name. The Intel figures above are precedent for it. Its logic-on-logic reach is weaker than 04A's (see 4.7 for the stacking rules).
+- "FOveros 2.0" is NewGen's own name for the V2 packaging page, not an Intel product name. The Intel figures above are precedent for it. Its logic-on-logic reach is weaker than 04A's (see 4.7 for the stacking rules).
 
 What 06E can do in a stack:
 0. **LP Island as the stacked die (coordinator ruling Dec 15).** Per V1 (Druid), LP Island bonds directly onto the Compute Tile (04A) through FOveros 2.0. LP Island is the stacked die, not the base. Whether LP Island also gets an SRAM base die waits for the floorplan stacking study.

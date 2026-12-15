@@ -24,11 +24,12 @@ An insane generational leap inside Intel's A-series. 04A is the most advanced tr
 - Heat is the hardest part. V1 says GaNSi lateral spreading at "peak 850 W/m·K" and "3× Si". **S**: these must come from a composite spreader (GaN-on-diamond or diamond-interlayer GaNSi) with an effective lateral value, not bulk GaN-Si (V1-FRAMING-DEEP 4a, 4b). **G** for the diamond spreader idea (GaN-on-diamond research; CVD diamond ~1,000–2,000 W/m·K).
 - Stacked logic doubles W/mm² per footprint (STACKING.md section 3). One hot logic tier per footprint until a spreader is proven.
 
-## What the page must not say
-- "GaNSi" as a gate material. It is the composite device layer (V1-FRAMING-DEEP 4d).
-- "850 W/m·K" as a bulk GaN-Si value.
-- "0.4 µm pitch" as a production fact. It is a stretch target.
-- The AV2 encode badge as a 04A feature. It belongs to the media engines on 14A-E and 06E (coordinator ruling).
+## Wording rules: each V1 term must be backed this way
+- **"GaNSi"** is the GaNSi gate-stack and spreader system, not a bare gate material. Route: a GaN thermal layer integrated with the gate stack and the backside power layer, with a CVD-diamond spreader beneath. Speculative (**S**); needs the composite proven (V1-FRAMING-DEEP 4d).
+- **"850 W/m·K"** is the effective lateral value of the composite, not a bulk GaN-Si property (V1-FRAMING-DEEP 4a). Speculative (**S**).
+- **"3× Si"** is the composite's effective value (V1-FRAMING-DEEP 4b). Speculative (**S**).
+- **"0.4 µm"** is the bond-pitch target for same-size wafer-to-wafer bonding, a stretch target past the 1 µm die-to-wafer research best (V1-FRAMING-DEEP 4c). Speculative (**S**).
+- **AV2 encode badge** is a chip-level feature, not 04A. The media engines (MFX and BionzXR) sit on 14A-E and 06E. This is a factual correction, not a superlative.
 
 ## Open items
 1. Stacking study numbers from the floorplan thread, for per-tier W/mm².

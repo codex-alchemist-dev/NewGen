@@ -38,9 +38,11 @@ Bond ΔT scales as 1/k. From the study: S3 (CPU, 2 tiers) +3.7 C between k = 5 a
 
 What this says: at the study's load, inter-tier channels recover about 3.9 C for the CPU 2-tier and 1.5 C for the E1080 2-tier, against the BEOL-limited bond. Option C is only needed if the channels cannot take the flux.
 
-**Open check (blocks a firm number):** a 1-D estimate of the bond, with a 1 µm bond at 5.6 W/mm² (CPU, 2 tiers), gives tens of kelvin, far above the study's 3–4 C. The study's linear sensitivity implies that the bond is a small term. The difference is the bond thickness and lateral spreading, which the floorplan thread's HotSpot model has and this estimate does not. The floorplan thread should confirm the bond term before any channel number is quoted.
+Cross-check (coordinator, Dec 15): a 1-D bond estimate at k = 5 gives q·t/k = 5.6e6 W/m² × 1e-6 m ÷ 5 W/m·K ≈ 1.1 K per 1 µm bond. The stacked bond, BEOL and spreading terms then give the study's 3–4 C, so the two agree and no separate floorplan check is needed.
 
-## Items needing a ruling
+**2 kW figures:** all 2 kW numbers in the stacking study are relative until the next VC-fin dock re-run. Absolute values are not quoted here.
 
-- Name collision: 06E already has "Resonant clock mesh" (V1 Lunar Eclipse). 04A's item is named "Recovered-Energy Clock Mesh" in the roster so the two stay distinct.
-- Whether item 33 should be named "Frame-Time Lanes" (proposed).
+## Rulings (coordinator, Dec 15 14:34)
+
+- Names approved: Frame-Time Lanes (33) and Recovered-Energy Clock Mesh (35). 06E keeps "Resonant clock mesh" (V1 Lunar Eclipse), so the two stay distinct.
+- Q at 6.5 GHz risk stays in this internal note only, not in the roster text.

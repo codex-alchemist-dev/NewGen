@@ -13,7 +13,7 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 **Numbers.**
 - Required endurance (derived): 1,000 sleep entries a day for 10 years is 3.65 × 10⁶ writes. A 1,000× design margin gives about 3.7 × 10⁹. Requirement: 10¹⁰ cycles.
 - Source, final HZO stack (Pt / LSMO / CeO₂ 0.8 nm / HZO 6 nm / LSMO): fatigue-free for up to 10¹¹ cycles, stable polarization after 10¹² cycles, under 5% polarization loss after 10¹¹ cycles, over 10 years of retention at 358 K (85 °C).
-- Bare HZO: breakdown at about 10⁵ to 10⁶ cycles. The interlayer is what moves that limit.
+- Bare HZO, without the interlayer, breaks down at about 10⁵ to 10⁶ cycles. The interlayer extends this to the figures above.
 - Wake-up: the source reports no wake-up cycle count. It says the final device needs no rejuvenation step. The count stays open.
 
 **Based on.** HZO endurance and retention with a CeO₂ interlayer (arXiv 2501.06754). Non-volatile flip-flops backed by ferroelectric FETs, ISLPED 2016 (IEEE/ACM ISLPED, 2016): backup delay 40 to 50% smaller and backup energy 27 to 40% lower than a ferroelectric-capacitor flop, with 35% area overhead against 76% for the capacitor design.
@@ -26,7 +26,7 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 
 **Numbers.**
 - Source (Razor, MICRO 2003): 192 of 2,408 flops were converted, about 8%. Power overhead in error-free operation was 3.1%. Average energy saving was 42.4% at fixed energy-optimal voltages, and 41.0% under dynamic voltage scaling. The DVS controller targeted a 1.5% error rate.
-- Throughput cost (derived): cost ≈ error rate × replay cycles per error. At a 1.5% error rate and a 3-cycle replay (assumed, not sourced), throughput loses about 4.5%. The IPC budget cannot count that as a gain. Edge Verify is an energy lever, so it runs only in the near-threshold efficiency mode and is off at the IPC operating point (see Mode below).
+- Throughput cost (derived): cost ≈ error rate × replay cycles per error. At a 1.5% error rate and a 3-cycle replay (assumed, not sourced), throughput loses about 4.5%. The IPC budget counts that as a cost. Edge Verify is an energy lever, so it runs only in the near-threshold efficiency mode and is off at the IPC operating point (see Mode below).
 - The 42% saving is measured on a 2003 processor. It is a precedent, not a 06E number.
 
 **Based on.** Razor (Ernst et al., MICRO 2003). Intel's wide-voltage IA-32 processor with near-threshold operation (ISSCC 2012, DOI 10.1109/ISSCC.2012.6176932).

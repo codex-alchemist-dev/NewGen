@@ -1,6 +1,6 @@
 # 06E technology proposals (round 3, content)
 
-Status: PROPOSED by the coordinator, awaiting Francis. Nothing here is decided. Each entry gives the mechanism, the numbers, the basis, and what is still open. Product-voice names are given. Precedent appears only as "Based on" lines.
+Status: approved by Francis (Dec 16 02:31 PH). Each entry gives the mechanism, the numbers, the basis, and what is still open. Product-voice names are given. Precedent appears only as "Based on" lines.
 
 Overlap check (done before writing): V1 already specs always-on sensing and telemetry classification on the LPNPU (88 TOPS, always-on, predictive thread placement, V1 LPNPU and Thread Director pages). V1 also specs cold-state registers and critical-path replica body bias, which are in TECH-STACK.md. Entries below are new hardware or new uses. Where an entry touches an existing row, the overlap is named.
 
@@ -40,7 +40,7 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 **Mechanism.** Each always-on island carries a small set of hardware sensors: supply voltage, temperature, activity counter, and a critical-path replica delay. The sensors sample into the LPNPU at a fixed interval, and the Thread Director reads the result when it places threads. Placement can then account for the island's real headroom (droop, heat, and speed) instead of a fixed class map.
 
 **Numbers.**
-- Proposed sensor set per island (design): 4 voltage sensors, 2 temperature sensors, 1 activity counter, 1 replica delay line.
+- Sensor set per island (design): 4 voltage sensors, 2 temperature sensors, 1 activity counter, 1 replica delay line.
 - Sampling interval: every 100 µs, matching the adaptive clock step already in V1 (Xe4E).
 - Overlap: the classifier on the LPNPU is in V1 (predictive placement, always-on telemetry). This entry adds the sensor fabric beneath it. It does not repeat the classifier.
 
@@ -74,7 +74,7 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 
 ---
 
-## Next steps (proposed)
+## Next steps
 - Run the gem5 warm-versus-cold predictor sweep (entry 4) once the build finishes.
 - Floorplan the sensor set (entry 3) with the X9 floorplan tool.
 - Measure the replay cost for Edge Verify (entry 2).

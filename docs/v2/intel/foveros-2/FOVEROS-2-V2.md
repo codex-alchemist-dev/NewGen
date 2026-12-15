@@ -43,14 +43,17 @@ Every V1 Foveros 2.0 line is in `V1-FRAMING.md` (182 unique lines, 130 files sca
 - SoRT bond: "Foveros 2.0 hybrid bond · ASSI 2.0 signalling, 0.4 µm pitch", "+38µm package height", "hybrid-bond handoff ... 0.02 ms" (`Intel/Eventide/Tile/KillerS1`, `Klangkerne`, `assets/tile-catalog.js`).
 - Physics framing: "Foveros 2.0 riding actual photons between tiles instead of electrons through copper" (`data/quotes.json`).
 
-### Conflicts V2 must resolve
+### Conflicts V2 must resolve (coordinator guidance, Dec 15)
 
-1. **"−70%" has three baselines.** Venusmont: "−70% latency vs DRAM". Solar Eclipse: "roughly 70% lower latency than DDR6 DRAM". Eventide index: "−70% Tile-to-tile latency vs Cu Foveros 1.0", and "~70% lower tile-to-tile signaling latency vs Foveros 1.0 copper". The first two compare against memory, the last two against tile links. V2 must name one baseline per claim.
-2. **Hop latency is stated three ways.** "<8 ns zero-copy" (Elementalist), "<2ns signalling" (SKU template), and "Foveros 2.0 at 0.4 µm pitch makes the two dies ... one" (Klangkerne, 0.02 ms handoff). V2 must state one hop figure per reach (section 6).
-3. **Vertical bond pitch.** V1 says 0.4 µm for the SoRT bond. TSMC SoIC is 6 µm (2025) and Foveros Direct is 9 µm (Clearwater Forest), 3 µm next. 0.4 µm is far finer than any shipping bond, so V2 must either give it as a target (SPECULATIVE) or move it to the 5A.1 pillar.
-4. **Photonic and vertical bond are mixed.** V1 calls the SoRT vertical bond "Foveros 2.0" and the cross-tile fabric "Foveros 2.0 photonic" with the same name. V2 splits these into two named layers (5.1 fabric, 5A.1 bond).
-5. **PAM-8 and "no SerDes".** V1 says "PAM-8 · 1310nm" (`Intel/Eventide/index.html`). Section 5.5 says no SerDes. Shipping parts serialise (M1000, 1,024 SerDes). V2 wording must be consistent with a serialised first generation and an unserialised target.
-6. **"Foveros 2.0 uses photons" is loose.** Speed comes from fewer conversion steps, not photon speed. V2 copy must say conversion overhead, not light speed.
+`V1-FRAMING.md` now covers both passes: 511 unique lines, including the photonic, latency and bandwidth lines.
+
+1. **"−70%" has three baselines, and they can coexist if each names its own.** Venusmont: "−70% latency vs DRAM". Solar Eclipse: "roughly 70% lower latency than DDR6 DRAM". Eventide index: "−70% Tile-to-tile latency vs Cu Foveros 1.0" and "~70% lower tile-to-tile signaling latency vs Foveros 1.0 copper". Elementalist: "448 Tbps, −70% latency vs copper, 0.08 pJ/bit". V2 states the baseline with every use.
+2. **Hop latency is stated four ways, and each measures something different.** "<2ns signalling" (SKU template, `scripts/generate-eventide-skus.js`), "sub-2-nanosecond tile-to-tile latency" (Elementalist), "<8 ns zero-copy" (Elementalist), and "0.02 ms" software handoff (Klangkerne). V2 labels each one: signalling < zero-copy < software handoff.
+3. **Vertical bond pitch.** V1 gives 0.4 µm for the SoRT bond. TSMC SoIC is 6 µm (2025), and Foveros Direct is 9 µm (Clearwater Forest), with 3 µm next. V2 keeps 0.4 µm as a SPECULATIVE stretch target, not a shipping figure (5A.1).
+4. **Bisection bandwidth.** Elementalist says "over 3.2 TB/s aggregate bisection bandwidth" and "Bisection BW 3.2 TB/s". The floorplan uses 16 TB/s GPU bisection. V2 must reconcile these, with one number per scope (per-tile fabric or four-tile aggregate), and the floorplan thread must be told.
+5. **Modulation format.** V1 says "PAM-8 · 1310nm" (`Intel/Eventide/index.html`). Coordinator ruling: PAM-8 stays as the modulation format on the optical lanes, driven directly from the logic with no SerDes. That is consistent with section 5.5 and with direct drive (section 6, item 1).
+6. **Photonic and vertical bond share the "Foveros 2.0" name.** V1 uses it for the SoRT vertical bond and for the cross-tile fabric. V2 splits them into two named layers (5.1 fabric, 5A.1 bond).
+7. **"Photons instead of electrons" is loose.** V1 quotes it in `data/quotes.json`. The gain is fewer conversion steps, not photon speed. V2 copy says conversion overhead.
 
 ## 3. Physics frame
 

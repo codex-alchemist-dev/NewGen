@@ -87,3 +87,7 @@ Gen-on-gen only against **Lunar Lake NPU 4.0** ("vs Lunar Lake NPU 4.0"). Hub me
 5. Is XeSS 5.0 run on HNPU, on GPU XMX5, or both? (Hub and tile page disagree.)
 6. Should the Copilot+ and Lunar Lake comparisons be restated at INT8 to be defensible?
 7. Does the HNPU share the 32 MB scratchpad with anything (catalog says "tile-to-tile coherency")?
+
+
+## Web-check addendum (Dec 15 night)
+Lunar Lake's 120 TOPS is the **platform** total: NPU 48 + GPU XMX 67 + CPU ~5 (Notebookcheck: "the 48 TOPS NPU", XMX "adding another 67 TOPS", "a total of 120 TOPS platform AI compute performance": [source](https://www.notebookcheck.net/Intel-Lunar-Lake-debuts-as-most-efficient-x86-design-with-combined-120-TOPS-AI-performance.843906.0.html)). §7.4 confirmed. NPU vs NPU at headline: 256/48 = 5.3×; at INT8: 120/48 = 2.5×.

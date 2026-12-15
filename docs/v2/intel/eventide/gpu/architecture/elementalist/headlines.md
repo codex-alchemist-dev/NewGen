@@ -8,7 +8,7 @@ Basis: every kept V2 feature; clocks per clocks.md (E1080 base 2.5 GHz all four 
 |---|---|---|---|---|
 | Raster vs RTX 5090 | ~5x / 20x | ~12x compute-bound at base (~13x turbo) | ~30x typical (memory-bound), up to ~45x compute-bound | 5.4x lanes x clock, 8 px/clk/core fill (~10x), 16 TMU/core (~11x), V1 arch factors 2.28x; 4 tiles share ZAM 42 TB/s (~23x a 5090) x ~1.3 compression + 512 MB L3/tile; SFR ~90-95% scaling |
 | Real-time RT vs RTX 5090 | 6.7x / ~27x | ~10x at base (~11x turbo) | ~40x | V1 6.7x x BVH8 + oriented boxes (~1.3x fewer node visits; AMD RDNA 4 precedent) x treelet prefetch (~1.2x, research) x 2.75/2.5 turbo; OMM adds up to ~2x more on alpha-heavy scenes (not in headline); BVH fits in 512 MB L3 |
-| AI TOPS | ~16,958 / ~67,830 (precision unstated) | FP4 dense ~16,958; FP4 2:4 sparse ~33,900 (~37,300 turbo) | FP4 sparse ~135,700 (~149,000 turbo); ~40x a 5090 | Same 1,760 XMX5/tile; V2 adds 2:4 weight sparsity (2x), FP6 at FP4 rate, MXFP block scaling; V1 1.8x activation skipping stays on top as "effective" |
+| AI TOPS (UPDATED Dec 15: ~187 PF FP4 dense / ~375 PF sparse on four tiles, see ai-pf-target.md) | ~16,958 / ~67,830 (precision unstated) | FP4 dense ~16,958; FP4 2:4 sparse ~33,900 (~37,300 turbo) | FP4 sparse ~135,700 (~149,000 turbo); ~40x a 5090 | Same 1,760 XMX5/tile; V2 adds 2:4 weight sparsity (2x), FP6 at FP4 rate, MXFP block scaling; V1 1.8x activation skipping stays on top as "effective" |
 | IPC vs Xe2 core | 2.2x | >=2.2x held; ~2.6-3.1x with V2 IPC features | same | 512 vs 128 lanes/core; 4-issue, OoO memory returns, RF cache, thread compaction, VWS (est. 1.2-1.4x per XVE, speculative) |
 
 Notes

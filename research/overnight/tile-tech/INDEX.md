@@ -18,6 +18,8 @@ Columns:
 9. **R5-1 Event Overlay** (C22). Keeps V1's "≤ native" true for game events too, with ~4 ms click-to-feedback on the decided overlay planes.
 10. **R2-IPU-1 eSRAM reading** (C1, CACTI). 1.25 GB of true SRAM is ~150–310 mm². Reading "1 GB eSRAM" as stacked IGZO gain-cell tiers fits V1's wording and the 8.7 mm² footprint. Francis decides.
 
+**Round 6 boldest versions** (dossiers/R6-round6.md): 97% resonant/hybrid-SC IVR → B6c 96.7 °C (C28); 06E-M 10× retention → refresh loss 1/2/4/8% (C29); zero-fJ rings, 0.06 fJ/bit servo only (C30); Wave Lane to 500 Hz via ARD ~28 mW (C31); tree verify width 64 at 1.16× (C32); Ledger keeps <100 ns at 10× storms (C33).
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list

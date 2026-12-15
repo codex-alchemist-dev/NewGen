@@ -1,0 +1,3 @@
+  200 Hz, 9,000 m3: FDTD        19 GFLOP/s (   0.6 M cells) | ARD        1 GFLOP/s ( 0.03 M cells) | ARD power @0.8 pJ/flop       1 mW
+  500 Hz, 9,000 m3: FDTD       732 GFLOP/s (   9.6 M cells) | ARD       35 GFLOP/s ( 0.49 M cells) | ARD power @0.8 pJ/flop      28 mW
+ 1000 Hz, 9,000 m3: FDTD     11716 GFLOP/s (  76.5 M cells) | ARD      557 GFLOP/s ( 3.92 M cells) | ARD power @0.8 pJ/flop     446 mW

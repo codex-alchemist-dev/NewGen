@@ -1,0 +1,7 @@
+median edge  dT_bank 0.71 K  plain Si                        : differential drift  37.2 pm vs linewidth 131 pm -> needs per-ring trim
+median edge  dT_bank 0.71 K  athermal TiO2-clad residual (A) : differential drift   3.6 pm vs linewidth 131 pm -> no per-ring tuning needed
+p95          dT_bank 1.88 K  plain Si                        : differential drift  97.5 pm vs linewidth 131 pm -> needs per-ring trim
+p95          dT_bank 1.88 K  athermal TiO2-clad residual (A) : differential drift   9.4 pm vs linewidth 131 pm -> no per-ring tuning needed
+max          dT_bank 4.53 K  plain Si                        : differential drift 235.6 pm vs linewidth 131 pm -> needs per-ring trim
+max          dT_bank 4.53 K  athermal TiO2-clad residual (A) : differential drift  22.7 pm vs linewidth 131 pm -> no per-ring tuning needed
+~1 Pbps @64G: 62 banks x 1.0 mW comb-follow servo = 62 mW = 0.06 fJ/bit

@@ -1,0 +1,6 @@
+  300000/s/core absorb 0.00: director util 0.84 p99 157 ns p99.9 232 ns (ledger hits ~10 ns)
+  300000/s/core absorb 0.90: director util 0.08 p99 60 ns p99.9 60 ns (ledger hits ~10 ns)
+  300000/s/core absorb 0.97: director util 0.03 p99 60 ns p99.9 60 ns (ledger hits ~10 ns)
+ 1000000/s/core absorb 0.00: director util 2.79 unstable
+ 1000000/s/core absorb 0.90: director util 0.28 p99 60 ns p99.9 69 ns (ledger hits ~10 ns)
+ 1000000/s/core absorb 0.97: director util 0.08 p99 60 ns p99.9 60 ns (ledger hits ~10 ns)

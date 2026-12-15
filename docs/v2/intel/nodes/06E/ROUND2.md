@@ -129,3 +129,11 @@ Open for Francis:
 
 - **EUV:** 06E uses High-NA EUV, at parity with 14A. It is the #2 density node, so it cannot trail 14A-E's lithography. This overrides the "TBD" pick in section 5.
 - **Turbo cells:** replaced by a low-power equivalent cell library, named plainly as "efficiency cells". The max-frequency Turbo Cell is not carried to 06E.
+
+## 8. Page-rewrite fixes (applied when the V2 pages are written; V1 pages not touched)
+
+1. `Sony/XCD-LED/index.html` (~line 1215, 1237): "<0.3nA/µm gate leakage". Rewrite as standby Ioff in pA/µm, with the stated Vdd and temperature. Gate leakage is a separate quantity.
+2. `Intel/Eventide/CPU/LunarEclipse/index.html` (~line 274, 331): "ultra-low standby leakage under 0.3 nA/µm" and "<0.3 nA/µm". Same rewrite as item 1.
+3. `Sony/ILCE-0/index.html` (~line 1233): "0.6nm effective gate pitch". Remove. 0.6 nm is a marketing node name, not a length. Gate pitch for 18A is 50 nm contacted poly pitch.
+4. `Intel/Eventide/CPU/Darkmont/index.html` (~line 338, 485): "+22% IPC" on the 06E vs 14A basis. Held for Francis (the reframe is his call).
+5. `Intel/Eventide/GPU/Druid/index.html` (~line 755): "below TSMC N5" with no number. Add the standby current and Vdd, or cut.

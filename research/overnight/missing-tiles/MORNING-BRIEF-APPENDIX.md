@@ -93,3 +93,8 @@ Source status for every cited patent and paper: `SOURCES-VERIFICATION.md`. Unver
 - G1 dual-freq GNSS (~15 mW continuous, ~1.5 mW batched via A2). N1 NR-NTN Rel-19 (LEO Doppler ±40–50 kHz, FSPL 154–162 dB, PC3 23 dBm → messaging/low-rate). U1 UWB 802.15.4ab (+18 to +30 dB, ~0.5–5 mW ranging; sensing extends SONAR). T1 Thread 1.4 on S1's 2.4 GHz FE (~0.2 mm²). F1 NFC + SE in PSM. iSIM in PSM.
 - W1 Wi-Fi 8 UHR = MAC/baseband rev, fits Killer (ratification Sept 2028). X6 6G = horizon (Rel-21 first normative spec). Channel Sounding covered by V1's BT 6.2 version; 11bf ≈ SONAR.
 - Round-8 V1 re-check: DSP2 WITHDRAWN (V1 "Refresh On Demand" below 1 Hz); every other round-8 item confirmed absent from V1.
+
+## Round 10: storage and memory-adjacent (round10/19-STORAGE-AND-MEMORY-ADJACENT.md)
+- V1 covers UFS 5.0 (~7 GB/s), NVMe 3.0 ×2 (~24 GB/s), VMD RAID, DirectStorage 2.0 4-tier walk, Pluton BitLocker keys, TME-MK. Zero V1 hits: decompression stage, computational storage, persistent memory, Opal/SED, sanitize/crypto-erase, inline storage crypto.
+- ST1 inline GDeflate/Zstd/LZ4 decoder cores on the storage DMA path (X9 96 GB/s out ~0.8 W vs ~7.7 W GPU shader; ~0.6–4 mm²). ST2 NVMe Computational Programs + near-storage filter (−90 % staging writes at 10 % selectivity). ST3 battery-backed persistence domain (Atom 48 GB 21 J; X9 64 GB dirty 80 J; full 2 TB 0.71 Wh). ST4 inline AES-XTS storage engine keyed from PSM. ST5 crypto-erase <1 ms + NVMe Sanitize.
+- PH2 now uses UFS 5.0's standard inline hashing (JEDEC).

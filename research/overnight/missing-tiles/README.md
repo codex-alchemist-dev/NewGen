@@ -45,3 +45,6 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 ## Round 9 (Dec 16)
 - round8 V1 re-check (DSP2 withdrawn)
 - round9/18-WIRELESS-VS-KILLER-S1.md + wireless_model.py/.out
+
+## Round 10 (Dec 16)
+- round10/19-STORAGE-AND-MEMORY-ADJACENT.md + storage_model.py/.out

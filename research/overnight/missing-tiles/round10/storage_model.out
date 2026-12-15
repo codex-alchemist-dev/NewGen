@@ -1,0 +1,20 @@
+== ST1 inline decompression in the storage DMA path ==
+Atom UFS 5.0 (V1 ~7 GB/s): 7 GB/s in -> 14 GB/s out; fixed-function 0.11 W vs GPU shader 1.1 W
+NVMe 3.0 x4 (V1 IO page ~24 GB/s): 24 GB/s in -> 48 GB/s out; fixed-function 0.38 W vs GPU shader 3.8 W
+2x NVMe 3.0 (V1: 2 ports): 48 GB/s in -> 96 GB/s out; fixed-function 0.77 W vs GPU shader 7.7 W
+Area (A): ~0.4 mm2 per 10 GB/s output decoder core on 06E -> X9 2 ports (96 GB/s) ~10 cores ~4 mm2; Atom 1-2 cores ~0.6 mm2
+
+== ST2 near-storage filter ==
+scan 24 GB/s with 10% selectivity: DDR6 staging writes 2.4 GB/s instead of 24 GB/s (90% less)
+
+== ST3 battery-backed persistence domain ==
+Atom: flush 48 GB LPDDR6X dirty worst case to UFS 5.0: 6.9 s, 21 J = 0.006 Wh
+X9: flush 4 GB Kache dirty to NVMe: 0.2 s, 7 J = 0.002 Wh
+X9: flush 64 GB bounded dirty ZAM budget to 2x NVMe: 1.3 s, 80 J = 0.022 Wh
+X9: flush full 2 TB ZAM+DDR6 to 2x NVMe: 42.7 s, 2560 J = 0.711 Wh
+Reserve (A): hold back 1 Wh of battery below the user-visible 0% -> covers every case above, incl. full 2 TB (0.71 Wh), but that needs >=2 TB free SSD and ~43 s
+
+== ST4 inline storage crypto (AES-XTS-256) + crypto-erase ==
+7 GB/s: 0.06 W at 1 pJ/b; engines at 32 GB/s each: 1
+48 GB/s: 0.38 W at 1 pJ/b; engines at 32 GB/s each: 2
+Crypto-erase: PSM destroys the media key -> whole drive unreadable in <1 ms (NIST SP 800-88 'Purge' via crypto erase, G)

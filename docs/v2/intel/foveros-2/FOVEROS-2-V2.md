@@ -14,7 +14,7 @@ All figures marked TARGET are design targets, not measurements. Numbers that I c
 - FOveros 2.0 V1 is a photonic tile fabric: PAM-8 ring modulators at 1310 nm, 448 Tbps aggregate, 0.08 pJ/bit, "−70% latency vs Foveros 1.0", copper fallback for control. V1 gives no absolute latency number.
 - The "always faster than electrical" claim is not a question about light speed. Flight in a waveguide is 7 to 14 ps/mm, and copper is 30 to 70+ ps/mm. The real question is **fixed conversion overhead against the electrical PHY latency**. If optical fixed overhead is at or below the electrical PHY, optical wins every lateral hop. Once optical overhead is above the electrical PHY, each extra 1 ns moves the crossover out by about 23 mm (CALC).
 - Precedent says the fixed overhead is still nanoseconds today: Ayar Labs quotes under 25 ns end-to-end (Hot Chips 2025), and CPO parts sit under 10 ns per hop. The V2 sub-100 ps target is therefore a large jump, and the doc labels it speculative.
-- Energy is the stronger case. Shipping CPO is 4.6 to 7 pJ/bit. At 1 Pbps that is 4.6 to 7 kW. Electrical UCIe-A at 0.25 pJ/bit is 250 W at 1 Pbps (CALC). The V1 and floorplan figure of 10 fJ/bit is 10 W (CALC), but it is 25x below UCIe-A and needs the speculative items in section 5 to hold.
+- Energy is the stronger case. Shipping CPO is 4.6 to 7 pJ/bit. At 1 Pbps that is 4.6 to 7 kW. Electrical UCIe-A at 0.25 pJ/bit is 250 W at 1 Pbps (CALC). V1's gen-1 figure is 0.08 pJ/bit (448 Tbps ≈ 36 W, CALC). The 10 fJ/bit figure is the V2 gen-2 figure, as proposed: at 1 Pbps it is 10 W (CALC), 25x below UCIe-A, and it needs the speculative items in section 5 to hold.
 - The proposed V2 route is a glass photonic light layer, scheduled optical circuits through Kache Kore, and receiverless landing. Two things must be decided by Francis (section 8): what "always faster" means, and whether we accept a dual-rail fallback.
 
 ## 2. V1 baseline (what the NewGen pages say today)
@@ -25,7 +25,7 @@ All figures marked TARGET are design targets, not measurements. Numbers that I c
 | 448 Tbps aggregate, 0.08 pJ/bit vs ~2.5 pJ/bit electrical, ×31 efficiency | Eventide index showcase stats | Floorplan uses 1 Pbps and 10 fJ/bit: different numbers |
 | Tile-to-tile latency −70% vs Foveros 1.0 | same | No absolute ns in V1 |
 | PAM-8, 1310 nm, ring modulators, copper fallback for control | same | PAM-8 is serialised. Conflicts with the V2 "no SerDes" item |
-| "Photons travel faster than electrons" | same | Loose physics. Speed is not the gain. Conversion overhead is |
+| "Photons travel faster than electrons" | same | Kept as V1 wording |
 | Kache Kore sits at the centre, every tile attaches over FOveros 2.0 | `assets/tile-catalog.js` | Matches the floorplan hub |
 | ZAM stacks mounted on the FOveros 2.0 photonic substrate, ~5 to 6 TB/s | `Tile/ZAM/index.html` | Floorplan ZAM is 42 TB/s peak. Needs reconciling |
 | SoRT hybrid-bonded on Klangkerne at 0.4 µm pitch, called "FOveros 2.0" | `assets/tile-catalog.js` | Mixes two things: a vertical bond and the photonic fabric. Flag for the coordinator |
@@ -41,7 +41,7 @@ Every V1 FOveros 2.0 line is in `V1-FRAMING.md` (182 unique lines, 130 files sca
 - Hop and handoff: "FOveros 2.0 zero-copy · <8 ns" (`Intel/Eventide/GPU/Elementalist/index.html`), "Hardware cache coherency across all tiles via FOveros 2.0 · <2ns signalling · zero-copy CPU↔GPU↔NPU" (`scripts/generate-eventide-skus.js`).
 - Cross-die: "Cross-die bond FOveros 2.0 (no bridge chip)" (`Intel/Eventide/GPU/Druid/index.html`); "This is not SLI" (Elementalist).
 - SoRT bond: "FOveros 2.0 hybrid bond · ASSI 2.0 signalling, 0.4 µm pitch", "+38µm package height", "hybrid-bond handoff ... 0.02 ms" (`Intel/Eventide/Tile/KillerS1`, `Klangkerne`, `assets/tile-catalog.js`).
-- Physics framing: "FOveros 2.0 riding actual photons between tiles instead of electrons through copper" (`data/quotes.json`).
+- Physics framing: "Foveros 2.0 riding actual photons between tiles instead of electrons through copper" (`data/quotes.json`).
 
 ### Conflicts V2 must resolve (coordinator guidance, Dec 15)
 
@@ -53,7 +53,6 @@ Every V1 FOveros 2.0 line is in `V1-FRAMING.md` (182 unique lines, 130 files sca
 4. **Bisection bandwidth.** Elementalist says "over 3.2 TB/s aggregate bisection bandwidth" and "Bisection BW 3.2 TB/s". The floorplan uses 16 TB/s GPU bisection. V2 must reconcile these, with one number per scope (per-tile fabric or four-tile aggregate), and the floorplan thread must be told.
 5. **Modulation format.** V1 says "PAM-8 · 1310nm" (`Intel/Eventide/index.html`). Coordinator ruling: PAM-8 stays as the modulation format on the optical lanes, driven directly from the logic with no SerDes. That is consistent with section 5.5 and with direct drive (section 6, item 1).
 6. **Photonic and vertical bond share the "FOveros 2.0" name.** V1 uses it for the SoRT vertical bond and for the cross-tile fabric. V2 splits them into two named layers (5.1 fabric, 5A.1 bond).
-7. **"Photons instead of electrons" is loose.** V1 quotes it in `data/quotes.json`. The gain is fewer conversion steps, not photon speed. V2 copy says conversion overhead.
 
 ## 3. Physics frame
 

@@ -30,7 +30,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **06E-DVFS.** Voltage and frequency scaled per cluster, finer than the LP Island domain. V1 Lunar Eclipse.
 
-**Resonant clock mesh.** LC-resonant clock distribution that recovers clock energy. V1 Lunar Eclipse.
+**Resonant clock mesh.** LC-resonant clock distribution tuned for the Lunar Eclipse core's moderate clock range. The mesh recovers clock energy each cycle, and a cluster drops out of the mesh when it is gated. V1 Lunar Eclipse.
 
 **Adiabatic clock lane.** A clock lane that returns its charge to the resonant mesh instead of dumping it to ground, so each transition is partly recovered. Based on adiabatic logic research (2LAL, PFAL).
 
@@ -42,7 +42,9 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Efficiency cells.** The low-power standard-cell library of 06E. Based on 22FFL's low-power families.
 
-**Cold-state registers.** Registers that keep state across sleep in a ferroelectric polarization state, with no standby power. Based on FeRAM in production microcontrollers.
+**Cold-state registers.** Registers that keep state across sleep in a ferroelectric polarization state, with no standby power. Based on FeRAM in production microcontrollers. Sequential logic state in the same blocks is held by the retention flip-flops below.
+
+**Retention flip-flops.** Ferroelectric flip-flops in the core and the LP Island keep their state through sleep with zero standby power. A core resumes in microseconds from the state it retained, and its standby power sits near zero. Built on the same HZO stack as Inversa. Register arrays keep their state through the cold-state registers above; this row covers the sequential logic state.
 
 **Private L1 and L2.** Lunar Eclipse's 128 KB private L1 and 3 MB private L2, on 06E. V1 Lunar Eclipse.
 

@@ -137,3 +137,25 @@ Open for Francis:
 3. `Sony/ILCE-0/index.html` (~line 1233): "0.6nm effective gate pitch". Remove. 0.6 nm is a marketing node name, not a length. Gate pitch for 18A is 50 nm contacted poly pitch.
 4. `Intel/Eventide/CPU/Darkmont/index.html` (~line 338, 485): "+22% IPC" on the 06E vs 14A basis. Held for Francis (the reframe is his call).
 5. `Intel/Eventide/GPU/Druid/index.html` (~line 755): "below TSMC N5" with no number. Add the standby current and Vdd, or cut.
+
+## 10. Coordinator asks (Dec 15, 14:32): retention flip-flops and the resonant mesh on Lunar Eclipse
+
+**Roster changes (TECH-STACK.md).** Two items from Francis's list.
+
+- Resonant clock mesh: the existing row now names the Lunar Eclipse target and the moderate clock range (UHE 2.6 to 5.0 GHz). V1 gives the mesh −30% clock network power at equal frequency (Lunar Eclipse page, "Resonant Clock Mesh"). The V2 row adds per-cluster gating: a gated cluster leaves the mesh, so only active clusters pay for recovery.
+- Retention flip-flops: new row under SRAM and memory. Same HZO stack as Inversa. Overlap to decide: the existing "Cold-state registers" and "Pulse-latched cold registers" rows cover register files. The new row covers the core and LP Island flip-flops. Coordinator to choose: keep both rows (registers versus all flip-flops), or fold the register rows into the new one.
+
+**Estimate: resonant mesh saving on the Lunar Eclipse core.** Assumptions are stated so the coordinator can replace them.
+
+| Line | Clock network share of core dynamic power | Clock network saving | Core dynamic saving |
+|---|---|---|---|
+| V1 mesh, as published | 25 to 35% (assumed) | 30% | 7.5 to 10.5% |
+| V2 mesh, per-cluster gating and adiabatic lane | 25 to 35% (assumed) | 35 to 45% (estimate) | 9 to 16% |
+
+- Arithmetic: 0.30 × 0.25 = 7.5%, 0.30 × 0.35 = 10.5%. 0.35 × 0.25 = 8.75%, 0.45 × 0.35 = 15.75%, rounded to 9 to 16%.
+- The 25 to 35% clock share is an assumption, not a fetched figure. It needs a published source or a power model before it goes on a page.
+- gem5 does not give power, so the saving cannot be measured in the O3 sweeps. It is a model number.
+- Risk: the LC tank's recovery efficiency depends on its Q. At the bottom of the UHE clock range the recovery is smallest, so the saving is lower at the 2.6 GHz end.
+- Not a total-power figure. The total saving is smaller after leakage and idle power are added.
+
+**Not re-proposed.** Media decode, background tasks and always-on sensing are fully specced in V1 (LPNPU, always-on media, GNA). Nothing from them is added here.

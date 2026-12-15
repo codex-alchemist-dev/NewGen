@@ -38,7 +38,7 @@ Numbers:
 
 Based on: OIF-ELSFP-01.0 external laser small form factor pluggable (ELSFP) implementation agreement; ELSFP as a faceplate pluggable for co-packaged optics; Lumentum UHP laser reliability white paper (June 2026).
 
-Conflict to resolve: the V2-SCIENCE ruling R3 puts an integrated laser per chiplet in generation 1, with the shared comb as the route to 10 fJ/bit. This item proposes the external module as the second route, to feed the comb source. It does not replace R3.
+Relation to R3: ruling R3 keeps an integrated laser per chiplet for generation 1, with the shared comb as the route to 10 fJ/bit. This item offers an external module as a second route, feeding the comb source from outside the package. It sits beside R3, and Francis decides between the two.
 
 ## 3. Known-good stack gate
 

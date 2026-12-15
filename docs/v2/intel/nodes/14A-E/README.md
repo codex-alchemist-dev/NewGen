@@ -360,3 +360,20 @@ Format: V1 quote (file) | Intel public source | Gap.
 - **(b) RibbonFET naming.** Fix "3rd-gen" to Intel's "RibbonFET 2" for 14A.
 - **(c) MFX "up to 35%".** Kept as a NewGen figure. Wording must not read as Intel's 14A-vs-18A number. Use "NewGen MFX target" with the method (1.2 W vs 1.85 W on the chart).
 - **(d) +5% over 14A.** Shown as Intel's figure ("+5% performance over 14A, Intel, SPIE 2024"). NewGen's perf/W use of the same number stays a separate labelled assumption.
+
+## 15. V1 re-read, surrounding pages (round 6, Dec 15)
+
+Standing rule (Francis): read the V1 page and the surrounding V1 pages before more research. V1 content outranks outside research.
+
+**Done in this pass (targeted text read, not a full page read):** `Intel/Eventide/Tile/ZAM/index.html` and `Intel/Eventide/Tile/Klangkerne/index.html`, node-relevant paragraphs and stat cells.
+
+**New V1 claims found (add to the §14.1 ledger):**
+
+1. ZAM: "CONTROLLER SILICON · INTEL 14A-E PROCESS" and "14A-E efficiency process node". Rationale: "memory controllers are not frequency-bound workloads. 14A-E offers lower leakage current and lower power per transistor." Source: none. Gap: NewGen rationale.
+2. ZAM: "Higher-SKU Eventide processors — Core Ultra 500 and Xeon 500 — add a third controller" (DDR6, lower power than full DDR6). Source: none. Gap: internal product claim.
+3. ZAM: "Power vs GDDR7 −75%" and "Raw latency vs GDDR7 +~40%". Source: none. Gap: internal comparison, no method.
+4. Klangkerne: "Foveros 2.0 at 0.4 µm pitch makes the two dies, for scheduling purposes, one." Source: Intel 18A-PT Foveros Direct "less than 5 µm" (press). Gap: same as ledger row 12, plus a scheduling claim with no source.
+5. Klangkerne: "The hybrid-bond handoff ... is 0.02 ms." Source: none. Gap: internal figure.
+6. Klangkerne power domains: "Peak combined power 412 mW", "Raw-mode power 31 mW", "Idle 1.8 mW", "210 mW peak" (AcoustX block), "48 biquad resonators · 0.9 mW". Source: none. Gap: internal measurements, no method.
+
+**Not yet re-read in full (next step if the coordinator agrees):** `Intel/Eventide/index.html` (the 14A-E hub section in full), `Tile/MFX`, `Tile/KillerS1`, `Tile/IO`, `Tile/Display`, `Tile/GNA`, `Tile/PSM`, `Tile/IPU`, `GPU/2DKanvas`, `CPU/Darkmont`, `CPU/LunarEclipse`, and `assets/tile-sizes.js`. The §14.1 ledger was built from text extraction of their 14A sentences, which may miss framing around them.

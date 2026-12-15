@@ -42,3 +42,16 @@ Labels: **G** grounded (public number or shipped precedent), **E** extrapolated 
 - Rows 19–22 are the rIPC route, measured in PR 181 (gem5 pending).
 - V1 names kept as canon: efficiency Vdd "−80 mV", "06E-DVFS", "resonant clock mesh", "Multi-Vt ABB", "RTU4", "Thread Director Class 0", LPNPU 88 TOPS, BionzXR (8 cores, Intel × Sony).
 - Fixes from earlier rulings are applied (RibbonFET 2 not "3rd-gen"; Ioff in pA/µm; no "0.6 nm effective gate pitch").
+
+## Bold S inventions (no precedent needed; physical idea given)
+
+Francis, Dec 15: precedent is not required for these. Each is S and gives the physical idea. They sit beside the 30 rows above and can replace any row that a ruling drops.
+
+31. **Ferro-gated read port.** A 06E SRAM read port gated by a PolarFET (row 1), so the read path switches at a lower swing. Idea: the negative-capacitance gain lowers the read-bit-line swing needed for a sense decision, cutting read energy per bit.
+32. **Charge-shared bit line.** Bit lines precharged by charge recycled from the previous read, not from the supply. Idea: charge conservation returns most of the bit-line energy to the next access.
+33. **Self-referenced Vt ladder.** A Vt set chosen per path by a replica of the path's own delay (a critical-path monitor sets the body bias). Idea: the bias tracks the actual process corner, so the margin stays minimal at every Vdd.
+34. **Pulse-latched cold registers.** Registers kept by a single ferroelectric polarization state (row 16) with no refresh. Idea: polarization is a bistable state, so holding it costs no current.
+35. **Clock-gated reset tree.** Reset distributed by a resonant mesh (row 10) at the clock frequency, not a separate tree. Idea: the same LC resonance that recovers clock energy also carries reset, so reset costs no extra power.
+36. **Subthreshold predictor tables.** Branch predictor tables run in subthreshold (a fraction of Vdd) with slow but accurate reads. Idea: predictor reads are not on the critical path, so slow subthreshold reads cost nothing in cycles while cutting energy per read.
+
+These six are bold and unproven. Each needs a physical check before it goes on a page.

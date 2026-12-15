@@ -581,16 +581,17 @@
    ]
   },
   "zam": {
-   "name": "ZAM stack (Intel ZAM, 128 GB, ~5.3 TB/s peak)",
+   "name": "ZAM stack (Intel ZAM, ~161 GB, ~5.3 TB/s peak)",
    "node": "DRAM",
    "count": 8,
-   "w": 11.0,
+   "w": 13.838,
    "h": 12.0,
    "color": "#4DD9EC",
    "note": "Coordinator ruling (Dec 15): ZAM = 1 TB = 8 stacks x 128 GB (3D DRAM layers); DDR6 is separate. ~2.5 TB/s per stack, ONE interleaved pool via the single memory-controller tile. HBM4-class footprint ~11 x 12 mm, ~750 um tall; stacks must abut the controller PHY.",
    "neighbours": [
     "memctrl"
-   ]
+   ],
+   "note_size": "Francis Dec 15: ONE ZAM die size across NewGen, sized to X9 (a row of 4 spans the B3 logic block). 13.838 x 12.0 mm = 166 mm2 (+26% vs 11x12). Capacity scales with area at the same bit density: 161 GB/stack, 1.26 TB on X9. Per-product capacity varies by stack height (HBM-style)."
   },
   "memctrl": {
    "name": "Memory Controller (8x HBM4E-class ZAM + DDR6)",

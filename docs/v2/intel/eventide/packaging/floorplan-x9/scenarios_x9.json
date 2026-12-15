@@ -227,11 +227,12 @@
   "_doc": "Energy per bit moved (pJ/bit). DRAM side (stack core + IO) and controller side (PHY + controller). Coordinator note: DRAM I/O 1.5-3.5 pJ/bit.",
   "dram_pJ_per_bit": 1.2,
   "mc_pJ_per_bit": 0.6,
-  "stack_idle_W": 0.4,
-  "stack_selfrefresh_W": 0.08,
+  "stack_idle_W": 0.503,
+  "stack_selfrefresh_W": 0.101,
   "mc_idle_W": 0.8,
   "zam_package_fraction": 0.25,
-  "zam_package_fraction_note": "Candidate E only: share of ZAM heat that still enters the package stack when in-stack micro-channels carry the rest straight to the coolant (assumption; Microsoft's 2025 in-chip microfluidics reported up to 3x better heat removal than cold plates)."
+  "zam_package_fraction_note": "Candidate E only: share of ZAM heat that still enters the package stack when in-stack micro-channels carry the rest straight to the coolant (assumption; Microsoft's 2025 in-chip microfluidics reported up to 3x better heat removal than cold plates).",
+  "capacity_note": "idle/self-refresh scaled x1.258 with the bigger ZAM die (Dec 15)"
  },
  "zam_fix_variants": {
   "_doc": "Unleashed 2,000 W ZAM heat-fix runs (round 3, ZAM at 1.2 pJ/bit). Rounds 1-2 showed thermal pillars (-2.6 C), a split cold-plate zone (~0 C) and a 1 mm oxide trench in the base die (~0 C) do not help, so they are dropped here; see floorplan-x9.md.",

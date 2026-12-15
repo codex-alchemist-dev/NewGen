@@ -239,3 +239,22 @@ Files: `out/round7/`.
 | 2,000 W (normal dock) | 140.2 | 126.0 | 140.2 | 128.8 | 118.1 |
 
 The smaller package puts ZAM closer to the GPUs: 128.8 °C at 2,000 W on the normal dock plate, up from 114 °C. The chilled-loop fix has not been re-run for this package (round 5 B3: 77.7 °C). Files: `out/round8/`.
+
+## 16. Round 9 (Dec 15): ZAM die resized; B3 LOCKED
+
+**Francis locked B3 as the X9 general layout.** It will evolve as V2 tiles change and new tiles are added, and the ZAM die size may be revisited then.
+
+- **One ZAM die size across NewGen, sized to X9:** **13.84 × 12.0 mm (166 mm², +26%)**, so each row of four spans the 56.1 mm logic block exactly. At the same bit density that is **161 GB per stack, 1.26 TB on X9**. Francis's rounding ("just double it") gives **256 GB/stack = 2 TB**, which needs ~1.6× bit density or ~1.6× the DRAM layers. Capacity per product comes from stack height, HBM-style. Each ZAM controller addresses one row (4 stacks, up to 1 TB); that is trivial for its address width.
+- **Bandwidth:** 5.3 TB/s per stack = 42 TB/s peak with the interface unchanged. The 26% longer die edge would allow ~6.7 TB/s per stack (~53 TB/s) if the interface widens with it.
+- **ZAM power** stays at 1.2 pJ/bit: ~196 W at 20 TB/s, ~407 W at 42 TB/s, ~513 W at 53 TB/s. Idle and self-refresh are scaled ×1.26 for capacity.
+- **Memory controllers (V1 ZAM page):** one 14A-E controller tile holds 2 dual-channel ZAM controllers (ctrl 1 → top row of 4, ctrl 2 → bottom row) plus a third dual-channel DDR6/LPDDR6X controller on higher SKUs. The MC tile already includes the DDR6 controller and PHY (8 mm²). In B3 the 56.1 mm MC bar ends on the west and east package edges, so the DDR PHY sits at one end for board breakout. No area change.
+- Package: **58.1 × 71.3 mm (4,142 mm²)**.
+
+| B3 r9 (locked) | Peak | GPU | CPU | ZAM |
+|---|---|---|---|---|
+| Gaming 175 W | 80.6 | 79.8 | 80.6 | 77.8 |
+| CPU 175 W | 87.7 | 82.9 | 87.7 | 86.5 |
+| 2,000 W, normal dock | 138.7 | 125.8 | 138.7 | 130.8 |
+| 2,000 W, chilled dock loop | 99.9 | 87.6 | 99.9 | **92.7** |
+
+Tile/node table for the coordinator's node re-think: `out/tile-node-table.md`. Files: `out/round9/`.

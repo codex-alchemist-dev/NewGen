@@ -160,3 +160,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 
 - Cheap firmware items (TH2, MF4, AUD1, TH1) top the value view because their cost is near zero. The impact-led view brings the security and manufacturing items forward.
 - The reach scores follow `09-PER-FAMILY-FIT.md` and the SKU facts gathered tonight. Elementalist is on 10 SKUs; Atom and Atom Ultra have no Kache or ZAM; Core i500 has no NPU.
+
+## Round 14 addendum (not re-scored in rank_all.py)
+- New: XB1 (Puretone + Skip-Scan feeder, CRT-VR names Eventide as scan silicon) would enter the value view near DSP3/A7; XB2 (display-stream AV2 for XCD-LED) mid-table, gated on Francis's link question; XB4 (Hexa RAW in IPU 8.2) and XB6 (Wi-Fi 7 direct audio + head pose) mid-low; XB7 low.
+- Strengthened: AUD2 (wH105 page already credits Klangkerne with driver-aware excursion/thermal DSP); B4/F1 (wH105 SwiftTap NFC 2.0 pairing).

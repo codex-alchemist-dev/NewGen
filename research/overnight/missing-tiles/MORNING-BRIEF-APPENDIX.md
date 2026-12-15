@@ -158,3 +158,8 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 - MF1 HWTD-scheduled IFS (X9 74 core-s/day = 0.09 % of a core-day) + NPU known-answer tests. MF2 photonic 1838 analogue (~4,000 lanes, ~62 ms margin sweep with 64 monitors). MF3 KGD: 13/18/24 tiles at 98 % → 76.9/69.5/61.6 % raw, 99.7/99.6/99.5 % with 99 % KGD coverage; bond yield 97 % at 30 interfaces. DBG1 trace hub. MF4 signed RMA black box.
 ## Consolidated ranking (ranking/23-CONSOLIDATED-RANKING.md)
 - ~53 live proposals, value view + impact-led view. Duplicates merged: round 9 G1+N1=C6, U1+T1+F1=B4, W1=C9, iSIM=B5; AUD3=B6; ST4 extends B3.
+
+## Round 14: cross-NewGen borrow (round14/24-CROSS-NEWGEN-BORROW.md)
+- Read CRT-VR, XCD-LED, ILCE-0, wH105, Ceraluminesium, STARSCRAMMER on main (read-only); V1 grep over 137 Eventide pages first.
+- XB1 Puretone + Skip-Scan feeder (CRT-VR: "Intel Eventide brings the link and the scan silicon"); extends DSP3, pairs with A7. XB2 display-stream AV2 encoder for XCD-LED's "AV2 over eDP 2.5" input (553 Tbps raw; ~6.9:1 on new frames at 1,200 Hz). XB3 SDR->HDR stays software (XCD-LED says host-side). XB4 Hexa RAW spectral path in IPU 8.2 (V1 IPU is Bayer-only). XB5 = evidence for AUD2 (wH105 credits Klangkerne with driver-aware DSP). XB6 Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head-pose back-channel. XB7 ruby-lifetime chassis thermometer (optional, low).
+- Covered by V1: HRTF photogrammetry personalisation, LE Audio/Auracast. Already proposed: NFC (B4/F1).

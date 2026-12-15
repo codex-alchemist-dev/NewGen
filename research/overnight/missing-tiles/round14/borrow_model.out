@@ -1,0 +1,20 @@
+== XB2: XCD-LED input (AV2 over eDP 2.5 over PCIe 6.0 x16x3)
+ raw 16K@125kHz 10-bit 3ch = 553 Tbps -> needs 720:1 average over 768 Gbps
+ if only 240 Hz of frames are new: 1.06 Tbps -> 1.4:1 on new frames; repeats coded as skip frames
+ if only 1200 Hz of frames are new: 5.31 Tbps -> 6.9:1 on new frames; repeats coded as skip frames
+ skip-frame overhead at 125 kHz: 0.064 Gbps (negligible)
+ -> feasible only as a temporal-redundancy encoder: <=7:1 on changed frames (visually-lossless class), skip the rest
+== XB1: CRT-VR Puretone + Skip-Scan feeder
+ link carries 12.8 G visited dots/s at 60 b/dot (6.4 G per eye)
+    226 Hz:   28.3 M dots/eye/frame =  4.92% of a 24K x 24K field
+    800 Hz:    8.0 M dots/eye/frame =  1.39% of a 24K x 24K field
+   2400 Hz:    2.7 M dots/eye/frame =  0.46% of a 24K x 24K field
+ Puretone LUT mapping at link-max dot rate: 0.38 Tops (tiny vs any GPU; the point is a hard deadline, not throughput)
+ 33^3 x 6-ch x 16-bit LUT = 421 KB SRAM
+== XB4: alpha0 Hexa RAW into IPU 8.2
+ one Hexa RAW frame = 2.42 GB; 30 fps = 72.5 GB/s raw
+ V1 TB6 = 20 GB/s (30 boost): live tether at 8.3 fps (12.4 boost) uncompressed; ~2:1 lossless -> 16.6 fps
+ card import at alpha0 CFexpress ~14 GB/s: 0.17 s per frame of data
+ demosaic is skipped (all 6 channels per site); 6x6 colour matrix = 36 MAC/px vs Bayer demosaic ~50-200 op/px -> the spectral path is cheaper per pixel
+== XB7: wH105 Wi-Fi 7 Direct audio (96 kHz / 24-bit, sub-2 ms)
+ stereo payload 4.61 Mbps; 2 ms budget holds 192 samples/ch per packet window

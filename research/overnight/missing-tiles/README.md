@@ -60,3 +60,6 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 ## Round 13 + ranking (Dec 16)
 - round13/22-TEST-DEBUG-MANUFACTURING.md + dft_model.py/.out
 - ranking/23-CONSOLIDATED-RANKING.md + rank_all.py/.out (duplicates merged)
+
+## Round 14 (Dec 16)
+- round14/24-CROSS-NEWGEN-BORROW.md + borrow_model.py/.out (XB1-XB7, cross-NewGen borrow pass)

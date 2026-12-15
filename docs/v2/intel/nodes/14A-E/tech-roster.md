@@ -57,3 +57,40 @@ P7. **Direct RF converter figures (18A).** Sampling up to 60 GSps. Analog bandwi
 P8. **PHY and SerDes on the 18A family.** 224G long-reach SerDes (for UALink and Ultra Ethernet). 112G extended long-reach SerDes. 64G multi-protocol PHY (PCIe 6.0, CXL 3.0, 56G Ethernet). 10G multi-protocol PHY (PCIe 3.0, DisplayPort, Ethernet). DDR5 at 12.8G with MRDIMM Gen2. LPDDR5X at 8533 Mbps. UCIe 1.1 at 48G (UCIe 1.0 at 16G). eUSB2 v2.0. MIPI SoundWire I3S. Based on: [Cadence, 18A and 18A-P IP, Apr 2025](https://www.businesswire.com/news/home/20250429446890/en/Cadence-Expands-Design-IP-Portfolio-Optimized-for-Intel-18A-and-Intel-18A-P-Technologies-Advancing-AI-HPC-and-Mobility-Applications). These are IP for 18A and 18A-P, not 14A.
 
 **Not published by Intel, for 14A or 14A-E (proposal space only):** thick-oxide high-voltage I/O, ESD protection, SerDes-optimised devices, precision analog, OTP and eFuse, 14A RF passives and high-Q values, PLL, ADC and bandgap IP. For the Killer, display, Klangkerne, I/O and PSM tiles, these need either a design proposal from NewGen or a reference to the 18A family, labelled as such. Nothing in this list should go on a page as Intel's.
+
+## Inherited baseline: 18A analog kit carried into 14A-E (proposed)
+
+Status: proposed. Each line says where the item comes from. The ADG brief names the analog and passive items; Cadence's list names the IP. The IP items are not from the ADG brief.
+
+Analog and passive kit, based on 18A ADG (Intel Foundry ADG platform brief, Feb 2026):
+- Omni MIM capacitors for power integrity on high-frequency decoupling. Hosted on: all 14A-E tiles, mainly I/O, Display, PSM.
+- High-density MIM capacitors and varactors from the rich passive library. Hosted on: Killer S1, Klangkerne, GNA.
+- High-Q inductors on thick backside metals, with low-resistivity routes for RF integrity. Hosted on: Killer S1 (Wi-Fi and Bluetooth front end), Klangkerne.
+- Electrostatic isolation for sensitive analog blocks, without deep N-well structures. Hosted on: Klangkerne, GNA, the memory controller PHY.
+- Multi-Vt devices for energy-efficient designs. Hosted on: all 14A-E tiles.
+- Direct RF converter, based on 18A ADG: sampling up to 60 GSps, analog bandwidth 30 GHz, 70 dBc SFDR. Per-channel power from 5 W to 1 W is Intel's stated expectation. Hosted on: Killer S1 (RF path) if a converter is used there; otherwise not hosted on 14A-E.
+
+PHY and SerDes, based on Cadence's 18A and 18A-P IP list (Apr 2025), not on the ADG brief:
+- 224G long-reach SerDes, for UALink and Ultra Ethernet. Hosted on: I/O (TB6 and PCIe 6.0 lineage). Note the 224G part is on 18A-P-era IP; the I/O tile's use needs a design decision.
+- 112G extended long-reach SerDes. Hosted on: I/O.
+- 64G multi-protocol PHY for PCIe 6.0, CXL 3.0 and 56G Ethernet. Hosted on: I/O.
+- 10G multi-protocol PHY for PCIe 3.0, DisplayPort and Ethernet. Hosted on: Display, I/O (2.5GbE).
+- DDR5 at 12.8G with MRDIMM Gen2. Hosted on: memory controller (DDR5 path).
+- LPDDR5X at 8533 Mbps. Hosted on: memory controller (LPDDR path).
+- UCIe 1.1 at 48G (UCIe 1.0 at 16G). Hosted on: Klangkerne and PSM interconnect to the photonic base.
+- eUSB2 v2.0 and MIPI SoundWire I3S. Hosted on: Klangkerne (audio) and GNA.
+
+## Proposed items beyond the inherited kit (NewGen, hosted tiles)
+
+These are not published by Intel for 14A or 14A-E. Each is a proposal in product voice for the hosted tile, to be reviewed before use.
+
+- **Thick-oxide high-voltage I/O.** I/O tile: external port drivers that tolerate the higher voltages of Thunderbolt 6, USB4 and the 2.5GbE PHY. Proposed for the I/O tile only.
+- **ESD protection.** Every external pad on I/O, Display, Killer S1 and PSM, sized to the pad class. Proposed.
+- **OTP and eFuse.** PSM tile: one-time-programmable keys and trim bits for the Eventide Guardian Protocol root of trust, and fuses for per-part calibration. Proposed.
+- **PLL.** Klangkerne (audio clocking), Display (pixel clocks), memory controller (ZAM reference clock). Proposed.
+- **ADC.** GNA (microphone and sensor sampling), Klangkerne (audio capture). Proposed.
+- **Bandgap reference.** Every analog tile, with a shared low-noise reference for the memory controller PHY. Proposed.
+
+## Correction to the risk-production line
+
+Intel's Nov 2026 text puts 14A risk production for Intel products in H2 2027. TrendForce's 2027 matches it. The TweakTown 2028 headline is not Intel's figure and is not used on any page.

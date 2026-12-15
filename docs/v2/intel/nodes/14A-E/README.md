@@ -360,3 +360,49 @@ Format: V1 quote (file) | Intel public source | Gap.
 - **(b) RibbonFET naming.** Fix "3rd-gen" to Intel's "RibbonFET 2" for 14A.
 - **(c) MFX "up to 35%".** Kept as a NewGen figure. Wording must not read as Intel's 14A-vs-18A number. Use "NewGen MFX target" with the method (1.2 W vs 1.85 W on the chart).
 - **(d) +5% over 14A.** Shown as Intel's figure ("+5% performance over 14A, Intel, SPIE 2024"). NewGen's perf/W use of the same number stays a separate labelled assumption.
+
+## 15. V1 re-read, surrounding pages (round 6, Dec 15)
+
+Standing rule (Francis): read the V1 page and the surrounding V1 pages before more research. V1 content outranks outside research.
+
+**Done in this pass (targeted text read, not a full page read):** `Intel/Eventide/Tile/ZAM/index.html` and `Intel/Eventide/Tile/Klangkerne/index.html`, node-relevant paragraphs and stat cells.
+
+**New V1 claims found (add to the §14.1 ledger):**
+
+1. ZAM: "CONTROLLER SILICON · INTEL 14A-E PROCESS" and "14A-E efficiency process node". Rationale: "memory controllers are not frequency-bound workloads. 14A-E offers lower leakage current and lower power per transistor." Source: none. Gap: NewGen rationale.
+2. ZAM: "Higher-SKU Eventide processors — Core Ultra 500 and Xeon 500 — add a third controller" (DDR6, lower power than full DDR6). Source: none. Gap: internal product claim.
+3. ZAM: "Power vs GDDR7 −75%" and "Raw latency vs GDDR7 +~40%". Source: none. Gap: internal comparison, no method.
+4. Klangkerne: "Foveros 2.0 at 0.4 µm pitch makes the two dies, for scheduling purposes, one." Source: Intel 18A-PT Foveros Direct "less than 5 µm" (press). Gap: same as ledger row 12, plus a scheduling claim with no source.
+5. Klangkerne: "The hybrid-bond handoff ... is 0.02 ms." Source: none. Gap: internal figure.
+6. Klangkerne power domains: "Peak combined power 412 mW", "Raw-mode power 31 mW", "Idle 1.8 mW", "210 mW peak" (AcoustX block), "48 biquad resonators · 0.9 mW". Source: none. Gap: internal measurements, no method.
+
+### 15.1 Full read, all surrounding pages (after the coordinator's "no skimming" instruction)
+
+Read end to end: `Intel/Eventide/index.html` (hub, including the 14A-E tile cards, Thread Director, AFFINITY, SKU library, footer), `Tile/MFX`, `Tile/GNA`, `Tile/IO`, `Tile/IPU`, `Tile/Display`, `Tile/PSM`, `Tile/KillerS1`, `GPU/2DKanvas`, `CPU/Darkmont`, `CPU/LunarEclipse`, `assets/tile-sizes.js`. The ZAM and Klangkerne read above stands.
+
+**Framing the V2 page has to quote:**
+
+- Every ancillary tile card ends "Process Intel 14A-E". The hub Thread Director card says "Intel 14A-E (scheduler logic)", superseded by the 06E ruling.
+- Hub Klangkerne: "The first fully vertically integrated audio stack on a consumer APU."
+- Hub PSM: "isolating the security domain entirely from compute paths". The PSM card also says "Microsoft Pluton 2.1 ... FIPS 140-3 Level 2".
+- Hub PSM calls the Eventide Guardian Protocol (EGP) "an in-house alternative to Microsoft Pluton", and also says "Pluton 2.1 is also included for Windows ecosystem compatibility". V1 has both. V2 has to pick one story.
+- Hub ZAM: "compute logic with DRAM stacks on the FOveros 2.0 base tile"; ZAM card: "CONTROLLER SILICON · INTEL 14A-E PROCESS". The 14A-E tile is a controller, which matches the §13 ruling (no 06E base die).
+- Hub Killer S1: "Up to 2× chips", "eight simultaneous frequency bands", "<30ms gaming latency".
+
+**New V1 conflicts and gaps (add to the §14.1 ledger; none changes the node rule):**
+
+1. **ZAM capacity.** Hub ZAM card: "Up to 1 TB ZAM", and "Max Unified Memory: Up to 2 TB (ZAM + DDR6)". `tile-sizes.js` (ZAM_MODULE_NM comment) says the X9-599HKX "full 2 TB config (8× 256 GB modules)" sets the ZAM box, so ZAM alone would be 2 TB. The floorplan memory uses 8×128 GB = 1 TB. Gap: V2 has to pick one number.
+2. **GNA generation.** GNA card says "GNA 3.5" and also "Arrow Lake (GNA 3.5)" in the timeline; the hub GNA card says "GNA 5.0". Gap: internal, no source.
+3. **Pluton vs EGP** (see framing above). Gap: credibility.
+4. **Display arithmetic.** Display card: "16384 × 9600 × 1200 Hz × 96 bits/pixel = ~4.7 Terabits per second". That product is about 18.1 Tbps. "PCIe 6.0 ×16×3 theoretical peak" is shown as "~786 Gbps", "768 Gbps raw" and "~256 GB/s per ×16 lane". PCIe 6.0 ×16 is about 128 GB/s per direction, so the 256 GB/s figure is 2× too high. Gap: fix before V2 reuses these numbers.
+5. **I/O arithmetic.** I/O card: TB6 "160 Gbps symmetric / 240 Gbps Boost". Display card: "16K@60Hz or 12K@120Hz over a single cable". Uncompressed 16K60 at 96 bit/pixel is about 0.9 Tbps, which does not fit 240 Gbps without a compression claim that the I/O card does not make. Gap: flag.
+6. **Naming.** I/O card: "NVMe 3.0" and "USB4 Gen 5 (80 Gbps)". I could not match "NVMe 3.0" or "USB4 Gen 5" to a published spec name; "USB4 v2" is the 80 Gbps standard. Low severity.
+7. **Tile-size rendering (`tile-sizes.js`).** The Klangkerne box is 5.2 × 4.2 mm (21.8 mm²) before density. `applyDensity` multiplies each edge by 1.4, so the rendered box is about 7.3 × 5.9 mm (about 42.8 mm²), against the stated 18 mm² base die. The same linear scaling applies to every 14A-E tile: area goes up 1.96× (14A-E) and 1.32× (06E), not the 1.4× and 1.15× that NODE_DENSITY states. Gap: rendering bug. Do not take areas from these boxes; use the floorplan areas and §11 and §14.
+8. **Battery and adapter envelopes.** AFFINITY: "On Battery 0.5W – 45W envelope", "On Adapter 15W – 175W envelope", "Docked up to 2,000W envelope". The floorplan's undocked laptop number is 176 W, one watt over V1's adapter ceiling. Gap: align in V2.
+9. **Node-count wording.** Hub hero: "the first consumer chip to leverage three distinct in-house Intel process nodes", and the headline "Four process nodes. One package." Same page, two counts. Gap: wording.
+10. **Unified-memory bandwidth.** Hub: "5–6 TB/s effective" and a "6 TB/s" stat. ZAM card: "2–3 TB/s per controller", which gives 4–6 TB/s for two controllers. Minor.
+11. **Kache Kore role.** Hub ZAM card: the 4 GB Kache Kore "acting as L4 cache to mask ZAM latency". Kache is 04A in §11, so a V2 ZAM page should not assign it to 14A-E.
+
+**Confirmed, not a conflict:** the `tile-sizes.js` comment says 14A's headline advantage over 18A is power delivery, not raw density, and calls 14A-E "the least dense" of the three nodes. That matches §4 and §11 of this doc, and the coordinator has already ruled it is not a conflict.
+
+**Next:** fold these into the §14.1 ledger in a later V2 pass (no V1 page edits). The coordinator has already OK'd this PR's merge.

@@ -30,3 +30,4 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - [final-sweep.md](final-sweep.md): final sweep status, confidential computing + partitioning gaps, per-tile area delta
 - [gaming-extras.md](gaming-extras.md): Gaussian splat engine + L3 shading cache
 - [tile-area.md](tile-area.md): E1080 area re-optimisation (SRAM base die, register split): ~400 -> ~305 mm2
+- [v1-reconcile.md](v1-reconcile.md): full V1 read-through, V1 facts fixed (L2 12 MB, bin buffer, L0d, KPA), page corrections, surrounding-page edits

@@ -1,0 +1,11 @@
+# Round 31 numbers
+
+B1 fabric: tag bits on X9 ZAM traffic at V1 5.5 TB/s cost 13.8 mW at 10 fJ/bit; at 42 TB/s 105 mW.
+B1 carve-out alternative at 2 TB: 64 GB of tags (ECC-bit route = 0 GB).
+A3+MF1 X9: 304 cores x 0.2 s scan/day (A) = 61 core-s; at 1 W/core 16.9 mWh/day.
+A3+MF1 594H: 40 cores x 0.2 s scan/day (A) = 8 core-s; at 1 W/core 2.2 mWh/day.
+A3+MF1 Atom Ultra: 9 cores x 0.2 s scan/day (A) = 2 core-s; at 1 W/core 0.5 mWh/day.
+TH2 canon dock chain 0.0023 K/W at 2 kW: dT 4.60 K, 10 % degradation = 0.460 K (sensor res ~0.1 K, A) -> detectable
+TH2 same chain at 176 W undocked-scale power: dT 0.40 K, 10 % degradation = 0.040 K (sensor res ~0.1 K, A) -> not detectable
+TH2 thermal ping: 20 W step on one small tile, die->VC 0.15 K/W (A): dT 3.00 K, 10 % degradation = 0.300 K (sensor res ~0.1 K, A) -> detectable
+TH2 thermal ping on ZAM stack, 0.4 K/W (A): dT 8.00 K, 10 % degradation = 0.800 K (sensor res ~0.1 K, A) -> detectable

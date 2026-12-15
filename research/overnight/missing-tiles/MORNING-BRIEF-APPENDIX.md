@@ -242,3 +242,6 @@ All proposals together: phone typical 69 -> 54 %, phone heavy 150 -> 130 %, 594H
 
 ## Round 28: phone gaming context for question 14 (`round28/40-PHONE-GAMING-CONTEXT.md`)
 Context only, no Druid proposals (Druid V2 is Francis's topic). V1: phone D390 "max ~3W active"; Druid page "Min active 3W (single EU)"; XeSS on HNPU, and Atom has no HNPU, so the phone's upscaler home is unstated. Heavy day with all proposals is 5.6 Wh over; fitting 1.5 h of gaming needs ~1.3 W SoC. Existing lever types (frame cap, upscale, frame gen) reach ~2.4 W = ~67 min. So question 14 is a framing call: on-battery gaming profile with stated session length, charger gaming, or a bigger pack.
+
+## Round 31: speculation loop 3 on the top 5 (`round31/41-SPECULATION-LOOP-3-TOP5.md`)
+C2 (PQC in PSM) duplicates tile-tech P1 Quantum-safe EGP: merged. C6 split: NTN half merged into tile-tech W2 Sky Link, G1 GNSS stays (and is W2's Doppler prerequisite). B1 widened to tag checks at the MC for every engine (13.8 mW fabric cost at 5.5 TB/s). A3+MF1 tied to the decided HWTD spare director cores (~17 mWh/day scan on X9). TH2 gains an HWTD "thermal ping" (20 W step shows a 10 % TIM/VC rise as 0.3-0.8 K), so it works undocked. New top 5: B1, TH2, A3+MF1, G1, MF4.

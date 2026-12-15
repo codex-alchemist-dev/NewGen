@@ -3,19 +3,19 @@ value = impact(0-5) * reach(families of 6)/6 * confidence(0.3-1) / cost(0.5 firm
 Merged duplicates are listed under one row."""
 rows=[
 ("A4+PW2","On-package 48 V power delivery with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
-("B1","Memory tagging in ECC bits","r1",4.8,6,1.0,0.9),
+("B1","Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible)","r1,r31",5.0,6,1.0,0.9),
 ("C1(+H4)","KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18)","r1,r3,r18",3.4,4.5,1.5,0.7),
 ("H1","ZAM row-grain activation","r3",4.0,3,1.5,0.8),
-("C2","PQC engine in the PSM","r1",4.4,6,1.0,0.9),
+# ("C2","PQC engine in the PSM","r1",4.4,6,1.0,0.9),  # merged r31 into tile-tech P1 Quantum-safe EGP
 ("A3+MF1","Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests","r1,r13",3.9,6,1.5,0.9),
 ("MF2+MF3","Photonic stack test access (IEEE 1838 analogue) + KGD stage","r13",4.5,6,2.0,0.8),
-("C6=G1+N1","Dual-frequency GNSS + NR-NTN satellite messaging","r1,r9",3.5,5,2.0,0.9),
+("G1","Dual-frequency GNSS (batched via A2; prerequisite for tile-tech W2 NTN)","r1,r9,r31",3.0,5,1.0,0.9),  # r31: N1 half merged into tile-tech W2
 ("B4=U1+T1+F1","UWB 802.15.4ab (extends SONAR) + Thread + NFC","r1,r9",2.5,5,2.0,0.9),
 ("CAM1","In-chassis multi-sensor camera ports","r8",3.5,3,2.0,0.9),
 ("A2","Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs)","r1,r7,r12",3.0,5,1.0,0.9),
 ("PH1","Phone-tier budget inside V1 Connected Standby","r7",3.5,2,1.0,0.8),
 ("PW5+PH5","Impedance fuel gauge + brownout current limit","r7,r11",3.0,5,1.0,0.9),
-("TH2","Online thermal-path resistance (TIM/VC/dock contact)","r12",3.0,6,0.5,0.8),
+("TH2","Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too)","r12,r31",3.0,6,0.5,0.85),
 ("ST1","Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs","r10",3.0,5,1.5,0.8),
 ("ST4+ST5(+B3)","Inline storage crypto keyed from PSM + one-command crypto-erase","r1,r10",3.0,6,1.0,0.9),
 ("R1-R7","RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC)","r6",3.5,3,1.5,0.9),

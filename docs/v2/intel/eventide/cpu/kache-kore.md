@@ -1,7 +1,7 @@
 # Kache Kore V2: V1 framing, claims ledger, surpass list, open questions
 
 Status: DRAFT for coordinator review. Internal doc. G/S/TRL labels live here only.
-Status (Dec 15): tier technology is decided by Francis (SRAM hot tier plus IGZO 2T0C gain-cell capacity tiers, Dec 15 card). Placement is NOT decided: three versions are open, awaiting Francis (section 7). Its x3D section is reframed as native stacking (PR 162).
+Status (Dec 15): tier technology is decided by Francis (SRAM hot tier plus IGZO 2T0C gain-cell capacity tiers, Dec 15 card). Placement is decided by Francis (Dec 15): Kache Kore stays central, in the locked B6c layout as 2 stacked tiers in the central slot. Open: which node each tier is built on (section 7). Its x3D section is reframed as native stacking (PR 162).
 
 ## 1. V1 framing (quoted verbatim from the V1 pages)
 
@@ -40,7 +40,7 @@ Product tiering: Kache is absent from Atom ("no Kache Kore"), present on Core 50
 
 | # | Claim (V1 words) | Mechanism given | Precedent | Gap / status |
 |---|---|---|---|---|
-| K1 | "4 GB beyond-Last-Level Cache tile built on Intel 04A" | Tile on 04A (hub); "fabricated on Intel 04A alongside the compute tiles" (Elementalist) | AMD 3D V-Cache (SRAM stacked on CPU die, 64/96 MB); Intel Ponte Vecchio large on-package L2 | **Placement and node are open** (section 7). V1's 04A line is kept in the ledger; the V2 choice is pending Francis. |
+| K1 | "4 GB beyond-Last-Level Cache tile built on Intel 04A" | Tile on 04A (hub); "fabricated on Intel 04A alongside the compute tiles" (Elementalist) | AMD 3D V-Cache (SRAM stacked on CPU die, 64/96 MB); Intel Ponte Vecchio large on-package L2 | **Placement decided (central, B6c). Node per tier open** (section 7). |
 | K2 | "directly connected to every tile ... via FOveros 2.0 photonic short-path" | Photonic fabric | Photonic links at 2–3 ns hop (floorplan doc model) | Model-only. Floorplan model: GPU→Kache 2.6–2.9 ns. Hub Thread Director section: "sub-8ns" (zero-copy). Neither is measured. |
 | K3 | "Where AMD's x3D tops out at 192 MB" | Comparison | 192 MB is the 9950X3D2 (single package, two V-Cache CCDs), per the V2 audit | **Keep.** V1 is correct (section 7). |
 | K4 | "over 4,000 MB", "×40 vs AMD V-Cache" | Capacity | 96 MB X3D → 4,096 MB is ×42.7 | Arithmetic OK. 4 GB is 4,096 MiB; "over 4,000 MB" is loose. |
@@ -62,7 +62,7 @@ Product tiering: Kache is absent from Atom ("no Kache Kore"), present on Core 50
 Footprint and tier numbers are arithmetic on the floorplan model. Final geometry follows whichever placement Francis picks.
 
 **S1. Stacked 06E capacity: SRAM hot tier plus IGZO capacity tiers (tier technology decided by Francis; placement open).**
-- Mechanism: a 4 GB Kache built as a SRAM hot tier (KPA bitlines, PHR pins) plus IGZO 2T0C capacity tiers, on 06E, stacked. Placement open (section 7).
+- Mechanism: a 4 GB Kache built as 2 stacked tiers in the central slot of B6c (decided by Francis): a SRAM hot tier (KPA bitlines, PHR pins) plus an IGZO 2T0C capacity tier. Node per tier is open (section 7).
 - Area: CACTI 7 at 22 nm gives ~1.08 mm²/MB for large SRAM (floorplan doc). 06E SRAM shrink 9.2× vs 22 nm (speculative node) gives ~0.117 mm²/MB, so 4 GB of pure SRAM is ~480 mm² raw before overhead. IGZO gain-cell density is assumed ~3–4× SRAM (S, to be confirmed with Francis's data), which cuts the capacity share to roughly 120–160 mm² raw for 4 GB. Both are arithmetic on assumptions, not measurements.
 - Grounding: G for stacking (AMD 3D V-Cache on CPU; Foveros Direct hybrid bonding on Intel products). S for 06E density, IGZO density and the tier split.
 - What must be true: (a) the 06E SRAM and IGZO densities; (b) the chosen stack stays inside its thermal limit beside the GPU and CPU blocks, since SRAM and IGZO leakage rise with temperature. Needs a HotSpot run on the chosen placement. The floorplan thread owns that run.
@@ -85,7 +85,7 @@ Footprint and tier numbers are arithmetic on the floorplan model. Final geometry
 
 ## 4. Open questions for the coordinator
 
-1. **Placement (section 7).** Three versions, awaiting Francis.
+1. **Node per tier (section 7).** Placement is decided (central, B6c). The node for each tier is open.
 2. **Latency figure.** Keep the hub's "sub-8 ns" as measured load-to-use (coordinator ruling). The docs carry the model figures: 2.6–2.9 ns per photonic hop, and CACTI for ratios.
 3. **192 MB line.** Kept (K3).
 4. **KPA location (K16).** Awaiting Francis.
@@ -99,16 +99,13 @@ Branch `claude/project-thread-7ij8m4-audit-fixes`, PR into `v2-docs`. Merge only
 
 1. Kept: the hub claim stays "sub-8 ns", defined as measured load-to-use.
 2. Process nodes on the page: "four process nodes" (04A, 06E, 14A-E, Foveros 2.0). Where V1 says "three in-house nodes", the fix is "four".
-3. Placement is not decided (section 7). The earlier "stacked under the GPUs" ruling is superseded.
+3. Placement is decided by Francis: central, as in B6c (section 7). Earlier "under the GPUs" versions are revoked.
 4. No page specs yet. Pages come after the nodes are finished.
 
 ## 7. Audit fixes (Dec 15, from the read-only V2 audit; these supersede earlier sections)
 
 1. **Tier technology: decided by Francis** (SRAM hot tier plus IGZO 2T0C gain-cell capacity tiers, Dec 15 card). Section 3 S1 area math is updated. IGZO density is an S assumption.
-2. **Placement: three versions, awaiting Francis.** Do not treat any one as decided.
-   - A. Central in B3: all Kache tiers on 06E, built in place at the centre (the coordinator's last ruling).
-   - B. Under the GPUs in B4: the earlier kept version, 06E tiers under the four E1080 tiles.
-   - C. Hybrid: a 04A hot SRAM tier (keeps V1's "built on 04A" and keeps KPA on SRAM bitlines) plus 06E IGZO and SRAM capacity tiers under the GPUs, per B4.
+2. **Placement: decided by Francis (Dec 15).** Version A: Kache Kore stays central, as in the locked layout, and is never under the GPUs. In B6c it is 2 stacked tiers in the central slot. The earlier versions B (under the GPUs, B4) and C (hybrid, 04A hot tier plus GPU-side capacity) are revoked. Open: only which node each tier is built on.
 3. **192 MB is kept.** The 9950X3D2 (single package, two V-Cache CCDs) is 192 MB total. V1 is correct, and the "drop 192" ruling is withdrawn. The 9950X3D's 128 MB total (96 MB stacked) remains a docs-only reference.
 4. **V1 content added:** KPA (K11), PHR (K12), Smart Memory Tiling (K13), hot/warm/cold tiering (K14), and Sonoral's "up to 4 GB on top-spec Core x9" with the 9 ns SoRT round-trip (K15).
 5. **KPA location is an open V1 inconsistency** (K16), awaiting Francis. The options: (i) KPA in Kache's SRAM bitlines, as the named mechanism says; (ii) KPA as a front filter in the tile-level L3, as the other V1 lines say; (iii) both, with the L3 filter ahead of the Kache bitline stage.

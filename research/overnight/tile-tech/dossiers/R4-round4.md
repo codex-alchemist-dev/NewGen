@@ -15,3 +15,13 @@
   - The HWTD moves a thread back to the nominal V/f within µs when it becomes latency-critical (decided director-core path).
   - Inversa (06E) is the reason the low-clock leakage penalty stays small.
 - **Verdict: PROPOSED.** The scale of the gain (~2–5×) is backed by a tool trend plus real silicon.
+
+## R4-4 · Supersaver floor vs 2 TB ZAM (check C18)
+- **The problem:** V1 says even the X9 "can AFFINITY down to 0.5–5 W", and gives 0.8 W for "reading on the train". The decided ZAM is 2 TB and never gated (Francis). At the floorplan's 0.161 W per stack in self-refresh, ZAM alone would draw 1.29 W.
+- **Proposed route (keeps every V1 and decided number):**
+  1. **Retention spec for 06E-M:** require ≥10× JEDEC retention at ≤45 °C. A laptop on battery is cool, and 06E-M is already defined as the low-leakage DRAM variant. ZAM self-refresh then falls to ~0.13 W.
+  2. **Temperature-compensated self-refresh** on top (standard in LPDDR).
+  3. **Still Kache:** in Supersaver the live working set sits in Kache's IGZO tiers, whose retention costs ~µW. ZAM then sees no traffic and stays in its deepest self-refresh.
+  4. **HWTD Supersaver mode:** only the root director core stays on, at Whisper NTV. V1's "~2–3 W typical" is the busy figure.
+- **Result:** ≈0.34 W SoC floor with ~0.16 W of margin.
+- **For Francis/coordinator:** the 06E-M retention target. This is a requirement, not a change.

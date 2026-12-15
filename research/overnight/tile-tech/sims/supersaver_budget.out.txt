@@ -1,0 +1,17 @@
+   60.0 mW  LPE Darkmont cores, mostly idle (A)
+   30.0 mW  HWTD: root director only, Whisper-class (A; V1 tile is '~2-3 W typical' when busy)
+   25.0 mW  LPNPU + GNA always-on listening (A)
+    5.0 mW  2DKR sole renderer, 0 Hz between events (A)
+   20.0 mW  Display tile, refresh-on-demand, panel self-refresh (A)
+    1.0 mW  Kache: SRAM hot tier gated, IGZO tiers in retention (A; 34 Gbit x ~1 fJ/bit/s)
+    2.0 mW  FOveros: links dark, copper wake path (V1/DEC)
+   10.0 mW  PSM/Pluton always-on (A)
+    1.8 mW  Klangkerne idle (V1 1.8 mW)
+   15.0 mW  Killer S1 Wi-Fi beacon listen (A)
+   40.0 mW  PMIC/VR quiescent + misc (A)
+  209.8 mW  subtotal without ZAM
+ZAM 8 stacks, JEDEC-rate self-refresh         :  1288.0 mW -> SoC  1497.8 mW  OVER
+ZAM + temp-compensated SR at <=45 C (2x)      :   644.0 mW -> SoC   853.8 mW  OVER
+ZAM + TCSR 4x                                 :   322.0 mW -> SoC   531.8 mW  fits 0.8 W
+ZAM + 06E-M long-retention cells 10x          :   128.8 mW -> SoC   338.6 mW  fits 0.5 W
+ZAM + 06E-M 20x                               :    64.4 mW -> SoC   274.2 mW  fits 0.5 W

@@ -13,7 +13,7 @@ The 13-tile "no latency" list in [TILE-NUMBERS](TILE-NUMBERS.md) came from spec 
 | Compute (Solar Eclipse, Venusmont) | "sub-100ns arbitration latency"; Venusmont "Per-core <1ns gate transition" | CPU/SolarEclipse, CPU/Venusmont |
 | Elementalist | "<2 ns" tile-to-tile; Kache "~8 ns" | GPU/Elementalist |
 | HNPU | "~0.5–1.2 ms per frame (independent of GPU load)" (XeSS 5.0) | Tile/HNPU |
-| I/O | "Klangkerne QoS keeps audio latency locked at <1 ms regardless of downstream congestion." | Tile/IO |
+| I/O | PCIe / storage | PCIe 7.0, NVMe 3.0 ~24 GB/s | **Device→host 64 B DMA read round trip: 547 ns median, 573 ns p99 (Xeon E5, measured; [pcie-bench](https://www.cl.cam.ac.uk/research/srg/netos/projects/pcie-bench/neugebauer2018understanding-slides.pdf)) · NAND 4K QD1 read ~30 µs class (a reader's 120–140 MB/s on WD SN8100, weak source)** | measured RTT; QD1 from throughput | G / S |
 | Killer S1 | "<30ms" gaming latency; "~8ms" single path; BT "<2ms" overhead | Tile/KillerS1 |
 | LP Island (Lunar Eclipse, Darkmont) | "<1ns clock-gate and power-gate transitions." | CPU/LunarEclipse, CPU/Darkmont |
 
@@ -65,3 +65,9 @@ G = grounded in measured precedent. S = a derivation that rests on a stated assu
 1. **Kache "~8 ns".** A 24 MB L3 at 6 GHz lands near 9–10 ns on precedent, so V1's 8 ns reads most naturally as Kache's own access time once the L3 lookup misses. Full core-to-Kache is then ~17–18 ns, which is still 4× faster than DDR5's ~70 ns and ~17× faster than B580 VRAM. This is a strong figure as either reading.
 2. **ZAM vs GPU VRAM.** On-package ZAM at ~60–80 ns is about 4–5× faster than discrete-GPU VRAM (~300 ns, measured on B580). This is a natural strength for V1's unified-memory story.
 3. **Display.** At 16K@1200 a line is ~96 ns, so the no-MUX hop of under 1 ns is below 1% of a line. V1's "no added latency" holds at line level.
+
+## Round 19 web check of the S rows
+
+- **I/O:** promoted to G for the PCIe round trip (measured 547 ns median). The NAND QD1 figure stays S, because the only number found is a reader comment.
+- **PSM:** no published latency found for hardware ECDSA P-256 signing (OpenTitan's paper gives only a speedup), so the 0.1–1 ms on-tile target stays S. The measured 200 ms discrete-TPM median stands.
+- **GPU L2:** Chips and Cheese gives no ns figure for B580 L2, so no L2 row was added. The E1080 L1 and ZAM rows stand as written.

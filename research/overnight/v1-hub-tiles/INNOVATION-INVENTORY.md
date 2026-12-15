@@ -13,7 +13,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 
 ## Summary
 
-**Web check (Round 18):** the 23 "no precedent" items were checked in [FIRSTS-CHECK](FIRSTS-CHECK.md). 6 hold as firsts, 7 are firsts in form, 4 have real precedent (V1 extends them), and 6 are names or terms. The precedent cells below are updated and marked [web-checked].
+**Web check (Round 18):** the 23 "no precedent" items were checked in [FIRSTS-CHECK](FIRSTS-CHECK.md). 6 hold as firsts, 8 are firsts in form, 4 have real precedent (V1 extends them), and 5 are names or terms. The precedent cells below are updated and marked [web-checked].
 
 
 - **196 items** across 24 groups.
@@ -148,7 +148,7 @@ Overnight research (not V2). Every named technology or innovation that the V1 Ev
 | 13 | Persistent Hierarchy Residency | discards missing rays in-cache. Persistent Hierarchy Residency pins static geometry across frames. And the Photonic Ray Mesh lets four tiles trade ray and node work as one engine over the photonic fabric. | `Intel/Eventide/GPU/Elementalist/` | BVH caching across frames (research) |  |
 | 14 | Free Motion Vectors | Free Motion Vectors: RTU5 traversal already computes high-precision hit distance per ray for BVH4. Retaining that | `Intel/Eventide/GPU/Elementalist/` | motion vectors from RT/rasterizer | TT X2 |
 | 15 | SH Probe Resolver | SH Probe Resolver: Fixed-function spherical-harmonic matrix multiply for irradiance-probe evaluation — a | `Intel/Eventide/GPU/Elementalist/` | DDGI probes (NVIDIA RTXGI) |  |
-| 16 | Silhouette Fixed Resolver | Silhouette Fixed Resolver: Closed-form geometric term for contact shadows and silhouette softening at flagged edges | `Intel/Eventide/GPU/Elementalist/` | V1 term; not searched |  |
+| 16 | Silhouette Fixed Resolver | Silhouette Fixed Resolver: Closed-form geometric term for contact shadows and silhouette softening at flagged edges | `Intel/Eventide/GPU/Elementalist/` | first in form; lineage: US 8,200,041 hardware silhouette detection [web-checked] |  |
 | 17 | GI-Proxy Decimated BLAS | GI-Proxy Decimated BLAS: A coarse, decimated proxy tree for multi-bounce indirect rays — which don't need | `Intel/Eventide/GPU/Elementalist/` | proxy geometry for GI (Lumen surface cache) |  |
 | 18 | Smart Memory Tiling | Smart Memory Tiling automatically pins frequently-accessed texture mipmap levels and shader constants in Kache Kore, ensuring that bandwidth-critical data stays on-package. | `Intel/Eventide/GPU/Elementalist/` | NUMA page placement | MT C5 |
 | 19 | VRV1/VRV2 VR codec blocks on every tile | VR-native output hardware (VRV1/VRV2 codec blocks) ships on every Elementalist tile — the first Arc generation designed around native VR from the silicon up. | `tile-catalog.js` | VR wireless codecs (Quest Link, VirtualLink) | TT B2' |

@@ -7,7 +7,7 @@ Research only, not V2. Everything below is about the V1 product as written on ma
 - V1's numbers are **internally consistent where they are generated**. All 107 SKU pages rebuild exactly from the model; headline = table on 5 of 5 arithmetic checks, and tile counts match.
 - The conflicts sit **between pages**: overview vs SKU GPU models (H1), family text vs SKU core counts (H5), and lineup vs SKU clocks (reconciled as sustained vs rated).
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
-- **25 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
+- **27 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
 - **53 open questions**: 5 are already settled in V2 (status from notes; the coordinator verifies).
 - **Real-world checks R1–R26** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
 
@@ -83,7 +83,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 
 - **Hero numbers** (`skus/hero-numbers.md`): the 6 family flagships side by side, with one hero line each against today's parts.
 - **Second verbatim sweep** (`gpu/09-second-sweep.md`): every number on the CPU/GPU/Family/TD pages is cross-checked except 2, and both are resolved there. Starting from the real B580, V1's own XMX5 multipliers rebuild 9.22 vs 9.635 TOPS/unit. Xe5 L1 at 192 KB is below the real Xe2's 256 KB; this is already settled in V2 at 1 MB.
-- **Extend ledger** (`EXTEND-LEDGER.md`): all 25 Extend openings, ranked. 5 are settled in V2, 1 is open, 4 are partly touched and 15 are uncovered. The V2 status comes from memory notes; the coordinator verifies it in the morning.
+- **Extend ledger** (`EXTEND-LEDGER.md`): all 27 Extend openings, ranked. 5 are settled in V2, 1 is open, 4 are partly touched and 17 are uncovered. The V2 status comes from memory notes; the coordinator verifies it in the morning.
 - **SPE AVX-512** (`cpu/10-spe-avx512-flops.md`): X9 has 16.6–66.4 TFLOPS FP32, depending on the FMA port count (OQ 53). "Server Farm" is Backed on any reading.
 - **TD impact numbers** (`technology/td-impact-bases.md`): +48% PPW ≈ half the work moved to efficient classes. 97% retention ≈ a 9% power trim. −34% now has a named metric, Time Below Base: transients make up ~1/3 of reactive throttle time and are removed by <100 ns migration.
 - **Druid PPW** (`gpu/10-druid-ppw.md`): D390 has 2.24× the FP32 of the real Arc B390 (R25). So +58% (full load) and 2.56× (efficiency peak) are two operating points.

@@ -38,7 +38,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 **Flagship headline items.** These are narrow in reach, so they don't rank high on value, but they are the biggest X9 stories:
 - **A4 + PW2** on-package 48 V with Intel DrGaN: ~84 balls vs ~5,000; ~99 W saved at 2 kW.
 - **H1** ZAM row-grain activation: ~36 W at 2 kW.
-- **C1** LLM context engine on Kache: 289 → 1,240 tok/s.
+- **C1** KV eviction + Kache placement on top of the kept XMX5 paged FP4 KV engine: 732 → 1,500 tok/s (2.05×, round 18 re-run).
 
 ## Value view (cost-weighted)
 
@@ -67,8 +67,8 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 21 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | r7,r12 | 2.5 | 4 | 1.0 | 0.8 | 1.33 | N |
 | 22 | ST1 | Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
 | 23 | C6=G1+N1 | Dual-frequency GNSS + NR-NTN satellite messaging | r1,r9 | 3.5 | 5 | 2.0 | 0.9 | 1.31 | N |
-| 24 | C1(+H4) | KV placement in Kache gain-cell tiers on top of the kept paged-KV engine | r1,r3 | 4.2 | 4.5 | 1.5 | 0.6 | 1.26 | E |
-| 25 | ST3 | Battery-backed persistence domain | r10 | 2.5 | 5 | 1.0 | 0.6 | 1.25 | N |
+| 24 | ST3 | Battery-backed persistence domain | r10 | 2.5 | 5 | 1.0 | 0.6 | 1.25 | N |
+| 25 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | r1,r3,r18 | 3.4 | 4.5 | 1.5 | 0.7 | 1.19 | E |
 | 26 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | r14 | 2.0 | 5 | 1.0 | 0.7 | 1.17 | N |
 | 27 | XB1 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | r14 | 3.0 | 5 | 1.5 | 0.7 | 1.17 | E |
 | 28 | PW3+PW4 | Charge-aware AFFINITY + bypass charging | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
@@ -116,10 +116,10 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 9 | A2 | Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs) | 2.25 |
 | 10 | ST1 | Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs | 2.00 |
 | 11 | P1 | PSM memory integrity + anti-replay | 2.00 |
-| 12 | C1(+H4) | KV placement in Kache gain-cell tiers on top of the kept paged-KV engine | 1.89 |
-| 13 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | 1.88 |
-| 14 | MF4 | Signed RMA black box in MRAM over CSME out-of-band | 1.80 |
-| 15 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) | 1.80 |
+| 12 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | 1.88 |
+| 13 | MF4 | Signed RMA black box in MRAM over CSME out-of-band | 1.80 |
+| 14 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) | 1.80 |
+| 15 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | 1.78 |
 | 16 | XB1 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | 1.75 |
 | 17 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | 1.60 |
 | 18 | H1 | ZAM row-grain activation | 1.60 |

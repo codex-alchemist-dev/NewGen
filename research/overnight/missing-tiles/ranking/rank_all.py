@@ -4,7 +4,7 @@ Merged duplicates are listed under one row."""
 rows=[
 ("A4+PW2","On-package 48 V power delivery with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
 ("B1","Memory tagging in ECC bits","r1",4.8,6,1.0,0.9),
-("C1(+H4)","KV placement in Kache gain-cell tiers on top of the kept paged-KV engine","r1,r3",4.2,4.5,1.5,0.6),
+("C1(+H4)","KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18)","r1,r3,r18",3.4,4.5,1.5,0.7),
 ("H1","ZAM row-grain activation","r3",4.0,3,1.5,0.8),
 ("C2","PQC engine in the PSM","r1",4.4,6,1.0,0.9),
 ("A3+MF1","Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests","r1,r13",3.9,6,1.5,0.9),

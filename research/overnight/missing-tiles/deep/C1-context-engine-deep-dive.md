@@ -30,3 +30,19 @@ Upper-bound numbers: they assume decode is purely memory-bound at the full 6 TB/
 
 ## Pairing with C5 (ZAM logic-layer PIM), from pim_model.out
 For 70B at 128k (with C1 already applied), decode reads ~37 GB per token, ~162 tok/s at ZAM's 6 TB/s. If the ZAM logic layer runs the GEMV at internal bank bandwidth of 2-8× the external figure (the range HBM-PIM/AiM-style bank parallelism targets; S for ZAM), the same decode reaches ~320-1,290 tok/s. C1 fixes long context, C5 fixes big models; together they cover both axes of on-device LLMs.
+
+## Re-run against the kept XMX5 baseline (round 18, Dec 16)
+Model: `round18/c1_rerun.py` → `round18/c1_rerun.out`. The table above credited C1 with FP16 → 4-bit, but the kept Elementalist XMX5 engine (xmx5.md: hardware-paged KV cache + FP8/FP4 KV quantisation; weight streams bypass caches) already does that. Baseline is now paged FP4 KV in ZAM. C1 adds only importance eviction, KV-page placement in the Kache gain-cell tiers, and the refresh governor.
+
+| 8B @128k (ZAM 6 TB/s, V1) | tok/s | mJ/token | vs kept |
+|---|---|---|---|
+| Kept XMX5 (paged FP4 KV in ZAM) | 732 | 84 | 1.00× |
+| + eviction only (keep 20 %) | 1,240 | 50 | 1.69× |
+| + Kache placement only (Kache ≥10 TB/s) | 1,500 | 49 | 2.05× |
+| C1 full (evict + Kache) | 1,500 | 42 | 2.05× (weights-bound) |
+
+70B @128k: 132 → 171 tok/s (1.30×). At 32k the gain is 1.26× (8B) and 1.07× (70B).
+
+**New finding (X9 V2, ZAM pool ~42 TB/s):** kept baseline 5,126 tok/s. Moving the *whole* FP4 KV into Kache is a loss unless Kache reaches ~24 TB/s (0.47× at 10 TB/s). With 20 % eviction it is 10,500 tok/s (2.05×). So the placement rule must be bandwidth-balanced: the engine splits KV pages between Kache and ZAM so both read in parallel, not "all KV into Kache". Kache's bandwidth is still not on any V1 page; floorplan-x9.md budgets ~10 TB/s of fabric for it.
+
+**Trade-off, up front:** the kept XMX5 rule keeps weights out of Kache so games keep it. KV pages in the gain-cell tiers do take Kache capacity (0.84 GB for 8B @128k after eviction, of ~12 GB IGZO room on 4 GB families). HWTD/AFFINITY would shrink the LLM's Kache budget while a game runs. Core 500 low (0.5 GB SRAM, ~1.5 GB IGZO) holds only the evicted 8B context.

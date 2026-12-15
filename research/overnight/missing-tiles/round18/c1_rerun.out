@@ -1,0 +1,48 @@
+| Model, ctx | Case | KV GB | where KV lives | Kache TB/s | tok/s | mJ/token | x vs kept |
+|---|---|---|---|---|---|---|---|
+| 8B GQA 32k | kept XMX5 (paged FP4 KV in ZAM) | 1.05 | ZAM | - | 1188 | 51.7 | 1.00 |
+| 8B GQA 32k | C1a eviction only (keep 20%) | 0.21 | ZAM | - | 1425 | 43.1 | 1.20 |
+| 8B GQA 32k | C1b Kache placement only | 1.05 | Kache | 4 | 1500 | 42.9 | 1.26 |
+| 8B GQA 32k | C1b Kache placement only | 1.05 | Kache | 10 | 1500 | 42.9 | 1.26 |
+| 8B GQA 32k | C1b Kache placement only | 1.05 | Kache | 16 | 1500 | 42.9 | 1.26 |
+| 8B GQA 32k | C1 full (evict 20% + Kache) | 0.21 | Kache | 4 | 1500 | 41.3 | 1.26 |
+| 8B GQA 32k | C1 full (evict 20% + Kache) | 0.21 | Kache | 10 | 1500 | 41.3 | 1.26 |
+| 8B GQA 32k | C1 full (evict 20% + Kache) | 0.21 | Kache | 16 | 1500 | 41.3 | 1.26 |
+| 8B GQA 128k | kept XMX5 (paged FP4 KV in ZAM) | 4.19 | ZAM | - | 732 | 83.9 | 1.00 |
+| 8B GQA 128k | C1a eviction only (keep 20%) | 0.84 | ZAM | - | 1240 | 49.5 | 1.69 |
+| 8B GQA 128k | C1b Kache placement only | 4.19 | Kache | 4 | 954 | 48.7 | 1.30 |
+| 8B GQA 128k | C1b Kache placement only | 4.19 | Kache | 10 | 1500 | 48.7 | 2.05 |
+| 8B GQA 128k | C1b Kache placement only | 4.19 | Kache | 16 | 1500 | 48.7 | 2.05 |
+| 8B GQA 128k | C1 full (evict 20% + Kache) | 0.84 | Kache | 4 | 1500 | 42.5 | 2.05 |
+| 8B GQA 128k | C1 full (evict 20% + Kache) | 0.84 | Kache | 10 | 1500 | 42.5 | 2.05 |
+| 8B GQA 128k | C1 full (evict 20% + Kache) | 0.84 | Kache | 16 | 1500 | 42.5 | 2.05 |
+| 70B GQA 32k | kept XMX5 (paged FP4 KV in ZAM) | 2.62 | ZAM | - | 159 | 385.2 | 1.00 |
+| 70B GQA 32k | C1a eviction only (keep 20%) | 0.52 | ZAM | - | 169 | 363.8 | 1.06 |
+| 70B GQA 32k | C1b Kache placement only | 2.62 | Kache | 4 | 171 | 363.2 | 1.07 |
+| 70B GQA 32k | C1b Kache placement only | 2.62 | Kache | 10 | 171 | 363.2 | 1.07 |
+| 70B GQA 32k | C1b Kache placement only | 2.62 | Kache | 16 | 171 | 363.2 | 1.07 |
+| 70B GQA 32k | C1 full (evict 20% + Kache) | 0.52 | Kache | 4 | 171 | 359.4 | 1.07 |
+| 70B GQA 32k | C1 full (evict 20% + Kache) | 0.52 | Kache | 10 | 171 | 359.4 | 1.07 |
+| 70B GQA 32k | C1 full (evict 20% + Kache) | 0.52 | Kache | 16 | 171 | 359.4 | 1.07 |
+| 70B GQA 128k | kept XMX5 (paged FP4 KV in ZAM) | 10.49 | ZAM | - | 132 | 465.8 | 1.00 |
+| 70B GQA 128k | C1a eviction only (keep 20%) | 2.10 | ZAM | - | 162 | 379.9 | 1.23 |
+| 70B GQA 128k | C1b Kache placement only | 10.49 | Kache | 4 | 171 | 377.7 | 1.30 |
+| 70B GQA 128k | C1b Kache placement only | 10.49 | Kache | 10 | 171 | 377.7 | 1.30 |
+| 70B GQA 128k | C1b Kache placement only | 10.49 | Kache | 16 | 171 | 377.7 | 1.30 |
+| 70B GQA 128k | C1 full (evict 20% + Kache) | 2.10 | Kache | 4 | 171 | 362.3 | 1.30 |
+| 70B GQA 128k | C1 full (evict 20% + Kache) | 2.10 | Kache | 10 | 171 | 362.3 | 1.30 |
+| 70B GQA 128k | C1 full (evict 20% + Kache) | 2.10 | Kache | 16 | 171 | 362.3 | 1.30 |
+
+Core 500 low: IGZO room 1.5 GB | 8B 128k FP4 KV 4.19 GB full -> no; 20% keep 0.84 GB -> fits; 70B 128k 20% 2.10 GB -> no
+Core 500 top: IGZO room 9.0 GB | 8B 128k FP4 KV 4.19 GB full -> fits; 20% keep 0.84 GB -> fits; 70B 128k 20% 2.10 GB -> fits
+Core i500/Ultra/X9: IGZO room 12.0 GB | 8B 128k FP4 KV 4.19 GB full -> fits; 20% keep 0.84 GB -> fits; 70B 128k 20% 2.10 GB -> fits
+
+X9 V2 (ZAM 42 TB/s pool), 8B 128k:
+  kept baseline 5126 tok/s
+  Kache 10 TB/s keep 100%: 2384 tok/s (0.47x)
+  Kache 10 TB/s keep 20%: 10500 tok/s (2.05x)
+  Kache 16 TB/s keep 100%: 3815 tok/s (0.74x)
+  Kache 16 TB/s keep 20%: 10500 tok/s (2.05x)
+  Kache 30 TB/s keep 100%: 7153 tok/s (1.40x)
+  Kache 30 TB/s keep 20%: 10500 tok/s (2.05x)
+  eviction only in ZAM: 8680 tok/s (1.69x)

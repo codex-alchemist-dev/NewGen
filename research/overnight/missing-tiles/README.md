@@ -81,3 +81,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round19/`: Atom Ultra 9 599HF day-in-the-life energy budget (`day_model.py`, `30-ATOM-ULTRA-DAY-IN-THE-LIFE.md`); brief consistency log in `round18/29-BRIEF-CONSISTENCY.md`.
 - `round20/`: Core Ultra 9 594H laptop day budget (`laptop_day_model.py`, `31-CORE-ULTRA-LAPTOP-DAY.md`).
 - `round21/`: X9 599HKX laptop day on battery (`x9_day_model.py`, `32-X9-LAPTOP-DAY.md`).
+- `round22/`: X7 579HKX docked workstation day (`x7_dock_model.py`, `33-X7-DOCKED-WORKSTATION-DAY.md`).

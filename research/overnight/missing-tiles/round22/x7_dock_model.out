@@ -1,0 +1,28 @@
+## X7 579HKX docked day (render 3.0 h, build 2.0 h, serve 3.0 h, office 4.0 h, sleep 12.0 h)
+| Activity | W | kWh | share |
+|---|---|---|---|
+| render | 1100 | 3.30 | 50% |
+| serve | 750 | 2.25 | 34% |
+| build | 400 | 0.80 | 12% |
+| office | 45 | 0.18 | 3% |
+| sleep | 1 | 0.01 | 0% |
+| **Total package** | | **6.54** | |
+
+LLM serving 70B INT4, batch 32, 8k ctx: weights 35 GB + KV 21.0 GB per step; ZAM 15.9 TB/s
+  kept XMX5 baseline: 3.52 ms/step -> 9,090 tok/s (1.0x); same tokens cost 2.25 kWh
+  +C1 eviction + Kache: 2.20 ms/step -> 14,537 tok/s (1.6x); same tokens cost 1.41 kWh
+  +C5 ZAM-base-die GEMV: 1.32 ms/step -> 24,261 tok/s (2.7x); same tokens cost 0.84 kWh
+  +C1+C5: 0.69 ms/step -> 46,519 tok/s (5.1x); same tokens cost 0.44 kWh
+
+| Proposal | kWh/day | % of day |
+|---|---|---|
+| C1+C5 KV eviction/Kache placement + ZAM-base-die GEMV, same tokens served (S for C5) | -1.810 | -27.7% |
+| PW2+A4 DrGaN stages in the 48 V on-package chain (R11) | -0.323 | -4.9% |
+| H1 ZAM row-grain activation (R4) | -0.162 | -2.5% |
+| A4 burst schedule-aware regulators, +2.5-8 % V8 burst -> ~5 % less build energy (loops) | -0.040 | -0.6% |
+| PH1-Z(a) 06E-M >=10x retention in docked sleep (1 TB) | -0.007 | -0.1% |
+| **All** | **-2.34** | -35.8% |
+
+ZAM I/O energy in the day: 0.87 kWh (13%).
+X7 1,100 W: PW2 frees 54 W of conversion heat, H1 frees 30 W of ZAM power -> 85 W (7.7% of the ceiling) back to CPU/GPU
+X9 2,000 W (floorplan: ZAM 20 TB/s): PW2 frees 99 W of conversion heat, H1 frees 38 W of ZAM power -> 137 W (6.9% of the ceiling) back to CPU/GPU

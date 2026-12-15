@@ -217,3 +217,8 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 - V1 70 Wh, Efficiency 5.7 W. Battery day 93 Wh (133 %); sleep alone is 19.4 Wh (28 %) because 2 TB ZAM self-refresh draws 1.29 W, 2.6× V1's 0.5 W Supersaver floor. Lid-closed: ~2.3 days to empty, ~22 days with route (a).
 - PH1-Z (a) (06E-M ≥10× retention + temperature-compensated refresh, all data kept; fits "Stacks are never gated (Francis): DVFS keeps the full capacity" as written) saves 17.4 Wh (−25 %). All proposals −29 %.
 - New flag: floorplan ZAM idle 0.80 W × 8 = 6.4 W exceeds V1's 5.7 W Efficiency package. Needs a low-power active idle on battery (stacks stay powered), or V1's 5.7 W excludes memory (open).
+
+## Round 22: X7 579HKX docked workstation day (round22/33-X7-DOCKED-WORKSTATION-DAY.md)
+- V1 X7 ceiling is 1,100 W docked (2 kW is X9). Day: render 3 h at 1.1 kW, build 2 h, 70B serving 3 h (batch 32, 8k), office 4 h → 6.5 kWh package.
+- All proposals −36 %: C1 + C5 on serving −28 % (9,090 → 46,519 tok/s, 5.1×; C1 alone 1.6×), PW2 + A4 −4.9 %, H1 −2.5 %. Heat freed at the ceiling: X7 85 W (7.7 %), X9 137 W (6.9 %).
+- Rendering (half the day) has no proposal here; it belongs to Elementalist V2.

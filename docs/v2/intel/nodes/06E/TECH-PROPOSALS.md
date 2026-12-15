@@ -40,10 +40,12 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 
 **Numbers.**
 - Source (Razor, MICRO 2003): 192 of 2,408 flops were converted, about 8%. Power overhead in error-free operation was 3.1%. Average energy saving was 42.4% at fixed energy-optimal voltages, and 41.0% under dynamic voltage scaling. The DVS controller targeted a 1.5% error rate.
-- Throughput cost (derived): cost ≈ error rate × replay cycles per error. At a 1.5% error rate and a 3-cycle replay (assumed, not sourced), throughput loses about 4.5%. The IPC budget cannot count that as a gain. Edge Verify is an energy lever. It helps the IPC claim only if the error rate stays under about 0.5%.
+- Throughput cost (derived): cost ≈ error rate × replay cycles per error. At a 1.5% error rate and a 3-cycle replay (assumed, not sourced), throughput loses about 4.5%. The IPC budget cannot count that as a gain. Edge Verify is an energy lever, so it runs only in the near-threshold efficiency mode and is off at the IPC operating point (see Mode below).
 - The 42% saving is measured on a 2003 processor. It is a precedent, not a 06E number.
 
 **Based on.** Razor (Ernst et al., MICRO 2003). Intel's wide-voltage IA-32 processor with near-threshold operation (ISSCC 2012, DOI 10.1109/ISSCC.2012.6176932).
+
+**Mode.** Edge Verify has two modes. In the near-threshold efficiency state it is on, and the core trades the replay cost for energy. At the IPC operating point it is off, so the replay cost never touches the +22% IPC claim. The mode switch belongs to the per-island state machine, so it follows the same state that picks the cluster voltage.
 
 **Open.** The replay cost for the 06E pipeline is not measured. Hold time on the shadow latch needs the 06E corner data. The error rate at the 06E efficiency voltage is not known.
 

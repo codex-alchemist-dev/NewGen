@@ -40,6 +40,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Model intent | `skus/model-intent-notes.md` | the generator's own comments on intent; explains TD-6, H4, TD-12 |
 | SKU matrix | `skus/sku-matrix.md`, `.csv` | 47 columns × 107 SKUs |
 | RAM ladder | `skus/ram-ladder.md` | ZAM / DDR6 / LPDDR6X capacity and bandwidth per tier × suffix; RM-1…RM-5 |
+| Naming story | `skus/naming-story.md` | SKU naming scheme pitch + backing; Extend openings (bare X, Ultra HKX, foldable, V8 on locked) |
 | Thread Director + AFFINITY | `technology/thread-director-affinity.md` | TD data sheet, latency ladder, MESH/BVH vs tiers, AFFINITY bands across 3 sources, TD-1…TD-12 |
 | TD story | `technology/td-story.md` | TD / AFFINITY pitches verbatim + backing, Backed / Extend |
 | Die-map | `die-map/die-map.md`, `die-map-areas-table.md`, `.csv` | tile list rule, rendered mm² per tile for all 107 SKUs, package fit, DM-1…DM-10 |

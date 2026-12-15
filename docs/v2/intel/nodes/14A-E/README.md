@@ -12,7 +12,7 @@ Labels used below:
 
 - **[GROUNDED]** Intel's public material names **14A** (risk production 2027, first node with High-NA EUV, PowerDirect backside power, "RibbonFET 2" with four stacked nanosheets). Source: Tom's Hardware, Intel 14A coverage (2026).
 - **[GROUNDED]** Intel 14A: 1.3x transistor density over 18A; 15–20% perf/W over 18A, or up to 35% lower power at the same performance; three standard-cell library heights; a wider Vt range.
-- **[GROUNDED, not found]** I found **no public Intel source for "14A-E"** in the Intel 18A, 18A-P, 18A-PT and 14A pages I read. The "extended yield variant with wider design rules" description is NewGen's own (V1 Eventide page). Treat every 14A-E number as NewGen's extrapolation until Intel publishes one.
+- **[CORRECTED Dec 15]** 14A-E is Intel's real variant (Francis: "literally those nodes"). Intel-side coverage (Wccftech, citing Ann Kelleher at SPIE 2024) gives 14A-E about **+5% performance over 14A**, with 14A-E targeted for 2027. The earlier line that no public source exists was wrong. 14A-P did not turn up in public material I searched; treat it as unverified until a source is found.
 
 ## 2. Precedent that the model can be checked against
 
@@ -118,3 +118,41 @@ Francis's direction: in V2, anything can stack through Foveros 2.0 across nodes,
 - **Role 3: logic-on-logic cap.** A 14A-E tile can carry a stacked 04A or 06E tile on top, but the bond pitch and thermal limits (§6, S3) become the binding constraint. Must come true: a stacked-die thermal budget for a 14A-E base die, which is not yet modelled. Micron notes the base die is typically the hottest part of the stack, which is a real constraint.
 
 Downstream: the X9 floorplan and the Klangkerne and ZAM stack pages should show the stacking direction (which tile is the base), since the footprint is set by the base die (fp.py already models stacked tiles as footprint = top logic die).
+
+## 11. Re-anchored numbers (coordinator decision, Dec 15)
+
+Decision: **re-anchor** to Intel's published 14A figures instead of keeping NewGen extrapolations. 14A-E is Intel's node, so its numbers should come from Intel, with a stated haircut for the E variant's relaxed rules. Francis: 14A-E is cheap and reliable, and we place no important or size-scaling tiles on it. The method below supersedes the 16x / 4.4x / 0.22 values in §3 once approved.
+
+### Method
+
+1. **Logic density, 14A = 1.3 x 18A.** Grounded: Intel, 14A is 1.3x transistor density over 18A (Tom's Hardware, Intel 14A coverage).
+2. **Logic density, 18A vs 22 nm.** **Not published by Intel** (Intel and TSMC have not disclosed MTr/mm² for 18A in the sources I read). This is the single open input. Working value: **18A logic = 12x vs 22 nm (ASSUMPTION, to be confirmed).**
+3. **14A-E logic = 14A x (1 - h).** Haircut h for the relaxed rules is an assumption: **h = 10%**.
+   - 14A = 1.3 x 12 = 15.6x
+   - 14A-E = 15.6 x 0.90 = **14.0x** (provisional; replaces 16x)
+   - Coordinator's expectation was about 15x. 14.0x is within range; the gap is set by h.
+4. **SRAM.** Keep **4.4x** (the 18A HD cell, 0.021 µm² vs 0.092 µm² at 22 nm). Intel has not published a 14A cell area (grounded: no source found). A relaxed-rules cell would be larger, so 4.4x is optimistic; keep it and flag it until a 14A-E cell is published.
+5. **Switching energy from Intel's perf/W claims.**
+   - 14A vs 18A: "over 15% performance per watt" (grounded, Kelleher SPIE 2024). Energy at iso-perf factor = 1/1.15 = **0.87x of 18A**.
+   - 14A-E vs 14A: "another 5%" performance (grounded). Treated as ~5% perf/W for the energy factor (ASSUMPTION): 0.95x.
+   - 14A-E energy factor = E(18A) x 0.87 x 0.95 = **0.83 x E(18A)**.
+   - E(18A) vs 22 nm is **not published** (open input). The old model value of 0.22 for 14A-E implies E(18A) = 0.22 / 0.83 = 0.27 vs 22 nm. **Keep 0.22 as provisional** until E(18A) is set.
+
+### Table (re-anchored)
+
+| Factor | Old (model, §3) | Re-anchored | Basis |
+|---|---|---|---|
+| Logic density vs 22 nm | 16x | **14.0x** | 1.3 x 18A (12x assumed) x 0.90 |
+| SRAM density vs 22 nm | 4.4x | 4.4x (kept) | 18A HD cell; no 14A cell published |
+| Switching energy vs 22 nm | 0.22 | 0.22 (provisional) | 0.83 x E(18A); E(18A) unpublished |
+
+### Open inputs (for the coordinator)
+
+- 18A absolute logic density vs 22 nm (assumed 12x).
+- 18A absolute switching-energy factor vs 22 nm (implied 0.27 by the old 0.22).
+- Haircut h for 14A-E relaxed rules (assumed 10%).
+- 14A-P: not found in public material; do not cite until a source is found.
+
+### Downstream
+
+Logic area at 14.0x vs 16x: logic tiles grow by 16/14 = **+14%** (smaller than the +33% for a drop to 12x). The PHY and analog stay on the non-scaling rule (§4). Update fp.py tiles_x9.json 14A-E row, the ZAM/I/O/Killer S1/IPU/Display area pages, and every 14A-E power number on the energy factor once E(18A) is set.

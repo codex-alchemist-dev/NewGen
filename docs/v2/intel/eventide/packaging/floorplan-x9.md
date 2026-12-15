@@ -307,3 +307,7 @@ Francis picked option 1 (ZAM at the bottom) and restored the B3 lock: E1080s at 
 B6 is 58.1 x 77.5 mm, B6c (compact: I/O + PSM above the CPUs, Killers + display on the side edges) is 58.4 x 71.3 mm.
 176 W CPU 89.2 / 89.1 C, 2 kW VC-fin dock 93.4 / 94.6 C. Details: `out/round13/README.md`.
 **LOCKED: B6c (Francis, Dec 15), 58.4 x 71.3 mm, fp.py default.**
+
+## 22. Round 14: B6c table aligned (Dec 15)
+ZAM 2 TB (256 GB/stack) idle power and PSM EGP-only applied. IPU/TD on 06E and 14A-E 14.0x were already in. 14A-E total 384 mm².
+B6c: 176 W 84.0 / 89.7 C; 2 kW 94.7 C; ZAM at 42 TB/s 98.9 C (ZAM 90.1). Details: `out/round14/README.md`.

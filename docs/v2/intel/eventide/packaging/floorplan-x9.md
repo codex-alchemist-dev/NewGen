@@ -160,3 +160,24 @@ python3 fp.py --scen none                                                  # geo
 ```
 Layouts are nested HBox/VBox containers in `fp.py` (`cand_A` … `cand_F`, `cand_Cs`). Fabric inputs are under `scenarios_x9.json` → `fabric`; photonic link constants are in `tiles_x9.json` → `photonic_link`.
 Round-3 HotSpot outputs are in `out/`. Round 1 (old A/B/C) and the ZAM-fix round-1 log are in `tool-runs/`.
+
+## 11. Round 4 (Dec 15): Francis's picks, original B and original C, tightened
+
+Francis preferred the original corner-GPU layouts (round 3's grouping cost 19–36 °C at 2,000 W). Changes made for this round:
+- **Sizes re-checked:** Xe5 logic is now 9 mm²/core at N4P (coordinator: GB202 SM ≈ 2.3 mm² × 4), L1/SLM uses the kept 1 MB/core, and the XMX5 accumulators (256 KB/core) are added. **E1080 is now 359 mm², 19.0 × 19.0 mm** (it was 300). The 512 MB stacked L3 per tile is a stacked die, so it adds no footprint.
+- **B2** (`cand_B2`): the platform row is gone. io, PSM and Killer 0 sit on the south edge under the hub; display is on the west edge and Killer 1 on the east edge. **2DKR touches Kache Kore's north face**, under the Thread Director.
+- **C2** (`cand_C2`): **one memory controller** (a 44.8 mm bar with 4 stacks on each side) in the middle band. The band's ends touch the west and east package edges, so the I/O tiles stand there rotated and the platform row is gone. **2DKR touches Kache slice 0.**
+
+Same inputs for all four (rebalanced 2,000 W, ZAM 1.2 pJ/bit, 10 fJ/bit fabric):
+
+| | Base (mm) | Gaming 175 W | CPU 175 W | 2,000 W peak | 2,000 W GPU | 2,000 W ZAM |
+|---|---|---|---|---|---|---|
+| Original B | 60.7 × 79.2 (4,809 mm²) | 81.8 | 88.3 | 139.2 | 122.3 | 102.6 |
+| **B2** | **61.1 × 75.5 (4,613 mm²)** | 82.1 | 88.6 | 139.7 | 120.0 | 101.4 |
+| Original C (split MC) | 61.0 × 74.0 (4,511 mm²) | 81.5 | 87.9 | 134.2 | 112.0 | 113.6 |
+| **C2 (one MC)** | **61.0 × 68.7 (4,189 mm²)** | 81.2 | 86.8 | 140.8 | 115.6 | 133.7 |
+
+- B2 is 4% smaller than original B at the same temperatures.
+- C2 is 7% smaller than original C and the smallest layout so far. Putting all 8 stacks in one central band between the four hot quadrants makes ZAM 20 °C hotter at 2,000 W (134 °C), and the peak rises 6.6 °C.
+- In both layouts the 2,000 W hottest spot is still the CPU tiles (119 W each). ZAM still needs the round-3 fix (chilled dock loop, ~−30 to −40 °C on ZAM).
+- Files: `out/round4/` (die maps, heat maps, HotSpot inputs per layout).

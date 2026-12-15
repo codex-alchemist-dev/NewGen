@@ -194,11 +194,41 @@ def cand_oC():
     root = V([H([quad(0, False), quad(1, True)]), band, H([quad(2, False), quad(3, True)]), PLATFORM_ROW()])
     return root, {"split_kache": 4, "split_mc": 2}
 
+# ---- Round 4 (Dec 15): Francis's favourites, original B and original C, tightened, with 2D Kanvas
+# (2DKR) abutting Kache Kore. C2 uses ONE memory controller (coordinator rule).
+def cand_B2():
+    """Central Hub, tightened (round 4): GPUs keep the corners, no separate platform row. 2DKR sits
+    under the Thread Director, touching Kache Kore's north face. Off-package I/O stays on package
+    edges: io + Killer 0 under the hub (south edge), display on the west edge, Killer 1 on the east edge."""
+    north = H([L("compute", 0), V([L("threaddirector"), L("kanvas2d")]), L("compute", 1)], align="e")
+    south = H([L("compute", 2), L("hnpu"), L("compute", 3)], align="s")
+    edge = H([L("io"), L("psm"), L("killers1", 0)], align="e")
+    centre = V([H([L("druid"), L("klangkerne")]), north, L("kachekore"), south, edge])
+    west = V([L("gpu", 0), H([L("display"), L("lpisland"), V([L("lpnpu"), L("gna")])]), L("gpu", 2)])
+    east = V([L("gpu", 1), H([V([L("mfx"), L("bionzxr")]), L("ipu", 0, True), L("killers1", 1, True)]), L("gpu", 3)])
+    return V([membank(list(range(8))), H([west, centre, east])]), {}
+
+def cand_C2():
+    """Quad Mosaic, ONE memory controller (round 4): GPU + Kache slice + compute quadrants keep the
+    corners; the middle band is one controller bar with 4 ZAM stacks on each long side. The band's
+    ends touch the west and east package edges, so the off-package I/O tiles stand there (rotated)
+    and the platform row is gone. 2DKR and the Thread Director sit on Kache slice 0."""
+    smalls = {0: [L("kanvas2d"), L("threaddirector"), L("lpnpu")], 1: [L("hnpu"), L("gna")], 2: [L("druid")], 3: [L("bionzxr")]}
+    def quad(q, mirror):
+        row = H(smalls[q])
+        kc = V([L("kachekore", q), row, L("compute", q)]) if q < 2 else V([L("compute", q), row, L("kachekore", q)])
+        return H([L("gpu", q), kc] if not mirror else [kc, L("gpu", q)])
+    left = V([L("io", 0, True), L("killers1", 0, True), L("display", 0, True), L("psm")])
+    right = V([L("killers1", 1, True), L("ipu", 0, True), L("lpisland", 0, True), L("mfx"), L("klangkerne")])
+    band = H([left, membank(list(range(8))), right])
+    return V([H([quad(0, False), quad(1, True)]), band, H([quad(2, False), quad(3, True)])]), {"split_kache": 4}
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
               "F": ("Fibre-attached memory module", cand_F),
               "oA": ("ORIGINAL Memory Spine (Kache base die, GPUs at corners)", cand_oA), "oB": ("ORIGINAL Central Hub (GPUs at corners)", cand_oB),
-              "oC": ("ORIGINAL Quad Mosaic (split MC, GPUs at corners)", cand_oC)}
+              "oC": ("ORIGINAL Quad Mosaic (split MC, GPUs at corners)", cand_oC),
+              "B2": ("Central Hub, tightened (round 4)", cand_B2), "C2": ("Quad Mosaic, one MC, tightened (round 4)", cand_C2)}
 
 # ------------------------------------------------------------------ geometry helpers
 def bbox(rs):

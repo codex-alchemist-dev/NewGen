@@ -96,9 +96,9 @@
    "parts": [
     {
      "what": "220 Xe5 cores logic (16 XVE SIMD32 = 512 lanes, 16 XMX5, 4 RTU5, 2x sampler)",
-     "logic_mm2": 1650,
+     "logic_mm2": 1980,
      "anchor": "N4P",
-     "note": "7.5 mm2 N4P per core = ~4x an RTX 5090 SM's logic"
+     "note": "9 mm2 N4P per core (coordinator Dec 15: GB202 SM ~2.3 mm2 x 4)"
     },
     {
      "what": "Register pool 2 MB/core (V2)",
@@ -107,8 +107,13 @@
      "note": "multi-ported RF cells ~2x HD SRAM area"
     },
     {
-     "what": "L1/SLM 0.5 MB/core",
-     "sram_MB": 110,
+     "what": "L1/SLM 1 MB/core (V2 kept, API audit batch 4)",
+     "sram_MB": 220,
+     "sram_cell": 1.3
+    },
+    {
+     "what": "XMX5 accumulator SRAM 256 KB/core (V2 kept)",
+     "sram_MB": 55,
      "sram_cell": 1.3
     },
     {
@@ -128,7 +133,8 @@
     "id": "grfl4",
     "name": "GRF-L4 SRAM (V2, hybrid-bonded)",
     "note": "capacity open; a full-footprint 04A SRAM die would hold ~3 GB"
-   }
+   },
+   "note_stacked": "512 MB stacked L3 per tile (V2 kept) is a stacked die like GRF-L4, so it adds no footprint here"
   },
   "kachekore": {
    "name": "Kache Kore 4 GB bLLC",

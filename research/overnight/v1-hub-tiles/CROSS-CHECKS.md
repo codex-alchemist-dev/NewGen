@@ -16,6 +16,7 @@ Verdicts are a reading of V1, not decisions. Francis decides.
 | Quantity | Values found (page → value) | Verdict |
 |---|---|---|
 | X9 total CPU cores | ThreadDirector "372 CPU Cores Orchestrated" and "All 372 cores" (day-in-the-life) · skus.json X9-599HKX rows 32+24+288+16+16 = **376** · tile-sizes.js 86/tile × 4 + 32 LP = **376** | **CONFLICT.** Only the TD page says 372. Data and geometry agree on 376. |
+| X9 CPU clocks | Hub core cards: UHP boost 6.0 GHz (V8 "10 GHz" effective) · DP 2.1 / 5.2 · SPE 1.8 / 3.6 · UHE 1.6 / 4.8 · LPE 0.8 / 3.0 GHz · skus.json X9-599HKX rows: 2.4/6, 2.1/5.2, 1.8/3.6, 1.6/4.8, 0.8/3 | OK. All boost clocks and four base clocks match; the UHP base (2.4) appears only in the data. |
 | Compute-tile core mix | tile-sizes.js "86 cores across 3 architectures" · skus.json per tile 8 UHP + 6 DP + 72 SPE = 86 | OK |
 | CPU L3 per Compute Tile | Solar Eclipse, Sunset Cove, Venusmont pages "12 MB / tile · 48 MB total" · tile-sizes.js "12MB L3 on the X-line" · **tile-catalog.js "per-tile 24MB L3 slice"** | **CONFLICT** (catalog only). |
 | LP Island L3 | Lunar Eclipse, Darkmont "8 MB (LP Island shared)" · skus.json `l3MB: 8` on every LP-only SKU | OK |

@@ -181,3 +181,15 @@ Same inputs for all four (rebalanced 2,000 W, ZAM 1.2 pJ/bit, 10 fJ/bit fabric):
 - C2 is 7% smaller than original C and the smallest layout so far. Putting all 8 stacks in one central band between the four hot quadrants makes ZAM 20 °C hotter at 2,000 W (134 °C), and the peak rises 6.6 °C.
 - In both layouts the 2,000 W hottest spot is still the CPU tiles (119 W each). ZAM still needs the round-3 fix (chilled dock loop, ~−30 to −40 °C on ZAM).
 - Files: `out/round4/` (die maps, heat maps, HotSpot inputs per layout).
+
+## 12. Round 5 (Dec 15): B3, Francis's lean
+
+B3 (`cand_B3`) is B2 with two changes. The **four E1080s are mirror-symmetric**: both side strips are forced to the same height, so GPU 0/1 and 2/3 sit at the same y. The **memory bank (two rows of 4 ZAM with the controller bar between them) moves to the bottom package edge**, Lunar Lake-style. Off-package I/O (io, PSM, Killer 0) moves to the top edge above the hub; display stays on the west edge and Killer 1 on the east edge. 2DKR still touches Kache Kore. The package is the same 61.1 × 75.5 mm (4,614 mm²).
+
+| B3 | Peak | GPU | CPU | ZAM | Kache | MC |
+|---|---|---|---|---|---|---|
+| Gaming 175 W | 81.5 | 80.0 | 81.4 | 78.9 | 81.2 | 76.7 |
+| CPU 175 W | 88.2 | 82.0 | 88.2 | 84.2 | 87.2 | 78.8 |
+| 2,000 W | 141.8 | 120.6 | 141.8 | 115.6 | 128.9 | 92.4 |
+
+Against B2: within 0.6 °C at 175 W and +2 °C peak at 2,000 W. ZAM is +14 °C at 2,000 W because the bank now sits next to the hot CPU 2/3 row and GPUs 2/3 instead of beside the cooler I/O tiles. The round-3 chilled-loop fix still applies. Files: `out/round5/`.

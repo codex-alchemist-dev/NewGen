@@ -223,12 +223,30 @@ def cand_C2():
     band = H([left, membank(list(range(8))), right])
     return V([H([quad(0, False), quad(1, True)]), band, H([quad(2, False), quad(3, True)])]), {"split_kache": 4}
 
+def cand_B3():
+    """B2 for Francis (Dec 15): the four E1080s are mirror-symmetric (both side strips forced to
+    the same height, so GPU rows line up), and the memory bank (one controller bar + 8 ZAM) moves
+    to the BOTTOM package edge, Lunar Lake-style. Off-package I/O (io, PSM, Killer 0) moves to the
+    top edge above the hub; display on the west edge, Killer 1 on the east edge. 2DKR still
+    touches Kache Kore's north face under the Thread Director."""
+    strip_h = 7.25
+    top = H([L("io"), L("psm"), L("killers1", 0)], align="s")
+    north = H([L("compute", 0), V([L("threaddirector"), L("kanvas2d")]), L("compute", 1)], align="e")
+    south = H([L("compute", 2), L("hnpu"), L("compute", 3)], align="s")
+    centre = V([top, H([L("druid"), L("klangkerne")]), north, L("kachekore"), south])
+    wstrip = H([Gap(0.01, strip_h), L("display"), L("lpisland"), V([L("lpnpu"), L("gna")])])
+    estrip = H([V([L("mfx"), L("bionzxr")]), L("ipu", 0, True), L("killers1", 1, True), Gap(0.01, strip_h)])
+    west = V([L("gpu", 0), wstrip, L("gpu", 2)])
+    east = V([L("gpu", 1), estrip, L("gpu", 3)])
+    return V([H([west, centre, east]), membank(list(range(8)))]), {}
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
               "F": ("Fibre-attached memory module", cand_F),
               "oA": ("ORIGINAL Memory Spine (Kache base die, GPUs at corners)", cand_oA), "oB": ("ORIGINAL Central Hub (GPUs at corners)", cand_oB),
               "oC": ("ORIGINAL Quad Mosaic (split MC, GPUs at corners)", cand_oC),
-              "B2": ("Central Hub, tightened (round 4)", cand_B2), "C2": ("Quad Mosaic, one MC, tightened (round 4)", cand_C2)}
+              "B2": ("Central Hub, tightened (round 4)", cand_B2), "C2": ("Quad Mosaic, one MC, tightened (round 4)", cand_C2),
+              "B3": ("Central Hub, symmetric GPUs, memory at the bottom (round 5)", cand_B3)}
 
 # ------------------------------------------------------------------ geometry helpers
 def bbox(rs):

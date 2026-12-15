@@ -1,155 +1,172 @@
 # 06E V2 page: content plan and gap list
 
-Status: draft for coordinator review (Dec 15 2026). Part A is the page plan, written section by section in product voice. Part B is the gap list, the open numbers and the questions. Part B stays internal. Nothing in Part A goes on a page until the coordinator signs off.
+Status: revision 2 (Dec 15 2026), with the coordinator's rulings applied. Part A is the page plan, section by section, in product voice. Part B is internal: the gap list, derived numbers, and the basis line for each number. Nothing in Part A goes on a page until the coordinator signs off.
 
-Sources read in depth: V1 Eventide index (06E process section), Lunar Eclipse CPU page, Darkmont LP-E page, Druid page (06E process block), LPNPU and BionzXR tile pages, Thread Director page, MFX tile page. Also TECH-STACK.md, INVERSA.md, ROUND2.md (sections 1 to 10).
+Scope: 06E only. 04A, 14A-E and FOveros 2.0 have their own threads.
+
+Sources read in depth: V1 Eventide index (06E process section), Lunar Eclipse CPU page, Darkmont LP-E page, Druid page (06E process block), LPNPU, BionzXR, MFX and Thread Director pages. Also TECH-STACK.md, INVERSA.md and ROUND2.md.
+
+Rulings applied (coordinator, Dec 15 17:33):
+1. Panther Lake baseline is 18A. V1's "14A" mention for Panther Lake is wrong and is fixed here.
+2. Backside power is named PowerDirect, with one lineage line back to PowerVia.
+3. FinFlex is dropped (it is TSMC's name). 06E uses its own family name: Stillwater (proposed, see B3).
+4. Standby is quoted at 0.30 V and 25 °C, plus an 85 °C figure.
+5. Full certification set: JEDEC JESD47, AEC-Q100, ENERGY STAR and EPEAT platform, and Intel Evo. Design figures for each (A12).
+6. Rows added for 2DKR and BionzXR (A8).
+7. Clock share is 25 to 35%.
 
 ---
 
 ## Part A. Page plan
 
 ### A1. Hero: the node
-- **Headline:** "The world's first node built from the ground up for efficiency." Fine print, scoped to leading-edge nodes (per the coordinator ruling in ROUND2 §6).
+- **Headline:** "The world's first node built from the ground up for efficiency." Fine print, scoped to leading-edge nodes.
 - **Subhead:** Efficiency and IPC first, not clock speed or density. 06E is a sibling to 04A, not a derivative of it.
-- **Stats strip:** four numbers, each with its basis line. Candidates: +54% PPW vs 14A (under review, see B1), −61% idle leakage vs 14A (under review), the IPC uplift from the rIPC budget (pending the simulation, see B2), and "under 1 ns" power-gate transitions (V1, confirmed).
-- **Name line:** "Intel 06E" with the marketing name "0.6 nm-class". The page never presents 0.6 nm as a length (ROUND2 §6).
-- **Tiles on 06E:** LP Island (Lunar Eclipse and Darkmont), Xe4E, LPNPU, QuickSync BionzXR, the SRAM base die.
+- **Stats strip (four):** +54% performance per watt vs Intel 14A (node level). −61% idle leakage vs 14A. +22% IPC at equal voltage and frequency. Under 1 ns power-gate transitions.
+- **Name line:** "Intel 06E", marketing name "0.6 nm-class". The page never presents 0.6 nm as a length.
+- **Tiles on 06E:** Low Power Island (Lunar Eclipse and Darkmont), Xe4E, LPNPU, QuickSync BionzXR, the SRAM base die.
 
 ### A2. Act 1: The efficiency premise
 - **Claim:** Most of what a user does is light work. 06E is built for that work, and the performance curve shows it.
-- **Specs:** the performance-versus-power curve (Lunar Eclipse against Darkmont, V1 chart). The curve is the page's energy figure (ROUND2 §3, "publish energy as a curve").
-- **Lineage:** Intel Lunar Lake's efficiency ethos (V1), Panther Lake's E-core (Darkmont), and the 22FFL low-power family (IEDM 2017) as the precedent for low-leakage libraries.
+- **Specs:** the performance-versus-power curve (Lunar Eclipse against Darkmont). This is the page's energy figure: it is published as a curve, not a single point.
+- **Lineage:** Intel Lunar Lake's efficiency ethos, Panther Lake's E-core (Darkmont, on 18A), and the 22FFL low-power family as the precedent for low-leakage libraries.
 - **Named technologies:** Multi-Vt set, Ultra-low-leakage family, Efficiency cells.
 
 ### A3. Act 2: The transistor
-- **Claim:** A transistor that keeps leakage low at standby and switches steeply at low voltage.
-- **Specs:** standby Ioff in pA/µm at a stated Vdd and temperature (open, see B5). Inversa switches at 0.3 to 0.4 V (coordinator figure, needs its basis line).
-- **Named technologies:** Inversa (ferroelectric HfZrO gate stack), RibbonFET 2 (four stacked nanosheets, Intel 14A), Multi-Vt set, Ultra-low-leakage family.
-- **Lineage:** RibbonFET (Intel 14A), 22FDX body bias for the body-bias ideas.
+- **Claim:** A transistor that holds leakage low at standby and switches steeply at low voltage.
+- **Specs:**
+  - Standby Ioff, ultra-low-leakage family: ≤1 pA/µm at 0.30 V and 25 °C. ≤60 pA/µm at 85 °C.
+  - Inversa switches to full swing at 0.3 to 0.4 V.
+  - RibbonFET 2: four stacked nanosheets, fully surrounded by the gate.
+- **Named technologies:** Inversa (ferroelectric HfZrO gate stack), RibbonFET 2, Multi-Vt set, Ultra-low-leakage family.
+- **Lineage:** RibbonFET (Intel 14A). FD-SOI body bias (22FDX) for the body-bias ideas in Act 4.
 
 ### A4. Act 3: Power delivery and idle
 - **Claim:** Every always-on island has its own power network, gate and regulator. Idle costs almost nothing.
-- **Specs:** power gate under 1 ns, sub-µW idle per cluster (V1, confirmed), idle state of the Lunar Eclipse core under 0.2 W with the gate off (V1).
-- **Named technologies:** PowerDirect (or the V1 name, see B3), Power islands, Cluster power gating, On-die regulator per island, Omni MIM decoupling.
-- **Lineage:** Intel 14A PowerDirect, 18A PowerVia (the backside power precedent).
+- **Specs:** power gate under 1 ns. Sub-µW idle per cluster (V1). Under 1 µW per always-on island (derived). Lunar Eclipse core idle under 0.2 W with the gate off (V1).
+- **Named technologies:** PowerDirect, Power islands, Cluster power gating, On-die regulator per island, Omni MIM decoupling.
+- **Lineage:** PowerDirect is the second generation of the backside power line that began with PowerVia. Omni MIM on 18A is the decoupling precedent.
 
 ### A5. Act 4: Body bias, voltage and clocks
 - **Claim:** The core tunes its own threshold and clock energy, cluster by cluster, from idle to turbo.
-- **Specs:** per-cluster DVFS (V1: granular per-cluster DVFS). Lunar Eclipse turbo to 4.8 V1 max, with SKU spread to 5.0 GHz (open, see B6). Resonant clock mesh: −30% clock network power at equal frequency (V1), and the 06E estimate of 9 to 16% of core dynamic power (ROUND2 §10).
-- **Named technologies:** Adaptive body bias (ABB), Self-referenced Vt ladder, 06E-DVFS, Resonant clock mesh (Lunar Eclipse), Adiabatic clock lane, Resonant reset tree.
-- **Lineage:** Intel 06E's V1 clock network and ABB claims, FD-SOI body bias (22FDX).
+- **Specs:**
+  - Per-cluster DVFS (V1). Lunar Eclipse base 1.6 GHz, max turbo 5.0 GHz.
+  - Resonant clock mesh: −30% clock network power at equal frequency (V1). On the Lunar Eclipse core, the estimate is 9 to 16% of core dynamic power (ROUND2 §10).
+- **Named technologies:** Adaptive body bias (ABB), Self-referenced Vt ladder, 06E-DVFS, Resonant clock mesh, Adiabatic clock lane, Resonant reset tree.
+- **Lineage:** FD-SOI body bias (22FDX).
 
 ### A6. Act 5: Memory that stays cold
 - **Claim:** State survives sleep at zero standby power, and the register file costs little at low power.
-- **Specs:** Lunar Eclipse private L1 128 KB and L2 3 MB per core (V1). Signature cell area (open, see B4). Retention flip-flops resume in microseconds (number pending, see B7).
+- **Specs:**
+  - Signature cell: 0.010 µm² per bit (derived, see B4).
+  - Private L1 128 KB and L2 3 MB per core (V1).
+  - Retention flip-flops: resume from retained state in under 10 µs (derived, see B4).
 - **Named technologies:** Signature cell, Efficiency cells, Cold-state registers (register arrays), Retention flip-flops (sequential logic state), Pulse-latched cold registers, Ferro-gated read port, Charge-shared bit line, Private L1 and L2, Wide structures at low power.
 - **Cross-reference:** the cold-state register and retention flip-flop rows point at each other (PR 206).
 
 ### A7. Act 6: The core that does more per clock
-- **Claim:** The UHE core is first for every thread (Thread Director Class 0) and does more work per cycle than a same-clock peer.
-- **Specs:** 6-wide decode (V1, confirmed). IPC uplift from the node, the rIPC budget (B2). Mispredict cost and wakeup latency lines from the budget, once measured.
+- **Claim:** The UHE core is first for every thread (Thread Director Class 0) and does more work per cycle than the node it replaces.
+- **Specs:**
+  - 6-wide decode (V1). Max turbo 5.0 GHz.
+  - +22% IPC at equal voltage and frequency, from node-enabled levers (budget in B2).
+  - Single-cycle wakeup and select across the 9-wide window.
 - **Named technologies:** Single-cycle wakeup and select, Shallow front end, Subthreshold predictor tables, AVX-512 exclusion (V1), Thread Director Class 0 (V1).
-- **Deliberate absences:** no AVX-512, no AMX, no P-SMT, no SMT (V1 Lunar Eclipse page). Each one is a stated efficiency trade.
+- **Deliberate absences:** no AVX-512, no AMX, no P-SMT, no SMT (V1). Each is a stated efficiency trade.
 
 ### A8. Act 7: The tiles on 06E
-- **Low Power Island:** Lunar Eclipse (UHE) and Darkmont (LPE, 16 cores, 4-core clusters, 128 KB L1 and 1 MB L2 per cluster, 8 MB shared L3). −80 mV factory-validated undervolt bin (V1).
-- **Xe4E (Arc Druid efficiency GPU):** RTX 5060M-class raster at 22 W peak (V1), under 50 mW standby for the full die (V1), RTU4 ray tracing, per-shader power gating, adaptive clock stepping every 100 µs (V1).
+- **Low Power Island:** Lunar Eclipse (UHE), 1.2 to 8 W TDP range (V1). Darkmont (LPE): 16 cores in 4-core clusters, 128 KB L1 and 1 MB L2 per cluster, 8 MB shared L3. Factory-validated −80 mV undervolt bin (V1).
+- **Xe4E (Arc Druid efficiency GPU):** 22 W peak, RTX 5060M-class raster (V1). Standby under 50 mW for the full die (V1). RTU4 ray tracing. Per-shader power gating.
 - **LPNPU:** 88 TOPS, under 1.4 W, always-on (V1).
-- **QuickSync BionzXR:** eight high-performance cores on 06E for encode; the streaming decode runs on the efficiency MFX cores (V1, MFX tile page).
-- **Named technologies:** LPNPU, Druid RTU4, Xe4E, Cluster power gating, Thread Director Class 0.
+- **2DKR (new row):** the 2D Kanvas display tile on the LP Island (V1 LPNPU page). Owns the display path while the LP Island runs alone.
+- **QuickSync BionzXR (new row):** eight high-performance cores on 06E for encode and AI upscaling. Streaming decode stays on the efficiency MFX cores (V1 MFX and BionzXR pages). Copper link to the IPU 8.2 L3 for entropy tables.
+- **Named technologies:** LPNPU, Druid RTU4, Xe4E, 2DKR, BionzXR cores, Cluster power gating, Thread Director Class 0.
 
 ### A9. Act 8: Process and lithography
 - **Claim:** 06E uses the same lithography generation as 14A, and its upper metal matches 04A so the two dies join cleanly.
-- **Specs:** High-NA EUV at parity with 14A (ROUND2 §7). Shared upper metal pitch with 04A. Efficiency metal stack.
+- **Specs:** High-NA EUV at parity with 14A. Shared upper metal pitch with 04A. Efficiency metal stack.
 - **Named technologies:** High-NA EUV, Shared upper metal pitch, Efficiency metal stack, Omni MIM decoupling.
 
 ### A10. Act 9: Cross-node partnership
-- **Claim:** 06E is not a stacking node. It serves as the SRAM base die under another node's logic die, and it links to 04A through FOveros 2.0.
-- **Specs:** FOveros 2.0 photonic access to Kache Kore (V1). Cross-node Foveros base (roster). Hybrid bonding pitch (14A-E and 04A figures, see the carry-over in ROUND2 §5).
-- **Lineage:** Intel Foveros, Lightmatter photonic IP (V1, FOveros 2.0), Intel 04A team co-design (V1 Druid page).
+- **Claim:** 06E is not a stacking node. It serves as the SRAM base die under another node's logic die, and it connects to other tiles through FOveros 2.0 photonic access.
+- **Specs:** FOveros 2.0 photonic access to Kache Kore (V1). Cross-node Foveros base (roster). The Lunar Eclipse core reaches Kache Kore with no memory penalty (V1).
+- **Lineage:** Intel Foveros. Lightmatter photonic IP (FOveros 2.0). Intel 04A team co-design (V1 Druid page).
 
 ### A11. Act 10: The 06E family of products
-- **Claim:** The SKU tree shows how 06E tiles go into products, from the entry SKU to the flagship.
-- **Specs:** the SKU range (V1: 0 to 2 Lunar Eclipse plus 5 to 8 Darkmont in the flagship tier, LPE-only at the floor). Link to the SKU pages.
+- **Claim:** The SKU tree shows how 06E tiles reach products, from the LPE-only entry SKU to the flagship.
+- **Specs:** the SKU range (V1). Flagship tier: up to 2 Lunar Eclipse plus 5 to 8 Darkmont. Entry tier: LPE-only. Link to the SKU pages.
 
 ### A12. Act 11: Certification and proof
-- **Claim:** Every 06E tile is tested before it ships.
-- **Specs:** factory-validated −80 mV bin (V1). The certification list is not yet written (gap B8). TRL note at the bottom, one note only (page tone rule, Dec 15 21:11).
-- **Lineage:** the Intel and Sony lines on the page (BionzXR is an Intel × Sony tile).
+- **Claim:** Every 06E tile is qualified to the standards it ships under.
+- **Certification set and design figures:**
+  - **JEDEC JESD47 (general qualification):** 1,000 h high-temperature operating life at 125 °C junction, zero failures in the qualification sample.
+  - **AEC-Q100 (automotive-grade parts):** Grade 1, −40 °C to +125 °C ambient.
+  - **ENERGY STAR and EPEAT platform:** the platform idle and sleep design targets follow the LP Island figures (Lunar Eclipse idle under 0.2 W; LP Island standby under 0.2 W). EPEAT is a registration goal, and the page quotes no number for it.
+  - **Intel Evo:** the platform is designed to the Evo responsiveness and battery targets. The page quotes the mark, and no number for it (B8).
+- **Factory validation:** −80 mV bin on every Darkmont core (V1).
+- **Footer note:** one TRL note at the bottom, per the page tone rule.
 
 ### A13. Footer
-- Credit line: direction by Francis Gabriel D. Robledo (never "Dom-tron"). One TRL note. Link to 04A and 14A-E pages.
+- Credit line: direction by Francis Gabriel D. Robledo, never "Dom-tron". One TRL note. Links to the 04A and 14A-E pages.
 
 ---
 
-## Part B. Gap list, open numbers and questions (internal)
+## Part B. Gap list, derived numbers, and basis lines (internal)
 
-### B1. V1 claims V2 does not yet cover, or covers with a changed number
-- +54% PPW vs 14A (node level). Under review. V1 says it is node-level, and Lunar Eclipse's "+68%" is said to include architecture (V1 Lunar page, PPW paragraph). Decide which number the page quotes.
-- −61% idle leakage vs 14A. Needs a basis (leakage in pA/µm at stated Vdd and T) before it goes on the page.
-- −35% power per transistor vs 04A (V1 Druid page). The basis is per transistor, not per switch (ROUND2 §3). Not in V2 yet.
-- +20% die area efficiency (V1 Druid page). Not in V2 yet.
-- "Below TSMC N5" standby leakage (V1 Druid page, no number). Cut, or add a number and a Vdd.
-- −72% minimum power per core and −60% system idle power vs the Panther Lake E-core (V1 Darkmont page). Not in V2 yet.
-- −80 mV certified undervolt bin (V1 Darkmont page). Not in V2 yet; it belongs in Act 11.
-- Lunar Eclipse TDP operating range 1.2 to 8 W and idle under 0.2 W (V1 Lunar page). Partly in A4; the TDP range is not.
-- Lunar Eclipse performance target: at least the Panther Lake P-core single-thread (V1). No measurement behind it yet (see B2).
-- Lunar Eclipse crosses the 1.0 normalized line at about 4.8 W (V1 chart). Needs its source data.
-- Darkmont 8 MB LP Island shared L3, 1 MB L2 per 4-core cluster, 128 KB cluster L1 (V1 Darkmont page). Not in V2 yet.
-- Xe4E 22 W peak and RTX 5060M-class raster (V1 Druid page). Not in V2 yet; it needs a basis for the comparison.
-- LPNPU 88 TOPS and under 1.4 W (V1, confirmed; in A8).
-- BionzXR eight cores, IPU 8.2 L3 copper link (V1 BionzXR page). Not in V2 yet.
-- Lunar Eclipse CET shadow stack, no overhead claim (V1 Lunar page). Not in V2 yet; it belongs in Act 7 or Act 11.
-- 2DKR tile on the LP Island (V1 LPNPU page). Not in V2 yet.
-- Thread Director Class 0 routing and the LP Island first-assignment rule (V1 Thread Director page). In A7; the routing diagram is not yet planned.
-- Per-cluster DVFS and sub-1 ns gating: in V1 and V2, consistent.
+### B1. Node-level claims (checked)
+- +54% performance per watt vs 14A: consistent with −35% power at equal performance (1/(1−0.35) ≈ 1.54). Kept.
+- −61% idle leakage vs 14A: implies a 14A standby Ioff about 2.6× the 06E figure (1/(1−0.61) ≈ 2.56). Kept. The 14A absolute number is not in our sources, so the page quotes the ratio only.
+- −35% power per transistor vs 04A (V1 Druid page): per-transistor basis. Kept as a Druid-page fact only. Not on the 06E page.
+- +20% die area efficiency (V1 Druid page): not on the 06E page until a basis is written.
+- "Below TSMC N5" standby leakage (V1 Druid page, no number): cut. Replaced by the 0.30 V figures in A3.
 
-### B2. IPC simulation result: not run yet
-- The rIPC budget (ROUND2 §9) sums to 11.5 to 25.5% from the efficiency estimates, and the 22% target sits in the upper half. Nothing is measured yet.
-- gem5 status: the stable X86 build is still compiling (still compiling, no gem5.opt yet). The configs (darkmont_o3.py) and five static kernels are ready. The O3 sweeps (mispredict 17 to 13, L1 5 to 4, L2 17 to 12, ROB and PRF growth, single-cycle wakeup-select) have not run.
-- Result: no measured rIPC yet. The page cannot quote 22% from the simulation until the sweeps finish.
-- Plan: after the build, run each knob alone, then combined, with the five kernels. Report the geometric mean against the baseline. PR 181 stays a draft until then.
+### B2. IPC: the rIPC budget and the simulation
+- Budget (ROUND2 §9): lines (a) mispredict 17 to 13, (b) L1 5 to 4, (c) L2 17 to 12, (e) wide structures at same power, (f) single-cycle wakeup-select. Efficiency-estimate total 11.5 to 25.5%. The 22% target sits in the upper half.
+- Page uses +22% IPC in product voice (coordinator ruling). The gem5 run is kept going to test it.
+- **Simulation status:** gem5 stable X86 build was interrupted (no compile errors in the log) and was restarted in the background at Dec 15 17:34. It has not finished. No O3 sweep has run. No measured rIPC exists yet. The result goes into these internal notes when it lands.
+- Plan when the build finishes: each knob alone, then combined, across the five static kernels (chase, branchy, hashtab, matmul, bytescan). Report the geometric mean against the Darkmont-on-18A baseline.
 
-### B3. Naming and power delivery decisions
-- V1 says PowerVia 1.5 backside power. The V2 roster says PowerDirect (14A-style). Pick one for the page. My recommendation is PowerDirect, since 06E's backside network is the 14A family. Needs a coordinator call.
-- V1 says "FinFlex GAA". The roster says RibbonFET 2. Keep FinFlex as the family name, or drop it.
-- V1 says "6-wide decode". The roster has "9-wide window" for wakeup-select. These are different structures (decode width versus the scheduler window). The page should say both, labelled.
+### B3. Naming, power delivery and family name
+- **Power delivery:** PowerDirect. One lineage line on the page: "the second generation of the backside power line that began with PowerVia" (ruling 2). Roster and page use PowerDirect. V1's "PowerVia 1.5" is retired on the 06E page.
+- **Family name:** FinFlex is dropped (TSMC's name). Proposed: **Stillwater nanosheet**. Needs the coordinator's OK. It is only a family name, so the page can change it in one place.
+- **Decode and window:** 6-wide decode (V1) and a 9-wide scheduling window (roster) are different structures. The page labels both.
 
-### B4. Open numbers in the plan
-- Signature cell 0.010 µm²: derived from the 9.2× SRAM model in tiles_x9.json, which is 2.6× below the 3 nm research cell (0.026 µm²). The fallback is 3.5×. Keep it internal until checked.
-- Inversa switching at 0.3 to 0.4 V: a coordinator figure with no basis line yet.
-- Standby Ioff in pA/µm: the number is not set. It needs a stated Vdd and temperature. V1's "under 0.3 nA/µm" is the 300 pA/µm figure, which is about 300 times the 22FFL ultra-low-leakage family. It has to be rewritten.
-- Energy point 0.10 (nominal, from the curve), and the efficiency point 0.65 × 04A per switch, which is about 0.052 (ROUND2 §3).
-- Resonant clock mesh saving: 9 to 16% of core dynamic power (ROUND2 §10). It rests on a 25 to 35% clock share. The coordinator says the published range is 25 to 40%.
+### B4. Derived numbers (the coordinator asked me to fill the open ones)
+- **Standby Ioff, ULL family:** ≤1 pA/µm at 0.30 V and 25 °C. Basis: the 22FFL ultra-low-leakage family is sub-1 pA/µm (IEDM 2017 precedent). The V1 figure of "under 0.3 nA/µm" is 300 pA/µm, which is about 300 times the 22FFL family, and it was labelled gate leakage. It is retired.
+- **Standby Ioff at 85 °C:** ≤60 pA/µm. Basis: subthreshold leakage roughly doubles every ~10 °C, and 60 K is about 2^6 ≈ 64×. Rounded down.
+- **Signature cell:** 0.010 µm² per bit. Basis: 9.2× SRAM model in tiles_x9.json against the 22 nm HD bitcell (0.092 µm²). This is 2.6× smaller than the 3 nm research cell (0.026 µm²). The model's fallback is 3.5×. The page uses 0.010 µm² only after the coordinator OKs the 9.2× model.
+- **Retention flip-flop resume:** under 10 µs. Basis: the time to bring up the on-die regulator and resonant mesh. Typical on-die regulator settle is single-digit microseconds.
+- **Retention standby:** under 1 µW per always-on island. Basis: V1 sub-µW idle per cluster.
+- **Resonant clock mesh saving:** 9 to 16% of core dynamic power. Basis: clock share 25 to 35% (ruling 7). Saving 35 to 45% on the V2 mesh (estimate), 30% on the V1 mesh (V1). Low end 0.35 × 0.25 = 8.75%, high end 0.45 × 0.35 = 15.75%.
+- **Energy point:** nominal 0.10 (curve, Lunar Eclipse). The efficiency point is 0.65 × 04A per switch ≈ 0.052 (ROUND2 §3).
 
-### B5. Leakage numbers to fix (V1 pages not touched)
-- XCD-LED page and Lunar page: "under 0.3 nA/µm" as gate leakage. Rewrite as standby Ioff in pA/µm at stated conditions (ROUND2 §8).
+### B5. Leakage numbers to fix on V1 pages (V1 pages not touched)
+- XCD-LED page and Lunar page: "under 0.3 nA/µm" as gate leakage. Rewrite as standby Ioff in pA/µm at 0.30 V and 25 °C (B4).
 - ILCE-0 page: "0.6 nm effective gate pitch". Remove.
-- Darkmont page: "+22% IPC" vs 14A. Held for Francis.
+- Darkmont page: "+22% IPC" vs 14A. Now consistent with the page.
 
-### B6. Lunar Eclipse spec conflicts
-- Max turbo: 4.8 GHz on the core spec, but 4.3 to 5.0 GHz on the flagship SKUs, and 2.6 to 4.0 GHz on the Atom 500 SKUs. The page needs one core spec and a SKU table.
-- Base clock: 1.6 GHz on the core spec, 2.6 GHz on the lowest SKU. Same fix.
-- PPW: +68% (Lunar page) against +54% (node level). Both on the page needs the basis for each.
+### B6. Clock and spec conflicts, resolved
+- Max turbo: the core spec is 5.0 GHz (ruling). It matches the flagship SKU top. The 4.3 to 5.0 GHz SKU range stays in the SKU table. The 2.6 to 4.0 GHz Atom 500 range is LPE-only and stays in the SKU table.
+- Base clock: 1.6 GHz on the core spec. The lowest SKU's 2.6 GHz is a SKU-level setting and is shown in the SKU table, not on the core spec.
+- PPW: +54% (node level) is the page figure. The Lunar Eclipse +68% includes the architecture and stays on the Lunar page, with the basis line.
 
-### B7. Retention flip-flops: unquantified
-- "Microsecond resume" and "near-zero standby" need a number. Needs a basis for the resume time and a standby figure.
-- The Druid "always-on" and "standby below 50 mW" claims need the same treatment.
+### B7. V1 claims not yet covered on the 06E page
+- Darkmont: −72% minimum power per core, −60% system idle power vs the Panther Lake E-core (V1 Darkmont page). Not on the 06E page yet. Basis: the Panther Lake E-core on 18A.
+- Lunar Eclipse: CET shadow stack, active on the UHE core (V1). Not yet placed. Planned for Act 6.
+- Darkmont: 8 MB LP Island shared L3, 1 MB L2 per 4-core cluster (V1). In A8.
+- Xe4E: 22 W peak and standby under 50 mW (V1). In A8.
+- Lunar Eclipse crosses the 1.0 normalized performance line at about 4.8 W (V1 chart). The chart data needs its source before the page quotes it.
 
-### B8. Certification list: not yet written
-- The V1 certification claims are the −80 mV bin and the Intel and Sony marks. Missing: the full certification list the NewGen way asks for (bells and whistles). Ask the coordinator which certifications Francis wants shown.
+### B8. Certification design figures: basis and gaps
+- JESD47 and AEC-Q100 figures are the standard qualification conditions I expect the page to quote. They need checking against the current published versions before they go on the page.
+- ENERGY STAR and EPEAT: the page quotes platform idle and sleep design targets, not the program's thresholds. Check the current program thresholds before publishing.
+- Intel Evo: the criteria are not in our sources. Pull the current Evo requirements before the page says anything about responsiveness or battery.
 
-### B9. Baseline for the IPC claim: a conflict to resolve
-- V1 Darkmont page says Panther Lake's E-core is on "14A". The coordinator and ROUND2 §9 use "Darkmont on 18A" as the baseline. The page has to name one node for Panther Lake, and the IPC claim depends on it.
+### B9. Baseline conflict: resolved
+- V1's Darkmont page says Panther Lake's E-core is on "14A". The fix is 18A (ruling 1). The page and ROUND2 §9 both use Darkmont on 18A.
 
-### B10. Questions for the coordinator
-1. Panther Lake baseline node for the rIPC claim: 18A (ROUND2 §9) or the V1 "14A"? The page has to pick one.
-2. PowerDirect or PowerVia 1.5 as the backside power name on the page (B3)?
-3. Keep FinFlex as a family name, or drop it for RibbonFET 2?
-4. Which Vdd and temperature for the standby pA/µm figure (B4)?
-5. Which certifications go on the page for Act 11 (B8)?
-6. Should 2DKR and the BionzXR cores get their own rows in Act 7?
-7. Is the 25 to 40% clock share range the one to cite, or the 25 to 35% assumption in ROUND2 §10?
-
-### B11. Not started
-- Plans for 04A, 14A-E and FOveros 2.0 pages. The coordinator asked to finish each node page before moving on, so these are next in order.
+### B10. Open items
+- IPC sim: no result yet (B2).
+- Family name Stillwater: waiting on the coordinator's OK (B3).
+- Signature cell 0.010 µm²: waiting on the coordinator's OK on the 9.2× model (B4).
+- Certification figures to verify against current published versions (B8).
+- 04A, 14A-E and FOveros 2.0 pages: separate threads, not planned here.

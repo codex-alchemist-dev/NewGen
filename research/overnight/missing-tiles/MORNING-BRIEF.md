@@ -48,8 +48,25 @@ Source status for every cited patent and paper: `SOURCES-VERIFICATION.md`. Unver
   - P3, HNPU spatial partitions scheduled by the HWTD, XDNA-style.
 - **Francis's call:** P4, a UCIe protocol port for partner chiplets, only over FOveros photonics, because an electrical UCIe PHY would break the all-photonic rule.
 
+## Xeon at datacenter scale + RAS (round 6, proposed)
+- **Framing:** X9 is a workstation laptop part, so this asks what the Xeon-only candidates buy if X9 is deployed at scale. X9's edge is 31 GB/s of memory bandwidth per watt, against 1.7 (Xeon 6980P) and 2.7 (EPYC Venice).
+- **Proposed order for the Xeon-only candidates: C4 > A1 > C3 > C8.**
+  - C4 (CXL): Diamond Rapids ships CXL 3.0 on all 128 lanes, so CXL is a visible gap.
+  - A1: 2 complexes on X9, sized by ZAM bandwidth.
+  - C3: 3.9× Diamond Rapids' whole I/O lane budget, dock-only.
+  - C8: needs a compiler story.
+- **RAS:** V1 has inline ECC everywhere and Run Sure (machine-check recovery, mirroring, rank sparing) on Xeon. **Proposed:**
+  - R2 data poisoning in FOveros flits and Kache lines.
+  - R3 patrol scrub (~0.2 mW).
+  - R4 chipkill-class symbol ECC with ZAM repair and spare TSVs.
+  - R5 lockstep HWTD root director.
+  - R6 FOveros CRC, retry and dark-lane sparing.
+  - R7 Kache SRAM/IGZO ECC.
+  - R1 MCA recovery on Core Ultra.
+
 ## Open questions for Francis
 1. Should C1's logic go into the Kache tiers (footprint unchanged)?
 2. DLB inside the HWTD for every family, or Xeon only as in V1?
 3. Do any of the three Xeon-only new tiles (C3, C8, A1) belong in the product at all?
 4. A UCIe port for partner chiplets (P4) over FOveros, or none?
+5. Should ZAM stacks carry a spare die for sparing, at a 1/N capacity cost?

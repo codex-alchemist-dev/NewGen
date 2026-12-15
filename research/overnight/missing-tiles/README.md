@@ -30,3 +30,6 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 
 ## Round 5 (Dec 16)
 - round5/14-COMPETITOR-TILES-AND-IO.md: Secure Enclave, XDNA, sensing hub, NVLink-C2C, and CXL/UCIe/USB4v2 checked against V1
+
+## Round 6 (Dec 16)
+- round6/15-XEON-DC-AND-RAS.md: C3/C8/A1/C4 vs Xeon 6980P, Diamond Rapids, EPYC Venice; RAS pass vs V1

@@ -1,0 +1,34 @@
+## Socket context (not a candidate, but it frames everything below)
+| Part | Cores | Power | LLC | Memory BW (GB/s) | BW per W | I/O | Accelerators |
+|---|---|---|---|---|---|---|---|
+| Xeon 6980P (2024) | 128 | 500 W | 504 MB | 845 | 1.7 | 96x PCIe 5.0, 6x UPI 24 GT/s, CXL 2.0 (A: not on ark page) | 4x QAT, 4x DSA, 4x IAA, 4x DLB |
+| Diamond Rapids (2027) | 256 | ? W | 1280 MB | 1,638 | n/a (TDP not public) | 128 lanes PCIe 6.0 / CXL 3.0 / UPI 3 | 2 complexes (QAT+DSA+IAA) per Fabric Hub x2 |
+| EPYC 9996 Venice (2026) | 256 | 600 W | 1024 MB | 1,600 | 2.7 | 128x PCIe 6.0 (1P) | none listed |
+| Eventide X9-599HKX 176 W (V1) | 376 | 176 W | 56 MB + 4 GB Kache | 5,500 | 31.2 | PCIe 6.0, TB6 x4, UPI 24 GT/s x4 | QAT/DSA/IAA/DLB listed (no count) |
+| Eventide X9 docked 2 kW (V2 input) | 376 | 2000 W | 56 MB + 4 GB Kache | 20,000 | 10.0 | same + C3/C4 if adopted | A1: 2 complexes |
+Framing (trade-off up front): V1 Xeon 500 is a WORKSTATION LAPTOP part (55 W base, 176 W turbo, 2 kW docked), not a 500-600 W server socket. Its edge is memory bandwidth per watt (ZAM on package); a rack of laptops is not a datacenter. The loops below ask: if X9 were deployed at scale (V1 already lists 1S-8S), what do the 4 Xeon-only candidates buy?
+
+## C3 photonic external I/O (64 Tbps, 128 W at 2 pJ/b)
+- X9 V1 UPI x4: 480 GB/s total off-package, ~19 W at 5 pJ/b (A for SerDes)
+- Diamond Rapids all 128 lanes: 2,048 GB/s total off-package, ~82 W at 5 pJ/b (A for SerDes)
+- Venice 128x PCIe 6.0: 2,048 GB/s total off-package, ~82 W at 5 pJ/b (A for SerDes)
+- C3 photonic: 8,000 GB/s total off-package, ~128 W at 2 pJ/b (A for SerDes)
+L1: C3 gives 3.9x Diamond Rapids' whole lane budget and 17x X9's V1 UPI, at ~40% of the energy per bit.
+L2 (datacenter use): 8S X9 over C3 = 8 x 5.5 TB/s ZAM reachable at ~1 TB/s per socket pair: remote-ZAM access is ~5x a Venice socket's own DRAM bandwidth. Cost: 128 W per docked X9 that a server would spend on cores. Verdict: holds only for memory-bound scale-out (LLM serving, graph analytics).
+
+## C8 CGRA tile (27.5 mm2 06E, 15 W)
+L1: CGRA ~8.2 TOPS (INT16) at 15 W = 0.55 TOPS/W; 6980P AVX-512 peak ~16.4 TFLOPS FP32 at 500 W = 0.033 TFLOPS/W (different datatypes: indicative only)
+L2: the CGRA's case is streaming kernels the HNPU/XMX5 can't map (regex, parsing, compression variants, sparse/graph): published CGRA work reports ~10-100x energy over CPU cores on such kernels (A, literature range). At 1-4 tiles per X9 that is 60-240 W of CPU work done in 15-60 W. Verdict: holds, but needs a compiler story (oneAPI/SYCL) to matter.
+
+## A1 accelerator home tile (2 complexes on X9, ~10 W each docked)
+- 6980P: 4 complexes -> 0.80 per 100 W; per 64 cores: 2.00
+- Diamond Rapids: 4 complexes (TDP not public); per 64 cores: 1.00
+- X9 + A1 @176 W: 2 complexes -> 1.14 per 100 W; per 64 cores: 0.34
+L1: X9 with A1 has more accelerator complexes per watt than the 6980P, fewer per core (376 cores).
+L2: DSA copy ~200 GB/s per complex (round-2 sizing) vs ZAM 5.5 TB/s: two complexes move ~7 % of ZAM bandwidth, enough for page migration/zeroing; QAT/IAA offload frees cores (Intel reports compression offload freeing whole cores per stream, G-ish). Verdict: holds; size by ZAM bandwidth, not core count -> 2 complexes on X9, 1 on X7.
+
+## C4 CXL home agent
+- CXL 3.2 on PCIe 6.0 x16: ~128 GB/s per direction raw; = 2.3% of X9's ZAM bandwidth
+- CXL 4.0 x16 (Xeon, PCIe 7-class PHY): ~256 GB/s per direction raw; = 4.7% of X9's ZAM bandwidth
+L1: CXL adds capacity, not bandwidth: X9 ZAM 2 TB + DDR6 1 TB -> + CXL pool (tens of TB). DMR ships CXL 3.0 on all 128 lanes, so an X9 without CXL lags the 2027 server baseline on memory expansion.
+L2: latency: CXL memory ~+100-200 ns over local DRAM (A, widely reported) -> only cold data; V1's tiering (Kache hot / ZAM warm / DDR6 cold) gains a 4th 'frozen' tier. Verdict: holds; cheapest of the 4 (1.34 mm2) and closes a visible spec-sheet gap vs Diamond Rapids.

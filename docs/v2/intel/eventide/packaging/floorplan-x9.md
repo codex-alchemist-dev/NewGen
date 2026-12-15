@@ -193,3 +193,5 @@ B3 (`cand_B3`) is B2 with two changes. The **four E1080s are mirror-symmetric**:
 | 2,000 W | 141.8 | 120.6 | 141.8 | 115.6 | 128.9 | 92.4 |
 
 Against B2: within 0.6 °C at 175 W and +2 °C peak at 2,000 W. ZAM is +14 °C at 2,000 W because the bank now sits next to the hot CPU 2/3 row and GPUs 2/3 instead of beside the cooler I/O tiles. The round-3 chilled-loop fix still applies. Files: `out/round5/`.
+
+B3 with the round-3 ZAM fix (chilled dock loop, 20 °C water, 0.004 K/W), 2,000 W: **ZAM 77.7 °C at 20 TB/s** (peak 102.1 °C, set by the CPU tiles) and **91.1 °C at the full 42 TB/s** (peak 110.2 °C). Both are under the 95 °C DRAM limit, so B3 needs no extra layout fix for ZAM. The 115.6 °C above is on the normal dock plate.

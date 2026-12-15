@@ -167,3 +167,9 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **MD-1 (L)** The IPU card relies on LPNPU co-processing, but Core i500 has an IPU and no LPNPU (same pattern as TD-5).
 - **MD-2 (L)** The IPU card says Thunderbolt 5 twice; everywhere else says Thunderbolt 6 (extends DI-3).
 - **MD-3 (reading)** The 14A-E node card lists Wake-on-Voice, while the LPNPU (06E) does wake-on-voice. This reconciles as a 14A-E mic front end feeding the LPNPU.
+
+## RM: RAM ladder (skus/ram-ladder.md)
+
+- **RM-1 (data)** ZAM capacity scales with tier; bandwidth scales only with suffix (32 GB and 512 GB parts both get 3,713 GB/s).
+- **RM-2 (L)** DDR6 is flat per family: i500 256 GB on all tiers, Ultra 1 TB on all tiers (same as Xeon).
+- **RM-5 (L)** Atom Ultra's "L" RAM step is 1.57–1.67× depending on tier.

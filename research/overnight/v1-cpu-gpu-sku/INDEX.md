@@ -39,6 +39,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | SKUs | `skus/skus.md` | naming, tier + suffix constants, all formulas, page sections, 35 SKU-vs-arch conflicts |
 | Model intent | `skus/model-intent-notes.md` | the generator's own comments on intent; explains TD-6, H4, TD-12 |
 | SKU matrix | `skus/sku-matrix.md`, `.csv` | 47 columns × 107 SKUs |
+| RAM ladder | `skus/ram-ladder.md` | ZAM / DDR6 / LPDDR6X capacity and bandwidth per tier × suffix; RM-1…RM-5 |
 | Thread Director + AFFINITY | `technology/thread-director-affinity.md` | TD data sheet, latency ladder, MESH/BVH vs tiers, AFFINITY bands across 3 sources, TD-1…TD-12 |
 | Die-map | `die-map/die-map.md`, `die-map-areas-table.md`, `.csv` | tile list rule, rendered mm² per tile for all 107 SKUs, package fit, DM-1…DM-10 |
 | Power per tier | `power/power-per-tier.md` | TDP formulas, family ranges, W per GPU tile, locked-GPU vs Unleashed split; PW-1…PW-6 |

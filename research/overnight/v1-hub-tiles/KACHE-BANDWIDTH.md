@@ -28,7 +28,7 @@ Assumptions are stated, not V1's: real-chip ratios applied to V1's X9 unit count
 
 ## Findings (reference only)
 1. **Big cores plus GPUs at real-chip ratios (~270–295 Tbps) fit inside V1's ~355 Tbps of unassigned fabric headroom.** So V1's 448 Tbps can carry a V-Cache-class and MI300-class Kache for those clients.
-2. **Adding all 320 smaller cores at even a quarter of a big core's rate overflows 448 Tbps** (~470–495 Tbps, plus the ~71–93 Tbps of other flows). V1's numbers hold only if the small cores mostly hit in their own L2/L3 (V1 gives them 388 MB of L2 across the X9), or if Kache traffic is gated by profile.
+2. **Adding all 320 smaller cores at even a quarter of a big core's rate overflows 448 Tbps** (~470–495 Tbps, plus the ~71–93 Tbps of other flows). V1's numbers hold only if the small cores mostly hit in their own L2/L3 (the X9 carries 388 MB of L2 in total), or if Kache traffic is gated by profile.
 3. **V2's ~1 Pbps fabric (10 fJ/bit) carries all of it with room to spare.** At ~0.5 Pbps of Kache traffic, the energy is about 5 W.
 4. For scale: ~35 TB/s (big cores + GPUs) is about **2× MI300's 17 TB/s Infinity Cache**, from a cache **16× larger** (4 GB vs 256 MB). Any figure Francis picks between roughly 17 and 60 TB/s has a clear real-world anchor on each side.
 

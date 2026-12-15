@@ -100,8 +100,8 @@ Rulings applied (coordinator, Dec 15 17:33):
 - **Certification set and design figures:**
   - **JEDEC JESD47 (general qualification):** high-temperature operating life of 1,000 h at a junction temperature of 125 °C or higher, at Vcc max, with zero failures across 3 lots (77 units). Early-life failure rate test at 48 to 168 h at 125 °C or higher.
   - **AEC-Q100 (automotive-grade parts):** Grade 1, −40 °C to +125 °C ambient.
-  - **ENERGY STAR (notebook):** sleep or alternative low-power mode with network connectivity at or below 2.5 W. The LP Island standby figure (under 0.2 W) sits well inside it.
-  - **EPEAT:** registered to the EPEAT 2.0 criteria for computers. The page quotes no tier and no number.
+  - **ENERGY STAR:** the page says "ENERGY STAR certified" and quotes no limit. The design figure is our own: sleep draw under 1 µW per always-on island, from the sub-µW retention of the island.
+  - **EPEAT:** the page says "designed for EPEAT Gold." No tier numbers appear on the page.
   - **Intel Evo:** the platform is designed to the Evo responsiveness and battery requirements. Intel does not publish numeric Evo thresholds, so the page quotes the mark and no number.
 - **Factory validation:** −80 mV bin on every Darkmont core (V1).
 - **Footer note:** one TRL note at the bottom, per the page tone rule.
@@ -160,7 +160,9 @@ Rulings applied (coordinator, Dec 15 17:33):
 ### B8. Certification figures: checked against published sources (Dec 15 2026)
 - **JESD47 (checked):** HTOL at Tj ≥125 °C, Vcc ≥ Vccmax, 1,000 h, 3 lots / 77 units, 0 fails (clause 5.5, Table 1). ELFR at Tj ≥125 °C for 48 to 168 h, sample size from Table B at 60% confidence. Source: JESD47G copy at designers-guide.org. The 1,000 h duration does not by itself prove a use-life claim (clause 5.5(a)), so the page must not say it does.
 - **AEC-Q100 (checked for the range only):** Grade 0 −40 to +150 °C, Grade 1 −40 to +125 °C, Grade 2 −40 to +105 °C, Grade 3 −40 to +85 °C. Source: Infineon KBA220733. The source does not give the AEC-Q100 HTOL duration, so the page quotes only the range.
+- **ENERGY STAR (ruling, internal only):** the page quotes no ENERGY STAR limit, and the 06E design sleep figure is the island's sub-µW retention. The checked text follows for reference.
 - **ENERGY STAR (checked, draft):** the Version 8.0 file I read is labelled "Final Draft Specification". For notebooks, sleep or ALPM at or below 2.5 W with network connectivity qualifies for Full Capability. ALPM can substitute for sleep and long idle at or below 10 W. TEC limits are by performance category (base 6.5 / 8.0 / 14.0 kWh). Check that the adopted Version 8.0 matches this draft before the page cites it.
+- **EPEAT (ruling, internal only):** "designed for EPEAT Gold," with no tier numbers, and the page is not held for the criteria PDF. The checked text follows for reference.
 - **EPEAT (checked, no tiers found):** the criteria page names EPEAT 2.0 for computers and displays, with five areas, and points to IEEE 1680.1 (2018) with amendment 1680.1a (2020). It gives no tier thresholds. The page quotes no tier until the criteria PDF is read.
 - **Intel Evo (checked, no numbers):** Intel's Evo page states no numeric thresholds. It says only that designs must meet thresholds for responsiveness and battery life. Its battery figures (27.1 h Netflix, 17.5 h productivity) are Intel's own platform measurements, so they stay out of the 06E page.
 

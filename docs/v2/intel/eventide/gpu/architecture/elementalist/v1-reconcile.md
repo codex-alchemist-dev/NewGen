@@ -1,0 +1,27 @@
+# V1 read-through and reconciliation (Francis rule, Dec 15)
+
+Francis: read the V1 page and the surrounding V1 pages thoroughly; V1 outranks outside research. Read in full: Intel/Eventide/GPU/Elementalist (all six sections + cross-reference). Scanned for Elementalist/Xe5/XMX5/RTU5/E1080: Eventide hub, Druid, 2DKanvas, Tile/ZAM, Tile/Display.
+
+## V1 facts the V2 notes had wrong or missing (fixed here)
+1. **L2 is 12 MB per tile (48 MB x4)** on the V1 Elementalist page (bumped from 8 MB). The floorplan model assumed 64 MB "not stated on the page". It is stated. V2 never changed it, so L2 = 12 MB. Area effect: L2 on the base die shrinks from ~5.6 to ~1.1 mm2.
+2. **Kachelraster 2 MB bin buffer per raster cluster is "shared with L2"** (V1). Because L2 moves to the base die (kept), the bin buffers stay on the logic die as their own SRAM: V2 blends, OIT k-buffer and Gaussian-splat sort run there at 8 px/clk/core. ~14 raster clusters x 2 MB = 28 MB, ~+3.7 mm2. E1080 logic die ~305 -> ~309 mm2. (Internal layout call, this thread.)
+3. **L0d 16 KB per core (private) and L0i per 16-core cluster** (V1) stay on the logic die. They are what hides the +1-2 cycles of moving L1/SLM to the base die, which makes that kept move safer.
+4. **XMX5 512 KB L1 AI SRAM per cluster** (V1) stays on the logic die beside XMX5 (~7 MB per tile). It is separate from the V2 ~256 KB/core accumulator SRAM.
+5. **KPA (Kache Kore Prune Array) sits in the tile L3 and in Kache Kore bitlines** (V1). V2's L3 is the 512 MB stacked die, so the KPA pruning ALUs live in that L3 die.
+6. **V1 RTU5 "never builds trees"**: V2 keeps this. BVH build/refit stays on SBP (CPU core classes) + PHR + KPA; V2's DGF decode, HSU and sorting do not build trees.
+7. **V1 fixed resolvers** (free motion vectors, SH probe resolver, silhouette resolver, GI-proxy BLAS), **VRS 3.0 via LPNPU**, **Sampler Feedback Streaming**, **XeAPO**, **2DKR offload (1.04x)**: all carried into V2 unchanged. The V2 L3 shading cache should take its reuse policy from VRS 3.0/XeAPO (same LPNPU co-pilot).
+
+## V1 text the page rewrite must correct
+- Intro says "XMX5 matrix acceleration with native FP64". V1's own sections put native FP64 on XeAVX-2048 (1/2 FP32); XMX5 lists no FP64. V2: native FP64 = XeAVX-2048; XMX5 adds FP64 via Ozaki emulation.
+- "512 shaders/core vs 256 in Xe2/Xe4E": Xe4E (Druid, 256/core) is right; Xe2 Battlemage is 128/core.
+- RTU5 "BVH4 ... instead of the industry-standard two": V2 is BVH8 + OBB; Xe2 is already 6-wide.
+- FOveros "3.2 TB/s bisection" vs hub 448 Tbps: V2 all-photonic ~1 Pbps, ~16 TB/s GPU bisection.
+- ZAM "2 dual-channel controllers, 5-6 TB/s" and "2 TB ZAM + 2 TB DDR6": V2 8 ZAM stacks ~42 TB/s, 1 TB ZAM (Francis) + DDR6.
+- L3 24 MB/tile -> V2 512 MB stacked. L1 192 KB -> V2 1 MB L1/SLM per core.
+- Competitor table (RTX 5090, RX 9070 XT, Bolt Zeus, Adreno X2-90) needs the Rubin generation (RTX 6090 rumoured, R200) added.
+- "Synchronized display output" by the FOveros tile controller: per V2 rule, output belongs to the Eventide display tile.
+
+## Surrounding pages that will need edits when V2 lands (for the coordinator)
+- **Druid page:** says RTU5 uses "multi-level BVH4 traversal" (now BVH8 + OBB); XMX5 role text is fine.
+- **Eventide hub:** GPU lineup "RTU5 BVH4", "RT rays/clock +200%", E1080 card (800 GPix/s, 2,200 GT/s, 4 TMUs/core, ~16,958 TOPS/tile, "GPU boost clock 2.5 GHz"), FOveros text; per-SKU clocks now need the base/turbo/max/TVB/V8 columns.
+- **ZAM tile page:** "two dual-channel controllers, 2-3 TB/s each" (coordinator owns the memory-controller spec).

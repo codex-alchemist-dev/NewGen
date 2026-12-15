@@ -28,7 +28,7 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 - **Cross-NewGen:** CRT-VR names Eventide its "scan silicon" → Puretone + Skip-Scan feeder (XB1); XCD-LED expects AV2 over eDP 2.5 → display-stream AV2, ~6.9:1 on new frames (XB2); α0 Hexa RAW into IPU 8.2 (XB4); wH105 Wi-Fi 7 direct audio (XB6).
 - **Package fit:** adds are +7 % on Atom, ~1-2 points on Core Ultra. V1's own Atom tiles (~130-145 mm²) need a stacked 12 × 10 mm build (3-level, nodes kept, ~63 %). Core i500 fits easily; U9 HX (E1080) fits 35 × 30 mm only with one taller ZAM stack + 4-tier Kache (~82 %). Xeon X7 ≤63 %, X9 on B6c 77 % with every add. ±30 % area sweep: all hold except U9 HX (64–103 %).
 
-- **2032 horizon (speculative):** QRNG + chip QKD over the photonic dock link (OX4), in-package gas sensing feeding GNA (OX3), adiabatic always-on logic on the approved resonant clock (OX5), photonic tensor cores on FOveros light (OX1), room-temperature p-bit annealer (OX2).
+- **2032 horizon (speculative):** mostly extensions of kept decisions: quantum seed for the kept per-domain TRNG + chip QKD to the dock (OX4; 20 Mbps-class QRNG covers X9 seed demand), the kept p-bit blocks coupled into one package fabric (OX2), the approved clock-energy recovery extended to always-on logic (OX5). New: in-package gas sensing feeding GNA, 0.16 mW always-on (OX3); photonic tensor tile (OX1).
 
 **Full ranking of all ~58 live proposals (re-scored with rounds 14-15):** `ranking/23-CONSOLIDATED-RANKING.md`. My top 5 there: B1, C2, A3+MF1, MF2+MF3, TH2.
 

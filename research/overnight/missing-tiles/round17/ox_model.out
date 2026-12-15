@@ -1,0 +1,13 @@
+== OX4: QRNG as certified seed source for the kept per-domain TRNG+DRBG split
+ X9 laptop/workstation: 32 security domains x 1000/s reseeds x 512 b = 16.38 Mbps
+ Core Ultra: 12 security domains x 1000/s reseeds x 512 b = 6.14 Mbps
+ Atom phone: 4 security domains x 100/s reseeds x 512 b = 0.20 Mbps
+ supply: IDQ250C-class 0.25 Mbps @ 15 mW; IDQ20MC1-class 19.64 Mbps @ 75.9 mW (off-the-shelf discrete chips, 2023)
+ -> X9 demand 83% of one 20 Mbps-class source; phone demand 82% of a 250 kbps source
+ phone duty-cycle: fill a 4 KB pool in 131 ms at 15 mW = 2.0 mJ per wake; 100 uW power-down
+== OX3: gas array power vs standby budgets (1.8 V)
+ ULP (BME688)     0.16 mW =   1.6% of a 10 mW phone standby budget (PH1) ;    3.9 mWh/day = 0.02% of an 18.5 Wh pack
+ LP (BME688)      1.62 mW =  16.2% of a 10 mW phone standby budget (PH1) ;   38.9 mWh/day = 0.21% of an 18.5 Wh pack
+ standard scan    7.13 mW =  71.3% of a 10 mW phone standby budget (PH1) ;  171.1 mWh/day = 0.92% of an 18.5 Wh pack
+ continuous      21.60 mW = 216.0% of a 10 mW phone standby budget (PH1) ;  518.4 mWh/day = 2.80% of an 18.5 Wh pack
+ -> ULP fits always-on; LP for an alarm mode costs ~1.6 mW (~16 % of PH1 standby); standard/continuous only on demand or on charger.

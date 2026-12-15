@@ -15,6 +15,45 @@ Labels used throughout: **[G]** grounded (public precedent with a number), **[E]
 | Model: 60× logic, 9.2× SRAM, 0.10 energy/op vs 22 nm | `docs/v2/intel/eventide/floorplan/tiles_x9.json` → `nodes.06E` (flagged `grounded: false`) | The three numbers that drive every 06E area in the X9 floorplan. |
 | Tiles on 06E | `tiles_x9.json`: LP Island (16 UHE + 16 LPE), Druid D390 LP, LPNPU 88 TOPS, BionzXR (8 cores); E1080 SRAM base die | See section 7. |
 
+## 1b. V1 framing (verbatim)
+
+Framing and exact words matter as much as the specs. Quotes below are copied from origin/main as of Dec 15 2026. Paths are relative to the repo root. HTML tags and entities are stripped; the words are unchanged.
+
+### Headlines and taglines
+- `Sony/ILCE-0/index.html` (node card, ~line 1224–1226): "Intel 06E · efficiency node · α0 SoC" / "0.6 nm" / **"06E — world's #2 node"** / "Optimized for sustained high-throughput workloads at minimal thermal output. Ideal for cameras where the ISP must run continuously without throttling."
+- `Sony/ILCE-0/index.html` (~line 1219): the same card gives 04A **"04A — world's most advanced"**, "Reserved for Intel's own x86 CPUs and discrete GPUs. Highest transistor density ever achieved in volume silicon manufacturing."
+- `Sony/ILCE-0/index.html` (~line 1233, spec footnote): "Intel's 06E at 0.6nm effective gate pitch represents a generational leap beyond what any third-party foundry currently ships." Note: this sits against "world's #2 node" on the same page (see 1c).
+- `Sony/ILCE-0/index.html` (~line 1355): **"INTEL 0.6nm 06E EFFICIENT NODE · SONY × INTEL CO-DESIGN"**.
+- `Sony/ILCE-0/index.html` (~line 1210): "The SoC is built on Intel's proprietary 0.6…" (sentence continues in the page).
+- `Sony/ILCE-0/index.html` (~lines 1596, 2550): "Process node Intel 0.6nm 06E efficient architecture". Line ~2633: "Intel 06E · 0.6nm · exclusive co-development".
+- `Intel/Eventide/CPU/LunarEclipse/index.html` (hero ~lines 223–232): eyebrow **"Low Power Island · Intel 06E · UHE Core · Architecture Deep Dive"**, badge **"Intel 06E · 0.6nm-class FinFlex GAA"**, stats "+68% PPW vs Panther Lake LP-E", "≥ PTL P-Core ST Performance", "4.8 GHz Max Turbo", "1.2W – 8W TDP Range", "Compute Tile Optional — LP Island Handles All Typical Work". Subhead (line ~225): "Last-generation P-core performance. E-core power consumption." and "a core that makes the Compute Tile an optional upgrade, not the baseline."
+- `Intel/Eventide/CPU/Darkmont/index.html` (hero ~lines 196–223): eyebrow **"Low Power Island · Intel 06E · LPE Core"**, title **"DARKMONT — LOW POWER EFFICIENCY"**, lead "0.18W per core. The always-on heartbeat of the Eventide APU — handling background tasks, notifications, and ambient intelligence while the rest of the chip sleeps.", stats "0.18W / CORE", "INTEL 06E LP ISLAND", "PTL E-CORE REBIN", "−80mV UNDERVOLT BIN", "SUB-µW IDLE / CLUSTER", tag **"LOWEST POWER x86 CORE IN PRODUCTION"**.
+- `Intel/Eventide/index.html` (~line 1204, 1338, 1347, 1354): node tag "Intel 06E · 0.6nm"; "Process generation 0.6nm-class FinFlex GAA, efficiency-biased Vt"; "Tiles built on 06E Low Power Island (UHE+LPE), LPiGPU (Arc Druid), QuickSync BionzXR, LPNPU". Line ~1468: "LP ISLAND INTEL 06E · UHE+LPE". Line ~1624: "— LOW POWER ISLAND · INTEL 06E —".
+- `Intel/Eventide/index.html` (~line 1907): "The always-on Low Power NPU (88 TOPS, Intel 06E)…". Line ~3259: "Always-On Neural Processor · Intel 06E · LP Island". Line ~3294: "8-Core Camera-Grade Transcoder · Intel 06E · Co-developed with Sony Semiconductor" (BionzXR).
+- `Intel/Eventide/GPU/Druid/index.html` (line ~2345 on Eventide index): "Xe4E Architecture · Intel 06E · Efficiency LP iGPU"; "A purpose-built efficiency variant of the Xe4 desktop architecture, re-fabbed on Intel 06E." Druid page (line ~2738 on Eventide index): "Druid · Xe4E · Intel 06E · LP Mobile".
+- `BangOlufsen/wH105/index.html` (lines ~1821, 1855): "AON node Intel 06E (0.6 nm)" and "Efficiency node Intel 06E". Line ~2790: the SilCa cell "managed independently by the 06E efficiency core".
+- `Sony/XCD-LED/index.html` (line ~1212): "Fabrication — Intel 06E (FinFlex GAA, 0.6nm-class)"; line ~1237 footnote: "Intel 06E (FinFlex GAA) — 0.6nm-class, efficiency-first, +54% PPW vs 14A, +22% IPC, <0.3nA/µm gate leakage."
+
+### Process-level claims (verbatim)
+- `Intel/Eventide/GPU/Druid/index.html` (section "BLOCK 04 — Intel 06E Process Node", ~lines 726–764): "Intel 06E is not a derivative of Intel 04A — it is a purpose-designed efficiency process node developed in parallel." / **"The headline metric is −35% power per transistor compared to Intel 04A at equivalent logic density."** / "At standby, the 06E die achieves leakage current below TSMC N5 — a node two full generations older — while delivering higher performance density when active." / "Both nodes share the same metallization pitch in their upper interconnect layers, enabling the LP Island (06E) to bond directly to the Compute Tile (04A) through FOveros 2.0 without impedance-matching bridge logic."
+- `Intel/Eventide/GPU/Druid/index.html` (Process Parameters table, ~lines 810–830): "Node class Efficiency-optimized", "Power vs 04A −35% per transistor", "Leakage Below TSMC N5 at standby", "Vt variants Multi-Vt (high-Vt dominant)", "ABB Adaptive Body Bias", "Metallization Shared upper pitch with 04A", "Cross-die bond FOveros 2.0 (no bridge chip)", "Standby draw <50mW (full Xe4E die)", "Co-designed with Intel 04A team".
+- `Intel/Eventide/CPU/LunarEclipse/index.html` (~line 274): "The Intel 06E process node is the foundation for this. Purpose-designed for efficiency-first operation — FinFlex GAA architecture, efficiency-biased Vt (threshold voltage), ultra-low standby leakage under 0.3 nA/µm — it provides +54% performance per watt over Intel 14A at node level."
+- `Intel/Eventide/CPU/LunarEclipse/index.html` (~line 331): "Multi-Vt adaptive body biasing (ABB) … reverse-biases the transistor body terminals to increase the effective threshold voltage … combined with the 06E node's inherently low leakage floor (<0.3 nA/µm), is what enables the UHE core's <0.2W gate-off idle power and sub-nanosecond clock gating transit…"
+- `Intel/Eventide/CPU/LunarEclipse/index.html` (~line 451): "The +68% PPW improvement … The 06E node's process-level efficiency (+54% PPW over 14A) accounts for the majority of this gap…"
+- `Intel/Eventide/CPU/Darkmont/index.html` (~lines 241, 338, 485): "Darkmont is rebinned onto Intel 06E"; "At the same voltage and frequency, Darkmont on 06E delivers +22% IPC over the identical architecture on Panther Lake's 14A node."; "the 06E rebin delivers −72% minimum power per core and −60% system idle power…"
+- `Intel/Eventide/index.html` (~line 2357): "Process Intel 06E · −35% power/transistor vs 04A".
+
+### Words to keep consistent (V2)
+- "0.6 nm" / "0.6nm-class" / "0.6nm-class FinFlex GAA"; "efficiency node"; "Low Power Island"; "−35% power per transistor vs 04A"; "+54% PPW over 14A"; "<0.3 nA/µm"; "below TSMC N5 at standby"; "co-designed with the 04A team"; "LOWEST POWER x86 CORE IN PRODUCTION".
+
+## 1c. V1 inconsistencies to resolve before V2 copy
+1. **Rank:** ILCE-0 says "06E — world's #2 node" and, in the footnote, "a generational leap beyond what any third-party foundry currently ships". These sit on one page. Pick one framing.
+2. **Density/power comparator:** Druid says "−35% power per transistor vs 04A at equivalent logic density". The model (`tiles_x9.json`) gives 0.10 energy/op vs 22 nm, and the 04A row has energy 0.08, so 06E is *higher* energy than 04A in the model. Check which comparator each figure uses.
+3. **Leakage comparator:** Lunar gives "<0.3 nA/µm" (a number). Druid gives "below TSMC N5" (a comparison, no number). Use the number where a number exists.
+4. **Gen-on-gen:** Darkmont's +22% IPC is "over Panther Lake's 14A node", while Lunar's +54% PPW is "over 14A" at node level. Keep the basis (node, per core, or product) in every line.
+5. **Node name:** "0.6nm" is used on every page. The Druid text says 06E is "developed in parallel" with 04A, and Eventide says 06E and 04A "share the same metallization pitch". This is the bond-compatible metal rule in section 4.7.
+6. **Druid standby:** "<50mW (full Xe4E die)" is a number on the Druid page only. No other page uses it.
+
 ## 2. Precedent, grounded
 
 - **Intel 18A RibbonFET (GAA)** [G]: 4 nanoribbons per device. Eight logic Vt (4 NMOS, 4 PMOS) across a 180 mV range by dipole work-function tuning. 18A vs Intel 3 at 1.1 V: +25% speed, −36% power, ~1.3× density (article says "about 30%", ~28% less area). At 0.75 V: +18% speed, −38% energy. Source: Tom's Hardware 18A technical article (fetched Oct 27 2026).

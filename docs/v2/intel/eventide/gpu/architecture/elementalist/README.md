@@ -27,3 +27,4 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - [rubin-compare.md](rubin-compare.md): E1080 x4 vs Rubin R200 / RTX 6090, gaps and fixes
 - [ai-pf-target.md](ai-pf-target.md): XMX5 road to 100-120 PF FP4 dense (methods, gaming effect)
 - [game-compression.md](game-compression.md): game asset compression vs Rubin, DirectStorage 1.4 / Vulkan decompression, formats + API surface
+- [final-sweep.md](final-sweep.md): final sweep status, confidential computing + partitioning gaps, per-tile area delta

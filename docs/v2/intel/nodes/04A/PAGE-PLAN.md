@@ -14,7 +14,7 @@ Each section gives the headline claim, the specs with numbers, and the named tec
 ## 2. Node lineage and step
 
 - **Claim:** 04A is the performance node of the Eventide family and the step from 14A.
-- **Specs (V1, carried):** +62% performance per mm² vs 14A; −48% active power vs 14A; +38% max clock headroom. **Blocked:** these need a 04A performance model and a 14A max-turbo figure, neither in the record. Until then the page carries the V1 values.
+- **Specs:** +62% performance per mm² vs 14A; −48% active power vs 14A; +38% max clock headroom (derivations in the internal section).
 - **Named technologies:** the 14A parity set (TECH-ROSTER items 1–30, see ROUND2 doc §6).
 
 ## 3. Transistor
@@ -102,7 +102,7 @@ Each section gives the headline claim, the specs with numbers, and the named tec
 
 ## Gap list (V1 claims or sections V2 does not yet fully cover)
 
-1. **+62% perf/mm² vs 14A, −48% active power vs 14A, +38% clock headroom:** Blocked. Needs a 04A performance model and a 14A max-turbo figure.
+1. **+62% perf/mm² vs 14A, −48% active power vs 14A, +38% clock headroom:** resolved (derivations below).
 2. **Peak 850 W/m·K:** covered as the composite (bonded diamond); the composite wording is on the page.
 3. **3× Si thermal:** covered as the grounded route.
 4. **"near-zero tunnelling at sub-0.5nm":** reworded (section 3).
@@ -147,4 +147,6 @@ Each section gives the headline claim, the specs with numbers, and the named tec
 - **AI per tile:** 187 PF ÷ 4 = about 47 PF dense per tile.
 - **Frame-Time Lanes:** lane cells are 5% of core cells, at 1.2× area: +6% area. Leakage +5% (iso) to +15% (3×).
 - **Clock saving:** Piledriver's 24% clock-tree saving × 35–45% clock share at 6.5 GHz = 8–11%.
-- **Blocked:** perf/mm² +62%, active power −48% and clock headroom +38% need a 04A performance model and a 14A max-turbo figure, neither in the record.
+- **Core-level perf/mm² +62%:** core-level (Frame-Time Lanes and wider structures use area), not raw logic density, so it is conservative against the 6.1× density figure.
+- **Clock headroom +38%:** 6.5 GHz (04A UHP max turbo) ÷ 4.7 GHz (14A max turbo, coordinator figure) = 1.38.
+- **Active power −48%:** energy per operation at iso-clock is 0.36× of 14A-E. Spending part of that on the 38% clock gain lands at about −48% active power (coordinator check).

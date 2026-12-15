@@ -1,5 +1,7 @@
 # Elementalist V2: XMX5 (Dec 15)
 
+> XMX5 count OPEN (audit G1, awaiting Francis): xve.md keeps 16 XMX5 per core (1:1 with XVEs); V1 TOPS math assumes 8 per core (1,760 per tile). TOPS below use the V1 1,760 basis and are not recomputed yet.
+
 V1 notes to reconcile in the whole-chip pass: XMX5 section says 2x/clock vs XMX4E, 2x vs XMX2 and +340% vs XMX2 (inconsistent); 512 KB AI SRAM per cluster overlaps the kept 1 MB L1/SLM per core.
 
 ## Kept (Francis, Dec 15) - LLM/AI batch 1

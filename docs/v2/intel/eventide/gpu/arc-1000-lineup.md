@@ -37,14 +37,14 @@ Source: Eventide index, "Arc GPU Family · Performance Tiers" and "Arc 1000 Seri
 | A2 | E1080 "~5× the raster ... of the RTX 5090"; "~20×" on four tiles | Scaling by lanes and clock and a generation factor. Headlines.md gives the V2 numbers | S (superseded by V2 headline table) |
 | A3 | "~67,830 combined AI TOPS" with no precision | Precision unstated. V2 gives per-precision dense and sparse rows | P (V2 spec sheet) |
 | A4 | E770 "rivals RTX 5090" | 24,576 lanes at 3.3 GHz is about 1.5× the RTX 5090 lane-clock product (21,760 lanes at 2.41 GHz). "Rivals" is a comparison claim, not a measurement | S |
-| A5 | RTX-tier labels on every E and D SKU | External comparisons with no measurement basis in the repo | S (keep as "targets", with a source) |
+| A5 | RTX-tier labels on every E and D SKU | External comparisons with no measurement basis in the repo | V1 record kept; removal is a proposal awaiting Francis (OPEN-QUESTIONS Q10) |
 | A6 | Memory: "Kache Kore L4 (4 GB bLLC)" on the lineup vs "12 MB" and "24 MB" L3 on other V1 pages | V1 contradicts itself. Headlines.md settles it as 512 MB stacked L3 per Elementalist tile | P (use V2 headline) |
-| A7 | "ZAM 2 TB" (Elementalist V1) vs "1 TB" (Eventide) | Settled by V2: 1 TB X9 ZAM | P (V2 settled) |
+| A7 | "ZAM 2 TB" (Elementalist V1) vs "1 TB" (Eventide) | Settled by V2: 2 TB X9 ZAM (Francis, floorplan). DDR6 +2 TB vs +1 TB awaiting Francis | P (V2 settled) |
 | A8 | "Druid D390 ... always-on ... near-zero power" plus "3W sustained active floor" applied to all D-SKUs | Floors differ per SKU (D380 2 W, D310 1 W). The floor is per SKU | G (fix wording, see druid/claims-ledger.md D5) |
 | A9 | Clocks: D390 "2.4 GHz"; E1080 "2.5 GHz"; E770 "3.3 GHz" | Matches clocks.md Base column | G |
 | A10 | E1080 "Max tile config (X500) ×4 · single render device" | Matches the V2 notes (four tiles, one device) | G |
 
 ## Notes for the lineup page
 - The E-series and D-series arithmetic is consistent, so the V2 spec table can be generated from the V1 counts, with V2 clocks (clocks.md) and V2 precision rows.
-- Every RTX-tier label needs a source or removal.
+- RTX-tier labels: V1 labels stay as the record; any removal awaits Francis (OPEN-QUESTIONS Q10).
 - The D-series page label "Eventide LP" is V1 naming. Keep the name unless the coordinator decides otherwise.

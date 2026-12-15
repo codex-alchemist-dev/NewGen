@@ -230,3 +230,6 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 
 ## Round 24: display energy from the SoC side (`round24/36-DISPLAY-ENERGY-SOC.md`)
 V1 already has Refresh On Demand to 0 Hz, TD ROD coordination, 2DKR inline composition with direct scanout, VRR, DSC and eDP 1.6 (Panel Replay). Proposed: D1 content-adaptive refresh governor (E), D2 compressed layer surfaces (E, floorplan's 2DKR FB compression), D3 damage-tracked composition + iDP selective update (mostly covered), D4 luminance-only perceptual budgeting (N, S, opt-in, Puretone-safe). All four: −0.85 Wh phone typical (6.7 % of the day), −2.9 to −3.5 Wh on the 594H, −3.0 Wh on the X9, i.e. ~10-12 % of display energy. D1 + D4 carry it; D2 is ~0.03 Wh/day on ZAM laptops.
+
+## Round 25: panel-watt sensitivity (`round25/37-PANEL-WATT-SENSITIVITY.md`)
+Sweep: phone 1.0-1.8 W, 594H 2-4.5 W, X9 3-6 W. Robust: phone typical always fits and heavy never does, X9 never fits, and memory leads on the X9 at every panel watt. Sensitive: the 594H work day fits only below ~3.8 W panel, and on the phone the display levers overtake memory above ~1.35 W. The missing input is a panel power figure per SKU (V1 has none).

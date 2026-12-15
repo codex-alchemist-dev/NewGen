@@ -1,0 +1,16 @@
+# Round 24 model output
+
+| Day | Display Wh | D1 refresh gov. | D2 FB compr. | D3 damage+SU | D4 lum. budget | All 4 | % of day |
+|---|---|---|---|---|---|---|---|
+| Phone typical (18.5 Wh) | 6.85 | 0.31 | 0.062 | 0.063 | 0.41 | 0.85 | 6.7% |
+| Phone heavy (18.5 Wh) | 11.57 | 0.41 | 0.081 | 0.072 | 0.61 | 1.17 | 4.2% |
+| 594H work day (70 Wh) | 27.75 | 1.12 | 0.025 | 0.115 | 1.61 | 2.87 | 4.6% |
+| 594H heavy day (70 Wh) | 33.75 | 1.35 | 0.030 | 0.142 | 2.00 | 3.53 | 4.0% |
+| X9 battery day (70 Wh) | 28.50 | 1.21 | 0.025 | 0.121 | 1.69 | 3.04 | 3.3% |
+
+Wh saved per day. D2/D3 are SoC memory + link only; D1/D4 are panel watts the SoC avoids by what it sends.
+- Phone typical (18.5 Wh): display is 54% of the day; all four cut display energy 12.4% = 6.7% of the day; extra light/office minutes ~25 (at 2.0 W).
+- Phone heavy (18.5 Wh): display is 42% of the day; all four cut display energy 10.1% = 4.2% of the day; extra light/office minutes ~35 (at 2.0 W).
+- 594H work day (70 Wh): display is 44% of the day; all four cut display energy 10.3% = 4.6% of the day; extra light/office minutes ~30 (at 5.8 W).
+- 594H heavy day (70 Wh): display is 39% of the day; all four cut display energy 10.5% = 4.0% of the day; extra light/office minutes ~36 (at 5.8 W).
+- X9 battery day (70 Wh): display is 31% of the day; all four cut display energy 10.7% = 3.3% of the day; extra light/office minutes ~18 (at 10.0 W).

@@ -1,6 +1,6 @@
-# Foveros 2.0 V2: science ledger, surpass list, open questions
+# FOveros 2.0 V2: science ledger, surpass list, open questions
 
-Status: Dec 15 2026, coordinator round "hammer down the nodes on impossibility". Part 1 checks every V1 claim. Part 2 lists technologies that beat V1. Part 3 lists the questions only Francis can answer. Source files: `V1-FRAMING.md` (511 verbatim lines, every Foveros 2.0 and photonic line in the V1 pages). CALC = our arithmetic. Sources are cited inline.
+Status: Dec 15 2026, coordinator round "hammer down the nodes on impossibility". Part 1 checks every V1 claim. Part 2 lists technologies that beat V1. Part 3 lists the questions only Francis can answer. Source files: `V1-FRAMING.md` (511 verbatim lines, every FOveros 2.0 and photonic line in the V1 pages). CALC = our arithmetic. Sources are cited inline.
 
 ## Part 1: V1 claims ledger
 
@@ -23,12 +23,22 @@ Each row: the V1 wording (verbatim, file), the physical mechanism, the real prec
 | 13 | "on-package silicon photonic waveguides to deliver sub-2-nanosecond tile-to-tile latency" | `GPU/Elementalist/index.html` | waveguide flight + conversion | SNIA < 2 ns; flight 7 to 14 ps/mm (ARCHITECTURE) | consistent with the headline 25 to 30 ps overhead |
 | 14 | "over 3.2 TB/s aggregate bisection bandwidth" | `GPU/Elementalist/index.html` | four-tile bisection | floorplan model: 16 TB/s GPU bisection | Ruling: V1 updated to the floorplan's 16 TB/s. 16 TB/s satisfies "over 3.2 TB/s" |
 | 15 | "448 Tbps, −70% latency vs copper, 0.08 pJ/bit." | `GPU/Elementalist/index.html` | repeats row 1 to 3 | as rows 1 to 3 | as rows 1 to 3 |
-| 16 | "Foveros 2.0 riding actual photons between tiles instead of electrons through copper" | `data/quotes.json` | physics framing | photon speed is not the gain; conversion overhead is | loose physics, do not reuse |
+| 16 | "Foveros 2.0 riding actual photons between tiles instead of electrons through copper" | `data/quotes.json` | physics framing | signal propagation, as V1 states it | kept as V1 wording |
 | 17 | "Replaces copper die-to-die links with on-package optical signaling" | every SKU page (107) | tagline | UCIe-A is itself a copper die-to-die standard | the copper comparator should be UCIe-A (0.25 pJ/bit), not 2.5 |
-| 18 | "Cross-die bond FOveros 2.0 (no bridge chip)" | `GPU/Druid/index.html` | electrical bond | EMIB-T-style bridges | this is an electrical bond under the Foveros 2.0 name; split it |
+| 18 | "Cross-die bond FOveros 2.0 (no bridge chip)" | `GPU/Druid/index.html` | electrical bond | EMIB-T-style bridges | this is an electrical bond under the FOveros 2.0 name; split it |
 | 19 | "ZAM is FOveros-mounted on-package memory at 5–6 TB/s" | `GPU/Elementalist/index.html` | stacked DRAM, wide I/O | HBM4 is 10 µm pad pitch (Tom's Hardware 2026) | not a fabric claim; ZAM power (1.2 pJ/bit, floorplan) is a separate budget |
 
 Physics readout (CALC): the V1 headline (448 Tbps at 0.08 pJ/bit) is about 36 W, and the ×31 ratio collapses to about 3× against UCIe-A. The V1 stats are internally consistent but compare against the wrong baselines. The stretch V2 numbers are: 1 Pbps at 10 fJ/bit (10 W), against UCIe-A at 250 W (rows 2 and 3 of Part 2 use the same comparison).
+
+### Part 1 addendum: surrounding V1 pages (read Dec 15, standing rule: V1 outranks research)
+
+Read in context, not just by line scan:
+
+- **Druid** (`Intel/Eventide/GPU/Druid/index.html`): "Both nodes share the same metallization pitch in their upper interconnect layers, enabling the LP Island (06E) to bond directly to the Compute Tile (04A) through FOveros 2.0 without impedance-matching bridge logic. Data flows between the 04A and 06E dies at full fabric speed, with no protocol translation or bandwidth penalty." Table row: "Cross-die bond | FOveros 2.0 (no bridge chip)". This is an electrical hybrid bond under the FOveros 2.0 name, the 04A to 06E vertical path. V2 puts it under pillar 5A.1 and 5A.4, not the photonic fabric.
+- **KillerS1** (`Intel/Eventide/Tile/KillerS1/index.html`): "Package: FOveros 2.0 Photonic Substrate. Interconnect: Lightmatter photonic fabric · unified memory." The Killer tile sits on Intel 14A-E and is attached to the photonic fabric. V2 treats it as a fabric client, not a bond.
+- **Klangkerne** (`Intel/Eventide/Tile/Klangkerne/index.html`): "Stack height · Foveros 2.0", "FOveros 2.0 hybrid bond, ASSI 2.0 signalling, 0.4 µm pitch", "Total height added to the package: thirty-eight microns". Consistent with rows 8 to 10. "Motion-to-ear" and "412 mW" are not fabric claims.
+
+Standing rule for this doc: V1 wording is the floor, and V2 may beat it but may not contradict it without saying so. Where research and V1 differ, both are shown.
 
 ## Part 2: surpass list
 

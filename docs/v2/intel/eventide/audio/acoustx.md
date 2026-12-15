@@ -17,7 +17,7 @@
 | X4 | "a twentieth of the power" | FLAG | 118 / 1,840 = 6.4%, about 1/16 not 1/20. Say "about a sixteenth" |
 | X5 | headRadiusM = 0.0875 | KEEP | Use this number to fix the Klangkerne ITD readout (A6) |
 | X6 | "+ DirectX Raytracing / RTX" analogy | KEEP | Analogy only; do not imply a licence |
-| X7 | "Steam-Audio-era title" compat | FLAG | Naming a real product (Steam Audio, Valve). Keep only if compatibility is real. Check the licence before publishing |
+| X7 | "Steam-Audio-era title" compat | PROPOSED (awaiting Francis) | Naming a real product (Steam Audio, Valve). Keep only if compatibility is real. Check the licence before publishing |
 | X8 | "Traversal semantics, resolver behavior, IR delivery" | KEEP | |
 | X9 | Feature matrix: listener.h native, compat.h source-out | KEEP | Table is internally consistent |
 
@@ -28,3 +28,7 @@
 
 ## Open items
 - X4 wording (fixed to a sixteenth in the page copy) and X7 licence check.
+
+## V1 verbatim additions (audit item 4)
+- "Material coefficient fetch .ablx 48-preset library"
+- "Competitive titles that want the 2.9 ms raw path simply don't make the call."

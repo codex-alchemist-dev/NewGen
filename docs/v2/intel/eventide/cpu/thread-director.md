@@ -31,13 +31,26 @@ Section "Not A Throttle. A Philosophy." lives under AFFINITY (shared with the AF
 
 Closing: "The OS is a partner, never a bottleneck."
 
+### V1 decision-type latency table (verbatim, Technology/ThreadDirector)
+
+| Decision Type | Latency | Mechanism |
+|---|---|---|
+| Packet steering (Killer S1 fabric) | <1 ns | Real-time demux inside the controller fabric |
+| Core wake / sleep | 1–10 ns | Direct cache-coherency signal — no OS in the loop |
+| Frequency & voltage scale | 10–100 ns | PMIC pre-programmed from predicted load |
+| GPU path swap (Druid ↔ 2D Kanvas) | 100–500 ns | Frame-end detection, display tile redirect |
+| Full tile power-gate (FOveros 2.0) | <1 µs | Hardware rail cut; dark photonic links leak nothing |
+| OS scheduler tick (reference) | ~1,000,000 ns | Software timer interrupt, fairness pass, migration |
+
+Also verbatim, the comparison table row: "Decision Latency | HW Thread Director <100ns | OS Scheduler ~10-50μs". Two OS numbers are kept: the ~1 ms tick and the ~10–50 µs per-decision cost.
+
 ## 2. V1 claims ledger
 
 | # | Claim (V1 words) | Mechanism given | Precedent | Gap / status |
 |---|---|---|---|---|
 | T1 | "dedicated silicon ... not firmware" | Separate scheduling tile in the fabric | Intel Alder Lake Thread Director (2021): in-core hardware telemetry (HFI) that feeds the OS scheduler | **Overclaim.** Real precedent is telemetry that the OS acts on. V1 says the tile decides, "without OS intervention". Keep as V2 target and label S. |
 | T2 | "sub-100ns decision latency" | In-fabric arbitration | Clock switching in ns; PMIC/FIVR voltage slew in µs | **Physics check.** The 10–100 ns row covers "frequency & voltage scale". Clock switching can be ns. Voltage slew cannot (µs-class). Split the claim by action. |
-| T3 | OS scheduler "~1,000,000 ns" (table) vs "~10-50μs" (comparison) | — | Linux CFS ticks are ms-class | **V1 internal conflict.** Two OS numbers on the same page. Pick one and cite it. |
+| T3 | OS scheduler "~1,000,000 ns" (tick) vs "~10-50μs" (per-decision cost) | — | Linux CFS ticks are ms-class | **Not a conflict (audit).** Tick interval and per-decision cost are different measures. Both stay. |
 | T4 | "1,000–10,000× faster than any scheduler tick" | 100 ns vs 1 ms | arithmetic holds for 100 ns vs 1 ms | OK arithmetically. Depends on T2. |
 | T5 | "entire GPU tile can be power-gated ... <1 µs" | Rail cut | Meteor Lake tile-level power gating (GPU tile, SoC tile) | Grounded in precedent. The "<1 µs" figure needs a rail-wake number, since wake is slower than sleep. |
 | T6 | "372 CPU Cores Orchestrated" | — | — | **V1 arithmetic error.** Hub and cards give UHP 32 + DP 24 + SPE 288+ + UHE 16 + LPE 16 = 376 at the 288 SPE figure. Compute tiles: 4 × (8 UHP + 6 DP + 72 SPE) = 344; plus 32 LP cores = 376. Use 376 and check the SPE count. |
@@ -83,7 +96,7 @@ Closing: "The OS is a partner, never a bottleneck."
 
 1. **Latency split (T2, S5).** Replace "sub-100ns decision latency" on the page with the split above? My pick: yes, and say "decision in under 100 ns" only for the dispatch step.
 2. **"Measured Impact" (T8, T9).** Options: (a) relabel as "Targeted" and keep the numbers, with a footnote on the test; (b) cut the section; (c) run a rig and keep "Measured". My pick: (a) now, (c) later.
-3. **OS scheduler number (T3).** Options: (a) 1 ms tick (matches the hero copy); (b) 10–50 µs (matches the table). My pick: (a) as the tick, and remove the 10–50 µs row.
+3. **OS scheduler number (T3).** Options: (a) 1 ms tick (matches the hero copy); (b) 10–50 µs as the per-decision OS cost (V1 table). My pick: keep both, as V1 has them.
 4. **372 vs 376 core count (T6).** Confirm the SPE count (288 or 284) before the page goes out. My pick: 376 at 288 SPE, which matches the floorplan tiles file.
 5. **Dark-link wording (S6).** Approve "the link draws no power when its tile is off" in place of "leaks nothing"?
 6. **Thread Director on 06E.** The V1 hub puts the TD tile in the 04A/06E mix without a node. Confirm the page says 06E and that the 04A scheduling behaviour is handled by the same tile.
@@ -94,8 +107,8 @@ Branch `claude/project-thread-7ij8m4`, PR into `v2-docs` (draft). No merge until
 
 ## 6. Coordinator rulings (Dec 15) — these supersede the sections above
 
-1. Latencies stated on the page as two figures: HWTD decision about 10–50 µs; OS scheduler about 1 ms. The "sub-100 ns" line in V1 is superseded. Clock switching can still be quoted separately (ns-class, S) in the docs.
+1. Record: HWTD decision latency is <100 ns (V1). The 10–50 µs HWTD figure is withdrawn entirely: it was V1's OS-scheduler figure, carried over by mistake. V1's decision-type table (section 1) is the reference.
 2. Core count is 376 (32 UHP + 24 DP + 288 SPE + 32 LP).
-3. Process nodes: "four process nodes" (04A, 06E, 14A-E, Foveros 2.0). Fix "three in-house" wherever it appears.
+3. Process nodes: "four process nodes" (04A, 06E, 14A-E, FOveros 2.0). Fix "three in-house" wherever it appears.
 4. "Measured Impact" becomes a figure set without the word "Measured" on the page. The docs must carry the rig or method note: the page's PPW and retention figures have no rig on file, so each needs a stated workload, baseline and test length before it can stay. Until then they are labelled as targets in the docs only.
 5. The "a dark link leaks nothing" wording is accepted in its replacement form: "the link draws no power when its tile is off".

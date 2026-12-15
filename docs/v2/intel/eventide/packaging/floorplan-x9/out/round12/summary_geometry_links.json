@@ -1,0 +1,96 @@
+{
+ "B5": {
+  "title": "B3 central Kache Kore (2 stacked 06E SRAM tiers in place), 2-tier E1080, I/O + photonics top edge (round 12)",
+  "base_mm": [
+   58.1,
+   67.2
+  ],
+  "base_mm2": 3904,
+  "meta": {
+   "gpu_tiers": 2,
+   "kache_tiers": 2,
+   "si_fill_cpu_gap": true,
+   "photonic_zone_tids": [
+    "killers1",
+    "display",
+    "io",
+    "psm"
+   ],
+   "si_fill_box": {
+    "x": 13.679802894656051,
+    "y": 7.179647062491518,
+    "w": 30.7423942106879,
+    "h": 31.695122808556285
+   },
+   "photonic_zone": {
+    "x": 25.244461538264044,
+    "y": 1.0,
+    "w": 9.487435299986434,
+    "h": 5.929647062491518
+   }
+  },
+  "links": {
+   "compute\u2192Kache (centre dist, mm)": 24.6,
+   "compute\u2192Kache link": "photonic hop",
+   "GPU\u2192memory controller (avg, mm)": 51.5,
+   "compute\u2192memory controller (avg, mm)": 41.1,
+   "all clients\u2192memory controller (avg, mm)": 44.8,
+   "ZAM stacks abutting a controller PHY": "8/8",
+   "controller PHY shoreline (mm, both long sides)": 112.2,
+   "photonic latency GPU\u2192MC (ns, avg)": 0.388,
+   "photonic latency all\u2192MC (ns, avg)": 0.341,
+   "GPU\u2192Kache (avg, mm)": 28.2,
+   "photonic latency GPU\u2192Kache (ns, avg)": 0.225,
+   "GPU\u2194GPU (avg pair, mm)": 37.6,
+   "LP Island\u2192Kache (mm)": 12.9,
+   "HNPU\u2192Kache (mm)": 16.4,
+   "longest tile\u2194tile hop (mm)": 91.8,
+   "hop table (FOveros 2.0 V2)": {
+    "GPU\u2192MC": {
+     "mm": 51.5,
+     "optical_link_ps": 388.0,
+     "optical_circuit_ns": 0.388,
+     "optical_packet_ns": 0.888,
+     "electrical_packet_ns": 5.08
+    },
+    "all\u2192MC": {
+     "mm": 44.8,
+     "optical_link_ps": 341.1,
+     "optical_circuit_ns": 0.341,
+     "optical_packet_ns": 0.841,
+     "electrical_packet_ns": 4.74
+    },
+    "GPU\u2192Kache": {
+     "mm": 28.2,
+     "optical_link_ps": 224.9,
+     "optical_circuit_ns": 0.225,
+     "optical_packet_ns": 0.725,
+     "electrical_packet_ns": 3.91
+    },
+    "GPU\u2194GPU": {
+     "mm": 37.6,
+     "optical_link_ps": 290.7,
+     "optical_circuit_ns": 0.291,
+     "optical_packet_ns": 0.791,
+     "electrical_packet_ns": 4.38
+    },
+    "longest": {
+     "mm": 91.8,
+     "optical_link_ps": 670.1,
+     "optical_circuit_ns": 0.67,
+     "optical_packet_ns": 1.17,
+     "electrical_packet_ns": 7.09
+    }
+   },
+   "off-package I/O tiles on south edge (mm of edge)": 0.0,
+   "ZAM stacks on package perimeter": 6,
+   "neighbour wishes met": "23/76",
+   "link class": "all tile-to-tile data photonic (copper = control + power only)",
+   "ZAM PHY edge density if ZAM abuts the MC electrically (TB/s per mm)": "0.53 (2.1x HBM4); not needed if ZAM base dies are photonic like every other tile",
+   "MC optical client I/O needed (TB/s per mm2 of MC, 42 TB/s out)": 0.29,
+   "fabric demand at full load (Tbps)": "544 = 54% of the kept ~1 Pbps (V1 448 Tbps would be 1.21x over)",
+   "fabric photonic power at full load (W)": 5.4
+  },
+  "thermal": {}
+ }
+}

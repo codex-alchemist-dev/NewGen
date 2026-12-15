@@ -1,0 +1,111 @@
+# Technology roster: Intel 14A-E
+
+Product-voice technology roster. Real Intel technologies only. Each entry has one "Based on" line that names the precedent. No caveat words.
+
+1. **PowerDirect backside power.** Power reaches each transistor from below the silicon, so the wiring above it carries signal and nothing else.
+   Based on: PowerVia on Intel 18A, which cut worst-case dynamic droop about 10x.
+
+2. **RibbonFET 2.** Four stacked nanosheets, each fully wrapped by its gate, for tighter control of every transistor.
+   Based on: the RibbonFET gate-all-around family, first shipped on Intel 20A and Intel 18A.
+
+3. **High-NA EUV lithography.** Intel's 14A family is the first to adopt High-NA EUV, the finer patterning step for the 14A generation.
+   Based on: Intel's 14A process roadmap.
+
+4. **Omni MIM capacitors.** Metal-insulator-metal capacitors at 397 fF/µm² for dense on-die decoupling.
+   Based on: Intel 18A, same lineage.
+
+5. **Design-rule compatibility.** Intel 18A-P is fully design-rule compatible with Intel 18A, so proven IP carries across without redesign.
+   Based on: Intel VLSI 2026 announcement for 18A-P.
+
+6. **Mature-node analog and PHY.** Analog and PHY blocks sit on a mature node, where their area barely changes between generations.
+   Based on: analog scaling behaviour reported by Siemens EDA.
+
+7. **Foveros Direct hybrid bonding.** Copper-to-copper die stacking at a pitch below 5 µm, with about 9x the die-to-die bandwidth density of the previous generation.
+   Based on: Intel 18A-PT base die on Intel 3-T, first used in Clearwater Forest.
+
+8. **14A performance per watt.** More than 15% performance per watt over Intel 18A.
+   Based on: Intel's 14A disclosure at SPIE 2024.
+
+9. **14A-E performance.** About 5% more performance than Intel 14A, on the same design rules.
+   Based on: the same Intel 14A-E disclosure at SPIE 2024.
+
+10. **Intel 18A density and power.** 1.3x the chip density of Intel 3, and 38% lower power at the same performance.
+    Based on: Intel 18A published results.
+
+11. **Intel 18A-P derivative.** 9% more performance at the same power, or 18% less power at the same performance.
+    Based on: Intel 18A-P, in risk production since June 2026.
+
+## Proposed additions (research round, Dec 15; awaiting Francis review)
+
+Status: proposed. Not on any page. Each entry says what Intel published and where, so the line between Intel-stated and inherited is visible.
+
+P1. **14A process status.** Intel 14A PDK 0.9 is silicon-validated and generally available. PDK 1.0 is due Q1 2027. Risk production for Intel products is H2 2027; high-volume manufacturing 2028. Based on: [Intel PDK 0.9 explainer, Nov 2026](https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/what-is-the-intel-14a-pdk-0-9-and-why-it-matters.html) and [Tom's Hardware, PDK 0.9](https://www.tomshardware.com/tech-industry/semiconductors/intel-14a-moves-closer-to-production-as-pdk-0-9-becomes-available-process-design-kit-gives-developers-important-production-milestone-ahead-of-1-0-in-2027).
+    Conflict to record: [TweakTown](https://www.tweaktown.com/news/111778/intels-14a-node-will-enter-risk-production-in-2028-while-10a-and-7a-nodes-are-on-the-roadmap/index.html) headlines 14A risk production as 2028, and [TrendForce](https://www.trendforce.com/news/2025/04/30/news-intel-ramps-up-foundry-race-14a-risk-production-in-2027-18a-variants-drop-in-2026-and-2028/) says 2027. Intel's own Nov 2026 text says H2 2027.
+
+P2. **Turbo Cells.** Standard cells for timing-critical paths, giving designers more room to trade performance against efficiency. Intel-stated. Based on: the Intel PDK 0.9 explainer above. Confirmed against the article body; the §2 entry stands.
+
+P3. **Direct Connect 2025 14A figures.** 15–20% higher performance per watt than 18A; 1.3× chip density of 18A; 25–35% lower power than 18A. Intel-stated at Direct Connect 2025. Based on: [TweakTown, 14A](https://www.tweaktown.com/news/104895/intel-details-14a-node-2nd-gen-ribbonfet-15-20-perf-per-watt-increase-uses-high-na-euv/index.html). The roster's item 8 ("more than 15%") is consistent with this range.
+
+P4. **14A-E figure.** About 5% more performance than 14A. Intel's own release was not located. Source: [Wccftech, 14A-E +5%](https://wccftech.com/intel-14a-process-node-15-percent-higher-performance-per-watt-14a-e-5-percent-boost/amp/), citing the Kelleher SPIE 2024 talk. Keep it attributed.
+
+P5. **14A-P.** Intel says enhancements for 14A-E and 14A-P are planned after the initial node, and exact schedules are not known. Intel publishes no 14A-P figures. One line only, as a sibling variant.
+
+P6. **18A analog and passive kit (inherited by the 14A family).** Omni MIM capacitors for power integrity. High-density MIM capacitors and varactors in a rich passive library. High-Q inductors enabled by thick backside metals. Electrostatic isolation for sensitive analog blocks, without deep N-well structures. Multi-Vt devices. Based on: [Intel Foundry ADG platform brief, Feb 2026](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-02/intel-foundry-adg-platform-brief.pdf). Intel says 14A builds on the 18A architecture. The 14A-specific passive and device list is not published.
+
+P7. **Direct RF converter figures (18A).** Sampling up to 60 GSps. Analog bandwidth 30 GHz. 70 dBc SFDR. Per-channel power from 5 W to 1 W, which Intel calls an expectation. Based on: the same ADG platform brief. Mark as 18A, not 14A.
+
+P8. **PHY and SerDes on the 18A family.** 224G long-reach SerDes (for UALink and Ultra Ethernet). 112G extended long-reach SerDes. 64G multi-protocol PHY (PCIe 6.0, CXL 3.0, 56G Ethernet). 10G multi-protocol PHY (PCIe 3.0, DisplayPort, Ethernet). DDR5 at 12.8G with MRDIMM Gen2. LPDDR5X at 8533 Mbps. UCIe 1.1 at 48G (UCIe 1.0 at 16G). eUSB2 v2.0. MIPI SoundWire I3S. Based on: [Cadence, 18A and 18A-P IP, Apr 2025](https://www.businesswire.com/news/home/20250429446890/en/Cadence-Expands-Design-IP-Portfolio-Optimized-for-Intel-18A-and-Intel-18A-P-Technologies-Advancing-AI-HPC-and-Mobility-Applications). These are IP for 18A and 18A-P, not 14A.
+
+**Not published by Intel, for 14A or 14A-E (proposal space only):** thick-oxide high-voltage I/O, ESD protection, SerDes-optimised devices, precision analog, OTP and eFuse, 14A RF passives and high-Q values, PLL, ADC and bandgap IP. For the Killer, display, Klangkerne, I/O and PSM tiles, these need either a design proposal from NewGen or a reference to the 18A family, labelled as such. Nothing in this list should go on a page as Intel's.
+
+## Inherited baseline: 18A analog kit carried into 14A-E (proposed)
+
+Status: proposed, awaiting Francis. Each line says where the item comes from. The ADG brief names the analog and passive items; Cadence's list names the IP. The IP items are not from the ADG brief.
+
+Analog and passive kit, based on 18A ADG (Intel Foundry ADG platform brief, Feb 2026):
+- Omni MIM capacitors for power integrity on high-frequency decoupling. Hosted on: all 14A-E tiles, mainly I/O, Display, PSM.
+- High-density MIM capacitors and varactors from the rich passive library. Hosted on: Killer S1, Klangkerne, GNA.
+- High-Q inductors on thick backside metals, with low-resistivity routes for RF integrity. Hosted on: Killer S1 (Wi-Fi and Bluetooth front end), Klangkerne.
+- Electrostatic isolation for sensitive analog blocks, without deep N-well structures. Hosted on: Klangkerne, GNA, the memory controller PHY.
+- Multi-Vt devices for energy-efficient designs. Hosted on: all 14A-E tiles.
+- Direct RF converter, based on 18A ADG: sampling up to 60 GSps, analog bandwidth 30 GHz, 70 dBc SFDR. Per-channel power from 5 W to 1 W is Intel's stated expectation. Hosted on: Killer S1 (RF path) if a converter is used there; otherwise not hosted on 14A-E.
+
+PHY and SerDes, based on Cadence's 18A and 18A-P IP list (Apr 2025), not on the ADG brief:
+- 224G long-reach SerDes, for UALink and Ultra Ethernet. Hosted on: I/O (TB6 and PCIe 6.0 lineage). Note the 224G part is on 18A-P-era IP; the I/O tile's use needs a design decision.
+- 112G extended long-reach SerDes. Hosted on: I/O.
+- 64G multi-protocol PHY for PCIe 6.0, CXL 3.0 and 56G Ethernet. Hosted on: I/O.
+- 10G multi-protocol PHY for PCIe 3.0, DisplayPort and Ethernet. Hosted on: Display, I/O (2.5GbE).
+- DDR5 at 12.8G with MRDIMM Gen2. Hosted on: memory controller (DDR5 path).
+- LPDDR5X at 8533 Mbps. Hosted on: memory controller (LPDDR path).
+- UCIe 1.1 at 48G (UCIe 1.0 at 16G). Hosted on: Klangkerne and PSM interconnect to the photonic base.
+- eUSB2 v2.0 and MIPI SoundWire I3S. Hosted on: Klangkerne (audio) and GNA.
+
+## Proposed items beyond the inherited kit (NewGen, hosted tiles)
+
+These are not published by Intel for 14A or 14A-E. Each is a proposal in product voice for the hosted tile, to be reviewed before use.
+
+- **Thick-oxide high-voltage I/O.** I/O tile: external port drivers that tolerate the higher voltages of Thunderbolt 6, USB4 and the 2.5GbE PHY. Proposed for the I/O tile only.
+- **ESD protection.** Every external pad on I/O, Display, Killer S1 and PSM, sized to the pad class. Proposed.
+- **OTP and eFuse.** PSM tile: one-time-programmable keys and trim bits for the Eventide Guardian Protocol root of trust, and fuses for per-part calibration. Proposed.
+- **PLL.** Klangkerne (audio clocking), Display (pixel clocks), memory controller (ZAM reference clock). Proposed.
+- **ADC.** GNA (microphone and sensor sampling), Klangkerne (audio capture). Proposed.
+- **Bandgap reference.** Every analog tile, with a shared low-noise reference for the memory controller PHY. Proposed.
+
+## Risk-production date (Intel-stated)
+
+Intel's Nov 2026 text puts 14A risk production for Intel products in H2 2027, and TrendForce's 2027 matches it. The TweakTown 2028 headline is a press variant and is not used on any page.
+
+## V1 claims carried verbatim (Eventide hub and tile pages)
+
+Quoted as written on V1. The tile mapping is ours where V1 gives none.
+
+- "Extended Mature Node": hub 14A-E card title, "Intel 14A-E Extended Mature Node".
+- "Battle-proven 14A for cost-optimal, reliable ancillary tiles": hub 14A-E card.
+- "Process generation: 14A architecture, extended yield variant (14A-E)": hub 14A-E card.
+- "Extension differences: Wider design rules for higher yield; SRAMs optimized for density": hub 14A-E card.
+- "Cost role: Most cost-efficient node on package; reduces BOM on non-critical tiles": hub 14A-E card.
+- Stat cells on the hub 14A-E card: "Mature", "High-yield baseline", ">98% Tile yield rate", "Min BOM contribution".
+- "Tiles built on 14A-E: MFX QuickSync, IPU 8.2, 2DKR, vPro/Pluton, Network I/O, SmartSound, Wake-on-Voice, Display partial logic": hub 14A-E card. IPU moves to 06E (Francis, card, Dec 15). Thread Director also moves to 06E.
+- "vPro/Pluton" maps to the PSM tile. Pluton 2.1 and EGP both stay (V1 kept).
+- "SmartSound" maps to the Klangkerne audio engine (our mapping; V1 lists both on the same tile list).
+- "Wake-on-Voice" maps to GNA 5.0 ("always-on speech recognition ... wake-word detection", GNA card).

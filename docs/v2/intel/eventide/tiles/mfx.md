@@ -12,8 +12,8 @@
 | ID | V1 claim | Status | Note |
 |---|---|---|---|
 | M1 | −35% vs PTL | KEEP | 1.2 vs 1.85 W = −35%, arithmetic correct |
-| M2 | "Battery life +15–20%" | FLAG | No basis shown. Mark S or remove |
-| M3 | "Max Resolution 8K @ 60fps" in property table | FLAG | Codec table says AV1 8K 120 fps and AV2 8K 120 fps. Pick one: 8K120 |
+| M2 | "Battery life +15–20%" | PROPOSED (awaiting Francis) | No basis shown. Mark S or remove |
+| M3 | "Max Resolution 8K @ 60fps" in property table | PROPOSED (awaiting Francis) | Codec table says AV1 8K 120 fps and AV2 8K 120 fps. Pick one: 8K120 |
 | M4 | "Thermal Design: Low-power, passive-friendly" | KEEP (S) | |
 | M5 | Decode table: H.264 4K60 0.6 W, H.265 8K60 0.8 W, AV1 8K120 1.0 W, AV2 8K120 1.2 W, VP9 4K60 0.7 W | KEEP (S) | Power numbers per codec: S until measured |
 | M6 | "AV2 decode 8K120 ... Future codec" | KEEP | Note the BionzXR page calls AV2 "World-First" hardware. Both cannot be first. Pick one owner (MFX decode) |

@@ -78,12 +78,6 @@ Items 1, 3, 7, 8, 11, 13 are speculative (S). Items 2, 4, 9 (FeRAM), 12 are grou
 - C. Keep 9.2× as the public figure with no fallback (not recommended: the research cell is 2.6× larger).
 *Pick A, with the fallback shown next to it.*
 
-**Q5. Which surpass items go into the V2 page as headline features.**
-- A. Assist-free signature SRAM (S), backside-power islands (G), stacked LP Island (G packaging, S logic-on-logic). *(Pick.)*
-- B. Add the 2D-channel roadmap (G research, S for 06E before 2033).
-- C. Add the NCFET steep-slope gate (S for production).
-*Why A:* the grounded items carry the page, and the signature is the one clean-sheet bet.
-
 ## 4. Sources (fetched Dec 15 2026)
 - IEEE OJSSCS (Jan 2025), 3 nm nanosheet SRAM with 0.45 V cell supply: https://doaj.org/article/ce52f5422b6b44e48a0d4fd5f372d9c1
 - imec / ASML / TSMC 2D complementary transistors (50 nm CPP): https://www.tomshardware.com/tech-industry/semiconductors/imec-asml-and-tsmc-build-complementary-2d-material-transistors-at-50nm-pitch-on-a-300mm-wafer
@@ -110,7 +104,7 @@ Rule: 04A is a generational upgrade over 14A-E, so every 14A-E technology carrie
 | 10. 14A performance (+15% perf/W over 18A, Intel SPIE 2024) | newer generation | 06E efficiency point is the newer generation for perf/W at low Vdd (README section 3) | E |
 | 11. 18A vs Intel 3 track record (−38% energy at 0.75 V) | precedent | the grounded basis for 06E's efficiency-point figure | G |
 
-Carry-over items that are newer generations on 06E (surpass list, section 2): items 4 (backside power gating), 2 (ultra-low-Vdd SRAM), 3 (assist-free signature cell), 6 (multi-Vt ABB range), and 5 (stacked LP Island).
+Carry-over items that are newer generations on 06E (surpass list, section 2): items 4 (backside power gating), 2 (ultra-low-Vdd SRAM), 3 (assist-free signature cell), and 6 (multi-Vt ABB range).
 
 Open for Francis:
 - **EUV for 06E.** Options: A) TBD, as 14A-E; B) use High-NA (as 14A), which raises cost; C) DUV only for 06E. *Pick: A*, since 14A-E EUV is TBD and the 06E cost case depends on it.
@@ -121,11 +115,10 @@ Open for Francis:
 - **Headline:** keep Francis's wording, with the scope footnote (docs only).
 - **Leakage:** write standby Ioff in pA/µm at a stated Vdd and temperature. The V1 pages that say "gate leakage" (XCD-LED) and "standby leakage" in nA/µm (Lunar) need matching wording. Those V1 page edits are not part of this PR. Raise them as a separate PR.
 - **SRAM:** 9.2× stays canon, marked speculative (S). 3.5× (0.026 µm² research cell against 22 nm) is the documented fallback. Docs only, not on the page.
-- **Headline features:** the pick in section 3, Q5 (signature SRAM, backside-power islands, stacked LP Island).
 - **"0.6 nm":** a marketing node name, never a physical length. The "0.6 nm effective gate pitch" on ILCE-0 is to be fixed (V1 page, separate PR).
 - **"+22% IPC":** on hold; the reframe goes to Francis.
 
-## 7. Coordinator rulings on carry-over (Dec 15)
+## 7. Proposed by coordinator, carry-over (Dec 15), awaiting Francis
 
 - **EUV:** 06E uses High-NA EUV, at parity with 14A. It is the #2 density node, so it cannot trail 14A-E's lithography. This overrides the "TBD" pick in section 5.
 - **Turbo cells:** replaced by a low-power equivalent cell library, named plainly as "efficiency cells". The max-frequency Turbo Cell is not carried to 06E.
@@ -137,3 +130,25 @@ Open for Francis:
 3. `Sony/ILCE-0/index.html` (~line 1233): "0.6nm effective gate pitch". Remove. 0.6 nm is a marketing node name, not a length. Gate pitch for 18A is 50 nm contacted poly pitch.
 4. `Intel/Eventide/CPU/Darkmont/index.html` (~line 338, 485): "+22% IPC" on the 06E vs 14A basis. Held for Francis (the reframe is his call).
 5. `Intel/Eventide/GPU/Druid/index.html` (~line 755): "below TSMC N5" with no number. Add the standby current and Vdd, or cut.
+
+## 10. Coordinator asks (Dec 15, 14:32): retention flip-flops and the resonant mesh on Lunar Eclipse
+
+**Roster changes (TECH-STACK.md).** Two items from Francis's list.
+
+- Resonant clock mesh: the existing row now names the Lunar Eclipse target and the moderate clock range (UHE 1.6 to 4.8 GHz, V1 core spec). V1 gives the mesh −30% clock network power at equal frequency (Lunar Eclipse page, "Resonant Clock Mesh"). The V2 row adds per-cluster gating: a gated cluster leaves the mesh, so only active clusters pay for recovery.
+- Retention flip-flops: new row under SRAM and memory. Same HZO stack as Inversa. Overlap to decide: the existing "Cold-state registers" and "Pulse-latched cold registers" rows cover register files. The new row covers the core and LP Island flip-flops. Coordinator to choose: keep both rows (registers versus all flip-flops), or fold the register rows into the new one.
+
+**Estimate: resonant mesh saving on the Lunar Eclipse core.** Assumptions are stated so the coordinator can replace them.
+
+| Line | Clock network share of core dynamic power | Clock network saving | Core dynamic saving |
+|---|---|---|---|
+| V1 mesh, as published | 25 to 35% (assumed) | 30% | 7.5 to 10.5% |
+| V2 mesh, per-cluster gating and adiabatic lane | 25 to 35% (assumed) | 35 to 45% (estimate) | 9 to 16% |
+
+- Arithmetic: 0.30 × 0.25 = 7.5%, 0.30 × 0.35 = 10.5%. 0.35 × 0.25 = 8.75%, 0.45 × 0.35 = 15.75%, rounded to 9 to 16%.
+- The 25 to 35% clock share is an assumption, not a fetched figure. It needs a published source or a power model before it goes on a page.
+- gem5 does not give power, so the saving cannot be measured in the O3 sweeps. It is a model number.
+- Operating point: the recovery depends on the LC tank's Q. The saving is smaller at the bottom of the UHE clock range, at the 2.6 GHz end.
+- Not a total-power figure. The total saving is smaller after leakage and idle power are added.
+
+**Not re-proposed.** Media decode, background tasks and always-on sensing are fully specced in V1 (LPNPU, always-on media, GNA). Nothing from them is added here.

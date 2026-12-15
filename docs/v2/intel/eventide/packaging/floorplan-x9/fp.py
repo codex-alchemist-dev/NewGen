@@ -273,7 +273,7 @@ def cand_B4(gpu_tiers=2):
     logic is split across 2 tiers (half footprint) on its 06E SRAM base (Francis). The CPU rows keep
     their B3 spacing (20.3 mm, the old Kache height), and the gap between them is filled with low-power
     tiles. Off-package I/O (Killer x2, display, I/O, PSM) form the top edge row, which also carries the
-    Foveros 2.0 photonic E/O zone (coolest edge). ZAM bank stays at the bottom; the centre column takes
+    FOveros 2.0 photonic E/O zone (coolest edge). ZAM bank stays at the bottom; the centre column takes
     whatever width the ZAM row leaves after the two E1080 columns, so CPU tiles spread wider."""
     cw = lambda S: 4 * S["zam"][0] + 3 * GAP - 2 * S["gpu"][0] - 2 * GAP
     top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
@@ -286,6 +286,76 @@ def cand_B4(gpu_tiers=2):
     meta = {"kache_under_gpu": True, "gpu_tiers": gpu_tiers, "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
     return V([top, H([west, centre, east]), membank(list(range(8)))]), meta
 
+def cand_B5():
+    """Round 12 (Dec 15): Francis rejected Kache under the E1080s; B3's central Kache Kore stays. B5 = B4 with Kache Kore
+    back in its central slot, built in place as 2 stacked 06E SRAM tiers (553 mm2 -> 2 x 276 mm2, 16.6 mm square).
+    The CPU-row spacing stays at B3's 20.34 mm; the freed width around Kache holds the small tiles (LP Island, LPNPU,
+    HNPU, Druid on the west side; BionzXR, MFX, Klangkerne, IPU on the east), with blank Si in the rest of the gap.
+    Everything else as B4: 2-tier E1080, I/O + photonic top edge, ZAM bank at the bottom."""
+    cw = lambda S: 4 * S["zam"][0] + 3 * GAP - 2 * S["gpu"][0] - 2 * GAP
+    top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
+    north = Spread([L("compute", 0), H([L("threaddirector"), L("kanvas2d")], align="e"), L("compute", 1)], cw, align="e")   # 8-core TD beside 2DKR (both touch the hub row)
+    south = Spread([L("compute", 2), L("gna"), L("compute", 3)], cw, align="s")
+    hub = Spread([V([L("hnpu"), L("lpnpu"), L("lpisland"), L("druid")], align="e"), L("kachekore"),
+                  V([L("bionzxr"), L("mfx"), L("klangkerne"), L("ipu", 0, True)], align="s")], cw)
+    centre = V([north, MinH(hub, 20.34), south])
+    west = V([L("gpu", 0), L("gpu", 2)], align="e"); east = V([L("gpu", 1), L("gpu", 3)], align="s")
+    meta = {"gpu_tiers": 2, "kache_tiers": 2, "si_fill_cpu_gap": True, "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
+    return V([top, H([west, centre, east]), membank(list(range(8)))]), meta
+
+def cand_B5w():
+    """Package-size option 2 (Dec 15, geometry only): B5's locked logic block unchanged, ZAM moved off the bottom edge to
+    the two sides (4 dies per side, stacked vertically) to try to meet V1's 58.5 x 51 mm. Each side column gets its own
+    controller bar (one ZAM controller per row of 4, as on V1; the DDR controller is split across the two bars here)."""
+    cw = 6.0 + 16.6 + 6.5 + 2 * GAP          # narrowest centre that still holds the B5 hub row
+    top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
+    north = Spread([L("compute", 0), H([L("threaddirector"), L("kanvas2d")], align="e"), L("compute", 1)], cw, align="e")
+    south = Spread([L("compute", 2), L("gna"), L("compute", 3)], cw, align="s")
+    hub = Spread([V([L("hnpu"), L("lpnpu"), L("lpisland"), L("druid")], align="e"), L("kachekore"),
+                  V([L("bionzxr"), L("mfx"), L("klangkerne"), L("ipu", 0, True)], align="s")], cw)
+    centre = V([north, MinH(hub, 20.34), south])
+    logic = V([top, H([V([L("gpu", 0), L("gpu", 2)], align="e"), centre, V([L("gpu", 1), L("gpu", 3)], align="s")])])
+    wz = H([zams([0, 1, 2, 3], vertical=True), L("memctrl", 0, True)]); ez = H([L("memctrl", 1, True), zams([4, 5, 6, 7], vertical=True)])
+    meta = {"gpu_tiers": 2, "kache_tiers": 2, "split_mc": 2, "mc_bar_len": 4 * 12.0 + 3 * GAP, "si_fill_cpu_gap": True,
+            "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
+    return H([wz, logic, ez]), meta
+
+def _b6_parts():
+    K = L("kachekore")
+    north = Spread([L("compute", 0), L("compute", 1)], "kachekore", align="e")      # CPU 0/1 abut Kache's north face
+    south = Spread([L("compute", 2), L("compute", 3)], "kachekore", align="s")      # CPU 2/3 abut Kache's south face
+    whub = V([H([L("druid"), L("threaddirector")], align="s"), L("hnpu"), H([L("lpnpu"), L("lpisland")], align="e"), L("kanvas2d")], align="e")
+    ehub = V([H([L("bionzxr"), L("ipu", 0, True)], align="s"), L("mfx"), H([L("klangkerne"), L("gna")], align="s")], align="s")
+    return K, north, south, whub, ehub
+
+def cand_B6():
+    """Round 13 (Dec 15, Francis): B3's locked rule restored on B5. Every E1080 touches a Kache Kore corner (diagonally,
+    across one GAP) and every CPU tile abuts Kache (north / south faces). The small tiles sit in the side slots between
+    the GPU pairs, against Kache's west/east faces: LP Island, HNPU, 2DKR and the Thread Director (also at CPU 0's corner)
+    on the west; BionzXR (with IPU), MFX and Klangkerne + GNA on the east. Everything else as B5: Kache = 2 stacked 06E
+    tiers, 2-tier E1080, top-edge I/O row with the photonic zone, ZAM bank at the bottom."""
+    K, north, south, whub, ehub = _b6_parts()
+    kh = lambda S: S["kachekore"][1]
+    west = V([L("gpu", 0), MinH(whub, 16.62, align="c"), L("gpu", 2)], align="e")
+    east = V([L("gpu", 1), MinH(ehub, 16.62, align="c"), L("gpu", 3)], align="s")
+    centre = V([north, K, south])
+    top = H([L("killers1", 0), L("display"), L("io"), L("psm"), L("killers1", 1)])
+    meta = {"gpu_tiers": 2, "kache_tiers": 2, "si_fill_cpu_gap": True, "photonic_zone_tids": ["killers1", "display", "io", "psm"]}
+    return V([top, H([west, centre, east]), membank(list(range(8)))]), meta
+
+def cand_B6c():
+    """B6, compact: I/O + PSM drop into the slot above CPU 0/1 (between the GPU tops, still the package top edge); the two
+    Killer S1 and the display move to the outer left/right package edges beside the GPU columns. Photonic zone under I/O + PSM."""
+    K, north, south, whub, ehub = _b6_parts()
+    west = V([L("gpu", 0), MinH(whub, 16.62, align="c"), L("gpu", 2)], align="e")
+    east = V([L("gpu", 1), MinH(ehub, 16.62, align="c"), L("gpu", 3)], align="s")
+    centre = V([MinH(H([L("io"), L("psm")], align="s"), 12.43 - 5.4 - GAP, align="s"), north, K, south])
+    lfill = V([L("killers1", 0), L("display")], align="s"); rfill = V([L("killers1", 1)], align="e")
+    meta = {"gpu_tiers": 2, "kache_tiers": 2, "si_fill_cpu_gap": True, "photonic_zone_tids": ["io", "psm"]}
+    return V([H([lfill, west, centre, east, rfill], align="s"), membank(list(range(8)))]), meta
+
+LOCKED = "B6c"   # LOCKED X9 layout (Francis decision card, Dec 15): B6 compact, 58.4 x 71.3 mm
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
               "F": ("Fibre-attached memory module", cand_F),
@@ -294,7 +364,11 @@ CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": 
               "B2": ("Central Hub, tightened (round 4)", cand_B2), "C2": ("Quad Mosaic, one MC, tightened (round 4)", cand_C2),
               "B3": ("Central Hub, symmetric GPUs, memory at the bottom (round 5)", cand_B3),
               "B4": ("B3 re-pack: Kache under the E1080s, 2-tier E1080, I/O + photonics top edge (round 11b)", cand_B4),
-              "B4_1t": ("B4 with single-tier E1080 (fallback)", lambda: cand_B4(1))}
+              "B4_1t": ("B4 with single-tier E1080 (fallback)", lambda: cand_B4(1)),
+              "B6": ("B5 tightened: E1080s on Kache corners, CPUs abut Kache (round 13)", cand_B6),
+              "B6c": ("B6 compact: I/O+PSM above the CPUs, Killers + display on the side edges (round 13)", cand_B6c),
+              "B5w": ("Package option 2: B5 with ZAM on the sides (geometry only)", cand_B5w),
+              "B5": ("B3 central Kache Kore (2 stacked 06E SRAM tiers in place), 2-tier E1080, I/O + photonics top edge (round 12)", cand_B5)}
 
 # ------------------------------------------------------------------ geometry helpers
 def bbox(rs):
@@ -335,9 +409,12 @@ def build(cfg, only):
         nmc = meta.get("split_mc", 1)
         per_side = T["zam"]["count"] // (2 * nmc); zw = T["zam"]["w"]
         row = per_side * zw + (per_side - 1) * GAP
+        if meta.get("mc_bar_len"): row = meta["mc_bar_len"]   # controller bar runs along a vertical ZAM column
         S2["memctrl"] = (row, area_rows["memctrl"][0] / nmc / row)
         if meta.get("memctrl_square"):
             s = math.sqrt(area_rows["memctrl"][0] / 1.6); S2["memctrl"] = (s * 0.8, s * 2.0) if False else (math.sqrt(area_rows["memctrl"][0]), math.sqrt(area_rows["memctrl"][0]))
+        if meta.get("kache_tiers"):   # Kache Kore built as stacked SRAM tiers in place (footprint = area / tiers)
+            a = area_rows["kachekore"][0] / meta["kache_tiers"]; S2["kachekore"] = (math.sqrt(a), math.sqrt(a))
         if meta.get("split_kache"):
             n = meta["split_kache"]; a = area_rows["kachekore"][0] / n; s = math.sqrt(a); S2["kachekore"] = (s, s)
         if meta.get("gpu_tiers", 1) == 2:   # E1080 logic split over 2 tiers: half the footprint
@@ -346,14 +423,15 @@ def build(cfg, only):
         x0, y0, x1, y1 = bbox(rects); W, Hh = math.ceil((x1 + MARGIN) * 100) / 100, math.ceil((y1 + MARGIN) * 100) / 100
         for r in rects: r["name"] = f"{r['tid']}{r['inst']}" if (T[r["tid"]].get("count", 1) > 1 or (meta.get("split_kache") and r["tid"] == "kachekore") or (meta.get("split_mc") and r["tid"] == "memctrl")) else r["tid"]
         base = []
-        if meta.get("kache_under_gpu"):   # gap between the CPU rows (for the blank-Si fill option)
+        if meta.get("kache_under_gpu") or meta.get("si_fill_cpu_gap"):   # gap between the CPU rows (for the blank-Si fill option)
             cn = [r for r in rects if r["tid"] == "compute"]
             if cn:
                 ys = sorted({r["y"] for r in cn}); top_rows = [r for r in cn if r["y"] == ys[0]]; bot = [r for r in cn if r["y"] == ys[-1]]
                 fx0 = min(r["x"] for r in cn); fx1 = max(r["x"] + r["w"] for r in cn)
                 meta["si_fill_box"] = dict(x=fx0, y=top_rows[0]["y"], w=fx1 - fx0, h=bot[0]["y"] + bot[0]["h"] - top_rows[0]["y"])
         if meta.get("photonic_zone_tids"):
-            pzr = [r for r in rects if r["tid"] in meta["photonic_zone_tids"] and r["y"] < MARGIN + 0.01]
+            pz0 = [r for r in rects if r["tid"] in meta["photonic_zone_tids"]]; ymin = min(r["y"] for r in pz0)
+            pzr = [r for r in pz0 if r["y"] < ymin + 1.0]   # the top-edge I/O row
             zx0, zy0, zx1, zy1 = bbox(pzr); meta["photonic_zone"] = dict(x=zx0, y=zy0, w=zx1 - zx0, h=zy1 - zy0)
         if meta.get("stack_kache_under"):   # original A: Kache Kore as a 2-layer base die under the CPU cluster
             grp = [r for r in rects if r["tid"] in meta["stack_kache_under"]]
@@ -481,7 +559,7 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     for b in cand["base"]:
         if b["tid"] == "kachekore": add("p_" + b["name"], scen["kachekore"])
         if b["tid"] == "grfl4": add("p_" + b["name"], scen["grfl4_each"] + scen["kachekore"] * b.get("kache_share", 0))
-    if pz: add("p_photonic", scen["fabric_base"])   # Foveros 2.0 photonic E/O + lasers in the coolest edge zone
+    if pz: add("p_photonic", scen["fabric_base"])   # FOveros 2.0 photonic E/O + lasers in the coolest edge zone
     else:
         fab = [u for u in base if u["name"].startswith("p_fab")]; fa = sum(u["w"] * u["h"] for u in fab)
         for u in fab: add(u["name"], scen["fabric_base"] * u["w"] * u["h"] / fa)
@@ -630,7 +708,7 @@ def links(cand, cfg):
         out["ZAM stacks abutting a controller PHY"] = f"{sum(1 for z in by('zam') if any(edge_gap(z, m) <= GAP + 1e-6 for m in mcs))}/{len(by('zam'))}"
         out["controller PHY shoreline (mm, both long sides)"] = round(sum(2 * max(m["w"], m["h"]) for m in mcs), 1)
     # photonic re-score: flat energy, small per-mm delay
-    # Foveros 2.0 V2 hop model (PR 150): optical F + 7 ps/mm·L + router; electrical P + 50 ps/mm·L + router
+    # FOveros 2.0 V2 hop model (PR 150): optical F + 7 ps/mm·L + router; electrical P + 50 ps/mm·L + router
     RT = PL["router_ns"]
     def hop(mm):
         o = PL["F_ps"] / 1000 + mm * PL["ps_per_mm"] / 1000; e = PL["elec_P_ns"] + mm * PL["elec_ps_per_mm"] / 1000
@@ -648,7 +726,7 @@ def links(cand, cfg):
     out["HNPU→Kache (mm)"] = 0.0 if base_k else round(min(manhattan(by("hnpu")[0], k) for k in kache), 1)
     # worst photonic hop on the package (corner to corner of base)
     out["longest tile↔tile hop (mm)"] = round(max(manhattan(a, b) for a in R for b in R), 1)
-    out["hop table (Foveros 2.0 V2)"] = {k: hop(out[m]) for k, m in (("GPU→MC", "GPU→memory controller (avg, mm)"), ("all→MC", "all clients→memory controller (avg, mm)"),
+    out["hop table (FOveros 2.0 V2)"] = {k: hop(out[m]) for k, m in (("GPU→MC", "GPU→memory controller (avg, mm)"), ("all→MC", "all clients→memory controller (avg, mm)"),
                                         ("GPU→Kache", "GPU→Kache (avg, mm)"), ("GPU↔GPU", "GPU↔GPU (avg pair, mm)"), ("longest", "longest tile↔tile hop (mm)")) if out.get(m) is not None}
     # package edge shoreline for off-package I/O tiles
     W, Hh = cand["W"], cand["H"]
@@ -697,6 +775,8 @@ def main():
     cfg = json.load(open(os.path.join(HERE, "tiles_x9.json"))); sc = json.load(open(os.path.join(HERE, "scenarios_x9.json")))
     global SC_ENERGY, FABRIC; SC_ENERGY = sc["memory_energy"]; FABRIC = sc.get("fabric")
     only = set(a.only.split(",")) - {""}
+    if not only: only = {LOCKED}          # default = the locked X9 layout; pass --only all for every candidate
+    if only == {"all"}: only = set()
     S, area_rows, res = build(cfg, only)
     os.makedirs(a.out, exist_ok=True)
     # area table

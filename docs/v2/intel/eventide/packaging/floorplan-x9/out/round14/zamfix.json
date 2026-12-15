@@ -1,0 +1,21 @@
+{
+ "w6_dock_peak42": {
+  "total_W": 2285.9,
+  "peak_C": 98.9,
+  "top_peak_C": 98.9,
+  "stack_max_C": 96.9,
+  "photonic_zone_max_C": 92.0,
+  "photonic_zone_mean_C": 79.5,
+  "lower_tier_peak_C": 98.9,
+  "min_C": 52.7,
+  "base_peak_C": 98.9,
+  "gpu_max": 96.9,
+  "compute_max": 98.9,
+  "zam_max": 90.1,
+  "kache_top_max": 90.1,
+  "lpisland_max": 89.0,
+  "memctrl_max": 78.2,
+  "zam_stacks_W": 409.6,
+  "memctrl_W": 202.4
+ }
+}

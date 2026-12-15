@@ -161,13 +161,12 @@ Grounded packaging facts (Intel Foveros roadmap, fetched Dec 15 2026):
 - Clearwater Forest puts 18A compute dies on an Intel 3-T base die. This is the closest shipping case of a leading-edge logic die on an older base die.
 - Direct bonding supports face-to-back and face-to-face stacks, and logic-on-logic across different process nodes in one SiP.
 - Intel's own roadmap uses EMIB 3.5D for lateral links between stacked modules, and Diamond Rapids uses Foveros Direct 3D vertically with UCIe-S laterally.
-- "Foveros 2.0" is NewGen's own name for the V2 packaging page, not an Intel product name. The Intel figures above are precedent for it. Its logic-on-logic reach is weaker than 04A's (see 4.7 for the stacking rules).
+- "FOveros 2.0" is NewGen's own name for the V2 packaging page, not an Intel product name. The Intel figures above are precedent for it. Its logic-on-logic reach is weaker than 04A's (see 4.7 for the stacking rules).
 
 What 06E can do in a stack:
-0. **LP Island as the stacked die (coordinator ruling Dec 15).** Per V1 (Druid), LP Island bonds directly onto the Compute Tile (04A) through FOveros 2.0. LP Island is the stacked die, not the base. Whether LP Island also gets an SRAM base die waits for the floorplan stacking study.
 1. **06E as the base die.** The E1080 SRAM base die already does this (section 4.2). Clearwater Forest does the same with Intel 3-T. A 06E base die is the best fit for SRAM, L2, and the always-on logic that sits under the hot compute die.
-2. **06E as the top die.** LP Island, LPNPU, and BionzXR are low-power, so they can sit on top of a larger die. The problem: a buried hot die has to shed heat through the layers above it. A low-power die on top of hot logic blocks that path. So a top-die 06E is only safe if its heat path is clear, or if its power is low enough that the extra thermal resistance is affordable. This must be checked with the HotSpot stacks in `floorplan-x9/out/*/hotspot_*`.
-3. **06E as a same-node pair.** Two 06E dies can bond face-to-face for a split LP Island. This has no grounded precedent for logic at 3–9 µm.
+
+2. **06E as a same-node pair (proposed, awaiting Francis).** Two 06E dies can bond die-on-die through FOveros 2.0 for a split LP Island. Francis ruled out native monolithic tiers. He did not rule out FOveros 2.0 die-on-die stacking. This has no grounded precedent for logic at 3–9 µm.
 
 Constraints specific to 06E:
 - **Bond-compatible metal stack.** The top metal of the 06E die must match the bond pad pitch and the pad layer of the partner. A 9 µm bond can use the existing 06E stack. A 3 µm bond needs a finer top-metal plan.
@@ -175,7 +174,7 @@ Constraints specific to 06E:
 - **Cooling order.** The hottest die sits nearest the cold plate, and a cooler 06E die sits away from it. The thermal limit is set by the heat path, not by a published stack height.
 - **Thermal.** No stack-height limit is published. Thermal sets the limit. Stacking raises power density ("pushes power density dramatically higher"). Direct bonding helps heat spread ("more continuous thermal paths"), but buried heat is named as a challenge. A >20% resistance cut vs thermo-compression is a Samsung claim, not an Intel number.
 
-Downstream: any stacked 06E tile (E1080 base die, LP Island as a top die, X9 hub) changes the HotSpot results in `floorplan-x9`. The thermal limits in the X9 floorplan (w0 through w6) need a re-run before the stacking role is final.
+Downstream: any stacked 06E tile (E1080 base die, X9 hub) changes the HotSpot results in `floorplan-x9`. The thermal limits in the X9 floorplan (w0 through w6) need a re-run before the stacking role is final.
 
 ## 5. What has to come true, in order of risk
 1. Array Vmin at the target voltage for the 68 Mb/mm² SRAM (sections 3 and 4.2). Highest risk.

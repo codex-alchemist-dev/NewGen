@@ -119,10 +119,10 @@
      "sram_cell": 1.3
     },
     {
-     "what": "L2 (assumed)",
-     "sram_MB": 64,
+     "what": "L2 12 MB per tile (V1, Elementalist re-read PR 195)",
+     "sram_MB": 12,
      "sram_cell": 1.0,
-     "note": "not stated on the page; RTX 5090 has 96 MB"
+     "note": "V1 states 12 MB/tile; was 64 MB assumed"
     },
     {
      "what": "V2 kept additions (2x XMX5 depth, 8 tri/clk, ray sorting, DGF, decompression, confidential computing, partitioning)",
@@ -142,8 +142,9 @@
     "note": "same 17.5x17.5 footprint under the logic die; ~7.5% of tile power"
    },
    "note_stacked": "512 MB stacked L3 per tile (V2 kept) is a stacked die like GRF-L4, so it adds no footprint here",
-   "footprint_mm2": 305,
-   "note_final": "Final (coordinator, Dec 15): ~305 mm2 04A logic die on a same-footprint hybrid-bonded 06E SRAM base die. Footprint 305 mm2."
+   "footprint_mm2": 309,
+   "note_final": "Final (coordinator, Dec 15): ~305 mm2 04A logic die on a same-footprint hybrid-bonded 06E SRAM base die. Footprint 305 mm2.",
+   "note_v1_reconcile": "Dec 15 (Elementalist V1 re-read, PR 195): net E1080 04A logic die ~309 mm2 before the 2-tier split (2 x 154.5 mm2 footprint). On the 04A logic die: 2 MB Kachelraster bin buffer per raster cluster, L0d/L0i, XMX5 512 KB L1 AI SRAM per cluster. KPA pruning ALUs sit in the 512 MB stacked L3 die. L2 = 12 MB/tile (V1)."
   },
   "kachekore": {
    "name": "Kache Kore 4 GB bLLC",
@@ -289,18 +290,18 @@
    "color": "#0068B5",
    "parts": [
     {
-     "what": "scheduler logic",
-     "logic_mm2": 6,
+     "what": "8 director cores (scheduler logic; 4x the V1-era tile, which is ASSUMED ~2-core equivalent)",
+     "logic_mm2": 24,
      "anchor": "N3B"
     },
     {
-     "what": "SRAM",
-     "sram_MB": 2,
+     "what": "SRAM (state tables, 4x)",
+     "sram_MB": 8,
      "sram_cell": 1.0
     }
    ],
    "overhead": 1.1,
-   "note": "04A confirmed (Francis, Dec 15 decision card)",
+   "note": "Dec 15 (Francis via coordinator): HW Thread Director built from scalable director cores; X9 = 8 (one per compute tile, one per E1080, one root); Atom = 1. ASSUMPTION (floorplan thread): today's tile ~2-core equivalent, so logic and SRAM scaled x4. 06E.",
    "neighbours": [
     "compute",
     "lpisland",
@@ -491,14 +492,14 @@
    "note": "2 Killer S1 tiles on X9 (V1 text: '2x X1 chips, 8 bands'), per coordinator ruling"
   },
   "psm": {
-   "name": "PSM (CSME 2.0, Pluton, vPro)",
+   "name": "PSM (CSME 2.0, Pluton 2.1 + EGP, vPro)",
    "node": "14A-E",
    "count": 1,
    "aspect": 1.2,
    "color": "#7A7A9A",
    "parts": [
     {
-     "what": "security + PUNIT",
+     "what": "security (dual root of trust: Pluton 2.1 + Eventide Guardian Protocol) + PUNIT",
      "logic_mm2": 18,
      "anchor": "N3B"
     },
@@ -511,7 +512,8 @@
    "overhead": 1.1,
    "neighbours": [
     "io"
-   ]
+   ],
+   "note": "V1 dual root of trust restored (audit 06, Dec 15): Pluton 2.1 + EGP. The earlier EGP-only ruling had no V1 or Francis backing and is withdrawn. Area unchanged (same 18 mm2 N3B security block)."
   },
   "ipu": {
    "name": "IPU 8.2 (201 MP)",
@@ -585,27 +587,27 @@
    ]
   },
   "zam": {
-   "name": "ZAM stack (Intel ZAM, ~161 GB, ~5.3 TB/s peak)",
+   "name": "ZAM stack (Intel ZAM, 256 GB, ~5.3 TB/s peak)",
    "node": "DRAM",
    "count": 8,
    "w": 13.838,
    "h": 12.0,
    "color": "#4DD9EC",
-   "note": "Coordinator ruling (Dec 15): ZAM = 1 TB = 8 stacks x 128 GB (3D DRAM layers); DDR6 is separate. ~2.5 TB/s per stack, ONE interleaved pool via the single memory-controller tile. HBM4-class footprint ~11 x 12 mm, ~750 um tall; stacks must abut the controller PHY.",
+   "note": "Dec 15 rulings: ZAM = 2 TB = 8 stacks x 256 GB (Francis: round 161 GB up, 'double it'); same 13.84 x 12.0 mm die, more 3D DRAM layers. DDR6 separate. ONE interleaved pool via the memory-controller tile.",
    "neighbours": [
     "memctrl"
    ],
-   "note_size": "Francis Dec 15: ONE ZAM die size across NewGen, sized to X9 (a row of 4 spans the B3 logic block). 13.838 x 12.0 mm = 166 mm2 (+26% vs 11x12). Capacity scales with area at the same bit density: 161 GB/stack, 1.26 TB on X9. Per-product capacity varies by stack height (HBM-style)."
+   "note_size": "Francis Dec 15: ONE ZAM die size across NewGen, sized to X9 (a row of 4 spans the B3 logic block). 13.838 x 12.0 mm = 166 mm2 (+26% vs 11x12). Capacity scales with area at the same bit density: 161 GB/stack, 1.26 TB on X9. Per-product capacity varies by stack height (HBM-style). SUPERSEDED for capacity: Francis rounded up (\"double it\") to 256 GB/stack = 2 TB on X9; die size unchanged."
   },
   "memctrl": {
-   "name": "Memory Controller (8x HBM4E-class ZAM + DDR6)",
+   "name": "Memory Controller (2x ZAM ctrl, 8 ZAM PHYs + DDR6)",
    "node": "14A-E",
    "count": 1,
    "color": "#2FB8C9",
    "bar_stacks_per_side": 4,
    "parts": [
     {
-     "what": "8x HBM4E-class PHY (2048-bit each; analog, does not shrink)",
+     "what": "8x ZAM PHY (Intel ZAM, 2048-bit each, sized like an HBM4-width PHY; analog, does not shrink)",
      "fixed_mm2": 96,
      "note": "~12 mm2 per stack PHY (HBM3 PHYs are ~10-12 mm2 on N7/N5; HBM4 doubles IO count at finer bump pitch)"
     },
@@ -635,7 +637,7 @@
  "min_tile_mm2": 4.0,
  "min_tile_note": "Floor for handling/bonding small 14A-E dies.",
  "photonic_link": {
-  "_doc": "Foveros 2.0 V2 hop model (coordinator, PR 150, docs/v2/intel/foveros-2/FOVEROS-2-V2.md): optical hop = F + 7 ps/mm x L + router; electrical fallback = P + 50 ps/mm x L + router. Router time is its own term. Hybrid-bonded vertical hops are electrical.",
+  "_doc": "FOveros 2.0 V2 hop model (coordinator, PR 150, docs/v2/intel/foveros-2/FOVEROS-2-V2.md): optical hop = F + 7 ps/mm x L + router; electrical fallback = P + 50 ps/mm x L + router. Router time is its own term. Hybrid-bonded vertical hops are electrical.",
   "pj_per_bit": 0.01,
   "ps_per_mm": 7.0,
   "ps_per_mm_note": "SiN-class waveguide (FOVEROS-2-V2.md)",

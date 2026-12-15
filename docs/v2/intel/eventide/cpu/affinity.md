@@ -13,7 +13,7 @@ Hub lead: "Eventide's AFFINITY™ System is dynamic and user-choosable at the sa
 
 Hub context line: "AFFINITY is also context-aware: the machine carries a completely different profile set depending on whether it runs on battery, on a power adapter, or docked. And it is not a TDP throttle — profiles optimize for smoothness first."
 
-Hub closer: "AFFINITY down to 0.5–5W — then wake up in its dock as a 2,000W machine." (the sentence is cut; "Even the monstrous Core™ Xeon® 9 can" precedes it, so it reads as a broken sentence on the hub. Flag in section 2.)
+Hub closer: "AFFINITY down to 0.5–5W — then wake up in its dock as a 2,000W machine." (V1 sentence, verbatim: "Even the monstrous Core™ Xeon® 9 can AFFINITY down to 0.5–5W — then wake up in its dock as a 2,000W machine." It is complete on main.)
 
 Three power contexts (TD page):
 - "Context 01 · Untethered / ON BATTERY / 0.5W – 45W envelope": SUPERSAVER 0.5–5W, CASUAL 1–12W, BALANCED (capped) 15–45W. "LP Island first. Compute tile dark, E1080 tiles dark, 2D Kanvas owns the display path. Every SKU — including the biggest Xeon 9 — can live here."
@@ -46,14 +46,14 @@ Envelope chart: "4,000× Dynamic Range", "ONE PHYSICAL CHIP · EVERY PROFILE · 
 | A8 | "Efficiency set Still available" (adapter) | Profile set | — | Not a named mode. Feeds the 5-mode question. |
 | A9 | "Performance 55–175W" (adapter) vs "PERFORMANCE+ 175–300W" (dock) | Envelope | — | Coordinator's kept figure is 176 W for laptop Performance. Align the page to 176 W, or keep 175 W and note rounding. |
 | A10 | "Dock · Unleashed ... up to 2,000W" | Dock with liquid assist | Dock/cold-plate designs exist (datacentre liquid cooling, some gaming docks) | Kept by coordinator: pumpless radiator holds B4 at 95 °C at 2 kW. Grounded as a design; the 2 kW hold is a model result (floorplan HotSpot). |
-| A11 | "Even the monstrous Core™ Xeon® 9 can / AFFINITY down to 0.5–5W" | Hub text | — | **Broken sentence on the hub**: the first clause is cut off. Fix on the page. |
+| A11 | Hub: "Even the monstrous Core™ Xeon® 9 can AFFINITY down to 0.5–5W — then wake up in its dock as a 2,000W machine." | Hub text | — | **Retracted** (audit A-C1). The sentence is complete on main, so V2 misread it. Restore V1 verbatim. |
 | A12 | Profiles "generated in real-time by the Hardware Thread Director ... together with the system AI (LPNPU co-pilot model)" | Learned profiles | Learned power policies exist (Intel Dynamic Tuning, Windows adaptive modes) | Plausible S. Needs a learning-loop description. |
 | A13 | "Sub-millisecond" enforcement and "wake vetoes" | HW veto | Power-budget enforcement is real | Grounded idea. |
 
 ## 3. Surpass list
 
-**S1. Five AFFINITY modes as the public set.** (Coordinator asked for five.)
-- Proposal: Supersaver (0.5–5 W), Casual (1–12 W), Balanced (15–45 W), Performance (55–176 W), Unleashed (up to 2,000 W, docked). Performance+ and V8 HyperBOOST become options inside Unleashed, not modes. The "Efficiency set" becomes a per-profile toggle, not a mode.
+**S1. Named profile set kept from V1; five-mode fold proposed, awaiting Francis.**
+- Kept as V1: Supersaver (0.5–5 W), Casual (1–12 W), Balanced (15–45 W), Performance (55–176 W), Performance+ (175–300 W, docked, its own mode), Unleashed (up to 2,000 W, docked), with V8 HyperBOOST enabled in the dock. Proposed, awaiting Francis: fold Performance+ into Unleashed to make five. The Efficiency set is a per-profile toggle in the proposal only.
 - Grounding: G for named OS power modes. S for the 2,000 W dock mode.
 
 **S2. Context-locked profile sets.** Battery, adapter and dock each carry their own set (kept in V1, kept here). The differentiator is that the envelope changes with the power source, not just the clocks.
@@ -71,12 +71,12 @@ Envelope chart: "4,000× Dynamic Range", "ONE PHYSICAL CHIP · EVERY PROFILE · 
 
 ## 4. Open questions for the coordinator
 
-1. **Five modes (A8, S1).** V1 names six profile names (Supersaver, Casual, Balanced, Performance, Performance+, Unleashed) plus an Efficiency set. My pick for the five: Supersaver, Casual, Balanced, Performance, Unleashed. Performance+ and HyperBOOST move inside Unleashed.
+1. **Mode count (A8, S1).** V1 keeps six named profiles, Performance+ included. Five is proposed (fold Performance+), awaiting Francis. Keep V1's six unless Francis picks five.
 2. **176 vs 175 W (A9).** Use 176 W on the Performance tier and the adapter ceiling, to match the kept figure?
 3. **Dark-link wording (A3).** Approve "the link draws no power when its tile is off" in place of "leaks nothing", across AFFINITY and Thread Director.
 4. **Refresh claim (A4).** Keep "to zero" as a targeted figure, or step down to "to 1 Hz (LTPO floor) and holds when the content is static"?
 5. **Scenario numbers (A7).** Keep the four day-in-the-life wattages with a stated workload each, or cut them?
-6. **Broken hub sentence (A11).** I will rewrite the closing sentence on the page. Confirm the text: "Even the Core™ Xeon® 9 runs AFFINITY from 0.5 W to 2,000 W in one chip." (Approval needed because it is new copy.)
+6. **Hub sentence (A11).** Retracted. The V1 sentence is kept verbatim. No new copy.
 
 ## 5. Back-up
 
@@ -84,9 +84,9 @@ Branch `claude/project-thread-7ij8m4`, PR into `v2-docs` (draft). No merge until
 
 ## 6. Coordinator rulings (Dec 15) — these supersede the sections above
 
-1. Five modes are accepted: Supersaver, Casual, Balanced, Performance, Unleashed. Performance+ and V8 HyperBOOST sit inside Unleashed. The Efficiency set is a per-profile toggle.
+1. Mode count: V1 six kept, Performance+ included. Five-mode fold proposed, awaiting Francis.
 2. Performance tier uses 176 W (the X9 SKU page figure), not 175 W.
-3. The replacement closing sentence for the broken hub line is approved: "Even the Core™ Xeon® 9 runs AFFINITY from 0.5 W to 2,000 W in one chip."
+3. Retracted (audit A-C1). The hub sentence is restored verbatim. No replacement copy.
 4. "Dark link" wording: "the link draws no power when its tile is off" (accepted).
 5. "Measured" is dropped on the page. Figures carry a method note in the docs, as in the Thread Director doc.
-6. Latency wording follows the Thread Director rulings (HWTD about 10–50 µs; OS about 1 ms).
+6. Latency wording follows the Thread Director record: HWTD decision <100 ns (V1); OS scheduler tick about 1 ms. The 10–50 µs figure is withdrawn.

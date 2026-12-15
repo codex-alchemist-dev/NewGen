@@ -1,9 +1,9 @@
-# Foveros 2.0: "always faster than electrical" architecture (working draft)
+# FOveros 2.0: "always faster than electrical" architecture (working draft)
 
 Status: working draft, Dec 15 2026. Speculative items are labelled. Physics check by the coordinator is recorded below. Figures marked TARGET are design targets, not measurements.
 
 ## Core idea
-Flight time is not the problem. Light moves at about 7 ps/mm in SiN and about 13 to 14 ps/mm in Si, which is negligible at 2 to 10 mm. The fixed cost of conversion (E-O, O-E, serialisation, framing, FEC, CDR) is what makes optical links slow. Foveros 2.0 removes that fixed cost and keeps the per-mm cost low.
+Flight time is not the problem. Light moves at about 7 ps/mm in SiN and about 13 to 14 ps/mm in Si, which is negligible at 2 to 10 mm. The fixed cost of conversion (E-O, O-E, serialisation, framing, FEC, CDR) is what makes optical links slow. FOveros 2.0 removes that fixed cost and keeps the per-mm cost low.
 
 ## Graded items
 
@@ -22,7 +22,7 @@ Flight time is not the problem. Light moves at about 7 ps/mm in SiN and about 13
 
 ## Physics check (coordinator, Dec 15)
 - "ALWAYS" holds for lateral tile-to-tile links if the fixed conversion cost is killed, not the flight time.
-- Every lateral hop is over 1 mm, so Foveros 2.0 wins those hops. Vertical hybrid-bond contacts are the exception and are framed as part of the bond.
+- Every lateral hop is over 1 mm, so FOveros 2.0 wins those hops. Vertical hybrid-bond contacts are the exception and are framed as part of the bond.
 - The 1 Pbps and 10 fJ/bit figures are Francis's targets, labelled speculative.
 
 ## Caveats the reviewer should weigh (added by the research thread)

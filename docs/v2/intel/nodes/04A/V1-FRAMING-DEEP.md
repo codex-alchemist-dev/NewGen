@@ -4,7 +4,7 @@ Every quote below was read in context on `origin/main` (Dec 15 2026). Line numbe
 
 ## 1. Exact V1 words on 04A (Eventide index, spec table)
 
-- "Four process nodes." (section heading) vs. "Eventide is the first consumer chip to leverage **three** distinct in-house Intel process nodes" (body). **Mismatch in V1.** Count of in-house nodes on the page is 04A, 06E, 14A-E (three). Heading says four.
+- "Four process nodes." (section heading) vs. "Eventide is the first consumer chip to leverage **three** distinct in-house Intel process nodes" (body). **Not a mismatch (audit).** The section shows four cards (04A, 06E, 14A-E and FOveros 2.0), so the heading counts FOveros 2.0. The body counts the three in-house nodes.
 - "Intel 04A" / "Half-Nanometer Performance Node" (node name) vs. "0.4nm-class GAA w/ GaNSi gate material" (process generation). **Naming mismatch:** half-nanometer is 0.5 nm, the spec says 0.4 nm class.
 - "The most advanced transistor node Intel has ever mass-produced"
 - "Gate-All-Around nanosheet, 4-stack"
@@ -77,7 +77,7 @@ Not 04A (for the record): "enabling a world-first scenario where the system draw
 
 ## 8. Rulings (coordinator, Dec 15 2026, after Francis)
 
-1. **"Three" vs "four" process nodes: no conflict.** "Three distinct in-house process nodes" counts the silicon nodes 04A, 06E and 14A-E. "Four process nodes" counts Foveros 2.0 as the fourth, packaging node. Francis confirmed this today. Record both.
+1. **"Three" vs "four" process nodes: no conflict.** "Three distinct in-house process nodes" counts the silicon nodes 04A, 06E and 14A-E. "Four process nodes" counts FOveros 2.0 as the fourth, packaging node. Francis confirmed this today. Record both.
 2. **"Half-Nanometer Performance Node" vs "0.4nm-class": keep both.** The first is the marketing era name, the second is the spec label.
-3. **Kache Kore "How Intel Beats x3D": open, pending Francis's card.** Recommended reframe, keeping the title: AMD bolts one cache die onto a finished CPU as a costly add-on, while Eventide stacks everything natively, logic and SRAM, through Foveros 2.0 on 04A. Alternatives: keep Kache flat with the old wording (fails the reticle limit at option B), or drop the section.
+3. **Kache Kore "How Intel Beats x3D": open, pending Francis's card.** Recommended reframe, keeping the title: AMD bolts one cache die onto a finished CPU as a costly add-on, while Eventide stacks everything natively, logic and SRAM, through FOveros 2.0 on 04A. Alternatives: keep Kache flat with the old wording (fails the reticle limit at option B), or drop the section.
 4. **"World-First AV2 Encode": chip-level, not 04A.** The media engines (MFX and BionzXR) sit on 14A-E and 06E, so the badge belongs to the chip. Remove it from the 04A list in section 7.

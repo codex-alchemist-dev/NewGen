@@ -17,6 +17,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **[HEADLINE-ROUTES](HEADLINE-ROUTES.md)**: how each of V1's 28 boldest headlines comes true (precedent, route, what must come true).
 - **[SPECULATION-LOOP-2](SPECULATION-LOOP-2.md)**: 2026 evidence that moves the boldest routes toward grounded (IEDM 2026 IGZO eDRAM with AMD, ZAM 5.3 TB/s per stack, ISSCC 2026 CIM, 2028 M1000 timing).
 - **2028 rivals:** [COMPETITOR-2028](COMPETITOR-2028.md): 11 of 16 V1 leads hold clearly (Kache ~14x Nova Lake's 288 MB bLLC, fabric ~3.9x Passage M1000, display ~32x HDMI 2.2). 5 thin leads are "extend" chances: clock (V2's 6.5 GHz fixes it), NPU INT8, pixel fill, AV2 encode timing, Wi-Fi 7 vs Wi-Fi 8. Sources rated A/B/C.
+- **Quick lookup:** [TILE-NUMBERS](TILE-NUMBERS.md) puts every numeric V1 spec for all 20 tiles in one table. Latency is the most common gap: V1 states no time figure for 13 of the 20 tiles.
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

@@ -72,7 +72,11 @@ Each choice is labelled G (grounded precedent), E (extrapolated), or S (speculat
 1. **Device and Vt menu [G, V1 canon].** V1 Druid: "high-Vt variants", "longer gate lengths where timing closure permits". A clean-sheet menu is high-Vt by default, with a few low-Vt cells for timing. The 22FFL precedent shows three families (high-performance, low-power, ultra-low-power) on one node, so a three-tier menu is grounded in one shipped node.
 2. **Vdd range [E].** V1 claims "lowest operating voltage". The 4.6 energy curve should show the Vdd range the device is designed for, not only one point. The clean-sheet choice is to design the SRAM and logic to the same low Vdd, so no level shifters sit between them.
 3. **Leakage [G precedent, V1 number].** V1 gives "<0.3 nA/µm" (Lunar) and "below TSMC N5 at standby" (Druid). 22FFL reached "sub-1 pA/µm" on its ultra-low-leakage family, so the V1 number is in range of one shipped precedent. Use the number in V2, with the comparison as a footnote.
-4. **SRAM cell for low Vmin [S].** The 9.2× SRAM figure needs a cell far smaller than N2's (section 3). A clean-sheet cell would be designed for low Vmin from the start (for example a cell with read-stability assist, or a separate array rail, 4.2). 22FFL's HCC SRAM was a modified 14nm cell with Vmin about 440–490 mV, which shows what a low-Vmin cell costs. Must be true: a cell at about 0.010 µm² with Vmin at the target Vdd.
+4. **SRAM cell for low Vmin, a 06E signature [S, coordinator ruling Dec 15].** A bitcell drawn for one shared low Vdd, with no assist circuits and no separate array rail, makes low-Vdd operation the cell's own property rather than a fix added later. Must be true, all three:
+   - the cell is about 0.010 µm² (section 3), so the 9.2× figure holds;
+   - it holds read and write stability with no assist at the shared low Vdd, which needs an Vmin number that is not in any source yet;
+   - the cell's extra transistors (an 8T-type read port, for example) do not cost the area budget. An 8T cell is larger than 6T, so an 8T-type cell cannot meet the 9.2× figure unless the 6T cell can be made assist-free. That trade-off is the open question for the floorplan.
+   22FFL's HCC SRAM Vmin of about 440–490 mV (with HCC-LL about 720 mV) shows what a low-Vmin cell costs in practice.
 5. **Metal stack [E].** Shared upper pitch with 04A (V1) is a bonding constraint (4.7), not a clean-sheet choice. A clean-sheet choice is a lower-capacitance lower stack for the efficiency logic, with the upper pitch fixed for bonding. Must be true: the lower-stack capacitance saving has to be measured against the bond pitch plan.
 6. **Body bias [G, V1 canon].** V1 Lunar and Druid use multi-Vt ABB. 22FDX and FD-SOI use body bias as a main tool, so the technique is grounded. The back-gate version in 4.4 is S.
 
@@ -106,6 +110,8 @@ Anchors: 22 nm SRAM density from CACTI 7 is 1.08 mm²/MB, which is about 7.4 Mb/
 **Logic [E].** 60× logic vs 22 nm. 14A-E is 16×, so 06E asks for 3.75× logic density in one step. The only grounded density step in this pass is 18A vs Intel 3 at about 1.3×. No logic transistor-density (MTr/mm²) figure for N2, 18A or A16 was retrieved in this pass, so the 60× cannot yet be checked. Next step: get MTr/mm² figures for N2, 18A, A16 and 22 nm and recompute.
 
 **Energy/op [E].** 0.10 vs 22 nm. The chain in the model is N4P 0.40 → N3B 0.33 → 14A-E 0.22 → 06E 0.10. The last step is a 55% cut (0.45×). Grounded single-node cuts are −38% energy at 0.75 V (18A vs Intel 3), −36% power at 1.1 V, −18% (18A-P), and −15–20% (A16 vs N2P). So the 06E step is about 1.5× the best grounded cut and about 3× a typical one.
+
+**Energy reconciliation (coordinator ruling Dec 15).** Quote energy at each node's own operating point. 04A is 0.08 per op at nominal Vdd. 06E at its efficiency point is 0.65 × 04A per switch (V1's −35%), so about 0.052. The nominal-Vdd point stays about 0.10 on the curve. The always-on tiles in the floorplan take the efficiency-point factor 0.65. Caveat for the coordinator: V1 states −35% as "power per transistor" at equivalent logic density. Applying it to energy per switch assumes the same activity and frequency. Confirm that before the factor goes into the floorplan.
 
 **Energy must be quoted at a voltage.** Dynamic energy scales as C·V². Going 0.22 → 0.10 with capacitance at about 0.8× needs V² to fall to about 0.57×, so Vdd near 0.75 × the 14A-E operating point (for example about 0.55–0.6 V if 14A-E is about 0.75 V). That is a near-threshold-adjacent point. The 0.10 is physically coherent only as an **efficiency-point number at a stated low Vdd and frequency**, not as a peak-performance number. This is the central physics item for the coordinator.
 
@@ -158,6 +164,7 @@ Grounded packaging facts (Intel Foveros roadmap, fetched Dec 15 2026):
 - "Foveros 2.0" is NewGen's own name for the V2 packaging page, not an Intel product name. The Intel figures above are precedent for it. Its logic-on-logic reach is weaker than 04A's (see 4.7 for the stacking rules).
 
 What 06E can do in a stack:
+0. **LP Island as the stacked die (coordinator ruling Dec 15).** Per V1 (Druid), LP Island bonds directly onto the Compute Tile (04A) through FOveros 2.0. LP Island is the stacked die, not the base. Whether LP Island also gets an SRAM base die waits for the floorplan stacking study.
 1. **06E as the base die.** The E1080 SRAM base die already does this (section 4.2). Clearwater Forest does the same with Intel 3-T. A 06E base die is the best fit for SRAM, L2, and the always-on logic that sits under the hot compute die.
 2. **06E as the top die.** LP Island, LPNPU, and BionzXR are low-power, so they can sit on top of a larger die. The problem: a buried hot die has to shed heat through the layers above it. A low-power die on top of hot logic blocks that path. So a top-die 06E is only safe if its heat path is clear, or if its power is low enough that the extra thermal resistance is affordable. This must be checked with the HotSpot stacks in `floorplan-x9/out/*/hotspot_*`.
 3. **06E as a same-node pair.** Two 06E dies can bond face-to-face for a split LP Island. This has no grounded precedent for logic at 3–9 µm.
@@ -179,14 +186,25 @@ Downstream: any stacked 06E tile (E1080 base die, LP Island as a top die, X9 hub
 6. Name: "0.6 nm-class" needs a story or a rename.
 7. Stacking: bond-compatible metal, the backside-power conflict with face-to-back bonding, and the thermal path under a stacked hot die (4.7). Needs HotSpot re-runs.
 
-## 6. Open questions for Dom-tron (decision card)
+## 6. Open questions (answered by the coordinator, Dec 15)
+- Name: keep "0.6 nm" (V1 canon on every page).
+- Energy framing: resolved in section 3 (efficiency-point factor 0.65 for always-on tiles).
+- SRAM base die on LP Island: deferred to the floorplan stacking study.
+- Stacking thermal rule (hot tier nearest the cold plate): passed on to the floorplan study.
+- Headline fine print: confirmed (section 1d).
+
+Still open:
+- Whether an assist-free low-Vdd SRAM cell can be drawn at about 0.010 µm² (4A.4).
+- The V1 −35% basis (power per transistor vs energy per switch), see section 3.
+
+Historical list (before the rulings):
 - Should 06E keep the "0.6 nm-class" name, or move to a name that is not a physical length?
 - Is 0.10 energy/op meant as a low-voltage efficiency point (as this doc assumes) or as a peak number?
 - Is the E1080 base die the only SRAM base die on 06E, or should the LP Island get one too?
 
 ## 7. Downstream impacts (for the coordinator)
 Pages and tiles that depend on the 06E figures. Not edited here.
-- `docs/v2/intel/eventide/floorplan/tiles_x9.json`: the 06E node row and the tiles on it (LP Island 16+16, Druid, LPNPU, BionzXR). All areas recompute if 9.2× or 60× move.
+- `docs/v2/intel/eventide/floorplan/tiles_x9.json`: new efficiency-point factor 0.65 (vs 04A, per switch) for always-on 06E tiles (LP Island, Druid, LPNPU, BionzXR). Nominal-Vdd point stays 0.10. The 06E node row and the tiles on it (LP Island 16+16, Druid, LPNPU, BionzXR). All areas recompute if 9.2× or 60× move.
 - `docs/v2/intel/eventide/packaging/floorplan-x9/fp.py` and `floorplan-x9.md`: the 06E/04A table and every area and HotSpot result (sets, A–F, Cs).
 - `Intel/Eventide/CPU/Darkmont/index.html` (V1 page): "+22% IPC", "−72% min power", "06E −80mV" claims, cache sizes and the 06E vs 14A efficiency bars.
 - `Intel/Eventide/CPU/LunarEclipse/index.html` (V1 page): "Intel 06E · 0.6nm-class FinFlex", "06E-DVFS".

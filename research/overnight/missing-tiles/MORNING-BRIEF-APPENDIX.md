@@ -207,3 +207,8 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 - All proposals: −7.1 % typical (−4.4 % without XB6), −10.4 % heavy (−8.4 % without XB6), ~40-60 min more screen-on. Movers: H2 LPDDR6-PIM (heavy LLM day −3.0 %), CAM1 C-PHY camera ports (−1.2 to −2.3 %), XB6 direct audio (S, Wi-Fi headphones only), C10 attention dimming (S), ST1b, PH1.
 - Findings: no proposal targets phone gaming energy (the largest heavy-day item); on-battery gaming power is not stated on V1 (Balanced/Performance are charger contexts).
 - Consistency pass (round18/29-BRIEF-CONSISTENCY.md): A4 current fixed to ~2,500 A at 0.8 V; X7/X9 fit re-run without C8 (≤62 %, 76 %); U9 HX 82-84 %.
+
+## Round 20: Core Ultra 9 594H laptop day (round20/31-CORE-ULTRA-LAPTOP-DAY.md)
+- V1 70 Wh; runtimes exclude display and radios; no sleep power on V1. Work day 62.7 Wh (90 %); heavy day 87.6 Wh (125 %).
+- All proposals: −11.6 % work day, −13.5 % heavy (~1.5 h more office use). New top lever: PH1-Z, partial-array self-refresh on ZAM in sleep (full 512 GB refresh ~322 mW ≈ 4.8 Wh a night; saving −6.5 %). Trade-off: Francis's "stacks are never gated" rule (his call). Then C10 (S), CAM1, H1, C5 (heavy AI days), C1.
+- LLM per token on the laptop: 52.7 → 14.2 mJ with H1 + C1 + C5.

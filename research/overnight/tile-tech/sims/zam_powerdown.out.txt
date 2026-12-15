@@ -1,0 +1,7 @@
+active idle (floorplan)                   : 0.800 W/stack, x8 = 6.40 W; exit ~0 ns (HWTD wake <100 ns)
+power-down, fast exit (DLL/PHY bias on)   : 0.155 W/stack, x8 = 1.24 W; exit ~18 ns (HWTD wake <100 ns)
+power-down, slow exit (PHY bias off)      : 0.097 W/stack, x8 = 0.78 W; exit ~508 ns (HWTD wake <100 ns)
+self-refresh (floorplan 0.161 W/stack): x8 = 1.29 W; exit ~tRFC+10 ns ~ 300-400 ns (A) -> Supersaver only; with 06E-M 10x retention 0.129 W total
+Efficiency mode, 8 stack(s) taking light traffic: ZAM ~1.76 W of the 5.7 W package
+Efficiency mode, 2 stack(s) taking light traffic: ZAM ~1.63 W of the 5.7 W package
+Efficiency mode, 1 stack(s) taking light traffic: ZAM ~1.43 W of the 5.7 W package

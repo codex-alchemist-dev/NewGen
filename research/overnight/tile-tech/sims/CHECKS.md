@@ -74,3 +74,4 @@ Scaling rule for every CACTI result here: CACTI 7's smallest node is 22 nm. I co
 | C63 | DS1 | analytic | ~239 Gop/s per pipe | Fine |
 | C64 | S2-S4, F2/F4/R3-5, F5 | analytic | trivial loads; spare colours 6%; seed laser must be ≤5 mW | Hold |
 | C65 | Round 10: Supersaver ledger | analytic sum of battery items (sims/round10_supersaver_ledger.py) | ~248 mW of the 0.5 W floor (ZAM SR 129, rings 60, display path 22, director 20, rest <20); without proposals >1.3 W from ZAM SR alone | All battery items fit together; floor hinges on 06E-M ≥10× retention |
+| C66 | R10-1 ZAM Fast Power-Down (missing-tiles flag: 6.4 W active idle > 5.7 W Efficiency) | analytic (sims/zam_powerdown.py), assumed idle split | Fast power-down 0.155 W/stack (1.24 W ×8), exit ~18 ns < HWTD 100 ns; slow PD 0.78 W at ~0.5 µs; Efficiency-mode ZAM ~1.76 W (31% of 5.7 W) with full interleave; steering to 1-2 stacks only 1.43-1.63 W | Holds; battery; stacks stay powered |

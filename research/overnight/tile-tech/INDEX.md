@@ -30,6 +30,8 @@ Columns:
 
 **Round 12 Efficiency ledger** (dossiers/R12-round12.md, C70): V1's X9 5.7 W Efficiency mode sums to ~4.6 W with the ZAM power-down proposals (R10-1/R11-1/R12-1) and ~9.7 W without them. The fabric battery rung (1.0 W) is the next biggest line.
 
+**Round 13 fabric below the rung** (dossiers/R13-round13.md, C71): at light load the fabric is all static. The comb pump (~0.3 W, A) is the hidden floor. Skeleton Fabric + near-threshold comb take the fabric 1.0 → ~0.03 W and Efficiency mode 4.61 → ~3.64 W.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -79,6 +81,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | R10-1 | ZAM | ZAM Fast Power-Down: precharge-style power-down with PHY lock kept, all stacks powered; 0.80 → 0.155 W/stack, exit ~18 ns (inside HWTD <100 ns); Efficiency-mode ZAM 6.4 → ~1.8 W | Not in V1 (no power-down or self-refresh text on the ZAM tile or hub pages); floorplan idle 0.80 W/stack | G | C66 | battery |
 | R11-1 | ZAM | Per-channel PHY sleep inside fast power-down (lane drivers off, stack clock kept): PHY 45 → 17 mW/stack, exit ~20-50 ns; Efficiency ZAM 1.76 → 1.55 W | Not in V1 | G/S | C68 | battery |
 | R12-1 | ZAM | Base-die domain idling inside a powered stack (controller + refresh always on; datapath/engines in retention idle): base die 50 → 18 mW/stack; Efficiency ZAM 1.55 → 1.32 W. FLAGGED: Francis to rule vs never-gate | Not in V1 | G/S | C69 | battery |
+| R13-1 | FOveros 2.0 | Skeleton Fabric: below the battery rung, light only a spanning tree through the Kache hub (38 λ vs 80 Lane Dimmer floor); +1-2 ns multi-hop | Between decided battery rung and dark LP-only mode (both decided, not re-proposed); builds on A2 | G/S | C71 | battery |
+| R13-2 | FOveros 2.0 | Near-threshold comb: pump held just above Kerr threshold while skeleton lines carry traffic; fabric ~0.31 → ~0.03 W | Differs from F5 (seed only, no traffic) | S | C71 | battery |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic | both |
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 | battery |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** | both |

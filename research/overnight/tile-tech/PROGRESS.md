@@ -23,3 +23,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 10: Supersaver ledger (C65, R10-round10.md)
 - [x] Round 11: dock ledger HotSpot (C67) + ZAM PHY sleep (C68)
 - [x] Round 12: base-die domain idling (C69, flagged) + Efficiency 5.7 W ledger (C70)
+- [x] Round 13: fabric below battery rung (C71; R13-1 Skeleton, R13-2 near-threshold comb)

@@ -1,0 +1,15 @@
+per lambda at full use 1.12 mW; static if lit 0.67 mW
+light-load traffic 0.12 Tbps = 0.12 per-mille of the 0.1 Pbps battery rung
+  dynamic at 10 fJ/bit: 0.5 mW (non-static share)
+battery rung lights ~893 lambdas -> 1.00 W
+A2 Lane Dimmer floor: 80 lambdas (1/dir/link) -> static 54 mW
+Skeleton Fabric: spanning tree 19 links, busiest edge 1 lambda/dir -> 38 lambdas, static 26 mW; extra hop latency +27.5 ps F + 0.5 ns packet router per hop
+Burst Light: bulk 41 Gbps on one lambda pair at 36% duty; relight via parked ring (F1) + seed comb (F5) ~ns-us (A); buffering 50 us = 255 KB (fits Kache hot tier); saves only ~1 mW once the skeleton is lit -> drop
+  Efficiency ledger fabric line: battery rung           1.000 W -> package 4.61 W
+  Efficiency ledger fabric line: A2 Lane Dimmer floor   0.054 W -> package 3.66 W
+  Efficiency ledger fabric line: Skeleton Fabric        0.026 W -> package 3.64 W
+== comb pump floor (the per-lambda static model hides it) ==
+  A: comb pump ~300 mW wall-plug inside the 1 W rung; does not fall with lit-lambda count
+  Skeleton + comb at full pump: 313 mW
+  Skeleton + comb near threshold (high-Q SiN, sub-mW..few mW optical; A 20 mW wall): 33 mW
+  Skeleton + 38 discrete DFB lines at 1.5 mW wall (A): 70 mW

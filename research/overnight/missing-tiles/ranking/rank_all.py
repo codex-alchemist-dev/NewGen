@@ -2,7 +2,7 @@
 value = impact(0-5) * reach(families of 6)/6 * confidence(0.3-1) / cost(0.5 firmware .. 5 big new tile)
 Merged duplicates are listed under one row."""
 rows=[
-("A4+PW2","On-package 48 V power delivery with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
+("A4+PW2","On-package 48 V power delivery (competes with tile-tech R4-5 12-20 V IVR) with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
 ("B1","Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible)","r1,r31",5.0,6,1.0,0.9),
 ("C1(+H4)","KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18)","r1,r3,r18",3.4,4.5,1.5,0.7),
 ("H1","ZAM row-grain activation","r3",4.0,3,1.5,0.8),
@@ -16,7 +16,7 @@ rows=[
 ("PH1","Phone-tier budget inside V1 Connected Standby","r7",3.5,2,1.0,0.8),
 ("PW5+PH5","Impedance fuel gauge + brownout current limit","r7,r11",3.0,5,1.0,0.9),
 ("TH2","Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too)","r12,r31",3.0,6,0.5,0.85),
-("ST1","Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs","r10",3.0,5,1.5,0.8),
+("ST1b","(P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs","r10",3.0,5,1.5,0.8),
 ("ST4+ST5(+B3)","Inline storage crypto keyed from PSM + one-command crypto-erase","r1,r10",3.0,6,1.0,0.9),
 ("R1-R7","RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC)","r6",3.5,3,1.5,0.9),
 ("DBG1","Cross-tile trace hub with global FOveros timestamp","r13",2.5,6,1.0,0.9),
@@ -27,14 +27,14 @@ rows=[
 ("PH3+TH3","Skin-temperature limits and predictive skin throttle","r7,r12",2.5,4,1.0,0.8),
 ("AUD1","Named capture path (beamform -> GNA -> ambisonic)","r8",2.0,6,0.5,0.9),
 ("MF4","Signed RMA black box in MRAM over CSME out-of-band","r13",2.0,6,0.5,0.9),
-("TH1","Virtual hotspot sensors (+ per-tier sensors if stacked)","r12",2.0,6,0.5,0.7),
+("TH1=tile-tech T4","Virtual hotspot sensors (+ per-tier sensors if stacked)","r12",2.0,6,0.5,0.7),
 ("PH2","Instant verified cold/update boot via UFS 5.0 inline hashing","r7,r10",2.0,6,1.0,0.8),
 ("C4","CXL 3.2 / 4.0","r1,r5",2.5,2,1.5,0.9),
 ("A7","Vision & XR pose unit (kHz IMU/VIO); warp itself already kept","r1",3.0,4,2.0,0.7),
 ("ST3","Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh)","r10,r18",2.0,3,0.5,0.7),
-("C9=W1","Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18)","r1,r9,r18",2.1,6,1.5,0.9),
+("C9=W1 (=tile-tech W1)","Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18)","r1,r9,r18",2.1,6,1.5,0.9),
 ("A9","Camera privacy engine","r1",1.2,6,0.5,0.9),
-("C5","GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18)","r1,r18",3.5,3,1.5,0.6),
+("C5=tile-tech Z3","GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18)","r1,r18",3.5,3,1.5,0.6),
 ("C7","MRAM state retention for non-06E tiles","r1",2.7,5,2.5,0.6),
 ("P3","HNPU partitions as HWTD-schedulable cores","r5",2.0,4,1.0,0.8),
 ("CAM5","Per-pixel night-video denoise","r8",2.5,3,1.5,0.7),
@@ -60,7 +60,7 @@ rows=[
 # withdrawn r18: ("C8","CGRA / eFPGA fabric tile","r1,r6",2.3,1.5,5.0,0.5),
 ("C3","Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18)","r1,r6,r18",3.6,1.5,5.0,0.7),
 # withdrawn r18: ("X6","6G-ready front-end headroom","r9",1.0,4,2.0,0.3),
-("XB1","Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon)","r14",3.0,5,1.5,0.7),
+("XB1=tile-tech DS1+DS2","Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon)","r14",3.0,5,1.5,0.7),
 ("XB2","Display-stream AV2 encoder for XCD-LED (link question open)","r14",2.5,4,2.0,0.6),
 ("XB4","Hexa RAW 6-channel path in IPU 8.2 (alpha0)","r14",2.0,5,1.0,0.7),
 ("XB6","Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose","r14",1.5,6,0.5,0.8),
@@ -70,7 +70,7 @@ rows=[
 # v2-docs cross-check (Dec 16, read-only): N = new, E = extends a kept V2 decision, D = already decided (dropped from ranking)
 STATUS={"A4+PW2":"E foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine","C1(+H4)":"E elementalist/xmx5.md kept paged KV cache + weight-stream engine",
 "A3+MF1":"E nodes/06E/TECH-PROPOSALS.md #2 Edge Verify, #3 Island Sense Mesh (approved)","MF2+MF3":"D foveros-2/PROPOSED-TECHNOLOGIES.md #3 Known-good stack gate, #4 Optical loopback test (decided)",
-"ST1":"E elementalist/game-compression.md (kept engine)","R1-R7":"E foveros-2/PROPOSED-TECHNOLOGIES.md #7 Lane spare map covers R5 sparing","P1":"E elementalist/final-sweep.md kept GPU confidential computing",
+"ST1b":"E elementalist/game-compression.md (kept engine)","R1-R7":"E foveros-2/PROPOSED-TECHNOLOGIES.md #7 Lane spare map covers R5 sparing","P1":"E elementalist/final-sweep.md kept GPU confidential computing",
 "TH1":"E nodes/06E/TECH-PROPOSALS.md #3 Island Sense Mesh","A7":"E elementalist/api-feature-audit.md kept late-warp + beam-raced slice warp","C7":"E nodes/06E/TECH-PROPOSALS.md #1 Vault Ferro (NV flops)",
 "P3":"E elementalist/final-sweep.md kept MIG-style partitioning","XB1":"E elementalist/api-feature-audit.md kept beam-raced slice warp on the display tile",
 "R2":"E V1 Killer S1 Full MLO","D1":"E V1 Refresh On Demand + TD Display ROD Coordination","D2":"E floorplan 2DKR parts-based sizing (FB compression)","ST4+ST5(+B3)":"E V1 PSM BitLocker Key Isolation (keys in Pluton)","DBG1":"E tile-tech 20 FOveros 2.0 fabric global timestamp domain (kept latency timestamps)","DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","PH1-Z":"E research-overnight/tile-tech C18/C29/C65 (06E-M retention requirement; 06E-M ZAM cells kept in elementalist/targets.md)","C5":"E elementalist/targets.md kept feed-gap fix: Logic in the ZAM base die","P4":"E nodes/14A-E/tech-roster.md approved UCIe 1.1 48G (Klangkerne/PSM to photonic base)"}

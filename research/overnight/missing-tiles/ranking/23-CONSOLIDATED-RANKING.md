@@ -48,7 +48,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 2 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | r1,r31 | 5.0 | 6 | 1.0 | 0.9 | 4.50 | N |
 | 3 | MF4 | Signed RMA black box in MRAM over CSME out-of-band | r13 | 2.0 | 6 | 0.5 | 0.9 | 3.60 | N |
 | 4 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) | r8 | 2.0 | 6 | 0.5 | 0.9 | 3.60 | N |
-| 5 | TH1 | Virtual hotspot sensors (+ per-tier sensors if stacked) | r12 | 2.0 | 6 | 0.5 | 0.7 | 2.80 | E |
+| 5 | TH1=tile-tech T4 | Virtual hotspot sensors (+ per-tier sensors if stacked) | r12 | 2.0 | 6 | 0.5 | 0.7 | 2.80 | N |
 | 6 | ST4+ST5(+B3) | Inline storage crypto keyed from PSM + one-command crypto-erase | r1,r10 | 3.0 | 6 | 1.0 | 0.9 | 2.70 | E |
 | 7 | XB6 | Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose | r14 | 1.5 | 6 | 0.5 | 0.8 | 2.40 | N |
 | 8 | A3+MF1 | Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests | r1,r13 | 3.9 | 6 | 1.5 | 0.9 | 2.34 | E |
@@ -70,12 +70,12 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 24 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | r26 | 1.5 | 4 | 0.5 | 0.7 | 1.40 | N |
 | 25 | B5 | Integrated SIM in the PSM | r1,r9 | 1.0 | 4.5 | 0.5 | 0.9 | 1.35 | N |
 | 26 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | r7,r12 | 2.5 | 4 | 1.0 | 0.8 | 1.33 | N |
-| 27 | ST1 | Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
+| 27 | ST1b | (P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
 | 28 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | r24 | 2.0 | 4 | 0.5 | 0.5 | 1.33 | N |
-| 29 | C9=W1 | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | r1,r9,r18 | 2.1 | 6 | 1.5 | 0.9 | 1.26 | N |
+| 29 | C9=W1 (=tile-tech W1) | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | r1,r9,r18 | 2.1 | 6 | 1.5 | 0.9 | 1.26 | N |
 | 30 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | r1,r3,r18 | 3.4 | 4.5 | 1.5 | 0.7 | 1.19 | E |
 | 31 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | r14 | 2.0 | 5 | 1.0 | 0.7 | 1.17 | N |
-| 32 | XB1 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | r14 | 3.0 | 5 | 1.5 | 0.7 | 1.17 | E |
+| 32 | XB1=tile-tech DS1+DS2 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | r14 | 3.0 | 5 | 1.5 | 0.7 | 1.17 | N |
 | 33 | PW3+PW4 | Charge-aware AFFINITY + bypass charging | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
 | 34 | PW1 | Dual-EPR input aggregation | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
 | 35 | B6=AUD3 | Audio-haptic waveform engine | r1,r8 | 0.8 | 4.5 | 0.5 | 0.9 | 1.08 | N |
@@ -87,7 +87,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 41 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | r26 | 1.0 | 3 | 0.5 | 0.8 | 0.80 | E |
 | 42 | DSP3 | Display-pipe scaler/colour engine | r8 | 1.0 | 6 | 1.0 | 0.8 | 0.80 | N |
 | 43 | CAM1 | In-chassis multi-sensor camera ports | r8 | 3.5 | 3 | 2.0 | 0.9 | 0.79 | N |
-| 44 | C5 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | r1,r18 | 3.5 | 3 | 1.5 | 0.6 | 0.70 | E |
+| 44 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | r1,r18 | 3.5 | 3 | 1.5 | 0.6 | 0.70 | N |
 | 45 | A5 | DLB inside the HWTD for every family | r1 | 1.5 | 3.5 | 1.0 | 0.8 | 0.70 | N |
 | 46 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | r1 | 3.0 | 4 | 2.0 | 0.7 | 0.70 | E |
 | 47 | CAM5 | Per-pixel night-video denoise | r8 | 2.5 | 3 | 1.5 | 0.7 | 0.58 | N |
@@ -95,7 +95,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 49 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.6 | 0.50 | N |
 | 50 | C4 | CXL 3.2 / 4.0 | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | N |
 | 51 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | r3,r18 | 2.0 | 2 | 1.0 | 0.6 | 0.40 | N |
-| 52 | A4+PW2 | On-package 48 V power delivery with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.7 | 0.36 | E |
+| 52 | A4+PW2 | On-package 48 V power delivery (competes with tile-tech R4-5 12-20 V IVR) with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.7 | 0.36 | E |
 | 53 | ST2 | NVMe Computational Programs + near-storage filter | r10 | 1.5 | 2 | 1.5 | 0.7 | 0.23 | N |
 | 54 | DSP1 | One-lane iDP Lite (low priority) | r8 | 1.0 | 2 | 1.0 | 0.7 | 0.23 | N |
 | 55 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | r5,r18 | 2.0 | 1.5 | 1.5 | 0.6 | 0.20 | E |
@@ -115,20 +115,20 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 6 | G1 | Dual-frequency GNSS (batched via A2; prerequisite for tile-tech W2 NTN) | 2.25 |
 | 7 | DBG1 | Cross-tile trace hub with global FOveros timestamp | 2.25 |
 | 8 | A2 | Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs) | 2.25 |
-| 9 | ST1 | Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs | 2.00 |
+| 9 | ST1b | (P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs | 2.00 |
 | 10 | P1 | PSM memory integrity + anti-replay | 2.00 |
-| 11 | C9=W1 | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | 1.89 |
+| 11 | C9=W1 (=tile-tech W1) | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | 1.89 |
 | 12 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | 1.88 |
 | 13 | MF4 | Signed RMA black box in MRAM over CSME out-of-band | 1.80 |
 | 14 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) | 1.80 |
 | 15 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | 1.78 |
-| 16 | XB1 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | 1.75 |
+| 16 | XB1=tile-tech DS1+DS2 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | 1.75 |
 | 17 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | 1.60 |
 | 18 | H1 | ZAM row-grain activation | 1.60 |
 | 19 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | 1.57 |
 | 20 | CAM1 | In-chassis multi-sensor camera ports | 1.57 |
-| 21 | A4+PW2 | On-package 48 V power delivery with Intel DrGaN stages | 1.46 |
-| 22 | TH1 | Virtual hotspot sensors (+ per-tier sensors if stacked) | 1.40 |
+| 21 | A4+PW2 | On-package 48 V power delivery (competes with tile-tech R4-5 12-20 V IVR) with Intel DrGaN stages | 1.46 |
+| 22 | TH1=tile-tech T4 | Virtual hotspot sensors (+ per-tier sensors if stacked) | 1.40 |
 | 23 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | 1.40 |
 | 24 | C7 | MRAM state retention for non-06E tiles | 1.35 |
 | 25 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | 1.33 |
@@ -138,7 +138,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 29 | PW1 | Dual-EPR input aggregation | 1.12 |
 | 30 | A9 | Camera privacy engine | 1.08 |
 | 31 | P3 | HNPU partitions as HWTD-schedulable cores | 1.07 |
-| 32 | C5 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | 1.05 |
+| 32 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | 1.05 |
 | 33 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | 1.00 |
 | 34 | TH4 | Ambient-masked fan control via GNA | 1.00 |
 | 35 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | 0.95 |

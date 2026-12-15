@@ -254,3 +254,6 @@ No status changes. New conflict: B1 tags (16 bits) + a TDX-style P1 MAC (~28) ov
 
 ## Round 34: loop on ranks 16-20 (`round34/44-SPECULATION-LOOP-RANKS-16-20.md`)
 C10 duplicates tile-tech I2 (event lane): merged, my sizing goes with it. Genlock (CAM2) duplicates tile-tech B3: merged; S-Log3 and APV stay. D1 paired with tile-tech A1 Jank Ledger as its judder guard. AUD2: ~+3.5-6 dB low-frequency SPL from model-tracked excursion (A). PH1-Z unchanged.
+
+## Round 35: full dedupe against tile-tech (`round35/45-TILE-TECH-DEDUPE.md`)
+Merged this round: C5 -> Z3 (ZAM Decode Engines), TH1 -> T4 (Thermal Twin), ST1's P2P path -> IO4 (ST1 narrows to ST1b decoder IP), XB1 -> DS1/DS2, C9 -> W1. Total merged overnight: 9 (with C2, C6-NTN, C10, CAM2). Competing routes for Francis: A4 48 V vs tile-tech R4-5 12-20 V bus IVR; XB2 AV2 vs tile-tech VDC-6P for the XCD-LED stream. ~45 distinct items remain.

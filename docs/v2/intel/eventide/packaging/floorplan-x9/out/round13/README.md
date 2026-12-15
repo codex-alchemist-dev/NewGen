@@ -25,3 +25,6 @@ tops), and the two Killer S1 tiles and the display move to the outer left/right 
 
 All under Tj 105 C. Compared with B5 (81.7 / 84.8 / 93.9 C, 58.1 x 67.2 mm), CPUs touching Kache run ~4 C warmer at 176 W
 CPU load, and the package is taller: the side columns are GPU + 16.6 mm hub + GPU = 41.9 mm.
+
+**LOCKED (Francis, decision card, Dec 15): B6c is the X9 layout, 58.4 x 71.3 mm.** It is the fp.py default (`LOCKED = "B6c"`;
+`--only all` runs every candidate).

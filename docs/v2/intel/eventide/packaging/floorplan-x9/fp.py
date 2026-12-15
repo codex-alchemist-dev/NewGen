@@ -354,6 +354,8 @@ def cand_B6c():
     meta = {"gpu_tiers": 2, "kache_tiers": 2, "si_fill_cpu_gap": True, "photonic_zone_tids": ["io", "psm"]}
     return V([H([lfill, west, centre, east, rfill], align="s"), membank(list(range(8)))]), meta
 
+LOCKED = "B6c"   # LOCKED X9 layout (Francis decision card, Dec 15): B6 compact, 58.4 x 71.3 mm
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
               "F": ("Fibre-attached memory module", cand_F),
@@ -773,6 +775,8 @@ def main():
     cfg = json.load(open(os.path.join(HERE, "tiles_x9.json"))); sc = json.load(open(os.path.join(HERE, "scenarios_x9.json")))
     global SC_ENERGY, FABRIC; SC_ENERGY = sc["memory_energy"]; FABRIC = sc.get("fabric")
     only = set(a.only.split(",")) - {""}
+    if not only: only = {LOCKED}          # default = the locked X9 layout; pass --only all for every candidate
+    if only == {"all"}: only = set()
     S, area_rows, res = build(cfg, only)
     os.makedirs(a.out, exist_ok=True)
     # area table

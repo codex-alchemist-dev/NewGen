@@ -306,3 +306,4 @@ V1 package is 58.5 x 51 mm: B5 is ~16 mm taller because of the bottom ZAM bank (
 Francis picked option 1 (ZAM at the bottom) and restored the B3 lock: E1080s at Kache's corners, CPUs touching Kache.
 B6 is 58.1 x 77.5 mm, B6c (compact: I/O + PSM above the CPUs, Killers + display on the side edges) is 58.4 x 71.3 mm.
 176 W CPU 89.2 / 89.1 C, 2 kW VC-fin dock 93.4 / 94.6 C. Details: `out/round13/README.md`.
+**LOCKED: B6c (Francis, Dec 15), 58.4 x 71.3 mm, fp.py default.**

@@ -27,3 +27,6 @@ Upper-bound numbers: they assume decode is purely memory-bound at the full 6 TB/
 - IGZO 2T0C retention long enough that importance-aware refresh saves real power (IGZO gain cells report long retention, seconds-plus in literature; S for production).
 - Eviction quality acceptable for the assistant's tasks at 10-20% keep (task-dependent; long-document QA is the hard case, so the engine should allow per-session budgets).
 - Kache Kore bandwidth figure (needed to finish the model; V1 has none).
+
+## Pairing with C5 (ZAM logic-layer PIM), from pim_model.out
+For 70B at 128k (with C1 already applied), decode reads ~37 GB per token, ~162 tok/s at ZAM's 6 TB/s. If the ZAM logic layer runs the GEMV at internal bank bandwidth of 2-8× the external figure (the range HBM-PIM/AiM-style bank parallelism targets; S for ZAM), the same decode reaches ~320-1,290 tok/s. C1 fixes long context, C5 fixes big models; together they cover both axes of on-device LLMs.

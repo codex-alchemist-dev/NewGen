@@ -1,0 +1,4 @@
+PIM internal BW 1x ZAM external (6 TB/s): 70B decode ~162 tok/s (C1 alone: 162)
+PIM internal BW 2x ZAM external (12 TB/s): 70B decode ~323 tok/s (C1 alone: 162)
+PIM internal BW 4x ZAM external (24 TB/s): 70B decode ~647 tok/s (C1 alone: 162)
+PIM internal BW 8x ZAM external (48 TB/s): 70B decode ~1294 tok/s (C1 alone: 162)

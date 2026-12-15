@@ -412,12 +412,12 @@ Read end to end: `Intel/Eventide/index.html` (hub, including the 14A-E tile card
 Rulings: ZAM is 2 TB in V2 (8 × 256 GB, Francis). The page-facing roster is `tech-roster.md` in this folder.
 
 1. **ZAM capacity.** Change "Up to 1 TB ZAM" (hub ZAM card) to 2 TB (8 × 256 GB). Keep "Max Unified Memory" consistent with it.
-2. **Display bit rate.** Replace "~4.7 Terabits per second" with the arithmetic result, about 18.1 Tbps (16384 × 9600 × 1200 Hz × 96 bit).
-3. **PCIe 6.0 ×16 figures.** Replace "~256 GB/s per ×16 lane" with about 128 GB/s per direction. PCIe 6.0 is 64 GT/s × 16 lanes, which is about 1,024 Gbps raw, so "~786 Gbps" and "768 Gbps raw" need restating to the same base. Decide what "×16×3" means on the card before publishing it.
-4. **16K60 over TB6.** The Display card says "16K@60Hz or 12K@120Hz over a single cable". Uncompressed 16K60 at 96 bit/pixel is about 905 Gbps, above TB6's 240 Gbps boost. State the compression (VRV or DSC) or drop the single-cable claim.
-5. **Density factor in tile-sizes.js.** NODE_DENSITY is applied per edge, so 14A-E area renders at about 1.96×, and Klangkerne at about 43 mm² against its stated 18 mm². Routed to the floorplan by the coordinator; not a V1 page edit.
-6. **Pluton vs EGP.** The hub calls EGP an in-house alternative to Pluton and also ships Pluton 2.1. Pick one story.
-7. **GNA generation.** The GNA card says GNA 3.5 in one place and the hub says GNA 5.0. Pick one.
+2. **Display bit rate.** Ruling: 18.1 Tbps (16384 × 9600 × 1200 Hz × 96 bit), replacing "~4.7 Terabits per second".
+3. **PCIe 6.0 ×16 figures.** Ruling: PCIe 6.0 ×16 = 128 GB/s per direction. Restate "~786 Gbps" and "768 Gbps raw" to the same base (64 GT/s × 16 lanes ≈ 1,024 Gbps raw). "×16×3" still needs a meaning before publishing.
+4. **16K60 over TB6.** Ruling: DSC at about 4:1 carries uncompressed 16K60 (about 905 Gbps) at about 226 Gbps, under TB6's 240 Gbps boost. State the DSC step on the page.
+5. **Density factor.** Ruling: fix per-area versus per-edge in the V2 build, not in V1. The floorplan carries it.
+6. **Pluton vs EGP.** Ruling: EGP only. Drop Pluton from the 14A-E PSM copy.
+7. **GNA generation.** Ruling: GNA 5.0 everywhere, including the timeline line that says GNA 3.5.
 8. **Interface names.** "NVMe 3.0" and "USB4 Gen 5" are not published spec names; "USB4 v2" is the 80 Gbps standard.
 9. **Node count.** Hub hero says "three distinct in-house Intel process nodes"; headline says "Four process nodes". Pick one.
 10. **Unified-memory bandwidth.** Hub says 5–6 TB/s and a 6 TB/s stat; ZAM card says 2–3 TB/s per controller. Align the stat to the card.

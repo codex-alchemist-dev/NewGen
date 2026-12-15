@@ -1,6 +1,6 @@
 # 06E decisions log
 
-Decided items for Intel 06E, with who decided and when. "Francis" is Francis Gabriel D. Robledo. Items relayed from the coordinator are marked (coordinator).
+Decided items for Intel 06E, with who decided and when. "Francis" is Francis Gabriel D. Robledo. Items are listed under who made the decision. Coordinator rulings are proposals until Francis confirms them.
 
 Scope note: this log records discussion and decisions only. It carries no page structure.
 
@@ -12,34 +12,28 @@ Scope note: this log records discussion and decisions only. It carries no page s
 - **Transistor name:** Inversa, replacing PolarFET. Francis, Dec 15. Renamed in PR 199.
 - **Resonant clock mesh:** tuned for the Lunar Eclipse core's moderate clock range, with per-cluster gating. Francis, Dec 15 (PR 206).
 - **Energy figure:** published as a curve, not a single point. Francis chose this option, Dec 15 (ROUND2 §3).
-- **Efficiency cells:** replace "Turbo Cells". Francis's ruling, carried in the coordinator's round 2 rulings, Dec 15 (ROUND2 §7).
-- **High-NA EUV:** at parity with 14A. Same source as above, Dec 15 (ROUND2 §7).
-- **Cross-node Foveros base:** 06E is the SRAM base under another node's logic. Francis, Dec 15 (roster).
-
-## Decided by the coordinator (relayed to this thread)
-
-- **Retention flip-flops and cold-state registers:** both kept, cross-referenced. They are different structures (sequential logic state versus register arrays). Coordinator, Dec 15 (PR 206).
-- **Rows for 2DKR and BionzXR:** added to the roster. Coordinator, Dec 15.
-- **Clock share for the resonant mesh estimate:** 25 to 35%. Coordinator, Dec 15 (ROUND2 §10).
-- **Headline fine print and round 2 rulings:** coordinator, Dec 15 (ROUND2 §6).
-- **Carry-over rulings from 14A-E:** coordinator, Dec 15 (ROUND2 §7).
-- **rIPC budget lines:** line (e), wide structures at same power, counted as node-enabled; line (f), single-cycle wakeup-select, added. Coordinator, Dec 15 (ROUND2 §9).
-- **Signature cell at 9.2× SRAM model:** coordinator OK, Dec 15 (ROUND2 §3).
 
 ## Proposed by coordinator, awaiting Francis
 
-These came out of the page-plan round. None of them is decided until Francis confirms.
+These came out of the coordinator's rounds. None of them is decided until Francis confirms.
 
-- Panther Lake IPC baseline: Darkmont on 18A, not 14A. Replaces V1's "14A" mention.
-- Backside power named PowerDirect, with one lineage line back to PowerVia. Replaces V1's "PowerVia 1.5" name on 06E.
-- FinFlex dropped as a name, since it is TSMC's.
-- Performance per watt: +54% vs 14A at node level, consistent with −35% power at equal performance.
-- Idle leakage: −61% vs 14A, quoted as a ratio.
-- Standby leakage quoted at 0.30 V and 25 °C, plus an 85 °C figure. V1's "under 0.3 nA/µm" is restated in pA/µm at stated conditions (the V1 value equals 300 pA/µm).
-- IPC: +22% at equal voltage and frequency, in product voice. The gem5 test continues in internal notes.
-- Lunar Eclipse core spec: max turbo 5.0 GHz, matching the top flagship SKU.
-- Retention: flip-flops resume in under 10 µs and hold under 1 µW per always-on island.
-- Certifications: JEDEC JESD47, AEC-Q100, ENERGY STAR and EPEAT, and Intel Evo. ENERGY STAR wording: "ENERGY STAR certified," with no limit quoted. EPEAT wording: "designed for EPEAT Gold," with no tier numbers.
+- **Round 2 rulings:** headline fine print kept; leakage written as standby Ioff in pA/µm at a stated Vdd and temperature; SRAM 9.2× kept as the model figure, with 3.5× as the fallback (ROUND2 §6).
+- **Carry-over rulings:** High-NA EUV at parity with 14A; "efficiency cells" replace "Turbo Cells" (ROUND2 §7).
+- **rIPC budget lines:** line (e), wide structures at same power, counted as node-enabled; line (f), single-cycle wakeup-select, added (ROUND2 §9).
+- **Signature cell:** 0.010 µm² per bit, from the 9.2× SRAM model (ROUND2 §3).
+- **Clock share for the resonant mesh estimate:** 25 to 35% (ROUND2 §10).
+- **Retention flip-flops and cold-state registers:** both kept, cross-referenced, since they are different structures (sequential logic state versus register arrays) (PR 206).
+- **Roster rows:** a Darkmont row and a BionzXR row are added. No 2DKR row is added to 06E, since V1 places 2DKR on 14A-E.
+- **Panther Lake IPC baseline:** Darkmont on 18A, not 14A. Replaces V1's "14A" mention.
+- **Backside power:** named PowerDirect, with one lineage line back to PowerVia. Replaces V1's "PowerVia 1.5" name on 06E.
+- **Family name:** FinFlex dropped, since it is TSMC's name. No replacement is decided.
+- **Performance per watt:** +54% vs 14A at node level, consistent with −35% power at equal performance.
+- **Idle leakage:** −61% vs 14A, quoted as a ratio.
+- **Standby leakage:** quoted at 0.30 V and 25 °C, plus an 85 °C figure. V1's "under 0.3 nA/µm" is restated in pA/µm at stated conditions (the V1 value equals 300 pA/µm).
+- **IPC:** +22% at equal voltage and frequency, in product voice. The gem5 test continues in internal notes.
+- **Lunar Eclipse clocks:** V1's 1.6 GHz base and 4.8 GHz max turbo stay the record on the core spec. A 5.0 GHz max turbo, matching the top flagship SKU, is proposed.
+- **Retention:** flip-flops resume in under 10 µs and hold under 1 µW per always-on island.
+- **Certifications:** JEDEC JESD47, AEC-Q100, ENERGY STAR and EPEAT, and Intel Evo. ENERGY STAR wording: "ENERGY STAR certified," with no limit quoted. EPEAT wording: "designed for EPEAT Gold," with no tier numbers.
 
 ## Not decided (open)
 

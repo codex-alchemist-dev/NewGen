@@ -4,7 +4,7 @@ description: Proposed 04A technologies from the content round (Dec 15 2026), awa
 ---
 # 04A round 3: proposed technologies (awaiting Francis)
 
-Status: PROPOSED by coordinator request. Nothing here is decided. Items 1, 2, 4 and 5 were requested (item 3 of the original list, tier repair, was dropped by Francis); extras are E1 and E2.
+Status: approved by Francis (Dec 16 02:31 PH) and recorded in DECISIONS-LOG.md. Tier repair was dropped by Francis. E1 and E2 have precedents still to verify.
 Scope: documentation only. No page structure or section plans.
 
 ## V1 check
@@ -18,14 +18,14 @@ Scope: documentation only. No page structure or section plans.
 - Based on: Shen et al., Nature 593, 211 (2021), "Ultralow contact resistance between semimetal and monolayer semiconductors".
 - Open: the Intel 300 mm 2D contact flow (IEDM 2024 coverage) names no contact material and no resistance value.
 
-## 2. Low-thermal-budget upper tiers (proposed item 37). AWAITING FRANCIS: trade-offs not yet ruled on.
+## 2. Low-thermal-budget upper tiers (proposed item 37).
 - Mechanism: 2D channels grown at low temperature can sit above finished logic, so upper tiers do not disturb lower ones.
 - Numbers: monolayer MoS2 grown below 300 C on 200 mm, electron mobility about 35.9 cm2/Vs, current variation below 0.5%, threshold shift below 20 mV (MIT, 2023).
 - Not yet shown: the MIT result is growth, not transfer. The transferred-channel case needs its own number. The 450 C ceiling is a design budget, not a measured value.
 - Fit: upper monolithic tiers on 04A, and Kache IGZO tiers (item 22).
 - Based on: MIT Microsystems / RLE, "Low-thermal-budget synthesis of monolayer molybdenum disulfide for silicon back-end-of-line integration on a 200 mm platform" (2023).
 
-## 3. Backside signal routing with backside power (extends item 11). AWAITING FRANCIS: trade-offs not yet ruled on.
+## 3. Backside signal routing with backside power (extends item 11).
 - Mechanism: pins on both sides of a cell, so front and back routing run independently and need no transfer cells.
 - Number: dual-sided routing cut a 32-bit RISC-V core's area by 6.8% and gave 5.9% EDP improvement (F3D, Peking University).
 - Caveat: F3D is a Flip FET, not CFET. The number is a transfer estimate.
@@ -37,7 +37,7 @@ Scope: documentation only. No page structure or section plans.
 - Fit: Frame-Time Lanes (item 33), which carry 5% of core cells. PowerVia (item 9) already cut worst droop about 10x on 18A.
 - Open: monitor area and power are not estimated.
 
-## 5. Extras (proposed; precedents not yet searched)
+## 5. Extras (approved; precedents not yet searched)
 - E1. On-die deep-trench capacitance per tier, to cover the V8 HyperBOOST burst (about 2x base) without a droop. Precedent to verify.
 - E2. Staggered tier wake-up, so the inrush of waking a tier does not hit one rail. Fits item 31 (per-tier gating). Precedent to verify.
 

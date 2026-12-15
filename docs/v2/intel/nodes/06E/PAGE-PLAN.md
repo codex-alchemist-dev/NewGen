@@ -106,7 +106,7 @@ Sources read in depth: V1 Eventide index (06E process section), Lunar Eclipse CP
 
 ### B2. IPC simulation result: not run yet
 - The rIPC budget (ROUND2 §9) sums to 11.5 to 25.5% from the efficiency estimates, and the 22% target sits in the upper half. Nothing is measured yet.
-- gem5 status: the stable X86 build is still compiling (about 500 objects so far, no gem5.opt yet). The configs (darkmont_o3.py) and five static kernels are ready. The O3 sweeps (mispredict 17 to 13, L1 5 to 4, L2 17 to 12, ROB and PRF growth, single-cycle wakeup-select) have not run.
+- gem5 status: the stable X86 build is still compiling (still compiling, no gem5.opt yet). The configs (darkmont_o3.py) and five static kernels are ready. The O3 sweeps (mispredict 17 to 13, L1 5 to 4, L2 17 to 12, ROB and PRF growth, single-cycle wakeup-select) have not run.
 - Result: no measured rIPC yet. The page cannot quote 22% from the simulation until the sweeps finish.
 - Plan: after the build, run each knob alone, then combined, with the five kernels. Report the geometric mean against the baseline. PR 181 stays a draft until then.
 

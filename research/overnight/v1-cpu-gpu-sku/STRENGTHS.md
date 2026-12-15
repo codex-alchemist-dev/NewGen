@@ -46,3 +46,9 @@ The counterweight to `INCONSISTENCIES.md`. Everything here was checked against t
 - **SKU vs lineup GPU clocks reconcile** under V1's own sustained/binned framing (`gpu/07-sku-clock-readings.md`).
 - **Sunset Cove's return of Hyper-Threading anticipates real Intel** (R22). Intel has confirmed SMT returns with Coral Rapids (2028).
 - **XMX5 per-unit TOPS is internally rebuildable** (SW-2). Start from real B580 XMX2 (512 INT8 ops/clk) and apply V1's own multipliers: 2× per clock, 2× for FP4, 1.8× for sparsity. At 2.5 GHz that gives 9.22 TOPS/unit vs the lineup's 9.635. The text's "2× XMX4E" also holds against the SKU data: 9.635 / 4.94 = 1.95×.
+- **Every SKU headline matches its own table on 5 of 5 arithmetic checks, across all 107 pages** (`skus/sku-story-check.md`): max turbo, HyperBOOST, core counts, TOPS badge and subtitle L3. The only mismatches are definitions (what "Total Cache" and "NPU" count, and V8 on locked parts).
+- **"Server Farm" holds on any reading** (`cpu/10-spe-avx512-flops.md`). X9's 288 SPE give 16.6–66.4 TFLOPS FP32 AVX-512, i.e. 1–4× a 128-core Xeon 6980P socket.
+- **Druid's two PPW numbers are both right** (`gpu/10-druid-ppw.md`, R25). D390 has 2.24× the real Arc B390's FP32, so +58% at full load and 2.56× at the efficiency peak are two operating points, not a conflict.
+- **TD's three impact numbers are reachable from V1's own class and timing numbers** (`technology/td-impact-bases.md`): +48% PPW from ~half the work on efficient classes, 97% retention from a ~9% power trim, and −34% Time Below Base from <100 ns migration.
+- **The photonic fabric is right-sized for the Ray Mesh** (`efficiency/gpu-backing-routes.md` §1a). 448 Tbps forwards ~1 in 5 of the ×4 E1080's ~5 Trays/s at ~36 W.
+- **67,830 TOPS and 26.8× RT rebuild from unit counts** (`efficiency/gpu-backing-routes.md`). The RTU5 count alone gives 5.4× unit-clocks per tile vs the 4.2× claimed, and XMX5 rebuilds from real B580 XMX2 using V1's own multipliers.

@@ -16,7 +16,7 @@ Stacked n/p CFET with atom-thin channels: MoS2 nFET over WSe2 pFET (WS2 as an al
 | Intel 2D GAA | Intel, IEDM 2024. Tom's Hardware: [Intel 2D transistors at IEDM 2024](https://www.tomshardware.com/pc-components/cpus/intel-looks-beyond-silicon-outlines-breakthroughs-in-atomically-thin-2d-transistors-chip-packaging-and-interconnects-at-iedm-2024) | Molybdenum TMD gate-all-around NMOS and PMOS, 30 nm gate length, NMOS drive about 2× the next-best published result (Intel's claim) | No absolute on-current and no contact resistance published in the coverage |
 | CFET demos | Intel, Samsung and TSMC 3D-stacked transistor demos, IEEE Spectrum: [Intel, Samsung, and TSMC demo 3D-stacked transistors](https://spectrum.ieee.org/cfet-intel-samsung-tsmc) | Stacked n over p works in silicon; TSMC reports smaller SRAM cells from CFET | Silicon CFET only; not 2D |
 
-Limits of the precedent, to say on the page: the best 2D result is a 30 nm gate, and the best channel-length result is 28 nm. No sub-10 nm 2D gate has been shown.
+Limits of the precedent: the best 2D result is a 30 nm gate, and the best channel-length result is 28 nm. No sub-10 nm 2D gate has been shown.
 
 ## 3. What it buys (S)
 
@@ -74,5 +74,5 @@ Reading B, ruled by the coordinator. Native stacking in Francis's canon is logic
 ## 9. Name and status
 
 - **Brand:** "RibbonFET 3", with "2D CFET" as the descriptor (coordinator ruling).
-- **Status:** S. The page must say "target" for the sub-10 nm gate and for the 85× figure.
+- **Status:** S. Labels stay internal; roster text uses product voice.
 - **Key bet:** the 2D-specific CPP shrink (≈1.3×). If atom-thin channels do not hold electrostatics at Lg ≈ 5–10 nm, the 85× falls to about 63–72×.

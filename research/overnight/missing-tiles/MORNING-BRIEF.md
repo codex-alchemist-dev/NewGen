@@ -18,7 +18,7 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 - **Families:** phones gain most candidates at almost no area; only Xeon needs new tiles.
 
 ## By area (one line each)
-- **I/O + Xeon:** CXL is the real gap; Xeon order C4 > A1 > C3 > C8; RAS: poison, patrol scrub, chipkill ZAM ECC, lockstep HWTD root, FOveros retry.
+- **I/O + Xeon:** CXL is the real gap; Xeon order C4 > A1 > C3 (C3 = Lightmatter L200-class, 8-17× V1 UPI); RAS: poison, patrol scrub, chipkill ZAM ECC, lockstep HWTD root, FOveros retry.
 - **Phones:** Connected Standby budget ~19 → ~10 mW (PH1); cold boot ~262 → ~59 ms via UFS 5.0 inline hashing; skin-aware throttle; brownout limit.
 - **Camera/audio:** genlock, S-Log3, APV, night-video denoise, speaker protection, haptics. **Wireless:** Thread, NFC, iSIM in the PSM; Wi-Fi 8 fits Killer.
 - **Storage:** P2P storage → the approved Elementalist decompression engine, same decoder IP for the 97 non-Elementalist SKUs (ST1); inline crypto + crypto-erase (ST4/5); battery-backed persistence (ST3).
@@ -30,10 +30,12 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 
 - **2032 horizon (speculative):** mostly extensions of kept decisions: quantum seed for the kept per-domain TRNG + chip QKD to the dock (OX4; 20 Mbps-class QRNG covers X9 seed demand), the kept p-bit blocks coupled into one package fabric (OX2), the approved clock-energy recovery extended to always-on logic (OX5). New: in-package gas sensing feeding GNA, 0.16 mW always-on (OX3); photonic tensor tile (OX1).
 
-**Full ranking (~57 live, each marked New / Extends a kept V2 decision):** `ranking/23-CONSOLIDATED-RANKING.md`, cross-check in `ranking/24-V2-CROSSCHECK.md`. My top 5: B1, C2, A3+MF1, C6, TH2.
+- **Loop 2 (round 18):** 3 withdrawn (6G front end, ruby thermometer, CGRA tile); ZAM-base-die GEMV now extends a kept decision (power-matched, ~3.2× 70B decode); event-vision shrinks to a sensor port + binner (36 µW sensor); Wi-Fi 8 has shipping silicon.
+
+**Full ranking (~54 live, each marked New / Extends a kept V2 decision):** `ranking/23-CONSOLIDATED-RANKING.md`, cross-check in `ranking/24-V2-CROSSCHECK.md`. My top 5: B1, C2, A3+MF1, C6, TH2.
 
 ## Withdrawn overnight
 "Doze" (V1 has Connected Standby), A2's standby %, panel self-refresh (V1 has Refresh On Demand), and ST1 as a separate engine (Elementalist V2 has one).
 
 ## Questions for Francis
-1. C1 logic in the Kache tier stack? 2. DLB in the HWTD for every family, or Xeon only? 3. Xeon-only new tiles (C3, C8, A1) in the product? 4. UCIe partner-chiplet port over FOveros? 5. Spare ZAM die per stack? 6. Phone chassis ≤3.3 K/W (Ceraluminesium back)? 7. Night-video denoise on the IPU's neural fabric or the LPNPU? 8. Claim Wi-Fi 8 / "6G-ready"? 9. Battery-backed persistence with ~1 Wh hidden below 0 %? 10. Should the 97 Druid-only SKUs (all but Xeon and Core Ultra HX) get the decoder IP (ST1b)? 11. XCD-LED link: AV2 payload over iDP 1.0, or add the eDP 2.5 the XCD-LED page names (XB2)? 12. Atom package as a 3-level stack with nodes kept? 13. U9 HX: one taller ZAM stack + 4-tier Kache, or a bigger package than 35 × 30 mm?
+1. C1 logic in the Kache tier stack? 2. DLB in the HWTD for every family, or Xeon only? 3. Xeon-only new tiles (C3, A1) in the product? 4. A UCIe partner-chiplet port on the photonic base (reuses the approved 14A-E UCIe)? 5. Spare ZAM die per stack? 6. Phone chassis ≤3.3 K/W (Ceraluminesium back)? 7. Night-video denoise on the IPU's neural fabric or the LPNPU? 8. Claim "Wi-Fi 8 ready" (shipping silicon, standard due 2028)? 9. Keep a battery reserve so TB-memory SKUs always finish hibernating (X9 2 TB: 83 s, ~0.9 Wh)? 10. Should the 97 Druid-only SKUs (all but Xeon and Core Ultra HX) get the decoder IP (ST1b)? 11. XCD-LED link: AV2 payload over iDP 1.0, or add the eDP 2.5 the XCD-LED page names (XB2)? 12. Atom package as a 3-level stack with nodes kept? 13. U9 HX: one taller ZAM stack + 4-tier Kache, or a bigger package than 35 × 30 mm?

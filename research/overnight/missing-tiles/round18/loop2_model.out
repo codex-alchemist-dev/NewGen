@@ -1,0 +1,18 @@
+XB7: gradient across 1 mm sapphire shell at 500 W/m2 = 14.3 mK; ruby decay-time resolution at 300 K = +/-2.5 K (G, PMC7570664). Thermistor behind shell already reads skin to <0.02 K -> ruby adds nothing.
+H2 Atom 3B INT4: LPDDR6X 83 GB/s -> 55 tok/s; PIM 2x internal -> 111 tok/s
+H2 Atom 3B INT4: LPDDR6X 83 GB/s -> 55 tok/s; PIM 4x internal -> 222 tok/s
+H2 Atom 8B INT4: LPDDR6X 83 GB/s -> 21 tok/s; PIM 2x internal -> 42 tok/s
+H2 Atom 8B INT4: LPDDR6X 83 GB/s -> 21 tok/s; PIM 4x internal -> 83 tok/s
+H2 energy: Samsung PIM claim ~70% energy saving (G, vendor); external LPDDR read ~4-5 pJ/bit (A) is the term removed.
+C10 GenX320 ULP: 0.036 mW = 0.36% of PH1 10 mW standby budget
+C10 GenX320 active: 3.000 mW = 30.00% of PH1 10 mW standby budget
+C10 event stream at 1 Mev/s x 4 B = 4 MB/s: a binner in front of the LPNPU, not a 2-4 mm2 neuromorphic core.
+C5 X9: external 42 TB/s costs 430 W; power-matched internal read at 0.3 pJ/bit = 179 TB/s (4.3x); 70B INT4 decode 1200 -> 5120 tok/s
+C5 X9: external 42 TB/s costs 430 W; power-matched internal read at 0.4 pJ/bit = 134 TB/s (3.2x); 70B INT4 decode 1200 -> 3840 tok/s
+C5 X9: external 42 TB/s costs 430 W; power-matched internal read at 0.6 pJ/bit = 90 TB/s (2.1x); 70B INT4 decode 1200 -> 2560 tok/s
+C3 L200: 2.0 TB/s per direction vs V1 UPI 4 links 0.24 TB/s -> 8x
+C3 L200X: 4.0 TB/s per direction vs V1 UPI 4 links 0.24 TB/s -> 17x
+ST3 X9 full 2 TB ZAM: hibernate 83.3 s at 24 GB/s; energy 0.926 Wh at 40 W (A)
+ST3 X9 64 GB in use: hibernate 2.7 s at 24 GB/s; energy 0.030 Wh at 40 W (A)
+ST3 Atom 48 GB: hibernate 6.9 s at 7 GB/s; energy 0.008 Wh at 4 W (A)
+ST3 alternative: hold 8 ZAM stacks in self-refresh 1.29 W (floorplan round 14) -> 1 Wh lasts 47 min

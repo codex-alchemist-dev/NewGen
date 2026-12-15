@@ -31,10 +31,10 @@ rows=[
 ("PH2","Instant verified cold/update boot via UFS 5.0 inline hashing","r7,r10",2.0,6,1.0,0.8),
 ("C4","CXL 3.2 / 4.0","r1,r5",2.5,2,1.5,0.9),
 ("A7","Vision & XR pose unit (kHz IMU/VIO); warp itself already kept","r1",3.0,4,2.0,0.7),
-("ST3","Battery-backed persistence domain","r10",2.5,5,1.0,0.6),
-("C9=W1","Wi-Fi 8 UHR","r1,r9",2.1,6,1.5,0.6),
+("ST3","Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh)","r10,r18",2.0,3,0.5,0.7),
+("C9=W1","Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18)","r1,r9,r18",2.1,6,1.5,0.9),
 ("A9","Camera privacy engine","r1",1.2,6,0.5,0.9),
-("C5","ZAM logic-layer PIM","r1",3.5,3,2.0,0.5),
+("C5","GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18)","r1,r18",3.5,3,1.5,0.6),
 ("C7","MRAM state retention for non-06E tiles","r1",2.7,5,2.5,0.6),
 ("P3","HNPU partitions as HWTD-schedulable cores","r5",2.0,4,1.0,0.8),
 ("CAM5","Per-pixel night-video denoise","r8",2.5,3,1.5,0.7),
@@ -45,21 +45,21 @@ rows=[
 ("B6=AUD3","Audio-haptic waveform engine","r1,r8",0.8,4.5,0.5,0.9),
 ("P2","Secure biometric mode on LPNPU","r5",1.5,4,0.5,0.8),
 ("ST2","NVMe Computational Programs + near-storage filter","r10",1.5,2,1.5,0.7),
-("C10","Neuromorphic event-vision core","r1",1.9,4,1.5,0.5),
+("C10","Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope)","r1,r18",2.0,4,0.5,0.7),
 ("DSP3","Display-pipe scaler/colour engine","r8",1.0,6,1.0,0.8),
 ("A1","Home tile for Xeon accelerators","r1,r6",4.0,1,4.0,0.8),
 ("DSP1","One-lane iDP Lite (low priority)","r8",1.0,2,1.0,0.7),
-("H2","LPDDR6X/DDR6 per-bank PIM","r3",1.0,2,1.5,0.5),
-("P4","UCIe partner-chiplet port over FOveros","r5",2.0,1,3.0,0.5),
+("H2","LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18)","r3,r18",2.0,2,1.0,0.6),
+("P4","UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18)","r5,r18",2.0,1.5,1.5,0.6),
 ("A8","High-speed Ethernet / RDMA NIC","r1",1.7,2,4.0,0.7),
-("C8","CGRA / eFPGA fabric tile","r1,r6",2.3,1.5,5.0,0.5),
-("C3","Photonic external I/O chiplet","r1,r6",3.6,1.5,5.0,0.5),
-("X6","6G-ready front-end headroom","r9",1.0,4,2.0,0.3),
+# withdrawn r18: ("C8","CGRA / eFPGA fabric tile","r1,r6",2.3,1.5,5.0,0.5),
+("C3","Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18)","r1,r6,r18",3.6,1.5,5.0,0.7),
+# withdrawn r18: ("X6","6G-ready front-end headroom","r9",1.0,4,2.0,0.3),
 ("XB1","Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon)","r14",3.0,5,1.5,0.7),
 ("XB2","Display-stream AV2 encoder for XCD-LED (link question open)","r14",2.5,4,2.0,0.6),
 ("XB4","Hexa RAW 6-channel path in IPU 8.2 (alpha0)","r14",2.0,5,1.0,0.7),
 ("XB6","Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose","r14",1.5,6,0.5,0.8),
-("XB7","Ruby-lifetime chassis thermometer","r14",0.8,3,1.0,0.4),
+# withdrawn r18: ("XB7","Ruby-lifetime chassis thermometer","r14",0.8,3,1.0,0.4),
 ]
 # v2-docs cross-check (Dec 16, read-only): N = new, E = extends a kept V2 decision, D = already decided (dropped from ranking)
 STATUS={"A4+PW2":"E foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine","C1(+H4)":"E elementalist/xmx5.md kept paged KV cache + weight-stream engine",
@@ -67,7 +67,7 @@ STATUS={"A4+PW2":"E foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine
 "ST1":"E elementalist/game-compression.md (kept engine)","R1-R7":"E foveros-2/PROPOSED-TECHNOLOGIES.md #7 Lane spare map covers R5 sparing","P1":"E elementalist/final-sweep.md kept GPU confidential computing",
 "TH1":"E nodes/06E/TECH-PROPOSALS.md #3 Island Sense Mesh","A7":"E elementalist/api-feature-audit.md kept late-warp + beam-raced slice warp","C7":"E nodes/06E/TECH-PROPOSALS.md #1 Vault Ferro (NV flops)",
 "P3":"E elementalist/final-sweep.md kept MIG-style partitioning","XB1":"E elementalist/api-feature-audit.md kept beam-raced slice warp on the display tile",
-"DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","C5":"N (named only as research in elementalist/whole-chip.md)"}
+"DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","C5":"E elementalist/targets.md kept feed-gap fix: Logic in the ZAM base die","P4":"E nodes/14A-E/tech-roster.md approved UCIe 1.1 48G (Klangkerne/PSM to photonic base)"}
 rows=[r for r in rows if not STATUS.get(r[0],"N").startswith("D")]
 
 out=[]
@@ -91,3 +91,10 @@ print()
 print("## Dropped as already decided in V2")
 for k,v in STATUS.items():
     if v.startswith("D"): print(f"- {k}: {v[2:]}")
+print()
+print("## Withdrawn in round 18 (speculation loop 2)")
+WITHDRAWN={"C8":"CGRA/eFPGA tile: only fits Xeon slack; no workload where it beats XMX5/HNPU/QAT-class blocks on perf/W (QuickLogic eFPGA on 18A exists if Francis wants it)",
+"X6":"6G front-end: Rel-21 ASN.1 freeze is Mar 2029 and the ~7 GHz band needs new RF hardware (Qualcomm); nothing to build yet",
+"XB7":"Ruby-lifetime thermometer: +/-2.5 K at 300 K vs a 14 mK shell gradient; a thermistor behind the shell already reads skin"}
+for k,v in WITHDRAWN.items(): print(f"- {k}: {v}")
+

@@ -197,3 +197,7 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 
 ## V2 cross-check (ranking/24-V2-CROSSCHECK.md)
 - D (dropped): MF2+MF3 (FOveros #3 Known-good stack gate, #4 Optical loopback test). E: A4 (FOveros #5 power spine), C1 (xmx5 paged KV + weight stream), A3/TH1 (06E Island Sense Mesh, Edge Verify), R5 (FOveros #7 lane spare map), C7 (06E Vault Ferro), P1 (GPU confidential computing), P3 (MIG partitioning), A7 + XB1 (kept late-warp / beam-raced slice warp), ST1 (game-compression). All others N.
+
+## Round 18: C1 re-run + speculation loop 2 (round18/)
+- **C1 re-run** (`c1_rerun.py`): baseline is now the kept XMX5 paged FP4 KV engine. 8B @128k 732 → 1,500 tok/s (2.05×), 84 → 42 mJ/token; 70B 1.30×. On X9 at the ~42 TB/s ZAM pool, moving all KV into Kache is a loss (0.47× at 10 TB/s), so C1's placement must be bandwidth-balanced; with 20 % eviction 5,126 → 10,500 tok/s. Old 289 → 1,240 retired.
+- **Loop 2** (`28-SPECULATION-LOOP-2.md`, `loop2_model.py`): withdrawn X6 (6G: Rel-21 ASN.1 freeze Mar 2029, new ~7 GHz RF needed), XB7 (ruby ±2.5 K vs 14 mK shell gradient), C8 (no perf/W win, Xeon-only). Upgraded C9 Wi-Fi 8 (FastConnect 8800 ships, 0.9), C3 (Lightmatter L200/L200X 2026, 8-17× V1 UPI, 0.7), C5 (extends kept ZAM base-die logic; power-matched 2.1-4.3×), P4 (extends approved 14A-E UCIe 1.1 48G). Re-scoped smaller: C10 (event-sensor port + binner, GenX320 36 µW), H2 (LPDDR6-PIM MC commands, Atom 8B 21 → 42-83 tok/s), ST3 (guaranteed-hibernate reserve, X9 2 TB 83 s / ~0.9 Wh).

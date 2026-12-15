@@ -74,3 +74,6 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 ## Round 17 (Dec 16)
 - round17/27-TILES-OF-2032.md (OX1-OX5 speculative tiles, G/S labelled)
 - round17/ox_model.py/.out (OX4 seed supply vs demand, OX3 gas-array power)
+
+## V2 cross-check (Dec 16)
+- ranking/24-V2-CROSSCHECK.md: every proposal marked N / E / D against kept v2-docs decisions (read-only); rank_all.py re-run with the status column

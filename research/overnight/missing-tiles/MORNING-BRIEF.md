@@ -24,13 +24,13 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 - **Storage:** P2P storage → the approved Elementalist decompression engine, same decoder IP for the 97 non-Elementalist SKUs (ST1); inline crypto + crypto-erase (ST4/5); battery-backed persistence (ST3).
 - **Power:** one 240 W EPR leaves ~19 W to charge X9 → dual-EPR (PW1); DrGaN into A4's 48 V stage, ~99 W saved at 2 kW (PW2); fuel gauge → brownout limit (PW5).
 - **Thermal:** virtual hotspots (TH1); online TIM/dock resistance from power steps (TH2); skin limits (TH3); fan masked under room noise (TH4).
-- **Test:** in-field scan on idle cores (MF1); photonic 1838-style access + known-good-die (MF2/3: 24-tile X9 ~62 % → ~99.5 % good packages); trace hub; RMA black box.
+- **Test:** in-field scan on idle cores (MF1, extends 06E Island Sense Mesh); trace hub; RMA black box. KGD + photonic test access dropped: FOveros 2.0 V2 already decided them (my yield maths, ~62 % → ~99.5 % good X9 packages, supports it).
 - **Cross-NewGen:** CRT-VR names Eventide its "scan silicon" → Puretone + Skip-Scan feeder (XB1); XCD-LED expects AV2 over eDP 2.5 → display-stream AV2, ~6.9:1 on new frames (XB2); α0 Hexa RAW into IPU 8.2 (XB4); wH105 Wi-Fi 7 direct audio (XB6).
 - **Package fit:** adds are +7 % on Atom, ~1-2 points on Core Ultra. V1's own Atom tiles (~130-145 mm²) need a stacked 12 × 10 mm build (3-level, nodes kept, ~63 %). Core i500 fits easily; U9 HX (E1080) fits 35 × 30 mm only with one taller ZAM stack + 4-tier Kache (~82 %). Xeon X7 ≤63 %, X9 on B6c 77 % with every add. ±30 % area sweep: all hold except U9 HX (64–103 %).
 
 - **2032 horizon (speculative):** mostly extensions of kept decisions: quantum seed for the kept per-domain TRNG + chip QKD to the dock (OX4; 20 Mbps-class QRNG covers X9 seed demand), the kept p-bit blocks coupled into one package fabric (OX2), the approved clock-energy recovery extended to always-on logic (OX5). New: in-package gas sensing feeding GNA, 0.16 mW always-on (OX3); photonic tensor tile (OX1).
 
-**Full ranking of all ~58 live proposals (re-scored with rounds 14-15):** `ranking/23-CONSOLIDATED-RANKING.md`. My top 5 there: B1, C2, A3+MF1, MF2+MF3, TH2.
+**Full ranking (~57 live, each marked New / Extends a kept V2 decision):** `ranking/23-CONSOLIDATED-RANKING.md`, cross-check in `ranking/24-V2-CROSSCHECK.md`. My top 5: B1, C2, A3+MF1, C6, TH2.
 
 ## Withdrawn overnight
 "Doze" (V1 has Connected Standby), A2's standby %, panel self-refresh (V1 has Refresh On Demand), and ST1 as a separate engine (Elementalist V2 has one).

@@ -4,7 +4,7 @@ Merged duplicates are listed under one row."""
 rows=[
 ("A4+PW2","On-package 48 V power delivery with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
 ("B1","Memory tagging in ECC bits","r1",4.8,6,1.0,0.9),
-("C1(+H4)","LLM context engine / decode lane on Kache gain-cell tiers","r1,r3",4.6,4.5,2.0,0.6),
+("C1(+H4)","KV placement in Kache gain-cell tiers on top of the kept paged-KV engine","r1,r3",4.2,4.5,1.5,0.6),
 ("H1","ZAM row-grain activation","r3",4.0,3,1.5,0.8),
 ("C2","PQC engine in the PSM","r1",4.4,6,1.0,0.9),
 ("A3+MF1","Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests","r1,r13",3.9,6,1.5,0.9),
@@ -30,12 +30,12 @@ rows=[
 ("TH1","Virtual hotspot sensors (+ per-tier sensors if stacked)","r12",2.0,6,0.5,0.7),
 ("PH2","Instant verified cold/update boot via UFS 5.0 inline hashing","r7,r10",2.0,6,1.0,0.8),
 ("C4","CXL 3.2 / 4.0","r1,r5",2.5,2,1.5,0.9),
-("A7","Vision & XR processing unit","r1",3.5,4,2.5,0.7),
+("A7","Vision & XR pose unit (kHz IMU/VIO); warp itself already kept","r1",3.0,4,2.0,0.7),
 ("ST3","Battery-backed persistence domain","r10",2.5,5,1.0,0.6),
 ("C9=W1","Wi-Fi 8 UHR","r1,r9",2.1,6,1.5,0.6),
 ("A9","Camera privacy engine","r1",1.2,6,0.5,0.9),
 ("C5","ZAM logic-layer PIM","r1",3.5,3,2.0,0.5),
-("C7","MRAM state retention","r1",2.7,5,2.5,0.6),
+("C7","MRAM state retention for non-06E tiles","r1",2.7,5,2.5,0.6),
 ("P3","HNPU partitions as HWTD-schedulable cores","r5",2.0,4,1.0,0.8),
 ("CAM5","Per-pixel night-video denoise","r8",2.5,3,1.5,0.7),
 ("A5","DLB inside the HWTD for every family","r1",1.5,3.5,1.0,0.8),
@@ -61,16 +61,25 @@ rows=[
 ("XB6","Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose","r14",1.5,6,0.5,0.8),
 ("XB7","Ruby-lifetime chassis thermometer","r14",0.8,3,1.0,0.4),
 ]
+# v2-docs cross-check (Dec 16, read-only): N = new, E = extends a kept V2 decision, D = already decided (dropped from ranking)
+STATUS={"A4+PW2":"E foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine","C1(+H4)":"E elementalist/xmx5.md kept paged KV cache + weight-stream engine",
+"A3+MF1":"E nodes/06E/TECH-PROPOSALS.md #2 Edge Verify, #3 Island Sense Mesh (approved)","MF2+MF3":"D foveros-2/PROPOSED-TECHNOLOGIES.md #3 Known-good stack gate, #4 Optical loopback test (decided)",
+"ST1":"E elementalist/game-compression.md (kept engine)","R1-R7":"E foveros-2/PROPOSED-TECHNOLOGIES.md #7 Lane spare map covers R5 sparing","P1":"E elementalist/final-sweep.md kept GPU confidential computing",
+"TH1":"E nodes/06E/TECH-PROPOSALS.md #3 Island Sense Mesh","A7":"E elementalist/api-feature-audit.md kept late-warp + beam-raced slice warp","C7":"E nodes/06E/TECH-PROPOSALS.md #1 Vault Ferro (NV flops)",
+"P3":"E elementalist/final-sweep.md kept MIG-style partitioning","XB1":"E elementalist/api-feature-audit.md kept beam-raced slice warp on the display tile",
+"DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","C5":"N (named only as research in elementalist/whole-chip.md)"}
+rows=[r for r in rows if not STATUS.get(r[0],"N").startswith("D")]
+
 out=[]
 for r in rows:
     i,n,src,imp,reach,cost,conf=r
     v=imp*reach/6*conf/cost
     out.append((v,i,n,src,imp,reach,cost,conf))
 out.sort(reverse=True)
-print("| # | ID | Proposal | Rounds | Impact | Reach /6 | Cost | Conf. | Value |")
-print("|---|---|---|---|---|---|---|---|---|")
+print("| # | ID | Proposal | Rounds | Impact | Reach /6 | Cost | Conf. | Value | V2 status |")
+print("|---|---|---|---|---|---|---|---|---|---|")
 for k,(v,i,n,src,imp,reach,cost,conf) in enumerate(out,1):
-    print(f"| {k} | {i} | {n} | {src} | {imp} | {reach} | {cost} | {conf} | {v:.2f} |")
+    print(f"| {k} | {i} | {n} | {src} | {imp} | {reach} | {cost} | {conf} | {v:.2f} | {STATUS.get(i,'N')[0]} |")
 print()
 print("## Impact-led view (impact x reach/6 x confidence, cost ignored)")
 print("| # | ID | Proposal | Score |")
@@ -78,3 +87,7 @@ print("|---|---|---|---|")
 imp=sorted(((r[3]*r[4]/6*r[6],r[0],r[1]) for r in rows),reverse=True)
 for k,(s,i,n) in enumerate(imp,1):
     print(f"| {k} | {i} | {n} | {s:.2f} |")
+print()
+print("## Dropped as already decided in V2")
+for k,v in STATUS.items():
+    if v.startswith("D"): print(f"- {k}: {v[2:]}")

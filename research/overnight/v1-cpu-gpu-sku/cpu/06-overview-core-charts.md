@@ -42,3 +42,5 @@ Source: overview `Intel/Eventide/index.html` L2088–L2290, the three SVG charts
 | CH-5 | Low | Per-core power ranges on the chart (SPE to 17.8 W, LPE to 6.2 W) vs page power facts: Darkmont "0.18W per core", system "1–5 W"; Venusmont "sub-µW idle" with no stated active max; Lunar Eclipse "1.2–8 W" (chart UHE goes to 9.8 W). The chart doesn't say whether it is per core or per class. |
 | CH-6 | Note | IPC is drawn as rising with power for every class (e.g. LPE 1.69 → 2.13). The chart gives no reason. |
 | CH-7 | Note | Read-back IPCs give an order: DP 7.8 > UHP 7.3 > UHE 4.2 > SPE 3.6 > LPE 2.1. No CPU page states an absolute IPC, so these are V1's only absolute IPC numbers. |
+
+Coverage note: of the five CPU pages, only Lunar Eclipse has a data chart (PPW vs PTL LP-E, already read in H6 / `cpu/04-lunar-eclipse-uhe.md`). The other CPU-page SVGs are pipeline diagrams. Druid's PPW curve is labelled "shape-illustrative" on the page; Elementalist has no path charts.

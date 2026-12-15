@@ -29,3 +29,4 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - [game-compression.md](game-compression.md): game asset compression vs Rubin, DirectStorage 1.4 / Vulkan decompression, formats + API surface
 - [final-sweep.md](final-sweep.md): final sweep status, confidential computing + partitioning gaps, per-tile area delta
 - [gaming-extras.md](gaming-extras.md): Gaussian splat engine + L3 shading cache
+- [tile-area.md](tile-area.md): E1080 area re-optimisation (SRAM base die, register split): ~400 -> ~305 mm2

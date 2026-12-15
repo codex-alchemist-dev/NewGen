@@ -18,3 +18,8 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - fit/FIT-STUDY.md: B6c slack, placements, host growth, 17 HotSpot runs (fit/fit_study.py, fit/fit_hosts.py, fit/out/)
 - 09-PER-FAMILY-FIT.md: which candidates belong in which family, from the 107 SKU pages
 - loops/10-SPECULATION-LOOPS.md: two first-principles loops on each of the 9 pushes (loops/pushes_model.py)
+
+## Round 3 (Dec 16)
+- MORNING-BRIEF.md: one-page summary, every item proposed (READ FIRST)
+- round3/11-HORIZON-SCAN.md: 2028-2032 horizon blocks checked against V1/V2
+- round3/12-LOOP2-TOP5.md: value per mm² ranking + second loop on the top 5

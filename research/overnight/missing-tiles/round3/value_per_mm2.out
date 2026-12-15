@@ -1,0 +1,23 @@
+| Rank | Cand. | Name | Impact (0-5) | Family reach (of 6) | mm² | Value per mm² |
+|---|---|---|---|---|---|---|
+| 1 | A9 | Camera privacy engine | 1.15 | 6 | 0.08 | 86.5 |
+| 2 | C2 | Post-quantum crypto engine | 4.42 | 6 | 0.4 | 66.3 |
+| 3 | B1 | Hardware memory tagging | 4.81 | 6 | 0.66 | 43.7 |
+| 4 | A3 | Silicon lifecycle monitor (controller) | 3.85 | 6 | 0.8 | 28.8 |
+| 5 | A2 | Integrated sensor hub + micro-NPU | 4.23 | 5.0 | 0.75 | 28.2 |
+| 6 | B5 | iSIM | 0.96 | 4.5 | 0.2 | 21.6 |
+| 7 | B6 | Haptic waveform engine | 0.77 | 4.5 | 0.2 | 17.3 |
+| 8 | C1 | LLM context engine (KV manager) | 4.62 | 4.5 | 1.23 | 16.9 |
+| 9 | C10 | Neuromorphic event-vision core | 1.92 | 4.0 | 0.62 | 12.4 |
+| 10 | A5 | DLB inside HWTD | 1.54 | 3.5 | 0.49 | 11.0 |
+| 11 | C6 | GNSS triple-band + NB-NTN | 3.08 | 4.0 | 1.27 | 9.7 |
+| 12 | C9 | Wi-Fi 8 readiness | 2.12 | 6 | 1.34 | 9.5 |
+| 13 | B4 | UWB + Thread + NFC radios | 2.5 | 5.0 | 2.0 | 6.2 |
+| 14 | A7 | Vision & XR processing unit | 3.46 | 4.0 | 2.28 | 6.1 |
+| 15 | C7 | MRAM state retention (per tile) | 2.69 | 5.0 | 2.7 | 5.0 |
+| 16 | C4 | CXL home agent | 1.35 | 2.0 | 1.34 | 2.0 |
+| 17 | B3 | Integrated NAND controller + per-file keys | 2.88 | 3.5 | 5.09 | 2.0 |
+| 18 | A1 | Home tile: QAT+DSA+IAA+DLB complex | 4.04 | 1.5 | 9.09 | 0.7 |
+| 19 | A8 | High-speed Ethernet / RDMA NIC | 1.73 | 2.0 | 12.18 | 0.3 |
+| 20 | C8 | CGRA fabric tile | 2.31 | 1.5 | 27.5 | 0.1 |
+| 21 | C3 | Photonic external I/O chiplet (L200-class) | 3.65 | 1.5 | 66.0 | 0.1 |

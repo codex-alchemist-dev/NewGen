@@ -422,3 +422,30 @@ Rulings: ZAM is 2 TB in V2 (8 × 256 GB, Francis). The page-facing roster is `te
 9. **Node count.** Hub hero says "three distinct in-house Intel process nodes"; headline says "Four process nodes". Pick one.
 10. **Unified-memory bandwidth.** Hub says 5–6 TB/s and a 6 TB/s stat; ZAM card says 2–3 TB/s per controller. Align the stat to the card.
 11. **Kache Kore role.** The ZAM card calls Kache Kore an L4 for ZAM. Kache is on 04A, so keep it off the 14A-E page.
+
+## 17. Decisions log (who decided, when)
+
+Recorded from the discussion. The page structure from the removed page plan is not carried over. Page planning is Francis's, not this node thread's.
+
+| Date (2026, PH) | Decision | Decided by |
+|---|---|---|
+| Dec 15 | 14A-E is Intel's real 14A-E and 14A-P. Cheap and reliable. Used only for tiles that do not scale with size and are not important. | Francis, via coordinator |
+| Dec 15 | Foveros 2.0 stacking on 14A-E is less strong than on 04A. Anything can stack through Foveros 2.0. | Francis, via coordinator |
+| Dec 15 | Keep "Battle-proven 14A" in V1 framing. Fix "3rd-gen RibbonFET" to "RibbonFET 2". | Coordinator |
+| Dec 15 | Re-anchor logic to 14.0× (1.3 × 12 × 0.90). SRAM 4.4× kept. Energy 0.22 provisional. | Coordinator |
+| Dec 15 | ZAM controller stays on 14A-E (about 82% PHY). No 06E base die. | Coordinator (round 4) |
+| Dec 15 | IPU 8.2 moves to 06E beside BionzXR. Thread Director moves to 06E. | Coordinator (node rule) |
+| Dec 15 | 2DKR is 9.6 mm² on 14A-E. | Coordinator |
+| Dec 15 | High-NA EUV. 14A-P is one line, no figures. | Coordinator |
+| Dec 15 | MFX 35% kept as a NewGen figure, worded so it does not read as Intel's. +5% (14A-E over 14A) is shown as Intel's figure. | Coordinator (round 5) |
+| Dec 15 | ZAM 2 TB (8 × 256 GB). Display 18.1 Tbps. PCIe 6.0 ×16 = 128 GB/s per direction. TB6 16K60 via DSC about 4:1. EGP only, Pluton dropped. GNA 5.0 everywhere. | Coordinator (fix list, §16) |
+| Dec 15 17:33 | Certificate claims kept, with design figures and no certificate numbers. | Coordinator, agreeing with this node thread |
+| Dec 15 17:33 | Floorplan table to be brought in line on IPU, Thread Director, logic factor, ZAM and PSM (flags F1–F5). | Coordinator |
+| Dec 15 17:54 | The page plan was out of scope. Removed from v2-docs. Node docs keep decisions, roster, sources and assets only. | Francis, via coordinator |
+
+## 18. Sources and assets (kept)
+
+- Roster with details: `tech-roster.md` (this folder), 11 entries, product voice, one "Based on" line each.
+- Sources cited in §Sources above and the precedent table in §2.
+- V1 framing quotes: §12. V1 claims ledger: §14.1. V1 re-read and conflicts: §15.1. Fix list: §16.
+- Floorplan references: `docs/v2/intel/eventide/packaging/floorplan-x9/` (B6c locked layout, `out/tile-node-table.md`).

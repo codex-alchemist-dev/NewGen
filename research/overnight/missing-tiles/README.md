@@ -83,3 +83,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round21/`: X9 599HKX laptop day on battery (`x9_day_model.py`, `32-X9-LAPTOP-DAY.md`).
 - `round22/`: X7 579HKX docked workstation day (`x7_dock_model.py`, `33-X7-DOCKED-WORKSTATION-DAY.md`) and the four-product summary (`34-DAY-BUDGETS-SUMMARY.md`).
 - `round23/`: X7 at 1,100 W first thermal estimate (`x7_thermal_budget.py`, `35-X7-1100W-THERMAL-ESTIMATE.md`); budget arithmetic from B6c 2 kW HotSpot + VC-fin dock preset, floorplan files untouched.
+- `round24/`: display energy from the SoC side (D1-D4), `display_model.py/.out`, `36-DISPLAY-ENERGY-SOC.md`.

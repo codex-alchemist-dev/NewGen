@@ -227,3 +227,6 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 ## Round 23: X7 at 1,100 W, first thermal number (round23/35-X7-1100W-THERMAL-ESTIMATE.md)
 - X9's Unleashed per-tile watts at X7's V1 tile counts (2 compute, 2 E1080, 6 ZAM stacks) sum to 1,112 W, matching V1's 1,100 W ceiling.
 - Canon VC-fin dock base 34.4 °C at 1.1 kW (vs 42.1 °C at 2 kW). Block peaks from B6c 2 kW rises: CPU block 80-87 °C, E1080 78-85, ZAM 70-76. Margin 18-25 K to Tj 105 °C; each compute tile could take ~160 W at 105 °C (upper case). No HotSpot run, no floorplan file touched; a drawn X7 layout would replace it.
+
+## Round 24: display energy from the SoC side (`round24/36-DISPLAY-ENERGY-SOC.md`)
+V1 already has Refresh On Demand to 0 Hz, TD ROD coordination, 2DKR inline composition with direct scanout, VRR, DSC and eDP 1.6 (Panel Replay). Proposed: D1 content-adaptive refresh governor (E), D2 compressed layer surfaces (E, floorplan's 2DKR FB compression), D3 damage-tracked composition + iDP selective update (mostly covered), D4 luminance-only perceptual budgeting (N, S, opt-in, Puretone-safe). All four: −0.85 Wh phone typical (6.7 % of the day), −2.9 to −3.5 Wh on the 594H, −3.0 Wh on the X9, i.e. ~10-12 % of display energy. D1 + D4 carry it; D2 is ~0.03 Wh/day on ZAM laptops.

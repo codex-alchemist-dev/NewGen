@@ -49,6 +49,9 @@ rows=[
 ("DSP3","Display-pipe scaler/colour engine","r8",1.0,6,1.0,0.8),
 ("A1","Home tile for Xeon accelerators","r1,r6",4.0,1,4.0,0.8),
 ("DSP1","One-lane iDP Lite (low priority)","r8",1.0,2,1.0,0.7),
+("D1","Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD)","r24",2.0,4,0.5,0.7),
+("D4","Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe)","r24",2.0,4,0.5,0.5),
+("D2","Compressed 2DKR layer surfaces (extends floorplan FB compression)","r24",0.5,2,1.0,0.8),
 ("H2","LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18)","r3,r18",2.0,2,1.0,0.6),
 ("P4","UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18)","r5,r18",2.0,1.5,1.5,0.6),
 ("A8","High-speed Ethernet / RDMA NIC","r1",1.7,2,4.0,0.7),
@@ -68,7 +71,7 @@ STATUS={"A4+PW2":"E foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine
 "ST1":"E elementalist/game-compression.md (kept engine)","R1-R7":"E foveros-2/PROPOSED-TECHNOLOGIES.md #7 Lane spare map covers R5 sparing","P1":"E elementalist/final-sweep.md kept GPU confidential computing",
 "TH1":"E nodes/06E/TECH-PROPOSALS.md #3 Island Sense Mesh","A7":"E elementalist/api-feature-audit.md kept late-warp + beam-raced slice warp","C7":"E nodes/06E/TECH-PROPOSALS.md #1 Vault Ferro (NV flops)",
 "P3":"E elementalist/final-sweep.md kept MIG-style partitioning","XB1":"E elementalist/api-feature-audit.md kept beam-raced slice warp on the display tile",
-"DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","PH1-Z":"E research-overnight/tile-tech C18/C29/C65 (06E-M retention requirement; 06E-M ZAM cells kept in elementalist/targets.md)","C5":"E elementalist/targets.md kept feed-gap fix: Logic in the ZAM base die","P4":"E nodes/14A-E/tech-roster.md approved UCIe 1.1 48G (Klangkerne/PSM to photonic base)"}
+"D1":"E V1 Refresh On Demand + TD Display ROD Coordination","D2":"E floorplan 2DKR parts-based sizing (FB compression)","DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","PH1-Z":"E research-overnight/tile-tech C18/C29/C65 (06E-M retention requirement; 06E-M ZAM cells kept in elementalist/targets.md)","C5":"E elementalist/targets.md kept feed-gap fix: Logic in the ZAM base die","P4":"E nodes/14A-E/tech-roster.md approved UCIe 1.1 48G (Klangkerne/PSM to photonic base)"}
 rows=[r for r in rows if not STATUS.get(r[0],"N").startswith("D")]
 
 out=[]

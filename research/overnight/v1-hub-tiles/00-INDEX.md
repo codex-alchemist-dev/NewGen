@@ -82,6 +82,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 24: [AREA-BENCHMARK.md](AREA-BENCHMARK.md) (real die-shot blocks scaled to V1 nodes; reference only: big cores 0.25–0.63 mm² on 04A, fp.py UHP anchor 0.67 sits at the top; E1080 core anchor ≈1.8× an M4 GPU core; Kache 4 GB ≈481 mm² as pure 06E SRAM).
 - Round 25: MORNING-BRIEF rewritten as a top-10 digest + file map; every number re-checked against its source file (no stale counts found; open-question tags clarified: 36 open, 9 V2 rulings, 3 V1-data, 2 canon/kept).
 - Round 26: [AREA-CROSSCHECK.md](AREA-CROSSCHECK.md) (V1 stated/drawn areas vs real-silicon ranges: E1080 box in range; only Kache and IPU far too small (memory, already flagged); CPU-side boxes 2.5–4.5× pure core+cache; fp.py HNPU anchor looks low vs V1).
+- Round 27: [POWER-DENSITY.md](POWER-DENSITY.md) (V1 W ÷ V1 mm²: only E1080 at V1 Unleashed 350 W (1.56 W/mm²) and Compute at the V2 2 kW split (1.61) exceed ~1.5; V2's 275 W 2-tier E1080 is 0.89, RTX-5090 class; all always-on/media tiles <0.5).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

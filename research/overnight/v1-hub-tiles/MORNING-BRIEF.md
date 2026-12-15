@@ -20,6 +20,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **Quick lookup:** [TILE-NUMBERS](TILE-NUMBERS.md) puts every numeric V1 spec for all 20 tiles in one table. V1's true latency gaps are Display, Druid, GNA, MFX, PSM, Sunset Cove and the CPU caches; [TILE-LATENCY-REFERENCE](TILE-LATENCY-REFERENCE.md) gives grounded reference numbers for all of them.
 - **Don't re-propose:** [INNOVATION-INVENTORY](INNOVATION-INVENTORY.md) lists 196 technologies V1 already names, each with V1's own words and source page. 23 have no known real-world precedent (V1 firsts, e.g. Photonic Ray Mesh, Kache Prune Array, Binaural Divergence Unit). 92 are already extended by the overnight tile-tech or missing-tiles proposals.
 - **V1 firsts, web-checked:** [FIRSTS-CHECK](FIRSTS-CHECK.md). 6 hold as firsts (Photonic Ray Mesh, Kache Prune Array, sixth TD dispatch class, V8 sequencer, 0.5–2,000 W envelope, latency-ranked placement). 8 are firsts in form. 4 build on real precedent: notably Microsoft Auto SR already upscales games on the NPU, so HNPU × XeSS 5.0 should read as "builds on".
+- **Family reach:** [FAMILY-TECH-MAP](FAMILY-TECH-MAP.md). Atom and Atom Ultra have no Kache, ZAM or HNPU, so ideas built on those don't reach phones. Only Xeon 500 carries 2–4 E1080s and the 2,000 W profile. SoRT reaches all 107 SKUs.
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

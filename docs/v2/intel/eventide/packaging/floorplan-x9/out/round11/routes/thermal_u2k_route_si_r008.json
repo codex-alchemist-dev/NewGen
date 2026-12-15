@@ -1,0 +1,21 @@
+{
+ "u2k_route_si_r008": {
+  "total_W": 1963.1,
+  "peak_C": 119.6,
+  "top_peak_C": 116.9,
+  "stack_max_C": 119.6,
+  "photonic_zone_max_C": 88.4,
+  "photonic_zone_mean_C": 84.5,
+  "lower_tier_peak_C": 119.4,
+  "min_C": 58.9,
+  "base_peak_C": 119.6,
+  "gpu_max": 119.6,
+  "compute_max": 113.0,
+  "zam_max": 103.6,
+  "kache_top_max": null,
+  "lpisland_max": 113.7,
+  "memctrl_max": 84.9,
+  "zam_stacks_W": 196.0,
+  "memctrl_W": 96.8
+ }
+}

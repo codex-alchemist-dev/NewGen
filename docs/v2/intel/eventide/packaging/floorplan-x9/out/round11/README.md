@@ -59,3 +59,16 @@ That is a call for Francis / the coordinator.
 
 Open: the gap between the CPU rows is mostly empty mold. Filling it with blank silicon (as in the stacking study) or more
 tiles would help lateral spreading. Kache's old "touches LP Island / BionzXR / HNPU" wishes now mean "near an E1080".
+
+## Routes to a sustained 2 kW at 105 C (B4, cumulative; coordinator ask, Dec 15)
+| Step | Label | B4 2 kW peak | Note |
+|---|---|---|---|
+| Start: dry dock 0.008 K/W, 40 C coolant | S | 129.7 C | round 11b nominal |
+| (a) Lidless: VC evaporator on the dies, liquid-metal TIM1, no IHS / TIM2 | G | 129.7 C | already how fp.py models it (bare die, LM TIM, VC), so no change |
+| (b) Coolant 30 C (huge radiator + fans, ~5 K over 25 C room) | S | 119.7 C | rejecting 2 kW at 5 K needs ~0.0025 K/W radiator-to-air |
+| (c) Blank Si fill between the CPU rows | G | 119.6 C | CPU -1.0 C; peak is the E1080 lower tier, so barely helps |
+| (d1) Lid -> coolant 0.006 K/W | S | 110.9 C | |
+| (d2) Lid -> coolant 0.004 K/W (VC spans the full 300 cm² contact) | S | **100.1 C** | under 105 C; CPU 93.3, ZAM 84.1, photonic zone 70.1 |
+
+Sustained power that holds 105 C (linear scaling of the 2 kW mix): best combo (d2) **~2.10 kW**; with 0.006 K/W ~1.82 kW;
+with 0.008 K/W ~1.65 kW (all with 30 C coolant). So the full 2 kW sustained needs every S step to come true, with ~5 K of margin.

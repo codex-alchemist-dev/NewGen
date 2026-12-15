@@ -346,6 +346,12 @@ def build(cfg, only):
         x0, y0, x1, y1 = bbox(rects); W, Hh = math.ceil((x1 + MARGIN) * 100) / 100, math.ceil((y1 + MARGIN) * 100) / 100
         for r in rects: r["name"] = f"{r['tid']}{r['inst']}" if (T[r["tid"]].get("count", 1) > 1 or (meta.get("split_kache") and r["tid"] == "kachekore") or (meta.get("split_mc") and r["tid"] == "memctrl")) else r["tid"]
         base = []
+        if meta.get("kache_under_gpu"):   # gap between the CPU rows (for the blank-Si fill option)
+            cn = [r for r in rects if r["tid"] == "compute"]
+            if cn:
+                ys = sorted({r["y"] for r in cn}); top_rows = [r for r in cn if r["y"] == ys[0]]; bot = [r for r in cn if r["y"] == ys[-1]]
+                fx0 = min(r["x"] for r in cn); fx1 = max(r["x"] + r["w"] for r in cn)
+                meta["si_fill_box"] = dict(x=fx0, y=top_rows[0]["y"], w=fx1 - fx0, h=bot[0]["y"] + bot[0]["h"] - top_rows[0]["y"])
         if meta.get("photonic_zone_tids"):
             pzr = [r for r in rects if r["tid"] in meta["photonic_zone_tids"] and r["y"] < MARGIN + 0.01]
             zx0, zy0, zx1, zy1 = bbox(pzr); meta["photonic_zone"] = dict(x=zx0, y=zy0, w=zx1 - zx0, h=zy1 - zy0)
@@ -415,9 +421,14 @@ def hotspot_run(cand, cfg, scen, cool, hs, outdir, grid):
     top = []
     for r in cand["rects"]:
         top.append(dict(name="t_" + r["name"], x=r["x"], y_hs=flip(r), w=r["w"], h=r["h"], r=R_DRAM if r["tid"] == "zam" else R_SI))
-    for g in fill_gaps(cand["rects"], W, Hh, "t_mold"): g["y_hs"] = Hh - g["y"] - g["h"]; g["r"] = R_MOLD; top.append(g)
+    sib = cand["meta"].get("si_fill_box") if scen.get("si_fill") else None   # blank-silicon fill instead of mold
+    for g in fill_gaps(cand["rects"], W, Hh, "t_mold"):
+        g["y_hs"] = Hh - g["y"] - g["h"]; g["r"] = R_MOLD
+        if sib and sib["x"] - 1e-6 <= g["x"] + g["w"] / 2 <= sib["x"] + sib["w"] + 1e-6 and sib["y"] - 1e-6 <= g["y"] + g["h"] / 2 <= sib["y"] + sib["h"] + 1e-6:
+            g["r"] = R_SI; g["name"] = g["name"].replace("t_mold", "t_sifill")
+        top.append(g)
     # --- bond layer (hybrid bond under dies, underfill/mold in gaps)
-    bond = [dict(u, name=u["name"].replace("t_", "b_", 1), r=(R_MOLD if "mold" in u["name"] else R_BOND)) for u in top]
+    bond = [dict(u, name=u["name"].replace("t_", "b_", 1), r=(R_MOLD if "mold" in u["name"] else R_BOND)) for u in top]   # Si fill is bonded too
     # --- optional logic-on-logic stack (stacking study, Dec 15): a thinned lower logic tier + tier bond
     #     under the top dies. Rects with "tier2_frac" put that share of their power in the lower tier;
     #     every other die simply continues as plain silicon through these two thin layers.

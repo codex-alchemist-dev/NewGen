@@ -1,5 +1,7 @@
 # Elementalist V2: headline numbers re-derived (Dec 15)
 
+**DECIDED (Francis card, Dec 15): the V2 page claims these V2 numbers, labelled Targeted.**
+
 Basis: every kept V2 feature; clocks per clocks.md (E1080 base 2.5 GHz all four tiles, all-core turbo ~2.75 GHz). Reference RTX 5090: 21,760 lanes, 2.41 GHz, 1.79 TB/s, ~3,350 FP4 sparse TOPS (NVIDIA spec). All V2 figures are Targeted / speculative.
 
 | Headline | V1 | V2 per tile | V2 x4 tiles | Main reasons |

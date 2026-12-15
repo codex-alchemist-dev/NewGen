@@ -177,6 +177,15 @@ Stacking is not limited to cache. Francis: anything can stack on 04A, and across
 - The 105 °C modulator limit (5.6) matters more in tall stacks. Modulators must sit on the cool outer tier or on a separate thermally isolated layer.
 - Must be true: a stack-level rule that places photonic I/O on a tier that stays under 105 °C.
 
+**5A.5 No architectural tier cap ("stackception")** — FRANCIS CANON, physical limits SPECULATIVE
+- Canon (Francis, Dec 15): Foveros 2.0 stacks without a tier limit. Stacked tiles can themselves be stacked. 04A has native stacking in its lithography process (V1 claim, not sourced here), so a monolithically stacked die can sit under another stacked die.
+- The architecture imposes no cap. The limits are physical and are listed here with what must come true for each:
+  1. **Heat removal.** Each interior tier loses heat through the tiers above and below. What must come true: a tier-by-tier thermal model with absolute limits (the Tasa paper gives only deltas), and a cooling path to the top or bottom of the stack.
+  2. **Power delivery.** Current must reach the lowest tier through every tier above it. What must come true: backside power and TSV current density (5A.2) scaled to the full stack depth, with IR drop bounded per tier.
+  3. **Bond yield and alignment.** Each added tier adds a bond step. What must come true: bond yield per step high enough that the stack yield is acceptable, and alignment held at the bond pitch (5A.1).
+  4. **Photonic I/O placement.** The modulators must sit on a tier that stays under 105 °C (5.6). In a tall stack that is the outer tier, so the photonic layer cannot be buried inside the stack.
+- Reading: no architectural cap, but a practical cap set by heat, power and yield. The stack depth that is physically achievable is a target for the thermal model, not a number in this document.
+
 Downstream: 04E and 04A stacking rules, the floorplan B3 layout (tiers, not just a flat plane), and the GPU compute tiles all need to use this pillar. The coordinator should route the stacking rules to those threads.
 
 ## 5B. Energy target (Francis, Dec 15 2026)

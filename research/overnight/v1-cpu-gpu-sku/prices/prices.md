@@ -23,7 +23,7 @@ Source: `scripts/eventide-sku-model.js` L415–L436 (`phoneBase`, `priceUsd`); t
 
 - PR-1. **The same E1080 tile is priced at +$260 on Core Ultra and +$700 on Xeon.** U9-595HX ($800) carries one full 220-core E1080, the tile the GPU page calls "~5× RTX 5090 raster", plus 56 CPU cores. X7-578HK, with one E1080 and two Compute Tiles, is $5,340.
 - PR-2. **A phone SoC costs more than the Core Ultra flagship laptop chip.** Atom Ultra spans $543–994; P9-598DXXL ($994, 10 cores, 12 W) is priced above U9-595HX ($800, 56 cores + E1080). The 1.9× Ultra multiplier does this.
-- PR-3. **The HK step is cheaper than HX on Xeon** (already L21): X9-598HK $8,080 (2 E1080) < X9-597HX $8,680 (4 E1080); X7-578HK $5,340 (1 E1080) vs X7-577HX $5,240 (2 E1080). The unlock premium ($800) is smaller than one E1080 ($700) plus the HX's extra tiles.
+- PR-3. **On Xeon, HK vs HX depends on tile count** (already L21). X9-598HK $8,080 (2 E1080) is cheaper than X9-597HX $8,680 (4 E1080), because HK's $800 unlock premium is less than the $1,400 for two more E1080 tiles. On X7 it flips by $100: X7-578HK $5,340 (1 E1080) vs X7-577HX $5,240 (2 E1080).
 - PR-4. Core Ultra HK (U9-596HK $605) has no Elementalist tile; its HX sibling has one and costs $195 more, so "unlocked" is cheaper than "higher-end GPU" inside a tier.
 - PR-5. Atom Ultra price inversions inside the family (6 pairs): P9-593H $820, P9-595HL $859 and P9-596HXL $889 are priced above P7 DX/DXL/DXXL parts ($809–861) that have the same or more cores and RAM tiers. The P7 DX parts carry dual Killer S1, so this is a radios-vs-cores weighting, not an error in the formula.
 

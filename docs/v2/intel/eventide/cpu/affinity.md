@@ -89,4 +89,4 @@ Branch `claude/project-thread-7ij8m4`, PR into `v2-docs` (draft). No merge until
 3. The replacement closing sentence for the broken hub line is approved: "Even the Core™ Xeon® 9 runs AFFINITY from 0.5 W to 2,000 W in one chip."
 4. "Dark link" wording: "the link draws no power when its tile is off" (accepted).
 5. "Measured" is dropped on the page. Figures carry a method note in the docs, as in the Thread Director doc.
-6. Latency wording follows the Thread Director rulings (HWTD about 10–50 µs; OS about 1 ms).
+6. Latency wording follows the Thread Director record: HWTD decision <100 ns (V1); OS scheduler tick about 1 ms. The 10–50 µs HWTD figure is a coordinator proposal awaiting Francis, not confirmed.

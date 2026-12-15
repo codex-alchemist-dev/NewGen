@@ -1,0 +1,38 @@
+# Source verification: every cited patent and paper (Dec 15, live check)
+
+✅ **verified** means the primary record was opened live and says what we cite. ◐ **partly verified** means the record exists but some cited number is not in it, or comes from elsewhere. ❌ **unverified** means I could not confirm it from a primary source, so nothing rests on it alone.
+
+## Patents
+| Cited as | Live link | Status | Note |
+|---|---|---|---|
+| AMD US 12,763,111 B2 | [Google Patents](https://patents.google.com/patent/US12763111B2/en) | ✅ | "Logic die-based techniques for DRAM row segmentation and fine-grained accesses on stacked memory", AMD, granted 2026-10-13. Row-segmentation logic sits in a non-memory die and drives wordline drivers through the stack. The "14 % → 1.01 %" area figure is from the [vlsi.kr](https://www.vlsi.kr/en/amd-stacked-memory-logic-die-patent-en/) write-up, not checked in the claims, so ◐ for that number. |
+| AMD US 2026/0288661 A1 | [Google Patents](https://patents.google.com/patent/US20260288661A1/en) | ✅ (application, not a grant) | "Chiplet-integrated machine learning accelerators", published 2026-09-24. Part of a chiplet cache is reconfigured as directly accessible memory for an on-chiplet ML accelerator. |
+
+## Papers
+| Cited as | Live link | Status | Note |
+|---|---|---|---|
+| AmpereOne MTE, arXiv 2511.17773 | [arXiv](https://arxiv.org/abs/2511.17773), [HTML](https://arxiv.org/html/2511.17773) | ✅ | Tags in ECC bits (MCU), SECDED-128+4+9, SymbolECC-64-14+2, 99.98 % unbounded-fault correction, −7.6 % SPECrate geomean. **Measured in SYNC mode only.** Our "async ~1-2 %" is my assumption. |
+| Kelle, arXiv 2510.16040 | [arXiv](https://arxiv.org/abs/2510.16040), [HTML](https://arxiv.org/html/2510.16040) | ✅ | Systolic evictor 0.06 mm² / 28 mW; 2DRP refresh by token importance and bit position; 3.9× speed, 4.5× energy vs baselines. |
+| FPGA PQC accelerator, arXiv 2609.04058 | [arXiv](https://arxiv.org/abs/2609.04058), [HTML](https://arxiv.org/html/2609.04058) | ✅ | ML-DSA-65 verify 1.273 ms, sign 2.083 ms; ML-KEM-768 decaps 0.726 ms. Kintex-7, 100 MHz core, host-measured over PCIe. The paper does **not** mention secure boot; using it as a boot-time figure is my extrapolation. |
+| Four-level IGZO, arXiv 2610.16255 | [arXiv](https://arxiv.org/abs/2610.16255) | ◐ | Real paper, but a **device-statistics study** (37 transistors, DC sweeps, ~12.5 % reference-cell overhead), not an array demo. Wording in loops/10 is downgraded to match. |
+| Microring >200 Gb/s, arXiv 2609.36690 | [arXiv](https://arxiv.org/abs/2609.36690) | ✅ | Device physics and operating point beyond 200 Gb/s per lane. The 200 Gb/s lane in push 6 is a design point, not a measured result. |
+| OpenTitan ML-KEM / ML-DSA, IACR ePrint 2024/1192 | [ePrint](https://eprint.iacr.org/2024/1192) | ✅ (exists) | "Towards ML-KEM & ML-DSA on OpenTitan". |
+| imec IGZO 2T0C retention | [imec](https://www.imec-int.com/en/articles/disrupting-dram-roadmap-capacitor-less-igzo-dram-technology) | ✅ | >400 s (2020), >1,000 s (2021), >4.5 h (2023), <10 ns write, >10^11 cycles. |
+
+## Conference talks and industry sources
+| Cited as | Live link | Status | Note |
+|---|---|---|---|
+| Intel Diamond Rapids, Hot Chips 2026 | [Intel keynote PDF](https://cdrdv2-public.intel.com/926846/diamond-rapids-hot-chips-2026-keynote-presentation.pdf), [ServeTheHome](https://www.servethehome.com/intel-diamond-rapids-the-2027-intel-xeon-at-hot-chips-2026/) | ✅ | "Each Fabric Hub houses 2 Accelerator complexes with Intel QAT, DSA, IAA." |
+| Samsung LPDDR5X-PIM, Hot Chips 2026 | [programme](https://hc2026.hotchips.org/) | ◐ | Talk verified (Karam Hwang, Aug 25). 1 PIM per bank and 76.8 → 614 GB/s are from a [secondary recap](https://semihub.io/en/blog/hot-chips-2026-recap.html), so ❌ for the numbers. |
+| NVIDIA LPU decode coprocessor, Hot Chips 2026 | [programme](https://hc2026.hotchips.org/) | ◐ | Talk "Think Fast: LPU Accelerator for Heterogeneous Compute" verified. "Groq 3 LPX" naming and 3,431 tok/s at 100K are ❌. |
+| AMD secure computing SoC for physical AI, Hot Chips 2026 | [programme](https://hc2026.hotchips.org/) | ✅ (title only) | |
+| TSMC 2 nm DCIM compiler, VLSI 2026 C8.1 | [programme PDF](https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf) | ✅ | "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler...". |
+| 3 nm always-on TinyNPU (DCIM), VLSI 2026 | — | ❌ | Not found in the programme text I could read. H5 rests on C8.1 instead. |
+| VLA edge processor, 6.7 ms, VLSI 2026 | — | ❌ | Not found. H6 is marked unverified. |
+| SK hynix selector-only memory for CXL, VLSI 2026 | — | ❌ | Only a KIOXIA short course mentions SOM. H7 is marked unverified. |
+| Apple M6 / M5 Ultra | [Apple newsroom](https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/) | ✅ | Primary. |
+| Lightmatter M1000 / L200 | [DatacenterDynamics](https://datacenterdynamics.com/en/news/lightmatter-unveils-m1000-and-l200-passage-photonic-interconnects), [BusinessWire](https://www.businesswire.com/news/home/20250331220170/en/Lightmatter-Unveils-Passage-M1000-Photonic-Superchip-Worlds-Fastest-AI-Interconnect) | ✅ (exists) | |
+| Snapdragon 8 Elite Gen 5 brief | [Qualcomm PDF](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Gen-5-product-brief.pdf) | ✅ (exists) | Primary. |
+| ISSCC 2026 chiplet trends (MAIA 200 decap, Rebellions decap chiplets) | [secondary](https://fundaai.substack.com/p/deepheterogeneous-integration-and) | ❌ | Not relied on; the items were already covered by V2 and not proposed. |
+| Intel Razer / Titan / Serpent Lake | [rumour](https://hardwaretimes.com/intel-cpu-roadmap-2027-29-razer-lake-titan-lake-serpent-lake-with-nvidia-rtx-igpu/) | ❌ | Leak; not relied on. |
+| "Loihi 3" (2026) | — | ❌ | Already marked not relied on in file 03. |

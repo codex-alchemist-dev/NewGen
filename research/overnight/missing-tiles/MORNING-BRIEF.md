@@ -11,7 +11,7 @@ Product research, not V2 and not page work. **Every item below is proposed. Noth
 4. **Proposed: post-quantum crypto engine in the PSM (C2).** 0.4 mm². The case is side-channel-safe keys and PQ secure boot, not throughput.
 5. **Proposed: sensor hub with a micro-NPU for Atom (A2).** Estimated +20-54 % phone standby.
 6. **Proposed: silicon lifecycle monitors (A3).** 3-5 % young-part margin in every family; healthiest-octet V8 picking (+3.7 %) on Xeon.
-7. **Proposed, new from the horizon scan: ZAM row-grain activation (H1).** Precedent is AMD US 12,763,111 B2. Est. ~36 W saved at 2 kW for ~1 % of the ZAM logic die.
+7. **Proposed, new from the horizon scan: ZAM row-grain activation (H1).** Precedent is AMD US 12,763,111 B2. Patent verified on Google Patents. Est. 6-10 W saved at V1 ZAM rates and ~36 W at the 2 kW input, for ~1-2 % of each ZAM logic base die (round 4).
 
 ## Fit on the locked X9 layout (B6c)
 - **Proposed placements:** all four candidates that need their own silicon fit the existing slack with no size change and no locked block moved. C3 photonic external I/O goes on the right edge, C8 CGRA on the left edge, A1 accelerator home tile ×2 under CPUs 2/3, and A7 XR vision in the west hub.
@@ -34,6 +34,8 @@ Product research, not V2 and not page work. **Every item below is proposed. Noth
 ## Inventive pushes after the loops (proposed)
 - 8 of 9 hold. Push 2 is re-scoped: IGZO refresh is only ~mW, so "decay" saves little. It becomes multi-level INT4 KV by importance.
 - **Strongest:** burst-scheduled power, beam-raced pose (a 1-2 kHz IMU is enough), tags inline in Kache lines, and dark-lane photonics.
+
+Source status for every cited patent and paper: `SOURCES-VERIFICATION.md`. Unverified items are marked, and no proposal rests on one alone.
 
 ## Open questions for Francis
 1. Should C1's logic go into the Kache tiers (footprint unchanged)?

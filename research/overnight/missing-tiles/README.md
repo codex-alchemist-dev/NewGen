@@ -23,3 +23,7 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - MORNING-BRIEF.md: one-page summary, every item proposed (READ FIRST)
 - round3/11-HORIZON-SCAN.md: 2028-2032 horizon blocks checked against V1/V2
 - round3/12-LOOP2-TOP5.md: value per mm² ranking + second loop on the top 5
+- SOURCES-VERIFICATION.md: live check of every cited patent/paper (verified / partly / unverified)
+
+## Round 4 (Dec 16)
+- round4/13-H-ITEMS-POWER-AREA-LADDER.md: power, area and family-ladder scaling for H1-H5 (round4/h_items_model.py)

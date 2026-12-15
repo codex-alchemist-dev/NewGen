@@ -1,0 +1,53 @@
+Bandwidth notes: ZAM figures are V1 'aggregate' per SKU; LPDDR6X/DDR6 widths are my assumption (96-128 bit -> 118-157 GB/s; DDR6 2x64 bit -> 144 GB/s).
+The V2 floorplan inputs (Francis kept) run ZAM at 20 TB/s in the 2 kW scenario and ~42 TB/s peak; both shown for X9.
+
+## H1 ZAM row-grain activation (logic base die)
+Area: grain-select drivers + routing ~1-2 % of each ZAM logic base die (A; AMD write-up: 1.01 % routing) = 1.7-3.3 mm2 per stack, inside the existing base die (no package area).
+| Family | ZAM bandwidth | ZAM I/O power at that rate | H1 saving (est.) | Area |
+|---|---|---|---|---|
+| Atom 500 | no ZAM | - | - | not applicable (see H2) |
+| Atom Ultra 500 | no ZAM | - | - | not applicable (see H2) |
+| Core 500 | 3,575-4,125 GB/s | 34-40 W | 6.4-7.4 W | 2-4 stacks x 1.7-3.3 mm2 (in base die) |
+| Core i500 | no ZAM | - | - | not applicable (see H2) |
+| Core Ultra 500 | 3,575-5,088 GB/s | 34-49 W | 6.4-9.2 W | 4-8 stacks x 1.7-3.3 mm2 (in base die) |
+| Xeon 500 (X7/X9) | 4,813-5,500 GB/s | 46-53 W | 8.7-9.9 W | 8-8 stacks x 1.7-3.3 mm2 (in base die) |
+| X9 V2 input 20 TB/s | 20,000 GB/s | 192 W | 36 W | 8 stacks |
+| X9 V2 input 42 TB/s | 42,000 GB/s | 403 W | 76 W | 8 stacks |
+
+## H2 per-bank PIM on LPDDR6X / DDR6 (memory-device PIM + controller support)
+Area on Eventide: PIM command/scheduler block ~0.2 mm2 in the memory controller (A); the PIM ALUs live in the DRAM (vendor part).
+| Family | Decode load | Memory energy external -> PIM | Effect |
+|---|---|---|---|
+| Atom 500 | 3B INT4 (1.5 GB) at 20 tok/s = 30 GB/s (25% of bus) | 1.08 W -> 0.29 W | 0.79 W saved; internal bw ~8x (Samsung claim, unverified) lifts the tok/s ceiling |
+| Atom 500 | 8B INT4 (4 GB) at 10 tok/s = 40 GB/s (34% of bus) | 1.44 W -> 0.38 W | 1.06 W saved; internal bw ~8x (Samsung claim, unverified) lifts the tok/s ceiling |
+| Atom Ultra 500 | 3B INT4 (1.5 GB) at 20 tok/s = 30 GB/s (25% of bus) | 1.08 W -> 0.29 W | 0.79 W saved; internal bw ~8x (Samsung claim, unverified) lifts the tok/s ceiling |
+| Atom Ultra 500 | 8B INT4 (4 GB) at 10 tok/s = 40 GB/s (34% of bus) | 1.44 W -> 0.38 W | 1.06 W saved; internal bw ~8x (Samsung claim, unverified) lifts the tok/s ceiling |
+| Core 500 | has ZAM: use C5 + H1 instead | - | - |
+| Core i500 | 3B INT4 (1.5 GB) at 20 tok/s = 30 GB/s (21% of bus) | 1.08 W -> 0.29 W | 0.79 W saved; internal bw ~8x (Samsung claim, unverified) lifts the tok/s ceiling |
+| Core i500 | 8B INT4 (4 GB) at 10 tok/s = 40 GB/s (28% of bus) | 1.44 W -> 0.38 W | 1.06 W saved; internal bw ~8x (Samsung claim, unverified) lifts the tok/s ceiling |
+| Core Ultra 500 | has ZAM: use C5 + H1 instead | - | - |
+| Xeon 500 (X7/X9) | has ZAM: use C5 + H1 instead | - | - |
+
+## H3 Kache window as directly-addressed scratchpad
+Area: window base/limit registers + a mode bit per Kache bank + bypass of tag lookup: ~0.05 mm2 in the Kache controller (A, 06E). No package area.
+- Atom 500: no Kache -> not applicable
+- Atom Ultra 500: no Kache -> not applicable
+- Core 500: Kache 0.5-3 GB -> window up to 0.25-1.5 GB at 50 % (A) vs HNPU's 32 MB on-die scratchpad (V1): 8-48x; ~15% less energy per access in the window, no evictions
+- Core i500: Kache 1-4 GB -> window up to 0.5-2 GB at 50 % (A) vs HNPU's 32 MB on-die scratchpad (V1): 16-64x; ~15% less energy per access in the window, no evictions (i500: no NPU, window would serve Druid/CPU)
+- Core Ultra 500: Kache 2-4 GB -> window up to 1-2 GB at 50 % (A) vs HNPU's 32 MB on-die scratchpad (V1): 32-64x; ~15% less energy per access in the window, no evictions
+- Xeon 500 (X7/X9): Kache 3-4 GB -> window up to 1.5-2 GB at 50 % (A) vs HNPU's 32 MB on-die scratchpad (V1): 48-64x; ~15% less energy per access in the window, no evictions
+
+## H4 decode lane inside C1 (weight-streaming GEMV next to the KV)
+- Atom 500: decode must keep pace with 157 GB/s -> 0.6 TOPS -> 0.02 mm2 04A / 0.02 mm2 06E, ~0.05 W at HNPU efficiency; host LP Island/LPNPU side (no Kache)
+- Atom Ultra 500: decode must keep pace with 157 GB/s -> 0.6 TOPS -> 0.02 mm2 04A / 0.02 mm2 06E, ~0.05 W at HNPU efficiency; host LP Island/LPNPU side (no Kache)
+- Core 500: decode must keep pace with 4,125 GB/s -> 16.5 TOPS -> 0.46 mm2 04A / 0.65 mm2 06E, ~1.29 W at HNPU efficiency; host Kache (C1)
+- Core i500: decode must keep pace with 144 GB/s -> 0.6 TOPS -> 0.02 mm2 04A / 0.02 mm2 06E, ~0.04 W at HNPU efficiency; host Kache (C1)
+- Core Ultra 500: decode must keep pace with 5,088 GB/s -> 20.4 TOPS -> 0.56 mm2 04A / 0.80 mm2 06E, ~1.59 W at HNPU efficiency; host Kache (C1)
+- Xeon 500 (X7/X9): decode must keep pace with 5,500 GB/s -> 22.0 TOPS -> 0.61 mm2 04A / 0.86 mm2 06E, ~1.72 W at HNPU efficiency; host Kache (C1)
+Reading: decode is bandwidth-bound, so the lane is tiny even at X9's 5.5 TB/s (~22 TOPS). Its value is overlap: HNPU/XMX5 keep doing prefill while the lane streams decode next to the KV, not raw TOPS.
+
+## H5 DCIM micro-NPU in the A2 sensor hub
+- 10 GOPS always-on: DCIM 0.04 mW vs LPNPU-class 0.17 mW (saves 0.13 mW); area at 2 nm 20 um2-class (x ~0.25-0.5 on 06E, A)
+- 100 GOPS always-on: DCIM 0.43 mW vs LPNPU-class 1.70 mW (saves 1.28 mW); area at 2 nm 195 um2-class (x ~0.25-0.5 on 06E, A)
+- 1000 GOPS always-on: DCIM 4.27 mW vs LPNPU-class 17.05 mW (saves 12.78 mW); area at 2 nm 1954 um2-class (x ~0.25-0.5 on 06E, A)
+Family ladder: every family carries A2 (Atom dual hub), so H5 scales by hub count: Atom 2, others 1. The saving matters only against Atom's 0.05 W floor (100 GOPS: ~1.3 mW = 2.6 %).

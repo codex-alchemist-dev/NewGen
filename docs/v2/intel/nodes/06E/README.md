@@ -164,7 +164,9 @@ Grounded packaging facts (Intel Foveros roadmap, fetched Dec 15 2026):
 - "FOveros 2.0" is NewGen's own name for the V2 packaging page, not an Intel product name. The Intel figures above are precedent for it. Its logic-on-logic reach is weaker than 04A's (see 4.7 for the stacking rules).
 
 What 06E can do in a stack:
-1. **06E as the base die.** The E1080 SRAM base die already does this (section 4.2). Clearwater Forest does the same with Intel 3-T. A 06E base die is the best fit for SRAM, L2, and the always-on logic that sits under the hot compute die. Cross-node stacking is the only stacking 06E takes part in (Francis, Dec 15).
+1. **06E as the base die.** The E1080 SRAM base die already does this (section 4.2). Clearwater Forest does the same with Intel 3-T. A 06E base die is the best fit for SRAM, L2, and the always-on logic that sits under the hot compute die.
+
+2. **06E as a same-node pair (proposed, awaiting Francis).** Two 06E dies can bond die-on-die through FOveros 2.0 for a split LP Island. Francis ruled out native monolithic tiers. He did not rule out FOveros 2.0 die-on-die stacking. This has no grounded precedent for logic at 3–9 µm.
 
 Constraints specific to 06E:
 - **Bond-compatible metal stack.** The top metal of the 06E die must match the bond pad pitch and the pad layer of the partner. A 9 µm bond can use the existing 06E stack. A 3 µm bond needs a finer top-metal plan.

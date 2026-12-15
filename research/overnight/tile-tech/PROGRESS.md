@@ -13,4 +13,7 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] 15-16 Display + I/O
 - [x] 17-18 Killer S1 + PSM
 - [x] 19 Audio: Klangkerne/Sonoral/AcoustX/SoRT
-- [ ] 20 FOveros 2.0 fabric (in progress)
+- [x] 20 FOveros 2.0 fabric
+- [~] 21 missing-tile survey: SKIPPED (coordinator, owned by research-overnight/missing-tiles/)
+- [ ] Round 2 speculation (all tiles) + sim checks (in progress)
+- [ ] Round 3 speculation (all tiles)

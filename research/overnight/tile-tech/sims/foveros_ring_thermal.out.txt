@@ -1,0 +1,26 @@
+Si ring drift ~52 pm/K
+448 Tbps @ 32 G/lane: 14000 lanes, 28000 rings | heater per ring, typical 3.4 mW: 95.2 W = 212.5 fJ/bit
+448 Tbps @ 32 G/lane: 14000 lanes, 28000 rings | undercut heater 0.5 mW: 14.0 W = 31.2 fJ/bit
+448 Tbps @ 32 G/lane: 14000 lanes, 28000 rings | bank-locked comb + 0.05 mW trim: 1.4 W = 3.1 fJ/bit
+448 Tbps @ 32 G/lane: 14000 lanes, 28000 rings | athermal TiO2 clad + NV trim ~0.005: 0.1 W = 0.3 fJ/bit
+448 Tbps @ 64 G/lane: 7000 lanes, 14000 rings | heater per ring, typical 3.4 mW: 47.6 W = 106.2 fJ/bit
+448 Tbps @ 64 G/lane: 7000 lanes, 14000 rings | undercut heater 0.5 mW: 7.0 W = 15.6 fJ/bit
+448 Tbps @ 64 G/lane: 7000 lanes, 14000 rings | bank-locked comb + 0.05 mW trim: 0.7 W = 1.6 fJ/bit
+448 Tbps @ 64 G/lane: 7000 lanes, 14000 rings | athermal TiO2 clad + NV trim ~0.005: 0.1 W = 0.2 fJ/bit
+448 Tbps @ 112 G/lane: 4000 lanes, 8000 rings | heater per ring, typical 3.4 mW: 27.2 W = 60.7 fJ/bit
+448 Tbps @ 112 G/lane: 4000 lanes, 8000 rings | undercut heater 0.5 mW: 4.0 W = 8.9 fJ/bit
+448 Tbps @ 112 G/lane: 4000 lanes, 8000 rings | bank-locked comb + 0.05 mW trim: 0.4 W = 0.9 fJ/bit
+448 Tbps @ 112 G/lane: 4000 lanes, 8000 rings | athermal TiO2 clad + NV trim ~0.005: 0.0 W = 0.1 fJ/bit
+1000 Tbps @ 32 G/lane: 31250 lanes, 62500 rings | heater per ring, typical 3.4 mW: 212.5 W = 212.5 fJ/bit
+1000 Tbps @ 32 G/lane: 31250 lanes, 62500 rings | undercut heater 0.5 mW: 31.2 W = 31.2 fJ/bit
+1000 Tbps @ 32 G/lane: 31250 lanes, 62500 rings | bank-locked comb + 0.05 mW trim: 3.1 W = 3.1 fJ/bit
+1000 Tbps @ 32 G/lane: 31250 lanes, 62500 rings | athermal TiO2 clad + NV trim ~0.005: 0.3 W = 0.3 fJ/bit
+1000 Tbps @ 64 G/lane: 15625 lanes, 31250 rings | heater per ring, typical 3.4 mW: 106.2 W = 106.2 fJ/bit
+1000 Tbps @ 64 G/lane: 15625 lanes, 31250 rings | undercut heater 0.5 mW: 15.6 W = 15.6 fJ/bit
+1000 Tbps @ 64 G/lane: 15625 lanes, 31250 rings | bank-locked comb + 0.05 mW trim: 1.6 W = 1.6 fJ/bit
+1000 Tbps @ 64 G/lane: 15625 lanes, 31250 rings | athermal TiO2 clad + NV trim ~0.005: 0.2 W = 0.2 fJ/bit
+1000 Tbps @ 112 G/lane: 8928 lanes, 17857 rings | heater per ring, typical 3.4 mW: 60.7 W = 60.7 fJ/bit
+1000 Tbps @ 112 G/lane: 8928 lanes, 17857 rings | undercut heater 0.5 mW: 8.9 W = 8.9 fJ/bit
+1000 Tbps @ 112 G/lane: 8928 lanes, 17857 rings | bank-locked comb + 0.05 mW trim: 0.9 W = 0.9 fJ/bit
+1000 Tbps @ 112 G/lane: 8928 lanes, 17857 rings | athermal TiO2 clad + NV trim ~0.005: 0.1 W = 0.1 fJ/bit
+drift across 40-105 C: 3.39 nm; DWDM 200 GHz spacing at 1310 ~1.14 nm

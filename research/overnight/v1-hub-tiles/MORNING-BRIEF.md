@@ -22,6 +22,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **V1 firsts, web-checked:** [FIRSTS-CHECK](FIRSTS-CHECK.md). 6 hold as firsts (Photonic Ray Mesh, Kache Prune Array, sixth TD dispatch class, V8 sequencer, 0.5–2,000 W envelope, latency-ranked placement). 8 are firsts in form. 4 build on real precedent: notably Microsoft Auto SR already upscales games on the NPU, so HNPU × XeSS 5.0 should read as "builds on".
 - **Family reach:** [FAMILY-TECH-MAP](FAMILY-TECH-MAP.md). Atom and Atom Ultra have no Kache, ZAM or HNPU, so ideas built on those don't reach phones. Only Xeon 500 carries 2–4 E1080s and the 2,000 W profile. SoRT reaches all 107 SKUs.
 - **Reach-down (proposed):** [REACH-DOWN](REACH-DOWN.md). 10 routes bring Xeon/HX-only tech to more families. The strongest is Kache Ray Mesh: Druid sends rays to the Prune Array already in Kache, taking it from 10 SKUs to 54 at about zero area.
+- **Hub numbers all check out:** [OVERVIEW-TOKENS](OVERVIEW-TOKENS.md). Every handed-over hub figure holds or rounds correctly. 11.5 Gbps = exactly two real Wi-Fi 7 BE200 radios; ×31 = 2.5/0.08 pJ/bit; RT +200% rays/clock vs Xe2 is plausible.
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

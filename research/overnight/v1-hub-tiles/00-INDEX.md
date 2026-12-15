@@ -1,13 +1,30 @@
-# V1 Eventide — hub & tile analysis: master index
+# V1 Eventide hub and tiles: index
 
-Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.** Read-only analysis of `main` @ e240fba (`sources/MAIN_COMMIT.txt`). Mirror: branch `claude/project-thread-fr5323`, folder `research/overnight/v1-hub-tiles/` (no PR).
+Overnight research (Dec 15–16 2026). **Not V2, not page planning:** a read-only analysis of V1 on `main` @ e240fba, about the *product*. Nothing in this folder is decided; Francis decides. Mirror: branch `claude/project-thread-fr5323`, folder `research/overnight/v1-hub-tiles/` (no PR).
 
-## How to use
-- `EVENTIDE-IN-ONE-PAGE.md` — the whole product on one page, as V1 describes it.
-- `dossiers/NN-*.md` — one per tile/system. Each has: 1 What it is · 2 V1 framing (verbatim, with location) · 3 Specs · 4 Connections · 5 Lineage · 6 Inconsistencies & errors · 7 Derived numbers · 8 Open questions.
-- `CROSS-CHECKS.md` — every number that appears on more than one page, side by side (in progress).
-- `sources/` — plain-text extracts of every non-SKU Eventide page (verbatim, line-numbered by `Read`), plus `tile-catalog.js` and `tile-sizes.js`. Dossier locations like `HUB.txt:1027` point here.
-- Out of scope here (covered by sibling research threads): the 5 CPU core pages, the 3 GPU pages and the 107 SKU pages (`../v1-cpu-gpu-sku/`), tile-tech sims (`../tile-tech/`), missing tiles (`../missing-tiles/`).
+## Start here (2 minutes)
+1. **[MORNING-BRIEF.md](MORNING-BRIEF.md):** the findings that matter, one line each.
+2. **[EVENTIDE-IN-ONE-PAGE.md](EVENTIDE-IN-ONE-PAGE.md):** the whole product as V1 describes it.
+3. **[STRENGTHS.md](STRENGTHS.md):** the 24 things V1 does best, to keep in V2.
+
+## Find it by question
+| If you want to… | Open |
+|---|---|
+| check whether an idea is already in V1 (don't re-propose) | [INNOVATION-INVENTORY](INNOVATION-INVENTORY.md) (196 technologies, verbatim) · [FIRSTS-CHECK](FIRSTS-CHECK.md) (which are true firsts, web-checked) |
+| see which families carry a technology | [FAMILY-TECH-MAP](FAMILY-TECH-MAP.md) · [FAMILY-MATRIX](FAMILY-MATRIX.md) |
+| bring a flagship-only technology to more families (proposed) | [REACH-DOWN](REACH-DOWN.md) |
+| look up any V1 number | [TILE-NUMBERS](TILE-NUMBERS.md) (one table) · [fact-sheets/](fact-sheets/README.md) (per tile, with source) · [NUMBERS-TABLE](NUMBERS-TABLE.md) (where pages disagree, with a blank Pick column) |
+| get a latency V1 never states | [TILE-LATENCY-REFERENCE](TILE-LATENCY-REFERENCE.md) |
+| see where pages disagree | [CROSS-CHECKS](CROSS-CHECKS.md) · [CATALOG-AUDIT](CATALOG-AUDIT.md) · [AREA-AUDIT](AREA-AUDIT.md) · [POWER-BUDGET](POWER-BUDGET.md) · [OVERVIEW-TOKENS](OVERVIEW-TOKENS.md) |
+| see the options for settling the top disagreements | [RESOLUTION-OPTIONS](RESOLUTION-OPTIONS.md) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45) |
+| make V1's boldest claims physically true | [HEADLINE-ROUTES](HEADLINE-ROUTES.md) (28 claims, G/S) · [SPECULATION-LOOP-2](SPECULATION-LOOP-2.md) (2026 evidence) |
+| compare against 2028 rivals | [COMPETITOR-2028](COMPETITOR-2028.md) · [COMPETITOR-CLAIMS](COMPETITOR-CLAIMS.md) · [SUPERLATIVES](SUPERLATIVES.md) |
+| quote V1 exactly | [V1-FRAMING-QUOTES](V1-FRAMING-QUOTES.md) · [STORY-ARC](STORY-ARC.md) (the pitch in 11 acts) · `sources/` (page text) |
+| check real-company names and marks | [PARTNER-CHECKS](PARTNER-CHECKS.md) · [TRADEMARK-STYLING](TRADEMARK-STYLING.md) · [UNITS-AND-MARKS](UNITS-AND-MARKS.md) |
+| see how tiles connect | [TILE-CONNECTIONS](TILE-CONNECTIONS.md) · [IMPLIED-BLOCKS](IMPLIED-BLOCKS.md) · [GLOSSARY](GLOSSARY.md) |
+| line this folder up with the sibling folders | [RECONCILIATION](RECONCILIATION.md) (`../v1-cpu-gpu-sku/`, `../missing-tiles/`, `../tile-tech/`) |
+
+Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 SKU pages (`../v1-cpu-gpu-sku/`), tile-tech sims (`../tile-tech/`), missing tiles (`../missing-tiles/`).
 
 ## Dossiers
 | # | Dossier | V1 page(s) | Node (V1) | Partner (V1) | Top issue |
@@ -32,6 +49,7 @@ Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.*
 | 18 | [Hub, section by section](dossiers/18-Hub-Remaining-Sections.md) | hub | — | — | 12 domains vs 19 tile types; "four tiers" vs 6 families; suffix T; V8 order matches no Ford V8 (web-verified) |
 | 19 | [Sonoral + AcoustX](dossiers/19-Sonoral-AcoustX.md) | Technology/Sonoral, AcoustX | 04A (SoRT) | Intel × B&O | 6.4 vs 6.5 ms; 9 vs 8 ns bLLC; "Laptop-class" tier name |
 
+
 ## Cross-cutting themes (detail in CROSS-CHECKS.md)
 1. **Three sources disagree**: hub text, tile pages, and `tile-catalog.js` were written at different times (I/O, Display, ZAM name, Thread Director node, Kache node).
 2. **Naming drift**: FOveros/Foveros; DP/SPE/LPE expansions (3 versions each); OS (Alloy / Eventide / NewGen); audio API (Sonica / Intel × B&O Sound API); profile EFFICIENCY/CASUAL; PSM "Platform" vs "Power"; S1 vs X1; XCDLED/XCD-LED/XCD-DIAC.
@@ -39,6 +57,28 @@ Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.*
 4. **Bandwidth gaps**: E1080 ×4 vs ZAM 6 TB/s; IPU 20 Gbps vs 201 MP; iDP 3.07 Tbps vs 18.1 Tbps; TB6 160 on a USB4 v2 base.
 5. **Year**: 2028 (hub) vs 2026 (GNA, Klangkerne, Sonoral, AcoustX footers, which also say "Not a real product").
 6. **skus.json is the most specific source** and often contradicts the prose (Kache size, ZAM capacity, Core i500 memory, Atom memory/cores, X9 376 cores).
+
+
+## Round log (newest last)
+- Added files: [CROSS-CHECKS.md](CROSS-CHECKS.md) (numbers on several pages), [DERIVED-NUMBERS.md](DERIVED-NUMBERS.md) (GPU tables rebuilt from unit counts; family cards vs skus.json), [POWER-BUDGET.md](POWER-BUDGET.md) (does V1's 0.8 W Supersaver add up from its own tile figures), [COMPETITOR-CLAIMS.md](COMPETITOR-CLAIMS.md) (every hub/tile comparison to a real product, web-checked), [GLOSSARY.md](GLOSSARY.md) (every name, spelling and acronym expansion across pages), [TILE-CONNECTIONS.md](TILE-CONNECTIONS.md) (every tile-to-tile link V1 states, with type and source), [AREA-AUDIT.md](AREA-AUDIT.md) (stated die areas vs tile-sizes.js render boxes), [SUPERLATIVES.md](SUPERLATIVES.md) (every first/only/most claim, web-checked), [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) (all 45 designer questions, marked answered-by-data / V2-ruled / open), [V1-FRAMING-QUOTES.md](V1-FRAMING-QUOTES.md) (verbatim taglines, headlines, badges, partner lines per tile), [CATALOG-AUDIT.md](CATALOG-AUDIT.md) (tile-catalog.js bullet-by-bullet; its "every SKU" claims vs the data), [FAMILY-MATRIX.md](FAMILY-MATRIX.md) (tile × family from skus.json + family pages; E980/D330/D360 exist only in data), [IMPLIED-BLOCKS.md](IMPLIED-BLOCKS.md) (silicon V1 text requires but never gives a tile: MC tile, base tile, laser source, control copper, thermal mesh, PMIC, PUNIT, TDT NPU, LPNPU data entry).
+
+- Round 6 / 7: [PARTNER-CHECKS.md](PARTNER-CHECKS.md) (real-world partner and product claims, web-checked), [STRENGTHS.md](STRENGTHS.md) (24 things V1 does best, to keep in V2), **[MORNING-BRIEF.md](MORNING-BRIEF.md) (start here: one-page summary)**.
+- Round 8: [RECONCILIATION.md](RECONCILIATION.md) (findings lined up against the sibling v1-cpu-gpu-sku and missing-tiles folders; no contradictions found).
+- Round 9: [NUMBERS-TABLE.md](NUMBERS-TABLE.md) (one row per V1 value, every page that states it, blank Pick column for Francis) and [RESOLUTION-OPTIONS.md](RESOLUTION-OPTIONS.md) (2–3 ways to settle each of the top 10 findings, and what each keeps from V1).
+- Round 10: [fact-sheets/](fact-sheets/README.md) (20 per-tile V1 fact sheets: verbatim specs with source, pointers to NUMBERS-TABLE rows).
+- Round 11: family and GPU-lineup fact sheets (8 more in [fact-sheets/](fact-sheets/README.md)) and [STORY-ARC.md](STORY-ARC.md) (V1's pitch end to end, verbatim, in 11 acts).
+- Round 12: [UNITS-AND-MARKS.md](UNITS-AND-MARKS.md) (units, TOPS precision, power terms and ™/® consistency across pages, list only) and [TRADEMARK-STYLING.md](TRADEMARK-STYLING.md) (every real-company mark V1 uses vs the owner's published styling, web-checked).
+- Round 13: TRADEMARK-STYLING closed out (no unverified rows left) and [HEADLINE-ROUTES.md](HEADLINE-ROUTES.md) (28 boldest V1 headlines, each with the most inventive grounded route that makes it true, labelled G/S, with what must come true).
+- Round 14: [SPECULATION-LOOP-2.md](SPECULATION-LOOP-2.md) (2026 papers/products for the 8 most speculative headline routes: 5 moved toward grounded, 2 partly, 1 unchanged). HEADLINE-ROUTES §17 now gives 16K@1200 at 20/24/30 bpp.
+- Round 15: [COMPETITOR-2028.md](COMPETITOR-2028.md) (V1 headline leads vs reported 2028 rivals, with source solidity A/B/C; 11 hold clearly, 5 thin = extend).
+- Round 16: [TILE-NUMBERS.md](TILE-NUMBERS.md) (all 272 numeric V1 rows from the 20 tile sheets in one table, sorted by unit, plus a list of categories each tile never states).
+- Round 17: [INNOVATION-INVENTORY.md](INNOVATION-INVENTORY.md) (196 named V1 technologies with verbatim claim, source page, real precedent and which overnight proposals extend each; 23 V1 firsts).
+- Round 18: [TILE-LATENCY-REFERENCE.md](TILE-LATENCY-REFERENCE.md) (grounded reference latencies for the tiles without one, with a hop model and measured precedent; corrects the TILE-NUMBERS gap list) and [FIRSTS-CHECK.md](FIRSTS-CHECK.md) (web check of the 23 V1 firsts: 6 hold, 8 firsts in form, 4 have precedent, 5 names/terms).
+- Round 19: FIRSTS-CHECK gains "How V1 goes further" for the 4 precedent items and closes the Silhouette Fixed Resolver (first in form). TILE-LATENCY-REFERENCE S rows web-checked (PCIe round trip promoted to G).
+- Round 20: [FAMILY-TECH-MAP.md](FAMILY-TECH-MAP.md) (which of V1's tile technologies each of the 6 families carries, from the 107-SKU matrix; what each family lacks, so proposals don't assume tiles a family doesn't have).
+- Round 21: FAMILY-TECH-MAP now maps all 196 inventory items × 6 families (Core Ultra 192, Xeon 195, Core 140, i500 131, Atom Ultra 130, Atom 124; 29 items reach at most two families).
+- Round 22: [REACH-DOWN.md](REACH-DOWN.md) (10 proposed routes, G/S, that bring the 29 narrow-reach V1 technologies to more families; e.g. Kache Ray Mesh for Druid SKUs, Druid feature backport, family SPE cluster). FAMILY-TECH-MAP dual-S1 note corrected.
+- Round 23: [OVERVIEW-TOKENS.md](OVERVIEW-TOKENS.md) (the 25 hub number tokens the CPU/GPU/SKU folder handed over: all hold or round; one wording note on "photons travel faster", whose −70% holds (consistent with the round-1 ruling)).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)
@@ -58,21 +98,3 @@ Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.*
   - **B&O in Ford is Harman-licensed** ([What Hi-Fi](https://www.whathifi.com/news/ford-and-harman-team-bo-play-in-car-sound-systems)), and **"Beosonic" is a real Ford B&O feature** ([Ford](https://media.ford.com/content/fordmedia/feu/en/news/2021/04/07/ford-and-b-o-beosonic-put-perfect-sound-at-your-fingertips-.html)). V1 is backed; dossier 12 is corrected.
   - **Lunar Lake 120 TOPS = NPU 48 + XMX 67 + CPU ~5** ([Notebookcheck](https://www.notebookcheck.net/Intel-Lunar-Lake-debuts-as-most-efficient-x86-design-with-combined-120-TOPS-AI-performance.843906.0.html)). Dossier 01 is confirmed.
   - Still unverified: GNA 3.5 on Meteor/Arrow Lake (sources fetched had no version table).
-- Added files: [CROSS-CHECKS.md](CROSS-CHECKS.md) (numbers on several pages), [DERIVED-NUMBERS.md](DERIVED-NUMBERS.md) (GPU tables rebuilt from unit counts; family cards vs skus.json), [POWER-BUDGET.md](POWER-BUDGET.md) (does V1's 0.8 W Supersaver add up from its own tile figures), [COMPETITOR-CLAIMS.md](COMPETITOR-CLAIMS.md) (every hub/tile comparison to a real product, web-checked), [GLOSSARY.md](GLOSSARY.md) (every name, spelling and acronym expansion across pages), [TILE-CONNECTIONS.md](TILE-CONNECTIONS.md) (every tile-to-tile link V1 states, with type and source), [AREA-AUDIT.md](AREA-AUDIT.md) (stated die areas vs tile-sizes.js render boxes), [SUPERLATIVES.md](SUPERLATIVES.md) (every first/only/most claim, web-checked), [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) (all 45 designer questions, marked answered-by-data / V2-ruled / open), [V1-FRAMING-QUOTES.md](V1-FRAMING-QUOTES.md) (verbatim taglines, headlines, badges, partner lines per tile), [CATALOG-AUDIT.md](CATALOG-AUDIT.md) (tile-catalog.js bullet-by-bullet; its "every SKU" claims vs the data), [FAMILY-MATRIX.md](FAMILY-MATRIX.md) (tile × family from skus.json + family pages; E980/D330/D360 exist only in data), [IMPLIED-BLOCKS.md](IMPLIED-BLOCKS.md) (silicon V1 text requires but never gives a tile: MC tile, base tile, laser source, control copper, thermal mesh, PMIC, PUNIT, TDT NPU, LPNPU data entry).
-
-- Round 6 / 7: [PARTNER-CHECKS.md](PARTNER-CHECKS.md) (real-world partner and product claims, web-checked), [STRENGTHS.md](STRENGTHS.md) (24 things V1 does best, to keep in V2), **[MORNING-BRIEF.md](MORNING-BRIEF.md) (start here: one-page summary)**.
-- Round 8: [RECONCILIATION.md](RECONCILIATION.md) (findings lined up against the sibling v1-cpu-gpu-sku and missing-tiles folders; no contradictions found).
-- Round 9: [NUMBERS-TABLE.md](NUMBERS-TABLE.md) (one row per V1 value, every page that states it, blank Pick column for Francis) and [RESOLUTION-OPTIONS.md](RESOLUTION-OPTIONS.md) (2–3 ways to settle each of the top 10 findings, and what each keeps from V1).
-- Round 10: [fact-sheets/](fact-sheets/README.md) (20 per-tile V1 fact sheets: verbatim specs with source, pointers to NUMBERS-TABLE rows).
-- Round 11: family and GPU-lineup fact sheets (8 more in [fact-sheets/](fact-sheets/README.md)) and [STORY-ARC.md](STORY-ARC.md) (V1's pitch end to end, verbatim, in 11 acts).
-- Round 12: [UNITS-AND-MARKS.md](UNITS-AND-MARKS.md) (units, TOPS precision, power terms and ™/® consistency across pages, list only) and [TRADEMARK-STYLING.md](TRADEMARK-STYLING.md) (every real-company mark V1 uses vs the owner's published styling, web-checked).
-- Round 13: TRADEMARK-STYLING closed out (no unverified rows left) and [HEADLINE-ROUTES.md](HEADLINE-ROUTES.md) (28 boldest V1 headlines, each with the most inventive grounded route that makes it true, labelled G/S, with what must come true).
-- Round 14: [SPECULATION-LOOP-2.md](SPECULATION-LOOP-2.md) (2026 papers/products for the 8 most speculative headline routes: 5 moved toward grounded, 2 partly, 1 unchanged). HEADLINE-ROUTES §17 now gives 16K@1200 at 20/24/30 bpp.
-- Round 15: [COMPETITOR-2028.md](COMPETITOR-2028.md) (V1 headline leads vs reported 2028 rivals, with source solidity A/B/C; 11 hold clearly, 5 thin = extend).
-- Round 16: [TILE-NUMBERS.md](TILE-NUMBERS.md) (all 272 numeric V1 rows from the 20 tile sheets in one table, sorted by unit, plus a list of categories each tile never states).
-- Round 17: [INNOVATION-INVENTORY.md](INNOVATION-INVENTORY.md) (196 named V1 technologies with verbatim claim, source page, real precedent and which overnight proposals extend each; 23 V1 firsts).
-- Round 18: [TILE-LATENCY-REFERENCE.md](TILE-LATENCY-REFERENCE.md) (grounded reference latencies for the tiles without one, with a hop model and measured precedent; corrects the TILE-NUMBERS gap list) and [FIRSTS-CHECK.md](FIRSTS-CHECK.md) (web check of the 23 V1 firsts: 6 hold, 8 firsts in form, 4 have precedent, 5 names/terms).
-- Round 19: FIRSTS-CHECK gains "How V1 goes further" for the 4 precedent items and closes the Silhouette Fixed Resolver (first in form). TILE-LATENCY-REFERENCE S rows web-checked (PCIe round trip promoted to G).
-- Round 20: [FAMILY-TECH-MAP.md](FAMILY-TECH-MAP.md) (which of V1's tile technologies each of the 6 families carries, from the 107-SKU matrix; what each family lacks, so proposals don't assume tiles a family doesn't have).
-- Round 21: FAMILY-TECH-MAP now maps all 196 inventory items × 6 families (Core Ultra 192, Xeon 195, Core 140, i500 131, Atom Ultra 130, Atom 124; 29 items reach at most two families).
-- Round 22: [REACH-DOWN.md](REACH-DOWN.md) (10 proposed routes, G/S, that bring the 29 narrow-reach V1 technologies to more families; e.g. Kache Ray Mesh for Druid SKUs, Druid feature backport, family SPE cluster). FAMILY-TECH-MAP dual-S1 note corrected.

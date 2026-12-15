@@ -59,3 +59,12 @@
   2. **Thermal Fence.** HWTD caps ZAM DVFS so the hottest stack stays ≤95 °C. Losing ~20% of bandwidth is better than overrunning into the ~40% band.
   3. **Ask the floorplan owner** whether the dock case can hold ZAM ≤85–95 °C at 42 TB/s.
 - **Verdict:** a real constraint for the coordinator and floorplan owner, backed by a sim. It doesn't change any decided number, because 42 TB/s stays a peak. It sets the temperature at which that peak is real.
+
+## R2-NPU-1 · Verify-width arrays + GEMV lane (check C12)
+- On a weight-stationary 128×128 array, decode at M=1 reaches 0.2% compute utilisation. Verifying 8 tokens costs about the same cycles as decoding 1 (1.02×).
+- **Proposal, part 1:** make Draft & Verify the **default** LLM mode on HNPU:
+  - LPNPU drafts with a small EAGLE head.
+  - HNPU verifies 8–16 tokens per weight pass.
+- **Proposal, part 2:** add an output-stationary **GEMV lane** beside the array for leftover M=1 work (sampling, small heads). It is sized to weight bandwidth, not to MACs, so it is far smaller and cooler than lighting the whole array.
+- **Precedent:** EAGLE-3, and Apple/Qualcomm NPUs' separate vector paths.
+- **Verdict: KEEP (strong).** Sim-backed.

@@ -1,0 +1,4 @@
+Layer, M, N, K,
+prefill512_qproj, 512, 4096, 4096,
+verify8_qproj, 8, 4096, 4096,
+decode1_qproj, 1, 4096, 4096,

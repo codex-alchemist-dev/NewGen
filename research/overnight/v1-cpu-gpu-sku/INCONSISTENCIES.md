@@ -156,3 +156,6 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **PW-2 (data)** The Performance formula gives 15 W per Elementalist tile, which implies ~21–37 FP32 TFLOPS/W (RTX 5090 ≈ 0.18). Unleashed's 350 W/tile implies ~1.5–1.6.
 - **PW-3 (L)** The Efficiency profile is flat within each family (0.3 / 1.7 / 1.8 W).
 - **PW-5 (L)** U3-536HK steps 23 W → 300 W Unleashed (13×).
+
+- AI-5 (Low) The overview's HNPU card says "· Compute Tile", but Core 500 has an HNPU and no Compute Tile; Atom's page says the HNPU "has no home" without one.
+- AI-6 (Low, extends H10) The LPNPU is 88 TOPS on Core 500 and phones but 20–32 on Core Ultra.

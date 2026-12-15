@@ -32,3 +32,16 @@ Sources: overview (`../verbatim/Overview.txt`), Tile/HNPU (page text, quoted), G
 1. What precision are the E-series and D-series XMX TOPS (other than D390's INT4)?
 2. Should system "TOPS AI (NPU)" totals add INT2 HNPU TOPS to LPNPU/GNA TOPS, or quote one precision?
 3. Copilot+ comparison ("256 TOPS = 6.4× minimum 40 TOPS requirement", Tile/HNPU) uses the INT2 figure. Read at INT8, the usual NPU convention, the HNPU table gives 120 TOPS (3×).
+
+## NPU ladder per tier (generator TIER_TABLE, flagship-suffix values; SKU = × (0.5 + 0.5·tdpMult))
+
+| Tier | HNPU | LPNPU | GNA |
+|---|---|---|---|
+| C3 / C5 / C7 / C9 | 24 / 32 / 40 / 48 | 88 | 4–5 |
+| I3–I9 | 0 | 0 | 4–5 |
+| U3 / U5 / U7 / U9 | 96 / 160 / 208 / 256 | **20 / 24 / 28 / 32** | 5–7 |
+| X7 / X9 | 256 | 88 | 8 |
+| A3–A9, P3–P9 | 0 | 88 | 4–6 |
+
+- **AI-5 (Low).** The overview's HNPU card is subtitled "Neural Processing Unit · Intel 04A · Compute Tile" (L1027). Core 500 has no Compute Tile but carries an HNPU (24–48 TOPS flagship-suffix; "HNPU present in a low-power configuration", Family_Core500 L20). Either the HNPU isn't part of the Compute Tile, or Core 500's HNPU has no home. Atom's family page uses the second reading for Atom: "No HNPU — the 04A-node NPU complex has no home on this die".
+- **AI-6 (Low, extends H10).** LPNPU is a fixed 88 TOPS block everywhere except Core Ultra, where the generator gives 20–32. Core 500 (fanless) and every phone get the full 88, more than the Core Ultra flagship laptop.

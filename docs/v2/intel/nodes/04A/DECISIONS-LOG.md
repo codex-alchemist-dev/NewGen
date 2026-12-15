@@ -19,9 +19,9 @@ Each entry gives the decision, who decided it, and the time it was relayed to th
 - **Kache Kore tiers:** SRAM hot tier plus IGZO 2T0C gain-cell tiers, about 3–4× an all-SRAM stack, labelled S. Francis, 13:29 (Q3 closed).
 - **Solar Eclipse 6.5 GHz max turbo (S):** Francis, 13:20. Route: backside power, 2-tier short wires, top-bin parts.
 
-## Proposed by coordinator, awaiting Francis
+## Decided (Francis, Dec 16 02:31 PH): all 04A items approved
 
-These are coordinator rulings and figures. None is decided until Francis confirms.
+Francis approved everything below. Entries that were coordinator rulings or figures are now decided. Each keeps its original time as relayed.
 
 ### Transistor and device
 - **2 monolithic logic tiers:** coordinator ruling Q4, 13:19. Reading B (each tier is a 2D CFET layer pair), coordinator, 13:35.
@@ -32,20 +32,27 @@ These are coordinator rulings and figures. None is decided until Francis confirm
 ### Power, interconnect and patterning
 - **Backside power name:** PowerVia 2.0 top level, PowerDirect 2 as the direct source-drain variant (coordinator naming pick, 13:38).
 - **Ru local interconnect and MoSi₂ contact:** kept from V1 (coordinator, 13:19 Q-ruling set).
-- **Graphene interconnect:** on the roster, proposed from the Francis brief.
+- **Graphene interconnect:** on the roster, from the Francis brief.
+- **Backside signal routing:** extends roster item 11 with backside power. Dual-sided routing precedent: F3D (Flip FET, Peking University, −6.8% area, 5.9% EDP). Round 3 proposal.
 
 ### Stacking, packaging and thermal
 - **Bond pitch:** 0.4 µm as the canon stretch, with 1 µm beside it in the docs only (coordinator, 13:19 Q5).
 - **Composite spreader:** bonded diamond (CVD poly-diamond, bonded), with 3× Si as the grounded route (coordinator, 09:11 and later).
-- **Bonded-diamond composite figure:** an effective 850 W/m·K, stated in composite wording (17:32).
+- **GaNSi composite (roster item 1):** GaN device layer bonded to the diamond spreader. Bonded-diamond composite figure: an effective 850 W/m·K, stated in composite wording (17:32).
 - **Inter-tier heat channels:** exploration, numbers from the stacking study (round 11a). The 1-D cross-check of 1.1 K per 1 µm bond at k = 5 is the coordinator's (14:34).
-- **Voltage floor 0.25 V:** derived from the 40 mV/dec steep slope (coordinator check, 14:34). Leakage at that voltage is set at 1.0× the baseline off-state current (iso-leakage). Voltage floor and Kache SRAM placement are unchanged and go to Francis.
 - **Kache location:** the Kache Kore die is 04A-built, with control logic and hot SRAM tier on 04A. Its capacity tiers are 06E SRAM and IGZO gain-cell, stacked through FOveros 2.0 (17:33).
+- **Low-thermal-budget upper tiers:** 2D channels grown below 300 C can sit above finished logic. Precedent: MIT, 200 mm, about 35.9 cm²/Vs. The transferred-channel case still needs its own number. Round 3 proposal.
 
 ### Clocks and performance
-- **Recovered-Energy Clock Mesh (name approved; 06E keeps "Resonant clock mesh"):** coordinator, 14:34.
-- **Frame-Time Lanes (name approved):** coordinator, 14:34.
+- **Recovered-Energy Clock Mesh (name; 06E keeps "Resonant clock mesh"):** coordinator, 14:34.
+- **Frame-Time Lanes (name):** coordinator, 14:34.
+- **Ageing and droop monitors guarding Frame-Time Lanes:** Razor-style timing-error detection (Ernst et al., MICRO-36, 2003). Round 3 proposal.
 - **10 GHz V8 burst:** a Solar Eclipse feature; 04A provides headroom only (17:32 and 17:34).
+
+### Round 3 extras (precedent still to verify)
+- **E1. On-die deep-trench capacitance per tier**, for the V8 HyperBOOST burst.
+- **E2. Staggered tier wake-up**, so waking a tier does not hit one rail. Fits per-tier gating (item 31).
+- **Semimetal (Bi) contacts on 2D channels:** 123 ohm·µm for monolayer MoS₂ (Shen et al., Nature 2021). Round 3 proposal, item 36.
 
 ### Energy, density and derived figures
 - **Logic density 85× vs 22 nm (X9 model), with the 2D CPP term (1.3×) and pitch × DTCO (1.8×) as the key bet:** coordinator ruling on the 85× gap, 13:4x.
@@ -59,10 +66,18 @@ These are coordinator rulings and figures. None is decided until Francis confirm
 - **Two names kept:** "Intel 04A" and "Half-Nanometer Performance Node" (coordinator, 13:19).
 - **Framing claims:** "the most advanced transistor node Intel has ever mass-produced" and "world's most advanced mobile node" kept in product voice (17:32).
 
+## Proposed by coordinator, awaiting Francis
+
+- **Voltage floor (0.25 V vs 0.35 V):** still open. 06E runs at 0.3–0.4 V, so the 04A floor is not settled. The 0.25 V derivation (40 mV/dec steep slope, iso-leakage, 1.0× baseline off-state current) stays on the record. Francis to rule.
+
+## Dropped by Francis
+
+- **Tier repair and redundancy** (round 3 item 38) and spare SRAM rows (E3): dropped, not researched.
+
 ## Sources and assets (index)
 
 - Roster: `TECH-ROSTER.md` (items 1–35). Comparison: `docs/v2/intel/nodes/NODE-COMPARISON.md`.
 - Round 2 ledger and rulings: `ROUND2-LEDGER-SURPASS-QUESTIONS.md` (§§1–9).
 - CFET and 85× split: `CFET-2D.md`. Estimates for items 33–35: `NEW-ITEMS-ESTIMATES.md`.
 - Spreader and rulings: `RULINGS-AND-SPREADER.md`. Stacking: `STACKING.md`. V1 framing: `V1-FRAMING.md`, `V1-FRAMING-DEEP.md`.
-- Kache framing: `KACHE-FRAMING.md`. Headline decision: `DECISION.md`.
+- Kache framing: `KACHE-FRAMING.md`. Headline decision: `DECISION.md`. Round 3 proposals: `ROUND3-PROPOSALS.md`.

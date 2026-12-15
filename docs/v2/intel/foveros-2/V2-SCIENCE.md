@@ -10,7 +10,7 @@ Each row: the V1 wording (verbatim, file), the physical mechanism, the real prec
 |---|---|---|---|---|---|
 | 1 | "448 Tbps aggregate photonic bandwidth" | `Intel/Eventide/index.html` | ring-modulator lanes, WDM | Lightmatter M1000: 114 Tbps (Hot Chips 2025). TSMC COUPE gen 3: 12.8 Tbps. Intel OCI: 4 Tbps per chiplet | 448 Tbps is about 3.9× M1000, or about 112 OCI chiplets (CALC) |
 | 2 | "0.08 pJ/bit (vs ~2.5 pJ/bit electrical)" | `Intel/Eventide/index.html` | modulator + driver + receiver energy; laser excluded | Intel OCI: 5 pJ/bit co-packaged vs about 15 pJ/bit pluggable. CPO review: 4.6 to 7 pJ/bit | 0.08 is about 60× below OCI's shipping 5 pJ/bit, and the laser is not in the number (see 5.5) |
-| 3 | "×31 Signal efficiency vs copper at bandwidth" | `Intel/Eventide/index.html` | 2.5 ÷ 0.08 = 31.25 (arithmetic holds) | UCIe-A: 0.25 pJ/bit (UCIe primer) | Against UCIe-A the ratio is 0.25 ÷ 0.08 ≈ 3× (CALC), not 31×. V1 compares against a 2.5 pJ/bit copper figure that is not the advanced-package spec. Flag for Francis |
+| 3 | "×31 Signal efficiency vs copper at bandwidth" | `Intel/Eventide/index.html` | 2.5 ÷ 0.08 = 31.25 (arithmetic holds). Baseline as stated by V1: Foveros 1.0 copper at 2.5 pJ/bit | UCIe-A: 0.25 pJ/bit (UCIe primer) | Coordinator ruling: the ×31 stays with its baseline stated (copper at 2.5 pJ/bit). Footnote: against UCIe-A at 0.25 pJ/bit the ratio is about 3× (CALC) |
 | 4 | "−70% Tile-to-tile latency vs Cu Foveros 1.0" | `Intel/Eventide/index.html` | conversion steps removed | none sourced for Foveros 1.0 | no absolute ns; baseline not sourced |
 | 5 | "−70% latency vs DRAM" | `CPU/Venusmont/index.html` | memory-path latency | none sourced | different baseline from row 4; coexists only if named |
 | 6 | "roughly 70% lower latency than DDR6 DRAM" | `CPU/SolarEclipse/index.html` | memory-path latency | none sourced | DDR6 is not a shipping part; baseline unsourced |
@@ -21,7 +21,7 @@ Each row: the V1 wording (verbatim, file), the physical mechanism, the real prec
 | 11 | "<2ns signalling" | `scripts/generate-eventide-skus.js` ("Memory Coherency") | PHY + adapter | SNIA UCIe deck: under 2 ns TX+RX incl. adapter and PHY | consistent with the bound |
 | 12 | "zero-copy · <8 ns" | `GPU/Elementalist/index.html` | fabric + coherency | ZAM page: Kache Kore access ~8 ns | consistent only if labelled as zero-copy access, not signalling |
 | 13 | "on-package silicon photonic waveguides to deliver sub-2-nanosecond tile-to-tile latency" | `GPU/Elementalist/index.html` | waveguide flight + conversion | SNIA < 2 ns; flight 7 to 14 ps/mm (ARCHITECTURE) | consistent with the headline 25 to 30 ps overhead |
-| 14 | "over 3.2 TB/s aggregate bisection bandwidth" | `GPU/Elementalist/index.html` | four-tile bisection | floorplan model: 16 TB/s GPU bisection | V1 is below the floorplan. Ruling: 16 TB/s satisfies "over 3.2 TB/s" |
+| 14 | "over 3.2 TB/s aggregate bisection bandwidth" | `GPU/Elementalist/index.html` | four-tile bisection | floorplan model: 16 TB/s GPU bisection | Ruling: V1 updated to the floorplan's 16 TB/s. 16 TB/s satisfies "over 3.2 TB/s" |
 | 15 | "448 Tbps, −70% latency vs copper, 0.08 pJ/bit." | `GPU/Elementalist/index.html` | repeats row 1 to 3 | as rows 1 to 3 | as rows 1 to 3 |
 | 16 | "Foveros 2.0 riding actual photons between tiles instead of electrons through copper" | `data/quotes.json` | physics framing | photon speed is not the gain; conversion overhead is | loose physics, do not reuse |
 | 17 | "Replaces copper die-to-die links with on-package optical signaling" | every SKU page (107) | tagline | UCIe-A is itself a copper die-to-die standard | the copper comparator should be UCIe-A (0.25 pJ/bit), not 2.5 |
@@ -36,7 +36,7 @@ Ten technologies past V1. Each has precedent, the number it buys, and G (grounde
 
 1. **Thin-film lithium niobate (TFLN) modulator.** Precedent: dual-polarization TFLN MZM with EO equalizer, 512 Gbit/s per wavelength (256 per polarization), 3-dB bandwidth above 110 GHz, Vπ 4 V, insertion loss 2.5 to 2.8 dB at 1550 nm (PMC12714062). Buys: 1 Pbps at 512 Gb/s per λ needs about 1,950 wavelengths and about 122 fibres at 16 λ (CALC), against about 312 fibres at 200G. Energy per bit not reported. G (device), S (system energy). Must come true: energy per bit below 10 fJ/bit at the 512G rate, and the 4 V swing usable at core voltage.
 2. **Microcomb laser.** Precedent: dissipative Kerr soliton in a 7 mm MgF2 resonator, 145 error-free lines at 10 Gb/s NRZ, 1.45 Tbps, 40 km, FEC-free at BER 1e-9 (arXiv 2111.00895). Buys: one shared source for many lanes, which is the 5.5 laser-sharing idea. Cost: about 350 mW pump (CALC: about 240 fJ/bit at the pump for 1.45 Tbps). G (generation), S (energy at pump). Must come true: the pump falls about 100× or the source runs at 100 Gb/s per line.
-3. **On-package integrated laser (Intel OCI).** Precedent: fully integrated silicon photonics chiplet with on-chip lasers and amplifiers, 4 Tbps bidirectional (64 × 32 Gb/s per direction), 8 DWDM λ at 200 GHz spacing, 8 fibre pairs, 5 pJ/bit co-packaged vs about 15 pJ/bit pluggable, reach 100 m (HPCwire, Intel). Buys: no external laser fibre. G. Must come true: lower pJ/bit than 5 (the 0.08 V1 figure needs about 60×).
+3. **On-package integrated laser (Intel OCI).** Coordinator ruling: integrated laser for generation 1. Precedent: fully integrated silicon photonics chiplet with on-chip lasers and amplifiers, 4 Tbps bidirectional (64 × 32 Gb/s per direction), 8 DWDM λ at 200 GHz spacing, 8 fibre pairs, 5 pJ/bit co-packaged vs about 15 pJ/bit pluggable, reach 100 m (HPCwire, Intel). Buys: no external laser fibre. G. Must come true: lower pJ/bit than 5 (the 0.08 V1 figure needs about 60×).
 4. **TSMC COUPE: electronic IC and photonic IC stacked on SoIC-X.** Precedent: 65 nm EIC + PIC on SoIC-X; generations 1.6, 6.4 and 12.8 Tbps; gen 3 "still in the exploratory phase" (Tom's Hardware, 2024). Buys: a photonic die bonded to an electronic die with the bond the stacking pillar already uses. G (gen 1 and 2 concept), S (gen 3). Must come true: photonic die placement under the 105 C limit.
 5. **Sub-µm hybrid bonding.** Precedent: imec and EV Group 200 nm wafer-to-wafer pitch with overlay below 40 nm (ECTC 2026); CEA-Leti 1 µm die-to-die (Tom's Hardware 2026). Buys: contact density for the vertical bond and the receiverless detector bond. G (research), S (0.4 µm volume). Must come true: yield and thermal resistance at sub-µm pitch.
 6. **Glass core substrate with through-glass vias.** Precedent: Absolics mass production targeted end 2026; 6 µm TGVs at aspect ratio above 15:1 (ECTC 2025); CTE 3 to 10 ppm/°C; Georgia Tech stacked glass at 220 GHz, 0.3 dB; Intel CPO prototypes on glass (Tom's Hardware, 2026). Buys: a low-warpage light layer with TGV optical I/O. G (substrate), S (waveguide loss at package scale, unsourced). Must come true: waveguide loss on glass below a few dB/cm at package routes.
@@ -46,6 +46,12 @@ Ten technologies past V1. Each has precedent, the number it buys, and G (grounde
 10. **Optical circuit switching hub through Kache Kore.** Named in 5.2. Precedent not fetched in this pass. Buys: predicted traffic with no router on the path. S for GPU bisection. Must come true: set-up time against kernel launch (unsourced).
 
 ## Part 3: open questions for Francis (the coordinator takes these to him)
+
+**Rulings recorded (coordinator, Dec 15, per the picks below):**
+- Q1: silicon microring for generation 1, TFLN as the 1 Pbps route.
+- Q2: integrated laser now. The microcomb is the route to 10 fJ/bit. The pump needs a cut of about 100× (labelled S).
+- Q3: glass light layer, pending a measured waveguide loss.
+- Q4: microfluidic cooling inside stacks of three or more tiers.
 
 **Q1. Which modulator for the 1 Pbps fabric?**
 - A. Silicon microring (grounded: Intel OCI, M1000, about 1 mW). Pick for generation 1.

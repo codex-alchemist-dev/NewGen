@@ -128,7 +128,7 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 ## GD: GPU derived numbers (gpu/05-derived-numbers.md)
 
-- **GD-1 (M)** The lineup tier names ("rivals RTX 5090", "5070 Ti tier"...) track FP32 (~1.2–1.3×); pixel fill is ~0.3× the named part from E750 down; E1080's "~5× raster" = shader×clock (5.4×), fill is 1.9×.
+- **GD-1 (M)** The lineup tier names ("rivals RTX 5090", "5070 Ti tier"...) track raw FP32 (~1.2–1.3×), with pixel fill at ~0.3× from E750 down. The E1080's "~5×" is reached two ways: raw FP32 5.4×, or the page's own 2.1× raw (≈ fill 1.9×) × 2.28× efficiency terms. The smaller cards get no efficiency terms.
 - **GD-2 (M)** Every Elementalist SKU boost (2.04–2.45 GHz, generator) is below the lineup boost for the same model name (2.5–3.3 GHz).
 - **GD-3 (L)** GPU TOPS per XMX5 unit is 9.6 in the generator vs ~9.635 on the lineup: X9 67,584 vs ~67,830.
 - **GD-4 (H, extends H1)** The SKU "E580" has 313 TFLOPS vs the lineup E580's 57.
@@ -159,3 +159,5 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - AI-5 (Low) The overview's HNPU card says "· Compute Tile", but Core 500 has an HNPU and no Compute Tile; Atom's page says the HNPU "has no home" without one.
 - AI-6 (Low, extends H10) The LPNPU is 88 TOPS on Core 500 and phones but 20–32 on Core Ultra.
+
+- **NM-1 (Low, spelling only)** V1 writes the fabric both as "FOveros 2.0" (the canon, FiberOptic-VEROS) and as "Foveros 2.0". The latter appears in the Elementalist page L380 and L523, the SKU SoRT text "Foveros 2.0 hybrid bond · 0.4µm pitch", and the Thread Director page L134. Recorded only as a V1 spelling variant, not as an error in either form.

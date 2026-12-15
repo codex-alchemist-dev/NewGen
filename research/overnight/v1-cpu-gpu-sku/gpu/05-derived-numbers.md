@@ -30,7 +30,7 @@ FP32 = shaders × 2 × boost. RTX figures for the 5070 Ti and 5070 come from [Te
 | E380 ("5060 tier") | 22.9 | 19.2 | 1.19× | — |
 | E310 ("5050 tier") | 16.6 | 13.2 | 1.26× | — |
 
-**GD-1.** The tier names track FP32 throughput (about 1.2–1.3× the named RTX part, with the E1080 tile at 5.4×). Pixel fill runs at about a third of the named RTX part from the E750 down. The E1080's "~5× raster" matches its shader × clock ratio, not its fill ratio (1.9×). This matches the open "ROP fill" gap already in the Elementalist V2 notes.
+**GD-1.** The tier names track FP32 throughput (about 1.2–1.3× the named RTX part, with the E1080 tile at 5.4×). Pixel fill runs at about a third of the named RTX part from the E750 down. The Elementalist page builds its own "~4.8–5×" another way. Its raster-compounding table starts from "Raw shader / ROP / clock scale 2.1×", which is close to the fill ratio (1.9×), not the FP32 ratio (5.4×). It then multiplies by 1.35 × 1.25 × 1.3 × 1.04 (= 2.28×) of efficiency terms (`verbatim/GPU_Elementalist.txt` L166–L186). So two different routes reach the same "5×": raw FP32 alone (5.4×), or fill-like raw (2.1×) × efficiency (2.28×). The E770 and smaller cards get their tier names on raw FP32 with no efficiency multipliers. This matches the open "ROP fill" gap already in the Elementalist V2 notes.
 
 ## 3. SKU generator vs lineup (10 SKUs carry Elementalist)
 

@@ -1,15 +1,8 @@
-# Francis's own go-signals for Eventide V2 (record)
+# Francis's decisions (go-signal log)
 
-Only decisions Francis gave himself (words he wrote, or a card he answered). Coordinator rulings are not listed here.
+Only decisions Francis gave the go-signal to. Entries are recorded as relayed by the project coordinator. Where the exact wording or date was not in the relay, that is marked.
 
-## 2026-12-15 18:31 UTC (Dom-tron, project thread)
-> "Everything from 04A, 06E, 14A-E, and FOveros 2.0, elementalist, I approve."
-
-Scope as applied to the tile and audio docs that this record was made from:
-- Process nodes: 04A (HNPU, SoRT die), 06E (LPNPU, BionzXR, IPU), 14A-E (MFX, GNA, Display, ZAM controller, I/O, PSM, Killer S1, Klangkerne base).
-- Foveros 2.0 as the packaging route, with tile-to-tile data photonic.
-- Elementalist: the GPU tile decisions in the Elementalist thread.
-
-Not covered by this go-signal: the tile-level values from coordinator rulings (for example the 4 SoRT dies, ZAM burst/sustained figures, the multi-standard DDR controller). Those stay coordinator rulings until Francis answers them himself.
-
-Deleted tile and audio docs from the same thread were removed in the cleanup PR that adds this file.
+- **HWTD = scalable director cores (Atom 1, X9 ~8, one root, spares).** Dated: not recorded in the relay. Exact wording: not recorded in the relay.
+- **Kache Kore tiers = SRAM hot tier + IGZO 2T0C gain-cell tiers.** Dated Dec 15 (Francis's card). Exact wording: not recorded in the relay.
+- **Kache stays central, never under the GPUs.** Dated Dec 15. Exact wording: not recorded in the relay. Locked layout: B6c, two stacked tiers in the central slot.
+- **Node approval: "Everything from 04A, 06E, 14A-E, and FOveros 2.0, elementalist, I approve."** Dated 2026-12-15 18:31 UTC (Francis, project thread). Exact wording: as quoted. Scope: the process-node assignments (04A, 06E, 14A-E) and the FOveros 2.0 photonic packaging route. Elementalist is approved in the same line. Other tile values from coordinator rulings are not Francis go-signals.

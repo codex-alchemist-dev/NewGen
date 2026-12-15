@@ -130,3 +130,14 @@ Rule: 04A is a generational upgrade over 14A-E. Each 14A-E technology appears on
 - Solar Eclipse on 04A: **6.5 GHz max turbo**, labelled **S**. This keeps "fastest-clocking x86 core" true past the 6.2 GHz i9-14900KS figure (to verify).
 - Route: backside power (less IR droop), 2-tier short wires, top-bin parts.
 - Core spec lands in the per-core work. Add to the page-rewrite fixes.
+
+## 9. Kache tier ruling (coordinator, Dec 15 13:29, Francis's choice) (Q3 closed)
+
+- **Kache Kore tier technology:** SRAM + IGZO oxide gain-cell hybrid.
+  - One SRAM hot tier.
+  - Then IGZO 2T0C gain-cell tiers built in BEOL above it. Retention of seconds, so refresh is rare.
+  - Hot lines promote into the SRAM tier.
+- **Precedent:** imec IGZO 2T0C; Kioxia OCTRAM.
+- **Target:** about 3–4× all-SRAM capacity. Labelled **S**.
+- **Placement:** Kache stays central (B3), not under the GPUs.
+- The earlier "gain-cell eDRAM 2–3×" estimate (section 2) and the SRAM fallback option (section 3, Q3) are superseded by this ruling.

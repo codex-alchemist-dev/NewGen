@@ -84,6 +84,31 @@ Plan the base-die bond at 9 µm (Foveros Direct, now) and 6 µm (SoIC, now), and
 ### 4.6 Publish energy as a curve, not a point [honesty item]
 Replace the single 0.10 with an energy-per-op curve over Vdd (0.5 / 0.6 / 0.75 / 0.9 V) with stated frequency and activity. It will make the physics checkable and is how the grounded nodes are quoted.
 
+### 4.7 Stacking role of 06E [G precedent for the packaging, E for the 06E fit, S for "anything stacks"]
+Stacking is part of how the X9 gets its density, so 06E has to be a valid stacking partner, not only a flat tile.
+
+Grounded packaging facts (Intel Foveros roadmap, fetched Dec 15 2026):
+- Foveros Direct 3D 1st gen: Cu–Cu hybrid bond, 9 µm, about 12,300 pads/mm² (shipping in Clearwater Forest).
+- Foveros Direct 3D 2nd gen: 3 µm, over 100,000 pads/mm².
+- 18A-PT adds Foveros Direct 3D to the 18A-P performance profile, with a stated pitch under 5 µm. Intel says it will open 3D stacking to foundry customers, with few details.
+- Clearwater Forest puts 18A compute dies on an Intel 3-T base die. This is the closest shipping case of a leading-edge logic die on an older base die.
+- Direct bonding supports face-to-back and face-to-face stacks, and logic-on-logic across different process nodes in one SiP.
+- Intel's own roadmap uses EMIB 3.5D for lateral links between stacked modules, and Diamond Rapids uses Foveros Direct 3D vertically with UCIe-S laterally.
+- "Foveros 2.0" is NewGen's own name for the V2 packaging page, not an Intel product name. The Intel figures above are precedent for it. Its logic-on-logic reach is weaker than 04A's (see 4.7 for the stacking rules).
+
+What 06E can do in a stack:
+1. **06E as the base die.** The E1080 SRAM base die already does this (section 4.2). Clearwater Forest does the same with Intel 3-T. A 06E base die is the best fit for SRAM, L2, and the always-on logic that sits under the hot compute die.
+2. **06E as the top die.** LP Island, LPNPU, and BionzXR are low-power, so they can sit on top of a larger die. The problem: a buried hot die has to shed heat through the layers above it. A low-power die on top of hot logic blocks that path. So a top-die 06E is only safe if its heat path is clear, or if its power is low enough that the extra thermal resistance is affordable. This must be checked with the HotSpot stacks in `floorplan-x9/out/*/hotspot_*`.
+3. **06E as a same-node pair.** Two 06E dies can bond face-to-face for a split LP Island. This has no grounded precedent for logic at 3–9 µm.
+
+Constraints specific to 06E:
+- **Bond-compatible metal stack.** The top metal of the 06E die must match the bond pad pitch and the pad layer of the partner. A 9 µm bond can use the existing 06E stack. A 3 µm bond needs a finer top-metal plan.
+- **Backside power is a design constraint, not a conflict.** Intel 18A-PT combines PowerVia backside power with Foveros Direct, so the bond pads go through backside TSVs or pads that are interleaved with the power grid. The cost is pad area shared with power. Any 06E die with backside power (4.3) must reserve that area in its bond plan.
+- **Cooling order.** The hottest die sits nearest the cold plate, and a cooler 06E die sits away from it. The thermal limit is set by the heat path, not by a published stack height.
+- **Thermal.** No stack-height limit is published. Thermal sets the limit. Stacking raises power density ("pushes power density dramatically higher"). Direct bonding helps heat spread ("more continuous thermal paths"), but buried heat is named as a challenge. A >20% resistance cut vs thermo-compression is a Samsung claim, not an Intel number.
+
+Downstream: any stacked 06E tile (E1080 base die, LP Island as a top die, X9 hub) changes the HotSpot results in `floorplan-x9`. The thermal limits in the X9 floorplan (w0 through w6) need a re-run before the stacking role is final.
+
 ## 5. What has to come true, in order of risk
 1. Array Vmin at the target voltage for the 68 Mb/mm² SRAM (sections 3 and 4.2). Highest risk.
 2. Logic density 3.75× over 14A-E in one step (section 3). No grounded precedent.
@@ -91,6 +116,7 @@ Replace the single 0.10 with an energy-per-op curve over Vdd (0.5 / 0.6 / 0.75 /
 4. Back-gate bias (4.4). Speculative, high payoff.
 5. Hybrid bond pitch at 3–4.5 µm for the 2029-era refresh (4.5).
 6. Name: "0.6 nm-class" needs a story or a rename.
+7. Stacking: bond-compatible metal, the backside-power conflict with face-to-back bonding, and the thermal path under a stacked hot die (4.7). Needs HotSpot re-runs.
 
 ## 6. Open questions for Dom-tron (decision card)
 - Should 06E keep the "0.6 nm-class" name, or move to a name that is not a physical length?
@@ -108,8 +134,10 @@ Pages and tiles that depend on the 06E figures. Not edited here.
 - Elementalist V2 (E1080 base die on 06E, hybrid bond, L2/GRF-L4 placement) and Eventide X9 floorplan.
 - Intel graphics driver V2 (Druid and E1080 power states depend on the Vt and rail choices in 4.1 and 4.2).
 - Any page that claims "0.6 nm" or the 06E energy figure.
+- Any V2 stacked product (E1080, X9 hub, Clearwater-style base dies): the 06E stacking role in 4.7 sets which dies can sit on which.
 
-## 8. Sources (fetched Dec 15 2026 unless noted)
+## 8. Sources
+- Intel 18A-PT and Foveros roadmap (fetched Dec 15 2026): https://www.tomshardware.com/uk/pc-components/cpus/intel-foundry-roadmap-update-new-18a-pt-variant-that-enables-3d-die-stacking-14a-process-node-enablement and https://tomshardware.com/tech-industry/semiconductors/analyzing-intels-emib-and-foveros-advanced-packaging-roadmaps-how-intel-plans-to-scale-chips-in-every-direction (fetched Dec 15 2026 unless noted)
 - Intel 18A technical article: https://www.tomshardware.com/tech-industry/semiconductors/intel-details-18a-process-technology-boosts-performance-by-25-percent-or-lowers-power-consumption-by-36-percent
 - Intel 18A-P article: https://www.tomshardware.com/tech-industry/semiconductors/intel-details-18a-p-process-node-touts-higher-performance-lower-power-and-better-thermals-9-percent-more-performance-thermal-conductivity-improved-by-50-percent
 - TSMC A16 update: https://www.tomshardware.com/tech-industry/tsmc-1-6nm-update-tangible-improvements-but-new-challenges-emerge

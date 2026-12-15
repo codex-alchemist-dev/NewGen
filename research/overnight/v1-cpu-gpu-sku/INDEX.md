@@ -28,6 +28,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | SKUs | `skus/skus.md` | naming, tier + suffix constants, all formulas, page sections, 35 SKU-vs-arch conflicts |
 | SKU matrix | `skus/sku-matrix.md`, `.csv` | 47 columns × 107 SKUs |
 | Thread Director + AFFINITY | `technology/thread-director-affinity.md` | TD data sheet, latency ladder, MESH/BVH vs tiers, AFFINITY bands across 3 sources, TD-1…TD-12 |
+| Die-map | `die-map/die-map.md`, `die-map-areas-table.md`, `.csv` | tile list rule, rendered mm² per tile for all 107 SKUs, package fit, DM-1…DM-10 |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

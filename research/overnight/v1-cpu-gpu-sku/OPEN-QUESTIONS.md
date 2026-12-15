@@ -52,3 +52,9 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 35. **Performance+ and Casual** (TD-10): real profiles, or TD-page-only wording?
 36. **Core i500 scheduling** (TD-2, TD-5): how do MESH/BVH and the LPNPU co-pilot work without LP Island or LPNPU?
 37. **AFFINITY bands** (TD-7, TD-12): are the overview's "Typical TDP" bands X9-only?
+
+## Die-map
+38. **Package vs tiles** (DM-1, DM-2): do the stated package sizes have to hold every drawn tile?
+39. **Stated die areas** (DM-3): should the die-map use Klangkerne 18, BionzXR 42, 2DKanvas ~4 mm²?
+40. **Compute Tile L3** (DM-7): 12 or 24 MB per tile?
+41. **Class names** (DM-9): DP = Dense Performance or Data Path? SPE = Spatial Processing Engine or Scalar Parallel Engine?

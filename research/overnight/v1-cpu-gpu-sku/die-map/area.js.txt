@@ -1,0 +1,28 @@
+global.window=global;
+require("/home/user/NewGen/Intel/Eventide/assets/tile-sizes.js");
+require("/home/user/NewGen/Intel/Eventide/assets/tile-catalog.js");
+const M=require("/home/user/NewGen/scripts/eventide-sku-model.js");
+const fs=require("fs");
+const src=fs.readFileSync("/home/user/NewGen/scripts/generate-eventide-skus.js","utf8");
+const fn=src.slice(src.indexOf("function buildTileConfig"),src.indexOf("return tiles;",src.indexOf("function buildTileConfig"))+"return tiles;\n}".length);
+const buildTileConfig=eval("("+fn+")");
+const TS=window.EventideTileSizes, CAT=window.EventideTiles.CATALOG;
+const px2mm=1/TS.MM_PX;
+const d=fs.readdirSync("/home/user/NewGen/Intel/Eventide/SKU").filter(x=>/^[A-Z]\d-/.test(x));
+const ord={C:0,I:1,U:2,X:3,A:4,P:5};
+const rows=d.map(x=>M.buildModel(x)).sort((a,b)=>ord[a.line]-ord[b.line]||a.tier.n-b.tier.n||a.code.localeCompare(b.code));
+const ids=new Set(); const out=[];
+for(const m of rows){
+  const tiles=buildTileConfig(m); const rec={sku:m.code,line:m.line,tiles:{},logic:0,zamN:0,zamMM2:0};
+  for(const t of tiles){
+    const n=t.count||1;
+    if(t.id==="zam"){const b=TS.zamModuleBox(t.model);const k=TS.zamModules(t.capacityGB,t.moduleGB);rec.zamN=k;rec.zamMM2=k*b.w*b.h*px2mm*px2mm;rec.tiles.zam=`${k}x${(b.w*px2mm).toFixed(2)}x${(b.h*px2mm).toFixed(2)}`;continue;}
+    const s=TS.sizeOf(t.id,{t:t,meta:CAT[t.id]});const a=s.w*s.h*px2mm*px2mm;
+    rec.tiles[t.id]={n,w:+(s.w*px2mm).toFixed(2),h:+(s.h*px2mm).toFixed(2),a:+a.toFixed(1)}; rec.logic+=a*n; ids.add(t.id);
+  }
+  out.push(rec);
+}
+fs.writeFileSync("/tmp/work/area.json",JSON.stringify(out,null,1));
+const cols=[...ids];
+console.log(["SKU","logic mm2","ZAM",...cols].join(" | "));
+for(const r of out){console.log([r.sku,r.logic.toFixed(0),r.tiles.zam||"-",...cols.map(c=>r.tiles[c]?(r.tiles[c].n>1?r.tiles[c].n+"x":"")+r.tiles[c].a:"-")].join(" | "))}

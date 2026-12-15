@@ -80,3 +80,13 @@ Each row: what conflicts, and where each side says it. "Impact" = how much it wo
 - TD-9 (Medium) GPU tiles per profile: overview "1 tile" (Balanced) / "1–2 tiles" (Performance) vs SKU grid all Idle / all Active.
 - TD-10 (Medium) Profile roster: TD page adds "Casual" (battery, 1–12 W) and "Performance+" (dock, 175–300 W); everywhere else five profiles.
 - TD-3, TD-8, TD-11, TD-12 (Low): A3 has no UHE for Stage 1 fallback; 344 vs 352 TOPS sums; Supersaver "LPE only" vs "UHE/LPE idle-parked"; overview "Typical TDP" bands miss most per-SKU watts.
+
+## Die-map pass (details in `die-map/die-map.md`)
+
+- DM-1 (High) Atom/Atom Ultra package 12 × 10 mm = 120 mm² vs 404–700 mm² of rendered tiles.
+- DM-3 (High) Stated areas vs rendered: Klangkerne 18 → 42.8, BionzXR 42 → 54.0, 2DKanvas ~4 → 72.4 mm².
+- DM-2 (Medium) U5/U7/U9 HX fill or exceed the 35 × 30 mm package (0.93–1.05).
+- DM-4 (Medium) Thread Director node: a third source (tile-sizes.js comment) says 14A-E.
+- DM-5/DM-6 (Medium/Low) Kache Kore and HNPU drawn at one size for every capacity / TOPS.
+- DM-7 (Medium) Compute Tile L3 12 MB (CPU pages, model) vs 24 MB (tile-catalog).
+- DM-9 (Medium) Class names: DP "Dense Performance" vs "Data Path"; SPE "Spatial Processing Engine" vs "Scalar Parallel Engine".

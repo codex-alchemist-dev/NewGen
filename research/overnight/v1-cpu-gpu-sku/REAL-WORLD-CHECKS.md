@@ -42,3 +42,8 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 
 - Frequency record: 9,206 MHz on an i9-14900KF (one P-core, liquid helium, wytiwx, 18 May 2026; [digitec](https://www.digitec.ch/en/page/9206-mhz-new-world-record-in-overclocking-with-liquid-helium-42658)). It superseded 9.12 GHz (Dec 2024) and 9.13 GHz. V1's V8 bins (8.6–10 GHz) span 0.93–1.09× of it.
 - Intel® Xeon® 6990E+ (Clearwater Forest): 288 cores, 2.8 GHz all-core, 450 W, Intel 18A ([Intel ARK](https://www.intel.com/content/www/us/en/products/sku/246074/intel-xeon-6990e-processor-576m-cache-2-20-ghz/specifications.html)). That is real precedent for V1's 288 SPE.
+
+## R24: Xe2 L1 and XMX2 throughput (for Elementalist L1 and XMX5 context)
+
+- L1/SLM per Xe core: Alchemist 192 KB, Battlemage Xe2 256 KB ([Chips and Cheese](https://chipsandcheese.com/p/intels-battlemage-architecture)). V1 says Xe5 was "bumped from 128 KB" to 192 KB (GD-10).
+- B580: 20 Xe cores, 160 XMX engines, 4,096 INT8 ops/clk per core (= 512 per XMX), 233 INT8 TOPS at 2.85 GHz ([Tom's Hardware](https://tomshardware.com/pc-components/gpus/intel-announces-the-arc-b580-and-arc-b570-gpus)). V1's own multipliers rebuild 9.22 vs 9.635 TOPS/XMX5 (SW-2).

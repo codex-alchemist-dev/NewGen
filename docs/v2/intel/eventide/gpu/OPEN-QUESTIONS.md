@@ -2,6 +2,19 @@
 
 Each question has options and this thread's pick. Physics items are for the coordinator to check; this thread has not settled them.
 
+## Rulings (coordinator, Dec 15)
+- Q1: A. Checked by coordinator: 8K60 x 16 layers is about 32 G layer-px/s; 4-8 B/px gives 127-255 GB/s, about 1.2-2.4 W at ZAM's 1.2 pJ/bit alone. Keep "<1 W" for damage-limited compositing, add a worst-case row, and add the route: lossless layer compression, static-layer residency in on-tile SRAM or Kache, damage tracking in HW.
+- Q2: A.
+- Q3: A. Interpolation states its added latency (about half a frame minus what late-warp recovers).
+- Q4: split by state. Wake from clock-gated state: 1-2 cycles (V1 claim, real). Wake from power-gated state: about 1 us, with staged rails.
+
+- Q5: A. XMX4E runs XeSS on Druid-only systems. HNPU or XMX5 take the heavy models when present.
+- Q6: A. One multiplier definition: total output frames per rendered frame, stated per mode.
+- Q7: A. Druid floor is light 3D and media only, per SKU (D390 3 W, D380 2 W, D310 1 W). Desktop UI moves to 2DKR.
+- Q8: headline dense FP4 (MXFP4), matching Elementalist's XMX5 convention. Sparse, INT8 and FP8 rows sit below it.
+- Q9: A. NewGen driver owns routing policy. 2DKR owns the hardware queue.
+- Q10: A. Remove RTX-tier labels from the spec table. Keep one sourced footnote.
+
 ## Physics (coordinator)
 
 **Q1. 2DKR power at 8K60, 16 layers, HDR.** V1 says "<1W" at full load and "~0.8W" at peak (ledger K2).

@@ -86,3 +86,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round24/`: display energy from the SoC side (D1-D4), `display_model.py/.out`, `36-DISPLAY-ENERGY-SOC.md`.
 - `round25/`: panel-watt sensitivity of the day budgets, `panel_sensitivity.py/.out`, `37-PANEL-WATT-SENSITIVITY.md`.
 - `round26/`: radio energy from the SoC side (R1-R3), `radio_model.py/.out`, `38-RADIO-ENERGY-SOC.md`.
+- `round27/`: energy-lever map per product, `lever_map.py/.out`, `39-ENERGY-LEVER-MAP.md`.

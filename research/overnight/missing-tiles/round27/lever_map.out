@@ -1,0 +1,11 @@
+# Round 27 lever map
+
+| Day | V1 Wh | SoC+memory | Display | Radio | All | With all | Pack % (V1 -> all) | Pack % all, low / high panel |
+|---|---|---|---|---|---|---|---|---|
+| Phone typical | 12.7 | 1.09 (41%) | 1.08 (41%) | 0.47 (18%) | 2.64 | 10.1 | 69% -> 54% | 47% / 66% |
+| Phone heavy | 27.7 | 1.69 (47%) | 1.40 (39%) | 0.54 (15%) | 3.63 | 24.1 | 150% -> 130% | 117% / 151% |
+| 594H work day | 62.7 | 6.55 (57%) | 4.22 (37%) | 0.75 (7%) | 11.52 | 51.2 | 90% -> 73% | 62% / 90% |
+| 594H heavy day | 87.6 | 7.65 (56%) | 5.18 (38%) | 0.88 (6%) | 13.71 | 73.9 | 125% -> 106% | 92% / 126% |
+| X9 battery day | 93.2 | 19.00 (79%) | 4.44 (18%) | 0.57 (2%) | 24.01 | 69.2 | 133% -> 99% | 90% / 116% |
+
+X7 docked workstation (round 22): 6.54 kWh/day; C1+C5 -1.81 kWh (-27.7%), all -35.8%. Display and radio are <1% at the wall and not mapped.

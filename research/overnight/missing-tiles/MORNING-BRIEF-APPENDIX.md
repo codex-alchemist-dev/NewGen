@@ -236,3 +236,6 @@ Sweep: phone 1.0-1.8 W, 594H 2-4.5 W, X9 3-6 W. Robust: phone typical always fit
 
 ## Round 26: radio energy from the SoC side (`round26/38-RADIO-ENERGY-SOC.md`)
 V1 gives the S1 link intelligence (AI LinkBoost, Killer Prioritization Engine, Full MLO) but not *when* the SoC asks it to work. Proposed: R1 tail-aware traffic batching (N), R2 MLO link parking (E), R3 uplink-aware call encoding (mostly covered). Day savings 0.47-0.88 Wh (0.6-3.7 %), smallest of the three energy areas. R1's real value is standby: ~3 mW of the 18.9 mW phone floor.
+
+## Round 27: energy-lever map (`round27/39-ENERGY-LEVER-MAP.md`)
+All proposals together: phone typical 69 -> 54 %, phone heavy 150 -> 130 %, 594H work 90 -> 73 %, 594H heavy 125 -> 106 %, X9 133 -> 99 % of the pack (X9 fits only with panel <= ~4 W; ~103 % without speculative items). Memory leads on laptops/X9, ties display on the phone. Panel watts per SKU is the input that moves most verdicts. Round 24 display items alone: ~10 % of display energy.

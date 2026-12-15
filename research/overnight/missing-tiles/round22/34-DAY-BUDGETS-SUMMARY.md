@@ -26,3 +26,6 @@ Sources: `round19/day_model.out`, `round20/laptop_day_model.out`, `round21/x9_da
 - **Memory is the lever at every tier, but a different item at each.** Phone: H2 (LPDDR PIM). Laptops: PH1-Z (refresh energy grows with ZAM capacity, so X9 gains most). Workstation: C1 + C5 (bandwidth per token).
 - **The display is the largest item on every battery product,** and only C10 (speculative) touches it.
 - **Three gaps belong to other workstreams:** phone gaming energy (Druid), rendering (Elementalist) and on-battery gaming/build power, which V1 doesn't state. They are listed as questions, not proposals.
+
+## Update (round 27): all levers combined
+With SoC+memory, display (r24) and radio (r26) proposals together: phone typical 69 % -> 54 % of the pack, phone heavy 150 % -> 130 %, 594H work 90 % -> 73 %, 594H heavy 125 % -> 106 %, X9 battery day 133 % -> **99 %** (fits only with a panel at or under ~4 W). Memory leads on laptops and the X9, ties display on the phone; radio is a real third only on the phone. Full map: `round27/39-ENERGY-LEVER-MAP.md`.

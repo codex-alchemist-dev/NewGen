@@ -56,3 +56,7 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 ## Round 12 (Dec 16)
 - Elementalist SKU count corrected (10, not 6)
 - round12/21-THERMAL-MECHANICAL-SENSING.md + thermal_model.py/.out
+
+## Round 13 + ranking (Dec 16)
+- round13/22-TEST-DEBUG-MANUFACTURING.md + dft_model.py/.out
+- ranking/23-CONSOLIDATED-RANKING.md + rank_all.py/.out (duplicates merged)

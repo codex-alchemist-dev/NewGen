@@ -28,6 +28,10 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 
 - **Thermal sensing:** V1 already has per-core/per-tile DTS + a Thermal Monitor Mesh. Adds: virtual hotspot sensors (TH1), online TIM/VC/dock-contact resistance from power steps (TH2, also gates the 2 kW dock ramp), skin-temp limits (TH3), fan masked under room noise via GNA (TH4, up to ~45 % more cooling).
 
+- **Test/debug/manufacturing:** V1 implies test ("factory-validated bin", ">98% tile yield") but never names it. Adds: in-field scan on idle cores (MF1), photonic IEEE 1838-style test access + known-good-die stage (MF2/3: a 24-tile X9 goes from ~62 % to ~99.5 % good packages), trace hub (DBG1), signed RMA black box (MF4).
+
+**Full ranking of all ~53 live proposals:** `ranking/23-CONSOLIDATED-RANKING.md`. My top 5 there: B1, C2, A3+MF1, MF2+MF3, TH2.
+
 ## Withdrawn overnight
 "Doze" (V1 has Connected Standby), A2's standby %, panel self-refresh (V1 has Refresh On Demand), and ST1 as a separate engine (Elementalist V2 has one).
 

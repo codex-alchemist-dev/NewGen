@@ -1,0 +1,75 @@
+"""Consolidated ranking of every live proposal (all proposed; my judgment = A).
+value = impact(0-5) * reach(families of 6)/6 * confidence(0.3-1) / cost(0.5 firmware .. 5 big new tile)
+Merged duplicates are listed under one row."""
+rows=[
+("A4+PW2","On-package 48 V power delivery with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
+("B1","Memory tagging in ECC bits","r1",4.8,6,1.0,0.9),
+("C1(+H4)","LLM context engine / decode lane on Kache gain-cell tiers","r1,r3",4.6,4.5,2.0,0.6),
+("H1","ZAM row-grain activation","r3",4.0,3,1.5,0.8),
+("C2","PQC engine in the PSM","r1",4.4,6,1.0,0.9),
+("A3+MF1","Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests","r1,r13",3.9,6,1.5,0.9),
+("MF2+MF3","Photonic stack test access (IEEE 1838 analogue) + KGD stage","r13",4.5,6,2.0,0.8),
+("C6=G1+N1","Dual-frequency GNSS + NR-NTN satellite messaging","r1,r9",3.5,5,2.0,0.9),
+("B4=U1+T1+F1","UWB 802.15.4ab (extends SONAR) + Thread + NFC","r1,r9",2.5,5,2.0,0.9),
+("CAM1","In-chassis multi-sensor camera ports","r8",3.5,3,2.0,0.9),
+("A2","Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs)","r1,r7,r12",3.0,5,1.0,0.9),
+("PH1","Phone-tier budget inside V1 Connected Standby","r7",3.5,2,1.0,0.8),
+("PW5+PH5","Impedance fuel gauge + brownout current limit","r7,r11",3.0,5,1.0,0.9),
+("TH2","Online thermal-path resistance (TIM/VC/dock contact)","r12",3.0,6,0.5,0.8),
+("ST1","Storage-DMA front-end feeding the approved Elementalist engine + decoder IP for 97 Druid-only SKUs","r10",3.0,5,1.5,0.8),
+("ST4+ST5(+B3)","Inline storage crypto keyed from PSM + one-command crypto-erase","r1,r10",3.0,6,1.0,0.9),
+("R1-R7","RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC)","r6",3.5,3,1.5,0.9),
+("DBG1","Cross-tile trace hub with global FOveros timestamp","r13",2.5,6,1.0,0.9),
+("P1","PSM memory integrity + anti-replay","r5",2.5,6,1.0,0.8),
+("TH4","Ambient-masked fan control via GNA","r12",2.5,3,0.5,0.8),
+("PW1","Dual-EPR input aggregation","r11",2.5,3,1.0,0.9),
+("PW3+PW4","Charge-aware AFFINITY + bypass charging","r11",2.5,3,1.0,0.9),
+("PH3+TH3","Skin-temperature limits and predictive skin throttle","r7,r12",2.5,4,1.0,0.8),
+("AUD1","Named capture path (beamform -> GNA -> ambisonic)","r8",2.0,6,0.5,0.9),
+("MF4","Signed RMA black box in MRAM over CSME out-of-band","r13",2.0,6,0.5,0.9),
+("TH1","Virtual hotspot sensors (+ per-tier sensors if stacked)","r12",2.0,6,0.5,0.7),
+("PH2","Instant verified cold/update boot via UFS 5.0 inline hashing","r7,r10",2.0,6,1.0,0.8),
+("C4","CXL 3.2 / 4.0","r1,r5",2.5,2,1.5,0.9),
+("A7","Vision & XR processing unit","r1",3.5,4,2.5,0.7),
+("ST3","Battery-backed persistence domain","r10",2.5,5,1.0,0.6),
+("C9=W1","Wi-Fi 8 UHR","r1,r9",2.1,6,1.5,0.6),
+("A9","Camera privacy engine","r1",1.2,6,0.5,0.9),
+("C5","ZAM logic-layer PIM","r1",3.5,3,2.0,0.5),
+("C7","MRAM state retention","r1",2.7,5,2.5,0.6),
+("P3","HNPU partitions as HWTD-schedulable cores","r5",2.0,4,1.0,0.8),
+("CAM5","Per-pixel night-video denoise","r8",2.5,3,1.5,0.7),
+("A5","DLB inside the HWTD for every family","r1",1.5,3.5,1.0,0.8),
+("CAM2-4","Genlock, S-Log3 preset, APV codec","r8",1.5,4,0.5,0.9),
+("AUD2","Speaker-protection DSP","r8",1.5,4,0.5,0.9),
+("B5","Integrated SIM in the PSM","r1,r9",1.0,4.5,0.5,0.9),
+("B6=AUD3","Audio-haptic waveform engine","r1,r8",0.8,4.5,0.5,0.9),
+("P2","Secure biometric mode on LPNPU","r5",1.5,4,0.5,0.8),
+("ST2","NVMe Computational Programs + near-storage filter","r10",1.5,2,1.5,0.7),
+("C10","Neuromorphic event-vision core","r1",1.9,4,1.5,0.5),
+("DSP3","Display-pipe scaler/colour engine","r8",1.0,6,1.0,0.8),
+("A1","Home tile for Xeon accelerators","r1,r6",4.0,1,4.0,0.8),
+("DSP1","One-lane iDP Lite (low priority)","r8",1.0,2,1.0,0.7),
+("H2","LPDDR6X/DDR6 per-bank PIM","r3",1.0,2,1.5,0.5),
+("P4","UCIe partner-chiplet port over FOveros","r5",2.0,1,3.0,0.5),
+("A8","High-speed Ethernet / RDMA NIC","r1",1.7,2,4.0,0.7),
+("C8","CGRA / eFPGA fabric tile","r1,r6",2.3,1.5,5.0,0.5),
+("C3","Photonic external I/O chiplet","r1,r6",3.6,1.5,5.0,0.5),
+("X6","6G-ready front-end headroom","r9",1.0,4,2.0,0.3),
+]
+out=[]
+for r in rows:
+    i,n,src,imp,reach,cost,conf=r
+    v=imp*reach/6*conf/cost
+    out.append((v,i,n,src,imp,reach,cost,conf))
+out.sort(reverse=True)
+print("| # | ID | Proposal | Rounds | Impact | Reach /6 | Cost | Conf. | Value |")
+print("|---|---|---|---|---|---|---|---|---|")
+for k,(v,i,n,src,imp,reach,cost,conf) in enumerate(out,1):
+    print(f"| {k} | {i} | {n} | {src} | {imp} | {reach} | {cost} | {conf} | {v:.2f} |")
+print()
+print("## Impact-led view (impact x reach/6 x confidence, cost ignored)")
+print("| # | ID | Proposal | Score |")
+print("|---|---|---|---|")
+imp=sorted(((r[3]*r[4]/6*r[6],r[0],r[1]) for r in rows),reverse=True)
+for k,(s,i,n) in enumerate(imp,1):
+    print(f"| {k} | {i} | {n} | {s:.2f} |")

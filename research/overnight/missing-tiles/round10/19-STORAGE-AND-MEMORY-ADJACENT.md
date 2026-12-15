@@ -1,5 +1,7 @@
 # Round 10: storage and memory-adjacent tiles (all proposed)
 
+> **Merge note (consolidation pass):** ST4 extends round 1's **B3** (integrated storage controller with per-file encryption).
+
 > **Re-scope (coordinator note, after reading v2-docs `docs/v2/intel/eventide/gpu/architecture/elementalist/game-compression.md`, read-only).** Francis has already approved, for Elementalist V2: hardware GDeflate/Zstd/LZ4 + GACL BCn un-shuffle decoders, compressed-resident assets decompressed on L3 fill, a ~100 GB/s storage-path + ~1 TB/s-per-tile engine, and DirectStorage 1.4 queues + VK_EXT_memory_decompression mapped onto one hardware queue. That doc also lists "P2P NVMe->GPU path (Eventide platform level)" as still needed. **ST1 is re-scoped so it does not duplicate that engine.** It is now only the storage-DMA side: (a) the P2P NVMe/UFS → GPU-queue path that feeds the Elementalist engine compressed, untouched; (b) a decode stage for non-GPU destinations (CPU/NPU data such as LZ4-packed model weights) and for families with no Elementalist tile. Per the SKU pages, 10 SKUs list an "Elementalist GPU Tile" section (6 Xeon 500 + 4 Core Ultra HX: E580/E770/E980/E1080); the other 97 list Arc Druid + 2DKanvas only. For (b) it reuses the Elementalist decoder-core design and format set, so it is one IP rather than two engines. Francis's call whether Druid lines get it.
 
 This is research only, not V2. Francis decides every item. The numbers come from `storage_model.py` / `.out`, where **A** means my assumption and **G** means a public or V1 figure.

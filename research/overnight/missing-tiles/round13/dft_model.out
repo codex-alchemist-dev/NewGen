@@ -1,0 +1,21 @@
+== Compound package yield vs known-good-die (KGD) test ==
+Atom A3 (13 tiles, V1): no KGD 76.9 %; KGD coverage 95.0 % -> 98.71 % good packages
+Atom A3 (13 tiles, V1): no KGD 76.9 %; KGD coverage 99.0 % -> 99.74 % good packages
+Atom A3 (13 tiles, V1): no KGD 76.9 %; KGD coverage 99.9 % -> 99.97 % good packages
+Core Ultra HX (18, V1): no KGD 69.5 %; KGD coverage 95.0 % -> 98.22 % good packages
+Core Ultra HX (18, V1): no KGD 69.5 %; KGD coverage 99.0 % -> 99.64 % good packages
+Core Ultra HX (18, V1): no KGD 69.5 %; KGD coverage 99.9 % -> 99.96 % good packages
+X9-599HKX (24, V1): no KGD 61.6 %; KGD coverage 95.0 % -> 97.63 % good packages
+X9-599HKX (24, V1): no KGD 61.6 %; KGD coverage 99.0 % -> 99.52 % good packages
+X9-599HKX (24, V1): no KGD 61.6 %; KGD coverage 99.9 % -> 99.95 % good packages
+Bond yield (A): 99.9 %/hybrid-bond interface, X9 ~30 interfaces -> 97.0 %
+
+== In-field scan budget (Intel IFS SAF: core offline up to 200 ms, G kernel doc) ==
+Atom (3 UHE + 16 LPE, A): whole-chip scan sweep 4 s of core-time per day = 0.004 % of one core-day
+X9 (372 cores, V1 TD page): whole-chip scan sweep 74 s of core-time per day = 0.086 % of one core-day
+
+== FOveros lane margin test ==
+448 Tbps / 112 Gbps per lane ~ 4000 lanes (A) -> eye-margin sweep at 1 ms/lane = 4 s serial, ~62 ms with 64 parallel monitors
+
+== Trace hub ==
+Cross-tile trace at 8 GB/s (A) = 0.00014 of FOveros 448 Tbps -> fits in-band; 64 MB ring in Kache = 8 ms window

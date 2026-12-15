@@ -1,5 +1,7 @@
 # Round 9: networking and wireless against V1's Killer S1 (all proposed)
 
+> **Merge note (consolidation pass):** G1+N1 = round 1's **C6**, U1+T1+F1 = **B4**, W1 = **C9**, iSIM = **B5**. This round re-derived them from the S1 side with V1 quotes and numbers; they are the same proposals, not new ones.
+
 Research only, not V2. Francis decides every item. Numbers come from `wireless_model.py` / `.out` (**A** = my assumption, **G** = public or V1 figure).
 
 ## V1 baseline (verbatim, Killer S1 tile page + SKU pages)

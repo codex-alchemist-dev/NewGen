@@ -152,3 +152,9 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 - V1 covers per-core/per-tile DTS, Thermal Monitor Mesh, ns headroom checks. Zero V1 hits: TIM/LM, heat pipe, skin temp, fan/dBA control, current sensors, mechanical sensors.
 - TH1 virtual hotspot sensors (3–6 °C between-sensor miss at 2–4 °C/mm, 3 mm pitch; per-tier sensors if stacked). TH2 R = ΔT/ΔP online (LM TIM to ~10 % with a 50 W step; dock contact to ~2.5 % with a 500 W ramp step). TH3 skin limits via A2. TH4 ambient-masked fan (+10 dB → +58 % airflow, ~+45 % heat removal). TH5 hinge/free-fall via A2.
 - Correction: Elementalist is on 10 SKUs (6 Xeon + 4 Core Ultra HX: E580/E770/E980/E1080), so 97 are Druid-only.
+
+## Round 13: test, debug, manufacturing (round13/22-TEST-DEBUG-MANUFACTURING.md)
+- V1 zero hits: self-test/BIST/IFS, SLM/margin agents, DFT/JTAG/1838, debug/trace, RMA, KGD, burn-in. V1 implies test via "factory-validated bin", ">98% Tile yield rate", TBM 5.0 profiling, CSME "remote diagnostics".
+- MF1 HWTD-scheduled IFS (X9 74 core-s/day = 0.09 % of a core-day) + NPU known-answer tests. MF2 photonic 1838 analogue (~4,000 lanes, ~62 ms margin sweep with 64 monitors). MF3 KGD: 13/18/24 tiles at 98 % → 76.9/69.5/61.6 % raw, 99.7/99.6/99.5 % with 99 % KGD coverage; bond yield 97 % at 30 interfaces. DBG1 trace hub. MF4 signed RMA black box.
+## Consolidated ranking (ranking/23-CONSOLIDATED-RANKING.md)
+- ~53 live proposals, value view + impact-led view. Duplicates merged: round 9 G1+N1=C6, U1+T1+F1=B4, W1=C9, iSIM=B5; AUD3=B6; ST4 extends B3.

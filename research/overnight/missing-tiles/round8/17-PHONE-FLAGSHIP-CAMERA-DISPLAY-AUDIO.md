@@ -1,5 +1,7 @@
 # Round 8: camera, display and audio tiles from a phone-flagship angle (all proposed)
 
+> **Merge note (consolidation pass):** AUD3 = round 1's **B6** (haptic waveform engine).
+
 > **V1 re-check (after coordinator note).** Every round-8 item was re-grepped across all V1 page text and all 107 SKU pages (scripts stripped). **DSP2 is WITHDRAWN.** V1 already has it. Thread Director page: "🖥️ Refresh On Demand — The display pipeline drops below the industry's 1Hz floor — to zero. The panel simply does not refresh until content changes. A static page costs the display engine nothing at all." Hub page: "the display drops below the industry 1Hz floor to true refresh-on-demand". That also removes DSP1's idle-floor argument: with refresh-on-demand and FOveros 2.0 "True Tile Power-Cut", an idle link isn't the problem. DSP1 is demoted to a low-priority active-power and pin-count note. Confirmed absent from V1 (zero hits): MIPI/CSI/DSI, genlock/timecode/frame-sync, any log curve, APV, speaker protection/excursion/smart amp, haptic/vibration, mic beamforming, per-pixel video denoise, touch sampling, LHDC. Ambisonic encode exists on Sonoral (rendering side only), as already stated.
 
 Research only, not V2. Every "proposed" item is for Francis to decide. V1 quotes are verbatim from the V1 Eventide tile pages and SKU pages. The numbers come from `phone_flagship_model.py` / `.out`. **A** marks my assumption; **G** marks a public or V1 figure.

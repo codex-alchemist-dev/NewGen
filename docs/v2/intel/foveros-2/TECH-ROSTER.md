@@ -1,6 +1,6 @@
 # Foveros 2.0 named technology roster
 
-Twenty-four named technologies for Foveros 2.0, with the physical idea behind each.
+Twenty-seven named technologies for Foveros 2.0, with the physical idea behind each.
 
 | # | Name | What it does | Physical idea | Numbers | Based on |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Twenty-four named technologies for Foveros 2.0, with the physical idea behind ea
 | 12 | Stackception | Foveros 2.0 stacks stacked dies with no architectural tier limit | Die on die on die; stack depth set by heat and power delivery | Depth set by the W/mm² limit | 04A monolithic stacking; Foveros 2.0 cross-node stacking |
 | 13 | Attojoule Link Stack | Optical links at about 10 fJ/bit | Comb laser, ring modulators, receiverless landing, wide-slow lanes | 10 W per 1 Pbps | Comb laser; ring modulators; receiverless landing |
 | 14 | Microcomb Pump | One pump drives the whole comb | Single-pump microcomb | 350 mW pump; 1.45 Tbps over 40 km, FEC-free | Microcomb demonstration (arXiv 2111.00895) |
-| 15 | Wide-Slow Lanes | Many slow lanes in place of fast SerDes | Silicon ring modulators (generation 1) carry the lanes; TFLN carries the 1 Pbps tier | 1 Pbps over about 312 fibres at 16 wavelengths × 200 Gb/s; about 122 fibres with TFLN at 512 Gb/s | Silicon ring modulators; TFLN demonstration |
+| 15 | Wide-Slow Lanes | Many slow lanes in place of fast SerDes | Silicon ring modulators carry the first generation (448 Tbps over 140 fibres); TFLN carries the 1 Pbps tier | 448 Tbps first generation; 1 Pbps second tier over 122 fibres at 512 Gb/s | Silicon ring modulators; TFLN demonstration |
 | 16 | Light-Hop Router | Optical routing with a fixed hop cost | Packet routing with no circuit setup | 0.5 ns per packet; 0 ns circuit | Foveros 2.0 hop model |
 | 17 | Fixed-Overhead Link | Conversion overhead stays the same at every reach | Conversion stages sized so fixed cost is independent of distance | 25–30 ps fixed; 7 ps per mm of waveguide | Foveros 2.0 hop model |
 | 18 | Thirty-Eight Micron Stack Profile | Sets the total height the photonic and hybrid-bond layers add to the package | Layer thickness budget | 38 µm total | V1 Klangkerne |
@@ -28,3 +28,6 @@ Twenty-four named technologies for Foveros 2.0, with the physical idea behind ea
 | 22 | Dark Links | Optical lanes power off in low-power mode and wake on the copper rail | Lanes dark until a copper wake signal arrives | Battery tier 0.1 Pbps at about 1 W; silicon ring lanes at gen 1, TFLN lanes for the 1 Pbps tier | V1 copper control and power; multi-tile fabric |
 | 23 | In-Fabric Multicast and Reduce | One send reaches many tiles; partial sums reduce in the fabric | Broadcast waveguide splitters with reduce nodes | One send, many receives | Multi-tile fabric |
 | 24 | Per-Frame SFR Balance | Split-frame rendering load rebalances every frame across the fabric | Frame-level work moves between tiles on the photonic mesh | Rebalanced each frame | Multi-tile fabric |
+| 25 | Photonic Coherence Fabric | Keeps every tile's cache coherent across the mesh | Coherency messages ride the photonic mesh | Under 2 ns signalling | V1 SKU coherency line |
+| 26 | Photonic Scheduling Bus | Thread Director decisions travel on the light mesh | Scheduling messages share the fabric with data | Sub-100 ns arbitration (Thread Director) | V1 Thread Director |
+| 27 | Cross-Die Bond | Bonds the 04A and 06E dies with no bridge chip | Direct die-to-die bond at shared metallization pitch | Bond pitch set by the 0.4 µm class | V1 Druid |

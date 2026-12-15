@@ -44,7 +44,8 @@ V1 says "Xe4E is not a cut-down Xe5", so these are proposals to *add* to Druid, 
 
 | Feature | Why it fits Druid | Cost | G/S |
 |---|---|---|---|
-| VRS 3.0, Sampler Feedback Streaming | Real Intel Xe-LPG iGPUs already support DirectX 12 Ultimate features of this kind; they save work, which fits an efficiency GPU | small control logic | G |
+| VRS 3.0 | Intel integrated graphics have had VRS since Gen11 (Tier 1; [Intel guide](https://www.intel.com/content/www/us/en/developer/articles/guide/getting-started-with-variable-rate-shading-on-intel-processor-graphics.html)); it saves shading work, which suits an efficiency GPU | small control logic | G |
+| Sampler Feedback Streaming | same efficiency logic; I did not confirm SFS support on a shipping Intel iGPU tonight | small | S |
 | Kachelraster tile binning | Tile-based binning is the standard power saver on mobile GPUs (PowerVR, Apple, Adreno). It suits Druid at least as well as Xe5 | binning buffer in L2 / LP L3 | G |
 | Free Motion Vectors | produced by the rasterizer; feeds XeSS on the HNPU or LPNPU | small | G |
 | XMX sparse-activation skip | zero-skipping in XMX4E | small | G |

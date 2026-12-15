@@ -1,6 +1,6 @@
-# Intel 14A-E technology roster (product voice)
+# Technology roster: Intel 14A-E
 
-Page-facing copy for the Eventide 14A-E page. Real Intel technologies only. Each entry has one "Based on" line that names the precedent. No caveat words.
+Product-voice technology roster. Real Intel technologies only. Each entry has one "Based on" line that names the precedent. No caveat words.
 
 1. **PowerDirect backside power.** Power reaches each transistor from below the silicon, so the wiring above it carries signal and nothing else.
    Based on: PowerVia on Intel 18A, which cut worst-case dynamic droop about 10x.
@@ -35,7 +35,7 @@ Page-facing copy for the Eventide 14A-E page. Real Intel technologies only. Each
 11. **Intel 18A-P derivative.** 9% more performance at the same power, or 18% less power at the same performance.
     Based on: Intel 18A-P, in risk production since June 2026.
 
-## Proposed additions (research round, Dec 15; awaiting coordinator review)
+## Proposed additions (research round, Dec 15; awaiting Francis review)
 
 Status: proposed. Not on any page. Each entry says what Intel published and where, so the line between Intel-stated and inherited is visible.
 
@@ -60,7 +60,7 @@ P8. **PHY and SerDes on the 18A family.** 224G long-reach SerDes (for UALink and
 
 ## Inherited baseline: 18A analog kit carried into 14A-E (proposed)
 
-Status: proposed. Each line says where the item comes from. The ADG brief names the analog and passive items; Cadence's list names the IP. The IP items are not from the ADG brief.
+Status: proposed, awaiting Francis. Each line says where the item comes from. The ADG brief names the analog and passive items; Cadence's list names the IP. The IP items are not from the ADG brief.
 
 Analog and passive kit, based on 18A ADG (Intel Foundry ADG platform brief, Feb 2026):
 - Omni MIM capacitors for power integrity on high-frequency decoupling. Hosted on: all 14A-E tiles, mainly I/O, Display, PSM.
@@ -94,3 +94,18 @@ These are not published by Intel for 14A or 14A-E. Each is a proposal in product
 ## Risk-production date (Intel-stated)
 
 Intel's Nov 2026 text puts 14A risk production for Intel products in H2 2027, and TrendForce's 2027 matches it. The TweakTown 2028 headline is a press variant and is not used on any page.
+
+## V1 claims carried verbatim (Eventide hub and tile pages)
+
+Quoted as written on V1. The tile mapping is ours where V1 gives none.
+
+- "Extended Mature Node": hub 14A-E card title, "Intel 14A-E Extended Mature Node".
+- "Battle-proven 14A for cost-optimal, reliable ancillary tiles": hub 14A-E card.
+- "Process generation: 14A architecture, extended yield variant (14A-E)": hub 14A-E card.
+- "Extension differences: Wider design rules for higher yield; SRAMs optimized for density": hub 14A-E card.
+- "Cost role: Most cost-efficient node on package; reduces BOM on non-critical tiles": hub 14A-E card.
+- Stat cells on the hub 14A-E card: "Mature", "High-yield baseline", ">98% Tile yield rate", "Min BOM contribution".
+- "Tiles built on 14A-E: MFX QuickSync, IPU 8.2, 2DKR, vPro/Pluton, Network I/O, SmartSound, Wake-on-Voice, Display partial logic": hub 14A-E card. IPU moves to 06E (Francis, card, Dec 15). Thread Director also moves to 06E.
+- "vPro/Pluton" maps to the PSM tile. Pluton 2.1 and EGP both stay (V1 kept).
+- "SmartSound" maps to the Klangkerne audio engine (our mapping; V1 lists both on the same tile list).
+- "Wake-on-Voice" maps to GNA 5.0 ("always-on speech recognition ... wake-word detection", GNA card).

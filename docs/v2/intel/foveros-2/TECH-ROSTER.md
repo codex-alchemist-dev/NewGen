@@ -1,6 +1,6 @@
 # Foveros 2.0 named technology roster
 
-Twenty-seven named technologies for Foveros 2.0, with the physical idea behind each.
+Twenty-four named technologies for Foveros 2.0, with the physical idea behind each.
 
 | # | Name | What it does | Physical idea | Numbers | Based on |
 |---|---|---|---|---|---|
@@ -28,6 +28,13 @@ Twenty-seven named technologies for Foveros 2.0, with the physical idea behind e
 | 22 | Dark Links | Optical lanes power off in low-power mode and wake on the copper rail | Lanes dark until a copper wake signal arrives | Battery tier 0.1 Pbps at about 1 W; silicon ring lanes at gen 1, TFLN lanes for the 1 Pbps tier | V1 copper control and power; multi-tile fabric |
 | 23 | In-Fabric Multicast and Reduce | One send reaches many tiles; partial sums reduce in the fabric | Broadcast waveguide splitters with reduce nodes | One send, many receives | Multi-tile fabric |
 | 24 | Per-Frame SFR Balance | Split-frame rendering load rebalances every frame across the fabric | Frame-level work moves between tiles on the photonic mesh | Rebalanced each frame | Multi-tile fabric |
+
+## Proposed, not decided
+
+These three rows were added by the coordinator to cover V1 claims. They are not decided and are not in the roster count.
+
+| # | Name | What it does | Physical idea | Numbers | Based on |
+|---|---|---|---|---|---|
 | 25 | Photonic Coherence Fabric | Keeps every tile's cache coherent across the mesh | Coherency messages ride the photonic mesh | Under 2 ns signalling | V1 SKU coherency line |
 | 26 | Photonic Scheduling Bus | Thread Director decisions travel on the light mesh | Scheduling messages share the fabric with data | Sub-100 ns arbitration (Thread Director) | V1 Thread Director |
 | 27 | Cross-Die Bond | Bonds the 04A and 06E dies with no bridge chip | Direct die-to-die bond at shared metallization pitch | Bond pitch set by the 0.4 µm class | V1 Druid |

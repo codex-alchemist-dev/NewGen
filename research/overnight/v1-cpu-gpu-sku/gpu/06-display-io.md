@@ -8,8 +8,8 @@ Research only, not V2; this file gives numbers only. Sources: the overview displ
 |---|---|---|---|---|---|
 | 2 (X9-597HX, X9-599HKX) | 6 | 15,360 × 9,600 @ 1,200 Hz | 7.0 | USB4 Gen 4×2 (80 Gbps) | 4 Elementalist tiles |
 | 8 (U3/U5/U7/U9 HX, X7 ×3, X9-598HK) | 4 | 7,680 × 4,320 @ 480 Hz | 6.0 | Gen 4×2 | 1–2 Elementalist tiles |
-| 85 (all Atom / Atom Ultra / Core i500 / Core 500 U/H/V except below) | 2 | 5,120 × 2,880 @ 240 Hz | 6.0 | Gen 4×2 | no Elementalist |
-| 12 (Core 500) | 2 | 5,120 × 2,880 @ 240 Hz | 6.0 | USB4 Gen 3×2 (40 Gbps) | no Elementalist, line C |
+| 85 (Atom 24, Atom Ultra 25, Core i500 20, Core Ultra non-HX 16) | 2 | 5,120 × 2,880 @ 240 Hz | 6.0 | Gen 4×2 | no Elementalist |
+| 12 (Core 500, all) | 2 | 5,120 × 2,880 @ 240 Hz | 6.0 | USB4 Gen 3×2 (40 Gbps) | no Elementalist, line C |
 
 - **DI-1 (M).** The overview presents the display tile as "Up to 16K@1200Hz" and "6 simultaneous native" for the platform. Only 2 of 107 SKUs reach either figure. The generator ties both to the number of Elementalist tiles (`gpuTiles >= 4`), yet V1 puts the display engine on its own 14A-E tile and says "any GPU handles any display" (L1190). The X9-598HK (2 tiles) is capped at 8K@480 with 4 displays.
 

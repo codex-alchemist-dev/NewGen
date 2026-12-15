@@ -142,3 +142,10 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **CA-2 (L)** Kache Kore: X7 3 GB < U9/I9 4 GB; U5 = U7 = 3 GB.
 - **CA-3 (L)** Core i500 has 1–4 GB Kache Kore but no ZAM (DDR6 only); extends M4/ME-1.
 - **CA-4 (L)** The Darkmont page's PTL LP-E column says L1 none and L2 1 MB; real is 4 MB L2 and per-core L1 (R20).
+
+## DI: display and I/O (gpu/06-display-io.md)
+
+- **DI-1 (M)** The platform's "16K@1200 / 6 displays" holds on only 2 of 107 SKUs. The generator keys display capability to the Elementalist tile count, although the display engine is its own tile.
+- **DI-2 (data)** 16K@1200 = 4.25–17 Tbps raw vs 3.07 (PCIe 6.0 ×16×3) / 6.14 (7.0). The headline always needs VRV compression, but the page frames compression as only for modes beyond 16K@1200.
+- **DI-3 (L)** The Sony α section says Thunderbolt 5; everywhere else says Thunderbolt 6.
+- **DI-4 (L)** USB: Core 500 40 Gbps, all others 80 Gbps; the overview says "Gen 5" (see L17).

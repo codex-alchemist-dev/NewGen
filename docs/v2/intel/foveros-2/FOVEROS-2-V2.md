@@ -151,6 +151,10 @@ Downstream: 04E and 04A stacking rules, the floorplan B3 layout (tiers, not just
 
 ## 6. The route to "always faster than electrical"
 
+**Decision (Francis, Dec 15 2026): option B, per-reach targets, with a deliberately impossible goal.** His words: "beat electrical's ass in latency by reducing E-O/O-E conversion to basically nothing. It's the only reason FO gets beat by silicon in these small ranges." And: "Yes, set an impossible goal. This is Eventide." So the target is aggressive on purpose. The stretch goal is optical fixed overhead under 100 ps at each reach, so it sits below the electrical PHY. The precedent gap (nanoseconds today) is recorded, not used as a reason to lower the goal.
+
+
+
 Target bands, not one number (proposed):
 
 | Reach | Electrical comparator | Optical route | Grade |

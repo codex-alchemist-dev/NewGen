@@ -39,6 +39,7 @@ Source: https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
 - Proposed: end-to-end latency timestamps (input to photon) exposed to games and tools.
 - Proposed: a reserved real-time XVE/XMX5 slice with preemption, scheduled and exposed by the driver.
 - Proposed: runtime/API exposure for the LLM weight-stream engine and paged KV cache.
+- Open (Dec 15, raised by Francis in Elementalist V2): DirectStorage and its Vulkan equivalent, plus game asset compression, aimed at beating NVIDIA Rubin. Elementalist owns the hardware side. The driver side will be the DirectStorage runtime and GPU-decompression path in the shared core, an open Vulkan/Mesa equivalent published as an extension, and links to the kept async bulk-load engine, in-sampler neural texture decompression and the LLM weight-stream engine.
 - (Already listed above as Kept via Elementalist: HWTD compile class on Darkmont, 3-tier compile, ISA-keyed caches for Druid + Elementalist, profile-guided recompiles.)
 
 ## Driver claims already on V1 pages (to keep consistent)

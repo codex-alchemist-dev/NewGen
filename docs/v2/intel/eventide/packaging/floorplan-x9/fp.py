@@ -168,9 +168,37 @@ def cand_F():
 def mem_side_cand():
     return V([zams([0, 1, 2, 3]), L("memctrl"), zams([4, 5, 6, 7])]), {}
 
+# ---- ORIGINAL round-1 layouts (Dec 14), kept for comparison. They break later rules:
+# oA puts Kache Kore under the CPU as a base die (Francis later chose a separate tile),
+# oC splits the memory controller in two (coordinator: never split). GPUs are at the corners.
+def cand_oA():
+    cpu = V([H([L("compute", 0), L("compute", 1)]), H([L("threaddirector"), L("hnpu")]), H([L("compute", 2), L("compute", 3)])])
+    lp = V([H([L("lpisland"), L("lpnpu")]), H([L("druid"), L("bionzxr")])])
+    root = V([H([L("gpu", 0), cpu, L("gpu", 1)]), membank(list(range(8))), H([L("gpu", 2), lp, L("gpu", 3)]), PLATFORM_ROW()])
+    return root, {"stack_kache_under": ["compute", "threaddirector", "hnpu"]}
+
+def cand_oB():
+    north = H([L("compute", 0), L("threaddirector"), L("compute", 1)])
+    south = H([L("compute", 2), L("hnpu"), L("compute", 3)])
+    west = V([L("gpu", 0), H([L("lpisland"), L("lpnpu")]), L("gpu", 2)])
+    east = V([L("gpu", 1), H([L("druid"), L("bionzxr")]), L("gpu", 3)])
+    mid = H([west, V([north, L("kachekore"), south]), east])
+    return V([membank(list(range(8))), mid, PLATFORM_ROW()]), {}
+
+def cand_oC():
+    def quad(q, mirror):
+        kc = V([L("kachekore", q), L("compute", q)]) if q < 2 else V([L("compute", q), L("kachekore", q)])
+        return H([L("gpu", q), kc] if not mirror else [kc, L("gpu", q)])
+    spine = V([H([L("threaddirector"), L("lpnpu")]), L("lpisland"), H([L("hnpu"), L("druid")]), L("bionzxr")])
+    band = H([membank([0, 1, 2, 3], 0), spine, membank([4, 5, 6, 7], 1)])
+    root = V([H([quad(0, False), quad(1, True)]), band, H([quad(2, False), quad(3, True)]), PLATFORM_ROW()])
+    return root, {"split_kache": 4, "split_mc": 2}
+
 CANDIDATES = {"A": ("Memory Spine", cand_A), "B": ("Central Hub", cand_B), "C": ("GPU Core + Kache Wings", cand_C), "Cs": ("C with CPU tiles split (comparison)", cand_Cs),
               "D": ("ZAM Ring (photonic ZAM, edges)", cand_D), "E": ("Self-cooled ZAM (in-stack microfluidics)", cand_E),
-              "F": ("Fibre-attached memory module", cand_F)}
+              "F": ("Fibre-attached memory module", cand_F),
+              "oA": ("ORIGINAL Memory Spine (Kache base die, GPUs at corners)", cand_oA), "oB": ("ORIGINAL Central Hub (GPUs at corners)", cand_oB),
+              "oC": ("ORIGINAL Quad Mosaic (split MC, GPUs at corners)", cand_oC)}
 
 # ------------------------------------------------------------------ geometry helpers
 def bbox(rs):
@@ -220,6 +248,12 @@ def build(cfg, only):
         x0, y0, x1, y1 = bbox(rects); W, Hh = math.ceil((x1 + MARGIN) * 100) / 100, math.ceil((y1 + MARGIN) * 100) / 100
         for r in rects: r["name"] = f"{r['tid']}{r['inst']}" if (T[r["tid"]].get("count", 1) > 1 or (meta.get("split_kache") and r["tid"] == "kachekore") or (meta.get("split_mc") and r["tid"] == "memctrl")) else r["tid"]
         base = []
+        if meta.get("stack_kache_under"):   # original A: Kache Kore as a 2-layer base die under the CPU cluster
+            grp = [r for r in rects if r["tid"] in meta["stack_kache_under"]]
+            gx0, gy0, gx1, gy1 = bbox(grp); fp_area = (gx1 - gx0) * (gy1 - gy0)
+            layers = math.ceil(area_rows["kachekore"][0] / fp_area - 1e-9)
+            base.append(dict(name="kachekore", tid="kachekore", x=gx0, y=gy0, w=gx1 - gx0, h=gy1 - gy0, layers=layers))
+            meta["kache_layers"] = layers; meta["kache_footprint"] = fp_area
         for r in rects:
             if r["tid"] == "gpu": base.append(dict(name=f"grfl4_{r['inst']}", tid="grfl4", x=r["x"], y=r["y"], w=r["w"], h=r["h"]))
         return dict(title=title, rects=rects, base=base, W=W, H=Hh, meta=meta, sizes=S2)

@@ -116,6 +116,15 @@ Rule: 04A is a generational upgrade over 14A-E. Each 14A-E technology appears on
 - Rows 4 and 9 depend on sources not yet read in full (Turbo Cells article body; the 14A vs 18A figure).
 - Row 5 (Omni MIM 2) needs an number set before the page quotes it.
 
+## 7. Coordinator rulings on round 2 (Dec 15)
+- **Q2 (GaNSi):** keep the name, defined as the composite (diamond spreader with GaN device layer).
+- **Q4 (monolithic tiers):** 2 tiers, the 04A baseline.
+- **Q5 (bond pitch):** keep 0.4 µm as the canon stretch target. The 1 µm grounded value is noted beside it in the docs only.
+- **Q6 ("10 GHz effective"):** keep the words, and define them as effective throughput.
+- **"sub-0.5nm gate length" (ledger row 7):** reword to "tunnelling through the gate dielectric".
+- **AMD cache figure (ledger row 18):** the V1 page mixes two values. The real parts are the Ryzen 7 7800X3D with 96 MB L3, and the Ryzen 9 9950X3D with 128 MB total L3 (96 + 32). Check which product V1 means before the page quotes it. Until then, row 18 stays open.
+- **Q1 (fastest-clocking) and Q3 (Kache eDRAM):** with the coordinator, to take to Francis. Not decided here.
+
 ## 8. Clock ruling (coordinator, Dec 15 13:20, Francis's choice)
 
 - Solar Eclipse on 04A: **6.5 GHz max turbo**, labelled **S**. This keeps "fastest-clocking x86 core" true past the 6.2 GHz i9-14900KS figure (to verify).

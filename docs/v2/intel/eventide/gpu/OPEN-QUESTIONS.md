@@ -2,7 +2,7 @@
 
 Each question has options and this thread's pick. Physics items are for the coordinator to check; this thread has not settled them.
 
-## Rulings (coordinator, Dec 15)
+## Proposed by coordinator, awaiting Francis (Dec 15)
 - Q1: A. Checked by coordinator: 8K60 x 16 layers is about 32 G layer-px/s; 4-8 B/px gives 127-255 GB/s, about 1.2-2.4 W at ZAM's 1.2 pJ/bit alone. Keep "<1 W" for damage-limited compositing, add a worst-case row, and add the route: lossless layer compression, static-layer residency in on-tile SRAM or Kache, damage tracking in HW.
 - Q2: A.
 - Q3: A. Interpolation states its added latency (about half a frame minus what late-warp recovers).
@@ -70,6 +70,6 @@ Each question has options and this thread's pick. Physics items are for the coor
 - C. Drop the comparisons entirely.
 
 ## Already settled (no question)
-- 2DKR area is 9.6 mm². V1's "~4 mm²" is superseded.
+- 2DKR area: V1's "~4 mm²" is the record. 9.6 mm² is proposed, awaiting Francis.
 - 2DKR has no scan-out. V1's "Direct scanout to panel" becomes a hand-off to the display tile.
 - The V1 history line "the blitter hardware that powered every PC from the IBM PC/AT onward" needs a fix (2d-kanvas K11). This thread will rewrite it unless the coordinator objects.

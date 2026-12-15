@@ -24,3 +24,5 @@ SRAM is ~114 mm2 of the 348 mm2 before overhead (~33%), and SRAM barely shrinks 
 ## Node-level ideas (sent to the coordinator, not applied here)
 - Coordinator (Dec 15): 04A's 85x logic factor already implies CFET + backside power (6.5x over N3B), so they are NOT applied again; they are what sits behind the 85x.
 - 06E SRAM-optimised base die using a denser single-port bitcell for the moved L1/L2/cold registers.
+
+## DECIDED (Francis cards, Dec 15): both KEPT. E1080 logic die ~305 mm2 (~17.5 x 17.5 mm), ~120 mm2 under the High-NA field.

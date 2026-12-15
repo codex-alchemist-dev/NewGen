@@ -69,3 +69,14 @@ Positioned against HBM ("Unlike HBM used in data-centre GPUs") and GDDR7 (discre
 4. Does ZAM have near-memory compute?
 5. What memory do Core 500 / Core i500 ship with?
 6. Does the GPU really share only 5–6 TB/s? (V2 floorplan already uses ~42 TB/s.)
+
+## 9. Addendum — what `SKU/skus.json` says
+| Family | Memory string |
+|---|---|
+| Core 500 | "Up to 32/40/56/72 GB on-package ZAM (no DDR6)" |
+| Core i500 | "Up to 256 GB DDR6 (conventional — no ZAM)" |
+| Core Ultra 500 | "64/128/256/512 GB on-package ZAM + up to 1 TB DDR6" |
+| Core Xeon 500 | X7: "1 TB on-package ZAM + up to 1 TB DDR6"; X9: "**2 TB** on-package ZAM + up to 1 TB DDR6" |
+| Atom 500 | "Up to 8–48 GB on-package LPDDR6X (no ZAM, no DDR6)" |
+| Atom Ultra 500 | "Up to 12–56 GB on-package LPDDR6X" |
+**Findings**: (a) X9 = 2 TB ZAM + 1 TB DDR6 = **3 TB**, vs hub/ZAM page "Up to 1 TB ZAM", "Max Unified 2 TB". (b) **Core i500 has no ZAM at all** — contradicts ZAM page ("the base configuration uses no DDR memory at all") and catalog ("the primary memory for every Eventide SKU"). (c) Atom LPDDR6X tops at 48/56 GB in the data vs hub family cards "8-24 GB" / "12-28 GB". (d) Core 500 ZAM 32–72 GB — so ZAM stacks come in small capacities too; the tile-sizes 256 GB module is X-line only.

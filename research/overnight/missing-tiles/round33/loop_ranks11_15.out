@@ -1,0 +1,8 @@
+# Round 33 numbers
+
+TH4 dock at 1100 W: air-side rise 6.9 K -> 4.7 K with masked fans (+45 % heat removal, r12 A) = 2.1 K lower at the die.
+TH4 dock at 2000 W: air-side rise 12.5 K -> 8.6 K with masked fans (+45 % heat removal, r12 A) = 3.9 K lower at the die.
+ECC budget per 64 B line (64 spare bits, A): SEC-DED 11 + B1 tags 16 + P1 MAC 28 (A) = 55 -> fits
+ECC budget per 64 B line (64 spare bits, A): chipkill-class 32 + B1 tags 16 + P1 MAC 28 (A) = 76 -> does NOT fit
+P1 separate MAC+counter table for 16 MB of PSM-protected memory: 2.6 MB (28-bit MAC + 56-bit counter per line, A), no ECC bits used.
+P1 separate MAC+counter table for 256 MB of PSM-protected memory: 42.0 MB (28-bit MAC + 56-bit counter per line, A), no ECC bits used.

@@ -248,3 +248,6 @@ C2 (PQC in PSM) duplicates tile-tech P1 Quantum-safe EGP: merged. C6 split: NTN 
 
 ## Round 32: loop on ranks 6-10 (`round32/42-SPECULATION-LOOP-RANKS-6-10.md`)
 ST4+ST5 re-labelled E (V1 PSM already isolates BitLocker keys in Pluton; inline AES-XTS ~0.07 W vs ~1.4 W on CPU at 24 GB/s). DBG1 re-labelled E and narrowed to the hub (the global timestamp domain is tile-tech's FOveros 2.0 fabric item). TH1 stays E (recovering 3-6 K of guard band = ~8-16 W on a CPU block). XB6 stays, paired with tile-tech R5-3 (~5.2 ms motion-to-ear). PW5+PH5 stays. Correction: TH2's r31 "thermal ping" was already round 12's step method; only the undocked single-tile variant is new.
+
+## Round 33: loop on ranks 11-15 (`round33/43-SPECULATION-LOOP-RANKS-11-15.md`)
+No status changes. New conflict: B1 tags (16 bits) + a TDX-style P1 MAC (~28) overflow ECC spare bits if ZAM uses chipkill-class correction (76 > ~64, A). Resolution: P1 (PSM spill regions only) uses a small separate MAC + counter table (~2.6 MB per 16 MB protected), leaving ECC bits to B1. Open question: chipkill-class ZAM ECC would push B1 to a carve-out. TH4 extended to the VC-fin dock fans (3.9 K lower at 2 kW). A9 paired with tile-tech I3 (sealed camera chain). A2 is the shared front-end for six proposals.

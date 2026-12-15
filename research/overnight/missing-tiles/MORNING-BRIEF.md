@@ -1,72 +1,35 @@
-# Morning brief: tiles Eventide may be missing (overnight research, Dec 15-16)
+# Morning brief: tiles Eventide may be missing (overnight, Dec 15-16)
 
-Product research, not V2 and not page work. **Every item below is proposed. Nothing is decided; Francis decides.** Full files are in `/mnt/project-files/research-overnight/missing-tiles/` and on branch `claude/project-thread-5llci9` under `research/overnight/missing-tiles/`.
+Product research, not V2 or pages. **Every item is proposed; Francis decides.** Full detail is in `MORNING-BRIEF-APPENDIX.md`; source status is in `SOURCES-VERIFICATION.md`. Branch: `claude/project-thread-5llci9`, `research/overnight/missing-tiles/`.
 
-**V1 already covers more than it first looks.** The 107 SKU pages list QAT, DSA, IAA, DLB, TDX, SGX, RDT and UPI on Xeon, and TME-MK, AMT, CET and Key Locker everywhere. None of these is re-proposed.
+**V1 covers more than it first looks.** The 107 SKU pages already list QAT/DSA/IAA/DLB/TDX/SGX/UPI on Xeon and TME-MK/AMT/CET/Key Locker everywhere, so none of these is re-proposed.
 
 ## Top proposals
-1. **Proposed: on-package power delivery (A4).** 2 kW is ~2,400 A of core current. Feeding it at 48 V needs ~84 balls instead of ~5,000. The cost is +2.8 °C at 2 kW from conversion loss. Schedule-aware regulators could add +2.5-8 % V8 burst clock.
-2. **Proposed: memory tagging in the ECC bits (B1).** 0.66 mm², no capacity cost (AmpereOne precedent). Async ~1-2 % cost, sync −7.6 %.
-3. **Proposed: LLM context engine on the Kache gain-cell tiers (C1).** 8B at 128k goes from 289 to 1,240 tok/s. A 70B model's 128k INT4 context fits every 2 GB+ Kache.
-4. **Proposed: post-quantum crypto engine in the PSM (C2).** 0.4 mm². The case is side-channel-safe keys and PQ secure boot, not throughput.
-5. **Proposed: sensor hub with a micro-NPU for Atom (A2).** Estimated +20-54 % phone standby.
-6. **Proposed: silicon lifecycle monitors (A3).** 3-5 % young-part margin in every family; healthiest-octet V8 picking (+3.7 %) on Xeon.
-7. **Proposed, new from the horizon scan: ZAM row-grain activation (H1).** Precedent is AMD US 12,763,111 B2. Patent verified on Google Patents. Est. 6-10 W saved at V1 ZAM rates and ~36 W at the 2 kW input, for ~1-2 % of each ZAM logic base die (round 4).
+1. **On-package power delivery (A4):** 2 kW ≈ 2,400 A. At 48 V that needs ~84 balls instead of ~5,000. Costs +2.8 °C at 2 kW; enables +2.5-8 % V8 burst clock.
+2. **Memory tagging in the ECC bits (B1):** 0.66 mm², zero capacity cost (AmpereOne, verified).
+3. **LLM context engine on Kache gain-cell tiers (C1):** 8B @128k goes from 289 to 1,240 tok/s. A 70B 128k INT4 context fits 2 GB+ Kache.
+4. **ZAM row-grain activation (H1):** AMD patent verified. Saves ~6-10 W at V1 rates and ~36 W at 2 kW, for ~1-2 % of the ZAM base die.
+5. **PQC engine in the PSM (C2):** 0.4 mm². The case is side-channel safety and PQ boot.
+6. **Sensor hub + micro-NPU (A2) and a "Doze" state (PH1):** phone screen-off standby ~19 → ~10 mW (~41 → ~76 days on 18.5 Wh).
+7. **Silicon lifecycle monitors (A3):** 3-5 % young-part margin in every family; healthiest-octet V8 on Xeon.
 
-## Fit on the locked X9 layout (B6c)
-- **Proposed placements:** all four candidates that need their own silicon fit the existing slack with no size change and no locked block moved. C3 photonic external I/O goes on the right edge, C8 CGRA on the left edge, A1 accelerator home tile ×2 under CPUs 2/3, and A7 XR vision in the west hub.
-- **Thermals:** 2 kW with everything added on top peaks at 101.1 °C, under the 105 °C limit. Held at 2 kW, the peak is 90.7 °C, but CPU+GPU get 11-16 % fewer watts.
-- **Francis's call:** the C1 logic would sit in the Kache tier stack, because Kache must not grow under the B3 rule.
+## Fit and families
+- **Locked X9 (B6c):** all 4 new tiles fit the existing slack with no size change. At 2 kW the peak is 101 °C added on top, or 91 °C held to the budget, which costs CPU+GPU 11-16 % of their watts.
+- **Families:** phones gain 18 of 26 candidates at almost no area. Core i500 (no NPU, no ZAM) loses 6. Only Xeon needs new tiles.
 
-## Per family (from SKU data)
-- **Proposed:** phones (Atom, Atom Ultra) gain the most at almost no area, with 18 of 26 candidates.
-- Core i500 has no NPU, ZAM or E1080, so 6 candidates drop out there.
-- Only Xeon needs new tiles (C3, C8, A1).
+## Rounds 5-7 in one line each
+- **Competitors / I/O:** CXL is a real gap (CXL 3.2 on PCIe 6.0; CXL 4.0 on Xeon). USB4 v2 and on-package coherence are covered. Small adds: PSM memory integrity, secure biometric mode, HNPU partitions.
+- **Xeon at scale:** proposed order C4 > A1 > C3 > C8. X9's edge is ~31 GB/s per W of memory bandwidth vs 1.7-2.7 for server parts.
+- **RAS:** add data poisoning, patrol scrub, chipkill-class ZAM ECC, a lockstep HWTD root, FOveros CRC/retry/lane sparing, and Kache ECC.
+- **Phones:** instant verified boot ~262 → ~59 ms (memory training is the bottleneck, not crypto). Predictive skin throttle: 10 W lasts ~6 min at a 45 °C skin. Brownout current limit.
 
-## Horizon 2028-2032 (proposed additions)
-- **H1** ZAM row-grain activation.
-- **H2** per-bank PIM for LPDDR6X/DDR6 families (Samsung LPDDR5X-PIM, 8× internal bandwidth).
-- **H3** Kache window as HNPU scratchpad (AMD application).
-- **H4** decode lane inside C1 (Groq 3 LPX-style).
-- **H5** DCIM micro-NPU for A2 (VLSI 2026).
-- 11 other horizon items were already covered by V1 or V2, so they are not proposed.
+## Correction made overnight
+A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn and replaced by the Doze figures above.
 
-## Inventive pushes after the loops (proposed)
-- 8 of 9 hold. Push 2 is re-scoped: IGZO refresh is only ~mW, so "decay" saves little. It becomes multi-level INT4 KV by importance.
-- **Strongest:** burst-scheduled power, beam-raced pose (a 1-2 kHz IMU is enough), tags inline in Kache lines, and dark-lane photonics.
-
-Source status for every cited patent and paper: `SOURCES-VERIFICATION.md`. Unverified items are marked, and no proposal rests on one alone.
-
-## Competitor blocks and I/O (round 5, proposed)
-- **Covered by V1:** NVLink-C2C-style coherence inside the package (V1 has hardware coherency across all tiles over FOveros 2.0, which is far wider) and USB4 v2 (TB6 is built on it).
-- **Gaps, with proposals:**
-  - Sensor hub (already A2).
-  - CXL. **Proposed:** CXL 3.2 on the existing PCIe 6.0 lanes everywhere, CXL 4.0 at 128 GT/s on Xeon.
-- **Partial, small additions proposed:**
-  - P1, a memory protection engine for the PSM with integrity and anti-replay, Secure Enclave-style.
-  - P2, a secure biometric mode on LPNPU.
-  - P3, HNPU spatial partitions scheduled by the HWTD, XDNA-style.
-- **Francis's call:** P4, a UCIe protocol port for partner chiplets, only over FOveros photonics, because an electrical UCIe PHY would break the all-photonic rule.
-
-## Xeon at datacenter scale + RAS (round 6, proposed)
-- **Framing:** X9 is a workstation laptop part, so this asks what the Xeon-only candidates buy if X9 is deployed at scale. X9's edge is 31 GB/s of memory bandwidth per watt, against 1.7 (Xeon 6980P) and 2.7 (EPYC Venice).
-- **Proposed order for the Xeon-only candidates: C4 > A1 > C3 > C8.**
-  - C4 (CXL): Diamond Rapids ships CXL 3.0 on all 128 lanes, so CXL is a visible gap.
-  - A1: 2 complexes on X9, sized by ZAM bandwidth.
-  - C3: 3.9× Diamond Rapids' whole I/O lane budget, dock-only.
-  - C8: needs a compiler story.
-- **RAS:** V1 has inline ECC everywhere and Run Sure (machine-check recovery, mirroring, rank sparing) on Xeon. **Proposed:**
-  - R2 data poisoning in FOveros flits and Kache lines.
-  - R3 patrol scrub (~0.2 mW).
-  - R4 chipkill-class symbol ECC with ZAM repair and spare TSVs.
-  - R5 lockstep HWTD root director.
-  - R6 FOveros CRC, retry and dark-lane sparing.
-  - R7 Kache SRAM/IGZO ECC.
-  - R1 MCA recovery on Core Ultra.
-
-## Open questions for Francis
-1. Should C1's logic go into the Kache tiers (footprint unchanged)?
+## Questions for Francis
+1. Should C1's logic go in the Kache tier stack (the B3 rule keeps Kache's footprint fixed)?
 2. DLB inside the HWTD for every family, or Xeon only as in V1?
-3. Do any of the three Xeon-only new tiles (C3, C8, A1) belong in the product at all?
-4. A UCIe port for partner chiplets (P4) over FOveros, or none?
-5. Should ZAM stacks carry a spare die for sparing, at a 1/N capacity cost?
+3. Do the Xeon-only new tiles (C3, C8, A1) belong in the product?
+4. A UCIe partner-chiplet port over FOveros, or none?
+5. A spare ZAM die per stack, at a 1/N capacity cost?
+6. A phone chassis target of ≤3.3 K/W (e.g. a Ceraluminesium back) to hold Balanced 6 W passively?

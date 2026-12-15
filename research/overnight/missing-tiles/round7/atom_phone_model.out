@@ -1,0 +1,20 @@
+## Standby (V1: Supersaver 0.05 W is the assured minimum WITH the display active, ~370 h; it is not a screen-off state)
+- LPDDR6X self-refresh, 28 GB (A: ~0.3 mW/GB): 8.4 mW
+- modem idle DRX (A): 6.0 mW
+- Wi-Fi 7 beacon listen (A): 2.0 mW
+- LP Island retention + PSM always-on (A): 2.0 mW
+- A2 sensor hub (round 3): 0.5 mW
+L1 screen-off 'Doze' floor today (est.): 18.9 mW -> 41 days on 18.5 Wh
+L2 + partial-array self-refresh (only 4 GB live) + C7 MRAM retention for LP Island state: 10.2 mW -> 76 days. Biggest remaining item: the modem's DRX.
+Correction to round 3: A2's '+20-54 % standby' used the 0.05 W display-on floor as if it were screen-off standby; in the screen-off Doze budget above the hub's value is keeping sensors from waking LPE at all (wake cost, not floor), so the gain is real but should be restated against Doze, not Supersaver.
+
+## Verified boot time (V1: Boot Guard + Pluton 2.1 + EGP measurement chain + anti-rollback; no boot-time figure)
+L1 serial: load 14 ms + hash 48 ms + 6 PQ verifies 0.6 ms + LPDDR training 200 ms = 262 ms
+L2 hash-on-read (inline hash in the UFS host path, overlapped with load) + training values kept in C7 MRAM: 59 ms to a verified kernel. Crypto is never the bottleneck; memory training is.
+
+## Thermal throttling (V1 Performance 10 W: 'Phone vapor chamber, throttles under sustained load'; Tj max 105 C)
+- 6 W: steady would be 49 C; skin limit reached after 968 s (16.1 min) from cold
+- 8 W: steady would be 57 C; skin limit reached after 530 s (8.8 min) from cold
+- 10 W: steady would be 65 C; skin limit reached after 374 s (6.2 min) from cold
+L1 sustainable phone power at 45 C skin: 5.0 W. Balanced (6 W) sits just above it; Performance (10 W) lasts ~6 min (on charger, plus charger heat, A).
+L2 predictive throttle: HWTD integrates the same RC model (tau = 540 s) from tile DTS + board thermistors, so it ramps 10 W -> 5 W smoothly over the last ~60 s instead of a step drop. Package Tj is not the limit: 10 W over 12x10 mm = 8.3 W/cm2.

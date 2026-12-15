@@ -54,7 +54,7 @@ From `cpu/09-core-story.md` and `gpu/08-gpu-and-family-story.md`. Most V1 pitche
 
 ## Backing routes for V1's boldest numbers (G = grounded, S = must come true)
 
-From `efficiency/backing-routes.md` and `efficiency/cpu-backing-routes.md`. Every claim below has a route, and none needs an exotic physics step:
+From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `efficiency/gpu-backing-routes.md`. Every claim below has a route, and none needs an exotic physics step:
 
 - **Druid 553 INT4 TOPS @ 3–5 W**: CIM-style XMX4E. 3 nm digital-CIM macros (23–33 TOPS/W at 12-bit) scaled ~9× to 4-bit, minus ~1.5–2× tile overhead, gives ~100–200 TOPS/W. Shipping reference: Hailo-10H 16 TOPS/W.
 - **E1080 at 15 W/tile in Performance**: a sustained low-V/f point (~0.75 GHz) gives ~169 FP32 TFLOPS per tile, still ~1.6× an RTX 5090.
@@ -65,7 +65,11 @@ From `efficiency/backing-routes.md` and `efficiency/cpu-backing-routes.md`. Ever
 - **SPE 288 in a laptop**: Xeon 6990E+ ships 288 E-cores at 450 W, so the full clock is the docked mode.
 - **LPE 0.18 W**: V/f scaling alone gives ~0.1–0.13 W.
 - **HWTD <100 ns**: 200–300 cycles for a table-driven decision.
+- **Photonic Ray Mesh**: 100 Grays/s across tiles is ~38 Tbps, 8.6% of the 448 Tbps fabric, at ~3 W. Lightmatter M1000 already ships 114 Tbps.
+- **26.8× RT**: 880 RTU5 at 2.5 GHz is 5.4× the 5090's RT unit-clocks, more than the 4.2× raw claimed. The one S step is near-linear ×4 scaling.
+- **4 tiles = one GPU**: B200, M-series Ultra and MI300X all ship it. Extend: the 3.2 TB/s GPU bisection uses only ~6% of the 56 TB/s fabric.
+- **67,830 TOPS**: reads as FP4 with sparsity (NVIDIA's basis), so each XMX5 is ~1.9× a Blackwell tensor core per clock. This matches the page's "2× per unit".
 
 ## What is still in flight
 
-Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next passes: power-per-tier arithmetic (TDP bands vs core and GPU counts), NPU/AI SKU ladder, and a second sweep of the verbatim text for numbers not yet cross-checked.
+Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next pass: a hero-numbers sheet for the 6 family flagships.

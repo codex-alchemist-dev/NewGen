@@ -29,7 +29,7 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 
 - **2032 horizon (speculative):** mostly extensions of kept decisions (QRNG seed for the kept TRNG split, OX4; coupled p-bit fabric, OX2; clock-energy recovery for always-on logic, OX5). New: gas sensing into GNA at 0.16 mW (OX3); photonic tensor tile (OX1).
 
-- **Day budgets (rounds 19-22):** phone (18.5 Wh) −7 to −10 %, led by H2 and CAM1. Laptop (594H) −11 to −13 %, led by sleep refresh: 06E-M ≥10× JEDEC retention cuts ZAM sleep 10×, data kept. X9: sleep is 28 % of the pack; that fix saves 25 %. Docked X7 (1,100 W, first estimate 80-87 °C peak): C1 + C5 make 70B serving 5.1× faster (−28 %); PW2 + A4 return ~7-8 % of the ceiling. Summary: `round22/34-DAY-BUDGETS-SUMMARY.md`. Display (r24): refresh governor + luminance budgeting cut display energy ~10 % (3-7 % of the day); FB compression is near zero on ZAM.
+- **Day budgets (rounds 19-22):** phone (18.5 Wh) −7 to −10 %, led by H2 and CAM1. Laptop (594H) −11 to −13 %, led by sleep refresh: 06E-M ≥10× JEDEC retention cuts ZAM sleep 10×, data kept. X9: sleep is 28 % of the pack; that fix saves 25 %. Docked X7 (1,100 W, ~80-87 °C peak): C1 + C5 make 70B serving 5.1× faster (−28 %); PW2 + A4 return ~7-8 % of the ceiling. Summary: `round22/34-DAY-BUDGETS-SUMMARY.md`. Display (r24): ~10 % of display energy, mostly refresh governor + luminance budgeting.
 
 - **Loop 2 (round 18):** 3 withdrawn (6G front end, ruby thermometer, CGRA tile); ZAM-base-die GEMV extends a kept decision (~3.2× 70B decode); event vision shrinks to a port + binner.
 

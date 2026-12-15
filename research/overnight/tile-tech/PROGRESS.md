@@ -4,4 +4,8 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] 02 HWTD + AFFINITY + LP Island
 - [x] 04 Kache Kore
 - [x] 05 ZAM + MC
-- [ ] 06 Elementalist (in progress)
+- [x] 06 Elementalist gap check
+- [x] 07 Druid
+- [x] 08 2D Kanvas
+- [x] 09 XeSS
+- [ ] 10 HNPU + 11 LPNPU + 12 GNA (in progress)

@@ -29,3 +29,7 @@ Confirmed correct (for reference): Cougar Cove = PTL P-core; Darkmont = PTL E-co
 ## R20: Panther Lake LP-E cache (Darkmont page comparison column)
 
 V1 (`CPU_Darkmont.txt` L185–L191) lists PTL LP-E with "L1 cache: None" and "L2 cache: 1 MB / 4-core". Real: PTL's LP-E cluster L2 is 4 MB ("The L2 cache for the LP-E cores is also doubled now to 4 MB"); E-cores have their own L1 (Darkmont per-cluster listing "4 MB L2 + 96 KB L1"); P-cores have 3 MB L2 each; L3 is 18 MB; the SoC tile has an 8 MB memory-side cache. Source: [Wccftech PTL deep dive](https://wccftech.com/intel-panther-lake-deep-dive-18a-compute-tile-cougar-cove-p-cores-darkmont-e-cores/). Note: the same column's "Max turbo 2.8 GHz" is R19.
+
+## R21: "sub-0.5nm gate lengths" (Solar Eclipse, 04A), which holds up
+
+V1 (`CPU_SolarEclipse.txt` L38) says "near-zero quantum tunneling at sub-0.5nm gate lengths". A 0.34 nm gate length has been demonstrated. Tsinghua's vertical MoS2 sidewall transistor used the edge of a single graphene layer as the gate (Wu et al., *Nature* 603, 259 (2022), [nature.com](https://www.nature.com/articles/s41586-021-04323-3); [IEEE Spectrum](https://spectrum.ieee.org/smallest-transistor-one-carbon-atom)). That matches the 2D-channel route the V2 04A work later picked (2D CFET, MoS2/WSe2). The "near-zero tunneling" half is the speculative part; it is noted here, not ruled on.

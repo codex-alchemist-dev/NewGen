@@ -41,3 +41,6 @@ The counterweight to `INCONSISTENCIES.md`. Everything here was checked against t
 - The core ladder is ordered sensibly by job: turbo UHP 6.0 > DP 5.2 > UHE 4.8 > SPE 3.6 > LPE 3.0; decode DP 10 > UHP 8 > UHE 6 > SPE 4; L2 per core DP 6 > UHP 4 > UHE 3.
 - MESH/BVH routing is defined as a dispatch class on existing cores, not a new core, and works as written on Core 500, Core Ultra, Xeon and Atom Ultra (the gap is only Core i500 and A3, TD-2/TD-3).
 - AFFINITY is one consistent idea across the TD page, overview and every SKU sheet (battery / adapter / dock contexts, hardware-enforced, smoothness first); the disagreements are in band edges and names, not in the concept.
+
+- **Sub-0.5 nm gate length has real precedent** (R21). The Solar Eclipse line "sub-0.5nm gate lengths" sits next to a demonstrated 0.34 nm graphene-edge-gated MoS2 transistor (Nature 2022).
+- **SKU vs lineup GPU clocks reconcile** under V1's own sustained/binned framing (`gpu/07-sku-clock-readings.md`).

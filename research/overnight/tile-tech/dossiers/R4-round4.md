@@ -41,6 +41,7 @@
   - Loss is defined as P_in − P_out on the full 2 kW (C21b): 273 W at 88%, 353 W at 85%.
   - A single stage at 88% peaks at **103.4 °C** against 94.7 °C base, inside Tj 105.
   - At 85% it peaks at 106.0 °C, which is over.
+  - **Upside (C21c):** at 92% (GaN 48 V stage, Intel DrGaN, from the missing-tiles research) the peak is 100.3 °C. At 95% it is 98.1 °C. The fit is about 0.034 K per W of regulator loss.
   - (The first C21 run regulated only the ~1.66 kW tile load: 227 W, 102.0 °C.)
   - Two-stage (package 12→1.8 V plus on-die FIVR) at the same load reaches 106.8 °C. Its lower combined efficiency and hot spots in the gap regulators make it worse.
   - The board-VR alternative would dump ~350 W into the laptop board instead (C20), where the dock doesn't reach.

@@ -267,3 +267,10 @@ Rule: V1 wording is canon wherever a route can back it. Only real-world factual 
 - **2DKR = 9.6 mm²** (sized from V1 parts in the floorplan). The V1 "~4 mm²" was a placeholder. Use 9.6 mm² in V2.
 - **Thread Director and IPU 8.2 move to 06E in V2** (Francis approved). Both leave the 14A-E tile list in V2. They stay on V1 pages as written.
 - **IPU era wording and nm labels**: waiting on the coordinator's ruling. Exact V1 quotes and options are in the coordinator message for this round.
+
+### 12.7 Coordinator rulings, round 3 (Dec 15)
+
+- **IPU era wording retired.** The IPU moves to 06E in V2, so the 14A-E line "Intel 14A-E (Lunar Lake / Meteor Lake era)" (`Intel/Eventide/Tile/IPU/index.html`) is retired. Record that real Meteor Lake and Lunar Lake IPUs sat on TSMC N6 and N3B-era SoC tiles, so V1's claim was a slip.
+- **V1 pages are not edited now.** V2 uses 9.6 mm² for 2DKR. V1 pages get updated when the V2 pages are written.
+- **nm label added.** 14A-E = "1.4nm-class", matching Intel's real 14A naming, alongside 0.4 nm (04A) and 0.6 nm (06E).
+- **Thread Director node = 06E in V2** (Francis approved). This supersedes both V1 statements (the Eventide card's "14A-E (scheduler logic)" and the ThreadDirector page's silence on the scheduler node).

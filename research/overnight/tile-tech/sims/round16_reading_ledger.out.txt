@@ -1,0 +1,16 @@
+block                        V1 / baseline  with proposals
+1 LPE Darkmont core active        0.180           0.090   [V1 0.18 (min/core) | Whisper NTV E1 x0.48 (C17)]
+LPNPU                             0.300           0.030   [V1 '<0.3W Idle' | LPNPU retention; GNA analog FE + spiking lane watch (N5/N7, C61) (A 0.03)]
+Thread Director                   2.500           0.080   [V1 '~2-3W Typical' (2.5) | R15-1 root + LP Island director event-driven (C73)]
+IPU                               0.300           0.005   [V1 '0.3 W (standby)' | camera off; eSRAM as IGZO (R2-IPU-1, C42) (A 5 mW)]
+Killer S1 idle                    0.050           0.050   [V1 '<50 mW' | same]
+SONAR                             0.010           0.010   [V1 '<10 mW' | same]
+Klangkerne                        0.002           0.002   [V1 1.8 mW | same]
+GNA                               0.001           0.001   [V1 '<1 mW' | same]
+ZAM 2 TB self-refresh             1.290           0.129   [not in V1; floorplan 0.161 W x8 | 06E-M >=10x retention (R4-4, C18/C29)]
+Kache                             0.000           0.005   [not in V1 (A SRAM 4 GB retention 4.1 W) | IGZO tiers kept, hot tier flushed (K4, C45)]
+Fabric                            0.000           0.007   [decided LP-only dark mode | Ember Link copper control (C52) + comb seed F5 (C64)]
+Display/2DKR at 0 Hz              0.000           0.000   [~0 | same]
+TOTAL (Druid power-cut)            4.63            0.41   vs V1 0.8 W
+TOTAL (hub Druid 3 W floor)        7.63            3.41
+Note: Kache SRAM line excluded from V1 baseline (V1 never budgets it); with SRAM retention baseline would be +4.1 W more.

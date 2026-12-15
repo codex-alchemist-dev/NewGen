@@ -1,0 +1,16 @@
+{
+ "w2_chilled": {
+  "total_W": 1968.1,
+  "peak_C": 99.9,
+  "min_C": 34.3,
+  "base_peak_C": 99.7,
+  "gpu_max": 87.6,
+  "compute_max": 99.9,
+  "zam_max": 92.7,
+  "kache_top_max": 86.0,
+  "lpisland_max": 79.4,
+  "memctrl_max": 59.1,
+  "zam_stacks_W": 196.0,
+  "memctrl_W": 96.8
+ }
+}

@@ -281,7 +281,7 @@
   },
   "threaddirector": {
    "name": "Thread Director",
-   "node": "04A",
+   "node": "06E",
    "count": 1,
    "aspect": 1.0,
    "color": "#0068B5",
@@ -303,7 +303,8 @@
     "compute",
     "lpisland",
     "lpnpu"
-   ]
+   ],
+   "node_note": "04A -> 06E (Francis decision card, Dec 15 node rethink)"
   },
   "bionzxr": {
    "name": "QuickSync BionzXR (8 cores)",
@@ -512,7 +513,7 @@
   },
   "ipu": {
    "name": "IPU 8.2 (201 MP)",
-   "node": "14A-E",
+   "node": "06E",
    "count": 1,
    "aspect": 1.2,
    "color": "#E8A0BF",
@@ -531,7 +532,8 @@
    "overhead": 1.1,
    "neighbours": [
     "bionzxr"
-   ]
+   ],
+   "node_note": "14A-E -> 06E (Francis decision card, Dec 15 node rethink); paired with BionzXR"
   },
   "mfx": {
    "name": "MFX QuickSync (LP)",

@@ -258,3 +258,12 @@ The smaller package puts ZAM closer to the GPUs: 128.8 °C at 2,000 W on the nor
 | 2,000 W, chilled dock loop | 99.9 | 87.6 | 99.9 | **92.7** |
 
 Tile/node table for the coordinator's node re-think: `out/tile-node-table.md`. Files: `out/round9/`.
+
+## 17. Round 10 (Dec 15): node rule applied
+
+The node rule (Francis's decision card, coordinator reasoning):
+- **04A:** busy compute (compute tiles, E1080 logic, HNPU), plus Kache Kore, kept on 04A so it fits the reticle.
+- **06E:** always-on or mid-load logic (LP Island, Druid, LPNPU, BionzXR, and now the **Thread Director**, moved from 04A, and the **IPU 8.2**, moved from 14A-E). The E1080's SRAM base die is also 06E.
+- **14A-E:** analog-, RF- and PHY-heavy tiles (I/O, Display, Killer S1, PSM, MFX, GNA, 2DKR, Klangkerne), plus the **memory controller**, which is 82% PHY.
+
+Effects: the IPU shrinks from 30.1 to 8.7 mm² (3.2 × 2.7 mm) and stays beside BionzXR as an imaging pair. The Thread Director stays at the 4 mm² minimum tile. Watts are unchanged, as instructed. The package is still 58.1 × 71.3 mm. HotSpot matches round 9 to within 0.1 °C: 80.6 / 87.7 °C at 175 W, 138.7 °C at 2 kW, and ZAM at 92.7 °C on the chilled loop. Files: `out/round10/`.

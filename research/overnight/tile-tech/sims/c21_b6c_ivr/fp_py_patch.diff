@@ -1,0 +1,13 @@
+--- /mnt/project-files/eventide-floorplan/fp.py	2026-12-15 14:23:11.857227000 +0000
++++ fp.py	2026-12-15 19:53:03.537999865 +0000
+@@ -559,6 +559,10 @@
+     for b in cand["base"]:
+         if b["tid"] == "kachekore": add("p_" + b["name"], scen["kachekore"])
+         if b["tid"] == "grfl4": add("p_" + b["name"], scen["grfl4_each"] + scen["kachekore"] * b.get("kache_share", 0))
++    _pw = scen.get("ivr_periph_W", 0.0)   # [tile-tech C21] stage-1 package regulators in the base-layer gaps
++    if _pw:
++        _fab = [u for u in base if u["name"].startswith("p_fab")]; _fa = sum(u["w"] * u["h"] for u in _fab)
++        for u in _fab: add(u["name"], _pw * u["w"] * u["h"] / _fa)
+     if pz: add("p_photonic", scen["fabric_base"])   # Foveros 2.0 photonic E/O + lasers in the coolest edge zone
+     else:
+         fab = [u for u in base if u["name"].startswith("p_fab")]; fa = sum(u["w"] * u["h"] for u in fab)

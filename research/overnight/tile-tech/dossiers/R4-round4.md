@@ -37,4 +37,10 @@
   - 48 V vertical power delivery in data-centre accelerators (Vicor/Google).
   - GaN or stacked-capacitor IVR research (ISSCC).
 - **Numbers:** at 12 V the package carries ~190 A (3.8% of balls, ~2 W path loss).
+- **Heat check (C21, HotSpot on locked B6c, canon VC-fin dock):** regulator loss is real package heat, so it was simulated.
+  - A single stage at 88% puts ~227 W into the package: peak 102.0 °C against 94.7 °C base, inside Tj 105.
+  - At 85% the peak is 104.1 °C, marginal.
+  - Two-stage (package 12→1.8 V plus on-die FIVR) at the same load reaches 106.8 °C. Its lower combined efficiency and hot spots in the gap regulators make it worse.
+  - The board-VR alternative would dump ~350 W into the laptop board instead (C20), where the dock doesn't reach.
+- **Refined proposal:** single-stage on-package IVR, efficiency target ≥88%. HWTD counts regulator heat inside the 2 kW package envelope. Two-stage only with that cap (96.6 °C at ~1.68 kW of silicon load).
 - **Verdict: PROPOSED (strong).** It fills a layer V1 doesn't specify. It doesn't change any V1 line.

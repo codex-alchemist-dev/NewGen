@@ -1,0 +1,493 @@
+L001 
+L002 Thread Director — Eventide Deep Dive
+L003 ← Back to Overview
+L004 Dedicated Scheduler Silicon · Hardware Thread Director · AFFINITY™
+L005 Intelligence That
+L006 Never Waits.
+L007  The Hardware Thread Director is not a software scheduler. It is 
+L008 dedicated silicon
+L009  —
+L010  a purpose-built arbitration engine woven into the FOveros 2.0 photonic fabric, orchestrating
+L011  Eventide's 5-class heterogeneous architecture at sub-100ns latency. And through
+L012 AFFINITY™
+L013 , that same engine gives one physical chip many identities: the exact same
+L014  silicon that sips 
+L015 0.5W
+L016  on a park bench becomes a 
+L017 2,000W
+L018  monster in
+L019  its dock — without ever feeling like a different machine.
+L020 Dedicated Tile
+L021 Sub-100ns
+L022 5-Class Scheduling
+L023 LPNPU + GNA Co-Pilots
+L024 AFFINITY™ 0.5W → 2,000W
+L025 <100ns
+L026 Decision Latency
+L027 4,000×
+L028 AFFINITY Power Envelope
+L029 5
+L030 Core Classes Managed
+L031 372
+L032 CPU Cores Orchestrated
+L033 The Problem With Software
+L034 A Scheduler Tick Is
+L035 An Eternity.
+L036  An OS scheduler wakes up roughly every millisecond. By the time it decides "move this thread to an
+L037  efficiency core," the frame has already rendered, the packet has already landed, and a performance
+L038  core burned power it never needed to spend. Software also can't see tiles — it counts cores, not
+L039 which piece of silicon
+L040  they live on. The Thread Director intercepts at the cache and
+L041  dispatch level, where decisions land 
+L042 1,000–10,000× faster
+L043  than any scheduler tick —
+L044  and where an entire GPU tile can be power-gated the instant work shifts away from it.
+L045 Decision Type
+L046 Latency
+L047 Mechanism
+L048 Packet steering (Killer S1 fabric)
+L049 <1 ns
+L050 Real-time demux inside the controller fabric
+L051 Core wake / sleep
+L052 1–10 ns
+L053 Direct cache-coherency signal — no OS in the loop
+L054 Frequency & voltage scale
+L055 10–100 ns
+L056 PMIC pre-programmed from predicted load
+L057 GPU path swap (Druid ↔ 2D Kanvas)
+L058 100–500 ns
+L059 Frame-end detection, display tile redirect
+L060 Full tile power-gate (FOveros 2.0)
+L061 <1 µs
+L062 Hardware rail cut; dark photonic links leak nothing
+L063 OS scheduler tick (reference)
+L064 ~1,000,000 ns
+L065 Software timer interrupt, fairness pass, migration
+L066 5-Class Heterogeneous Architecture
+L067 Five Core Classes.
+L068 One Unified Intelligence.
+L069  Eventide is the most segmented x86 design in history — five core classes across two process nodes,
+L070  each tuned to a distinct performance-per-watt envelope. No OS on Earth can arbitrate that in
+L071  software at frame speed. The Thread Director monitors all five classes simultaneously and dispatches
+L072  to whichever core physics favors 
+L073 right now
+L074 .
+L075 Ultra High Performance
+L076 UHP · Solar Eclipse
+L077  Flagship P-cores on Intel 04A. Peak single-thread muscle for latency-critical work. Thread
+L078  Director targets UHP for burst compute, game physics, and V8 HyperBOOST sequencing.
+L079 32 cores (4×8-core tiles) · 10 GHz HyperBOOST
+L080 Data Path
+L081 DP · Sunset Cove
+L082  Balanced P-cores with SMT for sustained multi-threaded throughput. Thread Director routes
+L083  parallel compute, compilation, and data processing here.
+L084 24 cores · 5.2 GHz max turbo
+L085 Spatial Processing Engine
+L086 SPE · Venusmont
+L087  Ultra-dense E-cores for massive parallelism. Thread Director dispatches SPE when a workload
+L088  wants hundreds of threads — rendering, encoding, server-class fan-out.
+L089 288+ cores · Intel 04A · 9-core clusters
+L090 Ultra High Efficiency
+L091 UHE · Lunar Eclipse
+L092  Efficiency-first cores on Intel 06E. Background tasks and light interactive work land here,
+L093  preserving thermal headroom for the performance tiles.
+L094 16 cores · Intel 06E · Low power
+L095 Low Power Execution
+L096 LPE · Darkmont
+L097  Always-on LP Island cores. Thread Director keeps LPE alive through standby for wake-on-voice
+L098  and background upkeep — without ever waking a compute tile.
+L099 16 cores · Intel 06E · Always-on
+L100 Sixth Thread Class · GPU-Coupled RT / BVH Dispatch
+L101 A Sixth Class.
+L102 MESH/BVH.
+L103  The five classes above are physical core types. 
+L104 MESH/BVH
+L105  is a dispatch class, not a sixth core
+L106  — it routes ray-tracing acceleration-structure work onto
+L107  existing cores, in two stages with different latency profiles. RTU5 performs only ray–AABB and
+L108  ray–triangle intersection; it never builds trees. Building, resorting, and refitting the BVH is a
+L109  CPU-class problem, and Thread Director splits it rather than dumping both halves on one core class.
+L110 Stage 1 · Critical Path
+L111 Top-Tree Rebuild / Resort
+L112  Gates RTU5 dispatch — wants IPC and clock, not core count. Routed to
+L113 DP · Sunset Cove
+L114  under
+L115  Performance / Unleashed AFFINITY. When DP/UHP are power-gated off under Balanced / Efficiency
+L116  AFFINITY, it falls back to 
+L117 UHE · Lunar
+L118  Eclipse
+L119 . The target follows the active AFFINITY profile — an extension of Thread
+L120  Director's existing profile-aware dispatch, not a new mechanism.
+L121 DP → UHE fallback · AFFINITY-selected
+L122 Stage 2 · Bulk Parallel
+L123 Leaf-Level Bounding-Box Refit
+L124  Thousands of independent per-object updates for skinned / deforming geometry — no single leaf
+L125  task is latency-sensitive, only aggregate completion before the frame deadline. Routed to idle
+L126 SPE · Venusmont
+L127  where present; on
+L128  tiers without SPE it falls back to idle 
+L129 LPE ·
+L130  Darkmont
+L131 . Feature-uniform, quantity-scaled — same behavior on every tier, just less
+L132  parallel throughput lower down.
+L133 SPE → LPE fallback · never SPE-exclusive
+L134  Completed nodes stream into Kache Kore over Foveros 2.0 — zero-copy, sub-8ns, no PCIe-equivalent round
+L135  trip — where RTU5 reads them for intersection. Because Stage 2 is never SPE-exclusive, MESH/BVH behaves
+L136  identically whether the die is a Core 500 with no Compute Tile, a Core i500 with a Compute Tile but no
+L137  SPE, or a full Core Xeon 500: 
+L138 same two-stage routing,
+L139  fewer parallel lanes lower down the stack
+L140 .
+L141 GPU Extension of Intel APO · Dynamic Tuning Technology
+L142 Per-Title Tuning,
+L143 Now On The GPU.
+L144  Intel Application Optimization — part of Dynamic Tuning Technology, working alongside Thread Director —
+L145  currently tunes only CPU thread scheduling per title.
+L146 XeAPO extends the same per-title profile system to GPU
+L147  dispatch
+L148 : Kachelraster bin size, VRS 3.0 aggressiveness, SBP / KPA cache-residency policy, and
+L149  wavefront occupancy targets. It runs through the same
+L150 LPNPU predictive co-pilot
+L151  that already drives
+L152  Thread Director's predictive dispatch — not a separate system, not new hardware.
+L153 Kachelraster bin size
+L154 VRS 3.0 aggressiveness
+L155 SBP / KPA residency policy
+L156 Wavefront occupancy targets
+L157 Same LPNPU co-pilot
+L158 Silicon Placement
+L159 Hardware Arbitration Architecture
+L160  The Thread Director lives inside the FOveros 2.0 interconnect fabric — a smart mux/demux layer
+L161  between cache, cores, GPU command queues, and I/O. It receives telemetry from every tile and
+L162  makes dispatch decisions 
+L163 before the OS scheduler even sees a runnable thread
+L164 .
+L165 UHP Cores (Solar Eclipse)
+L166 DP Cores (Sunset Cove)
+L167 SPE Cores (Venusmont)
+L168 UHE Cores (Lunar Eclipse)
+L169 LPE Cores (Darkmont)
+L170 →
+L171 Thread
+L172 Director
+L173 Tile
+L174 ←
+L175 Thermal Monitor Mesh
+L176 LPNPU Co-Pilot · GNA Assist
+L177 AFFINITY™ Power Contract
+L178 GPU / NPU Escalation
+L179 FOveros 2.0 Photonic Bus
+L180 Continuous Decision Loop
+L181 Hardware Scheduling Pipeline
+L182  Thread Director runs a continuous, fully hardware-resident arbitration loop. Every step executes in
+L183  silicon with deterministic latency — the OS is a partner, never a bottleneck.
+L184 01
+L185 Thread Classification
+L186  Monitor instruction mix, branch behavior, and memory access profiles for every runnable
+L187  thread. Classify as latency-bound, throughput-bound, or memory-bound — per cache line,
+L188  per frame, per packet.
+L189 02
+L190 LPNPU / GNA Prediction
+L191  The LPNPU co-pilot runs Intel's on-chip workload prediction model; the GNA continuously
+L192  pre-filters low-rate telemetry streams for it at microwatt cost. Together they predict
+L193  what's coming 
+L194 before
+L195  it becomes runnable.
+L196 03
+L197 Thermal, Power & AFFINITY Check
+L198  Query per-core thermal headroom and the active AFFINITY™ contract. The same thread gets a
+L199  different answer on battery than in the dock — and the check costs nanoseconds, not ticks.
+L200 04
+L201 Core Selection & Dispatch
+L202  Select the optimal core class, signal the OS with a dispatch hint, and pre-stage frequency,
+L203  voltage, and cache state so the core is already at speed when the thread arrives.
+L204 05
+L205 Observe, Learn, Migrate
+L206  Watch execution in real time. If a thread's character changes — compute-bound turns
+L207  I/O-bound — migrate it and remember the lesson. The prediction model updates from every
+L208  observed run, so the chip gets smarter the longer you use it.
+L209 Seeing The Future
+L210 Prediction, Not Reaction.
+L211  A reactive scheduler is always one frame late. Thread Director front-runs the workload through four
+L212  independent prediction channels — so cores are awake, scaled, and cache-warm the moment work lands.
+L213 GPU Channel
+L214 Frame Classification
+L215  Five 2D-only frames in a row? 2D Kanvas is pre-warmed and Druid stays dark. Complex shaders
+L216  detected last frame? Druid DVFS is pre-scaled before the next command buffer arrives.
+L217 CPU Channel
+L218 Hint & History Learning
+L219  Apps and the OS can annotate threads ("latency-sensitive", "background"). Thread Director
+L220  honors the hints, then refines them against observed behavior — a feedback loop between
+L221  software intent and silicon reality.
+L222 Network Channel
+L223 Flow Analysis
+L224  SYN/ACK cadence flags interactive traffic; large TCP windows flag bulk transfers. Killer S1
+L225  packet steering happens in-fabric, with latency-sensitive flows routed to the fastest path.
+L226 Power Channel
+L227 Budget Awareness
+L228  Near the thermal ceiling, arbitration turns conservative before throttling can happen. Under
+L229  an efficiency AFFINITY, wake requests for big cores are simply denied — politely, in hardware.
+L230 AI-Assisted Dispatch
+L231 LPNPU Co-Pilot Mode
+L232 Why a scheduler needs an NPU
+L233  Eventide has a hardware accelerator for 
+L234 everything
+L235  — 3D on Druid and
+L236  Elementalist, 2D on Kanvas, media on MFX, imaging on IPU and BionzXR, audio on Klangkerne,
+L237  AI on HNPU. That's the whole point of the tile architecture. But it creates a scheduling
+L238  problem no OS was built for: every task now has half a dozen 
+L239 valid
+L240  homes.
+L241  That's why the Thread Director was designed from day one to work with the
+L242 LPNPU (88 TOPS, <1.4W, always-on)
+L243  and the 
+L244 GNA
+L245 . The LPNPU
+L246  runs Intel's on-chip workload prediction model, classifying upcoming instruction patterns and
+L247  feeding pre-routing signals to the Thread Director. The GNA handles continuous, microwatt-class
+L248  signal classification — telemetry, audio events, sensor streams — so prediction never sleeps
+L249  even when the LPNPU does.
+L250  The result is 
+L251 proactive core preparation
+L252 : frequency scaling, voltage
+L253  adjustment, and cache pre-warming before threads become runnable — and a model that adapts
+L254  to how 
+L255 you
+L256  use the machine, no tuning required.
+L257 Co-Pilot Benefits
+L258 Sub-100ns Dispatch Advantage
+L259 Pre-staging eliminates OS scheduler latency entirely
+L260 Predictive Core Preparation
+L261 Frequency and voltage targets set before the thread arrives
+L262 Behavioral Learning
+L263 Adapts to user patterns without manual configuration
+L264 Thermal Foresight
+L265 Avoids violations through prediction, not reaction
+L266 Always-On Supervision
+L267 GNA keeps watch at microwatt cost while tiles sleep
+L268 System AFFINITY™ · Hardware-Enforced Power Identity
+L269 One Chip.
+L270 Every Identity.
+L271  AFFINITY™ is the contract between the OS, the Thread Director, and every tile on the package:
+L272 what kind of machine are we right now?
+L273  Profiles are 
+L274 dynamic
+L275  — generated
+L276  and refined in real time by the HW-TD and the LPNPU — and simultaneously
+L277 user-choosable
+L278  on NewGen's custom OS. The AI proposes, observes, and adapts;
+L279  the human overrides, pins, and tailors. Both hands on the wheel.
+L280  And AFFINITY is context-aware at the physical level: the machine carries 
+L281 a completely
+L282  different set of profiles
+L283  depending on how it's powered. Unplug, and the ceiling drops
+L284  silently. Dock, and an entirely new tier of the chip unlocks.
+L285 Three Power Contexts. Three Profile Sets.
+L286 Context 01 · Untethered
+L287 ON BATTERY
+L288 0.5W – 45W envelope
+L289 SUPERSAVER
+L290 0.5 – 5W
+L291 CASUAL
+L292 1 – 12W
+L293 BALANCED (capped)
+L294 15 – 45W
+L295  LP Island first. Compute tile dark, E1080 tiles dark, 2D Kanvas owns the display path.
+L296  Every SKU — including the biggest Xeon 9 — can live here.
+L297 Context 02 · Tethered
+L298 ON ADAPTER
+L299 15W – 175W envelope
+L300 BALANCED
+L301 15 – 45W
+L302 PERFORMANCE
+L303 55 – 175W
+L304 Efficiency set
+L305 Still available
+L306  Wall power raises the ceiling: full turbo residency, more GPU tiles, sustained
+L307  all-core work. The battery profile set remains one tap away.
+L308 Context 03 · Docked
+L309 IN THE DOCK
+L310 Up to 2,000W envelope
+L311 PERFORMANCE+
+L312 175 – 300W
+L313 UNLEASHED
+L314 Up to 2,000W
+L315 V8 HyperBOOST
+L316 Enabled
+L317  A specialized cooling + power-delivery dock feeds the package directly — up to
+L318  2,000W on the top Core™ Xeon® 9. All cores, all four E1080 tiles, no compromises.
+L319 ⚡ HIGH-END SKUs · DOCK PROVIDES POWER + LIQUID-ASSISTED COOLING · X9-599HKX REACHES FULL 2,000W
+L320 The 4,000× Envelope — Same Physical Silicon
+L321 AFFINITY™ Operating Envelopes · Core™ Xeon® 9 599HKX · Logarithmic Watts
+L322 Not A Throttle. A Philosophy.
+L323  Anyone can clamp a TDP and call it a power profile. AFFINITY™ is different:
+L324 it optimizes for how the machine feels, not just what it draws
+L325 . At 0.5W the cursor still
+L326  glides, scrolling still lands every event, audio never crackles — because OS, hardware, and
+L327  software are tuned as one system, with the Thread Director enforcing interactivity first and
+L328  spending watts only where a human would notice their absence.
+L329 🔌
+L330 True Tile Power-Cut
+L331  FOveros 2.0 doesn't clock-gate idle tiles — it 
+L332 cuts their power entirely
+L333 .
+L334  And because the interconnects are fiber-optic, a dark link leaks nothing. No standby
+L335  current, no residual burn. Off means off.
+L336 🖥️
+L337 Refresh On Demand
+L338  The display pipeline drops below the industry's 1Hz floor — to 
+L339 zero
+L340 .
+L341  The panel simply does not refresh until content changes. A static page costs the display
+L342  engine nothing at all.
+L343 ⏸️
+L344 The OS Stops Ticking
+L345  On NewGen's custom OS, the kernel itself goes fully tickless: between events the system
+L346 literally stops
+L347 , with the GNA standing watch. The next input resumes it
+L348  so fast the pause never existed.
+L349 🎨
+L350 Smoothness-First Arbitration
+L351  Under any envelope, UI threads outrank everything. 2D Kanvas composites scrolling while
+L352  the GPUs sleep, and 
+L353 input latency is a budget line the Thread Director refuses to
+L354  cut
+L355  — at 0.5W or 2,000W.
+L356 A Day In The Life · Core™ Xeon® 9 599HKX
+L357 Battery · Supersaver
+L358 0.8W
+L359 Reading on the train
+L360  LPE cores only. Screen at 0Hz between page turns. Compute tile, E1080s, and Druid all
+L361  power-cut. The OS ticks only when you do.
+L362 →
+L363 Battery · Casual
+L364 6W
+L365 Video call + notes
+L366  UHE cores wake, MFX decodes, IPU cleans up the camera feed, Klangkerne owns audio.
+L367  Still no compute tile. Still perfectly smooth.
+L368 →
+L369 Adapter · Performance
+L370 120W
+L371 Full workstation build
+L372  DP and SPE fan out across the compile; UHP takes the linker's critical path. LP Island
+L373  keeps the desktop responsive throughout.
+L374 →
+L375 Dock · Unleashed
+L376 1,850W
+L377 Overnight path-traced render
+L378  All 372 cores. All four E1080 tiles. V8 HyperBOOST sequencing at 10 GHz. The dock pours
+L379  in power and pulls out heat — same chip as the train ride.
+L380 Silicon vs Software
+L381 Hardware vs. Software Scheduling
+L382 Capability
+L383 HW Thread Director
+L384 OS Scheduler
+L385 Decision Latency
+L386 <100ns
+L387 ~10-50μs
+L388 Core Class Awareness
+L389 ✓
+L390 ✓
+L391 Tile-Level Power Cut (FOveros 2.0)
+L392 ✓
+L393 ✗
+L394 Real-Time Thermal Monitoring
+L395 ✓
+L396 ✗
+L397 Predictive AI Co-Pilot (LPNPU + GNA)
+L398 ✓
+L399 ✗
+L400 Pre-Thread Frequency Scaling
+L401 ✓
+L402 ✗
+L403 AFFINITY™ Contract Enforcement
+L404 ✓
+L405 ✗
+L406 Display Refresh-On-Demand Coordination
+L407 ✓
+L408 ✗
+L409 V8 HyperBOOST Coordination
+L410 ✓
+L411 ✗
+L412 GPU/NPU Escalation
+L413 ✓
+L414 ✗
+L415 Measured Impact
+L416 Performance Benefits
+L417  Hardware arbitration pays measurable dividends: higher performance per watt, sustained clocks under
+L418  thermal load, and power draw that tracks the workload instead of lagging behind it.
+L419 PERFORMANCE PER WATT · SUSTAINED WORKLOAD
+L420 SUSTAINED PERFORMANCE · THERMAL THROTTLING AVOIDANCE
+L421 POWER USAGE · DYNAMIC WORKLOAD RESPONSE (LOW POWER AFFINITY)
+L422 +48%
+L423 Average PPW Improvement
+L424 Across mixed workloads with intelligent core selection
+L425 97%
+L426 Performance Retention
+L427 Sustained over 2+ minutes under thermal load
+L428 34%
+L429 Throttling Reduction
+L430 Proactive thermal management vs reactive throttling
+L431 <100ns
+L432 Decision Overhead
+L433 500× faster than OS scheduler context switches
+L434 Feature Matrix
+L435 Core Capabilities
+L436 ⚡
+L437 5-Class Core Arbitration
+L438  Real-time selection between UHP, DP, SPE, UHE, and LPE based on workload profile, thermal
+L439  budget, and system state. Hardware-native decisions with no OS involvement.
+L440 ⚖️
+L441 AFFINITY™ Enforcement
+L442  The active power identity is enforced in silicon: wake vetoes, envelope caps, and profile
+L443  transitions land in sub-millisecond time — dynamic by AI, overridable by you.
+L444 🔥
+L445 Thermal Budget Management
+L446  Continuous per-core thermal telemetry with predictive headroom analysis. Threads route away
+L447  from hot silicon before throttling can ever begin.
+L448 🎯
+L449 V8 HyperBOOST Sequencing
+L450  Coordinates UHP octets in the Ford Mustang V8 offset firing order, pre-scheduling burst
+L451  windows to sustain effective 10 GHz throughput inside the thermal budget.
+L452 🧠
+L453 GPU/NPU Escalation
+L454  Detects workloads better served by an accelerator and escalates to Arc E1080, Druid,
+L455  2D Kanvas, HNPU, or LPNPU — without a driver round-trip.
+L456 💤
+L457 Tile Sleep / Wake Orchestration
+L458  Full power-cut of idle tiles in microseconds, proactive wake from LPNPU predictions.
+L459  Dark fiber-optic links leak nothing while tiles sleep.
+L460 🌙
+L461 System Quiescence
+L462  Coordinates refresh-on-demand (0Hz display) and the tickless OS idle state — the whole
+L463  machine goes still between events, and wakes before you notice it was gone.
+L464 📊
+L465 Performance Telemetry
+L466  Real-time instruction profiling, branch accuracy, and bandwidth monitoring — streamed to the
+L467  LPNPU for continuous learning and adaptation.
+L468 Data Sheet
+L469 Technical Specifications
+L470 Tile Type
+L471 Dedicated Scheduler (in-fabric)
+L472 Process Node
+L473 Intel 04A
+L474 Decision Latency
+L475 <100 nanoseconds
+L476 Core Classes
+L477 5 (UHP/DP/SPE/UHE/LPE)
+L478 GPU Dispatch Class
+L479 MESH/BVH · 2-stage (DP/UHE → SPE/LPE)
+L480 Per-Title GPU Tuning
+L481 XeAPO (via LPNPU co-pilot)
+L482 Co-Pilots
+L483 LPNPU (88 TOPS) + GNA
+L484 AFFINITY™ Contexts
+L485 Battery / Adapter / Dock
+L486 AFFINITY™ Envelope
+L487 0.5W – 2,000W (SKU-dependent)
+L488 Interconnect
+L489 FOveros 2.0 Photonic
+L490 Thermal Monitoring
+L491 Per-Core Real-Time
+L492 Power Draw
+L493 ~2-3W Typical

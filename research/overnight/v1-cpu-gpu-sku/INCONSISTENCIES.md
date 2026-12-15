@@ -68,3 +68,15 @@ Each row: what conflicts, and where each side says it. "Impact" = how much it wo
 - L19 Generator header says "58-SKU catalog"; there are 107.
 - L20 Druid page: D390 "no shutdown" power state vs "GPU-switch Safe (instant on/off)".
 - L21 X9-598HK is cheaper and lower-power (Performance 129 W, $8,080) than X9-597HX (146 W, $8,680) though HK is the unlocked tier.
+
+## Thread Director / AFFINITY pass (details in `technology/thread-director-affinity.md`)
+
+- TD-1 (High) X9 core total: TD page "372 CPU Cores Orchestrated" / "All 372 cores" vs its own class list and generator = 376.
+- TD-2 (High) MESH/BVH claims to run identically on Core i500, falling back to UHE/LPE; Core i500 has no UHE, LPE or LP Island.
+- TD-4 (High) Thread Director node: TD page + tile-catalog "Intel 04A" vs overview "Intel 14A-E (scheduler logic)".
+- TD-5 (Medium) LPNPU co-pilot and "every SKU can live" in LP-Island-first battery mode vs Core i500 (no LPNPU, no LP Island).
+- TD-6 (Medium) Adapter ceiling 175 W vs generator X9-599HKX Performance 176 W.
+- TD-7 (Medium) Performance band: TD page 55–175 W vs overview 55–95 W.
+- TD-9 (Medium) GPU tiles per profile: overview "1 tile" (Balanced) / "1–2 tiles" (Performance) vs SKU grid all Idle / all Active.
+- TD-10 (Medium) Profile roster: TD page adds "Casual" (battery, 1–12 W) and "Performance+" (dock, 175–300 W); everywhere else five profiles.
+- TD-3, TD-8, TD-11, TD-12 (Low): A3 has no UHE for Stage 1 fallback; 344 vs 352 TOPS sums; Supersaver "LPE only" vs "UHE/LPE idle-parked"; overview "Typical TDP" bands miss most per-SKU watts.

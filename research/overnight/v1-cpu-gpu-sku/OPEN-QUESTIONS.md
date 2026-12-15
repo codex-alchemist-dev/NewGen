@@ -45,3 +45,10 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 30. **Unleashed** (M15): only for parts with Elementalist/V8, or any unlocked part?
 31. **Xeon form factor** (M18): mobile, socketed workstation (1S–8S, UPI), or both?
 32. **Suffix reference** (L10): drop bare "X", add "T"?
+
+## Thread Director / AFFINITY
+33. **X9 core count** (TD-1): 376 (generator) or 372 (TD page)?
+34. **TD node** (TD-4): 04A or 14A-E?
+35. **Performance+ and Casual** (TD-10): real profiles, or TD-page-only wording?
+36. **Core i500 scheduling** (TD-2, TD-5): how do MESH/BVH and the LPNPU co-pilot work without LP Island or LPNPU?
+37. **AFFINITY bands** (TD-7, TD-12): are the overview's "Typical TDP" bands X9-only?

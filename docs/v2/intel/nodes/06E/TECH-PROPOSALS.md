@@ -6,21 +6,7 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 
 ---
 
-## 1. Balanced Inversa (hysteresis-free)
-
-**Mechanism.** The ferroelectric capacitance and the semiconductor's depletion capacitance are sized to match. When they match, the two polarization states give one threshold instead of two, and the hysteresis loop closes. The gate then switches steeply in both directions without a memory state. Matching is set per device, so the transistor works across temperature and process spread.
-
-**Numbers.**
-- Matching condition, as stated in the source: the semiconductor capacitance is modelled to match the ferroelectric capacitance, giving ΔVT = VT at −VT,rev ≈ 0.
-- Source's optimum for a fin structure: H = 19.3 nm (trench: 24.3 nm), with AV > 50. Fin spacing of 30 nm gives matching with AV > 30.
-- Source's subthreshold swing: about 47% better than a conventional FinFET at H_FinFET/W_FinFET ≈ 3.
-- For 06E, the GAA nanosheet geometry differs from the fin, so the matched height must be re-derived for the 06E stack. The number is not carried over.
-
-**Based on.** Hysteresis-free negative-capacitance FinFET design with matched semiconductor and ferroelectric capacitance (Springer, Semiconductor Science and Technology, 2021, DOI 10.1007/s10825-021-01701-y). Negative-capacitance theory (Salahuddin and Datta, 2008).
-
-**Open.** The mechanism of the hysteresis itself is not stated in the abstract. The 06E match needs its own model. Matching across process spread needs a Monte Carlo run, which is not done.
-
-## 2. Vault Ferro (endurance and wake-up for the non-volatile flops)
+## 1. Vault Ferro (endurance and wake-up for the non-volatile flops)
 
 **Mechanism.** The flops hold state in the ferroelectric polarization. They are written only when the island goes to sleep, not on every clock, so the write count is set by sleep events, not by cycles. The HZO stack carries a CeO₂ interlayer, which stops the early breakdown and fatigue that bare HZO shows.
 
@@ -34,7 +20,7 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 
 **Open.** The 06E stack must be proven at 6 nm in a gate stack with the nanosheet. The wake-up count must be measured. The ISLPED paper gives relative figures only, so absolute backup times are not quoted.
 
-## 3. Edge Verify (near-threshold timing-error detection)
+## 2. Edge Verify (near-threshold timing-error detection)
 
 **Mechanism.** Selected flops have a shadow latch on a delayed clock. When a late signal changes the value, the shadow latch catches the correct value, and the core replays the affected stage. The core can then run at a voltage below the worst-case timing point, and the errors it sees are caught and corrected. Shadow latches go on a small set of critical flops, not all of them.
 
@@ -49,7 +35,7 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 
 **Open.** The replay cost for the 06E pipeline is not measured. Hold time on the shadow latch needs the 06E corner data. The error rate at the 06E efficiency voltage is not known.
 
-## 4. Island Sense Mesh (per-island sensors feeding Thread Director)
+## 3. Island Sense Mesh (per-island sensors feeding Thread Director)
 
 **Mechanism.** Each always-on island carries a small set of hardware sensors: supply voltage, temperature, activity counter, and a critical-path replica delay. The sensors sample into the LPNPU at a fixed interval, and the Thread Director reads the result when it places threads. Placement can then account for the island's real headroom (droop, heat, and speed) instead of a fixed class map.
 
@@ -66,17 +52,17 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 
 ## Extra for 06E use cases (beyond V1)
 
-### 5. Warm Predictor Vault (predictor state kept across sleep)
+### 4. Warm Predictor Vault (predictor state kept across sleep)
 
 **Mechanism.** Branch predictor tables are saved into ferroelectric cells when an island sleeps and restored on wake. A core that resumes from sleep does not start cold, so the first thousands of branches are not mispredicted by empty tables.
 
 **Numbers.** Not yet measured. The gem5 O3 run can measure it: warm versus cold predictor at a resume point, on the five static kernels. Cost per resume is the mispredict count times the 13-cycle penalty from the budget (line a).
 
-**Based on.** The Vault Ferro write-on-sleep model (entry 2). Ferroelectric FET flip-flops, ISLPED 2016.
+**Based on.** The Vault Ferro write-on-sleep model (entry 1). Ferroelectric FET flip-flops, ISLPED 2016.
 
 **Open.** The predictor table size, and whether the write time fits inside the sleep-entry window.
 
-### 6. Subthreshold Integer Lane (background integer work at low voltage)
+### 5. Subthreshold Integer Lane (background integer work at low voltage)
 
 **Mechanism.** One integer lane per cluster can run in the subthreshold range for background threads. Background work is slow by nature, so the lane trades speed for energy. When a thread needs more speed, it moves to the main lanes.
 
@@ -89,7 +75,6 @@ Overlap check (done before writing): V1 already specs always-on sensing and tele
 ---
 
 ## Next steps (proposed)
-- Run the gem5 warm-versus-cold predictor sweep (entry 5) once the build finishes.
-- Monte Carlo for the Balanced Inversa match (entry 1).
-- Floorplan the sensor set (entry 4) with the X9 floorplan tool.
-- Measure the replay cost for Edge Verify (entry 3).
+- Run the gem5 warm-versus-cold predictor sweep (entry 4) once the build finishes.
+- Floorplan the sensor set (entry 3) with the X9 floorplan tool.
+- Measure the replay cost for Edge Verify (entry 2).

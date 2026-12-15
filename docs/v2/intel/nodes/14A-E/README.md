@@ -301,3 +301,62 @@ Status of the open inputs and proposals, as ruled.
 **Downstream**
 - 06E sibling thread: no ZAM base die from 06E.
 - All 14A-E area figures use the non-scaling rule for PHY (82%) and the logic factor for the remaining logic.
+
+## 14. Credibility pack (round 5, Dec 15)
+
+Scope: 14A-E stays Intel's real node. The aim is credibility, not new numbers. Every item is precedent-based or labelled.
+
+### 14.1 V1 claims ledger
+
+Format: V1 quote (file) | Intel public source | Gap.
+
+1. "Intel 14A-E Extended Mature Node" / "Battle-proven 14A for cost-optimal, reliable ancillary tiles" (`Intel/Eventide/index.html`) | 14A: risk production 2027 (Tom's, Intel roadmap) | **Gap:** "battle-proven" cannot apply to a node not yet in risk production.
+2. "Process generation 14A architecture, extended yield variant (14A-E)" (index) | 14A-E: +5% performance over 14A, 2027 (Kelleher, SPIE 2024, via Wccftech) | "yield variant" has no Intel source.
+3. "RibbonFET generation 3rd-gen RibbonFET with Backside Power Delivery" (index) | 14A: "RibbonFET 2", four stacked nanosheets (Tom's); backside = PowerDirect | **Gap:** "3rd-gen" vs Intel's "RibbonFET 2".
+4. "Extension differences: Wider design rules for higher yield; SRAMs optimized for density" (index) | none | **Gap:** no Intel statement on either.
+5. "Cost role: Most cost-efficient node on package; reduces BOM on non-critical tiles" (index) | none | Gap: NewGen claim.
+6. "Mature · High-yield baseline" (index badge) | none (a 14A defect-density headline, no figures) | Gap: no yield number.
+7. "+62% Perf/mm² vs 14A, −48% Active power vs 14A" (index, 04A card, not 14A-E) | none | Gap: no source; not a 14A-E claim.
+8. "Intel 04A · 0.4nm / Intel 06E · 0.6nm / Intel 14A-E" (index hero) | none for nm | Gap: 14A-E now "1.4nm-class" per ruling.
+9. "MFX QuickSync Low-Power on 14A-E delivers up to 35% lower power consumption than Panther Lake's previous-gen QuickSync" (`Tile/MFX`) | Intel's "up to 35% lower power" is 14A vs 18A at iso-perf (Tom's) | **Gap:** the 35% is attributed to a different comparison. Risk of mis-attribution.
+10. Chart "1.85W PTL QuickSync · 1.2W MFX QuickSync LP (Intel 14A-E) · 1.15W BionzXR" (`Tile/MFX`) | none | Gap: internal measurement, no method.
+11. "18 mm² Base die · Intel 14A-E", "2.1B transistors" (`Tile/Klangkerne`) | none | Gap: no transistor count source.
+12. "Foveros 2.0 hybrid bond at 0.4 µm pitch" / "ASSI 2.0 0.4 µm pitch" (`Tile/Klangkerne`) | Intel 18A-PT Foveros Direct: "less than 5 µm" (press) | **Gap:** about 12x finer than published. Canon, stretch target (ruling 7).
+13. "memory controllers are not frequency-bound workloads" / "14A-E efficiency process node" (`Tile/ZAM`) | none | Gap: NewGen design rationale, labelled as such.
+14. "14A-E process node for minimum leakage power and always-on viability" / "Intel 14A-E (enhanced for minimum leakage)" (`Tile/GNA`) | none | Gap: "enhanced" implies a variant Intel has not published.
+15. "Intel 14A-E (Lunar Lake / Meteor Lake era)" (`Tile/IPU`) | Lunar Lake and Meteor Lake shipped on older nodes | **Factual error.** Retired (ruling 3, round 3).
+16. "Process Node Intel 14A-E (scheduler logic)" (index) | none; ThreadDirector page puts P-cores on 04A | **Superseded:** Thread Director is 06E in V2.
+17. "2DKR · Die area ~4 mm² (Intel 14A-E)" (`GPU/2DKanvas`, index) | none | **Superseded:** 9.6 mm² (ruling 2).
+18. "<1W active · <0.1W idle · <0.3ms frame latency" (2DKanvas) | none | Gap: product claims, no method.
+19. "Lightmatter photonic fabric · unified memory" (`Tile/KillerS1`) | Lightmatter is a NewGen member; Passage is chiplet-on-optical-interposer (SemiAnalysis title) | Gap: photonic fabric is a NewGen architecture, not an Intel 14A-E feature.
+20. Killer S1 "Intel 14A-E Eventide APU package" (`Tile/KillerS1`) | none | Gap: NewGen package claim.
+21. "+54% PPW over Intel 14A", "−61% Idle leakage vs 14A" (06E card, `index`, `CPU/LunarEclipse`) | Intel 14A: >15% perf/W over 18A (Kelleher) | **Gap:** no source for the 14A comparison; the 15% figure is 14A vs 18A.
+22. "Darkmont on 06E delivers +22% IPC over ... Panther Lake's 14A node" (`CPU/Darkmont`) | Panther Lake is on Intel 18A (public) | **Factual error.** V2 says 18A (ruling 2, round 1).
+
+### 14.2 Credibility list (precedent only, citable)
+
+1. **PowerDirect backside power (14A).** Intel's second-generation backside power, delivering power to each transistor's source and drain (Tom's, 14A). Lineage: PowerVia on 18A, which cut worst-case dynamic droop about 10x against frontside delivery (Intel 18A brief).
+2. **High-NA EUV on 14A.** Expected to be the first node to use High-NA EUV (Tom's, 14A). Only the first; 14A-E EUV is "TBD" (Wccftech roadmap table).
+3. **RibbonFET 2.** Four stacked nanosheets fully surrounded by the gate, named "RibbonFET 2" for 14A (Tom's, 14A).
+4. **14A Turbo Cells.** Intel's cell variant for maximum CPU and GPU frequency (Tom's headline). **Verify the article body before citing.**
+5. **Omni MIM on 18A.** 397 fF/µm², announced (Intel 18A brief). Precedent for MIM density on the same lineage. 14A-E MIM is an assumption (ruling 6).
+6. **18A-P design-rule compatibility.** "Fully design rule compatible with Intel 18A", so IP reuses without redesign (Intel VLSI 2026 newsroom). Precedent for the "reliable derivative" approach.
+7. **18A-PT base die on Intel 3-T.** Foveros Direct hybrid bond, pitch "less than 5 µm" (press), about 9x die-to-die bandwidth density, Clearwater Forest first product (Intel 18A brief; Tom's). Precedent for a mature-node base die under denser tiers.
+8. **Analog does not scale.** "Area does not scale for analog blocks in the same way as digital"; a 100 Ω poly resistor is the same size at 28 nm as at 180 nm; an LC inductor does not shrink (Siemens EDA, SemiEngineering). Precedent for keeping PHY on a non-leading node.
+9. **14A performance.** "Over 15% performance per watt advantage over the 18A node" (Kelleher, SPIE 2024, via Wccftech). 14A-E: about +5% performance over 14A (same source).
+10. **18A vs Intel 3.** 1.3x chip density; 38% lower power at iso-performance; 18% perf/W at the same power (Intel 18A brief). The Intel track record for the lineage.
+11. **18A-P status.** Risk production, June 2026, 9% performance at iso-power or 18% lower power at iso-performance (Intel VLSI 2026 newsroom, Tom's). Shows the derivative cadence.
+
+### 14.3 Open questions for Francis (coordinator to take to him)
+
+1. **"Battle-proven 14A"**. 14A is not yet in risk production (2027). Options: A) keep V1 wording "Battle-proven 14A"; B) "Proven 18A-line process; 14A in risk production 2027"; C) "Mature, cost-optimal node" with no Intel claim. **Pick: B.** It is the accurate version and keeps the cost-optimal framing.
+2. **"Up to 35% lower power" on MFX**. Intel's 35% is 14A vs 18A. Options: A) keep as a NewGen MFX target, labelled; B) replace with Intel's 14A-vs-18A figure and reword; C) drop it. **Pick: A**, labelled as a NewGen target with the method (1.2 W vs 1.85 W).
+3. **"3rd-gen RibbonFET"**. Options: A) keep the V1 wording; B) use Intel's "RibbonFET 2"; C) "RibbonFET 2 (3rd-gen NewGen naming)". **Pick: B.**
+4. **14A-E +5% performance**. Options: A) show it as Intel's "+5% performance over 14A"; B) show it as NewGen's +5% perf/W assumption; C) omit. **Pick: A**, with our perf/W use labelled separately.
+
+### 14.4 Coordinator rulings on section 14 (Dec 15)
+
+- **(a) "Battle-proven 14A" kept.** The product is set after 14A reaches volume production (risk production 2027, then years of volume before Eventide ships). V1 wording is canon wherever a route backs it. The route here is the timeline, so the wording stands.
+- **(b) RibbonFET naming.** Fix "3rd-gen" to Intel's "RibbonFET 2" for 14A.
+- **(c) MFX "up to 35%".** Kept as a NewGen figure. Wording must not read as Intel's 14A-vs-18A number. Use "NewGen MFX target" with the method (1.2 W vs 1.85 W on the chart).
+- **(d) +5% over 14A.** Shown as Intel's figure ("+5% performance over 14A, Intel, SPIE 2024"). NewGen's perf/W use of the same number stays a separate labelled assumption.

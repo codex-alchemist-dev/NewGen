@@ -14,7 +14,7 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 
 **5. 2D channels on the Low Power Island.** Atom-thin semiconductor channels on the 06E low-power island cut off-state leakage, because the band gap suppresses it. Based on complementary MoS₂/WSe₂ results (imec, ASML and TSMC, 2026).
 
-**6. Near-threshold operation at 0.35 V.** Sub-threshold threshold-voltage control of ±2 mV lets logic run at 0.35 V. Energy per switch falls with V², so this is 0.29× the energy of 0.65 V. Based on near-threshold logic research and SRAM assist in production.
+**6. Near-threshold operation at 0.25 V.** Sub-threshold threshold-voltage control of ±2 mV lets logic run at 0.35 V. Energy per switch falls with V², so this is 0.15× the energy of 0.65 V. Based on near-threshold logic research and SRAM assist in production.
 
 **7. Shared-gate vertical wire.** In a two-tier stack, one gate runs through to the other tier as a local vertical wire. This removes a routing layer per tier and shortens the path between tiers, freeing routing for density. Stacked tiers share the gate and this vertical wire, so the two-tier cell needs no separate contact layer.
 
@@ -75,3 +75,5 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 **30. Per-sheet work-function tuning.** Each of the four nanosheets receives its own gate metal stack, so the lower sheets run as a low-threshold device and the upper sheets as a high-threshold device within one footprint. Based on multi-threshold metal-gate work on FinFET and nanosheet nodes.
 
 **31. Per-tier power gating.** Each tier of the monolithic stack has its own power gate, so an upper tier can sleep while the lower tier keeps running. Based on power-island gating in the 06E design.
+
+**32. Dirac-Source Injection.** The source is a graphene contact whose Dirac electrons enter the channel above a sharp energy cutoff, so the current turns on more steeply than thermal carriers allow. The switch needs about 40 mV of gate voltage per decade of current, against 60 mV for a conventional transistor. The threshold voltage can then sit about 0.1 V lower at the same off-state leakage, which brings voltage scaling back to the low-voltage floor of 0.25 V. Based on Dirac-source field-effect transistors (Qiu et al., *Science*, 2018), which reached an average of 40 mV/dec over four decades with a graphene source on a carbon-nanotube channel. This source is built for the 2D channels of RibbonFET 3.

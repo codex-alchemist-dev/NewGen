@@ -19,7 +19,7 @@ Columns:
 | C2 | Venusmont | Loop Lock | New | S | — |
 | D1 | Lunar Eclipse | ISA-uniform UHE (AVX-512 over 256-bit) | **Touches V1 spec line (AVX-512 struck on UHE)**: Francis only | S | — |
 | D2 | LP Island | Per-core LDO rails | New | G | — |
-| E1 | Darkmont | Whisper NTV mode | New | G | — |
+| E1 | Darkmont | Whisper NTV mode (~2–5× energy/op) | New | G | C17 |
 | T1 | HWTD | Two-Speed Foresight (LPNPU trains, director predicts) | Extends V1 HWTD + decided director cores | S | — |
 | T2 | HWTD | Dispatch Ledger (hardware run-queues) | Extends V1 HWTD | G/S | — |
 | T3 | HWTD | Context Vault | New | S | — |

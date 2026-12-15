@@ -80,6 +80,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 22: [REACH-DOWN.md](REACH-DOWN.md) (10 proposed routes, G/S, that bring the 29 narrow-reach V1 technologies to more families; e.g. Kache Ray Mesh for Druid SKUs, Druid feature backport, family SPE cluster). FAMILY-TECH-MAP dual-S1 note corrected.
 - Round 23: [OVERVIEW-TOKENS.md](OVERVIEW-TOKENS.md) (the 25 hub number tokens the CPU/GPU/SKU folder handed over: all hold or round; one wording note on "photons travel faster", whose −70% holds (consistent with the round-1 ruling)).
 - Round 24: [AREA-BENCHMARK.md](AREA-BENCHMARK.md) (real die-shot blocks scaled to V1 nodes; reference only: big cores 0.25–0.63 mm² on 04A, fp.py UHP anchor 0.67 sits at the top; E1080 core anchor ≈1.8× an M4 GPU core; Kache 4 GB ≈481 mm² as pure 06E SRAM).
+- Round 25: MORNING-BRIEF rewritten as a top-10 digest + file map; every number re-checked against its source file (no stale counts found; open-question tags clarified: 36 open, 9 V2 rulings, 3 V1-data, 2 canon/kept).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

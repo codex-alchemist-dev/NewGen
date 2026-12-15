@@ -65,3 +65,4 @@ Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.*
 - Round 9: [NUMBERS-TABLE.md](NUMBERS-TABLE.md) (one row per V1 value, every page that states it, blank Pick column for Francis) and [RESOLUTION-OPTIONS.md](RESOLUTION-OPTIONS.md) (2–3 ways to settle each of the top 10 findings, and what each keeps from V1).
 - Round 10: [fact-sheets/](fact-sheets/README.md) (20 per-tile V1 fact sheets: verbatim specs with source, pointers to NUMBERS-TABLE rows).
 - Round 11: family and GPU-lineup fact sheets (8 more in [fact-sheets/](fact-sheets/README.md)) and [STORY-ARC.md](STORY-ARC.md) (V1's pitch end to end, verbatim, in 11 acts).
+- Round 12: [UNITS-AND-MARKS.md](UNITS-AND-MARKS.md) (units, TOPS precision, power terms and ™/® consistency across pages, list only) and [TRADEMARK-STYLING.md](TRADEMARK-STYLING.md) (every real-company mark V1 uses vs the owner's published styling, web-checked).

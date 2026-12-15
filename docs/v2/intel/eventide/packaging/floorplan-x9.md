@@ -1,4 +1,4 @@
-# Eventide X9 599HKX: Foveros 2.0 Photonic package floorplan (V2 draft, round 3)
+# Eventide X9 599HKX: FOveros 2.0 Photonic package floorplan (V2 draft, round 3)
 
 Status: seven layouts for the coordinator and Dom-tron to choose from. No winner is picked here, and no page was edited.
 Scope: the X9 flagship only. `fp.py` regenerates everything from `tiles_x9.json` and `scenarios_x9.json`, so V2 tile changes re-pack every candidate.
@@ -11,7 +11,7 @@ Scope: the X9 flagship only. `fp.py` regenerates everything from `tiles_x9.json`
 - **All tile-to-tile data is photonic** (V1 page, Francis kept it for V2). Copper carries only control and power. The V2 fabric is **~1 Pbps (125 TB/s)** aggregate, with 10.5 TB/s from the MC to each GPU tile (42 TB/s) and ~16 TB/s GPU bisection.
 - **The 4 GPU tiles are one block in every layout** (Francis). **The 4 compute tiles are one CPU block** in every layout; the split version of C is kept only to show what grouping costs (section 5).
 - Kept decisions: 24 MB L3 per compute tile, Thread Director on 04A, Kache Kore as its own tile, 2 Killer S1 chips, 4 SoRT dies hybrid-bonded on Klangkerne, GRF-L4 SRAM under each GPU.
-- Every tile sits on the Foveros 2.0 photonic base die (Lightmatter Passage-style; the real M1000 is ~4,000 mm², multi-reticle).
+- Every tile sits on the FOveros 2.0 photonic base die (Lightmatter Passage-style; the real M1000 is ~4,000 mm², multi-reticle).
 
 ## 2. The seven layouts
 
@@ -268,12 +268,12 @@ The node rule (Francis's decision card, coordinator reasoning):
 
 Effects: the IPU shrinks from 30.1 to 8.7 mm² (3.2 × 2.7 mm) and stays beside BionzXR as an imaging pair. The Thread Director stays at the 4 mm² minimum tile. Watts are unchanged, as instructed. The package is still 58.1 × 71.3 mm. HotSpot matches round 9 to within 0.1 °C: 80.6 / 87.7 °C at 175 W, 138.7 °C at 2 kW, and ZAM at 92.7 °C on the chilled loop. Files: `out/round10/`.
 
-## 18. Round 11a: stacking study, Foveros 2.0 V2 hop model, 14A-E update (Dec 15)
+## 18. Round 11a: stacking study, FOveros 2.0 V2 hop model, 14A-E update (Dec 15)
 
 Stacking study on B3 (not re-packed): `floorplan-x9/out/stacking/README.md`, driver `stack_study.py`. Kache as SRAM
 tiers is ~free thermally (+1.5 C under the CPUs, ~0 under the E1080s) and frees 414 mm². Closing the freed slot costs
 +23-28 C. 2-tier CPU +26 C, 2-tier E1080 +15 C (frees 610 mm²). Its 2 kW absolute numbers used dock models that are now void.
-Hop model = Foveros 2.0 V2 (F 27.5 ps + 7 ps/mm + router 0 / 0.5 ns). 14A-E logic 14.0x.
+Hop model = FOveros 2.0 V2 (F 27.5 ps + 7 ps/mm + router 0 / 0.5 ns). 14A-E logic 14.0x.
 
 ## 19. Round 11b: B4 re-pack, V1 cooling dock (Dec 15)
 

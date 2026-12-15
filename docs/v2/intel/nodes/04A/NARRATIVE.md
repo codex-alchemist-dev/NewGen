@@ -12,7 +12,7 @@ An insane generational leap inside Intel's A-series. 04A is the most advanced tr
 - **Logic 85× vs 22 nm, SRAM 12.3× (per tier), 0.08 energy/op** (X9 model). **S**: the 85× logic needs CFET tiers past A3; the SRAM figure is only stated per SRAM tier (decision C).
 
 ## Act 2: stacking
-- Stacking is native to 04A. Logic and SRAM stack through Foveros 2.0 (V1 "Advanced Stacked Silicon Interconnect (ASSI) 2.0"). **G** for SRAM on logic (AMD 3D V-Cache, TSMC SoIC, Foveros Direct); **S** for logic-on-logic on 04A (needs CFET, STACKING.md S3).
+- Stacking is native to 04A. Logic and SRAM stack through FOveros 2.0 (V1 "Advanced Stacked Silicon Interconnect (ASSI) 2.0"). **G** for SRAM on logic (AMD 3D V-Cache, TSMC SoIC, Foveros Direct); **S** for logic-on-logic on 04A (needs CFET, STACKING.md S3).
 - Bond pitch: V1 says 0.4 µm. **S**: the best research is 1 µm die-to-wafer and 200 nm wafer-to-wafer for same-size dies (STACKING.md section 2; V1-FRAMING-DEEP 4c).
 
 ## Act 3: Kache Kore, "How Intel Beats x3D"

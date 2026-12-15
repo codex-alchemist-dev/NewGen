@@ -1,18 +1,18 @@
-# Foveros 2.0 V2: decisions log
+# FOveros 2.0 V2: decisions log
 
-Every decided item on Foveros 2.0 V2, with who decided it and when. "Francis" is Francis Robledo (decisions on goals and canon). "Coordinator" is the coordinator session's ruling, which applies to the Eventide V2 project. Dates are Dec 2026. Where the exact time is not recorded, only the day is given.
+Every decided item on FOveros 2.0 V2, with who decided it and when. "Francis" is Francis Robledo (decisions on goals and canon). "Coordinator" is the coordinator session's ruling, which applies to the Eventide V2 project. Dates are Dec 2026. Where the exact time is not recorded, only the day is given.
 
 ## Goals and canon (Francis)
 
 | # | Decision | Who | When | Source |
 |---|---|---|---|---|
-| D1 | Foveros 2.0 is NewGen's fourth node (packaging and interconnect), alongside 04A, 06E and 14A-E | Francis (via coordinator relay) | Dec 14 | Spawn relay |
+| D1 | FOveros 2.0 is NewGen's fourth node (packaging and interconnect), alongside 04A, 06E and 14A-E | Francis (via coordinator relay) | Dec 14 | Spawn relay |
 | D2 | Beat electrical latency by reducing E-O/O-E conversion to basically nothing. Goal is set on purpose as impossible | Francis | Dec 14 | Thread messages |
 | D3 | Latency route is option B: per-reach targets, with the headline as an aggressive goal | Francis | Dec 15 | FOVEROS-2-V2.md section 6 |
 | D4 | Energy target for the 1 Pbps fabric is 10 fJ/bit (0.01 pJ/bit), labelled speculative | Francis (card pick) | Dec 15 | FOVEROS-2-V2.md section 5B |
-| D5 | Stacking canon: anything can stack on 04A and across nodes through Foveros 2.0. Logic-on-logic included | Francis | Dec 14–15 | FOVEROS-2-V2.md section 5A |
+| D5 | Stacking canon: anything can stack on 04A and across nodes through FOveros 2.0. Logic-on-logic included | Francis | Dec 14–15 | FOVEROS-2-V2.md section 5A |
 | D6 | No architectural tier cap. Practical depth is set by heat and power delivery (stackception) | Francis | Dec 15 | FOVEROS-2-V2.md section 5A.5 |
-| D7 | 04A has native monolithic stacking in its litho process. Foveros 2.0 stacks without a tier limit on top of that | Francis | Dec 14–15 | FOVEROS-2-V2.md section 5A |
+| D7 | 04A has native monolithic stacking in its litho process. FOveros 2.0 stacks without a tier limit on top of that | Francis | Dec 14–15 | FOVEROS-2-V2.md section 5A |
 | D8 | Double-sided package is dropped | Francis | Dec 15 | Floorplan thread (recorded here for reference) |
 | D9 | Photonic data path: all tile-to-tile data on light; copper carries control and power only | Francis (kept from V1) | Dec 14 | FOVEROS-2-V2.md section 2 |
 | D10 | Cross-tile fabric and vertical bond stay as two named layers | Coordinator | Dec 15 | FOVEROS-2-V2.md section 2A, item 6 |
@@ -36,7 +36,7 @@ Every decided item on Foveros 2.0 V2, with who decided it and when. "Francis" is
 | R13 | Bisection is stated once, as 16 TB/s GPU bisection on X9. The 3.2 TB/s figure is retired | Coordinator | Dec 15 | Thread messages |
 | R14 | Electrical PHY comparator under 2 ns (TX and RX, adapter included) is stated with the fabric figures | Coordinator | Dec 15 | Thread messages |
 | R15 | Gen 1 aggregate is 448 Tbps (140 fibres × 16 λ × 200 Gb/s). Second tier is 1 Pbps on TFLN | Coordinator | Dec 15 | Thread messages |
-| R16 | Multi-tile GPU unification is enabled by Foveros 2.0. The full claim lives on the Elementalist thread | Coordinator | Dec 15 | Thread messages |
+| R16 | Multi-tile GPU unification is enabled by FOveros 2.0. The full claim lives on the Elementalist thread | Coordinator | Dec 15 | Thread messages |
 
 ## Parked or not decided
 

@@ -12,7 +12,7 @@ cache interposer at the physical center of the package"). B5 = B4 with Kache bac
 - **Thread Director = 8 director cores** (Francis: one per compute tile, one per E1080, one root): 6.8 mm² on 06E, beside 2DKR.
   ASSUMPTION: today's tile is ~2-core equivalent, so logic, SRAM and watts are scaled x4.
 - Kept from B4: I/O and photonic E/O zone on the top edge, ZAM bank at the bottom, 14A-E at 14.0x, 06E always-on 0.052,
-  Foveros 2.0 V2 hops.
+  FOveros 2.0 V2 hops.
 - 14A-E tile-size bug (`tile-sizes.js` scales edges, not area): **fp.py does not inherit it**. Areas come from per-area
   density factors on parts, and Klangkerne's 18 mm² is V1's stated die size.
 
@@ -25,7 +25,7 @@ Package: **58.1 x 67.2 mm (3,904 mm²)**.
 | 2 kW, canon VC-fin dock (pumpless LHP, base point) | **93.9 C** | 93.9 | 87.9 | 79.2 | 75.9 | 67.2 |
 Limit: Tj 105 C (V1). Everything passes with >= 11 K margin.
 
-Hop table (Foveros 2.0 V2): GPU->MC 51.6 mm 0.39 ns circuit / 0.89 ns packet; all->MC 0.34 / 0.84; GPU->Kache 28.2 mm
+Hop table (FOveros 2.0 V2): GPU->MC 51.6 mm 0.39 ns circuit / 0.89 ns packet; all->MC 0.34 / 0.84; GPU->Kache 28.2 mm
 0.22 / 0.72; GPU<->GPU 0.29 / 0.79; longest 0.67 / 1.17; electrical fallback 3.9-7.1 ns.
 
 ## V1 conflicts found on re-read (X9-599HKX SKU page + hub)

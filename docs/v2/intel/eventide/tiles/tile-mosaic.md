@@ -28,7 +28,7 @@ All V1 tile pages carry the footer "Not a real product · All specifications are
 - IPU: 06E, beside BionzXR.
 - Display: its own tile, holding late-warp engine, beam-raced slice warp, HW XeLL and flip metering.
 - 4 SoRT dies and 2 Killer S1.
-- All tile-to-tile data is photonic (Foveros 2.0).
+- All tile-to-tile data is photonic (FOveros 2.0).
 
 ## Tile table (V2 working values)
 

@@ -24,7 +24,7 @@
 
 ## Kept decisions that touch HNPU
 - 04A node (the only compute node that is not 06E on this tile). Unchanged.
-- All tile-to-tile data is photonic (Foveros 2.0). HNPU reads weights from ZAM over the photonic link, not PCIe.
+- All tile-to-tile data is photonic (FOveros 2.0). HNPU reads weights from ZAM over the photonic link, not PCIe.
 
 ## Surpass list (per tile, with precedent)
 1. Weights-in-ZAM streaming at 42 TB/s peak X9 (S). Precedent: HBM4 is JEDEC-final at up to 8 Gb/s per pin, about 2 TB/s per stack (G, JESD270-4, April 2025). X9's 42 TB/s over 8 stacks is about 5.25 TB/s per stack, which is 2.6x HBM4 per stack (S).

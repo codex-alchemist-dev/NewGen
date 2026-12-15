@@ -58,7 +58,7 @@ Est. consequences:
 
 ## 7. Two levels of stacking on 04A (Francis canon, Dec 15 2026)
 
-Francis's point: 04A has native stacking in its lithography process, and Foveros 2.0 can stack without a set limit, so stacked dies can be stacked again ("stackception"). Two levels follow.
+Francis's point: 04A has native stacking in its lithography process, and FOveros 2.0 can stack without a set limit, so stacked dies can be stacked again ("stackception"). Two levels follow.
 
 ### Level 1: monolithic tiers inside one die (native to the 04A process)
 - Several device tiers are built in one wafer flow, with each upper tier formed on the one below. This is sequential 3D, the same family as sequential CFET (S3 above). Native means no bond pitch between tiers. The tiers are as close as the process can build them.
@@ -66,8 +66,8 @@ Francis's point: 04A has native stacking in its lithography process, and Foveros
 - **Cap:** the number of tiers the process can build. Each upper tier needs a thermal budget low enough not to damage the tiers below. That cap is set by the upper-tier processing temperature and the alignment accuracy between tiers.
 - **Must come true (S):** sequential low-temperature processing for each upper tier (dopant activation and gate formation at a budget the lower tier survives), alignment between tiers at the nanometre scale, and yield of each added tier.
 
-### Level 2: hybrid-bonded die stacks through Foveros 2.0 (no set limit in the packaging)
-- Finished 04A dies, each possibly with its own monolithic tiers inside, are stacked by hybrid bond. Foveros 2.0 is treated as having no fixed limit on the number of stacks, per Francis.
+### Level 2: hybrid-bonded die stacks through FOveros 2.0 (no set limit in the packaging)
+- Finished 04A dies, each possibly with its own monolithic tiers inside, are stacked by hybrid bond. FOveros 2.0 is treated as having no fixed limit on the number of stacks, per Francis.
 - **Precedent (G):** Foveros Direct (9 µm), SoIC (6 µm), AMD 3D V-Cache (one added die). Two or more stacked logic dies is **S**.
 - **Practical cap, not the packaging:** heat and power delivery.
   - Each added stack adds W/mm² to the same footprint, and the lower stacks must send their heat through every stack above them, or through the sides. This is the limit that matters (section 3).

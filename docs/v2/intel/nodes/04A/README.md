@@ -92,7 +92,7 @@ Labels: **G** = grounded (precedent exists, risk is only scale or cost). **S** =
 - Must come true: wafer-scale transfer, low-resistance contacts, and doping. Unsolved per the source.
 - Effect: the LP island moves off 06E to a 2D node later; does not change 04A's cores.
 
-**S1 (dropped for now). Adiabatic logic for the LP island.** Energy recovery could cut energy/op further, but it is slow and has no product precedent at this scale. Recorded here, not proposed for the page.
+**S1 (dropped for now). Adiabatic logic for the LP island.** Energy recovery could cut energy/op further, but it is slow and has no product precedent at this scale. Recorded here, not proposed.
 
 ## 5. Downstream impacts (if 04A numbers change)
 
@@ -110,8 +110,8 @@ The floorplan model's ZAM, fabric and 06E LP island numbers do not depend on 04A
 
 ## 6. Questions for Francis (see the decision card)
 
-1. Which 04A baseline goes on the page: the V1 numbers (85x / 12.3x / 0.08) as the headline, or the roadmap-anchored numbers (≈62x logic, ≈7x SRAM, ≈0.15 energy) with the V1 numbers as the moonshot?
-2. Is moving SRAM to a stacked tier (G1) acceptable on the 04A page, given it changes the Kache Kore tile?
+1. Which 04A baseline is the headline: the V1 numbers (85x / 12.3x / 0.08) as the headline, or the roadmap-anchored numbers (≈62x logic, ≈7x SRAM, ≈0.15 energy) with the V1 numbers as the moonshot?
+2. Is moving SRAM to a stacked tier (G1) acceptable for 04A, given it changes the Kache Kore tile?
 3. Replace the "GaN-Si / 3x thermal conductivity" claim with the backside diamond spreader (G2, speculative), or drop the thermal claim?
 
 ## 7. Open items

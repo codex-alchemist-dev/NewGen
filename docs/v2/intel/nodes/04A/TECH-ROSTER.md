@@ -4,7 +4,7 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 
 ## Transistors and devices
 
-**1. GaNSi gate and substrate.** Gallium-nitride lattice with high phonon velocity carries heat out of the channel about three times faster than silicon. Based on GaN-on-diamond and GaN device work.
+**1. GaNSi gate and substrate.** A gallium-nitride device layer bonded to a diamond spreader (item 23) forms the GaNSi composite. The composite carries heat laterally about three times as well as silicon. Based on GaN-on-diamond bonding and GaN device work.
 
 **2. Four-stack gate-all-around nanosheets.** Four stacked nanosheets, fully gated, give more channel width per footprint at the same gate control. Based on RibbonFET 2 on 14A and RibbonFET on 18A.
 

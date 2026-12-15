@@ -41,10 +41,10 @@ Est. consequences:
 
 - **R1** High-performance 04A cores stack logic-on-logic only through S3 (CFET). GPU compute may use S2 with a spreader and at most one hot tier per footprint.
 - **R2** SRAM stacks as S1 tiers: Kache Kore, GRF-L4, and L1/L2 base. This matches Elementalist V2's GRF-L4 plan and the X9 round-8 base die.
-- **R3** Interface bond pitch target 1 µm for any S2 link. Research-stage; the page must say so.
+- **R3** Interface bond pitch target 1 µm for any S2 link. Research-stage.
 - **R4** Every stacked tier states its heat path to the lid and its W/mm².
 
-## 5. Carried to the page
+## 5. Carried forward
 
 - **Logic 85x** per logic tier (S3 dependent). **SRAM 12.3x** per SRAM tier (S1). **Energy 0.08 per op** per tier. All still speculative and conditional, as in README.md section 3.
 - Per-tile layer counts are left to the floorplan stacking study and the Elementalist V2 thread.

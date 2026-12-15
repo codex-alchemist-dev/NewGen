@@ -4,7 +4,7 @@ Every quote below was read in context on `origin/main` (Dec 15 2026). Line numbe
 
 ## 1. Exact V1 words on 04A (Eventide index, spec table)
 
-- "Four process nodes." (section heading) vs. "Eventide is the first consumer chip to leverage **three** distinct in-house Intel process nodes" (body). **Mismatch in V1.** Count of in-house nodes on the page is 04A, 06E, 14A-E (three). Heading says four.
+- "Four process nodes." (section heading) vs. "Eventide is the first consumer chip to leverage **three** distinct in-house Intel process nodes" (body). **Not a mismatch (audit).** The section shows four cards (04A, 06E, 14A-E and FOveros 2.0), so the heading counts FOveros 2.0. The body counts the three in-house nodes.
 - "Intel 04A" / "Half-Nanometer Performance Node" (node name) vs. "0.4nm-class GAA w/ GaNSi gate material" (process generation). **Naming mismatch:** half-nanometer is 0.5 nm, the spec says 0.4 nm class.
 - "The most advanced transistor node Intel has ever mass-produced"
 - "Gate-All-Around nanosheet, 4-stack"

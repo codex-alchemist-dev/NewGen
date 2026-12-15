@@ -33,7 +33,7 @@ Target: an effective lateral value of **850 W/m·K** for a diamond + GaN/Si comp
 - **850 cannot be reached with k_d below 850.** In parallel, f → 1 at k_d = 850. Any diamond film under 850 W/m·K caps the composite below the target.
 - **The real constraint is the BEOL temperature budget.** Single-crystal and high-temperature CVD diamond reach 1,000 to 2,000 W/m·K. Diamond grown at or below ~400 °C (BEOL-safe) is typically far lower, and that number is not verified here. If low-temperature film reaches only a few hundred W/m·K, 850 is not reachable on any thickness.
 - **Route that keeps 850 (speculative):** diamond grown at high temperature on a separate substrate, then transferred and bonded as a spreader under the device layer, so the BEOL never sees the growth temperature. What must come true: a transfer/bond that keeps the interface resistance low.
-- **3× Si (450)** is reachable with a thin diamond layer (f ≈ 0.16–0.35), so it is the easier claim. It should carry the page's "3× Si" wording before 850.
+- **3× Si (450)** is reachable with a thin diamond layer (f ≈ 0.16–0.35), so it is the easier claim. It should lead before 850.
 
 ## 4. Status
 - Calc numbers are arithmetic from the formulas above. The k_d range and the 400 °C film value are not measured. Both are open for the coordinator to check.
@@ -41,15 +41,15 @@ Target: an effective lateral value of **850 W/m·K** for a diamond + GaN/Si comp
 ## 5. Ruling (coordinator, Dec 15, after checking the calc)
 - The series bound (0.97 / 0.92 / 0.89) is confirmed.
 - BEOL (≤400 °C) diamond is nanocrystalline at roughly **100–300 W/m·K** (coordinator figure, not verified here). It cannot reach 850.
-- **The page leads with "3× Si".** The 850 figure is labelled **S** and goes through the transfer route in section 3: high-temperature CVD diamond on a separate substrate, then transferred and bonded under the device layer.
+- **"3× Si" leads.** The 850 figure is labelled **S** and goes through the transfer route in section 3: high-temperature CVD diamond on a separate substrate, then transferred and bonded under the device layer.
 
 ## 6. Check added after the ruling: "3× Si" also needs the transfer route
 - In the parallel bound, a composite cannot exceed its diamond conductivity. "3× Si" is 450 W/m·K. At nanocrystalline 100–300 W/m·K, even f = 1 falls short, so **3× Si is not reachable with BEOL-grown diamond either**.
-- The lead claim therefore also depends on the transfer route. The page should label "3× Si" **S** too, unless the film reaches above 450 W/m·K at ≤400 °C.
-- The coordinator should confirm this before the page leads with it.
+- The lead claim therefore also depends on the transfer route. "3× Si" should also be labelled **S**, unless the film reaches above 450 W/m·K at ≤400 °C.
+- The coordinator should confirm this before "3× Si" leads.
 
 ## 7. Revised ruling (coordinator, Dec 15, supersedes section 5's route)
 - **Both claims use bonded diamond.** A high-temperature CVD poly-diamond wafer (k ≈ 1,500–2,000 W/m·K) is joined to the device layer by a low-temperature bond (surface-activated bonding at or near room temperature). The BEOL never sees the growth temperature.
-- **3× Si (450 W/m·K) leads the page, labelled grounded-route.** Precedent: GaN-on-diamond bonding. From the parallel bound at k_d 1,500–2,000, it needs a diamond fraction of 0.16–0.22, so the film is thin relative to the device layer (see section 2 thickness table).
-- **850 W/m·K stays S.** The risk is the thermal boundary resistance at the bond, which the calc above does not include. The page must say so.
+- **3× Si (450 W/m·K) is the lead route, labelled grounded-route.** Precedent: GaN-on-diamond bonding. From the parallel bound at k_d 1,500–2,000, it needs a diamond fraction of 0.16–0.22, so the film is thin relative to the device layer (see section 2 thickness table).
+- **850 W/m·K stays S.** The risk is the thermal boundary resistance at the bond, which the calc above does not include. Stated here, not on any page.
 - **Section 6 still holds:** BEOL-grown diamond (100–300 W/m·K) cannot reach 450, so both claims need the bonded route.

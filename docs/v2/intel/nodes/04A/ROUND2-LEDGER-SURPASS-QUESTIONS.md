@@ -25,7 +25,7 @@ Precedents checked this round: imec / Soitec sequential low-temperature top devi
 | 15 | "The fastest-clocking x86 core Intel has ever committed to silicon" | Turbo 6.0 GHz (V1). **Conflict:** Intel's Core i9-14900KS advertises 6.2 GHz max turbo (to verify) | Raptor Lake / 14900KS | Claim fails against 6.2 GHz unless "committed" is defined | Fix |
 | 16 | "sustaining effective 10 GHz workloads" (Mustang V8 offset firing) | Interleaved firing averages the rate. A rate of 10 GHz is an average, not a clock | Interleaved multi-core scheduling | Reword as effective throughput | S |
 | 17 | "4GB bLLC … ~8 ns" (Kache) | SRAM bank + wire delay across a 414 mm² die (est.) | AMD V-Cache latency class | Measured latency not published | S |
-| 18 | "Where AMD's x3D tops out at 192 MB" **and** "64 MB or 96 MB stacked SRAM" (same page) | Internal mismatch. Coordinator reference: Ryzen 9 9950X3D = 128 MB total L3 (96 MB V-Cache CCD + 32 MB on the other CCD); 7800X3D / 9800X3D = 96 MB. 192 and 64 removed | AMD Ryzen 9 9950X3D / 7800X3D (96 MB stacked) | Page must state 128 MB total (9950X3D) or 96 MB stacked, never 192 or 64 | Fixed to 128 MB total reference |
+| 18 | "Where AMD's x3D tops out at 192 MB" **and** "64 MB or 96 MB stacked SRAM" (same page) | Restored after audit (coordinator, Dec 15). AMD shipped the Ryzen 9 9950X3D2 with 192 MB L3 (March 2026, per the audit sources). V1 keeps 192 MB and 64/96 MB, and 40× is against one 96 MB V-Cache die. 32× dropped | AMD Ryzen 9 9950X3D2 (192 MB L3); V-Cache die 96 MB | V1 references kept as written | Restored
 | 19 | "roughly 70% lower latency than DDR6 DRAM" (bLLC) | Shorter wire path to on-package SRAM | Not sourced | Needs a number | S |
 | 20 | "Four process nodes" vs "three distinct in-house" | Ruled: 3 silicon + 1 packaging | — | None | Resolved |
 
@@ -81,12 +81,12 @@ Q6. "10 GHz effective" (Mustang V8).
 
 ## 4. Fixes needed in V1 (for the coordinator, not edited)
 - Row 18: "192 MB" vs "96 MB" for AMD on the same page.
-- Row 15: check the 6.2 GHz 14900KS figure before the page leads with "fastest".
+- Row 15: check the 6.2 GHz 14900KS figure before "fastest" is used.
 - Row 7: "sub-0.5nm gate length" has no physical meaning; say "gate dielectric tunnelling".
 
 ## 5. Limits of this round
 - Numbers marked "to verify" were not checked against a primary source in this round.
-- eDRAM density (2–3×) and the 6.2 GHz figure are estimates or memory-based, and need checking before the page uses them.
+- eDRAM density (2–3×) and the 6.2 GHz figure are estimates or memory-based, and need checking before they are used.
 
 ## 6. 14A-E parity map: every 14A-E technology on 04A (Francis's rule, Dec 15)
 
@@ -110,11 +110,11 @@ Rule: 04A is a generational upgrade over 14A-E. Each 14A-E technology appears on
 
 ### What this changes in the surpass list
 - Items 1, 3 and 7 in section 2 are now the named 04A successors: PowerDirect 2, RibbonFET 3 and the 06E base die.
-- Items 5, 9, 10 and 11 need a labelled target, because the 04A numbers are not public. The page must say so.
+- Items 5, 9, 10 and 11 need a labelled target, because the 04A numbers are not public.
 
 ### Open for the coordinator
 - Rows 4 and 9 depend on sources not yet read in full (Turbo Cells article body; the 14A vs 18A figure).
-- Row 5 (Omni MIM 2) needs an number set before the page quotes it.
+- Row 5 (Omni MIM 2) needs a number set before it is quoted.
 
 ## 7. Coordinator rulings on round 2 (Dec 15)
 - **Q2 (GaNSi):** keep the name, defined as the composite (diamond spreader with GaN device layer).
@@ -122,14 +122,14 @@ Rule: 04A is a generational upgrade over 14A-E. Each 14A-E technology appears on
 - **Q5 (bond pitch):** keep 0.4 µm as the canon stretch target. The 1 µm grounded value is noted beside it in the docs only.
 - **Q6 ("10 GHz effective"):** keep the words, and define them as effective throughput.
 - **"sub-0.5nm gate length" (ledger row 7):** reword to "tunnelling through the gate dielectric".
-- **AMD cache figure (ledger row 18):** the V1 page mixes two values. The real parts are the Ryzen 7 7800X3D with 96 MB L3, and the Ryzen 9 9950X3D with 128 MB total L3 (96 + 32). Check which product V1 means before the page quotes it. Until then, row 18 stays open.
+- **AMD cache figure (ledger row 18):** resolved after audit. V1's 192 MB and 64/96 MB references stay, and 40× is against one 96 MB V-Cache die.
 - **Q1 (fastest-clocking) and Q3 (Kache eDRAM):** with the coordinator, to take to Francis. Not decided here.
 
 ## 8. Clock ruling (coordinator, Dec 15 13:20, Francis's choice)
 
 - Solar Eclipse on 04A: **6.5 GHz max turbo**, labelled **S**. This keeps "fastest-clocking x86 core" true past the 6.2 GHz i9-14900KS figure (to verify).
 - Route: backside power (less IR droop), 2-tier short wires, top-bin parts.
-- Core spec lands in the per-core work. Add to the page-rewrite fixes.
+- Core spec lands in the per-core work. Add to the fixes list.
 
 ## 9. Kache tier ruling (coordinator, Dec 15 13:29, Francis's choice) (Q3 closed)
 

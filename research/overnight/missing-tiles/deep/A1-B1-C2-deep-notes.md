@@ -38,3 +38,5 @@
 - A1 crypto lane: bulk ML-KEM for TLS/VPN handshakes (Chrome and Cloudflare already default to hybrid ML-KEM).
 **Size cost to flag up front:** ML-DSA-87 signatures are ~4.6 KB and public keys ~2.6 KB, versus ~100 bytes for ECDSA-P384. EGP's "measurement cache" and attestation tokens grow ~40×; boot ROM and key vault need room for it.
 **Why now:** CNSA 2.0 wants quantum-resistant firmware signing preferred from 2025 and exclusive by 2030. Eventide ships 2028 and V1 sells Xeon 500 as "Government deployable", so its firmware chain should be PQ from day one.
+
+**Boot-time check (C2):** a deployed FPGA PQC accelerator (arXiv 2609.04058; Kintex-7 at 100 MHz, measured end-to-end over PCIe) verifies ML-DSA-65 in ~1.3 ms and does ML-KEM-768 decaps in ~0.7 ms. Even at that slow FPGA speed, verifying ~20 tile firmware images at secure boot costs ~25 ms. A hardened PSM engine at hundreds of MHz-GHz would be far faster, so PQ secure boot costs Eventide no visible boot time. The real costs are signature/key storage (above), not speed.

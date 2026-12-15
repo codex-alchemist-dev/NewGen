@@ -121,3 +121,7 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - DN-1 (Medium) By V1's own IPC × clock, DP (1.41× PTL P-core) matches or beats UHP (1.39×) in ST at max turbo.
 - DN-3 (Medium) Atom Ultra runs UHE to 5.1 GHz (page max 4.8) and LPE to 3.1 (page max 3.0).
 - DN-5, DN-6 (Low) V8 binned 8.6–10 GHz vs "10 GHz" everywhere; Core i500 prints "4 TOPS AI (NPU)" though it has no NPU.
+
+## Prices vs real market (details in `prices/prices.md`)
+- PR-6 (Medium) V1 MSRPs sit below the real chips they out-spec: Core 500 $197 vs Wildcat Lake $309; X9-599HKX $9,480 vs Xeon 6980P $12,460 (after cut).
+- PR-7 (Medium) Atom Ultra $543–994 vs flagship phone SoCs ~$240–280 (V1 includes on-package LPDDR6X in the price).

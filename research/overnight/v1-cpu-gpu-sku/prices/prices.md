@@ -31,3 +31,20 @@ Source: `scripts/eventide-sku-model.js` L415–L436 (`phoneBase`, `priceUsd`); t
 
 1. Should an E1080 tile carry one price wherever it appears?
 2. Is a $543–994 phone SoC intended (the flagship phone SoC above the flagship laptop chip)?
+
+## Against real 2025–2026 prices (web-checked Dec 15)
+
+| V1 family | V1 MSRP | Real comparison | Real price | Source |
+|---|---|---|---|---|
+| Core 500 (entry, LP Island only, fanless) | $197–409 | Intel Wildcat Lake (2026 entry mobile) RCP | Core 3 305 $309 · Core 5 320 $320 · Core 7 350 $470 (Intel briefly listed, then removed from ARK) | [TweakTown](https://www.tweaktown.com/news/111407/wildcat-lake-spans-from-304-to-470-as-intel-scrubs-pricing-from-ark/index.html) |
+| Core Ultra 500 (incl. U9-595HX with a full E1080) | $271–800 | Panther Lake (Core Ultra Series 3) | "$500–1,000+ per model" (TweakTown summary; no official RCP published); PTL laptops ~$1,400–2,400 | TweakTown above; [Notebookcheck](https://www.notebookcheck.net/Up-to-2-400-High-end-Intel-Panther-Lake-laptops-are-expensive-with-pricing-reportedly-comparable-to-AMD-Strix-Halo-laptops.1217820.0.html) |
+| Core i500 (classic CPU) | $246–510 | Core Ultra 9 285K / Ryzen 9 9950X3D desktop flagships | $589 at launch (285K) · $699 (9950X3D) | [Notebookcheck 285K review](https://www.notebookcheck.net/Intel-Core-Ultra-9-285K-Arrow-Lake-S-Review-589-CPU-sacrifices-gaming-crown-to-match-AMD-Zen-5-Ryzen-9000-in-power-efficiency.901799.0.html), [Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/amd-announces-usd699-ryzen-9-9950x3d-and-usd599-ryzen-9-9900x3d-arrives-march-12th) |
+| Core Xeon 500 (X9: 376 cores, 4× E1080, 2 TB on-package ZAM) | $5,240–9,480 | Xeon 6980P (128 cores) | $17,800 at launch, cut to $12,460 | [Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/intel-quietly-slashes-prices-of-xeon-6-cpus-by-up-to-usd5-340) |
+| Atom 500 (phone) | $161–348 | Snapdragon 8 Elite Gen 5 (per-unit estimate) | ~$240–280 (8 Elite ~$220) | [Notebookcheck](https://www.notebookcheck.net/Snapdragon-8-Elite-Gen-5-price-estimate-signals-bad-news-for-affordable-flagship-phones.1135980.0.html) |
+| Atom Ultra 500 (phone flagship) | $543–994 | same | ~$240–280 | same |
+| Apple (M5 / A19 Pro) | — | Apple doesn't sell chips; no per-unit price to compare | — | — |
+
+Notes:
+- PR-6. **V1 prices sit below the real chips they out-spec, at every tier except phones.** Core 500 entry ($197) is below Intel's own 2026 entry chip ($309). U9-595HX ($800, with an E1080) is inside Panther Lake's range. X9-599HKX ($9,480) is about 24% below a 128-core Xeon 6980P after its price cut, while carrying 376 cores, four GPU tiles and 2 TB of on-package memory.
+- PR-7. **Atom Ultra is 2–4× the most expensive phone SoC today** ($543–994 vs ~$240–280). Part of the gap is that V1 puts LPDDR6X on the package and prices it into the chip at $1.15/GB (`phoneBase`); real SoC estimates exclude RAM. Even with RAM removed (56 GB × $1.15 × 1.9 ≈ $122 on P9-598DXXL), the top Atom Ultra is about $870.
+- Intel removed RCPs from ARK for Wildcat Lake, and no official Panther Lake RCP was found, so the Core Ultra comparison rests on press summaries.

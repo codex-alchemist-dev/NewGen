@@ -218,7 +218,7 @@ B3 with the round-3 ZAM fix (chilled dock loop, 20 °C water, 0.004 K/W), 2,000 
 ## 13. Round 6 (Dec 15): B3 with the LP Island on Kache Kore, 2DKR sized from parts
 
 - **LP Island** now touches Kache Kore's west face; the west strip is right-aligned and the hub left-aligned. The GPUs stay mirrored.
-- **2DKR** was a stated 4 mm². It is now built from the V1 2DKanvas spec (coordinator-checked): 8 alpha-blend units, 16 overlay layer pipes, a scanline rasteriser and blitter, a glyph/AA unit, FB compression, and 2 MB of line buffers plus a 1 MB cache. That is 9.2 mm² of N3B logic → **9.6 mm² on 14A-E (3.1 × 3.1 mm)**. There is no scan-out stage, because V2 puts scan-out on the Display tile. It still touches Kache Kore.
+- **2DKR** was a stated 4 mm². It is now built from the V1 2DKanvas spec (coordinator-checked): 8 alpha-blend units, 16 overlay layer pipes, a scanline rasteriser and blitter, a glyph/AA unit, FB compression, and 2 MB of line buffers plus a 1 MB cache. That is 9.2 mm² of N3B logic → **9.6 mm² on 14A-E (3.1 × 3.1 mm)**. There is no scan-out stage, because V2 puts scan-out on the Display tile. It still touches Kache Kore. **Proposed, awaiting Francis:** V1's ~4 mm² (Eventide hub) is the record; this parts-based size (9.6, now 10.8 mm² at 14A-E 14.0x) is not a Francis number.
 - The package is unchanged at 61.1 × 75.5 mm.
 
 | B3 r6 | Peak | GPU | CPU | ZAM | LP Island |

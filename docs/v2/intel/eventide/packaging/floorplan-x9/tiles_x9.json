@@ -369,7 +369,7 @@
    "count": 1,
    "aspect": 1.0,
    "color": "#49B7FF",
-   "note": "Sized from V1 2DKanvas spec (Dec 15, coordinator-checked); V1 stated ~4 mm2. No scan-out stage: V2 puts scan-out on the shared Display tile.",
+   "note": "PROPOSED, awaiting Francis: V1 ~4 mm2 (Eventide hub) is the record. Parts-based size from the V1 2DKanvas spec (Dec 15, coordinator-checked), 10.8 mm2 at 14A-E 14.0x. No scan-out stage: V2 puts scan-out on the shared Display tile.",
    "neighbours": [
     "display",
     "druid"

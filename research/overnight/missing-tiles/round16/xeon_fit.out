@@ -1,13 +1,13 @@
 == X7 on V1 package 58.5 x 51.0 mm
- E1080 x1, Kache 2 tiers, ZAM 4 stacks: base 1488 mm2 = 53% of ~2798; +common 15 +Xeon adds 116 -> 58% (without C3: 56%)
- E1080 x1, Kache 2 tiers, ZAM 2 taller stacks: base 1126 mm2 = 40% of ~2798; +common 15 +Xeon adds 116 -> 45% (without C3: 43%)
- E1080 x1, Kache 4 tiers, ZAM 4 stacks: base 1384 mm2 = 49% of ~2798; +common 15 +Xeon adds 116 -> 54% (without C3: 52%)
- E1080 x1, Kache 4 tiers, ZAM 2 taller stacks: base 1023 mm2 = 37% of ~2798; +common 15 +Xeon adds 116 -> 41% (without C3: 39%)
- E1080 x2, Kache 2 tiers, ZAM 4 stacks: base 1642 mm2 = 59% of ~2798; +common 15 +Xeon adds 116 -> 63% (without C3: 61%)
- E1080 x2, Kache 2 tiers, ZAM 2 taller stacks: base 1281 mm2 = 46% of ~2798; +common 15 +Xeon adds 116 -> 50% (without C3: 48%)
- E1080 x2, Kache 4 tiers, ZAM 4 stacks: base 1539 mm2 = 55% of ~2798; +common 15 +Xeon adds 116 -> 60% (without C3: 57%)
- E1080 x2, Kache 4 tiers, ZAM 2 taller stacks: base 1177 mm2 = 42% of ~2798; +common 15 +Xeon adds 116 -> 47% (without C3: 44%)
+ E1080 x1, Kache 2 tiers, ZAM 4 stacks: base 1488 mm2 = 53% of ~2798; +common 15 +Xeon adds 89 -> 57% (without C3: 55%)
+ E1080 x1, Kache 2 tiers, ZAM 2 taller stacks: base 1126 mm2 = 40% of ~2798; +common 15 +Xeon adds 89 -> 44% (without C3: 42%)
+ E1080 x1, Kache 4 tiers, ZAM 4 stacks: base 1384 mm2 = 49% of ~2798; +common 15 +Xeon adds 89 -> 53% (without C3: 51%)
+ E1080 x1, Kache 4 tiers, ZAM 2 taller stacks: base 1023 mm2 = 37% of ~2798; +common 15 +Xeon adds 89 -> 40% (without C3: 38%)
+ E1080 x2, Kache 2 tiers, ZAM 4 stacks: base 1642 mm2 = 59% of ~2798; +common 15 +Xeon adds 89 -> 62% (without C3: 60%)
+ E1080 x2, Kache 2 tiers, ZAM 2 taller stacks: base 1281 mm2 = 46% of ~2798; +common 15 +Xeon adds 89 -> 49% (without C3: 47%)
+ E1080 x2, Kache 4 tiers, ZAM 4 stacks: base 1539 mm2 = 55% of ~2798; +common 15 +Xeon adds 89 -> 59% (without C3: 56%)
+ E1080 x2, Kache 4 tiers, ZAM 2 taller stacks: base 1177 mm2 = 42% of ~2798; +common 15 +Xeon adds 89 -> 46% (without C3: 43%)
   largest (E1080 x2, Kache 2 tiers, 4 ZAM): ZAM x4 (1 TB) 664, Elementalist E1080 x2 (2 native 04A tiers) 309, Kache Kore 3 GB (2 tiers) 207, Compute x2 85, Memory controller (not a V1 tile) 77, I/O 56
-== X9 tile set on B6c 58.4 x 71.3 (locked, V2): footprint 2884 mm2 = 73% of ~3933 usable; +common 15 +Xeon adds 125 (A1 x2) -> 77% (without C3: 75%)
-== X9 tile set on V1 X9 package 58.5 x 51: footprint 2884 mm2 = 103% of ~2789 usable; +common 15 +Xeon adds 125 (A1 x2) -> 108% (without C3: 106%)
+== X9 tile set on B6c 58.4 x 71.3 (locked, V2): footprint 2884 mm2 = 73% of ~3933 usable; +common 15 +Xeon adds 98 (A1 x2) -> 76% (without C3: 75%)
+== X9 tile set on V1 X9 package 58.5 x 51: footprint 2884 mm2 = 103% of ~2789 usable; +common 15 +Xeon adds 98 (A1 x2) -> 107% (without C3: 105%)
 Note: round 2 placed A1/C4/C8-class tiles in B6c's existing slack; this area sum is the cross-check, not a placement.

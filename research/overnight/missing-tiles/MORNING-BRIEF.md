@@ -5,7 +5,7 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 **V1 covers more than it first looks** (Xeon accelerators, TME-MK, Key Locker, Connected Standby, refresh-on-demand below 1 Hz are all on V1 pages), so none of those is re-proposed.
 
 ## Top proposals
-1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,400 A; ~84 balls instead of ~5,000. +2.8 °C; +2.5-8 % V8 burst.
+1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V; ~84 balls instead of ~5,000. +2.8 °C; +2.5-8 % V8 burst.
 2. **Memory tagging in ECC bits (B1):** 0.66 mm², zero capacity cost.
 3. **KV eviction + placement in Kache gain-cell tiers (C1, extends the kept XMX5 paged FP4 KV engine):** against the kept engine, 8B @128k 732 → 1,500 tok/s (2.05×) and 84 → 42 mJ/token; 70B 1.3×.
 4. **ZAM row-grain activation (H1):** ~6-10 W saved at V1 rates, ~36 W at 2 kW.
@@ -21,12 +21,12 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 - **I/O + Xeon:** CXL is the real gap; Xeon order C4 > A1 > C3 (C3 = Lightmatter L200-class, 8-17× V1 UPI); RAS: poison, patrol scrub, chipkill ZAM ECC, lockstep HWTD root, FOveros retry.
 - **Phones:** Connected Standby budget ~19 → ~10 mW (PH1); cold boot ~262 → ~59 ms via UFS 5.0 inline hashing; skin-aware throttle; brownout limit.
 - **Camera/audio:** genlock, S-Log3, APV, night-video denoise, speaker protection, haptics. **Wireless:** Thread, NFC, iSIM in the PSM; Wi-Fi 8 fits Killer.
-- **Storage:** P2P storage → the approved Elementalist decompression engine, same decoder IP for the 97 non-Elementalist SKUs (ST1); inline crypto + crypto-erase (ST4/5); battery-backed persistence (ST3).
+- **Storage:** P2P storage → the approved Elementalist decompression engine, same decoder IP for the 97 non-Elementalist SKUs (ST1); inline crypto + crypto-erase (ST4/5); guaranteed-hibernate battery reserve (ST3).
 - **Power:** one 240 W EPR leaves ~19 W to charge X9 → dual-EPR (PW1); DrGaN into A4's 48 V stage, ~99 W saved at 2 kW (PW2); fuel gauge → brownout limit (PW5).
 - **Thermal:** virtual hotspots (TH1); online TIM/dock resistance from power steps (TH2); skin limits (TH3); fan masked under room noise (TH4).
 - **Test:** in-field scan on idle cores (MF1, extends 06E Island Sense Mesh); trace hub; RMA black box. KGD + photonic test access dropped: FOveros 2.0 V2 already decided them (my yield maths, ~62 % → ~99.5 % good X9 packages, supports it).
 - **Cross-NewGen:** CRT-VR names Eventide its "scan silicon" → Puretone + Skip-Scan feeder (XB1); XCD-LED expects AV2 over eDP 2.5 → display-stream AV2, ~6.9:1 on new frames (XB2); α0 Hexa RAW into IPU 8.2 (XB4); wH105 Wi-Fi 7 direct audio (XB6).
-- **Package fit:** adds are +7 % on Atom, ~1-2 points on Core Ultra. V1's own Atom tiles (~130-145 mm²) need a stacked 12 × 10 mm build (3-level, nodes kept, ~63 %). Core i500 fits easily; U9 HX (E1080) fits 35 × 30 mm only with one taller ZAM stack + 4-tier Kache (~82 %). Xeon X7 ≤63 %, X9 on B6c 77 % with every add. ±30 % area sweep: all hold except U9 HX (64–103 %).
+- **Package fit:** adds are +7 % on Atom, ~1-2 points on Core Ultra. V1's own Atom tiles (~130-145 mm²) need a stacked 12 × 10 mm build (3-level, nodes kept, ~63 %). Core i500 fits easily; U9 HX (E1080) fits 35 × 30 mm only with one taller ZAM stack + 4-tier Kache (~82-84 %). Xeon X7 ≤62 %, X9 on B6c 76 % with every add (C8 withdrawn). ±30 % area sweep: all hold except U9 HX (64–103 %).
 
 - **2032 horizon (speculative):** mostly extensions of kept decisions: quantum seed for the kept per-domain TRNG + chip QKD to the dock (OX4; 20 Mbps-class QRNG covers X9 seed demand), the kept p-bit blocks coupled into one package fabric (OX2), the approved clock-energy recovery extended to always-on logic (OX5). New: in-package gas sensing feeding GNA, 0.16 mW always-on (OX3); photonic tensor tile (OX1).
 

@@ -13,7 +13,8 @@ def lp(uhe,lpe):
 ZAM=13.84*12.0
 fixed14={'Klangkerne+SoRT':18.0,'2DKR':4.0,'I/O':56.3,'Display':32.1,'Killer S1':37.2,'PSM':19.5,'IPU 8.2':8.7,'MFX':21.5,'GNA':8.7}
 COMMON=15.0   # all non-Xeon proposals landing in existing tiles (round 15)
-XEON={'A1 accelerator home tile (QAT+DSA+IAA+DLB)':9.09,'C3 photonic external I/O chiplet':66.0,'C4 CXL home agent':1.34,'C8 CGRA/eFPGA fabric tile':27.5,'A8 Ethernet/RDMA NIC':12.18}
+XEON={'A1 accelerator home tile (QAT+DSA+IAA+DLB)':9.09,'C3 photonic external I/O chiplet':66.0,'C4 CXL home agent':1.34,'A8 Ethernet/RDMA NIC':12.18}
+# r18: C8 withdrawn (round18/28-SPECULATION-LOOP-2.md); round-16 output kept as xeon_fit_r16.out
 def x7(gpus,ktiers,zam_onestack):
     fp={'Compute x2':2*compute(8,6,72),'LP Island 16+16 + LPNPU':lp(16,16)+4.0,'HNPU':7.1,'BionzXR 8':35.1,'Druid D390':13.4,
         'Thread Director (4 director cores)':6.8/8*4+0.6}

@@ -5,7 +5,7 @@ Product research, not V2 and not page work. **Every item below is proposed. Noth
 **V1 already covers more than it first looks.** The 107 SKU pages list QAT, DSA, IAA, DLB, TDX, SGX, RDT and UPI on Xeon, and TME-MK, AMT, CET and Key Locker everywhere. None of these is re-proposed.
 
 ## Top proposals
-1. **Proposed: on-package power delivery (A4).** 2 kW is ~2,400 A of core current. Feeding it at 48 V needs ~84 balls instead of ~5,000. The cost is +2.8 °C at 2 kW from conversion loss. Schedule-aware regulators could add +2.5-8 % V8 burst clock.
+1. **Proposed: on-package power delivery (A4).** 2 kW is ~2,500 A of core current at 0.8 V. Feeding it at 48 V needs ~84 balls instead of ~5,000. The cost is +2.8 °C at 2 kW from conversion loss. Schedule-aware regulators could add +2.5-8 % V8 burst clock.
 2. **Proposed: memory tagging in the ECC bits (B1).** 0.66 mm², no capacity cost (AmpereOne precedent). Async ~1-2 % cost, sync −7.6 %.
 3. **Proposed: KV eviction + placement in the Kache gain-cell tiers (C1), on top of the kept XMX5 paged FP4 KV engine.** 8B at 128k goes from 732 to 1,500 tok/s against the kept engine (round 18 re-run; the older 289 → 1,240 counted FP4 quantisation the kept engine already has). A 70B model's 128k INT4 context fits every 2 GB+ Kache.
 4. **Proposed: post-quantum crypto engine in the PSM (C2).** 0.4 mm². The case is side-channel-safe keys and PQ secure boot, not throughput.
@@ -108,7 +108,7 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 **V1 covers more than it first looks.** The 107 SKU pages already list QAT/DSA/IAA/DLB/TDX/SGX/UPI on Xeon and TME-MK/AMT/CET/Key Locker everywhere, so none of these is re-proposed.
 
 #### Top proposals
-1. **On-package power delivery (A4):** 2 kW ≈ 2,400 A. At 48 V that needs ~84 balls instead of ~5,000. Costs +2.8 °C at 2 kW; enables +2.5-8 % V8 burst clock.
+1. **On-package power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V. At 48 V that needs ~84 balls instead of ~5,000. Costs +2.8 °C at 2 kW; enables +2.5-8 % V8 burst clock.
 2. **Memory tagging in the ECC bits (B1):** 0.66 mm², zero capacity cost (AmpereOne, verified).
 3. **KV eviction + Kache placement (C1, on the kept XMX5 paged-KV engine):** 8B @128k 732 → 1,500 tok/s vs the kept engine (round 18). A 70B 128k INT4 context fits 2 GB+ Kache.
 4. **ZAM row-grain activation (H1):** AMD patent verified. Saves ~6-10 W at V1 rates and ~36 W at 2 kW, for ~1-2 % of the ZAM base die.

@@ -242,7 +242,7 @@ Francis: framing and exact words matter as much as specs. Every V1 14A-E tagline
 4. **2DKR area.** V1 says "~4 mm²" (2DKanvas page, Eventide index). Coordinator: the floorplan's 9.6 mm² is the current figure. V1 is stale.
 5. **Hybrid-bond pitch.** V1 says "0.4 µm pitch" (Klangkerne, twice). Intel's public Foveros Direct figure is "less than 5 µm" (press). Keep as a NewGen target and say so, or change.
 6. **Hero nm labels.** "Intel 04A · 0.4nm" and "Intel 06E · 0.6nm" carry nm figures; "Intel 14A-E" does not. Add one, or drop both.
-7. **Thread Director on 14A-E.** The scheduler sits on 14A-E on the Eventide card; the Thread Director page says Thread Director is on 04A (per the memory note). Check which is correct.
+7. **Thread Director node.** The Eventide card says "Process node Intel 14A-E (scheduler logic)". The Thread Director page (`Intel/Eventide/Technology/ThreadDirector/index.html`) places the P-cores on 04A and names no node for the scheduler itself. Check which node the scheduler logic is on.
 
 ### 12.4 Consistency rules for V2
 

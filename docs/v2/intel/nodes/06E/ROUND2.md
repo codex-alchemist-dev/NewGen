@@ -124,3 +124,8 @@ Open for Francis:
 - **Headline features:** the pick in section 3, Q5 (signature SRAM, backside-power islands, stacked LP Island).
 - **"0.6 nm":** a marketing node name, never a physical length. The "0.6 nm effective gate pitch" on ILCE-0 is to be fixed (V1 page, separate PR).
 - **"+22% IPC":** on hold; the reframe goes to Francis.
+
+## 7. Coordinator rulings on carry-over (Dec 15)
+
+- **EUV:** 06E uses High-NA EUV, at parity with 14A. It is the #2 density node, so it cannot trail 14A-E's lithography. This overrides the "TBD" pick in section 5.
+- **Turbo cells:** replaced by a low-power equivalent cell library, named plainly as "efficiency cells". The max-frequency Turbo Cell is not carried to 06E.

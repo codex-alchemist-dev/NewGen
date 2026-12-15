@@ -8,7 +8,7 @@ Status: PROPOSED by coordinator request. Nothing here is decided. Items 1, 2, 4 
 Scope: documentation only. No page structure or section plans.
 
 ## V1 check
-- V1 Eventide (Intel/Eventide/index.html and Technology/, GPU/, SKU/ pages) does not mention semimetal contacts, low-temperature 2D processing, tier repair, redundancy, or ageing and droop monitors. All five are new to V1.
+- V1 Eventide (Intel/Eventide/index.html and Technology/, GPU/, SKU/ pages) does not mention semimetal contacts, low-temperature 2D processing, or ageing and droop monitors. All five are new to V1.
 - Overlap: item 11 "Backside signal routing" is already in TECH-ROSTER.md. Request 4 is therefore proposed as an extension of item 11, not a new item.
 
 ## 1. Semimetal contacts on 2D channels (proposed item 36)
@@ -21,7 +21,7 @@ Scope: documentation only. No page structure or section plans.
 ## 2. Low-thermal-budget upper tiers (proposed item 37). AWAITING FRANCIS: trade-offs not yet ruled on.
 - Mechanism: 2D channels grown at low temperature can sit above finished logic, so upper tiers do not disturb lower ones.
 - Numbers: monolayer MoS2 grown below 300 C on 200 mm, electron mobility about 35.9 cm2/Vs, current variation below 0.5%, threshold shift below 20 mV (MIT, 2023).
-- Limit: the MIT result is growth, not transfer. The transferred-channel case needs its own number, and the 450 C ceiling is a design limit, not a measured value.
+- Not yet shown: the MIT result is growth, not transfer. The transferred-channel case needs its own number. The 450 C ceiling is a design budget, not a measured value.
 - Fit: upper monolithic tiers on 04A, and Kache IGZO tiers (item 22).
 - Based on: MIT Microsystems / RLE, "Low-thermal-budget synthesis of monolayer molybdenum disulfide for silicon back-end-of-line integration on a 200 mm platform" (2023).
 

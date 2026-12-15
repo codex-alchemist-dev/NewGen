@@ -33,4 +33,4 @@ The groups act on separate energy terms, so they are summed to first order. Over
 
 ## Caveats
 - Every panel and radio watt is my assumption (A). Speculative items (D4, C10, XB6) are included in the totals.
-- Without the speculative items, the totals fall by about 0.6 Wh on the phone, 2.9-3.6 Wh on the 594H and 3.1 Wh on the X9. The X9 then lands at about 103 %.
+- Without the speculative items, the totals fall by about 1.1 Wh on the phone typical day (D4, C10, XB6), 2.9-3.6 Wh on the 594H and 3.1 Wh on the X9. The X9 then lands at about 103 %.

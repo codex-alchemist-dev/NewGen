@@ -48,6 +48,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Framing | `FRAMING.md` | every page's eyebrow, tagline, badges and stats, verbatim, in one file |
 | AI TOPS | `ai/tops-precision.md` | precision of every TOPS figure, where mixed precisions are summed |
 | Efficiency routes | `efficiency/backing-routes.md` | G/S routes for Druid 553 TOPS @3–5 W, E1080 15 W/tile, LPNPU 88 TOPS @<1.4 W, UHE parity @4.8 W |
+| CPU claim routes | `efficiency/cpu-backing-routes.md` | G/S routes for DP 720 ROB, V8 8.6–10 GHz, SPE 288 in a laptop, LPE 0.18 W, HWTD <100 ns |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

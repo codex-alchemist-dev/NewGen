@@ -52,6 +52,20 @@ From `cpu/09-core-story.md` and `gpu/08-gpu-and-family-story.md`. Most V1 pitche
 7. **SPE**: give AVX-512 a FLOPS figure.
 8. **Druid**: one PPW headline (badge +58% vs chart 2.56×), and RT pitched as "first at a 3 W floor".
 
+## Backing routes for V1's boldest numbers (G = grounded, S = must come true)
+
+From `efficiency/backing-routes.md` and `efficiency/cpu-backing-routes.md`. Every claim below has a route, and none needs an exotic physics step:
+
+- **Druid 553 INT4 TOPS @ 3–5 W**: CIM-style XMX4E. 3 nm digital-CIM macros (23–33 TOPS/W at 12-bit) scaled ~9× to 4-bit, minus ~1.5–2× tile overhead, gives ~100–200 TOPS/W. Shipping reference: Hailo-10H 16 TOPS/W.
+- **E1080 at 15 W/tile in Performance**: a sustained low-V/f point (~0.75 GHz) gives ~169 FP32 TFLOPS per tile, still ~1.6× an RTX 5090.
+- **LPNPU 88 TOPS @ <1.4 W**: the same CIM route, and easier.
+- **UHE = PTL P-core ST**: the P9 bin already reaches clock parity (5.1 GHz). At ~4.8 W it needs ~1.06× Cougar Cove IPC plus 06E PPW.
+- **DP 720 ROB @ 5.2 GHz**: +25% over Lion Cove's 576 at 5.7 GHz.
+- **V8 8.6–10 GHz**: today's helium record is 9.2 GHz. V1's rotated 8–40 ms bursts are what make it dock-coolable.
+- **SPE 288 in a laptop**: Xeon 6990E+ ships 288 E-cores at 450 W, so the full clock is the docked mode.
+- **LPE 0.18 W**: V/f scaling alone gives ~0.1–0.13 W.
+- **HWTD <100 ns**: 200–300 cycles for a table-driven decision.
+
 ## What is still in flight
 
 Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next passes: power-per-tier arithmetic (TDP bands vs core and GPU counts), NPU/AI SKU ladder, and a second sweep of the verbatim text for numbers not yet cross-checked.

@@ -75,3 +75,4 @@ Overnight research thread (Dec 15–16 2026). **Not V2 work, not page planning.*
 - Round 19: FIRSTS-CHECK gains "How V1 goes further" for the 4 precedent items and closes the Silhouette Fixed Resolver (first in form). TILE-LATENCY-REFERENCE S rows web-checked (PCIe round trip promoted to G).
 - Round 20: [FAMILY-TECH-MAP.md](FAMILY-TECH-MAP.md) (which of V1's tile technologies each of the 6 families carries, from the 107-SKU matrix; what each family lacks, so proposals don't assume tiles a family doesn't have).
 - Round 21: FAMILY-TECH-MAP now maps all 196 inventory items × 6 families (Core Ultra 192, Xeon 195, Core 140, i500 131, Atom Ultra 130, Atom 124; 29 items reach at most two families).
+- Round 22: [REACH-DOWN.md](REACH-DOWN.md) (10 proposed routes, G/S, that bring the 29 narrow-reach V1 technologies to more families; e.g. Kache Ray Mesh for Druid SKUs, Druid feature backport, family SPE cluster). FAMILY-TECH-MAP dual-S1 note corrected.

@@ -21,6 +21,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **Don't re-propose:** [INNOVATION-INVENTORY](INNOVATION-INVENTORY.md) lists 196 technologies V1 already names, each with V1's own words and source page. 23 have no known real-world precedent (V1 firsts, e.g. Photonic Ray Mesh, Kache Prune Array, Binaural Divergence Unit). 92 are already extended by the overnight tile-tech or missing-tiles proposals.
 - **V1 firsts, web-checked:** [FIRSTS-CHECK](FIRSTS-CHECK.md). 6 hold as firsts (Photonic Ray Mesh, Kache Prune Array, sixth TD dispatch class, V8 sequencer, 0.5–2,000 W envelope, latency-ranked placement). 8 are firsts in form. 4 build on real precedent: notably Microsoft Auto SR already upscales games on the NPU, so HNPU × XeSS 5.0 should read as "builds on".
 - **Family reach:** [FAMILY-TECH-MAP](FAMILY-TECH-MAP.md). Atom and Atom Ultra have no Kache, ZAM or HNPU, so ideas built on those don't reach phones. Only Xeon 500 carries 2–4 E1080s and the 2,000 W profile. SoRT reaches all 107 SKUs.
+- **Reach-down (proposed):** [REACH-DOWN](REACH-DOWN.md). 10 routes bring Xeon/HX-only tech to more families. The strongest is Kache Ray Mesh: Druid sends rays to the Prune Array already in Kache, taking it from 10 SKUs to 54 at about zero area.
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

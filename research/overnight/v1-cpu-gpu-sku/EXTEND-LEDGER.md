@@ -1,0 +1,35 @@
+# Extend ledger: every Extend opening, ranked, with V2 status
+
+Research only, not V2. **Extend** means V1's own numbers or a real baseline support a bigger or cleaner pitch than the page makes. Ranking: **A** = a free win (the true number is already bigger); **B** = add a missing basis (a number with no derivation, or a claim with no number); **C** = re-anchor to a real baseline; **D** = raise a weak number.
+
+**V2 status** comes from the project's Elementalist V2 memory note and the coordinator's relays. The v2-docs branch was **not read**: auto mode blocked the fetch, consistent with the no-V2 rule. "Settled in V2" = Francis already decided it there. "Open in V2" = listed there as awaiting Francis. "—" = no V2 thread covers it (the Druid/2DKR/XeSS and TD V2 threads were deleted Dec 16).
+
+| # | Rank | Opening | Source | V2 status |
+|---|---|---|---|---|
+| 1 | A | TD "372 cores" → 376, the generator's own count | td-story | — |
+| 2 | A | Elementalist "512 vs 256 shaders": real Xe2 is 128, so the step is 4× (+300%) | gpu/08 | Settled in V2 (Xe2 = 128 recorded) |
+| 3 | A | UHP "+67% peak clock" vs real PTL 5.1 GHz: V8 gives +96% | cpu/09 | Partly: V2 Solar Eclipse max turbo 6.5 GHz (Francis) |
+| 4 | A | DP "fastest sustained single thread in the lineup" (1.41× vs 1.39×) | cpu/09 | — |
+| 5 | A | Core 500 "2 cores present" → "up to 9 cores" | gpu/08 | — |
+| 6 | A | Druid PPW: the badge says +58%, the chart draws 2.56× | gpu/08 | — |
+| 7 | B | TD +48% PPW / 97% retention / −34% throttling need a one-line basis each | td-story | — |
+| 8 | B | SPE AVX-512: no FLOPS figure (per tile, per X9) | cpu/09 | — |
+| 9 | B | 67,830 TOPS / "+340%" / "2× vs XMX2 or XMX4E": state precision and sparsity (GD-8/9) | gpu-backing-routes, gpu/09 | **Open in V2** (XMX5 TOPS basis; FP4 vs INT4 headline, awaiting Francis) |
+| 10 | B | Photonic Ray Mesh: state the ray-packet size and cross-tile ray rate | gpu-backing-routes | — |
+| 11 | B | 26.8× RT: state a ×4 scaling efficiency | gpu-backing-routes | — |
+| 12 | B | LPE "+22% IPC": name one cause | cpu/09 | Partly: V2 06E is IPC-focused (+22% = Darkmont 06E vs 18A route) |
+| 13 | C | RTU "BVH4 instead of the industry-standard two": real Xe2 is 6-wide | gpu/08 | Settled in V2 (BVH8 + oriented boxes) |
+| 14 | C | Xe-MFG 2.0 "4×": real XeSS 3 already ships 4× | gpu/08, gpu/04 | Partly: V2 frame gen = extrapolation + interpolation; the XeSS thread was deleted |
+| 15 | C | Druid "first HW RT on LP iGPUs": re-pitch as "first at a 3 W floor" | gpu/08 | — |
+| 16 | C | Ford V8 firing order: use the real Coyote 1-5-4-8-6-3-7-2 | td-story | — |
+| 17 | C | UHE "+52% ST" vs chart parity at ~4.8 W | cpu/09 | — |
+| 18 | C | Tier names ("rivals 5090"): FP32 1.2–1.3×, fill ~0.3× on small cards | gpu/08 | — |
+| 19 | C | "powered by HNPU XMX5": name one owner | gpu/08 | — |
+| 20 | C | Naming: bare X, Core Ultra HKX, foldable HF vs P7, V8 on 34 locked SKUs | naming-story | — |
+| 21 | D | Elementalist L1 192 KB < real Xe2 256 KB | gpu/09 SW-1 | **Settled in V2** (1 MB L1/SLM per core) |
+| 22 | D | 4-tile GPU bisection 3.2 TB/s (~6% of 56 TB/s fabric; B200 10 TB/s) | gpu-backing-routes | Settled in V2 (~16 TB/s bisection, all-photonic) |
+| 23 | D | 2DKR output 8K60 vs the platform's 16K@1200 | gpu/08 | — (2DKR thread deleted) |
+| 24 | D | 2DKR tile ~4 mm² stated vs 72 mm² drawn; the small size is the pitch | gpu/08 | Partly: V2 floorplan sized 2DKR ~10 mm² (proposed) |
+| 25 | D | E1080 SKU boost (2.30/2.45) vs lineup 2.5–3.3 | gpu/07 | Settled in V2 (clock spec sheet: base 2.5, turbo, max 4.0, TVB, V8) |
+
+**Count:** 25 openings. 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 14 have no V2 coverage. The 14 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.

@@ -73,7 +73,7 @@ Nothing here is decided. Each question names the V1 conflict it comes from (see 
 49. **Core Ultra halo** (PW-1, naming story): add a U-line HKX (E1080 + Unleashed)?
 50. **XMX4E / LPNPU build** (efficiency/backing-routes.md): is the CIM-style weight-stationary route acceptable as the story behind 553 TOPS @ 3–5 W and 88 TOPS @ <1.4 W?
 51. **XMX5 basis** (gpu/09-second-sweep.md SW-2): should the "+340% AI TOPS/unit vs Xe2" and "2× vs XMX2/XMX4E" lines state precision and sparsity, and should the baseline be XMX4E (text) or XMX2 (badge)?
-52. **Xe5 L1** (SW-1): keep 192 KB, or Extend to at least Xe2's real 256 KB (~1 MB for per-lane parity)?
+52. ~~**Xe5 L1** (SW-1)~~ **Settled in V2**: 1 MB L1/SLM per Xe5 core (Francis, Elementalist V2).
 
 ## Research context now available for earlier questions (nothing decided)
 

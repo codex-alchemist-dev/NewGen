@@ -13,7 +13,7 @@ Research only, not V2; numbers only.
 - Real Intel L1/SLM per Xe core: **Alchemist 192 KB, Battlemage Xe2 256 KB** ([Chips and Cheese, "Intel's Battlemage Architecture"](https://chipsandcheese.com/p/intels-battlemage-architecture)). R24.
 - So the "from 128 KB" baseline matches neither real generation, and V1's Xe5 192 KB is below Xe2's real 256 KB.
 - Per shader: Xe2 has 256 KB / 128 = 2 KB; V1 Xe5 has 192 KB / 512 = 0.375 KB, which is 5.3× less local storage per lane.
-- Mark: **Extend.** Real precedent supports at least 256 KB, and per-lane parity with Xe2 would be ~1 MB per Xe5 core. The page's own reason ("match the wider Xe5 core … fewer spills") argues for growing it.
+- Mark: **Extend, settled in V2.** Real precedent supports at least 256 KB, and per-lane parity with Xe2 would be ~1 MB per Xe5 core. Francis already kept 1 MB L1/SLM per Xe5 core in the Elementalist V2 design (coordinator note, Dec 15), so this is closed there.
 
 ### SW-2. XMX5 per-unit chain (`GPU_Elementalist.txt` L197–L205, Overview L607–L611)
 

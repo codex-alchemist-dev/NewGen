@@ -53,6 +53,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | GPU/RT claim routes | `efficiency/gpu-backing-routes.md` | G/S routes for Photonic Ray Mesh, 26.8× RT, 4-tile one GPU, 67,830 TOPS, 16 TMUs at 2× (not V1) |
 | Flagship hero numbers | `skus/hero-numbers.md` | The 6 family flagships side by side, one hero line each vs today's parts, caveats to know before quoting |
 | Second verbatim sweep | `gpu/09-second-sweep.md` | number-coverage check over all lane pages (2 uncovered tokens); SW-1 Xe5 L1 vs real Xe2, SW-2 XMX5 per-unit chain rebuilt from B580 |
+| Extend ledger | `EXTEND-LEDGER.md` | all 25 Extend openings ranked A–D, with V2 status (settled / open / partly / none) |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

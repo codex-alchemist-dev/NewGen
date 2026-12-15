@@ -21,7 +21,7 @@ Lifecycle monitors rank every UHP core's margin. The V8 sequencer picks the 8 he
 
 ## 5. Tags in the ECC (B1 × V1 inline ECC on Xeon 500)
 Memory tags ride in metadata bits the inline-ECC layout already carries, so tagging costs no visible capacity on Xeon SKUs; the Kache SRAM hot tier caches tags so checks never wait on ZAM's +40% latency.
-**Must come true:** an ECC code that still corrects what V1's ECC corrects with fewer spare bits (wider codewords, G-leaning).
+**Status update:** this turned out to be grounded, not speculative. AmpereOne already stores MTE tags in spare ECC bits (SECDED-128+4+9, or SymbolECC-64-14+2 with 99.98% unbounded-fault correction), arXiv 2511.17773. The NewGen part is only the Kache hot-tier tag cache.
 
 ## 6. Dark-lane photonics per AFFINITY profile (C3 × AFFINITY "dark fibre leaks nothing")
 External optical link lanes light up per profile: dark on battery, UPI-class (1-2 Tbps) on adapter, full 64-128 Tbps docked. Keeps a 128-640 W link (at 1-5 pJ/bit) from ever existing outside the dock.

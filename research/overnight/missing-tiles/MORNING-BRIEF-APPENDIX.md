@@ -72,10 +72,18 @@ Source status for every cited patent and paper: `SOURCES-VERIFICATION.md`. Unver
 5. Should ZAM stacks carry a spare die for sparing, at a 1/N capacity cost?
 
 ## Atom / phone lens (round 7, proposed)
-- PH1 "Doze" screen-off state: ~19 mW → ~10 mW with PASR + MRAM retention (~41 → ~76 days on 18.5 Wh).
-- PH2 instant verified boot: ~262 ms → ~59 ms. Memory training, not crypto, is the bottleneck.
+- PH1 Connected Standby phone-tier budget (extends V1's Connected Standby; "Doze" withdrawn): ~19 mW → ~10 mW with PASR + MRAM retention (~41 → ~76 days on 18.5 Wh).
+- PH2 instant verified cold/update boot (V1 Connected Standby already = "zero boot delay"): ~262 ms → ~59 ms. Memory training, not crypto, is the bottleneck.
 - PH3 predictive skin throttle: 10 W lasts ~6 min before the ~45 °C skin limit; ramp to ~5 W smoothly.
 - PH4 chassis ≤3.3 K/W to hold V1's Balanced 6 W in a passive phone.
 - PH5 µs current-limit loop against brownout.
 - Correction: the round-3 A2 "+20-54 % standby" is withdrawn, because it used the display-on floor.
 - Detail: round7/16-ATOM-PHONE-LENS.md.
+
+## Round 8: phone-flagship camera, display, audio (round8/17-PHONE-FLAGSHIP-CAMERA-DISPLAY-AUDIO.md)
+- Reference phones (checked live): iPhone 17 Pro (3× 48 MP, ProRes RAW, Apple Log 2, Genlock, 4 mics), Galaxy S26 Ultra (200 MP, APV, 1–120 Hz, Privacy Display), Find X9 Pro (200 MP tele, 4K120).
+- CAM1 native multi-sensor ports on the IPU (~55 Gbps, 3 C-PHY trios, ~82 mW Rx, A). CAM2 genlock/timecode shared with Klangkerne. CAM3 S-Log3 preset. CAM4 APV in BionzXR. CAM5 per-pixel night-video denoise, 10–25 TOPS at 4K60.
+- DSP1 one-lane "iDP Lite" (13.6 Gbps panel vs 64 GT/s lane). DSP2 panel self-refresh + 1 Hz always-on (~50 µW SoC side, A). DSP3 display-pipe scaler/colour.
+- AUD1 named capture path (beamform → GNA → ambisonic, timestamped). AUD2 speaker protection. AUD3 audio-haptic engine.
+- Covered by V1: Dual Capture (BionzXR multi-camera), ProRes RAW / Dolby Vision, voice isolation (GNA), LC3/LDAC (Killer S1).
+- Standby correction: "Doze" withdrawn; PH1 = phone-tier budget inside V1's Connected Standby; A2 = sensor front-end feeding GNA; PH2 = cold/update boots only.

@@ -1,5 +1,7 @@
 # Category A: blocks earlier Intel generations had that Eventide V1 lacks
 
+> **Correction (round 8 pre-pass):** V1 GNA already does "continuous, microwatt-class signal classification — telemetry, audio events, sensor streams" (Thread Director page) and V1 has Connected Standby (Darkmont page). A2 is re-scoped to sensor I/O, batching and fusion *feeding GNA*; it adds no new NPU. H5 DCIM is an implementation option for GNA/LPNPU, an addition, not a fix.
+
 Research notes for the coordinator. Not V2, not a page plan. Labels: **G** = grounded (shipped real precedent), **S** = speculative (NewGen push). Sizes are order-of-magnitude estimates, scaled from public die shots or IP figures, and marked as such. "Touches" = V1 tiles it connects to.
 
 

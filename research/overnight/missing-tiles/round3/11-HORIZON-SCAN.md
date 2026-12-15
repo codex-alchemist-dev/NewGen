@@ -1,5 +1,7 @@
 # Horizon scan 2028-2032: blocks from roadmaps, ISSCC / VLSI / Hot Chips 2025-26 and chiplet patents
 
+> **Correction (round 8 pre-pass):** V1 GNA already does "continuous, microwatt-class signal classification — telemetry, audio events, sensor streams" (Thread Director page) and V1 has Connected Standby (Darkmont page). A2 is re-scoped to sensor I/O, batching and fusion *feeding GNA*; it adds no new NPU. H5 DCIM is an implementation option for GNA/LPNPU, an addition, not a fix.
+
 Research only, not V2. Every item is **proposed**, for Francis to decide. Before listing anything as new, I checked each item against V1 (grep of all 137 V1 page texts, SKU pages included) and the read-only V2 docs.
 
 ## Sources read

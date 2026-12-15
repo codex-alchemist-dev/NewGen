@@ -1,5 +1,7 @@
 # Round 4: power, area and family-ladder scaling for H1-H5 (all proposed)
 
+> **Correction (round 8 pre-pass):** V1 GNA already does "continuous, microwatt-class signal classification — telemetry, audio events, sensor streams" (Thread Director page) and V1 has Connected Standby (Darkmont page). A2 is re-scoped to sensor I/O, batching and fusion *feeding GNA*; it adds no new NPU. H5 DCIM is an implementation option for GNA/LPNPU, an addition, not a fix.
+
 Research only, not V2. Model: `round4/h_items_model.py`, output in `.out`. Labels: **G** = grounded, **A** = my assumption, **V1** = from the SKU pages. Source status is in `SOURCES-VERIFICATION.md`.
 
 ## Summary

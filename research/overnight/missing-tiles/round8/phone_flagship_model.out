@@ -1,0 +1,39 @@
+== CAMERA ingest (per sensor) ==
+200MP full-res burst (S26U/FindX9Pro tele class): 20.0 Gbps
+48MP full-res ZSL (iPhone 17 Pro class): 14.4 Gbps
+12MP binned 4K120 video: 15.1 Gbps
+front 18MP @30 (Dual Capture): 5.4 Gbps
+4-stream worst case concurrency ~55 Gbps (A: all at once)
+C-PHY trio ~18.2 Gbps -> 3.0 trios; 3-trio port = 55 Gbps
+Rx PHY power at 55 Gbps @1.5 pJ/b: 82 mW
+
+== ZSL ring in IPU's V1 256 MB SRAM ==
+12 MP RAW10 frame 15 MB -> 17 frames in 256 MB
+48 MP RAW10 frame 60 MB -> 4 frames in 256 MB
+200 MP RAW10 frame 250 MB -> 1 frames in 256 MB
+
+== Neural video denoise (Nightography-class) ==
+4K60 @20 kOP/px: 10.0 TOPS
+4K60 @50 kOP/px: 24.9 TOPS
+4K120 @20 kOP/px: 19.9 TOPS
+4K120 @50 kOP/px: 49.8 TOPS
+V1 LPNPU 88 TOPS <1.5 W -> ~59 TOPS/W; 25 TOPS ~0.42 W (A: linear)
+
+== DISPLAY link for a phone panel ==
+6.3in 2868x1320@120 30bpp: 13.6 Gbps (DSC 3:1 -> 4.5)
+PCIe6 x16: 1024 Gbps raw
+PCIe6 x1: 64 Gbps raw
+Link power at 13.6 Gbps: PCIe6-class 55 mW vs MIPI-class 20 mW (A pJ/b)
+But x16 lane idle/L0s floor, A 5 mW/lane -> x16 80 mW vs x1 5 mW
+
+== Always-on display at 1 Hz with panel self-refresh ==
+V1 static path (2DKR <0.1 W) worst: 100 mW; PSR+1/min refresh: 50 uW SoC side
+18.5 Wh: 100 mW -> 185 h; savings vs PH1 budget ~10 mW is decisive
+
+== AUDIO capture path ==
+4-mic 256-tap beamform: 49 MMAC/s -> ~0.10 mW at 2 pJ/MAC (A)
+Wind/voice-isolation NN on GNA: V1 GNA active 45 mW (G-V1)
+FOA ambisonic encode (4ch): trivial matrix, <0.1 mW (A)
+
+== HAPTICS waveform engine ==
+8 kHz haptic stream + audio-sync: 0.51 MMAC/s, ~0 mW; area <0.05 mm2 on 14A-E (A)

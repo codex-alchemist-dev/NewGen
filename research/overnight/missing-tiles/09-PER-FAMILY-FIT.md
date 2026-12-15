@@ -1,5 +1,7 @@
 # Per-family fit: which candidates belong in which Eventide family
 
+> **Correction (round 8 pre-pass):** V1 GNA already does "continuous, microwatt-class signal classification — telemetry, audio events, sensor streams" (Thread Director page) and V1 has Connected Standby (Darkmont page). A2 is re-scoped to sensor I/O, batching and fusion *feeding GNA*; it adds no new NPU. H5 DCIM is an implementation option for GNA/LPNPU, an addition, not a fix.
+
 Research only (not V2). Every row is a **proposal for Francis**, not a decision. Evidence is the V1 SKU pages (107 pages, read from `main`), summarised per family below by script (`/tmp/v1/SKU_*.txt`).
 
 ## What the V1 SKU pages say about each family

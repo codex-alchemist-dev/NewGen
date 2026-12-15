@@ -107,3 +107,14 @@ Plausibility checks:
 - SemiAnalysis, "Beyond Advanced Packaging: Lightmatter Passage Chiplets Co-Packaged On Optical Interposer"
 - TrendForce, SK hynix reportedly weighing TSMC 3 nm for HBM4E logic dies (2026-03-20)
 - NewGen repo: Intel/Eventide/index.html, Intel/Eventide/Tile/{ZAM,Klangkerne,MFX,KillerS1,GNA,PSM,IPU,Display,IO}/index.html, floorplan `tiles_x9.json` and `floorplan-x9.md` (project files)
+
+## 10. Stacking role (added Dec 15, per Francis via coordinator)
+
+Francis's direction: in V2, anything can stack through Foveros 2.0 across nodes, and the strongest stacking is on 04A. Logic-on-logic is allowed, not just cache-only stacking. Stacking was part of how V1 packed so much performance into one die, and most compute and GPU tiles were meant to be stackable. 14A-E is "less strong than 04A" for stacking, but it can still take a stack.
+
+- **[NEWGEN DESIGN CLAIM, not Intel-public]** Foveros 2.0 stacking strength by node: 04A strongest, 14A-E weaker. Intel's public material does not give stacking strength per node, so the ranking is ours. Must come true: Intel publishes or confirms Foveros 2.0 bond limits for 14A-E.
+- **Role 1: I/O / PHY base die under denser tiers.** 14A-E hosts the analog and PHY, and a denser tile stacks on top. This mirrors Klangkerne (18 mm², 14A-E base die) under SoRT (7.2 mm², 04A). Grounded in the analog-does-not-scale point in §4 and in the Clearwater Forest precedent in §2.
+- **Role 2: memory-controller base for ZAM.** The ZAM controller sits on 14A-E with its PHY, and dense ZAM stacks sit above it. This depends on the 06E ZAM base-die decision (§8), so both threads must agree.
+- **Role 3: logic-on-logic cap.** A 14A-E tile can carry a stacked 04A or 06E tile on top, but the bond pitch and thermal limits (§6, S3) become the binding constraint. Must come true: a stacked-die thermal budget for a 14A-E base die, which is not yet modelled. Micron notes the base die is typically the hottest part of the stack, which is a real constraint.
+
+Downstream: the X9 floorplan and the Klangkerne and ZAM stack pages should show the stacking direction (which tile is the base), since the footprint is set by the base die (fp.py already models stacked tiles as footprint = top logic die).

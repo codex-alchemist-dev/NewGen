@@ -122,6 +122,33 @@ Not proposed, and why:
 - Monolithic optical links below 100 fJ/bit: the research memo gives this as a post-2030 projection, not a measurement.
 - Photonic backside power: no source in this pass.
 
+## 5A. Pillar: general stacking (Francis, relayed Dec 15)
+
+Stacking is not limited to cache. Francis: anything can stack on 04A, and across nodes through Foveros 2.0 (less strongly than on 04A). Logic-on-logic is included, and compute and GPU tiles were meant to be stacked. This is part of how the design packs so much performance into one die. Four sub-pillars:
+
+**5A.1 Vertical bond pitch** — GROUNDED for the bond, SPECULATIVE for the tier count
+- TSMC SoIC: 6 µm now, 4.5 µm by 2029, about 14,000 face-to-face signals/mm² (2026 symposium).
+- Intel Foveros Direct: sub-10 µm, Clearwater Forest at 9 µm, next generation 3 µm.
+- Must be true: pitch reaches 3 to 4.5 µm in volume; logic-on-logic signal count per tier fits the tier's shoreline area.
+
+**5A.2 Power delivery through stacks** — GROUNDED for the current density, SPECULATIVE for the stack depth
+- Lightmatter thermal test chip: TSVs support more than 2.5 A/mm² (M1000 deck, slide 26).
+- Backside power is the in-production direction (Intel PowerVia, per search results; numbers not pulled).
+- Must be true: power reaches the lower tiers without IR drop that kills the upper tiers; backside delivery is adopted for stacked tiers.
+
+**5A.3 Inter-tier cooling** — PARTIAL, the thermal limits are the open part
+- Samsung claims hybrid bonding lowers thermal resistance by more than 20% versus thermocompression (vendor claim).
+- Tasa abstract: 5.6 to 9.4 °C peak reduction from bandwidth sharing; absolute tier limits need the full paper.
+- The floorplan already shows the limit in action: ZAM at 115.6 °C and GPU at 140 °C at 2 kW. Taller stacks push the lower tiers hotter.
+- Must be true: a tier-by-tier thermal model with absolute limits, and a cooling path through or beside each stack.
+
+**5A.4 Vertical links versus the photonic fabric** — GROUNDED principle
+- Vertical links inside a stack stay electrical through the bond. Photonic links run between tiles at the edges of the stack, or on the glass light layer (5.1).
+- The 105 °C modulator limit (5.6) matters more in tall stacks. Modulators must sit on the cool outer tier or on a separate thermally isolated layer.
+- Must be true: a stack-level rule that places photonic I/O on a tier that stays under 105 °C.
+
+Downstream: 04E and 04A stacking rules, the floorplan B3 layout (tiers, not just a flat plane), and the GPU compute tiles all need to use this pillar. The coordinator should route the stacking rules to those threads.
+
 ## 6. The route to "always faster than electrical"
 
 Target bands, not one number (proposed):

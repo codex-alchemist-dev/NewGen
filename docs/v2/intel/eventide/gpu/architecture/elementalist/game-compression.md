@@ -20,3 +20,9 @@ Francis: "Any other compression related to games we can improve to beat Rubin? D
 - **Formats in hardware:** GDeflate 1.0 (DirectStorage + VK_EXT_memory_decompression), Zstd (DirectStorage 1.4), LZ4 (compute/data), GACL BCn un-shuffle (BC1/3/4/5/7), DGF geometry (if kept).
 - **API surface:** Windows = DirectStorage 1.4 queues with GPU destination, routed to the hardware engine instead of the compute shader. Vulkan = VK_EXT_memory_decompression (direct + indirect count); driver exposes Zstd and GACL un-shuffle as an extra method bit (propose a Khronos EXT addition through the open Mesa driver). Both map onto one hardware decompression queue that the sampler-feedback streaming loop can also feed with no CPU round trip.
 - **Driver/API needed:** Zstd/GACL method in Vulkan, DirectStorage hardware routing, compressed-resident page tables (#2), DGF in DXR/Vulkan RT (#3), P2P NVMe->GPU path (Eventide platform level).
+
+## DECIDED (Francis cards, Dec 15): all four KEPT
+- GACL BCn un-shuffle (BC1/3/4/5/7) inside the decompression engine.
+- Compressed-resident streamed assets, decompress on L3 fill.
+- Dense Geometry Format decode in RTU5 + mesh path.
+- Engine sizing: ~100 GB/s storage path + ~1 TB/s per tile on-fill path.

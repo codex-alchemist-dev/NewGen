@@ -1,0 +1,7 @@
+core rails 0.75 V from board VRs      :    2667 A  ->   5333 power balls =  54.1% of ~9855 balls
+IVR input 1.8 V (Haswell-FIVR style)  :    1235 A  ->   2469 power balls =  25.1% of ~9855 balls
+IVR input 12 V                        :     189 A  ->    379 power balls =   3.8% of ~9855 balls
+IVR input 48 V (data-centre style)    :      49 A  ->     98 power balls =   1.0% of ~9855 balls
+board path loss at 2667 A over 50 uOhm:  355.6 W
+board path loss at 1235 A over 50 uOhm:   76.3 W
+board path loss at 190 A over 50 uOhm:    1.8 W

@@ -25,3 +25,16 @@
   4. **HWTD Supersaver mode:** only the root director core stays on, at Whisper NTV. V1's "~2–3 W typical" is the busy figure.
 - **Result:** ≈0.34 W SoC floor with ~0.16 W of margin.
 - **For Francis/coordinator:** the 06E-M retention target. This is a requirement, not a change.
+
+## R4-5 · Bus-to-Die IVR: on-package regulation fed at battery-bus voltage (check C20)
+- **The gap:** V1 has PowerVia 2.0/1.5 backside PDN on the dies and a "Cooling + power-delivery dock". It is silent on the package layer between them. At 2 kW and ~0.75 V, sending core current from the board needs ~2,700 A, more than half the package balls, and loses ~350 W in the board.
+- **Proposal:**
+  - Integrated voltage regulators on the package, either an IVR chiplet per compute/GPU tile or in the package substrate.
+  - They take **12–20 V straight from the system bus**, the same input on battery (a 4S Li-ion pack is 12–16.8 V) and on the dock (dock supplies ~20 V; its own HV conversion stays in the dock).
+  - Each tile's PowerVia PDN then sees short, local rails. This also gives per-tile fast DVFS steps, which V8 Redline's sub-ms slots and Crossplane Power (R2-CPU-1) need.
+- **Precedent:**
+  - Intel FIVR (Haswell; real Intel lineage).
+  - 48 V vertical power delivery in data-centre accelerators (Vicor/Google).
+  - GaN or stacked-capacitor IVR research (ISSCC).
+- **Numbers:** at 12 V the package carries ~190 A (3.8% of balls, ~2 W path loss).
+- **Verdict: PROPOSED (strong).** It fills a layer V1 doesn't specify. It doesn't change any V1 line.

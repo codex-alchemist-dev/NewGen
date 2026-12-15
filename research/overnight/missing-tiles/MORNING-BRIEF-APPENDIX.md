@@ -96,7 +96,7 @@ Source status for every cited patent and paper: `SOURCES-VERIFICATION.md`. Unver
 
 ## Round 10: storage and memory-adjacent (round10/19-STORAGE-AND-MEMORY-ADJACENT.md)
 - V1 covers UFS 5.0 (~7 GB/s), NVMe 3.0 ×2 (~24 GB/s), VMD RAID, DirectStorage 2.0 4-tier walk, Pluton BitLocker keys, TME-MK. Zero V1 hits: decompression stage, computational storage, persistent memory, Opal/SED, sanitize/crypto-erase, inline storage crypto.
-- ST1 RE-SCOPED: Elementalist V2 already has Francis-approved hardware decompression (game-compression.md). ST1 = P2P NVMe/UFS→Elementalist queue path + the same decoder IP for the 101 Druid-only SKUs and CPU/NPU data (Atom ~0.1 W vs ~1.1 W shader; ~0.6–2 mm²). ST2 NVMe Computational Programs + near-storage filter (−90 % staging writes at 10 % selectivity). ST3 battery-backed persistence domain (Atom 48 GB 21 J; X9 64 GB dirty 80 J; full 2 TB 0.71 Wh). ST4 inline AES-XTS storage engine keyed from PSM. ST5 crypto-erase <1 ms + NVMe Sanitize.
+- ST1 RE-SCOPED: Elementalist V2 already has Francis-approved hardware decompression (game-compression.md). ST1 = P2P NVMe/UFS→Elementalist queue path + the same decoder IP for the 97 Druid-only SKUs and CPU/NPU data (Atom ~0.1 W vs ~1.1 W shader; ~0.6–2 mm²). ST2 NVMe Computational Programs + near-storage filter (−90 % staging writes at 10 % selectivity). ST3 battery-backed persistence domain (Atom 48 GB 21 J; X9 64 GB dirty 80 J; full 2 TB 0.71 Wh). ST4 inline AES-XTS storage engine keyed from PSM. ST5 crypto-erase <1 ms + NVMe Sanitize.
 - PH2 now uses UFS 5.0's standard inline hashing (JEDEC).
 
 ## Brief as it stood before the round-10 one-page trim
@@ -146,4 +146,9 @@ A2's earlier "+20-54 % standby" used V1's display-on floor, so it is withdrawn a
 ## Round 11: power delivery, battery, charging (round11/20-POWER-BATTERY-CHARGING.md)
 - V1: PowerVia 2.0, PMIC pre-programmed from predicted load, AFFINITY adapter 15–175 W, dock 2 kW. Zero V1 hits: USB PD/EPR, GaN, fuel gauge, battery health, wireless/reverse charging, 48 V.
 - PW1 dual-EPR aggregation (1 EPR: ~221 W system at Performance, ~19 W left to charge; 2 EPR: 1C charge + Performance). PW2 GaN charger + DrGaN stages in A4 (~99 W saved at 2 kW, ~9 W at 176 W, A). PW3 charge-aware AFFINITY (80 W charge = ~4.7 W of a ~5 W skin budget). PW4 bypass charging. PW5 impedance-tracking fuel gauge + SoH on GNA, feeds PH5 (phone 10 %/0 °C ~19 W limit).
-- ST1 re-scope (Elementalist V2 already has the decompression engine; only 6 Xeon SKUs list an Elementalist tile) recorded in round10.
+- ST1 re-scope (Elementalist V2 already has the decompression engine; 10 SKUs list an Elementalist tile (6 Xeon + 4 Core Ultra HX; corrected from 6)) recorded in round10.
+
+## Round 12: thermal + mechanical sensing (round12/21-THERMAL-MECHANICAL-SENSING.md)
+- V1 covers per-core/per-tile DTS, Thermal Monitor Mesh, ns headroom checks. Zero V1 hits: TIM/LM, heat pipe, skin temp, fan/dBA control, current sensors, mechanical sensors.
+- TH1 virtual hotspot sensors (3–6 °C between-sensor miss at 2–4 °C/mm, 3 mm pitch; per-tier sensors if stacked). TH2 R = ΔT/ΔP online (LM TIM to ~10 % with a 50 W step; dock contact to ~2.5 % with a 500 W ramp step). TH3 skin limits via A2. TH4 ambient-masked fan (+10 dB → +58 % airflow, ~+45 % heat removal). TH5 hinge/free-fall via A2.
+- Correction: Elementalist is on 10 SKUs (6 Xeon + 4 Core Ultra HX: E580/E770/E980/E1080), so 97 are Druid-only.

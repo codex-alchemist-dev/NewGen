@@ -1,0 +1,25 @@
+== TH1 between-sensor hotspot error ==
+gradient 1.0 C/mm, sensor pitch 3.0 mm: worst miss ~1.5 C
+gradient 1.0 C/mm, sensor pitch 1.0 mm: worst miss ~0.5 C
+gradient 2.0 C/mm, sensor pitch 3.0 mm: worst miss ~3.0 C
+gradient 2.0 C/mm, sensor pitch 1.0 mm: worst miss ~1.0 C
+gradient 4.0 C/mm, sensor pitch 3.0 mm: worst miss ~6.0 C
+gradient 4.0 C/mm, sensor pitch 1.0 mm: worst miss ~2.0 C
+Guardband recovered by a model-based virtual sensor (A): ~2-3 C -> ~1-2 % clock at the Tj limit (A: ~1 % f per 1.5 C near Tjmax)
+
+== TH2 online thermal-path resistance from power steps ==
+laptop Tj->ambient: R 0.3 K/W, step 10 W -> dT 3.00 C; resolution 0.010 K/W (3 % of R)
+laptop Tj->ambient: R 0.3 K/W, step 50 W -> dT 15.00 C; resolution 0.002 K/W (1 % of R)
+X9 LM TIM layer: R 0.02 K/W, step 10 W -> dT 0.20 C; resolution 0.010 K/W (50 % of R)
+X9 LM TIM layer: R 0.02 K/W, step 50 W -> dT 1.00 C; resolution 0.002 K/W (10 % of R)
+dock lid->coolant (V2 canon 0.006-0.010): R 0.008 K/W, step 10 W -> dT 0.08 C; resolution 0.010 K/W (125 % of R)
+dock lid->coolant (V2 canon 0.006-0.010): R 0.008 K/W, step 50 W -> dT 0.40 C; resolution 0.002 K/W (25 % of R)
+Averaging N steps improves resolution ~1/sqrt(N): 25 steps -> 5x
+
+== TH4 ambient-masked fan (fan affinity laws, G) ==
++5 dB allowed: rpm x1.26, airflow +26 %, heat removal +20 %
++10 dB allowed: rpm x1.58, airflow +58 %, heat removal +45 %
+GNA already estimates 'acoustic context' (V1) -> room noise floor sets the fan cap
+
+== Predictive pre-spin ==
+sink tau ~45 s; fan spin-up ~1.5 s (A): pre-spinning 1.5 s before a predicted burst removes ~3 % of the lag -> small; value is acoustic (slow ramps instead of surges)

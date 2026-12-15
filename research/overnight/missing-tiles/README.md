@@ -52,3 +52,7 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 ## Round 11 (Dec 16)
 - ST1 re-scoped to the storage-DMA side; brief trimmed to one page (previous brief kept in the appendix)
 - round11/20-POWER-BATTERY-CHARGING.md + power_model.py/.out
+
+## Round 12 (Dec 16)
+- Elementalist SKU count corrected (10, not 6)
+- round12/21-THERMAL-MECHANICAL-SENSING.md + thermal_model.py/.out

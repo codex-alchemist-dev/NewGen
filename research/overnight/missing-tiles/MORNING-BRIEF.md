@@ -22,12 +22,14 @@ Product research, not V2 or pages. **Every item is proposed; Francis decides.** 
 - **Phones:** phone budget inside V1's Connected Standby ~19 → ~10 mW (PH1); verified cold boot ~262 → ~59 ms via UFS 5.0 inline hashing; skin-aware throttle; brownout limit.
 - **Camera/display/audio:** genlock, S-Log3 preset, APV codec, night-video denoise, speaker protection, haptics. Display and most audio already covered by V1.
 - **Wireless:** Thread, NFC + integrated SIM in the PSM. Wi-Fi 8 fits Killer; 6G horizon only.
-- **Storage:** P2P storage → GPU path feeding the already-approved Elementalist decompression engine, plus the same decoder IP for the 101 SKUs with no Elementalist (ST1); inline storage crypto + one-command crypto-erase (ST4/5); battery-backed persistence domain (ST3).
+- **Storage:** P2P storage → GPU path feeding the already-approved Elementalist decompression engine, plus the same decoder IP for the 97 SKUs with no Elementalist tile (ST1; Elementalist is on 6 Xeon + 4 Core Ultra HX); inline storage crypto + one-command crypto-erase (ST4/5); battery-backed persistence domain (ST3).
 
 - **Power/charging:** one 240 W USB-C EPR runs X9 Performance but leaves ~19 W to charge → dual-EPR input (PW1); GaN from charger to A4's on-package 48 V stage via Intel DrGaN (PW2, ~99 W saved at 2 kW); charge-aware AFFINITY + bypass charging on phones (PW3/4, OPPO SUPERVOOC lineage); fuel gauge feeding the brownout limit (PW5).
+
+- **Thermal sensing:** V1 already has per-core/per-tile DTS + a Thermal Monitor Mesh. Adds: virtual hotspot sensors (TH1), online TIM/VC/dock-contact resistance from power steps (TH2, also gates the 2 kW dock ramp), skin-temp limits (TH3), fan masked under room noise via GNA (TH4, up to ~45 % more cooling).
 
 ## Withdrawn overnight
 "Doze" (V1 has Connected Standby), A2's standby %, panel self-refresh (V1 has Refresh On Demand), and ST1 as a separate engine (Elementalist V2 has one).
 
 ## Questions for Francis
-1. C1 logic in the Kache tier stack? 2. DLB in the HWTD for every family, or Xeon only? 3. Xeon-only new tiles (C3, C8, A1) in the product? 4. UCIe partner-chiplet port over FOveros? 5. Spare ZAM die per stack? 6. Phone chassis ≤3.3 K/W (Ceraluminesium back)? 7. Night-video denoise on the IPU's neural fabric or the LPNPU? 8. Claim Wi-Fi 8 / "6G-ready"? 9. Battery-backed persistence with ~1 Wh hidden below 0 %? 10. Druid-only lines get the decoder IP (ST1b)?
+1. C1 logic in the Kache tier stack? 2. DLB in the HWTD for every family, or Xeon only? 3. Xeon-only new tiles (C3, C8, A1) in the product? 4. UCIe partner-chiplet port over FOveros? 5. Spare ZAM die per stack? 6. Phone chassis ≤3.3 K/W (Ceraluminesium back)? 7. Night-video denoise on the IPU's neural fabric or the LPNPU? 8. Claim Wi-Fi 8 / "6G-ready"? 9. Battery-backed persistence with ~1 Wh hidden below 0 %? 10. Should the 97 Druid-only SKUs (all but Xeon and Core Ultra HX) get the decoder IP (ST1b)?

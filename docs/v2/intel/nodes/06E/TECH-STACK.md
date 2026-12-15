@@ -66,6 +66,8 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 ## Core and IPC
 
+**Thread Director cores.** Eight director cores on 06E. They run the Hardware Thread Director's classification and dispatch in dedicated silicon, not in software. Decided by Francis (card, Dec 15, relayed by the coordinator).
+
 **Darkmont (LPE).** The efficiency core on the LP Island: 16 cores in 4-core clusters, 128 KB L1 and 1 MB L2 per cluster, and an 8 MB shared L3. Factory-validated −80 mV undervolt bin. V1 Darkmont.
 
 **Single-cycle wakeup and select.** Wakeup and select close in one cycle across the 9-wide window, because the efficiency clock leaves room for the full loop in one cycle.
@@ -79,6 +81,8 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 **Thread Director Class 0.** UHE cores are the first dispatch target for every thread. V1 Lunar Eclipse.
 
 ## Accelerators and graphics
+
+**IPU 8.2.** The image processing unit on 06E. 256 MB of SRAM for frame buffers, and 1 GB of eSRAM for LUT storage and AI models. Decided by Francis (card, Dec 15, relayed by the coordinator).
 
 **QuickSync BionzXR.** Eight high-performance cores on 06E for encode and AI upscaling. Streaming decode stays on the efficiency MFX cores, and a copper link carries entropy tables to the IPU 8.2 L3. V1 BionzXR.
 

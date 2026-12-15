@@ -257,3 +257,6 @@ C10 duplicates tile-tech I2 (event lane): merged, my sizing goes with it. Genloc
 
 ## Round 35: full dedupe against tile-tech (`round35/45-TILE-TECH-DEDUPE.md`)
 Merged this round: C5 -> Z3 (ZAM Decode Engines), TH1 -> T4 (Thermal Twin), ST1's P2P path -> IO4 (ST1 narrows to ST1b decoder IP), XB1 -> DS1/DS2, C9 -> W1. Total merged overnight: 9 (with C2, C6-NTN, C10, CAM2). Package power: A4 (48 V in) + tile-tech R4-5 (on-package IVR) as one chain = 94.6 % end to end, ~44 A in, 98.6 °C at 2 kW; or R4-5 alone 94.1 %, 96.8 °C, ~129 A. Straight choice: XB2 AV2 vs tile-tech VDC-6P for the XCD-LED stream. ~45 distinct items remain.
+
+## Round 36: dedupe against v1-hub-tiles and v1-cpu-gpu-sku (`round36/46-V1-ANALYSIS-DEDUPE.md`)
+Those folders mostly analyse V1; their only proposals (REACH-DOWN R1-R10) are GPU/CPU reach-down and don't duplicate mine (R9 docked envelope and R10 dual S1 complement PW1/PW3 and B4/G1). Per their INNOVATION-INVENTORY, A2, A1, C3 and B5 extend V1 items: re-labelled N -> E. No new merges.

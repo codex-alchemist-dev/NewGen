@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (43), `REAL-WORLD-CHECKS.md` (R1–R19). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (43), `REAL-WORLD-CHECKS.md` (R1–R20). What V1 gets right: `STRENGTHS.md`.
 
 ## What V1 actually is (one paragraph)
 
@@ -32,7 +32,10 @@ Panther Lake is 18A, not 14A (R1). PTL top P-core turbo is 5.1 GHz (R4). Xe2 Xe-
 - **Prices vs the 2026 market** (`prices/prices.md` PR-6/PR-7): the X9 flagship at $9,480 sits ~24% under a Xeon 6980P's $12,460 list price. The Atom Ultra top part is ~$870 even with RAM removed, against a ~$240–280 Snapdragon 8 Elite Gen 5. The C/I/U ladders land near Core Ultra 285K ($589) / 9950X3D ($699) / PTL ($500–1,000+).
 - **AI TOPS precision** (`ai/tops-precision.md`): HNPU 256 TOPS is INT2 (180 INT4, 120 INT8). Druid's 553 is INT4. The E-series GPU precision is never stated.
 - **Strengths** (`STRENGTHS.md`): every model invariant holds on all 107 SKUs (cores sum, threads = cores + DP, SPE in 9s, shader formula, system TOPS sum, Unleashed ≤ 2,000 W, price rises with tier within each family and suffix). The TD 500× and 1,000–10,000× ratios check out. Many real-world anchors are right, and the product structure is coherent. These are the parts V2 can keep as they are.
+- **GPU derived** (`gpu/05-derived-numbers.md`): the lineup's tier names ("rivals RTX 5090", "5070 Ti tier") track FP32 at about 1.2–1.3× the named part, while pixel fill runs about 0.3×. The E1080's "~5× raster" is its shader × clock ratio (5.4×); its fill ratio is 1.9× (GD-1). Every Elementalist SKU boosts at 2.04–2.45 GHz, below the lineup's 2.5–3.3 for the same name. Druid SKUs top out at 1.87 GHz vs 2.4 (GD-2, GD-6).
+- **Cache ladders** (`cpu/08-cache-ladders.md`): the fixed 12 MB Compute Tile L3 is 1.8–7× smaller than the summed L2 under it. Kache Kore is 3 GB on X7, below U9/I9's 4 GB (CA-1, CA-2). The Darkmont page's PTL LP-E column gets L1/L2 wrong (R20).
+- **Display/IO** (`gpu/06-display-io.md`): the platform's "16K@1200, 6 displays" holds on only 2 of 107 SKUs (DI-1). 16K@1200 needs 4.25–17 Tbps raw against 3.07 (PCIe 6.0 ×16×3), so the headline always rides on VRV compression (DI-2).
 
 ## What is still in flight
 
-Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next passes: cache ladders per SKU tier, display/IO numbers vs the GPU pages, and GPU derived numbers (TFLOPS, fill, bandwidth per shader) checked against each SKU.
+Work continues on this branch through the night (claude/project-thread-pd4zom, `research/overnight/v1-cpu-gpu-sku/`; mirror `/mnt/project-files/research-overnight/v1-cpu-gpu-sku/`). Next passes: power-per-tier arithmetic (TDP bands vs core and GPU counts), NPU/AI SKU ladder, and a second sweep of the verbatim text for numbers not yet cross-checked.

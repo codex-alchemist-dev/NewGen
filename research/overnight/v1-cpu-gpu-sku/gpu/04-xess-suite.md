@@ -24,7 +24,7 @@ Related V1 statements: Elementalist XMX5 "For XeSS 5.0 it generates whole interm
 3. **XeLL Pro+ "eliminating the perceptual lag … entirely"** vs "Effective latency ≤ native w/ 4× MFG": consistent in spirit.
 4. Naming: "Xe-MFG" (hyphen) vs "XeFG", "XeLL", "XeSS". Real Intel uses "XeSS-FG", "XeSS-MFG", "XeLL" (XeSS 2/3 branding).
 
-## 4. Real-world notes (from general knowledge; verify before raising)
+## 4. Real-world notes (XeSS 3 MFG web-checked Dec 15 2026; rest from general knowledge)
 
 - Real Intel: XeSS 2 (2024) added XeSS-FG frame generation and XeLL; XeSS 3 (2025/26) added multi-frame generation (XeSS-MFG, up to 4×) with Panther Lake. V1's numbering (XeFG 3.0 "vs XeFG 2.0", Xe-MFG 2.0) assumes later generations, which is fine for 2028. Real XeLL works with frame gen but has no AI edge inpainting; NVIDIA Reflex 2 "Frame Warp" does input-driven warp + inpainting, so XeLL Pro+ = Reflex 2-class feature.
 
@@ -33,3 +33,6 @@ Related V1 statements: Elementalist XMX5 "For XeSS 5.0 it generates whole interm
 - One owner for XeSS inference (XMX5, HNPU, or split: upscaler on XMX5, inpaint on HNPU)?
 - Per-tier behaviour on parts without Elementalist/HNPU.
 - Settle 4× vs 7× headline.
+
+### Web check (Dec 15 2026)
+- Confirmed: Intel's XeSS 3 adds multi-frame generation with an up-to-4× mode, shipped in Arc drivers and enabled on any XeSS 2 title ([Wccftech](https://wccftech.com/intel-xess-3-mfg-multi-frame-gen-up-to-4x-mode-unveiled-coming-to-all-arc-gpus/); [Tom's Hardware](https://www.tomshardware.com/pc-components/gpu-drivers/intel-enables-xess-3-multi-frame-generation-in-latest-drivers-expanding-frame-generation-across-arc-gpus-and-core-ultra-igpus-mfg-can-be-enabled-across-any-title-with-xess-2-support)). So V1's "Xe-MFG 2.0 · 4×" is one generation on from a real 4× feature, and V1's "XeSS 5.0" numbering sits two generations past XeSS 3. V1's "the most aggressive frame gen Intel has shipped" holds against the real 4× only if Xe-MFG 2.0 adds something beyond 4× (it states 4×, "2–4 per render"). That makes it an **extend** opportunity, not an error.

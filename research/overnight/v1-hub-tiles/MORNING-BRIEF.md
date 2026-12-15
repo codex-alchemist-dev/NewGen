@@ -14,6 +14,7 @@ Overnight research for the product (not V2, not pages). Nothing here is a decisi
 - **[fact-sheets/](fact-sheets/README.md)**: one sheet per tile (20), family (6) and GPU lineup (2) with V1 specs verbatim and the page each comes from.
 - **[STORY-ARC](STORY-ARC.md)**: how V1 pitches Eventide end to end, verbatim, in 11 acts.
 - **[UNITS-AND-MARKS](UNITS-AND-MARKS.md)** and **[TRADEMARK-STYLING](TRADEMARK-STYLING.md)**: units and ™/® consistency, plus owner-published styling for every real mark.
+- **[HEADLINE-ROUTES](HEADLINE-ROUTES.md)**: how each of V1's 28 boldest headlines comes true (precedent, route, what must come true).
 - **For the V2 talks:** [STRENGTHS](STRENGTHS.md) (24 things V1 does best) · [OPEN-QUESTIONS](OPEN-QUESTIONS.md) (45 questions)
 
 ## What V1 gets right (keep all of it)

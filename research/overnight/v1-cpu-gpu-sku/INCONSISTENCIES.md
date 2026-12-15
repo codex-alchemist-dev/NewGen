@@ -140,5 +140,5 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **CA-1 (data)** The fixed 12 MB Compute Tile L3 is 1.8–7× smaller than the summed L2 on its tile; the fixed 8 MB LP L3 serves 2 to 32 cores.
 - **CA-2 (L)** Kache Kore: X7 3 GB < U9/I9 4 GB; U5 = U7 = 3 GB.
-- **CA-3 (L)** Core i500 has 1–4 GB Kache Kore but no ZAM (extends M4/ME).
+- **CA-3 (L)** Core i500 has 1–4 GB Kache Kore but no ZAM (DDR6 only); extends M4/ME-1.
 - **CA-4 (L)** The Darkmont page's PTL LP-E column says L1 none and L2 1 MB; real is 4 MB L2 and per-core L1 (R20).

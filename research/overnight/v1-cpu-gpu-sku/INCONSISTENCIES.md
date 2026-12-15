@@ -189,3 +189,9 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **TC-1 (L)** Overview "12 Discrete Tile Domains" vs 12–18 tile types per SKU (18 on U-HX/X).
 - **TC-2 (L)** SoRT is labelled "see separate tile" but isn't in the tile list (it is stacked on Klangkerne).
 - **TC-3 (L)** The Atom/Atom Ultra LPDDR6X module counts as a package tile ("zam" entry).
+
+## AF: AFFINITY ladder (power/affinity-ladder.md)
+
+- **AF-1 (M)** Performance+ (TD page, dock 175–300 W) is not printed on any of the 107 SKU pages, which list five profiles.
+- **AF-2 (L)** All 8 Core i500/Ultra HK SKUs print Unleashed = 300 W, the top of the Performance+ band; 2,000 W Unleashed is Xeon-only.
+- **AF-3 (L)** "Casual" (TD page) vs "Efficiency" (overview, SKUs) for the same battery rung (= TD-10).

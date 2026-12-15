@@ -93,6 +93,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
   - Locked parts print HyperBOOST (34).
   - i500 calls the GNA an "NPU" (20).
 - **Tile count check** (`skus/tile-count-check.md`): "Total Tiles on Package" rebuilds exactly on all 107 SKUs (12–24 tiles, 12–18 types). The overview's "12 Discrete Tile Domains" undersells the 18 types (TC-1, Extend).
+- **AFFINITY ladder** (`power/affinity-ladder.md`): all six V1 rungs, including Performance+ and Supersaver. Supersaver < Efficiency < Balanced < Performance < Unleashed holds on all 107 SKUs. Performance+ (dock, 175–300 W) is on the TD page but not printed on any SKU (AF-1). On the 8 i500/Ultra HK parts, "Unleashed" = 300 W, exactly the Performance+ ceiling (AF-2).
 - **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
 
 ## Where it lives

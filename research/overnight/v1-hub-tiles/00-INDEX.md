@@ -84,6 +84,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 26: [AREA-CROSSCHECK.md](AREA-CROSSCHECK.md) (V1 stated/drawn areas vs real-silicon ranges: E1080 box in range; only Kache and IPU far too small (memory, already flagged); CPU-side boxes 2.5–4.5× pure core+cache; fp.py HNPU anchor looks low vs V1).
 - Round 27: [POWER-DENSITY.md](POWER-DENSITY.md) (V1 W ÷ V1 mm²: only E1080 at V1 Unleashed 350 W (1.56 W/mm²) and Compute at the V2 2 kW split (1.61) exceed ~1.5; V2's 275 W 2-tier E1080 is 1.78 per 154.5 mm² heat-path footprint (0.89 per total logic; corrected after coordinator check); all always-on/media tiles <0.5).
 - Round 28: POWER-DENSITY real-chip anchors web-checked (GB202 761.56 mm², B580 190 W TBP, X Elite 98.5 W package) and E1080 heat-path basis fixed (coordinator check).
+- Round 29: [FABRIC-LOAD.md](FABRIC-LOAD.md) (448 Tbps × 0.08 pJ/bit = 35.8 W; V1's stated flows fill only 16–21% (≈71–93 Tbps); Kache bandwidth is the missing owner of the headroom; V2 inputs already exceed 448 → ~1 Pbps at 10 fJ/bit ≈ 10 W).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

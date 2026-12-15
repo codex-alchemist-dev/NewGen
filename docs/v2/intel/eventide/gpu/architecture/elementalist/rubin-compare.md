@@ -13,13 +13,13 @@ Francis: "We're at the cusp of Rubin, so compare Elementalist to Rubin and impro
 | Path-traced RT | ~40x 5090 | RTX 6090 ~2x 5090 | ~20x (V1 claimed ~27x over the current flagship) |
 | Memory bandwidth | ~42 TB/s ZAM pool | 6090 ~2 TB/s; R200 22 TB/s | ~20x / ~1.9x |
 | Memory capacity | 1 TB ZAM + DDR6 | R200 288 GB | ~3.5x |
-| FP4 dense | ~67.8 PF | R200 35 PF dense, 50 PF with adaptive compression | ~1.4-1.9x |
+| FP4 | ~67.8 PF dense / ~135.7 PF sparse | R200 35 PF dense / 50 PF sparse (Tom's Hardware spec table labels the 50 PF figure "with sparsity") | ~1.9x dense, ~2.7x sparse |
 | FP64 vector | ~1.1 PF (XeAVX-2048 native, 1/2 rate) | R200 33 TF vector (NVIDIA blog); 200 TF via tensor emulation | ~34x vs vector, ~5.6x vs emulated |
 | Softmax/SFU | softmax booster (kept) | R200 2x SFU | parity or better |
 
 ## Where Rubin narrows the lead
 1. **Path tracing:** RTX 6090's ~2x PT halves our lead to ~20x, below V1's ~27x story. RTU5 has no explicit ray/hit sorting unit and only 4 triangle tests per clock.
-2. **AI inference:** R200's adaptive compression gives it ~1.4x on NVFP4 inference; we have nothing equivalent, so the dense lead is only ~1.4x.
+2. **AI:** CORRECTION (Dec 15): R200's 50 PF is a sparse figure, so the like-for-like lead is ~1.9x dense and ~2.7x sparse, not 1.4x. Sources disagree: NVIDIA's blog frames 50 PF as NVFP4 inference "with adaptive compression", not 2:4 sparsity; the 1.9x/2.7x split rests on Tom's Hardware's "with sparsity" label. Francis still wants ~100-120 PF dense for four tiles: see ai-pf-target.md.
 Everything else (raster, memory, capacity, FP64) stays far ahead.
 
 ## Proposed fixes (cards to Francis)
@@ -28,3 +28,6 @@ Everything else (raster, memory, capacity, FP64) stays far ahead.
 - **Neural radiance cache + neural path guiding on XMX5** (research, NVIDIA RTX Kit NRC shipping in SDK): fewer bounces per path for the same quality, ~1.5-2x effective PT.
 - **XMX5 adaptive compression for MXFP4/NVFP4-class inference** (grounded: Rubin TE3 ships it): ~1.4x inference throughput, matches R200's trick on top of our 2:4 sparsity.
 Combined RT effect (speculative): ~40x -> ~80-120x 5090, i.e. ~40-60x a 6090.
+
+## Decisions (Francis, Dec 15)
+- Ray/hit sorting unit in every RTU5: KEPT.

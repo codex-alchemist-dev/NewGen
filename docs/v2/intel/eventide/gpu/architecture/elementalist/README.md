@@ -25,3 +25,4 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - `whole-chip.md`: whole-chip pass (targets vs power)
 - [headlines.md](headlines.md): V2 headline numbers (raster, RT, AI TOPS, IPC) + V1 contradictions settled
 - [rubin-compare.md](rubin-compare.md): E1080 x4 vs Rubin R200 / RTX 6090, gaps and fixes
+- [ai-pf-target.md](ai-pf-target.md): XMX5 road to 100-120 PF FP4 dense (methods, gaming effect)

@@ -14,7 +14,7 @@ Francis: "Reoptimize the internal layout and process node to improve the tile si
 | Sum x 1.15 | ~400 |
 SRAM is ~114 mm2 of the 348 mm2 before overhead (~33%), and SRAM barely shrinks at new nodes (04A SRAM factor 12.3 vs logic 85).
 
-## Internal layout changes (proposed)
+## Internal layout changes (Kept, Francis)
 1. **L1/SLM + L2 move to the SRAM base die** under the logic (hybrid-bonded, the same die as GRF-L4). Precedent: AMD Zen 5 X3D (cache die under the cores), Intel Clearwater Forest (cores on 18A over a base die with cache), AMD MI300. Hybrid bonding at sub-micron pitch gives far more bandwidth than L1 needs; latency +1-2 cycles on a ~30-cycle GPU L1 is hidden by the thread slots. Saves ~35 mm2. Tag: SPECULATIVE for L1/SLM (V-Cache precedent is L3 only; L1 has never moved off-die; hybrid-bond hops are tens of ps, so hit latency must stay within ~1-2 cycles of on-die). L2 move is grounded.
 2. **Register pool split hot/cold, fewer ports:** 1 MB/core hot registers stay on the logic die; 1 MB/core cold registers go to the base die, prefetched by the kept LTRF/FIBER machinery. Because the kept register-file cache + operand reuse absorbs most reads, the on-die banks can drop from multi-port (cell x2.0) to dual-port (x1.3). Logical capacity stays 2 MB/core. Saves ~60 mm2. Research (LTRF ASPLOS 2018, Gebhart ISCA 2011 RF cache).
 - XMX5 accumulators stay on the logic die (they sit in the MAC datapath).

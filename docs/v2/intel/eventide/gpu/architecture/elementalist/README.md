@@ -6,6 +6,11 @@ Only kept or proposed items are listed; dropped ideas are deleted.
 
 Status tags: **Kept** (Francis agreed) · **Proposed** (recommended, not yet confirmed) · **Open** (still being worked).
 
+**DECIDED (Francis, Dec 16 02:31 PH): every coordinator ruling and proposal in these Elementalist notes is approved and counts as Kept.** Only three items stay open, awaiting Francis:
+1. XMX5 TOPS basis: 16 XMX5 per core (kept, 1:1 with XVEs) vs V1's TOPS math of 1,760 per tile (8 per core). TOPS still use the 1,760 basis.
+2. DDR6 capacity beside the 2 TB ZAM: +2 TB (V1 Elementalist) vs +1 TB (V1 ZAM page).
+3. AI headline precision: dense FP4 (MXFP4, XMX5 convention) vs dense INT4 (V1 Druid "~553 TOPS INT4").
+
 | File | Topic |
 |---|---|
 | [shader-compile.md](shader-compile.md) | Real-world baseline, where compilation runs, compile-side levers |

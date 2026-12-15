@@ -9,3 +9,4 @@
 - **Treelet prefetching** (MICRO 2023 research, simulated).
 - **Hierarchical Search Unit** — RTU5 traversal generalized to kNN, physics broad-phase, AI spatial queries (MICRO 2024 research, speculative).
 - V1 features carried forward unless cut: hardware ReSTIR, stereo BVH, SBP/KPA/PHR, Photonic Ray Mesh, fixed resolvers.
+- RTU5 (Dec 15, Rubin pass): + ray/hit sorting unit, 8 triangle tests/clk (36 box + 8 tri), NRC + path guiding on XMX5. See rubin-compare.md.

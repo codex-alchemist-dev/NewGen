@@ -31,3 +31,5 @@ Combined RT effect (speculative): ~40x -> ~80-120x 5090, i.e. ~40-60x a 6090.
 
 ## Decisions (Francis, Dec 15)
 - Ray/hit sorting unit in every RTU5: KEPT.
+- RTU5 triangle tests doubled to 8 per clock (36 box + 8 tri): KEPT.
+- Neural radiance cache + neural path guiding on XMX5: KEPT. All three RT fixes kept: PT target ~80-120x RTX 5090 (~40-60x RTX 6090), speculative.

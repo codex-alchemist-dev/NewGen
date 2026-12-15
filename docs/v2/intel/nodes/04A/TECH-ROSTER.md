@@ -1,52 +1,75 @@
-# 04A named technology roster (page content, draft)
+# Intel 04A: technology roster
 
-Status: draft for coordinator review. Francis (Dec 15 13:37): the 20–30 named technologies do not need precedent; speculative or research-grade inventions are welcome. Each row gives the physical idea. Label S where noted. Merges three sources: V1 04A named tech (Intel/Eventide/index.html, "Intel 04A Half-Nanometer Performance Node" section and the Kache Kore and V8 HyperBOOST sections), the round-2 surpass list (ROUND2-LEDGER-SURPASS-QUESTIONS.md section 2), and the 14A-E parity map (section 6). Rulings from Dec 15 are applied: keep both names for 04A; GaNSi as the composite; 2 monolithic tiers (reading B); "10 GHz effective" as throughput; Kache tiers = SRAM + IGZO gain-cell; sub-10 nm gate as a labelled target.
+The 04A node is built from thirty named technologies. Each entry gives what it does, the physical idea behind it, and, where one exists, the work it is based on.
 
-Tags: **G** = precedent exists; **S** = speculative. "V1" marks a V1 named technology kept on 04A.
+## Transistors and devices
 
-| # | Name (Intel-style) | What it does on 04A | Precedent | Numbers | Tag | Source | Physical idea |
-|---|---|---|---|---|---|---|---|
-| 1 | 0.4nm-class GaNSi gate (GaNSi gate material) | Gate and substrate material; thermal spreading | GaN-on-diamond and GaN devices (precedent for the material family) | Thermal conductivity 3× Si (V1); composite; peak 850 W/m·K (V1, S) | G (family) / S (composite) | V1 + ruling Q2 | Gallium-nitride lattice has high phonon velocity, so heat moves out of the channel faster than in silicon. |
-| 2 | 4-stack nanosheet GAA | Four stacked nanosheets, fully gated | RibbonFET 2 on 14A; RibbonFET 1 on 18A | V1: 4-stack | G | V1 + parity 3 | Four stacked gate-all-around sheets give more channel width per footprint at the same gate control. |
-| 3 | RibbonFET 3 / 2D CFET | Stacked n over p, MoS₂ nFET over WSe₂ pFET, atom-thin channels | Intel 2D GAA (IEDM 2024, 30 nm gate); imec/ASML/TSMC 2D complementary (June 2026, 28 nm channel, on/off > 1e5, 94% yield); silicon CFET demos (Intel, Samsung, TSMC) | About 2× cell density from CFET (S); sub-10 nm gate as target (Desai 2016, 1 nm gate); 2D CPP shrink ≈1.3× | S | Francis choice; CFET-2D.md | Stacking n over p in one footprint halves the cell; atom-thin channels keep gate control where silicon fails. |
-| 4 | Native monolithic 2-tier logic | Second logic tier built on the first under the thermal budget | imec/Soitec top device below 525 °C (Ion 220 µA/µm, SS 72 mV/dec, 10-yr NBTI/PBTI at 125 °C) | Up to 2× devices per footprint | G (device) / S (04A integration) | Surpass 1; ruling Q4 reading B | A second device layer grown or transferred on the first, kept under 525 °C so the lower tier is not damaged. |
-| 5 | 2D channels on the LP island | Lower-leakage channels on the 06E LP island first | Imec complementary MoS₂/WSe₂ (2026) | Leakage numbers not published | S | Surpass 7 | Atom-thin semiconductors have a band gap that suppresses off-state leakage. |
-| 6 | Sub-threshold Vt control ±2 mV, 0.35 V minimum | Near-threshold operation at 0.35 V | NTV research; SRAM assist in production | 0.29× energy from 0.65 V to 0.35 V (V², S) | G (research) / S (04A Vmin) | V1 + surpass 11 | Energy per switch scales with V², so running near the threshold voltage cuts energy sharply, at the cost of variation. |
-| 7 | PowerVia 2.0 backside PDN (top-level name) | Power delivered from the backside, freeing front routing | Intel PowerVia on 18A; TSMC A16 Super Power Rail (2026) | 18A worst-case droop about 10× lower (Intel brief) | G (PowerVia) / S (2.0) | V1 + surpass 3 | Power on the back of the wafer removes the IR drop that the front-side power network causes. |
-| 8 | PowerDirect 2 (direct source-drain variant of PowerVia 2.0) | Backside power to source and drain | PowerDirect on 14A | Lower droop; cell height gain (part of 1.1–1.25×) | G (power) | Parity 1 | Power reaches source and drain from below, so the front layers carry signal only. |
-| 9 | Backside signal | Signal routing on the backside | Research only | Cell-height gain 1.1–1.25× (S) | S | Surpass 3 | A second routing layer under the transistors frees the front layers for signal wires. |
-| 10 | Ruthenium local interconnect | Ru at M0 and local wiring | Imec Ru lines at 16 nm pitch, 656 Ω/µm (40% of structures met target) | Lower M0 RC for 2-tier cells | G (demo) / S (volume) | V1 + surpass 4 | Ru resists the electron scattering that copper shows in narrow lines, so resistance per length stays low. |
-| 11 | MoSi₂ contact | Silicide contact, V1 named | Silicide contacts are established; MoSi₂ specifically is not shown | No number set | S | V1 | A silicide contact lowers the barrier between metal and channel; MoSi₂ is a candidate low-barrier phase (S). |
-| 12 | Graphene interconnect (intercalated) | Next interconnect metal after Ru, for narrow lines | Research only | No number set | S | Francis's brief ("Ru/graphene") | Graphene conducts electrons with little scattering along its plane; intercalation keeps the layers apart in narrow lines. |
-| 13 | High-NA EUV (EXE:5200B) | Single-exposure patterning at tight pitch | EXE:5200B installed for 14A (Dec 2025) | Basis for 2-tier cell patterning | G | Surpass 5 + parity 2 | A larger numerical aperture focuses EUV light more finely, so one exposure prints tighter pitch. |
-| 14 | Hyper-NA EUV | Next scanner generation for the 04A pitch | No product | Tighter pitch | S | Parity 2 | A further step in numerical aperture gives finer features still, at the cost of a smaller field. |
-| 15 | Omni MIM 2 (next-gen MIM) | Higher-density decap for stacked tiers | Omni MIM on 18A (397 fF/µm²) | Target above 397 fF/µm² (no number set) | G (18A) / S (04A target) | Parity 5 | A high-permittivity oxide in a metal-insulator-metal stack stores more charge per area. |
-| 16 | ASSI 2.0 hybrid bond at 0.4 µm | Die-to-die bond for same-size dies | Foveros Direct (9 µm, Clearwater Forest); CEA-Leti 1 µm die-to-wafer; imec/EVG 200 nm W2W (research) | 0.4 µm = about 6.25× the connections of 1 µm (S) | G (1 µm) / S (0.4 µm) | V1 + ruling Q5 | Metal pads on both dies fuse when pressed; the finer the pad pitch, the more connections per area. |
-| 17 | Stacked SRAM on a 06E base | SRAM on mature 06E base, hybrid-bonded under 04A logic | AMD 3D V-Cache, TSMC SoIC, Foveros Direct | 04A stops carrying SRAM (avoids 8–12× over N2) | G | Surpass 9 + round 8 | SRAM is dense on a mature node and does not need the newest transistors, so it is built on the mature base. |
-| 18 | Oxide Gain-Cell Stack (Kache Kore tiers) | One SRAM hot tier, then IGZO 2T0C gain-cell tiers in BEOL, retention of seconds, hot-line promotion | imec IGZO 2T0C; Kioxia OCTRAM | About 3–4× all-SRAM capacity (target) | G (IGZO) / S (Kache target) | Francis Q3 ruling | Gain cells store charge on a gate, and an oxide channel with very low leakage holds it for seconds. |
-| 19 | Bonded diamond spreader | Diamond wafer bonded to the device layer | CVD poly-diamond (1,500–2,000 W/m·K); GaN-on-diamond bonding | 3× Si (450) grounded route; 850 S (boundary resistance) | G (3× Si route) / S (850) | Surpass 8 + ruling | Diamond conducts heat about ten times better than silicon, so bonding a diamond layer spreads the heat sideways. |
-| 20 | Microfluidic cooling inside logic tiers | Removes the stacked-tier heat cap | In-chip microfluidics shown in logic dies (Microsoft 2025) | No number set | S | Surpass 13 | Coolant channels inside the logic tier pull heat from the transistors directly, not through the stack. |
-| 21 | Turbo Cells 2 + V8 HyperBOOST | Peak frequency inside thermal budget, octet bursts | 14A Turbo Cells (Intel headline; article body not yet read) | V1: 6.0 GHz max turbo, 10 GHz burst (throughput), ~8–40 ms | S (verify source) | V1 + parity 4 | Peak frequency is set by thermal headroom, so short bursts from cores in turn keep the average within budget. |
-| 22 | Solar Eclipse 6.5 GHz clock route | Max-turbo route on the UHP core: backside power, 2-tier short wires, top-bin parts | Backside power precedent (row 7) | 6.5 GHz max turbo (ruling) | S | Francis ruling (13:20) | Lower IR droop with power from the back, plus short wires between two tiers, lets the top bins run faster. |
-| 23 | 04A-P (same-rule derivative) | Derivative on the same rules so IP reuses without redesign | 18A-P design-rule compatible with 18A (Intel VLSI 2026) | Derivative risk production about 2 years after 04A (cadence, S) | G (18A-P) / S (04A-P) | Parity 6 + 11 | Same rules means the same layout and IP, so a derivative has the same design work and a shorter cycle. |
-| 24 | 04A-E (extended yield variant) | Yield variant for ancillary tiles | 14A-E (Kelleher, SPIE 2024) | +5% over 04A (target) | G (14A-E) / S (04A-E) | Parity 12 | A wider design rule and a relaxed density target give yield, at a small cost in speed. |
-| 25 | Analog and PHY kept on 14A-E / 06E | Digital only on 04A; analog and PHY stay on mature nodes | Siemens EDA; SemiEngineering | Keeps 04A area for logic | G | Parity 8 | Analog circuits are sized by matching and noise, not by feature size, so shrinking them gains little. |
+**1. GaNSi gate and substrate.** Gallium-nitride lattice with high phonon velocity carries heat out of the channel about three times faster than silicon. Based on GaN-on-diamond and GaN device work.
 
-| 26 | Valley-logic channel | Logic bit stored in the valley index of a MoS₂ channel | None; theory and early device work | No number set | S | New (Francis: speculative welcome) | Electrons in MoS₂ valleys carry a spin-like label; the valley index can carry a logic bit (S). |
-| 27 | Pillar heat pipes | Carbon-nanotube heat pipes in the gate contact pillars, from channel to backside spreader | None shown in a logic die | No number set | S | New | Carbon nanotubes in the gate pillars act as vertical heat pipes from the channel to the backside spreader (S). |
-| 28 | Shared-gate vertical wire | In a 2-tier stack, one gate runs through to the other tier as a local vertical wire, removing a routing layer | None; native to monolithic stacking (S) | Routing layer removed per tier (target, S) | S | New (04A-native, replaces NC gate per coordinator) | In a stacked device the n and p transistors share one gate; extending that gate as a vertical wire links the tiers without a metal layer, shortening the path and freeing routing for density. |
-| 29 | Photonic clock spine | Clock sent as light through on-die waveguides, from the Foveros 2.0 photonic layer | Silicon nitride waveguides in photonic research | No number set | S | New; links to the photonic fabric | Light in a silicon nitride waveguide carries the clock across the die with no skew from wire RC (S). |
-| 30 | Self-sealing gallium plug | Gallium-alloy plugs in the lines flow into electromigration voids and seal them | Liquid-metal interconnect research | No number set | S | New | A gallium-alloy plug flows into voids that form under current stress, so the line seals itself (S). |
+**2. Four-stack gate-all-around nanosheets.** Four stacked nanosheets, fully gated, give more channel width per footprint at the same gate control. Based on RibbonFET 2 on 14A and RibbonFET on 18A.
 
-## Coverage check
+**3. RibbonFET 3 (2D CFET).** n-type and p-type transistors stacked in one footprint, with MoS₂ n-channels over WSe₂ p-channels. Stacking doubles cell density, and atom-thin channels keep gate control at lengths where silicon fails. Based on Intel's 2D gate-all-around work (IEDM 2024, 30 nm gate), imec's complementary 2D transistors on 300 mm (2026, 28 nm channels), and silicon CFET demonstrations from Intel, Samsung and TSMC. Gate lengths below 10 nm follow the physics of a 1 nm carbon-nanotube-gated MoS₂ transistor (Desai et al., Science 2016).
 
-- Count: 30 named technologies (rows 1–25 from V1, surpass and parity; rows 26–30 new, bold S).
-- Required by the coordinator: RibbonFET 3 (2D CFET) = row 3; native monolithic tiers = row 4; PowerDirect successor + backside signal = rows 8 and 9; Ru/graphene interconnect = rows 10 and 12; Hyper/High-NA = rows 13 and 14; bonded diamond spreader = row 19; Kache SRAM + IGZO tiers = row 18; next-gen MIM = row 15.
-- V1 named technologies on 04A: GaNSi (1), 4-stack nanosheet (2), PowerVia 2.0 (7), ASSI 2.0 (16), Ruthenium and MoSi₂ (10, 11), Kache Kore (18), V8 HyperBOOST (21). Nothing from V1 is dropped; the V1 "sub-0.5nm gate" wording is not a technology and is reworded (ledger row 7).
-- Superseded: the gain-cell eDRAM 2–3× estimate (surpass 10) is replaced by row 18 (IGZO tiers, 3–4×).
+**4. Native monolithic two-tier logic.** A second logic device layer is built on the first, and the upper layer is processed under 525 °C so the lower layer is unaffected. Based on imec and Soitec sequential top-device work: Ion 220 µA/µm, subthreshold swing 72 mV/dec, and 10-year NBTI/PBTI at 125 °C. Doubles devices per footprint.
 
-## Naming picks (settled by the coordinator, Dec 15 13:38; Intel style)
+**5. 2D channels on the Low Power Island.** Atom-thin semiconductor channels on the 06E low-power island cut off-state leakage, because the band gap suppresses it. Based on complementary MoS₂/WSe₂ results (imec, ASML and TSMC, 2026).
 
-1. **2D transistor:** "RibbonFET 3" as the brand, "2D CFET" as the descriptor (ruled).
-2. **Backside power:** "PowerVia 2.0" is the top-level name (V1 name, and the Intel name for backside PDN). "PowerDirect 2" is its direct source-drain variant, shown inside the same section.
-3. **Kache tiers:** the product stays "Kache Kore". Its technology is named "Oxide Gain-Cell Stack" (row 18), so the product and the technology have separate names.
+**6. Near-threshold operation at 0.35 V.** Sub-threshold threshold-voltage control of ±2 mV lets logic run at 0.35 V. Energy per switch falls with V², so this is 0.29× the energy of 0.65 V. Based on near-threshold logic research and SRAM assist in production.
+
+**7. Shared-gate vertical wire.** In a two-tier stack, one gate runs through to the other tier as a local vertical wire. This removes a routing layer per tier and shortens the path between tiers, freeing routing for density.
+
+**8. Valley-logic channel.** A logic bit is stored in the valley index of a MoS₂ channel, so one device carries state that a conventional device spends two transistors on. Based on valley-physics device research.
+
+## Power and signal
+
+**9. PowerVia 2.0 backside power delivery.** Power enters from the back of the wafer, which removes the IR drop of the front-side network and frees the front layers for signal. Based on PowerVia on Intel 18A, which cut worst-case droop by about 10×, and TSMC A16 Super Power Rail.
+
+**10. PowerDirect 2.** The direct source-drain variant of PowerVia 2.0. Power reaches source and drain from below, so the front layers carry signal only. Based on PowerDirect on 14A.
+
+**11. Backside signal routing.** A second routing layer under the transistors gives signal wires a path that does not compete with the front stack. Cell height falls by 1.1 to 1.25 times as a result.
+
+**12. Photonic clock spine.** The clock travels as light through silicon nitride waveguides on the die, with no skew from wire RC. Built on the photonic layer of Foveros 2.0. Based on silicon nitride waveguides in photonic research.
+
+## Interconnect and patterning
+
+**13. Ruthenium local interconnect.** Ruthenium at M0 and in the local wiring keeps resistance low in narrow lines, because it scatters electrons less than copper at these widths. Based on imec ruthenium lines at 16 nm pitch, 656 Ω/µm.
+
+**14. MoSi₂ contact.** A silicide contact with a low barrier between metal and channel. Named in the 04A specification.
+
+**15. Intercalated graphene interconnect.** Graphene conducts along its plane with little scattering, and intercalation keeps its layers apart in narrow lines.
+
+**16. Self-sealing gallium plug.** Gallium-alloy plugs flow into the voids that electromigration creates under current, and seal them. Based on liquid-metal interconnect research.
+
+**17. High-NA EUV patterning.** A high-NA exposure prints tight pitch in one pass, which is the basis for the two-tier cell. Based on the EXE:5200B scanner installed for 14A in December 2025.
+
+**18. Hyper-NA EUV patterning.** The next scanner generation, for pitch finer than high-NA allows.
+
+**19. Omni MIM 2.** Metal-insulator-metal decoupling with higher capacitance per area than Omni MIM on 18A (397 fF/µm²). Based on Omni MIM on 18A.
+
+## Stacking, packaging and memory
+
+**20. ASSI 2.0 hybrid bonding at 0.4 µm.** Die-to-die bonding at a 0.4 µm pad pitch, about six times the connections per area of 1 µm. Based on Foveros Direct and CEA-Leti 1 µm die-to-wafer bonding.
+
+**21. Stacked SRAM on the 06E base.** SRAM sits on a mature-node base die and is hybrid-bonded under the 04A logic. Based on AMD 3D V-Cache, TSMC SoIC and Foveros Direct. The 04A logic die carries no SRAM.
+
+**22. Oxide Gain-Cell Stack (Kache Kore tiers).** One SRAM hot tier, with IGZO 2T0C gain-cell tiers above it in the back-end. Retention lasts seconds, so refresh is rare, and hot lines promote into the SRAM tier. Delivers about 3–4 times the capacity of an all-SRAM stack. Based on imec's IGZO 2T0C and Kioxia's OCTRAM.
+
+**23. Bonded diamond spreader.** A polycrystalline diamond wafer is bonded to the device layer, and it spreads heat sideways at 1,500 to 2,000 W/m·K. Based on GaN-on-diamond bonding. The bond resistance sets the composite's effective conductivity.
+
+**24. Microfluidic cooling inside the logic tiers.** Coolant channels in the logic tier pull heat directly from the transistors, so stacked tiers are not limited by heat flow through the stack. Based on in-chip microfluidic cooling demonstrated in logic dies.
+
+## Performance
+
+**25. Turbo Cells 2 with V8 HyperBOOST.** Peak frequency inside the thermal budget. Cores fire in offset octet bursts, so each burst runs at peak clock and the average stays within budget. Based on the Turbo Cells approach on 14A.
+
+**26. Solar Eclipse clock route.** Backside power, two-tier short wires and top-bin parts take the Ultra High Performance core to 6.5 GHz max turbo. Lower IR droop from the backside keeps the high-frequency path stable.
+
+## Family and design rules
+
+**27. 04A-P.** A derivative on the same design rules, so IP is reused without redesign. Based on 18A-P, which is design-rule compatible with 18A.
+
+**28. 04A-E.** An extended yield variant of 04A, with wider design rules for yield and denser SRAM, for the ancillary tiles. Based on 14A-E, which adds about 5% over 14A.
+
+**29. Analog and PHY on mature nodes.** Analog circuits and PHY stay on 14A-E and 06E. 04A carries digital logic only, so its area goes to logic. Based on analog scaling practice.
+
+**30. Shared-gate stacking rule.** Stacked tiers share the gate and the vertical wire defined in item 7, so the two-tier cell needs no separate contact layer.

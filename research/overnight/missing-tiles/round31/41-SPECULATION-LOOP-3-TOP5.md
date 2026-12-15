@@ -30,12 +30,12 @@ The top 5 from the brief are B1, C2, A3+MF1, C6 and TH2. For each item I did thr
 - **Verdict:** upgraded scope, same rank. Name it to match the ecosystem (x86 ChkTag-compatible).
 
 ### A3+MF1 lifecycle agents + HWTD-scheduled in-field scan (stays)
-- **Push: tie scan results to the decided HWTD spare director cores.**
-  - Francis's card: "spares = redundancy".
-  - A core that fails in-field scan is retired. The next spare takes over without a reboot.
-  - The NPU known-answer tests feed the same retirement path.
+- **Push: HWTD retires failing cores in place.**
+  - A CPU core that fails in-field scan is masked by the HWTD, and its work is rescheduled onto the remaining cores of that class without a reboot.
+  - A failing director core fails over to a spare director. Francis's card: "spares = redundancy" for the directors themselves, not stand-ins for CPU cores.
+  - The NPU known-answer tests feed the same masking path.
 - **Cost:** about 61 core-seconds a day on X9 (304 cores × 0.2 s, A), or about 17 mWh/day. It is negligible on every family.
-- **Verdict:** stays E (extends approved Edge Verify + the decided HWTD spares). Confidence up.
+- **Verdict:** stays E (extends approved Edge Verify; director failover uses the decided HWTD spares). Confidence up.
 
 ### G1 dual-frequency GNSS (what remains of C6)
 - **Push:** batched L1+L5 at ~10 % duty through the A2 sensor front-end (round 9: ~1.5 mW). It also gives N1/W2 its Doppler pre-compensation, so it is the prerequisite for tile-tech's Sky Link.

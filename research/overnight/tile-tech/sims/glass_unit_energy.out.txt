@@ -1,0 +1,2 @@
+glass area 100%: compute 3.0 mW | separate pass mem 127 mW | inline-in-compositor mem 6.4 mW
+glass area 25%: compute 0.7 mW | separate pass mem 32 mW | inline-in-compositor mem 1.6 mW

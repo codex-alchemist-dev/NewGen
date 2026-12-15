@@ -35,3 +35,18 @@
 - Precedent: VESA's open AR/VR compression call.
 - **Puretone integrity:** the codec has to be exact for single-primary pixels. Pure C must decode to pure C with zero leakage into the neighbours. Add a "pure-tone escape" mode that sends exact codes for pixels where 5 of 6 channels are zero.
 - **Verdict: KEEP (medium).** The 6:1 figure is plausible but not demonstrated.
+
+## R2-2DKR-1 · Glass Unit must be inline (check C9)
+- The compute for frosted glass is tiny (3 mW at full-screen 4K120). Memory traffic decides the power:
+  - A separate read-blur-write pass costs ~127 mW.
+  - Running it inline costs ~6 mW.
+- **Refinement:** the Glass Unit sits inside the 2DKR composition pipeline.
+  - It takes taps from the compositor's line buffers (a dual-Kawase pyramid built as lines stream through).
+  - It caches the blurred backdrop between frames when the content under the glass is unchanged, using the damage-only composition from dossier 08.
+- **Result:** glass is ~free when static and ~6 mW worst case.
+- **Verdict: KEEP (refined).**
+
+## R2-HWTD-1 · Thermal Twin is cheap (check C10)
+- A full-package RC twin needs ~0.4 GFLOP/s, so one director core can run it at 10 µs steps.
+- **Extension:** the twin's predicted per-core temperature drives the V8 Redline slot length directly. It shortens slots when the predicted overshoot crosses about 5 K (the overshoot values come from the C6 sweep).
+- **Verdict: KEEP.**

@@ -65,7 +65,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **SPE 288 in a laptop**: Xeon 6990E+ ships 288 E-cores at 450 W, so the full clock is the docked mode.
 - **LPE 0.18 W**: V/f scaling alone gives ~0.1–0.13 W.
 - **HWTD <100 ns**: 200–300 cycles for a table-driven decision.
-- **Photonic Ray Mesh**: 100 Grays/s across tiles is ~38 Tbps, 8.6% of the 448 Tbps fabric, at ~3 W. Lightmatter M1000 already ships 114 Tbps.
+- **Photonic Ray Mesh**: each E1080 tile traces ~1.3 Trays/s (S). 448 Tbps forwards up to ~1.2 Trays/s between tiles, about one ray in five, at ~36 W. That is right-sized for split-frame RT, where only secondary rays cross. Lightmatter M1000 already ships 114 Tbps.
 - **26.8× RT**: 880 RTU5 at 2.5 GHz is 5.4× the 5090's RT unit-clocks, more than the 4.2× raw claimed. The one S step is near-linear ×4 scaling.
 - **4 tiles = one GPU**: B200, M-series Ultra and MI300X all ship it. Extend: the 3.2 TB/s GPU bisection uses only ~6% of the 56 TB/s fabric.
 - **67,830 TOPS**: reads as FP4 with sparsity (NVIDIA's basis), so each XMX5 is ~1.9× a Blackwell tensor core per clock. This matches the page's "2× per unit".

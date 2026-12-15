@@ -17,7 +17,25 @@ V1 text: "Photonic Ray Mesh extends Foveros 2.0's tile arbitration — already u
 | Ray forwarding between partitions works | G | ray-forwarding / treelet-queue research (Aila & Karras treelets 2010; distributed ray queues in multi-node renderers) |
 | Latency hidden by ray queues | S | RT is already latency-tolerant (thousands of rays in flight per core) |
 
-Mark: **Backed.** The bandwidth claim has ~10× headroom over the traffic it must carry. Extend: state the ray-packet size and cross-tile ray rate on the product, so the 448 Tbps has a visible job.
+Mark: **Backed.** At the placeholder 100 Grays/s there is ~10× headroom; at the tile's own ray rate (§1a) the fabric is right-sized, forwarding ~1 in 5 rays. Extend: state the ray-packet size and cross-tile ray rate on the product, so the 448 Tbps has a visible job.
+
+### 1a. Ray-rate basis (addendum, Dec 15 22:40Z)
+
+The 100 Grays/s used above was a placeholder. Here is a ray rate built from the tile itself:
+
+| Step | | Value |
+|---|---|---|
+| Turing reference: RTX 2080 Ti "10 Gigarays/s", 68 RT cores, 1.545 GHz | G (general knowledge) | 0.095 rays/clk/RT core |
+| Ampere, Ada and Blackwell each doubled triangle-intersection rate (≈ 8× per core since Turing) | S (triangle rate used as a proxy for ray rate) | ~0.76 rays/clk/RT core, so an RTX 5090 is ~310 Grays/s |
+| RTU5 ≈ 0.78 of a Blackwell RT core per clock (§2) | G (arithmetic from V1's 4.2×) | ~0.59 rays/clk |
+| E1080 tile: 880 RTU5 × 2.5 GHz | S | **~1.3 Trays/s per tile**, ~5.2 Trays/s for ×4 |
+| Fabric capacity for rays: 448 Tbps ÷ 384 bits (48 B ray) | G (arithmetic) | **1.17 Trays/s total**, ~0.29 per tile = **~22% of each tile's rays can cross** |
+| With 32 B quantized rays | S | 1.75 Trays/s, ~33% |
+| Power at full use: 448 Tbps × 0.08 pJ/bit | G (arithmetic) | ~36 W |
+
+**Reading:** with split-frame rendering, primary rays stay on their tile, so only secondary rays whose next BVH node lives on another tile need to cross. One ray in 4–5 crossing (S) fits 448 Tbps exactly. The fabric is right-sized for the Photonic Ray Mesh rather than oversized, which is a tighter, better story than "10× headroom".
+
+**Basis line:** "448 Tbps forwards up to 1.2 trillion rays per second between tiles, about one in five, at ~36 W."
 
 ## 2. 26.8× RT (×4 E1080 vs RTX 5090)
 
@@ -71,7 +89,7 @@ Mark: arithmetic **Backed**; the feed is the S step. V1's own 2,200 GT/s is ~1.3
 
 | Claim | Mark | The one step that must come true |
 |---|---|---|
-| Photonic Ray Mesh | Backed | 448 Tbps ≈ 3.9× M1000 |
+| Photonic Ray Mesh | Backed | 448 Tbps ≈ 3.9× M1000; ≤ ~22% of rays cross tiles (§1a) |
 | 26.8× RT | Backed with a reading | ~linear ×4 scaling |
 | 4 tiles = one GPU | Backed (Extend 3.2 TB/s) | bisection share of the 56 TB/s fabric |
 | 67,830 TOPS | Backed with a reading | FP4 + sparsity basis, ~1.9× tensor core/clk |

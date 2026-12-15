@@ -15,7 +15,7 @@ Research only, not V2. **Extend** means V1's own numbers or a real baseline supp
 | 7 | B | TD +48% PPW / 97% retention / −34% throttling need a one-line basis each. Bases drafted in td-impact-bases.md | td-story, td-impact-bases | — |
 | 8 | B | SPE AVX-512: no FLOPS figure (per tile, per X9). Numbers now in cpu/10 (X9 16.6–66.4 TFLOPS FP32) | cpu/09, cpu/10 | — |
 | 9 | B | 67,830 TOPS / "+340%" / "2× vs XMX2 or XMX4E": state precision and sparsity (GD-8/9) | gpu-backing-routes, gpu/09 | **Open in V2** (XMX5 TOPS basis; FP4 vs INT4 headline, awaiting Francis) |
-| 10 | B | Photonic Ray Mesh: state the ray-packet size and cross-tile ray rate | gpu-backing-routes | — |
+| 10 | B | Photonic Ray Mesh: state the ray-packet size and cross-tile ray rate. Basis drafted: ~1.2 Trays/s, ~1 in 5 rays (§1a) | gpu-backing-routes | — |
 | 11 | B | 26.8× RT: state a ×4 scaling efficiency | gpu-backing-routes | — |
 | 12 | B | LPE "+22% IPC": name one cause | cpu/09 | Partly: V2 06E is IPC-focused (+22% = Darkmont 06E vs 18A route) |
 | 13 | C | RTU "BVH4 instead of the industry-standard two": real Xe2 is 6-wide | gpu/08 | Settled in V2 (BVH8 + oriented boxes) |

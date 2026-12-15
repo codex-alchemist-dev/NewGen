@@ -1,6 +1,6 @@
 # FOveros 2.0: proposed technologies
 
-Status: proposed, not decided. Items here are not in the decided roster (TECH-ROSTER.md, 24 items) and are not in DECISIONS.md. Each item lists its mechanism, numbers where precedent gives them, and "Based on" lines for precedent. Where a number is not sourced, the row says so.
+Status: decided by Francis (Dec 16 02:31 PH), except item 2 (faceplate laser module), which awaits Francis's pick between the two laser routes. Items here are not in the decided roster (TECH-ROSTER.md, 24 items) and are not in DECISIONS.md. Each item lists its mechanism, numbers where precedent gives them, and "Based on" lines for precedent. Where a number is not sourced, the row says so.
 
 Sources are listed at the end. Numbers marked **derived** are not sourced; each one shows its arithmetic and assumptions. They are not measurements.
 

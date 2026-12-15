@@ -1,6 +1,6 @@
 # FOveros 2.0 V2: decisions log
 
-Dates are Dec 2026. "Francis" is Francis Robledo (goals and canon). Items under "Proposed by coordinator, awaiting Francis" are not decided until Francis rules on them.
+Dates are Dec 2026. "Francis" is Francis Robledo (goals and canon). Items under "Awaiting Francis" are not decided until Francis rules on them.
 
 ## Decided by Francis
 
@@ -26,28 +26,39 @@ Dates are Dec 2026. "Francis" is Francis Robledo (goals and canon). Items under 
 | C4 | V1 gen-1 energy is 0.08 pJ/bit. At 448 Tbps that is about 36 W (CALC), which keeps the ×31 comparison | V1 Eventide index stats |
 | C5 | V1 "photons travel faster through the waveguide medium than electrons through copper" stays as V1 wording | V1 Eventide index; data/quotes.json |
 
-## Proposed by coordinator, awaiting Francis
+## Decided by Francis (Dec 16 02:31 PH)
+
+Francis approved the FOveros 2.0 items below. Items are listed with their original IDs.
+
+| # | Decision | Who | When | Source |
+|---|---|---|---|---|
+| P1 | Cross-tile fabric and vertical bond stay as two named layers | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 2A, item 6 |
+| P2 | Stack depth limit is stated as a power-density limit (W/mm²), not a tier count | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C(b) |
+| P3 | Photonic layer goes on the coolest region of the floorplan (the I/O edge), away from CPU and GPU | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
+| P4 | Lane count for 1 Pbps: about 312 fibres at 16 wavelengths × 200 Gb/s is accepted for the silicon-ring route | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
+| P5 | Dual-rail copper fallback (5.7) stays in reserve, not in the baseline | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
+| P6 | Modulation format stays PAM-8, driven directly from logic with no SerDes | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 2A, item 5 |
+| P7 | Comparator for the V1 "−70%" and "×31" claims is copper FOveros 1.0 (V1's own lineage). UCIe-A may be noted in one line | Francis | Dec 16 02:31 PH | Thread messages |
+| P8 | Bisection is stated once, as 16 TB/s GPU bisection on X9 | Francis | Dec 16 02:31 PH | Thread messages |
+| P9 | Electrical PHY comparator at 1–2 ns (TX and RX, adapter included) is stated with the fabric figures | Francis | Dec 16 02:31 PH | Thread messages |
+| P10 | Gen 1 aggregate is 448 Tbps (140 fibres × 16 λ × 200 Gb/s). Second tier is 1 Pbps on TFLN | Francis | Dec 16 02:31 PH | Thread messages |
+| P11 | Multi-tile GPU unification is enabled by FOveros 2.0. The full claim lives on the Elementalist thread | Francis | Dec 16 02:31 PH | Thread messages |
+| P12 | Gen-1 modulator is silicon microring. TFLN carries the 1 Pbps route | Francis | Dec 16 02:31 PH | V2-SCIENCE.md Part 3 |
+| P14 | Glass light layer is the light layer, based on low-loss glass waveguides at about 0.1 dB/cm | Francis | Dec 16 02:31 PH | V2-SCIENCE.md Part 3 |
+| P15 | Microfluidic cooling inside stacks of three or more tiers | Francis | Dec 16 02:31 PH | V2-SCIENCE.md Part 3 |
+| P16 | Router: 0.5 ns per packet, 0 ns circuit set-up | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
+| P17 | Fixed E-O/O-E overhead is 25–30 ps at every reach. Flight adds on top (about 7 ps/mm in SiN) | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C(a) |
+| P18 | Rename "Attojoule Link Stack" (roster row 13). The number is 10 fJ/bit, which is 10,000 aJ, so the name uses a different unit from the number | Francis | Dec 16 02:31 PH | Audit batch 4, C5 |
+
+## Awaiting Francis
+
+The laser route stays as two routes. Francis picks between them.
 
 | # | Proposal | Who | When | Source |
 |---|---|---|---|---|
-| P1 | Cross-tile fabric and vertical bond stay as two named layers | Coordinator | Dec 15 | FOVEROS-2-V2.md section 2A, item 6 |
-| P2 | Stack depth limit is stated as a power-density limit (W/mm²), not a tier count | Coordinator | Dec 15 | FOVEROS-2-V2.md section 5C(b) |
-| P3 | Photonic layer goes on the coolest region of the floorplan (the I/O edge), away from CPU and GPU | Coordinator | Dec 15 | FOVEROS-2-V2.md section 5C |
-| P4 | Lane count for 1 Pbps: about 312 fibres at 16 wavelengths × 200 Gb/s is accepted for the silicon-ring route | Coordinator | Dec 15 | FOVEROS-2-V2.md section 5C |
-| P5 | Dual-rail copper fallback (5.7) stays in reserve, not in the baseline | Coordinator | Dec 15 | FOVEROS-2-V2.md section 5C |
-| P6 | Modulation format stays PAM-8, driven directly from logic with no SerDes | Coordinator | Dec 15 | FOVEROS-2-V2.md section 2A, item 5 |
-| P7 | Comparator for the V1 "−70%" and "×31" claims is copper FOveros 1.0 (V1's own lineage). UCIe-A may be noted in one line | Coordinator | Dec 15 | Thread messages |
-| P8 | Bisection is stated once, as 16 TB/s GPU bisection on X9 | Coordinator | Dec 15 | Thread messages |
-| P9 | Electrical PHY comparator at 1–2 ns (TX and RX, adapter included) is stated with the fabric figures | Coordinator | Dec 15 | Thread messages |
-| P10 | Gen 1 aggregate is 448 Tbps (140 fibres × 16 λ × 200 Gb/s). Second tier is 1 Pbps on TFLN | Coordinator | Dec 15 | Thread messages |
-| P11 | Multi-tile GPU unification is enabled by FOveros 2.0. The full claim lives on the Elementalist thread | Coordinator | Dec 15 | Thread messages |
-| P12 | Gen-1 modulator is silicon microring. TFLN carries the 1 Pbps route | Coordinator (Q1) | Dec 15 | V2-SCIENCE.md Part 3 |
 | P13 | Laser: integrated per chiplet now; one shared microcomb is the route to 10 fJ/bit | Coordinator (Q2) | Dec 15 | V2-SCIENCE.md Part 3 |
-| P14 | Glass light layer is the light layer, based on low-loss glass waveguides at about 0.1 dB/cm | Coordinator (Q3) | Dec 15 | V2-SCIENCE.md Part 3 |
-| P15 | Microfluidic cooling inside stacks of three or more tiers | Coordinator (Q4) | Dec 15 | V2-SCIENCE.md Part 3 |
-| P16 | Router: 0.5 ns per packet, 0 ns circuit set-up | Coordinator | Dec 15 | FOVEROS-2-V2.md section 5C |
-| P17 | Fixed E-O/O-E overhead is 25–30 ps at every reach. Flight adds on top (about 7 ps/mm in SiN) | Coordinator | Dec 15 | FOVEROS-2-V2.md section 5C(a) |
-| P18 | Rename "Attojoule Link Stack" (roster row 13). The number is 10 fJ/bit, which is 10,000 aJ, so the name uses a different unit from the number | Coordinator | Dec 15 | Audit batch 4, C5 |
+- Faceplate laser module (PROPOSED-TECHNOLOGIES.md, item 2), the second route beside R3.
+- Rename "Attojoule Link Stack" is decided (P18). Check the roster row name at the next roster pass.
 
 ## Parked or not decided
 

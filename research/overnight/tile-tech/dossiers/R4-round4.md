@@ -38,8 +38,10 @@
   - GaN or stacked-capacitor IVR research (ISSCC).
 - **Numbers:** at 12 V the package carries ~190 A (3.8% of balls, ~2 W path loss).
 - **Heat check (C21, HotSpot on locked B6c, canon VC-fin dock):** regulator loss is real package heat, so it was simulated.
-  - A single stage at 88% puts ~227 W into the package: peak 102.0 °C against 94.7 °C base, inside Tj 105.
-  - At 85% the peak is 104.1 °C, marginal.
+  - Loss is defined as P_in − P_out on the full 2 kW (C21b): 273 W at 88%, 353 W at 85%.
+  - A single stage at 88% peaks at **103.4 °C** against 94.7 °C base, inside Tj 105.
+  - At 85% it peaks at 106.0 °C, which is over.
+  - (The first C21 run regulated only the ~1.66 kW tile load: 227 W, 102.0 °C.)
   - Two-stage (package 12→1.8 V plus on-die FIVR) at the same load reaches 106.8 °C. Its lower combined efficiency and hot spots in the gap regulators make it worse.
   - The board-VR alternative would dump ~350 W into the laptop board instead (C20), where the dock doesn't reach.
 - **Refined proposal:** single-stage on-package IVR, efficiency target ≥88%. HWTD counts regulator heat inside the 2 kW package envelope. Two-stage only with that cap (96.6 °C at ~1.68 kW of silicon load).

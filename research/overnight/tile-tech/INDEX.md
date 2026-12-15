@@ -35,7 +35,7 @@ Columns:
 | K5 / K6 | Kache | Compute lanes; two-level compressed residency (~1.5× hot, ~2.8× cold) | Extends V1 "cache-latency DRAM" | S | C15 |
 | Z1 | ZAM | IGZO "Cool Stack" (alternative to decided 06E-M) | Alternative to a decided item: Francis only | S | — |
 | R4-4 | ZAM/AFFINITY | Supersaver floor route: 06E-M ≥10× retention + TCSR + Still Kache + root-only HWTD | Keeps V1 0.5 W floor + decided 2 TB | S | C18 |
-| R4-5 | Package power | Bus-to-Die IVR: single-stage on-package regulation from 12–20 V bus, ≥88% (B6c 102 °C at 2 kW) | Fills layer between V1 PowerVia and V1 power-delivery dock | G/S | C20, C21 |
+| R4-5 | Package power | Bus-to-Die IVR: single-stage on-package regulation from 12–20 V bus, ≥88% (B6c 103.4 °C at 2 kW; 85% = 106 °C, over) | Fills layer between V1 PowerVia and V1 power-delivery dock | G/S | C20, C21, C21b |
 | Z2 / R2-ZAM-1 | ZAM | Cool Bank Steering + Thermal Fence (≤95 °C) | New | G | **C11 Ramulator2** |
 | Z3 | ZAM | ZAM Decode Engines | Extends V1 "compute logic with DRAM stacks" | S | — |
 | Z4 / Z5 / Z6 / Z7 | ZAM | Bulk-move/zero; HW tiering; inline compression; QoS classes | Extends V1 MC / per-tile priority | G/S | — |

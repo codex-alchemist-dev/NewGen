@@ -8,7 +8,7 @@ Columns:
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check |
 |---|---|---|---|---|---|
-| A1 | Solar Eclipse | V8 Redline: sub-ms firing cycle (1 ms adds +6.8 K vs +39 K at 8 ms) | Extends V1 V8 HyperBOOST (8–40 ms) | S | C6 + round-1 FV sim |
+| A1 | Solar Eclipse | V8 Redline: sub-ms firing cycle (1 ms adds +6.8 K vs +39 K at 8 ms) | Extends V1 V8 HyperBOOST (8–40 ms) | S | C6, C14 + round-1 FV sim |
 | A2 | Solar Eclipse | Hot-State Handoff: a thread hops cores each slot with warm state | Extends V1 V8 HyperBOOST | S | — |
 | A3 | Solar Eclipse | Razor Edge timing-error guardband reclaim | New | G/S | — |
 | R2-CPU-1 | Solar Eclipse | Crossplane Power: firing order alternates banks across power phases | Extends V1 Mustang firing pattern | G/S | C6 |
@@ -28,11 +28,11 @@ Columns:
 | A2' | AFFINITY | Lane Dimmer (photonic lane power) | Extends V1 "dark fiber leaks nothing" | S | real ring costs |
 | A3' | AFFINITY | Ember Link (copper always-on path) | Extends V1 copper fallback | S | — |
 | L1 / L2 | LP Island | Island retention SRAM; Island Mailbox | New | S | — |
-| K1 | Kache | Sector Tags + Tag Lens (22 MB tags) | New | S | C3 |
+| K1 | Kache | Sector Tags + Tag Lens (22 MB tags) | New | S | C3, C16 |
 | K2 | Kache | Kache Lanes (per-client quotas) | New | S | — |
 | K3 | Kache | Belady-trained replacement | New | G | — |
 | K4 | Kache | Still Kache (IGZO retention in Supersaver) | Extends decided IGZO tiers | S | — |
-| K5 / K6 | Kache | Compute lanes; compressed residency | Extends V1 "cache-latency DRAM" | S | — |
+| K5 / K6 | Kache | Compute lanes; two-level compressed residency (~1.5× hot, ~2.8× cold) | Extends V1 "cache-latency DRAM" | S | C15 |
 | Z1 | ZAM | IGZO "Cool Stack" (alternative to decided 06E-M) | Alternative to a decided item: Francis only | S | — |
 | Z2 / R2-ZAM-1 | ZAM | Cool Bank Steering + Thermal Fence (≤95 °C) | New | G | **C11 Ramulator2** |
 | Z3 | ZAM | ZAM Decode Engines | Extends V1 "compute logic with DRAM stacks" | S | — |

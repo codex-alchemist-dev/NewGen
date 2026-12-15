@@ -425,7 +425,7 @@ Rulings: ZAM is 2 TB in V2 (8 × 256 GB, Francis). The page-facing roster is `te
 
 ## 17. Decisions log (who decided, when)
 
-Decided by Francis. These are the only items in this section that are decided.
+Decided. Francis approved everything in 14A-E on Dec 16, 02:31 PH, relayed through the coordinator, except the 2DKR area (open, see the last row).
 
 | Date (2026, PH) | Decision | Decided by |
 |---|---|---|
@@ -433,22 +433,20 @@ Decided by Francis. These are the only items in this section that are decided.
 | Dec 15 | Foveros 2.0 stacking on 14A-E is less strong than on 04A. Anything can stack through Foveros 2.0. | Francis, via coordinator |
 | Dec 15 | Thread Director and IPU 8.2 move to 06E. | Francis, on a card |
 | Dec 15 17:54 | The page plan was out of scope. Removed from v2-docs. Node docs keep decisions, roster, sources and assets only. | Francis, via coordinator |
+| Dec 16 02:31 | Battle-proven 14A wording kept; "3rd-gen RibbonFET" replaced by "RibbonFET 2". | Francis |
+| Dec 16 02:31 | Logic re-anchored to 14.0× (1.3 × 12 × 0.90). SRAM 4.4× kept. Energy 0.22 provisional. | Francis |
+| Dec 16 02:31 | ZAM controller stays on 14A-E (about 82% PHY). No 06E base die. | Francis |
+| Dec 16 02:31 | High-NA EUV. 14A-P is one line, no figures. | Francis |
+| Dec 16 02:31 | MFX 35% kept as a NewGen figure, worded so it does not read as Intel's. +5% (14A-E over 14A) shown as Intel's figure. | Francis |
+| Dec 16 02:31 | ZAM 2 TB (8 × 256 GB). Display 18.1 Tbps. PCIe 6.0 ×16 = 128 GB/s per direction. TB6 16K60 via DSC about 4:1. GNA 5.0 for the current tile. Pluton 2.1 and EGP both kept, as V1 has them. | Francis |
+| Dec 16 02:31 | Yield and BOM figures (derived: defect density × area, D0 0.09 per cm²; tile yield above 98% under about 20 mm²; 14A-E under 9% of package silicon). | Francis |
+| Dec 16 02:31 | ZAM vs GDDR7 method (DRAM-only about −73% at 1.2 vs 4.5 pJ/bit; about −60% with controller; about 10.4 Gbps per wire). | Francis |
+| Dec 16 02:31 | Certification claims kept with design figures and no certificate numbers. | Francis |
+| Dec 16 02:31 | Floorplan corrections F1–F5 (IPU and Thread Director to 06E, logic factor, ZAM 2 TB, PSM). | Francis |
 
-### 17.1 Proposed by coordinator, awaiting Francis (not decided)
+### 17.1 Open (not decided)
 
-Every item here was set by the coordinator. None has been reviewed by Francis.
-
-- Battle-proven 14A wording kept; "3rd-gen RibbonFET" replaced by "RibbonFET 2".
-- Logic re-anchored to 14.0× (1.3 × 12 × 0.90). SRAM 4.4× kept. Energy 0.22 provisional.
-- ZAM controller stays on 14A-E (about 82% PHY). No 06E base die.
-- 2DKR at 9.6 mm² on 14A-E. Keep V1's ~4 mm² as the record until the floorplan audit checks the scaling bug.
-- High-NA EUV. 14A-P is one line, no figures.
-- MFX 35% kept as a NewGen figure, worded so it does not read as Intel's. +5% (14A-E over 14A) shown as Intel's figure.
-- ZAM 2 TB (8 × 256 GB). Display 18.1 Tbps. PCIe 6.0 ×16 = 128 GB/s per direction. TB6 16K60 via DSC about 4:1. GNA 5.0 for the current tile.
-- Yield and BOM figures (derived: defect density × area, D0 0.09 per cm²; tile yield above 98% under about 20 mm²; 14A-E under 9% of package silicon).
-- ZAM vs GDDR7 method (DRAM-only about −73% at 1.2 vs 4.5 pJ/bit; about −60% with controller; about 10.4 Gbps per wire).
-- Certification claims kept with design figures and no certificate numbers.
-- Floorplan corrections F1–F5 (IPU and Thread Director to 06E, logic factor, ZAM 2 TB, PSM). These trace to Francis's Dec 15 rulings but are not confirmed as Francis's decision on this node.
+- 2DKR area: 9.6 mm² on 14A-E is pending the floorplan scaling check. V1's ~4 mm² stays as the record until then. Decided by: open, not yet confirmed.
 
 ## 18. Sources and assets (kept)
 

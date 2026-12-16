@@ -11,6 +11,13 @@ Status (Dec 14 2026): thread is a holding home. Francis will set details when th
 - Truly novel, forward-facing tech; not afraid to lead the industry.
 - Many industry firsts, a "CUDA moment" but open.
 
+## Francis's direction (Dec 16 2026, from his Google chat; no work until the page starts)
+Source: sources/2026-12-16-francis-google-chat.md. Google's figures in that chat (448 Tbps, 67,830 TOPS, etc.) are unverified; use the V1/V2 docs instead.
+- Open: open source under strong copyleft, officially built and maintained by Intel's driver team; oneAPI and Intel's other driver efforts open-sourced too.
+- Open: built from the ground up (as Arc was versus Iris), NOT on Mesa. Techniques and fixes may still be ported both ways, especially for Linux.
+- Open: platform-agnostic core where the runtimes (DX7/8/9/10/11/12/12U, Vulkan, etc.) are shared code; only packaging and optimisation are per OS. Native DX on Linux means Proton/DXVK may not be needed. (Extends the proposed native-DX12-on-Linux and one-D3D9/10/11-path items below.)
+- Open: may stop being only a *graphics* driver and grow, from APO and the CPU drivers, into "the APU driver stack" for every tile (HWTD, cores, 2DKR, LPNPU, HNPU, GNA, Klangkerne/SoRT, Killer S1), because the tiles only work together.
+
 ## Open questions to settle when the page starts
 - Which "first" is actually true. Open GPU drivers already exist (Mesa, AMD and Intel Linux stacks, Intel's IGC compiler). Likely accurate claim: first major vendor shipping ONE open, copyleft driver core across Windows (incl. WDDM kernel/user-mode driver), Linux and other OSes.
 - Licence choice: GPL vs LGPL vs MPL; interaction with WDDM/Windows kernel, Mesa's MIT licensing, game anti-cheat and DRM.

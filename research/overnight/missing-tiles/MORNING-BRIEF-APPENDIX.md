@@ -331,3 +331,7 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 - Interface: G1 supplies position, time and fix age (batched hot via A2); W2's modem does the timing-advance and Doppler pre-compensation from the broadcast ephemeris.
 - Phone typical day: one text ~4-9 J (~0.01 % of 18.5 Wh), but staying attached costs ~1.4 %/h, so W2 should attach on demand only. A hot fix makes GNSS ≤0.4 % of a text.
 - Speculative upside: a fresh fix may cut MSG3 retransmissions (~56 % of measured NTN energy). GEO measurements; LEO may differ.
+
+## Round 54: fuel gauge + brownout vs tile-tech (round54/61-FUEL-GAUGE-BROWNOUT.md)
+- Owners: PW5 measures R and SoH, PH5 enforces I_max in µs; tile-tech D2 (LDO rails), R4-4 (floors), R4-5 (dock IVR) and A1 Redline (dock only) don't overlap.
+- V1 check: V8 HyperBOOST is auto-disabled on battery, so round 7's "V8-style bursts" wording is fixed. On V1's battery profiles, only an aged phone at −20 °C browns out (radio + flash). With a question-14 gaming profile, an aged phone browns out at 0 °C. Question 14 now notes this.

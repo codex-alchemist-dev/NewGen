@@ -20,7 +20,7 @@ Questions 1-16 match the morning brief. Questions 17-21 are new since round 24.
 | **18** | **Package power: one chain or pick one?** 48 V into the package (A4) + tile-tech's on-package IVR (R4-5) = 94.6 %, ~44 A in, 98.6 °C at 2 kW. R4-5 alone = 94.1 %, ~129 A, 96.8 °C. | `round35/` addendum | one chain |
 | 6 | Phone chassis ≤3.3 K/W (Ceraluminesium back)? | `round11/` | yes |
 | 9 | Battery reserve so TB-memory SKUs always finish hibernating (X9 2 TB: 83 s, ~0.9 Wh)? | `round18/` (ST3) | yes |
-| 14 | On-battery gaming power for 599HF/594H (V1 lists charger only)? | `round28/` (heavy phone day fits ~42-67 min) | a stated on-battery gaming profile with a session length |
+| 14 | On-battery gaming power for 599HF/594H (V1 lists charger only)? If yes, PW5+PH5 become required: an aged phone at 10 %/0 °C browns out at ~12 W (round 54). | `round28/` (heavy phone day fits ~42-67 min) | a stated on-battery gaming profile with a session length |
 | **19** | **Panel power per SKU?** V1 gives none. It decides whether the 594H work day and the X9 battery day fit (X9 fits at ≤ ~4 W only). | `round25/`, `round27/` | 1.3 W phone, 3 W 594H, 4 W X9 |
 | **20** | **How does the phone D390 sit on the Druid ladder?** The 599HF page says "max ~3W active"; the Druid page says "Min active 3W (single EU)". An observation, not a correction. | `round28/` | the phone D390 runs at the bottom of the Druid ladder |
 

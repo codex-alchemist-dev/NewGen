@@ -1,0 +1,10 @@
+# Round 54 numbers
+
+| Battery state | R (ohm) | I_max (A) | P_max at terminal (W) |
+|---|---|---|---|
+| new, 10 %, 0 C (r11) | 0.081 | 6.2 | 18.6 |
+| aged 80 % SoH, 10 %, 0 C (A: R x1.6) | 0.129 | 3.9 | 11.6 |
+| aged, 10 %, -20 C (A: R x3.5) | 0.282 | 1.8 | 5.3 |
+
+V1 Efficiency 0.3 W + 5G uplink peak 4 W (A) + flash 3 W (A) (7.3 W): new, 10 %, 0 C (r11): OK (18.6 vs 7.3 W); aged 80 % SoH, 10 %, 0 C (A: R x1.6): OK (11.6 vs 7.3 W); aged, 10 %, -20 C (A: R x3.5): BROWNOUT (5.3 vs 7.3 W)
+If question 14 adds a 5 W on-battery gaming profile: 5 + 4 + 3 (12.0 W): new, 10 %, 0 C (r11): OK (18.6 vs 12.0 W); aged 80 % SoH, 10 %, 0 C (A: R x1.6): BROWNOUT (11.6 vs 12.0 W); aged, 10 %, -20 C (A: R x3.5): BROWNOUT (5.3 vs 12.0 W)

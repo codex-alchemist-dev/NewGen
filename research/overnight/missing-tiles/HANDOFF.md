@@ -26,14 +26,16 @@ Top 5 by value: B1, TH2, A3+MF1, G1, MF4.
 - **All levers together:** the X9 battery day falls from 133 % to 99 % of the pack.
 - **Families:** full fits per family are in `round49/`. Core i500 has no NPUs.
 
-## Late findings (rounds 61-63)
+## Late findings (rounds 61-73)
 - **Dock case (2 kW):** no new heat or bandwidth conflict. Two proposed rules:
   - MF1 never scans a UHP core while V8 is armed.
-  - TH2 gates the 176 → 2,000 W ramp and aborts above 2.4× nominal contact resistance. This fits inside the 1 s canon: a live estimator (50 ms window, 0.1 K sensor noise) catches a bad contact by ~0.43 s, at ≤1 kW (rounds 65 and 67). It needs 5 sensor pairs, centre plus each edge mid (round 66): a single pair misses a half-pad gap that would reach 108.9 °C. Mid-pad debris stays under 105 °C (round 67).
-  - DBG1's 64 MB ring exists only while a trace is armed.
+  - TH2 gates the 176 → 2,000 W ramp and aborts above 2.4× nominal contact resistance. This fits inside the 1 s canon: a live estimator (50 ms window, 0.1 K sensor noise) catches a bad contact by ~0.43 s, at ≤1 kW (rounds 65 and 67). It needs 5 sensor pairs, centre plus each edge mid (round 66): a single pair misses a half-pad gap that would reach 108.9 °C. Mid-pad debris stays under 105 °C (round 67). Abort lines are per SKU: X7 tolerates 7.3-8.1× (round 70). The U9-594H has no thermal-gate pad, so the gate doesn't apply there (round 71).
+  - DBG1's 64 MB ring exists only while a trace is armed. Selective 8-core capture triggered by the Jank Ledger keeps ~7 frames; ZAM spill is the long mode; Atom uses a 256 MB LPDDR6X carve-out (round 69).
 - **B1 in Kache:** a line-wide TEC-QED code plus the 16 tag bits fits in Kache's existing ECC bits on all tiers at zero area, for +1 cycle. It needs 8-way interleave and row sparing. Strip-at-fill is rejected.
 - **IGZO refresh (12 GB):** tREF is sized from the retention tail, profiled per die (RAIDR precedent). That gives ~0.2 s by default and 1-4 s on good bins, for 5-53 mW. In Supersaver only empty or clean banks are gated; K4 and R18-3 banks keep refreshing, at ~2.2 mW per live GB.
-- **Open, under Q17:** the real IGZO tail width. At σ 0.7 decades, refresh is 75-750 mW.
+- **U9-594H laptop:** IGZO refresh is 0.2-2.1 % of the 2.5 W Efficiency budget, so per-die tREF matters most here (round 71).
+- **Phone (P9-599HF):** with no ZAM, B1 needs either LPDDR6 host metadata (free; JEDEC split not public) or a 3.1 % carve-out with a 16 KB tag cache (~0.8 % of the pack per day). ASYNC checking is the phone default (rounds 72-73).
+- **Open, under Q17:** the real IGZO tail width, and the LPDDR6 metadata split. At σ 0.7 decades, refresh is 75-750 mW.
 
 ## Merged into tile-tech (10)
 - Whole items (7): C2 → P1, C10 → I2, C5 → Z3, TH1 → T4, XB1 → DS1/DS2, C9 → W1, C4 → IO3.

@@ -80,3 +80,10 @@ The ranking has **53 live items** after the merges (59 rows minus 6 merged rows)
 
 
 **Update (round 72):** "tags ride ECC on LPDDR6X" is not verified. LPDDR6 carries 32 overhead bits per 256 data bits, but the host-usable split is not public. The fallback is a 3.1 % carve-out. See `round72/`.
+
+**Update (rounds 69-73):**
+- TH2's dock ramp gate applies only to SKUs with the thermal-gate pad (X9, and X7-579HKX with per-SKU abort lines). U9-594H has no pad.
+- DBG1 on Atom uses a 256 MB LPDDR6X carve-out, allocated only while armed.
+- B1 on Atom: LPDDR6 metadata, or a carve-out with a 16 KB tag cache.
+
+The family dots are unchanged.

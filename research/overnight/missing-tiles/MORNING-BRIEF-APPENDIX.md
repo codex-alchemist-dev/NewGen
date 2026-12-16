@@ -447,3 +447,9 @@ See `round72/77-P9-599HF-PHONE-CASE.md`.
 - Proposed: ASYNC/ASYMM checking on phones. Pixel 8's SYNC geomean reaches 1.56× (arXiv 2601.11786).
 
 See `round73/78-B1-TAG-CACHE-ATOM.md`.
+
+## Round 74: refresh + family consistency
+- HANDOFF and the brief are updated with rounds 65-73.
+- Round 49's family table is consistent with the X9/X7/594H/599HF cases. Notes were added for TH2's pad scope, DBG1's Atom carve-out and B1's Atom routes; no dot changed.
+
+See `round74/79-REFRESH-AND-FAMILY-CONSISTENCY.md`.

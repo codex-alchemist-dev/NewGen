@@ -84,6 +84,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | #2 evidence brief | `decisions/Q2-undocked-vs-docked-evidence.md` | V1's own battery/adapter/dock contexts and per-profile E1080 tile counts; 12 dock-capable SKUs; 4-tile X9-597HX has no dock mode |
 | #3 evidence brief | `decisions/Q3-xeon-form-factor-evidence.md` | Xeon: "Mobile supercomputer, OEM/SI workstation channel" vs FCLGA 1S–8S, UPI, datacenter cooling; 4 options |
 | #4 evidence brief | `decisions/Q4-core-i500-no-lp-island-evidence.md` | i500 "No LP Island / No NPU" vs 9 SKU rows that need LP cores, LPNPU or BionzXR; 3 options |
+| #5 evidence brief | `decisions/Q5-unleashed-plus-gpu-evidence.md` | below Xeon no SKU has both Unleashed and Elementalist; legend already defines HKX; gpuLow/gpuHigh mechanics |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

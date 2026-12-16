@@ -801,3 +801,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 253 (DSP1 third pass)
 - mipi.org/specifications/c-phy, fetched: supports CSI-2 and DSI-2 up to 4 m; latest C-PHY v3.1 (Dec 2025); v3.0 18-Wirestate described for camera applications.
 - VESA eDP 2.1 / 1.6 search: no 2026 eDP release found in results; not used.
+
+## Round 254 (ST2 third pass)
+- docs.kernel.org/7.3/nvme/feature-and-quirk-policy.html, fetched: three criteria (release spec or ratified TP; no conflict with Linux/driver design; clear value and wide consensus); vendor-specific extensions generally unsupported. No mention of Computational Programs.

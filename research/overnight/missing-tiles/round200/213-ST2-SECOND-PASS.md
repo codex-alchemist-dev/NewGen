@@ -1,5 +1,7 @@
 # Round 200: ST2 second pass (inline near-storage filter + optional NVMe Computational Programs host support)
 
+> **Update (round 254):** Third pass: Linux NVMe policy (kernel 7.3) requires "wide consensus" for new features, which Computational Programs lacks while devices are concept-stage. ST2b becomes an Intel/Windows driver option, not a mainline-Linux assumption; ST2a is unaffected. No re-rank. See round254/287-ST2-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 55, value 0.20, conf 0.6 (cut from 0.7 in r141 because the device-side market had stalled). Status N. r141 split it into ST2a (host inline filter, kept) and ST2b (Computational Programs host support, optional).
 
 ## V1 re-check

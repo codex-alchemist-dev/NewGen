@@ -594,3 +594,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r252 P4 third pass:** Cadence 32 GT/s UCIe taped out (Feb 2026), but multi-vendor 32G interop is still a vendor claim; certify partners at 16 GT/s. No overlap with kept FOveros docs. No re-rank. (round252/284)
 
 - **r253 DSP1 third pass:** MIPI C-PHY (now v3.1, Dec 2025) serves both CSI-2 and DSI-2, so sharing with CAM1 holds; the display trio uses standard mode (18-Wirestate is camera-only so far). No re-rank. (round253/285)
+
+- **r254 ST2 third pass:** Linux NVMe policy needs "wide consensus", which Computational Programs lacks; ST2b becomes an Intel/Windows driver option. ST2a unaffected. No re-rank. (round254/287; summary r252-254 in round254/286)

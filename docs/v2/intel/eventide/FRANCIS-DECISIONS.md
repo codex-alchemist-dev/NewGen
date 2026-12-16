@@ -35,3 +35,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **06E LOCKED (Dec 16).** Dated Dec 16 (Francis's card, relayed by the coordinator). The four nodes lock once the checks close, and 06E is locked. Any change needs Francis's explicit go-ahead.
 
 - **Lock the nodes (14A-E, and the other nodes once their checks closed).** Dated 2026-12-16 (exact time not in the relay). Francis chose on a card to lock the nodes once the checks closed. Recorded as relayed by the project coordinator. From this point any change to 14A-E needs Francis's explicit go-ahead.
+
+## Dec 16: post-lock change to FOveros 2.0 (Francis-approved on a card, relayed by coordinator 17:55 PH)
+
+- **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.

@@ -688,3 +688,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 286 (freshness pass, AUD2)
 - No dated 2026 smart-amp news. AUD2 unchanged at rank 17. See round286/319-FRESH-AUD2.md.
+
+## Round 287 (freshness pass, C10)
+- No GenX320 successor or laptop/phone design win found (2026 product briefs still GenX320). C10 unchanged at rank 18. See round287/320-FRESH-C10.md.

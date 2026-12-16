@@ -381,3 +381,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r285: P1 unchanged. Caliptra 2.1 OCP L.O.C.K. (Oct 2025) = open precedent for ST4+ST5 storage keys + attested crypto-erase.
 
 - r286: AUD2 freshness: nothing new; unchanged.
+
+- r287: C10 freshness: GenX320 still current (2026 briefs); unchanged.

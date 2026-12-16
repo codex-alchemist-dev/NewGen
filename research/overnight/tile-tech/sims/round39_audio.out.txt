@@ -1,0 +1,12 @@
+TE ray-steps per 2.67 ms block: 256,320
+   8 sources:   200 rays/src/block; accumulated over 50 ms:   3750 rays -> energy-response noise ~ 1.6%
+   8 sources:   200 rays/src/block; accumulated over 100 ms:   7500 rays -> energy-response noise ~ 1.2%
+  32 sources:    50 rays/src/block; accumulated over 50 ms:    938 rays -> energy-response noise ~ 3.3%
+  32 sources:    50 rays/src/block; accumulated over 100 ms:   1875 rays -> energy-response noise ~ 2.3%
+  64 sources:    25 rays/src/block; accumulated over 50 ms:    469 rays -> energy-response noise ~ 4.6%
+  64 sources:    25 rays/src/block; accumulated over 100 ms:    938 rays -> energy-response noise ~ 3.3%
+
+XTC: span +-14 deg, ipsi/contra delay 0.26 ms
+  contra gain 0.7: 200 Hz   3.4 dB | 500 Hz  -1.1 dB | 1000 Hz  -3.5 dB | 2000 Hz   5.7 dB | 4000 Hz   5.2 dB
+  contra gain 0.9: 200 Hz   4.4 dB | 500 Hz  -2.3 dB | 1000 Hz  -5.1 dB | 2000 Hz  12.7 dB | 4000 Hz   9.8 dB
+Head-position tolerance at 6 kHz ~ lambda/4 = 1.4 cm; webcam tracking 30 ms at 20 cm/s = 0.6 cm error

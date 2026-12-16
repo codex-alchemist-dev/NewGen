@@ -49,3 +49,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 36: Display + I/O loop (C94)
 - [x] Round 37: IPU/BionzXR/MFX loop (C95)
 - [x] Round 38: NPU loop (C96)
+- [x] Round 39: audio loop (C97)

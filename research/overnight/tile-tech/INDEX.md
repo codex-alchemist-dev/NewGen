@@ -80,6 +80,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 38 NPUs** (dossiers/R38-round38.md, C96): TOPS/W figures hold (LPNPU 63 within published CIM). The limit is V1's 13B "full context" on a 6-8 W HNPU: KV traffic at 128k is ~22 W with full-head FP16 KV, 2.3 W with GQA + INT4 KV. R38-1 shares XMX5's kept KV page format with the HNPU; R38-2 pins XeSS weights over the 32 MB scratchpad in Kache (V1 says 32-48 MB). Kache residency asks from R34-R38 total ~1-1.5 GB docked.
 
+**Round 39 audio** (dossiers/R39-round39.md, C97): V1's 96M ray-steps/s is 256k per 2.67 ms block; with 50-100 ms response accumulation, 64 sources stay under ~5% energy noise. S5 laptop crosstalk cancellation holds (~6 dB regularized boost near 1.9 kHz; 1.4 cm head tolerance vs 0.6 cm tracking error). R39-1 audible-first ray allocation is a small firmware-level item.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

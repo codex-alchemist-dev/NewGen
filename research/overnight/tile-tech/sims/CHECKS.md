@@ -125,3 +125,6 @@ BionzXR 8K240 7.96 Gpx/s at 18 W = 2.26 nJ/px (holds); ref traffic 119 GB/s = 1.
 
 ## C96 (round 38) NPU limits
 HNPU 32/22.5/15 TOPS/W (INT2/4/8 at 8 W). LPNPU 63 TOPS/W vs CIM 36-89 (holds). 13B 128k decode from ZAM: MHA FP16 KV 1,093 mJ/token (~22 W at 20 tok/s); GQA-8 INT4 KV 114 mJ (2.3 W). XeSS 48 MB vs 32 MB scratchpad: 16 MB overflow 37 mW ZAM / 3 mW Kache. Kache residency asks (R34-R38) ~1-1.5 GB peak docked.
+
+## C97 (round 39) audio limits
+TE 256k ray-steps/block: 8/32/64 sources -> 200/50/25 rays per block; 50-100 ms accumulation -> 1.2-4.6% energy noise (holds). XTC 30 cm span at 60 cm: peak boost +5.7 to +12.7 dB near 1.9 kHz (~6 dB regularized); head tolerance 1.4 cm at 6 kHz vs 0.6 cm tracking error. Step counts assumed.

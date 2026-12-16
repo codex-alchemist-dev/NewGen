@@ -52,3 +52,8 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Post-lock 04A change: Sb(01-12) contacts (42 Ω·µm best, 209 Ω·µm average), three stacked 2D sheets per device, heavy contact doping toward ≤10 Ω·µm.** Dated 2026-12-16 19:09 PH (Francis card, relayed by coordinator 11:09 UTC). Recomputed 85× not closed: 4.2–5.1× with the taller three-sheet cell. Exact wording: not recorded in the relay.
 - **Post-lock 04A decided (Dec 16 19:09 PH, Francis card): Sb(01-12) contacts with a buried contact gate (roster item 37) and a three-sheet 2D stack (roster item 38).** Ieff and energy derivations closed by the coordinator (11:12 UTC). Exact wording: not recorded in the relay.
+
+## Dec 16 19:14 PH: post-lock change, cooled photonic edge (Francis-approved on a card, relayed by coordinator)
+
+- **The comb lasers and modulators sit on a package edge served by the dock cooling path.** Undocked, they rely on normal cooling plus dynamic throttling (AFFINITY). FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N6. Floorplan cross-reference: docs/v2/intel/eventide/packaging/floorplan-x9.md, not redesigned here.
+

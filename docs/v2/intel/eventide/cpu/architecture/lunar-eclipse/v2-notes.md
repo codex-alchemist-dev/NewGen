@@ -245,3 +245,53 @@ The conflict is resolved in favour of the 0.5 ns L0 target. Umbra owns the L0 lo
 - Area of the second scheduler and queue, and of the split register files.
 - The cross-cluster bypass cost against the 25 to 35% estimate, once the bypass rate is measured.
 - Regulator behaviour when HWTD raises a penumbra island's voltage (interacts with the Vmin ladder and the per-island regulators already kept for 06E).
+
+## Two-stage performance-per-watt curve (kept, Francis, Dec 16 evening)
+
+Kept. Lunar Eclipse has two stages on its performance-per-watt curve. Stage 2 is where its efficiency techniques relax and performance keeps climbing.
+
+### Stage 1: the steep efficiency curve
+
+- Penumbra-heavy steering (Umbra/Penumbra, kept).
+- Near-Vmin island voltages on the 06E ladder.
+- All saving techniques on: drowsy L0 ways (E1), predictor thresholds set high by HWTD (P11), bank sleep (round 1), decode-cluster gating (P1).
+- Performance rises steeply per watt. This is the range the V1 page describes as the "UHE operating zone".
+
+### Stage 2: the plateau and the lift
+
+- The curve flattens when stage 1 runs out of cheap performance.
+- HWTD then opens umbra, raises island voltages (within the per-island regulator range) and relaxes the saving techniques: predictor thresholds drop, L0 ways wake, banks stay awake.
+- Performance keeps climbing toward the 4.8 GHz turbo. Performance per watt falls in this stage, but it keeps climbing in absolute terms.
+
+### Why Lunar still runs at all-core maximum (coordinator physics)
+
+- On the X9-599HKX at all-core maximum, the marginal performance per watt of a Lunar thread stays above the marginal performance per watt of the UHP, DP and SPE cores. Those cores sit high on their own voltage-frequency curves, so their marginal cost per added unit of performance is steeper.
+- HWTD therefore keeps UHE threads active at maximum load. This is the same logic as hybrid E-cores adding multithreaded throughput.
+
+### Sketch (shape only, no numbers)
+
+```
+performance
+   ^                                         stage 2: relaxed savings, voltage up
+   |                                       ____________________________
+   |                              ________/   (still rising, slope lower)
+   |                   ________/
+   |        ______/   <- knee: HWTD opens umbra, lifts voltage
+   |  _____/          <- stage 1: steep efficiency curve, all savings on
+   |_/
+   +---------------------------------------------------------> power
+```
+
+- The knee is not placed on a power or performance value. Its location depends on the stage-1 voltage floor (06E ladder) and the stage-2 voltage ceiling (per-island regulators), neither of which is fixed by a V1 number.
+- The V1 page's "UHE operating zone (1.2–5 W)" is the V1 range for the whole curve, not the knee.
+
+### Consistency checks
+
+- Stage 2 uses only HWTD decisions, not an envelope tier. This matches the rule that nothing in Eventide is envelope-gated; AFFINITY sets the instructions and HWTD acts on them.
+- The voltage lift in stage 2 is the same HWTD-driven penumbra-to-umbra promotion as in the Umbra section (point 5).
+- The ledger (perf-per-watt) measures the stage-1 point. Stage 2 is above it in performance and below it in performance per watt. Ledger numbers do not cover stage 2 yet.
+
+### Open
+
+- Where the knee falls, in watts and in performance: needs the node voltage ceiling and floor, and a simulation.
+- Whether the stage-2 marginal performance per watt stays above the UHP, DP and SPE marginal at all-core maximum. The coordinator's argument is physics, not measured; it needs the X9 power envelope to test.

@@ -404,3 +404,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r301: kept sweep ranks 31-58: no drops; A8 cost 4.0->2.0 (14A-E roster P8 Ethernet PHYs kept on I/O); C4 CXL 3.0 PHY kept, pooling protocol remains.
 - r302: kept sweep ranks 1-20 clean. Whole-list kept sweep complete: C9 dropped, PH1-Z re-framed, A8 re-scored, C4 partial; top 10 unchanged.
 - r303: FLAG: Francis's "external DRAM up to 2 TB on every SKU" (Dec 16 23:15 PH) widens ST3's reach (hibernate reserve for TB-memory SKUs). Reach 3->4 would put ST3 at rank 10 (PW5+PH5 to 11). Not applied; your call. Memory V2 NOTES.md now lists missing-tiles C5 as a candidate.
+- r304: XB1 unchanged (rank 31); v2-docs unchanged since e408aaa.

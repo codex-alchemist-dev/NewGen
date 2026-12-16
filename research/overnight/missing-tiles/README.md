@@ -729,3 +729,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r302 (337-KEPT-SWEEP-1-30): kept-decision sweep over ranks 1-20 (21-30 done in r290-r300). No new drops or re-scores; kept overlaps (TH2, TH1, DBG1, A3+MF1) were already reconciled. Full sweep total: C9 dropped, PH1-Z re-framed, A8 re-scored, C4 partial. Top 10 unchanged.
 
 - r303 (338-PLAN-AND-V2-WATCH): v2-docs moved ebd39b4 -> e408aaa. New kept: external DRAM controller fixed on every SKU, up to 2 TB (Francis Dec 16 23:15 PH); Frame-Time Lanes; FP4 headline. New memory V2 notes doc (notes only). No re-scores; ST3 reach flagged (3 -> 4 would enter the top 10, held as a judgment call). Next: freshness ranks 31-40 with a v2-docs watch each block.
+
+- r304 (339-FRESH-XB1): no new v2-docs commits. XB1 unchanged at rank 31: foveated transport has demos and patents but nothing carries RGBMCY or skip-scan; still extends the kept display-tile late-warp.

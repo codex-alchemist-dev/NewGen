@@ -455,24 +455,26 @@ Decided. Francis approved everything in 14A-E on Dec 16, 02:31 PH, relayed throu
 - V1 framing quotes: §12. V1 claims ledger: §14.1. V1 re-read and conflicts: §15.1. Fix list: §16.
 - Floorplan references: `docs/v2/intel/eventide/packaging/floorplan-x9/` (B6c locked layout, `out/tile-node-table.md`).
 
-## 19. Resume round (Dec 16): bearings, open items, questions
+## 19. Resume round (Dec 16): answers and corrections
 
-Bearings checked against: this README (§1–18), `tech-roster.md`, V1 14A-E pages (see §15.1), and `docs/v2/intel/eventide/FRANCIS-DECISIONS.md`.
+Bearings checked against this README (§1–18), `tech-roster.md`, the V1 14A-E pages (§15.1), and `docs/v2/intel/eventide/FRANCIS-DECISIONS.md`.
 
-**Calls to carry into the 14A-E docs (coordinator, Dec 16):**
+**Decided (coordinator, Dec 16):**
 
-1. **2028 standards baseline.** Wi-Fi 8, 10GbE, HDMI 2.2, TPM 2.0 v1.85 with PQC, CNSA 2.0, and "6G-ready". Recorded in `tech-roster.md` as S1–S6. S1 (Wi-Fi 8) and S3 (CNSA 2.0) have sources checked. S4 (10GbE) and S5 (6G-ready) do not yet.
-2. **Third memory controller.** Supports every external memory type. Spec sheets list only the maximum supported memory (X9: 4 TB). This needs a clear split from the ZAM figure of 2 TB (8 × 256 GB) in §16.1 and the decided log. See question Q2 below.
-3. **Tile sizes.** Still open: the 14A-E tile sizes do not match the V2 density model. The cause is the per-edge density factor in `tile-sizes.js` (see §15.1 item 7). The fix belongs in the floorplan. See §17.1 and question Q3.
+1. **2028 standards baseline (S1–S6) decided.** Francis picked "2028 standards + 6G-ready" on a decision card. Recorded in `tech-roster.md`.
+2. **Third memory controller.** X9 is 2 TB ZAM plus up to 2 TB on the external controller, 4 TB total. Spec sheets state only the maximum supported. The laptop maker picks the module type (LPDDR, CAMM, SODIMM and others).
+3. **Wi-Fi 8 on the Killer S1 tile.** Yes.
+4. **Tile sizes.** Fix the density model first, then resize the tiles to match (coordinator's call).
+5. **"6G-ready".** Product voice only: "6G-ready RF front end". No 6G spec claim.
 
-**Discrepancy found on this pass:**
+**Approval date (one entry):** the Francis go-signal in `FRANCIS-DECISIONS.md` is dated 2026-12-15 18:31 UTC. That is the same approval as the Dec 16 02:31 PH entries in §17. There is no conflict.
 
-- §17 lists the Dec 16 02:31 PH entries as Francis's decisions. `FRANCIS-DECISIONS.md` logs only one Francis go-signal for this node: "Everything from 04A, 06E, 14A-E, and FOveros 2.0, elementalist, I approve." (2026-12-15 18:31 UTC). The per-item decisions in §17 are not in that file. Either the file needs the Dec 16 entries, or §17 needs to cite the single go-signal.
+**Corrections on this pass:**
 
-**Questions for the coordinator:**
+- The Wi-Fi 8 certification date was mid-2027 in an earlier draft. Wi-Fi NOW reports Wi-Fi Alliance certification at CES 2028 (January 2028), and Qualcomm gives final IEEE approval as May 2028. The roster now uses January 2028 for certification.
+- The RTL8127 price was not verified. Guru3D gives no price; ServeTheHome gives "$35-45 each" for PCIe cards and notes "$10ish" as a commonly quoted figure. The roster no longer cites a price.
+- The "tipping point" quote for 10GbE was not found on ServeTheHome, so it is not used.
 
-- Q1. Wi-Fi 8 on the Killer S1 (S1 in the roster): move the Killer tile to Wi-Fi 8 for 2028, or keep Wi-Fi 7 and add Wi-Fi 8 as a later revision? Recommendation: Wi-Fi 8 at tape-out, Wi-Fi 7 as the fallback in the SKU list.
-- Q2. Third controller: is the X9 "4 TB" maximum the ZAM 2 TB plus 2 TB external (DDR6/LPDDR6X), or a different number? Recommendation: write it as ZAM 2 TB and external 2 TB, total 4 TB, and keep ZAM at 2 TB on its own line.
-- Q3. Tile sizes: fix the density factor in the floorplan first (recommended), then re-run the 14A-E areas. Do you want the V2 area table to use the floorplan figures until then?
-- Q4. "6G-ready" (S5): define it, or drop it from copy. I can't source it as written.
-- Q5. Please confirm the FRANCIS-DECISIONS discrepancy above: should I add the Dec 16 items to that file (it is a go-signal log, so it needs your call), or cite the Dec 15 go-signal in §17?
+**Still open:** the 2DKR area (§17.1).
+
+**Process note:** PR 252 was merged on the first pass before these edits were applied, because a failed checkout did not stop the merge step. This follow-up PR carries the corrections.

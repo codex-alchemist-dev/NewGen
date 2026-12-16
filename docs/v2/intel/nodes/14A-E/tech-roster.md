@@ -110,18 +110,18 @@ Quoted as written on V1. The tile mapping is ours where V1 gives none.
 - "SmartSound" maps to the Klangkerne audio engine (our mapping; V1 lists both on the same tile list).
 - "Wake-on-Voice" maps to GNA 5.0 ("always-on speech recognition ... wake-word detection", GNA card).
 
-## 2028 standards baseline (proposed, awaiting Francis; Dec 16)
+## 2028 standards baseline (decided: Francis, decision card, Dec 16)
 
-Status: proposed. These are the standards the 14A-E analog, RF and PHY tiles have to meet by 2028. Each line says what was checked and where.
+Status: decided. These are the standards the 14A-E analog, RF and PHY tiles meet by 2028. Each line says what was checked and where.
 
-S1. **Wi-Fi 8 (IEEE 802.11bn).** Reliability-first successor to Wi-Fi 7. Same 2.4, 5 and 6 GHz bands. Theoretical maximum about 23 Gbps, the same as Wi-Fi 7; 320 MHz channels, 4096-QAM, up to 8 spatial streams. Targets over Wi-Fi 7: 25% more throughput at a given SINR, 25% lower 95th-percentile latency, 25% lower MPDU loss. Hosted on: Killer S1 (RF front end and PHY). Status: draft; ratification target May 2028 (some reporting says Sep 2028); Wi-Fi Alliance certification expected around mid-2027. Based on: [Wi-Fi 8 (IEEE 802.11bn), Wikipedia](https://en.wikipedia.org/wiki/Wi-Fi_8). Open: V1 Killer S1 is Wi-Fi 7; moving the S1 to Wi-Fi 8 is a Francis call.
+S1. **Wi-Fi 8 (IEEE 802.11bn).** Reliability-first successor to Wi-Fi 7. Same 2.4, 5 and 6 GHz bands. Theoretical maximum about 23 Gbps, the same as Wi-Fi 7; 320 MHz channels, 4096-QAM, up to 8 spatial streams. Targets over Wi-Fi 7: 25% more throughput at a given SINR, 25% lower 95th-percentile latency, 25% lower MPDU loss. Hosted on: Killer S1 (RF front end and PHY). Status: final IEEE approval expected May 2028 (Qualcomm); Wi-Fi Alliance certification program launches at CES 2028 (January 2028). Based on: [Wi-Fi NOW, Wi-Fi 8 certification scheduled for January 2028](https://wifinowglobal.com/news-blog/wi-fi-8-standard-on-track-for-completion-in-1h2028-with-certification-scheduled-for-january-2028/) and [Wi-Fi 8 (IEEE 802.11bn), Wikipedia](https://en.wikipedia.org/wiki/Wi-Fi_8) for the feature list.
 
-S2. **TPM 2.0 library specification v1.85 (post-quantum).** Published Mar 22, 2026. Adds ML-KEM (NIST-standardised) for the Endorsement Key and ML-DSA for Attestation Keys. Also adds Curve25519 and Curve448 for ISO 15118 compatibility. Hosted on: PSM (root of trust and attestation). Based on: [TCG, PQC measures in TPM 2.0](https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks). The source gives no key sizes or performance figures. Those are design figures to set.
+S2. **TPM 2.0 library specification v1.85 (post-quantum).** Published Mar 22, 2026. Adds ML-KEM (NIST-standardised) for the Endorsement Key and ML-DSA for Attestation Keys. Also adds Curve25519 and Curve448 for ISO 15118 compatibility. Hosted on: PSM (root of trust and attestation). Based on: [TCG, PQC measures in TPM 2.0](https://www.trustedcomputinggroup.org/news/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks). The source gives no key sizes or performance figures; those are design figures.
 
-S3. **CNSA 2.0 (NSA Commercial National Security Algorithm Suite).** Quantum-resistant algorithm requirements with dated migration milestones. Hosted on: PSM. Status: not yet read from the primary NSA document. Do not put a date or algorithm list on a page until it is.
+S3. **CNSA 2.0 (NSA Commercial National Security Algorithm Suite).** Quantum-resistant algorithm requirements with dated migration milestones. Hosted on: PSM. Status: the primary NSA text has not been read yet. No dates or algorithm list go on a page until it is.
 
-S4. **10GbE.** Requested by the coordinator for the I/O tile (V1 has 2.5GbE). No source checked in this round.
+S4. **10GbE on the I/O tile** (V1 has 2.5GbE). Realtek RTL8127: 1.95 W, per [Guru3D](https://www.guru3d.com/story/realtek-10gbe-pcie-network-card-consumes-just-195w-power/), with no test conditions stated. PCIe 4.0 host interface. Realtek has not published pricing.
 
-S5. **6G-ready.** Requested by the coordinator for the RF path. No standard or source checked in this round. The coordinator needs to define what "6G-ready" means before it goes into any copy.
+S5. **6G-ready RF front end.** Product-voice wording on the Killer S1 RF path. No 6G specification is claimed.
 
 S6. **HDMI 2.2.** Already on the Display tile (V1). No change.

@@ -76,6 +76,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 36 Display + I/O** (dossiers/R36-round36.md, C94): only V1's 16K@1200Hz (docked) is hard: 18.1 Tbps raw. Reached with 6:1 VRV2 + DS4 optical (4.5 W vs 15 W copper) + R36-1 compressed-domain scan-out (GPU writes VRV2 slices; ZAM read 21.7 -> 3.6 W, no display-tile encoder; warped slices still decode/re-encode) + R36-2 scan-out from Kache (0.3 W). Laptop panels are <0.3 W.
 
+**Round 37 IPU/BionzXR/MFX** (dossiers/R37-round37.md, C95): all V1 media figures hold on pJ/px. Tightest: MFX 0.6 W at 8K120 (best real decoders); R37-2 decodes straight into R36-1's compressed scan-out format to keep it. R37-1 puts BionzXR reference frames in Kache, compressed (1.15 -> 0.1 W). Wording flag: V1's IPU-BionzXR "direct copper" link is FOveros 2.0 under the kept all-photonic rule.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

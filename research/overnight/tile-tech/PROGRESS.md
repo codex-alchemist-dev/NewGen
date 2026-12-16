@@ -47,3 +47,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 34: 2DKR speculation loop (C92)
 - [x] Round 35: Killer S1 + PSM loop (C93)
 - [x] Round 36: Display + I/O loop (C94)
+- [x] Round 37: IPU/BionzXR/MFX loop (C95)

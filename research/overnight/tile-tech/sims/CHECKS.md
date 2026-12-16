@@ -119,3 +119,6 @@ Killer: ADC 26 mW/chain; download ~1.27 W (RX 0.62); 5 Gbps upload 3.4 W plain -
 
 ## C94 (round 36) Display + I/O limits
 16K1200 96-bit: raw 18.1 Tbps (ZAM read 21.7 W, Cu link 90.6 W, optical 27.2), 6:1 3.0 Tbps (ZAM 3.6, Kache 0.3, Cu 15.1, optical 4.5). Encoder ~1.9 W at 10 pJ/px. 8K240/4K120 <0.3 W raw. TB6 4x240G: Cu 4.8 W, optical 1.4 W. Energies are assumptions.
+
+## C95 (round 37) IPU/BionzXR/MFX limits
+BionzXR 8K240 7.96 Gpx/s at 18 W = 2.26 nJ/px (holds); ref traffic 119 GB/s = 1.15 W ZAM -> 0.1 W Kache. IPU 13.4 Gpx/s at 8.5 W = 0.63 nJ/px (holds). MFX 8K120 0.15-0.30 nJ/px (0.6 W end at best-in-class). IPU->BionzXR 119 Gbps: 1.2 mW photonic vs ~119 mW copper.

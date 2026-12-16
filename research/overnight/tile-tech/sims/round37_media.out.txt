@@ -1,0 +1,5 @@
+BionzXR AV1/AV2 8K240 encode: 7.96 Gpx/s; V1 18 W peak -> 2.26 nJ/px (real HW encoders ~0.4-2 nJ/px at 4K60-class; AV2 tools heavier) -> holds
+  reference traffic ~119 GB/s: ZAM 1.15 W, with 2x lossless ref compression 0.57 W, from Kache SRAM tier 0.10 W
+IPU 201 MP, 8-frame HDR in <120 ms: 13.4 Gpx/s; V1 8.5 W -> 0.63 nJ/px (ISP ~0.1-0.5 nJ/px per stage set) -> holds
+MFX 8K120 decode: 3.98 Gpx/s; V1 0.6-1.2 W -> 0.15-0.30 nJ/px (real decoders ~0.1-0.3) -> holds
+IPU->BionzXR 8K240 10-bit 4:2:0 stream: 119 Gbps -> on FOveros 2.0 at 10 fJ/bit = 1.2 mW; copper ~1 pJ/bit = 119 mW

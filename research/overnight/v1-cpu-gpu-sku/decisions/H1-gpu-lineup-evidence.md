@@ -12,7 +12,7 @@ The overview sells a **retail-style ladder** of small-to-huge Elementalist tiles
 
 | Model | Overview card | SKU model | Shipped on | Match? |
 |---|---|---|---|---|
-| E1080 | 220 cores, 2.5 GHz, "~5× RTX 5090 raster per tile", ×4 on "X500" | 220 cores/tile, 2.22–2.45 GHz, ×1/×2/×4 | U9-595HX, X7 ×3, X9 ×3 (7 SKUs) | **Yes** (clock differs) |
+| E1080 | 220 cores, 2.5 GHz, "~5× RTX 5090 raster per tile", ×4 on "X500" (= Core Xeon 500 family) | 220 cores/tile, 2.22–2.45 GHz, ×1/×2/×4 | U9-595HX, X7 ×3, X9 ×3 (7 SKUs) | **Yes** (clock differs) |
 | E980 | (no card) | 200 cores, 2.22 GHz | U7-575HX | SKU-only |
 | E770 | 48 cores, 3.3 GHz, "rivals RTX 5090" | 176 cores, 2.13 GHz | U5-555HX | 3.7× apart |
 | E750 | 22 cores, 3.2 GHz, "RTX 5080 tier" | (none) | none | lineup-only |
@@ -54,7 +54,7 @@ F SKUs (I3/I5/I7/I9 F) name a Druid model with 0 cores, which is just the "F = n
 
 ## 5. Where each side is weakest
 
-- **Side A:** five overview cards (E750, E560, E390, E380, E310) and D380 have **no SKU that ships them**. The overview flagship text still says "X500", a name used nowhere in the SKU naming (`X9-599HKX`).
+- **Side A:** five overview cards (E750, E560, E390, E380, E310) and D380 have **no SKU that ships them**. (The flagship card's "X500" is the Core Xeon 500 family shorthand, used the same way on the family page, so it is not a conflict.)
 - **Side B:** under the SKU numbers, E770 (176 cores) is ~3.7× RTX 5090, so the overview's "E770 rivals RTX 5090" and "E1080 ~5× 5090" can't both stand. `GPU_CLASS` lists E390 twice (88 and 96 cores). The same Druid name carries two core counts depending on family (D330 = 7 or 10, D360 = 10 or 12, D390 = 12 or 14). A 150-core tile inside a 35 W U3 package is ~8× what the GX-2 undocked rate supports.
 
 ## 6. Ways to settle it (options, not a ruling)

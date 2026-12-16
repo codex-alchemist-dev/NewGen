@@ -989,3 +989,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 272 (freshness pass, MF4)
 - Nothing newer than the Nov 2026 CEA-Leti HZO deck (>10^10 endurance), which covers a black box's low write rate. MF4 unchanged at rank 3. See round272/304-FRESH-MF4.md.
+
+## Round 273 (freshness pass, AUD1)
+- No dated newer source. Framing note: Windows Voice Clarity / Voice Focus already clean the mic on the CPU; AUD1 moves that work to GNA with a Klangkerne echo reference, so the OS features become its clients. AUD1 unchanged at rank 4. See round273/305-FRESH-AUD1.md.

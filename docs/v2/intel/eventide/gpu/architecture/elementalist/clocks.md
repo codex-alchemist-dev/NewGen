@@ -34,6 +34,7 @@ Definitions (Intel CPU-style, applied to Elementalist):
 | E390 | 10 | see envelope table | 2.9 GHz | 3.2 GHz | 3.6 GHz | 3.8 GHz | 5.8 GHz |
 | E380 | 8 | see envelope table | 2.8 GHz | 3.1 GHz | 3.5 GHz | 3.7 GHz | 5.6 GHz |
 | E310 | 6 | see envelope table | 2.7 GHz | 3.0 GHz | 3.4 GHz | 3.6 GHz | 5.4 GHz |
+| E1080 on U7-575HX (full tile, below U9) | 220 | see envelope table | 2.5 GHz | ~2.75 GHz | 3.9 GHz | 4.1 GHz | 6.0 GHz |
 | E1070 (cut E1080 tile) | 176 | see envelope table | 2.7 GHz | ~2.95 GHz | 3.8 GHz | 4.0 GHz | 5.8 GHz |
 | E1060 (cut E1080 tile) | 150 | see envelope table | 2.8 GHz | ~3.05 GHz | 3.7 GHz | 3.9 GHz | 5.6 GHz |
 

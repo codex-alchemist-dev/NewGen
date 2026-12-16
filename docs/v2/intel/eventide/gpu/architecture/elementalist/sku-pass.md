@@ -24,7 +24,7 @@ V1 record (before the ruling):
 | Model | Overview lineup cores / boost | SKU generator cores (host SKU) | Note |
 |---|---|---|---|
 | E1080 | 220 per tile, 2.5 GHz, x4 | 220; U9-595HX x1, X7-577HX x2, X7-578HK x1, X7-579HKX x2, X9-597HX x4, X9-598HK x2, X9-599HKX x4 | SKU boost 2.31–2.46 GHz (1.9 + 0.045n) |
-| E980 | not in lineup | 200 (U7-575HX) | no "900" Arc tier |
+| E980 | not in lineup | 200 (U7-575HX) | no "900" Arc tier (dropped; U7 now full E1080, ruling §4) |
 | E770 | 48, 3.3 GHz, "rivals RTX 5090" | 176 (U5-555HX) | 3.7x core mismatch |
 | E750 | 22, 3.2, "RTX 5080 tier" | none | |
 | E580 | 18, 3.1, "RTX 5070Ti tier" | 150 (U3-535HX) | 8.3x core mismatch |
@@ -83,7 +83,8 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
 1. ~~Which lineup is canon~~ SETTLED: both (ruling in §1). E1060/E1070/E980 clocks need rows (they previously borrowed the small dies' 3.1/3.3 GHz).
 2. ~~Small-SKU clocks~~ SETTLED (Francis card, Dec 16 23:34 PH): V1 clocks are the docked base, and laptop and battery rows are added (clocks.md). The E1060/E1070/E980 clocks are a coordinator ruling.
 3. ~~Small-SKU stack~~ SETTLED (Francis card, Dec 16 23:34 PH): the small dedicated dies use one 04A logic tier on the 06E base with a scaled L3. The cut E1080 tiles (E1060, E1070, E980) keep the two-tier E1080 stack.
-4. ~~E980~~ DROPPED (Francis, Dec 16 23:35 PH: "i chose to go for 10 instead of 9 so we have the glorious 1080"). The 200-core cut is retired. Open: U7-575HX needs another GPU. Names SETTLED (Francis card, Dec 17): E1060 = 150 cores, E1070 = 176 cores (E880/E960 retired).
+4. ~~E980~~ DROPPED (Francis, Dec 16 23:35 PH: "i chose to go for 10 instead of 9 so we have the glorious 1080"). The 200-core cut is retired. U7-575HX: SETTLED, see ruling below. Names SETTLED (Francis card, Dec 17): E1060 = 150 cores, E1070 = 176 cores (E880/E960 retired).
+   - **RULING (coordinator, on Francis's delegation "Use your judgement", Dec 17): U7-575HX gets a full 220-core E1080**, clocked below the U9-595HX so the two split by clocks (i7 vs i9). U7 E1080: docked base 2.5 / all-core turbo ~2.75 / Max Turbo 3.9 / TVB 4.1 / V8 6.0 GHz (my fill-in under the ruling); U9 keeps the flagship peaks 4.0 / 4.2 / 6.2. Laptop envelope as the U9 single tile (25 W, ~0.8 GHz).
 5. Which ZAM stack count does each Elementalist host get (I9 has no ZAM in V1)?
 
 ## 5. Leakage on the added XMX5 area (coordinator add-on, Dec 16): CLOSED

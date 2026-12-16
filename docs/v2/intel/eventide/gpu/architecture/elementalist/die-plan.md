@@ -6,7 +6,7 @@ Goal: each physical die covers its top SKU, and its harvested (fused-down) versi
 ## 1. Every Arc E GPU in V1
 | GPU | Xe5 cores | Source | V2 clocks: docked base / max turbo / TVB / V8 (GHz) | CPU SKUs using it (V1) |
 |---|---|---|---|---|
-| E1080 | 220 per tile | overview + SKU pages | 2.5 / 4.0 / 4.2 / 6.2 | U9-595HX (x1), X7-577HX (x2), X7-578HK (x1), X7-579HKX (x2), X9-597HX (x4), X9-598HK (x2), X9-599HKX (x4) |
+| E1080 | 220 per tile | overview + SKU pages | 2.5 / 4.0 / 4.2 / 6.2 | U9-595HX (x1), U7-575HX (x1, clocked below U9; coordinator ruling Dec 17), X7-577HX (x2), X7-578HK (x1), X7-579HKX (x2), X9-597HX (x4), X9-598HK (x2), X9-599HKX (x4) |
 | 200-core cut ("E980") | 200 | SKU pages only | dropped by Francis (Dec 16) | U7-575HX |
 | E1070, 176-core cut (SKU page "E770"; name set by Francis, Dec 17) | 176 | SKU pages only | 2.7 / 3.8 / 4.0 / 5.8 (coordinator ruling) | U5-555HX |
 | E1060, 150-core cut (SKU page "E580"; name set by Francis, Dec 17) | 150 | SKU pages only | 2.8 / 3.7 / 3.9 / 5.6 (coordinator ruling) | U3-535HX |
@@ -49,13 +49,13 @@ Why not the coordinator's starting point (~48 for E770/E750, ~18 for E580/E560, 
   - Small dies fuse per core.
   - The flag below covers this.
 
-## 4. SKU remap (proposal; names set by Francis Dec 17; U7 and small-die hosts still open)
+## 4. SKU remap (proposal; names set by Francis Dec 17; U7 settled; small-die hosts still open)
 | CPU SKU | V1 GPU (cores) | Proposed GPU | Die | Note |
 |---|---|---|---|---|
 | U3-535HX | "E580" (150) | E1060 (150-core GX1 cut) | GX1 | core count kept |
 | U5-555HX | "E770" (176) | E1070 (176-core GX1 cut) | GX1 | core count kept |
-| U7-575HX | E980 (200), dropped | **open**: (a) E1070 (core count 200 -> 176), (b) full E1080 220 (U7 and U9 then differ by clocks, ZAM and CPU), (c) keep a 200-core bin under an E10xx name | GX1 | Francis call |
-| U9-595HX, X7-*, X9-* | E1080 (220) x1/x2/x4 | E1080 | GX1 | unchanged |
+| U7-575HX | E980 (200), dropped | **full E1080 (220)**, clocked below U9: 2.5 / ~2.75 / 3.9 / 4.1 / 6.0 GHz (base / all-core / Max Turbo / TVB / V8) | GX1 | coordinator ruling on Francis's delegation (Dec 17); peaks are my fill-in |
+| U9-595HX, X7-*, X9-* | E1080 (220) x1/x2/x4 | E1080 | GX1 | unchanged; keep flagship peaks 4.0 / 4.2 / 6.2 |
 | none in V1 | E770, E750, E580, E560, E390, E380, E310 | small dies GX2-GX5 | GX2-GX5 | **open**: which CPU SKUs carry them? Candidates: Core i500 HX/HK (DDR6 only, no ZAM in V1, Druid today) or a discrete-style module. |
 
 ## 5. Flags

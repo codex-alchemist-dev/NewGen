@@ -149,3 +149,23 @@ Note: the 04A area row shows arrays only, the total area of 0.012 mm² includes 
 - **Sunset Cove-2T:** Core Ultra 500 and Xeon 500. Two threads per core, ROB 720 (V1).
 - Same ISA and microarchitecture. Only the thread state and register files differ.
 - Precedent: IBM POWER9 ships SMT4 and SMT8 variants of one core. AMD Zen 4 and Zen 4c are one architecture in two configurations.
+
+## Next round (Dec 16 19:50 UTC): front end and L0 references
+
+Each item is checked against V1 first. None re-proposes V1 content.
+
+**Front end**
+- **F1. Ahead branch prediction (reuse of the Lunar Eclipse kept design).** V1 DP has per-thread predictors only and no ahead prediction. Benefit: IPC on IPC-bound code. Source of the figures: +4.4% IPC geomean, about 1.5× energy per prediction (ISCA 2025, as cited in the LNEC notes). The DP-specific gain is not measured. Cost: predictor energy, about 1.5× per prediction. Precedent: as LNEC. Status: proposed for DP.
+- **F2. Micro-BTB, zero-bubble taken branches (reuse of the Solar Eclipse I2 item).** V1 DP has no micro-BTB. Cost: micro-BTB area and lookup power on every fetch, plus a flush penalty on a wrong target. Status: **proposed**. The Solar Eclipse notes list I2 under Proposed, not Kept. See the conflict flagged below.
+- **F3. Staggered cluster wake at burst start (reuse of the Solar Eclipse P2 item).** Four clusters enable across a few cycles, which caps the di/dt step. Cost: a few cycles of ramp on short bursts. Status: **proposed**, and the Solar Eclipse notes list P2 under Proposed. Not the same mechanism as the decode-cluster power gate closed above. P2 limits current step at burst start; the power gate covers long idle stretches.
+
+**L0 (references to the L0 decisions, docs/v2/intel/eventide/caches/l0/)**
+- **Timing target.** Francis's target is a 0.2 ns L0 hit, one cycle at 5 GHz (ROUND4). The coordinator's estimate of the sum is 0.10 to 0.15 ns, which fits. At DP's V1 max turbo of 5.2 GHz the cycle is about 0.19 ns, and the high end (0.15 ns) still fits. Flag: ROUND4 sets the target at 5 GHz, not 5.2 GHz; the 6 GHz line in ROUND4 is not a DP figure.
+- **Second L0 read port.** ROUND3 H6 (second read port at core clock, replaces the double-pump) is **proposed** for DP. The L0 doc ties the four-way partitioning (Q5) to SMT4, but does not tie H6 itself to SMT4. Flag: the SMT4 build's second port is an addition to H6, not a decided item.
+- **Frame-Time Lanes on the L0 read path.** ROUND3 H2 is **decided** (Francis): about 6% area on those paths. ROUND4 lists it as decided with −10 to −20% of the array delay (coordinator).
+- **Dual-path fetch.** ROUND3 H4 is **decided** (Francis) for DP: HWTD-gated, idle fetch slots only.
+
+**Flags for the coordinator**
+1. **I2 status conflict.** The L0 ROUND2 doc says "Kept (Solar I2, Lunar P4)". The Solar Eclipse notes list I2 under Proposed. F2 here is treated as proposed until that is settled.
+2. **L0 decision dates.** The L0 docs date H2, H4, Q2, Q8 and Q10 as Dec 17. This note is dated Dec 16, and I have not changed those dates.
+3. **Clock.** The L0 target is at 5 GHz. The coordinator's note says 5.2 GHz; the 5.2 GHz figure is DP's V1 max turbo, and I have used it for the cycle check above.

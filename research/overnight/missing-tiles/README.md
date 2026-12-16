@@ -322,3 +322,6 @@ Lightmatter's CPO is still pre-production: the 204.8 Tbps tray (Oct 2026) is a v
 
 ### r149 audit-pass summary + correction
 Every non-merged ranked item now has an assumption audit (r120-r148 covered the tail). The top 10 is untouched, and the brief's top 5 and "53 live" stand. Nine values changed; the biggest moves are H2 and A4 up, and D2 and A8 down. Six new Francis questions are listed, de-duplicated against round 37. Correction to r142: r35 already modelled the A4 chain (94.6 %, 115 W, 98.6 °C at 2 kW). The 400-550 W case only applies if the FOveros 2.0 spine's SC stage follows that chain. See round149/.
+
+### r150 TH2 second pass
+Telemetry accuracy (±1 %) has no public figure (TI VR14 parts keep it under NDA), so it stays A, and r96 already showed it can't change the verdict. A 1-D check corrects r96's ZAM ping signal from 0.8 K to ~0.02 K: large dies can't be pinged. But a TIM fault's signal and its heating are the same quantity, so the faults TH2 can't see barely matter. High-flux tiles (small tiles, the CPU block under load) show 0.4-0.5 K. TH2 stays at 0.85, rank 2. See round150/.

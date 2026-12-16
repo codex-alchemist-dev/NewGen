@@ -411,3 +411,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r149 consolidation
 - No new external sources. Cross-checked: round35/45-TILE-TECH-DEDUPE.md addendum (A4 chain 94.6 %, 115 W, 98.6 C), round37/47-QUESTIONS-FOR-FRANCIS.md (Q3, Q4, Q7, Q10, Q11, Q18), round31/41 + round78/83 (judgment-based top 5).
+
+## r150 TH2 second pass
+- TI TPS536C9T product page: https://www.ti.com/product/TPS536C9T (fetched; VR14 SVID, multi-slope IMON calibration; no public accuracy figure, datasheet NDA). G for features; accuracy stays A.
+- TI TPS546C25 datasheet section: https://www.ti.com/document-viewer/lit/html/SLVSI25/GUID-B5E87152-3654-404F-9CB4-D8D2E82304D5 (fetched; READ_IOUT equation, 95 us update; accuracy not in fetched text). A.
+- 1-D die/TIM resistances: own calculation (Si k 130, LM TIM 25 um k 20 + 0.75e-6 contact; A). ZAM power from floorplan round 14 (410 W at 42 TB/s).

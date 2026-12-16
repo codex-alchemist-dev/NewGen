@@ -204,3 +204,6 @@ round102/107-A2-ASSUMPTION-AUDIT.md. Discrete hub (BHI260AB) fuses IMU at ~1.8 m
 
 ## Round 103: C7 audit
 round103/108-C7-ASSUMPTION-AUDIT.md. Endurance check: retention-grade MRAM (10^6) = ~274 cuts/day over 10 y. Rule: NV save on deep power-cuts only (≤~100/day), shallow gating keeps retention latches. Q22 recommendation updated: HZO if one NVM serves MF4 + C7. Confidence 0.6 kept.
+
+## Round 104: ST4+ST5 assumption audit
+ST4 has a shipping precedent (Panther Lake hardware-accelerated BitLocker). Energy 0.3-3.5 pJ/b sweep: X9 0.12-1.34 W. New ST5 caveats: revoke escrowed recovery keys; issue the SED own crypto-erase. Confidence 0.9 kept. round104/109-ST4-ST5-ASSUMPTION-AUDIT.md

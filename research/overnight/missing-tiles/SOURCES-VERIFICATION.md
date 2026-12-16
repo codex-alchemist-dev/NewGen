@@ -167,3 +167,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 103
 - Rochester (Friedman group) TCAS-II 2015 NVFF paper: VCMA-MTJ NVFF >342× (33.7×) lower backup energy per bit than SHE-NVFF; restore ~2 ns; cell area up to ~1.3× a standard D flip-flop; no endurance discussion. Verified.
 - TI SLAA502 (FRAM vs flash): FRAM endurance >10^14 write cycles; ~100 ns per word write; ~400 pC vs ~200 nC per word (illustrative). Verified.
+
+## Round 104 (ST4+ST5 audit)
+- Microsoft hardware-accelerated BitLocker (techcommunity blog 4474609): Panther Lake vPro + NVMe, XTS-AES-256 default, hardware-wrapped keys, ~70 % CPU cycles saved. Verified (fetched r104 session).
+- IBM NVMe docs: sanitize crypto-erase action, format SES=2. No timing given.
+- Synopsys ultra-high-perf AES-XTS IP, CAST AES-XTS brief: multi-core throughput pattern. No pJ/bit given, so energy stays A.
+- NIST SP 800-88: crypto erase = Purge (standard, unchanged).

@@ -136,7 +136,7 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **GD-6 (M)** Druid SKU boost tops out at 1.87 GHz vs the lineup/Druid page's 2.4 GHz.
 - **GD-7 (L)** D380 is lineup-only; D330/D360 are SKU-only.
 - **GD-8 (L)** XMX5 "2×" names XMX4E in the text but XMX2 on the badge; SKU data backs the XMX4E reading (9.635/4.94 = 1.95×). See gpu/09-second-sweep.md SW-2.
-- **GD-9 (L)** Overview "AI TOPS/unit +340% vs Xe2" (4.4×) matches no single basis: dense FP4/clk 4.0×, sparse 7.5×, per-unit TOPS 6.6×.
+- **GD-9 (L)** Overview "AI TOPS/unit +340% vs Xe2" (4.4×) matches no single basis: dense FP4/clk 4.0×, sparse 7.5×, per-unit TOPS 6.6×. Refined (gpu/13): reads best as the dense per-clock uplift, XMX4E ~2× XMX2 then XMX5 2× XMX4E ≈ 4×.
 - **GD-10 (L)** Elementalist L1 "192 KB (bumped from 128 KB)": real Alchemist is 192 KB and Xe2 is 256 KB per Xe core (R24), so Xe5 sits below Xe2 and ~5× below it per lane.
 
 ## CA: cache ladders (cpu/08-cache-ladders.md)
@@ -218,3 +218,5 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **IO-2 (L)** Xeon "WiFi Chips: 2× X1 chips" vs 1 Killer S1 tile in the tile list; "X1" vs "Killer S1" naming (6 SKUs).
 - **IO-3 (L)** Core 500 DirectStorage path stages through DDR6, but Core 500 has no DDR6 (12 SKUs).
 - **IO-4 (L)** Phones print "Thunderbolt Ports: Up to 4" (49 SKUs).
+
+- **DC-1 (L)** Druid TMU/ROP counts aren't stated anywhere in V1 (gpu/13).

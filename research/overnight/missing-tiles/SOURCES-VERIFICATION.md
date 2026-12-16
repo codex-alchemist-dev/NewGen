@@ -421,3 +421,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - SoundGuys, vivo TWS 5 Pro Wi-Fi earbuds (1 Jul 2026): https://www.soundguys.com/vivo-tws-5-pro-wi-fi-earbuds-159365/ (fetched; 4.6 Mb/s 96/24 lossless, 42 ms low-latency mode, 11 h BT vs 5 h Wi-Fi). G.
 - Android Authority, Qualcomm XPAN update (7 May 2026): https://androidauthority.com/qualcomm-xpan-update-2026-3663562/ (fetched; no new products named; power parity claim; no latency figure). G/A.
 - V1/NewGen: BangOlufsen/wH105 (Wi-Fi 7 Direct 96/24 sub-2 ms; battery 62/48/38 h). Canon.
+
+## r152 B1 second pass
+- HotHardware, x86 EAG first-year update (14 Oct 2025): https://hothardware.com/news/amd-and-intel-reflect-on-1st-year-of-x86-ecosystem-alliance-and-whats-next (fetched; ChkTag = x86 memory tagging, needs HW, backward-compatible; no granule/width/timeline). G/A.
+- ServeTheHome DDR6 preview (Nov 2026): https://www.servethehome.com/jedec-previews-ddr6-memory-standard-2-35x-more-bandwidth-44-narrower-dimms?type=Enterprise (fetched; "multiple ECC implementations", 96-bit; no metadata layout). G.
+- Intel ChkTag blog (redirected, not retrieved) and Phoronix LAM/ChkTag (fetch failed): noted, not used.

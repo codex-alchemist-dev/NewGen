@@ -110,3 +110,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r150 TH2 second pass: kept 0.85. Correction to r96: ZAM 10 % TIM change at a 20 W ping = ~0.02 K (not 0.8 K; only the TIM share changes). Detectability = heat flux x TIM share = the fault's own thermal consequence, so TH2 sees the faults that matter: small tiles 0.37 K at 20 W; CPU block ~0.5 K under Unleashed load. VC dry-out = common-mode rise across ping tiles; dock ramp catches it docked. Telemetry accuracy still A (TI VR14 datasheet NDA).
 
 - r151 XB6 second pass: kept 0.85. Link format now 2-vendor grounded (XPAN + vivo TWS 5 Pro, 4.6 Mb/s 96/24, Jul 2026). Shipping latency ~42 ms vs canon sub-2 ms, so S stays. For the wH105 page owner (not questioning canon): vivo buds drop 11 h -> 5 h on Wi-Fi; Qualcomm claims power parity.
+
+- r152 B1 second pass: kept 0.9. Weakest = ChkTag tag geometry (MTE-like 4 b/16 B assumed; no public granule/width). Sensitivity: 8 b/16 B tags push ZAM 17a off the exact chipkill fit and use all LPDDR6 metadata -> costed fallbacks (SEC-DED + tags; Kache +2.8 %). Suggest a one-line caveat in Q17. DDR6 layout still unpublished.

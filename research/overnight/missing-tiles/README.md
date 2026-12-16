@@ -328,3 +328,6 @@ Telemetry accuracy (±1 %) has no public figure (TI VR14 parts keep it under NDA
 
 ### r151 XB6 second pass
 A second vendor now ships the link format: vivo's TWS 5 Pro sends 96/24 lossless over a Wi-Fi Direct-style link at 4.6 Mb/s, matching r107's arithmetic. But shipping Wi-Fi audio latency is ~42 ms against the canon sub-2 ms, so latency stays speculative. One caution goes to the wH105 page owner: vivo's battery halves on Wi-Fi. XB6 stays at 0.85, rank 8. See round151/.
+
+### r152 B1 second pass
+B1's weakest number is ChkTag's tag geometry, assumed MTE-like (4 bits per 16 B); no public source gives width or granule yet. New sensitivity table: only wider tags hurt, and they fall back to the already-costed options (~2.8 % on Kache, SEC-DED instead of chipkill on ZAM). The DDR6 metadata layout is still unpublished (Nov 2026 preview). B1 stays 0.9, rank 1. See round152/.

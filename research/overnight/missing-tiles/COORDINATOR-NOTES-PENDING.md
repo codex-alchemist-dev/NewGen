@@ -294,3 +294,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r242 R2 (MLO): EMLSR switch delays <=256 µs + <=256 µs per standard; gaming budget safe. No re-rank. Summary r240-242 at round242/270.
 
 - r243 DSP3: Sony's own May 2026 release backs per-primary RGB LED drive, not XR video upscaling (only B&H says that). Use "based on Sony BRAVIA per-primary RGB drive" as lineage. No re-rank.
+
+- r244 CAM1: C-PHY v3.0 (75 Gbps short channel) supports 3 trios for the 55 Gbps worst case. No re-rank.

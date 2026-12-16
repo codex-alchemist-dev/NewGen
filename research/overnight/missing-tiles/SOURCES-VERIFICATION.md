@@ -765,3 +765,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 243 (DSP3 third pass)
 - sony.mediaroom.com 2026-05-27 BRAVIA 9 II / 7 II RGB TVs release, fetched: independently driven R/G/B LEDs, RGB Backlight Master Drive Pro; no processor named, no video upscaling (audio 3D Surround Upscaling only).
+
+## Round 244 (CAM1 third pass)
+- mipi.org press release "C-PHY v3.0 Adds New Encoding Option..." (7 May 2025), fetched: 18-Wirestate / 32b9s, +30-35% per lane, up to 75 Gbps over a short channel, low EMI/power maintained. No per-trio Gbps quoted.

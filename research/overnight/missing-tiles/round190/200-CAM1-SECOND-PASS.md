@@ -1,5 +1,7 @@
 # Round 190: CAM1 second pass (in-chassis multi-sensor camera ports)
 
+> **Update (round 244):** Third pass: MIPI C-PHY v3.0 release (May 2025) gives +30-35% per lane and up to 75 Gbps over a short channel, consistent with 3 trios x ~25 Gbps (~36% headroom on the 55 Gbps worst case). No re-rank. See round244/273-CAM1-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 43, value 0.79, conf 0.9. Status N.
 
 ## V1 re-check

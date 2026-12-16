@@ -918,3 +918,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r242 R2 MLO third pass:** 802.11be bounds EMLSR padding/transition delays at <=256 µs each, so switching is sub-ms (G). Park to EMLSR first. No re-rank. (round242/271; summary r240-242 in round242/270)
 
 - **r243 DSP3 third pass:** Sony's May 2026 BRAVIA release confirms per-primary RGB LED drive but not XR video upscaling. Scaler lineage back to A; lineage line = "Sony per-primary RGB drive". No re-rank. (round243/272)
+
+- **r244 CAM1 third pass:** MIPI C-PHY v3.0 = +30-35% per lane, up to 75 Gbps over a short channel, consistent with 3 trios x ~25 Gbps (~36% headroom). No re-rank. (round244/273)

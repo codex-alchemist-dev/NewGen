@@ -3,7 +3,7 @@ value = impact(0-5) * reach(families of 6)/6 * confidence(0.3-1) / cost(0.5 firm
 Merged duplicates are listed under one row."""
 rows=[
 ("A4+PW2","On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
-("B1","Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible)","r1,r31",5.0,6,1.0,0.9),
+("B1","Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible)","r1,r31,r62-77",5.0,6,1.0,0.85),  # r78: conf 0.9->0.85, LPDDR6/DDR6 metadata not public, Xeon TDX fit (Q17e/f)
 ("C1(+H4)","KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18)","r1,r3,r18",3.4,4.5,1.5,0.7),
 ("H1","ZAM row-grain activation","r3",4.0,3,1.5,0.8),
 # ("C2","PQC engine in the PSM","r1",4.4,6,1.0,0.9),  # merged r31 into tile-tech P1 Quantum-safe EGP
@@ -15,11 +15,11 @@ rows=[
 ("A2","Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs)","r1,r7,r12",3.0,5,1.0,0.9),
 ("PH1","Phone-tier budget inside V1 Connected Standby","r7",3.5,2,1.0,0.8),
 ("PW5+PH5","Impedance fuel gauge + brownout current limit","r7,r11",3.0,5,1.0,0.9),
-("TH2","Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too)","r12,r31",3.0,6,0.5,0.85),
+("TH2","Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too); dock ramp gate, 5 sensor pairs","r12,r31,r61-70",3.5,6,0.7,0.85),  # r78: impact 3.0->3.5 (parents MF4 + A4 ramp gate, catches a 108.9 C half-pad fault); cost 0.5->0.7 (10 RTDs + dock-link field)
 ("ST1b","(P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs","r10",3.0,5,1.5,0.8),
 ("ST4+ST5(+B3)","Inline storage crypto keyed from PSM + one-command crypto-erase","r1,r10",3.0,6,1.0,0.9),
 ("R1-R7","RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC)","r6",3.5,3,1.5,0.9),
-("DBG1","Cross-tile trace hub with global FOveros timestamp","r13",2.5,6,1.0,0.9),
+("DBG1","Cross-tile trace hub with global FOveros timestamp; Jank Ledger trigger, selective capture","r13,r69",3.0,6,1.0,0.9),  # r78: impact 2.5->3.0 (Jank Ledger trigger gives ~7 frames of pre-trigger trace)
 ("P1","PSM memory integrity + anti-replay","r5",2.5,6,1.0,0.8),
 ("TH4","Ambient-masked fan control via GNA","r12",2.5,3,0.5,0.8),
 ("PW1","Dual-EPR input aggregation","r11",2.5,3,1.0,0.9),

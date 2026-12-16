@@ -470,3 +470,6 @@ See `round76/81-XEON-CASE.md`.
 
 ## Round 77: Q17 consolidated
 Q17 is now one question with sub-choices 17a-f: ZAM chipkill, Kache TEC-QED, IGZO tREF, Supersaver gating, no-ZAM memories, and Xeon TDX. Each has a default. HANDOFF and the brief are mirrored. See `round77/82-Q17-CONSOLIDATED.md`.
+
+## Round 78: re-rank
+Three scores changed: TH2 impact and cost, B1 confidence, DBG1 impact. TH2 and B1 now tie at 4.25, and DBG1 rises to #7. The top 5 is unchanged. See `round78/83-RERANK-LATE-FINDINGS.md`.

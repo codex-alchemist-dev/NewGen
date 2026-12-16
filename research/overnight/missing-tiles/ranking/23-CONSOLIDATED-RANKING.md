@@ -46,17 +46,17 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 
 | # | ID | Proposal | Rounds | Impact | Reach /6 | Cost | Conf. | Value | V2 status |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | TH2 | Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too) | r12,r31 | 3.0 | 6 | 0.5 | 0.85 | 5.10 | N |
-| 2 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | r1,r31 | 5.0 | 6 | 1.0 | 0.9 | 4.50 | N |
+| 1 | TH2 | Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too); dock ramp gate, 5 sensor pairs | r12,r31,r61-70 | 3.5 | 6 | 0.7 | 0.85 | 4.25 | N |
+| 2 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | r1,r31,r62-77 | 5.0 | 6 | 1.0 | 0.85 | 4.25 | N |
 | 3 | MF4 | Signed RMA black box in MRAM over CSME out-of-band | r13 | 2.0 | 6 | 0.5 | 0.9 | 3.60 | N |
 | 4 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) + multichannel AEC via a Klangkerne reference tap (r57) | r8 | 2.0 | 6 | 0.5 | 0.9 | 3.60 | N |
 | 5 | TH1=tile-tech T4 | Virtual hotspot sensors (+ per-tier sensors if stacked) | r12 | 2.0 | 6 | 0.5 | 0.7 | 2.80 | M |
 | 6 | ST4+ST5(+B3) | Inline storage crypto keyed from PSM + one-command crypto-erase | r1,r10 | 3.0 | 6 | 1.0 | 0.9 | 2.70 | E |
-| 7 | XB6 | Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose | r14 | 1.5 | 6 | 0.5 | 0.8 | 2.40 | N |
-| 8 | A3+MF1 | Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests | r1,r13 | 3.9 | 6 | 1.5 | 0.9 | 2.34 | E |
-| 9 | PW5+PH5 | Impedance fuel gauge + brownout current limit | r7,r11 | 3.0 | 5 | 1.0 | 0.9 | 2.25 | N |
-| 10 | G1 | Dual-frequency GNSS (batched via A2; prerequisite for tile-tech W2 NTN) | r1,r9,r31 | 3.0 | 5 | 1.0 | 0.9 | 2.25 | N |
-| 11 | DBG1 | Cross-tile trace hub with global FOveros timestamp | r13 | 2.5 | 6 | 1.0 | 0.9 | 2.25 | E |
+| 7 | DBG1 | Cross-tile trace hub with global FOveros timestamp; Jank Ledger trigger, selective capture | r13,r69 | 3.0 | 6 | 1.0 | 0.9 | 2.70 | E |
+| 8 | XB6 | Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose | r14 | 1.5 | 6 | 0.5 | 0.8 | 2.40 | N |
+| 9 | A3+MF1 | Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests | r1,r13 | 3.9 | 6 | 1.5 | 0.9 | 2.34 | E |
+| 10 | PW5+PH5 | Impedance fuel gauge + brownout current limit | r7,r11 | 3.0 | 5 | 1.0 | 0.9 | 2.25 | N |
+| 11 | G1 | Dual-frequency GNSS (batched via A2; prerequisite for tile-tech W2 NTN) | r1,r9,r31 | 3.0 | 5 | 1.0 | 0.9 | 2.25 | N |
 | 12 | A2 | Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs) | r1,r7,r12 | 3.0 | 5 | 1.0 | 0.9 | 2.25 | E |
 | 13 | A9 | Camera privacy engine | r1 | 1.2 | 6 | 0.5 | 0.9 | 2.16 | N |
 | 14 | TH4 | Ambient-masked fan control via GNA | r12 | 2.5 | 3 | 0.5 | 0.8 | 2.00 | N |
@@ -109,13 +109,13 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 ## Impact-led view (impact x reach/6 x confidence, cost ignored)
 | # | ID | Proposal | Score |
 |---|---|---|---|
-| 1 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | 4.50 |
+| 1 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | 4.25 |
 | 2 | A3+MF1 | Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests | 3.51 |
-| 3 | ST4+ST5(+B3) | Inline storage crypto keyed from PSM + one-command crypto-erase | 2.70 |
-| 4 | TH2 | Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too) | 2.55 |
-| 5 | PW5+PH5 | Impedance fuel gauge + brownout current limit | 2.25 |
-| 6 | G1 | Dual-frequency GNSS (batched via A2; prerequisite for tile-tech W2 NTN) | 2.25 |
-| 7 | DBG1 | Cross-tile trace hub with global FOveros timestamp | 2.25 |
+| 3 | TH2 | Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too); dock ramp gate, 5 sensor pairs | 2.98 |
+| 4 | ST4+ST5(+B3) | Inline storage crypto keyed from PSM + one-command crypto-erase | 2.70 |
+| 5 | DBG1 | Cross-tile trace hub with global FOveros timestamp; Jank Ledger trigger, selective capture | 2.70 |
+| 6 | PW5+PH5 | Impedance fuel gauge + brownout current limit | 2.25 |
+| 7 | G1 | Dual-frequency GNSS (batched via A2; prerequisite for tile-tech W2 NTN) | 2.25 |
 | 8 | A2 | Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs) | 2.25 |
 | 9 | ST1b | (P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs | 2.00 |
 | 10 | P1 | PSM memory integrity + anti-replay | 2.00 |

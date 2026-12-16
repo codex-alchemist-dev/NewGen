@@ -134,3 +134,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round75/`: Core 500 + Core i500 cases (B1 on DDR6 open like LPDDR6; i500 IGZO up to 2.9 % of Efficiency), `core500_i500.py/.out`, `80-CORE500-I500-CASES.md`.
 - `round76/`: Xeon case (TDX MAC vs chipkill+tags -> MAC table; 376 cores correction), `xeon_case.py/.out`, `81-XEON-CASE.md`.
 - `round77/`: Q17 rewritten as one question with sub-choices 17a-f, `82-Q17-CONSOLIDATED.md`.
+- `round78/`: re-rank with late findings (TH2/B1 tie; DBG1 to #7; top 5 unchanged), `83-RERANK-LATE-FINDINGS.md`.

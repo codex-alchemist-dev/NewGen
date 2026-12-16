@@ -452,3 +452,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r181 XB4 second pass:** The DNG SDK already defines R/G/B/C/M/Y colour keys, so Hexa RAW interchange needs no new vocabulary (plane cap unverified). V1 α0 names "Hexa RAW" as a Log curve, so the path carries per-channel curve metadata. No re-rank. (round181/188)
 
 - **r182 PW3+PW4 second pass:** Bypass is no longer only app-triggered. OPPO/OnePlus all-scenario bypass (ColorOS 16) and ROG Ally plugged-in bypass + 24 h Instant Full-Charge exist (both NewGen lineage). None is load-predicted, so PW3 survives with a narrower novelty claim. No re-rank. (round182/189)
+
+- **r183:** Summary of r180-r182 (round183/190). **B6=AUD3 second pass:** AOSP already carries haptics as extra audio channels (HAPTIC_A|B), so Klangkerne only needs a sample-locked TDM pass-through to the driver IC. Open item moves A to G. No re-rank. (round183/191)

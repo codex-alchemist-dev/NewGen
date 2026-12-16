@@ -549,3 +549,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r182 (PW3+PW4)
 - Notebookcheck, "All-scenario bypass charging coming to select OnePlus and Oppo devices" (Dec 8 2025), https://www.notebookcheck.net/All-scenario-bypass-charging-coming-to-select-OnePlus-and-Oppo-devices.1180580.0.html. Fetched. The page also carries an odd "Update: 2026-10-5" date.
 - ASUS ROG, "How to extend the battery life of your ROG Ally", https://rog.asus.com/lk/articles/guides/how-to-extend-the-battery-life-of-your-rog-ally/. Fetched; the tool paraphrased it, so it is not quoted verbatim.
+
+## r183 (B6=AUD3)
+- AOSP, "UX foundation for haptic framework", https://source.android.com/docs/core/interaction/haptics/haptics-ux-foundation. Fetched (stored copy Dec 12 2026). Used: haptic channels as extra audio channels, HAPTIC_A|B, Vibrator HAL external control, 150 Hz / 300 Hz / Q 8 and 4.
+- Android HapticGenerator reference page. Fetched, but only navigation came back, so it is not used.

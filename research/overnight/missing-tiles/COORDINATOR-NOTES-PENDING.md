@@ -172,3 +172,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r181 XB4: DNG colour keys cover RGBMCY; V1 α0 lists Hexa RAW as a Log profile, so the path needs per-channel curve metadata. No re-rank. Placement (IPU vs BionzXR) is still Francis's call.
 
 - r182 PW3+PW4: corrected r125's "all app-triggered" claim with OPPO all-scenario and ROG Ally. PW3's predictive skin-budget split is still unshipped. No re-rank.
+
+- r183 AUD3: Android haptic-in-audio channels (HAPTIC_A|B) ground the Klangkerne TDM haptic slot. No re-rank. Windows path unchecked.

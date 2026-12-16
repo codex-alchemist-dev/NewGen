@@ -37,3 +37,5 @@ Kept at **1.08** (now rank 34, after r126 moved PW1 down). Re-scoped smaller (sy
 ## 6. What would have to come true
 1. Klangkerne exposes a haptic TDM slot on its I2S/SoundWire output. A.
 2. OS haptic APIs (HapticGenerator, Core-Haptics-class) can target that slot. A.
+
+> **Update (round 183):** AOSP carries haptics as extra audio channels (AUDIO_CHANNEL_OUT_HAPTIC_A|B; Vibrator HAL external control; HapticGenerator defaults 150/300 Hz). Open item 2 is now G for Android. No re-rank. See round183/191-B6-AUD3-SECOND-PASS.md.

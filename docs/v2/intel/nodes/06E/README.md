@@ -1,5 +1,7 @@
 # Intel 06E (NewGen efficiency node): V2 research pass
 
+**LOCKED — Dec 16 2026 20:48 PH (Francis). Any change needs Francis's explicit go-ahead.**
+
 Status: research draft, Dec 15 2026. Owner thread: "Design the 06E process node V2". Not reviewed by the coordinator yet.
 Scope: the node itself. Downstream pages are listed in section 7 and are NOT edited here.
 

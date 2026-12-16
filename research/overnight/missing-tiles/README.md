@@ -378,3 +378,9 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 164: P1 second pass (round164/169-P1-SECOND-PASS.md)
 - Kept at 0.85, rank 15. Area is checked against CAST AES-GCM synthesis: 27.6 k gates gives 19.8 Gbps at 7 nm. P1 is ~0.01-0.05 mm², not 0.1-0.2.
 - An F-class engine covers PSM traffic. The MAC-size question (56-64 b recommended) is unchanged.
+
+## Round 165: ranks 11-15 second-pass summary (round165/170-RANKS-11-15-SECOND-PASS-SUMMARY.md)
+- G1, A2, A9, TH4 and P1 were re-checked. There were no confidence or rank changes.
+- Areas corrected: G1 to ~4.5-5.5 mm², P1 to ~0.01-0.05 mm².
+- New rules: A2 smart-sensor passthrough, A9 signed camera firmware, TH4 tone-prominence target.
+- Three possible Francis questions: the G1 L6 band, an A9 hard-cut switch, and a TH4 fan tonality spec.

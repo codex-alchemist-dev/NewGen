@@ -632,3 +632,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 136 (A5, round136/141): V1 has DLB on Xeon only and the HWTD as the fabric's dispatch mux. DPDK DLB2 docs ground the queue mechanism; client gains for game/task-graph runtimes stay A (no shipping client DLB). Node corrected: TD tile is 06E (approved move), not 14A-E. Value 0.70 kept; still Morning Q2.
 
 - Round 137 (A7, round137/142): V1 compensates head motion (BionzXR VRV2, XeLL Pro+ warp) but has no block that measures pose (no IMU/VIO/SLAM). Apple R1 (12 ms) and XR2 Gen 2 (dedicated XR blocks, 10 cameras) both use dedicated tracking silicon. Scope kept to head/world pose + depth (no eye tracking). Value 0.70 kept.
+
+- Round 138 (CAM5, round138/143): V1 IPU's AI steers a classic multi-band NR and has its own "on-die neural compute fabric". 4K60 at 20-50 kOP/px is 10-25 TOPS: 11-28 % of the LPNPU at peak, ~23-57 % at realistic utilization, so the IPU fabric (06E per the approved move) is the better home. Qualcomm ships 4K30 AI NR; Google still sends night video to the cloud. Value 0.58 kept.

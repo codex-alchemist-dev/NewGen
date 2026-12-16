@@ -343,3 +343,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Apple Vision Pro technical specifications: https://www.apple.com/apple-vision-pro/specs (fetched: R1 12 ms photon-to-photon, 256 GB/s, paired with M5)
 - Qualcomm Snapdragon XR2 Gen 2: https://www.qualcomm.com/products/mobile/snapdragon/xr-vr-ar/snapdragon-xr2-gen-2-platform (fetched: 10 concurrent cameras, 12 ms video see-through, dedicated XR acceleration blocks)
 - V1: Tile/BionzXR VRV2 "predictive frame interpolation for head motion compensation"; hub XeLL Pro+ "hardware frame warp"
+
+## Round 138 (CAM5)
+- Google Store, Night Sight Video with Video Boost: https://store.google.com/intl/en/ideas/articles/night-sight-video/ (fetched: on-device Tensor denoise + cloud Video Boost)
+- Qualcomm Snapdragon 8 Elite Gen 5 product brief (fetched r135): ultra-low-light 4K60 capture, 4K30 AI noise reduction
+- V1: Tile/IPU "Per-Scene Denoising", "Multi-Band Noise Reduction", "on-die neural compute fabric", "Within 40ms of sensor readout"

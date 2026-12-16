@@ -80,3 +80,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r136 A5: mechanism grounded (DLB2), client benefit depends on runtime adoption (A). TD tile is 06E per the approved move, so A5 sits on 06E (round 1 said 14A-E). Overlaps tile-tech C1 task rings. 0.70 kept.
 
 - r137 A7: framed as the pose source for V1's existing consumers (VRV2 head-motion compensation, XeLL Pro+ warp). Scope = head/world pose + depth only (eye tracking has its own page). 0.70 kept.
+
+- r138 CAM5: utilization correction (peak 11-28 % -> ~23-57 % effective of LPNPU) strengthens Q7's default = IPU neural fabric (IPU on 06E per approved move). 4K30 grounded by Qualcomm; 4K60 frontier. 0.58 kept.

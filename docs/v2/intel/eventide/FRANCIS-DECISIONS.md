@@ -95,4 +95,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **30-year life by twins at choke points and replaceable edge tiles, at no runtime cost.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N7. Parts: an unpowered third comb on the cooled edge, a spare fibre position per off-package attach, and comb lasers on a service-replaceable light tile that couples across a small gap. Reliability budget: chip-wide 3.8 FIT, FOveros 2.0 share 0.6 FIT. Floorplan not redesigned.
 
+## Dec 16 20:07 PH: 14A-E device-level security additions (Francis go-ahead, relayed by coordinator)
+
+- **Fault-injection detection on the glitch detectors (HWTD telemetry sensors), alerting the PSM security tile. Power side channel: the regulator edge tiles hide per-island current from the package pins.** Zero cost to performance, efficiency or area. Reduced leakage, not elimination. Proposed, awaiting Francis (not added): a separate clock-glitch detector bank; per-island current randomisation. Detail in `docs/v2/intel/nodes/14A-E/SECURITY.md`; logged in `docs/v2/intel/nodes/14A-E/DECISIONS.md`.
+
+## Dec 16 20:07 PH: 04A device-level security (same card, relayed by coordinator)
+
 - **Post-lock 04A: device-level security, zero-cost additions (Dec 16 20:07 PH, card go-ahead).** Fault detection at 0.25 V on the approved glitch, laser and EM sensors, alarms to the security tile, back-gate re-centring after a glitch. Power side channel hidden by regulators and thick rails. Anything needing area is listed as awaiting Francis. Documented in `docs/v2/intel/nodes/04A/SECURITY.md`.

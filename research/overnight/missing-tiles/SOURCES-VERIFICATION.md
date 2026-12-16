@@ -675,3 +675,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Phoronix, HP Panther Lake ISH firmware (2026-05-22): https://phoronix.com/news/hp-panther-lake-ish-firmware
 - Phoronix, Dell XPS Panther Lake ISH firmware: https://phoronix.com/news/dell-xps-ptl-firmware-intel-ish
 - Linux kernel ISH doc: https://kernel.org/doc/html/latest/hid/intel-ish-hid.html
+
+## Round 217 (A9 third pass)
+- Schneier, "Apple's Camera Indicator Lights" (2026-03-30), now fetched: https://www.schneier.com/blog/archives/2026/03/apples-camera-indicator-lights.html

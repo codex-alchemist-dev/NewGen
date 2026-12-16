@@ -240,3 +240,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r215 G1: L6 option narrowed to offline-capable SKUs (HAS corrections available over Internet). No area change on the S1 by default.
 
 - r216 A2: real Panther Lake ships Intel ISH; A2 framed as its successor in the LP Island (extension, V1 doesn't name ISH). Rule: single signed firmware + HID-sensor interface.
+
+- r217 A9: requirement for the display pipeline (2DKR/Druid): PSM indicator plane is blended after all OS planes, top of order. Needs the display owner's agreement.

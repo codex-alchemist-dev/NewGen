@@ -1,5 +1,7 @@
 # Round 162: A9 second pass (camera privacy engine)
 
+> **Update (round 217):** Third pass: Schneier post (30 Mar 2026) now fetched; endorses Apple's design, warns simple on-screen indicators can be overdrawn. Requirement added: PSM plane blended last, above all OS planes. Rank 13 unchanged (round217/237).
+
 Research only; everything here is proposed. Francis decides. A9 is rank 13 (value 2.16, confidence 0.9, status N). First audit: r108 (round108/113), which swapped the Lunar Lake PSE precedent for Apple's MacBook Neo indicator + Windows Hello ESS. Numbers re-checked across r1, r3, r5, r15, r33, r38, r49, r108, r116 (P2 boundary).
 
 ## V1 check (first)
@@ -30,5 +32,5 @@ Research only; everything here is proposed. Francis decides. A9 is rank 13 (valu
 ## Sources
 - CybersecurityNews, ThinkPad X230 webcam LED bypass (29 Nov 2024): https://cybersecuritynews.com/hackers-can-access-laptop-webcams/ (fetched).
 - Yanko Design, Purism Librem 16 kill switches (8 Aug 2026): https://www.yankodesign.com/2026/08/08/most-laptops-mute-your-camera-in-software-this-one-cuts-the-wire/ (fetched).
-- Schneier, "Apple's Camera Indicator Lights" (Mar 2026): https://www.schneier.com/blog/archives/2026/03/apples-camera-indicator-lights.html (search result; not fetched).
+- Schneier, "Apple's Camera Indicator Lights" (Mar 2026): https://www.schneier.com/blog/archives/2026/03/apples-camera-indicator-lights.html (fetched in r217).
 - Apple Platform Security, Daring Fireball (via r108).

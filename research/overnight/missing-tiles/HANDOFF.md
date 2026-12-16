@@ -3,7 +3,7 @@
 Product research, not V2. **Everything is proposed; Francis decides.** Nothing touched docs/v2, v2-docs, main or pages.
 
 ## Where everything is
-- Folder: `/mnt/project-files/research-overnight/missing-tiles/` (copied to branch `claude/project-thread-5llci9` under `research/overnight/missing-tiles/`; no PR).
+- Folder: `/mnt/project-files/research-overnight/missing-tiles/`, copied to branch `claude/project-thread-5llci9` (no PR).
 - Read first: `MORNING-BRIEF.md` (~850 words). Detail by round: `MORNING-BRIEF-APPENDIX.md`. File map: `README.md`. Sources: `SOURCES-VERIFICATION.md`.
 - Ranking: `ranking/23-CONSOLIDATED-RANKING.md` (53 live items).
 - Questions for Francis: `round37/47-QUESTIONS-FOR-FRANCIS.md` (22 questions, each with a default).
@@ -14,9 +14,7 @@ Product research, not V2. **Everything is proposed; Francis decides.** Nothing t
 3. C7 (flop retention), then MF4 (signed RMA black box).
 4. TH2, A3+MF1, AUD1 (now with echo cancellation), ST4+ST5. Three standby rules keep the set at +0.05 mW: A3 agents sleep with their tiles, MF1 never runs in Supersaver, and TH2 never injects a ping in standby (round 60).
 
-This set costs Atom ~3.4 mm² and X9 ~14 mm², adds no new tile, and adds +0.05 mW in phone standby.
-
-Top 5 by value: B1, TH2, A3+MF1, G1, MF4.
+Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B1, TH2, A3+MF1, G1, MF4.
 
 ## Key numbers
 - **Q17 (now 17a-f, one question):**
@@ -30,31 +28,32 @@ Top 5 by value: B1, TH2, A3+MF1, G1, MF4.
 - **A4:** the 48 V on-package chain with tile-tech's IVR R4-5 reaches 94.6 % at 2 kW.
 - **C1:** KV placement in Kache gives 2.05× (8B @128k). On low-end Core 500, C1 should keep less KV.
 - **All levers together:** the X9 battery day falls from 133 % to 99 % of the pack.
-- **Families:** full fits per family are in `round49/`. Core i500 has no NPUs.
 
-## Late findings (rounds 61-73)
-- **Dock case (2 kW):** no new heat or bandwidth conflict. Two proposed rules:
-  - MF1 never scans a UHP core while V8 is armed.
-  - TH2 gates the 176 → 2,000 W ramp and aborts above 2.4× nominal contact resistance. This fits inside the 1 s canon: a live estimator (50 ms window, 0.1 K sensor noise) catches a bad contact by ~0.43 s, at ≤1 kW (rounds 65 and 67). It needs 5 sensor pairs, centre plus each edge mid (round 66): a single pair misses a half-pad gap that would reach 108.9 °C. Mid-pad debris stays under 105 °C (round 67). Abort lines are per SKU: X7 tolerates 7.3-8.1× (round 70). The U9-594H has no thermal-gate pad, so the gate doesn't apply there (round 71).
-  - DBG1's 64 MB ring exists only while a trace is armed. Selective 8-core capture triggered by the Jank Ledger keeps ~7 frames; ZAM spill is the long mode; Atom uses a 256 MB LPDDR6X carve-out (round 69).
-- **B1 in Kache:** a line-wide TEC-QED code plus the 16 tag bits fits in Kache's existing ECC bits on all tiers at zero area, for +1 cycle. It needs 8-way interleave and row sparing. Strip-at-fill is rejected.
-- **IGZO refresh (12 GB):** tREF is sized from the retention tail, profiled per die (RAIDR precedent). That gives ~0.2 s by default and 1-4 s on good bins, for 5-53 mW. In Supersaver only empty or clean banks are gated; K4 and R18-3 banks keep refreshing, at ~2.2 mW per live GB.
-- **U9-594H laptop:** IGZO refresh is 0.2-2.1 % of the 2.5 W Efficiency budget, so per-die tREF matters most here (round 71).
-- **Phone (P9-599HF):** with no ZAM, B1 needs either LPDDR6 host metadata (free; JEDEC split not public) or a 3.1 % carve-out with a 16 KB tag cache (~0.8 % of the pack per day). ASYNC checking is the phone default (rounds 72-73).
-- **Open, under Q17c/e:** the real IGZO tail width, and the LPDDR6/DDR6 metadata layout. At σ 0.7 decades, refresh is 75-750 mW.
+## Late findings (rounds 61-78; detail in the appendix)
+- **Every family checked** (X9 at 2 kW, X7 at 1,100 W, U9-594H, P9-599HF, Core 500, Core i500, Xeon 1S-8S). Nothing in the Start-here set is harmful anywhere.
+- **Dock rules (X9, X7-579HKX):**
+  - MF1 skips armed V8 cores.
+  - TH2 gates the 1 s ramp with a live estimator (50 ms window) and 5 sensor pairs, and catches a bad contact by ~0.43 s at ≤1 kW. One pair would miss a half-pad gap that reaches 108.9 °C.
+  - Abort lines are per SKU: X9 2.4-3.2×, X7 7.3-8.1×. No pad on non-V8 SKUs.
+- **DBG1:** Jank Ledger trigger, ~7 frames in the 64 MB ring; ZAM spill for long captures; never over UPI.
+- **B1 and memory ECC:** see Q17a-f above. IGZO refresh peaks at 2.1-2.9 % of Efficiency on 594H and i500.
+- **Re-rank (round 78):** TH2 and B1 tie at 4.25; the top 5 is unchanged.
+- **Open:** the IGZO tail width (at σ 0.7 decades, refresh is 75-750 mW), and the LPDDR6/DDR6 metadata layout.
 
 ## Merged into tile-tech (10)
 - Whole items (7): C2 → P1, C10 → I2, C5 → Z3, TH1 → T4, XB1 → DS1/DS2, C9 → W1, C4 → IO3.
 - Partial merges (3): C6's NTN half → W2, CAM2 genlock → B3, ST1's P2P path → IO4.
 
 ## Fixes made overnight (no verdicts changed)
-- PW1 now uses V1's 70 Wh X9 pack.
-- Dropped the "chilled dock" wording.
-- PH5 no longer implies V8 HyperBOOST runs on battery.
-- On-battery builds and gaming are marked as assumptions (question 14).
-- The live count is corrected to 53.
-- Round 63's IGZO refresh first used 2 GB; it was corrected to 12 GB (5-53 mW at the tail-sized tREF).
-- Round 65's RTD noise went from 0.05 K to 0.1 K, so the estimator window moved to 50 ms (round 67).
+- PW1 uses V1's 70 Wh pack.
+- "Chilled dock" wording dropped.
+- PH5 no longer implies V8 on battery.
+- On-battery gaming is an assumption (Q14).
+- Live count is 53.
+- IGZO refresh is at 12 GB, not 2 GB.
+- RTD noise is 0.1 K, so the estimator window is 50 ms.
+- X9 has 376 cores, not 372.
+- Round 49's "tags ride LPDDR6X ECC" is unverified (Q17e).
 
 ## Open requirements for other threads
 - **14A-E:** embedded NVM (question 22).

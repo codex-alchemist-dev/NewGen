@@ -338,3 +338,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - DPDK 22.07, Driver for the Intel Dynamic Load Balancer (DLB2): https://doc.dpdk.org/guides-22.07/eventdevs/dlb2.html (fetched: domains, reorder buffers, atomic buffers, priorities, CoS)
 - Intel, Proof Points of Intel DLB: https://www.intel.com/content/www/us/en/developer/articles/technical/proof-points-of-dynamic-load-balancer-dlb.html (fetched: qualitative only)
 - V1: SKU/X9-599HKX DLB line; Technology/ThreadDirector fabric mux/demux + latency table
+
+## Round 137 (A7)
+- Apple Vision Pro technical specifications: https://www.apple.com/apple-vision-pro/specs (fetched: R1 12 ms photon-to-photon, 256 GB/s, paired with M5)
+- Qualcomm Snapdragon XR2 Gen 2: https://www.qualcomm.com/products/mobile/snapdragon/xr-vr-ar/snapdragon-xr2-gen-2-platform (fetched: 10 concurrent cameras, 12 ms video see-through, dedicated XR acceleration blocks)
+- V1: Tile/BionzXR VRV2 "predictive frame interpolation for head motion compensation"; hub XeLL Pro+ "hardware frame warp"

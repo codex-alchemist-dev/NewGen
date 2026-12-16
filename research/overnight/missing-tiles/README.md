@@ -286,3 +286,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 135 (CAM1, round135/140): V1 has no MIPI/CSI port (tethered α cameras only). C-PHY v2.1 18.3 Gbps per trio confirms 55 Gbps = 3 trios; C-PHY v3.0 (24.9 Gbps) adds headroom. Snapdragon 8 Elite Gen 5 runs triple 48 MP ZSL, so the 4-stream case is at the top of today's range. Atom package fit still open. Value 0.79 kept.
 
 - Round 136 (A5, round136/141): V1 has DLB on Xeon only and the HWTD as the fabric's dispatch mux. DPDK DLB2 docs ground the queue mechanism; client gains for game/task-graph runtimes stay A (no shipping client DLB). Node corrected: TD tile is 06E (approved move), not 14A-E. Value 0.70 kept; still Morning Q2.
+
+- Round 137 (A7, round137/142): V1 compensates head motion (BionzXR VRV2, XeLL Pro+ warp) but has no block that measures pose (no IMU/VIO/SLAM). Apple R1 (12 ms) and XR2 Gen 2 (dedicated XR blocks, 10 cameras) both use dedicated tracking silicon. Scope kept to head/world pose + depth (no eye tracking). Value 0.70 kept.

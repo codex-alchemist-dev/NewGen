@@ -118,7 +118,21 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **Media/display vs real** (`media/media-display-vs-real.md`, R38): V1 phones print 8K120 ProRes / 8K240 AV1, against the first real 8K60 phone (Sep 2026). The encode line is identical for 1 and 8 BionzXR cores (MV-1). The IPU ceiling (160–201 MP) is below a real 2026 phone ISP (320 MP; MV-3).
 - **Wireless vs real** (`skus/connectivity-vs-real.md`, R39): 2028 SKUs print Wi-Fi 7 and Bluetooth 6.2, while real Wi-Fi 8 is certified Jan 2028 and Bluetooth 6.3 shipped May 2026 (CN-1, CN-2). 5G is right for 2028 because the 6G freeze is March 2029 (CN-3).
 - **Storage/I/O per SKU** (`skus/storage-io-per-sku.md`, R40): Gen6 NVMe at 24 GB/s and UFS 5.0 at ~7 GB/s land on the real 2028 timeline (client Gen6 SSDs late 2027; UFS 5.0 shipped 2026). The 8 i500 F/T SKUs carry three "desktop" signals (TS-2, CN-5, SIO-3), so one label fix covers all three.
-- **OPEN-QUESTIONS refresh**: 66 questions (Q55–66 added Dec 16). 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged. Top 10 by product impact: `TOP-10-QUESTIONS.md`.
+- **OPEN-QUESTIONS refresh**: 66 questions at 03:50Z (Q55–66 added Dec 16; now 69, see below). 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged. Top 10 by product impact: `TOP-10-QUESTIONS.md`.
+
+## Early-morning passes (Dec 16 03:50Z – 07:00Z)
+
+- **Evidence briefs for all TOP-10 questions** (`decisions/README.md`, plus `decisions/DEPENDENCIES.md` for a ruling order and `decisions/IMPACT.md` for SKU counts per option). V1 wording on every side, quote-audited against the pages; no rulings.
+  - V1's AFFINITY table already assigns E1080 tiles per profile (Balanced 1, Performance 1–2, dock all 4). X9-597HX ships 4 tiles with no dock mode (DK-1).
+  - Below Xeon no SKU has Unleashed + Elementalist; V1's legend already defines HKX for it.
+  - Xeon: "Mobile supercomputer, OEM/SI workstation channel" vs FCLGA 1S–8S + UPI.
+  - i500: 9 SKU rows depend on LP cores, LPNPU or BionzXR the family page removes.
+  - NPU: 256 = HNPU at INT2, 344 = + LPNPU, 352 = + GNA (R1 brief).
+- **Tooltip check** (`skus/tooltip-check.md`): 16 shared tooltips are keyed by row name, so some describe blocks a family lacks. SoRT ladder: Core 500 laptops 1 cluster, phones 2 (Q67). The SoRT "Foveros 2.0 hybrid bond · ASSI 2.0" naming is consistent with V1's copper-vs-photonic split; only one overview TD line uses lower-case "Foveros 2.0" for the photonic fabric (NC-6).
+- **Launch waves** (LD-1, Q68): the generator gives tiers 5/9 Q2 2028 and tiers 3/7 Q4 2028 (no Q1/Q3).
+- **Capability cards** (`skus/capability-cards-check.md`): 51 cards, 38 fixed-text on all 107; 8 name hardware the family lacks; vPro/AMT/SIPP/VMD on phones (Q69).
+- **Row coverage** (`skus/row-coverage.md`): all 192 SKU row names checked; GPU Device IDs follow tier + tiles, not the GPU (DID-1).
+- Counts now: **69 open questions**, R1–R40, 41 Extend openings.
 
 ## Where it lives
 

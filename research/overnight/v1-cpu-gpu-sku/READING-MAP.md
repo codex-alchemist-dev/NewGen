@@ -39,6 +39,11 @@ Research only, not V2. This is not a page plan; it lists which overnight files h
 
 Cross-cutting: `INCONSISTENCIES.md` (all IDs), `OPEN-QUESTIONS.md` (69; top 10 in `TOP-10-QUESTIONS.md`), `EXTEND-LEDGER.md` (41 ranked), `STRENGTHS.md`, `REAL-WORLD-CHECKS.md` (R1–R40).
 
+## Dec 16 early-morning passes
+
+- Decision briefs: `decisions/README.md` → `decisions/DEPENDENCIES.md`, `decisions/IMPACT.md`, one brief per TOP-10 question + `decisions/R1-npu-headline-evidence.md`.
+- SKU-page copy audits: `skus/tooltip-check.md` (TT), `skus/capability-cards-check.md` (CC), `skus/row-coverage.md` (DID); launch waves LD-1 in `skus/launch-landscape-2028.md`.
+
 ## Dec 16 passes (against real parts)
 
 - Power vs chassis: `power/tdp-vs-chassis.md` (TS). CPU ST/MT: `cpu/12-st-mt-vs-real.md` (SM). GPU per SKU vs RTX 50 Laptop: `gpu/14-sku-gpu-vs-rtx50-laptop.md` (GX). 2028 landscape: `skus/launch-landscape-2028.md` (LS).

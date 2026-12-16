@@ -9,7 +9,7 @@ Research only, not V2. Everything below is about the V1 product as written on ma
 - The conflicts sit **between pages**: overview vs SKU GPU models (H1), family text vs SKU core counts (H5), and lineup vs SKU clocks (reconciled as sustained vs rated).
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
 - **41 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
-- **66 open questions** (12 added from the Dec 16 passes; the 10 that change the product most are in `TOP-10-QUESTIONS.md`): 5 are already settled in V2 (status from notes; the coordinator verifies).
+- **67 open questions** (13 added from the Dec 16 passes; the 10 that change the product most are in `TOP-10-QUESTIONS.md`): 5 are already settled in V2 (status from notes; the coordinator verifies).
 - **Real-world checks R1–R40** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
 - **Against real parts (Dec 16 passes):**
   - Every family's undocked turbo fits its real chassis. X9's 176 W is 0.68× a real 18" flagship's CPU+GPU draw.

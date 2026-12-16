@@ -1,5 +1,7 @@
 # Round 147: assumption audit of C3 (photonic external I/O chiplet)
 
+> **Update (round 202):** Second pass: L200/L200X still 2026 availability, no volume confirmation; Lightmatter in NVLink Fusion. No V1 page names external optical I/O. Rank 57 unchanged (round202/216).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## What C3 is (r1, r18)

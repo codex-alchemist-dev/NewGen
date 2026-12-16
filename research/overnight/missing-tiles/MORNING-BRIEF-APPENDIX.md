@@ -834,3 +834,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r200 ST2 second pass:** Phison (SC26, Nov 2026) previewed a computational SSD with an NPU and 64 GB at 130 GB/s (concept stage), so the device side is showing signs of life. The internal 130 GB/s vs V1's ~24-32 GB/s host link shows what a near-storage filter saves. No re-rank. (round200/213)
 
 - **r201:** Summary of r198-r200 (round201/214). **A1 second pass:** The Xeon 6 brief sets the baseline (DSA 2.0 at 2x throughput with CRC/DIF transforms; IAA 2.0). Proposed: the Data Engine targets 2.0-class and shares one DSA-class descriptor format with the I/O-tile filter and crypto slices. No re-rank. (round201/215)
+
+- **r202 C3 (rank 57):** L200/L200X still listed for 2026, no volume confirmation found; Lightmatter in NVLink Fusion. Extension of FOveros 2.0 off-package. No rank change.

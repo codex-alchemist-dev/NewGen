@@ -210,3 +210,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r200 ST2: Phison AI-SSD concept (Nov 2026) keeps the ST2b driver option alive. ST2a is unchanged. No re-rank.
 
 - r201 A1: DSA 2.0 / IAA 2.0 baseline; one shared DSA descriptor format with ST2a/ST4. No re-rank.
+
+- r202 C3: no change. FOveros 2.0 external port would sit in the B6c top-edge photonic zone; no locked block moves.

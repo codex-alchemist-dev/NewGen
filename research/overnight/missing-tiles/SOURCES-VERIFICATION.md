@@ -617,3 +617,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r201 (A1)
 - Intel Xeon 6 product brief (Feb 2025), https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-02/xeon-6-granite-rapids-product-brief.pdf. Fetched (stored copy Dec 15 2026; paraphrased). Used: DSA 2.0 2x throughput + transforms; IAA 2.0 improved bandwidth. No counts or enablement given.
+
+## Round 202 (C3)
+- Lightmatter L200 press release (BusinessWire, 2025-03-31): https://www.businesswire.com/news/home/20250331315231/en/Lightmatter-Announces-Passage-L200-the-Fastest-Co-Packaged-Optics-for-AI
+- The Register 2025-04-01: https://www.theregister.com/2025/04/01/lightmatter_photonics_passage/
+- Counterpoint, Lightmatter joins NVLink Fusion: https://counterpointresearch.com/cn/insights/lightmatter-joins-nvlink-fusion-club

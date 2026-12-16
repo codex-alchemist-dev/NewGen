@@ -124,3 +124,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 20:42 PH: operating range, all four nodes (Francis card, relayed by coordinator)
 
 - Operating junction temperature −40 °C to 125 °C, auto grade, for all four nodes. 125 °C is the rated maximum; the 30-year life is quoted on the mission profile. 14A-E range stated in `docs/v2/intel/nodes/14A-E/ELECTRICAL.md` §5; hot and cold Ion and Ioff are open items.
+
+## Dec 16 12:43 UTC: operating range refinement, all four nodes (Francis refinement, relayed by coordinator)
+
+- Self-heating limit Tj ≤ 105 °C, enforced by HWTD thermal control. External environment can drive the junction across −55 °C to 125 °C (space-grade cold end; automotive or space hot end); every node must work across that range. This supersedes the 20:42 PH entry above (−40 to 125 °C, rated maximum 125 °C). 14A-E range in `docs/v2/intel/nodes/14A-E/ELECTRICAL.md` §5.

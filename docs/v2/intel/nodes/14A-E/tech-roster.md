@@ -125,3 +125,12 @@ S4. **10GbE on the I/O tile** (V1 has 2.5GbE). Realtek RTL8127: 1.95 W, per [Gur
 S5. **6G-ready RF front end.** Product-voice wording on the Killer S1 RF path. No 6G specification is claimed.
 
 S6. **HDMI 2.2.** Already on the Display tile (V1). No change.
+
+## Killer S1 transmit path (decided: Francis, decision card, Dec 16)
+
+T1. **Doherty + DPD power amplifier.** The Killer S1 transmit chain uses a Doherty amplifier with digital predistortion (DPD). The Doherty stage keeps efficiency high at back-off power, and DPD corrects the linearity it gives up. This is how the V1 "+25% TX Power Boost: Legitimate power amplification" is delivered efficiently. It is not a replacement for that boost. Lineage: Intel × OPPO Semiconductor (Killer S1). Based on: phone-class Doherty and DPD practice, [Doherty amplifier overview (5G Technology World)](https://www.5gtechnologyworld.com/how-doherty-amplifiers-improve-pa-efficiency/).
+
+T2. **Array-gain uplink power mode.** Cross-chip uplink beamforming across the two S1 chips, using all 8 chains, so the same uplink rate needs less transmit power. Overnight simulation (coordinator): 5 Gbps upload at 17 dBm on 8 chains draws about 3.4 W with a plain PA, about 0.8 W with array gain, and about 0.55 W with array gain plus Doherty and DPD. V1's 0.8–1.2 W envelope holds. The simulation figures are internal estimates, not measured.
+
+Tile: Killer S1 (14A-E). Intel-stated: no. Both entries are NewGen design choices on Intel's 14A-E RF and PHY kit (§S1 and the inherited analog baseline).
+

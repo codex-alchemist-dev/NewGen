@@ -5,7 +5,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 ## Start here
 
 1. `INCONSISTENCIES.md`: every V1-vs-V1 conflict found, ranked, with where each side says it.
-2. `OPEN-QUESTIONS.md`: questions only Francis can settle, grouped by product.
+2. `OPEN-QUESTIONS.md`: questions only Francis can settle, grouped by product (66). **`TOP-10-QUESTIONS.md`** ranks the 10 that change the product most.
 3. `REAL-WORLD-CHECKS.md`: places where V1 states a real-world fact that web sources contradict (never auto-corrected).
 4. `MASTER-SKU-TABLE.md`: family summary + all 107 SKUs in one table.
 

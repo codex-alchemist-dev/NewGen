@@ -107,6 +107,16 @@ Based on: fibre-to-chip edge coupling in silicon photonics (general practice).
 
 ---
 
+## 11. Dock-cooled comb edge (proposed, not decided)
+
+Mechanism: place the QD comb on the cool edge of the tile, next to the dock-cooled region, so its wall-plug efficiency stays near its 25 °C figure.
+
+Basis (coordinator, Dec 16): comb WPE falls from about 30% to about 20% when hot. The laser term then rises by 1.5×. For 16-QAM the laser term goes from 0.9 to about 1.35 fJ/bit, and the 32 G total from 5.0 to about 5.4 (derived, LEDGER.md sensitivity 2).
+
+Precedent: QD comb at 30% peak ex-facet, 25 °C, 200 mA (Sci. Rep. 2024, PMC10879486, read: abstract). No data above room temperature in that paper.
+
+Status: proposed only. Francis has not decided this.
+
 ## Sources
 
 - Tom's Hardware, glass substrate roadmap examined: https://www.tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined

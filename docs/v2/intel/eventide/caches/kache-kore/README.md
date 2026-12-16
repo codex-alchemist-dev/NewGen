@@ -21,6 +21,7 @@ Quoted from the V1 pages. These words stay as the product identity. V2 numbers a
 ## 2. Identity (product)
 
 - Name: Kache Kore™ (V1 word, kept).
+- Term: bLLC is Intel's own cache term, used in V1 as is. V1 wording is not renamed. Where V1 expands it ("beyond-Last-Level Cache" on the hub, "bandwidthLLC" on the Elementalist page), both are kept verbatim.
 - Role: the central bLLC. Hot working sets stay on-package, so DRAM and ZAM round-trips drop out for them.
 - Built on: Intel 04A for the hot tier, and Intel 06E for the capacity tiers (decided, Dec 16; see §3).
 - Connected by: FOveros 2.0 photonic fabric (V1 wording).

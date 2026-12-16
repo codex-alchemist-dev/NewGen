@@ -134,6 +134,14 @@ The regulators cut the path by 10× in length. The 0.20 V rail needs about 875 �
 - The local path length of 100 µm is assumed. A floorplan run must set it. [A]
 - Regulator area is a floorplan cost (0.11 to 0.25 mm² per island). It is not yet placed in the X9 floorplan. [open]
 
+## 7c. Back-bias re-tune (Francis card, Dec 16 20:05 PH, "Both")
+
+A thin buried bias layer sits under each 06E island, like 04A's dynamic back gate. It sets threshold per island and is the first fix for aged islands. The Vmin Ladder step-up is the fallback.
+
+- **Ioff sensitivity.** Ioff ∝ 10^(−ΔVth/SS). At SS = 44 mV/dec (§2, assumed), a 100 mV threshold shift changes Ioff by 10^(0.1/0.0444) ≈ **180×** [C, from A]. Reverse bias lowers Ioff by the same factor. Forward bias raises it. The bias range must be bounded so Ioff stays within the ≤1 pA/µm figure at 0.30 V and 25 °C [S, LOW-VOLTAGE-0.2V.md].
+- **Not sized.** Bias-layer thickness, the bias voltage range, the bias-generation loss and the layer's area are not in the repo. [open]
+- **Not applied to Inversa.** Back bias does not change the C_fe/C_ox match. The match drift is handled by margin and the ageing monitor.
+
 ## 8. Open items and what would close each
 
 1. Ioff at 85 °C: needs a measured or modelled value. Closes the 75 pA/µm estimate.
@@ -141,6 +149,7 @@ The regulators cut the path by 10× in length. The 0.20 V rail needs about 875 �
 3. Ion at 0.2 to 0.3 V: needs a 06E device model. Closes the scaled values in §4.
 4. Contact Rc: needs a silicon contact study on the decided stack. Closes the 5 Ω·µm estimate.
 5. Wire and via R: needs 06E back-end geometry and a measured resistivity at 20 nm. Closes §6.
+7. Back-bias range: needs the bias-layer thickness, the voltage range and the generator loss. Closes §7c.
 6. IR droop: needs the real island power and PDN geometry. Closes §7 and §7b. The regulator load-regulation figure and the local path length are added to this item.
 
 ## 9. Corrections to earlier notes

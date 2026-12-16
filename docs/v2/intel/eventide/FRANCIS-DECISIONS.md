@@ -40,6 +40,12 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
 
+## Dec 16 20:36 PH: soft errors for 06E (Francis picked on a card, relayed by coordinator 12:36 UTC)
+
+- **Free fixes:** ECC and scrub on IGZO, ZAM and SRAM memories; upset counters report to HWTD telemetry; the decided and approved NV flops, with their limits stated.
+- **Hardened latches (DICE-style) only at HWTD director state, regulator control and clock/PLL control.** Ordinary logic stays standard. The area figure is a coordinator estimate, not derived.
+- Detail: nodes/06E/RELIABILITY.md, Soft errors section.
+
 ## Dec 16 20:07 PH: device-level security for 06E, zero-cost items only (Francis go-ahead, relayed by coordinator 12:07 UTC)
 
 - **Disturb.** IGZO and ZAM gain cells hold charge on isolated nodes, with no shared plate, so hammer-style disturb is weak. Mitigation: the planned scrub and ECC, with no new hardware.

@@ -60,3 +60,36 @@ Sum: 1.2 FIT. [C]
 - NBTI/HCD coupling model, 2026 (PMC12843605). 28 nm SRAM margin shifts. **Read.**
 - Sapatnekar, arXiv 2603.14318 (2026). EM review. **Read, abstract only.**
 - OCP copper-sintering BGA for AI power delivery. **Unread.**
+
+## Soft errors
+
+Francis's card pick (Dec 16 20:36 PH). Radiation bit-flips are handled with free fixes everywhere, and with hardened latches only at a few choke points.
+
+### Summary (product voice)
+
+06E tolerates radiation bit-flips. Memories carry error correction and a scrubbing pass. Upsets are counted and reported to HWTD telemetry. The few control blocks where one flip could cost the whole chip use hardened latches. Ordinary logic keeps standard latches.
+
+### Free fixes (no added area beyond the blocks named)
+
+1. **ECC and scrub on memories.** Applies to the IGZO and ZAM gain cells and to SRAM. The correcting scrub and ECC are already planned for the cold tiers (LOW-VOLTAGE-0.2V.md, Heat-Aware Refresh Ladder; Kache tiers). No new hardware is added here. [design; not re-specified]
+2. **Non-volatile flops.** Two decided or approved items apply, and the docs say which is which:
+   - Retention flip-flops (TECH-STACK.md): decided. Ferroelectric flops in the core and LP Island keep state through sleep. An upset in a flop that is not in sleep is not covered by the non-volatile state, so these flops still need the normal logic protection.
+   - Vault Ferro (TECH-PROPOSALS.md entry 1): approved by Francis (Dec 16 02:31 PH). Flops are written only at sleep. Write-on-sleep does not protect the live state during activity.
+   - Neither item is a soft-error fix on its own. They keep state through sleep, not through a radiation strike during activity.
+3. **Upset counters.** Counters report upsets to HWTD telemetry. They use the sensors already approved for HWTD. No new sensor area. [design]
+
+### Hardened latches at choke points (only)
+
+Radiation-hardened latches (DICE-style) are placed only at three choke points, where one flip could cost more than one island:
+
+- HWTD director state.
+- Regulator control.
+- Clock and PLL control.
+
+Coordinator estimate: a few percent of area in those blocks only, not derived. Ordinary logic latches stay standard. [coordinator estimate; not re-derived]
+
+### Open items
+
+- The DICE area figure is a coordinator estimate. It is not derived from a latch count or a cited source.
+- Upset rates for the 06E process in the target environment are not in the repo. No FIT figure for soft errors is set here.
+- Whether the ECC and scrub cover multi-bit upsets is not stated.

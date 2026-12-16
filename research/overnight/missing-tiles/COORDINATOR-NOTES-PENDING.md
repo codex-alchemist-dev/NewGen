@@ -248,3 +248,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r219 P1: Battering RAM / WireTap (2025) ground P1's need. Note for Xeon: TDX integrity mode stops aliasing replay; same-address replay needs P1-style counters.
 
 - r220 D1: re-ranked 16 -> 14 (conf 0.8) on the Intel IIDT 2.0 + BOE per-region refresh precedent. Top 10 unchanged.
+
+- r221 AUD2: no change; the loudness gain needs a measurement on a NewGen chassis.

@@ -689,3 +689,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 220 (D1 third pass)
 - Yahoo Tech, BOE + Intel IIDT 2.0 "Winning Display 1Hz": https://tech.yahoo.com/computing/articles/boe-intels-ai-display-tech-111416720.html
 - Intel Core Series 3 datasheet, display power-saving technologies (TOC): https://edc.intel.com/content/www/us/en/design/platforms/core-processor-series-3-datasheet-volume-1-of-2/display-power-savings-technologies/
+
+## Round 221 (AUD2 third pass)
+- Cirrus Logic, laptop audio smart amplifiers: https://cirrus.com/products/audio/boosted-amplifiers/laptop-audio
+- TI SSZT700 (body not captured): https://ti.com/document-viewer/lit/html/SSZT700

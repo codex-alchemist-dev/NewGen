@@ -1,5 +1,7 @@
 # Round 168: AUD2(+XB5) second pass (speaker-protection DSP in Klangkerne)
 
+> **Update (round 221):** Third pass: Cirrus Logic also claims only "more bass and output" with no number; +3-6 dB stays A. Rank 17 unchanged (round221/242).
+
 Research only; everything here is proposed. Francis decides. AUD2 is rank 17 (value 1.90, confidence 0.95, status N). The B&O wH105 page (NewGen canon) already credits Klangkerne with "Driver-Aware DSP … thermal state and excursion of each driver in real time" for headphones. AUD2 brings that to the device's own speakers.
 - First audit: r111 (round111/116). It grounded the item on TI's TAS2563 and Apple's host-side model (speakersafetyd), and made OS independence the headline.
 - Numbers were re-checked across r8, r14 and r111.

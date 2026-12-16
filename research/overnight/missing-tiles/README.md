@@ -528,3 +528,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r219 summary r216-218 + P1 third pass (rank 15):** Battering RAM (<$50 DDR4 interposer) replays ciphertext to break SGX and SEV-SNP, which grounds P1's integrity + freshness. In-package ZAM limits the laptop exposure to the external DDR channel. No rank change.
 
 - **r220 D1 third pass:** Intel IIDT 2.0 with BOE runs different refresh rates on different regions of one panel (video smooth, notes low), so D1's per-layer policy has an Intel precedent. **Confidence 0.75 -> 0.8, rank 16 -> 14.** Top 10 unchanged.
+
+- **r221 AUD2 third pass (rank 17):** Cirrus Logic, like TI, claims "more bass and output" from speaker protection without a number; the +3-6 dB stays an assumption for B&O to measure. No rank change.

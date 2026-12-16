@@ -142,3 +142,51 @@ Purpose (Francis): show that x86 efficiency is not a myth. Built on proof that e
 - Sourced savings bounds: decode share 3 to 10% (Haswell) and 4 to 10% (Zen 2) for X1. APX prototype gives fewer loads and stores (X2), not an energy number.
 - Everything else is unsimulated. Gains marked as ranges only where a source gives one.
 - Items from memory are marked "not re-checked": X3, X4, X5 and RAPL in X8.
+
+## Eclipse Syzygy: shared state with the Solar Eclipse (decided, Dec 17)
+
+Decision (Francis, Dec 17): keep it, as a sensible shared feature and not as the core's secret sauce. Lunar Eclipse and Solar Eclipse share one internal state format. Recorded here as decided; the Solar Eclipse thread mirrors it.
+
+### What the shared state contains
+
+- Decoded µOPs for hot code (from X1, the persistent µOP store).
+- Branch-predictor history.
+- Value-prediction confidence (the kept load address and value predictor, with P11's HWTD-set threshold).
+- Hot L0 traces (the L0 trace store on UHP, round 2 Q2 and decided hot-paths-only).
+
+### What it does
+
+When HWTD promotes a thread from Lunar Eclipse to Solar Eclipse, or demotes it back, the thread's state in this format migrates with it. The target core starts warm rather than cold. Migration is HWTD's decision; the transfer is over the on-package fabric. X1's µOP store is the source of the decoded µOPs in the state.
+
+### V1 check
+
+- V1 has thread migration between UHE and Compute Tile cores. Lunar Eclipse page: "A thread can migrate from a UHE core on the LP Island to a DP core on the Compute Tile (or vice versa) without paying a cache coherency penalty at the bLLC level."
+- That V1 claim covers the shared bLLC only. V1 does not carry private state (L0, L1, L2, predictor state) across a migration, and it does not describe any migration of predictor or µOP state. Syzygy is new, and it must not be read as contradicting the bLLC statement.
+- V1 pre-warming: the only pre-warm in the V1 pages is "2D Kanvas is pre-warmed" (Thread Director page, a GPU block). No CPU cache or predictor pre-warm is in V1, so Syzygy adds one.
+- V1 Thread Director migrates threads and "remember[s] the lesson", meaning the prediction model learns from each migration. That is the decision input for Syzygy; the state transfer is new.
+
+### Constraints this creates (for the coordinator's check)
+
+1. **Domain isolation (kept).** Predictor state is split per security domain and flushed on switches. A migrated state keeps its domain tag. A cross-domain migration flushes, so Syzygy cannot carry state between domains.
+2. **Format independence.** The L0 is 48 KB on Lunar and 96 KB on Solar (V1 sizes). The shared format must not assume either size; a trace or µOP entry is one unit that either core can hold.
+3. **Transfer cost.** Each migration moves the state over the on-package fabric. The state size is not sized here. Break-even is the migration's energy against the cold-start cost it avoids; the same break-even form used for decode gating (Sunset Cove notes) applies.
+4. **HWTD-gated: yes.** HWTD decides promotion and demotion, and the transfer.
+
+### Proposals
+
+- **S-1. Shared state format (Lunar and Solar).** One format for µOPs, predictor history, value confidence and L0 traces. Gain: a promoted thread starts warm. Cost: format logic on both cores, small area; the state buffer is not sized. Precedent: none sourced yet.
+- **S-2. HWTD-driven migration of that state.** Promotion and demotion move the state with the thread; the target restores it into its private structures. Gain: no cold-start penalty after a switch between the cores. Cost: transfer energy and fabric bandwidth, not sized. Precedent: none sourced; V1's Thread Director migration is the decision side.
+- **S-3. Domain-tag preservation across migration.** Migrated state carries its security domain tag, and cross-domain migration flushes (kept isolation rule). Gain: keeps domain isolation intact under migration. Cost: tag bits per entry. Precedent: the kept domain-isolated predictor.
+
+### Open for the coordinator
+
+- Sizing of the state and of the transfer, once the format is fixed.
+- A sourced precedent for predictor-state migration; none has been found yet.
+- The Solar Eclipse thread mirrors this section; its L0 numbers (96 KB) are V1 and are not restated here.
+
+### Transfer cost (coordinator estimate, not sized in these notes)
+
+- Migratable state: about 100 to 200 KB (predictor tables, the hot slice of the L0 and µOP store, value confidence).
+- Transfer over the photonic fabric at about 1 TB/s per link: 100 KB is about 0.1 µs; 200 KB is about 0.2 µs. The coordinator's comparison to a V8 window rests on the V8 window length, which is not stated in these notes.
+- The state can stream lazily, hottest first, so the target starts on its hottest entries before the full transfer completes.
+- Caveat: the 1 TB/s figure is per link. A migration that uses one link is the case above; more links would shorten it, not lengthen it.

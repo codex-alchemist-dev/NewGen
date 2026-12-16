@@ -1055,3 +1055,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r293 (327-FRESH-ST1b): DirectStorage 1.4 + GACL 1.2 final (1 Dec 2026); kept decoder already covers BC7; no vendor fixed-function Zstd; ST1b unchanged at rank 24.
 
 - r294 (328-FRESH-D4): Intel SmartHDR (ex-SmartPower HDR, Samsung) ships on Panther Lake vPro, ~20-22% panel saving, global per-frame; Intel+BOE Multi-Frequency Display is spatial refresh, not luminance. D4 unchanged at rank 25; SmartHDR-class global stage noted as a zero-area companion.
+
+- r295 (329-FRESH-B5): no new iSIM consumer device; GSMA May 2026 eSIM figures unchanged from r230. B5 unchanged at rank 26.

@@ -369,11 +369,12 @@ See `round61/66-DOCK-CASE-PACKAGE-LOOP.md`.
 
 See `round62/67-B1-TAGS-IN-KACHE.md`.
 
-## Round 63: IGZO retention vs Kache ECC
-- With the published IGZO 2T0C anchors (imec: >10^3 s; >100 s at 14 nm) and swept tails, a line-wide TEC-QED code beats per-word SECDED on the IGZO tiers too.
-- At σ 0.5 decades and tREF 64 ms, SECDED gives 2.7e-4 uncorrectable lines/h against 3.8e-19 for TEC-QED.
-- Proposed: TEC-QED plus tags on all tiers, so round 62's +2.8 % fallback is dropped. This needs 8-way column interleave and row sparing.
-- Refresh costs about 2.7 mW.
-- Open: if real tails are as wide as σ 0.7, tREF must drop to 16-32 ms.
+## Round 63: IGZO retention vs Kache ECC (revised after the coordinator's check)
+- A line-wide TEC-QED code beats per-word SECDED on the IGZO tiers too. It allows a 3-25× longer tREF.
+- Proposed: TEC-QED plus tags on all tiers, which drops round 62's +2.8 %. This needs 8-way interleave and row sparing.
+- tREF is sized from the tail: ~0.2 s at a 100 s median with σ 0.5; 1-4 s only with a ~10^3 s median or a tight tail.
+- Refresh for the 12 GB of IGZO is 5-53 mW at 0.2 s. At DRAM-habit 64 ms it would be 18-181 mW; the first pass's 2.7 mW used a wrong 2 GB.
+- Proposed: retention-profiled tREF per die (RAIDR precedent), and IGZO tiers drained and gated in Supersaver.
+- Open: the real tail width. If σ is 0.7, refresh reaches 75-750 mW.
 
 See `round63/68-IGZO-RETENTION-ECC.md`.

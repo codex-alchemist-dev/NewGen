@@ -1,0 +1,10 @@
+IGZO capacity 12 GB = 201 M lines; refresh moves 14.5 GB per pass incl. ECC
+median   100 s, sigma 0.3: max tREF TEC-QED 2.69 s, SECDED 0.8318 s; refresh at TEC tREF (0.01/0.05/0.1 pJ/bit) = 0.4 / 2.2 / 4.3 mW
+median   100 s, sigma 0.5: max tREF TEC-QED 0.219 s, SECDED 0.0263 s; refresh at TEC tREF (0.01/0.05/0.1 pJ/bit) = 5.3 / 26.5 / 53.0 mW
+median   100 s, sigma 0.7: max tREF TEC-QED 0.0155 s, SECDED 0.0006 s; refresh at TEC tREF (0.01/0.05/0.1 pJ/bit) = 74.9 / 374.4 / 748.7 mW
+median  1000 s, sigma 0.3: max tREF TEC-QED 9.77 s, SECDED 9.3325 s; refresh at TEC tREF (0.01/0.05/0.1 pJ/bit) = 0.1 / 0.6 / 1.2 mW
+median  1000 s, sigma 0.5: max tREF TEC-QED 2.45 s, SECDED 0.3236 s; refresh at TEC tREF (0.01/0.05/0.1 pJ/bit) = 0.5 / 2.4 / 4.7 mW
+median  1000 s, sigma 0.7: max tREF TEC-QED 0.186 s, SECDED 0.0085 s; refresh at TEC tREF (0.01/0.05/0.1 pJ/bit) = 6.2 / 31.1 / 62.3 mW
+at 64 ms: 18 mW at 0.01 pJ/bit (226 GB/s)
+at 64 ms: 91 mW at 0.05 pJ/bit (226 GB/s)
+at 64 ms: 181 mW at 0.1 pJ/bit (226 GB/s)

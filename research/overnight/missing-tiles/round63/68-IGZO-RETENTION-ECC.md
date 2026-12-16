@@ -8,22 +8,28 @@ This is research only, and every item here is proposed for Francis to decide. Th
 
 So the model sweeps the spread instead of assuming one.
 
-## Model (assumptions marked A)
-- Retention is lognormal with a 100 s median at hot Tj (A). This is the conservative 14 nm figure, below the ">10^3 s" headline.
-- The spread σ is swept over 0.3, 0.5 and 0.7 decades.
-- Kache's IGZO capacity on X9 is 2 GB, about 33.6 M lines (A).
-- Refresh costs 10 fJ/bit (A).
-- The target is fewer than 1e-7 uncorrectable lines per hour per device, about 100 FIT (A).
+## Model (assumptions marked A); revised after the coordinator's check
+**Correction:** the first pass assumed 2 GB of IGZO at 0.01 pJ/bit and got ~2.7 mW at 64 ms. That capacity conflicts with round 51, which gives X9 12 GB of IGZO room (C1's 0.84 GB = 7 %). The revised run (`igzo_retention_v2.py/.out`) uses:
+- 12 GB = 201 M lines, which is 14.5 GB moved per refresh pass including ECC.
+- Read-restore energy swept over 0.01, 0.05 and 0.1 pJ/bit (A).
+- Retention lognormal with a median of 100 s (the conservative 14 nm figure) or 1,000 s (imec's headline), and σ of 0.3, 0.5 or 0.7 decades (A).
+- tREF **sized from the tail**: the longest interval that keeps uncorrectable lines below 1e-7/h, about 100 FIT (A).
 
-## Results (uncorrectable lines per hour)
-| σ | tREF | Per-word SECDED | Line TEC-QED | Refresh |
+At DRAM-habit 64 ms, refresh moves 226 GB/s and costs **18 / 91 / 181 mW** at the three energies. 2.7 mW was wrong.
+
+## Results: longest safe tREF, and refresh power at that tREF
+| Median | σ | TEC-QED max tREF | Per-word SECDED max tREF | Refresh at TEC tREF (0.01 / 0.05 / 0.1 pJ/bit) |
 |---|---|---|---|---|
-| 0.5 | 64 ms | 2.7e-4 (**misses target**) | 3.8e-19 | 2.7 mW, 524 M line-ops/s |
-| 0.5 | 250 ms | 94 | 1.8e-7 | 0.7 mW |
-| 0.3 | 1 s | 4.2e-7 | 1.4e-23 | 0.2 mW |
-| 0.7 | 64 ms | 2.5e5 | 0.31 (**misses target**) | 2.7 mW |
+| 100 s | 0.3 | 2.7 s | 0.83 s | 0.4 / 2.2 / 4.3 mW |
+| 100 s | 0.5 | 0.22 s | 0.026 s | 5.3 / 27 / 53 mW |
+| 100 s | 0.7 | 15 ms | 0.6 ms | 75 / 374 / 749 mW |
+| 1,000 s | 0.3 | ≥10 s (sweep cap) | 9.3 s | ≤0.1 / 0.6 / 1.2 mW |
+| 1,000 s | 0.5 | 2.5 s | 0.32 s | 0.5 / 2.4 / 4.7 mW |
+| 1,000 s | 0.7 | 0.19 s | 8.5 ms | 6.2 / 31 / 62 mW |
 
-For independent retention failures, TEC-QED beats per-word SECDED whenever the per-bit failure probability is below ~2e-3, which covers every usable operating point. **This reverses round 62's caution:** the line-wide code is the stronger one on the IGZO tiers, not the weaker one.
+At every point, TEC-QED allows a tREF **3-25× longer** than per-word SECDED, and refresh power falls by the same factor. This holds for independent retention failures. **This reverses round 62's caution:** the line-wide code is the stronger one on the IGZO tiers.
+
+The coordinator's suggested 1-4 s tREF holds only if the median is near imec's 10^3 s headline at hot Tj with σ ≤ 0.5, or σ is ≤ 0.3 at 100 s. At a 100 s median with σ 0.5, the limit is ~0.2 s.
 
 ## Clustering
 - Use 8-way column interleave, which is standard SRAM soft-error practice. A physical cluster of up to 8 cells then lands as one bit in each of 8 lines, so both codes survive.
@@ -31,13 +37,14 @@ For independent retention failures, TEC-QED beats per-word SECDED whenever the p
 - A whole weak row defeats both codes. Such rows have to be found at test and by refresh-time scrub, then spared.
 
 ## Proposed
-- TEC-QED with B1 tags on **all** Kache tiers, which drops round 62's +2.8 % IGZO fallback.
-- This holds only with 8-way column interleave and row sparing.
-- tREF is 64 ms. Refresh then takes about 2.7 mW and roughly 1 % of Kache's access slots (A).
+- TEC-QED with B1 tags on **all** Kache tiers, which drops round 62's +2.8 % IGZO fallback. This needs 8-way column interleave and row sparing.
+- **Retention-profiled tREF:** each die's tail is measured at test and tREF is set per die or bin. This follows RAIDR-style retention-aware DRAM refresh (Liu et al., ISCA 2012). The default is 0.2 s, and the target is 1-4 s on good bins.
+- **Supersaver rule:** at 0.2 s and 0.05 pJ/bit, refresh is ~27 mW, which is 5 % of X9's or the 594H's 0.5 W Supersaver budget. In Supersaver the IGZO tiers drain instead: clean lines are dropped, dirty lines are written back to ZAM/DDR, and the tiers are power-gated. Atom has no Kache, so phones are unaffected.
 
 ## Trade-off up front
-If real IGZO tails are as wide as σ 0.7 decades, both codes fail at 64 ms, and tREF would have to drop to about 16-32 ms. Refresh power would stay in single-digit mW. The spread needs measured array data, and is flagged to Francis as a sub-point of Q17.
+If real IGZO tails are σ 0.7 decades with a 100 s median, the safe tREF is ~15 ms, and refresh costs 75-750 mW at full Kache. That is a real power line on Balanced and Performance. The spread needs measured array data, and is flagged to Francis as a sub-point of Q17.
 
 ## Sources
+- Liu et al., "RAIDR: Retention-Aware Intelligent DRAM Refresh", ISCA 2012 (precedent for profiled refresh).
 - imec, "Capacitor-less IGZO-based DRAM cell with excellent retention, endurance and gate length scaling" (IEDM 2021): https://www.imec-int.com/en/articles/capacitor-less-igzo-based-dram-cell-excellent-retention-endurance-and-gate-length-scaling
 - arXiv 2610.16255: https://arxiv.org/pdf/2610.16255

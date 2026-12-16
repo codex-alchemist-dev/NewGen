@@ -39,3 +39,9 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16: post-lock change to FOveros 2.0 (Francis-approved on a card, relayed by coordinator 17:55 PH)
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
+
+## Dec 16 19:08 PH: post-lock change to 06E (Francis-approved on a card, relayed by coordinator 11:08 UTC)
+
+- **Vmin Ladder.** Hot arrays on the 0.2 V assist cells step 0.20, 0.25, 0.30 V per island, chosen by Island Sense Mesh variation sensors. Large arrays stay on the 0.45 V rail. Logged in nodes/06E/DECISIONS.md and nodes/06E/LOW-VOLTAGE-0.2V.md.
+- **Heat-Aware Refresh Ladder.** IGZO refresh interval set by measured temperature; clean Kache lines re-fetched above a threshold, dirty lines get a shorter refresh. Cross-referenced to the overnight temperature-binned refresh and correcting scrub.
+- **Retention citation.** Above 10³ s is single-device at room temperature. Science Advances May 2025 array: above 100 s at room temperature, 3-bit. The 85 °C figure stays marked unverified.

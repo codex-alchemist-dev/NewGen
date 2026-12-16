@@ -42,6 +42,13 @@ Francis approved everything in 06E. These items came out of the coordinator's ro
 - **Performance per watt:** +54% vs 14A at node level, from −35% power at equal performance (1/(1−0.35) ≈ 1.54). The coordinator's check shows the 04A and 14A baselines are mixed in V1. If 04A is −48% vs 14A and 06E is −35% vs 04A, then 06E is about 0.34× of 14A, which is about +195% vs 14A. Francis to choose the baseline and the figure.
 - **Voltage floor:** Inversa switches at 0.3 to 0.4 V. If 04A drops to 0.25 V, the efficiency node has the higher floor, and per-switch energy favours 04A by about 2×. Hold 04A at V1's 0.35 V until settled.
 
+## Post-lock change (Francis, card, Dec 16 19:08 PH)
+
+- **Vmin Ladder:** hot 0.2 V assist-cell arrays step 0.20, 0.25, 0.30 V per island, chosen by Island Sense Mesh. Large arrays stay on the 0.45 V rail.
+- **Heat-Aware Refresh Ladder:** IGZO refresh set by measured temperature; clean Kache lines re-fetched above a threshold.
+- **Retention citation:** above 10³ s single-device at room temperature; Science Advances 2025 array above 100 s at room temperature. The 85 °C figure is unverified.
+- Details: LOW-VOLTAGE-0.2V.md (post-lock section).
+
 ## Not decided (open)
 
 - Family name: withdrawn by the coordinator. Nothing is decided.

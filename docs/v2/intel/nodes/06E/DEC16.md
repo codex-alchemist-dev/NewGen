@@ -34,6 +34,7 @@ The V1 +54% is kept here as the V1 value only.
 
 - **Call:** the Kache Kore IGZO capacity tiers are built on 06E. The SRAM hot tier is on 04A. The V2 tiers apply to every family, sized by tier.
 - **Source for the IGZO cell** (from the Kache dossier, tile-tech, 04-kache-kore): imec IGZO 2T0C, retention above 10³ s, endurance above 10¹¹, 14 nm gate length, BEOL-stackable.
+- **Retention as cited (post-lock, Francis card Dec 16 19:08 PH):** above 10³ s is a single-device figure at room temperature. The array figure is Science Advances, May 2025: above 100 s at room temperature, 3-bit. The 85 °C figure is unverified. See LOW-VOLTAGE-0.2V.md, post-lock section.
 - **What this means for 06E:** 06E's role in Kache is the capacity tier, not the SRAM. The V1 claim that Kache's bLLC is on 04A stays true for the hot tier.
 - **Resolved (coordinator, Dec 16):** the E1080 SRAM base die stays on 06E (locked floorplan). Today's call moves only Kache's hot tier to 04A.
 

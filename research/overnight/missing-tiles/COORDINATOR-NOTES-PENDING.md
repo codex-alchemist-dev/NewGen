@@ -341,3 +341,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r265: no re-scores. CAM1 camera PHY (C-PHY) is absent from the approved 14A-E PHY roster -> Francis question under the node lock.
 
 - r266: no re-scores. C7 (HZO NV flops on 04A/14A-E) is a post-lock node change: 04A RELIABILITY.md l.82 states NV flops are 06E-only -> Francis question.
+
+- r267: no re-scores. CAM1 + DSP1 = one Francis question (MIPI C-PHY on 14A-E). Platform-power group = A4+PW2, PW1, PW3+PW4.

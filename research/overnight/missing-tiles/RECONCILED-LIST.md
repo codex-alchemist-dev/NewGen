@@ -54,3 +54,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 48 | C7 | Kept 06E NV flops; 04A says not used on 04A | HZO NV flops on 04A/14A-E; node-lock -> Francis | none |
 | 49 | C4 | Merged into tile-tech IO3 | n/a | n/a |
 | 50 | H2 | Kept MC tile on 14A-E | PIM commands in the kept DDR ctrl | none |
+| 51 | A4+PW2 | Kept regulators (<=2.4 V rail) | 48 V input stage (r250); heads platform-power group | none |
+| 52 | XB2 | None (V1 MFX note is playback) | Whole item | none |
+| 53 | P4 | Approved 14A-E UCIe 1.1 48G | Partner-chiplet use of the approved PHY | none |
+| 54 | DSP1 | V1 eDP 1.6; 14A-E PHY roster (no MIPI) | DSI-2 TX; shares CAM1 PHY question | none |
+| 55 | ST2 | None | Whole item | none |

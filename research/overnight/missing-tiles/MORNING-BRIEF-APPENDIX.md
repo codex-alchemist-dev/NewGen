@@ -971,3 +971,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 266 (reconciliation A7, CAM5, C7, C4, H2)
 - No re-scores. C7 is now a node-lock question: the kept ferroelectric NV flops are 06E-only, and 04A RELIABILITY.md says so. Top 10 unchanged. See round266/299-RECONCILE-r46-50.md.
+
+## Round 267 (reconciliation A4+PW2, XB2, P4, DSP1, ST2)
+- No re-scores. DSP1 and CAM1 now share one Francis question (adding a MIPI C-PHY to the approved 14A-E PHY roster). P4 reuses the approved UCIe 1.1 48G PHY. Top 10 unchanged. See round267/300-RECONCILE-r51-55.md.

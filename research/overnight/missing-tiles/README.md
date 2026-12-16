@@ -254,3 +254,5 @@ V1 classifies and routes flows but never defers them. Android Doze already batch
 V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified, "<1 sq mm") grounds B5. Fixes: area <1 mm², not <0.5; the PSM's iSIM enclave needs a GSMA SGP.18 / PP-0117 certification, which V1's FIPS 140-3 L2 does not cover. Confidence 0.9, value 1.35 kept. round119/124-B5-ASSUMPTION-AUDIT.md
 
 - Round 120 (PH3+TH3, round120/125): no skin limit in V1. Panther Lake STC + DTT + Android skin HAL/headroom ground it, so it becomes an extension: HWTD forecasts seconds-to-touch-limit (tau 9 min; 10 W hits 45 C in 6.2 min). Value 1.33 kept.
+
+- Round 121 (ST1b, round121/126): V1 DirectStorage 2.0 (all 108 pages) has no decode stage; only Xeon QAT/IAA decompress. PS5 (~9 Zen 2 cores, 8-9 GB/s) and Xbox (~5 cores, 4.8 GB/s) fixed-function decoders ground the block. pJ/B stays A. Value 1.33 kept.

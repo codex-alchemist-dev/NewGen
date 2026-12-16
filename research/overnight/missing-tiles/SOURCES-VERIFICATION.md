@@ -248,3 +248,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Android NDK thermal (getThermalHeadroom): https://developer.android.com/ndk/reference/group/thermal (title only)
 - Linux intel_dptf sysfs: https://docs.kernel.org/6.19/driver-api/thermal/intel_dptf.html (title only)
 - IEC 62368-1 preview: https://webstore.iec.ch/p-preview/info_iec62368-1%7Bed1.0%7Db.pdf (title only; TS1 values labelled A)
+
+## Round 121 (ST1b)
+- AnandTech, Storage Matters: Xbox, PS5 and a new era of gaming, p2: https://at-web1.www.anandtech.com/show/15848/storage-matters-xbox-ps5-new-era-of-gaming/2 (fetched: PS5 8-9/22 GB/s, ~9 Zen 2 cores; XSX 4.8/6 GB/s, ~5 cores)
+- V1 grep: DirectStorage 2.0 on 108 pages, no decode stage; IAA/QAT only on Xeon pages (SKU/X9-599HKX)

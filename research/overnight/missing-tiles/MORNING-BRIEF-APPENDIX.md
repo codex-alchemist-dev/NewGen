@@ -641,13 +641,16 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 V1 names no PIM, so this is a true gap for the no-ZAM families. JEDEC says its LPDDR6-PIM standard is "nearing completion" (Apr 2026). On V1's LPDDR6X-8600 to 10200, Atom 8B goes from 17-20 to 34-82 tok/s (corrects r18's 10400). It depends on vendor parts and creates bank contention. Confidence 0.6 -> 0.7, value 0.47, rank 51. See round140/.
 
 ### r141 ST2 (near-storage filter / NVMe Computational Programs)
-NVMe has had the Computational Programs and SLM command sets since Jan 2024, but the device market has stalled: SmartSSD is nearly gone, ScaleFlux dropped computational storage, and the SNIA CS API is flat. Split the item. The core is an inline I/O-tile filter that works with any NVMe drive and reuses V1's IAA filter primitives on X9. CP host support becomes a driver-level option. Confidence 0.7 -> 0.6, value 0.20, rank 54. See round141/.
+NVMe has had the Computational Programs and SLM command sets since Jan 2024, but the device market has stalled: SmartSSD is nearly gone, ScaleFlux dropped computational storage, and the SNIA CS API is flat. Split the item. The core is an inline I/O-tile filter that works with any NVMe drive and reuses V1's IAA filter primitives on X9. CP host support becomes a driver-level option. Confidence 0.7 -> 0.6, value 0.20, rank 55 (after r144). See round141/.
 
 ### r142 A4+PW2 (on-package 48 V with Intel GaN)
 This is the 48 V -> ~1.4 V input stage that feeds the approved FOveros 2.0 power spine; V1 has PowerVia but no on-package conversion. Intel's IEDM 2025 300 mm GaN chiplet (78 V, logic on the same chiplet) is the PW2 stage, so confidence goes 0.7 -> 0.8, value 0.42, rank 52. Big flag: 400-550 W of conversion heat at 2 kW, not in the floorplan runs. The 1.4 V rail must stay sub-mm (1.7 kA), so the stages are distributed under the tiles. See round142/.
 
 ### r143 DSP1 (phone panel link)
-The premise is corrected: every V1 SKU, Atom included, already lists eDP 1.6 next to iDP, and one eDP lane with DSC carries a phone panel (about 4.5 Gbps), so the "iDP Lite" profile is dropped. The only remaining gap is a MIPI DSI-2 v2.2 transmit port for third-party phone panels. V1 has no MIPI at all; the port would share CAM1's C-PHY, and it is Francis's call. Re-scoped, not re-scored: 0.23, rank 53. See round143/.
+The premise is corrected: every V1 SKU, Atom included, already lists eDP 1.6 next to iDP, and one eDP lane with DSC carries a phone panel (about 4.5 Gbps), so the "iDP Lite" profile is dropped. The only remaining gap is a MIPI DSI-2 v2.2 transmit port for third-party phone panels. V1 has no MIPI at all; the port would share CAM1's C-PHY, and it is Francis's call. Re-scoped, not re-scored: 0.23, rank 54 (after r144). See round143/.
 
 ### r144 P4 (UCIe partner-chiplet port)
 V1 has no open die port (0 UCIe hits). The port fits the photonic rule because UCIe is only the die-to-base hop, as in the approved Klangkerne/PSM bridge. UCIe 3.0 (Aug 2025) adds the manageability a partner die needs, and Intel runs a secure-chiplet alliance, so confidence goes 0.6 -> 0.7 (value 0.23, rank 53). Flags: a partner die needs PSM isolation and the known-good-stack gate. Target UCIe 3.0, because 48 GT/s is a 3.0 rate. See round144/.
+
+### r145 D2 (compressed 2DKR layer surfaces)
+Mostly covered already: the kept floorplan's 2DKR model includes decompress in all 16 layer pipes plus FB compression enc/dec (0.6 mm2). The residual is a shared lossless surface format across GPU, video, camera and CPU producers, which is the AFBC/DRM-modifier lesson. Impact 0.5 -> 0.3, value 0.08, rank 59. No question for Francis. See round145/.

@@ -385,3 +385,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Intel Foundry Chiplet Alliance: https://www.intel.com/content/www/us/en/foundry/accelerator/chiplet-alliance.html (fetched; interoperable + secure chiplets; members not in text). G existence.
 - v2-docs (read-only): docs/v2/intel/nodes/14A-E/tech-roster.md ("UCIe 1.1 at 48G ... Klangkerne and PSM interconnect to the photonic base"; Cadence 18A IP source).
 - V1: 0 hits for UCIe / chiplet / partner chiplet. G.
+
+## r145 D2 (compressed 2DKR layer surfaces)
+- Arm Frame Buffer Compression: https://www.arm.com/technologies/graphics-technologies/arm-frame-buffer-compression (fetched; lossless, "up to 50 percent" bandwidth/power). Vendor, A.
+- Linux kernel AFBC docs: https://docs.kernel.org/7.1/gpu/afbc.html (fetched; DRM format modifiers, producer/consumer agreement, YTR, canonical formats). G.
+- Kept floorplan: /mnt/project-files/eventide-floorplan/out/round12/areas.md (2DKR 10.8 mm2: 16 layer pipes with decompress 4.5; FB compression enc/dec 0.6). Read-only.
+- V1: 0 hits framebuffer/surface compression; QAT lossless (Xeon SKUs), VRV2 link compression (Tile/Display). G.

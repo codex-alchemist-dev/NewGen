@@ -17,7 +17,7 @@ A one-lane "iDP Lite" profile for phone panels. It was meant to save ~35 mW whil
 - Phone OLED panels from the main suppliers use MIPI DSI. This is industry practice, labelled A here because no single source was fetched for it.
 
 ## What changes
-DSP1 is re-scoped, not re-scored. Value stays 0.23, rank 53.
+DSP1 is re-scoped, not re-scored. Value stays 0.23, rank 54 (was 53 before r144 moved P4 up).
 - **Dropped:** the "iDP Lite" profile, since V1's eDP 1.6 covers a 1-lane internal link.
 - **Remaining gap (small):** a MIPI DSI-2 v2.2 transmit port on the Atom display tile, so Atom phones can use the industry's DSI panels. It shares the C-PHY used by CAM1 (r135, CSI-2 camera trios). One C-PHY v2.1 trio (18.3 Gbps) carries the 13.6 Gbps phone panel even uncompressed, or ~4.5 Gbps with DSC.
 - Puretone: DSI-2 carries RGB, and 6-primary panels would need iDP's RGB+MCY path. The DSI-2 port is for third-party RGB panels only, so there is no conflict and no hue moves.

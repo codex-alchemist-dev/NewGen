@@ -53,7 +53,7 @@ rows=[
 ("R2","MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt)","r26",1.0,3,0.5,0.8),
 ("D1","Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD)","r24",2.0,4,0.5,0.75),  # r112: 0.7->0.75 (Windows DRR + Android setFrameRate ship the governor and its judder handling; hardware signal stays S)
 ("D4","Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe)","r24",2.0,4,0.5,0.5),
-("D2","Compressed 2DKR layer surfaces (extends floorplan FB compression)","r24",0.5,2,1.0,0.8),
+("D2","Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145)","r24,r145",0.3,2,1.0,0.8),  # r145: floorplan round12 2DKR already sizes 16 layer pipes with decompress + FB compression enc/dec 0.6 mm2; impact 0.5 -> 0.3
 ("H2","LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140)","r3,r18",2.0,2,1.0,0.7),  # r140: JEDEC says LPDDR6-PIM standard "nearing completion" (Apr 2026); V1 Atom LPDDR6X-8600..10200
 ("P4","UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18)","r5,r18",2.0,1.5,1.5,0.7),  # r144: UCIe 3.0 (Aug 2025) adds 48/64 GT/s + chiplet manageability (FW update, open-drain event pins); Intel Foundry Chiplet Alliance targets interoperable + secure chiplets
 ("A8","High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE, Xeon)","r1",1.7,2,4.0,0.7),

@@ -30,7 +30,7 @@ Two parts:
 Split the item, and rank it on the host part:
 - **ST2a, inline I/O-tile filter (kept).** It needs no special SSD and works with any NVMe drive. On X9 it reuses V1's IAA filter primitives. Elsewhere it shares the ST1 decoder cores. ~0.2-0.5 mm2 (A).
 - **ST2b, Computational Programs host support (optional).** It is mostly driver and firmware, with near-zero silicon. Its value depends on a device market that has stalled, so it should not drive the rank.
-- Re-rank: confidence 0.7 -> 0.6, because the device half is weaker than r10 assumed. Value 0.23 -> 0.20, rank 54. The reason comment is on the rank_all.py ST2 line.
+- Re-rank: confidence 0.7 -> 0.6, because the device half is weaker than r10 assumed. Value 0.23 -> 0.20, rank 55 (54 at writing; r144 moved P4 up). The reason comment is on the rank_all.py ST2 line.
 
 ## Trade-offs, stated up front
 1. Value is mainly in workstation and Xeon data and analytics work. For consumers (games, DirectStorage assets), data is compressed, not filtered, so ST1 covers that path.

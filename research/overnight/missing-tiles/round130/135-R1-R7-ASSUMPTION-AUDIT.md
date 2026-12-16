@@ -42,3 +42,5 @@ Kept at **1.05** (rank 37). HBM3 and UCIe show RAS of this kind is now baseline 
 1. Francis answers Q17 (ECC + tag placement), which sets R2/R4 bit budgets. Open.
 2. ZAM dies support ECS-in-self-refresh and RFM-class counters (HBM3 does). A.
 3. IGZO tier code chosen after retention data. S.
+
+> **Update (round 186):** PRAC costs 9.9 % performance and 18.5 % DRAM energy at NRH 1K (arXiv 2406.19094). R8 is ~0 area but **not ~0 cost**: ~35-40 W on ZAM at 20 TB/s (A). Re-specified as base-die activation counters coupled with H1. No re-rank. See round186/195-R1-R7-SECOND-PASS.md.

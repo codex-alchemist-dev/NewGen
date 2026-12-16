@@ -178,3 +178,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r184 P3: Intel NPU is already multi-context (temporal, A). The Linux 7.1 anti-DoS caps argue for hardware partitions. No re-rank.
 
 - r185 H1: corrected "~3x below HBM" to ~2-2.5x vs HBM4 (A). The photonic I/O share is tiny, so the activation share is plausible. Still needs Francis: does 1.2 pJ/bit assume fine-grained rows? No re-rank.
+
+- r186 RAS: R8 (row hammer) is not ~0 cost. JEDEC PRAC is ~10 % perf / ~18.5 % DRAM energy, i.e. ~35-40 W on ZAM docked (A). Proposed: base-die counters coupled with H1. Question for Francis: always-on or threshold-adaptive. No re-rank.

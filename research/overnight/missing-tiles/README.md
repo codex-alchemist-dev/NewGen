@@ -458,3 +458,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r184 P3 second pass:** Intel's ivpu NPU driver already runs 128 contexts / 255 doorbells, and Linux 7.1 caps users at 64/127 to stop "NPU denial of service" (Phoronix Mar 2026). P3's spatial partitions would make that anti-starvation a hardware guarantee. No re-rank. (round184/192)
 
 - **r185 H1 second pass:** HBM interface alone is 0.29-0.5 pJ/bit, and HBM4 is 20-40 % better than HBM3E. ZAM's kept 1.2 pJ/bit is ~2-2.5x below HBM4 (A) and mostly array-side, so the row-grain headroom is plausible. The double-count question for Francis stays open. No re-rank. (round185/193)
+
+- **r186:** Summary of r183-r185 (round186/194). **R1-R7 second pass:** JEDEC PRAC row-hammer protection costs ~10 % performance and ~18.5 % DRAM energy (SAFARI). R8 is not ~0 cost, ~35-40 W on ZAM (A). Re-specified as base-die activation counters coupled with H1, keeping array timing unchanged. No re-rank. (round186/195)

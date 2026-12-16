@@ -368,3 +368,21 @@ Results:
 - **Fit test:** a 9-core cluster fits one UHP slot (1.30 mm²) only if each SPE core, excluding L2, is **≤ 0.12 mm²**. That is about **0.42× a Skymont-class core**. The current lever estimates are 0.78× to 1.25×.
 
 Summary for the card: a clean one-big-core-equals-nine layout needs an SPE core about 0.42× a Skymont-class core. Every estimate here is 0.78× or larger.
+
+## Slot-level 9× (Francis prefers "9 small = 1 big"): cheapest trims sized
+
+Target: cluster slot ≤ UHP slot (1.30 mm²). Cluster slot is currently 2.2 to 3.4 mm². Shortfall is 0.9 to 2.1 mm² per cluster.
+
+Trims (per cluster, estimates):
+- **B. One 512-bit AVX unit per 4 cores** (instead of 3). Saves about 0.15 mm² per cluster (0.75 units × 0.20 mm²). **Vector throughput per cluster falls 25%.** Serious for vector-heavy parallel work (V1: AI preprocessing, VNNI2). Breaks the performance rule.
+- **C. Cluster L1 on 06E signature cells** (192 KB, 0.0135 → 0.0105 µm²/bit). Saves about 0.006 mm² per cluster. Negligible.
+- **A. Half-size private predictor.** Saves about 0.003–0.005 mm² per core, about 0.03–0.05 mm² per cluster. IPC down about 1–2%.
+- **Shared L2 and base-die placement:** already counted.
+- **APX register file** (PR 407): adds about 0.002 mm² per core, about 0.02 mm² per cluster.
+
+Best case, all trims applied: cluster slot about **2.0 to 3.2 mm²**, still 1.5–2.5× the UHP slot. **9× at slot level does not close with the cheapest trims.** The only close is a per-core SPE of about 0.12 mm² (about 0.42× Skymont-class), which none of the levers reach.
+
+Options for the card (no performance numbers were sized beyond the above):
+1. Keep 9 small = 1 big at slot level by making the cluster 1.5–2.5 UHP slots and calling it a 2-slot cluster (not clean).
+2. Accept the 9× wording only at core level (dropped per the 288-core decision).
+3. Shrink the SPE core far below Skymont-class (about 0.42×), which needs a new core design, not a trim.

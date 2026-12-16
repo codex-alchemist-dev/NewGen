@@ -1,5 +1,7 @@
 # Round 133: R2 assumption audit (MLO link parking at low load; radio R2, not RAS R2)
 
+> **Update (round 242):** Third pass: 802.11be EML fields bound EMLSR padding and transition delays at <=256 µs each (Linux ieee80211.h decode), so sub-ms switching is now G. R2 parks to EMLSR first and removes links only on long idle. No re-rank. See round242/271-R2-MLO-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides.
 Item: R2 (round26/38 line 25), rank 41: at low offered load the Killer S1 keeps one Wi-Fi 7 link up (EMLSR-style) and wakes the others on demand; the Killer gaming band always keeps full MLO; policy driven from the SoC's knowledge of what is running. Extends V1 "Full MLO".
 Labels: G grounded (source checked), A assumption, S speculative. R1 (radio batching) was audited and downgraded in round 118.

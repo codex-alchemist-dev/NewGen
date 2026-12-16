@@ -758,3 +758,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 241 (PH1 third pass)
 - comnets.etit.tu-dortmund.de Joerke_CCNC2025_AuthorsVersion.pdf (IEEE CCNC 2025), fetched: DRX average 34.8 mW (5G NR, Quectel RM520N), 21.9 mW (RedCap, RG255C, RRC Inactive DRX/eDRX), 21.8 mW (RedCap eDRX RRC Idle); connected waiting 252.6/588.2 mW.
+
+## Round 242 (R2 MLO third pass)
+- patchwork.kernel.org linux-wireless 20250327051320.3253783-4-quic_ramess (v5, 27 Mar 2025), fetched: EMLSR padding delay 32-256 µs, transition delay 16-256 µs, transition timeout in TUs.
+- rtings.com router research wifi-7-mlo (Feb 2026): only meta description loaded; not used as evidence.

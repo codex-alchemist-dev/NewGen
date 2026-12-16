@@ -43,7 +43,7 @@ rows=[
 ("AUD2(+XB5)","Speaker-protection DSP (wH105 page credits Klangkerne with it)","r8,r14",1.5,4,0.5,0.95),
 ("B5","Integrated SIM in the PSM","r1,r9",1.0,4.5,0.5,0.9),
 ("B6=AUD3","Audio-haptic waveform engine","r1,r8",0.8,4.5,0.5,0.9),
-("P2","Secure biometric mode on LPNPU","r5",1.5,4,0.5,0.8),
+("P2","Secure biometric mode on LPNPU","r5",1.5,4,0.5,0.85),  # r116: 0.8->0.85 (Apple Secure Neural Engine = protected NPU portion, shipping)
 ("ST2","NVMe Computational Programs + near-storage filter","r10",1.5,2,1.5,0.7),
 ("C10=tile-tech I2","Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope)","r1,r18",2.0,4,0.5,0.7),
 ("DSP3","Display-pipe scaler/colour engine","r8",1.0,6,1.0,0.8),

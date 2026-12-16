@@ -584,3 +584,6 @@ V1 has ProRes/ProRes RAW but no APV and no log curve. APV is royalty-free and in
 
 ## Round 115: PH2 assumption audit
 V1 has the Boot Guard + measured chain but no boot-time figure. dm-verity (hash on read) and coreboot's saved RAM training ground PH2. Fix: the training cache goes in boot flash, MAC'd by the PSM, so there is no C7 MRAM dependency. UFS 5.0 inline-hashing semantics are still unknown (A). Confidence 0.8, value 1.60 kept. round115/120-PH2-ASSUMPTION-AUDIT.md
+
+## Round 116: P2 assumption audit
+V1 binds Hello credentials to Pluton but names no protected matching path. Apple's Secure Neural Engine (a protected NPU portion), Windows ESS and the Qualcomm SPU ground P2. New requirement: scrub on LPNPU secure-mode switch, no debug access. Confidence 0.8 -> 0.85, value 1.70. Round 42 dependency note: PH2 no longer needs C7. round116/121-P2-ASSUMPTION-AUDIT.md

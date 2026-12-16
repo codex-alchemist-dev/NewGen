@@ -27,3 +27,5 @@ V1 I/O tile, every family: Thunderbolt 6 (160 Gbps symmetric / 240 Gbps boost, 4
 - **P3** HNPU spatial partitions as HWTD-schedulable cores, in every family with HNPU.
 - **P4** UCIe protocol port over FOveros for partner chiplets (optional; Francis's call).
 - **C4 sharpened:** CXL 3.2 on PCIe 6.0 everywhere, CXL 4.0 on Xeon.
+
+> **Update (round 116):** P2 has a shipping counterpart: Apple's "Secure Neural Engine — protected within the Secure Enclave" (also Windows ESS and the Qualcomm SPU). New requirement for a time-shared LPNPU: scrub on secure-mode entry and exit, and no debug access. Confidence 0.8 -> 0.85. See round116/121.

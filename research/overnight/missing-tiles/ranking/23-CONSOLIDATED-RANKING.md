@@ -66,8 +66,8 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 18 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | r8,r14 | 1.5 | 4 | 0.5 | 0.95 | 1.90 | N |
 | 19 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | r1,r18 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | M |
 | 20 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | r8 | 1.5 | 4 | 0.5 | 0.9 | 1.80 | N |
-| 21 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | r7,r10 | 2.0 | 6 | 1.0 | 0.8 | 1.60 | E |
-| 22 | P2 | Secure biometric mode on LPNPU | r5 | 1.5 | 4 | 0.5 | 0.8 | 1.60 | E |
+| 21 | P2 | Secure biometric mode on LPNPU | r5 | 1.5 | 4 | 0.5 | 0.85 | 1.70 | E |
+| 22 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | r7,r10 | 2.0 | 6 | 1.0 | 0.8 | 1.60 | E |
 | 23 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh) | r10,r18 | 2.0 | 3 | 0.5 | 0.7 | 1.40 | N |
 | 24 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | r26 | 1.5 | 4 | 0.5 | 0.7 | 1.40 | N |
 | 25 | B5 | Integrated SIM in the PSM | r1,r9 | 1.0 | 4.5 | 0.5 | 0.9 | 1.35 | E |
@@ -150,7 +150,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 39 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
 | 40 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
 | 41 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.88 |
-| 42 | P2 | Secure biometric mode on LPNPU | 0.80 |
+| 42 | P2 | Secure biometric mode on LPNPU | 0.85 |
 | 43 | DSP3 | Display-pipe scaler/colour engine | 0.80 |
 | 44 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
 | 45 | A5 | DLB inside the HWTD for every family | 0.70 |

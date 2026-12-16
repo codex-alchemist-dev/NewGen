@@ -32,3 +32,6 @@ PH1-Z audit. Round 20's 322 mW (512 GB) and 1.29 W (2 TB) match the floorplan's 
 
 ## Round 115
 PH2 audit. V1 has the Boot Guard + measured chain ("Deviations halt the system") but states no cold or update boot time, so PH2 stays E. It is grounded by dm-verity (blocks hashed as read; hashing everything at boot would mean "long periods to boot") and by coreboot saving RAM training to flash. Fix: the training cache lives in boot flash with a PSM MAC, so the C7 MRAM dependency is removed (dependency graph r42 is affected). UFS 5.0 "inline hashing" semantics are not public, so it is used only as an accelerator under a PSM-anchored root hash. Value 1.60 kept.
+
+## Round 116
+P2 audit. V1 binds Hello credentials to Pluton but names no protected matching path, so P2 stays E. Apple's Secure Neural Engine ("A portion … protected within the Secure Enclave") is the same design, and Windows ESS and the Snapdragon 845 SPU also ship. New requirement for a time-shared LPNPU: scrub SRAM on secure-mode entry/exit and deny debug access. Applies to built-in IR cameras only (ESS rule). Confidence 0.8 -> 0.85, value 1.60 -> 1.70. Also noted in round 42: PH2 no longer depends on C7.

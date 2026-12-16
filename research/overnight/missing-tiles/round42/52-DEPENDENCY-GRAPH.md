@@ -23,3 +23,5 @@ Research only, not V2. Everything is **proposed**; Francis decides. Script: `dep
 2. A2, which unblocks G1, A7 and the thermal items.
 3. C7 in the PSM, which unblocks MF4.
 4. The free-to-start top items: TH2, A3+MF1, AUD1, ST4+ST5.
+
+> **Update (round 115):** PH2 no longer depends on C7 MRAM. The LPDDR training cache can live in boot flash (coreboot MRC-cache pattern), MAC'd by the PSM. See round115/120.

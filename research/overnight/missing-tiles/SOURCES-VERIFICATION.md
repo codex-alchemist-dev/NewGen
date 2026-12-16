@@ -224,3 +224,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - AOSP "Implement dm-verity": per-block hash on access, signed root hash, the reason for not hashing everything at boot. Verified (fetched).
 - coreboot Sandy Bridge Raminit doc: RAM training results written to flash; CRC invalidation. Verified (fetched).
 - JEDEC UFS 5.0 BusinessWire: "Inline Hashing for greater security"; host or device side not stated. Verified (fetched).
+
+## Round 116 (P2 audit)
+- Apple Platform Security (sec067eb0c9e): "portion of the Secure Neural Engine — protected within the Secure Enclave". Verified (fetched).
+- BiometricUpdate Dec 2017: Snapdragon 845 SPU "hardware isolated subsystem" for biometrics. Verified (fetched).

@@ -24,3 +24,5 @@ This loops every item never looped before: A7, CAM5, C7, XB2, C4, H2, ST2, DSP1,
 - One merge (C4 into tile-tech IO3), which makes 10 merges in total. Reconciled in round 49: 10 merges into tile-tech, r31-r41: 7 whole items (C2 → P1 is outside the 59 rows; C10, C5, TH1, XB1, C9 and C4 are the 6 M rows) and 3 partial merges whose remainders stay live (C6's NTN half → W2, leaving G1; CAM2 genlock → B3, leaving CAM3-4; ST1's P2P path → IO4, leaving ST1b). 59 rows − 6 M rows = 53 live.
 - Two re-labels, N → E (CAM5, A8).
 - Every ranked item has now been looped at least once.
+
+> **Update (round 103):** endurance check: retention-grade STT eMRAM (10^6) allows only ~274 power-cuts per day over 10 years. C7 therefore saves NV state on deep cuts only (≤~100/day per tile), and shallow gating keeps retention latches. A high-endurance ferroelectric lifts the cap. See round103/108-C7-ASSUMPTION-AUDIT.md.

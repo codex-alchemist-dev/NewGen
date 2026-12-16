@@ -201,3 +201,6 @@ round101/106-G1-ASSUMPTION-AUDIT.md. GNSS L1+L5 is 6 mW on BCM4778 (7 nm), not ~
 
 ## Round 102: A2 audit
 round102/107-A2-ASSUMPTION-AUDIT.md. Discrete hub (BHI260AB) fuses IMU at ~1.8 mW, 8 µA standby: quote A2 as ~0.05-0.5 mW batching, ≤~2 mW continuous fusion; still 5-10× below LPE wakes. No duplicate with tile-tech R5-3/R15-1/R18-1. Confidence 0.9 kept.
+
+## Round 103: C7 audit
+round103/108-C7-ASSUMPTION-AUDIT.md. Endurance check: retention-grade MRAM (10^6) = ~274 cuts/day over 10 y. Rule: NV save on deep power-cuts only (≤~100/day), shallow gating keeps retention latches. Q22 recommendation updated: HZO if one NVM serves MF4 + C7. Confidence 0.6 kept.

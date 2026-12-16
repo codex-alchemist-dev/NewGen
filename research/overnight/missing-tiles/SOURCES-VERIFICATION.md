@@ -163,3 +163,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 102
 - Bosch Sensortec BHI260AB product page: Fuser2 32-bit MCU 20/50 MHz; CoreMark 950 µA (20 MHz) / 2.8 mA (50 MHz); game rotation vector fusion 1.2 mA at 800 Hz, 1.0 mA at 100 Hz; standby 8 µA; 1.8 V. Verified (table layout garbled, values matched in order).
+
+## Round 103
+- Rochester (Friedman group) TCAS-II 2015 NVFF paper: VCMA-MTJ NVFF >342× (33.7×) lower backup energy per bit than SHE-NVFF; restore ~2 ns; cell area up to ~1.3× a standard D flip-flop; no endurance discussion. Verified.
+- TI SLAA502 (FRAM vs flash): FRAM endurance >10^14 write cycles; ~100 ns per word write; ~400 pC vs ~200 nC per word (illustrative). Verified.

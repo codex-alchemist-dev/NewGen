@@ -778,3 +778,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 176: r172-r175 summary + open questions (round176/181, round176/182)
 - ST3 impact went 2.0 → 2.5 (knock-on of r166), and B5 confidence went 0.9 → 0.85 (iSIM adoption risk). PH2 and PH3+TH3 are kept, with new rules. The top 10 is unchanged.
 - The running list of Francis questions for r150-r175 has 7 new items: G1 L6, A9 hard-cut, TH4 fan tonality, PH1-Z gating, ST3 timer, B5 iSIM-first, PH3+TH3 metal-class limits.
+
+## Round 177: ST1b second pass (round177/183-ST1b-SECOND-PASS.md)
+- Value 1.33, rank 25 unchanged.
+- Area is anchored on CAST decompressor synthesis: an LZ4 core at 7 nm is 42.6 k gates + 549 kbit at ~3.9 GB/s. At 48 GB/s that is ≈0.25 mm² for LZ4, or ~0.5-1 mm² with GDeflate/Zstd. r121 had 0.6-2 mm².
+- This supports Q10 = yes (Francis's call).

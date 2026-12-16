@@ -160,3 +160,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r175 PH3+TH3 second pass: TS1 48 °C for >1 min contact is now grounded (UL brief); 43 °C long contact is still A. Proposed: the Ceraluminesium shell uses metal-class touch limits, because sapphire's high conductivity makes it feel like metal. That costs ~9-17 K of short-contact headroom versus plastic. The value is unchanged.
 
 - r176: summary of r172-r175 (ST3 impact up, B5 confidence down, top 10 unchanged). The running list of Francis questions for r150-r175 is in round176/182-OPEN-QUESTIONS-R150-R175.md: 7 new, plus status updates on earlier ones. The r166 self-refresh floor now touches PH1-Z, ST3 and the floorplan's ZAM self-refresh figure.
+
+- r177 ST1b second pass: area is now ~0.3-1 mm² on 06E, anchored on CAST LZ4-D (7 nm: 42.6 k gates + 549 kbit, ~3.9 GB/s/core). SRAM dominates; keep the history window private, not in Kache. This supports a yes on Q10. Value unchanged.

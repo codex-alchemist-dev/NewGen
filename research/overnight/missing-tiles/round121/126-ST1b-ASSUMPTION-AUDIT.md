@@ -42,3 +42,5 @@ Kept at **1.33** (consolidated rank 26). Console precedent strengthens grounding
 1. Measured or published per-byte energy for a fixed-function decoder near 8 pJ/B. A.
 2. Francis confirms Druid lines get a decode block (Question 10 in round37). Open.
 3. DirectStorage 2.0 (V1 name) accepts a non-GPU decode queue for Druid SKUs. S.
+
+> **Update (round 177):** Area is now anchored on CAST synthesis figures. The LZ4 core at 7 nm is 42.6 k gates + 549 kbit at ~3.9 GB/s. 48 GB/s is ~0.25 mm² for LZ4, or ~0.5-1 mm² with GDeflate/Zstd, against the 0.6-2 mm² assumed earlier. See round177/183.

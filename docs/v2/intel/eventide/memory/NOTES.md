@@ -75,6 +75,11 @@ From tile-tech dossier 05 and missing-tiles: thermal-aware per-bank refresh (Z2)
 ## 4. Forwarded notes from other V2 threads
 _(Appended as the coordinator forwards them. Format: date · source thread · note.)_
 
+- **2026-12-16 · Elementalist SKU pass** (`gpu/architecture/elementalist/sku-pass.md`, draft PR 328), sent at the coordinator's request. Open question: **how many ZAM stacks does each Elementalist host get?** Current ladder: X9 8, X7/U9/I9 6, mid 4, C/low-U 2, Atom LPDDR. Conflicts raised:
+  1. The ladder gives "I9" 6 stacks, but V1 Core i500 has no ZAM (DDR6 up to 256 GB only). See Question 6 (likely a Core Ultra i9-class SKU).
+  2. V1's SKU generator sets ZAM bandwidth by suffix (~3.6–5.5 TB/s), not by stack count; V2 gives ~5.25 TB/s per stack.
+  V1 Elementalist hosts: U3-535HX (E580-gen, 150 cores), U5-555HX (E770-gen, 176 cores), U7-575HX (E980, 200 cores), U9-595HX (E1080 ×1), X7 (E1080 ×1–2), X9 (E1080 ×2–4). At peak ZAM, a 2-stack U3 gets ~0.20 B per 1k FP4 ops; X9 with 4× E1080 on 8 stacks gets ~0.14 (as stated by that thread; not re-derived here).
+
 ---
 
 ## 5. Questions (this thread's own; for the coordinator / for Francis when the topic opens)
@@ -88,3 +93,4 @@ _(Appended as the coordinator forwards them. Format: date · source thread · no
 8. Name for page use: "Z-Angle Memory" (tile page, real program) vs "Zettascale Attached Memory" (hub).
 9. External RAM speed grades the fixed third controller supports (V1: DDR6-9600+ / LPDDR6X-10400), and is CAMM/LPCAMM the same controller mode?
 10. Does the 0.5 W Supersaver floor hold with 06E-M + power-down (vs ~6.4 W idle today, 0.161 W SR per stack × 8 ≈ 1.3 W)?
+11. Per-host stack count for each Elementalist SKU (U3/U5/U7/U9/X7/X9), and whether SKU ZAM bandwidth follows stack count (~5.25 TB/s each) or V1's per-suffix figures (forwarded by the Elementalist SKU pass, Dec 16).

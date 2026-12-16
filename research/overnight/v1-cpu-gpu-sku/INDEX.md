@@ -8,6 +8,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 2. `OPEN-QUESTIONS.md`: questions only Francis can settle, grouped by product (66). **`TOP-10-QUESTIONS.md`** ranks the 10 that change the product most.
 3. `REAL-WORLD-CHECKS.md`: places where V1 states a real-world fact that web sources contradict (never auto-corrected).
 4. `MASTER-SKU-TABLE.md`: family summary + all 107 SKUs in one table.
+5. `decisions/`: evidence briefs for the TOP-10 questions, V1 evidence on every side, no rulings. H1 (GPU lineup) first.
 
 ## Dossiers
 
@@ -79,6 +80,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Firsts check | `FIRSTS-CHECK.md` | all 12 first/fastest/ever claims vs real 2026 parts: 7 Backed, 2 with a reading, 2 Reword (FP64 vs real Xe-HPC new, FC-1) |
 | Memory vs LLMs | `skus/memory-vs-llm.md` | largest model per family at FP4/FP8/FP16; X9 holds Kimi K3 2.8T in ZAM (R33); U9 holds DeepSeek-V3 |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
+| H1 evidence brief | `decisions/H1-gpu-lineup-evidence.md` | overview Arc ladder vs SKU-model tiles: side-by-side E and D tables, case for each, weak points, 4 ways to settle |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

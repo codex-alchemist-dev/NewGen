@@ -84,6 +84,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 40 Kache residency** (dossiers/R40-round40.md, C98): with every residency ask (V1 BVH + BLAS, R34-R38) at once, bandwidth is ~5.5% of Kache, but capacity is tight on V1 sizes: 33-55% pinned on X9, ~50% on 0.5-1 GB SKUs; under ~16% with the decided V2 tiers. R40-1 residency governor (HWTD cap + priority, partial BVH pinning). New Q10: do V2 Kache tiers apply to every SKU?
 
+**Round 41 frame generation** (dossiers/R41-round41.md, C99): at 16K@1200 Hz frame gen is memory-bound (4.7 TB/s, ~45% of a tile's ZAM share), not compute-bound. R41-1 fused multi-output frame gen reads the sources once per render interval and writes compressed slices (~8x less, ~0.6 TB/s); the kept late-warp keeps each frame current. Morning brief refreshed with rounds 33-40.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

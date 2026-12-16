@@ -23,6 +23,16 @@ This is research only, not V2 and not page work. Every item is **proposed**, and
 - Full ledger 8.3-9.1 fJ/bit (C90): laser ~5.9 (2/3 of every bit), modulator 1.25, ser/des + clock 0.7-1.5, receiverless 0.4, ring trim ~0.05.
 - Reached through: a QD-class comb at >=30% on the sending tile (R29); a <=5.5 dB path with ~0.3 dB FOveros 2.0 couplers and <=8 rings per bus (R31); F1 non-volatile ring trim (R30). Dark-link mode covers dark states; any lit state costs >=~0.3 W (one comb).
 
+## Per-tile limit loops (rounds 33-40): every V1 figure checked against physics
+- Fabric heat at Unleashed +1.7 C (103.6 C, under 105) wherever combs sit (R33).
+- 2D Kanvas: V1's 0.8 W at 16 layers 8K HDR is reached by keeping layers in Kache (R34-1; 0.22 W vs 2.6 W from ZAM).
+- Killer S1: V1's 0.8-1.2 W at 8x8 during 5 Gbps upload is reached by spending the two-chip array gain on power + Doherty PA (R35-1/2). PSM checks hold.
+- Display/I-O: only docked 16K@1200Hz is hard (18 Tbps raw); compressed-domain scan-out + optical link + Kache scan-out (R36-1/2).
+- Media: all V1 figures hold on nJ/px; MFX 0.6 W at 8K120 is tightest (R37-2). Wording: V1 "direct copper" IPU-BionzXR link is FOveros 2.0 under the all-photonic rule.
+- NPUs: 13B "full context" on a 6-8 W HNPU needs grouped + 4-bit KV (22 W -> 2.3 W); shared KV format with XMX5 (R38-1); XeSS 48 MB vs 32 MB scratchpad (R38-2).
+- Audio: ray budget and laptop crosstalk cancellation hold; R39-1 audible-first rays.
+- Kache: residency asks pin 33-55% of V1 Kache (bandwidth only 5.5%); under ~16% with V2 tiers; R40-1 governor. **New Q10:** do V2 Kache tiers apply to every SKU?
+
 ## Top 10 (INDEX.md)
 1. R4-4 06E-M retention
 2. R15-1 event-driven root director
@@ -35,7 +45,7 @@ This is research only, not V2 and not page work. Every item is **proposed**, and
 9. R2-IPU-1 IGZO eSRAM
 10. A1 V8 Redline
 
-## Questions for Francis (INDEX, 0-9)
+## Questions for Francis (INDEX, 0-10)
 The top three:
 - **Q0:** does 06E-M carry ≥10× retention? ≥6× is the floor.
 - **Q9:** is Druid power-cut or on a 3 W floor? The V1 hub and TD pages disagree, and the answer sets the battery margin.

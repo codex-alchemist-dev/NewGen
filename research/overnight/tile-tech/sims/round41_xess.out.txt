@@ -1,0 +1,4 @@
+4K@240 from 60      :   180 gen/s,      42 GB/s -> ZAM   0.4 W, Kache  0.03 W; slot per generated frame 4.17 ms
+4K@1200 from 120    :  1080 gen/s,     251 GB/s -> ZAM   2.4 W, Kache  0.20 W; slot per generated frame 0.83 ms
+16K@1200 from 120   :  1080 gen/s,    4748 GB/s -> ZAM  45.6 W, Kache  3.80 W; slot per generated frame 0.83 ms
+V1 XeSS on HNPU '~0.5-1.2 ms per frame' fits a 120 fps render (8.3 ms) easily; at 1200 Hz the per-output slot is 0.83 ms, so generation must be pipelined on XMX5 (kept), not on the HNPU.

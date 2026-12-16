@@ -131,3 +131,6 @@ TE 256k ray-steps/block: 8/32/64 sources -> 200/50/25 rays per block; 50-100 ms 
 
 ## C98 (round 40) Kache residency
 Pinned: X9 docked 2.21 GB (55% of 4 GB; 16% with V2 tiers), X9 laptop 1.32 (33%), 1 GB SKU 0.46 (46%), 0.5 GB light game 0.25 (51%). Residency bandwidth 552 GB/s = 5.5% of ~10 TB/s. Capacity, not bandwidth, is the limit. V1 Kache sizes from SKU pages (0.5/1/2/3/4 GB).
+
+## C99 (round 41) frame-gen traffic
+28 B per generated px: 4K240 42 GB/s, 4K1200 251 GB/s (2.4 W ZAM), 16K1200 4.7 TB/s (45.6 W ZAM, 3.8 W Kache). Fused multi-output pass ~32 vs ~252 B/px per 10 frames -> ~0.6 TB/s at 16K1200. Slot 0.83 ms at 1200 Hz.

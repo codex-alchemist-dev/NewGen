@@ -51,3 +51,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 38: NPU loop (C96)
 - [x] Round 39: audio loop (C97)
 - [x] Round 40: Kache residency (C98)
+- [x] Round 41: brief refresh + frame-gen traffic (C99)

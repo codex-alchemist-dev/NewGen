@@ -67,9 +67,12 @@ Francis approved on a card (Dec 16, 19:27 PH) a two-flavour threshold scheme wit
 | Back-gate swing, with channel quantum capacitance C_q = 3 / 5 / 8 / 12 µF/cm² | 0.32 / 0.37 / 0.45 / 0.55 V | C | ΔV_t = ΔV_bg · C_bg / (C_tg + C_bg + C_q) |
 | Back-gate energy per µm² per swing | 0.39 fJ (0.15 V), 2.4 fJ (0.37 V) | C | ½·C_bg·V² |
 
-**Reading.** The ideal 0.15 V swing needs quantum capacitance to be negligible. MoS₂ quantum capacitance is not negligible near threshold, so the realistic swing is 0.3–0.5 V and the design must budget for it. C_q is assumed here, not measured. Back-gate dielectric EOT is assumed.
+**Reading.** Two precedents were read in full (Dec 16). They change the picture in opposite directions:
 
-**Precedent (sourced, read status stated).** Dual-gate 2D FET back-gate threshold tuning: PMC8235638, "Effect of Back-Gate Voltage on the High-Frequency Performance of Dual-Gate MoS₂ Transistors". Read status: **unread**, seen in search results only. Quantum-capacitance limit: arXiv 1801.10345, "Band tail interface states and quantum capacitance in a monolayer MoS₂ FET". Read status: **unread**, seen in search results only. Both need reading before the swing figure is treated as sourced.
+- **Measured back-gate shift (read).** PMC8235638, dual-gate bilayer MoS₂ on a 20 nm ALD HfLaO back dielectric. The paper states V_th shifts from 1.1 V to 0.1 V as V_bg goes from 0 to 3 V: 1.0 V over 3 V, a measured coupling of about 0.33 V/V (our ratio, not stated by the paper). Applied to our 0.09 V step: ΔV_bg ≈ 0.27 V. This is a different device (bilayer, thick back oxide, no 0.6 nm top EOT). It is the nearest measured number we have.
+- **Quantum capacitance (read, adverse).** arXiv 1801.10345 gives C_Q ≈ 84 µF/cm² for monolayer MoS₂ in strong accumulation. Using that value in the coupling formula gives ΔV_bg ≈ 2.5 V, which is not usable. C_Q near threshold is much smaller than the accumulation value, and the paper gives no number at threshold. So the swing depends on C_Q at the operating point, and our 3–12 µF/cm² range is an assumption until that is measured for our stack.
+
+**Working rule.** Plan on 0.3–0.5 V, as the coordinator set, with the lab shift (0.27 V) as the floor. Do not state a swing figure on a page until C_Q near threshold is sourced for a monolayer or three-sheet stack. Back-gate dielectric EOT (1 nm here) remains assumed; the lab device used 20 nm, which would lower coupling.
 
 ## Interconnect figures
 

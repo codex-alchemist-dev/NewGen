@@ -67,3 +67,15 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 ## R29: RTX 5060 Laptop (for the Druid "RTX 5060M equivalent" tier)
 
 - 3,328 CUDA cores, boost 952–1,455 MHz, TGP 45–100 W, 9.684 TFLOPS FP32, 572 AI TOPS ([Notebookcheck](https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html)). D390 = 1.78× FP32, 0.97× AI (`gpu/13-druid-core-vs-real.md`).
+
+## R30: Skymont vs Raptor Cove (for the Lunar Eclipse "first" claim)
+
+- Intel claimed Skymont has ~2% higher IPC than Raptor Cove (int and FP, ±10%), at 0.6× power for the same performance ([Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/intel-unwraps-lunar-lake-architecture-up-to-68-ipc-gain-for-e-cores-16-ipc-gain-for-p-cores/3)).
+
+## R31: Intel Xe-HPC native FP64 (for "first native-FP64 … ever shipped")
+
+- Data Center GPU Max: "dual-issued double precision pipes deliver FP64 vector compute at 1x rate as compared to FP32"; FP64 256 ops/clk per Xe-core ([Intel](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-data-center-gpu-max-series-overview.html)).
+
+## R32: AV2 status (for "industry's first shipping AV2 hardware encoder")
+
+- AV2 v1.0 specification released 31 May 2026; no hardware encoder shipping; GPUs with AV2 "will likely be a while" ([Phoronix](https://phoronix.com/news/av2-1.0-specification-released)).

@@ -220,3 +220,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **IO-4 (L)** Phones print "Thunderbolt Ports: Up to 4" (49 SKUs).
 
 - **DC-1 (L)** Druid TMU/ROP counts aren't stated anywhere in V1 (gpu/13).
+
+## FC: firsts (FIRSTS-CHECK.md)
+
+- **FC-1 (M)** "first native-FP64 execution unit Intel has ever shipped" vs real Xe-HPC (Data Center GPU Max) with 1:1 FP64 (R31).
+- **FC-2 (L)** Lunar Eclipse "for the first time the efficiency tier is performance-competitive with the prior P-tier": Skymont already claimed ~Raptor Cove IPC (R30); it holds only for full ST performance.

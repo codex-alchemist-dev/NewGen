@@ -768,3 +768,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 244 (CAM1 third pass)
 - mipi.org press release "C-PHY v3.0 Adds New Encoding Option..." (7 May 2025), fetched: 18-Wirestate / 32b9s, +30-35% per lane, up to 75 Gbps over a short channel, low EMI/power maintained. No per-trio Gbps quoted.
+
+## Round 245 (A5 third pass)
+- danglingpointers.substack.com "Extended User Interrupts (xUI)" (Oct 2025) reviewing ASPLOS 2025 paper (Aydogmus et al.), fetched: UIPI 1,360 cycles end to end on Sapphire Rapids, receiver flush dominant; tracked interrupts save 414 cycles (simulation). Linux UINTR mainline status not stated.

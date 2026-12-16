@@ -296,3 +296,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r243 DSP3: Sony's own May 2026 release backs per-primary RGB LED drive, not XR video upscaling (only B&H says that). Use "based on Sony BRAVIA per-primary RGB drive" as lineage. No re-rank.
 
 - r244 CAM1: C-PHY v3.0 (75 Gbps short channel) supports 3 trios for the 55 Gbps worst case. No re-rank.
+
+- r245 A5: UIPI = 1,360 cycles on SPR (xUI ASPLOS 2025). Proposed: HWTD queues terminate in director cores, xUI-style replies. No re-rank. Summary r243-245 at round245/274.

@@ -1,5 +1,7 @@
 # Round 191: A5 second pass (DLB-class hardware task queue inside the HWTD, every family)
 
+> **Update (round 245):** Third pass: xUI (ASPLOS 2025) measures Intel UIPI at 1,360 cycles on Sapphire Rapids, mostly the receiver flush; tracked interrupts save 414. Messages to the HWTD terminate in director cores; replies use xUI-style delivery. No re-rank. See round245/275-A5-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 45, value 0.70, conf 0.8. Status E (V1 Xeon SKU-page DLB). Morning Q2: "DLB in the HWTD for every family, or Xeon only?"
 
 ## V1 re-check

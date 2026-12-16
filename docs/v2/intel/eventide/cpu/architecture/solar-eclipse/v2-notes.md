@@ -35,6 +35,8 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 ## Proposed: IPC (each with its costs)
 
+**I0. Long-latency load address and value prediction, UHP-specific.** Reuses the Lunar Eclipse design (domain-isolated predictor state, confidence gating, HWTD threshold set by the power envelope). The UHP difference: the predictor covers only long-latency loads (L2 misses and beyond, roughly 40 cycles and up at 10 GHz). Those loads hide a multi-cycle lookup and verify, so neither sits on the 100 ps critical path. **Cost:** predictor table area; verify logic; and a flush on a wrong value, which costs more cycles at 10 GHz than at lower clocks. Envelope gating (HWTD threshold, predictor off and tables power-gated at the lowest envelopes) is specified in the Lunar Eclipse notes.
+
 **I1. Cross-cluster bypass with a two-entry buffer.** When an instruction in one 2-wide cluster depends on a result from another, a two-entry bypass lets the value skip the register file. This recovers most of the straddle loss that P3 creates. **Cost:** bypass wiring and two entries of area per cluster pair; one extra cycle on dependencies that miss the buffer.
 
 **I2. Zero-bubble taken-branch steering via a micro-BTB.** A small micro-BTB, sized to the four taken-branch steers per clock, redirects fetch with no bubble on hot loops. **Cost:** micro-BTB area and lookup power on every fetch, plus a flush penalty on a wrong target that is larger in cycles at 10 GHz. Distinct from the Lunar Eclipse ahead-prediction item, which is kept for LNEC only.
@@ -66,8 +68,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 These are V1 values that disagree with other V1 pages or with decided items. Nothing here is a V2 decision; Francis decides which value stands.
 
-- **Max turbo:** the Solar Eclipse page says 6.0 GHz; the i9 597T and Core i-500 SKU pages say 5.2 GHz.
-- **V8 HyperBOOST clock:** the page says 10 GHz; the SKU pages (i9 597T and Core i-500) say 8.6 GHz. Coordinator direction (Dec 16): 10 GHz is the V1 figure, so the SKU lines should read 10 GHz. This PR changes notes only; the V1 SKU pages are not edited here, pending Francis.
+- **Max turbo and HyperBOOST are per-SKU ladders, not conflicts (Francis, Dec 16).** The i-500 SKU pages run from 5.2 GHz (i9 597T, i3 537T) to 5.9 GHz for UHP max turbo, and from 8.6 GHz to 10 GHz for HyperBOOST. The X9-599HKX and X7-579HKX pages list the full 10 GHz. Lower-end SKUs such as the i9 597T do not get 10 GHz. The page's 6.0 GHz sits 0.1 GHz above the top SKU turbo step; flagged for Francis to confirm.
 - **Voltage floor:** the page says 0.35 V minimum; Francis decided a 0.25 V headline with a 0.25/0.30/0.35 V Vmin ladder on 04A.
 - **Thermal conductivity:** the page says GaNSi peak 850 W/m·K and also "3× that of conventional silicon". These do not agree (3× silicon is about 450 W/m·K, against about 150 W/m·K for silicon). Needs a source.
 - **Cache wording:** the page says "four-tier cache hierarchy" and then lists five levels (L0, L1, L2, L3, bLLC).

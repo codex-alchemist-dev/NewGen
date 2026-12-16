@@ -141,3 +141,5 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Cold-start rule, all four nodes incl. 04A (Dec 16 12:44 UTC, coordinator ruling).** Cold junction occurs only at power-on or deep idle; HWTD raises the Vmin ladder and uses back-gate bias within the cap, then drops to nominal once self-heating lifts Tj. Documented in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.
 
 - **LOCKED — Dec 16 2026 20:48 PH (Francis, card): all four nodes, 04A, 06E, 14A-E and FOveros 2.0, locked for good.** Any change needs Francis's explicit go-ahead.
+
+- **04A V2 HERO (Francis, Dec 16 2026, final): "The world's first process node below half a nanometre."** Supporting details sit below it: 85x logic density, the 0.25 V floor with the Vmin ladder, and V1's "most advanced transistor node Intel has ever mass-produced." Older "headline" lines in 04A DECISION.md and TECH-ROSTER item 39 are marked superseded. Docs only.

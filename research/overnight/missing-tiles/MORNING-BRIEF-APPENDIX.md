@@ -1101,3 +1101,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r316 (352-FOVEROS-14AE-SECURITY-READ): full read of FOveros/14A-E decisions and all four SECURITY.md files. None of P1, P2, ST4+ST5, B5 duplicates a costed "awaiting Francis" item. FOveros link encryption is adjacent to P1 (in flight vs at rest; shared PSM keys). No re-scores.
 
 - r317 (353-ELEMENTALIST-KEPT-READ): Kept Elementalist lines read in context. D2 impact 0.3->0.2 (kept "lossless compression on every memory path" covers most of it). Supports: A7 (kept direct input path to the display-tile warp), ST1b (Druid copy needs only the ~100 GB/s storage path). Top 10 unchanged.
+
+- r318 (354-SWEEP-COMPLETE): kept-decision sweep r296-r317 closed. Changes: C9 dropped; A8 re-scored twice; D2 trimmed; PH1-Z re-framed; H1 refined; ST3 flagged; LP-WUS question (R1+PH1); P1 and MF4 notes. Top 10 and live count (53) unchanged. Brief files at cap, so read 354 alongside HANDOFF.

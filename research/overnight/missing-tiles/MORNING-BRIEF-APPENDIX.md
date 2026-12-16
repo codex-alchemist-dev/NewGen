@@ -488,3 +488,6 @@ round82/87-CROSS-FOLDER-CHECK.md. One real gap: IGZO refresh energy basis (mine 
 
 ## Round 83: refresh range carried through
 round83/88-REFRESH-RANGE-CARRIED.md. HANDOFF, brief (849 words) and Q17c/17d now use 0.01-0.3 pJ/bit at 0.2 s (12 GB 5-155 mW; 594H up to 6.2 %, i500 8.6 %). Ranking unchanged (no item's score depends on refresh energy).
+
+## Round 84: stale-figure sweep
+round84/89-STALE-FIGURE-SWEEP.md. Notes added to rounds 61, 69, 70, 74 and loops/10 (loop 2 refresh 0.1-1 mW -> 5-155 mW at the 0.2 s default). No ranking change.

@@ -19,3 +19,5 @@
 | A2, AUD1, C7→MF4, ST4+ST5 | ● everywhere | Unchanged | — |
 
 No dot changed, so the family fit stands.
+
+> **Update (round 84):** at the 0.3 pJ/bit basis (round 82) this is up to 6.2 % (594H) and 8.6 % (i500).

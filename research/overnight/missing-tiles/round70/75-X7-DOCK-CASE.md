@@ -30,3 +30,5 @@ Round 22 gives X7 a docked peak of ~80-87 °C. That is budget arithmetic, becaus
 - **ZAM bandwidth:** V1's X7 page says 5,500 GB/s, while round 22 used the kept V2 ladder (~15.9 TB/s sustained). Both are shown. Which one stands is a V2 matter, not this thread's.
 - **X7's V2 IGZO room** is not set.
 - **X7's Tj** is round 22's budget figure, not a HotSpot run.
+
+> **Update (round 84):** at the shared 0.01-0.3 pJ/bit basis (round 82), 12 GB at 0.2 s is 5-155 mW, ~0.4-13 mW per GB.

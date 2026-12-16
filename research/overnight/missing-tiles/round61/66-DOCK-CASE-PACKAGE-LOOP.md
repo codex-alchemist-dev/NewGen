@@ -26,3 +26,5 @@ The dock case adds no heat or bandwidth conflict beyond the A4 loss that is alre
 
 
 **Updates:** rounds 62-63 closed the B1-in-Kache point: TEC-QED plus tags on all tiers, at zero area. Rounds 65-67 closed the ramp-timing point: a live estimator with a 50 ms window fits the 1 s canon, using 5 sensor pairs.
+
+> **Update (round 84):** X9 has 376 cores (round 76); MF1 figures rise ~1.1 %, no verdict changes.

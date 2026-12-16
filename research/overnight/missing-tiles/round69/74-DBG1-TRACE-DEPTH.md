@@ -40,3 +40,5 @@ Trade-off: the trigger fires only on frames the ledger flags. Jank too subtle fo
 ## Sources
 - easyperf, "Intel Processor Trace" (2019): https://easyperf.net/blog/2019/08/23/Intel-Processor-Trace
 - Georgia Tech ISTC-ARSA, "Intel PT Data at Rest: A Compression Experiment": https://istc-arsa.iisp.gatech.edu/intel-pt-data-at-rest-a-compression-experiment.html (no numeric ratio in the text)
+
+> **Update (round 84):** X9 has 376 cores (round 76), not 372; the 8-core selective capture is unchanged.

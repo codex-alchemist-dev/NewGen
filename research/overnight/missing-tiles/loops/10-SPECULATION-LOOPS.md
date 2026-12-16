@@ -39,3 +39,5 @@ IGZO tiers are taken at 3× the SRAM Kache size (Francis's card says 3-4×), at 
 | Xeon X9 (4) | 24 | 715k tokens | 286k tokens |
 
 Reading: every Kache-equipped family except the smallest Core 500 holds a full 128k context for a 70B-class model in the gain-cell tiers. The weights (~35 GB at INT4) stay in ZAM, or in DDR6 on i500. **Caveat:** Core i500 has no NPU, so its KV engine would serve the GPU (Druid) or CPU, as file 09 notes.
+
+> **Update (round 84):** the loop-2 refresh figure (0.1-1 mW for 12 GB) assumed retention of seconds-plus at cell-only energy. Rounds 63/82 size the tail-safe default tREF at ~0.2 s and 0.01-0.3 pJ/bit, giving 5-155 mW. "Decay saves almost nothing" holds only on good 1-4 s bins (1-39 mW); on default bins decay-as-feature would save more. The re-scope to precision-by-importance still stands.

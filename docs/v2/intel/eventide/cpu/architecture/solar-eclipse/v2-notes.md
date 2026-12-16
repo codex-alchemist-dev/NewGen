@@ -18,6 +18,8 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
 - **8-wide decode as 4×2 clusters.** Shortest timing paths for the 10 GHz burst and four taken-branch steers per clock.
 - **10 GHz V8 HyperBOOST is V1 content** (Solar Eclipse page, "10 GHz. All 8."). Not a V2 item. V2 work below (P1/P2, droop and wire items) is what makes the V1 10 GHz hold. 04A gives headroom (Dirac-source cells, Frame-Time Lanes, clock mesh, heat channels).
 - **Cache sizes at V1 values (Francis, Dec 16).** L0 96 KB, L1 256 KB, L2 4 MB unchanged.
+- **L0 read path gets Frame-Time Lanes (Francis, Dec 17).** About 6% area on those paths. The L0 read is on the V8 burst path. Source: caches/l0/ROUND3.md, H2.
+- **Hot-trace store across taken branches, hot paths only (Francis, Dec 17).** Applies to UHP. Source: caches/l0/ROUND2.md, Q2.
 
 ## Proposed: timing and power (awaiting coordinator physics check)
 
@@ -37,11 +39,22 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 **I0. Long-latency load address and value prediction, UHP-specific.** Reuses the Lunar Eclipse design (domain-isolated predictor state, confidence gating, HWTD-gated). The UHP difference: the predictor covers only long-latency loads (L2 misses and beyond, roughly 40 cycles and up at 10 GHz). Those loads hide a multi-cycle lookup and verify, so neither sits on the 100 ps critical path. **Cost:** predictor table area; verify logic; and a flush on a wrong value, which costs more cycles at 10 GHz than at lower clocks. HWTD gating and power-gating rules are specified in the Lunar Eclipse notes.
 
+**I4. Ahead branch prediction (reuse of the Lunar Eclipse kept item).** Predicts the next fetch block ahead of the fetch cycle. At 10 GHz the predictor latency is on the critical path: a multi-cycle predictor costs a fetch bubble per predicted taken branch, so the UHP version must answer in one cycle or hide its latency behind the micro-BTB steer (I2). Gain: +4.4% IPC geomean is the Lunar/ISCA 2025 figure, not re-measured for UHP. **Cost:** about 1.5× energy per prediction (ISCA 2025), and predictor area. **Physics check:** predictor lookup in cycles at 10 GHz, not yet run.
+
+**I5. Memory renaming (reuse of the Lunar Eclipse kept item).** Store-to-load forwarding at rename. Store-to-load latency in cycles is highest at 10 GHz, so forwarding at rename removes the most cycles where they cost most. Precedent: AMD since Zen 2. **Cost:** rename-table entries, and recovery cost on a mis-rename. Rename must still handle 8 per cycle, which is the same trade-off the Lunar notes state. Not yet sized for UHP.
+
+**I6. Ageing monitors to HWTD (inherited, no new cost).** The 04A node already carries ageing monitors on every island (nodes/04A/RELIABILITY.md), and Sunset Cove keeps the same pattern as R3. Solar Eclipse inherits both, so nothing new is proposed here. V1 has no ageing text on the Solar page. The "Arctic Wolf P3" reference could not be found in the V1 Intel tree, so it is not cited.
+
 **I1. Cross-cluster bypass with a two-entry buffer.** When an instruction in one 2-wide cluster depends on a result from another, a two-entry bypass lets the value skip the register file. This recovers most of the straddle loss that P3 creates. **Cost:** bypass wiring and two entries of area per cluster pair; one extra cycle on dependencies that miss the buffer.
 
 **I2. Zero-bubble taken-branch steering via a micro-BTB.** A small micro-BTB, sized to the four taken-branch steers per clock, redirects fetch with no bubble on hot loops. **Cost:** micro-BTB area and lookup power on every fetch, plus a flush penalty on a wrong target that is larger in cycles at 10 GHz. Distinct from the Lunar Eclipse ahead-prediction item, which is kept for LNEC only.
 
 **I3. µOP cache burst prefetch ahead of V8 windows.** HWTD tells the L0 which µOP-cache lines the next burst window will need, so the µOP cache is warm when the window opens. **Cost:** L0 bandwidth shared with normal fetch, and prefetch energy that is wasted if HWTD predicts the wrong thread.
+
+## L0 tie-ins and a physics flag
+
+- **Single-cycle L0 at 5 GHz is not single-cycle at 10 GHz.** The round-4 target is an L0 hit of 0.2 ns, which is one cycle at 5 GHz. At the 10 GHz V8 burst the same 0.2 ns is two cycles. The V8 burst L0 path is therefore two cycles, not one, and the Frame-Time Lanes item (H2) has to fit that two-cycle budget. Coordinator to confirm.
+- **Dual-path fetch (H4) is decided for DP only, on idle fetch slots.** It is not carried to UHP here. UHP has no idle fetch slots during the 10 GHz burst, so a UHP version would be a new proposal with a fetch-power cost. Not proposed in this file.
 
 ## Physics numbers for the coordinator (estimates unless marked)
 

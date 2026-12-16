@@ -651,3 +651,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 274 (freshness pass, TH1)
 - Nothing newer than 2025. TH1 unchanged at rank 5; it is the estimator between Francis's dense real sensors, not a substitute. See round274/306-FRESH-TH1.md.
+
+## Round 275 (freshness pass, ST4+ST5)
+- Hardware-accelerated BitLocker shipped with Windows 11 25H2 (Dec 2025 reports), closing r227's "OS path stalls" risk. Already at 0.9, so no re-score; rank 6. See round275/307-FRESH-ST4.md.

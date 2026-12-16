@@ -357,3 +357,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r273: AUD1 freshness: unchanged; framing note that Windows Voice Clarity/Voice Focus (CPU) become clients of AUD1's GNA path.
 
 - r274: TH1 freshness: nothing newer; unchanged.
+
+- r275: ST4 freshness: hardware-accelerated BitLocker shipped in Win 11 25H2 (Dec 2025); OS-path risk closed; unchanged at 0.9.

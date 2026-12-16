@@ -1,0 +1,8 @@
+B1 at full ZAM BW: 64 G lines/s, 6.4 mW (only at full traffic)
+Q17 chipkill: ~51 GB of 512 GB usable lost (or ~11 % more raw bits)
+IGZO refresh V1 L4 4 GB: 1.8-17.6 mW at 0.2 s = 0.07-0.70 % of Efficiency 2.5 W, 0.4-3.5 % of Supersaver if left live
+IGZO refresh round 51 V2 IGZO room 12 GB: 5.3-52.8 mW at 0.2 s = 0.21-2.11 % of Efficiency 2.5 W, 1.1-10.6 % of Supersaver if left live
+MF1: 11.1 core-s/day, 56 scans, ~0.0093 Wh/day = 0.013 % of pack if run on battery
+TH2: no Unleashed, no V8 -> no thermal-gate dock pad; the dock ramp gate (r61/65-67) does not apply. In-chassis TIM/VC monitoring still applies (fanless).
+DBG1: off unless armed -> 0 W; Kache ring 64 MB when armed = 1.6 % of 4 GB L4
+A3: agents sleep with tiles -> ~0.05 mW in standby = 0.01 % of Supersaver 0.5 W

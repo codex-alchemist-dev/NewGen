@@ -425,3 +425,11 @@ See `round69/74-DBG1-TRACE-DEPTH.md`.
 - Flags: V1 X7 ZAM is 5.5 TB/s, while round 22 used the V2 ~15.9 TB/s; X7's V2 IGZO room is not set.
 
 See `round70/75-X7-DOCK-CASE.md`.
+
+## Round 71: 594H laptop (U9-594H)
+- Nothing in the Start-here set is harmful.
+- TH2's dock ramp gate doesn't apply: no Unleashed or V8, so no thermal-gate pad. Only the in-chassis TIM/VC role remains.
+- IGZO refresh is 0.2-2.1 % of the 2.5 W Efficiency budget at the default 0.2 s, so per-die profiled tREF matters most on this SKU.
+- MF1 costs 0.013 % of the pack; proposed: run on the adapter where possible.
+
+See `round71/76-U9-594H-LAPTOP-CASE.md`.

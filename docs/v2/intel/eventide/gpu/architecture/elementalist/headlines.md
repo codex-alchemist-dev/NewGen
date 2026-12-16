@@ -14,7 +14,7 @@ Basis: every kept V2 feature; clocks per clocks.md (E1080 base 2.5 GHz all four 
 | IPC vs Xe2 core | 2.2x | >=2.2x held; ~2.6-3.1x with V2 IPC features | same | 512 vs 128 lanes/core; 4-issue, OoO memory returns, RF cache, thread compaction, VWS (est. 1.2-1.4x per XVE, speculative) |
 
 Notes
-- V1 states AI TOPS without a precision. V2 spec sheet should list dense and sparse per precision (FP4, FP6, FP8, INT8, BF16), like NVIDIA's sheets. I assumed V1's 16,958 is dense FP4 at 2.5 GHz (9.6 TOPS per XMX5 unit).
+- **Headline precision = dense FP4 (Francis card, Dec 16 23:14 PH); INT4 stays as a spec-table row.** V1 states AI TOPS without a precision. V2 spec sheet should list dense and sparse per precision (FP4, FP6, FP8, INT8, BF16), like NVIDIA's sheets. I assumed V1's 16,958 is dense FP4 at 2.5 GHz (9.6 TOPS per XMX5 unit).
 - Raster "typical" is memory-bound: ZAM 42 TB/s peak shared by four tiles, ~1.3x from compression, L3 hit rates lift it further. Compute-bound titles scale to ~45x.
 - Fallback: if the efficiency route (whole-chip.md) fails and four tiles run ~1.9 GHz, raster ~24x/~37x, RT ~30x, AI ~103,000 sparse on the old V1 basis (not re-derived for the ~187/~356 PF AI-mode figures). V1's 20x / 27x still hold.
 

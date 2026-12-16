@@ -153,3 +153,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 23:11 PH: external DRAM capacity (Francis, relayed by coordinator)
 
 - **DDR, LPDDR, CAMM and LPCAMM are not on-package.** They are standard RAM that the laptop maker adds, run by the third memory controller, and fully optional (required only on APUs with no ZAM). Francis's words: "Those arent pakcaged like ZAM. Theyre standard RAM that the laptop manufacturer adds. Its completely optional (except for apus with no zam ofc)". **2 TB is the X9 controller's maximum supported external capacity, not a figure the package ships with.** V1's "2 TB ZAM + 2 TB DDR6 / 4 TB total" reads accordingly. Recorded in `gpu/architecture/elementalist/` (README, headlines, targets, v1-reconcile, rubin-compare).
+
+## Dec 16 23:14 PH: AI headline precision (Francis card, relayed by coordinator)
+
+- **Headline AI figure is dense FP4. INT4 stays in the spec table.** Recorded in `gpu/architecture/elementalist/README.md` and `headlines.md`. Exact wording: not recorded in the relay.

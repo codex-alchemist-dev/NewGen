@@ -356,7 +356,7 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 ## Round 61: dock case (2 kW) for the "Start here" set
 No new heat or bandwidth conflict beyond the known A4 loss (Tj 98.6 °C). B1 tags add no ZAM traffic, but Kache needs room for them (3.1 % of capacity, or widened ECC); this is a new open point under Q17. Proposed rules:
 - MF1 never scans a UHP core while V8 is armed, because the 200 ms IFS hold is longer than the 8-40 ms window.
-- TH2 gates the dock ramp at 176/500/1,000/2,000 W and aborts above 2.4× nominal contact resistance. Whether this fits inside the 1 s canon is open.
+- TH2 gates the dock ramp at 176/500/1,000/2,000 W and aborts above 2.4× nominal contact resistance. (Round 65: it fits.)
 - DBG1's ring exists only while a trace is armed, taken from K2's quota.
 
 See `round61/66-DOCK-CASE-PACKAGE-LOOP.md`.
@@ -385,3 +385,10 @@ See `round63/68-IGZO-RETENTION-ECC.md`.
 - The free-to-start list is unchanged.
 
 See `round64/69-DEPENDENCY-RECHECK-R61-63.md`.
+
+## Round 65: TH2 ramp gate vs the 1 s canon
+- It fits. A linear 1 s ramp with a live transient estimator, R = ΔT / (P − C·dT/dt), catches a bad dock contact at 0.3-0.46 s, while still at 0.7-1.0 kW.
+- 0/100 false aborts at nominal, 11/100 at 2×.
+- Needs: the dock-side sensor in the HWTD within ~10 ms. Open: tilted-dock partial contact (≥4 sensor pairs).
+
+See `round65/70-TH2-RAMP-GATE-TIMING.md`.

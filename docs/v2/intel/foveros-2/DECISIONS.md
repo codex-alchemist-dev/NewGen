@@ -1,5 +1,9 @@
 # FOveros 2.0 V2: decisions log
 
+**Status: LOCKED (Dec 16, Francis card, relayed by coordinator).** The four nodes are locked now that their checks have closed. Any change to FOveros 2.0 needs Francis's explicit go-ahead.
+
+**Status: LOCKED (Dec 16, Francis card, relayed by coordinator).** The four nodes are locked once their checks closed. Any change to FOveros 2.0 needs Francis's explicit go-ahead.
+
 Dates are Dec 2026. "Francis" is Francis Robledo (goals and canon). Items under "Awaiting Francis" are not decided until Francis rules on them.
 
 ## Decided by Francis

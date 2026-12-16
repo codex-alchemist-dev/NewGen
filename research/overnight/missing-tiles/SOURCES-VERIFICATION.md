@@ -353,3 +353,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Phoronix, AV2 v1.0 Specification Released: https://phoronix.com/news/av2-1.0-specification-released (fetched: released late May 2026; HW support a while away)
 - VESA display compression codecs: https://vesa.org/vesa-display-compression-codecs/ (fetched: DSC 3.75:1 @8 bpp 30-bit; VDC-M 5:1 @6 bpp 30-bit)
 - V1: Sony/XCD-LED "AV2 / eDP2.5 / PCIe 6.0", Meridian; Eventide Tile/Display iDP 1.0 ~768 Gbps, 16K@1200Hz, 96-bit
+
+## r140 H2 (LPDDR6-PIM)
+- HotHardware, JEDEC LPDDR6 roadmap (Apr 2026): https://hothardware.com/news/jedec-lpddr6-roadmap-memory-centric-computing (fetched; "nearing the completion" of LPDDR6 PIM; no date). G.
+- V1 Atom SKU pages: LPDDR6X-8600/9000/9400/9800/10200 (grep counts 20/22/23/26/4). G.
+- Samsung ~70 % energy saving and per-bank 8x: vendor claims, not re-verified. A.

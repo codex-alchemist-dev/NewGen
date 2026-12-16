@@ -84,3 +84,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r138 CAM5: utilization correction (peak 11-28 % -> ~23-57 % effective of LPNPU) strengthens Q7's default = IPU neural fabric (IPU on 06E per approved move). 4K30 grounded by Qualcomm; 4K60 frontier. 0.58 kept.
 
 - r139 XB2: for Q11, VESA VDC-M over iDP 1.0 covers new 16K content up to ~870 Hz (DSC ~650 Hz); AV2 only needed above that. AV2 v1.0 spec released May 2026. Puretone risk = chroma error before Meridian's split. 0.50 kept.
+
+- r140 H2: JEDEC LPDDR6-PIM "nearing completion" (Apr 2026) -> conf 0.7, value 0.47, rank 51. Corrected r18's LPDDR6X-10400 to V1's 8600-10200: Atom 8B 17-20 -> 34-82 tok/s. No-ZAM counterpart of C5. Vendor-part dependency + bank contention flagged.

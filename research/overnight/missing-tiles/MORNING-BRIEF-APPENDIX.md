@@ -636,3 +636,6 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 138 (CAM5, round138/143): V1 IPU's AI steers a classic multi-band NR and has its own "on-die neural compute fabric". 4K60 at 20-50 kOP/px is 10-25 TOPS: 11-28 % of the LPNPU at peak, ~23-57 % at realistic utilization, so the IPU fabric (06E per the approved move) is the better home. Qualcomm ships 4K30 AI NR; Google still sends night video to the cloud. Value 0.58 kept.
 
 - Round 139 (XB2, round139/144): AV2 v1.0 shipped May 2026. Over V1's 768 Gbps iDP, DSC carries ~650 Hz and VDC-M ~870 Hz of new 16K frames, so AV2 display-stream coding is only needed for 870-1,200 Hz. Gives Francis a cheaper Q11 fallback. Chroma must stay visually lossless (Puretone after Meridian's 6-primary split). Value 0.50 kept.
+
+### r140 H2 (LPDDR6-PIM command support in the MC)
+V1 names no PIM, so this is a true gap for the no-ZAM families. JEDEC says its LPDDR6-PIM standard is "nearing completion" (Apr 2026). On V1's LPDDR6X-8600 to 10200, Atom 8B goes from 17-20 to 34-82 tok/s (corrects r18's 10400). It depends on vendor parts and creates bank contention. Confidence 0.6 -> 0.7, value 0.47, rank 51. See round140/.

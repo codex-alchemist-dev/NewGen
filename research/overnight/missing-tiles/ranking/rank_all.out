@@ -50,7 +50,7 @@
 | 48 | C7 | MRAM state retention for non-06E tiles | r1 | 2.7 | 5 | 2.5 | 0.6 | 0.54 | E |
 | 49 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.6 | 0.50 | N |
 | 50 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | M |
-| 51 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | r3,r18 | 2.0 | 2 | 1.0 | 0.6 | 0.40 | N |
+| 51 | H2 | LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140) | r3,r18 | 2.0 | 2 | 1.0 | 0.7 | 0.47 | N |
 | 52 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.7 | 0.36 | E |
 | 53 | ST2 | NVMe Computational Programs + near-storage filter | r10 | 1.5 | 2 | 1.5 | 0.7 | 0.23 | N |
 | 54 | DSP1 | One-lane iDP Lite (low priority) | r8 | 1.0 | 2 | 1.0 | 0.7 | 0.23 | N |
@@ -115,8 +115,8 @@
 | 50 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.60 |
 | 51 | B6=AUD3 | Audio-haptic waveform engine | 0.54 |
 | 52 | A1 | Home tile for Xeon accelerators | 0.53 |
-| 53 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | 0.40 |
-| 54 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | 0.40 |
+| 53 | H2 | LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140) | 0.47 |
+| 54 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | 0.40 |
 | 55 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE, Xeon) | 0.40 |
 | 56 | ST2 | NVMe Computational Programs + near-storage filter | 0.35 |
 | 57 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | 0.30 |

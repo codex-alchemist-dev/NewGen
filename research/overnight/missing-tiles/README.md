@@ -725,3 +725,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r300 (334-FRESH-XB4, 335 summary): XB4 unchanged (multispectral phone sensors still auxiliary). Ranks 21-30 pass done: 1 drop (C9, already kept), 1 re-frame (PH1-Z), 9 unchanged; top 10 unchanged. Next: kept-decision sweep over ranks 31-53 against Francis's Dec 16 post-lock decisions.
 
 - r301 (336-KEPT-SWEEP-31-53): kept-decision sweep over value ranks 31-58. No drops. A8 cost 4.0->2.0 (approved 14A-E roster already puts 56G Ethernet and 224G Ultra Ethernet SerDes PHYs on the I/O tile); C4 partly covered (CXL 3.0 PHY kept). Top 10 unchanged.
+
+- r302 (337-KEPT-SWEEP-1-30): kept-decision sweep over ranks 1-20 (21-30 done in r290-r300). No new drops or re-scores; kept overlaps (TH2, TH1, DBG1, A3+MF1) were already reconciled. Full sweep total: C9 dropped, PH1-Z re-framed, A8 re-scored, C4 partial. Top 10 unchanged.

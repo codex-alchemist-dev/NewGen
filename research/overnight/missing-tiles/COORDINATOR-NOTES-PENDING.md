@@ -402,3 +402,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r299: C1 unchanged (rank 29). Software tiering precedent (Dynamo, LMCache); placement engine must respect kept Heat-Aware Refresh Ladder for dirty KV pages.
 - r300: XB4 unchanged. Ranks 21-30 freshness done (C9 dropped as kept, PH1-Z re-framed). HANDOFF merge line now marks C9 as kept.
 - r301: kept sweep ranks 31-58: no drops; A8 cost 4.0->2.0 (14A-E roster P8 Ethernet PHYs kept on I/O); C4 CXL 3.0 PHY kept, pooling protocol remains.
+- r302: kept sweep ranks 1-20 clean. Whole-list kept sweep complete: C9 dropped, PH1-Z re-framed, A8 re-scored, C4 partial; top 10 unchanged.

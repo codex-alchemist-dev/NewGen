@@ -478,3 +478,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r194 C7 second pass:** CEA-Leti (VLSI 2026) shows BEOL HZO FeRAM at 22 nm, wake-up-free, in two BEOL schemes. That supports reusing the kept 06E ferroelectric stack on 04A/14A-E tiles and removing the MRAM endurance cap. Q22 lean to HZO is strengthened. No re-rank. (round194/205)
 
 - **r195:** Summary of r192-r194 (round195/206). **XB2 second pass:** The first AV2 HW IP decodes 8K60 (~2 Gpx/s) and no encoder IP exists. XB2's 870-1,200 Hz band needs 128-177 Gpx/s (64-89x). **Conf 0.6 -> 0.5, rank 49 -> 52.** Q11 lean: iDP 1.0 + VESA VDC-M. (round195/207)
+
+- **r196 H2 second pass:** JEDEC JC-42.6 (EE Times Japan, Jun 2026) still calls LPDDR6-PIM "nearly complete", with no date, and no release was found by Dec 2026. Conf 0.7 held. Proposed: MC PIM support ships gated on the JEDEC release. No re-rank. (round196/208)

@@ -596,3 +596,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r195 (XB2)
 - Design & Reuse, "Chips&Media Completes Development of Next-Gen AV2 HW Decoder IP" (May 12 2026), https://www.design-reuse.com/news/202530501-chips-media-completes-development-of-next-gen-av2-hw-decoder-ip/. Fetched. Used: 4K@240 / 8K@60 example targets, RTL May 2026, no encoder mentioned.
 - TechPowerUp "YouTube sets early 2027 target for AV2 streams" (Oct 2026): fetch blocked by robots.txt, so only the listing title is used, as context.
+
+## r196 (H2)
+- EE Times Japan, "LPDDR6、データセンターにも活路:LPDDR6-PIMの規格も完成間近" (Jun 5 2026), https://eetimes.itmedia.co.jp/ee/spv/2606/05/news079.html. Fetched; summarised in English by the tool. Used: "nearly complete", JC-42.6 chair/vice-chair statements, no PIM figures.
+- HPCwire JEDEC LPDDR6 roadmap: fetch failed (client error), not used.

@@ -37,3 +37,5 @@ Confidence raised from 0.6 to 0.7 because JEDEC now confirms a standard close to
 
 ## Open question for Francis
 Q: Should the external-DRAM controller on Atom / Atom Ultra / Core i500 add LPDDR6-PIM command support (follows JEDEC), as the no-ZAM counterpart of C5?
+
+> **Update (round 196):** EE Times Japan (Jun 2026): JEDEC JC-42.6 again says LPDDR6-PIM is "nearly complete", with no date and no PIM figures. No publication found as of Dec 2026 (A). Conf 0.7 held. Proposed: the MC support ships gated on the JEDEC release. See round196/208-H2-SECOND-PASS.md.

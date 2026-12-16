@@ -8,7 +8,7 @@ This is overnight research, not V2. The roll-ups use only V1 figures already gat
 |---|---|---|---|
 | 4× E1080 | 15 W per tile in Performance (V1 generator) | 60 | 60 |
 | ZAM at "5–6 TB/s" | ≈1.1 pJ/bit (−75% vs GDDR7) | 45 | 54 |
-| FOveros 2.0 at V1's stated flows | 71–93 Tbps × 0.08 pJ/bit | 5.7 | 7.4 |
+| FOveros 2.0 at V1's stated flows | 72–94 Tbps × 0.08 pJ/bit | 5.8 | 7.5 |
 | HNPU | "~6–8 W sustained" | 6 | 8 |
 | IPU | 0 (camera off) to "8.5 W active" | 0 | 8.5 |
 | Thread Director | "~2–3 W typical" | 2 | 3 |

@@ -468,3 +468,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r189:** Summary of r186-r188 (round189/198). **DSP3 second pass:** Sony 2026 BRAVIA XR processing (display-side AI upscaling next to True RGB backlights) gives DSP3's scaler half NewGen lineage. No re-rank. (round189/199)
 
 - **r190 CAM1 second pass:** A published C-PHY trio receiver runs at 0.93 pJ/bit at 18.24 Gb/s, so four-stream Rx is ~51 mW (not ~82). Power was never the limit; Atom package area is. No re-rank. (round190/200)
+
+- **r191 A5 second pass:** ADM (ASPLOS 2010) shows core messaging plus a software policy matches hardware task queues and beats them by up to 70 %. A5 re-specified as ADM-style queues into the programmable HWTD director cores, with the V1 DLB staying on Xeon. Proposed Q2 answer: every family, as programmable messaging. No re-rank. (round191/201)

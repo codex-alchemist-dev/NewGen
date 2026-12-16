@@ -188,3 +188,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r189 DSP3: Sony BRAVIA XR lineage for the display-side scaler. No re-rank. Overlap with DS1/DS2 and the 2DKR overlay pipes is still open.
 
 - r190 CAM1: Rx power assumption is conservative (0.93 pJ/b published), so ~51 mW. No re-rank. Atom package fit is still open.
+
+- r191 A5: re-specified as ADM-style messaging into the HWTD director cores (policy in firmware), not a DLB copy. Proposed answer to Morning Q2: every family, in that form. No re-rank.

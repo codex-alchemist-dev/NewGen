@@ -31,3 +31,5 @@ Labels: G grounded (source checked), A assumption, S speculative.
 
 ## 5. Ranking
 Kept at **0.70** (rank 45). DLB's mechanism is grounded, but the client benefit stays A and depends on software. No change to rank_all.py. Node corrected to 06E (doesn't change cost).
+
+> **Update (round 191):** ADM (ASPLOS 2010): messaging + software policy matches hardware task queues (Carbon) and beats them by up to 70 % with tailored policies. Re-specified A5 as ADM-style queues into the programmable HWTD director cores; Xeon keeps the V1 DLB. No re-rank. See round191/201-A5-SECOND-PASS.md.

@@ -77,7 +77,8 @@ Status: working notes. Kept items are decided. Proposed items await the coordina
 - **V1 stays the record.** V1 says 0.18 W per core. Show the V2 figure next to it, labelled as an estimate.
 - **V2 estimate (coordinator, not measured).** About 10–15% of core dynamic power saved, taking the LPE from about 0.18 W to about 0.155–0.165 W per core at the same performance. Flip-flop area +10–20%, about 1–3% of the core.
 - **Checks before any figure is quoted:** (1) the clock-tree power saving at half frequency, sized against the flip-flop count; (2) that logic paths still meet timing at the same performance; (3) the area figure, which is the largest unknown.
-- **Interaction with the other LPE proposals.** P7 (clock stretch) acts on the clock grid, so it must be re-checked against a half-frequency grid. P2 and P3 counters are unaffected. P8 (idle scrub) is unaffected.
+- **Resonant clock mesh check (Dec 16 20:05 UTC).** The V1 LPE page has no resonant clock mesh: it has no "resonant" or "mesh" text. The resonant mesh is on the V1 Lunar Eclipse page (LC oscillator, "−30% clock power vs conventional" on 06E). The Eventide overview has a chip-level row "Clock network: Multi-Vt adaptive body biasing; resonant clock mesh", which does not say whether the LPE core is covered. Result: the saving stays at the coordinator's 10–15% figure for the LPE core as V1 describes it. If the overview row covers the LPE core, the two savings would multiply and the figure drops to about 8–12%. That reading is to be settled by Francis.
+- **Interaction with the other LPE proposals.** P7 (clock stretch) acts on the clock grid, so it must be re-checked against a half-frequency grid. P7 is noted for re-check. P2 and P3 counters are unaffected. P8 (idle scrub) is unaffected.
 
 ## Round 2 proposals (coordinator, Dec 16 19:50 UTC; awaiting Francis)
 

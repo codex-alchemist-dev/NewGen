@@ -950,3 +950,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r258 reconciliation ranks 6-10:** no re-scores. A3+MF1 = policy/test layer on the kept ageing monitors (idle-only); PW5 brownout uses the kept regulators as actuator; DBG1 extends Elementalist's GPU stamps chip-wide; ST4+ST5 costs area, so it is a Francis question under the kept security rule. (round258/291)
 
 - **r259 reconciliation ranks 11-15:** no re-scores. D1 becomes the power-side policy on the kept display-tile XeLL scheduler; A9's indicator plane is one more overlay plane on the kept display tile. G1 and A9 touch nothing kept. (round259/292)
+
+## Round 260 (reconciliation ranks 16-20)
+- PH1-Z re-scored (impact 3.0->2.0, rank 20->29): Francis already kept 06E-M ZAM long retention + active power-down; only temp-compensated SR and periphery-floor gating remain. P1 needs area, so it is a Francis question. AUD2, C10, CAM3-4 touch nothing kept. Top 10 unchanged. See round260/293-RECONCILE-r16-20.md.

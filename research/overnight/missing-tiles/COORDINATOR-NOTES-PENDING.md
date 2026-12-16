@@ -327,3 +327,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r258 reconcile 6-10: no re-scores. A3+MF1 rides kept ageing monitors (idle-only tests); PW5 brownout via kept regulators; DBG1 = chip-wide epoch extending Elementalist GPU stamps; ST4+ST5 = area -> Francis Q.
 
 - r259 reconcile 11-15: no re-scores. D1 rides kept display-tile XeLL scheduler (power side); A9 on kept display-tile overlay planes; A2 platform sensors distinct from Island Sense Mesh.
+
+- r260: PH1-Z (ZAM sleep refresh) mostly covered by Francis's kept 06E-M long-retention + active power-down (FRANCIS-DECISIONS l.24). Remaining TCSR + 06E periphery-floor gating is a note for the ZAM V2 topic; re-scored to rank 29. P1 memory integrity/anti-replay needs area -> Francis question under the zero-cost security rule.

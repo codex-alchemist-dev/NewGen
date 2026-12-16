@@ -19,3 +19,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 13 | A9 | Kept display tile + overlay planes (Elementalist §7b) | Privacy engine; indicator plane blended last | none |
 | 14 | D1 | Kept display-tile XeLL scheduler, frame pacing | Power-side refresh governor per region/plane | none |
 | 15 | TH4 | Kept twin-fan laptop + VC-fin dock fans | Ambient-masked fan policy, dock fans first | none |
+| 16 | P1 | Zero-cost security rule; kept GPU confidential computing | Whole item; needs area -> Francis question | none |
+| 17 | AUD2(+XB5) | None | Whole item (extends V1 Klangkerne) | none |
+| 18 | C10=tile-tech I2 | None (Island Sense Mesh is on-die only) | Whole item | none |
+| 19 | CAM3-4 | None | Whole item | none |
+| 20 | PH1-Z | Kept 06E-M ZAM long-retention (>=10x JEDEC) + active power-down | Temp-compensated SR + periphery-floor gating; note for ZAM V2 topic | impact 3.0->2.0, rank 20->29 |

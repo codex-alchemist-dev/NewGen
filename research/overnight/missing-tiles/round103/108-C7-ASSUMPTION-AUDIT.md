@@ -18,3 +18,6 @@ C7 holds under a new rule: **NV save on deep power-cuts only, capped per day; sh
 
 ## Edits
 - Q22's recommendation gets the C7 endurance note (see below). Update note on round41/51. SOURCES entry, appendix, README.
+
+## Framing note (coordinator, after round 103)
+On 06E tiles, C7 adds nothing new. It rides Francis's kept 06E ferroelectric NV flops (Vault Ferro, Dec 15 node round), which already supply endurance-grade NVM there. Tile-tech also moves L1 onto those flops. C7 is an **extension** of that decision to 04A and 14A-E tiles, not a re-proposal. Q22 is only about the 14A-E and 04A tiles. The deep-cut-only rule applies to those tiles if they use retention-grade MRAM. Reusing the kept ferroelectric stack there would remove the cap.

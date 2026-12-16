@@ -1,0 +1,21 @@
+# Round 42 dependency graph
+
+## Parents ranked by how many live items they unblock (direct + indirect)
+A2     -> 4: A7, G1, PH3+TH3, TH4
+Q17    -> 3: B1, P1, R1-R7
+Q3     -> 2: A1, C3
+C7     -> 1: MF4
+CAM1   -> 1: XB4
+Q1     -> 1: C1(+H4)
+Q10    -> 1: ST1b
+Q11    -> 1: XB2
+Q14    -> 1: PW3+PW4
+Q15    -> 1: PH1-Z
+Q18    -> 1: A4+PW2
+Q2     -> 1: A5
+Q4     -> 1: P4
+Q7     -> 1: CAM5
+Q9     -> 1: ST3
+TH2    -> 1: MF4
+
+## Free to start (no open question, no parent proposal): TH2, A3+MF1, AUD1, ST4+ST5(+B3), XB6, PW5+PH5, DBG1, A2, A9, AUD2(+XB5), D1, P2, PH2, H1, H2, C7, CAM1, R1, D4

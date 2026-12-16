@@ -279,3 +279,8 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 - A8 N→E: extends V1 Intel 2.5GbE; 100-400 GbE RDMA moves a 2 TB ZAM checkpoint in 0.7-2.7 min vs ~109 min.
 - C7 narrowed to flop state on 04A/14A-E tiles (SRAM retention = tile-tech L1/K4/R2-IPU-1). A7 shares the kHz IMU feed with tile-tech R5-3.
 - Every ranked item has now been looped at least once.
+
+## Round 42: dependency graph (round42/52-DEPENDENCY-GRAPH.md)
+- A2 unblocks 4 items (G1, A7, PH3+TH3, TH4); question 17 unblocks 3 (B1, P1, R1-R7); question 3 unblocks 2 (A1, C3).
+- 19 items need nothing first, including TH2, A3+MF1, AUD1 and ST4+ST5. MF4 is the only top-5 item with a proposal parent (C7 MRAM).
+- Suggested order: Q17 → B1, then A2, then C7 → MF4, then the free top items.

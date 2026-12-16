@@ -1095,3 +1095,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r313 (348-FRESH-DSP3, 349 roster read + 31-40 summary): DSP3 unchanged at rank 40 (must be Puretone-safe: per-primary LUTs). Full line-by-line read of the 14A-E roster found nothing beyond C9 and A8; A2 partly touched by a proposed GNA ADC (no re-score). Ranks 31-40 pass done; top 10 unchanged.
 
 - r314 (350-FRANCIS-DECISIONS-READ): full line-by-line read of FRANCIS-DECISIONS.md (165 lines). No new drops or re-scores; keyword sweeps confirmed. Note: MF4's RMA black box could also log service swaps of the kept replaceable regulator and light tiles.
+
+- r315 (351-NODE-DECISIONS-READ): full read of 06E DECISIONS.md + 04A DECISIONS-LOG.md. No changes. Supports: PH1 (06E retention flops <1 µW per island), PW5+PH5 (10 GHz V8 burst, staggered tier wake). Francis dropped tier spares; no row depends on them.

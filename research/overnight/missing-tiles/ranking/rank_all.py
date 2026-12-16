@@ -2,7 +2,7 @@
 value = impact(0-5) * reach(families of 6)/6 * confidence(0.3-1) / cost(0.5 firmware .. 5 big new tile)
 Merged duplicates are listed under one row."""
 rows=[
-("A4+PW2","On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
+("A4+PW2","On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.8),  # r142: Intel 300 mm GaN chiplet w/ integrated Si logic, 78 V blocking (IEDM Dec 2025) + Vicor 48 V FPA (Jul 2026) ground the stage
 ("B1","Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible)","r1,r31,r62-77,r92,r94",5.0,6,1.0,0.9),  # r78: 0.9->0.85 (LPDDR6/DDR6 metadata, Xeon TDX fit); r93: ->0.875 (LPDDR6 16 metadata bits public); r95: ->0.9 (TDX owner-bit route grounded: Intel doc 869103 + US 12,066,888); only DDR6 open, i500-only
 ("C1(+H4)","KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18)","r1,r3,r18",3.4,4.5,1.5,0.7),
 ("H1","ZAM row-grain activation","r3",4.0,3,1.5,0.8),

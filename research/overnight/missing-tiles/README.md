@@ -298,3 +298,6 @@ V1 names no PIM, so this is a true gap for the no-ZAM families. JEDEC says its L
 
 ### r141 ST2 (near-storage filter / NVMe Computational Programs)
 NVMe has had the Computational Programs and SLM command sets since Jan 2024, but the device market has stalled: SmartSSD is nearly gone, ScaleFlux dropped computational storage, and the SNIA CS API is flat. Split the item. The core is an inline I/O-tile filter that works with any NVMe drive and reuses V1's IAA filter primitives on X9. CP host support becomes a driver-level option. Confidence 0.7 -> 0.6, value 0.20, rank 54. See round141/.
+
+### r142 A4+PW2 (on-package 48 V with Intel GaN)
+This is the 48 V -> ~1.4 V input stage that feeds the approved FOveros 2.0 power spine; V1 has PowerVia but no on-package conversion. Intel's IEDM 2025 300 mm GaN chiplet (78 V, logic on the same chiplet) is the PW2 stage, so confidence goes 0.7 -> 0.8, value 0.42, rank 52. Big flag: 400-550 W of conversion heat at 2 kW, not in the floorplan runs. The 1.4 V rail must stay sub-mm (1.7 kA), so the stages are distributed under the tiles. See round142/.

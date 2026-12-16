@@ -51,7 +51,7 @@
 | 49 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.6 | 0.50 | N |
 | 50 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | M |
 | 51 | H2 | LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140) | r3,r18 | 2.0 | 2 | 1.0 | 0.7 | 0.47 | N |
-| 52 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.7 | 0.36 | E |
+| 52 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.8 | 0.42 | E |
 | 53 | DSP1 | One-lane iDP Lite (low priority) | r8 | 1.0 | 2 | 1.0 | 0.7 | 0.23 | N |
 | 54 | ST2 | Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141) | r10 | 1.5 | 2 | 1.5 | 0.6 | 0.20 | N |
 | 55 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | r5,r18 | 2.0 | 1.5 | 1.5 | 0.6 | 0.20 | E |
@@ -79,11 +79,11 @@
 | 14 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) + multichannel AEC via a Klangkerne reference tap (r57) | 1.80 |
 | 15 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | 1.78 |
 | 16 | XB1=tile-tech DS1+DS2 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | 1.75 |
-| 17 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | 1.60 |
-| 18 | H1 | ZAM row-grain activation | 1.60 |
-| 19 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | 1.57 |
-| 20 | CAM1 | In-chassis multi-sensor camera ports | 1.57 |
-| 21 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | 1.46 |
+| 17 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | 1.67 |
+| 18 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | 1.60 |
+| 19 | H1 | ZAM row-grain activation | 1.60 |
+| 20 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | 1.57 |
+| 21 | CAM1 | In-chassis multi-sensor camera ports | 1.57 |
 | 22 | TH1=tile-tech T4 | Virtual hotspot sensors (+ per-tier sensors if stacked) | 1.40 |
 | 23 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | 1.40 |
 | 24 | C7 | MRAM state retention for non-06E tiles | 1.35 |

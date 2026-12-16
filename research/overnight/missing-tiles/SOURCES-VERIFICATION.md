@@ -365,3 +365,10 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - TechRadar Pro (16 Sep 2025), SmartSSD fate: https://www.techradar.com/pro/samsung-and-amd-made-a-revolutionary-ssd-together-then-it-was-left-to-wither-in-the-shadows-and-nobody-knows-exactly-why (fetched; SmartSSD nearly gone, ScaleFlux dropped CS, SNIA CS API flat). G.
 - TechRadar, Phison NPU SSD: https://techradar.com/pro/phision-shows-off-a-new-ssd-design-with-its-own-npu-and-64gb-of-memory-which-it-says-can-cut-data-transfers-by-10-to-100-times (title only). A.
 - V1: Tile/IO (PCIe 6.0 x4 ~24 GB/s; Tier 3 storage QoS), Tile/ZAM (~32 GB/s diagram), SKU/X9-599HKX (IAA filtering). G.
+
+## r142 A4+PW2 (on-package 48 V + Intel GaN)
+- SemiEngineering, "Breakthrough Thin GaN Chiplet Technology" (Intel Foundry, IEDM Dec 2025; page Apr 2026): https://semiengineering.com/breakthrough-thin-gan-chiplet-technology/ (fetched; 300 mm GaN-on-Si, 19 um, Si PMOS logic, 78 V blocking, 33 ps inverters; sponsored). G existence, A claims.
+- All About Circuits, Vicor 48 V FPA Q&A (Jul 2026): https://allaboutcircuits.com/news/exclusive-powering-ai-processors-using-a-48-v-factorized-power-architecture (fetched; 64x lower I2R vs 6 V, 600 A multipliers, 5 A/mm2, <100 ns). Vendor, A.
+- Electronic Design, Infineon vertical power modules: https://www.electronicdesign.com/technologies/power/video/55362417/electronic-design-infineon-unveils-vertical-power-modules-to-supply-ai-silicon (title only). A.
+- v2-docs (read-only): docs/v2/intel/foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine (SC 2:1 1.4 -> 0.7 V, 85 % assumed, TSV 2.5 A/mm2).
+- V1: PowerVia 1.5/2.0 on node pages; SKU/U7-576HK AFFINITY table (Unleashed 300 W, power-delivery dock; V8 HB external PSU). G.

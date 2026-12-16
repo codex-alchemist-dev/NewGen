@@ -66,6 +66,11 @@ Status: working notes. Kept items are decided. Proposed items await the coordina
 - V1 already has predictive wake-ahead: the LPNPU forecasts runqueue state and pre-stages cores ("Predictive Core Preparation"), and "proactive wake from LPNPU predictions". So a compile-burst wake-ahead is V1 behaviour and not proposed.
 - V1 Thread Director routes software builds (compiler plus linker): "DP and SPE fan out across the compile; UHP takes the linker's critical path". The kept Elementalist item is a separate HWTD job class for GPU shader compiles, steered to the LPE core. Both stand (coordinator ruling).
 
+## Proposed: ISA for Arctic Wolf (coordinator ruling, Dec 16; awaiting Francis)
+
+- **P5. APX (Intel Advanced Performance Extensions).** Proposed. Intel's ISA reference lists APX for Nova Lake. Proposed rationale: 32 general-purpose registers can cut spills in compiler code, which is the always-on compile job's workload. Cost: power is expected to be near zero. Not measured. Gain on spills: a coordinator estimate, not sourced. Precedent: Intel APX specification.
+- **P6. AVX10 at 256-bit width only (AVX10/256), power-gated when idle.** Proposed. Intel's ISA reference lists AVX10 for Nova Lake. The 256-bit level keeps V1's "no AVX-512 by design" stance. The unit is power-gated off when idle, so it never raises the 0.18 W floor. Cost: area and leakage for the unit, unsized. Power-gating behaviour is a design choice to be verified, not a sourced figure.
+
 ## Considered and not proposed
 
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost. Kept only for Lunar Eclipse and above.

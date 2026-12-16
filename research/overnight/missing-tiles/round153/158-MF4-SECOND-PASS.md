@@ -1,5 +1,7 @@
 # Round 153: second pass on MF4 (signed RMA black box)
 
+> **Update (round 207):** Third pass: Samsung 8 nm MRAM (Feb 2026) and 5 nm MRAM cell (VLSI Jun 2026, AEC-Q100, to 150 °C; volume 2027). eMRAM no longer forces a mature node; Q22 stays Francis's. Rank 3 unchanged (round207/222).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## Earlier work re-read

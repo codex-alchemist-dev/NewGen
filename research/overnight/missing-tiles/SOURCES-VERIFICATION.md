@@ -639,3 +639,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 206 (TH2 third pass)
 - ISSCC 2026 21.4, Toth and Makinwa, Crossref record: https://api.crossref.org/works/10.1109%2FISSCC49663.2026.11409074
 - TU Delft repository record: https://repository.tudelft.nl/record/uuid:8fc175fc-bc1c-4af2-9102-53cdd4d021c2
+
+## Round 207 (MF4 third pass)
+- Seoul Economic Daily, Samsung 5 nm MRAM cell (2026-06-12): https://en.sedaily.com/finance/2026/06/12/samsung-builds-early-lead-in-dream-memory-achieves-world

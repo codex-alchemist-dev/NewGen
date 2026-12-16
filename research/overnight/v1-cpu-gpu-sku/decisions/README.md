@@ -1,6 +1,6 @@
 # Evidence briefs (Dec 16, research only, not V2)
 
-One brief per TOP-10 product question. Each lays out what V1 says on every side (verbatim where possible), the SKU-model facts, readings V1 supports (Backed / Backed with a reading / Extend), the points that need a call, and options. **No rulings**: every answer is Francis's.
+One brief per TOP-10 product question. **Start with `DEPENDENCIES.md`** for a suggested ruling order (some answers change what others mean). Each lays out what V1 says on every side (verbatim where possible), the SKU-model facts, readings V1 supports (Backed / Backed with a reading / Extend), the points that need a call, and options. **No rulings**: every answer is Francis's.
 
 | # | Question | Brief | Headline fact |
 |---|---|---|---|
@@ -20,5 +20,9 @@ One brief per TOP-10 product question. Each lays out what V1 says on every side 
 | Topic | Brief | Headline fact |
 |---|---|---|
 | NPU headline + Core Ultra NPUs | `R1-npu-headline-evidence.md` | 256 = HNPU (INT2), 344 = +LPNPU, 352 = +GNA; Core Ultra tops out at 237 with a 20–32 TOPS LPNPU |
+| XMX5 TOPS basis | (open in V2; V1 facts in `ai/tops-precision.md`, `gpu/09-second-sweep.md` SW-2) | not re-briefed here: Francis already has it in the V2 queue |
+| SPE AVX-512 FMA ports | `../cpu/10-spe-avx512-flops.md` (already brief-shaped) | 1 port = 33 TFLOPS FP32 on X9 at 3.6 GHz, 2 ports = 66; "Server Farm" Backed either way |
+| Camera ceiling | `../media/media-display-vs-real.md` MV-3 | IPU 160–201 MP vs a real 2026 phone ISP at 320 MP |
+| Max memory (DDR6 +1 or +2 TB) | (open in V2; ZAM 2 TB approved Dec 16) | not re-briefed here |
 
 New IDs logged while writing these: DK-1..4 (dock context, unused GPU classes), NC-6..10 (spelling and per-row name issues) in INCONSISTENCIES.md.

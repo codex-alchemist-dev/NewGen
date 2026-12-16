@@ -1,0 +1,15 @@
+today (A): per-word SECDED = 64 check bits/line (12.5 %)
+route A widen: +16 bits/line = +2.8 % array area/energy, 0 latency
+route B repack, line DEC-TED: 21 check + 16 tag = 37 <= 64? yes, spare 27 bits
+route B repack, line TEC-QED: 31 check + 16 tag = 47 <= 64? yes, spare 17 bits
+  coverage change: per-word SECDED fixes up to 8 single-bit errors if each is in a different word; line DEC-TED fixes any 2, TEC-QED any 3
+  decode latency (A): +1 cycle for the wider codeword
+route C strip at fill: no tag at a Kache hit, so B1 checks miss on every Kache hit unless a separate tag store exists (= route A bits elsewhere);
+  ZAM codeword covers data+tag, so every dirty eviction needs a ZAM tag read first (read-modify-write)
+  dirty-eviction share 20%: extra ZAM reads ~20 % of eviction traffic
+  dirty-eviction share 30%: extra ZAM reads ~30 % of eviction traffic
+  dirty-eviction share 50%: extra ZAM reads ~50 % of eviction traffic
+K6 hot x1.5: line uses 42.7 B of 64, room for the 2 B tag: yes (19.3 B spare)
+K6 cold x2.8: line uses 22.9 B of 64, room for the 2 B tag: yes (39.1 B spare)
+incompressible lines (incl. FP4 KV, which K6 must never touch) still need route A or B
+page-level untagged mode (A): GPU/NPU/KV pages carry tag 0 = match-all, so only CPU-tagged lines need bits

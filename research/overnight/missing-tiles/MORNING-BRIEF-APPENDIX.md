@@ -360,3 +360,11 @@ No new heat or bandwidth conflict beyond the known A4 loss (Tj 98.6 °C). B1 tag
 - DBG1's ring exists only while a trace is armed, taken from K2's quota.
 
 See `round61/66-DOCK-CASE-PACKAGE-LOOP.md`.
+
+## Round 62: B1 tags in Kache
+- Repacking Kache's ECC as a line-wide TEC-QED code fits the 16 tag bits at zero area, for one extra cycle. This is proposed for the SRAM hot tier.
+- The IGZO gain-cell tiers keep per-word ECC plus a +2.8 % widening until a retention-error model exists.
+- Stripping tags at fill is rejected, because Kache hits could not be checked.
+- K6-compressed lines always have room for the tag. GPU/NPU/KV pages run untagged.
+
+See `round62/67-B1-TAGS-IN-KACHE.md`.

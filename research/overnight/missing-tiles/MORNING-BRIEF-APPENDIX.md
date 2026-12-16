@@ -760,3 +760,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 172: PH2 second pass (round172/177-PH2-SECOND-PASS.md)
 - Kept at 0.8, rank 22. UFS 5.0 inline hashing sits in the host controller interface (UFSHCI 5.0, JESD223G, Mar 2026). That puts it inside Eventide's I/O tile at line rate, so 96 MB verifies in ≈9 ms.
 - The algorithm is still unpublished. The PSM-signed root stays the trust anchor.
+
+## Round 173: ST3 second pass (round173/178-ST3-SECOND-PASS.md)
+- r166's self-refresh floor reverses r117's claim that hibernation would be rare. 2 TB sleep at 10× refresh is 0.19-0.94 W, so 1 Wh lasts ~1-5 h and overnight hibernation is routine on TB SKUs.
+- Hibernate write power: the 9100 PRO draws 7.2-8.8 W per drive, so 40 W is conservative.
+- Impact 2.0 → 2.5, value 1.40 → 1.75. The top 10 is unchanged.

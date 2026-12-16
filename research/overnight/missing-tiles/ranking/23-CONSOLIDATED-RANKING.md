@@ -66,9 +66,9 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 18 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | r1,r18 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | M |
 | 19 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | r8 | 1.5 | 4 | 0.5 | 0.9 | 1.80 | N |
 | 20 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | r7,r20 | 3.0 | 3 | 0.5 | 0.6 | 1.80 | E |
-| 21 | P2 | Secure biometric mode on LPNPU | r5 | 1.5 | 4 | 0.5 | 0.85 | 1.70 | E |
-| 22 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | r7,r10 | 2.0 | 6 | 1.0 | 0.8 | 1.60 | E |
-| 23 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | r10,r18 | 2.0 | 3 | 0.5 | 0.7 | 1.40 | N |
+| 21 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | r10,r18 | 2.5 | 3 | 0.5 | 0.7 | 1.75 | N |
+| 22 | P2 | Secure biometric mode on LPNPU | r5 | 1.5 | 4 | 0.5 | 0.85 | 1.70 | E |
+| 23 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | r7,r10 | 2.0 | 6 | 1.0 | 0.8 | 1.60 | E |
 | 24 | B5 | Integrated SIM in the PSM | r1,r9 | 1.0 | 4.5 | 0.5 | 0.9 | 1.35 | E |
 | 25 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | r7,r12 | 2.5 | 4 | 1.0 | 0.8 | 1.33 | N |
 | 26 | ST1b | (P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
@@ -149,13 +149,13 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 38 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
 | 39 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
 | 40 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.90 |
-| 41 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.88 |
-| 42 | P2 | Secure biometric mode on LPNPU | 0.85 |
-| 43 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | 0.84 |
-| 44 | DSP3 | Display-pipe scaler/colour engine | 0.80 |
-| 45 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
-| 46 | A5 | DLB inside the HWTD for every family | 0.70 |
-| 47 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.70 |
+| 41 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.88 |
+| 42 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.88 |
+| 43 | P2 | Secure biometric mode on LPNPU | 0.85 |
+| 44 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | 0.84 |
+| 45 | DSP3 | Display-pipe scaler/colour engine | 0.80 |
+| 46 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
+| 47 | A5 | DLB inside the HWTD for every family | 0.70 |
 | 48 | B5 | Integrated SIM in the PSM | 0.68 |
 | 49 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
 | 50 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.60 |

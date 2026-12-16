@@ -512,3 +512,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - StorageNewsletter 30 Mar 2026: https://www.storagenewsletter.com/2026/03/30/updated-jedec-universal-flash-storage-ufs-and-memory-interface-standards/ (fetched; JESD220H UFS 5.0, JESD223G UFSHCI 5.0, inline hashing, 10.8 GB/s, 46.6 Gb/s/lane). G.
 - Embedded Computing Design 26 Jun 2026: https://embeddedcomputing.com/technology/storage/advancing-flash-memory-performance-for-the-edge-ai-era (fetched; inline hashing in host controller interface). G.
 - JEDEC press release: fetch failed (server error).
+
+## r173 ST3 second pass
+- Samsung 9100 PRO datasheet Rev. 2.0: https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf (downloaded; active avg write 7.2/7.9/8.2/8.8 W). G.

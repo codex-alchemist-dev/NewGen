@@ -31,3 +31,5 @@ Research only; everything here is proposed. Sources: round10/19 (ST3 origin, eAD
 - Tom's Hardware, Samsung 9100 Pro SSD review (page 2, sustained write).
 - TenForums, "Specify Hiberfile Type as Full or Reduced" (40 % / 20 % defaults).
 - Round 14 floorplan ZAM SR (0.161 W/stack); round 114 PH1-Z.
+
+> **Update (round 173):** #7 is reversed by r166's self-refresh floor. 2 TB at 10× refresh draws 0.19-0.94 W, so 1 Wh lasts ~1-5 h and overnight hibernation becomes routine. #5 storage share is grounded: 9100 PRO write is 7.2-8.8 W per drive, so 40 W is conservative. Impact 2.0 → 2.5. See round173/178.

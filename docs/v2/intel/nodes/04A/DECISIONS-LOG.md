@@ -73,7 +73,7 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 - **Power and clocks:** fully dynamic. AFFINITY and the hardware Thread Director (HWTD) adapt to the environment, and every chip idles below 1 W.
 - **Not 04A, recorded for the log:** 24 MB L3 per Compute Tile, so X9 has 96 MB. CPU L0 is the instruction-side buffer at V1 sizes (UHP 96 KB, DP 128 KB). L1 is 256 KB on UHP and 512 KB on DP. L2 is unchanged.
 
-## Still open (04A)
+## Closed on Dec 16 (04A)
 
 - **85× density breakdown:** closed Dec 16 (Francis card). Backside signal routing on top of backside power, plus a shorter 2D-CFET cell (about 12%, coordinator's basis). Recorded target 5.0–6.0× beyond N2 against 4.5× needed (CFET-2D.md section 4).
 

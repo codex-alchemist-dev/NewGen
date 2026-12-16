@@ -317,3 +317,4 @@ These IDs are strengths, data points, pointers or Backed items. They are defined
 | LD-1 | Launch quarters by formula | tiers 5/9: Q2 2028 | tiers 3/7: Q4 2028 (no Q1/Q3); X7 ships two quarters after X9 | skus/launch-landscape-2028.md |
 | CC-6 | AMX location | Xeon AMX card: "on DP cores" | DL Boost card "on UHP/DP cores"; Solar Eclipse ISA pill AMX present | skus/capability-cards-check.md |
 | CC-7 | TSX scope | TSX card on X only | Solar Eclipse page: TSX-NI present on UHP (also in U and I) | skus/capability-cards-check.md |
+| DID-1 | GPU Device IDs | U7-575HX E980 and X7-578HK E1080 both 0xE10701 | single-tile E1080 has two IDs (U9 0xE10901, X7-578HK 0xE10701) | skus/row-coverage.md |

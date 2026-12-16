@@ -11,7 +11,7 @@ description: 04A 30-year reliability design point, FIT budget per mechanism, mon
 
 04A is designed to run for 30 years at use conditions, with at most 0.1% of units failing over that time. At least 20 years is the floor. The margin is built in at the device, the circuit and the system level, and it costs no runtime performance or efficiency.
 
-Three things keep it there:
+Three things keep it there. Spare islands on compute are ruled out for area cost, so the design does not rely on them:
 
 - **Idle self-healing.** Threshold drift in the 2D channels is recovered during idle time through back-gate recalibration and recovery bias.
 - **Ageing monitors on every island.** The shared Island Sense Mesh senses threshold, contact resistance and switching slope. Hardware Thread Director and the voltage ladder act on those readings, so an island that drifts steps up a rung before it fails.
@@ -35,7 +35,6 @@ The design point is 30 years. The margins below are recorded so that the mechani
 | Unallocated margin | 0.5 | 0.15 |
 | **Total** | **3.8** | **1.20** |
 
-Redundancy changes the arithmetic. With one spare island per N islands, a single island failure is absorbed, so the budget applies to uncorrected multi-island failures. N and the spare fraction are not yet set.
 
 ## Mechanisms
 
@@ -63,7 +62,6 @@ JEDEC-style, on 2D test structures: HTOL, 1,000 hours at 125 °C; TDDB at 105 °
 - Contact-resistance drift test over time.
 - Dirac-source reliability data.
 - Idle-recovery efficacy on 2D channels (unmeasured).
-- Spare-island sizing.
 
 ## Sources
 

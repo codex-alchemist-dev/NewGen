@@ -383,3 +383,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r286: AUD2 freshness: nothing new; unchanged.
 
 - r287: C10 freshness: GenX320 still current (2026 briefs); unchanged.
+
+- r288: CAM3-4 freshness: nothing beyond r169's S26 Ultra/Android 16 APV; unchanged.

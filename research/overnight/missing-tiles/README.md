@@ -691,3 +691,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 287 (freshness pass, C10)
 - No GenX320 successor or laptop/phone design win found (2026 product briefs still GenX320). C10 unchanged at rank 18. See round287/320-FRESH-C10.md.
+
+## Round 288 (freshness pass, CAM3-4)
+- APV still Samsung/Android-led (S26 Ultra first, Jul 2026 update); no PC APV encoder yet. CAM3-4 unchanged at rank 19. See round288/321-FRESH-CAM3.md.

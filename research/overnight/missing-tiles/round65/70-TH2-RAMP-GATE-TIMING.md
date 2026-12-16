@@ -36,3 +36,6 @@ Over 100 noise seeds on the linear ramp:
 - The estimator needs the dock-side temperature in the HWTD within ~10 ms. That makes the dock link carry one sensor value per millisecond, which is trivial in bandwidth but must be in the dock protocol.
 - Contacts that are only slightly degraded (~2×) sometimes abort, at 11 %. That costs a re-seat, never heat.
 - This lumped model ignores lateral non-uniformity across the 300 cm² pad. A partial-contact fault, such as a tilted dock, would need ≥4 sensor pairs across the pad (A). That remains open.
+
+
+**Update (round 67):** real RTD noise at 1 kHz is ~0.1 K, not 0.05 K. Use a 50 ms estimator window: 0/100 false aborts at nominal, 7/100 at 2×, and a 2.4× fault aborts at 425 ms, at ~950 W. See `round67/`.

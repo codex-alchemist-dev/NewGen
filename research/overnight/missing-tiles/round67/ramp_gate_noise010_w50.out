@@ -1,0 +1,14 @@
+pad C 52 J/K, contact tau 119 ms (nominal), 286 ms at 2.4x
+linear ramp 1 s, true R 1.0x: final estimate 1.02x, no abort
+linear ramp 1 s, true R 1.5x: final estimate 1.52x, no abort
+linear ramp 1 s, true R 2.4x: final estimate 2.39x, abort at 425 ms, P 951 W
+linear ramp 1 s, true R 3.0x: final estimate 2.97x, abort at 326 ms, P 771 W
+linear ramp 1 s, true R 4.0x: final estimate 4.08x, abort at 269 ms, P 667 W
+steps  ramp 1 s, true R 1.0x: final estimate 1.01x, no abort
+steps  ramp 1 s, true R 1.5x: final estimate 1.52x, no abort
+steps  ramp 1 s, true R 2.4x: final estimate 2.46x, abort at 404 ms, P 1000 W
+steps  ramp 1 s, true R 3.0x: final estimate 3.00x, abort at 299 ms, P 500 W
+steps  ramp 1 s, true R 4.0x: final estimate 3.96x, abort at 53 ms, P 500 W
+100 seeds, true R 1.0x: aborts 0/100
+100 seeds, true R 2.0x: aborts 7/100
+100 seeds, true R 2.6x: aborts 100/100

@@ -91,3 +91,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 63
 - imec 2T0C IGZO (IEDM 2021): ">10^3 s" retention, ">100 s" at 14 nm, ">10^11" endurance; no tails, temperature or variability on the page. Verified via the imec article.
 - arXiv 2610.16255: retention not measured; spatial correlation "not identifiable". Verified.
+
+## Round 67 (rounds 61-66)
+- RAIDR, Liu et al., ISCA 2012 (https://pdl.cmu.edu/PDL-FTP/NVM/raidr-isca12_abs.shtml): 74.6 % fewer refreshes, 16.1 % DRAM power, +8.6 % performance, Bloom-filter retention bins, 1.25 KB. Verified.
+- BCH check bits: textbook bound ≤ m·t (+1 for extra detection); m = 10 for 528 bits, so DEC-TED = 21 and TEC-QED = 31. Consistent with round 62.
+- RTD noise: Analog Devices, "High-accuracy temperature measurements" (https://www.analog.com/en/resources/technical-articles/highaccuracy-temperature-measurements.html): ~7 mK noise-free at 10 sps, so ~70 mK at 1 kHz by √N. Round 65's 0.05 K was slightly optimistic; re-run at 0.1 K with a 50 ms window (round 67).
+- imec IGZO: see round 63.

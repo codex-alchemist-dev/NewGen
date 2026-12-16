@@ -1,0 +1,8 @@
+under die (centre)           r 10 mm ( 1.0% of pad): VC peak + 0.54 K -> Tj  95.2 ( 99.1 A4); whole 1.02x; centre:1.08x N edge:1.02x S edge:1.02x W edge:1.02x E edge:1.02x; 5-pair rule pass
+under die (centre)           r 20 mm ( 4.2% of pad): VC peak + 1.77 K -> Tj  96.5 (100.4 A4); whole 1.11x; centre:1.25x N edge:1.09x S edge:1.09x W edge:1.08x E edge:1.08x; 5-pair rule pass
+under die (centre)           r 30 mm ( 9.4% of pad): VC peak + 3.24 K -> Tj  97.9 (101.8 A4); whole 1.26x; centre:1.43x N edge:1.22x S edge:1.22x W edge:1.20x E edge:1.20x; 5-pair rule pass
+under die (centre)           r 40 mm (16.8% of pad): VC peak + 5.20 K -> Tj  99.9 (103.8 A4); whole 1.51x; centre:1.65x N edge:1.46x S edge:1.46x W edge:1.41x E edge:1.41x; 5-pair rule HOLD
+off-die (60 mm from centre)  r 10 mm ( 1.0% of pad): VC peak + 0.04 K -> Tj  94.7 ( 98.6 A4); whole 1.01x; centre:1.00x N edge:1.00x S edge:1.00x W edge:1.00x E edge:1.04x; 5-pair rule pass
+off-die (60 mm from centre)  r 20 mm ( 4.2% of pad): VC peak + 0.21 K -> Tj  94.9 ( 98.8 A4); whole 1.05x; centre:1.02x N edge:1.03x S edge:1.03x W edge:1.01x E edge:1.20x; 5-pair rule pass
+off-die (60 mm from centre)  r 30 mm ( 9.4% of pad): VC peak + 0.56 K -> Tj  95.3 ( 99.2 A4); whole 1.12x; centre:1.05x N edge:1.07x S edge:1.07x W edge:1.03x E edge:1.53x; 5-pair rule pass
+off-die (60 mm from centre)  r 40 mm (16.8% of pad): VC peak + 1.45 K -> Tj  96.2 (100.1 A4); whole 1.30x; centre:1.14x N edge:1.18x S edge:1.18x W edge:1.08x E edge:2.33x; 5-pair rule pass

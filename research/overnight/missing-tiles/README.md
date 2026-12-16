@@ -123,3 +123,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round64/`: brief + HANDOFF refresh for r61-63, dependency re-check (TH2 now parents MF4 + A4 ramp gate), `69-DEPENDENCY-RECHECK-R61-63.md`.
 - `round65/`: TH2 ramp gate fits the 1 s canon (live transient estimator), `ramp_gate.py/.out`, `70-TH2-RAMP-GATE-TIMING.md`.
 - `round66/`: tilted-dock partial contact (1 centre pair misses a 50 % gap = 108.9 °C; 5 pairs catch it), `tilt.py/.out`, `71-TILTED-DOCK-PARTIAL-CONTACT.md`.
+- `round67/`: mid-pad debris (5 pairs suffice), sources pass r61-66, RTD noise re-run (estimator window 20 -> 50 ms), `debris.py/.out`, `ramp_gate_noise010*.py/.out`, `72-MIDPAD-DEBRIS-AND-SOURCES.md`.

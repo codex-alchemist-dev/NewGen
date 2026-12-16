@@ -400,3 +400,10 @@ See `round65/70-TH2-RAMP-GATE-TIMING.md`.
 - Open: debris in the middle of the pad.
 
 See `round66/71-TILTED-DOCK-PARTIAL-CONTACT.md`.
+
+## Round 67: mid-pad debris + sources pass
+- Mid-pad debris (lost-contact radius 10-40 mm) stays under 105 °C even with A4. The worst case, 40 mm under the die at 103.8 °C, is caught by the centre pair. No change to the 5-pair layout.
+- Sources: RAIDR (74.6 % fewer refreshes) and the BCH check-bit counts are verified.
+- RTD noise at 1 kHz is ~70 mK, not 50 mK. Round 65's estimator window moves from 20 ms to 50 ms, giving 0/100 false aborts at nominal and a 2.4× fault caught at 425 ms. It still fits the 1 s canon.
+
+See `round67/72-MIDPAD-DEBRIS-AND-SOURCES.md`.

@@ -391,3 +391,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r290: freshness pass ranks 21-30 started. P2: Nov 2026 Hello update is UX only; unchanged.
 
 - r291: PH2 freshness: Samsung UFS 5.0 mass production Q4 2026; unchanged.
+
+- r292: PH3+TH3 freshness: new prior-art patents; sharpens the Ceraluminesium touch-limit question (activity-aware limit is the main lever on sapphire). Unchanged.

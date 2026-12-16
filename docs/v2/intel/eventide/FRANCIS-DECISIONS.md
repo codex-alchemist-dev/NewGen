@@ -180,3 +180,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 17 02:27 PH: Elementalist V2 LOCKED (Francis, relayed by coordinator)
 
 - **"Lock elementalist."** Elementalist V2 is locked; any change now needs Francis's explicit go-ahead. Recorded in `gpu/architecture/elementalist/README.md`.
+
+## Dec 17 02:31 PH: Elementalist V2 hero line (Francis, relayed by coordinator)
+
+- **"One GPU, from the thinnest laptop to the most powerful workstation Intel has ever built."** Francis: "Beautiful." Supporting numbers: up to ~30x RTX 5090 raster (~45x peak), ~40x ray tracing, ~305 PF FP4 dense (X9, 4 tiles). Recorded in `gpu/architecture/elementalist/headlines.md`.

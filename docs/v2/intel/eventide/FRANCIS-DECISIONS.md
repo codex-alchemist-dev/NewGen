@@ -121,6 +121,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Post-lock 04A: soft-error handling (Dec 16 20:36 PH, card pick).** ECC and scrub on memories, upset counters to HWTD telemetry, DICE-style hardened latches only at HWTD director state, regulator control and clock/PLL control. Ferroelectric NV flops stay 06E only. Documented in `docs/v2/intel/nodes/04A/RELIABILITY.md`.
 
+- **Post-lock, all four nodes incl. 04A: operating range −40 to 125 °C Tj, auto grade (Dec 16 20:42 PH, card).** Cold fixed by temperature-compensated forward back-gate bias; hot fixed by reverse back-gate bias plus the Vmin ladder. 30-year life on the mission profile, 125 °C as rated maximum. Documented in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.
 ## Dec 16 20:42 PH: operating range −40 to 125 °C, auto grade, all four nodes (Francis card, relayed by coordinator)
 
 - **Operating range for all four nodes, FOveros 2.0 included: −40 to 125 °C junction, auto grade.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N9. The photonic layer's BTO, comb, athermal ring and Sb₂Se₃ trim parts are listed as open in docs/v2/intel/foveros-2/OPERATING-RANGE.md. The older 0 to 105 °C lines are not yet updated.
@@ -132,6 +133,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - Operating junction temperature −40 °C to 125 °C, auto grade, for all four nodes. 125 °C is the rated maximum; the 30-year life is quoted on the mission profile. 14A-E range stated in `docs/v2/intel/nodes/14A-E/ELECTRICAL.md` §5; hot and cold Ion and Ioff are open items.
 
+- **Refinement, all four nodes incl. 04A (Dec 16 12:43 UTC, Francis): self-heating limit Tj ≤105 °C enforced by HWTD thermal control; external environment −55 to 125 °C.** Cold numbers at −55 °C. Documented in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.
 ## Dec 16 12:43 UTC: operating range refinement, all four nodes (Francis refinement, relayed by coordinator)
 
 - Self-heating limit Tj ≤ 105 °C, enforced by HWTD thermal control. External environment can drive the junction across −55 °C to 125 °C (space-grade cold end; automotive or space hot end); every node must work across that range. This supersedes the 20:42 PH entry above (−40 to 125 °C, rated maximum 125 °C). 14A-E range in `docs/v2/intel/nodes/14A-E/ELECTRICAL.md` §5.

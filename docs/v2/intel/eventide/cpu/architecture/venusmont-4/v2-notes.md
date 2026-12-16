@@ -185,7 +185,7 @@ Shared branch predictor state across threads is a cross-thread side channel. It 
 
 ## L0 decision (Francis, Dec 16: "idt SPEs even need it")
 
-- **KEPT: the SPE core has no L0.** Same as Darkmont. This changes V1: the V1 spec table and pipeline diagram list "L0 24 KB per core". Recorded here as a decided change for the coordinator to carry to Francis, with the V1 wording.
+- **KEPT: the SPE core has no L0.** Same as the LPE core (Arctic Wolf, V1 Darkmont). This changes V1: the V1 spec table and pipeline diagram list "L0 24 KB per core". Recorded here as a decided change for the coordinator to carry to Francis, with the V1 wording.
 - **Area.** Removing the 24 KB per core L0 saves about 0.031 mm² per cluster (SRAM basis, 1.3× overhead, est.), or 0.0034 mm² per core.
 - **Cluster L1i growth (to cover the loss, within the saving).** V1's cluster L1 is 128 KB, shared instruction and data. Growing it by 64 KB costs about 0.009 mm² per cluster (est.). That is less than the 0.031 mm² saved, so the 9× budget holds. Net saving about 0.022 mm² per cluster, or 0.0024 per core.
 - **Performance, estimate only.** Instruction fetch now pays L1 hit latency on every fetch instead of the 1-cycle L0. Est. 1–3% on instruction-bound code. Not benchmarked. No loop or uop buffer is added here; that would be a new feature for Francis to decide.

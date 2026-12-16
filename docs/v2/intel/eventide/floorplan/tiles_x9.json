@@ -41,7 +41,7 @@
     "lpisland": {"name": "LP Island (16 UHE + 16 LPE)", "node": "06E", "count": 1, "aspect": 1.2, "color": "#4CC38A",
       "parts": [
         {"what": "16x UHE Lunar Eclipse V2 (9-wide 3x3)", "logic_mm2": 54.4, "anchor": "N3B", "note": "Lion Cove-class 3.4 mm2 each"},
-        {"what": "16x LPE Darkmont (4 clusters)", "logic_mm2": 17.6, "anchor": "N3B", "note": "Skymont-class 1.1 mm2"},
+        {"what": "16x LPE Arctic Wolf (4 clusters; V1 Darkmont)", "logic_mm2": 17.6, "anchor": "N3B", "note": "Skymont-class 1.1 mm2"},
         {"what": "UHE L0/L1/L2", "sram_MB": 50.8, "sram_cell": 1.3},
         {"what": "LPE L1/L2 + LP L3 8 MB", "sram_MB": 12.5, "sram_cell": 1.0}
       ],

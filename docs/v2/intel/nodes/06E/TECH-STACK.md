@@ -68,7 +68,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 **Thread Director cores.** Eight director cores on 06E. They run the Hardware Thread Director's classification and dispatch in dedicated silicon, not in software. Decided by Francis (card, Dec 15, relayed by the coordinator).
 
-**Darkmont (LPE).** The efficiency core on the LP Island: 16 cores in 4-core clusters, 128 KB L1 and 1 MB L2 per cluster, and an 8 MB shared L3. Factory-validated −80 mV undervolt bin. V1 Darkmont.
+**Arctic Wolf (LPE, V1 Darkmont).** The efficiency core on the LP Island: 16 cores in 4-core clusters, 128 KB L1 and 1 MB L2 per cluster, and an 8 MB shared L3. Factory-validated −80 mV undervolt bin. V1 Darkmont.
 
 **Single-cycle wakeup and select.** Wakeup and select close in one cycle across the 9-wide window, because the efficiency clock leaves room for the full loop in one cycle.
 

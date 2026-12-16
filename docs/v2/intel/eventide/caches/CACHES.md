@@ -11,7 +11,7 @@ Sources: V1 pages (quoted verbatim where cited), `FRANCIS-DECISIONS.md`, `cpu/ar
 - **L0 (Sunset Cove, DP):** "The 128 KB L0 extra-LLC is the largest on-chip L0 in the Eventide lineup — larger than the Solar Eclipse's 96 KB."
 - **L0 (Venusmont SPE):** "L0: 24 KB / CORE (SHARED IN CLUSTER) feeds 4-wide decode · small L0 acceptable at 4-wide rate." V2 removes this (decided, see D1).
 - **L0 (Lunar Eclipse UHE, 06E):** "48 KB L0 extra-LLC" (V1 per-core). Not covered by the Dec 16 decision, which names UHP and DP only.
-- **L0 (Darkmont LPE, 06E):** none in V1. Darkmont has no L0 in V1 and keeps its V1 hierarchy.
+- **L0 (Arctic Wolf LPE, 06E, V1 Darkmont):** none in V1. The LPE core has no L0 and keeps its V1 hierarchy.
 - **L1:** V1 calls it "L1 I-Cache + D-Cache" (private, UHP 256 KB, DP 256 KB, UHE 128 KB) and, for LPE and Venusmont, a cluster-shared L1 (LPE 128 KB per 4-core cluster; SPE 128 KB per 9-SPE cluster).
 - **L2:** private on UHP (4 MB), DP (6 MB), UHE (3 MB). Shared per cluster on LPE (1 MB per 4-core) and SPE (2 MB per 9-SPE cluster). V1 Venusmont: "L2 misses first reach the 12 MB Compute Tile shared L3 (48 MB total across 4 tiles)".
 - **L3:** V1 "Compute Tile Shared L3 12 MB / tile · 48 MB total" (04A, UHP+DP+SPE). "LP Island Shared L3 8 MB" (06E, UHE+LPE).
@@ -28,7 +28,7 @@ One row per core. Each row lists only the tiers that core has, on the node that 
 | DP Sunset Cove | 04A | 128 KB, private (kept, Francis Dec 16) | 512 KB, private (decided Dec 16; supersedes V1 256 KB) | 6 MB, private (kept) | 04A SRAM |
 | SPE Venusmont | 04A (V1 core); L2 on 06E base die (decided, Francis Dec 16) | none (decided Francis Dec 16; supersedes V1 24 KB per core) | 128 KB, shared per 9-SPE cluster | 2 MB, shared per 9-SPE cluster | Cluster-level, not private |
 | UHE Lunar Eclipse | 06E | 48 KB, private (kept at V1 size, rule: L0 stays at V1 sizes) | 128 KB, private | 3 MB, private | 06E SRAM; hot arrays on the 0.2 V assist cell (0.013–0.014 µm²/bit), large arrays on the 0.45 V rail (0.010 µm²/bit) |
-| LPE Darkmont | 06E | none (V1 and V2) | 128 KB, shared per 4-core cluster | 1 MB, shared per 4-core cluster | 06E SRAM; same cell rules as UHE |
+| LPE Arctic Wolf (V1 Darkmont) | 06E | none (V1 and V2) | 128 KB, shared per 4-core cluster | 1 MB, shared per 4-core cluster | 06E SRAM; same cell rules as UHE |
 | Xe5 GPU core (Elementalist) | 04A | 16 KB L0-data, private; L0-instruction shared per 16-core cluster (V1 size not stated separately) | 192 KB, private | none per core; 12 MB L2 is per tile (see §3) | 04A SRAM |
 
 Cell notes:

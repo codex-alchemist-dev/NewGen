@@ -18,18 +18,18 @@ Kept by the coordinator. Every note a thread sends about a future V2 page goes h
 ## Venusmont (SPE) V2
 - Stays monolithic 4-wide (density first).
 
-## Darkmont
+## Arctic Wolf (LPE core; formerly Darkmont)
 - Unchanged (rebinned Panther Lake E-core).
 
 ## CPU decode ladder (final, Dec 15)
 - SPE 4, Solar Eclipse 8 (4×2), LNEC 9 (3×3), DP 16 (4×4). DP stops at 16: a 5th cluster buys little, and 4 taken-branch predictions per clock already exceeds Zen 5 (2) and Skymont (3).
 
 ## Druid V2 (GPU)
-- Shares the Xe5 compile and IPC work from Elementalist V2: Thread Director shader-compile class on Darkmont cores, and one ISA shared with Elementalist. See the notes doc https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
+- Shares the Xe5 compile and IPC work from Elementalist V2: Thread Director shader-compile class on Arctic Wolf (LPE) cores, and one ISA shared with Elementalist. See the notes doc https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
 
-## Darkmont (E-core)
-- Dom-tron has a private "compile-friendly Darkmont additions" idea, still to be discussed with the coordinator.
-- The site calls Darkmont identical to the Panther Lake E-core; the real-world equivalent is Skymont-derived, 9-wide.
+## Arctic Wolf (LPE core)
+- Dom-tron has a private "compile-friendly Arctic Wolf additions" idea, still to be discussed with the coordinator.
+- Arctic Wolf is the Eventide LPE core, rebuilt on 06E (Francis, Dec 16). Keep the V1 Darkmont rebin identity; the Skymont 9-wide figure is Skymont's, not sourced for this core.
 
 ## Related logs
 - Ceraluminesium V2: /mnt/project-files/ceraluminesium/CERALUMINESIUM-V2-DECISIONS.md

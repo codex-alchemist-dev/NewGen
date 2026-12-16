@@ -28,8 +28,8 @@ Francis approved everything in 06E. These items came out of the coordinator's ro
 - **Signature cell:** 0.010 µm² per bit, from the 9.2× SRAM model (ROUND2 §3).
 - **Clock share for the resonant mesh estimate:** 25 to 35% (ROUND2 §10).
 - **Retention flip-flops and cold-state registers:** both kept, cross-referenced, since they are different structures (sequential logic state versus register arrays) (PR 206).
-- **Roster rows:** a Darkmont row and a BionzXR row are added. No 2DKR row is added to 06E, since V1 places 2DKR on 14A-E.
-- **Panther Lake IPC baseline:** Darkmont on 18A, not 14A. Replaces V1's "14A" mention.
+- **Roster rows:** an Arctic Wolf row and a BionzXR row are added. No 2DKR row is added to 06E, since V1 places 2DKR on 14A-E.
+- **Panther Lake IPC baseline:** Panther Lake's Darkmont E-core on 18A, not 14A. Replaces V1's "14A" mention.
 - **Backside power:** named PowerDirect, with one lineage line back to PowerVia. Replaces V1's "PowerVia 1.5" name on 06E.
 - **Family name:** FinFlex dropped, since it is TSMC's name. No replacement is decided.
 - **Idle leakage:** −61% vs 14A, quoted as a ratio.

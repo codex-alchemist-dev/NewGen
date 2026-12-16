@@ -43,3 +43,8 @@ Tags: Base column is V1. Battery base at ~80% follows real GPUs (RTX 5090 base 2
 - 30-year life (≤0.1% cumulative, 04A 1.2 FIT, ageing monitors with no runtime derating): Max Turbo, TVB and V8 peaks are guard-banded at design, since they cannot fade with age.
 - Tj ≤105 °C is enforced by HWTD; the TVB threshold (~70 °C) sits inside it.
 - Cold start (external −55 °C): HWTD raises the Vmin ladder and back-gate bias until self-heating lifts Tj, so the kept "instant clock ramp" applies after warm-up.
+
+## Frame-Time Lanes on the GPU (Francis card, Dec 16 22:43 PH)
+- Peak clocks keep their figures: E1080 V8 burst 6.2 GHz (6.0 GHz small SKUs), front-end domain 5-6 GHz.
+- Route: 04A roster item 33 Dirac-source cells (steep-slope, ~40 mV/dec), placed **only** on the Xe5 front end (command processor, geometry front end, raster setup) and the V8 burst critical paths. Same approach the CPU uses for its 6.5 GHz peak (Frame-Time Lanes plus the Solar Eclipse route).
+- Cost: about 6% area on those paths only; lane-cell leakage is about 5-15% of the leakage of the logic they sit in (roster 33). The rest of the Xe5 core stays on standard cells.

@@ -145,3 +145,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **04A V2 HERO (Francis, Dec 16 2026, final): "The world's first process node below half a nanometre."** Supporting details sit below it: 85x logic density, the 0.25 V floor with the Vmin ladder, and V1's "most advanced transistor node Intel has ever mass-produced." Older "headline" lines in 04A DECISION.md and TECH-ROSTER item 39 are marked superseded. Docs only.
 
 - **Node headlines approved (Francis, Dec 16 2026, 21:06 PH).** 04A, 06E, 14A-E and FOveros 2.0 headlines recorded verbatim in `docs/v2/intel/nodes/HEADLINES.md`, each with notes for later. Headlines only; page content is decided when pages are written.
+
+## Dec 16 22:43 PH: Frame-Time Lanes on the GPU (Francis card, relayed by coordinator)
+
+- **Elementalist uses 04A Frame-Time Lanes (roster item 33, Dirac-source cells) only on the Xe5 front end and the V8 burst critical paths, at about 6% area on those paths.** Clock figures unchanged: 6.2 GHz V8 burst, 5-6 GHz front end. Documented in `gpu/architecture/elementalist/clocks.md` and `tile-area.md`. Exact wording: not recorded in the relay.

@@ -159,3 +159,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Headline AI figure is dense FP4. INT4 stays in the spec table.** Recorded in `gpu/architecture/elementalist/README.md` and `headlines.md`. Exact wording: not recorded in the relay.
 
 - **Follow-up (Francis, Dec 16 23:15 PH): the third memory controller is one fixed unit on every SKU, unlike the ZAM controllers (two units, the second optional). So every SKU, down to the cheapest, supports up to 2 TB of external RAM; the board and form factor set what is actually fitted.** Francis's words: "considering the third controller is a fixed unit unlike ZAM controller that has 2 units and you can optionally choose to take one... I guess all the units down to the cheapest support 2TB?"
+
+## Dec 16 23:14 PH: XMX5 count (Francis card, relayed by coordinator)
+
+- **16 full-size XMX5 per Xe5 core (3,520 per E1080 tile), run wide-and-slow.** AI figures re-derived at the same XMX power: ~2.65 GHz at ~0.52 V in AI mode, ~305 PF FP4 dense / ~593 PF sparse on four tiles, ~+33-37 mm2 per logic tier (estimates). Recorded in `gpu/architecture/elementalist/ai-pf-target.md`, `headlines.md`, `xve.md`, `tile-area.md`. Exact wording: not recorded in the relay.

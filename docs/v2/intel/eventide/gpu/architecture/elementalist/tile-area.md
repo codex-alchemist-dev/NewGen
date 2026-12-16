@@ -34,3 +34,5 @@ SRAM is ~114 mm2 of the 348 mm2 before overhead (~33%), and SRAM barely shrinks 
 - **OPEN for the floorplan (not placed here):** per-island on-package regulators (04A roster 41). Estimate: one tile at 300-375 W and ~0.5 V draws ~600-750 A; at C2VR 10 A/mm² that is ~60-75 mm2 of regulator per tile (~20-25% of the footprint).
 
 - **Frame-Time Lanes (Francis card, Dec 16 22:43 PH):** Dirac-source cells (04A roster 33) on the Xe5 front end and the V8 burst critical paths add about 6% area on those paths only. The per-tile total depends on how much logic those paths cover, which is not yet sized; it is a small fraction of the ~309 mm2 and is open for the next area pass.
+
+- **XMX5 16 per core (Francis card, Dec 16 23:14 PH):** ~+66-74 mm2 per tile (~+33-37 mm2 per 04A logic tier), net logic ~375-383 mm2 (~188-192 mm2 per tier). Basis in ai-pf-target.md; the XMX share of core logic (~20%) is an assumption.

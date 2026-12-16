@@ -293,3 +293,12 @@ These IDs are strengths, data points, pointers or Backed items. They are defined
 | CN-3, CN-4, CN-5 | `skus/connectivity-vs-real.md` |
 | SIO-1, SIO-4 | `skus/storage-io-per-sku.md` |
 | NC-5 | `skus/name-consistency-check.md` |
+
+## DK · Dock context vs SKU tiles (Dec 16 brief pass)
+
+| ID | Conflict | Side 1 | Side 2 | Brief |
+|---|---|---|---|---|
+| DK-1 | 4-tile part with no dock mode | X9-597HX ships 4× E1080 (SKU model) | overview AFFINITY: only Unleashed (docked) runs "All 4 tiles"; Performance = "1–2 tiles"; X9-597HX has no Unleashed figure | decisions/Q2 |
+| DK-2 | Adapter ceiling 175 vs 176 W | overview "On Adapter 15W – 175W envelope" | X9-599HKX Max Turbo Power 176 W | decisions/Q2 |
+| DK-3 | "Workstation" vs laptop in dock | Elementalist page "four E1080 tiles in a 2,000 W workstation" | overview/SKU pages: laptop + cooling/power-delivery dock | decisions/Q2 |
+| DK-4 | Unused GPU classes | `GPU_CLASS` 1–4 (E310 64, E390 88, E560 128, E390 96) exported, never used by buildModel; E390 listed twice | overview E310 6, E390 10, E560 12 cores | decisions/H1 |

@@ -81,6 +81,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Memory vs LLMs | `skus/memory-vs-llm.md` | largest model per family at FP4/FP8/FP16; X9 holds Kimi K3 2.8T in ZAM (R33); U9 holds DeepSeek-V3 |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | H1 evidence brief | `decisions/H1-gpu-lineup-evidence.md` | overview Arc ladder vs SKU-model tiles: side-by-side E and D tables, case for each, weak points, 4 ways to settle |
+| #2 evidence brief | `decisions/Q2-undocked-vs-docked-evidence.md` | V1's own battery/adapter/dock contexts and per-profile E1080 tile counts; 12 dock-capable SKUs; 4-tile X9-597HX has no dock mode |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

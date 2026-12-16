@@ -1,0 +1,18 @@
+Check r69 unit: 64 MB / 0.8 GB/s = 80.0 ms (r69 printed 78.1 = MiB/GiB mix; ~2-7 % diff, no verdict change)
+100 MB/s/core x8  64 MB Kache ring depth   80.0 ms  pre-trigger   7.2 frames
+100 MB/s/core x8  192 MB           depth  240.0 ms  pre-trigger  21.6 frames
+     ring for 7 pre-trigger frames, comp x1:     62 MB  (1.6 % of a 4 GB Kache)
+     ring for 7 pre-trigger frames, comp x2:     31 MB  (0.8 % of a 4 GB Kache)
+200 MB/s/core x8  64 MB Kache ring depth   40.0 ms  pre-trigger   3.6 frames
+200 MB/s/core x8  192 MB           depth  120.0 ms  pre-trigger  10.8 frames
+     ring for 7 pre-trigger frames, comp x1:    124 MB  (3.1 % of a 4 GB Kache)
+     ring for 7 pre-trigger frames, comp x2:     62 MB  (1.6 % of a 4 GB Kache)
+300 MB/s/core x8  64 MB Kache ring depth   26.7 ms  pre-trigger   2.4 frames
+300 MB/s/core x8  192 MB           depth   80.0 ms  pre-trigger   7.2 frames
+     ring for 7 pre-trigger frames, comp x1:    187 MB  (4.7 % of a 4 GB Kache)
+     ring for 7 pre-trigger frames, comp x2:     93 MB  (2.3 % of a 4 GB Kache)
+500 MB/s/core x8  64 MB Kache ring depth   16.0 ms  pre-trigger   1.4 frames
+500 MB/s/core x8  192 MB           depth   48.0 ms  pre-trigger   4.3 frames
+     ring for 7 pre-trigger frames, comp x1:    311 MB  (7.8 % of a 4 GB Kache)
+     ring for 7 pre-trigger frames, comp x2:    156 MB  (3.9 % of a 4 GB Kache)
+ZAM spill 4 GB/s write power: 38.4 mW; 16 GB holds 4.0 s

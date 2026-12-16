@@ -551,3 +551,6 @@ round103/108-C7-ASSUMPTION-AUDIT.md. Endurance check: retention-grade MRAM (10^6
 
 ## Round 104: ST4+ST5 assumption audit
 ST4 has a shipping precedent (Panther Lake hardware-accelerated BitLocker). Energy 0.3-3.5 pJ/b sweep: X9 0.12-1.34 W. New ST5 caveats: revoke escrowed recovery keys; issue the SED own crypto-erase. Confidence 0.9 kept. round104/109-ST4-ST5-ASSUMPTION-AUDIT.md
+
+## Round 105: DBG1 assumption audit
+PT rate is "hundreds of MB/s per core". At 300 MB/s the 64 MB ring holds ~2.4 frames before the trigger. Fix: rate-sized ring (64-192 MB, armed only, <=~5 % of Kache) or ZAM spill keeps ~7 frames. Impact 3.0 and confidence 0.9 kept. round105/110-DBG1-ASSUMPTION-AUDIT.md

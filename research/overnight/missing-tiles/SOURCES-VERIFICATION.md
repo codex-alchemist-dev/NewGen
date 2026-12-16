@@ -173,3 +173,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - IBM NVMe docs: sanitize crypto-erase action, format SES=2. No timing given.
 - Synopsys ultra-high-perf AES-XTS IP, CAST AES-XTS brief: multi-core throughput pattern. No pJ/bit given, so energy stays A.
 - NIST SP 800-88: crypto erase = Purge (standard, unchanged).
+
+## Round 105 (DBG1 audit)
+- perf-intel-pt(1) man page: "hundreds of megabytes per second per core"; TSC/MTC/CYC timing packets; snapshot mode overwrites older data. Verified (fetched).
+- Linux kernel CoreSight doc: CTI/CTM star topology, funnels of per-CPU ETMs, TMC-ETR link. Verified (fetched). No ETR buffer size stated.

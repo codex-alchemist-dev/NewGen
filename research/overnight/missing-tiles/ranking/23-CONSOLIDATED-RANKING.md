@@ -52,7 +52,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 4 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) + multichannel AEC via a Klangkerne reference tap (r57) | r8 | 2.0 | 6 | 0.5 | 0.9 | 3.60 | N |
 | 5 | TH1=tile-tech T4 | Virtual hotspot sensors (+ per-tier sensors if stacked) | r12 | 2.0 | 6 | 0.5 | 0.7 | 2.80 | M |
 | 6 | ST4+ST5(+B3) | Inline storage crypto keyed from PSM + one-command crypto-erase | r1,r10 | 3.0 | 6 | 1.0 | 0.9 | 2.70 | E |
-| 7 | DBG1 | Cross-tile trace hub with global FOveros timestamp; Jank Ledger trigger, selective capture | r13,r69 | 3.0 | 6 | 1.0 | 0.9 | 2.70 | E |
+| 7 | DBG1 | Cross-tile trace hub with global FOveros timestamp; Jank Ledger trigger, selective capture | r13,r69,r105 | 3.0 | 6 | 1.0 | 0.9 | 2.70 | E |
 | 8 | XB6 | Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose | r14 | 1.5 | 6 | 0.5 | 0.8 | 2.40 | N |
 | 9 | A3+MF1 | Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests | r1,r13 | 3.9 | 6 | 1.5 | 0.9 | 2.34 | E |
 | 10 | PW5+PH5 | Impedance fuel gauge + brownout current limit | r7,r11 | 3.0 | 5 | 1.0 | 0.9 | 2.25 | N |

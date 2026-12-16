@@ -42,3 +42,5 @@ Trade-off: the trigger fires only on frames the ledger flags. Jank too subtle fo
 - Georgia Tech ISTC-ARSA, "Intel PT Data at Rest: A Compression Experiment": https://istc-arsa.iisp.gatech.edu/intel-pt-data-at-rest-a-compression-experiment.html (no numeric ratio in the text)
 
 > **Update (round 84):** X9 has 376 cores (round 76), not 372; the 8-core selective capture is unchanged.
+
+> **Update (round 105):** PT runs at "hundreds of MB/s per core" (perf manual). At 300 MB/s the 64 MB ring holds ~2.4 frames before the trigger. Use a rate-sized ring (64-192 MB, only while armed) or ZAM spill to keep ~7 frames. See round105/110.

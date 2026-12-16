@@ -12,3 +12,5 @@ Only three scores change (`ranking/rank_all.py`, with a reason comment on each):
 In the value view, TH2 and B1 are now tied at 4.25 (before: 5.10 and 4.50). MF4 and AUD1 follow at 3.60. DBG1 rises from below 10 to #7 (2.70).
 
 **The top 5 doesn't change.** The value-view order is the same (TH2, B1, MF4, AUD1, then T4, merged), and the brief's judgment-based top 5 (B1, TH2, A3+MF1, G1, MF4) stands. The brief and HANDOFF are unchanged. The ranking file's value view was regenerated.
+
+> **Update (round 105):** ~7 frames holds at 100 MB/s per core. At real PT rates of hundreds of MB/s it needs a rate-sized 64-192 MB ring or ZAM spill. The impact of 3.0 is kept. See round105/110.

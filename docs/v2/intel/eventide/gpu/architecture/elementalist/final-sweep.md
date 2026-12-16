@@ -9,7 +9,7 @@ Francis: "Anything else in Xe5? RTU5? XMX5? Elementalist as a whole? Let's pin i
 - **Memory, fabric, compression, clocks, headlines:** complete.
 
 ## Two whole-GPU gaps found (checked against V1 Elementalist + Eventide: not present for the GPU)
-1. **GPU confidential computing** (grounded: NVIDIA Hopper/Blackwell/Rubin CC). Inline AES-XTS encryption on every ZAM and FOveros path leaving the tile, per-context keys, measured GPU firmware attested through the Eventide security tile (V1 already has silicon RoT, key vault and attestation there). Protects local AI models and user data in a shared pool. Cost: ~1% tile area, ~1-3% bandwidth overhead.
+1. **GPU confidential computing** (grounded: NVIDIA Hopper/Blackwell/Rubin CC). Inline AES-XTS encryption on every ZAM and FOveros path leaving the tile, per-context keys, measured GPU firmware attested through the Eventide security tile (V1 already has silicon RoT, key vault and attestation there). Protects local AI models and user data in a shared pool. Cost: ~1% tile area, ~1-3% bandwidth overhead. Node lock support (Dec 16, zero cost): fault-injection sensors with back-gate re-centring after a glitch, per-island regulators hiding per-island current, and FOveros receiver power/BER monitors flagging optical taps to the security tile.
 2. **Hardware GPU partitioning** (grounded: NVIDIA MIG, Intel SR-IOV). Hard partitions at tile and Xe5-cluster granularity, each with its own L3 slice, ZAM bandwidth share and fault isolation, so a workstation can run several VMs, users or AI-serving jobs with QoS. Cost: <1% area (mostly control).
 
 ## Area delta for the floorplan (E1080 tile baseline 359 mm2, coordinator Dec 15)

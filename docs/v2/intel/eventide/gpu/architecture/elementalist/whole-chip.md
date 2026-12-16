@@ -35,7 +35,7 @@ Dock budget at the same moment:
 - GPU, four tiles at 2.5 GHz: 1,200-1,500 W
 - CPU: 400-600 W at full Unleashed, shared under V8's rotating boost
 - ZAM: ~192 W at the DVFS operating point (CLOSED Dec 15: floorplan now models ~196 W at 20 TB/s, 1.2 pJ/bit)
-- Fabric: 10-80 W (attojoule stack)
+- Fabric: ~1-10 W (locked FOveros 2.0: 1 Pbps cap at ~9.7 fJ/bit; Dec 16, was 10-80 W)
 - NPUs, Kache, misc: ~100 W
 - Total: ~1.9-2.5 kW. It fits 2,000 W at the efficient end, and when the CPU and GPU do not both peak at once. That is what V1's Unleashed and V8 rotation already imply: a GPU-bound game does not also max every CPU core.
 - When both truly peak together (e.g. a CPU-heavy simulation plus a four-tile render), the arbiter trims whichever side has slack. In the worst case GPU clocks drop toward ~2.2 GHz for that phase.
@@ -45,3 +45,7 @@ FALLBACK: if the data-movement factors land at only ~1.3x (first estimate), four
 Unleashed +15% (2.9 GHz) on E1080: power grows ~1.4x for +15% clock (V and f together), so four tiles at 2.9 GHz would be ~1.7-2.1 kW for the GPU alone. That does not fit even with the efficiency route. It holds for one or two tiles.
 
 UPDATE (Francis, Dec 15): no fixed tile-count rule. HW Thread Director allocates the live budget per tile and per Xe5 slice (GPU Turbo Boost, Thermal Velocity Boost, favoured cores, V8 HyperBOOST bursts). Four tiles get a 2.5 GHz floor and climb to ~2.6-2.75 GHz when the CPU is light; one or two busy tiles reach ~2.9 GHz+. See clocks.md.
+
+## Node lock notes (Dec 16)
+- 04A's 0.08 energy/op holds only at the 0.35 V floor (04A README §3); the GPU base point sits near ~0.5 V (estimate, clocks pending Francis), so this route keeps its own N4-based 3.2x basis. The "near-threshold libraries" line is now backed by the 04A Vmin Ladder (0.25/0.30/0.35 V) and dual-Vt + dynamic back gate (roster 39, 40): low-occupancy slices, battery tiers and idle drop to those islands. No headline change.
+- Per-island regulator draw (~600-750 A per tile): open for the floorplan, see tile-area.md.

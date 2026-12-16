@@ -450,3 +450,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r180 C1(+H4) second pass:** NVIDIA Dynamo KVBM (a write-through, multi-tier KV cache) makes the lossless placement half production-precedented (A to G). No published multiplier exists, so 2.05x is still model-only. No re-rank. Proposed: write-through and reuse-gated, demoting retention-expired IGZO pages. Kache bandwidth is still Francis's call. Also see the r177-r179 summary. (round180/186-187)
 
 - **r181 XB4 second pass:** The DNG SDK already defines R/G/B/C/M/Y colour keys, so Hexa RAW interchange needs no new vocabulary (plane cap unverified). V1 α0 names "Hexa RAW" as a Log curve, so the path carries per-channel curve metadata. No re-rank. (round181/188)
+
+- **r182 PW3+PW4 second pass:** Bypass is no longer only app-triggered. OPPO/OnePlus all-scenario bypass (ColorOS 16) and ROG Ally plugged-in bypass + 24 h Instant Full-Charge exist (both NewGen lineage). None is load-predicted, so PW3 survives with a narrower novelty claim. No re-rank. (round182/189)

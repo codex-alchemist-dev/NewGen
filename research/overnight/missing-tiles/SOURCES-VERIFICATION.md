@@ -545,3 +545,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r181 (XB4)
 - Adobe DNG SDK dng_tag_values.h (AOSP mirror), https://android.googlesource.com/platform/external/dng_sdk/+/e26fa7d/source/dng_tag_values.h. Fetched. Used: ColorKeyCode Red 0 ... Yellow 5, White 6. No plane-cap constant in this file.
 - awaresystems CFAPlaneColor tag page. Fetched. Default 0,1,2 (RGB); count = ColorPlanes; no stated maximum. Not relied on.
+
+## r182 (PW3+PW4)
+- Notebookcheck, "All-scenario bypass charging coming to select OnePlus and Oppo devices" (Dec 8 2025), https://www.notebookcheck.net/All-scenario-bypass-charging-coming-to-select-OnePlus-and-Oppo-devices.1180580.0.html. Fetched. The page also carries an odd "Update: 2026-10-5" date.
+- ASUS ROG, "How to extend the battery life of your ROG Ally", https://rog.asus.com/lk/articles/guides/how-to-extend-the-battery-life-of-your-rog-ally/. Fetched; the tool paraphrased it, so it is not quoted verbatim.

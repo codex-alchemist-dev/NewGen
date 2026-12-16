@@ -42,3 +42,5 @@ Kept at **1.12** (rank 33). Strong precedent was already in the 0.9 confidence; 
 1. The PD controller exposes PPS/AVS setpoints to the PSM/LP Island fast enough for HWTD decisions (ms scale). A.
 2. A per-chassis model of charging heat (pump efficiency + pack impedance from the fuel gauge, see r106). A.
 3. Francis names an input standard for laptops (V1 says only "ADAPTER"). Open (PW1).
+
+> **Update (round 182):** The "all bypass is app-triggered" claim is outdated. OPPO/OnePlus all-scenario bypass (ColorOS 16, Dec 2025) and ROG Ally plugged-in bypass + Instant Full-Charge 24 h exist. Neither is load-predicted, so PW3's novelty is narrower but intact. No re-rank. See round182/189-PW3-PW4-SECOND-PASS.md.

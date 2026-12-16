@@ -163,3 +163,16 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 23:14 PH: XMX5 count (Francis card, relayed by coordinator)
 
 - **16 full-size XMX5 per Xe5 core (3,520 per E1080 tile), run wide-and-slow.** AI figures re-derived at the same XMX power: ~2.65 GHz at ~0.52 V in AI mode, ~305 PF FP4 dense / ~593 PF sparse on four tiles, ~+33-37 mm2 per logic tier (estimates). Recorded in `gpu/architecture/elementalist/ai-pf-target.md`, `headlines.md`, `xve.md`, `tile-area.md`. Exact wording: not recorded in the relay.
+
+## Dec 16 23:33 PH: Arc E- lineup naming (coordinator ruling on Francis's delegation)
+
+- Francis handed this call to the coordinator: "Idk. Both were done with AI help, so I must have missed it...... Youre much smarter than my past AIs, so ill give you a bit of steering wheel here." **Both V1 lineups are real parts.** Overview small dies keep their names (E770 48, E750 22, E580 18, E560 12, E390 10, E380 8, E310 6 cores). The SKU generator's cut-down E1080 tiles are renamed: E880 = 150 cores (was "E580"), E960 = 176 cores (was "E770"), E980 = 200 cores (kept). SKU pages keep V1 core counts; only clashing GPU names change. Recorded in `gpu/architecture/elementalist/sku-pass.md`.
+
+## Dec 16 23:34 PH: Arc E- small dies (Francis cards, relayed by coordinator)
+
+- **Clocks: the small dedicated dies (E770 to E310) keep V1's clocks as their docked base, and a laptop row is added.** Recorded in `gpu/architecture/elementalist/clocks.md`. Exact wording: not recorded in the relay.
+- **Stack: the small dedicated dies use one 04A logic tier on the 06E base with a scaled L3. The cut E1080 tiles (E880, E960, E980) keep the two-tier E1080 stack.** Recorded in `gpu/architecture/elementalist/sku-pass.md`. Exact wording: not recorded in the relay.
+
+## Dec 17 ~00:08 PH: Arc E- cut-tile names (Francis card, relayed by coordinator)
+
+- **E1070 = the 176-core cut E1080 tile (U5-555HX); E1060 = the 150-core cut E1080 tile (U3-535HX).** Replaces the coordinator's interim E960/E880 names. Recorded in `gpu/architecture/elementalist/clocks.md`, `sku-pass.md`, `die-plan.md`, `perf-compare.md`. Card: "Name the two cut-down E1080 parts E1070 and E1060?" Francis chose "E1070 and E1060".

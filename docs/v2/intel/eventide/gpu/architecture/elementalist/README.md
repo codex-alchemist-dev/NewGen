@@ -35,4 +35,7 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - [final-sweep.md](final-sweep.md): final sweep status, confidential computing + partitioning gaps, per-tile area delta
 - [gaming-extras.md](gaming-extras.md): Gaussian splat engine + L3 shading cache
 - [tile-area.md](tile-area.md): E1080 area re-optimisation (SRAM base die, register split): ~400 -> ~305 mm2
+- [die-plan.md](die-plan.md): proposed die and harvest plan for every Arc E GPU (not decided)
+- [perf-compare.md](perf-compare.md): every Arc E SKU vs NVIDIA, AMD, Apple, Qualcomm, perf and PPW ratios (draft)
+- [sku-pass.md](sku-pass.md): V2 across every Arc E- SKU (draft): cores, tiles, stack, clocks, FP4 TOPS, ZAM, power, battery; XMX5 leakage check
 - [v1-reconcile.md](v1-reconcile.md): full V1 read-through, V1 facts fixed (L2 12 MB, bin buffer, L0d, KPA), page corrections, surrounding-page edits

@@ -264,3 +264,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Hold Onto That Thought: Assessing KV Cache Compression On Reasoning: https://arxiv.org/html/2512.12008v1 (title only)
 - No Token Left Behind (MiKV): https://arxiv.org/pdf/2402.18096 (title only)
 - V1 grep: no KV mechanism; Tile/HNPU "full context windows"; no Kache TB/s
+
+## Round 124 (XB4)
+- PetaPixel, Sigma Is Finally Making Progress With Its Full Frame Foveon Sensor (Mar 2026): https://petapixel.com/2026/03/11/sigma-is-finally-making-progress-with-its-full-frame-foveon-sensor/ (fetched: 3 layers, Stage 2, noise problems)
+- GSMArena, Huawei teases spectral image sensor for Mate 70 series: https://m.gsmarena.com/huawei_teases_spectral_image_sensor_for_mate_70_series-news-65416.php (fetched: "Red Maple", colour accuracy, no channel count)
+- V1: Intel/Eventide/Tile/IPU (Bayer CFA, 8 stages incl. demosaic); Sony/ILCE-0 (6-layer Hexa BSI, "6-CH SPECTRAL DEMOSAIC")

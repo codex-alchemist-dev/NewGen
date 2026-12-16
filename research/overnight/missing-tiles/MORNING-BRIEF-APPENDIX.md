@@ -728,3 +728,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Areas corrected: G1 to ~4.5-5.5 mm², P1 to ~0.01-0.05 mm².
 - New rules: A2 smart-sensor passthrough, A9 signed camera firmware, TH4 tone-prominence target.
 - Three possible Francis questions: the G1 L6 band, an A9 hard-cut switch, and a TH4 fan tonality spec.
+
+## Round 166: PH1-Z second pass (round166/171-PH1-Z-SECOND-PASS.md)
+- The low-temperature 4× refresh factor is now grounded (Micron MR4 table).
+- NEW correction: LPDDR4X self-refresh at 25 °C costs the same for full and 1/8 array, so sleep SR is floor-dominated. A 10× refresh cut gives only 1.4-5.3×. "322 → 32 mW" also needs the periphery floor cut (06E base-die gating, proposed).
+- Confidence 0.7 → 0.6, value 2.10 → 1.80, rank 16 → 20. The top 10 is unchanged.

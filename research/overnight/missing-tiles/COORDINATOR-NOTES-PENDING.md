@@ -138,3 +138,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r164 P1 second pass: kept at 0.85 / rank 15. Area is corrected to ~0.01-0.05 mm² (CAST AES-GCM 7 nm: 27.6 k gates for 19.8 Gbps). One F-class engine covers PSM spills. The open question is still the MAC width (56-64 b recommended).
 
 - r165 ranks 11-15 second-pass summary (round165/170): no rank changes. Three possible new Francis questions: G1 L6 band; A9 hard-cut switch vs Ceraluminesium sealing; TH4 fan tonality spec (Noctua lineage). P1 MAC width already asked (r110).
+
+- r166 PH1-Z second pass: CORRECTION. Micron LPDDR4X IDD6 at 25 °C is identical for full and 1/8 array (0.40/0.90 mA), so sleep self-refresh is floor-dominated (~0.43 mW/GB typ), not refresh-dominated. A 10× refresh cut alone gives 1.4-5.3×. "322 → 32 mW" also needs the ZAM sleep floor cut to ≤~5 % via 06E base-die periphery gating (proposed; costs wake latency). Confidence 0.7 → 0.6, rank 16 → 20, top 10 unchanged. Relevant to the floorplan thread: its ZAM SR figure (0.161 W/stack) is likely mostly floor, so don't scale it linearly with refresh rate.

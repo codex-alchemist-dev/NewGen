@@ -29,3 +29,5 @@ Research only; everything here is proposed. Sources: round7 (PH1), round20/31 (P
 - RAIDR, Liu et al., ISCA 2012 (CMU PDL abstract).
 - Micron MT53E1G32D2FW LPDDR4 datasheet (MR4 table titles only).
 - Floorplan memory (round 14 ZAM SR 0.161 W/stack), round 86 (IGZO refresh + scrub).
+
+> **Update (round 166):** #3 is grounded. The Micron MR4 table lists 4x/2x refresh at low temperature, and note 1 says "longer (2x, 4x) refresh interval at lower temperatures". There is also a NEW correction. LPDDR4X IDD6 at 25 °C is identical for full and 1/8 array, so sleep SR is floor-dominated, and 10× fewer refreshes gives 1.4-5.3× unless the floor is also cut (06E base-die periphery gating, proposed). Confidence 0.7 → 0.6. See round166/171.

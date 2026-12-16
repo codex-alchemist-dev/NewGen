@@ -484,3 +484,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r165 ranks 11-15 second-pass summary
 - No new sources (collects r160-r164).
+
+## r166 PH1-Z second pass
+- Micron 200b auto LPDDR4/4X datasheet Rev. F 12/2020 (MT53E1G32D2FW): https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7180/MT53E1G32D2FW.pdf (downloaded + pdftotext; Table 32 MR4 OP[2:0] 4x/2x/1x/0.5x/0.25x with note 1 "longer (2x, 4x) refresh interval at lower temperatures"; Table 10 LPDDR4X IDD6: 25 C typ 0.40/0.90 mA identical full vs 1/8 array, 95 C max VDD2 28 vs 10 mA). G.
+- Kept elementalist/targets.md 06E-M cells + 06E base-die periphery + "never gated" (read-only git show origin/v2-docs).

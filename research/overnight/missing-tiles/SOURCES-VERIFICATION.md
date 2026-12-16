@@ -702,3 +702,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 224 (ST3 third pass)
 - Windows Latest, Windows 11 adaptive hibernate policy (2026-08-08): https://windowslatest.com/2026/08/08/windows-11-users-were-right-about-modern-standby-and-microsoft-is-fixing-it-with-hibernation
+
+## Round 225 (P2 third pass)
+- Microsoft Learn, Windows Hello Enhanced Sign-in Security (updated 2026-02-19): https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/windows-hello-enhanced-sign-in-security

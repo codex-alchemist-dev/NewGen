@@ -1,5 +1,7 @@
 # Round 170: P2 second pass (secure biometric mode on LPNPU)
 
+> **Update (round 225):** Third pass: Windows ESS (MS Learn, Feb 2026) runs the face match as VBS code, no NPU path. P2 default = PSM-owned LPNPU match returning a signed result to VBS. Rank 22 unchanged (round225/248).
+
 Research only; everything here is proposed. Francis decides. P2 is rank 21 (value 1.70, confidence 0.85, status E). It extends V1's PSM "Windows Hello Hardware Root" (credentials bound to Pluton).
 - **First audit (r116, round116/121):** grounded P2 on Apple's Secure Neural Engine portion, Windows Hello ESS and Qualcomm SPU. It also added the time-shared-LPNPU scrub requirement.
 - **Numbers re-checked across:** r5, r108 (A9 boundary), r116 and r162.

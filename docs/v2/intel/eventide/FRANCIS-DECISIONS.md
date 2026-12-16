@@ -40,6 +40,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
 
+## Dec 16 20:05 PH: aged-island fix for 06E (Francis picked "Both" on a card, relayed by coordinator 12:06 UTC)
+
+- **Back-bias re-tune first, Vmin Ladder step-up as fallback.** A thin buried bias layer under each 06E island, like 04A's dynamic back gate, re-tunes threshold on aged islands. The step-up applies only when re-tuning runs out of range. Detail: nodes/06E/RELIABILITY.md fix 0; nodes/06E/ELECTRICAL.md §7c. Open: bias-layer sizing and range (Ioff moves about 180× per 100 mV).
+
 ## Dec 16 19:46 PH: 30-year reliability target for 06E (Francis-decided on a card, relayed by coordinator 11:47 UTC)
 
 - **30 years at use conditions, floor 20 years, ≤0.1% cumulative failure** (3.8 FIT chip-wide; 06E share 1.2 FIT). Margin designed in; idle self-healing; ageing monitors feeding HWTD and the ladders, at zero runtime performance or efficiency cost. Fixes: in-poor IGZO channel for the 2T0C tiers; Vmin-drift ladder step. Fencing: HWTD fences only on real failure; twins and replaceable tiles on edge choke points, not 06E compute or memory. Detail: nodes/06E/RELIABILITY.md. Open for Francis: whether the ladder step is rare (aged islands only) or fixed at design time, since a step to 0.30 V costs 2.25× energy per switch on that island.

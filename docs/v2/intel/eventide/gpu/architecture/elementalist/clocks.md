@@ -34,7 +34,6 @@ Definitions (Intel CPU-style, applied to Elementalist):
 | E390 | 10 | 2.3 GHz | 2.9 GHz | 3.2 GHz | 3.6 GHz | 3.8 GHz | 5.8 GHz |
 | E380 | 8 | 2.2 GHz | 2.8 GHz | 3.1 GHz | 3.5 GHz | 3.7 GHz | 5.6 GHz |
 | E310 | 6 | 2.1 GHz | 2.7 GHz | 3.0 GHz | 3.4 GHz | 3.6 GHz | 5.4 GHz |
-| E980 (cut E1080 tile) | 200 | see laptop table | 2.6 GHz | ~2.85 GHz | 3.9 GHz | 4.1 GHz | 6.0 GHz |
 | E960 (cut E1080 tile) | 176 | see laptop table | 2.7 GHz | ~2.95 GHz | 3.8 GHz | 4.0 GHz | 5.8 GHz |
 | E880 (cut E1080 tile) | 150 | see laptop table | 2.8 GHz | ~3.05 GHz | 3.7 GHz | 3.9 GHz | 5.6 GHz |
 
@@ -49,7 +48,6 @@ A laptop or battery base never exceeds the docked base.
 | SKU | Cores | Docked base | Laptop base (GPU W) | Battery base (15 W) |
 |---|---|---|---|---|
 | E1080 (1 tile, U9 HX) | 220 | 2.5 GHz | ~0.8 GHz (25 W) | ~0.6 GHz |
-| E980 | 200 | 2.6 GHz | ~0.85 GHz (25 W) | ~0.65 GHz |
 | E960 | 176 | 2.7 GHz | ~0.9 GHz (25 W) | ~0.7 GHz |
 | E880 | 150 | 2.8 GHz | ~1.0 GHz (25 W) | ~0.75 GHz |
 | E770 | 48 | 3.3 GHz | ~1.95 GHz (35 W) | ~1.4 GHz |

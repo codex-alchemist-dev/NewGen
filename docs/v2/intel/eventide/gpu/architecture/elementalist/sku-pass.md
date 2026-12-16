@@ -46,7 +46,6 @@ Other V1 conflicts that touch the GPU:
 | E1080 x4 (880) | X9-597HX, X9-599HKX | 4 | 2.5 | 306 / 593 PF | 1,200–1,500 | 1,460–1,820 | 440–550 | 8 / ~42 TB/s | 0.14 |
 | E1080 x2 (440) | X9-598HK, X7-577HX/579HKX | 2 | 2.5 | 153 / 297 PF | 600–750 | 730–910 | 220–280 | 8 (X9) or 6 (X7) | 0.27 (X9) / 0.21 (X7) |
 | E1080 x1 (220) | U9-595HX, X7-578HK | 1 | 2.5 | 76 / 148 PF | 300–375 | 360–460 | 110–140 | 6 / ~31 TB/s | 0.41 |
-| E980 (200, cut E1080 tile) | U7-575HX | 1 (cut) | none in sheet | 69 / 135 PF | 270–340 at 2.5 | 330–410 | 100–125 | 4 (mid) / ~21 TB/s | 0.30 |
 | E960 (176, cut E1080 tile; was generator "E770") | U5-555HX | 1 (cut) | 3.3 (lineup) | 62 / 120 PF | 660–825 at 3.3 | 290–360 | 90–110 | 4 / ~21 TB/s | 0.34 |
 | E880 (150, cut E1080 tile; was generator "E580") | U3-535HX | 1 (cut) | 3.1 (lineup) | 53 / 102 PF | 440–550 at 3.1 | 250–310 | 75–95 | 2 (low-U) / ~10.5 TB/s | 0.20 |
 | E770 (48) | none | own die | 3.3 | 17 / 33 PF | 180–225 | 80–100 | 24–30 | host-dependent | 4 stacks: 1.24 |
@@ -84,7 +83,7 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
 1. ~~Which lineup is canon~~ SETTLED: both (ruling in §1). E880/E960/E980 clocks need rows (they previously borrowed the small dies' 3.1/3.3 GHz).
 2. ~~Small-SKU clocks~~ SETTLED (Francis card, Dec 16 23:34 PH): V1 clocks are the docked base, and laptop and battery rows are added (clocks.md). The E880/E960/E980 clocks are a coordinator ruling.
 3. ~~Small-SKU stack~~ SETTLED (Francis card, Dec 16 23:34 PH): the small dedicated dies use one 04A logic tier on the 06E base with a scaled L3. The cut E1080 tiles (E880, E960, E980) keep the two-tier E1080 stack.
-4. E980: add it to the lineup and clock sheet, or rename U7-575HX's GPU?
+4. ~~E980~~ DROPPED (Francis, Dec 16 23:35 PH: "i chose to go for 10 instead of 9 so we have the glorious 1080"). The 200-core cut is retired. Open: U7-575HX needs another GPU. Names for the 150- and 176-core cuts are pending (E880/E960 withdrawn; coordinator proposes E1060/E1070, awaiting Francis).
 5. Which ZAM stack count does each Elementalist host get (I9 has no ZAM in V1)?
 
 ## 5. Leakage on the added XMX5 area (coordinator add-on, Dec 16): CLOSED

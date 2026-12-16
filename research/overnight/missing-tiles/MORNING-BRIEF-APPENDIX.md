@@ -1123,3 +1123,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r327 (H2 LPDDR6-PIM in MC, rank 49): JEDEC LPDDR6-PIM still "nearing completion" (Apr and Jun 2026); no publication found. H2 = external-RAM counterpart of C5 on the kept third controller. Trade-off: only Atom/i500-class SKUs gain, and only with PIM parts fitted. v2-docs: Elementalist V2 LOCKED (4317751). No re-score. round327/363-FRESH-H2.md
 
 - r328 (A4+PW2 48 V GaN input, rank 50): the kept per-island regulators are "fed from a higher-voltage low-current rail" without naming it; A4+PW2 is that stage. 2026 GaN chains (Navitas/NVIDIA 800 V->6 V, Innoscience, onsemi, Infineon vertical modules) ground it. Trade-off: only pays off at 2 kW docked. v2-docs f6a274c (GPU hero line). No re-score. round328/364-FRESH-A4-PW2.md
+
+- r329 (XB2 display-stream AV2, rank 51): AV2 1.0 is out and hardware decoders exist (Chips&Media, Allegro), but still no AV2 hardware encoder IP. XB2 (panel-link encode at 870-1,200 Hz) stays low confidence; DSC-class compression is the lower-latency alternative. v2-docs moved to b0c9d49 (CPU-core V2 notes only). No re-score. round329/365-FRESH-XB2.md

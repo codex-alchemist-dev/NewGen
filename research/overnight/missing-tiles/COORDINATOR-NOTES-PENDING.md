@@ -429,3 +429,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r326: C4 freshness: kept 64G PHY covers CXL 3.0; CXL 4.0 = roster change. v2-docs new commit be33821 (Elementalist SKU pass, E1070/E1060 names) - no tile impact; watch base now be33821. No re-score.
 - r327: H2 freshness: LPDDR6-PIM still nearing completion; no re-score. v2-docs 4317751 Elementalist V2 LOCKED (GPU only); watch base now 4317751.
 - r328: A4+PW2 freshness: names the kept regulators' 'higher-voltage rail'; 2026 GaN chains ground it; 2 kW-only payoff. v2-docs f6a274c Elementalist hero line; watch base now f6a274c. No re-score.
+- r329: XB2 freshness: AV2 released, decoders only, no HW encoder IP. v2-docs 10 CPU-core V2 note commits to b0c9d49 (no tile decisions); watch base now b0c9d49. No re-score.

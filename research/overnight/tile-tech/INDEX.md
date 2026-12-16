@@ -40,7 +40,7 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 16, the route to V1's 0.8 W reading-on-the-train** (dossiers/R16-round16.md, C75): R15-1 TD + R4-4 retention + LPNPU/IPU retention bring it to ~0.41 W, which makes V1's 0.8 W true with ~0.4 W to spare, provided Druid is power-cut as the TD page says. The line-by-line sum of the individual V1 tile figures is ~4.6 W.
 
-**Round 18 second pass + cross-check** (dossiers/R18-round18.md, C76-C77): new items R18-1 GNA VAD-gated mics and R18-2 Schedule-Ahead Warmup; R18-3 Druid Snapshot Resume is context for question 9 only. Checked against missing-tiles r36-49: R5-3/A2, R15-1/A2, C7/L1/K4, the Q15/Q16/Q18 links and all merges are consistent.
+**Round 18 second pass + cross-check** (dossiers/R18-round18.md, C76-C77): new item R18-1 GNA VAD-gated mics (R18-2 withdrawn: V1 already has cache pre-warming); R18-3 Druid Snapshot Resume is context for question 9 only. Checked against missing-tiles r36-49: R5-3/A2, R15-1/A2, C7/L1/K4, the Q15/Q16/Q18 links and all merges are consistent.
 
 **Round 19 Balanced 55 W** (dossiers/R19-round19.md, C78, HotSpot): peak 51.7 °C, so Balanced is power-limited. IVR bypass, R10-1 and Lane Dimmer together free ~10.7 W (19%) for compute.
 
@@ -54,7 +54,7 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 25 per family** (dossiers/R25-round25.md, C83; same basis as missing-tiles r70-r76): the X9 sets the retention spec (≥5.9×). U9-594H, not X9, is the tightest Efficiency case: ZAM is 53% of its 2.5 W even with R10-1, so R11-1/R12-1 (power-down states inside powered stacks, never gating; Q7 is Francis's call) matter most there. R10-1 is needed on every ZAM SKU. R4-5, R2-ZAM-1 and A1 apply to X9/X7/Xeon only.
 
-**Round 26 Xeon** (dossiers/R26-round26.md, C84): the HWTD checks hold at V1's 376 cores. Cross-socket moves can't meet <100 ns over UPI, so R26-1 keeps decisions socket-local, with coarse cross-socket balancing.
+**Round 26 Xeon** (dossiers/R26-round26.md, C84): the HWTD checks hold at V1's 376 cores. R26-1 is how a 1S-8S Xeon keeps V1's "<100ns Decision Latency": every decision stays socket-local, and cross-socket balancing runs at a 0.1-1 ms grain (an addition).
 
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
@@ -109,7 +109,6 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | R13-2 | FOveros 2.0 | Near-threshold comb: pump held just above Kerr threshold while skeleton lines carry traffic; fabric ~0.31 → ~0.03 W | Differs from F5 (seed only, no traffic) | S | C71 | battery |
 | R15-1 | HWTD | Event-driven root director: directors clock-gated between events (0.6% busy at light load), others in retention; V1 2-3 W -> root 31-50 mW, root + tile director 60-100 mW; wake <2 ns | Builds on decided director cores; V1 TD '~2-3W Typical' is the baseline | G/S | C73 | battery |
 | R18-1 | GNA 5.0 | VAD-gated mic array: 1 low-power mic + analog VAD, others wake in ms with 200 ms pre-roll; 2.4 → 0.26 mW | Extends V1 GNA (V1 has no mic-array power policy) | G | C76 | battery |
-| R18-2 | Kache + HWTD | Schedule-Ahead Warmup: director streams the next thread's working set into Kache hot tier before the switch (51-205 µs stall → 1-4 µs) | Extends V1 TD + Kache | G/S | C76 | both |
 | R21-1 | HWTD | Director deep sleep: when nothing is runnable, director state in 06E FE NV flops, core off, µW wake controller (RTC + IRQ) wakes it in ~1-10 µs; ~33 µW avg (0.3% of phone PH1 10 mW); X9 lid-closed root 31-50 → ~0.03 mW | Policy on decided director cores; below R15-1 | G/S | C80 | battery |
 | R26-1 | HWTD (Xeon) | Socket-local <100 ns decisions; root directors swap load summaries over UPI every ~0.1-1 ms and migrate across sockets only at that grain (~80 MB/s, <0.1% of a link) | V1 Xeon 1S-8S; builds on decided directors | G | C84 | Xeon |
 | (R18-3) | Druid | CONTEXT ONLY, not a proposal (Druid design is Francis's): Snapshot Resume to weigh under question 9. Power-cut with context in Kache IGZO, resume 0.07-0.27 ms; refresh while cut 0.05-0.64 mW at 1/s (IGZO holds ~s) | Context for hub '3W floor' vs TD 'power-cut' | S | C76 | battery |
@@ -142,6 +141,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | F5 | FOveros 2.0 | Comb standby seed (touches 0.5 W battery floor) | Question for Francis | S | C64 | battery |
 
 ## Already covered by V1 or decided V2 work: NOT proposed (do not re-propose)
+- R18-2 "Schedule-Ahead Warmup" (withdrawn): V1 TD page already has "proactive core preparation : frequency scaling, voltage adjustment, and cache pre-warming before threads become runnable". C76's numbers (51-205 µs cold stall vs 1-4 µs warmed) only size V1's feature for Kache.
 - Using the idle iGPU's RTU for audio. V1 Sonoral rejected it on the record.
 - Tile sleep/wake through HWTD (V1). Media/background/always-on sensing (V1). Model weights cached in the bLLC (V1 Kache "AI model inference").
 - Photogrammetry HRTF personalisation (V1 debt 03 mitigation).

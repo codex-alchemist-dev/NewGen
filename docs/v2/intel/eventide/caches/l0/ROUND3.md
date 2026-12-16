@@ -7,9 +7,9 @@ Round 3 proposals for the L0. Speed items (H1–H7) are for UHP and DP. Efficien
 | # | Technology | Core | V1 / kept-V2 check | Flag |
 |---|---|---|---|---|
 | H1 | L0 arrays on a stacked SRAM tier above or below the decoders | UHP, DP | New | Ruled (proposed): SRAM-tier form under R2. Logic-on-logic parked |
-| H2 | Frame-Time Lanes on the L0 read path | UHP | Roster 33 used on V8 burst paths (decided) | Card to Francis: extends a decided item, about 6% area on those paths |
+| H2 | Frame-Time Lanes on the L0 read path | UHP, DP | Extends the Dec 16 Frame-Time Lanes decision | Decided (Francis, Dec 17): about 6% area on those paths |
 | H3 | Wave-pipelined L0 array, two accesses per cycle | UHP, DP | New | Timing margin; needs a circuit check |
-| H4 | Dual-path fetch on low-confidence branches | DP (idle fetch slots only) | New; related to kept LNEC ahead prediction | Card to Francis: extra fetch energy |
+| H4 | Dual-path fetch on low-confidence branches | DP (idle fetch slots only) | New; related to kept LNEC ahead prediction | Decided (Francis, Dec 17): HWTD-gated, idle slots only |
 | H5 | Fused macro-ops stored at fill | UHP, DP | New (no CPU page mentions macro-fusion) | Interacts with the µOP lines in Q1 |
 | H6 | Second read port at core clock (replaces double-pump) | DP | New | Ruled (proposed) |
 | H7 | Fetch-directed prefetch from the predictor | UHP, DP | Extends kept ahead prediction; distinct from I3 and Q6 (confirmed) | Prefetch energy |
@@ -34,7 +34,7 @@ Round 3 proposals for the L0. Speed items (H1–H7) are for UHP and DP. Efficien
 - **Benefit.** Faster L0 read on the critical path. Roster item 33 states the lane cells reach 6.5 GHz on P-core critical paths.
 - **Cost.** About 6% added area on the paths where the cells sit. Lane leakage is about 5–15% of core leakage.
 - **Precedent.** Roster item 33 (Dirac-source injection) and the Elementalist use on the V8 burst paths.
-- **Card to Francis.** The coordinator takes H2 to Francis as a card.
+- **Decided (Francis, Dec 17).** Yes, on the L0 read path of UHP and DP, about 6% area on those paths. This extends his Dec 16 Frame-Time Lanes decision.
 - **Check.** Francis's decision places Frame-Time Lanes on the Xe5 front end and the V8 burst critical paths (FRANCIS-DECISIONS, Dec 16). The L0 read on UHP is on the V8 burst path, so H2 fits inside that decision. It still extends the decided item to a new block, so it is flagged for Francis.
 
 ### H3. Wave-pipelined L0 array
@@ -48,7 +48,7 @@ Round 3 proposals for the L0. Speed items (H1–H7) are for UHP and DP. Efficien
 - **Benefit.** Removes the mispredict bubble on hard-to-predict branches.
 - **Cost.** Extra L0 reads and fetch energy on every low-confidence branch. The benefit depends on how many of those branches are hard to predict.
 - **Precedent.** Selective eager and dual-path execution: Klauser et al., polypath (ISCA 1998); Heil and Smith, dual-path instruction processing (1996); confidence estimation, Jacobsen, Rotenberg and Smith (MICRO 1996).
-- **Card to Francis.** The coordinator takes H4 to Francis as a card.
+- **Decided (Francis, Dec 17).** Yes: HWTD-gated, idle fetch slots only.
 - **Check.** Not in V1. Related to the kept LNEC ahead prediction, but a different mechanism.
 
 ### H5. Fused macro-ops stored at fill
@@ -105,7 +105,6 @@ Round 3 proposals for the L0. Speed items (H1–H7) are for UHP and DP. Efficien
 
 ## Open items
 
-- H2 and H4: cards to Francis.
 - H1 logic-on-logic form: parked until process work settles.
 
 ## Sources

@@ -156,3 +156,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r173 ST3 second pass: knock-on from r166. Overnight hibernation is routine on 1-2 TB SKUs unless the ZAM sleep floor is gated (2 TB = 0.19-0.94 W, so a 1 Wh reserve lasts 1-5 h). Proposed trigger: hibernate after N h of standby or at the reserve, whichever comes first. Impact 2.0 → 2.5, value 1.75. This ties to the PH1-Z gating vs resume question (r171).
 
 - r174 B5 second pass: confidence 0.9 → 0.85. iSIM silicon is certified (2023), but there is no named consumer phone and ~0.8 M devices in 2024, mostly IoT (1GLOBAL, a biased source). Proposed: dual-format profiles (iSIM/eSIM) from the PSM TRE, plus an optional eUICC footprint for operators who refuse iSIM. Top 10 unchanged.
+
+- r175 PH3+TH3 second pass: TS1 48 °C for >1 min contact is now grounded (UL brief); 43 °C long contact is still A. Proposed: the Ceraluminesium shell uses metal-class touch limits, because sapphire's high conductivity makes it feel like metal. That costs ~9-17 K of short-contact headroom versus plastic. The value is unchanged.

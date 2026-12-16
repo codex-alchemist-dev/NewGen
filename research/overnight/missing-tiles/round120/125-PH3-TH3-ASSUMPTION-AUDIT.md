@@ -43,3 +43,5 @@ Kept at **1.33** (rank 25). Precedent raises grounding but removes novelty; the 
 1. OEMs supply an RC skin model per chassis (exists today in DTT tables). G.
 2. HWTD exposes a forecast-seconds headroom value to the OS. S.
 3. TS1 class values confirmed from the full IEC 62368-1 Table 38. A.
+
+> **Update (round 175):** TS1 is partly grounded. The UL brief gives > 1 min = 48 °C for both metal and plastic, and 10 s-1 min = 51 °C for metal vs 60 °C for plastic. 43 °C long contact is still A. Proposed: use metal-class limits for the Ceraluminesium sapphire shell (high conductivity). See round175/180.

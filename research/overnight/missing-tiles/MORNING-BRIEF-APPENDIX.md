@@ -769,3 +769,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 174: B5 second pass (round174/179-B5-SECOND-PASS.md)
 - The silicon is proven, but consumer-phone iSIM isn't: ~0.8 M devices in 2024, mostly IoT, and no named phone. Confidence 0.9 → 0.85, value 1.35 → 1.28.
 - Proposed: the PSM TRE presents iSIM or eSIM profiles, with an optional eUICC footprint where operators require it.
+
+## Round 175: PH3+TH3 second pass (round175/180-PH3-TH3-SECOND-PASS.md)
+- Value 1.33 and rank 24 are unchanged.
+- The TS1 limit is now grounded: 48 °C for contact over 1 min, on any material (UL brief). 43 °C for long contact is still an assumption.
+- Proposed rule: treat the Ceraluminesium sapphire shell as metal-class. For 10 s-1 min contact that gives 51 °C, versus 60 °C for plastic.

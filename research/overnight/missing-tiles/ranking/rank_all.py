@@ -64,7 +64,7 @@ rows=[
 ("XB2","Display-stream AV2 encoder for XCD-LED (link question open)","r14",2.5,4,2.0,0.6),
 ("XB4","Hexa RAW 6-channel path in IPU 8.2 (alpha0)","r14",2.0,5,1.0,0.7),
 ("XB6","Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose","r14",1.5,6,0.5,0.85),  # r107: 0.8->0.85 (Qualcomm XPAN ships 96/24 lossless Wi-Fi headset audio; sub-2 ms stays S)
-("PH1-Z","Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20)","r7,r20",3.0,3,0.5,0.6),
+("PH1-Z","Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20)","r7,r20",3.0,3,0.5,0.7),  # r114: 0.6->0.7 (10x = low-temp refresh scaling x RAIDR-class binning; VRT needs ECC scrub)
 # withdrawn r18: ("XB7","Ruby-lifetime chassis thermometer","r14",0.8,3,1.0,0.4),
 ]
 # v2-docs cross-check (Dec 16, read-only): N = new, E = extends a kept V2 decision, D = already decided (dropped from ranking)

@@ -1,0 +1,6 @@
+r14 floorplan ZAM SR: 0.629 mW/GB -> 512 GB 322 mW, 2 TB 1.29 W  (r20: 322 mW / 1.29 W)
+512 GB JEDEC 1x                              :  322.0 mW, 4.83 Wh per 15 h night
+512 GB TCSR low-temp 4x (A: LPDDR MR4 class) :   80.5 mW, 1.21 Wh per 15 h night
+512 GB PH1-Z target 10x                      :   32.2 mW, 0.48 Wh per 15 h night
+10x = 4x (TCSR, spec mechanism) x 2.5x (cell/weak-row handling, S). RAIDR: 74.6 % fewer refreshes = 3.9x via weak-row binning (G).
+Combined spec TCSR 4x x RAIDR-class 3.9x = ~15.6x (A) -> 10x reachable without a new cell if both apply.

@@ -215,3 +215,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 113 (CAM3-4 audit)
 - Wikipedia "Advanced Professional Video": royalty-free, intra-only, 10-16-bit, Android 16, Galaxy S26, FFmpeg, Resolve 20.2, RFC 9924 listed. Fetched (secondary; the IETF draft-lim-apv is the primary, not read).
 - Sony Xperia 1 VI feature page: S-Cinetone named; S-Log3 / log / 10-bit not mentioned. Verified (fetched).
+
+## Round 114 (PH1-Z audit)
+- RAIDR (Liu et al., ISCA 2012), CMU PDL abstract: 74.6 % refresh reduction, 16.1 % DRAM power reduction, leaky rows refreshed normally. Verified (fetched).
+- Micron LPDDR4 datasheet: MR4 table titles found; entries not loaded. The 4× low-temperature factor is A.

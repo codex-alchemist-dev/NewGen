@@ -26,3 +26,6 @@ D1 audit. V1 has ROD ("to zero" when static) and Full VRR with per-display VRR c
 
 ## Round 113
 CAM3-4 audit. V1 BionzXR already has ProRes ("First Non-Apple ProRes") and ProRes RAW, with no APV and no log curve on any Intel page. APV (royalty-free, intra-only, 10-16-bit) is in Android 16 and Galaxy S26 (Wikipedia; RFC 9924 listed). Reframed: CAM4's value is Android interchange plus royalty-free licensing, since ProRes already fills the mezzanine role. CAM3: the Xperia 1 VI page names S-Cinetone, not S-Log3, so the proposal becomes a preset pair S-Log3 + S-Cinetone (LUTs). Value 1.80 kept.
+
+## Round 114
+PH1-Z audit. Round 20's 322 mW (512 GB) and 1.29 W (2 TB) match the floorplan's 0.161 W per 256 GB stack exactly. The 10× requirement now splits into LPDDR-style low-temperature refresh scaling (~4×, A) times retention-aware binning (RAIDR: 74.6 % fewer refreshes, G), ~15× in total, so the kept 06E-M cells' longer retention becomes margin rather than a must. New requirement from the IGZO lesson: an ECC scrub on sleep entry and exit, because VRT cells flip and refresh keeps the flip. Confidence 0.6 -> 0.7, value 1.80 -> 2.10.

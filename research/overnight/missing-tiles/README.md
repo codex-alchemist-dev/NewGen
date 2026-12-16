@@ -234,3 +234,6 @@ V1 has ROD (zero refresh when static) and Full VRR, but no slow-content policy. 
 
 ## Round 113: CAM3-4 assumption audit
 V1 has ProRes/ProRes RAW but no APV and no log curve. APV is royalty-free and intra, in Android 16 and Galaxy S26. Its value is Android interchange, not a new capability. S-Log3 on Sony phones is not confirmed (the Xperia page names S-Cinetone), so the preset becomes the pair S-Log3 + S-Cinetone. Confidence 0.9, value 1.80 kept. round113/118-CAM3-4-ASSUMPTION-AUDIT.md
+
+## Round 114: PH1-Z assumption audit
+322 mW per 512 GB matches the floorplan's 0.161 W per stack. The 10× now splits into low-temperature refresh scaling (~4×) times RAIDR-class binning (~3.9×), so 06E-M retention is margin. New: ECC scrub on sleep entry/exit (VRT). Confidence 0.6 -> 0.7, value 2.10. round114/119-PH1-Z-ASSUMPTION-AUDIT.md

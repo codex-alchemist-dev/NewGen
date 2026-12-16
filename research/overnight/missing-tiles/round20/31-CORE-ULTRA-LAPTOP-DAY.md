@@ -43,3 +43,5 @@ LLM energy per token (8B INT4, 32k context): V1 52.7 mJ → +H1 43.1 → +C1 42.
 - The ZAM self-refresh per GB (0.63 mW/GB, scaled from the floorplan's X9 stack figure) holds at 512 GB. LPDDR is ~0.3 mW/GB, for comparison (round 7 assumption).
 - The OS keeps its live set under ~32 GB in sleep (A), and the memory controller can map live pages onto a few arrays.
 - Display, radio and on-battery build/game watts are assumptions. They change the totals, not the ranking.
+
+> **Update (round 114):** PH1-Z's 10× no longer rests only on 06E-M retention. Low-temperature refresh scaling (LPDDR MR4 class, ~4×, A) times retention-aware binning (RAIDR: 74.6 % fewer refreshes, G) gives ~15×, so 06E-M retention is margin. New requirement: an ECC scrub on sleep entry and exit (VRT cells; refresh keeps flips, the r86 lesson). Confidence 0.6 -> 0.7. See round114/119.

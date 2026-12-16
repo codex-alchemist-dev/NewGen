@@ -1,0 +1,12 @@
+1 A4 chain: loss 114 W, input 44.0 A at 48 V, Tj 98.6 C, margin 6.4 K
+2 B1: 656 G lines/s, extra ZAM traffic 0 B/s (tags in ECC bits), compare power 66 mW = 0.016 % of ZAM 410 W
+  Kache must carry tags too: 3.1 % of capacity unless Kache ECC holds them
+3 MF1: 370 scans/day (one per 234 s), throughput cost 2.3 ppm, UHP scans/day 8.0
+  a 200 ms hold vs an 8-40 ms V8 window: 5-25x longer -> never scan an armed UHP core
+4 TH2 no A4 loss: abort if R > 0.0074 K/W = 3.2x nominal
+4 TH2 with A4 loss: abort if R > 0.0055 K/W = 2.4x nominal
+  ramp step  176 W: nominal dT 0.40 K, a +50 % fault shows as 0.20 K
+  ramp step  500 W: nominal dT 1.15 K, a +50 % fault shows as 0.57 K
+  ramp step 1000 W: nominal dT 2.30 K, a +50 % fault shows as 1.15 K
+  ramp step 2000 W: nominal dT 4.60 K, a +50 % fault shows as 2.30 K
+5 DBG1: ring holds 8.4 ms of trace; photonic energy 0.64 mW (10 fJ/bit)

@@ -352,3 +352,11 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 ## Round 60: "Start here" set as one package (round60/65-START-HERE-PACKAGE-LOOP.md)
 - One real conflict: A3's margin agents polled every ~1 ms would wake a director 1,000×/s, about 5 mW or half of the phone's 10 mW standby, and would break tile-tech R4-4's root-only rule. Rule: agents are read only while their tile is powered.
 - MF1 scans only on the charger or in active use; TH2 measures natural load steps and never injects a ping in standby or on phones. With these rules, the set adds only A2's ~0.05 mW to standby.
+
+## Round 61: dock case (2 kW) for the "Start here" set
+No new heat or bandwidth conflict beyond the known A4 loss (Tj 98.6 °C). B1 tags add no ZAM traffic, but Kache needs room for them (3.1 % of capacity, or widened ECC); this is a new open point under Q17. Proposed rules:
+- MF1 never scans a UHP core while V8 is armed, because the 200 ms IFS hold is longer than the 8-40 ms window.
+- TH2 gates the dock ramp at 176/500/1,000/2,000 W and aborts above 2.4× nominal contact resistance. Whether this fits inside the 1 s canon is open.
+- DBG1's ring exists only while a trace is armed, taken from K2's quota.
+
+See `round61/66-DOCK-CASE-PACKAGE-LOOP.md`.

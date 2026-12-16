@@ -117,3 +117,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round58/`: AEC in the day budgets (≤0.14 % of any day), `aec_day.py/.out`, `64-AEC-IN-DAY-BUDGETS.md`.
 - `HANDOFF.md`: ≤400-word note for the coordinator's wake-up summary (round 59).
 - `round60/`: "Start here" set as one package (wake conflicts + 3 rules), `package_loop.py/.out`, `65-START-HERE-PACKAGE-LOOP.md`.
+- `round61/`: "Start here" set on the 2 kW dock case (2 scheduling rules, DBG1 allocation rule, B1-tags-in-Kache open point), `dock_package.py/.out`, `66-DOCK-CASE-PACKAGE-LOOP.md`.

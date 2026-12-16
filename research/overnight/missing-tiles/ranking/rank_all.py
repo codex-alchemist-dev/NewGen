@@ -47,7 +47,7 @@ rows=[
 ("ST2","Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141)","r10",1.5,2,1.5,0.6),  # r141: device-side CS market stalled (SmartSSD shelved, ScaleFlux dropped CS, SNIA CS API flat); host filter kept
 ("C10=tile-tech I2","Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope)","r1,r18",2.0,4,0.5,0.7),
 ("DSP3","Display-pipe scaler/colour engine","r8",1.0,6,1.0,0.8),
-("A1","Home tile for Xeon accelerators","r1,r6",4.0,1,4.0,0.8),
+("A1","Home tile for Xeon accelerators (QAT/DSA/IAA complex on 06E; DLB already homed in TD tile r136)","r1,r6,r146",4.0,1,3.0,0.8),  # r146: cost 4.0 -> 3.0: DLB moved out (r136), 06E density shrinks the complex; Granite Rapids precedent = accelerators on the I/O die
 ("DSP1","Phone panel link: 1-lane eDP 1.6 is already in V1; remaining gap = MIPI DSI-2 v2.2 TX on Atom, sharing CAM1 C-PHY (r143)","r8,r143",1.0,2,1.0,0.7),  # r143: re-scoped, not re-scored; V1 eDP 1.6 on every SKU covers a 1-lane internal link
 ("R1","Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9)","r26",1.5,4,0.5,0.6),  # r118: 0.7->0.6 (OS Doze already batches; R1 = radio-awake hint, saving is incremental)
 ("R2","MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt)","r26",1.0,3,0.5,0.8),

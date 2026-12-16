@@ -310,3 +310,6 @@ V1 has no open die port (0 UCIe hits). The port fits the photonic rule because U
 
 ### r145 D2 (compressed 2DKR layer surfaces)
 Mostly covered already: the kept floorplan's 2DKR model includes decompress in all 16 layer pipes plus FB compression enc/dec (0.6 mm2). The residual is a shared lossless surface format across GPU, video, camera and CPU producers, which is the AFBC/DRM-modifier lesson. Impact 0.5 -> 0.3, value 0.08, rank 59. No question for Francis. See round145/.
+
+### r146 A1 (home for the Xeon accelerators)
+Granite Rapids keeps DSA, IAA, QAT and DLB on the I/O die, never on the compute die. Under Francis's node rule, Eventide's version moves from r1's 14A-E to 06E (throughput logic that scales). DLB is already homed in the TD tile (r136), so the complex is QAT+DSA+IAA, about 3-6 mm2 each (A), 2 per X9/X7, and no locked block moves. Cost 4 -> 3, value 0.18, rank 56. See round146/.

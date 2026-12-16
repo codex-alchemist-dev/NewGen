@@ -391,3 +391,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Linux kernel AFBC docs: https://docs.kernel.org/7.1/gpu/afbc.html (fetched; DRM format modifiers, producer/consumer agreement, YTR, canonical formats). G.
 - Kept floorplan: /mnt/project-files/eventide-floorplan/out/round12/areas.md (2DKR 10.8 mm2: 16 layer pipes with decompress 4.5; FB compression enc/dec 0.6). Read-only.
 - V1: 0 hits framebuffer/surface compression; QAT lossless (Xeon SKUs), VRV2 link compression (Tile/Display). G.
+
+## r146 A1 (Xeon accelerator home)
+- Hot Chips 2023, Intel Gianos, Granite Rapids/Sierra Forest platform: https://hc2023.hotchips.org/assets/program/conference/day1/Platforms/HC2023.Intel.Gianos.v7.pdf (fetched; DSA/IAA/QAT/DLB on the I/O die, slide 11; compute die Intel 3). G. I/O die node (Intel 7) not in deck: A.
+- V1: X7/X9 SKU pages (QAT, DLB, IAA, DSA text). G.
+- Kept rules: Francis node rule (floorplan memory, Dec 15); r136 A5 DLB in TD tile; r141 ST2a inline IAA filter slice.

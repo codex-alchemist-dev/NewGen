@@ -322,3 +322,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Cisco Meraki, Wi-Fi 7 (802.11be) Technical Guide: https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wi-Fi_7_(802.11be)_Technical_Guide (fetched: STR and EMLSR implemented by most clients; EMLSR = less power)
 - Comparison of STR and EMLSR Performance in Wi-Fi 7 MLO: https://arxiv.org/abs/2501.04149 (abstract fetched)
 - V1: Tile/KillerS1 "Full MLO · simultaneous band aggregation"; Bluetooth "Power-Saving Default ... (−35% RX power vs. LLL sustained mode)"
+
+## Round 134 (DSP3)
+- intel-xe list, [v5 00/24] Plane Color Pipeline support for Intel platforms (Jul 2025): https://lists.freedesktop.org/archives/intel-xe/2025-July/087426.html (fetched: pre-CSC degamma, 3x4 CTM, post-CSC gamma, display ver 12/13+)
+- Linux Color Pipeline API: https://docs.kernel.org/gpu/rfc/color_pipeline.html (title only)
+- Microsoft DirectX blog, Auto Color Management: https://devblogs.microsoft.com/directx/auto-color-management (fetched: hardware accelerated, FP16, WDDM 3.0, Intel 12th Gen+)
+- V1: SKU/U7-576HK "via BionzXR tone-mapping", "Unified Display Engine"; hub iDP 1.0 96-bit RGB+MCY

@@ -280,3 +280,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 132 (PH1, round132/137): Micron LPDDR5X datasheet gives 0.39 mW/GB self-refresh (round 7 assumed 0.3), so standby is 21.3 mW today and 10.5 mW with PASR + retained LP Island state (73 days on 18.5 Wh). A good phone today is ~43 mW (Pixel 3a, 3 points overnight). Retention now cites kept 06E ferroelectric NV flops, not MRAM. Value 0.93 kept.
 
 - Round 133 (R2 MLO, round133/138): V1 S1 has "Full MLO" and already applies a Bluetooth "Power-Saving Default" when no game runs. R2 applies that same rule to Wi-Fi MLO; STR/EMLSR are both shipping and EMLSR is the low-power mode (Meraki, arXiv 2501.04149). New part = SoC-driven policy only. Value 0.80 kept.
+
+- Round 134 (DSP3, round134/139): V1 names no display-pipe scaler or CSC; HDR tone-maps "via BionzXR". Real Intel display already has per-plane degamma/CTM/gamma (Linux plane colour pipeline, 2025), so DSP3's new parts are a Puretone-safe RGB -> RGBMCY stage (bypass for native 96-bit) and an AI pipe scaler; may overlap tile-tech XB1. Value 0.80 kept.

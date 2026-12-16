@@ -228,3 +228,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 116 (P2 audit)
 - Apple Platform Security (sec067eb0c9e): "portion of the Secure Neural Engine — protected within the Secure Enclave". Verified (fetched).
 - BiometricUpdate Dec 2017: Snapdragon 845 SPU "hardware isolated subsystem" for biometrics. Verified (fetched).
+
+## Round 117 (ST3 audit)
+- Tom's Hardware, Samsung 9100 Pro review p.2: 2 TB has a 226 GB SLC cache, ~12.9 GB/s inside, just below 1.9 GB/s after. Verified (fetched).
+- TenForums hiberfile tutorial: full = 40 %, reduced = 20 % of RAM. Verified (fetched; compression not stated).

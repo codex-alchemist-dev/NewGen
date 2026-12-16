@@ -42,3 +42,5 @@ Method: took the 10 "N" rows with the lowest confidence in `ranking/rank_all.py`
 
 ## Effect on the ranking
 Three rows withdrawn (now listed under "Withdrawn in round 18" in the ranking). C10 and ST3 move into the value top 25 because their cost fell. C5 and P4 now count as extensions of kept or approved V2 items. Morning top 10 unchanged.
+
+> **Update (round 117):** 24 GB/s is a sequential figure. Real SSDs write fast only into the SLC cache (9100 Pro 2 TB: 12.9 GB/s for 226 GB, then ~1.9 GB/s), so a full 2 TB image costs ~10.8 Wh, not 0.9 Wh. ST3 stays at ~1 Wh by sizing the image from in-use pages (Windows: 40 %/20 % of RAM) and capping it to the cache. See round117/122.

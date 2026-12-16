@@ -31,7 +31,7 @@ rows=[
 ("PH2","Instant verified cold/update boot via UFS 5.0 inline hashing","r7,r10",2.0,6,1.0,0.8),
 ("C4=tile-tech IO3","CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41)","r1,r5",2.5,2,1.5,0.9),
 ("A7","Vision & XR pose unit (kHz IMU/VIO); warp itself already kept","r1",3.0,4,2.0,0.7),
-("ST3","Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh)","r10,r18",2.0,3,0.5,0.7),
+("ST3","Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117)","r10,r18",2.0,3,0.5,0.7),
 ("C9=W1 (=tile-tech W1)","Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18)","r1,r9,r18",2.1,6,1.5,0.9),
 ("A9","Camera privacy engine","r1",1.2,6,0.5,0.9),
 ("C5=tile-tech Z3","GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18)","r1,r18",3.5,3,1.5,0.6),

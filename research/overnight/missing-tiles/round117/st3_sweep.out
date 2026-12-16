@@ -1,0 +1,21 @@
+-- full 2 TB: 2048 GB
+   V1 24 GB/s throughout (r18)                               85 s   0.95 Wh
+   V1 24 GB/s in cache, 226 GB cache, 1.9 after             968 s  10.76 Wh
+   9100 Pro-class 12.9 / 226 / 1.9                          976 s  10.85 Wh
+   2 SSDs striped, V1 rate in cache (452 GB), 3.8 after     429 s   4.77 Wh
+-- Windows full hiberfile 40 %: 819 GB
+   V1 24 GB/s throughout (r18)                               34 s   0.38 Wh
+   V1 24 GB/s in cache, 226 GB cache, 1.9 after             322 s   3.57 Wh
+   9100 Pro-class 12.9 / 226 / 1.9                          330 s   3.66 Wh
+   2 SSDs striped, V1 rate in cache (452 GB), 3.8 after     106 s   1.18 Wh
+-- reduced/compressed ~20 %: 410 GB
+   V1 24 GB/s throughout (r18)                               17 s   0.19 Wh
+   V1 24 GB/s in cache, 226 GB cache, 1.9 after             106 s   1.18 Wh
+   9100 Pro-class 12.9 / 226 / 1.9                          114 s   1.27 Wh
+   2 SSDs striped, V1 rate in cache (452 GB), 3.8 after       9 s   0.09 Wh
+-- 64 GB working set: 64 GB
+   V1 24 GB/s throughout (r18)                                3 s   0.03 Wh
+   V1 24 GB/s in cache, 226 GB cache, 1.9 after               3 s   0.03 Wh
+   9100 Pro-class 12.9 / 226 / 1.9                            5 s   0.06 Wh
+   2 SSDs striped, V1 rate in cache (452 GB), 3.8 after       1 s   0.01 Wh
+PH1-Z (r114) 2 TB self-refresh at 10x: 0.13 W -> 1 Wh lasts ~7.7 h (vs 47 min at 1x)

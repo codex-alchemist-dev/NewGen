@@ -35,3 +35,6 @@ PH2 audit. V1 has the Boot Guard + measured chain ("Deviations halt the system")
 
 ## Round 116
 P2 audit. V1 binds Hello credentials to Pluton but names no protected matching path, so P2 stays E. Apple's Secure Neural Engine ("A portion … protected within the Secure Enclave") is the same design, and Windows ESS and the Snapdragon 845 SPU also ship. New requirement for a time-shared LPNPU: scrub SRAM on secure-mode entry/exit and deny debug access. Applies to built-in IR cameras only (ESS rule). Confidence 0.8 -> 0.85, value 1.60 -> 1.70. Also noted in round 42: PH2 no longer depends on C7.
+
+## Round 117
+ST3 audit. Round 18's 83 s / 0.9 Wh assumed V1's 24 GB/s sequential rate for all 2 TB. Real SSDs write fast only into their SLC cache: Samsung 9100 Pro 2 TB does 12.9 GB/s for 226 GB, then ~1.9 GB/s. That makes a full 2 TB image ~10.8 Wh (~4.8 Wh with both X9 SSDs). Re-scoped: size the image from in-use pages (Windows hiberfile 40 %/20 % of RAM) and cap it to the cache, giving 0.1-1.3 Wh, so the ~1 Wh reserve holds. PH1-Z's 0.13 W sleep makes hibernate the critical-battery action only. Value 1.40 kept.

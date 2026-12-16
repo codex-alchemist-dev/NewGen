@@ -243,3 +243,6 @@ V1 has the Boot Guard + measured chain but no boot-time figure. dm-verity (hash 
 
 ## Round 116: P2 assumption audit
 V1 binds Hello credentials to Pluton but names no protected matching path. Apple's Secure Neural Engine (a protected NPU portion), Windows ESS and the Qualcomm SPU ground P2. New requirement: scrub on LPNPU secure-mode switch, no debug access. Confidence 0.8 -> 0.85, value 1.70. Round 42 dependency note: PH2 no longer needs C7. round116/121-P2-ASSUMPTION-AUDIT.md
+
+## Round 117: ST3 assumption audit
+24 GB/s is sequential; real SSDs drop to ~1.9 GB/s after the SLC cache (9100 Pro), so a full 2 TB hibernate costs ~10.8 Wh, not 0.9. Re-scoped: the image is sized from in-use pages (Windows 40 %/20 %) and capped to the cache, giving 0.1-1.3 Wh. PH1-Z makes hibernate the critical-battery action only. Confidence 0.7, value 1.40 kept. round117/122-ST3-ASSUMPTION-AUDIT.md

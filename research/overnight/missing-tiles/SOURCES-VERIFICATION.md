@@ -55,3 +55,20 @@
 - NXP/TSMC 16 nm eMRAM: "one-million cycle endurance", "20-year data retention at 150°C". https://www.nxp.com/company/about-nxp/newsroom/NW-NXP-AND-TSMC-DELIVER-FIRST16NM-FINFET-MRAM (verified)
 - TSMC 22 nm 32 Mb eMRAM, ISSCC 2020: 0.0456 µm² bitcell, "1M cycle endurance for 1Mb data", "10 years data retention at 150C". https://semiwiki.com/semiconductor-manufacturers/tsmc/283868-tsmc-32mb-embedded-stt-mram-at-isscc2020/ (verified)
 - ML-DSA-87 signature 4,627 B (FIPS 204); Intel 22FFL STT-MRAM (IEDM 2018): from memory, not fetched this round.
+
+## Round 48: sources for rounds 41-47 (Dec 16)
+| Claim | Source | Status |
+|---|---|---|
+| V1 I/O tile "Intel 2.5GbE", "Ethernet 802.3bz" (r41 A8) | tile-tech/v1-text/Tile_IO.txt L119-123 | verified (V1) |
+| V1 LPNPU "88 TOPS of inference power while consuming less than 1.4W at peak" (r41 CAM5, r43) | tile-tech/v1-text/Tile_LPNPU.txt L7 | verified (V1) |
+| V1 IPU "Per-Scene Denoising" (r41 CAM5) | tile-tech/v1-text/Tile_IPU.txt L66 | verified (V1) |
+| V1 IPU "Sub-40 ms video pipeline latency" (r41 CAM5 latency) | tile-tech/v1-text/Tile_IPU.txt L114 | verified (V1) |
+| V1 X9 "~140h on a 70Wh battery", "~12.3h on a 70Wh battery" (r46 PW1 fix) | v1-cpu-gpu-sku/verbatim/SKU_X9-599HKX.txt L795, L801 | verified (V1) |
+| ML-DSA-87 signature 4,627 B (FIPS 204 Table 1) (r44) | [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.txt), reproducing FIPS 204 Table 1: "ML-DSA-87 \| 4896 \| 2592 \| 4627" | verified |
+| Intel STT-MRAM in 22FFL, IEDM 2018 paper 18.1 (Golonzka et al.): 1T-1R in the interconnect stack (M2-M4), 7.2 Mbit array, retention ">10 years", endurance ">10^6 cycles" (r44, r47 Q22) | [Embedded Computing Design, Dec 2018](https://embeddedcomputing.com/technology/storage/iedm-intel-embeds-mram-in-finfet-process) | verified. The article itself says a paper "does not guarantee a commercial offering", so it supports "Intel has shown", not "Intel ships". |
+| Kept 14A-E roster lists only OTP/eFuse for the PSM, under proposal space (r44, r46) | v2-docs `docs/v2/intel/nodes/14A-E/tech-roster.md` L59, L89 (read-only) | verified |
+| Kept 06E Vault Ferro: HZO NV flops with a CeO₂ interlayer (r44 route b) | v2-docs `docs/v2/intel/nodes/06E/TECH-PROPOSALS.md` #1 (read-only) | verified |
+| AmpereOne SymbolECC-64-14+2 (r40, reused r45) | arXiv 2511.17773 | verified in round 6 |
+| Unverified (A) and labelled so in the docs: per-op energies in r43 (I3C ingest, fusion, wake), MF4 record sizes/rates and 50 % MRAM array efficiency (r44), A3 agent 0.35 % and X9 ~2,500 mm² logic silicon (r45), CAM5 20-50 kOP/px (r8). | | assumptions |
+
+The sources pass found no wrong numbers. Round 44's wording "Intel has shown" already matches the 22FFL source.

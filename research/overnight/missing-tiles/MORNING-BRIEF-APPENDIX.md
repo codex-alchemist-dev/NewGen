@@ -306,3 +306,6 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 ## Round 47: brief re-read against rounds 31-46
 - B1 line now states the capacity trade (none at SEC-DED, ~10 % with chipkill, Q17). G1 line notes the NTN half is tile-tech W2.
 - New question 22 (in round37/47-QUESTIONS-FOR-FRANCIS.md): embedded NVM on 14A-E for C7 and MF4; default eMRAM, HZO ferroelectric as the in-house alternative.
+
+## Round 48: sources pass for rounds 41-47 (SOURCES-VERIFICATION.md)
+- All V1 quotes re-found verbatim (2.5GbE, LPNPU 88 TOPS <1.4 W, Per-Scene Denoising, sub-40 ms video, X9 70 Wh). ML-DSA-87 4,627 B verified against FIPS 204 Table 1 via RFC 9964. Intel 22FFL MRAM (IEDM 2018: >10 y, >10^6 cycles) verified, as "shown", not "shipping". No number changed.

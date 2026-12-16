@@ -31,3 +31,5 @@ Labels: G grounded (source checked), A assumption, S speculative. XB4 (r124) cov
 
 ## 5. Ranking
 Kept at **0.79** (rank 43). Rates and power arithmetic confirmed (C-PHY v3.0 adds headroom); package fit remains the cost risk already in cost 2.0. No change to rank_all.py.
+
+> **Update (round 190):** A published C-PHY trio Rx runs at 0.93 pJ/bit at 18.24 Gb/s (IEEE, title). The 1.5 pJ/b assumption is conservative, so the worst case is ~51 mW. The cost driver stays Atom package area. No re-rank. See round190/200-CAM1-SECOND-PASS.md.

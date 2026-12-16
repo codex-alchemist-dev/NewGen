@@ -576,3 +576,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r189 (DSP3)
 - B&H Explora, "Sony's 2026 BRAVIA TVs & TRIO Soundbar Deliver True RGB & Immersive Sound", https://www.bhphotovideo.com/explora/node/128291. Fetched (stored copy, undated). Used: "upscale older sources to near-4K quality"; True RGB independent R/G/B LEDs. Retailer source, so treat as marketing.
+
+## r190 (CAM1)
+- "An 18.24-Gb/s, 0.93-pJ/bit Receiver With an Input-Level-Sensing CDR Using Clock-Embedded C-PHY Signaling Over Trio Wires", IEEE (Xplore 9684018; catalogue https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_journals_2631958493). Title figures only; the full text was not fetched.

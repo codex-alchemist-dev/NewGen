@@ -186,3 +186,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r188 B4: FiRa confirms 4ab layers on 4z (backward compatible), so U1's 4z-first rule is grounded. No re-rank.
 
 - r189 DSP3: Sony BRAVIA XR lineage for the display-side scaler. No re-rank. Overlap with DS1/DS2 and the 2DKR overlay pipes is still open.
+
+- r190 CAM1: Rx power assumption is conservative (0.93 pJ/b published), so ~51 mW. No re-rank. Atom package fit is still open.

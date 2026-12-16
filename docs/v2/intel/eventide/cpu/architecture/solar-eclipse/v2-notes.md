@@ -21,6 +21,15 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
 - **L0 read path gets Frame-Time Lanes (Francis, Dec 17).** About 6% area on those paths. The L0 read is on the V8 burst path. Source: caches/l0/ROUND3.md, H2.
 - **Hot-trace store across taken branches, hot paths only (Francis, Dec 17).** Applies to UHP. Source: caches/l0/ROUND2.md, Q2.
 - **Eclipse Syzygy: one shared internal state format for Lunar and Solar (Francis, Dec 16).** Both cores use the same format for decoded µops, predictor history, value-prediction confidence and hot L0 traces. A thread's state migrates with it on HWTD promotion or demotion, so a V8 burst starts warm. Francis framed it as a shared feature, not secret sauce. Mirrors the Lunar Eclipse notes; the Lunar entry is not yet on v2-docs, so this entry follows the coordinator's relay.
+- **Umbra and Penumbra execution (Francis, Dec 16), the Eclipse family's signature technology, shared with Lunar Eclipse.** Two lane clusters, each with its own scheduler, both issuing every cycle.
+  - **Umbra:** a few fast lanes on Frame-Time Lanes cells, running the V8 clock. Holds a small, hot register file and the single-cycle L0 path.
+  - **Penumbra:** wide lanes at about half the clock, on their own regulator island. Holds a larger register file.
+  - **Bypass:** a narrow umbra bypass network is what makes 8.6–10 GHz timing easier. A value that crosses between umbra and penumbra costs one extra cycle.
+  - **Steering:** by slack, after Fields et al. (ISCA 2001). Dependent chains stay in one cluster where possible.
+  - **Split:** HWTD sets the umbra and penumbra split live.
+  - **Benefit (coordinator estimate, not measured):** penumbra keeps total width, about +10–20% IPC on parallel-rich code.
+  - **Physics flags.** At 10 GHz one cycle is 100 ps, so the one-cycle cross-cluster penalty is a full cycle on the V8 path. Steering must keep most dependencies inside one cluster for this to pay. Penumbra at half clock is 5 GHz, which is the V8 burst's floor for that work.
+  - **Overlap.** I1 (cross-cluster bypass with a two-entry buffer) is the same problem and is folded into this item. It is not kept separately.
 - **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
 ## Proposed: timing and power (awaiting coordinator physics check)
@@ -47,7 +56,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 **I6. Ageing monitors to HWTD (inherited, no new cost).** The 04A node already carries ageing monitors on every island (nodes/04A/RELIABILITY.md), and Sunset Cove keeps the same pattern as R3. Solar Eclipse inherits both, so nothing new is proposed here. V1 has no ageing text on the Solar page. The "Arctic Wolf P3" reference could not be found in the V1 Intel tree, so it is not cited.
 
-**I1. Cross-cluster bypass with a two-entry buffer.** When an instruction in one 2-wide cluster depends on a result from another, a two-entry bypass lets the value skip the register file. This recovers most of the straddle loss that P3 creates. **Cost:** bypass wiring and two entries of area per cluster pair; one extra cycle on dependencies that miss the buffer.
+**I1. Cross-cluster bypass with a two-entry buffer (folded into Umbra and Penumbra, Kept above).** When an instruction in one 2-wide cluster depends on a result from another, a two-entry bypass lets the value skip the register file. This recovers most of the straddle loss that P3 creates. **Cost:** bypass wiring and two entries of area per cluster pair; one extra cycle on dependencies that miss the buffer.
 
 **I2. Zero-bubble taken-branch steering via a micro-BTB.** A small micro-BTB, sized to the four taken-branch steers per clock, redirects fetch with no bubble on hot loops. **Cost:** micro-BTB area and lookup power on every fetch, plus a flush penalty on a wrong target that is larger in cycles at 10 GHz. Distinct from the Lunar Eclipse ahead-prediction item, which is kept for LNEC only.
 

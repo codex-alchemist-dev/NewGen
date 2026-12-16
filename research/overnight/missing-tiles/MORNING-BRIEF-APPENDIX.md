@@ -1121,3 +1121,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r326 (C4=IO3 CXL dock memory, rank 48): kept 64G PHY already carries CXL 3.0; C4 adds only the dock Type-3 capacity tier. CXL 4.0 (128 GT/s, Nov 2025) is an upgrade path that would need a roster change. v2-docs moved to be33821 (Elementalist SKU pass, GPU naming only). No re-score. round326/362-FRESH-C4.md
 
 - r327 (H2 LPDDR6-PIM in MC, rank 49): JEDEC LPDDR6-PIM still "nearing completion" (Apr and Jun 2026); no publication found. H2 = external-RAM counterpart of C5 on the kept third controller. Trade-off: only Atom/i500-class SKUs gain, and only with PIM parts fitted. v2-docs: Elementalist V2 LOCKED (4317751). No re-score. round327/363-FRESH-H2.md
+
+- r328 (A4+PW2 48 V GaN input, rank 50): the kept per-island regulators are "fed from a higher-voltage low-current rail" without naming it; A4+PW2 is that stage. 2026 GaN chains (Navitas/NVIDIA 800 V->6 V, Innoscience, onsemi, Infineon vertical modules) ground it. Trade-off: only pays off at 2 kW docked. v2-docs f6a274c (GPU hero line). No re-score. round328/364-FRESH-A4-PW2.md

@@ -129,17 +129,26 @@ Target: 0.2 ns hit at 5 GHz (one cycle). Numbers are coordinator estimates, mark
 | Array access, 32 KB bank, 04A (÷3 scaling) | about 0.077 | Coordinator scaling; not a 04A measurement |
 | Frame-Time Lanes on the read path (decided) | −0.008 to −0.015 | −10 to −20% of the array (coordinator) |
 | Wire, decoder to L0, with H1 SRAM tier | 0.03 to 0.05 | Coordinator estimate |
+| Drive, way mux, setup and clock skew | 0.01 to 0.03 | Coordinator estimate: 5–8 FO4 at 2–4 ps |
 | Early partial-tag match (S6) | 0 (overlap) | Removes the tag compare from the path |
 | Address-ahead read (S1) | 0 (overlap) | Hides the index decode |
 
-Sum with the listed terms: 0.077 − (0.008 to 0.015) + (0.03 to 0.05) = **about 0.09 to 0.12 ns**.
+Sum with the listed terms: 0.077 − (0.008 to 0.015) + (0.03 to 0.05) + (0.01 to 0.03) = **about 0.10 to 0.15 ns** (coordinator estimate). That meets the 0.2 ns single cycle at 5 GHz. At 6 GHz top turbo, the cycle is 0.167 ns, and the low end (about 0.10 ns) still fits.
 
-Gaps before this fits the 0.2 ns cycle:
-- The coordinator's earlier range was 0.12 to 0.18 ns. The listed terms give 0.09 to 0.12. The difference is overhead the table does not list: output drive, way mux, and setup and skew. Those need numbers.
-- The 0.2 ns is the whole cycle, so setup and clock skew are inside it, not added after it.
-- UHP's turbo is 5 to 6 GHz. At 6.0 GHz the cycle is 0.167 ns, which is below the 0.12 to 0.18 range. UHP's single-cycle claim holds at 5 GHz, not at its top turbo.
+Remaining caveats:
+- The 0.2 ns is the whole cycle, so setup and clock skew sit inside it, not after it.
+- The overhead row is an FO4 estimate, not sized on 04A.
+- The earlier 0.12 to 0.18 ns range is superseded by 0.10 to 0.15 ns with the overhead row.
 - The 32 KB bank figure comes from CACTI at 22 nm, scaled to 04A by ÷3. The 04A SRAM cell size is still unstated, so this is a proxy.
 - Way prediction (Q3) adds a cycle on a mispredict. Q3 therefore stays off UHP and DP's hit path.
+
+## V8 targets (PROPOSED, pending Francis's lock)
+
+These are the coordinator's targets for the 10 GHz V8 burst on UHP. They are not decided.
+
+- **L0-0 micro-tier:** 0.05 ns, a half-cycle read on both clock edges at 10 GHz.
+- **Full L0:** 0.08 to 0.10 ns, one cycle at 10 GHz.
+- **Effective fetch bubble:** 0 cycles, from S1 (address-ahead read) plus pipelining.
 
 ## Carried from earlier rounds
 
@@ -149,14 +158,12 @@ Gaps before this fits the 0.2 ns cycle:
 
 ## Open items
 
-- Overhead terms (drive, way mux, setup, skew) for the 0.2 ns budget.
-- UHP at 6 GHz turbo (0.167 ns cycle): confirm the single-cycle claim is at 5 GHz.
 - Replace the 22 nm to 04A scaling with a 04A cell size.
+- Lock the V8 targets (L0-0 0.05 ns, full L0 0.08 to 0.10 ns) with Francis.
 - S3 and S5 need the 04A cell size before any area figure.
 - S2 needs a replica size decision under the no-area rule.
 - S9 versus H1 placement.
 - S9 coverage: does roster item 24 reach CPU tiles?
-- S4 year: 2007 by search, 2005 in the coordinator's note.
 
 ## Sources
 

@@ -1,5 +1,7 @@
 # Round 174: B5 second pass (integrated SIM in the PSM)
 
+> **Update (round 230):** Third pass: GSMA (May 2026) eSIM phone penetration 5 % -> 10 %, 73 % of operators live; iSIM phones still not commercial. B5 presents as eSIM (SGP.22) today, iSIM where supported. Rank 27 unchanged (round230/254).
+
 Research only; everything here is proposed. Francis decides. B5 was rank 24 (value 1.35, confidence 0.9, status E). It extends V1's 5G Sub-6/mmWave on the Killer S1, which has a modem but nothing that provides the SIM.
 
 First audit: r119 (round119/124). It grounded B5 on the GSMA-certified Qualcomm/Thales iSIM in a Snapdragon 8 Gen 2 (Feb 2023), fixed the area to <1 mm², and added the SGP.18 / PP-0117 TRE certification requirement. Numbers re-checked across r1, r9 and r119.

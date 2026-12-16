@@ -719,3 +719,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 229 (D4 third pass)
 - V1 local read: Sony/XCD-LED/index.html (128×64 dimming zones per backlight layer, "zone gating is power management only"); Intel/Eventide/SKU/* (107 pages list XCD-LED). No web source used; the V1 read was decisive.
+
+## Round 230 (B5 third pass)
+- GSMA, "eSIM mass market deployment moves from forecast to fact" (2026-05-01): https://www.gsma.com/solutions-and-impact/technologies/esim/?p=19143

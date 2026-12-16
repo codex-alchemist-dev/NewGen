@@ -266,3 +266,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r228 ST1b: DirectStorage 1.4 (Zstd + GACL) matches the kept Elementalist decoder set; relevant to the Intel graphics driver V2 thread (decoder exposed as the GPU decompression path).
 
 - r229 D4: V1-grounded mechanism (XCD-LED zone backlight). Puretone requirement: dim RGB and MCY backlight zones by the same factor.
+
+- r230 B5: no change; wording proposal "embedded SIM in the PSM, eSIM today, iSIM where supported".

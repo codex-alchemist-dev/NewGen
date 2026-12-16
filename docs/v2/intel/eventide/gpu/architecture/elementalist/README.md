@@ -1,5 +1,7 @@
 # Elementalist V2 (Xe5 · Intel 04A) — design notes
 
+> **LOCKED (Francis, Dec 17 02:27 PH): "Lock elementalist."** Elementalist V2 is locked. Any change now needs Francis's explicit go-ahead.
+
 Working notes from the "Design Elementalist V2" thread. Mirror of the Claude Doc
 "Elementalist: shader compile and GRF notes" (https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA).
 Only kept or proposed items are listed; dropped ideas are deleted.

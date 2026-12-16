@@ -454,3 +454,25 @@ Decided. Francis approved everything in 14A-E on Dec 16, 02:31 PH, relayed throu
 - Sources cited in §Sources above and the precedent table in §2.
 - V1 framing quotes: §12. V1 claims ledger: §14.1. V1 re-read and conflicts: §15.1. Fix list: §16.
 - Floorplan references: `docs/v2/intel/eventide/packaging/floorplan-x9/` (B6c locked layout, `out/tile-node-table.md`).
+
+## 19. Resume round (Dec 16): bearings, open items, questions
+
+Bearings checked against: this README (§1–18), `tech-roster.md`, V1 14A-E pages (see §15.1), and `docs/v2/intel/eventide/FRANCIS-DECISIONS.md`.
+
+**Calls to carry into the 14A-E docs (coordinator, Dec 16):**
+
+1. **2028 standards baseline.** Wi-Fi 8, 10GbE, HDMI 2.2, TPM 2.0 v1.85 with PQC, CNSA 2.0, and "6G-ready". Recorded in `tech-roster.md` as S1–S6. S1 (Wi-Fi 8) and S3 (CNSA 2.0) have sources checked. S4 (10GbE) and S5 (6G-ready) do not yet.
+2. **Third memory controller.** Supports every external memory type. Spec sheets list only the maximum supported memory (X9: 4 TB). This needs a clear split from the ZAM figure of 2 TB (8 × 256 GB) in §16.1 and the decided log. See question Q2 below.
+3. **Tile sizes.** Still open: the 14A-E tile sizes do not match the V2 density model. The cause is the per-edge density factor in `tile-sizes.js` (see §15.1 item 7). The fix belongs in the floorplan. See §17.1 and question Q3.
+
+**Discrepancy found on this pass:**
+
+- §17 lists the Dec 16 02:31 PH entries as Francis's decisions. `FRANCIS-DECISIONS.md` logs only one Francis go-signal for this node: "Everything from 04A, 06E, 14A-E, and FOveros 2.0, elementalist, I approve." (2026-12-15 18:31 UTC). The per-item decisions in §17 are not in that file. Either the file needs the Dec 16 entries, or §17 needs to cite the single go-signal.
+
+**Questions for the coordinator:**
+
+- Q1. Wi-Fi 8 on the Killer S1 (S1 in the roster): move the Killer tile to Wi-Fi 8 for 2028, or keep Wi-Fi 7 and add Wi-Fi 8 as a later revision? Recommendation: Wi-Fi 8 at tape-out, Wi-Fi 7 as the fallback in the SKU list.
+- Q2. Third controller: is the X9 "4 TB" maximum the ZAM 2 TB plus 2 TB external (DDR6/LPDDR6X), or a different number? Recommendation: write it as ZAM 2 TB and external 2 TB, total 4 TB, and keep ZAM at 2 TB on its own line.
+- Q3. Tile sizes: fix the density factor in the floorplan first (recommended), then re-run the 14A-E areas. Do you want the V2 area table to use the floorplan figures until then?
+- Q4. "6G-ready" (S5): define it, or drop it from copy. I can't source it as written.
+- Q5. Please confirm the FRANCIS-DECISIONS discrepancy above: should I add the Dec 16 items to that file (it is a go-signal log, so it needs your call), or cite the Dec 15 go-signal in §17?

@@ -14,3 +14,6 @@ A9 camera privacy audit. V1 has no camera gate or indicator; its privacy line is
 
 ## Round 109
 TH4 audit. V1 has "fans audible", "thermal silence" and GNA "Acoustic Context Awareness", but no fan control tied to room noise, so TH4 stays N. However, the core idea is prior art: HP US 11,720,154 B2 (2019) uses a mic to measure ambient noise and allows more fan noise in loud rooms, and older patents exist. Round 12's "most inventive" label is withdrawn. NewGen's additions are GNA scene classes, a fan-aware estimate, a tonality margin, AFFINITY dBA budgets, pre-spin and the dock. The 40 dBA gain drops from +45 % to +16-29 % with a 3-6 dB tonal margin. Confidence 0.8 -> 0.85, impact kept, value 2.12, order unchanged.
+
+## Round 110
+P1 audit. Not a re-proposal: V1 TME-MK has no integrity, and V1 PSM anti-replay covers attestation only. Apple SEP MPE is the same design (AES-XEX + CMAC, replay protection from A11/S4); Gueron's SGX MEE is the second precedent. P1 stays off B1's ECC bits (separate table) and differs from TDX by adding freshness. Correction to round 33: split counters cut the table ~1.6× (23.4 % → 14.3 %), not several-fold; a 28 b MAC gives ~7 %. New question for Francis: MAC size (56-64 b recommended). Confidence 0.8 -> 0.85, order unchanged.

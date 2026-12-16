@@ -53,3 +53,5 @@ Ranks 11-15 are DBG1, A2, A9, TH4 and P1. DBG1 was already looped in round 32 (n
 - A9 and tile-tech I3 linked.
 - TH4 extended to the dock.
 - A2 confirmed as the shared front-end.
+
+> **Update (round 110):** Split counters cut the P1 table only ~1.6× (23.4 % → 14.3 %), because the MAC dominates; this is not "several-fold". A 28 b TDX-size MAC gives ~7 %. Apple's SEP Memory Protection Engine (AES-XEX + CMAC, replay protection from A11) is the shipping precedent. See round110/115.

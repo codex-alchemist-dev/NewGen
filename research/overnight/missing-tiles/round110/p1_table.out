@@ -1,0 +1,5 @@
+SGX-MEE-like: 56b MAC + 56b counter/line                       16 MB -> MAC   1.8 + ctr   1.8 + tree 0.25 =   3.7 MB (23.4 %)
+SGX-MEE-like: 56b MAC + 56b counter/line                      256 MB -> MAC  28.0 + ctr  28.0 + tree 4.00 =  60.0 MB (23.4 %)
+64b MAC + split counters (64b major + 64x7b minor per 4 KB)    16 MB -> MAC   2.0 + ctr   0.2 + tree 0.04 =   2.3 MB (14.3 %)
+64b MAC + split counters (64b major + 64x7b minor per 4 KB)   256 MB -> MAC  32.0 + ctr   4.0 + tree 0.57 =  36.6 MB (14.3 %)
+r33 figure: 2.6 MB per 16 MB = 16.3 %

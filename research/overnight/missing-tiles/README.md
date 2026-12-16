@@ -222,3 +222,6 @@ V1 has no camera privacy gate (its privacy line is SONAR "no camera"). Apple Mac
 
 ## Round 109: TH4 assumption audit
 The core idea is prior art (HP 2019 patent and older), so TH4 is grounded but not novel. A tonality margin cuts the 40 dBA gain to +16-29 %. Needs a fan-aware noise estimate. Confidence 0.8 -> 0.85, value 2.12, order unchanged. round109/114-TH4-ASSUMPTION-AUDIT.md
+
+## Round 110: P1 assumption audit
+Apple SEP Memory Protection Engine (AES-XEX + CMAC, anti-replay from A11) is the same design, so P1 is grounded. Fix: split counters cut the table ~1.6x, not several-fold (14-23 %; ~7 % with a 28 b MAC). Stays off B1's ECC bits. Confidence 0.8 -> 0.85, order unchanged. round110/115-P1-ASSUMPTION-AUDIT.md

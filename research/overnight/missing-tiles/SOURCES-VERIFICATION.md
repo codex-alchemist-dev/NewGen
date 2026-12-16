@@ -198,3 +198,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Google Patents US11720154B2 (HP, 2019): ambient-noise microphone, more fan noise allowed in louder rooms. Fetched (description only).
 - US 9,311,909 / 8,295,504 / 6,591,198: titles from search, not read.
 - ECMA-74 / ECMA-418: titles only.
+
+## Round 110 (P1 audit)
+- Apple Platform Security, Secure Enclave MPE: AES-XEX, CMAC, replay protection from A11/S4, halt until reboot on mismatch. Verified (fetched).
+- Gueron, ePrint 2016/204: abstract only (integrity tree, small internal root). No overhead numbers read.

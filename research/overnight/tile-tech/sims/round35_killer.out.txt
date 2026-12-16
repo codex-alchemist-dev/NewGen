@@ -1,0 +1,7 @@
+ADC per chain (I+Q, 11 ENOB, 640 MS/s, 10 fJ/step): 26 mW
+RX-heavy download (TX duty 10%), 17 dBm/chain, PA 8%                     RF   401 mW  TX  0.50 W  RX  0.62 W  total  1.27 W  over V1 0.8-1.2 W
+upload 5 Gbps (TX duty 60%), 17 dBm/chain, PA 8%                         RF   401 mW  TX  3.01 W  RX  0.28 W  total  3.43 W  over V1 0.8-1.2 W
+upload + uplink beamforming: -9 dB/chain (8-chain array gain), PA 8%     RF    50 mW  TX  0.38 W  RX  0.28 W  total  0.80 W  within V1 0.8-1.2 W
+upload + beamforming + backoff-efficient PA (Doherty+DPD 25%)            RF    50 mW  TX  0.12 W  RX  0.28 W  total  0.55 W  within V1 0.8-1.2 W
+
+Energy/bit at 1.2 W / 11.5 Gbps = 104 pJ/bit

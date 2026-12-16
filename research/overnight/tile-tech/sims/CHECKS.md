@@ -113,3 +113,6 @@ Basis R23 101.9 C. 67 W in edge zone: 103.7 C (edge 103.7). Combs on tiles: 103.
 
 ## C92 (round 34) 2DKR data movement
 V1 peak 16x8K60 FP16 = 271 GB/s: ZAM 2.6 W, Kache SRAM 0.22 W, IGZO 0.65 W. Typical 25% cover + 2.5x compression = 29 GB/s; damage-only 1.4 GB/s. 16 FP16 8K layers = 4.2 GB (V1 Kache 4 GB). V1 0.8 W reached via Kache residency (R34-1). Glass refraction 4 MB window covers ±16 px.
+
+## C93 (round 35) Killer S1 + PSM limits
+Killer: ADC 26 mW/chain; download ~1.27 W (RX 0.62); 5 Gbps upload 3.4 W plain -> 0.80 W with 8-chain uplink beamforming (-9 dB/chain) -> 0.55 W with Doherty+DPD 25%. V1 0.8-1.2 W reached via R35-1/R35-2. 104 pJ/bit. PSM: PQC verify chain ~4 ms + hash ~20 ms; attest ~20k/s; PUF ~1-2 kbit/key; masking 2-3x of <0.5 mm2. Assumptions listed in dossier.

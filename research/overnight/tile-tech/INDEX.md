@@ -72,6 +72,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 34 2DKR loop** (dossiers/R34-round34.md, C92): the limit is data movement. V1's ~0.8 W at 16 layers 8K HDR is reached by R34-1 Kanvas Residency (layers pinned in Kache Kore, like V1's BVH residency; 0.22 W vs 2.6 W from ZAM), plus R34-2 lossless UI compression and R34-3 a 4 MB glass window buffer. K4 damage-only is the biggest lever (~20x).
 
+**Round 35 Killer S1 + PSM** (dossiers/R35-round35.md, C93): Killer's limit is the transmit PA. V1's 0.8-1.2 W at full 8x8 is reached during 5 Gbps uploads (3.4 W with a plain PA) by R35-1 Array-gain power mode (spend V1's two-chip array gain on lower per-chain power, 0.80 W) and R35-2 Doherty+DPD PA (0.55 W); R35-3 RX chain shedding is a policy. PSM checks (PQC boot, attestation rate, PUF, masking) all hold with no new hardware.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

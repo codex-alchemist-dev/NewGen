@@ -472,3 +472,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Yanko Design Librem 16 (Aug 2026): https://www.yankodesign.com/2026/08/08/most-laptops-mute-your-camera-in-software-this-one-cuts-the-wire/ (fetched; camera+mic electrically disconnected). G.
 - Schneier Mar 2026: https://www.schneier.com/blog/archives/2026/03/apples-camera-indicator-lights.html (search result only).
 - V1 Intel/Eventide/** kill switch/shutter/indicator/overlay grep: 0 hits.
+
+## r163 TH4 second pass
+- Siemens TNR/PR article: https://community.sw.siemens.com/articles/en_US/Knowledge/tone-to-noise-ratio-and-prominence-ratio (fetched; TNR >= 8 dB / PR >= 9 dB prominent at >= 1 kHz). G.
+- ECMA-418-1 3rd ed. Dec 2024 PDF: search result only (not fetched).
+- V1 Intel/Eventide/** fan-noise/Noctua/dBA grep: 0 hits; no Noctua page in repo.

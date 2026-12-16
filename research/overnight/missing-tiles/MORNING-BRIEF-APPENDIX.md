@@ -714,3 +714,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 162: A9 second pass (round162/167-A9-SECOND-PASS.md)
 - Kept at 0.9, rank 13. The secure overlay indicator (#6) is upgraded to a grounded pattern. The 2024 X230 webcam attack showed a GPIO LED can be bypassed. Apple's 2026 exclave overlay is the shipping fix.
 - Proposed rules: the PSM signs and measures camera firmware; an optional hard-cut switch (Librem 16 style) for privacy SKUs.
+
+## Round 163: TH4 second pass (round163/168-TH4-SECOND-PASS.md)
+- Kept at 0.85, rank 14. The tonal margin is re-anchored on the ECMA-74/418-1 prominence criteria (TNR < 8 dB, PR < 9 dB, measured against room + fan).
+- The gain now depends on the fan's own tonality. A low-tonality fan (Noctua lineage) brings back ~+29-45 % at 40 dBA; a typical blower stays at +16-29 %.

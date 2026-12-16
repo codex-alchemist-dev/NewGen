@@ -41,3 +41,5 @@ TH4 confidence goes from 0.8 to 0.85 (reason: patents show ambient-noise fan con
 - USPTO search results: US 9,311,909, US 8,295,504, US 6,591,198 (titles only).
 - ECMA-74 and ECMA-418 (titles only; used to show that tonality is assessed separately).
 - V1 pages: SKU Performance rows, Darkmont, GNA tile.
+
+> **Update (round 163):** #3 is re-anchored on the ECMA-74/418-1 prominence criteria (TNR < 8 dB, PR < 9 dB at ≥1 kHz, measured against room + fan). The gain now depends on the fan's own tonality. With a low-tonality fan (Noctua lineage), ~+29-45 % at 40 dBA is back in reach; with a typical blower, +16-29 % holds. See round163/168.

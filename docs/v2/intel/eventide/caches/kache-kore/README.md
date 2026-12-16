@@ -25,6 +25,7 @@ Quoted from the V1 pages. These words stay as the product identity. V2 numbers a
 - Role: the central bLLC. Hot working sets stay on-package, so DRAM and ZAM round-trips drop out for them.
 - Built on: Intel 04A for the hot tier, and Intel 06E for the capacity tiers (decided, Dec 16; see §3).
 - Connected by: FOveros 2.0 photonic fabric (V1 wording).
+- Current decision (Francis, Dec 16, card pick, open to change): X9 Kache = 16 GB, about 85× AMD's biggest V-Cache. Basis: 16,384 MB ÷ 192 MB (Ryzen 9 9950X3D2 L3, March 2026). V1's "40× AMD V-Cache size" was against one 96 MB die and stays as V1 wording.
 - Size, V1: 4 GB per family ceiling. V2 sizes by tier, for every family (decided, Dec 16).
 
 ## 3. Tiers (V2, decided)

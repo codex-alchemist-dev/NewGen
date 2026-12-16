@@ -37,7 +37,20 @@ Source: `demos/cacti/sweep_22nm.txt` and the sweep run above. The 1 MB row is fr
 - Gain: fills keep up with prefetch, so streaming loads do not stall on the fill path.
 - L2 stays 3 MB per V1 and the kept decision "L2 unchanged". Only the fill width is new.
 
+## Scaling to the 06E cell (coordinator ruling, Dec 16)
+
+Method: scale SRAM area by the bitcell ratio. The 22 nm CACTI HD cell is about 0.092 µm² and the locked 06E signature cell is 0.010 µm², a ratio of about ÷9. Access time is scaled by about ÷3 and dynamic read energy by about ÷5. All scaled figures are ESTIMATES. Leakage is not scaled, because the 06E leakage model is not in CACTI.
+
+| Structure | 22 nm CACTI | Scaled to 06E (estimate) |
+|---|---|---|
+| L2 BTB, 8K × 8 B (64 KB) | 0.454 mm², 1.44 ns, 0.185 nJ | ≈0.050 mm², ≈0.48 ns, ≈0.037 nJ |
+| ROB, about 5 KB (bound, 8 KB direct-mapped) | 0.233 mm², 0.66 ns, 0.093 nJ | ≈0.026 mm², ≈0.22 ns, ≈0.019 nJ |
+| L1 BTB, 1024 × 8 B (bound, 8 KB) | 0.233 mm², 0.66 ns, 0.093 nJ | ≈0.026 mm², ≈0.22 ns, ≈0.019 nJ |
+| Prefetch tables, about 4 KB (bound) | 0.184 mm², 0.61 ns, 0.089 nJ | ≈0.020 mm², ≈0.20 ns, ≈0.018 nJ |
+
+The ROB and both BTB L1 and prefetch rows use the bounded direct-mapped runs, so their scaled values are bounds too, not sizes.
+
 ## Status
 
 - P3 to P5 sized only at the 64 KB+ L2 BTB reference. Others are bounded, not sized.
-- The 04A/06E scaling needs a coordinator choice before any figure goes in a node.
+- Scaling to 06E applied per the coordinator ruling above. All 06E numbers are estimates.

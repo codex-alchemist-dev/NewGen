@@ -838,3 +838,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r202 C3 (rank 57):** L200/L200X still listed for 2026, no volume confirmation found; Lightmatter in NVLink Fusion. Extension of FOveros 2.0 off-package. No rank change.
 
 - **r203 D2 (rank 58):** V1 "lossless compression" = Xeon QAT only; AFBC format-modifier contract unchanged in Linux 7.x. Residual is a shared surface format across 2DKR producers. No rank change.
+
+- **r204 summary r201-203 + A8 (rank 59):** Intel E830 (200 GbE, RDMA, 1588 PTP + PTM) is the IP base for the Xeon NIC; laptops keep it in the dock. No rank change. **Second pass complete over all 59 ranked items.**

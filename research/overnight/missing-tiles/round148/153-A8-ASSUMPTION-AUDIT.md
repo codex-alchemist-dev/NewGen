@@ -1,5 +1,7 @@
 # Round 148: assumption audit of A8 (high-speed Ethernet / RDMA NIC)
 
+> **Update (round 204):** Second pass: V1 Ethernet = 2.5GbE on Tile/IO + hub only. Intel E830 (200 GbE, RDMA iWARP/RoCEv2, 1588 PTP + PTM) is the real IP base for Xeon. Rank 59 unchanged (round204/219).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## What A8 is (r1)

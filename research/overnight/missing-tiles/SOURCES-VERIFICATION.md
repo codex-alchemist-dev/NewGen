@@ -626,3 +626,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 203 (D2)
 - Linux kernel AFBC doc (v7.4-rc2): https://www.kernel.org/doc/html/v7.4-rc2/gpu/afbc.html
 - Arm AFBC overview: https://www.arm.com/technologies/graphics-technologies/arm-frame-buffer-compression
+
+## Round 204 (A8)
+- Intel newsroom, E830/E610 launch: https://newsroom.intel.com/data-center/intel-unveils-high-performance-power-efficient-ethernet-solutions
+- Intel E830 product brief: https://cdrdv2-public.intel.com/789775/Intel%20Ethernet%20Controller%20E830%20Product%20Brief.pdf
+- Mouser E830-CQDA2 listing: https://www.mouser.com/new/intel/intel-e830-cqda2-network-adapters/

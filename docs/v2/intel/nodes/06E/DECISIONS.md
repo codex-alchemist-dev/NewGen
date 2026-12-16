@@ -34,7 +34,7 @@ Francis approved everything in 06E. These items came out of the coordinator's ro
 - **Standby leakage:** quoted at 0.30 V and 25 °C, plus an 85 °C figure. V1's "under 0.3 nA/µm" is restated in pA/µm at stated conditions (the V1 value equals 300 pA/µm).
 - **IPC:** +22% at equal voltage and frequency, in product voice. The gem5 test continues in internal notes.
 - **Lunar Eclipse clocks:** the V2 max turbo is 5.0 GHz, matching the top flagship SKU. V1's 1.6 GHz base and 4.8 GHz max turbo remain the V1 record.
-- **Retention:** flip-flops resume in under 10 µs and hold under 1 µW per always-on island.
+- **Retention:** flip-flops resume in under 10 µs and hold under 1 µW per always-on island. The temperature for the 1 µW hold figure is not yet stated and needs adding before any page uses it.
 - **Certifications:** JEDEC JESD47, AEC-Q100, ENERGY STAR and EPEAT, and Intel Evo. ENERGY STAR wording: "ENERGY STAR certified," with no limit quoted. EPEAT wording: "designed for EPEAT Gold," with no tier numbers.
 
 ## Open (conflicts, not yet decided)

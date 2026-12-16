@@ -44,17 +44,19 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 - **Cycle time.** 10 GHz = 100 ps per cycle. Clock-to-Q plus setup leaves roughly 80–90 ps of logic.
 - **Logic depth.** Coordinator's correction applied: FO4 on 04A is about 2–4 ps. That gives 25–50 FO4 gross per 100 ps cycle, and about 20–45 FO4 of logic after flop overhead. That is shallow, not Netburst-class. The logic-depth argument from the 2002 study (optimum 6–8 FO4) therefore does not limit 10 GHz on 04A. The limits at 10 GHz are wires and memory, below.
 - **In-core wire delay.** A 0.84 mm² core is about 0.92 mm on a side. Repeated global wires at advanced nodes are roughly 50–100 ps/mm (estimate, to verify). A corner-to-corner wire is therefore about one cycle, so cross-cluster paths must be pipelined (P3, I1).
-- **Droop, recomputed with on-die decap.** Core area 0.84 mm² at about 1 µF/cm² of on-die decap gives about 8.4 nF per core. A 19 A core step charges that capacitor as follows:
-  - Unspread 19 A step over 100 ps: about 2.3 nC drawn, so about 0.27 V of droop. Over 1 ns: about 2.3 V. Decap alone cannot hold a step that fast.
-  - P2 spread over 400 ps, a linear ramp: about 3.8 nC, so about 0.45 V. Still too large for a 0.25–0.35 V logic domain.
-  - So decap cannot carry the first nanoseconds of a burst step, even with P2. The per-island regulators (approved for 04A) and the thick backside rails have to carry the step, and P2 needs a ramp of about 1 ns or longer to keep droop inside budget. The coordinator should confirm the decap density, since the margin depends on it.
+- **Droop, on-die decap (assumed: 0.5 µF/mm², deep-trench range 0.3–1 µF/mm², coordinator estimate, to verify).** Under the 0.84 mm² core that is about 420 nF per core. A 19 A core step charges it as follows:
+  - Step over 1 ns: about 19 nC, so about 45 mV (range 23–75 mV across the 0.3–1 µF/mm² span).
+  - Step over 100 ps: about 1.9 nC, so at most about 5 mV.
+  - P2 spread over 400 ps (linear ramp): about 3.8 nC, so about 9 mV.
+  - So the decap term is small, and P2 mainly guards the 100 ps scale. The per-island regulators (approved) take over after the first nanoseconds.
+  - Not covered by decap: the inductive term L·di/dt from the package loop. The 10 pH loop in the earlier draft was a package-level assumption, not an on-die number. The on-die path needs its own inductance figure, with a source, before the 19 A step can be called safe.
 - **Hotspot.** 0.84 mm² at 10–25 W/mm² gives 8–21 W per core. The diamond carrier and heat channels (approved) are sized against this range.
 - **Memory latency in cycles.** At 10 GHz, a 4 MB L2 hit at about 4–5 ns is about 40–50 cycles. A bLLC access at about 25–30 ns (V1's −70% vs DRAM, with DRAM assumed near 80–100 ns) is about 250–300 cycles. The V8 burst depends on L0 and L2 hit rates, which is why I3 exists.
 
 ## Open checks
 
 - In-core wire delay per cluster, with the actual 04A metal stack (needs 04A ELECTRICAL.md numbers).
-- On-die decap density on 04A, which sets the droop margin in the numbers above.
+- On-die decap density on 04A (assumed 0.5 µF/mm² above) and the on-die loop inductance, which sets the inductive droop term.
 - Hotspot density over the 8-core firing sequence (overnight estimates only).
 - IPC loss from P3 straddling, quantified, so P3 can be kept or dropped.
 

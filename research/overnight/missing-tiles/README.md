@@ -506,3 +506,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r208 AUD1 third pass (rank 4):** still no public audio-DSP pJ/MAC (Cadence HiFi 1 gives only 14-63 % relative gains). The ≥28x break-even margin carries the verdict. No rank change.
 
 - **r209 TH1=T4 third pass (rank 5, merged):** Blackwell GPUs hide a 107 °C hotspot behind a ~68 °C reported temp (Igor's Lab); TH1's 3-6 K guard-band assumption is conservative. Expose the virtual hotspot to the OS. No re-rank.
+
+- **r210 summary r207-209 + ST4+ST5 third pass (rank 6):** hardware BitLocker ships on Panther Lake (up to 70 % CPU-cycle saving, keys in a protected in-SoC store, SSD sees only ciphertext), the same design as ST4. No rank change.

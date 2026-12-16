@@ -649,3 +649,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 209 (TH1=T4 third pass)
 - Igor's Lab, Blackwell hotspot IBHE estimation + register findings: https://www.igorslab.de/en/blackwell-hotspot-ibhe-estimation-register-findings-download-nvidia-question/
+
+## Round 210 (ST4+ST5 third pass)
+- HW Cooling, Windows 11 hardware disk encryption on Panther Lake: https://www.hwcooling.net/en/windows-11-introduces-hardware-disk-encryption-with-panther-lake-chips/
+- Microsoft announcement (Windows IT Pro blog): https://techcommunity.microsoft.com/blog/windows-itpro-blog/announcing-hardware-accelerated-bitlocker/4474609

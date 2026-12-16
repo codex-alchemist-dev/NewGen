@@ -1,5 +1,7 @@
 # Round 155: second pass on ST4+ST5 (inline storage crypto keyed from the PSM + one-command crypto-erase)
 
+> **Update (round 210):** Third pass: hardware-accelerated BitLocker ships on Panther Lake (CES 2026), up to 70 % CPU-cycle saving, keys in a protected in-SoC store, SSD sees only ciphertext. Matches ST4. Rank 6 unchanged (round210/227).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## Earlier work re-read

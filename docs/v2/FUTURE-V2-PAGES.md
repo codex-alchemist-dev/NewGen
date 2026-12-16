@@ -49,3 +49,8 @@ Shape only. No numbers. Coordinator physics note: the SPE line stays near-linear
 
 - **Single-thread performance and perf per watt:** UHE is the dark horse. UHP is the top performer.
 - **Multi-thread perf per watt:** UHE dominates the low end. DP (SMT) is the strongest across the middle, even with SPE running. SPE takes over at the top end of the watt range.
+
+## ISA baseline and SKU pages (Francis, Dec 16 20:53 PH, via Sunset Cove thread)
+- Every Eventide core gets APX plus AVX10.2 with full 512-bit vectors (the Nova Lake ISA baseline). Decided for both Sunset Cove builds; applies to every Eventide core.
+- The X9-599HKX SKU page line "AVX-512 (UHP/DP only)" must change to reflect 512-bit on every core. The V1 conflict is superseded by this V2 decision.
+- Precedent cited: Intel's Nov 2025 confirmation of AVX10.2 and APX for Nova Lake.

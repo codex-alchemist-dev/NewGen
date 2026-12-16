@@ -191,8 +191,7 @@ Francis: "Also all the cores should probably have APX, and the latest Nova lake 
 
 **Gap the decision adds:** APX and AVX10.2 are new on Sunset Cove. Nothing is removed.
 
-**Checks against the outside world:**
-- Intel confirmed AVX10.2 and APX support for Nova Lake (TechPowerUp, Nov 13 2025; Phoronix). Source: https://www.techpowerup.com/342881/intel-officially-confirms-avx10-2-and-apx-support-in-nova-lake
-- Conflicting reports to resolve before the page: a Tom's Hardware item reports Linux kernel patches for native 512-bit execution on both P-cores and E-cores, and a Guru3D item reports a compiler leak suggesting no AVX-512 on Nova Lake. Whether "full 512-bit on every core" holds is not confirmed by Intel's own statement, which says AVX10.2 with 512-bit support. Flag for coordinator.
+**Precedent:** Intel confirmed AVX10.2 and APX support for Nova Lake (TechPowerUp, Nov 13 2025): https://www.techpowerup.com/342881/intel-officially-confirms-avx10-2-and-apx-support-in-nova-lake
+Coordinator ruling (Dec 16 20:54 UTC): Eventide's ISA is Francis's decision, not Nova Lake's. AVX10.2 at 512 bits on every Eventide core stands, whatever outside reports say. Only Intel's Nov 2025 confirmation is cited as precedent.
 
-**V1 inconsistency, recorded (not resolved here):** the X9 SKU line says "AVX-512 (UHP/DP only)", but the Venusmont page says it "retains full-width AVX-512 and VNNI2". The Venusmont thread owns this.
+**V1 conflict, superseded by V2:** the X9 SKU line says "AVX-512 (UHP/DP only)", and the Venusmont page says it "retains full-width AVX-512 and VNNI2". Under this decision every core gets 512-bit vectors, so the "UHP/DP only" line must change. Logged in docs/v2/FUTURE-V2-PAGES.md.

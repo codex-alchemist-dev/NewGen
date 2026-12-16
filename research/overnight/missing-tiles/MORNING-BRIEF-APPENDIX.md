@@ -965,3 +965,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 264 (reconciliation H1, R1-R7, PW1, B4, PH1)
 - R1-R7 re-scored (impact 3.5->2.0, rank 37->47): Francis already kept ECC + scrub, spare HWTD director cores, DICE latches and FOveros lane spares; only poison containment and chipkill-class ZAM ECC remain. Others unchanged. Top 10 unchanged. See round264/297-RECONCILE-r36-40.md.
+
+## Round 265 (reconciliation R2, DSP3, CAM1, C5, A5)
+- No re-scores. CAM1's camera PHY is not on the approved 14A-E roster, so putting it there is a Francis question under the node lock. Top 10 unchanged. See round265/298-RECONCILE-r41-45.md.

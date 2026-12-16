@@ -44,3 +44,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 38 | PW1 | None | Whole item; platform-power group | none |
 | 39 | B4 | None | Whole item | none |
 | 40 | PH1 | Kept idle <1 W | Whole item (tens of mW inside the 1 W ceiling) | none |
+| 41 | R2 | V1 Full MLO; approved Wi-Fi 8 (14A-E S1) | Whole item (power policy) | none |
+| 42 | DSP3 | Kept display tile/overlay planes; floorplan 2DKR scaler sizing | Puretone-safe colour engine | none |
+| 43 | CAM1 | Approved 14A-E PHY roster (no camera PHY) | Whole item; 14A-E PHY addition -> Francis | none |
+| 44 | C5 | Merged into tile-tech Z3 | n/a | n/a |
+| 45 | A5 | V1 Xeon DLB; kept HWTD director cores | Whole item | none |

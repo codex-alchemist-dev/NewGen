@@ -26,6 +26,15 @@ The L0 is the instruction-side tier between L1 and the private L2 on the cores t
 | Venusmont (SPE) | Intel 04A | none | Decided: no L0 |
 | Darkmont (LPE) | Intel 06E | none | No L0 in V1 or V2 |
 
+## Precedent
+
+The L0 is a larger instruction-side store than the decoded-op caches of shipping cores. Those caches hold decoded micro-ops, not instruction bytes: Golden Cove's decoded stream buffer is about 4K entries, and Zen 4's op cache holds 6.75K ops. The Eventide L0 holds raw instruction bytes in 48 to 128 KB, so it can feed the decoder for longer code paths before L2.
+
+Based on:
+- Golden Cove decoded stream buffer, about 4K entries (Chips and Cheese, "Popping the Hood on Golden Cove").
+- Zen 4 op cache, 6.75K ops (Chips and Cheese, "AMD's Zen 4 Part 1: Frontend and Execution Engine").
+- Ahead branch prediction (ISCA 2025), kept on Lunar Eclipse.
+
 ## Scalable L0: cluster-banked
 
 Each decode cluster gets its own L0 bank, so the L0 scales with the cluster count instead of being one monolithic array. The Solar Eclipse decodes as four clusters of two; the Sunset Cove decodes as four clusters of four, split across its two threads. A bank serves the cluster that decodes from it, and cross-bank fetches cover the rare group that straddles two clusters.

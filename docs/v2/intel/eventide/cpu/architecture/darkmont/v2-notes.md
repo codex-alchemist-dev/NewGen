@@ -88,6 +88,13 @@ So a compile-burst wake-ahead is V1 behaviour. Nothing new is added here.
 Complementary, not a conflict: V1 Thread Director routes software builds ("DP and SPE fan out across the compile; UHP takes the linker's critical path"), meaning compiler plus linker. The kept Elementalist V2 item is a separate HWTD job class for GPU shader compiles, steered to Darkmont. Both stand. No Francis item needed (coordinator ruling, Dec 16).
 
 
+## Caution: Darkmont is a 06E rebuild (Francis, Dec 16)
+
+- Eventide Darkmont is the Panther Lake E-core rebuilt on Intel 06E, like 14A-E is a rebuild. It differs from Intel's shipping Darkmont (18A), so Intel's own figures do not transfer.
+- Keep the rebin identity: the 0.18 W min power per core, the factory −80 mV bin, the always-on LP-island role.
+- Add only things that do not redesign it. Anything that changes the pipeline, widths or cache sizes needs Francis's go-ahead, not a Darkmont-thread proposal.
+- Reference only: Intel's successor E-core is Arctic Wolf, announced for Nova Lake (Core Ultra 400). Tom's Hardware and Wccftech report it as Intel's confirmed Nova Lake E-core architecture. Reported launch is staggered, with the flagship possibly late 2027, so a late-2026 date is not confirmed. Source: Tom's Hardware, "Intel's next-gen Nova Lake and Diamond Rapids microarchitectures get official confirmation".
+
 ## Considered and not proposed
 
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost breaks the Darkmont rule. Kept only for Lunar Eclipse and above.

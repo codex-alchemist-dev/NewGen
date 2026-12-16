@@ -422,11 +422,14 @@ Options for the card (no performance numbers were sized beyond the above):
 
 Francis: "stack whatever is needed under each core ... All I care is that the cores show up as a 3×3 grid in renders." Recorded as DECIDED, with the 288-core count (Dec 16 20:54 PH card), full-width AVX-512 per 3 cores, and the cooling condition below.
 
-### Split (per SPE core, vertical)
-- Tier 1 (04A): front end + decode.
-- Tier 2 (04A): integer, scheduler, ROB.
-- Tier 3 (04A): AVX-512 units + load/store.
+### Split (per SPE core, vertical), order updated Dec 16 21:14 PH
+Order top to bottom, per the coordinator relay (Francis was told: "integer logic on top, AVX-512 below, caches in the base"):
+- Top logic tier (04A, next to the lid and spreader): integer core and front end (always busy).
+- Middle logic tier (04A): AVX-512 units + load/store (bursty, power-gated when idle).
+- Bottom logic tier (04A): not named in the relay. Assumed to hold decode and scheduler/ROB, for the three-tier count. Flagged for coordinator check.
 - Base (06E): L1 instruction and data arrays, and the 2 MB cluster L2.
+
+The order replaces the earlier tier 1 front-end / tier 2 integer / tier 3 AVX ordering (the bottom tier now runs the cooler logic).
 
 The top view stays a 3×3 grid. Nothing in this split changes the core count or the full-width AVX-512 decision.
 
@@ -475,13 +478,34 @@ Francis picked option (a): keep the 3-tier stack, add a heat path through the ba
 Read-out: the spreader and the bond layers are small next to the lid and cooler, so the binding term is the lid-to-coolant resistance, which is not in the node docs and is not sized here. Heat, not area, remains the limit (STACKING.md rule R5: total W/mm² capped by the heat path to the lid).
 
 ### Heat path, as proposed
-1. Top-tier diamond spreader (bonded, 3× Si route) on the top logic tier, to the lid.
+1. Top-tier diamond spreader (bonded, 3× Si route) on the top logic tier (integer core and front end), to the lid.
 2. Thermal vias through the 06E base to a base-side spreader for the cache, which runs cooler.
 3. Microfluidic option inside the logic tiers, per the 04A STACKING note, if the lid path alone is short.
 4. Put the cooler, low-density tiers (cache, load/store SRAM-side) under the hot logic (STACKING.md §3).
 
-### Open: which logic tier sits at the bottom
-The tier farther from the lid runs hotter. In this split, tier 1 (front end and decode) sits lowest, next to the base, so it is the farthest from the lid and runs hottest by that rule. Tier 3 (AVX-512) sits highest. Whether the order should flip is a coordinator-level question, not decided here.
+### Tier order (decided Dec 16 21:14 PH, coordinator relay, open to change)
+The always-busy integer core and front end sit on the top tier, next to the lid and spreader. AVX-512 sits in the middle, bursty and power-gated when idle. Caches sit in the 06E base. The bottom logic tier is the cooler one by the STACKING rule, and it still needs a check: the relay does not name its content, so the bottom tier is assumed to hold decode and scheduler/ROB.
 
 ### Still not sized
 Lid-to-coolant resistance, thermal-boundary resistance at the bond (the 850 S case), per-core power on SPE (the 0.9–1.1 W above is derived), and clock headroom at the stack.
+
+## Heat path, revised (coordinator check, Dec 16 21:15 PH)
+
+Corrections to the Dec 16 21:13 PH heat-path sizing:
+- **Power is a scenario, not a pick.** V1 gives no per-SPE watt figure. Its wording: "Idle cores draw sub-µW. 288-core population remains viable at mobile TDP through selective activation." Flux = P_core ÷ per-core top area (0.11–0.13 mm²). Both scenarios are kept:
+  - P_core 0.3 W → ≈2.5 W/mm².
+  - P_core 1.0 W → ≈8.3 W/mm².
+  AVX-512 is power-gated most of the time, so the middle tier is not at full density on average. The worst case is still all cores active.
+- **Bonds.** Hybrid-bond oxide is about 0.2–0.5 µm, not 1 µm. Cu bond pads and dummy thermal pads raise effective k (value not sourced; 5 W/m·K used as a placeholder). Per interface at 0.5 µm oxide (k 1.4): ≈0.36 K per W/mm²; with the pad-raised k: ≈0.1 K per W/mm².
+- **Spreader** (100 µm, 450 W/m·K): ≈0.22 K per W/mm².
+
+Lid-to-coolant budget (Tj 105 °C, coolant 35 °C, both assumptions):
+
+| Scenario | Flux | Bonds (2 interfaces) | Spreader | Required R″ (lid-to-coolant, per footprint) |
+|---|---|---|---|---|
+| P_core 0.3 W | ≈2.5 W/mm² | ≈0.5–1.8 K | ≈0.6 K | ≈26 K·mm²/W (0.26 K·cm²/W) |
+| P_core 1.0 W | ≈8.3 W/mm² | ≈1.6–6 K | ≈1.8 K | ≈7.8 K·mm²/W (0.078 K·cm²/W) |
+
+Reference for embedded microfluidics: van Erp et al., "Co-designing electronics with microfluidics for more sustainable cooling", Nature 585, 211–216 (2020) (EPFL). The coordinator's figures are 1.7 kW/cm² at ≈60 K rise, i.e. ≈0.035 K·cm²/W. These numbers are as cited by the coordinator; the full text was not checked in this entry, so they are to be verified against the paper.
+
+Read-out: at ≈0.035 K·cm²/W demonstrated (cited), the 1.0 W case (0.078 K·cm²/W required) closes with margin. The 0.3 W case closes easily. Microfluidic cooling inside the logic tiers is therefore a sufficient option, not only a fallback. Still not sized: the lid-to-coolant path itself, the bond thermal-boundary resistance, and the coolant temperature.

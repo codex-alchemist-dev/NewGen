@@ -219,3 +219,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 114 (PH1-Z audit)
 - RAIDR (Liu et al., ISCA 2012), CMU PDL abstract: 74.6 % refresh reduction, 16.1 % DRAM power reduction, leaky rows refreshed normally. Verified (fetched).
 - Micron LPDDR4 datasheet: MR4 table titles found; entries not loaded. The 4× low-temperature factor is A.
+
+## Round 115 (PH2 audit)
+- AOSP "Implement dm-verity": per-block hash on access, signed root hash, the reason for not hashing everything at boot. Verified (fetched).
+- coreboot Sandy Bridge Raminit doc: RAM training results written to flash; CRC invalidation. Verified (fetched).
+- JEDEC UFS 5.0 BusinessWire: "Inline Hashing for greater security"; host or device side not stated. Verified (fetched).

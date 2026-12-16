@@ -581,3 +581,6 @@ V1 has ProRes/ProRes RAW but no APV and no log curve. APV is royalty-free and in
 
 ## Round 114: PH1-Z assumption audit
 322 mW per 512 GB matches the floorplan's 0.161 W per stack. The 10× now splits into low-temperature refresh scaling (~4×) times RAIDR-class binning (~3.9×), so 06E-M retention is margin. New: ECC scrub on sleep entry/exit (VRT). Confidence 0.6 -> 0.7, value 2.10. round114/119-PH1-Z-ASSUMPTION-AUDIT.md
+
+## Round 115: PH2 assumption audit
+V1 has the Boot Guard + measured chain but no boot-time figure. dm-verity (hash on read) and coreboot's saved RAM training ground PH2. Fix: the training cache goes in boot flash, MAC'd by the PSM, so there is no C7 MRAM dependency. UFS 5.0 inline-hashing semantics are still unknown (A). Confidence 0.8, value 1.60 kept. round115/120-PH2-ASSUMPTION-AUDIT.md

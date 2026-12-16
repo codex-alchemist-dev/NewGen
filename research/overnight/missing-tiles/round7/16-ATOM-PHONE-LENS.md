@@ -30,3 +30,5 @@ All 49 Atom / Atom Ultra SKUs share the same 0.05 W floor, the same 12 × 10 mm 
 - **PH3 ceiling:** Atom 2-3 W turbo SKUs never reach the skin limit.
 - **PH1 PASR size:** scales with LPDDR6X capacity, 28-48 GB.
 - **PH5:** matters most on the P9 flagships (UHE up to 5.0 GHz).
+
+> **Update (round 115):** PH2's LPDDR training cache can live in boot flash (the coreboot MRC-cache pattern), MAC'd by the PSM, so PH2 no longer depends on C7 MRAM. dm-verity is the hash-on-read precedent. What UFS 5.0 "inline hashing" does in detail is still unknown (A). See round115/120.

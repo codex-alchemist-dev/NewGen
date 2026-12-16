@@ -29,3 +29,6 @@ CAM3-4 audit. V1 BionzXR already has ProRes ("First Non-Apple ProRes") and ProRe
 
 ## Round 114
 PH1-Z audit. Round 20's 322 mW (512 GB) and 1.29 W (2 TB) match the floorplan's 0.161 W per 256 GB stack exactly. The 10× requirement now splits into LPDDR-style low-temperature refresh scaling (~4×, A) times retention-aware binning (RAIDR: 74.6 % fewer refreshes, G), ~15× in total, so the kept 06E-M cells' longer retention becomes margin rather than a must. New requirement from the IGZO lesson: an ECC scrub on sleep entry and exit, because VRT cells flip and refresh keeps the flip. Confidence 0.6 -> 0.7, value 1.80 -> 2.10.
+
+## Round 115
+PH2 audit. V1 has the Boot Guard + measured chain ("Deviations halt the system") but states no cold or update boot time, so PH2 stays E. It is grounded by dm-verity (blocks hashed as read; hashing everything at boot would mean "long periods to boot") and by coreboot saving RAM training to flash. Fix: the training cache lives in boot flash with a PSM MAC, so the C7 MRAM dependency is removed (dependency graph r42 is affected). UFS 5.0 "inline hashing" semantics are not public, so it is used only as an accelerator under a PSM-anchored root hash. Value 1.60 kept.

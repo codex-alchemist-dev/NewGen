@@ -50,3 +50,4 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Comb-fed coherent receiver (self-homodyne), with 16-QAM as the primary lane format and PAM-8 as the fallback.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N5. Francis's 11:07 UTC message asked for 16-QAM to be added. Ledger in docs/v2/intel/foveros-2/LEDGER.md.
 
+- **Post-lock 04A change: Sb(01-12) contacts (42 Ω·µm best, 209 Ω·µm average), three stacked 2D sheets per device, heavy contact doping toward ≤10 Ω·µm.** Dated 2026-12-16 19:09 PH (Francis card, relayed by coordinator 11:09 UTC). Recomputed 85× not closed: 4.2–5.1× with the taller three-sheet cell. Exact wording: not recorded in the relay.

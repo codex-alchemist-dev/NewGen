@@ -427,3 +427,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r324: R1-R7 freshness: poison + chipkill ZAM still the only new parts; HBM strong-ECC precedent; frame as fast-path detect / slow-path correct. No re-score.
 - r325: C7 freshness: 06E-only NV flops leave 04A/14A-E gap; eMRAM at 8/5 nm (Samsung 2026) grounds a 14A-E MRAM vault; nodes stay locked. No re-score.
 - r326: C4 freshness: kept 64G PHY covers CXL 3.0; CXL 4.0 = roster change. v2-docs new commit be33821 (Elementalist SKU pass, E1070/E1060 names) - no tile impact; watch base now be33821. No re-score.
+- r327: H2 freshness: LPDDR6-PIM still nearing completion; no re-score. v2-docs 4317751 Elementalist V2 LOCKED (GPU only); watch base now 4317751.

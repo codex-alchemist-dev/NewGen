@@ -1119,3 +1119,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r325 (C7 MRAM retention, rank 47): NV flops are kept for 06E only, so 04A/14A-E still lack a non-volatile retention path. Samsung 8 nm and 5 nm eMRAM (2026) ground a 14A-E-side MRAM vault. Trade-off: keep 04A's process untouched; save/restore over FOveros on deep sleep. No re-score. round325/361-FRESH-C7.md
 
 - r326 (C4=IO3 CXL dock memory, rank 48): kept 64G PHY already carries CXL 3.0; C4 adds only the dock Type-3 capacity tier. CXL 4.0 (128 GT/s, Nov 2025) is an upgrade path that would need a roster change. v2-docs moved to be33821 (Elementalist SKU pass, GPU naming only). No re-score. round326/362-FRESH-C4.md
+
+- r327 (H2 LPDDR6-PIM in MC, rank 49): JEDEC LPDDR6-PIM still "nearing completion" (Apr and Jun 2026); no publication found. H2 = external-RAM counterpart of C5 on the kept third controller. Trade-off: only Atom/i500-class SKUs gain, and only with PIM parts fitted. v2-docs: Elementalist V2 LOCKED (4317751). No re-score. round327/363-FRESH-H2.md

@@ -1,5 +1,7 @@
 # Eventide L0 cache, round 4 (speed)
 
+Target (Francis): L0 hit latency 0.2 ns at 5 GHz, which is one cycle at 5 GHz. UHP and DP. UHE is exempt unless Francis says otherwise.
+
 Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item: what it does, benefit, cost, precedent, V1 and kept-V2 check, and locked-node flags. Items that help UHE without a power cost are marked. Proposals for the coordinator to card. Product voice.
 
 ## Summary
@@ -25,6 +27,8 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 
 ## S1. Address-ahead L0 read
 
+- **Budget (0.2 ns).** Hides the index decode on predicted paths. Not sized; counted as 0 ns in the sum below (overlap).
+
 - **What it does.** The ahead predictor supplies the next fetch address one cycle early, so the L0 read starts before the fetch cycle.
 - **Benefit.** The L0 hit reaches fetch with no added cycle on predicted paths.
 - **Cost.** Predictor energy is paid every cycle. A wrong address costs a wasted L0 read and a recovery.
@@ -33,6 +37,8 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 - **Flag.** Power-hungry. UHP and DP only.
 
 ## S2. Per-cluster L0 replicas
+
+- **Budget (0.2 ns).** Shorter cluster-local wire, only if replicas sit on the hot path. Not in the sum below.
 
 - **What it does.** Each decode cluster keeps a local copy of the hottest lines beside it. Replicas avoid cross-cluster wires.
 - **Benefit.** Shorter reads for the hottest code, with no cross-cluster hop.
@@ -43,6 +49,8 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 
 ## S3. L0-0 latch micro-tier (4–8 KB)
 
+- **Budget (0.2 ns).** A separate one-cycle latch path for the hottest code. Its own latch access is not sized. Not in the SRAM sum below.
+
 - **What it does.** A small latch or flip-flop array holds the hottest code and delivers it in about one cycle at 10 GHz, above the SRAM L0.
 - **Benefit.** One-cycle hits on the hottest code.
 - **Cost.** Latch cells are much larger than SRAM bits. The 04A SRAM cell size is still unstated, so the area cannot be sized yet. Even at 8 KB that is about 65,000 bits.
@@ -52,6 +60,8 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 
 ## S4. 8T decoupled-read cell
 
+- **Budget (0.2 ns).** Faster read at the cell. The 04A cell size is unstated, so no ns figure yet. Not in the sum.
+
 - **What it does.** A separate read port (two extra devices) isolates the read from the storage nodes. Reads do not disturb the cell, and read operation holds at lower voltage.
 - **Benefit.** Faster, lower-voltage reads.
 - **Precedent.** IBM, "A 5.3 GHz 8T-SRAM with operation down to 0.41 V in 65 nm CMOS" (VLSI Symposium, 2007; confirmed by search). The coordinator's note said 2005. The search result points to 2007, so please check the year before citing.
@@ -60,6 +70,8 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 
 ## S5. CAM-tagged micro-tier
 
+- **Budget (0.2 ns).** Removes set indexing from the micro-tier lookup. CAM match time not sized. Not in the sum.
+
 - **What it does.** The predicted PC is matched directly against CAM tags, so no set index is needed.
 - **Benefit.** Removes the set-index step from the hottest-path lookup.
 - **Cost.** A CAM matches on every access, which costs power. Its size is small, but the energy is high.
@@ -67,6 +79,8 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 - **Overlap.** Same micro-tier as S3. Pick one.
 
 ## S6. Early partial-tag match
+
+- **Budget (0.2 ns).** Overlaps the tag compare with the data read, taking the tag compare off the critical path. Counted as 0 ns in the sum below (overlap).
 
 - **What it does.** The L0 starts the data read on the low tag bits, then confirms with the full tag in parallel.
 - **Benefit.** Saves the tag-compare cycle on most hits.
@@ -77,6 +91,8 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 
 ## S7. Full predecode stored in L0
 
+- **Budget (0.2 ns).** Not on the hit path (predecode happens at fill). Contributes 0 ns to hit latency.
+
 - **What it does.** Instruction boundaries and branch markers are written when a line is filled, so length decode leaves the fetch path.
 - **Benefit.** Fetch no longer waits on x86 length decode.
 - **Cost.** Marker bits per instruction byte. One marker bit per byte adds about 12.5% to the array bits (arithmetic only; the real count depends on the encoding). Fill-time predecode logic adds area.
@@ -84,6 +100,8 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 - **Overlap.** Shares fill-time work with H5 (macro-fusion at fill) and Q1 (hybrid lines). Combine them into one fill-path design.
 
 ## S8. Pulsed-latch L0 periphery
+
+- **Budget (0.2 ns).** Less clock skew and flop overhead in the periphery, which adds margin inside the 0.2 ns cycle. Not sized.
 
 - **What it does.** Pulsed latches replace flip-flops in the L0 periphery (queues, control, sense staging). The SRAM array is unchanged.
 - **Benefit.** Fewer clock loads and less clock power on the L0 periphery.
@@ -94,10 +112,34 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 
 ## S9. L0 on the coolest core spot
 
+- **Budget (0.2 ns).** Placement trades wire length. Far from the decoders it adds wire delay, so it works against H1. Not in the sum; flagged.
+
 - **What it does.** Places the L0 where the core runs coolest, so the L0 keeps Frame-Time Lanes speed at hot-spot temperatures.
 - **Benefit.** Holds L0 speed at high core temperature.
 - **Cost.** Distance from the decoders adds wire delay. That conflicts with H1 (SRAM tier beside the decoders). The two need one placement.
 - **Flag.** Microfluidic cooling (roster item 24) is described for "logic tiers". CPU tiles are not named, and the spreader rulings have no entry. Coverage needs confirming.
+
+## L0 latency budget (coordinator estimates)
+
+Target: 0.2 ns hit at 5 GHz (one cycle). Numbers are coordinator estimates, marked as such. The 22 nm CACTI point is from the coordinator's CACTI run; 04A numbers are scaled, not measured.
+
+| Term | Value (ns) | Basis |
+|---|---|---|
+| Array access, 32 KB cluster bank, 22 nm | 0.230 | CACTI 7, 22 nm (coordinator's run) |
+| Array access, 32 KB bank, 04A (÷3 scaling) | about 0.077 | Coordinator scaling; not a 04A measurement |
+| Frame-Time Lanes on the read path (decided) | −0.008 to −0.015 | −10 to −20% of the array (coordinator) |
+| Wire, decoder to L0, with H1 SRAM tier | 0.03 to 0.05 | Coordinator estimate |
+| Early partial-tag match (S6) | 0 (overlap) | Removes the tag compare from the path |
+| Address-ahead read (S1) | 0 (overlap) | Hides the index decode |
+
+Sum with the listed terms: 0.077 − (0.008 to 0.015) + (0.03 to 0.05) = **about 0.09 to 0.12 ns**.
+
+Gaps before this fits the 0.2 ns cycle:
+- The coordinator's earlier range was 0.12 to 0.18 ns. The listed terms give 0.09 to 0.12. The difference is overhead the table does not list: output drive, way mux, and setup and skew. Those need numbers.
+- The 0.2 ns is the whole cycle, so setup and clock skew are inside it, not added after it.
+- UHP's turbo is 5 to 6 GHz. At 6.0 GHz the cycle is 0.167 ns, which is below the 0.12 to 0.18 range. UHP's single-cycle claim holds at 5 GHz, not at its top turbo.
+- The 32 KB bank figure comes from CACTI at 22 nm, scaled to 04A by ÷3. The 04A SRAM cell size is still unstated, so this is a proxy.
+- Way prediction (Q3) adds a cycle on a mispredict. Q3 therefore stays off UHP and DP's hit path.
 
 ## Carried from earlier rounds
 
@@ -107,6 +149,9 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 
 ## Open items
 
+- Overhead terms (drive, way mux, setup, skew) for the 0.2 ns budget.
+- UHP at 6 GHz turbo (0.167 ns cycle): confirm the single-cycle claim is at 5 GHz.
+- Replace the 22 nm to 04A scaling with a 04A cell size.
 - S3 and S5 need the 04A cell size before any area figure.
 - S2 needs a replica size decision under the no-area rule.
 - S9 versus H1 placement.

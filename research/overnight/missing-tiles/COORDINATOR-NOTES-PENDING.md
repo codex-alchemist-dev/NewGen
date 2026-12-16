@@ -304,3 +304,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r247 CAM5: 4K30 night denoise measured at 12.9 ms, ~1.2 W (5 V x 244 mA, may be whole-device) on S25+ NPU. Power estimate in r138 is likely optimistic. No re-rank.
 
 - r248 C7: HZO FeRAM endurance >10^10 (likely; CEA-Leti Nov 2026) covers 30-yr life (10^8-10^9 cuts). Needs 1.2 V local write boost on 04A. Q22 lean HZO unchanged. Summary r246-248 at round248/278.
+
+- r249 H2: no LPDDR6-PIM JESD published through Dec 2026; JEDEC frames it for edge + data centre. Keep gated. No re-rank.

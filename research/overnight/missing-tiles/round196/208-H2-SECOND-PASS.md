@@ -1,5 +1,7 @@
 # Round 196: H2 second pass (LPDDR6-PIM command support in the MC)
 
+> **Update (round 249):** Third pass: JEDEC still "close to finalizing" LPDDR6-PIM (TrendForce, Apr 2026), now framed for edge and data centre; no publication found through Dec 2026. MC support stays gated on the JESD release. No re-rank. See round249/280-H2-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 50 (after r195 moved XB2 down to 52), value 0.47, conf 0.7 (raised from 0.6 in r140). Status N. The no-ZAM counterpart of C5, for Atom, Atom Ultra and Core i500.
 
 ## V1 re-check

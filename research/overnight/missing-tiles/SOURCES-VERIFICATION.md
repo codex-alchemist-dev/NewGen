@@ -780,3 +780,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 248 (C7 third pass)
 - semi.org files 2026-11 04_Laurent_Grenouillet.pdf (CEA-Leti), fetched: "> 10[exponent lost] cycling endurance" and array operation to 1.2 V (S. Martin, VLSI 2026, 22 nm 1T-1C); 0.047 µm2 bitcell; 0.0028 µm2 3D FeCap; 125 C retention (Okuno, VLSI 2020, 130 nm).
+
+## Round 249 (H2 third pass)
+- trendforce.com news 2026/04/24 JEDEC LPDDR6 / SOCAMM2, fetched: LPDDR6 PIM "close to finalizing", edge and data center. No figures or date.
+- hpcwire.com JEDEC release copy: fetch failed (client error); not used.

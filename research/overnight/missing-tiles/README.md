@@ -192,3 +192,6 @@ round98/103-AUD1-ASSUMPTION-AUDIT.md. Reference tap grounded (Windows requires a
 
 ## Round 99: fold r96-98
 round99/104-FOLD-R96-98.md. HANDOFF 710 (audits line; fixes list compressed), brief 852. README/appendix complete for 82-98.
+
+## Round 100: A3+MF1 audit
+round100/105-A3-MF1-ASSUMPTION-AUDIT.md. 200 ms scan hold grounded (kernel IFS doc); cadence Ripple-class (Meta: 70 % SDC coverage in ~15 days; rotate seeds). Agents: proteanTecs 9-14 % power via margin AVS (upside, not re-ranked). Confidence 0.9 kept.

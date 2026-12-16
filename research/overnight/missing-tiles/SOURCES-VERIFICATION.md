@@ -151,3 +151,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 98
 - Microsoft Learn, "Hardware-Offloaded Audio Processing": the hardware audio engine must provide the final output as a loopback stream, "especially critical for ... Acoustic Echo Cancellation"; the driver exposes a loopback pin. Verified.
 - US 9,554,210 (Google Patents): multichannel AEC "non-uniqueness" with correlated speaker signals; fixes: Benesty non-linear distortion, time-varying all-pass, per-channel delay or noise; the patent's own approach is to train per channel with decorrelation, then freeze. Verified.
+
+## Round 100
+- Linux kernel docs, In-Field Scan (docs.kernel.org/7.0/arch/x86/ifs.html): tests take "up to 200 milliseconds"; SBAF batches 100-200 ms; all threads on the core offline during a test; move latency-sensitive apps first; no recommended interval. Verified.
+- Meta Engineering, "Detecting silent errors in the wild" (2022): Ripple ~2.5 billion test seeds per month, ~100 M fleet-seconds per month, tests in the hundreds of milliseconds, ~70 % of common SDC coverage in ~15 days vs ~6 months opportunistic. Verified.
+- Semiconductor Engineering, "Margin sensors in the wild": proteanTecs 448 margin agents on TSMC 5 nm; 10.77 % power saving (9-14 % typical); area "minimal" (no number). Verified.

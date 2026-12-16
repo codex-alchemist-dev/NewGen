@@ -1,15 +1,15 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R39). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R40). What V1 gets right: `STRENGTHS.md`.
 
 ## TL;DR (read this, then `READING-MAP.md`)
 
 - V1's numbers are **internally consistent where they are generated**. All 107 SKU pages rebuild exactly from the model; headline = table on 5 of 5 arithmetic checks, and tile counts match.
 - The conflicts sit **between pages**: overview vs SKU GPU models (H1), family text vs SKU core counts (H5), and lineup vs SKU clocks (reconciled as sustained vs rated).
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
-- **40 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
+- **41 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
 - **54 open questions**: 5 are already settled in V2 (status from notes; the coordinator verifies).
-- **Real-world checks R1–R39** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
+- **Real-world checks R1–R40** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
 - **Against real parts (Dec 16 passes):**
   - Every family's undocked turbo fits its real chassis. X9's 176 W is 0.68× a real 18" flagship's CPU+GPU draw.
   - Best single-thread ≈ Apple M5 (CB24 ~180). The lead over Apple comes from V8 bursts.
@@ -116,6 +116,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **GPU per SKU vs RTX 50 Laptop** (`gpu/14-sku-gpu-vs-rtx50-laptop.md`, R37): every Elementalist SKU's *peak* FP32 is 6.9–48.7× a 5090 Laptop. That peak belongs to the dock (4 × ~300–375 W); undocked at 15 W/tile, X9 is ~2× a 5090 Laptop. V1 prints peak next to undocked watts (GX-2, framing). Druid-only SKUs are 5050 Laptop class, and A9 matches a 5050 Laptop at max boost inside a 3 W phone (GX-3). GX-1 corrects R29: the 5060 Laptop spans 9.7–16.6 TFLOPS, so D390 is 1.04–1.78×.
 - **Media/display vs real** (`media/media-display-vs-real.md`, R38): V1 phones print 8K120 ProRes / 8K240 AV1, against the first real 8K60 phone (Sep 2026). The encode line is identical for 1 and 8 BionzXR cores (MV-1). The IPU ceiling (160–201 MP) is below a real 2026 phone ISP (320 MP; MV-3).
 - **Wireless vs real** (`skus/connectivity-vs-real.md`, R39): 2028 SKUs print Wi-Fi 7 and Bluetooth 6.2, while real Wi-Fi 8 is certified Jan 2028 and Bluetooth 6.3 shipped May 2026 (CN-1, CN-2). 5G is right for 2028 because the 6G freeze is March 2029 (CN-3).
+- **Storage/I/O per SKU** (`skus/storage-io-per-sku.md`, R40): Gen6 NVMe at 24 GB/s and UFS 5.0 at ~7 GB/s land on the real 2028 timeline (client Gen6 SSDs late 2027; UFS 5.0 shipped 2026). The 8 i500 F/T SKUs carry three "desktop" signals (TS-2, CN-5, SIO-3), so one label fix covers all three.
 - **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
 
 ## Where it lives

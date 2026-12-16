@@ -46,5 +46,6 @@ Research only, not V2. **Extend** means V1's own numbers or a real baseline supp
 | 38 | C | IPU ≥320 MP on flagships (E-MV-c) | media/media-display-vs-real | — |
 | 39 | B | Wi-Fi 8 + Bluetooth 6.3/7-class on Killer S1 SKUs (E-CN-a, with missing-tiles C9) | skus/connectivity-vs-real | — |
 | 40 | C | "5G-Advanced + NTN satellite" on phones (E-CN-b) | skus/connectivity-vs-real | — |
+| 41 | D | Gen6 NVMe 28 GB/s (real Gen6 rate) instead of 24 (E-SIO-a) | skus/storage-io-per-sku | — |
 
-**Count:** 40 openings (26–27 added 23:40Z; 28–40 added Dec 16 ~02:00–03:30Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 29 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.
+**Count:** 41 openings (26–27 added 23:40Z; 28–41 added Dec 16 ~02:00–03:40Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 30 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.

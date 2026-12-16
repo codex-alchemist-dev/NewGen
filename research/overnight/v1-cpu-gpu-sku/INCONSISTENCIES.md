@@ -265,3 +265,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **CN-1 (M)** 99 SKUs launching 2028 print Wi-Fi 7; real Wi-Fi 8 certification Jan 2028, client chips in products end 2026 (R39). Pairs with missing-tiles C9.
 - **CN-2 (L)** Bluetooth Core 6.2 (Nov 2025) already superseded by 6.3 (May 2026).
+
+## SIO: storage/I/O per SKU (skus/storage-io-per-sku.md)
+
+- **SIO-2 (L)** DirectStorage path printed per family differs from the one tooltip ("DDR6 → ZAM → Kache"): Atom UFS → LPDDR6X, i500 no ZAM; only Core 500 is a real mismatch (IO-3).
+- **SIO-3 (L)** "TB6 host, optional" only on the 8 i500 F/T; with TS-2 and CN-5 that is three desktop signals on the same 8 SKUs.

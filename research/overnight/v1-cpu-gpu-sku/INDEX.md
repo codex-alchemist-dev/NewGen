@@ -62,6 +62,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Reading map | `READING-MAP.md` | per product: which files to read first + top 3 items each |
 | AFFINITY ladder | `power/affinity-ladder.md` | all six V1 rungs (incl. Performance+, Supersaver) vs 107 SKUs; order holds on all; Performance+ unprinted (AF-1), HK 300 W = Perf+ ceiling (AF-2) |
 | Cache vs real cores | `cpu/11-cache-vs-real.md` | per-core L0/L1/L2 vs Lion Cove / real Darkmont (R26): UHP/DP above real; SPE 0.22×, LPE 0.25× L2 per core (Extend) |
+| Storage/I/O per SKU | `skus/storage-io-per-sku.md` | per-family storage path, lanes, TB6, USB (after hub-tiles IO-LINK); SIO-1 NVMe Gen6 24 GB/s and UFS 5.0 7 GB/s on the real 2028 timeline (R40); SIO-2, SIO-3 |
 | Wireless vs real | `skus/connectivity-vs-real.md` | Wi-Fi/BT/cellular per family vs real timeline (R39); CN-1 Wi-Fi 7 in a 2028 launch vs Wi-Fi 8 cert Jan 2028; CN-2 BT 6.2 superseded; CN-3 5G right for 2028 (6G freeze 2029) |
 | Media/display vs real | `media/media-display-vs-real.md` | per-family camera/encode/display vs Snapdragon Gen 6, M5 Max/Ultra, RTX 5090 (R38); MV-1 encode line ignores BionzXR core count; MV-2 phone 8K120 vs first real 8K60 phone; MV-3 IPU 160–201 MP < real 320 MP |
 | GPU per SKU vs RTX 50 Laptop | `gpu/14-sku-gpu-vs-rtx50-laptop.md` | FP32/AI for all 107 vs NVIDIA 5050–5090 Laptop (R37); Elementalist SKUs 6.9–48.7× 5090L; Druid-only = 5050L class; GX-1 corrects R29 |

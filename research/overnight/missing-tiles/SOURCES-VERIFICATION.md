@@ -500,3 +500,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r169 CAM3-4 second pass
 - Sony Xperia 1 VII help guide PDF: https://helpguide.sony.net/mobile/xperia-1m7/v1/en/print.pdf (downloaded; "S-Cinetone for mobile"; 0 S-Log/S-Gamut/LUT hits). G.
 - Samsung Newsroom UK 9 Mar 2026 APV S26 Ultra: https://news.samsung.com/uk/for-creators-by-creators-samsungs-pro-grade-apv-codec-supported-on-galaxy-s26-ultra (fetched; Qualcomm co-dev, 8K30, APV HDR/Log, 422 HQ/LQ, -10 % storage). G.
+
+## r170 P2 second pass
+- Whispering Pixels, arXiv 2401.08881: https://arxiv.org/html/2401.08881v1 (fetched; uninitialised GPU registers leak on Apple/NVIDIA/Qualcomm; 16/256 pixels per kernel; firmware register clear). G.
+- NC State GATEBLEED (8 Oct 2025): https://news.ncsu.edu/2025/10/ai-privacy-hardware-vulnerability/ (fetched; AMX power-gating timing side channel; MICRO 2025). G.

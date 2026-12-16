@@ -146,3 +146,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r168 AUD2 second pass: kept at 0.95 / rank 17. Benefit quoted at ~+3-6 dB plus bass extension (TI SLYP715 "doubles SPL"). Proposed: PSM-signed, factory-calibrated per-SKU speaker models that the OS can't override. This is the hardware form of the OS-independence headline and the guard against the Asahi-style damage risk.
 
 - r169 CAM3-4 second pass: kept at 0.9 / rank 19. Confirmed that the Xperia 1 VII ships S-Cinetone only, with no S-Log3. So NewGen S-Log3 = Sony pro log beyond Sony's own phone (lineage via α/Cinema Line + V1 BionzXR). APV: S26 Ultra (Mar 2026), Qualcomm co-dev, 8K30, APV Log. CAM3 needs 10-bit APV/ProRes, so pair it with CAM4.
+
+- r170 P2 second pass: kept at 0.85 / rank 21. The secure-mode rules are widened, grounded on Whispering Pixels (uninitialised GPU registers, 2024) and GATEBLEED (AMX power-gating timing, MICRO 2025). The rules: scrub registers and accumulators too; pin LPNPU power and clocks during the match (this matters given V1's aggressive gating); run a constant-time match. The dedicated slice vs time-shared choice is still Francis's.

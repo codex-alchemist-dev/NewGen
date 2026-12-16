@@ -402,3 +402,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Kept at 0.9, rank 19.
 - The Xperia 1 VII has S-Cinetone only, with no S-Log3. A NewGen S-Log3 preset would put Sony's pro log curve where Sony's own phone has none, which is a stronger lineage pitch.
 - APV status in 2026: Galaxy S26 Ultra with Snapdragon 8 Elite Gen 5, 8K30, APV Log.
+
+## Round 170: P2 second pass (round170/175-P2-SECOND-PASS.md)
+- Kept at 0.85, rank 21. The time-shared LPNPU secure mode is now grounded by two published attack classes.
+- Whispering Pixels (2024) means the scrub must include registers and accumulators. GATEBLEED (2025) means power and clocks must be pinned during the match, and the match must run in constant time.
+- The dedicated-slice route stays the safer default where area allows.

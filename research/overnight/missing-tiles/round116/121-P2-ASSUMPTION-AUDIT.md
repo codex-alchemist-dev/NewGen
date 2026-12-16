@@ -34,3 +34,5 @@ Research only; everything here is proposed. Source: round5/14 (P2). Status **E**
 - Apple Platform Security, Face ID / Secure Neural Engine (sec067eb0c9e).
 - Microsoft Learn, Windows Hello ESS (fetched r108).
 - BiometricUpdate (Dec 2017), Snapdragon 845 SPU.
+
+> **Update (round 170):** #5 is grounded by two published attack classes. Whispering Pixels (2024) leaked data through uninitialised GPU registers, so the scrub must cover registers and accumulators. GATEBLEED (MICRO 2025) is a power-gating timing channel in AMX, so P2 must pin LPNPU power and clocks during the match and run in constant time. See round170/175.

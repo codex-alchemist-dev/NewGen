@@ -47,7 +47,9 @@ Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item:
 - **Precedent.** Clustered core designs with replicated structures. I did not search for a specific paper.
 - **Overlap.** Extends the round-1 cluster-banked L0 (Q1 in round 2).
 
-## S3. L0-0 latch micro-tier (4–8 KB)
+## S3. L0-0 latch micro-tier (4–8 KB) (withdrawn, Dec 17)
+
+Withdrawn: Francis decided the full L0 reads in about 0.1 ns and there is no L0-0 tier. The text below is kept for the record only.
 
 - **Budget (0.2 ns).** A separate one-cycle latch path for the hottest code. Its own latch access is not sized. Not in the SRAM sum below.
 
@@ -142,23 +144,11 @@ Remaining caveats:
 - The 32 KB bank figure comes from CACTI at 22 nm, scaled to 04A by ÷3. The 04A SRAM cell size is still unstated, so this is a proxy.
 - Way prediction (Q3) adds a cycle on a mispredict. Q3 therefore stays off UHP and DP's hit path.
 
-## V8 targets (PROPOSED, pending Francis's lock)
+## V8 target (decided, Francis, Dec 17)
 
-These are the coordinator's targets for the 10 GHz V8 burst on UHP. They are not decided.
-
-- **L0-0 micro-tier:** 0.05 ns, a half-cycle read on both clock edges at 10 GHz.
-- **Full L0:** 0.08 to 0.10 ns, one cycle at 10 GHz.
-- **Effective fetch bubble:** 0 cycles, from S1 (address-ahead read) plus pipelining.
-
-## UHE L0 target (decided, Francis, Dec 17)
-
-- **Target:** L0 hit latency 0.5 ns on UHE.
-- **What it means.** One cycle up to 2 GHz. That covers the coordinator's estimated 1.6 to 2.5 GHz perf-per-watt sweet spot. At the V1 4.8 GHz max turbo, 0.5 ns is about 2.4 cycles, so the hit is about 3 cycles there.
-- **V1 clock figures (checked).** V1 Lunar Eclipse gives "4.8 GHz Max Turbo" and a base of 1.6 GHz. The 4.8 GHz is the non-burst ceiling; UHE has no V8 burst in V1.
-- **How it is reached (coordinator).** Banking, way prediction (Q3), low-swing bitlines (Q7) and early tag match (S6). No power-hungry items (S1, S3, S5, S9 stay off UHE).
-- **Power.** The UHE path adds no power-hungry items, so the target costs no extra energy per fetch.
-- **Estimate status.** The 1.6 to 2.5 GHz sweet-spot range is a coordinator estimate, not a V1 figure.
-- **Name candidate (not decided).** "HyperSpeed" is a name Francis likes for the L0. It is a candidate only.
+- **Full L0 hit: about 0.1 ns**, one cycle at 10 GHz, on UHP's V8 burst.
+- **No L0-0 micro-tier.** The 0.05 ns half-cycle tier is dropped from the proposals. S3 below is withdrawn for that reason.
+- **Effective fetch bubble: 0 cycles** (S1 plus pipelining). Still proposed, pending the coordinator's physics check.
 
 ## Carried from earlier rounds
 

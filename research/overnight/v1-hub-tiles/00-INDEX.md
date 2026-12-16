@@ -104,6 +104,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 46: MORNING-BRIEF gains a one-line-each list of Rounds 37–45.
 - Round 47: [PSM-REFERENCE.md](PSM-REFERENCE.md) (no real security block publishes mm² or W (Titan M2, Pluton, Secure Enclave); fp anchor ≈17.7 mm² on 14A-E vs 41.2 render box; PSM's "platform power management sequencing" makes it a candidate home for the undrawn PMIC/PUNIT; PSM power uncounted in POWER-BUDGET).
 - Round 48: [ZAM-DENSITY.md](ZAM-DENSITY.md): V1 ZAM 4.27 GB/mm² (11× HBM4 16-Hi), V2 die 1.54; V2 5.25 TB/s per stack = real ZAM 0.25 Tb/s per mm²; V1 bandwidth conservative.
+- Round 49: [KILLER-STANDARDS.md](KILLER-STANDARDS.md): V1 Wi-Fi 7 + BT 6.2 are a generation behind real 2026 parts (FastConnect 8800: Wi-Fi 8, 4×4, "Bluetooth 7"); Wi-Fi 8 cert Jan 2028, IEEE May 2028; 6G from 2029; 320 MHz is 6 GHz only; options A/B/C (none chosen). Also ZAM-DENSITY addendum: 32/48/64 layers need 0.385/0.257/0.193 Gb/mm² per layer (vs 1α die 0.315).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

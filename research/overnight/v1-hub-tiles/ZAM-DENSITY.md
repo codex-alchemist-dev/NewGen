@@ -46,3 +46,21 @@ Implied real ZAM area: 5.3 TB/s = 42.4 Tb/s ÷ 0.25 Tb/s/mm² ≈ **170 mm²**. 
 - [Wccftech: ZAM 0.25 Tb/s per mm², ~5.3 TB/s per stack](https://wccftech.com/intel-zam-memory-threatens-hbms-ai-throne-with-2x-the-bandwidth-of-hbm4/)
 - [Tom's Hardware: ZAM 2–3× HBM capacity, ~half the power (Nikkei)](https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-is-co-developing-new-z-angle-memory-to-compete-with-hbm-used-in-ai-data-centers-vertically-stacked-memory-touts-2-to-3x-more-capacity-greater-bandwidth-and-half-the-power-consumption)
 - [DigiKey: Micron LPDDR5X 48 Gbit, 315-TFBGA 12.4 × 15](https://www.digikey.co.uk/en/products/detail/micron-technology-inc/MT62F1536M32D4DS-031-RS-WT-B/22041210)
+
+## Addendum: what per-layer density fits 256 GB in a realistic layer count
+
+Coordinator ask (Round 49): which density per DRAM layer would let 256 GB fit in 32–64 layers on the V2 die (166.1 mm²)?
+
+| Layers | GB per layer | Gb per mm² per layer | vs ZAM demo layer (1.125 GB, ~0.053 Gb/mm²) | vs Micron 1α DDR4 die (0.315 Gb/mm²) |
+|---|---|---|---|---|
+| 32 | 8.0 | 0.385 | 7.1× | 1.22× |
+| 48 | 5.33 | 0.257 | 4.7× | 0.82× |
+| 64 | 4.0 | 0.193 | 3.6× | 0.61× |
+
+- Reference: Micron's D1α (1-alpha) DRAM die reaches **0.315 Gb/mm²**, the highest density TechInsights had measured at the time. Earlier D1z dies ranged 0.247–0.299 Gb/mm² ([TechInsights](https://www.techinsights.com/blog/memory/micron-1a-dram-technology)). Newer 1b/1c nodes are denser still. The exact numbers were not captured here, so they are not quoted.
+- **64 layers** needs about 0.19 Gb/mm² per layer. That is ~60% of a 2021-era planar DRAM die, which leaves ~40% of each layer for ZAM's vertical interconnect and repair. This is the comfortable route.
+- **32 layers** needs about 0.39 Gb/mm². That is above the 1α die before any stacking overhead, so it needs 1c-class or later cells plus very little interconnect overhead. This is the aggressive route.
+- **48 layers** sits between the two at ~0.26 Gb/mm², about D1z-die density.
+- The real ZAM demo layer reaches only ~0.053 Gb/mm². That figure is 9 Gb over the ~170 mm² implied by 0.25 Tb/s per mm², so it is an estimate. The demo layer is therefore ~6× below planar DRAM. Either the demo uses small test arrays, or ZAM's Z-angle interconnect costs a lot of area. Public sources don't say which.
+- Height: at the demo's 3 µm inter-layer silicon, 64 layers is ~0.19 mm of substrate before the DRAM layers' own thickness and bonds. That compares with ~0.95 mm for a whole HBM4 16-Hi stack.
+- Not ruled. The layer count is Francis's call. This table only shows the density each choice implies.

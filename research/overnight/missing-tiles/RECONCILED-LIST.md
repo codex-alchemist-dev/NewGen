@@ -14,3 +14,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 8 | XB6 | Kept floorplan (2 S1 + Klangkerne) | Direct S1->Klangkerne audio + head pose path | none |
 | 9 | A3+MF1 | Kept ageing monitors + idle self-healing (30-yr rule) | Agent policy + idle-only in-field scan/KAT | none |
 | 10 | PW5+PH5 | Kept per-island regulators (current-limit actuator) | Impedance fuel gauge + brownout policy | none |
+| 11 | G1 | None | Whole item | none |
+| 12 | A2 | Island Sense Mesh (die only); GNA (V1) | Platform sensor front-end + batching into GNA | none |
+| 13 | A9 | Kept display tile + overlay planes (Elementalist §7b) | Privacy engine; indicator plane blended last | none |
+| 14 | D1 | Kept display-tile XeLL scheduler, frame pacing | Power-side refresh governor per region/plane | none |
+| 15 | TH4 | Kept twin-fan laptop + VC-fin dock fans | Ambient-masked fan policy, dock fans first | none |

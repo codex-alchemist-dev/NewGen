@@ -604,3 +604,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r257 reconciliation ranks 1-5:** no scope shrank enough to re-score. TH1/TH2 become thermal uses of the kept Island Sense Mesh (stronger). MF4 medium moves from MRAM to the Q22 NVM (HZO lean). B1 must state its ECC trade against the kept soft-error ECC. (round257/290; RECONCILED-LIST.md started)
 
 - **r258 reconciliation ranks 6-10:** no re-scores. A3+MF1 = policy/test layer on the kept ageing monitors (idle-only); PW5 brownout uses the kept regulators as actuator; DBG1 extends Elementalist's GPU stamps chip-wide; ST4+ST5 costs area, so it is a Francis question under the kept security rule. (round258/291)
+
+- **r259 reconciliation ranks 11-15:** no re-scores. D1 becomes the power-side policy on the kept display-tile XeLL scheduler; A9's indicator plane is one more overlay plane on the kept display tile. G1 and A9 touch nothing kept. (round259/292)

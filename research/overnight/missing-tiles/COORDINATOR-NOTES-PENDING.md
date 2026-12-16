@@ -325,3 +325,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r257 reconcile 1-5: no re-scores. TH1/TH2 = thermal uses of kept Island Sense Mesh; MF4 medium -> Q22 NVM (not MRAM); B1 must state ECC trade vs kept soft-error ECC. RECONCILED-LIST.md started.
 
 - r258 reconcile 6-10: no re-scores. A3+MF1 rides kept ageing monitors (idle-only tests); PW5 brownout via kept regulators; DBG1 = chip-wide epoch extending Elementalist GPU stamps; ST4+ST5 = area -> Francis Q.
+
+- r259 reconcile 11-15: no re-scores. D1 rides kept display-tile XeLL scheduler (power side); A9 on kept display-tile overlay planes; A2 platform sensors distinct from Island Sense Mesh.

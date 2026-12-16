@@ -771,3 +771,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r323 (CAM5 night-video denoise, rank 45): no V2 camera-denoise decision (V2 denoisers are GPU RT ones). Chips&Media + Visionary.ai AI-ISP (CES 2026) supports putting it in the IPU rather than the LPNPU. No re-score. round323/359-FRESH-CAM5.md
 
 - r324 (R1-R7 RAS bundle, rank 46): still only poison containment + chipkill-class ZAM ECC are new (rest kept). arXiv 2512.18152 (strong ECC for HBM in inference) and HBM4 RAS/telemetry ground them. Trade-off: strong ZAM codes must be "fast-path detect, slow-path correct" to meet the no-performance-cost rule. No re-score. round324/360-FRESH-R1-R7.md
+
+- r325 (C7 MRAM retention, rank 47): NV flops are kept for 06E only, so 04A/14A-E still lack a non-volatile retention path. Samsung 8 nm and 5 nm eMRAM (2026) ground a 14A-E-side MRAM vault. Trade-off: keep 04A's process untouched; save/restore over FOveros on deep sleep. No re-score. round325/361-FRESH-C7.md

@@ -317,3 +317,37 @@ So B, the coordinator's lead, costs the most performance and saves the least are
 - Keeping 288 cores at that size means the SPE area grows by about **0.73 / 0.44 ≈ 1.66, roughly +66%**, not +8%. Ratio at 4×: about 5.5 SPE per UHP area, and about 4.9 at 3.6×.
 - **Compute-tile area.** The X9 floorplan (04A README, section 5) gives a compute tile of 43 mm² per tile, four tiles. The SPE share of that 43 mm² is not sized in these notes. The 66% growth applies to the SPE share, so the compute-tile increase depends on how much of the 43 mm² is SPE. Needs the floorplan model (`fp.py`) to size it.
 - The +8% in the coordinator's note should be re-checked against the corrected table before it goes to Francis.
+
+## Sized levers from sourced anchors (coordinator request, Dec 16 21:00 PH). All ratios are estimates.
+
+### Anchors (sourced, with their limits)
+- **Skymont vs Lion Cove, excluding L2:** Skymont about 33.2% of Lion Cove. Reader estimate on Tom's Hardware (Lunar Lake die annotation thread). Not an official figure. Implies about 3.0× core-only.
+- **Gracemont vs Golden Cove, excluding L2:** 1.59 mm² vs 5.37 mm², about 29.6%. Reader figures from the same thread. Implies about 3.4×. Gracemont decode width is not 4-wide in the way the coordinator described; verify before citing its decode width.
+- **Skymont vs Lion Cove, including L2:** four Skymont cores with their L2 are "just a little larger than" one Lion Cove (Tom's Hardware die annotation). Implies about 3.6–4×.
+- **Zen 4 and Zen 5 FPU or AVX-512 unit area:** no sourced unit-level area found in this pass (search returned no die-shot figure). The 512-bit unit size stays an assumption (about 0.2 mm² in Skymont-class units, earlier notes).
+
+### Lever 1: narrow 4-wide core
+- Assumed SPE core, excluding L2 and AVX-512, at 0.7–1.0× a Skymont-class core. Basis: narrower decode and smaller ROB and ports. Unsourced.
+
+### Lever 2: private full-width AVX-512
+- Assumed +12% to +25% on top of a Skymont-class core. Unsourced.
+
+### Results (4× frame, including L2, i.e. Skymont-class core = 4.0 SPE per UHP)
+- Core with lever 1 at 0.7×, lever 2 at +12%: 0.78 of Skymont-class → **5.1 SPE per UHP** (high end).
+- Core at 1.0×, lever 2 at +25%: 1.25 → **3.2 SPE per UHP** (low end).
+- **Range: about 3.2 to 5.1 SPE per UHP at 4×.** The earlier 5.5 figure sits inside this range.
+- The smaller SPE L2 (0.22 MB/core against Skymont's 1 MB) is not counted. It would raise the range. Its size is not sourced.
+
+### Area growth for 288 cores
+- Growth versus a 9× design = 9 ÷ (SPE per UHP).
+- At 5.1: **about +76%** SPE area.
+- At 3.2: **about +180%**.
+- At the coordinator's 8.3: +8%. That figure is not supported by any range above.
+
+### Reading against 9×
+- 9× needs an SPE about 1/9 of a Lion-class core, core-only. The smallest sourced Intel core here (Gracemont, about 0.30 of Golden Cove core-only) is about three times that. Unless lever 1 is far below 0.7×, 9× is not reachable with a 4-wide core that keeps full AVX-512.
+
+### Still open
+- Sourced absolute Lion, Golden Cove, Skymont and Gracemont areas (with and without L2) from an official or die-shot source.
+- A sourced 512-bit unit area.
+- Decode widths of Gracemont and Skymont, to check the "4-wide" comparison.

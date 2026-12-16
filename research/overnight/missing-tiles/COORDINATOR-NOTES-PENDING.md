@@ -44,3 +44,5 @@ R1 audit. V1 "Network Channel Flow Analysis" classifies and routes flows but nev
 
 ## Round 119
 B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS class names), so B5 stays E. Grounded by the Qualcomm/Thales Snapdragon 8 Gen 2 iSIM ("less than 1 sq mm", first GSMA iSIM certification). Fixes: area <1 mm² (was <0.5). GSMA SGP.18 requires the integrated TRE to be certified against PP-0117 via GSMA eSA or SOG-IS EUCC, which V1 PSM's FIPS 140-3 L2 does not cover; that is a programme requirement. Value 1.35 kept.
+
+- r120 PH3+TH3: V1 has no skin-temperature limit (Tj 105 only). Precedent: Panther Lake datasheet "Skin Temperature Control", Intel DTT, Android Thermal HAL skin sensor + getThermalHeadroom. Reframed as extension (HWTD RC skin forecast exported to AFFINITY/OS). IEC TS1 values = A. 1.33 kept.

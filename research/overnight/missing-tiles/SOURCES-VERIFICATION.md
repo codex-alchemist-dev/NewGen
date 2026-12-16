@@ -241,3 +241,10 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - GSMArena (Feb 2023): Snapdragon 8 Gen 2 iSIM, "<1 sq mm", first GSMA iSIM certification, less power. Verified (fetched).
 - GSMA SGP.18 v1.2 (May 2025): Integrated eUICC certification via PP-0117; TRE certified with GSMA eSA or SOG-IS CC (EUCC). Verified (fetched).
 - Thales press release: fetch failed.
+
+## Round 120 (PH3+TH3)
+- Intel Core Series 3 datasheet, Skin Temperature Control (STC) section: https://edc.intel.com/content/www/us/en/design/platforms/core-processor-series-3-datasheet-volume-1-of-2/skin-temperature-control-stc/ (title only; body did not load)
+- Android thermal mitigation: https://source.android.com/docs/core/power/thermal-mitigation (fetched)
+- Android NDK thermal (getThermalHeadroom): https://developer.android.com/ndk/reference/group/thermal (title only)
+- Linux intel_dptf sysfs: https://docs.kernel.org/6.19/driver-api/thermal/intel_dptf.html (title only)
+- IEC 62368-1 preview: https://webstore.iec.ch/p-preview/info_iec62368-1%7Bed1.0%7Db.pdf (title only; TS1 values labelled A)

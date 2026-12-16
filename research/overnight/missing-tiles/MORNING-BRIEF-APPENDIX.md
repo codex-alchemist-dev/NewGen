@@ -596,3 +596,5 @@ V1 classifies and routes flows but never defers them. Android Doze already batch
 
 ## Round 119: B5 assumption audit
 V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified, "<1 sq mm") grounds B5. Fixes: area <1 mm², not <0.5; the PSM's iSIM enclave needs a GSMA SGP.18 / PP-0117 certification, which V1's FIPS 140-3 L2 does not cover. Confidence 0.9, value 1.35 kept. round119/124-B5-ASSUMPTION-AUDIT.md
+
+- Round 120 (PH3+TH3, round120/125): no skin limit in V1. Panther Lake STC + DTT + Android skin HAL/headroom ground it, so it becomes an extension: HWTD forecasts seconds-to-touch-limit (tau 9 min; 10 W hits 45 C in 6.2 min). Value 1.33 kept.

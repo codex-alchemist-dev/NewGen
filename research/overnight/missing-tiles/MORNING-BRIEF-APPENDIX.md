@@ -660,3 +660,6 @@ Granite Rapids keeps DSA, IAA, QAT and DLB on the I/O die, never on the compute 
 
 ### r147 C3 (photonic external I/O)
 Lightmatter's CPO is still pre-production: the 204.8 Tbps tray (Oct 2026) is a validation platform and production sampling is 2027, which fits a 2028 product. New for C3: Passage L20 (6.4 Tbps, sampling late 2026) plus the vClick detachable fibre array make a fibre dock link for the docked X9 plausible. That is about 40x TB6, beside the Xeon L200 port. Reach 1.5 -> 2, value 0.17, rank 57. See round147/.
+
+### r148 A8 (high-speed Ethernet)
+10GBASE-T costs ~2.5 W per port (Intel E610-XT2, 5.1 W for two ports), so for laptops it belongs in the dock. V1's TB6 (160 Gbps) and the proposed C3 fibre dock link already carry a dock NIC. A8 stays only as an on-die RoCE NIC for Xeon, folded into the C3 question. Reach 2 -> 1, value 0.05, rank 59. That finishes the audit pass: every non-merged item in the ranking now has an assumption audit. See round148/.

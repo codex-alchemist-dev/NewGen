@@ -56,7 +56,7 @@ rows=[
 ("D2","Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145)","r24,r145",0.3,2,1.0,0.8),  # r145: floorplan round12 2DKR already sizes 16 layer pipes with decompress + FB compression enc/dec 0.6 mm2; impact 0.5 -> 0.3
 ("H2","LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140)","r3,r18",2.0,2,1.0,0.7),  # r140: JEDEC says LPDDR6-PIM standard "nearing completion" (Apr 2026); V1 Atom LPDDR6X-8600..10200
 ("P4","UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18)","r5,r18",2.0,1.5,1.5,0.7),  # r144: UCIe 3.0 (Aug 2025) adds 48/64 GT/s + chiplet manageability (FW update, open-drain event pins); Intel Foundry Chiplet Alliance targets interoperable + secure chiplets
-("A8","High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE, Xeon)","r1",1.7,2,4.0,0.7),
+("A8","High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148)","r1,r148",1.7,1,4.0,0.7),  # r148: reach 2 -> 1: 10GBASE-T PHY ~2.5 W/port (E610-XT2 5.1 W dual) belongs in the dock; TB6 160 Gbps / C3 fibre dock link already carry dock NICs
 # withdrawn r18: ("C8","CGRA / eFPGA fabric tile","r1,r6",2.3,1.5,5.0,0.5),
 ("C3","Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147)","r1,r6,r18,r147",3.6,2.0,5.0,0.7),  # r147: reach 1.5 -> 2.0: Passage L20 (6.4 Tbps, NPO, sampling late 2026) + vClick detachable fibre array fit a dock link on top laptops, not only Xeon
 # withdrawn r18: ("X6","6G-ready front-end headroom","r9",1.0,4,2.0,0.3),

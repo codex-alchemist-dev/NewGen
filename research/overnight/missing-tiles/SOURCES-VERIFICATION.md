@@ -403,3 +403,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Business Wire, L200 announcement (31 Mar 2025): https://www.businesswire.com/news/home/20250331315231/en/Lightmatter-Announces-Passage-L200-the-Fastest-Co-Packaged-Optics-for-AI (r18). G.
 - v2-docs (read-only): docs/v2/intel/foveros-2/PROPOSED-TECHNOLOGIES.md (external laser module, light in), DECISIONS.md P4, P10.
 - V1: 0 hits for co-packaged / optical port / external optical. G.
+
+## r148 A8 (high-speed Ethernet)
+- ServeTheHome, "New Intel E610 NICs shown for low power 10GBASE-T and 2.5GbE" (5 Jul 2025): https://www.servethehome.com/new-intel-e610-nics-shown-for-low-power-10gbase-t-and-2-5gbe/ (fetched; XT2 5.1 W dual 10GBASE-T, IT4 7.2 W typ). G.
+- Intel newsroom, E610/E830 launch (Feb 2025): https://newsroom.intel.com/data-center/intel-unveils-high-performance-power-efficient-ethernet-solutions (search result). G existence.
+- V1: hub + Tile/IO (Intel 2.5GbE, 802.3bz, x1 PCIe Gen 3; TB6 160/240 Gbps); 0 hits 10GbE/25GbE/RDMA/RoCE. G.

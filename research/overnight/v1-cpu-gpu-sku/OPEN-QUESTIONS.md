@@ -2,7 +2,7 @@
 
 Nothing here is decided. Each question names the V1 conflict it comes from (see `INCONSISTENCIES.md`).
 
-**Refresh (Dec 15, 22:05Z).** The 53 questions now group as follows:
+**Refresh (Dec 15, 22:05Z; Q55–66 added Dec 16 03:50Z).** The questions now group as follows (66 total, with 13 and 51 merged):
 - **Settled in V2:** 17, 34, 40, 46, 52.
 - **Partly settled in V2:** 20, 21.
 - **Open in V2:** 13 (merged with 51).
@@ -85,6 +85,21 @@ V2 status comes from the project's V2 memory notes, not from reading v2-docs (bl
 52. ~~**Xe5 L1** (SW-1)~~ **Settled in V2**: 1 MB L1/SLM per Xe5 core (Francis, Elementalist V2).
 53. **SPE FMA ports** (cpu/10-spe-avx512-flops.md): 1 or 2 512-bit FMA per SPE? That sets X9 AVX-512 at 16.6–66.4 TFLOPS FP32.
 54. **Panel watts per SKU** (power/battery-hours.md BH-1; also missing-tiles round 25): V1 gives none. Should runtimes stay package-only, or carry a platform figure?
+
+## New from the Dec 16 passes (01:10–03:45Z)
+
+55. **GPU number per mode** (GX-2, `gpu/14`): print SKU GPU FP32/AI as "docked peak / undocked sustained" (e.g. X9 ~2.2 PFLOPS docked vs ~90–100 TFLOPS undocked), or keep the single peak figure?
+56. **CPU MT per mode** (SM-2, `cpu/12`): should X9's ~28k CB24-class MT capacity also carry the condition that GPU/NPU/ZAM are mostly idle at 176 W, or be quoted at the dock?
+57. **Single-thread headline** (SM-1): V1's IPC × clock puts best ST at ~Apple M5 level (CB24 ~180), with the lead coming from V8 bursts. Raise UHP/DP IPC, or keep V8 as the ST story? (Relates to DN-1/Q45.)
+58. **HK vs HX order** (TS-1, L21): in Ultra and Xeon, HX out-turbos HK undocked. Keep that, with HK's edge on the dock, or put HK above HX on both?
+59. **Desktop F/T label** (TS-2, CN-5, SIO-3): the 8 i500 F/T SKUs print "Desktop" verticals, Tj 100 °C, no Killer S1 and "TB6 host, optional", but Use Conditions says "Laptop". Should Use Conditions say Desktop?
+60. **"Minimum Assured Power" name** (TS-3): keep it for the Supersaver floor (0.5 / 0.05 W), or rename it, since real Intel uses it for the lowest OEM PL1?
+61. **Model-number rule** (NC-1, NC-2): one processor number across three brands (533U = Atom/Core/Core Ultra), and the last digit = suffix slot, not rank. Keep, or rank by number inside each series?
+62. **Letter X** (NC-3): X = High Performance (HX), Xtreme (HKX) and extra RAM (XL). Give XL its own letter?
+63. **Encode stream count** (MV-1): the max-encode line is the same for 1–8 BionzXR cores. Print streams scaled by cores?
+64. **Camera ceiling** (MV-3): 160–201 MP vs a real 2026 phone ISP at 320 MP. Raise it?
+65. **Wireless generation** (CN-1, CN-2): ship the 2028 SKUs on Wi-Fi 7 / Bluetooth 6.2, or Wi-Fi 8 / Bluetooth 6.3+ (real certification Jan 2028)? This pairs with missing-tiles C9.
+66. **Launch-year comparisons** (LS-2): keep 2025 anchors (RTX 5090, 285K) for the × claims, or restate against 2028-class parts once their specs are public?
 
 ## Research context now available for earlier questions (nothing decided)
 

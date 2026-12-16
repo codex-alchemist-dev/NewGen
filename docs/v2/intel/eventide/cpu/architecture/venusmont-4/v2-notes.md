@@ -129,3 +129,17 @@ Result:
 - Caveat: the 9× is a V1 headline. Closing it depends on the Lion:Skymont ratio, which we don't have a sourced figure for. The coordinator should decide on the ratio before choosing a route.
 
 Recommendation for the coordinator: get a sourced Lion Cove and Skymont area (with and without L2) before this goes to Francis. If the ratio is 2.6×, the honest headline is about 6×, not 9×, unless R1 goes further (a Crestmont-class core, area not sourced here).
+
+## Sourced ratio and proposed trade-offs (follow-up, Dec 16)
+
+- Source: Tom's Hardware, Lunar Lake die annotation, "four Skymont E-cores slightly bigger than one Lion Cove P-core" (https://www.tomshardware.com/pc-components/cpus/intel-lunar-lake-cpu-gets-die-annotation-four-skymont-e-cores-slightly-bigger-than-one-lion-cove-p-core). No absolute mm² in the article.
+- Implied Lion:Skymont with L2 included: about **3.6–4×**. Excluding L2, a reader's estimate (not sourced) puts Skymont at about 33% of Lion Cove, about 3×.
+- Required SPE size as a fraction of a Skymont-class core, k/9: **0.40–0.44 at 3.6–4×**. The earlier stack (about 0.42) closes at 4×, and is marginal at 3.6×. At 3× (excluding L2) it does not close (needs 0.33).
+- So the 9× closes on the with-L2 basis. The basis must be stated on any page or footnote.
+
+### Proposed trade-offs (flagged for Francis via the coordinator)
+
+- **T1. Double-pumped AVX-512 on 256-bit datapaths.** Gain: about 0.1 mm² area cost, not a full wide unit. Cost: 512-bit ops take 2× the cycles. Precedent: Zen 4.
+- **T2. One AVX-512 unit shared per 3 cores, HWTD steered.** Gain: about 0.13 mm² per core. Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
+- **T3. L2 on the 06E base die.** Gain: about 0.35 mm² per core off the 04A logic die. Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
+- The narrow 4-wide core is V1's own spec, so its IPC trade-off is not a new cost.

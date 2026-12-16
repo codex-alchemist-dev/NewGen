@@ -225,3 +225,10 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **FC-1 (M)** "first native-FP64 execution unit Intel has ever shipped" vs real Xe-HPC (Data Center GPU Max) with 1:1 FP64 (R31).
 - **FC-2 (L)** Lunar Eclipse "for the first time the efficiency tier is performance-competitive with the prior P-tier": Skymont already claimed ~Raptor Cove IPC (R30); it holds only for full ST performance.
+
+## TS: package power vs chassis (power/tdp-vs-chassis.md)
+
+- **TS-1 (L)** HK vs HX turbo order flips by family: Ultra/Xeon HX > HK on Max Turbo (53 vs 43 W; 146 vs 129 W), i500 HK > HX (130 vs 115 W). Extends L21. Reading: HX carries Elementalist undocked (PW-1).
+- **TS-2 (L)** 8 i500 F/T SKUs: Vertical "Desktop" but Use Conditions "Laptop"; only SKUs at Tj 100 °C (matches real desktop parts).
+- **TS-3 (L)** "Minimum Assured Power" = Supersaver floor (0.5/0.05 W) in V1 vs lowest OEM PL1 (8/15/45 W) at real Intel. Naming collision.
+- **TS-4 (pointer)** Thermal-solution text: 6 Xeon "Datacenter liquid / air", 8 HK "Unleashed dock (liquid-assisted) or OEM cooler", 93 "OEM-specified". Recorded as printed.

@@ -102,6 +102,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **Price per capability** (`prices/price-per-capability.md`): 0 dominated and 0 duplicate SKUs across 21 capability columns. Core Ultra HX is the cheapest GPU compute at ~$1.5 per TFLOP; Atom Ultra is the dearest per core at $70–99.
 - **Firsts check** (`FIRSTS-CHECK.md`): of 12 first/fastest/ever claims, 7 are Backed against real 2026 parts and 2 hold with a reading. Reword: "first native FP64 Intel has ever shipped" (real Xe-HPC has 1:1 FP64, R31) and the already-logged Druid RT "first". The AV2-encoder first holds: the spec landed May 2026 with no hardware yet (R32).
 - **Memory vs LLMs** (`skus/memory-vs-llm.md`): X9's 2 TB ZAM holds Kimi K3 (2.8 T, MXFP4, July 2026) on-package. U9's 512 GB holds DeepSeek-V3. Phones hold ~70–85B at FP4.
+- **TDP vs chassis** (`power/tdp-vs-chassis.md`, R34): every family's undocked turbo fits its real chassis class. X9-599HKX at 176 W whole-package is 0.68× a real 18" flagship's ~261 W CPU+GPU, and the I9 flagship's 130 W is below a CPU-only 275HX (160 W). Top phone parts (7 W base) sit at the ~6 W skin limit. TS-1 HK/HX turbo order flips by family; TS-2 F/T "Desktop" vs "Laptop"; TS-3 "Minimum Assured Power" means a different thing than at Intel.
 - **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
 
 ## Where it lives

@@ -83,3 +83,11 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 ## R33: largest open LLMs (for the memory-ladder fits)
 
 - Kimi K3: 2.8 T parameters, 16 of 896 experts per token, MXFP4 weights, released ~July 16–17 2026 ([Tom's Hardware](https://tomshardware.com/tech-industry/artificial-intelligence/moonshot-releases-2-8-trillion-parameter-kimi-k3)). Kimi K2: 1 T parameters, July 2025 ([HPCwire](https://www.hpcwire.com/2025/07/16/chinas-moonshot-ai-releases-trillion-parameter-model-kimi-k2/)). X9's 2 TB ZAM holds K3 at FP4 (`skus/memory-vs-llm.md`).
+
+## R34: real chassis power classes (for power/tdp-vs-chassis.md)
+
+- Core Ultra 9 275HX: base 55 W, Max Turbo 160 W, Min Assured 45 W, 105 °C ([Intel ARK](https://www.intel.com/content/www/us/en/products/sku/242293/intel-core-ultra-9-processor-275hx-36m-cache-up-to-5-40-ghz/specifications.html)).
+- Core Ultra 7 258V: base 17 W, Max Turbo 37 W, Min Assured 8 W ([Intel ARK](https://www.intel.com/content/www/us/en/products/sku/240957/specifications.html)).
+- Core Ultra X9 388H: min 15 W, base 25 W, PL2 80 W ([Notebookcheck](https://www.notebookcheck.net/Intel-Core-Ultra-X9-388H-Processor-Benchmarks-and-Specs.1148259.0.html)).
+- MSI Titan 18 HX AI: ~261 W combined CPU+GPU sustained, 400 W adapter ([Notebookcheck](https://www.notebookcheck.net/MSI-Titan-18-HX-AI-A2XWJG-Review-No-holds-barred-Core-Ultra-9-285HX-and-175-W-RTX-5090-Laptop-performance.1010632.0.html)).
+- Phones: ~6 W sustained skin limit (forum-sourced, [wccftech](https://wccftech.com/new-results-show-smartphone-thermal-capabilities-have-hit-a-wall-in-cooling-chipsets/amp/)); Snapdragon 8 Elite Gen 5 ~19 W CPU MT, ~12 W GPU ([Notebookcheck](https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Elite-Gen-5-vs-Dimensity-9500-and-Apple-A19-Pro-in-efficiency-analysis.1123883.0.html)).

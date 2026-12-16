@@ -1,5 +1,7 @@
 # Round 157: second pass on A3+MF1 (silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests)
 
+> **Update (round 213):** Third pass: Intel BFF driver (Aug 2026) manages a new hardware "bitfix filter" for aging stuck bits, Xeon Diamond Rapids first. Client gap stands; filters need an agent (fits A3). Rank 9 unchanged (round213/231).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## Earlier work re-read

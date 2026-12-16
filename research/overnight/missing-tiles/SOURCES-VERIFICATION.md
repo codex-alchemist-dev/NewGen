@@ -659,3 +659,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 212 (XB6 third pass)
 - Samsung Research, IEEE 802.11bn UHR (Wi-Fi 8): https://research.samsung.com/blog/IEEE-802-11bn-Ultra-High-Reliability-UHR-Wi-Fi-8
+
+## Round 213 (A3+MF1 third pass)
+- Phoronix, Intel BFF driver for aging silicon / stuck bits (2026-08-26): https://phoronix.com/news/Intel-BFF-Driver-Stuck-Bits
+- Linux kernel IFS doc (latest): https://kernel.org/doc/html/latest/arch/x86/ifs.html

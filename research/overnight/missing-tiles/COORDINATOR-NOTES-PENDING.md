@@ -232,3 +232,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r211 DBG1: new rule for the non-F3 time-sync fallback: re-measure offsets on every link recalibration (UCIe 3.0 runtime recal; same for photonic link retunes), with a sync-epoch stamp.
 
 - r212 XB6: no change. Wi-Fi 8 P2P features (TXSPG/Co-CR) noted for Killer S1 timeframe.
+
+- r213 A3+MF1: Intel BFF/bitfix filter (Diamond Rapids, 2027) = new precedent for aging management; still Xeon-only, so A3+MF1 client reach holds.

@@ -62,3 +62,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r127 B6=AUD3: re-scoped smaller: waveform DSP lives in CS40L-class driver ICs already (audio-coupled haptics over I2S); Eventide adds only a sample-locked haptic TDM slot on Klangkerne. 1.08 kept.
 
 - r128 P3: extends kept Elementalist MIG-style partitioning to the HNPU. XDNA docs confirm mechanism + ~0 area. HWTD-owned bind/merge = S. i500 excluded (no NPU). 1.07 kept.
+
+- r129 H1: possible new Francis question: does ZAM's kept 1.2 pJ/bit assume full-row or fine-grained activation? If fine-grained, H1's ~36 W (docked, 20 TB/s) mostly double-counts. FGDRAM grounds the mechanism. 1.07 kept.

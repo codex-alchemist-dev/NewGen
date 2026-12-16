@@ -292,3 +292,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Linux kernel docs, AMD NPU (amdxdna): https://docs.kernel.org/accel/amdxdna/amdnpu.html (fetched: column-boundary partitions, PASID per partition, 6/16 concurrent contexts, mixed spatial+temporal scheduling)
 - NVIDIA Multi-Instance GPU: https://www.nvidia.com/en-us/technologies/multi-instance-gpu/ (title only)
 - V1: SKU/U7-576HK "Scheduled by Thread Director alongside LPNPU and GPU XMX5 engines"; hub "all concurrently, with zero contention"
+
+## Round 129 (H1)
+- NVIDIA, Fine-Grained DRAM: Energy-Efficient DRAM for Extreme Bandwidth Systems (MICRO 2017): https://research.nvidia.com/publication/2017-10_fine-grained-dram-energy-efficient-dram-extreme-bandwidth-systems (abstract fetched: 2x energy efficiency vs HBM2, 4x BW, +19 % GPU perf)
+- Half-DRAM (ISCA 2014): https://computer.org/csdl/proceedings-article/isca/2014/06853217/12OmNzRZq3G (title only)
+- Subchannels (HPCA 2017): https://www.cs.utexas.edu/users/skeckler/pubs/HPCA_2017_Subchannels.pdf (title only)
+- V1: no ZAM row/bank/activation detail; only photonic pJ/bit figures

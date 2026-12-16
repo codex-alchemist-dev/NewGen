@@ -117,3 +117,4 @@ V2 status comes from the project's V2 memory notes, not from reading v2-docs (bl
 
 67. **SoRT ladder** (TT-6): Core 500 laptops get 1 SoRT cluster while phones get 2. Intended (phones lead on spatial audio) or should laptops be ≥ phones?
 68. **Launch calendar** (LD-1): the generator gives tiers 5/9 Q2 2028 and tiers 3/7 Q4 2028 from `n mod 4`. Keep it, or set a real calendar?
+69. **Manageability on phones** (CC-5): vPro, AMT, SIPP and VMD cards appear on all 49 Atom/Atom Ultra SKUs. Phones get the enterprise stack, or PC-only?

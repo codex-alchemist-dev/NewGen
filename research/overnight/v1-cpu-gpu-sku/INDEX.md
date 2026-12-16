@@ -5,7 +5,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 ## Start here
 
 1. `INCONSISTENCIES.md`: every V1-vs-V1 conflict found, ranked, with where each side says it.
-2. `OPEN-QUESTIONS.md`: questions only Francis can settle, grouped by product (68). **`TOP-10-QUESTIONS.md`** ranks the 10 that change the product most.
+2. `OPEN-QUESTIONS.md`: questions only Francis can settle, grouped by product (69). **`TOP-10-QUESTIONS.md`** ranks the 10 that change the product most.
 3. `REAL-WORLD-CHECKS.md`: places where V1 states a real-world fact that web sources contradict (never auto-corrected).
 4. `MASTER-SKU-TABLE.md`: family summary + all 107 SKUs in one table.
 5. `decisions/README.md`: evidence briefs for all 10 TOP-10 questions, V1 evidence on every side, no rulings.
@@ -91,6 +91,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | #9 evidence brief | `decisions/Q9-wifi8-evidence.md` | Killer S1 Wi-Fi 7/BT 6.2 vs real 2028 (Wi-Fi 8 UHR, BT 6.3); S1's own features already match Wi-Fi 8 goals |
 | #10 evidence brief | `decisions/Q10-kache-per-tier-evidence.md` | architecture "4 GB, ~8 ns" vs SKU 0.5–4 GB ladder, 9/12 ns; X7 < U9/I9 |
 | SKU tooltips | `skus/tooltip-check.md` | 16 shared tooltips × rows: generic tips on "Not present" rows, 8 row/tip mismatches, Wi-Fi tip says 5G everywhere, SoRT ladder (Core 500 ×1 < phones ×2) |
+| Capability cards | `skus/capability-cards-check.md` | 51 cards: 38 fixed-text on all 107 (8 name hardware the family lacks), 12 Xeon-only; vPro/AMT/SIPP/VMD on phones (Q69); AMX/TSX placement |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

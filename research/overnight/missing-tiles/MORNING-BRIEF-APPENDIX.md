@@ -418,3 +418,10 @@ Clean. Wording only: round 61 gained an update note, and HANDOFF gained two "fix
 - Compression adds only 1.5-3×, because PT is already compressed.
 
 See `round69/74-DBG1-TRACE-DEPTH.md`.
+
+## Round 70: X7 dock case (1,100 W)
+- The Start-here set carries over unchanged. X7 has ~16 K of margin (Tj ~89 °C with A4), so its TH2 abort line is 7.3-8.1× nominal against X9's 2.4-3.2×. A half-pad gap is safe on X7 (97 °C).
+- Proposed: per-SKU abort lines if one dock serves both.
+- Flags: V1 X7 ZAM is 5.5 TB/s, while round 22 used the V2 ~15.9 TB/s; X7's V2 IGZO room is not set.
+
+See `round70/75-X7-DOCK-CASE.md`.

@@ -1,0 +1,8 @@
+A4+R4-5 at 1,100 W: loss 63 W, 24.2 A at 48 V, Tj ~89.1 C (X9: 114 W, 44 A, 98.6 C)
+B1 at V1 5.5 TB/s: 86 G lines/s, compares 8.6 mW, 0 extra ZAM traffic; DBG1 8 GB/s spill = 0.145 % of ZAM BW
+B1 at kept-V2 15.9 TB/s: 248 G lines/s, compares 24.8 mW, 0 extra ZAM traffic; DBG1 8 GB/s spill = 0.050 % of ZAM BW
+IGZO refresh scales per GB: ~0.44-4.4 mW per GB at 0.2 s (round 63); X7's V2 IGZO room is not set (V1 L4 = 3 GB)
+MF1: 41 core-s/day, 203 scans/day, UHP 16 of 204 -> 16 UHP scans/day; V8 rule unchanged
+TH2 abort line at 1,100 W (no A4): R > 0.0187 K/W = 8.1x nominal (X9: 3.2x / 2.4x)
+TH2 abort line at 1,100 W (with A4): R > 0.0167 K/W = 7.3x nominal (X9: 3.2x / 2.4x)
+TH2 nominal dT at 1,100 W: 2.53 K; round-66 50 % gap rise scales to 7.8 K -> 94.8 C (97.0 with A4)

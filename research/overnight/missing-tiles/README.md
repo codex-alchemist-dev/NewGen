@@ -126,3 +126,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round67/`: mid-pad debris (5 pairs suffice), sources pass r61-66, RTD noise re-run (estimator window 20 -> 50 ms), `debris.py/.out`, `ramp_gate_noise010*.py/.out`, `72-MIDPAD-DEBRIS-AND-SOURCES.md`.
 - `round68/`: rules audit r61-67 (clean; update notes only), `73-RULES-AUDIT-R61-67.md`.
 - `round69/`: DBG1 trace depth (selective + Jank Ledger trigger; ZAM spill; Atom LPDDR6X carve-out), `trace_depth.py/.out`, `74-DBG1-TRACE-DEPTH.md`.
+- `round70/`: X7 dock case (per-SKU TH2 abort lines; X7 ZAM-bandwidth and IGZO-size flags), `x7_dock.py/.out`, `75-X7-DOCK-CASE.md`.

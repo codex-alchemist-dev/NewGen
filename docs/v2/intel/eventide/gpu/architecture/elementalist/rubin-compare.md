@@ -12,7 +12,7 @@ Francis: "We're at the cusp of Rubin, so compare Elementalist to Rubin and impro
 | Raster | ~30x 5090 typical, ~45x peak | RTX 6090 ~1.33x 5090 | ~22x typical, ~34x peak |
 | Path-traced RT | ~40x 5090 | RTX 6090 ~2x 5090 | ~20x (V1 claimed ~27x over the current flagship) |
 | Memory bandwidth | ~42 TB/s ZAM pool | 6090 ~2 TB/s; R200 22 TB/s | ~20x / ~1.9x |
-| Memory capacity | 2 TB ZAM + DDR6 (+1 or +2 TB, awaiting Francis) | R200 288 GB | ~7x on ZAM alone |
+| Memory capacity | 2 TB on-package ZAM (plus optional OEM-fitted external DRAM, up to 2 TB supported) | R200 288 GB | ~7x on ZAM alone |
 | FP4 | ~67.8 PF dense / ~135.7 PF sparse | R200 35 PF dense / 50 PF sparse (Tom's Hardware spec table labels the 50 PF figure "with sparsity") | ~1.9x dense, ~2.7x sparse |
 | FP64 vector | ~1.1 PF (XeAVX-2048 native, 1/2 rate) | R200 33 TF vector (NVIDIA blog); 200 TF via tensor emulation | ~34x vs vector, ~5.6x vs emulated |
 | Softmax/SFU | softmax booster (kept) | R200 2x SFU | parity or better |

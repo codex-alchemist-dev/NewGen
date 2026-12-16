@@ -1,5 +1,7 @@
 # FOveros 2.0 V2: the fourth node (packaging and interconnect)
 
+**LOCKED — Dec 16 2026 20:48 PH (Francis). Any change needs Francis's explicit go-ahead.**
+
 Status: working draft for Francis (Dom-tron), Dec 15 2026. Owner thread: "Design FOveros 2.0 V2". Companion docs in this folder: `ARCHITECTURE.md` (latency budget, from "Make FOveros 2.0 always beat electrical links") and `initial-latency-research.md`.
 
 Grades used below:

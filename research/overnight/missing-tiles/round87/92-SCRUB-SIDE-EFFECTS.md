@@ -25,3 +25,5 @@ At V1's own L4 sizes, every family stays under ~1 % central and under ~3.3 % wor
 ## Edits
 - Q17c gains one sentence: the scrubber is autonomous, power-gated and wakes no other tile.
 - No HANDOFF or brief change: the numbers stand. Ranking unchanged.
+
+> **Update (round 91):** the "2-2.8 % central" figure is the ~60 °C case (round 88). At idle temperatures 12 GB is ~0.5 % of 594H Efficiency.

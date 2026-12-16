@@ -509,3 +509,6 @@ round89/94-TRIM-AND-Q17-CHECK.md. Q17 lead, 17c, 17d and the recommendation colu
 
 ## Round 90: hot refresh vs C1
 round90/95-HOT-REFRESH-VS-C1.md. With spec cells, refresh+scrub costs C1 ≤3 % unhidden (2.05× → ≥1.99×), ~0 with the proposed hiding rule (refresh KV subarrays right after their per-token read; reads double as refresh). Weak 100 s cells would cut C1 to 1.43× or worse at 95 °C: a second reason for r88's cell requirement.
+
+## Round 91: rules audit r82-90
+round91/96-RULES-AUDIT-R82-90.md. Clean on all rules; one update note on round 87 (60 °C label). No writes outside this folder.

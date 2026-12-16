@@ -5,3 +5,6 @@ DBG1 audit. Grounded pattern (Intel Trace Hub, PT TSC/MTC/CYC, CoreSight CTI/CTM
 
 ## Round 106
 PW5+PH5 audit. Grounded by Apple iPhone performance management (HT208387: impedance + cold + low SoC, with peaks managed to prevent shutdown) and by Intel Core Series 3 "Vsys_crit based Reactive PL4" (section title). Round 11's laptop "~400 W at 10 %/0 °C" is too high; with realistic cell + pack resistance and a ~10 A pack cap it is ~55-120 W. This has no effect, because V1 X9 runs at 5.7 W or less on battery (55/176 W are ADAPTER profiles). Phone: a higher-R pack (~0.2 Ω at 0 °C) reaches the 7.3 W radio + flash peak even when new, which strengthens PH5. Impact and confidence kept; no re-rank (still tied to Q14).
+
+## Round 107
+XB6 audit (TH1 skipped: owned by tile-tech T4). Qualcomm XPAN (Snapdragon S7 Pro) ships 24-bit/96 kHz lossless Wi-Fi headset audio, P2P or via AP: the same format the wH105 page promises. Sub-2 ms stays S: an R-TWT study gives <3 ms average at a 4 ms period, so it needs a ≤~1 ms period plus XB6's OS bypass. Air time is 4-31 µs per block; head pose costs 13-19 kb/s. V1 Sonoral still has no listener-pose input. Confidence 0.8 -> 0.85, value 2.40 -> 2.55, order unchanged (#8).

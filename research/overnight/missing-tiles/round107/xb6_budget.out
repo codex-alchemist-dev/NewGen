@@ -1,0 +1,7 @@
+payload 4.608 Mb/s
+2 ms = 192 samples/channel = 9.2 kbit per block
+  air time per block at 0.3 Gb/s PHY: 30.7 us (+ ~50-100 us preamble/ack overhead, A)
+  air time per block at 1.0 Gb/s PHY: 9.2 us (+ ~50-100 us preamble/ack overhead, A)
+  air time per block at 2.4 Gb/s PHY: 3.8 us (+ ~50-100 us preamble/ack overhead, A)
+head pose 6-axis x16 bit @200 Hz: 19.2 kb/s (raw; quaternion 4x16 @200 Hz = 12.8 kb/s)
+R-TWT (arXiv 2402.15900): 4 ms period -> <3 ms average delay; sub-2 ms needs a <=~1 ms service period on a dedicated P2P link (A/S)

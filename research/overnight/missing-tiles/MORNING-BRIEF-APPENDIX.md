@@ -557,3 +557,6 @@ PT rate is "hundreds of MB/s per core". At 300 MB/s the 64 MB ring holds ~2.4 fr
 
 ## Round 106: PW5+PH5 assumption audit
 Grounded by Apple iPhone performance management and Intel reactive PL4 (Vsys_crit). Laptop limit fixed from ~400 W to ~55-120 W, which has no effect (V1 on battery is 5.7 W or less). A higher-resistance phone pack browns out at 0 C even when new. Impact and confidence kept. round106/111-PW5-PH5-ASSUMPTION-AUDIT.md
+
+## Round 107: XB6 assumption audit
+Qualcomm XPAN grounds the 96/24 lossless Wi-Fi headset link. Sub-2 ms stays S (needs a ≤~1 ms R-TWT period + OS bypass). Head pose costs 13-19 kb/s. Confidence 0.8 -> 0.85, value 2.55, still #8. round107/112-XB6-ASSUMPTION-AUDIT.md

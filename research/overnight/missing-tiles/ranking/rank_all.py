@@ -63,7 +63,7 @@ rows=[
 ("XB1=tile-tech DS1+DS2","Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon)","r14",3.0,5,1.5,0.7),
 ("XB2","Display-stream AV2 encoder for XCD-LED (link question open)","r14",2.5,4,2.0,0.6),
 ("XB4","Hexa RAW 6-channel path in IPU 8.2 (alpha0)","r14",2.0,5,1.0,0.7),
-("XB6","Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose","r14",1.5,6,0.5,0.8),
+("XB6","Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose","r14",1.5,6,0.5,0.85),  # r107: 0.8->0.85 (Qualcomm XPAN ships 96/24 lossless Wi-Fi headset audio; sub-2 ms stays S)
 ("PH1-Z","Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20)","r7,r20",3.0,3,0.5,0.6),
 # withdrawn r18: ("XB7","Ruby-lifetime chassis thermometer","r14",0.8,3,1.0,0.4),
 ]

@@ -183,3 +183,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Battery University "Rising internal resistance": phone cell 50 mΩ, pack ca. 130 mΩ. Verified (fetched).
 - batterydesign.net "Pack Internal Resistance": non-cell parts 10-30 mΩ. Verified (fetched).
 - Intel Core Series 3 datasheet "Vsys_crit based Reactive PL4 with PL4 Boost": section title verified; body not retrieved.
+
+## Round 107 (XB6 audit)
+- Qualcomm XPAN white paper: 24-bit/96 kHz lossless, triple-band micro-power Wi-Fi, P2P or via AP. Verified (fetched). No latency or power figures.
+- arXiv 2402.15900 (R-TWT model): 4 ms period gives <3 ms average delay under dedicated SPs. Fetched; the tool returned a paraphrase.
+- B&O wH105 page (repo): Wi-Fi 7 Direct line and the IMU head-tracking line, verified verbatim.

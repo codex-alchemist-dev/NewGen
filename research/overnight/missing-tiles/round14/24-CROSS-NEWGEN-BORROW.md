@@ -96,3 +96,5 @@ Research only. This is not V2, and nothing here is decided: every item is **prop
 7. **XB7**.
 
 **Precedent.** Sharp Quattron (RGBY) shipped dedicated multi-primary processing silicon, as noted by the CRT-VR page itself; see [Quattron](https://en.wikipedia.org/wiki/Quattron).
+
+> **Update (round 107):** Qualcomm XPAN ships 24-bit/96 kHz lossless Wi-Fi headset audio (P2P or via AP), so the link pattern is grounded. Sub-2 ms stays S (needs a ≤~1 ms R-TWT period plus the OS bypass). XB6 confidence goes from 0.8 to 0.85. See round107/112.

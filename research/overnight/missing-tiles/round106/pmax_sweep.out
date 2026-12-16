@@ -1,0 +1,11 @@
+Phone 1S, 10 % SoC, 0 C (Vocv 3.50, Vmin 3.00)
+  r11 base 0.080                         R=0.080  I= 6.2 A  P= 18.8 W
+  modern low-R pack 25C 0.05 x1.6 cold   R=0.080  I= 6.2 A  P= 18.8 W
+  BU pack 0.13 x1.0                      R=0.130  I= 3.8 A  P= 11.5 W
+  BU pack 0.13 x1.6 cold                 R=0.208  I= 2.4 A  P=  7.2 W
+Laptop 4S 70 Wh, 10 % SoC, 0 C (Vocv 14.0, Vmin 12.0)
+  r11 base (15 mOhm/cell incl. parts)    R=0.060  I=33.3 A  P=  400 W   with 10 A pack cap (A):  120 W
+  cells 25 mOhm x1.6 + 20 mOhm parts     R=0.180  I=11.1 A  P=  133 W   with 10 A pack cap (A):  120 W
+  cells 40 mOhm x1.6 + 20 mOhm parts     R=0.276  I= 7.2 A  P=   87 W   with 10 A pack cap (A):   87 W
+  cells 40 mOhm x2.5 + 30 mOhm parts     R=0.430  I= 4.7 A  P=   56 W   with 10 A pack cap (A):   56 W
+V1 X9 on battery: Supersaver 0.5 W, Efficiency 5.7 W only (Balanced 55 W / Performance 176 W = ADAPTER; V8 off on battery).

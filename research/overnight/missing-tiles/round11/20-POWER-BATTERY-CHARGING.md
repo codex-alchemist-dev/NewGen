@@ -57,3 +57,5 @@ OPPO is already V1's Killer S1 partner ("Intel × OPPO"). So **SUPERVOOC is the 
 - **Best story:** PW2 ties a NewGen GaN charger to Intel's own DrGaN research, inside A4's on-package 48 V converter. That makes it one GaN chain from the wall to the core.
 - **Phones:** PW3 and PW5 make charging part of AFFINITY. The skin budget is shared and the fuel gauge's impedance sets the brownout limit. Both lean on the OPPO SUPERVOOC lineage V1 already partners with.
 - **Area:** PW5 is small logic in the PSM/LP Island, PW1/PW3/PW4 are mostly PD-controller and firmware work, and PW2 lives inside A4's converter. No new tile.
+
+> **Update (round 106):** The laptop "~400 W" assumed 15 mΩ per cell including pack parts. Realistic values give ~55-120 W, pack-limited. This has no effect, because V1 X9 runs at 5.7 W or less on battery. See round106/111.

@@ -177,3 +177,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 105 (DBG1 audit)
 - perf-intel-pt(1) man page: "hundreds of megabytes per second per core"; TSC/MTC/CYC timing packets; snapshot mode overwrites older data. Verified (fetched).
 - Linux kernel CoreSight doc: CTI/CTM star topology, funnels of per-CPU ETMs, TMC-ETR link. Verified (fetched). No ETR buffer size stated.
+
+## Round 106 (PW5+PH5 audit)
+- Apple HT208387: impedance, cold, low charge, and peak management to prevent shutdown. Verified (fetched).
+- Battery University "Rising internal resistance": phone cell 50 mΩ, pack ca. 130 mΩ. Verified (fetched).
+- batterydesign.net "Pack Internal Resistance": non-cell parts 10-30 mΩ. Verified (fetched).
+- Intel Core Series 3 datasheet "Vsys_crit based Reactive PL4 with PL4 Boost": section title verified; body not retrieved.

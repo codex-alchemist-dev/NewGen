@@ -554,3 +554,6 @@ ST4 has a shipping precedent (Panther Lake hardware-accelerated BitLocker). Ener
 
 ## Round 105: DBG1 assumption audit
 PT rate is "hundreds of MB/s per core". At 300 MB/s the 64 MB ring holds ~2.4 frames before the trigger. Fix: rate-sized ring (64-192 MB, armed only, <=~5 % of Kache) or ZAM spill keeps ~7 frames. Impact 3.0 and confidence 0.9 kept. round105/110-DBG1-ASSUMPTION-AUDIT.md
+
+## Round 106: PW5+PH5 assumption audit
+Grounded by Apple iPhone performance management and Intel reactive PL4 (Vsys_crit). Laptop limit fixed from ~400 W to ~55-120 W, which has no effect (V1 on battery is 5.7 W or less). A higher-resistance phone pack browns out at 0 C even when new. Impact and confidence kept. round106/111-PW5-PH5-ASSUMPTION-AUDIT.md

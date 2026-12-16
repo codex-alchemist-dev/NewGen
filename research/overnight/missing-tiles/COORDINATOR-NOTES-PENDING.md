@@ -1,0 +1,7 @@
+# Coordinator notes not delivered (message limit reached, lifts 2026-12-16 18:45 UTC)
+
+## Round 105 (daf945a)
+DBG1 audit. Grounded pattern (Intel Trace Hub, PT TSC/MTC/CYC, CoreSight CTI/CTM). PT makes "hundreds of MB/s per core" (perf manual), so at 300 MB/s the 64 MB ring holds ~2.4 pre-trigger frames, not ~7. Proposed fix: rate-sized ring 64-192 MB (armed only, <=~5 % of the 4 GB Kache) or ZAM spill (~38 mW at 4 GB/s). Impact 3.0 and confidence 0.9 kept; no re-rank. Small MB/MiB slip in r69 (78.1 vs 80 ms). HANDOFF DBG1 line updated (708 words).
+
+## Round 106
+PW5+PH5 audit. Grounded by Apple iPhone performance management (HT208387: impedance + cold + low SoC, with peaks managed to prevent shutdown) and by Intel Core Series 3 "Vsys_crit based Reactive PL4" (section title). Round 11's laptop "~400 W at 10 %/0 °C" is too high; with realistic cell + pack resistance and a ~10 A pack cap it is ~55-120 W. This has no effect, because V1 X9 runs at 5.7 W or less on battery (55/176 W are ADAPTER profiles). Phone: a higher-R pack (~0.2 Ω at 0 °C) reaches the 7.3 W radio + flash peak even when new, which strengthens PH5. Impact and confidence kept; no re-rank (still tied to Q14).

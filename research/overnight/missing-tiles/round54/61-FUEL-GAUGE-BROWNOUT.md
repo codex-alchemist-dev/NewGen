@@ -33,3 +33,5 @@ No overlap: PW5 and PH5 are the only battery-current owners, and every tile-tech
 ## Net effect
 - No status changes. One wording fix in round 7 (PH5 no longer implies V8 on battery).
 - PW5+PH5's value is now tied to question 14, noted there.
+
+> **Update (round 106):** A higher-resistance phone pack (~0.2 Ω at 0 °C; Battery University pack "ca. 130 mΩ" at room temperature) gives ~7.2 W. That already reaches the 7.3 W radio + flash peak with a new battery. PH5 matters for more phones than only aged packs at −20 °C. See round106/111.

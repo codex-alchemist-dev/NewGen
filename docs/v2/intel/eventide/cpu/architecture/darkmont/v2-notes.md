@@ -74,6 +74,20 @@ Scope from the coordinator: the no-cost rule covers reliability and security add
   - Compile-friendly bitset units (Francis's separate idea). Area cost; routed separately.
   - Second taken branch per cycle. Predictor cost; no precedent in these sources.
 
+## Checked against V1, not proposed: predictive wake for compile bursts (Dec 16)
+
+Coordinator asked to check V1 Thread Director first. Found in V1 (Intel/Eventide/Technology/ThreadDirector/index.html and Tile/LPNPU/index.html):
+
+- "Predictive Core Preparation" and "Pre-staging eliminates OS scheduler latency entirely": the LPNPU forecasts runqueue state and pre-stages cores before threads arrive.
+- LPNPU "signals ... a dispatch hint, and pre-stage[s] frequency".
+- Darkmont is the fallback for any task that does not fit SPE, and LPNPU wake-up triggers the LP E-core cluster.
+- Tile sleep and wake orchestration: "proactive wake from LPNPU predictions".
+
+So a compile-burst wake-ahead is V1 behaviour. Nothing new is added here.
+
+One V1 conflict to flag: V1 Thread Director routes compilation to "DP and SPE fan out across the compile; UHP takes the linker's critical path". The kept Elementalist V2 decision moves shader compile to Darkmont. That is a change to a V1 routing line, not an addition, and the coordinator should carry it to Francis.
+
+
 ## Considered and not proposed
 
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost breaks the Darkmont rule. Kept only for Lunar Eclipse and above.

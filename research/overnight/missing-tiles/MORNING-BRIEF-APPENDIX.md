@@ -503,3 +503,6 @@ round87/92-SCRUB-SIDE-EFFECTS.md. Scrub 4.5 GB/s for 12 GB (≤0.11 % of Kache B
 
 ## Round 88: temperature-compensated refresh
 round88/93-TEMP-COMPENSATED-REFRESH.md. Round 86 default = ~60 °C Kache with 1,000 s RT cells. Idle (≤45 °C) 12 GB ≈ 13 mW (~0.5 % of 594H Efficiency); 85-95 °C 0.2-0.3 W central. Cell requirement ≥~1,000 s at 25 °C, Ea ≤~0.55 eV (100 s cells: 2-12 W hot). Temperature-binned table proposed; Q17c, HANDOFF, brief updated.
+
+## Round 89: trim + Q17 check
+round89/94-TRIM-AND-Q17-CHECK.md. Q17 lead, 17c, 17d and the recommendation column now match rounds 86-88 (idle ~0.5 %, ~1.1 mW per live GB). HANDOFF 695, brief 848 words.

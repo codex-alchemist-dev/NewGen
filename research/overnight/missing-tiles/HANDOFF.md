@@ -1,6 +1,6 @@
 # Handoff: "Find tiles Eventide may be missing" (overnight, Dec 15-16 2026)
 
-Product research, not V2. **Everything is proposed; Francis decides.** Nothing touched docs/v2, v2-docs, main or pages.
+Product research, not V2. **All proposed; Francis decides.** Nothing touched docs/v2, v2-docs, main or pages.
 
 ## Where everything is
 - Folder: `/mnt/project-files/research-overnight/missing-tiles/`, copied to branch `claude/project-thread-5llci9` (no PR).
@@ -36,9 +36,9 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
   - TH2 gates the 1 s ramp with a live estimator (50 ms window) and 5 sensor pairs, and catches a bad contact by ~0.43 s at ≤1 kW. One pair would miss a half-pad gap that reaches 108.9 °C.
   - Abort lines are per SKU: X9 2.4-3.2×, X7 7.3-8.1×. No pad on non-V8 SKUs.
 - **DBG1:** Jank Ledger trigger, ~7 frames in the 64 MB ring; ZAM spill for long captures; never over UPI.
-- **B1 and memory ECC:** see Q17a-f above. IGZO refresh peaks at 6.2 % (594H) and 8.6 % (i500) of Efficiency at the periphery-inclusive 0.3 pJ/bit basis tile-tech uses (r82); one shared basis is proposed.
-- **Re-rank (round 78):** TH2 and B1 tie at 4.25; the top 5 is unchanged.
-- **Open:** the IGZO tail width (at σ 0.7 decades, refresh is 75-750 mW), and the LPDDR6/DDR6 metadata layout.
+- **IGZO refresh (r82-88):** in-array refresh keeps flips, so a correcting scrub is needed; temperature-binned, ~0.5 % of 594H Efficiency at idle.
+- **Re-rank (r78):** TH2 and B1 tie at 4.25; top 5 unchanged.
+- **Open:** IGZO tail width and Ea, and the LPDDR6/DDR6 metadata layout.
 
 ## Merged into tile-tech (10)
 - Whole items (7): C2 → P1, C10 → I2, C5 → Z3, TH1 → T4, XB1 → DS1/DS2, C9 → W1, C4 → IO3.

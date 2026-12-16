@@ -6,10 +6,10 @@ Only kept or proposed items are listed; dropped ideas are deleted.
 
 Status tags: **Kept** (Francis agreed) · **Proposed** (recommended, not yet confirmed) · **Open** (still being worked).
 
-**DECIDED (Francis, Dec 16 02:31 PH): every coordinator ruling and proposal in these Elementalist notes is approved and counts as Kept.** Two items stay open (item 2 settled Dec 16), awaiting Francis:
+**DECIDED (Francis, Dec 16 02:31 PH): every coordinator ruling and proposal in these Elementalist notes is approved and counts as Kept.** One item stays open (items 2 and 3 settled Dec 16), awaiting Francis:
 1. XMX5 TOPS basis: 16 XMX5 per core (kept, 1:1 with XVEs) vs V1's TOPS math of 1,760 per tile (8 per core). TOPS still use the 1,760 basis.
 2. ~~DDR6 capacity~~ SETTLED (Francis, Dec 16): external DRAM (DDR, LPDDR, CAMM, LPCAMM) is standard OEM-fitted RAM on the third memory controller, not on-package and fully optional (required only on APUs with no ZAM); the X9 controller supports up to 2 TB (Francis, Dec 16).
-3. AI headline precision: dense FP4 (MXFP4, XMX5 convention) vs dense INT4 (V1 Druid "~553 TOPS INT4").
+3. ~~AI headline precision~~ SETTLED (Francis card, Dec 16 23:14 PH): headline is dense FP4; INT4 stays as a row in the spec table.
 
 | File | Topic |
 |---|---|

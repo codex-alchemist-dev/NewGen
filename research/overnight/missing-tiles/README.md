@@ -109,3 +109,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round49/`: per-family fit refresh for the 53 live items, `family_fit.py/.out`, `57-PER-FAMILY-FIT-REFRESH.md`.
 - `round51/`: my items with tile-tech pairs (C1+K2/K6, D1+Jank Ledger/E3, A9+I3), `pairs.py/.out`, `58-TILE-TECH-PAIRS.md`. (Round 50 = brief "Start here" line, no folder.)
 - `round52/`: D1 render-side saving in Wh, `d1_render.py/.out`, `59-D1-RENDER-SIDE.md`.
+- `round53/`: G1 + tile-tech W2 NTN interface and phone-day cost, `ntn_day.py/.out`, `60-G1-W2-NTN.md`.

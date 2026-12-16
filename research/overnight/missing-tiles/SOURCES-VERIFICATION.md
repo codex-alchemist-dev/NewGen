@@ -72,3 +72,7 @@
 | Unverified (A) and labelled so in the docs: per-op energies in r43 (I3C ingest, fusion, wake), MF4 record sizes/rates and 50 % MRAM array efficiency (r44), A3 agent 0.35 % and X9 ~2,500 mm² logic silicon (r45), CAM5 20-50 kOP/px (r8). | | assumptions |
 
 The sources pass found no wrong numbers. Round 44's wording "Intel has shown" already matches the 22FFL source.
+
+## Round 53 (fetched Dec 16)
+- NB-IoT NTN over GEO measurements: ~9 s E2E median <32 B (Skylo); 10-packet traces 0.0101-0.0262 Wh; 1,679 / 259.4 / 59.8 mW power model; MSG3 retx ~56 % of energy. https://arxiv.org/pdf/2609.06280 (verified; per-packet J is my division)
+- GSMA NB-NTN device guidelines: Power Class 3 23 dBm; SIB19/SIB31 contents; UE uses its GNSS location; Rel-19 "Reduced GNSS dependence". https://www.gsma.com/solutions-and-impact/technologies/internet-of-things/wp-content/uploads/2026/11/Implementation-Guidelines-for-NB-NTN-3GPP-Devices-whitepaper.pdf (verified)

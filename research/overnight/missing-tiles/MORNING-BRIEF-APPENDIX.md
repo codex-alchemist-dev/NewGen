@@ -326,3 +326,8 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 
 ## Round 52: D1 render side in Wh (round52/59-D1-RENDER-SIDE.md)
 - The frames D1 removes save 0.08 Wh/day (phone typical), 0.10 (phone heavy) and 0.34 (594H work day), adding ~24-30 % to its round 24 panel saving. D1 total: 0.39 / 0.51 / 1.46 Wh. Tile-tech E3 on top is tile-tech's saving and is shown separately.
+
+## Round 53: G1 + tile-tech W2 NTN (round53/60-G1-W2-NTN.md)
+- Interface: G1 supplies position, time and fix age (batched hot via A2); W2's modem does the timing-advance and Doppler pre-compensation from the broadcast ephemeris.
+- Phone typical day: one text ~4-9 J (~0.01 % of 18.5 Wh), but staying attached costs ~1.4 %/h, so W2 should attach on demand only. A hot fix makes GNSS ≤0.4 % of a text.
+- Speculative upside: a fresh fix may cut MSG3 retransmissions (~56 % of measured NTN energy). GEO measurements; LEO may differ.

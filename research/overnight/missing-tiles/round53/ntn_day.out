@@ -1,0 +1,9 @@
+# Round 53: NTN on the phone day
+
+hot GNSS fix (A2-batched, valid): 0.015 J
+cold GNSS fix: 0.900 J
+1 NTN text(s): 4-9 J = 0.0010-0.0026 Wh = 0.01-0.01 % of 18.5 Wh
+10 NTN text(s): 36-94 J = 0.0100-0.0261 Wh = 0.05-0.14 % of 18.5 Wh
+Short session (20 texts + 10 min attached at 259 mW): 228-344 J = 0.34-0.52 % of pack
+GNSS share of one text: hot 0.4 % or less; cold 10-25 %
+Waiting attached for 1 h with nothing sent: 934 J = 1.4 % of pack per hour; PSM sleep 59.8 mW = 0.32 %/h

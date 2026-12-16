@@ -307,11 +307,11 @@ These IDs are strengths, data points, pointers or Backed items. They are defined
 
 | ID | Conflict | Side 1 | Side 2 | Note |
 |---|---|---|---|---|
-| NC-6 | Name of the SoRT-on-Klangkerne bond | SKU row "Bond to Klangkerne: Foveros 2.0 hybrid bond · 0.4µm pitch" and SKU tooltip "via Foveros 2.0" | SKU capability card "ASSI 2.0 — Advanced Stacked Silicon Interconnect — the 0.4µm-pitch hybrid bond used to stack SoRT on Klangkerne"; elsewhere FOveros 2.0 is the photonic fabric | names only. Reading: this bond is a copper hybrid bond, not the photonic fabric, so "FOveros 2.0" may not be the intended name here; V1 itself offers "ASSI 2.0". Francis's call |
+| NC-6 | "Foveros 2.0" (lower-case o) in V1 | Klangkerne page and SKU rows: "Bond: Foveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch" (the copper SoRT-on-Klangkerne bond); SKU card "ASSI 2.0 — Advanced Stacked Silicon Interconnect" | overview Thread Director section: "Completed nodes stream into Kache Kore over Foveros 2.0 — zero-copy, sub-8ns" (that is the photonic fabric, elsewhere FOveros 2.0) | names only. Reading: the Klangkerne uses fit the project rule (plain "Foveros" = copper bonding; FOveros 2.0 = photonic FiberOptic-VEROS). Only the overview TD line uses the lower-case form for the photonic fabric |
 | NC-7 | i500 HDR via a missing block | i500 SKU "HDR Support: … Dolby Vision 2 (via BionzXR tone-mapping)" | same page "QuickSync BionzXR Cores: Not present" | decisions/Q4 |
 | NC-8 | i500 Wake on Voice | i500 SKU "Wake on Voice: Yes (LPNPU-powered; always-on)" | family page "No NPU — HNPU and LPNPU both disabled" | decisions/Q4 |
 | NC-9 | BionzXR on Atom 500 | Atom 500 family page "BionzXR + QuickSync ISP camera pipeline" | A SKU pages "QuickSync BionzXR Cores: Not present … Atom Ultra 500 only"; "Integrated Media Engine: QuickSync BionzXR, 0 cores" | decisions/Q7 |
 | NC-10 | Druid class by name | Atom Ultra family "Bigger Arc Druid class than Atom 500" | same core count at each tier (P3 D330/7 = A3 D310/7 … A9 = P9 = D390/14) | decisions/Q7, H1 |
-| TT-5 | SoRT tooltip bond name | SKU tooltip "stacked on the Klangkerne audio tile via Foveros 2.0" (all 107) | capability card calls the same bond "ASSI 2.0" | see NC-6 |
+| TT-5 | SoRT tooltip bond name | SKU tooltip "stacked on the Klangkerne audio tile via Foveros 2.0" (all 107) | matches the Klangkerne page ("Foveros 2.0 hybrid bond · ASSI 2.0") | consistent; see NC-6 |
 | TT-6 | SoRT clusters by family | Core 500 ×1 | Atom/Atom Ultra/i500/Ultra ×2, Xeon ×4 | skus/tooltip-check.md |
 | LD-1 | Launch quarters by formula | tiers 5/9: Q2 2028 | tiers 3/7: Q4 2028 (no Q1/Q3); X7 ships two quarters after X9 | skus/launch-landscape-2028.md |

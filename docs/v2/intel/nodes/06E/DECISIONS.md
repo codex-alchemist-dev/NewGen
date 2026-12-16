@@ -44,6 +44,7 @@ Francis approved everything in 06E. These items came out of the coordinator's ro
 
 ## Post-lock change (Francis, card, Dec 16 19:08 PH)
 
+- **Per-island regulators (post-lock, Francis card Dec 16 19:33 PH):** on-package regulators per island for the 04A and 06E low-voltage domains, based on the Intel C2VR (>90% efficiency, 10 A/mm², Aug 2026 foundry white paper, p. 7). Thick backside rails kept as margin. IR droop now applies from regulator to island (ELECTRICAL.md §7b).
 - **Vmin Ladder:** hot 0.2 V assist-cell arrays step 0.20, 0.25, 0.30 V per island, chosen by Island Sense Mesh. Large arrays stay on the 0.45 V rail.
 - **Heat-Aware Refresh Ladder:** IGZO refresh set by measured temperature; clean Kache lines re-fetched above a threshold.
 - **Sensor cost:** Island Sense Mesh sensors are shared with HWTD telemetry (Francis, Dec 16 11:08 UTC). Booked as HWTD telemetry, not ladder overhead. HWTD is not designed here.

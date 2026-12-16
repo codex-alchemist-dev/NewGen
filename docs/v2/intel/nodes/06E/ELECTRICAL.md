@@ -102,6 +102,38 @@ Budget: 5% of rail. Current per island at 0.5 W [A]: I = P / V.
 
 All values [C, from A]. The 0.20 V case needs a power-delivery network at or below 4 mΩ per island. The 0.45 V SRAM rail has about five times more budget. As the Vmin Ladder steps up, the budget loosens. Note the 58 Ω/µm figure in §6: one 1 µm copper wire alone is far above the budget, so the network must be a wide, parallel backside mesh [C].
 
+## 7b. IR droop with per-island regulators (post-lock, Francis card, Dec 16 19:33 PH)
+
+Francis approved per-island on-package regulators for the 04A and 06E low-voltage domains, with thick backside rails kept as margin. With a regulator beside each island, the droop path runs from the regulator output to the island only. The 5% budget in §7 is unchanged; what changes is the path length and the copper needed.
+
+**Regulator (sourced).** Intel's foundry power-delivery white paper (Aug 2026, p. 7) states for the C2VR: "more than 90% efficiency and 10 A/mm2 on a single piece of silicon". Efficiency η = 0.90 and current density 10 A/mm² are taken from that line. Its footnote (p. 9) cites a related IEEE JSSC (Dec 2024) switched-capacitor converter at 92% peak efficiency and 12.7 W/mm². That is a power density, not a current density, and is not used here. Applying the C2VR density to 06E is an assumption [A], because the C2VR is a 2.4 V input part.
+
+| Rail | Output current per island (A) | Regulator input power (W, η = 0.90) | Regulator loss (W) | Regulator area at 10 A/mm² (mm²) | Tag |
+|---|---|---|---|---|---|
+| 0.20 V | 2.50 | 0.556 | 0.056 | 0.25 | C from S and A |
+| 0.25 V | 2.00 | 0.556 | 0.056 | 0.20 | C from S and A |
+| 0.30 V | 1.67 | 0.556 | 0.056 | 0.17 | C from S and A |
+| 0.45 V (SRAM rail) | 1.11 | 0.556 | 0.056 | 0.11 | C from S and A |
+
+Input power is the 0.5 W island load over η. The regulator area is the output current over the density. Both rows assume 0.5 W per island [A].
+
+**Copper needed on the regulator-to-island path (computed).** Required cross-section A = ρ·L / R_max, with ρ = 3.5 µΩ·cm [A] and a local path length L = 100 µm [A]. The R_max values come from §7.
+
+| Rail | Max path R (mΩ) | Copper cross-section over 100 µm (µm²) | Copper over 1000 µm, no regulator (µm²) |
+|---|---|---|---|
+| 0.20 V | 4.0 | 875 | 8,750 |
+| 0.25 V | 6.25 | 560 | 5,600 |
+| 0.30 V | 9.0 | 389 | 3,890 |
+| 0.45 V (SRAM) | 20.3 | 172 | 1,720 |
+
+The regulators cut the path by 10× in length. The 0.20 V rail needs about 875 µm² of copper over a 100 µm local path. Backside rails sized above that carry the margin Francis asked for. [C]
+
+**What is still open.**
+- Regulator load regulation (the regulator's own output droop under a load step) is not computed. It is not in the repo or the cited paper. [open]
+- The 10 A/mm² density is the C2VR figure. It is applied to 06E, which is an assumption. [A]
+- The local path length of 100 µm is assumed. A floorplan run must set it. [A]
+- Regulator area is a floorplan cost (0.11 to 0.25 mm² per island). It is not yet placed in the X9 floorplan. [open]
+
 ## 8. Open items and what would close each
 
 1. Ioff at 85 °C: needs a measured or modelled value. Closes the 75 pA/µm estimate.
@@ -109,7 +141,7 @@ All values [C, from A]. The 0.20 V case needs a power-delivery network at or bel
 3. Ion at 0.2 to 0.3 V: needs a 06E device model. Closes the scaled values in §4.
 4. Contact Rc: needs a silicon contact study on the decided stack. Closes the 5 Ω·µm estimate.
 5. Wire and via R: needs 06E back-end geometry and a measured resistivity at 20 nm. Closes §6.
-6. IR droop: needs the real island power and PDN geometry. Closes §7.
+6. IR droop: needs the real island power and PDN geometry. Closes §7 and §7b. The regulator load-regulation figure and the local path length are added to this item.
 
 ## 9. Corrections to earlier notes
 

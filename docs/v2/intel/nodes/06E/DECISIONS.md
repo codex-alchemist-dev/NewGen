@@ -1,5 +1,7 @@
 # 06E decisions log
 
+**LOCKED — Dec 16 2026 20:48 PH (Francis). Any change needs Francis's explicit go-ahead.**
+
 **Status: LOCKED (Dec 16).** Francis chose on a card to lock the nodes once the checks closed. Any change to 06E from here needs Francis's explicit go-ahead.
 
 Decided items for Intel 06E, with who decided and when. "Francis" is Francis Gabriel D. Robledo. Items are listed under who made the decision. Coordinator rulings are proposals until Francis confirms them.

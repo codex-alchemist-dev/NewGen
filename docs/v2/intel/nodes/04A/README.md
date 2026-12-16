@@ -1,3 +1,5 @@
+**LOCKED — Dec 16 2026 20:48 PH (Francis). Any change needs Francis's explicit go-ahead.**
+
 # Intel 04A process node: V2 research round 1
 
 Status: research draft for the coordinator and Francis. No V1 page was edited. Every number marked **est.** is my estimate and needs checking. Physics claims go through the coordinator before they are relayed.

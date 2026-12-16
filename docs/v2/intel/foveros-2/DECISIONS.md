@@ -1,5 +1,7 @@
 # FOveros 2.0 V2: decisions log
 
+**LOCKED — Dec 16 2026 20:48 PH (Francis). Any change needs Francis's explicit go-ahead.**
+
 **Status: LOCKED (Dec 16, Francis card, relayed by coordinator).** The four nodes are locked now that their checks have closed. Any change to FOveros 2.0 needs Francis's explicit go-ahead.
 
 **Status: LOCKED (Dec 16, Francis card, relayed by coordinator).** The four nodes are locked once their checks closed. Any change to FOveros 2.0 needs Francis's explicit go-ahead.

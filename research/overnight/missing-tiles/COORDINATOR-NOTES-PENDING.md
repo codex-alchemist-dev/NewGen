@@ -393,3 +393,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r291: PH2 freshness: Samsung UFS 5.0 mass production Q4 2026; unchanged.
 
 - r292: PH3+TH3 freshness: new prior-art patents; sharpens the Ceraluminesium touch-limit question (activity-aware limit is the main lever on sapphire). Unchanged.
+- r293: ST1b unchanged (rank 24). DS 1.4 + GACL 1.2 final Dec 1 2026; kept Elementalist decoder already covers BC7.

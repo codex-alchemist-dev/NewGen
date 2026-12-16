@@ -707,3 +707,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 292 (freshness pass, PH3+TH3)
 - Only patents found; newly cited: skin-material touch-temperature design (US 10,152,099) and user-activity thermal limits (US 11,360,528 / 11,966,268). On a sapphire skin the activity-aware limit is the main tool. Unchanged at rank 23. See round292/326-FRESH-PH3.md.
+
+- r293 (327-FRESH-ST1b): DirectStorage 1.4 + GACL 1.2 final (1 Dec 2026); kept decoder already covers BC7; no vendor fixed-function Zstd; ST1b unchanged at rank 24.

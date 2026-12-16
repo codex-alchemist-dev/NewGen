@@ -6,7 +6,7 @@ Product research, not V2. **All proposed; Francis decides.** Nothing touched doc
 - Folder: `/mnt/project-files/research-overnight/missing-tiles/`, copied to branch `claude/project-thread-5llci9` (no PR).
 - Read first: `MORNING-BRIEF.md`. Detail: `MORNING-BRIEF-APPENDIX.md`. Files: `README.md`. Sources: `SOURCES-VERIFICATION.md`.
 - Ranking: `ranking/23-CONSOLIDATED-RANKING.md` (53 live items).
-- Questions for Francis: `round37/47-QUESTIONS-FOR-FRANCIS.md` (22 questions, each with a default).
+- Questions: `round37/47-QUESTIONS-FOR-FRANCIS.md` (22, each with a default).
 
 ## Start here (rounds 42 and 45)
 1. Question 17 (ZAM ECC organisation), then B1, memory tagging in the ECC bits (ChkTag-compatible).
@@ -34,11 +34,11 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
 - **Dock rules (X9, X7-579HKX):**
   - MF1 skips armed V8 cores.
   - TH2 gates the 1 s ramp with a live estimator (50 ms window) and 5 sensor pairs, and catches a bad contact by ~0.43 s at ≤1 kW. One pair would miss a half-pad gap that reaches 108.9 °C.
-  - TH2's undocked ping needs a raw sub-0.1 K sensor readout (Intel's DTS shows 1 °C); phone ping ~1-2 W (r96).
   - Abort lines are per SKU: X9 2.4-3.2×, X7 7.3-8.1×. No pad on non-V8 SKUs.
 - **DBG1:** Jank Ledger trigger, ~7 frames in the 64 MB ring; ZAM spill for long captures; never over UPI.
 - **IGZO refresh (r82-88):** in-array refresh keeps flips, so a correcting scrub is needed; temperature-binned, ~0.5 % of 594H Efficiency at idle.
 - **Re-rank (r78, r93, r95):** B1 4.50 then TH2 4.25; top 5 unchanged.
+- **Audits (r96-98), confidences kept:** TH2's undocked ping needs a raw sub-0.1 K readout (DTS shows 1 °C), phone ping ~1-2 W. MF4 on 22FFL-class eMRAM; keep STT-MRAM away from dock magnets. AUD1 needs speaker-feed decorrelation; AEC 0.03-6.3 mW.
 - **Open:** IGZO tail width and Ea, and the LPDDR6/DDR6 metadata layout.
 
 ## Merged into tile-tech (10)
@@ -46,15 +46,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
 - Partial merges (3): C6's NTN half → W2, CAM2 genlock → B3, ST1's P2P path → IO4.
 
 ## Fixes made overnight (no verdicts changed)
-- PW1 uses V1's 70 Wh pack.
-- "Chilled dock" wording dropped.
-- PH5 no longer implies V8 on battery.
-- On-battery gaming is an assumption (Q14).
-- Live count is 53.
-- IGZO refresh is at 12 GB, not 2 GB.
-- RTD noise is 0.1 K, so the estimator window is 50 ms.
-- X9 has 376 cores, not 372.
-- Round 49's "tags ride LPDDR6X ECC" is unverified (Q17e).
+PW1 uses V1's 70 Wh pack; "chilled dock" dropped; PH5 no longer implies V8 on battery; on-battery gaming is an assumption (Q14); live count 53; IGZO at 12 GB, refresh needs a scrub (r86); estimator window 50 ms (RTD 0.1 K); X9 376 cores; LPDDR6 tags now in its 16 metadata bits (r92).
 
 ## Open requirements for other threads
 - **14A-E:** embedded NVM (question 22).

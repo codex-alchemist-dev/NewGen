@@ -189,3 +189,6 @@ round97/102-MF4-ASSUMPTION-AUDIT.md. MF4 area/retention/endurance grounded on In
 
 ## Round 98: AUD1 audit
 round98/103-AUD1-ASSUMPTION-AUDIT.md. Reference tap grounded (Windows requires a loopback stream for AEC). New requirement: decorrelation for correlated speaker feeds (non-uniqueness). AEC cost restated consistently: phone 0.03-1.6, 594H 0.08-4.2, X9 0.12-6.3 mW. Confidence 0.9 kept.
+
+## Round 99: fold r96-98
+round99/104-FOLD-R96-98.md. HANDOFF 710 (audits line; fixes list compressed), brief 852. README/appendix complete for 82-98.

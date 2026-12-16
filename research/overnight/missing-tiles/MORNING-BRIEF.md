@@ -2,7 +2,7 @@
 
 Product research, not V2. **All proposed; Francis decides.** Detail: `MORNING-BRIEF-APPENDIX.md`.
 
-V1 tech (Xeon accelerators, TME-MK, Key Locker, Connected Standby, Refresh On Demand) is not re-proposed.
+V1 tech (Xeon accelerators, TME-MK, Key Locker, Connected Standby, Refresh On Demand) isn't re-proposed.
 
 **Start here (r42, r45, r61):** question 17 → B1, then A2, then C7 → MF4. That set plus TH2, A3+MF1, AUD1 and ST4+ST5 costs Atom ~3.4 mm², X9 ~14 mm², no new tile; A3's agents must sleep with their tiles (r60); docked, MF1 skips armed V8 cores; TH2 gates the ramp (r61-70).
 
@@ -24,7 +24,7 @@ V1 tech (Xeon accelerators, TME-MK, Key Locker, Connected Standby, Refresh On De
 - **Camera/audio:** S-Log3, APV, night denoise, speaker protection. **Wireless:** Thread, NFC, iSIM.
 - **Storage:** decoder IP for the 97 Druid-only SKUs (ST1b; the P2P path is tile-tech IO4); inline crypto + crypto-erase (ST4/5); hibernate reserve (ST3).
 - **Power:** dual-EPR input (one 240 W EPR leaves ~19 W to charge X9, PW1); DrGaN stages, ~99 W saved at 2 kW (PW2); fuel gauge → brownout limit (PW5).
-- **Thermal:** online TIM/dock resistance, skin limits, noise-masked fan (TH2-4).
+- **Thermal:** online TIM/dock resistance (sub-0.1 K raw readout, r96), skin limits, noise-masked fan (TH2-4).
 - **Test:** in-field scan on idle cores (MF1); trace hub triggered by the Jank Ledger (DBG1, r69); RMA black box. KGD dropped (FOveros 2.0 V2 decided it).
 - **Cross-NewGen:** CRT-VR "scan silicon" = tile-tech DS1/DS2; AV2 for XCD-LED (XB2, vs tile-tech VDC-6P); α0 Hexa RAW into IPU 8.2 (XB4); wH105 audio (XB6).
 - **Package fit:** adds are +7 % on Atom, ~1-2 points on Core Ultra. Atom needs a 3-level stacked 12 × 10 mm build (~63 %). U9 HX fits 35 × 30 mm only with a taller ZAM stack + 4-tier Kache. Xeon X7 ≤62 %, X9 76 %.

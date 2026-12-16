@@ -5,7 +5,7 @@ description: 04A device and interconnect electrical figures (Ion, Ioff, SS, Rc, 
 
 # 04A electrical sheet
 
-**Status:** DRAFT for coordinator check. Not merged.
+**Status:** Post-lock change (Francis card, Dec 16 19:27 PH) applied: dual-Vt plus dynamic back gate. Merged into v2-docs with coordinator OK.
 **Working script:** `electrical-calc.py` (same folder). Re-run it to reproduce every computed figure.
 
 ## Summary (product voice)
@@ -52,6 +52,25 @@ description: 04A device and interconnect electrical figures (Ion, Ioff, SS, Rc, 
 2. **Ieff is contact-limited only weakly.** At Rc 42 Ω·µm the series loss is under 3.5% across the ladder, so the contact gate is not the limit on drive. Rc 50 Ω·µm changes Ieff by under 0.5%.
 3. **Drive at 0.25 V is low in absolute terms.** About 62 µA/µm. Dense logic at this drive needs wide fins or more sheets to match a 0.7 V node's current.
 
+## Post-lock change: dual-Vt and dynamic back gate (Dec 16)
+
+Francis approved on a card (Dec 16, 19:27 PH) a two-flavour threshold scheme with a dynamic back-gate bias. HWTD steers the bias per island through the shared Island Sense Mesh. The headline stays 0.25 V.
+
+| Item | Value | Tag | Working / source |
+|---|---|---|---|
+| LVT flavour, Vt | ≈ 0.15 V | A | drive flavour for hot and critical paths; 62 µA/µm Ieff at 0.25 V (C) |
+| HVT flavour, Vt | ≈ 0.24 V | C | Vt for 1 pA/µm at SS 40 mV/dec (six decades from the 1 µA/µm reference) |
+| Vt shift LVT→HVT | 0.09 V | C | 0.24 − 0.15 |
+| Top gate EOT / C_tg | 0.6 nm / 5.8 µF/cm² | S / C | CFET-2D §4a |
+| Back gate EOT / C_bg | 1.0 nm / 3.5 µF/cm² | A / C | back dielectric assumed; coordinator note ~1 nm |
+| Back-gate swing for 0.09 V, ideal (C_q → ∞) | 0.15 V | C | ΔV_bg = ΔV_t · C_tg / C_bg |
+| Back-gate swing, with channel quantum capacitance C_q = 3 / 5 / 8 / 12 µF/cm² | 0.32 / 0.37 / 0.45 / 0.55 V | C | ΔV_t = ΔV_bg · C_bg / (C_tg + C_bg + C_q) |
+| Back-gate energy per µm² per swing | 0.39 fJ (0.15 V), 2.4 fJ (0.37 V) | C | ½·C_bg·V² |
+
+**Reading.** The ideal 0.15 V swing needs quantum capacitance to be negligible. MoS₂ quantum capacitance is not negligible near threshold, so the realistic swing is 0.3–0.5 V and the design must budget for it. C_q is assumed here, not measured. Back-gate dielectric EOT is assumed.
+
+**Precedent (sourced, read status stated).** Dual-gate 2D FET back-gate threshold tuning: PMC8235638, "Effect of Back-Gate Voltage on the High-Frequency Performance of Dual-Gate MoS₂ Transistors". Read status: **unread**, seen in search results only. Quantum-capacitance limit: arXiv 1801.10345, "Band tail interface states and quantum capacitance in a monolayer MoS₂ FET". Read status: **unread**, seen in search results only. Both need reading before the swing figure is treated as sourced.
+
 ## Interconnect figures
 
 | Quantity | Condition | Value | Tag | Source / working |
@@ -92,4 +111,4 @@ At 85 °C the subthreshold swing scales with T (about ×1.2) and Vt drops. Using
 - Ru backside R: not in docs.
 - 85 °C Ioff from a device model: not in docs.
 - Decision needed: the 1 pA/µm target against the 0.25 V floor (see device point 1). Open card with Francis. Options under consideration: dynamic back-gate Vt on the 2D channel via the backside layers, dual-Vt, or a higher floor.
-- Status: PR 284 held by coordinator; not to be merged until the Ioff card resolves.
+- Ioff card resolved (Dec 16): dual-Vt plus dynamic back gate. See the post-lock section. Back-gate swing and C_q need a measured source before the figure is final.

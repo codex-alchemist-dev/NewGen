@@ -99,3 +99,5 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 - CFET and 85× split: `CFET-2D.md`. Estimates for items 33–35: `NEW-ITEMS-ESTIMATES.md`.
 - Spreader and rulings: `RULINGS-AND-SPREADER.md`. Stacking: `STACKING.md`. V1 framing: `V1-FRAMING.md`, `V1-FRAMING-DEEP.md`.
 - Kache framing: `KACHE-FRAMING.md`. Headline decision: `DECISION.md`. Round 3 proposals: `ROUND3-PROPOSALS.md`.
+
+- **Post-lock 04A: dual-Vt plus dynamic back gate (roster item 40).** Francis card, Dec 16 19:27 PH, relayed by the coordinator. Low-Vt flavour (≈0.15 V) for drive; high-Vt flavour (≈0.24 V) for leakage-critical logic, meeting 1 pA/µm. Back-gate bias shifts Vt per island, steered by HWTD via Island Sense Mesh. Headline stays 0.25 V. Numbers and sourcing: `ELECTRICAL.md`. Back-gate swing 0.15 V ideal, 0.32–0.55 V with quantum capacitance 3–12 µF/cm² (computed, C_q assumed). Precedent cited but unread.

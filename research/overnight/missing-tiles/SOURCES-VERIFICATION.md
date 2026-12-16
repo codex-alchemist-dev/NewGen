@@ -117,5 +117,5 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - V1 X9 SKU pages: 376 physical cores, 400 threads, UPI 24 GT/s × 4. Verified (corrects the 372 used since round 13).
 
 ## Round 79
-- LPDDR6 phone bandwidth: Xenospectrum (Snapdragon SM8A75 estimate), 96-bit (4 × 24) at 10.6 Gb/s ≈ 113 GB/s of data. That scales to ~105 GB/s at 9.8 Gb/s, which matches round 72/73's assumption. Verified as an estimate.
+- LPDDR6 phone bandwidth: Xenospectrum (Snapdragon SM8A75 estimate), 96-bit (4 × 24) at 10.6 Gb/s ≈ 113 GB/s of data. That scales to ~105 GB/s net at 9.8 Gb/s (117.6 GB/s raw × 256/288), which matches round 72/73's assumption. Verified as an estimate.
 - UPI: Intel ARK (Xeon 6960P) lists "UPI Speed 24 GT/s" and 6 links. No official per-link GB/s was found. The ~48 GB/s per direction (2 B per transfer) stays an assumption. Round 76's verdict (never stream trace over UPI) holds even at half that, where 8 GB/s would be ~33 % of a link.

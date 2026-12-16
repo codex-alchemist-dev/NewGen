@@ -27,7 +27,7 @@ This is added as a sub-point of Q17, because the Atom side of Q17 is not about c
 | A2 | 0.05 mW in standby = 0.1 % of the 0.05 W Supersaver budget (round 43) | Fine. It is the phone's main enabler (G1, A7, PH3+TH3, TH4) |
 | A3 | Agents sleep with their tiles. The whole Start-here set adds +0.05 mW in standby (rounds 45 and 60) | Fine, if the round 60 rules hold |
 | TH2 | Skin and TIM monitor only. No dock pad, and never a ping in standby (round 60) | Fine |
-| DBG1 | Off unless armed. When armed, a 256 MB LPDDR6X carve-out (0.9 %) at ≤1 GB/s, ~1 % of ~105 GB/s (A: 4 × 24-bit channels) | Fine |
+| DBG1 | Off unless armed. When armed, a 256 MB LPDDR6X carve-out (0.9 %) at ≤1 GB/s, ~1 % of ~105 GB/s net (117.6 GB/s raw × 256/288 data share; A: 4 × 24-bit channels) | Fine |
 
 ## Answer
 - **Nothing is harmful at 0.05 W**, provided round 60's three standby rules hold. Breaking any of them (agents awake, MF1 in Supersaver, TH2 pings) is exactly what would hurt the phone.

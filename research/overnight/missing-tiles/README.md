@@ -492,3 +492,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r201:** Summary of r198-r200 (round201/214). **A1 second pass:** The Xeon 6 brief sets the baseline (DSA 2.0 at 2x throughput with CRC/DIF transforms; IAA 2.0). Proposed: the Data Engine targets 2.0-class and shares one DSA-class descriptor format with the I/O-tile filter and crypto slices. No re-rank. (round201/215)
 
 - **r202 C3 (rank 57):** L200/L200X still listed for 2026, no volume confirmation found; Lightmatter in NVLink Fusion. Extension of FOveros 2.0 off-package. No rank change.
+
+- **r203 D2 (rank 58):** V1 "lossless compression" = Xeon QAT only; AFBC format-modifier contract unchanged in Linux 7.x. Residual is a shared surface format across 2DKR producers. No rank change.

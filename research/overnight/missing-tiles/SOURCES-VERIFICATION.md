@@ -622,3 +622,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Lightmatter L200 press release (BusinessWire, 2025-03-31): https://www.businesswire.com/news/home/20250331315231/en/Lightmatter-Announces-Passage-L200-the-Fastest-Co-Packaged-Optics-for-AI
 - The Register 2025-04-01: https://www.theregister.com/2025/04/01/lightmatter_photonics_passage/
 - Counterpoint, Lightmatter joins NVLink Fusion: https://counterpointresearch.com/cn/insights/lightmatter-joins-nvlink-fusion-club
+
+## Round 203 (D2)
+- Linux kernel AFBC doc (v7.4-rc2): https://www.kernel.org/doc/html/v7.4-rc2/gpu/afbc.html
+- Arm AFBC overview: https://www.arm.com/technologies/graphics-technologies/arm-frame-buffer-compression

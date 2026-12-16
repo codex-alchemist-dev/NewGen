@@ -1,5 +1,7 @@
 # Round 145: assumption audit of D2 (compressed 2DKR layer surfaces)
 
+> **Update (round 203):** Second pass: V1 "lossless compression" hits are all Xeon QAT; AFBC modifier contract unchanged in Linux 7.x. Residual = one shared compressed-surface format across 2DKR producers. Rank 58 unchanged (round203/217).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## What D2 was (r24)

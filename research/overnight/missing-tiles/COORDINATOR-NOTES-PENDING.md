@@ -212,3 +212,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r201 A1: DSA 2.0 / IAA 2.0 baseline; one shared DSA descriptor format with ST2a/ST4. No re-rank.
 
 - r202 C3: no change. FOveros 2.0 external port would sit in the B6c top-edge photonic zone; no locked block moves.
+
+- r203 D2: no change. Floorplan already sizes 2DKR decompress (4.5) + FBC enc/dec (0.6 mm2); residual is a format contract, no area change.

@@ -1,0 +1,22 @@
+Laser energy per bit = E_rx * 10^(loss/10) / WPE (rate-independent)
+ link loss  4 dB | QD comb best (30%):   4.2 fJ | QD comb derated (20%):   6.3 fJ | Kerr microcomb all-in (5.6%):  22.4 fJ
+ link loss  6 dB | QD comb best (30%):   6.6 fJ | QD comb derated (20%):  10.0 fJ | Kerr microcomb all-in (5.6%):  35.5 fJ
+ link loss  8 dB | QD comb best (30%):  10.5 fJ | QD comb derated (20%):  15.8 fJ | Kerr microcomb all-in (5.6%):  56.3 fJ
+ link loss 10 dB | QD comb best (30%):  16.7 fJ | QD comb derated (20%):  25.0 fJ | Kerr microcomb all-in (5.6%):  89.3 fJ
+
+battery    0.1 Pbps       893 lambdas  laser optical   0.20 W  QD combs   0.9  budget   1.0 W
+    QD comb best (30%)             laser elec    0.66 W =    66% of 10 fJ/bit budget
+    QD comb derated (20%)          laser elec    1.00 W =   100% of 10 fJ/bit budget
+    Kerr microcomb all-in (5.6%)   laser elec    3.55 W =   355% of 10 fJ/bit budget
+docked     1.0 Pbps      8929 lambdas  laser optical   1.99 W  QD combs   9.5  budget  10.0 W
+    QD comb best (30%)             laser elec    6.64 W =    66% of 10 fJ/bit budget
+    QD comb derated (20%)          laser elec    9.95 W =   100% of 10 fJ/bit budget
+    Kerr microcomb all-in (5.6%)   laser elec   35.55 W =   355% of 10 fJ/bit budget
+unleashed  8.0 Pbps     71429 lambdas  laser optical  15.92 W  QD combs  75.8  budget  80.0 W
+    QD comb best (30%)             laser elec   53.08 W =    66% of 10 fJ/bit budget
+    QD comb derated (20%)          laser elec   79.62 W =   100% of 10 fJ/bit budget
+    Kerr microcomb all-in (5.6%)   laser elec  284.36 W =   355% of 10 fJ/bit budget
+
+Single-comb lit floor (QD, 1.4-1.6 V gain section assumed): 200 mA -> 0.28-0.32 W elec; 500 mA -> 0.70-0.80 W elec
+=> any lit fabric state costs >= ~0.3 W laser even at ~0 traffic; matches R13's assumed 0.3 W comb floor
+Max lit fabric bits per 0.3 W comb at 6 dB: ~30 Tbps

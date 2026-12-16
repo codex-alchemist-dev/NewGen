@@ -60,6 +60,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
+**Round 29 comb-laser floor** (dossiers/R29-round29.md, C87; real QD comb >30% PCE, Kerr microcomb 5.6% all-in): the laser takes ~2/3 of the decided 10 fJ/bit at every rung (battery 0.66 W, docked 6.6 W, Unleashed 53 W at 6 dB). It holds only with a QD-class comb at >=30%, <=6 dB link loss and near-zero-power ring trim; today's Kerr microcombs need 35 fJ/bit. Dark-link mode covers dark states; any lit state costs >=~0.3 W (one comb), confirming R13.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

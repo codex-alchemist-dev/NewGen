@@ -46,3 +46,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Heat-Aware Refresh Ladder.** IGZO refresh interval set by measured temperature; clean Kache lines re-fetched above a threshold, dirty lines get a shorter refresh. Cross-referenced to the overnight temperature-binned refresh and correcting scrub.
 - **Retention citation.** Above 10³ s is single-device at room temperature. Science Advances May 2025 array: above 100 s at room temperature, 3-bit. The 85 °C figure stays marked unverified.
 - **Sensor cost (Francis, Dec 16 11:08 UTC):** Island Sense Mesh sensors feeding both ladders are shared with HWTD telemetry. Dense sensing everywhere is wanted for HWTD anyway, so the cost is not booked as ladder overhead.
+## Dec 16 19:06 PH: post-lock change to FOveros 2.0 (Francis-approved on a card, relayed by coordinator)
+
+- **Comb-fed coherent receiver (self-homodyne), with 16-QAM as the primary lane format and PAM-8 as the fallback.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N5. Francis's 11:07 UTC message asked for 16-QAM to be added. Ledger in docs/v2/intel/foveros-2/LEDGER.md.
+

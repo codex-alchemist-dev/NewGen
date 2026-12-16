@@ -541,3 +541,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r180 (C1+H4)
 - NVIDIA Dynamo KVBM overview, https://docs.nvidia.com/dynamo/v1.4.0/knowledge-base/modular-components/kvbm/overview. Fetched (stored copy Dec 10 2026). Used: write-through, tier list. It gives no numbers.
 - NVIDIA blog "How to Reduce KV Cache Bottlenecks with NVIDIA Dynamo" (Sep 18 2025), https://developer.nvidia.com/blog/how-to-reduce-kv-cache-bottlenecks-with-nvidia-dynamo. Fetched. Used: Vast 35 GB/s to one H100; WEKA 270 GB/s across 8 H100s; the "offload pays when..." condition. TTFT is given without a multiplier.
+
+## r181 (XB4)
+- Adobe DNG SDK dng_tag_values.h (AOSP mirror), https://android.googlesource.com/platform/external/dng_sdk/+/e26fa7d/source/dng_tag_values.h. Fetched. Used: ColorKeyCode Red 0 ... Yellow 5, White 6. No plane-cap constant in this file.
+- awaresystems CFAPlaneColor tag page. Fetched. Default 0,1,2 (RGB); count = ColorPlanes; no stated maximum. Not relied on.

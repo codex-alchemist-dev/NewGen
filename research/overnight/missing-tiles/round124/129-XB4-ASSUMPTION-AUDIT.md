@@ -40,3 +40,5 @@ Kept at **1.17** (rank 31). The correction (keep a demosaic/registration stage) 
 1. Francis places the path in IPU 8.2 or the BionzXR tile. Open.
 2. A Puretone-sparse camera->display mapping exists that keeps colour accuracy. S.
 3. α0 Hexa RAW format exposes per-layer data to the host. A.
+
+> **Update (round 181):** The DNG SDK already has R/G/B/C/M/Y colour keys (0-5), so a 6-primary raw needs no new vocabulary. The plane cap is unverified (A). V1 α0 names "Hexa RAW" as a Log/tone curve, so the path carries curve metadata. No re-rank. See round181/188-XB4-SECOND-PASS.md.

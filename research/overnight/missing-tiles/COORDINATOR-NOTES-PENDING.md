@@ -168,3 +168,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r179 R1: the 5G NSA tail is ~2x LTE (Xu 2020). Mechanism confirmed, no re-rank. Open: current SA/RRC_INACTIVE tail mW.
 
 - r180 C1(+H4): Dynamo KVBM precedent means tiered KV placement is G. No re-rank. Proposed rule: write-through, reuse-gated, IGZO demote-not-refresh. Still blocked on a Kache bandwidth figure from Francis.
+
+- r181 XB4: DNG colour keys cover RGBMCY; V1 α0 lists Hexa RAW as a Log profile, so the path needs per-channel curve metadata. No re-rank. Placement (IPU vs BionzXR) is still Francis's call.

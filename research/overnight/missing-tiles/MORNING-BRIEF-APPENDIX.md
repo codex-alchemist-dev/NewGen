@@ -494,3 +494,6 @@ round84/89-STALE-FIGURE-SWEEP.md. Notes added to rounds 61, 69, 70, 74 and loops
 
 ## Round 85: Q17 summary lead
 round85/90-Q17-SUMMARY.md. Q17 has a 3-sentence plain lead; sub-choices unchanged. HANDOFF 702 words, brief 849.
+
+## Round 86: IGZO refresh energy + refresh-vs-scrub
+round86/91-IGZO-REFRESH-ENERGY.md. In-array 2T0C refresh 0.02-0.2 pJ/bit (0.05 central, A). Catch: round 63's tREF assumed correction on every refresh; plain in-array refresh keeps flips. Proposed: in-array ~0.13 s + correcting scrub ~3 s (default bin): 12 GB ≈ 50 mW (21-184), ~2 % of 594H Efficiency. Q17c/d, HANDOFF, brief updated.

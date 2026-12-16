@@ -20,7 +20,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
 - **Q17 (now 17a-f, one question):**
   - a. ZAM chipkill + tags at 25 % (−10 % usable).
   - b. Kache TEC-QED + tags, zero area.
-  - c. Per-die IGZO tREF (0.2 s default; 12 GB = 5-155 mW over 0.01-0.3 pJ/bit, r82).
+  - c. Per-die IGZO tREF + correcting scrub: in-array refresh ~0.13 s, scrub ~3 s on the default bin; 12 GB ≈ 50 mW (21-184), r86.
   - d. Supersaver gates only empty or clean IGZO banks.
   - e. Atom/i500: reserve metadata bits, or a 3.1 % carve-out + 16 KB tag cache.
   - f. Xeon TDX MAC in a cached table (else 31 % redundancy, −14 %).

@@ -56,3 +56,5 @@ If real IGZO tails are σ 0.7 decades with a 100 s median, the safe tREF is ~15 
 - arXiv 2610.16255: https://arxiv.org/pdf/2610.16255
 
 > **Update (round 82):** tile-tech R18-3 uses 0.1-0.3 pJ/bit (periphery included). With 0.3 the 12 GB refresh at 0.2 s is up to ~155 mW, and 1 GB live in Supersaver up to ~13 mW (2.6 %). Rules unchanged; 17c/17d matter more. See round82/87-CROSS-FOLDER-CHECK.md.
+
+> **Update (round 86):** these tREF values assume every refresh writes back corrected data. A plain in-array 2T0C refresh does not, so flips build up. The proposed fix is a cheap in-array refresh every ~0.13 s plus a correcting scrub every ~3 s on the default bin: 12 GB ≈ 50 mW central (21-184). See round86/91-IGZO-REFRESH-ENERGY.md.

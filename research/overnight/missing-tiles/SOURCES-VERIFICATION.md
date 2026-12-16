@@ -119,3 +119,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 79
 - LPDDR6 phone bandwidth: Xenospectrum (Snapdragon SM8A75 estimate), 96-bit (4 × 24) at 10.6 Gb/s ≈ 113 GB/s of data. That scales to ~105 GB/s net at 9.8 Gb/s (117.6 GB/s raw × 256/288), which matches round 72/73's assumption. Verified as an estimate.
 - UPI: Intel ARK (Xeon 6960P) lists "UPI Speed 24 GT/s" and 6 links. No official per-link GB/s was found. The ~48 GB/s per direction (2 B per transfer) stays an assumption. Round 76's verdict (never stream trace over UPI) holds even at half that, where 8 GB/s would be ~33 % of a link.
+
+## Round 86
+- Ha 2018, Stanford DRAM energy thesis (vlsiwiki.stanford.edu/people/alum/pdf/1810_Ha_DRAMEnergy.pdf): bitline charge/discharge dominates row and refresh energy; model defaults BLSA 40 fF, cell 10 fF; E = α·C·Vint·Vext. Verified (first 100k characters read). No per-bit refresh figure in the read part.
+- imec "capacitor-less IGZO DRAM" article: >400 s (IEDM 2020), >1,000 s retention, <10 ns write, practically unlimited endurance (IEDM 2021), >4.5 h later work. Verified. No voltage, capacitance or energy figures.
+- No public array-level 2T0C refresh energy found; round 86's 0.02-0.2 pJ/bit is an assumption-built estimate (A).

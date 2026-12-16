@@ -8,7 +8,7 @@ V1 tech (Xeon accelerators, TME-MK, Key Locker, Connected Standby, Refresh On De
 
 ## Top proposals
 1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V; ~84 balls instead of ~5,000. Chained with tile-tech IVR R4-5: 94.6 %, ~44 A in, 98.6 °C (r35).
-2. **Memory tagging in ECC bits (B1):** 0.66 mm²; no capacity cost at SEC-DED, ~10 % with chipkill (Q17, r40). Kache carries the tags at zero area via a line-wide TEC-QED code; IGZO refresh is 5-155 mW for 12 GB at 0.2 s, with tREF sized from the measured tail (r62-63, r82: up to 6.2 % of 594H Efficiency). Phones and i500: Q17e.
+2. **Memory tagging in ECC bits (B1):** 0.66 mm²; no capacity cost at SEC-DED, ~10 % with chipkill (Q17, r40). Kache carries the tags at zero area via a line-wide TEC-QED code; IGZO refresh for 12 GB is ~50 mW (21-184), as cheap in-array refresh plus a correcting scrub, sized from the measured tail (r63, r86: ~2 % of 594H Efficiency). Phones and i500: Q17e.
 3. **KV eviction + placement in Kache gain-cell tiers (C1, extends the kept XMX5 paged FP4 KV engine):** 8B @128k 732 → 1,500 tok/s (2.05×) and 84 → 42 mJ/token; 70B 1.3×.
 4. **ZAM row-grain activation (H1):** ~6-10 W saved at V1 rates, ~36-38 W at 2 kW.
 5. **PQC engine (C2):** merged into tile-tech EGP (r31).

@@ -64,6 +64,22 @@ The earlier modulator line of 1.9 fJ/bit (and the 5.0 total built on it) assumed
 4. **Serialiser and clock slope.** 512 G on one serialiser is about 8.1 with the demo modulator. A wide-slow split (four 128 G lanes) gives about 4.1.
 5. **Front end.** The receiverless 0.4 line is a placeholder for a coherent front end. Unverified.
 
+## Path budget with replaceable light tile (Dec 16, post-lock, DECISIONS N7)
+
+- A demountable gap between comb and fabric adds loss. Assumed 2.0 dB (assumption; no measured gap loss read). Path goes from 5.5 dB to 7.5 dB.
+- Variable laser term scales with 10^(Δ/10) = 1.585: 0.9 → about 1.4.
+- Fan-out per comb line falls by the same factor (512 G: about 22 → about 14). Bits per comb at full fan-out fall from about 1 Pbps to about 0.63 Pbps, so 2 combs still cover 1 Pbps with margin.
+- Fixed overhead unchanged: 0.8 at 2 combs (0.4 W each). Third (standby) comb is unpowered and adds no light energy.
+- All-in laser: about 2.2 (1.4 + 0.8), was 1.7.
+- Ledger still closes: 512 G total 9.7 (was 9.2), under 10 with 0.3 margin. Upper bracket (both combs at full 1.3 W, light included) stays 2.6 total, so 512 G about 10.1.
+- Gap loss is an assumption. Demountable-coupling precedent: patent titles only (unread).
+
+## Reliability check (derived, Dec 16)
+
+- Chip-wide 3.8 FIT over 30 years (0.1%). FOveros 2.0 budget 0.6 FIT, which over 30 years (262,800 h) is 1.6e-4, i.e. about 0.016%.
+- A pair of combs with one spare (N+1) gives about 0.017% over 30 years (derived earlier, from 50 FIT per comb), which is about the whole 0.6 FIT budget. So the comb pair alone uses nearly all of the FOveros share; fibres, rings, the light tile and trim must fit in the remainder, or the comb FIT must be lower.
+- Cold (unpowered) standby is assumed to fail less than hot standby. Not quantified.
+
 ## Totals with the demo modulator (fJ/bit)
 
 | Case | 32 G | 200 G | 512 G | 512 G split |

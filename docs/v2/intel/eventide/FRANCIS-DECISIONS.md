@@ -60,3 +60,5 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Post-lock 04A: Vmin Ladder (roster item 39).** Per-island floor 0.25 → 0.30 → 0.35 V, chosen by Island Sense Mesh; 0.25 V headline. Francis card, Dec 16 19:20 PH (reposted after a misclick). Cross-referenced to 06E's ladder. Exact wording: not recorded in the relay.
 
 - **Post-lock 04A: dual-Vt plus dynamic back gate (Dec 16 19:27 PH, card).** Two threshold flavours (LVT ≈0.15 V for drive, HVT ≈0.24 V for leakage at 1 pA/µm). A back gate in the backside layers moves Vt per island, steered by HWTD through Island Sense Mesh. Headline stays 0.25 V. Logged as roster item 40 and in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.
+
+- **Post-lock 04A and 06E: on-package regulators plus thick backside rails (Dec 16 19:33 PH, card).** A regulator under each low-voltage island, fed from a higher-voltage low-current rail; thick rails stay as margin. Droop applies only regulator to island. Logged as 04A roster item 41 and in `docs/v2/intel/nodes/04A/ELECTRICAL.md`. Regulator build sits with the 14A-E thread.

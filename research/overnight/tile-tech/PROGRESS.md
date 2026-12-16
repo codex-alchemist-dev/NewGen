@@ -38,3 +38,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 25: top 10 cross-sized per family (C83)
 - [x] Round 26: Xeon HWTD at 376 cores + R26-1 socket-local decisions (C84)
 - [x] Round 27: IGZO refresh on shared basis (C85)
+- [x] Round 28: cross-check vs other overnight folders (C86)

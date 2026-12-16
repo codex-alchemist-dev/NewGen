@@ -162,4 +162,4 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 6. F5: comb standby power within the 0.5 W floor.
 7. R12-1 (matters most on U9-594H, C83): does idling clock/power domains inside a powered ZAM base die (refresh, contents and capacity untouched) sit within "stacks are never gated"?
 8. E2 (C59): on CRT-VR, shade fresh content every scan pass (flat ~69 Gpx/s/eye, best motion clarity) or render at ~240 Hz with late warp (5-26 Gpx/s/eye)?
-9. Druid in Efficiency/Supersaver: hub "3W floor, no shutdown" vs TD page "Druid all power-cut". The Efficiency ledger is 2.48 W one way and 5.43 W the other (C74). Context (not a proposal): R18-3 Snapshot Resume would allow a power-cut with <1-frame resume at ~0.05-0.64 mW of IGZO refresh while cut.
+9. Druid in Efficiency/Supersaver: hub "3W floor, no shutdown" vs TD page "Druid all power-cut". The Efficiency ledger is 2.48 W one way and 5.43 W the other (C74). Context (not a proposal): R18-3 Snapshot Resume would allow a power-cut with <1-frame resume at ~0.05-0.64 mW of IGZO refresh while cut. V1 also says D390 is "GPU-switch Safe (instant on/off)" (v1-cpu-gpu-sku INCONSISTENCIES L20, C86).

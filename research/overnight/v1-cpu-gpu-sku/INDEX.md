@@ -86,6 +86,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | #4 evidence brief | `decisions/Q4-core-i500-no-lp-island-evidence.md` | i500 "No LP Island / No NPU" vs 9 SKU rows that need LP cores, LPNPU or BionzXR; 3 options |
 | #5 evidence brief | `decisions/Q5-unleashed-plus-gpu-evidence.md` | below Xeon no SKU has both Unleashed and Elementalist; legend already defines HKX; gpuLow/gpuHigh mechanics |
 | #6 evidence brief | `decisions/Q6-st-lead-core-evidence.md` | UHP 1.39× vs DP 1.41× PTL at turbo; what 6.5 GHz or +IPC would give; 4 options |
+| #7 evidence brief | `decisions/Q7-atom-core-counts-evidence.md` | family pages (UHE ≤2, P7 7-core foldable) vs model (A9 3+5, P9 4+6, P9-599HF 3+6 foldable); Druid by name not cores |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

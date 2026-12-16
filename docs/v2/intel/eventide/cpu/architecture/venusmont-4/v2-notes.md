@@ -276,3 +276,44 @@ Status: **Proposed.** Each checked against V1 first. Coordinator to check before
 - **Shared wide unit per 4 cores** and **smaller L1** (other open options): not affected by P7–P9.
 - **9× result:** the three additions together add about 0.002 mm² per core. That moves the gap at 4× by under 0.01 of a Skymont-class core. The result stays as in Revised 9× closure: not closed on full-width AVX-512.
 - P8 and P9 do not change any area number in the 9× table beyond the negligible sensing terms.
+
+## CORRECTION: the 9× closure table was mis-sized (Dec 16 21:00 PH)
+
+The "Revised 9× closure" table and the "L2 on the 06E base die" saving were wrong. Two scales were mixed: the per-core Skymont-class frame (1.7 mm²) and the UHP frame (0.84 mm² per cluster). The SRAM numbers belong to the UHP frame.
+
+- **L2 on the base die (T3).** The cluster L2 is 2 MB for 9 cores, about 0.22 MB per core. At 0.0105 µm² per bit with 1.3× overhead (06E signature cell), that is about **0.03 mm² per core**, not 0.35. The "−0.35 per core" figure in the table is wrong. It overstated the saving about tenfold.
+- **L1 on the base die (R5).** The cluster L1 is 128 KB, growing to about 192 KB without the L0. That is about 0.003 mm² per core. The "−0.10 per core" guess was wrong by about 30×. Without R5 nothing else in the table changes.
+- **Effect.** Re-running the Skymont-frame stack with the corrected T3 and no R5, the design sits at about **0.73 of a Skymont-class core**, not 0.48–0.54. The target is 0.40–0.44 (at 3.6–4×). Reach is about **5.5 SPE per UHP area at 4×, about 4.9 at 3.6×**, not 8.3 or 7.5.
+- **What this means.** The 9× closure depends on the two unsourced big levers in the table: the narrow 4-wide core (−0.50) and the private AVX-512 unit (+0.20, shared to 0.07 per core). Neither is sourced for an SPE. **9× is not closed by the options listed so far.** The earlier "closes at 4×" statements came from the wrong L2 and L1 numbers and should be disregarded.
+
+## Option sizing, corrected (Skymont-class frame, per SPE core)
+
+| Option | Area saved per core (est.) | Performance cost (est.) | Verdict |
+|---|---|---|---|
+| **B. One 512-bit AVX unit per 4 cores** (instead of 3) | 0.017 mm² (0.20/3 − 0.20/4) | Per-cluster vector throughput falls 25% (3 units per 9 cores becomes 2.25). Serious for vector-saturated parallel work (V1: AI preprocessing, VNNI2). Also 9 cores do not divide into groups of 4 | **Reject as a lead.** It breaks the Francis rule for vector-heavy workloads |
+| **A. Half-size private branch predictor** | about 0.003–0.005 | IPC down about 1–2% on branchy code (unsourced) | **Candidate.** Not serious, but needs a simulation |
+| **C. Cluster L1 on 06E signature cells** (0.0105 µm²/bit, 0.45 V rail) instead of assist cells (0.0135) | about 0.001 | L1 access on a slower rail, latency unsourced | **Not worth it.** Area gain is tiny; latency risk |
+| Shadow-branch recovery (P7, proposed) | −0.002 (cost) | front-end gain (Skia, est.) | Works against the density goal |
+| APX register file (PR 407) | −0.002 (cost) | fewer spills (not sized) | Small cost |
+
+So B, the coordinator's lead, costs the most performance and saves the least area. The least-costly area sources are A (small) and any change to the two big levers.
+
+## Plan (for the coordinator, not decided)
+
+1. Get sourced absolute areas for Lion Cove, Skymont and a 4-wide narrow core, with and without L2. The narrow core and the AVX unit size drive this result.
+2. Size the SPE private AVX-512 unit from the Skymont and Zen 4 datapaths. The +0.20 is the largest unsourced number.
+3. Decide with Francis between: (i) accept about 5–6 SPE per UHP area (the honest result on current numbers), (ii) find a larger area cut in the core itself (narrower front end, smaller ROB and ports), (iii) a 9× claim restated on a different basis. Option B is not a route to 9× without the vector throughput cost above.
+
+## DECISION (Francis, card, Dec 16 20:54 PH): keep 288 SPE cores on X9; drop the 9× wording
+
+- Keep 288 SPE cores on X9 (4 compute tiles). The 9× ratio is no longer the constraint.
+- No per-core trims. Options A, B and C are cancelled.
+- The density ratio in V2 becomes the achieved figure, and the 9× wording is dropped from every V2 page.
+- APX on every core (see the APX section; PR 407).
+
+### Extra area this decision implies (CORRECTED, see the CORRECTION section above)
+
+- The coordinator's note used an SPE area growth of about 8% and a ratio of about 8.3×. **Both rest on the mis-sized table that this section corrects.** With the corrected numbers, the SPE core is about 0.73 of a Skymont-class core, against a 9× target of 0.44.
+- Keeping 288 cores at that size means the SPE area grows by about **0.73 / 0.44 ≈ 1.66, roughly +66%**, not +8%. Ratio at 4×: about 5.5 SPE per UHP area, and about 4.9 at 3.6×.
+- **Compute-tile area.** The X9 floorplan (04A README, section 5) gives a compute tile of 43 mm² per tile, four tiles. The SPE share of that 43 mm² is not sized in these notes. The 66% growth applies to the SPE share, so the compute-tile increase depends on how much of the 43 mm² is SPE. Needs the floorplan model (`fp.py`) to size it.
+- The +8% in the coordinator's note should be re-checked against the corrected table before it goes to Francis.

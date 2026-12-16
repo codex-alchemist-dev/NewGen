@@ -43,7 +43,7 @@ No answers are proposed here.
 26. XMX TOPS that don't scale with clock (GPU tiers). **[Open]**
 
 ## E. Ownership overlaps
-27. Wake-on-voice: GNA (45 mW), LPNPU, or LPE (~0.5 W)? Two-stage GNA → LPNPU? **[Open]**
+27. Wake-on-voice: GNA (45 mW), LPNPU, or LPE (~0.5 W)? Two-stage GNA → LPNPU? **[Open]** Real two-stage precedent and options: [WAKE-ON-VOICE](WAKE-ON-VOICE.md).
 28. SONAR: Killer RF + LPNPU compute; band Wi-Fi 7 (not 6/6E)? **[Open]** Real precedent and options: [SONAR-REFERENCE](SONAR-REFERENCE.md).
 29. Camera RAW ingest: IPU or BionzXR? IPU on phones? **[Open]**
 30. VRV blocks: BionzXR, every E1080, or both? **[Open]**

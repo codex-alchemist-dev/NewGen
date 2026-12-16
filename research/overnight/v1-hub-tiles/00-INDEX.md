@@ -110,6 +110,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 52: [PSM-CERTS.md](PSM-CERTS.md): no "TPM 2.1" (real: TPM 2.0 library rev 1.85 with ML-KEM/ML-DSA); FIPS 140-3 = unclassified, the classified hook is CNSA 2.0 (NSS acquisitions from 1 Jan 2027); FIPS 140-2 sunset Sep 2026; Caliptra as a real EGP peer; options (none chosen).
 - Round 53: [DISPLAY-STANDARDS.md](DISPLAY-STANDARDS.md): HDMI 2.2 final (Jun 2025), devices 2027, 16K/12K need subsampling; DP 2.1b still latest (no 2.2/3.0 as of Nov 2025); "eDP 2.0" is a real VESA version ("eDP 1.6" not found), so iDP 1.0 avoids a name clash; options (none chosen).
 - Round 54: [SONAR-REFERENCE.md](SONAR-REFERENCE.md): Intel already ships Wi-Fi Proximity Sensing (Walk Away Lock, Wake on Approach, Wi-Fi 6E, "in seconds"), so SONAR has a direct Intel lineage and its "WiFi 6/6E" row matches it; IEEE 802.11bf-2025 published; options (none chosen).
+- Round 55: [WAKE-ON-VOICE.md](WAKE-ON-VOICE.md): the real pattern is two-stage (Apple Hey Siri: AOP small DNN → main SoC checker); a dedicated wake-word chip runs at 140–150 µW (Syntiant NDP100), so GNA <1 mW standby is realistic; GNA → LPNPU → LPE chain fits; options A/B/C (none chosen).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

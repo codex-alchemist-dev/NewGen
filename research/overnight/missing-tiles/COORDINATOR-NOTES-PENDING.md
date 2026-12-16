@@ -306,3 +306,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r248 C7: HZO FeRAM endurance >10^10 (likely; CEA-Leti Nov 2026) covers 30-yr life (10^8-10^9 cuts). Needs 1.2 V local write boost on 04A. Q22 lean HZO unchanged. Summary r246-248 at round248/278.
 
 - r249 H2: no LPDDR6-PIM JESD published through Dec 2026; JEDEC frames it for edge + data centre. Keep gated. No re-rank.
+
+- r250 A4+PW2 OVERLAP: kept per-island regulators (<=2.4 V input, replaceable edge tiles) already cover the last step. A4 now = only the 48 V -> <=2.4 V input stage (no kept doc names it). r142/r197 ~1.4 V target superseded. No re-rank.

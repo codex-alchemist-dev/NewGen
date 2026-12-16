@@ -586,3 +586,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r248 C7 third pass:** CEA-Leti 22 nm HZO FeRAM: >10^10 cycles (exponent lost in extraction), 1.2 V array. A 30-year life needs 10^8-10^9, so it fits Francis's reliability rule. No re-rank. (round248/279; summary r246-248 in round248/278)
 
 - **r249 H2 third pass:** JEDEC LPDDR6-PIM still "close to finalizing" (Apr 2026), now aimed at edge and data centre; no publication found through Dec 2026. MC support stays gated on the JESD. No re-rank. (round249/280)
+
+- **r250 A4+PW2 third pass (OVERLAP flagged):** Francis already kept per-island regulators fed from a <=2.4 V rail plus replaceable regulator tiles. A4 narrows to the 48 V -> <=2.4 V input stage (48->6 V GaN DCX ~98%). No re-rank. (round250/281)

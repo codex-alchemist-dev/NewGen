@@ -20,7 +20,7 @@ Goal: each physical die covers its top SKU, and its harvested (fused-down) versi
 | GPU_CLASS leftovers (E310 64, E390 88 and 96, E560 128) | — | scripts/eventide-sku-model.js, exported but never used (INCONSISTENCIES DK-4) | — | none |
 
 Laptop and battery reference envelopes: clocks.md.
-**Correction (coordinator, Dec 17):** the V1 SKU pages' GPU names are right; their 150/176/200 core counts were generator errors. E580 ships in U3-535HX and E770 in U5-555HX. E1060, E750, E560, E390, E380 and E310 have no host yet (coordinator asking Francis).
+**Correction (coordinator, Dec 17):** the V1 SKU pages' GPU names are right; their 150/176/200 core counts were generator errors. E580 ships in U3-535HX and E770 in U5-555HX. Later the same day every Core Ultra part got an Elementalist (§4).
 
 ## 2. Proposed physical dies
 Per-core area basis (est.): E1080 net 04A logic ~375-383 mm² (with 16 XMX5/core) over 220 cores, less ~41 mm² of fixed blocks, gives **~1.52 mm² per Xe5 core**. Small dies have one 04A logic tier on a same-footprint 06E SRAM base with a scaled L3 (Francis card, Dec 16). The big die keeps the two-tier E1080 stack.
@@ -49,17 +49,24 @@ Why not the coordinator's starting point (~48 for E770/E750, ~18 for E580/E560, 
   - Small dies fuse per core.
   - The flag below covers this.
 
-## 4. SKU remap (coordinator correction, Dec 17; supersedes the earlier remap and U7 ruling)
-| CPU SKU | V1 page GPU | V2 GPU | Die | Note |
-|---|---|---|---|---|
-| U3-535HX | E580 (page said 150 cores) | E580, 18 cores | GX3 (75%) | 150 was a generator error |
-| U5-555HX | E770 (page said 176) | E770, 48 cores | GX2 (100%) | 176 was a generator error |
-| U7-575HX | E980 (page said 200) | E1070, 176 cores | GX1 (80%) | E980 dropped by Francis |
-| U9-595HX, X7-*, X9-* | E1080 x1/x2/x4 | E1080 | GX1 | unchanged |
-| no host yet | — | E1060 (150), E750 (22), E560 (12), E390 (10), E380 (8), E310 (6) | GX1, GX3, GX4, GX5 | coordinator asking Francis |
+## 4. SKU hosts (Dec 17: Francis's direction "Elementalist, no Druid, on Core Ultra"; mapping = coordinator ruling under his delegation)
+Suffix order V / U / H / HK / HX. HK and HX keep V1's Druid as well; U, H and V carry the Elementalist only. Power and clock fit: sku-pass.md §6.
+| Tier | V | U | H | HK | HX |
+|---|---|---|---|---|---|
+| U3 | E310 (537V) | E310 (533U) | E380 (534H) | E390 + D310 (536HK) | E580 + D310 (535HX) |
+| U5 | E380 (557V) | E390 (553U) | E560 (554H) | E580 + D330 (556HK) | E770 + D330 (555HX) |
+| U7 | E390 (577V) | E560 (573U) | E750 (574H) | E770 + D360 (576HK) | E1070 + D360 (575HX) |
+| U9 | E560 (597V) | E580 (593U) | E770 (594H) | E1060 + D390 (596HK) | E1080 + D390 (595HX) |
+
+X7/X9 unchanged (E1080 x1/x2/x4). Every GPU now has a host. Per die:
+- GX1: E1080 (U9-595HX, X7, X9), E1070 (U7-575HX), E1060 (U9-596HK).
+- GX2: E770 (U5-555HX, U7-576HK, U9-594H).
+- GX3: E750 (U7-574H) and E580 (U3-535HX, U5-556HK, U9-593U).
+- GX4: E560 (U5-554H, U7-573U, U9-597V) and E390 (U3-536HK, U5-553U, U7-577V).
+- GX5: E380 (U3-534H, U5-557V) and E310 (U3-537V, U3-533U).
 
 ## 5. Flags
-1. **150 of 220 = 68%**, just under the 70-90% band (NVIDIA has gone this deep, e.g. GA102 in the RTX 3070 Ti-class laptop parts). E1060 has no host after the Dec 17 correction (U3 takes E580), so this only matters if Francis gives it one; otherwise it is just a harvest bin.
+1. **150 of 220 = 68%**, just under the 70-90% band (NVIDIA has gone this deep, e.g. GA102 in the RTX 3070 Ti-class laptop parts). E1060 now ships in U9-596HK (§4), so the 68% cut is a real product. Options: keep it, or raise it to ~160 cores (73%).
 2. **Cluster counts.** 220, 150 and 176 are not all multiples of 16. Either GX1 fuses per core, or the core counts move to cluster multiples (e.g. 224 / 176 / 144). That would change V1 numbers, so it is Francis's call.
 3. **Five dies is a lot of masks on 04A plus 06E bases.** One alternative merges GX4 and GX5 into a single 12-core die (E310 at 6 of 12 = 50%). That is cheaper on masks but wastes half the die.
-4. **Six GPUs have no host** (E1060, E750, E560, E390, E380, E310). GX2 (E770) and GX3 (E580) now have Core Ultra HX hosts; GX4 and GX5 have none at all. If no hosts appear, GX4/GX5 could be dropped and E1060 kept only as a harvest bin.
+4. ~~Six GPUs have no host~~ Settled Dec 17 (§4): every die has hosts across the Core Ultra lineup.

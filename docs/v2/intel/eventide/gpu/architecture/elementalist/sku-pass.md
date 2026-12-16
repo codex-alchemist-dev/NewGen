@@ -20,7 +20,7 @@ Draft for the coordinator. **Est.** marks are my arithmetic, not checked yet. fp
 ## 1. The two V1 lineups
 **RULING (coordinator, on Francis's delegation, Dec 16 23:33 PH): both lineups are real parts.** The overview names stay on the dedicated small dies (E770 48, E750 22, E580 18, E560 12, E390 10, E380 8, E310 6). The generator's cut-down E1080 tiles are renamed so nothing clashes: **E880** = 150 cores (was generator "E580"), **E960** = 176 cores (was generator "E770"), **E980** = 200 cores (kept). Every SKU page keeps its V1 core counts; only the clashing GPU names change. Francis's words: "Youre much smarter than my past AIs, so ill give you a bit of steering wheel here." **Names later set by Francis (card, Dec 17 ~00:08 PH): E1070 = 176 cores, E1060 = 150 cores; E880/E960 retired.**
 
-**CORRECTION (coordinator, Dec 17, after Francis: "they ship with the core ultras. Check all the SKUs again."): the V1 SKU pages' GPU names are right and their 150 / 176 / 200 core counts were generator errors.** Hosts are now: U3-535HX = E580 (18-core lineup die), U5-555HX = E770 (48), U7-575HX = E1070 (176-core E1080 cut), U9-595HX = E1080; X7/X9 unchanged. Checked against every V1 SKU page on main: only these four Core Ultra HX parts and the six X7/X9 parts carry an Elementalist; every other SKU has Druid only. E1060, E750, E560, E390, E380 and E310 have no host yet (coordinator asking Francis). This supersedes the earlier U7 = full E1080 ruling.
+**CORRECTION (coordinator, Dec 17, after Francis: "they ship with the core ultras. Check all the SKUs again."): the V1 SKU pages' GPU names are right and their 150 / 176 / 200 core counts were generator errors.** Hosts are now: U3-535HX = E580 (18-core lineup die), U5-555HX = E770 (48), U7-575HX = E1070 (176-core E1080 cut), U9-595HX = E1080; X7/X9 unchanged. Checked against every V1 SKU page on main: only these four Core Ultra HX parts and the six X7/X9 parts carry an Elementalist; every other SKU has Druid only. Hosts for the rest were set in §6 (Dec 17). This supersedes the earlier U7 = full E1080 ruling.
 
 V1 record (before the ruling):
 | Model | Overview lineup cores / boost | SKU generator cores (host SKU) | Note |
@@ -88,8 +88,8 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
 4. ~~E980~~ DROPPED (Francis, Dec 16 23:35 PH: "i chose to go for 10 instead of 9 so we have the glorious 1080"). The 200-core cut is retired. U7-575HX: E1070 (correction §1). Names SETTLED (Francis card, Dec 17): E1060 = 150 cores, E1070 = 176 cores (E880/E960 retired).
    - ~~SUPERSEDED by the §1 correction: U7-575HX gets a full 220-core E1080~~, clocked below the U9-595HX so the two split by clocks (i7 vs i9). U7 E1080: docked base 2.5 / all-core turbo ~2.75 / Max Turbo 3.9 / TVB 4.1 / V8 6.0 GHz (my fill-in under the ruling); U9 keeps the flagship peaks 4.0 / 4.2 / 6.2. Laptop envelope as the U9 single tile (25 W, ~0.8 GHz). (Superseded.)
 5. Which ZAM stack count does each Elementalist host get (I9 has no ZAM in V1)?
-6. Hosts for E1060, E750, E560, E390, E380, E310 (coordinator asking Francis).
-7. New flag: E770 (48 cores) and E580 (18) now sit in Core Ultra HX (35–53 W chip). The 35 W laptop envelope in clocks.md leaves almost nothing for the CPU at the 35 W HX point; HWTD/AFFINITY must share it (E770 laptop ~1.95 GHz assumes 35 W GPU).
+6. ~~Hosts for E1060, E750, E560, E390, E380, E310~~ SETTLED: §6 Core Ultra mapping.
+7. Power flag (see §6 table for every part): E770 (48 cores) and E580 (18) now sit in Core Ultra HX (35–53 W chip). The 35 W laptop envelope in clocks.md leaves almost nothing for the CPU at the 35 W HX point; HWTD/AFFINITY must share it (E770 laptop ~1.95 GHz assumes 35 W GPU).
 
 ## 5. Leakage on the added XMX5 area (coordinator add-on, Dec 16): CLOSED
 - Basis: 04A HVT flavour (Vt ≈0.24 V, 1 pA/µm at 25 °C, SS 40 mV/dec; ELECTRICAL.md), XMX domain at 0.52 V.
@@ -99,3 +99,58 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
 - Against ~250–300 W of XMX dynamic power per tile in AI mode, this is under 1%. Even 10x on the width estimate stays under 5%.
 - Idle XMX5 is power-gated, and hot reverse back-gate bias (operating-range decision) lowers it further.
 - **The 305 PF figure stands; the open note is closed.**
+
+
+## 6. Core Ultra lineup: Elementalist on every part (Dec 17)
+**Francis's direction (Dec 17):** Core Ultra carries an Elementalist and, on most parts, no Druid. His words: "Core ultra should be using more elementalists... ultras are for high graphcis laptops that srent overkill, having an elementalist and no druid matters more than having both. Choose your dsicretion." Then: "Ofc some still have dual when available. Aka more expensive ones."
+**Coordinator rulings under that delegation (Dec 17):**
+- The mapping below, one Elementalist per Core Ultra part. Suffix order is V / U / H / HK / HX.
+- HK and HX parts keep V1's Druid (U3 D310, U5 D330, U7 D360, U9 D390) alongside the Elementalist.
+- U, H and V parts carry the Elementalist only.
+- This supersedes §1's correction for U3/U5/U7 (HX parts: E580 / E770 / E1070; U9-595HX keeps E1080). Every Arc E GPU now has a host.
+
+Power basis: the V1 SKU generator (scripts/eventide-sku-model.js).
+- Balanced = tier tdpBase (U3 15, U5 18, U7 22, U9 28 W) × suffix tdpMult (V 0.30, U 0.35, H 0.50, HX 0.75, HK 0.85).
+- Performance = Balanced × 1.8 + 15 W.
+- Only HK is unlocked and reaches docked Unleashed (generator: 650 W chip).
+- **GPU budget = half the Performance chip power** (my assumption, for a light-CPU gaming load).
+- Clock in budget comes from the V/f model in §0, capped at the sheet base.
+
+| SKU | GPU | Druid | Chip Balanced / Performance W | GPU budget (est.) | Base clock (sheet) | Clock in budget | Share of base | FP32 TFLOPS in budget | Flag |
+|---|---|---|---|---|---|---|---|---|---|
+| U3-537V | E310 (6) | — | 4 / 22 | ~11 W | 2.7 GHz | ~2.64 GHz | 98% | 16.2 |  |
+| U3-533U | E310 (6) | — | 5 / 24 | ~12 W | 2.7 GHz | ~2.70 GHz | 100% | 16.6 |  |
+| U3-534H | E380 (8) | — | 8 / 29 | ~14 W | 2.8 GHz | ~2.63 GHz | 94% | 21.5 |  |
+| U3-536HK | E390 (10) | D310 | 13 / 38 | ~19 W | 2.9 GHz | ~2.67 GHz | 92% | 27.3 | docked Unleashed (650 W chip) reaches base |
+| U3-535HX | E580 (18) | D310 | 11 / 35 | ~18 W | 3.1 GHz | ~2.16 GHz | 70% | 39.8 | below base |
+| U5-557V | E380 (8) | — | 5 / 24 | ~12 W | 2.8 GHz | ~2.48 GHz | 89% | 20.4 |  |
+| U5-553U | E390 (10) | — | 6 / 26 | ~13 W | 2.9 GHz | ~2.38 GHz | 82% | 24.3 |  |
+| U5-554H | E560 (12) | — | 9 / 31 | ~16 W | 3.0 GHz | ~2.37 GHz | 79% | 29.1 | below base |
+| U5-556HK | E580 (18) | D330 | 15 / 42 | ~21 W | 3.1 GHz | ~2.29 GHz | 74% | 42.3 | below base · docked Unleashed (650 W chip) reaches base |
+| U5-555HX | E770 (48) | D330 | 14 / 40 | ~20 W | 3.3 GHz | ~1.57 GHz | 47% | 77.0 | **FLAG**: well below base |
+| U7-577V | E390 (10) | — | 7 / 28 | ~14 W | 2.9 GHz | ~2.43 GHz | 84% | 24.9 |  |
+| U7-573U | E560 (12) | — | 8 / 29 | ~14 W | 3.0 GHz | ~2.32 GHz | 77% | 28.5 | below base |
+| U7-574H | E750 (22) | — | 11 / 35 | ~18 W | 3.2 GHz | ~2.01 GHz | 63% | 45.4 | below base |
+| U7-576HK | E770 (48) | D360 | 19 / 49 | ~24 W | 3.3 GHz | ~1.70 GHz | 52% | 83.7 | below base · docked Unleashed (650 W chip) reaches base |
+| U7-575HX | E1070 (176) | D360 | 16 / 44 | ~22 W | 2.7 GHz | ~0.87 GHz | 32% | 156.6 | **FLAG**: well below base |
+| U9-597V | E560 (12) | — | 8 / 29 | ~14 W | 3.0 GHz | ~2.32 GHz | 77% | 28.5 | below base |
+| U9-593U | E580 (18) | — | 10 / 33 | ~16 W | 3.1 GHz | ~2.12 GHz | 68% | 39.0 | below base |
+| U9-594H | E770 (48) | — | 14 / 40 | ~20 W | 3.3 GHz | ~1.57 GHz | 47% | 77.0 | **FLAG**: well below base |
+| U9-596HK | E1060 (150) | D390 | 24 / 58 | ~29 W | 2.8 GHz | ~1.10 GHz | 39% | 168.6 | **FLAG**: well below base · docked Unleashed (650 W chip) reaches base |
+| U9-595HX | E1080 (220) | D390 | 21 / 53 | ~26 W | 2.5 GHz | ~0.85 GHz | 34% | 191.7 | **FLAG**: well below base |
+
+Findings (est.):
+- **Hold near base (≥80%):** every V and U part on E310, E380 or E390 (U3-537V, U3-533U, U3-534H, U5-557V, U5-553U, U7-577V) and U3-536HK.
+- **Below base (50-80%):** U3-535HX E580, U5-554H E560, U5-556HK E580, U7-573U E560, U7-574H E750, U7-576HK E770, U9-597V E560, U9-593U E580. These are still sensible laptop clocks of 1.7-2.4 GHz.
+- **FLAG, can't hold a reasonable clock (<50% of base):**
+  - U5-555HX E770 ~1.57 GHz
+  - U9-594H E770 ~1.57 GHz
+  - U7-575HX E1070 ~0.87 GHz
+  - U9-596HK E1060 ~1.10 GHz (undocked; docked Unleashed reaches base)
+  - U9-595HX E1080 ~0.85 GHz
+- **Low clock is not low throughput.** The flagged big dies still deliver the most FP32 in the same watts (E1080 at 0.85 GHz is ~192 TFLOPS on ~26 W; E580 at 2.1 GHz is ~40). That is the wide-and-slow point. The flag is about the sheet clock, not performance.
+- **Small V/U chips:** V parts have 4-8 W Balanced. The GPU budget only exists in Performance (22-29 W chip), so on battery Balanced they fall to the clocks.md battery row or lower.
+- Options for the flagged parts (my suggestions, not decided):
+  - (a) Keep them and show a laptop base in the sheet, as clocks.md already does for E1080.
+  - (b) Give HX a larger GPU share. HWTD can do this dynamically.
+  - (c) Swap U9-594H to E750.

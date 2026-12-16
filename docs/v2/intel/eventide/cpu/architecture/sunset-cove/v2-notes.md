@@ -126,3 +126,11 @@ Note: the 04A area row shows arrays only, the total area of 0.012 mm² includes 
 - Caveat: Sunset Cove's V1 max turbo is 5.2 GHz, not 10 GHz. At 5.2 GHz the same 10 to 100 cycles is about 2 to 19 ns, so the break-even threshold roughly doubles. The 10 GHz figure is the UHP burst clock, not DP's.
 
 **Thread-tagged branch predictor entries**: closed as parked, no new number. The tag bits fall under the same area scaling, and the coordinator's ruling is that it stays parked.
+
+### SMT4 experiment: coordinator inputs (Dec 16 19:34 UTC), supersede the estimates above where they differ
+
+- SPE area ≈ 0.12 of a UHP or DP core (kept density ≈ 8.3× SPE per UHP area). DP ≈ UHP area is accepted as a labelled assumption.
+- SPE throughput per core ≈ 0.4 to 0.6 of a DP core (Skymont-class IPC, about 0.85 of a P-core, times a lower clock).
+- SPE throughput per area ≈ 8.3 × (0.4 to 0.6) = **3.3 to 5.0**, against DP SMT4 at **1.00 to 1.24**. SPE wins clearly on Core Ultra 500 and Xeon 500. SMT4 pays only on Core i500 (DP only, no SPE).
+- The break-even from the earlier draft (a 9× density and 0.25 to 0.50 IPC ratio) is superseded by these inputs.
+- V1 inconsistency, recorded: Venusmont is "4-wide decode" in one place and "8-wide · 4MB L2" in another. Owned by the Venusmont thread, not resolved here.

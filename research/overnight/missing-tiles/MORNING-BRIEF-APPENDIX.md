@@ -733,3 +733,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - The low-temperature 4× refresh factor is now grounded (Micron MR4 table).
 - NEW correction: LPDDR4X self-refresh at 25 °C costs the same for full and 1/8 array, so sleep SR is floor-dominated. A 10× refresh cut gives only 1.4-5.3×. "322 → 32 mW" also needs the periphery floor cut (06E base-die gating, proposed).
 - Confidence 0.7 → 0.6, value 2.10 → 1.80, rank 16 → 20. The top 10 is unchanged.
+
+## Round 167: D1 second pass (round167/172-D1-SECOND-PASS.md)
+- Kept 0.75, rank 16. 2026 content-adaptive 1-120 Hz laptop panels (LG, Dell XPS 14: 43 h browsing on 70 Wh) ground the saving at system scale. Most of the saving is static content (V1 ROD territory).
+- D1's edge is pre-composition lead time (cadence lock, input pre-step). Proposed rule: D1 hints the panel over eDP/iDP, and the panel handles static content.

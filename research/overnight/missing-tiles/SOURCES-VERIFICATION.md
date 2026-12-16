@@ -488,3 +488,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r166 PH1-Z second pass
 - Micron 200b auto LPDDR4/4X datasheet Rev. F 12/2020 (MT53E1G32D2FW): https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7180/MT53E1G32D2FW.pdf (downloaded + pdftotext; Table 32 MR4 OP[2:0] 4x/2x/1x/0.5x/0.25x with note 1 "longer (2x, 4x) refresh interval at lower temperatures"; Table 10 LPDDR4X IDD6: 25 C typ 0.40/0.90 mA identical full vs 1/8 array, 95 C max VDD2 28 vs 10 mA). G.
 - Kept elementalist/targets.md 06E-M cells + 06E base-die periphery + "never gated" (read-only git show origin/v2-docs).
+
+## r167 D1 second pass
+- Tom's Hardware LG 1 Hz LCD (23 Mar 2026): https://www.tomshardware.com/laptops/lg-produces-the-worlds-first-mass-production-lcd-laptop-display-capable-of-1-hz-to-save-power-oled-version-arriving-in-2027 (fetched; 1-120 Hz oxide LCD, content-change detection, 48 % claim, OLED 2027, Dell OLED 20-120 Hz). G.
+- Tom's Hardware XPS 14 battery: https://www.tomshardware.com/laptops/1hz-laptop-display-reportedly-helps-deliver-outstanding-43-hour-battery-life-on-the-xps-14-during-web-browser-use-beats-the-m5-macbook-air-by-more-than-28-hours-in-the-same-test (fetched; 43 h 03 m browsing, 70 Wh, 150 nits). G.

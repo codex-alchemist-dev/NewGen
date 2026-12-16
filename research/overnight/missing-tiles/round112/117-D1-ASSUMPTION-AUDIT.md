@@ -36,3 +36,5 @@ Research only; everything here is proposed. Source: round24/36 (D1). Status **E*
 - Microsoft DirectX blog, "Dynamic refresh rate – Get the best of both worlds".
 - Android Developers, "Frame rate" guide (setFrameRate).
 - V1 Thread Director and Display tile pages (repo).
+
+> **Update (round 167):** #6 now has system-level grounding. LG's 1-120 Hz content-adaptive LCD shipped in 2026 (claimed 48 % battery efficiency), and the XPS 14 ran 43 h of light browsing on 70 Wh. Most of that saving is static content, which is V1 ROD's territory. D1's differentiator is pre-composition lead time. Proposed: D1 hints the panel over eDP/iDP and the panel handles static content. See round167/172.

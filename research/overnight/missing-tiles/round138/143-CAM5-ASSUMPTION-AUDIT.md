@@ -31,3 +31,5 @@ Labels: G grounded (source checked), A assumption, S speculative.
 
 ## 5. Ranking
 Kept at **0.58** (rank 47). The utilization correction raises cost for option B but not for the default (A); precedent grounds 4K30. No change to rank_all.py.
+
+> **Update (round 193):** CVPR 2026 raw-to-raw UHD extreme-low-light (<1 lx) video denoise runs at 30 fps, <33 ms, <250 mA on mobile, grounding the 4K30 case. Raw-domain also supports the IPU-fabric default for Q7. Conf 0.7 -> 0.75, value 0.58 -> 0.62, rank unchanged. See round193/204-CAM5-SECOND-PASS.md.

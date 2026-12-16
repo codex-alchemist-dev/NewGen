@@ -472,3 +472,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r191 A5 second pass:** ADM (ASPLOS 2010) shows core messaging plus a software policy matches hardware task queues and beats them by up to 70 %. A5 re-specified as ADM-style queues into the programmable HWTD director cores, with the V1 DLB staying on Xeon. Proposed Q2 answer: every family, as programmable messaging. No re-rank. (round191/201)
 
 - **r192:** Summary of r189-r191 (round192/202). **A7 second pass:** Navion (MIT, 65 nm, 2 M gates + 854 kB SRAM, 2-24 mW, IMU to 52 kHz) scales to ~0.5 mm2 per VIO engine and ~2-5 mm2 for XR (A), at single-digit mW. No re-rank (reach-limited). (round192/203)
+
+- **r193 CAM5 second pass:** CVPR 2026 raw-to-raw UHD extreme-low-light video denoise runs at 30 fps, <33 ms, <250 mA on mobile, grounding 4K30. Raw-domain placement also supports the IPU-fabric answer to Q7. **Conf 0.7 -> 0.75 (value 0.62, rank 47 unchanged).** (round193/204)

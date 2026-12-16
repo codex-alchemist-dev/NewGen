@@ -92,7 +92,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 44 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | r1,r18 | 3.5 | 3 | 1.5 | 0.6 | 0.70 | M |
 | 45 | A5 | DLB inside the HWTD for every family | r1 | 1.5 | 3.5 | 1.0 | 0.8 | 0.70 | E |
 | 46 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | r1 | 3.0 | 4 | 2.0 | 0.7 | 0.70 | E |
-| 47 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | r8 | 2.5 | 3 | 1.5 | 0.7 | 0.58 | E |
+| 47 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | r8 | 2.5 | 3 | 1.5 | 0.75 | 0.62 | E |
 | 48 | C7 | MRAM state retention for non-06E tiles | r1 | 2.7 | 5 | 2.5 | 0.6 | 0.54 | E |
 | 49 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.6 | 0.50 | N |
 | 50 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | M |
@@ -145,12 +145,12 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 34 | PW1 | Dual-EPR input aggregation | 1.00 |
 | 35 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | 1.00 |
 | 36 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | 0.95 |
-| 37 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.93 |
-| 38 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
-| 39 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
-| 40 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.90 |
-| 41 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.88 |
-| 42 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.88 |
+| 37 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.94 |
+| 38 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.93 |
+| 39 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
+| 40 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
+| 41 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.90 |
+| 42 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.88 |
 | 43 | P2 | Secure biometric mode on LPNPU | 0.85 |
 | 44 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | 0.84 |
 | 45 | DSP3 | Display-pipe scaler/colour engine | 0.80 |

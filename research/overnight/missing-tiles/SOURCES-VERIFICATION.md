@@ -585,3 +585,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r192 (A7)
 - Suleiman et al., "Navion: A 2mW Fully Integrated Real-Time Visual-Inertial Odometry Accelerator for Autonomous Navigation of Nano Drones" (JSSC 2019), https://arxiv.org/html/1809.05780. Fetched. Used: 65 nm, 2 M gates, 854 kB SRAM, 2/24 mW, 752x480, IMU up to 52 kHz, 0.28 % error. Die area is not stated on the page.
+
+## r193 (CAM5)
+- CVPR 2026 poster 37087, "Efficient Real-Time Raw-to-Raw Denoising for Extreme Low-Light Ultra HD Video on Mobile Devices", https://cvpr.thecvf.com/virtual/2026/poster/37087. Fetched (abstract). Used: UHD 4K/8K, <1 lx, <33 ms, <250 mA at 30 fps.
+- PocketDVDNet, https://arxiv.org/html/2601.16780. Fetched. Used: 0.65 M vs 2.48 M parameters, 30 % faster, 480p runtimes. No GMACs given.

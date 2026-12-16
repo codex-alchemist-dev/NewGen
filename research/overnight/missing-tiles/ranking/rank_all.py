@@ -37,7 +37,7 @@ rows=[
 ("C5=tile-tech Z3","GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18)","r1,r18",3.5,3,1.5,0.6),
 ("C7","MRAM state retention for non-06E tiles","r1",2.7,5,2.5,0.6),
 ("P3","HNPU partitions as HWTD-schedulable cores","r5",2.0,4,1.0,0.8),
-("CAM5","Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41)","r8",2.5,3,1.5,0.7),
+("CAM5","Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41)","r8",2.5,3,1.5,0.75),  # r193: 0.7->0.75 (CVPR 2026 raw-to-raw UHD <1 lx denoise at 30 fps, <33 ms, <250 mA on mobile grounds the 4K30 case)
 ("A5","DLB inside the HWTD for every family","r1",1.5,3.5,1.0,0.8),
 ("CAM3-4","S-Log3 preset, APV codec (genlock merged into tile-tech B3)","r8",1.5,4,0.5,0.9),
 ("AUD2(+XB5)","Speaker-protection DSP (wH105 page credits Klangkerne with it)","r8,r14",1.5,4,0.5,0.95),

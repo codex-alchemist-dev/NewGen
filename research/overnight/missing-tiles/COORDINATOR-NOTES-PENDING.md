@@ -192,3 +192,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r191 A5: re-specified as ADM-style messaging into the HWTD director cores (policy in firmware), not a DLB copy. Proposed answer to Morning Q2: every family, in that form. No re-rank.
 
 - r192 A7: Navion anchors the area/power (~2-5 mm2, mW-class on 06E). No re-rank. Reach still depends on headset makers.
+
+- r193 CAM5: conf 0.7 -> 0.75 (CVPR 2026 UHD raw low-light video denoise on mobile). Rank unchanged. Q7 default (IPU fabric) strengthened.

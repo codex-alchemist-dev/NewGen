@@ -24,11 +24,12 @@ This is overnight research for the product: not V2, and not pages. Nothing here 
    - Names: FOveros 2.0 is canon, so V1's 14 "Foveros 2.0" spellings are drift. 2DKR has 3 spellings.
    - Memory max is given as 2, 3 and 4 TB on different pages. V2's 2 TB ZAM ruling covers the X9.
 10. **51 open questions** are in [OPEN-QUESTIONS](OPEN-QUESTIONS.md).
-    - 42 are open, fully or partly, and are Francis's call (#46–51 are new tonight: power split, Core 500 ZAM peak, Atom memory, Atom tile rescaling, HNPU area).
-    - 9 already have a V2 ruling, so don't re-ask them.
-    - 3 are answered by V1 data.
-    - 2 are canon or kept by Francis.
-    - Some questions carry more than one tag.
+    - 37 are open only, and are Francis's call. #46–51 are new tonight: power split, Core 500 ZAM peak, Atom memory, Atom tile rescaling, Atom tile areas, HNPU area.
+    - 5 are partly open and partly settled.
+    - 6 already have a V2 ruling, so don't re-ask them.
+    - 2 are answered by V1 data.
+    - 1 is canon.
+    - By tag, that is 56 tags on 51 questions, because five carry two.
 
 ## Where to look
 - **Whole chip:** [EVENTIDE-IN-ONE-PAGE](EVENTIDE-IN-ONE-PAGE.md) · [STORY-ARC](STORY-ARC.md) (V1's pitch, verbatim, in 11 acts) · [V1-FRAMING-QUOTES](V1-FRAMING-QUOTES.md)

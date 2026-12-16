@@ -91,6 +91,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 33: [MEMORY-POWER.md](MEMORY-POWER.md) (V1 ZAM −75% vs GDDR7 ≈1.1 pJ/bit = V2's 1.2; full-rate ZAM is 32–37 W vs Core 500's 5–15 W TDP (2–7×); X9 26–31% of 176 W; Atom LPDDR6X power unbudgeted, 50 GB/s ≈ 2–2.4 W vs 2–3 W envelope).
 - Round 34: [POWER-ROLLUPS.md](POWER-ROLLUPS.md) (X9 176 W full load leaves 0.08–0.14 W/core (LNL 258V ≈2.1 W/core at 17 W base); X9 2 kW leaves 115–120 W per Compute Tile = V2's 119 W; per-family unbudgeted table).
 - Round 35: OPEN-QUESTIONS refreshed to 51 (#46–51 from Rounds 24–34; #17 annotated with Kache bandwidth anchors). The POWER-ROLLUPS arbiter finding was corrected after a coordinator check: V1 names the TD as the arbiter ("thermal budget allocation — all in hardware") but gives no per-family numbers.
+- Round 36: consistency sweep. No broken links; no stale 45/36 counts left; "fictional" appears only for V1's own footers, iDP and DirectX 13 (correct uses); the 5090-class wording appears only as the noted correction. OPEN-QUESTIONS totals made exclusive (37 open-only + 5 partly + 6 V2 ruling + 2 V1 data + 1 canon = 51; 56 tags), after a coordinator count check.
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

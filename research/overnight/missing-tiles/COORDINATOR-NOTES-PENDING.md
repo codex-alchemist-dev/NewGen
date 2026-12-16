@@ -406,3 +406,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r303: FLAG: Francis's "external DRAM up to 2 TB on every SKU" (Dec 16 23:15 PH) widens ST3's reach (hibernate reserve for TB-memory SKUs). Reach 3->4 would put ST3 at rank 10 (PW5+PH5 to 11). Not applied; your call. Memory V2 NOTES.md now lists missing-tiles C5 as a candidate.
 - r304: XB1 unchanged (rank 31); v2-docs unchanged since e408aaa.
 - r305: PW3+PW4 unchanged (rank 32); v2-docs unchanged since e408aaa.
+- r306: B6=AUD3 unchanged (rank 33); v2-docs unchanged since e408aaa.

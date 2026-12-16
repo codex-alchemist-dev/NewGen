@@ -733,3 +733,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r304 (339-FRESH-XB1): no new v2-docs commits. XB1 unchanged at rank 31: foveated transport has demos and patents but nothing carries RGBMCY or skip-scan; still extends the kept display-tile late-warp.
 
 - r305 (340-FRESH-PW3): PW3+PW4 unchanged at rank 32. Laptop bypass is still a scattered, user-requested OEM feature; nothing forecasts load or shares a skin budget with charging.
+
+- r306 (341-FRESH-B6): B6=AUD3 unchanged at rank 33. Razer Dynamic Haptics (Mar 2026) mixes authored effects with real-time audio-to-haptics in host software; B6's case stays sample-locked sync at DSP power.

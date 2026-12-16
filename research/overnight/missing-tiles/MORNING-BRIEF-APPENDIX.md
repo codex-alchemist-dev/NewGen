@@ -506,3 +506,6 @@ round88/93-TEMP-COMPENSATED-REFRESH.md. Round 86 default = ~60 °C Kache with 1,
 
 ## Round 89: trim + Q17 check
 round89/94-TRIM-AND-Q17-CHECK.md. Q17 lead, 17c, 17d and the recommendation column now match rounds 86-88 (idle ~0.5 %, ~1.1 mW per live GB). HANDOFF 695, brief 848 words.
+
+## Round 90: hot refresh vs C1
+round90/95-HOT-REFRESH-VS-C1.md. With spec cells, refresh+scrub costs C1 ≤3 % unhidden (2.05× → ≥1.99×), ~0 with the proposed hiding rule (refresh KV subarrays right after their per-token read; reads double as refresh). Weak 100 s cells would cut C1 to 1.43× or worse at 95 °C: a second reason for r88's cell requirement.

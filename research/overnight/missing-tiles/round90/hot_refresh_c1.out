@@ -1,0 +1,5 @@
+case | busy % of subarrays (min-max over row 10-30 ns, 512-1024 b/row, 256 KB-1 MB subarrays) | scrub GB/s, % of 10 TB/s | C1 2.05x becomes
+85 C bin                             |  0.059-  1.40 % |    19.1 GB/s,  0.19 % | 2.02x unhidden worst
+95 C bin                             |  0.102-  2.46 % |    31.5 GB/s,  0.32 % | 1.99x unhidden worst
+weak cell 95 C (r88 100 s/0.55)      |  1.125- 27.01 % |   317.2 GB/s,  3.17 % | 1.43x unhidden worst
+weak cell worst (100 s/0.7, 95 C)    |  3.562- 85.48 % |  1098.1 GB/s, 10.98 % | 0.07x unhidden worst

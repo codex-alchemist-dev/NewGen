@@ -289,3 +289,8 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 - One A2 (0.75 mm² 06E) carries G1, A7/R5-3, PH3+TH3 and TH4. Its standby load is ~0.05 mW (0.5 % of PH1's 10 mW); its 2 kHz IMU load for XR is ~0.32 mW.
 - Without A2, a 2 kHz IMU on an LPE core costs ≥0.18 W (~555×), and standby sensing costs 9-18 mW.
 - Design note: Klangkerne reads A2's FIFO directly for R5-3's 0.67 ms sub-blocks, with no hub wake.
+
+## Round 44: MF4's MRAM store (round44/54-MF4-MRAM-STORE.md)
+- 256 KB of MRAM in the PSM (~0.19 mm²) holds ~111 days of normal RMA logging, at ~33 writes per cell in 10 years (real eMRAM: 1M cycles, 10-20 y at 150 °C).
+- Sign at readout, not per batch: ML-DSA-87 signatures would be ~96 % of the bytes. Coalesce error storms into per-source counters.
+- Requirement: 14A-E needs an MRAM BEOL option (Intel 22FFL precedent). C7 and MF4 share it.

@@ -1,0 +1,16 @@
+# Round 44: MF4 store sizing
+
+normal: 110.8 KB/day -> 64 KB ring wears each cell 6,317x in 10 y (0.63 % of 1M); ring holds 0.6 days
+normal: 110.8 KB/day -> 256 KB ring wears each cell 1,579x in 10 y (0.16 % of 1M); ring holds 2.3 days
+heavy (aging part, error-prone ZAM): 365.9 KB/day -> 64 KB ring wears each cell 20,865x in 10 y (2.09 % of 1M); ring holds 0.2 days
+heavy (aging part, error-prone ZAM): 365.9 KB/day -> 256 KB ring wears each cell 5,216x in 10 y (0.52 % of 1M); ring holds 0.7 days
+
+Error storm, 1,000 MCA/s unthrottled: 125 KB/s -> 256 KB ring wrapped every 2.0 s and worn out in 24 days
+Fix (A): a storm keeps the first and last 16 records + per-source counters held in PSM SRAM, flushed to MRAM every 60 s into 16 rotating slots
+With the fix, a storm adds 32 records once, and each counter slot sees 328,500 writes even if the storm ran for all 10 years (33 % of 1M)
+Sign-at-export, normal: 2.31 KB/day -> 256 KB ring holds 111 days, wear 33x in 10 y
+Sign-at-export, heavy (aging part, error-prone ZAM): 257.41 KB/day -> 256 KB ring holds 1 days, wear 3,670x in 10 y
+Area 64 KB at 0.0456 um2/bit, 50 % array efficiency (A): 0.048 mm2
+Area 256 KB at 0.0456 um2/bit, 50 % array efficiency (A): 0.191 mm2
+Area 1024 KB at 0.0456 um2/bit, 50 % array efficiency (A): 0.765 mm2
+Retention: rated 10-20 y at 150 C (G) vs V1 Tj max 105 C -> margin; the PSM tile is 14A-E, so it needs an MRAM BEOL module there (Intel showed STT-MRAM in 22FFL, IEDM 2018).

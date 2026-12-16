@@ -35,3 +35,5 @@ Research only; everything here is proposed. Sources: round8 (AUD2) and round14 (
 - TI TAS2563 product page (feature bullets).
 - speakersafetyd README (github.com/chadmed/speakersafetyd).
 - B&O wH105 page (repo) Driver-Aware DSP line.
+
+> **Update (round 168):** The benefit is now quantified. TI says speaker protection "doubles SPL from small speakers" and "allows extending the bass", which reads as about +3-6 dB (A on the reading). New rule (proposed): per-SKU speaker models are factory-calibrated and signed by the PSM, and the OS cannot override them. See round168/173.

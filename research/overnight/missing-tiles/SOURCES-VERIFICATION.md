@@ -492,3 +492,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r167 D1 second pass
 - Tom's Hardware LG 1 Hz LCD (23 Mar 2026): https://www.tomshardware.com/laptops/lg-produces-the-worlds-first-mass-production-lcd-laptop-display-capable-of-1-hz-to-save-power-oled-version-arriving-in-2027 (fetched; 1-120 Hz oxide LCD, content-change detection, 48 % claim, OLED 2027, Dell OLED 20-120 Hz). G.
 - Tom's Hardware XPS 14 battery: https://www.tomshardware.com/laptops/1hz-laptop-display-reportedly-helps-deliver-outstanding-43-hour-battery-life-on-the-xps-14-during-web-browser-use-beats-the-m5-macbook-air-by-more-than-28-hours-in-the-same-test (fetched; 43 h 03 m browsing, 70 Wh, 150 nits). G.
+
+## r168 AUD2 second pass
+- TI SLYP715: https://ti.com/lit/pdf/SLYP715 (fetched; "doubles SPL from small speakers", bass extension; no dB). G existence / A magnitude.
+- TI SSZT848: https://ti.com/document-viewer/lit/html/SSZT848 (fetched; title/date only).

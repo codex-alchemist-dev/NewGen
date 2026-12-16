@@ -393,3 +393,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 167: D1 second pass (round167/172-D1-SECOND-PASS.md)
 - Kept 0.75, rank 16. 2026 content-adaptive 1-120 Hz laptop panels (LG, Dell XPS 14: 43 h browsing on 70 Wh) ground the saving at system scale. Most of the saving is static content (V1 ROD territory).
 - D1's edge is pre-composition lead time (cadence lock, input pre-step). Proposed rule: D1 hints the panel over eDP/iDP, and the panel handles static content.
+
+## Round 168: AUD2 second pass (round168/173-AUD2-SECOND-PASS.md)
+- Kept at 0.95, rank 17. The benefit is now quoted: TI says protection "doubles SPL from small speakers" and extends bass, which reads as about +3-6 dB.
+- New proposed rule: per-SKU speaker models are factory-calibrated and signed by the PSM, so the OS can't override them.

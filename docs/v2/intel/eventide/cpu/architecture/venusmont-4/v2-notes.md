@@ -89,3 +89,43 @@ Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluste
 2. Canon SPE expansion: carried to Francis (see V1 conflicts 1).
 3. Cluster SRAM fit: redone on locked nodes above. About 0.05 mm² on 04A per cluster; logic budget about 0.088 mm² per core.
 4. Area for P2 and P3 is negligible per the coordinator. P1 regulator area is still open.
+
+## AVX-512 check (coordinator arithmetic, reviewed Dec 16)
+
+Coordinator's arithmetic, all estimates:
+- Skymont-class core about 1.7 mm² on N3 (figure not yet sourced).
+- 04A logic density "about 40× N3" (coordinator). Used to scale to about 0.04 mm² per 4-wide core.
+- Full-width AVX-512 adds 30–50% (Zen 4 and Sapphire Rapids precedent, not sourced here). Gives about 0.06 mm² per core, inside the 0.088 mm² logic budget.
+
+Review against the locked docs:
+- The docs do not contain a 40× ratio between 04A and N3. They give 04A logic at 85× vs Intel 22 nm (04A README), and N3B logic at 13× vs 22 nm (14A-E README). That makes 04A about 6.5× N3B.
+- On that ratio a 1.7 mm² N3 core scales to about 0.26 mm², about three times the 0.088 mm² budget. AVX-512 at +30–50% makes that worse.
+- So the 9× does **not** close on the locked figures as written. It closes only if 04A logic density is about 40× N3. The locked docs do not support that.
+- Open: a sourced Skymont core area (and whether it includes its L2), and the source for the 40× ratio. Both go to the coordinator.
+
+Status of the 9× claim: **not confirmed** on the locked-doc ratio. Carried to the coordinator with this arithmetic.
+
+## Closing 9× (coordinator request, Dec 16): routes and throughput cost
+
+Ratio inputs (estimates, not all sourced):
+- Lion Cove to Skymont area. Coordinator: about 4.5 vs 1.7 mm², 2.6×. Reader estimate (Tom's Hardware comment, Lunar Lake die annotation): Skymont about 33% of Lion Cove excluding L2, and four Skymont cores with their L2 are "just a little larger than a single Lion Cove core", which implies up to about 4×. Range used here: **2.6× to 4×**.
+- Required SPE size as a fraction of a Skymont-class core: k/9 where k is the Lion:Skymont ratio. **0.29 at 2.6×, 0.44 at 4×.** That is 3.5× or 2.25× smaller.
+
+Route estimates, as fractions of a 1.7 mm² Skymont-class core (all estimates, none sourced per route):
+
+| Route | Area change (est.) | Throughput cost |
+|---|---|---|
+| R1 Narrow core: 4-wide decode, smaller ROB, fewer ports (V1 spec) | −0.50 mm² | Single-thread IPC down, est. 20–30%. Matches V1's own trade-off. |
+| R4 L2 on 06E base die (B1) | −0.35 mm² | L2 hits pay the vertical-link hop. Latency not sourced. |
+| R2 AVX-512 double-pumped on 256-bit (Zen 4 precedent) | +0.10 mm² | 512-bit ops take 2× the cycles. 256-bit and below unchanged. |
+| R3 One AVX-512 unit per 3 cores, HWTD steered (Bulldozer shared-FPU precedent) | −0.13 mm² per core | Vector contention when 2+ of the 3 are busy. HWTD placement reduces it. |
+| R5 L1 on base die (option, not yet costed) | −0.10 mm² (guess) | L1 hit latency. |
+
+Stack R1 + R4 + R2 + R3 = about 0.82 mm², or **0.48 of Skymont**. Adding R5 gives about 0.72 mm², or **0.42 of Skymont**.
+
+Result:
+- At 4× (needs 0.44): **closes** with R1 + R4 + R2 + R3 + R5 (0.42).
+- At 2.6× (needs 0.29): **does not close**. Best reach with this stack is about 0.42 of Skymont, giving about **6.3 SPE per UHP area** (2.6 / 0.42). At 4× the same stack gives about 9.5.
+- Caveat: the 9× is a V1 headline. Closing it depends on the Lion:Skymont ratio, which we don't have a sourced figure for. The coordinator should decide on the ratio before choosing a route.
+
+Recommendation for the coordinator: get a sourced Lion Cove and Skymont area (with and without L2) before this goes to Francis. If the ratio is 2.6×, the honest headline is about 6×, not 9×, unless R1 goes further (a Crestmont-class core, area not sourced here).

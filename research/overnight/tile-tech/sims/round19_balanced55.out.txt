@@ -1,0 +1,7 @@
+Thermal: HotSpot peak 51.7 C at ~55-60 W (headroom ~53 K to 105 C): Balanced is power-limited only
+IVR always in path at 88%: 7.5 W lost (14% of budget); board path at ~73 A: ~0.3 W -> bypass (C39) applies here too
+IVR always in path at 97%: 1.7 W lost (3% of budget); board path at ~73 A: ~0.3 W -> bypass (C39) applies here too
+ZAM 0.5 TB/s: dynamic 4.8 W + idle 6.4 W [no power-down (floorplan idle)]
+ZAM 0.5 TB/s: dynamic 4.8 W + idle 3.8 W [R10-1, 50% PD residency between bursts (A)]
+Fabric: ~4.5 Tbps = 4.5% of the battery rung; ~40 lambdas needed vs ~893 lit at the rung (1 W). Lane Dimmer (A2) lit-on-demand: ~0.09 W + comb pump (A 0.3 W)
+Total freed for compute vs worst baseline (88% IVR in path, no ZAM PD, full rung): ~10.7 W = 19% of 55 W

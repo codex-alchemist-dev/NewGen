@@ -42,6 +42,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 18 second pass + cross-check** (dossiers/R18-round18.md, C76-C77): new items R18-1 GNA VAD-gated mics and R18-2 Schedule-Ahead Warmup; R18-3 Druid Snapshot Resume is context for question 9 only. Checked against missing-tiles r36-49: R5-3/A2, R15-1/A2, C7/L1/K4, the Q15/Q16/Q18 links and all merges are consistent.
 
+**Round 19 Balanced 55 W** (dossiers/R19-round19.md, C78, HotSpot): peak 51.7 °C, so Balanced is power-limited. IVR bypass, R10-1 and Lane Dimmer together free ~10.7 W (19%) for compute.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -88,7 +90,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | K1'–K6' | 2DKR | Glass Unit (inline), vector scanline, SDF corners, damage-only, linear FP16, Fluid Layer | Extends V1 2DKR | S | C9 | battery |
 | R5-1 | XeSS/Display | Event Overlay: event sprites on overlay plane at display rate (~4 ms click-to-feedback) | Extends V1 XeLL Pro+; uses decided overlay planes + HID path | S | C22 | both |
 | R5-3 | Klangkerne/SoRT | Audio Late-Latch: keep 128-smp IR updates, apply head-pose rotation + binaural decode in 32-smp sub-blocks with a 2 kHz IMU; motion-to-ear 6.4 → ~2.2 ms (~0.4 GMAC/s, ~0.4 mW) | Extends V1 Sonoral 6.4 ms (V1 has no sub-block pose path); wireless via XB6 pose back-channel ~5.2 ms with rotation on the SoC | G | C43, C44 | both |
-| R10-1 | ZAM | ZAM Fast Power-Down: precharge-style power-down with PHY lock kept, all stacks powered; 0.80 → 0.155 W/stack, exit ~18 ns (inside HWTD <100 ns); Efficiency-mode ZAM 6.4 → ~1.8 W | Not in V1 (no power-down or self-refresh text on the ZAM tile or hub pages); floorplan idle 0.80 W/stack | G | C66 | battery |
+| R10-1 | ZAM | ZAM Fast Power-Down: precharge-style power-down with PHY lock kept, all stacks powered; 0.80 → 0.155 W/stack, exit ~18 ns (inside HWTD <100 ns); Efficiency-mode ZAM 6.4 → ~1.8 W | Not in V1 (no power-down or self-refresh text on the ZAM tile or hub pages); floorplan idle 0.80 W/stack | G | C66, C78 | battery + Balanced 55 W |
 | R11-1 | ZAM | Per-channel PHY sleep inside fast power-down (lane drivers off, stack clock kept): PHY 45 → 17 mW/stack, exit ~20-50 ns; Efficiency ZAM 1.76 → 1.55 W | Not in V1 | G/S | C68 | battery |
 | R12-1 | ZAM | Base-die domain idling inside a powered stack (controller + refresh always on; datapath/engines in retention idle): base die 50 → 18 mW/stack; Efficiency ZAM 1.55 → 1.32 W. FLAGGED: Francis to rule vs never-gate | Not in V1 | G/S | C69 | battery |
 | R13-1 | FOveros 2.0 | Skeleton Fabric: below the battery rung, light only a spanning tree through the Kache hub (38 λ vs 80 Lane Dimmer floor); +1-2 ns multi-hop | Between decided battery rung and dark LP-only mode (both decided, not re-proposed); builds on A2 | G/S | C71 | battery |

@@ -1,0 +1,21 @@
+{
+ "r19_b55": {
+  "total_W": 59.9,
+  "peak_C": 51.7,
+  "top_peak_C": 51.7,
+  "stack_max_C": 51.4,
+  "photonic_zone_max_C": 51.1,
+  "photonic_zone_mean_C": 50.7,
+  "lower_tier_peak_C": 51.7,
+  "min_C": 47.9,
+  "base_peak_C": 51.7,
+  "gpu_max": 51.4,
+  "compute_max": 51.6,
+  "zam_max": 50.7,
+  "kache_top_max": 51.4,
+  "lpisland_max": 51.4,
+  "memctrl_max": 50.0,
+  "zam_stacks_W": 11.1,
+  "memctrl_W": 3.1
+ }
+}

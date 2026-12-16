@@ -453,3 +453,10 @@ See `round73/78-B1-TAG-CACHE-ATOM.md`.
 - Round 49's family table is consistent with the X9/X7/594H/599HF cases. Notes were added for TH2's pad scope, DBG1's Atom carve-out and B1's Atom routes; no dot changed.
 
 See `round74/79-REFRESH-AND-FAMILY-CONSISTENCY.md`.
+
+## Round 75: Core 500 (C9-594H) + Core i500 (I9-594HX)
+- Nothing is harmful, and neither family has the TH2 dock pad.
+- Core i500 has Atom's B1 question on DDR6: the ECC layout is not public (JEDEC preview, Nov 2026). The routes are metadata bits or a 3.1 % carve-out with a tag cache. Folded into Q17.
+- IGZO refresh is up to 2.9 % of i500's 1.8 W Efficiency, the highest of any family.
+
+See `round75/80-CORE500-I500-CASES.md`.

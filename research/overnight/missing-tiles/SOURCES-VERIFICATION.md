@@ -107,3 +107,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 73
 - arXiv 2601.11786, "ARM MTE Performance in Practice": Pixel 8 tags in reserved RAM (~3 %, 4/128), two reads on a miss; SPEC2006 ASYNC 1.08/1.18/1.08×, SYNC 1.56/1.23/1.14×; AmpereOne tags in ECC (66 B lines), no miss penalty, SYNC 1.03-1.10×; Apple M5 1.02×. Verified.
+
+## Round 75
+- Wevolver JEDEC DDR6 preview (Nov 18 2026): 96 DQ; "DDR6 ECC lines are not public"; in development. Verified as quoted.

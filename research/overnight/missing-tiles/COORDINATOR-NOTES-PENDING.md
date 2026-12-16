@@ -389,3 +389,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r289: FRESHNESS PASS ranks 11-20 COMPLETE, no re-scores. ST3: Microsoft adaptive hibernate shipping (Nov 2026 blog); suggest wording "hibernate energy reserve". Next: ranks 21-30.
 
 - r290: freshness pass ranks 21-30 started. P2: Nov 2026 Hello update is UX only; unchanged.
+
+- r291: PH2 freshness: Samsung UFS 5.0 mass production Q4 2026; unchanged.

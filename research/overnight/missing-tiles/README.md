@@ -701,3 +701,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 290 (freshness pass, P2)
 - Microsoft's Nov 2026 Hello update adds UX changes only; ESS still matches in VBS, not on an NPU. P2 unchanged at rank 21. See round290/324-FRESH-P2.md.
+
+## Round 291 (freshness pass, PH2)
+- Samsung UFS 5.0 enters mass production Q4 2026 (10.8 GB/s, up to 1 TB), so parts exist for V1's Atom UFS 5.0. Inline hashing stays host-side. PH2 unchanged at rank 22. See round291/325-FRESH-PH2.md.

@@ -1,0 +1,19 @@
+# Round 51 numbers
+
+## C1 + K2 Kache Lanes + K6 compressed residency
+Core 500 low: C1 KV 0.84 GB = 56 % of IGZO room -> K2 quota 13 step(s) of ~4.5 % (C58 steps 3-6 %)
+Core 500 top: C1 KV 0.84 GB = 9 % of IGZO room -> K2 quota 3 step(s) of ~4.5 % (C58 steps 3-6 %)
+Core i500/Ultra/X9: C1 KV 0.84 GB = 7 % of IGZO room -> K2 quota 2 step(s) of ~4.5 % (C58 steps 3-6 %)
+K6 on FP4 KV at 1.0x (A: quantized KV is near-incompressible) -> KV footprint 0.84 GB; do NOT apply K6's 1.5-2.8x to KV
+K6 on FP4 KV at 1.1x (A: quantized KV is near-incompressible) -> KV footprint 0.76 GB; do NOT apply K6's 1.5-2.8x to KV
+K6 still helps C1 indirectly: other clients' compressible data shrinks ~1.5-2.8x, so the KV lane costs them less room.
+
+## D1 refresh governor + Jank Ledger (A1') + E3 frame-deadline DVFS
+render-frame cut 0 % (D1 lowers refresh, renders track it) x E3 36 % -> GPU render energy -36 % (upper bound; multiplicative, not additive)
+render-frame cut 0 % (D1 lowers refresh, renders track it) x E3 64 % -> GPU render energy -64 % (upper bound; multiplicative, not additive)
+render-frame cut 50 % (D1 lowers refresh, renders track it) x E3 36 % -> GPU render energy -68 % (upper bound; multiplicative, not additive)
+render-frame cut 50 % (D1 lowers refresh, renders track it) x E3 64 % -> GPU render energy -82 % (upper bound; multiplicative, not additive)
+Round 24's D1 savings (phone 0.31, 594H 1.12, X9 1.21 Wh/day) are PANEL watts only; the render-side cut above is new and separate, so no double counting with E3.
+
+## A9 camera privacy + I3 sensor-side AI webcam
+I3 covers only an internal webcam with an IMX500-class stacked sensor; A9 (0.08 mm2, IPU/PSM) gates every other camera: phone rear cameras, CAM1 ports, USB/TB cameras.

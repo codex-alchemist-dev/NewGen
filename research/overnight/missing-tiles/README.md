@@ -107,3 +107,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round47/` (no folder): brief re-read; question 22 added to `round37/47-QUESTIONS-FOR-FRANCIS.md`.
 - round 48 (no folder): sources pass for rounds 41-47, appended to `SOURCES-VERIFICATION.md`.
 - `round49/`: per-family fit refresh for the 53 live items, `family_fit.py/.out`, `57-PER-FAMILY-FIT-REFRESH.md`.
+- `round51/`: my items with tile-tech pairs (C1+K2/K6, D1+Jank Ledger/E3, A9+I3), `pairs.py/.out`, `58-TILE-TECH-PAIRS.md`. (Round 50 = brief "Start here" line, no folder.)

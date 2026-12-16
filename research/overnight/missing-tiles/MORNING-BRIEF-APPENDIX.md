@@ -318,3 +318,8 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 
 ## Round 50: brief "Start here" line
 - Added near the top: question 17 → B1, then A2, then C7 → MF4; with TH2, A3+MF1, AUD1 and ST4+ST5 the set costs Atom ~3.4 mm² and X9 ~14 mm², with no new tile. To stay at ~840 words, the loops 2-3 line moved out of the brief (its content is under rounds 18 and 31 here) and the ±30 % sweep note was cut.
+
+## Round 51: my items with tile-tech pairs (round51/58-TILE-TECH-PAIRS.md)
+- C1 + K2/K6: the KV lane is 7 % of Kache's IGZO room on i500/Ultra/X9, but 56 % on low Core 500, so keep less there. Never apply K6's 1.5-2.8× to FP4 KV.
+- D1 + Jank Ledger + E3: D1 drops refresh only while the latency budget holds. Fewer frames × E3 gives −68 to −82 % GPU render energy on slow content (upper bound; panel savings from round 24 are separate).
+- A9 + I3: I3 covers the internal webcam's sensor; A9 gates every camera and enforces I3's "no frames leave" mode.

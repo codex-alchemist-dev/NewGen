@@ -717,3 +717,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r296 (330-FRESH-C9): **C9=W1 dropped as already kept**: the approved 14A-E roster item S1 puts Wi-Fi 8 (802.11bn) on the Killer S1 (tech-roster.md l.117; README l.470). Earlier passes missed it. Ranks 28+ move up one; top 10 and live count (53) unchanged. tile-tech W1 is covered too; W2-W4 are not.
 
 - r297 (331-FRESH-R1): not kept anywhere; 3GPP Rel-19 LP-WUS (low-power paging receiver) cuts idle listening and stacks with R1's fewer tails. R1 unchanged, now rank 27.
+
+- r298 (332-FRESH-PH1Z): Francis's kept Heat-Aware Refresh Ladder (IGZO/Kache, Dec 16) means PH1-Z's ZAM TCSR half is now an extension of a kept mechanism; periphery gating stays new. No re-score; rank 28.

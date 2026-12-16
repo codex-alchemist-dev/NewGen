@@ -592,3 +592,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r194 (C7)
 - DQ India, "CEA-Leti scales ferroelectric RAM to 22nm node..." (Jun 17 2026, VLSI 2026), https://www.dqindia.com/semiconductors/cea-leti-scales-ferroelectric-ram-to-22nm-node-unlocking-denser-more-efficient-memory-for-edge-ai-12042136. Fetched. Used: 22 nm, two BEOL schemes, 0.047 µm2 at 1.3 V, 2.5x smaller than SRAM, wake-up-free, ~80 % o-phase. No endurance or retention figure given.
+
+## r195 (XB2)
+- Design & Reuse, "Chips&Media Completes Development of Next-Gen AV2 HW Decoder IP" (May 12 2026), https://www.design-reuse.com/news/202530501-chips-media-completes-development-of-next-gen-av2-hw-decoder-ip/. Fetched. Used: 4K@240 / 8K@60 example targets, RTL May 2026, no encoder mentioned.
+- TechPowerUp "YouTube sets early 2027 target for AV2 streams" (Oct 2026): fetch blocked by robots.txt, so only the listing title is used, as context.

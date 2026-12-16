@@ -820,3 +820,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r193 CAM5 second pass:** CVPR 2026 raw-to-raw UHD extreme-low-light video denoise runs at 30 fps, <33 ms, <250 mA on mobile, grounding 4K30. Raw-domain placement also supports the IPU-fabric answer to Q7. **Conf 0.7 -> 0.75 (value 0.62, rank 47 unchanged).** (round193/204)
 
 - **r194 C7 second pass:** CEA-Leti (VLSI 2026) shows BEOL HZO FeRAM at 22 nm, wake-up-free, in two BEOL schemes. That supports reusing the kept 06E ferroelectric stack on 04A/14A-E tiles and removing the MRAM endurance cap. Q22 lean to HZO is strengthened. No re-rank. (round194/205)
+
+- **r195:** Summary of r192-r194 (round195/206). **XB2 second pass:** The first AV2 HW IP decodes 8K60 (~2 Gpx/s) and no encoder IP exists. XB2's 870-1,200 Hz band needs 128-177 Gpx/s (64-89x). **Conf 0.6 -> 0.5, rank 49 -> 52.** Q11 lean: iDP 1.0 + VESA VDC-M. (round195/207)

@@ -37,3 +37,5 @@ Labels: G grounded (source checked), A assumption, S speculative.
 
 ## 7. Ranking
 Kept at **0.50** (rank 49). AV2 is now a real spec (confidence up), but section 4 shows most of the range needs no AV2 (impact down). No change to rank_all.py.
+
+> **Update (round 195):** The first AV2 HW IP (Chips&Media, May 2026) decodes 8K60/4K240 (~2 Gpx/s), with no encoder IP. XB2's 870-1,200 Hz band needs 128-177 Gpx/s (64-89x). Conf 0.6 -> 0.5, value 0.42, rank 49 -> 52. Q11 lean: iDP 1.0 + VDC-M. See round195/207-XB2-SECOND-PASS.md.

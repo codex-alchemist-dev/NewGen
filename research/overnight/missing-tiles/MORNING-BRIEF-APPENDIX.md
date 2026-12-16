@@ -1089,3 +1089,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r310 (345-FRESH-B4): B4 unchanged at rank 37. Not on the approved 14A-E roster (only Wi-Fi/BT front end + Wi-Fi 8). 802.15.4ab approval still unconfirmed; sibling 4ac went to RevCom Apr 2026.
 
 - r311 (346-FRESH-PH1): PH1 unchanged at rank 38. Kept "idle <1 W" is ~100x above PH1's standby target, so not covered. Rel-19 LP-WUS (from r297) targets PH1's biggest line (modem DRX); the S1 LP-WUS question now covers R1 and PH1.
+
+- r312 (347-FRESH-R2): R2 unchanged at rank 39 (no MLO power-save on the kept roster). Correction: roster S4 "10GbE on the I/O tile" is kept, so A8 impact 1.7->1.0 (only RDMA + 1588 remain). Roster S5 "6G-ready RF front end" is a kept wording-only version of withdrawn X6.

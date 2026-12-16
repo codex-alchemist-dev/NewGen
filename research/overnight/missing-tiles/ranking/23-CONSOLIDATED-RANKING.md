@@ -102,8 +102,8 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 54 | ST2 | Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141) | r10 | 1.5 | 2 | 1.5 | 0.6 | 0.20 | N |
 | 55 | A1 | Home tile for Xeon accelerators (QAT/DSA/IAA complex on 06E; DLB already homed in TD tile r136) | r1,r6,r146 | 4.0 | 1 | 3.0 | 0.8 | 0.18 | E |
 | 56 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | r1,r6,r18,r147 | 3.6 | 2.0 | 5.0 | 0.7 | 0.17 | E |
-| 57 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148) | r1,r148 | 1.7 | 1 | 2.0 | 0.7 | 0.10 | E |
-| 58 | D2 | Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145) | r24,r145 | 0.3 | 2 | 1.0 | 0.8 | 0.08 | E |
+| 57 | D2 | Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145) | r24,r145 | 0.3 | 2 | 1.0 | 0.8 | 0.08 | E |
+| 58 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148) | r1,r148 | 1.0 | 1 | 2.0 | 0.7 | 0.06 | E |
 
 ## Impact-led view (impact x reach/6 x confidence, cost ignored)
 | # | ID | Proposal | Score |
@@ -164,7 +164,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 54 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | 0.35 |
 | 55 | ST2 | Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141) | 0.30 |
 | 56 | DSP1 | Phone panel link: 1-lane eDP 1.6 is already in V1; remaining gap = MIPI DSI-2 v2.2 TX on Atom, sharing CAM1 C-PHY (r143) | 0.23 |
-| 57 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148) | 0.20 |
+| 57 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148) | 0.12 |
 | 58 | D2 | Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145) | 0.08 |
 
 ## Dropped as already decided in V2

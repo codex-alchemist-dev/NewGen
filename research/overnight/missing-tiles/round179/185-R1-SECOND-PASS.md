@@ -1,5 +1,7 @@
 # Round 179: R1 second pass (tail-aware radio traffic batching)
 
+> **Update (round 231):** Third pass: the Ericsson/Telia SA trial (2021) shows RRC_INACTIVE shortens the tail (3x faster access, shorter timer, up to 30% modem battery), so the tail is operator-set, not gone. The adaptive-window rule stands; no re-rank. See round231/256-R1-THIRD-PASS.md.
+
 Item: R1, tail-aware radio batching via HWTD/LP Island (standby about -3 mW of 18.9). Rank 29, value 1.20, conf 0.6 (cut from 0.7 in r118).
 
 ## V1 re-check

@@ -722,3 +722,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 230 (B5 third pass)
 - GSMA, "eSIM mass market deployment moves from forecast to fact" (2026-05-01): https://www.gsma.com/solutions-and-impact/technologies/esim/?p=19143
+
+## Round 231 (R1 third pass)
+- telecoms.com 510551, "Ericsson, Telia tech trial lowers 5G latency, boosts battery life" (15 Jul 2021), fetched: commercial 5G SA, RRC_INACTIVE, access latency up to 3x lower, shorter inactivity timer, up to 30% modem battery saving. Not a 2026 source; no newer public SA tail-power figure found.

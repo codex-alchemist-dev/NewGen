@@ -11,3 +11,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Power and clocks fully dynamic: AFFINITY and HWTD adapt to the environment; every chip idles below 1 W.** Dated 2026-12-16. Exact wording: not recorded in the relay.
 - **L3 24 MB per Compute Tile (X9 = 96 MB).** Dated 2026-12-16. Exact wording: not recorded in the relay.
 - **CPU caches: L0 instruction-side buffer at V1 sizes (UHP 96 KB, DP 128 KB); L1 256 KB (UHP) and 512 KB (DP); L2 unchanged.** Dated 2026-12-16. Exact wording: not recorded in the relay.
+
+## Dec 16 calls touching 06E (coordinator-relayed, wording not recorded)
+
+- **Inversa floor 0.2 V.** Dated Dec 16 (relayed). 06E stays the lowest-voltage node; 04A stays at 0.25 V. Details: nodes/06E/DEC16.md and LOW-VOLTAGE-0.2V.md.
+- **Efficiency claim: both comparisons.** Dated Dec 16 (relayed). State −35% power vs 04A and the recomputed 2.96× perf/W vs 14A. Details: nodes/06E/DEC16.md.
+- **Kache hot tier on 04A, IGZO capacity tiers on 06E.** Dated Dec 16 (relayed). Updates the Dec 15 Kache entry above: the SRAM hot tier moves to 04A. The V2 tiers apply to every family, sized by tier.
+- **Power is fully dynamic; every chip idles below 1 W.** Dated Dec 16 (relayed). "Fully dynamic" means the power and clock envelope adapts to the environment. Standby leakage stays a separate static term.

@@ -22,6 +22,10 @@ Scope: the 0.2 V Inversa floor (DEC16.md, call 1). Docs only. Every item below i
 - **Resonant clock mesh:** the mesh works at lower voltage, but the recovery figure (9 to 16%) is a 0.30 V-era estimate, so it needs re-running at 0.2 V.
 - **On-die regulator per island:** must hold 0.2 V with its own loss figure.
 
+## Proposed route for SRAM at 0.2 V (coordinator, Dec 16; proposed, not decided)
+- **Separate SRAM rail:** SRAM runs on its own rail at about 0.45 to 0.5 V, while logic runs at 0.2 V. The rail-to-logic level shifting is the new cost.
+- **Cell choice for arrays that must sit at 0.2 V:** 8T or 10T cells, or Inversa read and write assist. Each costs area. The signature cell's area (0.010 µm², ROUND2 §3) is for the 0.30 V case and must be re-checked with the added transistors.
+
 ## Open
 - The four items above need numbers. None of them has one yet.
 - The IPC claim (+22%) is at equal voltage and frequency. Its operating point needs to be stated.

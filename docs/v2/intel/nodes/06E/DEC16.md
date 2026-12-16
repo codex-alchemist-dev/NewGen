@@ -14,6 +14,15 @@ Recorded as relayed by the project coordinator on Dec 16 2026. No exact wording 
 
 ## 2. Efficiency claim: both comparisons
 
+Change table (for the record):
+
+| Figure | Before | Now |
+|---|---|---|
+| vs 04A | −35% power | −35% power (unchanged) |
+| vs 14A | +54% PPW (V1) | 2.96× perf/W, about +196% (recomputed) |
+
+The V1 +54% is kept here as the V1 value only.
+
 - **vs Intel 04A:** −35% power (V1 Druid page, "power per transistor"). The per-switch basis is 0.65 × 04A (ROUND2 §3). Both stay labelled with their basis.
 - **vs Intel 14A, recomputed:** V1's 04A card gives −48% active power against 14A. Chaining the two:
   - 06E power against 14A = (1 − 0.48) × (1 − 0.35) = 0.52 × 0.65 = 0.338.
@@ -26,10 +35,10 @@ Recorded as relayed by the project coordinator on Dec 16 2026. No exact wording 
 - **Call:** the Kache Kore IGZO capacity tiers are built on 06E. The SRAM hot tier is on 04A. The V2 tiers apply to every family, sized by tier.
 - **Source for the IGZO cell** (from the Kache dossier, tile-tech, 04-kache-kore): imec IGZO 2T0C, retention above 10³ s, endurance above 10¹¹, 14 nm gate length, BEOL-stackable.
 - **What this means for 06E:** 06E's role in Kache is the capacity tier, not the SRAM. The V1 claim that Kache's bLLC is on 04A stays true for the hot tier.
-- **Open for the coordinator:** V1 puts the E1080 SRAM base die on 06E. If Kache's SRAM is on 04A, the E1080 base die role needs to be checked against this call.
+- **Resolved (coordinator, Dec 16):** the E1080 SRAM base die stays on 06E (locked floorplan). Today's call moves only Kache's hot tier to 04A.
 
 ## 4. Power: fully dynamic, every chip idles below 1 W
 
 - **Call:** power is fully dynamic. Every chip idles below 1 W.
 - **Consistency with V1:** the Lunar Eclipse core idles below 0.2 W with the gate off, the LP Island standby is under 0.2 W, and the Xe4E die draws under 50 mW in standby. All sit inside the 1 W idle floor.
-- **Open for the coordinator:** what "fully dynamic" means for the standby Ioff figure (≤1 pA/µm at 0.30 V and 25 °C) and the sub-µW island retention. Is static leakage left out of the model, or only shown separately?
+- **Meaning (coordinator, Dec 16):** "fully dynamic" means the power and clock envelope adapts to the environment. The standby Ioff figure (≤1 pA/µm at 0.30 V and 25 °C) and the sub-µW island retention stay as their own static term.

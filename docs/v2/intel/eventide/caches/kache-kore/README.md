@@ -79,7 +79,7 @@ Decided:
 
 Proposed, awaiting Francis (from the coordinator):
 - Sector tags of about 4 KB, or Alloy-style tags-in-data.
-- Hot tier at about 10–15 ns and IGZO tier at about 25–30 ns. V1 gives no ns per tier; these are coordinator estimates.
+- Hot tier at V1 speed (V1 ~8 ns access). IGZO tiers at about 10–14 ns, that is V1 plus about 2–5 ns. Coordinator estimate; V1 gives no ns per tier.
 - Near-zero idle leakage for the capacity tiers. Standby leakage stays a separate static term (Francis: every chip idles below 1 W).
 - X9 at about 16 GB (see §4).
 
@@ -102,10 +102,10 @@ Kache bandwidth is not stated in V1.
 
 ## 7. Conflicts and checks for the coordinator
 
-1. V1 gives both "~8 ns" (access) and "9 ns typical" (X9 round trip). Both are kept, labelled by what they measure. Coordinator to confirm.
-2. V1 X9 SKU page lists "L3 (LP Island, shared) 8 MB (Kache Kore™ shared)". The label looks like an overlap between the LP Island L3 and Kache. Not changed here.
-3. The P9-599HF page mentions Kache in V1 text, but its skus.json record has no Kache (`bllcGB` 0). Check the V1 text.
-4. The SKU pages show "?" as a tooltip mark, not a missing size (C6 in `../CACHES.md` is corrected here).
+1. V1 gives both "~8 ns" (access) and "9 ns typical" (X9 round trip). Both are kept as the V1 record, labelled by what they measure (coordinator confirmed).
+2. V1 inconsistency, recorded not fixed: the X9 SKU page lists "L3 (LP Island, shared) 8 MB (Kache Kore™ shared)". The label overlaps the LP Island L3 and Kache.
+3. V1 inconsistency, recorded not fixed: the P9-599HF page mentions Kache in its text, but skus.json (the SKU truth) has no Kache for it (`bllcGB` 0).
+4. The SKU pages show "?" as a tooltip mark, not a missing size. Confirmed; `../CACHES.md` C6 is updated to match.
 5. The 04A DECISIONS-LOG and the floorplan both say Kache capacity sits on 06E. The floorplan area (553 mm² of 06E over two tiers) is a model number, not a sizing decision.
 
 ## 8. Sources

@@ -375,3 +375,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r282: A9 freshness: nothing newer than Mar 2026; unchanged.
 
 - r283: D1 freshness: XPS 14 + LG 1-120 Hz = 43 h browsing (Apr 2026) as supporting data; unchanged.
+
+- r284: TH4 freshness: three newly cited patents (tonality avoidance etc.); unchanged.

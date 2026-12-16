@@ -679,3 +679,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 283 (freshness pass, D1)
 - Supporting data: Dell XPS 14 with LG's 1-120 Hz panel ran 43 h of web browsing (Apr 2026), showing what low refresh is worth. D1's own claim (per-layer hint to HWTD) unchanged; rank 14. See round283/316-FRESH-D1.md.
+
+## Round 284 (freshness pass, TH4)
+- Only patents found; three newly cited (tonality avoidance US 12,457,714; noise reshaping US 12,081,952; e-conference fan mitigation US 12,204,296) support the fan-tonality question and the AUD1 link. Unchanged at rank 15. See round284/317-FRESH-TH4.md.

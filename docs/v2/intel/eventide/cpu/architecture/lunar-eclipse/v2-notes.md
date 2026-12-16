@@ -20,18 +20,22 @@ What changes under V2: the 6-wide headline, the 6-wide power argument, and the "
 
 ## Kept
 
-- **Kept: 3×3 clustered decode, 9-wide.** Matches Skymont's published efficiency point: three 3-wide clusters, 9-wide decode, 8-wide allocate, 16-wide retire (Intel, 2024). Gracemont's 2×3 is the 6-wide predecessor. Snappiness comes from the latency features below, not extra width.
-  - Trade-off stated up front: 9-wide decode needs wider rename/allocate and a larger register file than V1's 6-wide. The power cost is the one V1 argued against. Clustering is the answer offered. Physics check pending (see Open questions).
+- **Kept: 3×3 clustered decode, 9-wide.** Skymont's published point, read in the Chips and Cheese article: "three clusters capable of decoding a total of nine instructions per cycle", each cluster "a 3-wide decoder" plus its own micro-op queue. Rename is "limited to 8 instructions per cycle", and the core is "an eight-wide out-of-order core". Gracemont was 2×3 (6-wide). Lion Cove, the P-core, is 8-wide. Snappiness comes from the latency features below, not extra width.
+  - Efficiency story (rewritten from V1's 6-wide argument): V1's power-curve logic holds per cluster. Each 3-wide cluster is small, independently gated, and only as active as the instruction stream needs. A monolithic 9-wide decoder would pay the super-linear cost V1 describes. Clusters spread it.
+  - Trade-off stated up front: rename/allocate and the register file must still be sized for 8 per cycle. That cost is real and is the physics item for the coordinator.
 - **Kept: load address and load value prediction, domain-isolated.** Predictor state is split per security domain and flushed on switches. Precedent: Apple M2+ (address), M3+ (value). Closes SLAP/FLOP-class leaks.
 - **Kept: ahead branch prediction.** +4.4% IPC geomean at ~1.5× energy per prediction (ISCA 2025).
 - **Kept: memory renaming.** Store-to-load forwarding at rename. Precedent: AMD since Zen 2.
 
 ## Proposed (awaiting coordinator)
 
-Each addition lists its cost. None is zero-cost.
+Each item gives gain, area and power cost, and precedent. Area and power are not yet sized; the coordinator weighs them. Sizing tool: CACTI 7 in docs/v2/_toolbox.
 
-- **P1. Decode-cluster power gating.** Idle 3-wide clusters gate off, so light workloads run on one cluster. Gain: lower power at light load, the core's main working point. Cost: gate switches and their control, small area, to be sized.
+- **P1. Decode-cluster power gating.** Idle 3-wide clusters gate off, so light work runs on one cluster. Gain: lower power at the core's main working point. Cost: gate switches and control, small area; power saved outweighs leakage of the gated cluster. Precedent: per-cluster gating in Skymont's cluster layout (cluster structure per the article; gating detail not stated there, to verify).
 - **P2. Cluster telemetry to HWTD.** Each decode cluster and rename group reports occupancy and temperature on the shared Island Sense sensors. Gain: HWTD sees the core at cluster granularity. Cost: sensor wiring only; sensing cost is shared HWTD telemetry under Francis's sensor rule.
+- **P3. Deeper reorder buffer, 416 entries.** V1 says "OOO · efficiency-sized" with no number. Gain: more memory latency hidden at 8-wide rename. Cost: ROB area and wakeup/retire power, to size with CACTI. Precedent: Skymont 416 entries, up from 256 on Crestmont.
+- **P4. Two-level branch target buffer.** A 1024-entry first-level BTB with zero-bubble taken branches, backed by an up-to-8K last-level BTB. Gain: taken branches cost no front-end bubble, which is what the clustered front end needs to stay fed. Cost: BTB SRAM area, sized with CACTI. Precedent: Skymont (1024 zero-bubble; 8K last level, up from 6K on Crestmont).
+- **P5. Hardware prefetch into L2.** Stride and stream prefetchers fill the 3 MB L2 ahead of demand. Gain: fewer L2 misses on streaming and array code, which the V1 "spreadsheet recalculation" case relies on. Cost: prefetch tables and the extra L2 traffic, small area and some power on wrong-path fetches. Precedent: standard in all current Intel and AMD cores; no specific core cited yet.
 
 ## Already decided, applied to this core (no new hardware)
 
@@ -39,14 +43,19 @@ Each addition lists its cost. None is zero-cost.
 - The core's voltage islands use the approved 06E per-island regulators and Vmin Ladder.
 - Gate-off leakage stays a separate static term under the "every chip idles below 1 W" rule.
 
+## Rulings recorded (coordinator, Dec 16)
+
+- The 9-wide (LNEC) above the 8-wide Solar Eclipse is intended: both widths were Francis's picks. The efficiency-versus-performance gap sits in back end and clocks, not the decoder.
+- L1 stays at 128 KB unless a gain is shown worth the cost.
+- Scope: the no-cost rule covers reliability and security add-ons only. Core design items are weighed on gain, area, power and precedent.
+
 ## Open questions
 
-1. **Ladder inversion.** Kept LNEC is 9-wide (3×3). Kept Solar Eclipse is 8-wide (4×2). The efficiency core would out-decode the UHP core. The Elementalist ladder reads "SPE 4, Solar Eclipse 8, LNEC 9, DP 16". Intended?
-2. **L1 size.** FRANCIS-DECISIONS sets L1 for UHP (256 KB) and DP (512 KB) but not LNEC. V1 says 128 KB. Which applies?
-3. **Skymont figures.** The 9-wide decode and 8/16 allocate/retire are from search summaries, not yet read in the source article. To confirm before the figures go into any node.
+1. Skymont retire width is not stated in the article; 16-wide retire from the earlier search summary is unconfirmed.
+2. Sizing of P1 to P5 with CACTI is not yet run.
 
 ## Sources
 
-- Chips and Cheese, "Skymont: Intel's E-cores reach for the sky": https://chipsandcheese.com/p/skymont-intels-e-cores-reach-for-the-sky (to read in full).
+- Chips and Cheese, "Skymont: Intel's E-cores reach for the sky" (read in full, Dec 16): https://chipsandcheese.com/p/skymont-intels-e-cores-reach-for-the-sky. Decode, rename, ROB, BTB and cache figures above come from it.
 - ISCA 2025 ahead branch prediction: +4.4% IPC geomean, ~1.5× energy per prediction (from the Elementalist V2 thread).
 - Apple M2/M3 load address and value prediction; AMD Zen 2 memory renaming (from the Elementalist V2 thread).

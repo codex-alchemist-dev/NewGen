@@ -491,3 +491,6 @@ round83/88-REFRESH-RANGE-CARRIED.md. HANDOFF, brief (849 words) and Q17c/17d now
 
 ## Round 84: stale-figure sweep
 round84/89-STALE-FIGURE-SWEEP.md. Notes added to rounds 61, 69, 70, 74 and loops/10 (loop 2 refresh 0.1-1 mW -> 5-155 mW at the 0.2 s default). No ranking change.
+
+## Round 85: Q17 summary lead
+round85/90-Q17-SUMMARY.md. Q17 has a 3-sentence plain lead; sub-choices unchanged. HANDOFF 702 words, brief 849.

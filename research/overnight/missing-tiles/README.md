@@ -657,3 +657,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 276 (freshness pass, DBG1)
 - New: MIPI Debug Over UCIe (v1.0 expected 2026; run control + trace over UCIe, no timestamps on its page). Proposed: DBG1 uses that framing on UCIe-attached tiles and partner chiplets; the global FOveros timestamp stays DBG1's own. No re-score; rank 7. See round276/308-FRESH-DBG1.md.
+
+## Round 277 (freshness pass, XB6)
+- Nothing faster than vivo's 42 ms Wi-Fi earbuds (Jul 2026). XB6 unchanged at rank 8; the sub-2 ms canon question stays open. See round277/309-FRESH-XB6.md.

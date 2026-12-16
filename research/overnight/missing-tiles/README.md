@@ -735,3 +735,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r305 (340-FRESH-PW3): PW3+PW4 unchanged at rank 32. Laptop bypass is still a scattered, user-requested OEM feature; nothing forecasts load or shares a skin budget with charging.
 
 - r306 (341-FRESH-B6): B6=AUD3 unchanged at rank 33. Razer Dynamic Haptics (Mar 2026) mixes authored effects with real-time audio-to-haptics in host software; B6's case stays sample-locked sync at DSP power.
+
+- r307 (342-FRESH-P3): P3 unchanged at rank 34. AMD XDNA already partitions its NPU array by columns (6-16 contexts), decided by a host driver solver; P3's new part narrows to HWTD making that call in hardware.

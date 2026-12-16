@@ -85,6 +85,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | #3 evidence brief | `decisions/Q3-xeon-form-factor-evidence.md` | Xeon: "Mobile supercomputer, OEM/SI workstation channel" vs FCLGA 1S–8S, UPI, datacenter cooling; 4 options |
 | #4 evidence brief | `decisions/Q4-core-i500-no-lp-island-evidence.md` | i500 "No LP Island / No NPU" vs 9 SKU rows that need LP cores, LPNPU or BionzXR; 3 options |
 | #5 evidence brief | `decisions/Q5-unleashed-plus-gpu-evidence.md` | below Xeon no SKU has both Unleashed and Elementalist; legend already defines HKX; gpuLow/gpuHigh mechanics |
+| #6 evidence brief | `decisions/Q6-st-lead-core-evidence.md` | UHP 1.39× vs DP 1.41× PTL at turbo; what 6.5 GHz or +IPC would give; 4 options |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

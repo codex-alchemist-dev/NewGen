@@ -86,11 +86,26 @@ The earlier modulator line of 1.9 fJ/bit (and the 5.0 total built on it) assumed
 - Ledger still closes: 512 G total 9.7 (was 9.2), under 10 with 0.3 margin. Upper bracket (both combs at full 1.3 W, light included) stays 2.6 total, so 512 G about 10.1.
 - Gap loss is an assumption. Demountable-coupling precedent: patent titles only (unread).
 
-## Reliability check (derived, Dec 16)
+## Reliability check (derived, Dec 16; coordinator topology and use-condition request)
 
-- Chip-wide 3.8 FIT over 30 years (0.1%). FOveros 2.0 budget 0.6 FIT, which over 30 years (262,800 h) is 1.6e-4, i.e. about 0.016%.
-- A pair of combs with one spare (N+1) gives about 0.017% over 30 years (derived earlier, from 50 FIT per comb), which is about the whole 0.6 FIT budget. So the comb pair alone uses nearly all of the FOveros share; fibres, rings, the light tile and trim must fit in the remainder, or the comb FIT must be lower.
-- Cold (unpowered) standby is assumed to fail less than hot standby. Not quantified.
+- Topology: 2 active + 1 standby combs. The system fails when 2 of 3 fail, so P ≈ 3p² (p = single-comb failure probability over 30 years). The unpowered standby is assumed to fail at the same rate, which is conservative.
+- Budget: FOveros 2.0 share 0.6 FIT, which is 0.016% over 30 years (262,800 h).
+- Stress point (read, arXiv 2506.02402 abstract): MTTF 207 years at 85 °C and 8× threshold current, i.e. about 551 FIT.
+- Use point (assumed): cooled edge at 55 °C and about 2.5× threshold. Acceleration factor = exp[(Ea/k)(1/T_use − 1/T_stress)] × (I_stress/I_use)^n. Ea 0.4 to 0.7 eV and n 1.5 to 2.0 are assumed QD-laser values, not read.
+
+| Ea (eV) | n | Acceleration | Per comb (FIT) | p (30 yr) | Pair 3p² | Pair, FIT-equivalent |
+|---|---|---|---|---|---|---|
+| 0.40 | 1.5 | 18.7 | 29 | 7.7e-3 | 0.018% | 0.68 |
+| 0.40 | 2.0 | 33.5 | 16 | 4.3e-3 | 0.0056% | 0.21 |
+| 0.55 | 1.75 (central) | 39 | 14 | 3.7e-3 | 0.0041% | 0.16 |
+| 0.55 | 2.0 | 52 | 11 | 2.8e-3 | 0.0023% | 0.09 |
+| 0.70 | 2.0 | 81 | 7 | 1.8e-3 | 0.0009% | 0.04 |
+
+Reading (derived):
+- Per-comb FIT is about 7 to 29; central about 14. It is under 10 only in the upper corner of the assumed ranges (Ea about 0.55 with n 2.0, or Ea 0.7). So "well under 10" is not established from the read datapoint alone.
+- The comb pair clears the 0.6 FIT share in every row except the 0.4 eV / n 1.5 corner (0.68). Central case uses about 0.16 of the 0.6, leaving about 0.44 for fibres, rings, trim and the light tile.
+- The earlier 50 FIT pair figure (≈0.017%) was a pessimistic bound; the 2-of-3 topology is what the coordinator's note asked for.
+- Not checked: the temperature and current exponents, the cooled-edge temperature, and the unpowered standby rate.
 
 ## Totals with the demo modulator (fJ/bit)
 

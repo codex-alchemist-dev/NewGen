@@ -86,3 +86,17 @@ Items rejected in this pass, to keep the list honest:
 Open for the coordinator:
 - Gains need a simulation. gem5 is in the toolbox. Say whether to run it before the merge.
 - Skymont retire width is still not stated in the article.
+
+## Addition to kept item: envelope-aware load prediction (proposed)
+
+Kept item: load address and load value prediction, domain-isolated (unchanged). Proposed addition, marked proposed, awaiting coordinator:
+
+- **P11. Envelope-aware confidence threshold, set by HWTD.** The predictor's confidence threshold follows the power envelope.
+  - Docked: normal threshold.
+  - Battery: strict threshold, about 99% or higher confidence. Fewer predictions issue, so fewer flushes.
+  - Lowest envelopes, around 0.5 W (UHE runs down to this, per Francis): predictor off, its tables power-gated. HWTD re-enables it when it detects a memory-bound phase.
+- **Gain:** on battery and at low envelopes, the flush cost of a wrong prediction is removed from the power budget. The predictor only spends energy where it is accurate.
+- **Cost:** per-entry confidence counters (small area); threshold logic in HWTD (negligible); power-gate switches on the predictor tables (small area); a memory-bound detector that HWTD reads to re-enable prediction (uses the shared telemetry, no new sensor claimed here, to confirm).
+- **Honest answer to "is the gain worth the loss":** the gain is not simulated, so I cannot state it. The loss is a wrong-prediction flush, and that is what the strict threshold and the 0.5 W gate remove. At battery and 0.5 W the gain shrinks and the loss is cut, so the envelope gate is the mechanism that makes the trade safe in both directions. The break-even confidence per envelope needs a simulation, not a document.
+- **Precedent:** the threshold-on-confidence idea is the standard way value predictors avoid mispredict cost. Specific precedent for envelope-driven gating: not yet sourced. Marked as an open item, not as precedent.
+- **Open for the coordinator:** whether the memory-bound detector exists in V1 HWTD telemetry; the V1 page does not name one.

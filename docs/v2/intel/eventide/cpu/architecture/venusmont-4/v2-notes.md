@@ -223,3 +223,12 @@ Status: **Proposed.** Coordinator to check before merge. Both are cheap in area,
 ### Items judged not worth their area at 288 cores (Francis / coordinator, for the record)
 
 - Value prediction, ahead branch prediction and memory renaming. Not proposed.
+
+## V1 check: "4-wide" and "8-wide · 4MB L2" on the same page (Dec 16, flagged by the Sunset Cove thread)
+
+Checked against the V1 page on main, not resolved here.
+- The SPE is 4-wide everywhere on the page: the spec table ("4-wide (area-optimized)"), the design text, the pipeline section, and the pipeline diagram ("4-wide pipeline").
+- "8-wide · 4MB L2 · no SMT" appears once, in the die-area comparison figure, as the label for the 1× UHP Solar Eclipse core. It describes the UHP, not the SPE.
+- So for the SPE there is no conflict. The page does say "8-wide" twice in text, once for the UHP ("the 8 or 10 of the UHP or DP cores") and once in the decode comparison ("4-wide decode vs 8-wide").
+- Note for the coordinator: the page's pipeline diagram also says "small L0 acceptable at 4-wide rate". That line is V1 wording, and it is the one place V1 discusses the L0 that Francis has now removed (see L0 decision).
+- Decision: flagged for the coordinator. Not resolved in these notes.

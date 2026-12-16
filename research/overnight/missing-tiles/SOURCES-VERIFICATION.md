@@ -748,3 +748,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 238 (R1-R7 third pass)
 - arXiv 2507.18581 abstract (PRACtical, Nazaraliyev et al., Jul 2025), fetched: +8% avg (up to 20%) performance, -19% energy vs state of the art; subarray-level counter update; bank-level recovery isolation; <6% degradation under performance attacks.
+
+## Round 239 (PW1 third pass)
+- engadget.com 2243628 (31 Aug 2026), fetched: dual charging ports for side choice/peripherals; no aggregation mentioned.
+- notebookcheck.net ROG Flux dock article (announced 24 Aug 2026, updated 5 Oct 2026), fetched: 260 W total, Priority Mode 140 W to main device, Dual Laptop Mode 2x100 W.

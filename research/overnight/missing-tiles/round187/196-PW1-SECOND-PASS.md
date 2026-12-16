@@ -1,5 +1,7 @@
 # Round 187: PW1 second pass (dual-EPR input aggregation)
 
+> **Update (round 239):** Third pass: still no laptop bonds two inputs (Engadget, Aug 2026). ASUS ROG Flux dock (Aug 2026) runs a 260 W shared budget with a 140 W Priority Mode, which gives ROG lineage for the dock-side rule. Complies with the Dec 16 reliability rule. No re-rank. See round239/267-PW1-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 38, value 1.00, conf 0.8 (cut from 0.9 in r126 because no shipping laptop aggregates two USB-C inputs).
 
 ## V1 re-check

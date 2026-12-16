@@ -564,3 +564,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r237 H1 third pass:** Still no vendor HBM4 pJ/bit (Samsung Feb 2026: +40% efficiency, low-power work in the core die). HBM4 range stays A; array-side premise supported. No re-rank. (round237/264)
 
 - **r238 R1-R7 third pass:** PRACtical (subarray counters, bank isolation) recovers most PRAC overhead. Under Francis's Dec 16 reliability rule, R8 must be the ~0-runtime-cost base-die form; the lockstep HWTD root twin is flagged for his choke-point call. No re-rank. (round238/265)
+
+- **r239 PW1 third pass:** Still no laptop bonds two power inputs (Aug 2026). ROG Flux dock (260 W budget, 140 W Priority Mode) gives ASUS lineage for dock-side aggregation. No re-rank. (round239/267; summary r237-239 in round239/266)

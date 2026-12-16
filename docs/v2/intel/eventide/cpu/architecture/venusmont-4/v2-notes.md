@@ -245,7 +245,7 @@ Status: **Proposed.** Each checked against V1 first. Coordinator to check before
 
 ### Reuse sources (V2 proposals on other pages)
 
-- **Arctic Wolf B1** (shadow-branch recovery, Skia-style). Source: the Arctic Wolf branch of v2-docs (claude/arctic-wolf-isa), `darkmont/v2-notes.md` B1. It is not on v2-docs main. Authors' figure: about 5.7% geomean on front-end-bound apps, in a Golden Cove-like simulation, with a 12.25 KB side buffer. That figure is not for this core and must be re-sized.
+- **Arctic Wolf B1** (shadow-branch recovery, Skia-style). Source: Arctic Wolf V2 notes, `darkmont/v2-notes.md` B1. Not yet on v2-docs main. Authors' figure: about 5.7% geomean on front-end-bound apps, in a Golden Cove-like simulation, with a 12.25 KB side buffer. That figure is not for this core and must be re-sized.
 - **Solar Eclipse P2** (staggered cluster wake). Source: `solar-eclipse/v2-notes.md` on v2-docs, P2. Cost there: a few cycles of ramp at burst start.
 - **Solar Eclipse P1** (critical-path monitors with adaptive clock stretch). Source: same file, P1. Replica path area not sized.
 

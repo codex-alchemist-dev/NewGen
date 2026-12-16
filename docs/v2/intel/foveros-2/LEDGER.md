@@ -1,6 +1,6 @@
 # FOveros 2.0: per-bit energy ledger (Dec 16, post-lock)
 
-Status: proposed working ledger for the comb-fed coherent receiver (DECISIONS N5). Modulator line updated Dec 16 (see Modulator line and Correction). Numbers are fJ per bit. "Derived" means arithmetic on the stated inputs; "assumption" means not sourced. Nothing here is measured.
+Status: proposed working ledger for the comb-fed coherent receiver (DECISIONS N5). Modulator line updated Dec 16 to the demo value of 0.55 fJ/bit, drive chain included (see Modulator line and Correction). Numbers are fJ per bit. "Derived" means arithmetic on the stated inputs; "assumption" means not sourced. Nothing here is measured.
 
 ## Columns
 
@@ -14,17 +14,17 @@ Status: proposed working ledger for the comb-fed coherent receiver (DECISIONS N5
 |---|---|---|---|---|
 | Laser (QD comb 30%, 5.5 dB path, 16-QAM) | 0.9 | 0.9 | 0.9 | Derived: 0.4 × the PAM-8 coherent laser term (2.4). 16-QAM needs 4.25 dB less Eb/N0 than 8-PAM at BER 1e-3 (derived, AWGN formula, see below) |
 | LO share from the shared comb | 1.0 | 1.0 | 1.0 | Coordinator estimate (Dec 16); not sourced |
-| IQ modulator drive (junction only, BTO-on-silicon, 7 fF, 0.5 V, cool edge) | 0.3 | 0.3 | 0.3 | Derived: 2 arms × 1.25 × C·V²/4 ÷ 4 bits = 0.27 (see Modulator line below). Withdrawn 1.9 (see Correction) |
+| IQ modulator drive (driverless: last 04A logic stage and bond pad drive a BTO junction of 7 fF, 0.5 V, cool edge) | 0.55 | 0.55 | 0.55 | Derived: 0.27 junction-only × (8/7) for a 1 fF pad × 1.8 for 04A 2D-CFET parasitic overhead (coordinator figure, not re-read here) = 0.55. See Modulator line. Withdrawn 1.9 (see Correction) |
 | Serialiser, deserialiser and clock | 0.7 | 2.4 | 5.5 | 32 G: 0.4 + 0.3. 112 G: 1.0 + 0.5 (C90). 200 G and 512 G are a linear extrapolation (assumption, beyond the two points) |
 | Front end (receiverless line kept as placeholder) | 0.4 | 0.4 | 0.4 | Assumption. A coherent front end is not receiverless; this line is unverified |
 | Ring trim | 0.06 | 0.01 | 0.004 | Derived from 1 µW per ring (R30 basis), 2 rings |
-| **Total** | **3.4** | **5.0** | **8.1** | Sum of the lines |
+| **Total** | **3.6** | **5.2** | **8.4** | Sum of the lines |
 
-Alternative for 512 G: split into four 128 G wide-slow lanes, holding the serialiser and clock at the 112 G point (1.5). Total about 4.1 (assumption).
+Alternative for 512 G: split into four 128 G wide-slow lanes, holding the serialiser and clock at the 112 G point (1.5). Total about 4.4 (assumption).
 
 ## Comparison: PAM-8 coherent (earlier coordinator figure)
 
-- 32 G total about 5.0 on the corrected modulator line (laser 2.4, LO 1.0, modulator about 0.3, serialiser and clock 0.7, front end 0.4, trim 0.06). Earlier 5.8 used the withdrawn PAM-8 modulator line (1.25).
+- 32 G total about 5.0 on the corrected PAM-8 modulator line (about 0.3, laser 2.4, LO 1.0, serialiser and clock 0.7, front end 0.4, trim 0.06). Earlier 5.8 used the withdrawn PAM-8 modulator line (1.25).
 - 16-QAM is lower at 32 G, mainly through the laser term (2.4 → 0.9).
 
 ## Required Eb/N0 at BER 1e-3 (derived, AWGN, Gray coding)
@@ -41,14 +41,16 @@ Alternative for 512 G: split into four 128 G wide-slow lanes, holding the serial
 
 Model (coordinator, checked here): per bit = 2 arms × 1.25 × C·V²/4 ÷ 4 bits (16-QAM, 4 bits per symbol, two arms).
 
-| Case | C | V | Temperature | Per bit |
-|---|---|---|---|---|
-| Demo (BTO, cool edge) | 7 fF | 0.5 V | cool edge | **0.3** (0.27) |
-| Demo, smaller junction | 5 fF | 0.5 V | cool edge | 0.2 |
-| BTO, hot edge (r assumed to halve) | 7 fF | 1.0 V | about 100 °C | 1.1 |
-| TFLN fallback | 10 fF | 1.0 V | any | 1.6 |
+| Case | C | V | Temperature | Per bit (junction only) | Per bit (with drive chain) |
+|---|---|---|---|---|---|
+| **Demo (BTO, cool edge)** | 7 fF | 0.5 V | cool edge | 0.27 | **0.55** |
+| Demo, smaller junction (internal) | 5 fF | 0.5 V | cool edge | 0.2 | about 0.4 |
+| BTO, hot edge (internal) | 7 fF | 1.0 V | about 100 °C | 1.1 | about 2.3 |
+| TFLN fallback (internal) | 10 fF | 1.0 V | any | 1.6 | about 3.1 |
 
-Choices: 7 fF is the LSB junction capacitance of the read Z-shape array (6.6 fF). 0.5 V is the swing of the read 0.9 fJ/bit modulator. The demo value is junction-only: no driver amplifier and no electrical DAC (driverless segmented drive, PROPOSED item 13).
+Drive chain: junction plus 1 fF bond pad, times 1.8 for 04A 2D-CFET parasitic overhead (coordinator figures; not re-read here). The hot-edge and TFLN rows are internal fallbacks only. The demo line is the cool-edge BTO operating point, which depends on PROPOSED item 11 (dock-cooled photonic edge).
+
+Choices: 7 fF is the LSB junction capacitance of the read Z-shape array (6.6 fF). 0.5 V is the swing of the read 0.9 fJ/bit modulator. The demo value uses a driverless segmented drive (PROPOSED item 13): no driver amplifier and no electrical DAC; the last 04A logic stage drives the junction through the bond pad.
 
 ## Correction (Dec 16)
 
@@ -56,8 +58,8 @@ The earlier modulator line of 1.9 fJ/bit (and the 5.0 total built on it) assumed
 
 ## Sensitivities (what breaks first)
 
-1. **Driver energy (largest gap).** The one measured silicon IQ 16-QAM result read (arXiv 2509.20584) reports 10 fJ/bit for modulation, which includes its driver. The demo value is junction only. A driverless segmented drive is therefore the whole claim. If the drive needs a CMOS driver at 200 G, the line is not 0.3.
-2. **BTO at operating temperature.** BTO's Curie temperature is near 120 °C, and r falls as it approaches it. The hot-edge row (1.1) assumes r halves at 100 °C. That is an assumption; the r(T) curve was not read.
+1. **Driver energy (largest gap).** The one measured silicon IQ 16-QAM result read (arXiv 2509.20584, abstract) reports 10 fJ/bit for modulation. The coordinator's reading is that this figure includes a conventional high-swing driver and an electrical DAC; I have not read the paper body to confirm that split. The demo line assumes the driverless segmented drive removes both. If a CMOS driver is needed at 200 G, the line is not 0.55.
+2. **BTO at operating temperature.** BTO's Curie temperature is near 120 °C, and r falls as it approaches it. The demo spec is recorded at 0.5 V, which needs the photonic edge to run cool (PROPOSED item 11). The hot-edge row (about 2.3 with drive chain, internal) assumes r halves at 100 °C. That is an assumption; the r(T) curve was not read.
 3. **Comb wall-plug at 90–100 °C.** Proposal PROPOSED item 11: if WPE falls from 30% to about 20% when hot, the laser term rises 1.5×, 32 G total +0.4.
 4. **Serialiser and clock slope.** 512 G on one serialiser is about 8.1 with the demo modulator. A wide-slow split (four 128 G lanes) gives about 4.1.
 5. **Front end.** The receiverless 0.4 line is a placeholder for a coherent front end. Unverified.
@@ -66,10 +68,12 @@ The earlier modulator line of 1.9 fJ/bit (and the 5.0 total built on it) assumed
 
 | Case | 32 G | 200 G | 512 G | 512 G split |
 |---|---|---|---|---|
-| Demo (cool edge, 0.3) | 3.4 | 5.0 | 8.1 | 4.1 |
-| Hot BTO (1.1) | 4.2 | 5.8 | 8.9 | 4.9 |
-| TFLN fallback (1.6) | 4.7 | 6.3 | 9.4 | 5.4 |
-| With the measured silicon IQ modulation (10) | 13.1 | 14.7 | 17.8 | 13.8 |
+| **Demo (cool edge, 0.55)** | **3.6** | **5.2** | **8.4** | **4.4** |
+| Hot BTO, internal (2.3) | 5.4 | 7.0 | 10.1 | 6.1 |
+| TFLN fallback, internal (3.1) | 6.2 | 7.8 | 10.9 | 6.9 |
+| If the measured silicon IQ modulation (10) applied | 13.1 | 14.7 | 17.8 | 13.8 |
+
+The hot-edge and TFLN rows are internal. Only the demo row goes into page-facing material.
 
 ## Fabric count (derived)
 

@@ -137,7 +137,7 @@ Based on: Z-shape segmented microring array (read: abstract and capacitance); se
 
 Mechanism: a microdisk or microring junction of 5 to 7 fF, bonded directly over the 04A logic through the 0.4 µm hybrid bond, so wire capacitance is close to zero.
 
-Numbers: 0.9 fJ/bit at 25 Gb/s and 0.5 Vpp (Timurdogan et al., Nature Communications 2014, read: abstract and key figures). Demo modulator line: 0.3 fJ/bit at 7 fF, 0.5 V, cool edge, junction only (LEDGER.md).
+Numbers: 0.9 fJ/bit at 25 Gb/s and 0.5 Vpp (Timurdogan et al., Nature Communications 2014, read: abstract and key figures). Demo modulator line: 0.55 fJ/bit at 7 fF, 0.5 V, cool edge, drive chain included (LEDGER.md). The cool-edge operating point depends on item 11.
 
 Based on: Timurdogan et al. 2014 (read). Hybrid bond pitch: PROPOSED item 8 / TECH-ROSTER row 8.
 

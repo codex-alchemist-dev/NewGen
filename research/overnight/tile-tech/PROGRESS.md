@@ -28,3 +28,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 15: HWTD vs V1 2-3 W (C73, R15-1) + Druid V1 contradiction (C74)
 - [x] Round 16: V1 0.8 W reading ledger sourced (C75)
 - [x] Round 17: top 10 refreshed after round 16
+- [x] Round 18: second pass GNA/Kache/Druid (C76) + missing-tiles r36-49 cross-check (C77)

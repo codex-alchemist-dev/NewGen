@@ -40,6 +40,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 16, the route to V1's 0.8 W reading-on-the-train** (dossiers/R16-round16.md, C75): R15-1 TD + R4-4 retention + LPNPU/IPU retention bring it to ~0.41 W, which makes V1's 0.8 W true with ~0.4 W to spare, provided Druid is power-cut as the TD page says. The line-by-line sum of the individual V1 tile figures is ~4.6 W.
 
+**Round 18 second pass + cross-check** (dossiers/R18-round18.md, C76-C77): new items R18-1 GNA VAD-gated mics, R18-2 Schedule-Ahead Warmup and R18-3 Druid Snapshot Resume. Checked against missing-tiles r36-49: R5-3/A2, R15-1/A2, C7/L1/K4, the Q15/Q16/Q18 links and all merges are consistent.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -92,6 +94,9 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | R13-1 | FOveros 2.0 | Skeleton Fabric: below the battery rung, light only a spanning tree through the Kache hub (38 λ vs 80 Lane Dimmer floor); +1-2 ns multi-hop | Between decided battery rung and dark LP-only mode (both decided, not re-proposed); builds on A2 | G/S | C71 | battery |
 | R13-2 | FOveros 2.0 | Near-threshold comb: pump held just above Kerr threshold while skeleton lines carry traffic; fabric ~0.31 → ~0.03 W | Differs from F5 (seed only, no traffic) | S | C71 | battery |
 | R15-1 | HWTD | Event-driven root director: directors clock-gated between events (0.6% busy at light load), others in retention; V1 2-3 W -> root 31-50 mW, root + tile director 60-100 mW; wake <2 ns | Builds on decided director cores; V1 TD '~2-3W Typical' is the baseline | G/S | C73 | battery |
+| R18-1 | GNA 5.0 | VAD-gated mic array: 1 low-power mic + analog VAD, others wake in ms with 200 ms pre-roll; 2.4 → 0.26 mW | Extends V1 GNA (V1 has no mic-array power policy) | G | C76 | battery |
+| R18-2 | Kache + HWTD | Schedule-Ahead Warmup: director streams the next thread's working set into Kache hot tier before the switch (51-205 µs stall → 1-4 µs) | Extends V1 TD + Kache | G/S | C76 | both |
+| R18-3 | Druid | Snapshot Resume: power-cut with context in Kache IGZO, resume 0.07-0.27 ms (< 1 frame) | Resolves hub '3W floor' vs TD 'power-cut' (question 9) | S | C76 | battery |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic | both |
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 | battery |
 | N2 / R2-NPU-1 / R3-6 | HNPU/LPNPU | Draft & Verify as default + bandwidth-sized GEMV lane | New | S | **C12 SCALE-Sim** | both |
@@ -139,4 +144,4 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 6. F5: comb standby power within the 0.5 W floor.
 7. R12-1: does idling clock/power domains inside a powered ZAM base die (refresh, contents and capacity untouched) sit within "stacks are never gated"?
 8. E2 (C59): on CRT-VR, shade fresh content every scan pass (flat ~69 Gpx/s/eye, best motion clarity) or render at ~240 Hz with late warp (5-26 Gpx/s/eye)?
-9. Druid in Efficiency/Supersaver: hub "3W floor, no shutdown" vs TD page "Druid all power-cut". The Efficiency ledger is 2.48 W one way and 5.43 W the other (C74).
+9. Druid in Efficiency/Supersaver: hub "3W floor, no shutdown" vs TD page "Druid all power-cut". The Efficiency ledger is 2.48 W one way and 5.43 W the other (C74). R18-3 Snapshot Resume offers a third option: power-cut with <1-frame resume.

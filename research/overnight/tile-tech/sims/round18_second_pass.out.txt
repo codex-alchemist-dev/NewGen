@@ -1,0 +1,14 @@
+== R18-1 GNA: VAD-gated mic array ==
+  4 mics always-on high-perf: 2.4 mW; 1 mic low-power + analog VAD (~10 uW, precedent zero-power/analog VAD): 0.26 mW
+  wake: VAD -> 3 more mics up in ~1-5 ms (A mic power-up), GNA keeps a 200 ms pre-roll ring from mic 1 so the wake word's start is not lost
+  vs V1 GNA idle <1 mW: array saving ~2.1 mW, bigger than the GNA's own idle
+== R18-2 Kache Schedule-Ahead Warmup (HWTD knows the next thread) ==
+  working set 1 MB: cold-start stall ~51 us; streamed ahead of the switch in 1.0 us (HWTD decides <100 ns, slice ~1 ms)
+  working set 4 MB: cold-start stall ~205 us; streamed ahead of the switch in 4.2 us (HWTD decides <100 ns, slice ~1 ms)
+  benefit only on migrations / long-sleeping threads; precedent: Intel Thread Director hints + L2 prefetch; here the director issues the prefetch
+== R18-3 Druid Snapshot Resume (power-cut with fast wake) ==
+  Druid context 64 MB -> Kache IGZO tier at ~1 TB/s: save/restore 0.07 ms; IGZO hold ~uW
+  Druid context 256 MB -> Kache IGZO tier at ~1 TB/s: save/restore 0.27 ms; IGZO hold ~uW
+  Druid hub '3W floor' -> power-cut + snapshot: resume < 1 frame at 120 Hz; makes TD page 'power-cut' compatible with hub 'always-on' feel
+== L1 cross-check: LP Island retention ==
+  Francis decided 06E gets ferroelectric NV flops (#6). L1 retention SRAM (0.13 mW, C57) can hold state in those NV flops instead: 0 W retention, restore ~ns-us. Pairs with missing-tiles C7 (MRAM/HZO flop retention on 04A/14A-E): one NV-flop story on all three nodes.

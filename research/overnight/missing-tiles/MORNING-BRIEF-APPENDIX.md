@@ -1020,3 +1020,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 282 (freshness pass, A9)
 - Nothing newer than the Mar 2026 MacBook Neo exclave-indicator coverage. A9 unchanged at rank 13. See round282/315-FRESH-A9.md.
+
+## Round 283 (freshness pass, D1)
+- Supporting data: Dell XPS 14 with LG's 1-120 Hz panel ran 43 h of web browsing (Apr 2026), showing what low refresh is worth. D1's own claim (per-layer hint to HWTD) unchanged; rank 14. See round283/316-FRESH-D1.md.

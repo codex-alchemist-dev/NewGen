@@ -331,3 +331,6 @@ A second vendor now ships the link format: vivo's TWS 5 Pro sends 96/24 lossless
 
 ### r152 B1 second pass
 B1's weakest number is ChkTag's tag geometry, assumed MTE-like (4 bits per 16 B); no public source gives width or granule yet. New sensitivity table: only wider tags hurt, and they fall back to the already-costed options (~2.8 % on Kache, SEC-DED instead of chipkill on ZAM). The DDR6 metadata layout is still unpublished (Nov 2026 preview). B1 stays 0.9, rank 1. See round152/.
+
+### r153 MF4 second pass
+The dock-magnet risk to MF4's STT-MRAM is now quantified. Standby holds even at ~280 mT, but writes are only safe up to a few tens of mT (arXiv 2409.05584). A 10 mm NdFeB latch magnet gives ~25 mT at 10 mm (marginal) and ~5 mT at 20 mm. Rule: keep dock latch magnets ≥20 mm from the PSM tile, or use the kept 06E ferroelectric route. MF4 stays 0.9, rank 3. See round153/.

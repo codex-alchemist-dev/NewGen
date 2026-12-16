@@ -426,3 +426,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - HotHardware, x86 EAG first-year update (14 Oct 2025): https://hothardware.com/news/amd-and-intel-reflect-on-1st-year-of-x86-ecosystem-alliance-and-whats-next (fetched; ChkTag = x86 memory tagging, needs HW, backward-compatible; no granule/width/timeline). G/A.
 - ServeTheHome DDR6 preview (Nov 2026): https://www.servethehome.com/jedec-previews-ddr6-memory-standard-2-35x-more-bandwidth-44-narrower-dimms?type=Enterprise (fetched; "multiple ECC implementations", 96-bit; no metadata layout). G.
 - Intel ChkTag blog (redirected, not retrieved) and Phoronix LAM/ChkTag (fetch failed): noted, not used.
+
+## r153 MF4 second pass
+- arXiv 2409.05584, "Impact of external magnetic fields on STT-MRAM": https://arxiv.org/pdf/2409.05584 (fetched; standby up to a few hundred mT; write errors from a few tens to ~100 mT; Toggle MRAM 2.5-15 mT). G.
+- Dock magnet field: own on-axis cylinder-magnet calculation (Br 1.3 T, 10 mm dia, 3 mm thick; A).

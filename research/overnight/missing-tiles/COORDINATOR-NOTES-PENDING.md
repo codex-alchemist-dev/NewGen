@@ -112,3 +112,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r151 XB6 second pass: kept 0.85. Link format now 2-vendor grounded (XPAN + vivo TWS 5 Pro, 4.6 Mb/s 96/24, Jul 2026). Shipping latency ~42 ms vs canon sub-2 ms, so S stays. For the wH105 page owner (not questioning canon): vivo buds drop 11 h -> 5 h on Wi-Fi; Qualcomm claims power parity.
 
 - r152 B1 second pass: kept 0.9. Weakest = ChkTag tag geometry (MTE-like 4 b/16 B assumed; no public granule/width). Sensitivity: 8 b/16 B tags push ZAM 17a off the exact chipkill fit and use all LPDDR6 metadata -> costed fallbacks (SEC-DED + tags; Kache +2.8 %). Suggest a one-line caveat in Q17. DDR6 layout still unpublished.
+
+- r153 MF4 second pass: kept 0.9. Dock-magnet flag quantified: STT-MRAM standby safe to a few hundred mT; writes OK to a few tens of mT (arXiv 2409.05584). NdFeB latch (10x3 mm) gives ~25 mT at 10 mm, ~4.6 mT at 20 mm. Rule for the thermal-gate dock design: latch magnets >=20 mm laterally from the PSM tile (or mu-metal patch / 06E ferroelectric route).

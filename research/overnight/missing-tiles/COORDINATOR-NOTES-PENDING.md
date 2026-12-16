@@ -116,3 +116,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r153 MF4 second pass: kept 0.9. Dock-magnet flag quantified: STT-MRAM standby safe to a few hundred mT; writes OK to a few tens of mT (arXiv 2409.05584). NdFeB latch (10x3 mm) gives ~25 mT at 10 mm, ~4.6 mT at 20 mm. Rule for the thermal-gate dock design: latch magnets >=20 mm laterally from the PSM tile (or mu-metal patch / 06E ferroelectric route).
 
 - r154 AUD1 second pass: kept 0.9. 2 pJ/MAC still unpublished by vendors (Cadence HiFi: MACs/cycle only). Break-even vs one awake LPE core (0.18 W): X9 57, 594H 86, phone 225 pJ/MAC, so a >=28x margin. At 10x worse (20 pJ/MAC): phone <=16 mW while capturing.
+
+- r155 ST4+ST5 second pass: kept 0.9. Cite SP 800-88 Rev. 2 (not Rev. 1): CE-as-Purge requires encryption from first write (ST4 on from provisioning), zeroizing every key incl. wrapping/derivation and escrow copies, FIPS 140 for federal claims. Rambus ICE 50 Gbps-2 Tbps -> 1 engine covers X9 384 Gb/s.

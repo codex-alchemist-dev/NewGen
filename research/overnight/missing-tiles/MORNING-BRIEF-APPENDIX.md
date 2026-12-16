@@ -681,3 +681,6 @@ The dock-magnet risk to MF4's STT-MRAM is now quantified. Standby holds even at 
 
 ### r154 AUD1 second pass
 No vendor publishes an audio-DSP pJ/MAC (Cadence HiFi gives only MACs per cycle), so this round bounds the number instead. AUD1 beats waking an LPE core up to 57 pJ/MAC on X9 and 225 pJ/MAC on the phone, which is a ≥28x margin over the assumed 2 pJ/MAC. Even 10x worse, the phone costs ≤16 mW while capturing. AUD1 stays at 0.9, rank 4. See round154/.
+
+### r155 ST4+ST5 second pass
+NIST SP 800-88 Rev. 2 keeps crypto-erase as Purge, with conditions: encrypted from the first write, every key in the chain zeroized (escrow copies included), and FIPS 140 for federal use. Those become ST4/ST5 design rules. Rambus's inline cipher engine scales from 50 Gbps to 2 Tbps, so one engine covers X9's 384 Gb/s. Energy and area stay A (no vendor publishes them). Stays 0.9, rank 6. See round155/.

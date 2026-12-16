@@ -435,3 +435,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Cadence Tensilica HiFi DSP family product brief: https://www.cadence.com/en_US/home/resources/product-briefs/tensilica-hifi-dsp-family-pb.html (fetched; MACs/cycle table; no energy figures). G for MACs/cycle.
 - Ceva-BX1 audio DSP IP (Design & Reuse): https://design-reuse.com/sip/modern-audio-dsp-designed-for-battery-operated-high-performance-audio-and-voice-applications-ip-47462 (fetched; no public power data). Noted.
 - Break-even pJ/MAC: own calculation from r98 upper MAC rates and the 0.18 W LPE-core figure (r57/r98).
+
+## r155 ST4+ST5 second pass
+- NIST SP 800-88 Rev. 2 FAQ (dated 16 Jul 2026): https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf (fetched; CE = Purge under conditions: FIPS 140, no prior plaintext, >=128-bit, zeroize all target keys, verification + validation). G.
+- NIST SP 800-88r2 final page: https://csrc.nist.gov/pubs/sp/800/88/r2/final (search result). G.
+- Rambus ICE-IP-338: https://www.rambus.com/security/inline-memory-encryption/ice-ip-338/ (fetched; AES-XTS/GCM, 50 Gbps-2 Tbps, inline disk encryption; no area/power). G throughput.

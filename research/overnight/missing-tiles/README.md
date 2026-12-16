@@ -132,3 +132,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round73/`: B1 tag cache for Atom carve-out (16 KB, ~0.8 % of phone day; metadata route free), `tag_cache.py/.out`, `78-B1-TAG-CACHE-ATOM.md`.
 - `round74/`: HANDOFF/brief refresh r65-73 + family consistency (no dot changed), `79-REFRESH-AND-FAMILY-CONSISTENCY.md`.
 - `round75/`: Core 500 + Core i500 cases (B1 on DDR6 open like LPDDR6; i500 IGZO up to 2.9 % of Efficiency), `core500_i500.py/.out`, `80-CORE500-I500-CASES.md`.
+- `round76/`: Xeon case (TDX MAC vs chipkill+tags -> MAC table; 376 cores correction), `xeon_case.py/.out`, `81-XEON-CASE.md`.

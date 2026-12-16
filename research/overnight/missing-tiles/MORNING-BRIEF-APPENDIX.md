@@ -460,3 +460,10 @@ See `round74/79-REFRESH-AND-FAMILY-CONSISTENCY.md`.
 - IGZO refresh is up to 2.9 % of i500's 1.8 W Efficiency, the highest of any family.
 
 See `round75/80-CORE500-I500-CASES.md`.
+
+## Round 76: Xeon (X9 SKUs)
+- TDX cryptographic integrity (a 28-bit MAC plus an owner bit) doesn't fit beside chipkill and tags in 25 %. Recommended: the MAC in a cached table (only CI guests pay ~1-6 % traffic), with the owner bit folded into the ECC encoding. The alternative is ~31 % redundancy, costing 14 % of usable ZAM. Added to Q17.
+- MF1 at 8S: 2,992 scans a day. DBG1 must never stream over UPI.
+- Correction: V1 X9 has 376 cores, not 372; MF1 rises 1.1 %.
+
+See `round76/81-XEON-CASE.md`.

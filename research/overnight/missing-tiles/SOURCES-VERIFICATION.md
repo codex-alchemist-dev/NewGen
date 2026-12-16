@@ -110,3 +110,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 75
 - Wevolver JEDEC DDR6 preview (Nov 18 2026): 96 DQ; "DDR6 ECC lines are not public"; in development. Verified as quoted.
+
+## Round 76
+- enclaive TDX docs: 28-bit MAC (SHA-3-256 truncated) per 64 B line plus a TD-owner bit; Logical Integrity = owner bit only. Verified. Where TDX stores the MAC is not stated there.
+- US 12,066,888 (ECC security metadata without dedicated bits): title only, not read.
+- V1 X9 SKU pages: 376 physical cores, 400 threads, UPI 24 GT/s × 4. Verified (corrects the 372 used since round 13).

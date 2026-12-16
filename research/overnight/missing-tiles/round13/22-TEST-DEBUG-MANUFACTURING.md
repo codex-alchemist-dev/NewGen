@@ -43,3 +43,6 @@ This round turns A3 into concrete parts and adds the manufacturing and debug sid
 - **The headline number is MF3.** A 24-tile X9 at 98 % per tile ships ~62 % good packages without known-good-die test, and ~99.5 % with it. That makes the KGD test port (MF2a) non-optional for an Eventide-scale tile count.
 - **MF2 is the most NewGen-specific item.** FOveros 2.0's optical links need an optical version of IEEE 1838: loopback plus eye-margin monitors that double as R6's field lane-sparing sensors.
 - **Area:** A3 agents ~0.2-0.5 % per tile; MF2 monitors and wrappers are small per lane; DBG1 and MF4 are logic in the PSM, HWTD and C7. No new tile.
+
+
+**Update (round 76):** V1's X9 has 376 physical cores, not 372. MF1 becomes ~75 core-seconds a day; no verdict changes.

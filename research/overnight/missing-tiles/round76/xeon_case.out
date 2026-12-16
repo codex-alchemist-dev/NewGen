@@ -1,0 +1,11 @@
+chipkill 112 + tags 16 = 128 of 128: fits exactly; + TDX LI owner bit = 129 (1 over); + TDX CI MAC = 157 (29 over)
+  redundancy to fit + 0 bits: 25.0 % -> usable falls 10.0 % vs SEC-DED 12.5 % baseline (2 TB -> 1843 GB)
+  redundancy to fit + 1 bits: 25.2 % -> usable falls 10.1 % vs SEC-DED 12.5 % baseline (2 TB -> 1840 GB)
+  redundancy to fit +29 bits: 30.7 % -> usable falls 13.9 % vs SEC-DED 12.5 % baseline (2 TB -> 1763 GB)
+MAC table route: one 64 B MAC line covers 17 data lines; streaming hit 94.1%; no-cache extra traffic 5.7 % of data
+MF1 1S: 376 cores, 75 core-s/day, 374 scans/day
+MF1 2S: 752 cores, 150 core-s/day, 748 scans/day
+MF1 4S: 1504 cores, 299 core-s/day, 1496 scans/day
+MF1 8S: 3008 cores, 598 core-s/day, 2992 scans/day
+DBG1 8 GB/s over one UPI link (A ~48 GB/s) = 17 % -> never stream trace over UPI; spill per socket, merge by timestamp
+note: V1 X9 = 376 physical cores; rounds 13-61 used 372 (MF1 numbers +1.1 %, no verdict changes)

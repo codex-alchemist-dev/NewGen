@@ -48,3 +48,27 @@ Running notes for the Sunset Cove V2 design thread. Kept and Proposed items only
 ## Mapped from approved decisions (not new items)
 
 - **ECC and scrub on DP arrays** (ROB, rename, L0, L1, L2) follow the approved 04A soft-error decision: "ECC and scrub on memories, upset counters to HWTD telemetry, DICE-style hardened latches only at HWTD director state, regulator control and clock/PLL control." DP has no HWTD director of its own, so no DICE latches are added here.
+
+## Ruling (coordinator, Dec 16 18:34 UTC)
+
+- Finding 1 resolved: V1's "full execution width" is read as true. A lone thread gets all 20 ports when its sibling is parked. **P2 is the mechanism that delivers that claim.** It is an addition, not a correction.
+- P1 approved. Findings 2 to 4 accepted as written.
+- Scope: the no-cost rule covers reliability and security add-ons only. This is a V2 microarchitecture pass. Each item below gives gain, area and power cost, and precedent, for the coordinator to weigh.
+
+## Proposed: microarchitecture pass (awaiting coordinator)
+
+Figures marked "est." are first estimates to be sized, not measured. Gains are relative to V1 DP.
+
+- **A1. Predictor upgrade: TAGE-class branch predictor with longer global history.** Gain: fewer branch mispredicts on IPC-bound code, which is the DP's core case. Area: larger tagged tables, est. low single-digit % of core area. Power: more lookups per branch, est. small. Precedent: TAGE (Seznec and Michaud, 2006), in most current high-end cores. Pairs with the ahead-prediction item kept on Lunar Eclipse (+4.4% IPC geomean at ~1.5× energy per prediction, ISCA 2025), so the same trade applies here.
+- **A2. Load address and value prediction, domain-isolated (DP copy of the Lunar Eclipse kept item).** Gain: shorter load-to-use chains in pointer-chasing and interpreter code, which the DP's "runtimes and scripting" scenario depends on. Area: small predictor tables. Power: replay cost on mispredicts. Precedent: Apple M2+ (address), M3+ (value); SLAP and FLOP (2025) set the isolation rule.
+- **A3. Memory renaming at rename.** Store-to-load forwarding without going through the load pipe. Gain: lower latency on stack and spill traffic. Area: rename-side table, est. small. Precedent: AMD since Zen 2.
+- **A4. Third load port per thread (2 to 3).** Gain: load-heavy loops, the main limit once the 16-wide front end is fed. Area: one more AGU and load-queue slice, est. a few % of the back end. Power: higher peak, est. small at average load. Precedent: Golden Cove runs three load ports (public).
+- **A5. Retire width 16, to match 16-wide allocate.** Gain: removes a retire bottleneck when both threads commit together. Area: commit logic. Precedent: Skymont retires 16-wide from 9-wide decode (the Lunar Eclipse note cites this).
+- **A6. Stride and IP-based prefetch, tagged per thread.** Gain: L2 misses on regular streams are fetched ahead. Area: small tables. Power: prefetch traffic. Precedent: Intel IP-stride prefetcher (public optimisation manual).
+- **A7. Back-gate leakage trim on idle decode clusters (ties to the approved 04A dynamic back gate, 0.3 to 0.5 V swing).** Gain: cuts leakage of an idle cluster without losing state. Wake time is in the microsecond range for body bias, not the ns range of a clock gate. Area: back-gate routing, no added logic. Power: the saving applies only while the cluster stays idle. Precedent: forward and reverse body bias on FD-SOI.
+- **P2 (addition, from the ruling). Idle-sibling port release.** When one SMT thread parks, its 10 ports open to the active thread, so one thread runs at full width (20 ports). Gain: single-thread IPC when the sibling is idle. Area: gating only, est. negligible. Power: no added power at steady state.
+
+## Parked, with numbers (for coordinator weighing)
+
+- **Decode-cluster power gating (under HWTD).** Break-even idle time is T_be = E_wake / P_leak_saved. The inputs are the per-cluster wake energy and leakage. Both come from a McPAT or CACTI run on the DP front end, which the v2-toolbox provides, but not yet run. Wake latency for a full power gate is est. tens to hundreds of cycles, so the 128 KB L0 would need to cover it. Next step: size both numbers and take an idle-time histogram from a DP-representative trace. Not run yet.
+- **Thread-tagged branch predictor entries (no flush between threads).** Cost: tag bits, est. a small fraction of predictor area. Gain: avoids a flush on thread switch. Parked because it adds area without a measured gain.

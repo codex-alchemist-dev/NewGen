@@ -18,7 +18,7 @@ Draft for the coordinator. **Est.** marks are my arithmetic, not checked yet. fp
   - Sparse doubles only the XMX5 part.
 
 ## 1. The two V1 lineups
-**RULING (coordinator, on Francis's delegation, Dec 16 23:33 PH): both lineups are real parts.** The overview names stay on the dedicated small dies (E770 48, E750 22, E580 18, E560 12, E390 10, E380 8, E310 6). The generator's cut-down E1080 tiles are renamed so nothing clashes: **E880** = 150 cores (was generator "E580"), **E960** = 176 cores (was generator "E770"), **E980** = 200 cores (kept). Every SKU page keeps its V1 core counts; only the clashing GPU names change. Francis's words: "Youre much smarter than my past AIs, so ill give you a bit of steering wheel here."
+**RULING (coordinator, on Francis's delegation, Dec 16 23:33 PH): both lineups are real parts.** The overview names stay on the dedicated small dies (E770 48, E750 22, E580 18, E560 12, E390 10, E380 8, E310 6). The generator's cut-down E1080 tiles are renamed so nothing clashes: **E880** = 150 cores (was generator "E580"), **E960** = 176 cores (was generator "E770"), **E980** = 200 cores (kept). Every SKU page keeps its V1 core counts; only the clashing GPU names change. Francis's words: "Youre much smarter than my past AIs, so ill give you a bit of steering wheel here." **Names later set by Francis (card, Dec 17 ~00:08 PH): E1070 = 176 cores, E1060 = 150 cores; E880/E960 retired.**
 
 V1 record (before the ruling):
 | Model | Overview lineup cores / boost | SKU generator cores (host SKU) | Note |
@@ -46,8 +46,8 @@ Other V1 conflicts that touch the GPU:
 | E1080 x4 (880) | X9-597HX, X9-599HKX | 4 | 2.5 | 306 / 593 PF | 1,200–1,500 | 1,460–1,820 | 440–550 | 8 / ~42 TB/s | 0.14 |
 | E1080 x2 (440) | X9-598HK, X7-577HX/579HKX | 2 | 2.5 | 153 / 297 PF | 600–750 | 730–910 | 220–280 | 8 (X9) or 6 (X7) | 0.27 (X9) / 0.21 (X7) |
 | E1080 x1 (220) | U9-595HX, X7-578HK | 1 | 2.5 | 76 / 148 PF | 300–375 | 360–460 | 110–140 | 6 / ~31 TB/s | 0.41 |
-| E960 (176, cut E1080 tile; was generator "E770") | U5-555HX | 1 (cut) | 3.3 (lineup) | 62 / 120 PF | 660–825 at 3.3 | 290–360 | 90–110 | 4 / ~21 TB/s | 0.34 |
-| E880 (150, cut E1080 tile; was generator "E580") | U3-535HX | 1 (cut) | 3.1 (lineup) | 53 / 102 PF | 440–550 at 3.1 | 250–310 | 75–95 | 2 (low-U) / ~10.5 TB/s | 0.20 |
+| E1070 (176, cut E1080 tile; was generator "E770") | U5-555HX | 1 (cut) | 3.3 (lineup) | 62 / 120 PF | 660–825 at 3.3 | 290–360 | 90–110 | 4 / ~21 TB/s | 0.34 |
+| E1060 (150, cut E1080 tile; was generator "E580") | U3-535HX | 1 (cut) | 3.1 (lineup) | 53 / 102 PF | 440–550 at 3.1 | 250–310 | 75–95 | 2 (low-U) / ~10.5 TB/s | 0.20 |
 | E770 (48) | none | own die | 3.3 | 17 / 33 PF | 180–225 | 80–100 | 24–30 | host-dependent | 4 stacks: 1.24 |
 | E750 (22) | none | own die | 3.2 | 7.8 / 15 PF | 73–91 | 36–46 | 11–14 | | 4 stacks: 2.7 |
 | E580 (18) | none | own die | 3.1 | 6.3 / 12 PF | 53–66 | 30–37 | 9–11 | | 2 stacks: 1.7 |
@@ -68,22 +68,22 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
    - Granularity is fine. The coarseness is in the 512-lane core itself (6 cores on E310), not in XMX.
    - The XMX share of a small die is larger. Est. +0.30–0.34 mm² per core, so an E310 die gains about +2 mm².
    - AI per SKU is now 2.1 PF (E310) to 17 PF (E770) dense FP4. E310 alone is about 0.6x a 5090's 3,350 sparse TOPS (4.1 PF sparse vs 3.35 PF). Fine.
-5. **Bandwidth per op.** The flagship x4 is the hungriest (0.14 B per 1k ops at peak ZAM). Small SKUs on 2–4 stacks get 1.2–5 B per 1k ops, so they are compute-bound, not memory-bound. The big-core U3 part (E880, 150 cores on 2 stacks) is the worst single-tile case at 0.20.
+5. **Bandwidth per op.** The flagship x4 is the hungriest (0.14 B per 1k ops at peak ZAM). Small SKUs on 2–4 stacks get 1.2–5 B per 1k ops, so they are compute-bound, not memory-bound. The big-core U3 part (E1060, 150 cores on 2 stacks) is the worst single-tile case at 0.20.
 6. **Two 04A logic tiers + 06E base + 512 MB L3** is sized for a ~375 mm² tile. For the lineup's own small dies (6–48 cores, est. 10–100 mm² of logic), a 2-tier split gives tiny tiers and an extra bond step for nothing. Proposal: small SKUs use **one 04A tier on the 06E base**, with L3 scaled per SKU (e.g. 32–128 MB; V1 L3 is 24 MB per tile). The 2-tier stack only for E1080-class tiles (≥~150 cores). This needs a decision.
 7. **Frame-Time Lanes.** The front end is per die and fixed, so its ~6% lane-cell area is a bigger share of a small die (est. well under 1 mm²). The V8 caps in clocks.md (6.0 GHz small, 6.2 flagship) keep the i9 rule. No change.
 8. **1 Pbps fabric.** Single-tile and small SKUs use FOveros 2.0 only for ZAM, Kache and the rest of the package; no GPU bisection. The fabric DVFS ladder covers them. No change.
 9. **Per-island regulators.** Amps at base clock (est.):
    - E1080 tile: ~770 A at 0.49 V (75 mm² at 10 A/mm²).
-   - E960 (176 cores; at the generator "E770" 3.3 GHz): ~1,180 A, which is more than the flagship.
+   - E1070 (176 cores; at the generator "E770" 3.3 GHz): ~1,180 A, which is more than the flagship.
    - E770 (48 cores at 3.3 GHz): ~320 A (≈32 mm², about a third of its die).
    - High-clock small dies carry a proportionally large regulator. That is another reason to lower their laptop clocks. Open for the floorplan, as before.
 10. **i9 rule check:** the clocks.md peaks hold (small SKUs' Max Turbo 3.4–3.8, TVB ≤4.0, V8 ≤6.0; E1080 4.0/4.2/6.2). E980 has no row; it needs one between E770 and E1080.
 
 ## 4. Questions (for the coordinator / Francis)
-1. ~~Which lineup is canon~~ SETTLED: both (ruling in §1). E880/E960/E980 clocks need rows (they previously borrowed the small dies' 3.1/3.3 GHz).
-2. ~~Small-SKU clocks~~ SETTLED (Francis card, Dec 16 23:34 PH): V1 clocks are the docked base, and laptop and battery rows are added (clocks.md). The E880/E960/E980 clocks are a coordinator ruling.
-3. ~~Small-SKU stack~~ SETTLED (Francis card, Dec 16 23:34 PH): the small dedicated dies use one 04A logic tier on the 06E base with a scaled L3. The cut E1080 tiles (E880, E960, E980) keep the two-tier E1080 stack.
-4. ~~E980~~ DROPPED (Francis, Dec 16 23:35 PH: "i chose to go for 10 instead of 9 so we have the glorious 1080"). The 200-core cut is retired. Open: U7-575HX needs another GPU. Names for the 150- and 176-core cuts are pending (E880/E960 withdrawn; coordinator proposes E1060/E1070, awaiting Francis).
+1. ~~Which lineup is canon~~ SETTLED: both (ruling in §1). E1060/E1070/E980 clocks need rows (they previously borrowed the small dies' 3.1/3.3 GHz).
+2. ~~Small-SKU clocks~~ SETTLED (Francis card, Dec 16 23:34 PH): V1 clocks are the docked base, and laptop and battery rows are added (clocks.md). The E1060/E1070/E980 clocks are a coordinator ruling.
+3. ~~Small-SKU stack~~ SETTLED (Francis card, Dec 16 23:34 PH): the small dedicated dies use one 04A logic tier on the 06E base with a scaled L3. The cut E1080 tiles (E1060, E1070, E980) keep the two-tier E1080 stack.
+4. ~~E980~~ DROPPED (Francis, Dec 16 23:35 PH: "i chose to go for 10 instead of 9 so we have the glorious 1080"). The 200-core cut is retired. Open: U7-575HX needs another GPU. Names SETTLED (Francis card, Dec 17): E1060 = 150 cores, E1070 = 176 cores (E880/E960 retired).
 5. Which ZAM stack count does each Elementalist host get (I9 has no ZAM in V1)?
 
 ## 5. Leakage on the added XMX5 area (coordinator add-on, Dec 16): CLOSED

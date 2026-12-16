@@ -8,8 +8,8 @@ Goal: each physical die covers its top SKU, and its harvested (fused-down) versi
 |---|---|---|---|---|
 | E1080 | 220 per tile | overview + SKU pages | 2.5 / 4.0 / 4.2 / 6.2 | U9-595HX (x1), X7-577HX (x2), X7-578HK (x1), X7-579HKX (x2), X9-597HX (x4), X9-598HK (x2), X9-599HKX (x4) |
 | 200-core cut ("E980") | 200 | SKU pages only | dropped by Francis (Dec 16) | U7-575HX |
-| 176-core cut (SKU page "E770"; name pending, E1070 proposed) | 176 | SKU pages only | 2.7 / 3.8 / 4.0 / 5.8 (coordinator ruling) | U5-555HX |
-| 150-core cut (SKU page "E580"; name pending, E1060 proposed) | 150 | SKU pages only | 2.8 / 3.7 / 3.9 / 5.6 (coordinator ruling) | U3-535HX |
+| E1070, 176-core cut (SKU page "E770"; name set by Francis, Dec 17) | 176 | SKU pages only | 2.7 / 3.8 / 4.0 / 5.8 (coordinator ruling) | U5-555HX |
+| E1060, 150-core cut (SKU page "E580"; name set by Francis, Dec 17) | 150 | SKU pages only | 2.8 / 3.7 / 3.9 / 5.6 (coordinator ruling) | U3-535HX |
 | E770 | 48 | overview | 3.3 / 3.8 / 4.0 / 6.0 | none |
 | E750 | 22 | overview | 3.2 / 3.8 / 4.0 / 6.0 | none |
 | E580 | 18 | overview | 3.1 / 3.8 / 4.0 / 6.0 | none |
@@ -27,7 +27,7 @@ Per-core area basis (est.): E1080 net 04A logic ~375-383 mm² (with 16 XMX5/core
 
 | Die | Cores (full) | Stack | 04A logic footprint (est.) | L3 (proposal) | SKUs from it | Enabled share |
 |---|---|---|---|---|---|---|
-| **GX1 (E1080 die)** | 220 | 2x 04A tiers + 06E base + 06E L3 die | ~188-192 mm² per tier | 512 MB | E1080 (220) · 176-core cut · 150-core cut | 100% · 80% · 68% |
+| **GX1 (E1080 die)** | 220 | 2x 04A tiers + 06E base + 06E L3 die | ~188-192 mm² per tier | 512 MB | E1080 (220) · E1070 (176) · E1060 (150) | 100% · 80% · 68% |
 | **GX2** | 48 | 1x 04A + 06E base + L3 | ~93 mm² (73 cores + ~20 fixed) | 128 MB | E770 (48) | 100% (a ~40-core harvest bin is available if wanted) |
 | **GX3** | 24 | 1x 04A + 06E base + L3 | ~52 mm² | 64 MB | E750 (22) · E580 (18) | 92% · 75% |
 | **GX4** | 12 | 1x 04A + 06E base + L3 | ~30 mm² | 32 MB | E560 (12) · E390 (10) | 100% · 83% |
@@ -49,12 +49,12 @@ Why not the coordinator's starting point (~48 for E770/E750, ~18 for E580/E560, 
   - Small dies fuse per core.
   - The flag below covers this.
 
-## 4. SKU remap (proposal; names pending Francis)
+## 4. SKU remap (proposal; names set by Francis Dec 17; U7 and small-die hosts still open)
 | CPU SKU | V1 GPU (cores) | Proposed GPU | Die | Note |
 |---|---|---|---|---|
-| U3-535HX | "E580" (150) | 150-core GX1 cut (E1060 proposed) | GX1 | core count kept |
-| U5-555HX | "E770" (176) | 176-core GX1 cut (E1070 proposed) | GX1 | core count kept |
-| U7-575HX | E980 (200), dropped | **open**: (a) the 176-core cut (core count 200 -> 176), (b) full E1080 220 (U7 and U9 then differ by clocks, ZAM and CPU), (c) keep a 200-core bin under an E10xx name | GX1 | Francis call |
+| U3-535HX | "E580" (150) | E1060 (150-core GX1 cut) | GX1 | core count kept |
+| U5-555HX | "E770" (176) | E1070 (176-core GX1 cut) | GX1 | core count kept |
+| U7-575HX | E980 (200), dropped | **open**: (a) E1070 (core count 200 -> 176), (b) full E1080 220 (U7 and U9 then differ by clocks, ZAM and CPU), (c) keep a 200-core bin under an E10xx name | GX1 | Francis call |
 | U9-595HX, X7-*, X9-* | E1080 (220) x1/x2/x4 | E1080 | GX1 | unchanged |
 | none in V1 | E770, E750, E580, E560, E390, E380, E310 | small dies GX2-GX5 | GX2-GX5 | **open**: which CPU SKUs carry them? Candidates: Core i500 HX/HK (DDR6 only, no ZAM in V1, Druid today) or a discrete-style module. |
 

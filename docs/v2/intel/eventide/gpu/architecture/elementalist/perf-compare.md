@@ -2,7 +2,7 @@
 
 Francis (Dec 16): "Give me the performances of those SKUs, their cuts, also their NVIDIA, AMD, APPLE, and QUALCOMM competitors... the performance and PPW comparisons." and "Performance AND PPW* those arent the same."
 
-Every Arc E- figure is my estimate (unchecked). Names: current placeholders (cut tiles = "176-core cut" / "150-core cut"; E1070/E1060 pending Francis). Dies: die-plan.md. Clocks: clocks.md.
+Every Arc E- figure is my estimate (unchecked). Names: E1070 = 176-core cut, E1060 = 150-core cut (Francis card, Dec 17). Dies: die-plan.md. Clocks: clocks.md.
 
 ## Method
 - **FP32 TFLOPS** = Xe5 cores × 512 lanes × 2 × clock.
@@ -37,8 +37,8 @@ Every Arc E- figure is my estimate (unchecked). Names: current placeholders (cut
 |---|---|---|---|---|---|---|---|
 | E1080 x4 (X9, docked) | 2.50 | 2,253 | ~45x (~30x memory-bound) | 41.80x | 306.6 | 1,346 W | RTX 5090: 45.0x / 19x · RX 9070 XT: 107.5x / 24x · M5 Ultra: 109.2x / — · X2-90: 832.2x / 15x |
 | E1080 x1 (U9 HX, docked) | 2.50 | 563 | 12.24x | 10.45x | 76.7 | 337 W | RTX 5090: 12.2x / 21x · RX 9070 XT: 29.3x / 26x · M5 Ultra: 29.7x / — · X2-90: 226.4x / 17x |
-| 176-core cut (docked) | 2.70 | 487 | 10.58x | 9.03x | 62.5 | 349 W | RTX 5090: 10.6x / 17x · RX 9070 XT: 25.3x / 22x · M5 Ultra: 25.7x / — · X2-90: 195.6x / 14x |
-| 150-core cut (docked) | 2.80 | 430 | 9.35x | 7.98x | 55.2 | 338 W | RTX 5090: 9.3x / 16x · RX 9070 XT: 22.3x / 20x · M5 Ultra: 22.7x / — · X2-90: 172.9x / 13x |
+| E1070, 176 cores (docked) | 2.70 | 487 | 10.58x | 9.03x | 62.5 | 349 W | RTX 5090: 10.6x / 17x · RX 9070 XT: 25.3x / 22x · M5 Ultra: 25.7x / — · X2-90: 195.6x / 14x |
+| E1060, 150 cores (docked) | 2.80 | 430 | 9.35x | 7.98x | 55.2 | 338 W | RTX 5090: 9.3x / 16x · RX 9070 XT: 22.3x / 20x · M5 Ultra: 22.7x / — · X2-90: 172.9x / 13x |
 | E770 (docked) | 3.30 | 162 | 3.53x | 3.01x | 20.8 | 202 W | RTX 5090: 3.5x / 10x · RX 9070 XT: 8.4x / 13x · M5 Ultra: 8.6x / — · X2-90: 65.2x / 8x |
 | E750 (docked) | 3.20 | 72 | 1.57x | 1.34x | 9.3 | 82 W | RTX 5080: 2.9x / 13x · RX 9070 XT: 3.7x / 14x · M5 Ultra: 3.8x / — · X2-90: 29.0x / 9x |
 | E580 (docked) | 3.10 | 57 | 1.24x | 1.06x | 7.3 | 59 W | RTX 5080: 2.3x / 14x · RX 9070 XT: 3.0x / 15x · M5 Ultra: 3.0x / — · X2-90: 23.0x / 10x |
@@ -52,8 +52,8 @@ Every Arc E- figure is my estimate (unchecked). Names: current placeholders (cut
 |---|---|---|---|---|---|---|---|
 | E1080 x4 (X9, undocked, 100 W GPU assumed) | 0.82 | 739 | 16.06x | 13.71x | 94.9 | 100 W | RTX 5090 Laptop: 37.2x / 56x · Radeon 8060S: 106.8x / 85x · M5 Max: 78.0x / 56x · X2-90: 297.0x / 74x |
 | E1080 x1 (U9 HX laptop) | 0.80 | 180 | 3.92x | 3.34x | 23.1 | 25 W | RTX 5090 Laptop: 9.1x / 54x · Radeon 8060S: 26.1x / 83x · M5 Max: 19.0x / 55x · X2-90: 72.5x / 72x |
-| 176-core cut (laptop) | 0.90 | 162 | 3.53x | 3.01x | 20.8 | 25 W | RTX 5090 Laptop: 8.2x / 49x · Radeon 8060S: 23.4x / 75x · M5 Max: 17.1x / 49x · X2-90: 65.2x / 65x |
-| 150-core cut (laptop) | 1.00 | 154 | 3.34x | 2.85x | 19.7 | 25 W | RTX 5090 Laptop: 7.7x / 46x · Radeon 8060S: 22.2x / 71x · M5 Max: 16.2x / 47x · X2-90: 61.7x / 62x |
+| E1070, 176 cores (laptop) | 0.90 | 162 | 3.53x | 3.01x | 20.8 | 25 W | RTX 5090 Laptop: 8.2x / 49x · Radeon 8060S: 23.4x / 75x · M5 Max: 17.1x / 49x · X2-90: 65.2x / 65x |
+| E1060, 150 cores (laptop) | 1.00 | 154 | 3.34x | 2.85x | 19.7 | 25 W | RTX 5090 Laptop: 7.7x / 46x · Radeon 8060S: 22.2x / 71x · M5 Max: 16.2x / 47x · X2-90: 61.7x / 62x |
 | E770 (laptop) | 1.95 | 96 | 2.08x | 1.78x | 12.3 | 35 W | RTX 5090 Laptop: 4.8x / 21x · Radeon 8060S: 13.9x / 32x · M5 Max: 10.1x / 21x · X2-90: 38.5x / 28x |
 | E750 (laptop) | 2.50 | 56 | 1.22x | 1.04x | 7.2 | 35 W | RTX 5080 Laptop: 3.7x / 16x · Radeon 8060S: 8.1x / 19x · M5 Max: 5.9x / 12x · X2-90: 22.6x / 16x |
 | E580 (laptop) | 2.70 | 50 | 1.08x | 0.92x | 6.4 | 35 W | RTX 5080 Laptop: 3.2x / 14x · Radeon 8060S: 7.2x / 16x · M5 Max: 5.3x / 11x · X2-90: 20.0x / 14x |

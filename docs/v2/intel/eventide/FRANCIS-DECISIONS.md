@@ -172,3 +172,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Clocks: the small dedicated dies (E770 to E310) keep V1's clocks as their docked base, and a laptop row is added.** Recorded in `gpu/architecture/elementalist/clocks.md`. Exact wording: not recorded in the relay.
 - **Stack: the small dedicated dies use one 04A logic tier on the 06E base with a scaled L3. The cut E1080 tiles (E880, E960, E980) keep the two-tier E1080 stack.** Recorded in `gpu/architecture/elementalist/sku-pass.md`. Exact wording: not recorded in the relay.
+
+## Dec 17 ~00:08 PH: Arc E- cut-tile names (Francis card, relayed by coordinator)
+
+- **E1070 = the 176-core cut E1080 tile (U5-555HX); E1060 = the 150-core cut E1080 tile (U3-535HX).** Replaces the coordinator's interim E960/E880 names. Recorded in `gpu/architecture/elementalist/clocks.md`, `sku-pass.md`, `die-plan.md`, `perf-compare.md`. Exact wording: not recorded in the relay.

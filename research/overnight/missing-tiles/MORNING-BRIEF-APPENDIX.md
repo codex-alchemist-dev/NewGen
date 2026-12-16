@@ -1038,3 +1038,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 288 (freshness pass, CAM3-4)
 - APV still Samsung/Android-led (S26 Ultra first, Jul 2026 update); no PC APV encoder yet. CAM3-4 unchanged at rank 19. See round288/321-FRESH-CAM3.md.
+
+## Round 289 (freshness pass ST3; ranks 11-20 summary)
+- ST3: Microsoft's adaptive hibernate shipped Nov 2026 (OEM hibernate timeout still honoured; Windows "Standby Reserve" setting retired, so ST3 should say "hibernate energy reserve"). No re-score.
+- Freshness pass ranks 11-20 complete: no re-scores, top 10 unchanged. See round289/323-FRESH-11-20-SUMMARY.md.

@@ -385,3 +385,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r287: C10 freshness: GenX320 still current (2026 briefs); unchanged.
 
 - r288: CAM3-4 freshness: nothing beyond r169's S26 Ultra/Android 16 APV; unchanged.
+
+- r289: FRESHNESS PASS ranks 11-20 COMPLETE, no re-scores. ST3: Microsoft adaptive hibernate shipping (Nov 2026 blog); suggest wording "hibernate energy reserve". Next: ranks 21-30.

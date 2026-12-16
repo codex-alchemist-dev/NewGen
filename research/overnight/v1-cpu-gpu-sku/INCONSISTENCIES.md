@@ -312,3 +312,5 @@ These IDs are strengths, data points, pointers or Backed items. They are defined
 | NC-8 | i500 Wake on Voice | i500 SKU "Wake on Voice: Yes (LPNPU-powered; always-on)" | family page "No NPU — HNPU and LPNPU both disabled" | decisions/Q4 |
 | NC-9 | BionzXR on Atom 500 | Atom 500 family page "BionzXR + QuickSync ISP camera pipeline" | A SKU pages "QuickSync BionzXR Cores: Not present … Atom Ultra 500 only"; "Integrated Media Engine: QuickSync BionzXR, 0 cores" | decisions/Q7 |
 | NC-10 | Druid class by name | Atom Ultra family "Bigger Arc Druid class than Atom 500" | same core count at each tier (P3 D330/7 = A3 D310/7 … A9 = P9 = D390/14) | decisions/Q7, H1 |
+| TT-5 | SoRT tooltip spelling | SKU tooltip "stacked on the Klangkerne audio tile via Foveros 2.0" (all 107) | FOveros 2.0 elsewhere | names only (skus/tooltip-check.md) |
+| TT-6 | SoRT clusters by family | Core 500 ×1 | Atom/Atom Ultra/i500/Ultra ×2, Xeon ×4 | skus/tooltip-check.md |

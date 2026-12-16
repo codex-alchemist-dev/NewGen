@@ -114,3 +114,5 @@ V2 status comes from the project's V2 memory notes, not from reading v2-docs (bl
 | 18 (XeSS) | 7× = 3.5 × 2. The Druid page names four AI engines with roles (`gpu/02` addendum). Real XeSS 3 already ships 4× MFG |
 | 30 (Unleashed) | In Core Ultra, Unleashed parts have no GPU and GPU parts are locked (PW-1) |
 | 31 (Xeon form) | A real 288-core part is 450 W (R23); SPE full clock = docked (`efficiency/cpu-backing-routes.md` §3) |
+
+67. **SoRT ladder** (TT-6): Core 500 laptops get 1 SoRT cluster while phones get 2. Intended (phones lead on spatial audio) or should laptops be ≥ phones?

@@ -552,3 +552,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r231 R1 third pass:** Ericsson/Telia SA trial: RRC_INACTIVE shortens the radio tail (operator timer), doesn't remove it. Adaptive batching window rule stands. No re-rank. (round231/256)
 
 - **r232 C1(+H4) third pass:** 2026 eviction at 20% keep: LongBench -2%, RULER -12.6% (arXiv 2609.03515). Lossy half stays opt-in, off for retrieval-heavy contexts. No re-rank. (round232/257)
+
+- **r233 XB4 third pass:** DNG SDK caps colour planes at 4 (verified). Hexa RAW goes out as a 6-colour CFA mosaic DNG; linear six planes stay inside IPU 8.2. No re-rank. (round233/259; summary r231-233 in round233/258)

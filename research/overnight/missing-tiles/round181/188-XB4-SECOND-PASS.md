@@ -1,5 +1,7 @@
 # Round 181: XB4 second pass (Hexa RAW 6-channel path in IPU 8.2, for the α0)
 
+> **Update (round 233):** Third pass: the DNG SDK cap is verified (kMaxSamplesPerPixel = kMaxColorPlanes = 4; kMaxCFAPattern = 8). Hexa RAW ships as a 6-colour CFA mosaic DNG; the six linear planes stay inside IPU 8.2. No re-rank. See round233/259-XB4-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 31, value 1.17, conf 0.7. Status N.
 
 ## V1 re-check

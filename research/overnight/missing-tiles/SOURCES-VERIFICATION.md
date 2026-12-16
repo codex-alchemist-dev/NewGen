@@ -728,3 +728,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 232 (C1+H4 third pass)
 - arXiv 2609.03515, Zeng et al., "What Matters for Aggressive Decoding-Time KV Eviction?" (Sep 2026), fetched. Table 7, Llama-3.1-8B, 20% budget: LongBench 44.92 vs 45.87, LongBench-v2 0.290 vs 0.288, RULER 82.65 vs 94.59. Headers parsed approximately.
+
+## Round 233 (XB4 third pass)
+- AOSP external/dng_sdk nougat-dr1-release source/dng_sdk_limits.h, fetched verbatim: kMaxSamplesPerPixel = 4; kMaxColorPlanes = kMaxSamplesPerPixel; kMaxCFAPattern = 8. Older SDK snapshot; the 2026 SDK was not checked.

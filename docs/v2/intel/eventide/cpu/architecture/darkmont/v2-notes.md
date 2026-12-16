@@ -2,7 +2,7 @@
 
 > **Rename note (Francis, Dec 16 2026).** The Eventide LPE core is now **Arctic Wolf**, rebuilt on Intel 06E. It replaces the name "Darkmont" in V2 work. This file kept its folder name (`darkmont/`) for now, so links do not break. Quotes from the V1 page keep the V1 name "Darkmont", because that is what the V1 page says. Other V2 docs that name the core have been updated in prose. Their V1 quotes and repo paths stay as they are.
 
-Status: working notes. Kept items are decided. Proposed items await the coordinator and Francis. Product voice; no page plans.
+Status: working notes. Nothing about this core is locked. Items marked KEPT or DECIDED are current decisions, open to change until Francis says otherwise. Kept items are decided. Proposed items await the coordinator and Francis. Product voice; no page plans.
 
 ## Kept (Francis, Dec 16)
 

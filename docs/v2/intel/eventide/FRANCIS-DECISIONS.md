@@ -197,3 +197,5 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 2026 20:53 UTC: Arctic Wolf ISA, "Both" (DECIDED, Francis card, relayed by coordinator)
 
 - **APX and AVX10/256 for the Arctic Wolf LPE core.** Francis chose "Both" on a card. APX (32 general-purpose registers, coordinator estimate of fewer compiler spills at almost no power cost). AVX10 at 256-bit width only, power-gated when idle, so it never raises the 0.18 W floor. Intel's ISA reference lists both for Nova Lake; the core is not named there. Notes: cpu/architecture/darkmont/v2-notes.md.
+
+- **Note (Dec 16 2026 21:08 UTC):** Francis has not locked any Arctic Wolf item. Every Arctic Wolf entry above is a current decision, open to change, with much back and forth still to come.

@@ -1,0 +1,59 @@
+# Eventide L0 cache
+
+Product document for the L0 instruction-side cache across the Eventide cores that have one. Product voice. No page plan. Decisions are Francis's; items here are proposals and kept items for the coordinator to check.
+
+## V1 framing (verbatim)
+
+- **Solar Eclipse (UHP):** "The 96 KB L0 extra-LLC is an additional on-core cache layer unique to the UHP tier that feeds the wide decode front-end without starving it."
+- **Solar Eclipse, second framing:** "The 96 KB L0 extra-LLC is the outermost ring of the core's personal cache, serving as a second-level instruction buffer between L1 and the 4 MB L2."
+- **Solar Eclipse, badge:** "8-Wide Decode Front-End"
+- **Sunset Cove (DP):** "The 128 KB L0 extra-LLC is the largest on-chip L0 in the Eventide lineup — larger than the Solar Eclipse's 96 KB."
+- **Lunar Eclipse (UHE):** "48 KB L0 extra-LLC"; "6-wide decode front-end".
+- **Venusmont (SPE):** "L0: 24 KB / CORE (SHARED IN CLUSTER) feeds 4-wide decode · small L0 acceptable at 4-wide rate." (V2 sets this to no L0, see Sizes.)
+- **Darkmont (LPE):** no L0 in V1.
+
+## Where the L0 sits
+
+The L0 is the instruction-side tier between L1 and the private L2 on the cores that have one. It feeds the decode front-end. Hot loops are served from the µOP cache and loop stream detector behind it, so the L0 keeps the front-end supplied while the µOP cache is cold or the working set slightly exceeds L1.
+
+## Sizes (decided, Francis, Dec 16)
+
+| Core | Node | L0 | Notes |
+|---|---|---|---|
+| Solar Eclipse (UHP) | Intel 04A | 96 KB, private | Between L1 (256 KB) and L2 (4 MB) |
+| Sunset Cove (DP) | Intel 04A | 128 KB, private | Largest L0 in the lineup; serves two threads |
+| Lunar Eclipse (UHE) | Intel 06E | 48 KB, private | V1 size kept |
+| Venusmont (SPE) | Intel 04A | none | Decided: no L0 |
+| Darkmont (LPE) | Intel 06E | none | No L0 in V1 or V2 |
+
+## Scalable L0: cluster-banked
+
+Each decode cluster gets its own L0 bank, so the L0 scales with the cluster count instead of being one monolithic array. The Solar Eclipse decodes as four clusters of two; the Sunset Cove decodes as four clusters of four, split across its two threads. A bank serves the cluster that decodes from it, and cross-bank fetches cover the rare group that straddles two clusters.
+
+## Technologies (Eventide-specific)
+
+1. **Cluster-banked L0.** The L0 is split into one bank per decode cluster. Fetch reads only the bank its cluster needs. Built on the approved 4×2 clustered decode (Solar Eclipse) and the 4×4 clustered decode (Sunset Cove). Cost: a tag copy per bank and a cross-bank read on straddled groups.
+2. **Steer-line L0.** The micro-BTB (kept on Solar Eclipse as zero-bubble taken-branch steering) stores each target's L0 line index with the branch. A taken branch lands on a warm line with no bubble on hot loops. Cost: micro-BTB area and a flush on a wrong target, costlier in cycles at 10 GHz.
+3. **Lookahead-fed L0.** Ahead branch prediction (kept on Lunar Eclipse: +4.4% IPC geomean, about 1.5× energy per prediction, ISCA 2025) selects the next L0 lines before fetch needs them. Cost: prediction energy, paid on every prediction.
+4. **HWTD burst warm-up.** Solar Eclipse already has HWTD warming the L0 ahead of V8 windows (kept). The same mechanism extends to the Sunset Cove per thread: HWTD warms each thread's L0 partition before its next window. Cost: prefetch energy wasted when HWTD picks the wrong thread.
+5. **Clean-copy repair.** The L0 holds only clean copies of lines that also live in L1. An upset in an L0 line is repaired by refetch, so the L0 can use detect-only parity in place of full ECC, with the refetch as the repair path. This sits under the approved ECC and scrub decision and needs Francis's go-ahead, because it changes the approved L0 protection. Cost: a parity bit per line, and a refetch on each detected upset.
+6. **Hot-array voltage tier (06E).** On Lunar Eclipse the L0 is a hot array on the 06E assist cell, so it is the first array in the core to step down the Vmin Ladder (0.20, 0.25, 0.30 V per island). Island Sense Mesh sets the step. Cost: none beyond the approved ladder.
+7. **Bank sleep under HWTD.** Individual L0 banks can sleep when their cluster is idle, under HWTD control. Body-bias wake is in the microsecond range, so bank sleep fits long idle stretches, not the gaps between V8 bursts. Cost: wake latency and lost state unless the bank keeps its contents on retention.
+
+## Interlocks with the locked nodes
+
+- **04A (UHP, DP):** the L0 sits on the 04A SRAM. The 04A SRAM cell size is not yet stated, so the L0 area on 04A is open.
+- **06E (UHE):** the L0 is a small hot array. It uses the 06E assist cell (about 0.013 to 0.014 µm² per bit) and runs with logic at 0.2 V as a per-island target, set by the Vmin Ladder, not as a cell promise. Cell-array arithmetic only: 48 KB is about 393,000 bits, so about 0.005 mm² of bit cells before periphery, tags and ECC.
+- **HWTD:** every L0 feature is gated by HWTD. Nothing in the L0 is envelope gated. The per-thread L0 hit rate is a telemetry counter (proposed on Sunset Cove) and feeds HWTD directly.
+
+## Open items for the coordinator
+
+- Hit latency of the 96 KB and 128 KB L0 at 10 GHz, in cycles. V1 says "near-zero additional latency"; the number is not stated.
+- Cell and periphery area for the 04A L0 (the 04A SRAM cell size stays open, so no area figure is stated).
+- Hit latency and bank count per core follow from the decode widths: Solar Eclipse 8 (4×2 clusters), Sunset Cove V1 10 → V2 16 (4×4 clusters, decided).
+- Whether clean-copy repair replaces ECC on the L0 (item 5) or sits beside it.
+
+## Sources
+
+- V1: Intel/Eventide/CPU/SolarEclipse, SunsetCove, LunarEclipse, Venusmont, Darkmont; Intel/Eventide hub.
+- V2: CACHES.md; FRANCIS-DECISIONS.md (CPU caches entry); cpu/architecture/solar-eclipse/v2-notes.md (I2, I3); sunset-cove/v2-notes.md (decode clusters, per-thread reservation); lunar-eclipse/v2-notes.md (ahead prediction); nodes/06E/DEC16.md; nodes/06E/LOW-VOLTAGE-0.2V.md (SRAM cells).

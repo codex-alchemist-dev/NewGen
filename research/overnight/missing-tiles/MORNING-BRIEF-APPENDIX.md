@@ -1007,3 +1007,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 278 (freshness pass, A3+MF1)
 - Nothing newer than Aug 2026. Added a supporting source: Mitra et al. with Google (arXiv 2508.01786, Aug 2025), "10x test escapes", which backs idle-only in-field tests. Unchanged at rank 9. See round278/310-FRESH-A3.md.
+
+## Round 279 (freshness pass, PW5+PH5; block summary)
+- PW5+PH5: new supporting source TI BQ41Z50/Z90 Dynamic Z-Track (Aug 2025), unchanged at rank 10.
+- Freshness pass r270-r279 complete: no re-scores, top 10 unchanged; three items gained supporting sources (ST4 BitLocker shipped, DBG1 MIPI Debug Over UCIe, A3 arXiv 2508.01786). See round279/312-FRESH-SUMMARY.md.

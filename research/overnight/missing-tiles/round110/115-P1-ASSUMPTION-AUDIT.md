@@ -41,3 +41,5 @@ Research only; everything here is proposed. Source: round5/14 (P1), round 33 (EC
 - Apple Platform Security, "Secure Enclave" (support.apple.com/guide/security/sec59b0b31ff).
 - Gueron, IACR ePrint 2016/204 (abstract).
 - Round 94 (Intel TDX doc 869103) for the ECC-bit MAC contrast.
+
+> **Update (round 164):** #5 area is checked. CAST AES-GCM at TSMC 7 nm is 27.6 k gates for 19.8 Gbps (F core). With the counter cache, P1 is ~0.01-0.05 mm², not 0.1-0.2. An F-class engine covers PSM traffic. See round164/169.

@@ -477,3 +477,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Siemens TNR/PR article: https://community.sw.siemens.com/articles/en_US/Knowledge/tone-to-noise-ratio-and-prominence-ratio (fetched; TNR >= 8 dB / PR >= 9 dB prominent at >= 1 kHz). G.
 - ECMA-418-1 3rd ed. Dec 2024 PDF: search result only (not fetched).
 - V1 Intel/Eventide/** fan-noise/Noctua/dBA grep: 0 hits; no Noctua page in repo.
+
+## r164 P1 second pass
+- CAST AES-GCM ASIC brief: https://www.cast-inc.com/pdfs/cast_aes-gcm-brief-asic.pdf (fetched; 7 nm: S 11.4 k gates 2.9 Gbps, F 27.6 k 19.8 Gbps, X 258 k 218 Gbps; pre-layout). G.
+- Gate-to-mm² factor ~0.085 µm²/GE (N7, 70 % util): A.

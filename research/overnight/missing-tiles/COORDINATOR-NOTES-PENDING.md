@@ -134,3 +134,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r162 A9 second pass: kept 0.9 / rank 13. The secure overlay indicator is grounded: the X230 LED bypass (2024) shows the problem and Apple's exclave overlay (2026) shows the fix. Proposed: PSM-signed camera firmware. An optional hard-cut switch is a possible Francis question, since it touches Ceraluminesium sealing. The display path must grant the PSM one overlay plane.
 
 - r163 TH4 second pass: kept at 0.85 / rank 14. Proposed control target: keep blade-pass tones non-prominent per ECMA-74/418-1 (TNR < 8 dB, PR < 9 dB at ≥1 kHz). The gain hinges on fan tonality, which gives Noctua lineage a concrete role (low-tonality blade design). The library scene keeps the conservative cap.
+
+- r164 P1 second pass: kept at 0.85 / rank 15. Area is corrected to ~0.01-0.05 mm² (CAST AES-GCM 7 nm: 27.6 k gates for 19.8 Gbps). One F-class engine covers PSM spills. The open question is still the MAC width (56-64 b recommended).

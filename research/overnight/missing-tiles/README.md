@@ -374,3 +374,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 163: TH4 second pass (round163/168-TH4-SECOND-PASS.md)
 - Kept at 0.85, rank 14. The tonal margin is re-anchored on the ECMA-74/418-1 prominence criteria (TNR < 8 dB, PR < 9 dB, measured against room + fan).
 - The gain now depends on the fan's own tonality. A low-tonality fan (Noctua lineage) brings back ~+29-45 % at 40 dBA; a typical blower stays at +16-29 %.
+
+## Round 164: P1 second pass (round164/169-P1-SECOND-PASS.md)
+- Kept at 0.85, rank 15. Area is checked against CAST AES-GCM synthesis: 27.6 k gates gives 19.8 Gbps at 7 nm. P1 is ~0.01-0.05 mm², not 0.1-0.2.
+- An F-class engine covers PSM traffic. The MAC-size question (56-64 b recommended) is unchanged.

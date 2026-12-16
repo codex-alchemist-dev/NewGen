@@ -1,5 +1,7 @@
 # Round 163: TH4 second pass (ambient-masked fan control via GNA)
 
+> **Update (round 218):** Third pass: laptop blower BPF ~2-9 kHz (strict 8 dB bar) vs dock fans ~120-300 Hz (looser bar). TH4's biggest win is on the VC-fin dock fans. Rank 14 unchanged (round218/238).
+
 Research only; everything here is proposed. Francis decides. TH4 is rank 14 (value 2.12, confidence 0.85, status N). It was first audited in r109 (round109/114), which found HP prior art (US 11,720,154), raised confidence from 0.8 to 0.85, and cut the 40 dBA gain to +16-29 % with a 3-6 dB tonal margin. I re-checked its numbers across r12, r33, r43 and r109.
 
 ## V1 check (first)

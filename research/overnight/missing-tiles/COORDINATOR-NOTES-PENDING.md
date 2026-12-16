@@ -242,3 +242,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r216 A2: real Panther Lake ships Intel ISH; A2 framed as its successor in the LP Island (extension, V1 doesn't name ISH). Rule: single signed firmware + HID-sensor interface.
 
 - r217 A9: requirement for the display pipeline (2DKR/Druid): PSM indicator plane is blended after all OS planes, top of order. Needs the display owner's agreement.
+
+- r218 TH4: proposed to apply ambient-masked fan control to the VC-fin dock fans first (low BPF, bigger gain); laptop figure unchanged.

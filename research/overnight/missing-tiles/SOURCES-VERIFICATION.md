@@ -678,3 +678,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 217 (A9 third pass)
 - Schneier, "Apple's Camera Indicator Lights" (2026-03-30), now fetched: https://www.schneier.com/blog/archives/2026/03/apples-camera-indicator-lights.html
+
+## Round 218 (TH4 third pass)
+- Notebookcheck, Noctua engineer on fan design limits (2025-08-05): https://www.notebookcheck.net/Noctua-s-attempt-to-make-the-perfect-fan-Noctua-engineer-outlines-limitations-in-current-fan-design.1078972.0.html

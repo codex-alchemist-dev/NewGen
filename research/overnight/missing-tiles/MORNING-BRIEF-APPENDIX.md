@@ -866,3 +866,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r216 summary r213-215 + A2 third pass (rank 12):** Intel still ships its Integrated Sensor Hub on Panther Lake (HP firmware upstreamed May 2026), so A2 is ISH lineage. New rule: one signed firmware with a HID-sensor interface, not per-OEM blobs. No rank change.
 
 - **r217 A9 third pass (rank 13):** Schneier (Mar 2026) endorses Apple's on-screen camera indicator but warns a simple one can be drawn over. New requirement: the PSM-owned indicator plane is blended last, above every OS plane. No rank change.
+
+- **r218 TH4 third pass (rank 14):** laptop blowers whine at ~2-9 kHz (strict prominence bar); dock fans at ~120-300 Hz (looser bar). TH4 should go on the VC-fin dock fans first. No rank change.

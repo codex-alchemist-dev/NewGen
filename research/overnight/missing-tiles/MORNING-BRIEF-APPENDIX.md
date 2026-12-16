@@ -956,3 +956,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 261 (reconciliation ST3, P2, PH2, PH3+TH3, ST1b)
 - No re-scores. P2 needs area, so it is a Francis question. PH2 now signs with the approved 14A-E TPM 2.0 v1.85 PQC keys. ST1b stays new because the kept decompressor lives only on Elementalist tiles. Top 10 unchanged. See round261/294-RECONCILE-r21-25.md.
+
+## Round 262 (reconciliation D4, B5, C9=W1, R1, C1)
+- No re-scores. B5 (iSIM) uses PSM area, so it joins the Francis list with P1, P2 and ST4+ST5. C1 now builds on both kept XMX5 paged FP4 KV and the kept Kache IGZO tiers. Top 10 unchanged. See round262/295-RECONCILE-r26-30.md.

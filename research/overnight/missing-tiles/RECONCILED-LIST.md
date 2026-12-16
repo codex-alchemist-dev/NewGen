@@ -29,3 +29,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 23 | PH2 | V1 Boot Guard/Secure Boot; approved 14A-E TPM 2.0 v1.85 PQC | Inline storage hashing feeding the kept chain | none |
 | 24 | PH3+TH3 | Island Sense Mesh (die); HWTD Tj 105 C | Chassis skin sensors + skin model in HWTD | none |
 | 25 | ST1b | Kept Elementalist game-compression engine | Same engine IP on Druid-only SKUs | none |
+| 26 | D4 | Puretone; kept display tile | Whole item (luma-only, opt-in) | none |
+| 27 | B5 | Kept PSM Pluton 2.1 + EGP | Whole item; PSM area -> Francis question | none |
+| 28 | C9=W1 | Merged into tile-tech W1 | n/a | n/a |
+| 29 | R1 | V1 Killer S1, LP Island, HWTD telemetry | Radio-awake hint | none |
+| 30 | C1(+H4) | Kept XMX5 paged FP4 KV; kept Kache SRAM + IGZO tiers | Eviction + placement policy on both | none |

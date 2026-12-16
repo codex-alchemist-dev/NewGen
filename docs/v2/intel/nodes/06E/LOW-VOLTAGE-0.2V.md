@@ -28,6 +28,17 @@ Scope: the 0.2 V Inversa floor (DEC16.md, call 1). Docs only. Every item below i
 - **Both rails are fully dynamic.** The rail-to-logic level shifting is the new cost.
 - **Closed (Dec 16, pending a layout):** the cells are fixed as two stated sizes. See section below.
 
+## Post-lock change: Vmin Ladder and Heat-Aware Refresh Ladder (Francis, card, Dec 16 19:08 PH)
+
+Approved on a card by Francis after the 06E lock. Logged in DECISIONS.md and FRANCIS-DECISIONS.md.
+
+- **Vmin Ladder.** Hot arrays on the 0.2 V assist cells step through 0.20, 0.25 and 0.30 V per island. Island Sense Mesh's variation sensors choose the step. Large arrays stay on the 0.45 V rail as decided. 0.2 V becomes a per-island target, not a cell-level promise.
+- **Gate (internal):** a Monte Carlo Vmin run at ±3σ on the 06E corners, with the assist cell, before any page states 0.2 V for SRAM.
+- **Heat-Aware Refresh Ladder.** The IGZO refresh interval is set from measured temperature. Clean Kache lines are dropped and re-fetched above a threshold. Dirty lines get a shorter refresh. Cross-reference: the overnight temperature-binned refresh and correcting scrub (tile-tech research).
+- **Sensor cost (shared with HWTD telemetry, Francis Dec 16 11:08 UTC):** the Island Sense Mesh sensors that feed both ladders also feed HWTD. Francis wants dense sensing everywhere for HWTD regardless, so the sensor cost is booked as shared HWTD telemetry, not as ladder overhead. Cross-reference for the future HWTD topic. HWTD is not designed here.
+- **Gate (internal):** a retention measurement at 85 to 105 °C must exist before any hot retention figure is used.
+- **Retention figures for citation.** (a) imec IGZO 2T0C single device: above 10³ s at room temperature. (b) Science Advances, May 2025 (DOI 10.1126/sciadv.adu4323): an 8×8 3D-stacked IGZO 2T0C array, 3-bit, above 100 s at room temperature, about 3% attenuation, gate lengths 270 nm (read) and 180 nm (write). (c) An 85 °C figure from an optimized-IGZO abstract (10 ks at RT, 7 ks at 85 °C) is **unverified**: the paper could not be opened, so it is not cited as fact.
+
 ## SRAM cell sizes (closed, pending a layout)
 
 Two cells, both stated (Francis, card, Dec 16):

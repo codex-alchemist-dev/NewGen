@@ -27,17 +27,22 @@ Sum: 1.2 FIT. [C]
 
 ## Fixes included
 
+0. **Back-bias re-tune (first fix, Francis card Dec 16 20:05 PH, "Both").** A thin buried bias layer sits under each island, like 04A's dynamic back gate. When an island ages, its threshold is re-tuned through the bias. The re-tune runs before any other step.
+   - Targets the threshold drift behind SRAM Vmin drift. It does not correct the Inversa C_fe/C_ox match, which is a separate mechanism.
+   - Open: the bias layer's cost, and its effect on standby leakage. At the 44 mV/dec swing in ELECTRICAL.md §2, a 100 mV bias shift moves Ioff by about 10^(0.1/0.0444) ≈ 180× [C, from A]. The bias range must be bounded to keep standby leakage inside the ≤1 pA/µm figure.
 1. **In-poor IGZO channel** for the Kache 2T0C tiers. Read: arXiv 2412.07362 reports no detectable hydrogen-induced PBTI shift at 125 °C in the best case for ≤17% In. The 40% In channel degrades. Not measured on DRAM-relevant devices.
-2. **Vmin-drift ladder step.** The per-island Vmin Ladder steps up over life as aging readout shows drift. Read: a 2026 NBTI/HCD model (28 nm) shows read static noise margin falling 18% over 3,000 s in simulation. No lifetime Vmin number is sourced.
+2. **Vmin-drift ladder step (fallback).** Used only when back-bias re-tuning runs out of range. The per-island Vmin Ladder steps up over life as aging readout shows drift. Read: a 2026 NBTI/HCD model (28 nm) shows read static noise margin falling 18% over 3,000 s in simulation. No lifetime Vmin number is sourced.
 
 ## Zero runtime cost
 
 - **Idle self-healing.** BTI recovery runs in idle states. Idle time is not on the performance path. [design]
+- **Back-bias re-tune.** Runs in idle or sleep states. Whether it can run without a performance cost during activity is open.
 - **Ageing monitors.** Island Sense Mesh readings feed HWTD and the ladders. Their sensor cost is booked as shared HWTD telemetry (Francis, Dec 16 11:08 UTC), not as ladder overhead.
 - **Fencing.** HWTD fences a unit only on a real failure. Twins and replaceable tiles apply to edge choke points, not to 06E compute or memory.
 
 ## Open items (internal)
 
+- **Back-bias re-tune range and leakage cost** (above): open. The bias layer's area and cost are not sized.
 - **The zero-cost claim and the ladder step do not fully agree.** Moving an island from 0.20 V to 0.30 V raises its energy per switch by (0.30/0.20)² = **2.25×** [C]. A step-up therefore costs energy on that island. The zero-cost claim holds only if steps are rare (aged islands only) or if the margin is set at design time. Francis to confirm which.
 - **Ageing rates are not measured.** No source gives a 30-year drift number for the Inversa match, SRAM Vmin, or IGZO Vth at 105 °C Tj. The shares above are allocations, not results.
 - **FIT data** does not exist yet for any of these mechanisms. The ≤ 3.8 FIT check is not yet possible.
@@ -47,6 +52,7 @@ Sum: 1.2 FIT. [C]
 
 ## Sources
 
+- Back-bias re-tune: Francis card (Dec 16 20:05 PH) picked "Both". The 04A dynamic back gate is the reference, per coordinator; not re-read here.
 - Khakimov et al., Nanomaterials, 2022 (PMC9459922). HZO wake-up, fatigue and retention on TiN and Ru electrodes. **Read.**
 - Kho and Ahn, 2025 (RSC, Lorentz-tail HZO). 93% retention after 10.8 years equivalent at 85 °C, under an assumed 1.0 eV activation energy. The paper is inconsistent on its cycle count (10⁵ vs 10⁷). **Read.**
 - arXiv 2412.07362, "In-poor IGZO." **Read.**

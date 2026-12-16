@@ -1,5 +1,7 @@
 # Round 166: PH1-Z second pass (sleep refresh with 06E-M ZAM)
 
+> **Update (round 223):** Third pass: LPDDR6 splits and lowers VDD2 (plus DVFSL, partial self refresh), i.e. JEDEC attacks the SR floor too. Proposed: separate ZAM periphery sleep rail on the 06E base die, stacks never gated. F still A. Rank 20 unchanged (round223/245).
+
 Research only; everything here is proposed. Francis decides. PH1-Z was rank 16 (value 2.10, confidence 0.7, status E). It extends tile-tech C18/C29/C65 and the kept 06E-M ZAM cells. It was first audited in r114 (round114/119), which split the 10× into two parts: low-temperature refresh scaling and RAIDR-class binning. I re-checked its numbers across r7, r14 (floorplan 0.161 W/stack), r20, r31, r86 and r114.
 
 ## V1 and kept-decision check (first)

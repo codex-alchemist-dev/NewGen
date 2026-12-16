@@ -696,3 +696,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 222 (CAM3-4 third pass)
 - Sony Xperia 1 VIII help guide (PDF, text-searched): https://helpguide.sony.net/mobile/xperia-1m8/v1/en/print.pdf
+
+## Round 223 (PH1-Z third pass)
+- JEDEC LPDDR6 release (Business Wire, 2025-07-09): https://www.businesswire.com/news/home/20250709315796/en/JEDEC-Releases-New-LPDDR6-Standard-to-Enhance-Mobile-and-AI-Memory-Performance

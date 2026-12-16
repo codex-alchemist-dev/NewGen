@@ -532,3 +532,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r221 AUD2 third pass (rank 17):** Cirrus Logic, like TI, claims "more bass and output" from speaker protection without a number; the +3-6 dB stays an assumption for B&O to measure. No rank change.
 
 - **r222 summary r219-221 + CAM3-4 third pass (rank 19):** Sony's 2026 Xperia 1 VIII still has no S-Log (help guide: S-Cinetone for mobile only), so CAM3's "S-Log3 where Sony's phone has none" pitch holds. No rank change.
+
+- **r223 PH1-Z third pass (rank 20):** LPDDR6 splits and lowers VDD2 to cut the self-refresh floor. Proposed: a separate ZAM periphery sleep rail on the 06E base die (stacks never gated). No rank change.

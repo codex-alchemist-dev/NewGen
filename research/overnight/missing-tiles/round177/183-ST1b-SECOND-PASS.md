@@ -1,5 +1,7 @@
 # Round 177: ST1b second pass (decoder IP for the 97 Druid-only SKUs)
 
+> **Update (round 228):** Third pass: DirectStorage 1.4 (Mar 2026) adds Zstd (≤256 KB chunks) + GACL (up to +50 % ratio, BC1/3/4/5 un-shuffle), CPU/GPU tiers only. ST1b exposed as Druid's "GPU path" by the driver. Rank 25 unchanged (round228/252).
+
 Research only; everything here is proposed. Francis decides. ST1b is rank 25 (value 1.33, status N). It is what remains of ST1 after the P2P NVMe/UFS → GPU-queue path merged into tile-tech IO4 (r41). It reuses the kept Elementalist V2 decoder cores (GDeflate/Zstd/LZ4 + GACL, read-only v2-docs game-compression.md) on the 97 SKUs that list only Arc Druid + 2DKanvas.
 
 First audit: r121 (round121/126), which grounded the item on the PS5 Kraken and Xbox decoders. Numbers were re-checked across r10, r19, r41 and r121. This is Question 10 in round 37, still open. Druid is context only.

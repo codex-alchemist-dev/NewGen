@@ -713,3 +713,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 227 (PH3+TH3 third pass)
 - SL Power / Advanced Energy, "Maximum allowable temperature" app note (PDF, text-searched; IEC 60601-1 Tables 23/24): https://www.advancedenergy.com/getmedia/8544158d-181a-4083-814e-90ffb75cf298/an_maximum_allowable_temperature.pdf
 - Advanced Energy blog (62368-1 2nd Ed. table 38, image only): https://www.advancedenergy.com/en-us/about/news/blog/design-considerations-for-maximum-temperature-per-iec-safety-standards/
+
+## Round 228 (ST1b third pass)
+- Microsoft DirectX blog, DirectStorage 1.4 adds Zstandard (2026-03-11): https://devblogs.microsoft.com/directx/directstorage-1-4-release-adds-support-for-zstandard/

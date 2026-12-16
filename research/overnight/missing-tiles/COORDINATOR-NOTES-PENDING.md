@@ -262,3 +262,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r226 PH2: no change.
 
 - r227 PH3+TH3: skin targets: 43 °C design (IEC 60601-1 basis) / 48 °C compliance (IEC 62368-1 TS1).
+
+- r228 ST1b: DirectStorage 1.4 (Zstd + GACL) matches the kept Elementalist decoder set; relevant to the Intel graphics driver V2 thread (decoder exposed as the GPU decompression path).

@@ -53,3 +53,9 @@ Relayed by the coordinator. Cross-reference only: ZAM's own V2 topic designs ZAM
 - **Power-down states:** ZAM gets active power-down states.
 - **Why:** the overnight research says V1's 0.5 W Supersaver floor needs both. The coordinator's figure for ZAM idle today is about 6.4 W, mostly refresh. That figure is from the coordinator and is not re-derived here.
 - **Cross-reference:** ZAM's V2 topic (not yet started) owns the ZAM design.
+
+## 6. SRAM cells: closed (Francis, card, Dec 16), pending a layout
+
+- **Signature cell:** 0.010 µm² per bit, on the 0.45 V rail for large arrays. Density about 9.2×. Planning number with per-column assist: 0.0102 to 0.0105 µm².
+- **Assist cell (8T-style):** about 0.013 to 0.014 µm² per bit, for small hot arrays (L0, register files) at 0.2 V with logic.
+- Both figures are pending a layout. Details and basis: LOW-VOLTAGE-0.2V.md, "SRAM cell sizes".

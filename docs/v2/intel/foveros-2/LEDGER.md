@@ -29,8 +29,8 @@ Alternative for 512 G: split into four 128 G wide-slow lanes, holding the serial
 - Splitting is spatial reuse: each branch feeds its own modulator and carries independent data. Ideal split loss is power division only; excess loss and receiver sensitivity are not yet checked.
 - Bits per comb at full fan-out is about 1 Pbps in every column (89 × 10 mW ÷ 0.9 fJ). So 1 Pbps needs at least 2 combs (margin for LO lines and loss).
 - Fixed overhead per comb: 0.4 W (paper's 1.31 W less about 0.9 W of light, at its 3.3 Tb/s test load). Uncooled removes some TEC, so 0.4 W is a ceiling for the design point. Two combs: 0.8 fJ/bit. All-in laser 1.7 fJ/bit.
-- Upper bracket: if the whole 1.3 W per comb were overhead, all-in would be 0.9 + 2.6 = 3.5 fJ/bit. This is not the design point.
-- Sensitivity: at fan-out 4 per line (512 G), a comb carries about 0.18 Pbps, so 6 combs for 1 Pbps. All-in about 3.3 (overhead 0.4 W each) to 8.7 fJ/bit (1.3 W each).
+- Upper bracket: both combs run at full 1.3 W each (light included), 2.6 W ÷ 1 Pbps = 2.6 fJ/bit all-in. Not the design point.
+- Sensitivity: at fan-out 4 per line (512 G), a comb carries about 0.18 Pbps, so 6 combs for 1 Pbps. All-in about 3.3 (0.9 light + 6 × 0.4 W overhead) to 7.8 fJ/bit (6 × 1.3 W, full power).
 - Not checked: splitter excess loss (a 350-way tree at 32 G is about 25 dB before excess); receiver sensitivity; LO comb lines, which take part of the 89. Trim and LO-share lines are separate.
 
 ## Comparison: PAM-8 coherent (earlier coordinator figure)
@@ -73,7 +73,7 @@ The earlier modulator line of 1.9 fJ/bit (and the 5.0 total built on it) assumed
 2. **BTO at operating temperature.** BTO's Curie temperature is near 120 °C, and r falls as it approaches it. The demo spec is recorded at 0.5 V, which needs the photonic edge to run cool (PROPOSED item 11). The hot-edge row (about 2.3 with drive chain, internal) assumes r halves at 100 °C. That is an assumption; the r(T) curve was not read.
 3. **Comb wall-plug at 90–100 °C.** Proposal PROPOSED item 11: if WPE falls from 30% to about 20% when hot, the laser term rises 1.5×, 32 G total +0.4.
 4. **Serialiser and clock slope.** 512 G on one serialiser is about 9.2 with the all-in laser line. A wide-slow split (four 128 G lanes) gives about 5.2.
-4a. **Comb overhead.** Fixed comb overhead is 0.8 fJ/bit at 2 combs (0.4 W each). At 1.3 W per comb the all-in laser line rises to 3.5 and the 512 G total to about 11.0, over 10. Fan-out and comb count drive this line; see Laser fan-out.
+4a. **Comb overhead.** Fixed comb overhead is 0.8 fJ/bit at 2 combs (0.4 W each). At full 1.3 W per comb the all-in laser line rises to 2.6 and the 512 G total to about 10.1, just over 10. Fan-out and comb count drive this line; see Laser fan-out.
 5. **Front end.** The receiverless 0.4 line is a placeholder for a coherent front end. Unverified.
 
 ## Totals with the demo modulator (fJ/bit)

@@ -179,3 +179,20 @@ Francis chose "Two builds" on a card. This replaces the PROPOSED entry above.
 - Same ISA and microarchitecture in both builds. Only the thread state and register files differ.
 - Precedent: IBM POWER9 ships SMT4 and SMT8 variants of one core. AMD Zen 4 and Zen 4c are one architecture in two configurations.
 - Still open: the SMT4 build's second L0 read port (H6) is a DP proposal, not part of this decision.
+
+## DECIDED: ISA baseline for every Eventide core (Francis, Dec 16 20:53 UTC, relayed by coordinator)
+
+Francis: "Also all the cores should probably have APX, and the latest Nova lake shit." Recorded as decided: every Eventide core gets the Nova Lake ISA baseline, **APX plus AVX10.2 with full 512-bit vectors**. Applies to both Sunset Cove builds (4T and 2T).
+
+**What V1 already has on Sunset Cove (checked):**
+- V1 page feature list: AVX-512, AMX, VNNI2, CET, ENQCMD, TSX-NI, CLDEMOTE.
+- V1 SKU pages (X9-599HKX): AVX2, AVX-512 (UHP/DP only), AMX-Tile, AMX-INT8, AMX-BF16, AES-NI, SHA-NI.
+- So V1 already has AVX-512 and AMX on DP. V1 has **no APX and no AVX10.2** on any Sunset Cove page.
+
+**Gap the decision adds:** APX and AVX10.2 are new on Sunset Cove. Nothing is removed.
+
+**Checks against the outside world:**
+- Intel confirmed AVX10.2 and APX support for Nova Lake (TechPowerUp, Nov 13 2025; Phoronix). Source: https://www.techpowerup.com/342881/intel-officially-confirms-avx10-2-and-apx-support-in-nova-lake
+- Conflicting reports to resolve before the page: a Tom's Hardware item reports Linux kernel patches for native 512-bit execution on both P-cores and E-cores, and a Guru3D item reports a compiler leak suggesting no AVX-512 on Nova Lake. Whether "full 512-bit on every core" holds is not confirmed by Intel's own statement, which says AVX10.2 with 512-bit support. Flag for coordinator.
+
+**V1 inconsistency, recorded (not resolved here):** the X9 SKU line says "AVX-512 (UHP/DP only)", but the Venusmont page says it "retains full-width AVX-512 and VNNI2". The Venusmont thread owns this.

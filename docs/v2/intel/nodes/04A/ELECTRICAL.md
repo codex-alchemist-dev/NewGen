@@ -71,7 +71,7 @@ Wire and via values for global and via layers are not in the docs and are not in
 
 Relative droop for fixed tile power P and PDN resistance R is **d = P·R / V²**. Equal power and equal R give a relative droop that scales with 1/V².
 
-Budget requirement: relative droop at least 2× better than a 0.7 V node.
+Reference only: the "2× better than a 0.7 V node" comparison is a coordinator working target, not a spec. Treat the table as a sizing guide.
 
 | Ladder rung | Droop penalty vs 0.7 V node (same P, R) | PDN R must be at most | Equivalent reduction |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Budget requirement: relative droop at least 2× better than a 0.7 V node.
 | 0.30 V | 5.4× | 0.092 × 0.7 V-node R | 10.9× lower |
 | 0.35 V | 4.0× | 0.125 × 0.7 V-node R | 8.0× lower |
 
-Taking the 0.7 V-node reference as frontside M0 at 656 Ω/µm, the 0.25 V rung needs a PDN of about **42 Ω/µm equivalent**. The backside rails above reach that only with about 100 × 100 nm cross-section at ρ 40 µΩ·cm, which is an assumption and not a demonstrated rail. **Not yet met as a figure.** What it takes: rails at the 150–200 nm scale or better ρ, plus the diamond-spread power taps and the Vmin ladder cutting the active island count so that P per island falls.
+Taking the 0.7 V-node reference as frontside M0 at 656 Ω/µm, the 0.25 V rung needs a PDN of about **42 Ω/µm equivalent**. The backside rails above reach that only with about 100 × 100 nm cross-section at ρ 40 µΩ·cm, which is an assumption and not a demonstrated rail. **Not yet met as a figure.** Closers, in order of expected impact: (1) wider backside rails at the 150–200 nm scale or lower ρ; (2) diamond-spread power taps; (3) the Vmin ladder cutting active islands so P per island falls; (4) per-island on-package regulation (overnight research), which shortens the current path from regulator to island.
 
 ## 85 °C note
 
@@ -91,4 +91,5 @@ At 85 °C the subthreshold swing scales with T (about ×1.2) and Vt drops. Using
 - Global metal and via R, backside via R: not in docs.
 - Ru backside R: not in docs.
 - 85 °C Ioff from a device model: not in docs.
-- Decision needed: the 1 pA/µm target against the 0.25 V floor (see device point 1).
+- Decision needed: the 1 pA/µm target against the 0.25 V floor (see device point 1). Open card with Francis. Options under consideration: dynamic back-gate Vt on the 2D channel via the backside layers, dual-Vt, or a higher floor.
+- Status: PR 284 held by coordinator; not to be merged until the Ioff card resolves.

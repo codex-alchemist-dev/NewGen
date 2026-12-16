@@ -46,6 +46,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 20 cross-mode table** (dossiers/R20-round20.md, C79): one route per V1 X9 power figure. 0.8 W: R4-4 + R15-1 + IPU/LPNPU. 5.7 W: R10-1 + R13. 55 W: bypass + R10-1. 2 kW: IVR + F1 + retention. F1 and the IVR-with-bypass are needed at both ends.
 
+**Round 21 director standby** (dossiers/R21-round21.md, C80): R15-1 as sized (31-50 mW) is 3-5× a phone's whole 10 mW Connected Standby. R21-1 director deep sleep (NV flops + µW wake controller) brings it to ~33 µW.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -100,6 +102,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 | R15-1 | HWTD | Event-driven root director: directors clock-gated between events (0.6% busy at light load), others in retention; V1 2-3 W -> root 31-50 mW, root + tile director 60-100 mW; wake <2 ns | Builds on decided director cores; V1 TD '~2-3W Typical' is the baseline | G/S | C73 | battery |
 | R18-1 | GNA 5.0 | VAD-gated mic array: 1 low-power mic + analog VAD, others wake in ms with 200 ms pre-roll; 2.4 → 0.26 mW | Extends V1 GNA (V1 has no mic-array power policy) | G | C76 | battery |
 | R18-2 | Kache + HWTD | Schedule-Ahead Warmup: director streams the next thread's working set into Kache hot tier before the switch (51-205 µs stall → 1-4 µs) | Extends V1 TD + Kache | G/S | C76 | both |
+| R21-1 | HWTD | Director deep sleep: when nothing is runnable, director state in 06E FE NV flops, core off, µW wake controller (RTC + IRQ) wakes it in ~1-10 µs; ~33 µW avg (0.3% of phone PH1 10 mW); X9 lid-closed root 31-50 → ~0.03 mW | Policy on decided director cores; below R15-1 | G/S | C80 | battery |
 | (R18-3) | Druid | CONTEXT ONLY, not a proposal (Druid design is Francis's): Snapshot Resume to weigh under question 9. Power-cut with context in Kache IGZO, resume 0.07-0.27 ms; refresh while cut 0.05-0.64 mW at 1/s (IGZO holds ~s) | Context for hub '3W floor' vs TD 'power-cut' | S | C76 | battery |
 | X1–X5 | XeSS | Refresh-locked gen; input-warped gen; Ray Regeneration; linear 6-primary; foveation-aware | Extends V1 XeSS 5 / XeLL | S | analytic | both |
 | N1 | LPNPU | CIM Weight Banks (the mechanism behind V1's 63 TOPS/W) | Explains V1 number | G/S | C27 | battery |

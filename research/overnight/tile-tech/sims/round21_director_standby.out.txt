@@ -1,0 +1,7 @@
+R15-1 root as sized for X9 light load: 31-50 mW = 3-5x the whole PH1 10 mW standby
+  wake source modem DRX 1.28 s: 0.78 uW
+  wake source A2 batches (r43) ~4/s: 2.00 uW
+  wake source push notifications 12/h: 0.07 uW
+R21-1 director deep sleep avg: 33 uW = 0.3% of PH1
+Wake from NV-flop retention: power-up + restore ~1-10 us (A). <100 ns decisions apply once awake; in standby nothing is latency-critical (A2/GNA buffer events).
+X9 lid-closed Supersaver (nothing running): R15-1 31-50 mW -> R21-1 ~0.03 mW for the root

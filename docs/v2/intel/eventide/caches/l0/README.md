@@ -49,9 +49,9 @@ Each decode cluster gets its own L0 bank, so the L0 scales with the cluster coun
 ## Open items for the coordinator
 
 - Hit latency of the 96 KB and 128 KB L0 at 10 GHz, in cycles. V1 says "near-zero additional latency"; the number is not stated.
-- Cell and periphery area for the 04A L0 (blocked on the 04A SRAM cell size).
+- Cell and periphery area for the 04A L0 (the 04A SRAM cell size stays open, so no area figure is stated).
+- Hit latency and bank count per core follow from the decode widths: Solar Eclipse 8 (4×2 clusters), Sunset Cove V1 10 → V2 16 (4×4 clusters, decided).
 - Whether clean-copy repair replaces ECC on the L0 (item 5) or sits beside it.
-- Sunset Cove decode width: V1 says 10-wide; the Sunset Cove V2 notes carry 4×4 clusters (16-wide, 8 per thread). The L0 bank count depends on which one stands.
 
 ## Sources
 

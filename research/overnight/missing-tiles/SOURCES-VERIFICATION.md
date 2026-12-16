@@ -258,3 +258,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Wikipedia, Intel Display Power Saving Technology: https://en.wikipedia.org/wiki/Intel_Display_Power_Saving_Technology (title/summary only)
 - Dell KB 000135009, LCD brightness constantly changing with Intel Display Power Setting: https://www.dell.com/support/kbdoc/en-us/000135009 (title only)
 - V1: Intel/Eventide/GPU/Elementalist VRS 3.0 "Saliency- and motion-aware" (LPNPU)
+
+## Round 123 (C1+H4)
+- Taming the Fragility of KV Cache Eviction in LLM Inference: https://arxiv.org/abs/2510.13334 (abstract fetched: 20 % budget, DefensiveKV 2.3x / 4.3x lower quality loss vs strongest baseline)
+- Hold Onto That Thought: Assessing KV Cache Compression On Reasoning: https://arxiv.org/html/2512.12008v1 (title only)
+- No Token Left Behind (MiKV): https://arxiv.org/pdf/2402.18096 (title only)
+- V1 grep: no KV mechanism; Tile/HNPU "full context windows"; no Kache TB/s

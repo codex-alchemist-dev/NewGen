@@ -42,7 +42,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 ## Dec 16 20:42 PH: operating range for all four nodes (Francis picked on a card, relayed by coordinator 12:42 UTC)
 
-- **−40 to 125 °C Tj, auto grade.** 125 °C is the rated maximum. The 30-year life is quoted on the mission profile.
+- **External −55 to 125 °C, auto and space grade (refined 12:43 UTC).** The self-heating limit is Tj ≤ 105 °C, enforced by HWTD thermal control. The 30-year life is quoted on the mission profile.
 - **Cold:** forward bias from the buried bias layer, set by the per-island temperature sensors, compensates the threshold rise.
 - **Hot:** reverse bias plus the Vmin Ladder; the IGZO refresh ladder rises when hot. The 85 to 125 °C retention measurement stays an open gate.
 - Detail: nodes/06E/ELECTRICAL.md §7d.

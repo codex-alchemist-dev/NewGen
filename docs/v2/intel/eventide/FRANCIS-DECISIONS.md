@@ -117,3 +117,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 20:42 PH: operating range −40 to 125 °C, auto grade, all four nodes (Francis card, relayed by coordinator)
 
 - **Operating range for all four nodes, FOveros 2.0 included: −40 to 125 °C junction, auto grade.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N9. The photonic layer's BTO, comb, athermal ring and Sb₂Se₃ trim parts are listed as open in docs/v2/intel/foveros-2/OPERATING-RANGE.md. The older 0 to 105 °C lines are not yet updated.
+
+## Dec 16 12:43 UTC: operating range refinement (Francis, relayed by coordinator)
+
+- **Self-heating limit Tj ≤ 105 °C, enforced by HWTD thermal control. External environment drives the junction across −55 °C to 125 °C (space-grade cold end, auto and space hot end).** The photonics must work across that full span. Logged as DECISIONS N9. Trim range to −55 °C is open (OPERATING-RANGE.md).

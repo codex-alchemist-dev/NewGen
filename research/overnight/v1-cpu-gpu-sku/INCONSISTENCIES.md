@@ -308,3 +308,5 @@ These IDs are strengths, data points, pointers or Backed items. They are defined
 | ID | Conflict | Side 1 | Side 2 | Note |
 |---|---|---|---|---|
 | NC-6 | FOveros spelling on one SKU row | SKU row "Bond to Klangkerne": "Foveros 2.0 hybrid bond · 0.4µm pitch" | every other V1 mention: "FOveros 2.0" (FiberOptic-VEROS) | names only; FOveros 2.0 is the V1 name |
+| NC-7 | i500 HDR via a missing block | i500 SKU "HDR Support: … Dolby Vision 2 (via BionzXR tone-mapping)" | same page "QuickSync BionzXR Cores: Not present" | decisions/Q4 |
+| NC-8 | i500 Wake on Voice | i500 SKU "Wake on Voice: Yes (LPNPU-powered; always-on)" | family page "No NPU — HNPU and LPNPU both disabled" | decisions/Q4 |

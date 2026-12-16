@@ -1,0 +1,91 @@
+# Venusmont 4 (SPE) V2 notes
+
+Status: first batch and the locked-node area redo done (Dec 16 2026). Coordinator approved P1–P4 and the merge after the redo. Nothing here is a page plan.
+V1 source: `Intel/Eventide/CPU/Venusmont/index.html` (main). Overview card: `Intel/Eventide/index.html` (Venusmont card).
+
+## V1 framing (verbatim)
+
+- Headline: "VENUS / MONT"
+- Subhead: "Nine cores fit where one used to stand."
+- Section label: "Design Philosophy · Density as a Superpower"; heading: "The Server Farm in Your Chassis"
+- Section label: "Die Area Comparison · 9× Density Visualized"; heading: "Same Area. 9× Cores."
+- Section label: "Pipeline Architecture · 4-Wide, Area-Optimized"; heading: "Narrow. Dense. Massively Parallel."
+- Badges: "Intel 04A · 0.4nm-class GAA", "9× Core Density per UHP Area", "288+ Cores in X500 SKU", "AVX-512 + VNNI2 Full Width", "4-Wide Decode · Area-Optimized", "No P-SMT · No V8 HyperBOOST"
+- Stat cells: "9×" Cores Per UHP Area; "288+" Max Cores in X500; "+320%" Core Density vs PTL E-Core; "+280%" MT Throughput vs PTL.
+- Gen-on-gen block (vs Panther Lake E-Core): Core density +320%; MT throughput +280%; Perf/W (parallel) +38%; Max thread count +900%+.
+- Feature titles: "Fine Power Gating", "Full-Width AVX-512", "9-SPE Cluster L2", "TD Class 3 Dispatch", "Scientific Simulation", "3D Rendering", "AI Data Preprocessing", "Parallel Compilation".
+- Closing line of the design section: "Venusmont is deeply aware of its domain."
+- Disclaimer in the page: "Illustrative scaling curves — not claimed benchmark results".
+
+Name conflict (V1 uses three forms): subhead "Spammable Performance E-Core"; spec "SPE — Spammable E-Core"; overview card "SPammable E-Core". Open for the coordinator.
+
+## V1 facts (for reference)
+
+- Clocks: base 1.8 GHz, max turbo 3.6 GHz. SMT none. Decode 4-wide. Thread Director class 3 ("Parallel Density").
+- Caches: L0 24 KB per core; 9-SPE cluster L1 128 KB; cluster L2 2 MB; compute-tile L3 12 MB (48 MB across 4 tiles, superseded, see below); Kache Kore 4 GB bLLC.
+- 288+ cores in X500 = 4 compute tiles. Derived: 72 cores per tile = 8 nine-core clusters per tile (V1 never states this).
+- Power: per-core gate, under 1 ns transition, sub-µW idle (V1).
+- Area basis: 9 SPE in the area of one UHP core (about 0.84 mm² per the overnight research, `docs/v2/...` Solar Eclipse basis).
+
+## Kept (decided items that apply to Venusmont 4)
+
+- 04A locked (Dec 16). Changes need Francis's go-ahead. Node heroes approved (04A: "The world's first process node below half a nanometre.").
+- Kache: SRAM hot tier on 04A, IGZO capacity on 06E; Kache stays central. Venusmont's L4 path touches the 04A hot tier.
+- L3 24 MB per compute tile (X9 = 96 MB). V1's 12 MB per tile is superseded. Per-core L3 share rises from about 167 KB to about 333 KB at 288 cores.
+- HWTD = scalable director cores. Cluster scheduling stays with HWTD.
+- Power fully dynamic; every chip idles below 1 W. Per-core fine gating (V1) stays.
+- Reliability rule: nothing that costs performance, efficiency or meaningful area.
+- Sensors everywhere, with the sensing cost shared as HWTD telemetry (Francis, Dec 16).
+- Per-island regulators and thick backside rails on 04A (Dec 16 card). The Vmin Ladder on 04A is 0.25/0.30/0.35 V (Dec 16 post-lock change).
+- Operating range: external −55 to 125 °C, self-heating Tj ≤ 105 °C enforced by HWTD.
+
+## Proposed (awaiting coordinator checks)
+
+P1. **Cluster as power island.** Each 9-SPE cluster is one island for the 04A per-island regulators and Vmin Ladder. Estimated about 32 islands per X9 (derived). Area: regulator per island is decided under 04A; the coordinator still needs its area figure for the 9-core island.
+
+P2. **Telemetry per cluster.** One HWTD counter block per 9-core cluster (IPC, stall class, L2 miss, gate state) instead of per core. Meets the sensors-everywhere approval at lower sensor area than per-core counters. Area: negligible per the coordinator (counter block per cluster).
+
+P3. **Idle-core self-test.** Gated SPE cores run BIST and ageing checks during idle windows. V1 says most of a 200+ core population is idle at any time, so the test runs with no performance cost. Results feed HWTD (reliability rule). Area: negligible per the coordinator (BIST wrapper).
+
+P4. **Hot-spot spreading.** Above a temperature threshold only, HWTD spreads Class-3 work across clusters to avoid one hot cluster. Below the threshold behaviour is unchanged. Trade-off: cluster L2 locality falls while spreading is active.
+
+### Bold throughput-per-area proposals (coordinator request)
+
+B1. **Cluster L2 on the 06E base die.** The 2 MB cluster L2 sits on the 06E SRAM base under the 04A logic die (cross-node Foveros base). Gain: about 0.23 mm² of 04A area per cluster freed, about 0.025 mm² per core, which the logic budget can use. Cost: L2 hits cross the vertical link, so L2 latency rises by the link hop. Latency number not sourced yet. Precedent: AMD 3D V-Cache (SRAM die bonded under logic); Intel Foveros base-die concept in the node docs.
+
+B2. **AVX-512 upper-lane power gating in SPE cores.** The wide units gate when a core runs no vector code and wake on the first vector op. Gain: AVX-512 leakage leaves idle and scalar-heavy cores, which fits the sub-µW idle goal. Cost: a warm-up delay on the first vector op after a gated period. Precedent: Skylake-SP AVX-512 power gating with a warm-up period of roughly 10 µs (Intel public documentation, to verify). The V1 claim of full-width AVX-512 per core stays.
+
+B3. **Cluster sleep with L2 kept on its own rail.** Whole 9-SPE clusters gate while their L2 stays on the 06E dynamic rail (about 0.45 V). Gain: a woken cluster does not refill L2 from Kache, which avoids the warm-up cost. Cost: L2 keeps leaking on its rail while the cluster sleeps. Precedent: 06E dynamic rail already decided for large arrays; per-island gating is decided on 04A.
+
+## Physics check (redo, Dec 16 2026, on the locked nodes)
+
+Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluster L2 can sit on the 06E SRAM base die under the stack. Figures are from `docs/v2/intel/nodes` on v2-docs.
+- 06E signature cell (large arrays, 0.45 V rail): 0.010 µm²/bit (planning 0.0102–0.0105). Used: 0.0105.
+- 06E assist cell (small hot arrays, 0.2 V per-island target): 0.013–0.014 µm²/bit. Used: 0.0135.
+- Periphery and array overhead: **1.3× (my estimate, not sourced)**. Every SRAM figure below carries it.
+- Budget: 0.84 mm² per UHP core on 04A (overnight research basis). Nine SPE cores get the same area.
+
+| Block (one 9-SPE cluster) | Bits | Cell | Raw mm² | With overhead | Where |
+|---|---|---|---|---|---|
+| L2 2 MiB | 16.78 Mbit | 0.0105 | 0.176 | 0.23 | 06E base die (under stack) |
+| L1 128 KiB | 1.05 Mbit | 0.0135 | 0.014 | 0.018 | 04A |
+| L0 9 × 24 KiB | 1.77 Mbit | 0.0135 | 0.024 | 0.031 | 04A (may be flop-based, larger) |
+
+- SRAM left on the 04A logic die per cluster: about **0.05 mm²**.
+- **Logic budget per SPE core on 04A: (0.84 − 0.05) / 9 ≈ 0.088 mm²**, covering the 4-wide front end, the OOO engine, and the full-width AVX-512 and VNNI2 units.
+- If L2 were on 04A at the same cell, the logic budget would drop by about 0.23 mm² to about 0.06 mm² per core. That case needs the 04A SRAM bitcell, which the node docs do not give.
+- **Open, not sourced here:** AVX-512 datapath area per core. The 0.088 mm² figure is only as good as that number. The coordinator's check should use it.
+
+## V1 conflicts for Francis (carried by the coordinator)
+
+1. **Name:** "Spammable Performance E-Core" (subhead), "SPE — Spammable E-Core" (spec table), "SPammable E-Core" (overview card). Which is canon?
+2. **04A badge:** this page says "Intel 04A · 0.4nm-class GAA". The approved 04A hero is "The world's first process node below half a nanometre." The page wording may need an update.
+3. **GaNSi gate material:** V1 body text ("GaNSi gate material") and the overview 04A card. The 04A README says no GaN or GaN-Si gate stack is in production and marks the claim "Remove". Francis's call.
+4. **Voltage floor:** the overview 04A card says "0.35V min operating". Decided floor is 0.25 V with the Vmin Ladder. Not on this page, but this page's cluster islands depend on it.
+
+## Open questions (coordinator answers, Dec 16)
+
+1. SPE cache sizes: answered. Keep V1 sizes.
+2. Canon SPE expansion: carried to Francis (see V1 conflicts 1).
+3. Cluster SRAM fit: redone on locked nodes above. About 0.05 mm² on 04A per cluster; logic budget about 0.088 mm² per core.
+4. Area for P2 and P3 is negligible per the coordinator. P1 regulator area is still open.

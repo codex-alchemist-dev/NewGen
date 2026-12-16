@@ -40,6 +40,13 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
 
+## Dec 16 20:07 PH: device-level security for 06E, zero-cost items only (Francis go-ahead, relayed by coordinator 12:07 UTC)
+
+- **Disturb.** IGZO and ZAM gain cells hold charge on isolated nodes, with no shared plate, so hammer-style disturb is weak. Mitigation: the planned scrub and ECC, with no new hardware.
+- **Fault injection.** Glitch and fault detectors are the HWTD telemetry sensors already approved. Alarms go to the security tile. No new sensor area.
+- **Power side channel.** Per-island regulators hide each island's current from the package pins. No added cost.
+- Costed items are listed under 'Proposed, awaiting Francis' in nodes/06E/SECURITY.md and are not added. Detail: nodes/06E/SECURITY.md.
+
 ## Dec 16 20:05 PH: aged-island fix for 06E (Francis picked "Both" on a card, relayed by coordinator 12:06 UTC)
 
 - **Back-bias re-tune first, Vmin Ladder step-up as fallback.** A thin buried bias layer under each 06E island, like 04A's dynamic back gate, re-tunes threshold on aged islands. The step-up applies only when re-tuning runs out of range. Detail: nodes/06E/RELIABILITY.md fix 0; nodes/06E/ELECTRICAL.md §7c. Open: bias-layer sizing and range (Ioff moves about 180× per 100 mV).
@@ -91,3 +98,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 20:07 PH: security additions, zero-cost only (Francis go-ahead, relayed by coordinator)
 
 - **Optical tapping is not a practical attack: light stays in on-package waveguides, and the coherent receiver needs the comb's phase reference to decode.** Tamper sensing uses the receivers' existing power and BER monitors, which already report to HWTD, so a tap shows up as a sudden loss or BER rise and alerts the security tile. No new hardware. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N8. Written up in docs/v2/intel/foveros-2/SECURITY.md, with items that would need area or cost listed as awaiting Francis.
+## Dec 16 20:07 PH: 14A-E device-level security additions (Francis go-ahead, relayed by coordinator)
+
+- **Fault-injection detection on the glitch detectors (HWTD telemetry sensors), alerting the PSM security tile. Power side channel: the regulator edge tiles hide per-island current from the package pins.** Zero cost to performance, efficiency or area. Reduced leakage, not elimination. Proposed, awaiting Francis (not added): a separate clock-glitch detector bank; per-island current randomisation. Detail in `docs/v2/intel/nodes/14A-E/SECURITY.md`; logged in `docs/v2/intel/nodes/14A-E/DECISIONS.md`.
+
+## Dec 16 20:07 PH: 04A device-level security (same card, relayed by coordinator)
+
+- **Post-lock 04A: device-level security, zero-cost additions (Dec 16 20:07 PH, card go-ahead).** Fault detection at 0.25 V on the approved glitch, laser and EM sensors, alarms to the security tile, back-gate re-centring after a glitch. Power side channel hidden by regulators and thick rails. Anything needing area is listed as awaiting Francis. Documented in `docs/v2/intel/nodes/04A/SECURITY.md`.

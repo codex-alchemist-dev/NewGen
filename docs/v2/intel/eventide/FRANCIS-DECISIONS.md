@@ -137,3 +137,5 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 12:43 UTC: operating range refinement, all four nodes (Francis refinement, relayed by coordinator)
 
 - Self-heating limit Tj ≤ 105 °C, enforced by HWTD thermal control. External environment can drive the junction across −55 °C to 125 °C (space-grade cold end; automotive or space hot end); every node must work across that range. This supersedes the 20:42 PH entry above (−40 to 125 °C, rated maximum 125 °C). 14A-E range in `docs/v2/intel/nodes/14A-E/ELECTRICAL.md` §5.
+
+- **Cold-start rule, all four nodes incl. 04A (Dec 16 12:44 UTC, coordinator ruling).** Cold junction occurs only at power-on or deep idle; HWTD raises the Vmin ladder and uses back-gate bias within the cap, then drops to nominal once self-heating lifts Tj. Documented in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.

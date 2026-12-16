@@ -116,3 +116,6 @@ V1 peak 16x8K60 FP16 = 271 GB/s: ZAM 2.6 W, Kache SRAM 0.22 W, IGZO 0.65 W. Typi
 
 ## C93 (round 35) Killer S1 + PSM limits
 Killer: ADC 26 mW/chain; download ~1.27 W (RX 0.62); 5 Gbps upload 3.4 W plain -> 0.80 W with 8-chain uplink beamforming (-9 dB/chain) -> 0.55 W with Doherty+DPD 25%. V1 0.8-1.2 W reached via R35-1/R35-2. 104 pJ/bit. PSM: PQC verify chain ~4 ms + hash ~20 ms; attest ~20k/s; PUF ~1-2 kbit/key; masking 2-3x of <0.5 mm2. Assumptions listed in dossier.
+
+## C94 (round 36) Display + I/O limits
+16K1200 96-bit: raw 18.1 Tbps (ZAM read 21.7 W, Cu link 90.6 W, optical 27.2), 6:1 3.0 Tbps (ZAM 3.6, Kache 0.3, Cu 15.1, optical 4.5). Encoder ~1.9 W at 10 pJ/px. 8K240/4K120 <0.3 W raw. TB6 4x240G: Cu 4.8 W, optical 1.4 W. Energies are assumptions.

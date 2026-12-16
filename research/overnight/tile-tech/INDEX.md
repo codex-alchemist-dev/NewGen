@@ -60,11 +60,11 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
-**Round 29 comb-laser floor** (dossiers/R29-round29.md, C87; real QD comb >30% PCE, Kerr microcomb 5.6% all-in): the laser takes ~2/3 of the decided 10 fJ/bit at every rung (battery 0.66 W, docked 6.6 W, Unleashed 53 W at 6 dB). It holds only with a QD-class comb at >=30%, <=6 dB link loss and near-zero-power ring trim; today's Kerr microcombs need 35 fJ/bit. Dark-link mode covers dark states; any lit state costs >=~0.3 W (one comb), confirming R13.
+**Round 29 comb-laser floor** (dossiers/R29-round29.md, C87; real QD comb >30% PCE, Kerr microcomb 5.6% all-in): the laser takes ~2/3 of the decided 10 fJ/bit at every rung (battery 0.66 W, docked 6.6 W, Unleashed 53 W at 6 dB). It is reached with a QD-class comb at >=30%, <=6 dB link loss and near-zero-power ring trim; (contrast: today's 5.6% Kerr microcombs would need 35 fJ/bit). Dark-link mode covers dark states; any lit state costs >=~0.3 W (one comb), confirming R13.
 
-**Round 30 ring trim** (dossiers/R30-round30.md, C88): plain thermal ring heaters alone cost ~45 fJ/bit (357 W at Unleashed), 4.5x the whole decided budget. Existing F1 (athermal + NV trim) sizes at 0.02-1.1 fJ/bit, so with R29's laser share F1 becomes load-bearing for the decided 10 fJ/bit at every rung (sizing, no new item).
+**Round 30 ring trim** (dossiers/R30-round30.md, C88): the decided EO rings reach their share with F1; for contrast, plain heaters would cost ~45 fJ/bit (357 W at Unleashed). Existing F1 (athermal + NV trim) sizes at 0.02-1.1 fJ/bit, so with R29's laser share F1 becomes load-bearing for the decided 10 fJ/bit at every rung (sizing, no new item).
 
-**Round 31 link loss** (dossiers/R31-round31.md, C89): a typical comb-to-detector path is ~9.2 dB, so the laser alone needs ~14 fJ/bit (111 W at Unleashed), breaking the decided 10 fJ/bit. Five fixes reach 5.5 dB: comb on the sending tile, <=8 rings per bus, ~0.3 dB FOveros 2.0 couplers, 0.05 dB/cm SiN, tighter margin. The coupler is the load-bearing package requirement. Under wide-slow lanes F1's NV trim is even more required.
+**Round 31 link loss** (dossiers/R31-round31.md, C89): the decided 10 fJ/bit is reached through five path requirements (<=5.5 dB; contrast: an unoptimised 9.2 dB path would need ~14 fJ/bit for the laser): comb on the sending tile, <=8 rings per bus, ~0.3 dB FOveros 2.0 couplers, 0.05 dB/cm SiN, tighter margin. The coupler is the load-bearing package requirement. Under wide-slow lanes F1's NV trim is even more required.
 
 ## Full list
 

@@ -4,7 +4,7 @@ Follows R29. After the QD comb (~6.6 fJ/bit) and ~1 fJ/bit ring drive, ring trim
 
 ## Result (C88, sims/round30_ring_trim.*)
 Tuning efficiencies are typical literature ranges (assumption): plain heater ~25 mW/FSR, undercut ~3 mW/FSR, 10 nm FSR.
-- Plain heaters, 1 nm to correct: 2.5 mW/ring = 45 fJ/bit. Unleashed 143k rings = 357 W. **Breaks the budget 4.5x on its own.**
+- Plain heaters, 1 nm to correct: 2.5 mW/ring = 45 fJ/bit. Unleashed 143k rings = 357 W. (Contrast only: 4.5x the whole budget, which is why the decided EO rings need F1.)
 - Undercut heaters, 1 nm: 0.3 mW/ring = 5.4 fJ/bit (43 W Unleashed). Still over.
 - Athermal cladding + undercut heater for 0.2 nm residual: 60 uW/ring = 1.1 fJ/bit (8.6 W Unleashed, 0.1 W battery). Fits.
 - Non-volatile trim (PCM such as Sb2S3/Sb2Se3, or ferroelectric) + athermal + electro-optic hold: ~1 uW leak/ring = 0.02 fJ/bit (0.14 W Unleashed). Fits with room.

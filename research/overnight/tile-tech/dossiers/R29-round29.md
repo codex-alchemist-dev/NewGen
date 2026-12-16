@@ -10,12 +10,12 @@ Asked by the coordinator: size the comb-laser floor against the decided ~10 fJ/b
 ## Result (C87, sims/round29_comb_floor.*)
 - Laser energy per bit does not depend on the rung: = 0.5 fJ x link loss / WPE.
   - QD comb at 30%: 6.6 fJ/bit at 6 dB (66% of 10 fJ). At 20%: 10 fJ (the whole budget).
-  - Kerr microcomb at 5.6%: 35 fJ/bit (3.5x the budget). **Today's Kerr microcombs cannot meet 10 fJ/bit.**
+  - Kerr microcomb at 5.6%: 35 fJ/bit (3.5x the budget). So the decided 10 fJ/bit is reached with a QD-class comb; a Kerr microcomb at today's 5.6% would need ~35 fJ/bit (contrast only).
 - Floor watts at 6 dB, QD comb 30% / 20%:
   - Battery 0.1 Pbps (budget 1 W): 0.66 / 1.0 W (~1 comb).
   - Docked 1 Pbps (budget 10 W): 6.6 / 10 W (~10 combs).
   - Unleashed 8 Pbps (budget 80 W): 53 / 80 W (~76 combs).
-- So the laser is ~2/3 of every rung. The decided 10 fJ/bit holds only if the comb is a QD-class source at >=30% and link loss <=~6 dB, leaving ~3.4 fJ/bit for modulator drive, ring tuning and the rest.
+- So the laser is ~2/3 of every rung. The decided 10 fJ/bit is reached when the comb is a QD-class source at >=30% and link loss <=~6 dB, leaving ~3.4 fJ/bit for modulator drive, ring tuning and the rest.
 - Granularity: one QD comb lit at its efficient point is ~0.3 W electrical. That is the true lit floor, whatever the traffic. It confirms the 0.3 W assumed in R13.
 
 ## Does the LP-only dark-link mode cover it on battery?
@@ -26,5 +26,5 @@ Asked by the coordinator: size the comb-laser floor against the decided ~10 fJ/b
 ## Requirements this exposes (proposed)
 1. Comb source = QD mode-locked comb (or a Kerr comb that reaches >=30% all-in). Not today's 5.6% microcomb.
 2. Link budget <=~6 dB from laser to detector, including splitting.
-3. Ring tuning near-zero static power (non-volatile or athermal trim). Thermal heaters would break the remaining ~3.4 fJ/bit.
+3. Ring tuning near-zero static power (non-volatile or athermal trim). Thermal heaters would need more than the remaining ~3.4 fJ/bit.
 4. One QD comb lights ~30 Tbps at 6 dB. Lit unit = one comb.

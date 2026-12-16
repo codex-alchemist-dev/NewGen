@@ -345,3 +345,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r267: no re-scores. CAM1 + DSP1 = one Francis question (MIPI C-PHY on 14A-E). Platform-power group = A4+PW2, PW1, PW3+PW4.
 
 - r268: RECONCILIATION COMPLETE. 2 re-scores (PH1-Z rank 29, R1-R7 rank 47); top 10 unchanged. Francis question list in round268/301-RECONCILE-final.md (5 groups). Next block: consolidated FRANCIS-QUESTIONS.md, then a freshness pass on the top 10.
+
+- r269: FRANCIS-QUESTIONS.md written (top-level file in missing-tiles/): 5 grouped questions with options + proposed picks, and pointers to round37/47, round149/154, round176/182 lists. Ready to turn into decision cards if the coordinator wants.

@@ -977,3 +977,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 268 (reconciliation complete)
 - All 59 items reconciled with Francis's kept V2 decisions. 2 re-scores (PH1-Z, R1-R7); top 10 unchanged. Francis questions: R5 withdrawal, A1 home, area items (P1, P2, ST4+ST5, B5), node-lock items (MIPI C-PHY on 14A-E for CAM1+DSP1; C7 NV flops on 04A/14A-E), platform-power owner. See round268/301-RECONCILE-final.md.
+
+## Round 269 (consolidated Francis questions)
+- FRANCIS-QUESTIONS.md (620 words): 5 question groups from the reconciliation (R5 withdrawal, accelerator home, 4 area security items, 2 node-lock changes, platform-power owner), each with options, trade-offs and a proposed pick, plus pointers to the earlier open-question lists. HANDOFF not edited (at its word cap).

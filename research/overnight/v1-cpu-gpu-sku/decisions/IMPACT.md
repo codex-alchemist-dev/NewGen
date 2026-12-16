@@ -35,8 +35,8 @@ Counted from the SKU model (`buildModel` on all 107 codes) and the SKU page rows
 | | B. Keep Wi-Fi 7 | 0 | none |
 | | C. Split by tier | Xeon 6 + Core Ultra 20 + Atom Ultra DX family (12) ≈ 38 | Killer S1 tile page |
 | #10 Kache | A. 4 GB everywhere | 45 (of the 58 with Kache, those below 4 GB) | none |
-| | B. Ladder, "up to 4 GB" | ~6 (fix X7 ordering ×3, U5/U7 tie ×5 pick one) | ~6 overview "4 GB" lines → "up to" |
-| R1 NPU | A. 344 everywhere | 3 X HKX-class hero stats (and every hero NPU stat if GNA is dropped: 87 with an NPU/GNA sum) | none |
+| | B. Ladder, "up to 4 GB" | 8 (X7 ×3 raised to 4 GB; one of U5/U7 ×5 moved off 3 GB) | ~6 overview "4 GB" lines → "up to" |
+| R1 NPU | A. 344 everywhere | hero "NPU AI TOPS" stat on every SKU that adds GNA into it (the X9-599HKX 352 is the headline case) | none |
 | | D. Core Ultra LPNPU 88 | 20 | none |
 
 Notes

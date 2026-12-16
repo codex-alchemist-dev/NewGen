@@ -200,3 +200,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **CC-1 (L, Extend)** SPE L2 per core 0.22 MB vs ~1 MB for a real Darkmont E-core.
 - **CC-2 (L, Extend)** LPE L2 1 MB per 4-core cluster vs real PTL LP-E 4 MB (ties to CA-4/R20).
+
+## BH: battery hours (power/battery-hours.md)
+
+- **BH-1 (L)** The SKU runtime lines (~370 h phone, ~140 h laptop in Supersaver) are package-only, printed beside "screen dimmed".
+- **BH-2 (context)** TD page day-in-the-life X9 Supersaver 0.8 W vs SKU floor 0.5 W: an in-rung value vs the assured floor, so not a conflict.

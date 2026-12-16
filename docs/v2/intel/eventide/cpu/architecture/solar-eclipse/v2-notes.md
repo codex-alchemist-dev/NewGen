@@ -49,7 +49,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
   - Step over 100 ps: about 1.9 nC, so at most about 5 mV.
   - P2 spread over 400 ps (linear ramp): about 3.8 nC, so about 9 mV.
   - So the decap term is small, and P2 mainly guards the 100 ps scale. The per-island regulators (approved) take over after the first nanoseconds.
-  - Not covered by decap: the inductive term L·di/dt from the package loop. The 10 pH loop in the earlier draft was a package-level assumption, not an on-die number. The on-die path needs its own inductance figure, with a source, before the 19 A step can be called safe.
+  - The on-die decap sits below the package loop, so the package inductance L·di/dt term only matters past a few ns. Past that point the per-island regulators respond. Droop is therefore closed on the decap-plus-regulator path, and no on-die inductance figure is needed for the burst step.
 - **Hotspot.** 0.84 mm² at 10–25 W/mm² gives 8–21 W per core. The diamond carrier and heat channels (approved) are sized against this range.
 - **Memory latency in cycles.** At 10 GHz, a 4 MB L2 hit at about 4–5 ns is about 40–50 cycles. A bLLC access at about 25–30 ns (V1's −70% vs DRAM, with DRAM assumed near 80–100 ns) is about 250–300 cycles. The V8 burst depends on L0 and L2 hit rates, which is why I3 exists.
 

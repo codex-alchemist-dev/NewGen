@@ -153,3 +153,6 @@ round85/90-Q17-SUMMARY.md. Q17 has a 3-sentence plain lead; sub-choices unchange
 
 ## Round 86: IGZO refresh energy + refresh-vs-scrub
 round86/91-IGZO-REFRESH-ENERGY.md. In-array 2T0C refresh 0.02-0.2 pJ/bit (0.05 central, A). Catch: round 63's tREF assumed correction on every refresh; plain in-array refresh keeps flips. Proposed: in-array ~0.13 s + correcting scrub ~3 s (default bin): 12 GB ≈ 50 mW (21-184), ~2 % of 594H Efficiency. Q17c/d, HANDOFF, brief updated.
+
+## Round 87: scrub side effects
+round87/92-SCRUB-SIDE-EFFECTS.md. Scrub 4.5 GB/s for 12 GB (≤0.11 % of Kache BW, idle-slot scheduled). Autonomous power-gated scrubber: 0.12 mW per live GB-ish, wakes nothing else. V1 L4 sizes: C9/U9/i500 0.7-0.9 % of Efficiency central.

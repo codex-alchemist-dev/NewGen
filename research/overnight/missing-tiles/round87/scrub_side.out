@@ -1,0 +1,16 @@
+1) Scrub traffic
+  12 GB live:  4.50 GB/s; X9 (v1-hub-tiles est.) 0.013 %; U9/i500 (A: 1/4) 0.056 %; C9 (A: 1/8) 0.113 %
+   4 GB live:  1.50 GB/s; X9 (v1-hub-tiles est.) 0.004 %; U9/i500 (A: 1/4) 0.019 %; C9 (A: 1/8) 0.037 %
+   3 GB live:  1.12 GB/s; X9 (v1-hub-tiles est.) 0.003 %; U9/i500 (A: 1/4) 0.014 %; C9 (A: 1/8) 0.028 %
+   1 GB live:  0.38 GB/s; X9 (v1-hub-tiles est.) 0.001 %; U9/i500 (A: 1/4) 0.005 %; C9 (A: 1/8) 0.009 %
+
+2) Supersaver: autonomous scrubber in the Kache controller's always-on slice, power-gated between bursts
+   1 GB live: burst  11.2 ms every 3 s (0.38 % duty): 0.116 mW vs refresh 4.2 mW
+   4 GB live: burst  45.0 ms every 3 s (1.50 % duty): 0.453 mW vs refresh 16.8 mW
+  12 GB live: burst 135.0 ms every 3 s (4.50 % duty): 1.353 mW vs refresh 50.4 mW
+  If the scrubber is NOT gated and leaks 2-5 mW (A), that alone equals 0.5-1.2 GB of live refresh.
+
+3) Smaller SKUs (V1 L4 IGZO size, central / range)
+  C9-594H   3 GB:  12.6 mW (5.2-44.7) = 0.74 % of Efficiency (0.31-2.63 %)
+  U9-594H   4 GB:  16.8 mW (7.0-59.6) = 0.67 % of Efficiency (0.28-2.38 %)
+  I9-594HX  4 GB:  16.8 mW (7.0-59.6) = 0.93 % of Efficiency (0.39-3.31 %)

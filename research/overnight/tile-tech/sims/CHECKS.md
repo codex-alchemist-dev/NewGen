@@ -128,3 +128,6 @@ HNPU 32/22.5/15 TOPS/W (INT2/4/8 at 8 W). LPNPU 63 TOPS/W vs CIM 36-89 (holds). 
 
 ## C97 (round 39) audio limits
 TE 256k ray-steps/block: 8/32/64 sources -> 200/50/25 rays per block; 50-100 ms accumulation -> 1.2-4.6% energy noise (holds). XTC 30 cm span at 60 cm: peak boost +5.7 to +12.7 dB near 1.9 kHz (~6 dB regularized); head tolerance 1.4 cm at 6 kHz vs 0.6 cm tracking error. Step counts assumed.
+
+## C98 (round 40) Kache residency
+Pinned: X9 docked 2.21 GB (55% of 4 GB; 16% with V2 tiers), X9 laptop 1.32 (33%), 1 GB SKU 0.46 (46%), 0.5 GB light game 0.25 (51%). Residency bandwidth 552 GB/s = 5.5% of ~10 TB/s. Capacity, not bandwidth, is the limit. V1 Kache sizes from SKU pages (0.5/1/2/3/4 GB).

@@ -1,0 +1,7 @@
+X9 4 GB, docked game+stream+16K            pinned  2.21 GB =   55% of V1 4 GB; with V2 IGZO tiers (~3-4x)   16%
+X9 4 GB, laptop game+stream (8K panel)     pinned  1.32 GB =   33% of V1 4 GB; with V2 IGZO tiers (~3-4x)    9%
+C5/I3 1 GB, laptop game+stream 4K          pinned  0.46 GB =   46% of V1 1 GB; with V2 IGZO tiers (~3-4x)   13%
+C3 0.5 GB, 1440p office + video call       pinned  0.04 GB =    8% of V1 0.5 GB; with V2 IGZO tiers (~3-4x)    2%
+C3 0.5 GB, 1440p light game                pinned  0.25 GB =   51% of V1 0.5 GB; with V2 IGZO tiers (~3-4x)   14%
+
+Peak residency bandwidth (docked X9): 552 GB/s = 5.5% of ~10 TB/s Kache (fp.py scenario value)

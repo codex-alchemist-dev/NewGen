@@ -82,6 +82,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 39 audio** (dossiers/R39-round39.md, C97): V1's 96M ray-steps/s is 256k per 2.67 ms block; with 50-100 ms response accumulation, 64 sources stay under ~5% energy noise. S5 laptop crosstalk cancellation holds (~6 dB regularized boost near 1.9 kHz; 1.4 cm head tolerance vs 0.6 cm tracking error). R39-1 audible-first ray allocation is a small firmware-level item.
 
+**Round 40 Kache residency** (dossiers/R40-round40.md, C98): with every residency ask (V1 BVH + BLAS, R34-R38) at once, bandwidth is ~5.5% of Kache, but capacity is tight on V1 sizes: 33-55% pinned on X9, ~50% on 0.5-1 GB SKUs; under ~16% with the decided V2 tiers. R40-1 residency governor (HWTD cap + priority, partial BVH pinning). New Q10: do V2 Kache tiers apply to every SKU?
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |
@@ -185,3 +187,4 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 7. R12-1 (matters most on U9-594H, C83): does idling clock/power domains inside a powered ZAM base die (refresh, contents and capacity untouched) sit within "stacks are never gated"?
 8. E2 (C59): on CRT-VR, shade fresh content every scan pass (flat ~69 Gpx/s/eye, best motion clarity) or render at ~240 Hz with late warp (5-26 Gpx/s/eye)?
 9. Druid in Efficiency/Supersaver: hub "3W floor, no shutdown" vs TD page "Druid all power-cut". The Efficiency ledger is 2.48 W one way and 5.43 W the other (C74). Context (not a proposal): R18-3 Snapshot Resume would allow a power-cut with <1-frame resume at ~0.05-0.64 mW of IGZO refresh while cut. V1 also says D390 is "GPU-switch Safe (instant on/off)" (v1-cpu-gpu-sku INCONSISTENCIES L20, C86).
+10. (Q10, R40) Do the decided Kache SRAM + IGZO tiers apply to every SKU's Kache (V1 0.5-4 GB), or X9 only?

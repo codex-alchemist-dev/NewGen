@@ -565,3 +565,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r186 (R1-R7 + R8)
 - Olgun et al. (SAFARI), "Understanding the Security Benefits and Overheads of Emerging Industry Solutions to DRAM Read Disturbance", https://arxiv.org/html/2406.19094v3. Fetched (stored copy Oct 23 2026). Used: PRAC description and overheads at NRH 1K/128/64/20.
 - PRACtical (arXiv 2507.18581): title only, not fetched.
+
+## r187 (PW1)
+- Notebookcheck, "USB-C or barrel connector? Why some laptops in 2026 still rely on two charging ports" (Jun 18 2026), https://www.notebookcheck.net/USB-C-or-barrel-connector-Why-some-laptops-in-2026-still-rely-on-two-charging-ports.1324356.0.html. Fetched; paraphrased.
+- Razer Insider thread, https://insider.razer.com/systems-14/330w-100w-100w-charging-razer-blade-18-63543. Fetched. It has 0 replies and is not used as evidence.

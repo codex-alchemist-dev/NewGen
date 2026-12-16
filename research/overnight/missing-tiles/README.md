@@ -460,3 +460,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r185 H1 second pass:** HBM interface alone is 0.29-0.5 pJ/bit, and HBM4 is 20-40 % better than HBM3E. ZAM's kept 1.2 pJ/bit is ~2-2.5x below HBM4 (A) and mostly array-side, so the row-grain headroom is plausible. The double-count question for Francis stays open. No re-rank. (round185/193)
 
 - **r186:** Summary of r183-r185 (round186/194). **R1-R7 second pass:** JEDEC PRAC row-hammer protection costs ~10 % performance and ~18.5 % DRAM energy (SAFARI). R8 is not ~0 cost, ~35-40 W on ZAM (A). Re-specified as base-die activation counters coupled with H1, keeping array timing unchanged. No re-rank. (round186/195)
+
+- **r187 PW1 second pass:** Still no laptop that aggregates two USB-C inputs, and 240 W bricks are "rare and expensive" (Notebookcheck Jun 2026). Proposed re-framing: aggregation lives in V1's required power-delivery dock (two TB6 feeds), with cap-while-charging on a single brick. No re-rank. (round187/196)

@@ -38,3 +38,5 @@ Confidence **0.9 -> 0.8**: no shipping precedent for aggregation (the 0.9 assume
 1. Francis names an input standard for "ON ADAPTER" (V1 names none). Open.
 2. A dual-sink power path with safe current sharing fits laptop Z-height. A.
 3. Users accept two cables for 1C charging at full Performance, or the cap-while-charging route is preferred. Francis's call.
+
+> **Update (round 187):** Still no shipping aggregation precedent (Notebookcheck Jun 2026: 240 W chargers "rare and expensive"). Proposed re-framing: aggregation as a feature of V1's required "power-delivery dock" (two TB6 feeds from one dock), with the cap-while-charging route on a single brick. No re-rank. See round187/196-PW1-SECOND-PASS.md.

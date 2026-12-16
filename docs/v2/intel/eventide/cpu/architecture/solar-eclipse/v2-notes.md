@@ -96,7 +96,11 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 These are V1 values that disagree with other V1 pages or with decided items. Nothing here is a V2 decision; Francis decides which value stands.
 
-- **Top-SKU max turbo raised to 6.0 GHz, to match the V1 page (Francis, Dec 16; current decision, not locked).** The page's "6.0 GHz Max Turbo" stays the single-core ceiling. HyperBOOST still runs as a per-SKU ladder from 8.6 GHz to 10 GHz (X9-599HKX and X7-579HKX list the full 10 GHz). Lower-end SKUs such as the i9 597T do not get 10 GHz.
+- **Max turbo by family (V1 SKU pages, checked Dec 16).** The page's "6.0 GHz Max Turbo" is single-core. The SKU pages list:
+  - Core X500 HKX (V1 page text: "Core Xeon 500 HKX"), X7-579HKX and X9-599HKX: UHP max turbo 6.0 GHz, HyperBOOST 10 GHz. These already match the page.
+  - Core i500 HX and HK (and U500 HX and HK, X500 HX and HK): UHP max turbo 5.9 GHz, HyperBOOST 9.8 to 9.9 GHz.
+  - Core i500 F: 5.8 GHz. Core i500 T: 5.2 GHz, HyperBOOST 8.6 GHz.
+  - Francis's decision (Dec 16, current, not locked) raises the top SKU max turbo to 6.0 GHz. The premise on the card was wrong: the top SKUs already sit at 6.0 GHz. The 5.9 GHz step is the Core i500 HX/HK family, so the decision scope needs confirming.
 - **Voltage floor:** the page says 0.35 V minimum; Francis decided a 0.25 V headline with a 0.25/0.30/0.35 V Vmin ladder on 04A.
 - **Thermal conductivity:** the page says GaNSi peak 850 W/m·K and also "3× that of conventional silicon". These do not agree (3× silicon is about 450 W/m·K, against about 150 W/m·K for silicon). Needs a source.
 - **Cache wording:** the page says "four-tier cache hierarchy" and then lists five levels (L0, L1, L2, L3, bLLC).

@@ -1,5 +1,7 @@
 # Round 167: D1 second pass (content-adaptive refresh governor)
 
+> **Update (round 220):** Third pass: Intel IIDT 2.0 + BOE run different refresh rates on different panel regions. Per-region policy has an Intel precedent; only the 2DKR pre-composition hint stays S. Confidence 0.75 -> 0.8, rank 16 -> 14 (round220/241).
+
 Research only; everything here is proposed. Francis decides. D1 is rank 16 (value 2.00, confidence 0.75, status E). It extends V1 Refresh On Demand and the Thread Director display coordination. Its first audit was r112 (round112/117), which grounded the policy on Windows DRR, Android `setFrameRate()` and ProMotion and raised confidence from 0.7 to 0.75. I re-checked numbers across r24, r36, r52 (render side) and r112. Druid is context only. Puretone is untouched, because D1 changes timing, never colour.
 
 ## V1 check (first)

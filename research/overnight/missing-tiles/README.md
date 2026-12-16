@@ -526,3 +526,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r218 TH4 third pass (rank 14):** laptop blowers whine at ~2-9 kHz (strict prominence bar); dock fans at ~120-300 Hz (looser bar). TH4 should go on the VC-fin dock fans first. No rank change.
 
 - **r219 summary r216-218 + P1 third pass (rank 15):** Battering RAM (<$50 DDR4 interposer) replays ciphertext to break SGX and SEV-SNP, which grounds P1's integrity + freshness. In-package ZAM limits the laptop exposure to the external DDR channel. No rank change.
+
+- **r220 D1 third pass:** Intel IIDT 2.0 with BOE runs different refresh rates on different regions of one panel (video smooth, notes low), so D1's per-layer policy has an Intel precedent. **Confidence 0.75 -> 0.8, rank 16 -> 14.** Top 10 unchanged.

@@ -685,3 +685,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 219 (P1 third pass)
 - Keysight, DRAM interposer attacks on confidential computing (2025-10-22): https://www.keysight.com/blogs/en/tech/nwvs/2025/10/22/security-highlight-dram-interposer-attacks-on-confidential-computing
 - The Hacker News, Battering RAM: https://thehackernews.com/2025/10/50-battering-ram-attack-breaks-intel.html
+
+## Round 220 (D1 third pass)
+- Yahoo Tech, BOE + Intel IIDT 2.0 "Winning Display 1Hz": https://tech.yahoo.com/computing/articles/boe-intels-ai-display-tech-111416720.html
+- Intel Core Series 3 datasheet, display power-saving technologies (TOC): https://edc.intel.com/content/www/us/en/design/platforms/core-processor-series-3-datasheet-volume-1-of-2/display-power-savings-technologies/

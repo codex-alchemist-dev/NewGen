@@ -246,3 +246,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r218 TH4: proposed to apply ambient-masked fan control to the VC-fin dock fans first (low BPF, bigger gain); laptop figure unchanged.
 
 - r219 P1: Battering RAM / WireTap (2025) ground P1's need. Note for Xeon: TDX integrity mode stops aliasing replay; same-address replay needs P1-style counters.
+
+- r220 D1: re-ranked 16 -> 14 (conf 0.8) on the Intel IIDT 2.0 + BOE per-region refresh precedent. Top 10 unchanged.

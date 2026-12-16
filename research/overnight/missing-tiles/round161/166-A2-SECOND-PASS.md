@@ -1,5 +1,7 @@
 # Round 161: A2 second pass (sensor I/O + batching front end feeding GNA)
 
+> **Update (round 216):** Third pass: Intel still ships ISH on Panther Lake (HP firmware upstreamed May 2026; per-OEM blobs). A2 = ISH successor in the LP Island (lineage, G). Rule: one signed firmware + HID-sensor interface. Rank 12 unchanged (round216/236).
+
 Research only; everything here is proposed. Francis decides. A2 is rank 12 (value 2.25, confidence 0.9, status E: it extends V1's LP Island and always-on inference). It is the hub item from r42 and unblocks G1, A7, PH3+TH3 and TH4. First audit: r102 (round102/107). Numbers re-checked across r1, r3, r7, r12, r42, r43 and r102.
 
 ## V1 check (first)

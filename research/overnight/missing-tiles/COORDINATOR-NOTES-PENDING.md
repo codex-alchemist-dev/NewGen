@@ -238,3 +238,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r214: third pass on top 10 complete (round214/233). No re-rank. New proposed rules: BJT sensors off 04A, virtual hotspot exposed to OS, time-sync re-measure on recal, A3 agents manage HW error filters.
 
 - r215 G1: L6 option narrowed to offline-capable SKUs (HAS corrections available over Internet). No area change on the S1 by default.
+
+- r216 A2: real Panther Lake ships Intel ISH; A2 framed as its successor in the LP Island (extension, V1 doesn't name ISH). Rule: single signed firmware + HID-sensor interface.

@@ -198,3 +198,6 @@ round100/105-A3-MF1-ASSUMPTION-AUDIT.md. 200 ms scan hold grounded (kernel IFS d
 
 ## Round 101: G1 audit
 round101/106-G1-ASSUMPTION-AUDIT.md. GNSS L1+L5 is 6 mW on BCM4778 (7 nm), not ~15 mW; batched ~0.6 mW. UWB peaks 55-236 mW, so on demand only. Area still an estimate. Confidence 0.9 kept.
+
+## Round 102: A2 audit
+round102/107-A2-ASSUMPTION-AUDIT.md. Discrete hub (BHI260AB) fuses IMU at ~1.8 mW, 8 µA standby: quote A2 as ~0.05-0.5 mW batching, ≤~2 mW continuous fusion; still 5-10× below LPE wakes. No duplicate with tile-tech R5-3/R15-1/R18-1. Confidence 0.9 kept.

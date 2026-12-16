@@ -29,3 +29,5 @@ All four land in tiles Atom already carries (LP Island, Killer S1, PSM), so the 
 
 ## Power check for the sensor hub (A2), from c3_a2_numbers.out
 V1 Darkmont minimum is 0.18 W per core. If the LPE handles sensors by waking at 50-200 Hz for 0.5-1 ms bursts, that alone is 9-18 mW, i.e. **18-36% of the 599HF's 0.05 W Supersaver budget** (and that ignores wake/sleep overheads). A dedicated hub runs at ~0.1-0.5 mW continuous (0.2-1% of the budget). This is the strongest single number for adding A2 to Atom.
+
+> **Update (round 102):** a shipping discrete hub (Bosch BHI260AB, 1.8 V) does IMU fusion at ~1.0 mA (~1.8 mW) at 100 Hz, 8 µA standby. Quote A2 as ~0.05-0.5 mW batching and ≤~2 mW with continuous fusion. That is still 5-10× below LPE wakes. See round102/107-A2-ASSUMPTION-AUDIT.md.

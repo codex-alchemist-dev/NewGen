@@ -160,3 +160,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 101
 - GPS World, "Broadcom launches its lowest power GNSS receiver for mobile, wearables" (BCM4778): 7 nm CMOS; 4 mW L1-only, 6 mW L1+L5 typical; 5× less power and 35 % smaller than the previous generation; integrated L1/L5 LNAs. Verified.
 - arXiv 2311.14523 Table I: NXP SR040/SR150 236 mW TX / 207 mW RX peak, ±10 cm; Qorvo DW3220 63 / 158 mW, ±5 cm; BLE ±60 cm. Verified (paper's own table; accuracy statements vary in its text).
+
+## Round 102
+- Bosch Sensortec BHI260AB product page: Fuser2 32-bit MCU 20/50 MHz; CoreMark 950 µA (20 MHz) / 2.8 mA (50 MHz); game rotation vector fusion 1.2 mA at 800 Hz, 1.0 mA at 100 Hz; standby 8 µA; 1.8 V. Verified (table layout garbled, values matched in order).

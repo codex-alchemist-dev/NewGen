@@ -36,3 +36,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 23: 2 kW dock sensitivity on HotSpot (C82)
 - [x] Round 24: MORNING-BRIEF.md one-pager
 - [x] Round 25: top 10 cross-sized per family (C83)
+- [x] Round 26: Xeon HWTD at 376 cores + R26-1 socket-local decisions (C84)

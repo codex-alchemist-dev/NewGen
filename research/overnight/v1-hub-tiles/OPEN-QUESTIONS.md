@@ -66,7 +66,7 @@ No answers are proposed here.
 46. Per-family power split. V1 names the arbiter: the hub's TD card says it handles "thermal budget allocation — all in hardware". But V1 gives no numbers for how each budget is split. At X9 176 W full load, V1's own blocks leave 0.08–0.14 W per core ([POWER-ROLLUPS](POWER-ROLLUPS.md)). **[Open]**
 47. Is Core 500's ZAM bandwidth a peak/burst figure? At full rate it is 32–37 W against a 5–15 W Performance TDP, and the same applies to the low-TDP Core Ultra parts ([MEMORY-POWER](MEMORY-POWER.md)). **[Open]**
 48. Atom memory: LPDDR6X bandwidth and power are not stated. At about 5–6 pJ/bit, 50 GB/s ≈ 2–2.4 W against a 2–3 W envelope ([MEMORY-POWER](MEMORY-POWER.md)). **[Open]**
-49. Does Atom get rescaled tile figures? The tile pages' TD 2–3 W, Druid 3 W floor and IPU 8.5 W each meet or exceed Atom's 2–3 W envelope ([ATOM-POWER](ATOM-POWER.md)). **[Open]**
+49. Does Atom get rescaled tile figures? The tile pages' TD 2–3 W, Druid 3 W floor and IPU 8.5 W each meet or exceed Atom's 2–3 W envelope ([ATOM-POWER](ATOM-POWER.md)). Also: is UHE "1.2W – 8W" per core or per island ([LP-ISLAND-POWER](LP-ISLAND-POWER.md))? **[Open]**
 
 ## H. Physical
 43. Every stated die area disagrees with its render box (2DKR ~4 vs 72 mm²). **[V2 has a ruling]** for X9 via the floorplan's sized parts. V1 files are unchanged.

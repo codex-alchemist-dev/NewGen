@@ -317,3 +317,136 @@ So B, the coordinator's lead, costs the most performance and saves the least are
 - Keeping 288 cores at that size means the SPE area grows by about **0.73 / 0.44 ≈ 1.66, roughly +66%**, not +8%. Ratio at 4×: about 5.5 SPE per UHP area, and about 4.9 at 3.6×.
 - **Compute-tile area.** The X9 floorplan (04A README, section 5) gives a compute tile of 43 mm² per tile, four tiles. The SPE share of that 43 mm² is not sized in these notes. The 66% growth applies to the SPE share, so the compute-tile increase depends on how much of the 43 mm² is SPE. Needs the floorplan model (`fp.py`) to size it.
 - The +8% in the coordinator's note should be re-checked against the corrected table before it goes to Francis.
+
+## Sized levers from sourced anchors (coordinator request, Dec 16 21:00 PH). All ratios are estimates.
+
+### Anchors (sourced, with their limits)
+- **Skymont vs Lion Cove, excluding L2:** Skymont about 33.2% of Lion Cove. Reader estimate on Tom's Hardware (Lunar Lake die annotation thread). Not an official figure. Implies about 3.0× core-only.
+- **Gracemont vs Golden Cove, excluding L2:** 1.59 mm² vs 5.37 mm², about 29.6%. Reader figures from the same thread. Implies about 3.4×. Gracemont decode width is not 4-wide in the way the coordinator described; verify before citing its decode width.
+- **Skymont vs Lion Cove, including L2:** four Skymont cores with their L2 are "just a little larger than" one Lion Cove (Tom's Hardware die annotation). Implies about 3.6–4×.
+- **Zen 4 and Zen 5 FPU or AVX-512 unit area:** no sourced unit-level area found in this pass (search returned no die-shot figure). The 512-bit unit size stays an assumption (about 0.2 mm² in Skymont-class units, earlier notes).
+
+### Lever 1: narrow 4-wide core
+- Assumed SPE core, excluding L2 and AVX-512, at 0.7–1.0× a Skymont-class core. Basis: narrower decode and smaller ROB and ports. Unsourced.
+
+### Lever 2: private full-width AVX-512
+- Assumed +12% to +25% on top of a Skymont-class core. Unsourced.
+
+### Results (4× frame, including L2, i.e. Skymont-class core = 4.0 SPE per UHP)
+- Core with lever 1 at 0.7×, lever 2 at +12%: 0.78 of Skymont-class → **5.1 SPE per UHP** (high end).
+- Core at 1.0×, lever 2 at +25%: 1.25 → **3.2 SPE per UHP** (low end).
+- **Range: about 3.2 to 5.1 SPE per UHP at 4×.** The earlier 5.5 figure sits inside this range.
+- The smaller SPE L2 (0.22 MB/core against Skymont's 1 MB) is not counted. It would raise the range. Its size is not sourced.
+
+### Area growth for 288 cores
+- Growth versus a 9× design = 9 ÷ (SPE per UHP).
+- At 5.1: **about +76%** SPE area.
+- At 3.2: **about +180%**.
+- At the coordinator's 8.3: +8%. That figure is not supported by any range above.
+
+### Reading against 9×
+- 9× needs an SPE about 1/9 of a Lion-class core, core-only. The smallest sourced Intel core here (Gracemont, about 0.30 of Golden Cove core-only) is about three times that. Unless lever 1 is far below 0.7×, 9× is not reachable with a 4-wide core that keeps full AVX-512.
+
+### Still open
+- Sourced absolute Lion, Golden Cove, Skymont and Gracemont areas (with and without L2) from an official or die-shot source.
+- A sourced 512-bit unit area.
+- Decode widths of Gracemont and Skymont, to check the "4-wide" comparison.
+
+## Slot-level check: one 3×3 SPE cluster vs one UHP slot (Francis's reason for 9×: a clean one-big-core-equals-nine layout)
+
+Basis (estimates, same SRAM basis as before: 06E signature cell 0.0105 µm²/bit, assist cell 0.0135, 1.3× overhead):
+- UHP core, excluding L2: **0.84 mm²** (overnight research figure; not verified as excluding L2).
+- UHP private L2, 4 MB: about **0.46 mm²** (4 MB × 0.115 mm² per MB).
+- **UHP slot = 1.30 mm²** (core + private L2).
+- Cluster shared L2, 2 MB: about **0.23 mm²**. Cluster L1 (192 KB) and L0-less front-end storage: about **0.03 mm²**.
+- SPE core, excluding L2: 0.78× to 1.25× a Skymont-class core, which is about **0.22 to 0.35 mm²** (Skymont-class core ≈ 0.84 × 0.332 = 0.28 mm², the reader figure).
+- **Cluster slot = 9 × (0.22 to 0.35) + 0.26 = 2.2 to 3.4 mm².**
+
+Results:
+- **Slot ratio:** one 9-core cluster is **1.7 to 2.6 UHP slots**. It does not fit one UHP slot.
+- Equivalent: a UHP slot holds **3.4 to 5.3 SPE cores** at slot level. This matches the core-level range (3.2 to 5.1 at 4×).
+- **Fit test:** a 9-core cluster fits one UHP slot (1.30 mm²) only if each SPE core, excluding L2, is **≤ 0.12 mm²**. That is about **0.42× a Skymont-class core**. The current lever estimates are 0.78× to 1.25×.
+
+Summary for the card: a clean one-big-core-equals-nine layout needs an SPE core about 0.42× a Skymont-class core. Every estimate here is 0.78× or larger.
+
+## Slot-level 9× (Francis prefers "9 small = 1 big"): cheapest trims sized
+
+Target: cluster slot ≤ UHP slot (1.30 mm²). Cluster slot is currently 2.2 to 3.4 mm². Shortfall is 0.9 to 2.1 mm² per cluster.
+
+Trims (per cluster, estimates):
+- **B. One 512-bit AVX unit per 4 cores** (instead of 3). Saves about 0.15 mm² per cluster (0.75 units × 0.20 mm²). **Vector throughput per cluster falls 25%.** Serious for vector-heavy parallel work (V1: AI preprocessing, VNNI2). Breaks the performance rule.
+- **C. Cluster L1 on 06E signature cells** (192 KB, 0.0135 → 0.0105 µm²/bit). Saves about 0.006 mm² per cluster. Negligible.
+- **A. Half-size private predictor.** Saves about 0.003–0.005 mm² per core, about 0.03–0.05 mm² per cluster. IPC down about 1–2%.
+- **Shared L2 and base-die placement:** already counted.
+- **APX register file** (PR 407): adds about 0.002 mm² per core, about 0.02 mm² per cluster.
+
+Best case, all trims applied: cluster slot about **2.0 to 3.2 mm²**, still 1.5–2.5× the UHP slot. **9× at slot level does not close with the cheapest trims.** The only close is a per-core SPE of about 0.12 mm² (about 0.42× Skymont-class), which none of the levers reach.
+
+Options for the card (no performance numbers were sized beyond the above):
+1. Keep 9 small = 1 big at slot level by making the cluster 1.5–2.5 UHP slots and calling it a 2-slot cluster (not clean).
+2. Accept the 9× wording only at core level (dropped per the 288-core decision).
+3. Shrink the SPE core far below Skymont-class (about 0.42×), which needs a new core design, not a trim.
+
+## Node basis and stacked footprint (coordinator checks, Dec 16 21:00 PH)
+
+### (1) Node basis: consistent, no mismatch
+- V1 Venusmont page: "Process node Intel 04A". V1 Solar Eclipse (UHP): Intel 04A. Both cores are on 04A.
+- The 0.84 mm² UHP figure and the SPE estimates are both **04A logic** basis.
+- L2 placement is on the 06E base die in our design (T3). For the slot check, both UHP and SPE are shown with L2 under the stack, so the comparison is like-for-like.
+- The 04A SRAM cell is not in the node docs, so no SRAM is sized on 04A. The SPE cluster is therefore not on 06E logic at all.
+
+### (2) Stacked footprint: two 04A logic tiers
+- Basis: the E1080 die (GX1) is two 04A logic tiers on a 06E base with a 512 MB L3 die (Elementalist die-plan, v2-docs). The E1080 stack is in V2 notes; V1 keeps the E1080 as a tile on 04A.
+- Split: tier 1 holds the nine cores and their L1. Tier 2 holds the AVX-512 units and cluster logic. L2 sits on the 06E base under the stack.
+- Footprint = half the logic per tier, plus 10% keep-out for hybrid-bond and vias (estimate).
+
+### Results (footprint in UHP slots; UHP slot = 0.84 mm² of 04A logic, L2 under the stack)
+
+| Layout | Cluster footprint | Slots |
+|---|---|---|
+| One 04A tier (cluster logic 2.0–3.2 mm²) | 2.0–3.2 mm² | **2.4–3.8** |
+| Two 04A tiers (each 1.1–1.8 mm² with keep-out) | 1.1–1.8 mm² | **1.3–2.1** |
+
+- **9 small = 1 big at footprint level needs an SPE core of about 0.17 mm²** (two tiers), or 0.12 mm² on one tier. That is about 0.6× and 0.42× a Skymont-class core.
+- The current estimates (0.78× to 1.25×) still give 1.3 to 2.1 slots on two tiers.
+
+### Costs not yet sized
+- Two stacked logic tiers at this density: the 04A STACKING note makes inter-tier cooling a condition. Heat is the likely limit before area is.
+- Hybrid-bond pitch and yield for 288 cores' worth of vias. Not sized.
+- Clock and power delivery across tiers. Not sized.
+
+### Summary for the card
+- Two 04A tiers bring the cluster to 1.3–2.1 UHP slots, not 1.0. Footprint-level 9× needs an SPE core of about 0.6× Skymont-class (two tiers), with heat and bonding not yet sized.
+
+## DECIDED: 3×3 grid in one UHP slot, 3-tier vertical split (Francis card, relayed by coordinator, Dec 16 21:00 PH)
+
+Francis: "stack whatever is needed under each core ... All I care is that the cores show up as a 3×3 grid in renders." Recorded as DECIDED, with the 288-core count (Dec 16 20:54 PH card), full-width AVX-512 per 3 cores, and the cooling condition below.
+
+### Split (per SPE core, vertical)
+- Tier 1 (04A): front end + decode.
+- Tier 2 (04A): integer, scheduler, ROB.
+- Tier 3 (04A): AVX-512 units + load/store.
+- Base (06E): L1 instruction and data arrays, and the 2 MB cluster L2.
+
+The top view stays a 3×3 grid. Nothing in this split changes the core count or the full-width AVX-512 decision.
+
+### Sizing (coordinator estimates, ratios only)
+Basis: UHP core = 1 big-core unit = 0.84 mm² (04A, Solar Eclipse). Both cores are on 04A, so the ratio is node-consistent. The 0.31 ratio is Gracemont vs Golden Cove on Intel 7 and is applied here as a ratio only, which is an assumption.
+
+| Quantity | Estimate | mm² (04A, from 0.84) |
+|---|---|---|
+| SPE full core, 0.31 × UHP core | 0.31× | ≈0.26 |
+| 3-tier top footprint per core | 0.13–0.15× | ≈0.11–0.13 |
+| 9 cores (3×3 top footprint) | 1.2–1.35× | ≈1.0–1.15 |
+| UHP slot (core + 0.46 mm² L2) | 1.55× | 1.30 |
+
+Fit: 9 cores take about 1.0–1.15 mm² of the 1.30 mm² slot, leaving about 0.15–0.30 mm² (≈12–23%) for cluster logic. Caveats:
+- The 0.84 mm² UHP core and the 0.46 mm² L2 are overnight-research figures, not confirmed as excluding L2 on the same basis.
+- The 0.31 ratio is Intel 7 Gracemont vs Golden Cove, applied to a 04A SPE. Gracemont is probably smaller than an SPE, so 0.31 is likely a floor.
+- An earlier two-tier target of ≈0.17 mm² per core (see "Node basis and stacked footprint") is superseded by this 3-tier split.
+
+### Condition: cooling
+Stacked logic tiers (tiers 1–3) must be cooled between and across tiers. SPE cores run at low clocks, so this is a condition for the layout, not yet sized. Heat, not area, is the likely limit (see the 04A STACKING note).
+
+### Not sized
+Hybrid-bond pitch and via count for 288 cores, clock and power delivery across three tiers, and the 06E base cache layout.

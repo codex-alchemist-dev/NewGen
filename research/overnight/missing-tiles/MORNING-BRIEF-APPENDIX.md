@@ -628,3 +628,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 134 (DSP3, round134/139): V1 names no display-pipe scaler or CSC; HDR tone-maps "via BionzXR". Real Intel display already has per-plane degamma/CTM/gamma (Linux plane colour pipeline, 2025), so DSP3's new parts are a Puretone-safe RGB -> RGBMCY stage (bypass for native 96-bit) and an AI pipe scaler; may overlap tile-tech XB1. Value 0.80 kept.
 
 - Round 135 (CAM1, round135/140): V1 has no MIPI/CSI port (tethered α cameras only). C-PHY v2.1 18.3 Gbps per trio confirms 55 Gbps = 3 trios; C-PHY v3.0 (24.9 Gbps) adds headroom. Snapdragon 8 Elite Gen 5 runs triple 48 MP ZSL, so the 4-stream case is at the top of today's range. Atom package fit still open. Value 0.79 kept.
+
+- Round 136 (A5, round136/141): V1 has DLB on Xeon only and the HWTD as the fabric's dispatch mux. DPDK DLB2 docs ground the queue mechanism; client gains for game/task-graph runtimes stay A (no shipping client DLB). Node corrected: TD tile is 06E (approved move), not 14A-E. Value 0.70 kept; still Morning Q2.

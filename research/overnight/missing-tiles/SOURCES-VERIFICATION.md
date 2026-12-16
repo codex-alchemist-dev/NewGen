@@ -333,3 +333,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - CNX Software, MIPI C-PHY v3.0 released with 18-wirestate encoding (May 2025): https://www.cnx-software.com/2025/05/09/mipi-c-phy-v3-0-released-with-18-wirestate-mode-encoding-increasing-the-per-lane-performance-by-up-to-35-percent/ (fetched: v2.1 18.3 Gbps, v3.0 24.9 Gbps)
 - Qualcomm Snapdragon 8 Elite Gen 5 product brief: https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Gen-5-product-brief.pdf (fetched: triple 20-bit AI-ISP, 48 MP triple ZSL, dual always-sensing ISPs)
 - V1: no MIPI/CSI/C-PHY; IPU 8.2 "201MP"; hub "Sony USB-C/Thunderbolt plug-and-play"
+
+## Round 136 (A5)
+- DPDK 22.07, Driver for the Intel Dynamic Load Balancer (DLB2): https://doc.dpdk.org/guides-22.07/eventdevs/dlb2.html (fetched: domains, reorder buffers, atomic buffers, priorities, CoS)
+- Intel, Proof Points of Intel DLB: https://www.intel.com/content/www/us/en/developer/articles/technical/proof-points-of-dynamic-load-balancer-dlb.html (fetched: qualitative only)
+- V1: SKU/X9-599HKX DLB line; Technology/ThreadDirector fabric mux/demux + latency table

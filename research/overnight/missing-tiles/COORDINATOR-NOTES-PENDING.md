@@ -76,3 +76,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r134 DSP3: colour half already real Intel hardware (degamma/CTM/gamma); new = Puretone-safe 3x6 stage + AI pipe scaler. Possible overlap with tile-tech XB1 (M). Tone-map offload framed as an extra low-power playback path, BionzXR kept. 0.80 kept.
 
 - r135 CAM1: lane math confirmed (55 Gbps = 3 C-PHY v2.1 trios, ~82 mW Rx). Always-sensing cameras kept out of CAM1 scope. Atom 12x10 fit still open. 0.79 kept.
+
+- r136 A5: mechanism grounded (DLB2), client benefit depends on runtime adoption (A). TD tile is 06E per the approved move, so A5 sits on 06E (round 1 said 14A-E). Overlaps tile-tech C1 task rings. 0.70 kept.

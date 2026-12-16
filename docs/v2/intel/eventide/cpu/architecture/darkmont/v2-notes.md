@@ -71,6 +71,16 @@ Status: working notes. Kept items are decided. Proposed items await the coordina
 - **P5. APX (Intel Advanced Performance Extensions).** Proposed. Intel's ISA reference lists APX for Nova Lake. Proposed rationale: 32 general-purpose registers can cut spills in compiler code, which is the always-on compile job's workload. Cost: power is expected to be near zero. Not measured. Gain on spills: a coordinator estimate, not sourced. Precedent: Intel APX specification.
 - **P6. AVX10 at 256-bit width only (AVX10/256), power-gated when idle.** Proposed. Intel's ISA reference lists AVX10 for Nova Lake. The 256-bit level keeps V1's "no AVX-512 by design" stance. The unit is power-gated off when idle, so it never raises the 0.18 W floor. Cost: area and leakage for the unit, unsized. Power-gating behaviour is a design choice to be verified, not a sourced figure.
 
+## Round 2 proposals (coordinator, Dec 16 19:50 UTC; awaiting Francis)
+
+**V1 check first.** The V1 Darkmont page has no critical-path monitor, clock stretch or adaptive timing. Its only clocking terms are "clock-gate", "power-gate" and "finer-grained clock distribution". The V1 Solar Eclipse page mentions critical-path length only, not monitors. So P7 is new for the LPE core.
+
+- **P7. Per-cluster critical-path monitors with adaptive clock stretch (Solar P1, applied to the LPE core).** Replica critical paths in each cluster report timing slack; the clock stretches for a few cycles on a detected droop, instead of holding a static guardband. Feeds HWTD, sharing the sensing cost already in P2. Precedent: adaptive clock stretching in server CPUs (IBM POWER line).
+  - **Gain.** Less static guardband on the 06E low-voltage island, which the Vmin ladder already works against. The LPE core's 3.0 GHz turbo gives a 333 ps cycle, so the clock-stretch benefit is smaller here than on Solar Eclipse's 10 GHz path. Gain is a margin reduction, not a clock-speed gain.
+  - **Cost, against the 0.18 W per core budget.** Replica paths and sampling logic draw dynamic power and add area. Area is unsized. Power is unsized. Rule: the monitors must be power-gated with their cluster, so they draw nothing while the cluster sleeps (sub-µW idle). Under that rule, the cost only appears while the cluster is active.
+  - **Verdict for now:** proposed, but the 0.18 W floor is not affected if the monitors are power-gated with the cluster. The area check is the gate.
+- **P8. Idle-cluster ECC scrub.** The inherited 06E ECC and scrub (node item) can run during a cluster's clock-gated idle state, which draws under 0.01 W in V1, rather than as a separate wake. Power-gated clusters lose their SRAM contents, so the scrub runs only in clock-gated time. Cost: scrub energy, small and unsized. Gain: memory errors are caught between bursts, with no performance cost. Precedent: DRAM patrol scrubbing.
+
 ## Considered and not proposed
 
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost. Kept only for Lunar Eclipse and above.

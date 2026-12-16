@@ -134,3 +134,18 @@ Note: the 04A area row shows arrays only, the total area of 0.012 mm² includes 
 - SPE throughput per area ≈ 8.3 × (0.4 to 0.6) = **3.3 to 5.0**, against DP SMT4 at **1.00 to 1.24**. SPE wins clearly on Core Ultra 500 and Xeon 500. SMT4 pays only on Core i500 (DP only, no SPE).
 - The break-even from the earlier draft (a 9× density and 0.25 to 0.50 IPC ratio) is superseded by these inputs.
 - V1 inconsistency, recorded: Venusmont is "4-wide decode" in one place and "8-wide · 4MB L2" in another. Owned by the Venusmont thread, not resolved here.
+
+## SMT4 build: decisions and proposal (Dec 16 19:36 UTC)
+
+**DECIDED for the SMT4 build (Francis, Dec 16 19:36 UTC, card: "Sure. Rob."):**
+- ROB about 1,024 entries (V1 DP: 720). At 4 threads that is about 256 per thread.
+- Core area cost: about +2 to +3% (coordinator estimate, not sized).
+- Scope: the SMT4 build only. The 2-thread build keeps the V1 720-entry ROB as the record.
+
+**Rejected:** 40 execution ports (+40 to 60% core area, coordinator estimate).
+
+**PROPOSED (not decided; coordinator asks before merge):** two builds of one architecture.
+- **Sunset Cove-4T:** Core i500's DP-only tiles. Four threads per core, ROB about 1,024.
+- **Sunset Cove-2T:** Core Ultra 500 and Xeon 500. Two threads per core, ROB 720 (V1).
+- Same ISA and microarchitecture. Only the thread state and register files differ.
+- Precedent: IBM POWER9 ships SMT4 and SMT8 variants of one core. AMD Zen 4 and Zen 4c are one architecture in two configurations.

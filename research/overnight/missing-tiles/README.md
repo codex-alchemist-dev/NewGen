@@ -177,3 +177,6 @@ round93/98-RERANK-B1.md. B1 conf 0.85 -> 0.875 (LPDDR6 metadata public); B1 4.38
 
 ## Round 94: TDX integrity recheck
 round94/99-TDX-INTEGRITY-RECHECK.md. Intel doc: MAC 28/29b in ECC bits (reduced ECC, no sequestered memory); owner bit in ECC metadata or a table. US 12,066,888 = XOR-pattern TD bit, no correction loss. Q17f grounded + Intel's own option added; default unchanged. Proposed B1 conf 0.875 -> 0.9.
+
+## Round 95: B1 conf 0.9
+round95/100-RERANK-B1-0.9.md. B1 4.50, TH2 4.25; order and top 5 unchanged. Only DDR6 (i500) still open.

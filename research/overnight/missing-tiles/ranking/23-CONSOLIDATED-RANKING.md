@@ -46,7 +46,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 
 | # | ID | Proposal | Rounds | Impact | Reach /6 | Cost | Conf. | Value | V2 status |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | r1,r31,r62-77,r92 | 5.0 | 6 | 1.0 | 0.875 | 4.38 | N |
+| 1 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | r1,r31,r62-77,r92,r94 | 5.0 | 6 | 1.0 | 0.9 | 4.50 | N |
 | 2 | TH2 | Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too); dock ramp gate, 5 sensor pairs | r12,r31,r61-70 | 3.5 | 6 | 0.7 | 0.85 | 4.25 | N |
 | 3 | MF4 | Signed RMA black box in MRAM over CSME out-of-band | r13 | 2.0 | 6 | 0.5 | 0.9 | 3.60 | N |
 | 4 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) + multichannel AEC via a Klangkerne reference tap (r57) | r8 | 2.0 | 6 | 0.5 | 0.9 | 3.60 | N |
@@ -109,7 +109,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 ## Impact-led view (impact x reach/6 x confidence, cost ignored)
 | # | ID | Proposal | Score |
 |---|---|---|---|
-| 1 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | 4.38 |
+| 1 | B1 | Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible) | 4.50 |
 | 2 | A3+MF1 | Silicon lifecycle agents + HWTD-scheduled in-field scan / NPU known-answer tests | 3.51 |
 | 3 | TH2 | Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too); dock ramp gate, 5 sensor pairs | 2.98 |
 | 4 | ST4+ST5(+B3) | Inline storage crypto keyed from PSM + one-command crypto-erase | 2.70 |

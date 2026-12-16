@@ -37,7 +37,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
   - Abort lines are per SKU: X9 2.4-3.2×, X7 7.3-8.1×. No pad on non-V8 SKUs.
 - **DBG1:** Jank Ledger trigger, ~7 frames in the 64 MB ring; ZAM spill for long captures; never over UPI.
 - **IGZO refresh (r82-88):** in-array refresh keeps flips, so a correcting scrub is needed; temperature-binned, ~0.5 % of 594H Efficiency at idle.
-- **Re-rank (r78, r93):** B1 4.38 then TH2 4.25; top 5 unchanged.
+- **Re-rank (r78, r93, r95):** B1 4.50 then TH2 4.25; top 5 unchanged.
 - **Open:** IGZO tail width and Ea, and the LPDDR6/DDR6 metadata layout.
 
 ## Merged into tile-tech (10)

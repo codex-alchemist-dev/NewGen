@@ -68,3 +68,29 @@ JEDEC-style, on 2D test structures: HTOL, 1,000 hours at 125 °C; TDDB at 105 °
 - Read in part: arXiv 2601.16526; PMC10375162 (for the unit check only).
 - Verified earlier: Li 2023, Sb contacts (42 Ω·µm best, 209 average).
 - Not read: IEDM 2024 DSFET (snippet only); JEDEC standards; handbook CTE and modulus values.
+
+## Soft errors (radiation bit-flips)
+
+**Decision:** Francis's card pick (Dec 16 20:36 PH). Free fixes apply across 04A. Hardened latches apply only at the choke points named below.
+
+**Product summary.** A cosmic-ray or alpha-particle strike can flip a stored bit. 04A handles it in three layers. Memories carry error-correcting codes and are scrubbed in the background, so a single flipped bit is corrected before it is read. Upset counters on each island report to Hardware Thread Director, so a rising upset rate is seen and acted on. The few blocks whose state governs the whole chip use hardened latches, so one strike there cannot take a director, a regulator or a clock down.
+
+**Layer 1: free fixes (no added area or runtime cost beyond the memory's own code bits).**
+
+- *ECC and background scrub on memories.* Single-error-correct, double-error-detect codes on the memories. Scrub walks them in idle time, so single flips are cleared before a second flip can stack. The memories are the L1 and shared local memory and the L2 on the 06E SRAM base die, plus the GRF-L4 tier (see the node table). This is not stated in the 04A docs before this change; it is added here.
+- *Upset counters to HWTD telemetry.* Each island counts corrected and detected upsets and reports them with the other ageing monitors. A rising count moves the island up the ladder, the same way drift does.
+- *Ferroelectric NV flops: not used on 04A.* The ferroelectric non-volatile flops are decided for 06E only. The 04A docs contain no use of them, so none is claimed here.
+
+**Layer 2: hardened latches at choke points only (DICE-style).** Dual-interlocked storage cells, so a strike on one storage node cannot flip the cell. Used only in:
+
+- Hardware Thread Director director-core state,
+- regulator control (the per-island regulators in roster item 41),
+- clock and PLL control.
+
+Cost: a few percent of area in those blocks. Ordinary logic latches stay standard, so the cost does not spread to the rest of the tile.
+
+**Open items.**
+
+- Measured upset rate at 0.25 V for the 04A memories and latches: not in the docs.
+- Scrub interval and its power cost in idle: not sized.
+- Whether the GRF-L4 tier shares the L2 code, or needs its own: not decided.

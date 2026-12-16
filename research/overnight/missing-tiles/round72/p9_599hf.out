@@ -1,0 +1,6 @@
+B1 needs 8 tag bits per 32 B access; LPDDR6 carries 32 overhead bits per 256 data bits (split not public)
+fallback: tag carve-out in LPDDR6X = 0.88 GB of 28 GB (3.1 %) + a small on-die tag cache
+LPDDR6X-9800 (A: 4 x 24-bit): ~105 GB/s; DBG1 at 1 GB/s = 1.0 %; 256 MB carve-out = 0.9 % of memory, armed only
+MF1: 1.8 core-s/day, 9 scans, 1.8 J = 0.0027 % of pack (run while charging)
+A2 standby 0.05 mW = 0.10 % of Supersaver; Start-here set standby +0.05 mW total (r45/r60)
+Kache/IGZO refresh: n/a (no Kache). Q17 chipkill ZAM: n/a (no ZAM). TH2: skin/TIM monitor only, no dock pad, no ping in standby.

@@ -101,3 +101,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 69
 - easyperf, Intel PT: "less than 1 byte per instruction", "at least 100 MB/s of encoded data", ~5 % overhead. Verified.
 - Georgia Tech ISTC-ARSA PT gzip experiment: no numeric ratio in the text, so 1.5-3× stays an assumption.
+
+## Round 72
+- LPDDR6 burst: Power Systems Design, "256 bits of actual user data … 32 bits handle the overhead (including masking, ECC, and EDC)"; DMI pins removed. Verified as quoted. The host-usable split is not public.

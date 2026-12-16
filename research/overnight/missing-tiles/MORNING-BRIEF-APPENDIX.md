@@ -433,3 +433,10 @@ See `round70/75-X7-DOCK-CASE.md`.
 - MF1 costs 0.013 % of the pack; proposed: run on the adapter where possible.
 
 See `round71/76-U9-594H-LAPTOP-CASE.md`.
+
+## Round 72: 599HF phone (P9-599HF)
+- Nothing is harmful at 0.05 W if round 60's standby rules hold. The Kache, IGZO and chipkill parts don't apply, because Atom has no Kache or ZAM.
+- MF1 costs 0.003 % of the pack; proposed: run it only while charging.
+- New caveat on round 49: B1's tags on LPDDR6X need ≥8 host-usable metadata bits per 32 B, and JEDEC's split of the 32 overhead bits is not public. Otherwise they need a 3.1 % carve-out with a tag cache. Added to Q17.
+
+See `round72/77-P9-599HF-PHONE-CASE.md`.

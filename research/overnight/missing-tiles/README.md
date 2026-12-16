@@ -128,3 +128,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round69/`: DBG1 trace depth (selective + Jank Ledger trigger; ZAM spill; Atom LPDDR6X carve-out), `trace_depth.py/.out`, `74-DBG1-TRACE-DEPTH.md`.
 - `round70/`: X7 dock case (per-SKU TH2 abort lines; X7 ZAM-bandwidth and IGZO-size flags), `x7_dock.py/.out`, `75-X7-DOCK-CASE.md`.
 - `round71/`: U9-594H laptop case (TH2 dock gate N/A; IGZO refresh up to 2.1 % of Efficiency), `u9_594h.py/.out`, `76-U9-594H-LAPTOP-CASE.md`.
+- `round72/`: P9-599HF phone case (B1 on LPDDR6X metadata unverified -> Q17 sub-point), `p9_599hf.py/.out`, `77-P9-599HF-PHONE-CASE.md`.

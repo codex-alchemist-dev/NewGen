@@ -74,3 +74,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r133 R2 (MLO parking): best framing = V1's own Bluetooth "Power-Saving Default" rule applied to Wi-Fi 7 MLO (STR -> EMLSR when no game). Mechanism shipping; new part is HWTD-driven policy. 0.80 kept.
 
 - r134 DSP3: colour half already real Intel hardware (degamma/CTM/gamma); new = Puretone-safe 3x6 stage + AI pipe scaler. Possible overlap with tile-tech XB1 (M). Tone-map offload framed as an extra low-power playback path, BionzXR kept. 0.80 kept.
+
+- r135 CAM1: lane math confirmed (55 Gbps = 3 C-PHY v2.1 trios, ~82 mW Rx). Always-sensing cameras kept out of CAM1 scope. Atom 12x10 fit still open. 0.79 kept.

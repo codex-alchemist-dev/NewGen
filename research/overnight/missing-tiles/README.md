@@ -670,3 +670,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 280 (freshness pass, G1)
 - New supporting source: u-blox F11 (Jul 2026), dual-band L1/L5 at ~7 mW with "Selective L5", the same only-when-needed idea as G1's A2 batching. Unchanged at rank 11. See round280/313-FRESH-G1.md.
+
+## Round 281 (freshness pass, A2)
+- Nothing newer than r236's ISH precedent; the Core Series 3 ISH lists an I3C controller, and Linux ISH firmware ships for Dell/HP Panther Lake laptops. Unchanged at rank 12. See round281/314-FRESH-A2.md.

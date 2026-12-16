@@ -56,7 +56,7 @@ No answers are proposed here.
 35. Display: 96-bit = RGBMCY × 16 bpc? Standard 16K or 16384×9600? iDP physical layer and name? DSC stated? **[Open]** Real-standards check: [DISPLAY-STANDARDS](DISPLAY-STANDARDS.md).
 36. I/O: TB6 or TB5, PCIe 6 or 7, USB4 naming, "Need" name, Ethernet speed. **[Open]** Real-roadmap check and options: [IO-STANDARDS](IO-STANDARDS.md).
 37. Killer: Wi-Fi 8 / BT 6.2+ / 5G-Advanced for 2028? MIMO maths; 320 MHz only in 6 GHz. **[Open]** Real-roadmap check and options: [KILLER-STANDARDS](KILLER-STANDARDS.md).
-38. Audio: SoRT on GPU BVH or own BLAS; analog output in-package; SoRT clusters per family; 7.2 mm² × 4 vs 18 mm² base. **[Open]**
+38. Audio: SoRT on GPU BVH or own BLAS; analog output in-package; SoRT clusters per family; 7.2 mm² × 4 vs 18 mm² base. **[Open]** Real precedent and options: [SORT-REFERENCE](SORT-REFERENCE.md).
 39. PSM: TPM "2.1" (not a real version), FIPS L2 "for classified" (real FIPS covers unclassified only). **[V2 has a ruling]** on composition: Pluton 2.1 + EGP dual root. Certification wording is still **[Open]**. Real-standards check and options: [PSM-CERTS](PSM-CERTS.md).
 
 ## G. Power and AFFINITY

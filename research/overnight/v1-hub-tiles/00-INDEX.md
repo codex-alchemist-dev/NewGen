@@ -111,6 +111,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 53: [DISPLAY-STANDARDS.md](DISPLAY-STANDARDS.md): HDMI 2.2 final (Jun 2025), devices 2027, 16K/12K need subsampling; DP 2.1b still latest (no 2.2/3.0 as of Nov 2025); "eDP 2.0" is a real VESA version ("eDP 1.6" not found), so iDP 1.0 avoids a name clash; options (none chosen).
 - Round 54: [SONAR-REFERENCE.md](SONAR-REFERENCE.md): Intel already ships Wi-Fi Proximity Sensing (Walk Away Lock, Wake on Approach, Wi-Fi 6E, "in seconds"), so SONAR has a direct Intel lineage and its "WiFi 6/6E" row matches it; IEEE 802.11bf-2025 published; options (none chosen).
 - Round 55: [WAKE-ON-VOICE.md](WAKE-ON-VOICE.md): the real pattern is two-stage (Apple Hey Siri: AOP small DNN → main SoC checker); a dedicated wake-word chip runs at 140–150 µW (Syntiant NDP100), so GNA <1 mW standby is realistic; GNA → LPNPU → LPE chain fits; options A/B/C (none chosen).
+- Round 56: [SORT-REFERENCE.md](SORT-REFERENCE.md): real audio RT runs on shared GPU compute (AMD TrueAudio Next + Radeon Rays with CU Reservation; NVIDIA VRWorks Audio NVAR); PS5 Tempest is dedicated audio DSP, not RT, so "first consumer sound-RT silicon" holds; .ablx can be built from the GPU BVH; 4×7.2 mm² = 1.6× the 18 mm² base; options (none chosen).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

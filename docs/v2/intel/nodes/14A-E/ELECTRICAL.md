@@ -49,3 +49,14 @@ Sensitivity on the 1.0 mΩ input (ancillary 8 W tile, 11.4 A):
 - Ion, Ioff, SS and ρc at 14A-E need Intel's own 14A electrical data. Until then all are estimates.
 - The 1.0 mΩ backside PDN figure is the most sensitive input. The pass limit is about 1.8 mΩ for an 8 W tile at 0.70 V. Above that, the tile needs a regulator or a lower-current split.
 - The 04A compute-tile power-delivery case is not in this sheet. It belongs in 04A's own sheet, because 04A runs at 0.25–0.5 V and is not a 0.70 V domain.
+
+## 5. Operating range
+
+Francis's cards (Dec 16, 20:42 PH, refined 12:43 UTC), applied to all four nodes:
+
+- **Self-heating limit: Tj ≤ 105 °C,** enforced by HWTD thermal control. This is the temperature the chip holds itself to while generating its own heat.
+- **External environment: −55 °C to 125 °C junction.** The package can be driven across this range from outside, including space-grade cold and automotive or space hot. 14A-E must work across the whole range.
+- **The 30-year life is quoted on the mission profile.** The 105 °C self-heating limit is the design point for that profile, not a continuous-operation rating at 125 °C.
+- **This sheet is at 25 °C only.** Hot and cold Ion and Ioff are open items. No hot or cold values are given here.
+- **Cold-temperature inversion.** 14A-E runs at a higher supply (0.70 V nominal) than 04A (0.25–0.5 V) and 06E. More gate overdrive makes the cold-temperature inversion milder on 14A-E. This is NewGen reasoning, not a measured result.
+- **Open:** hot and cold Ion, Ioff and SS at −55 °C and 125 °C; mission-profile derivation for the 30-year figure.

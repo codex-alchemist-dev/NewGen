@@ -40,6 +40,13 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
 
+## Dec 16 20:42 PH: operating range for all four nodes (Francis picked on a card, relayed by coordinator 12:42 UTC)
+
+- **External −55 to 125 °C, auto and space grade (refined 12:43 UTC).** The self-heating limit is Tj ≤ 105 °C, enforced by HWTD thermal control. The 30-year life is quoted on the mission profile.
+- **Cold:** forward bias from the buried bias layer, set by the per-island temperature sensors, compensates the threshold rise.
+- **Hot:** reverse bias plus the Vmin Ladder; the IGZO refresh ladder rises when hot. The 85 to 125 °C retention measurement stays an open gate.
+- Detail: nodes/06E/ELECTRICAL.md §7d.
+
 ## Dec 16 20:36 PH: soft errors for 06E (Francis picked on a card, relayed by coordinator 12:36 UTC)
 
 - **Free fixes:** ECC and scrub on IGZO, ZAM and SRAM memories; upset counters report to HWTD telemetry; the decided and approved NV flops, with their limits stated.
@@ -121,3 +128,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 12:43 UTC: operating range refinement (Francis, relayed by coordinator)
 
 - **Self-heating limit Tj ≤ 105 °C, enforced by HWTD thermal control. External environment drives the junction across −55 °C to 125 °C (space-grade cold end, auto and space hot end).** The photonics must work across that full span. Logged as DECISIONS N9. Trim range to −55 °C is open (OPERATING-RANGE.md).
+## Dec 16 20:42 PH: operating range, all four nodes (Francis card, relayed by coordinator)
+
+- Operating junction temperature −40 °C to 125 °C, auto grade, for all four nodes. 125 °C is the rated maximum; the 30-year life is quoted on the mission profile. 14A-E range stated in `docs/v2/intel/nodes/14A-E/ELECTRICAL.md` §5; hot and cold Ion and Ioff are open items.
+
+## Dec 16 12:43 UTC: operating range refinement, all four nodes (Francis refinement, relayed by coordinator)
+
+- Self-heating limit Tj ≤ 105 °C, enforced by HWTD thermal control. External environment can drive the junction across −55 °C to 125 °C (space-grade cold end; automotive or space hot end); every node must work across that range. This supersedes the 20:42 PH entry above (−40 to 125 °C, rated maximum 125 °C). 14A-E range in `docs/v2/intel/nodes/14A-E/ELECTRICAL.md` §5.

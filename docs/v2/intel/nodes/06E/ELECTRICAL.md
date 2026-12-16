@@ -142,6 +142,30 @@ A thin buried bias layer sits under each 06E island, like 04A's dynamic back gat
 - **Not sized.** Bias-layer thickness, the bias voltage range, the bias-generation loss and the layer's area are not in the repo. [open]
 - **Not applied to Inversa.** Back bias does not change the C_fe/C_ox match. The match drift is handled by margin and the ageing monitor.
 
+## 7d. Operating range: external −55 to 125 °C, self-heating Tj ≤ 105 °C (Francis, Dec 16 20:42 and 12:43 UTC)
+
+Two limits. The self-heating limit is Tj ≤ 105 °C, enforced by HWTD thermal control. That is what the chip mitigates to at most when it generates its own heat. The external environment can drive the junction across −55 to 125 °C (space-grade cold end, auto and space hot end). The node must work across that whole range. The 30-year life is quoted on the mission profile.
+
+Model inputs are the assumed values from §2 to §4 [A]: threshold falls about 1 mV/K with temperature, and the swing scales with kT/q. Every figure below is computed from those inputs, not measured.
+
+**Cold, −55 °C (218 K).**
+- Threshold rises about 80 mV from 25 °C: 0.20 V to about 0.28 V [C, from A].
+- Swing with the Inversa factor: about 33 mV/dec [C, from A].
+- At 0.20 V the overdrive is gone in the §4 model: threshold 0.20 V equals the supply. The chip does not run at 0.20 V cold without compensation. This is a temperature inversion, and it is the main cold risk [C, from A].
+- **Fix:** temperature-compensated forward bias from the approved buried bias layer (§7c), set from the per-island temperature sensors. An 80 mV forward bias restores threshold to 0.12 V, the 25 °C value, assuming a 1:1 body coefficient [A]. With that bias, cold drive matches the 25 °C drive in the model.
+
+**Hot, 125 °C external (398 K).**
+- Swing: about 59 mV/dec with the Inversa factor [C, from A].
+- Ioff at 0.30 V: about 650 pA/µm, about 8.7× the 85 °C estimate in §3 [C, from A]. §3's figure is itself a model estimate, not a sourced value.
+- **Fix:** reverse bias plus the Vmin Ladder. A 100 mV reverse bias brings the 125 °C Ioff back to about 13 pA/µm [C, from A].
+- **Self-heating above 105 °C Tj** is not allowed. HWTD thermal control keeps Tj at or below 105 °C, even when the external environment reaches 125 °C.
+- **IGZO:** the Heat-Aware Refresh Ladder (LOW-VOLTAGE-0.2V.md) raises refresh rate when hot. This follows the JEDEC practice of doubling DRAM refresh above 85 °C [JEDEC standard, from memory, not re-read in this pass]. The 85 to 125 °C retention measurement stays an open gate. No hot retention figure is cited.
+- **HZO and Inversa:** HZO's Curie point is quoted as far above 125 °C. Not verified in this pass. [unverified]
+
+**Open.**
+- The reverse-bias range and the cold forward-bias range need the bias-layer sizing in §7c. Not yet sized.
+- The cold result (no overdrive at 0.20 V without compensation) depends on the assumed threshold coefficient and drive scaling. A measured 06E device at −55 °C would replace it.
+
 ## 8. Open items and what would close each
 
 1. Ioff at 85 °C: needs a measured or modelled value. Closes the 75 pA/µm estimate.

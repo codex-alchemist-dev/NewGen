@@ -25,14 +25,14 @@ Source: sources/2026-12-16-francis-google-chat.md. Google's figures in that chat
 
 ## Inherited from Elementalist V2 (Kept there; driver-owned)
 Source: https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
-- Shader compiles run as a HW Thread Director job class on Darkmont cores (every SKU incl. Atom/Druid). Caveat: a standalone Arc E card in a non-Eventide PC compiles on the host CPU.
-- 3-tier compilation: tier 0 prebuilt uber-shader, tier 1 fast Darkmont compile, tier 2 fully optimised.
+- Shader compiles run as a HW Thread Director job class on Arctic Wolf cores (every SKU incl. Atom/Druid). Caveat: a standalone Arc E card in a non-Eventide PC compiles on the host CPU.
+- 3-tier compilation: tier 0 prebuilt uber-shader, tier 1 fast Arctic Wolf compile, tier 2 fully optimised.
 - Fully dynamic pipeline state in Xe5 + prolog/epilog shader parts, so PSOs that differ only in state reuse one binary (grounded; Vulkan dynamic state, RADV).
 - OoO wave dispatch lets the compiler skip most scheduling and SWSB encoding (grounded).
 - One ISA for Druid and Elementalist; caches keyed on ISA version, not driver version; one precompiled database (Intel Precompiled Shaders, Advanced Shader Delivery) covers all E-series SKUs.
 - Profile-guided recompile from hardware counters, with XeAPO per-title profiles carrying settings across launches (speculative).
 - Compiler emits register-interval marks for GRF-L4 prefetch, reuse hints for the register-file cache, and the affine-warp split (from Xe5 IPC items).
-- Open: Francis's private "compile-friendly Darkmont additions" idea (via coordinator).
+- Open: Francis's private "compile-friendly Arctic Wolf additions" idea (via coordinator).
 
 ## Proposed, inherited from the Elementalist V2 API audit (Dec 14; awaiting Francis when the driver page starts)
 - Proposed: native DX12 on Linux in the shared core (no vkd3d-proton), built on heap-native descriptor hardware.
@@ -57,7 +57,7 @@ Source: https://claude.ai/artifact/JAorWjUo6R6KrQ1BhoUSHA
   - Links to the kept async bulk-load engine, in-sampler neural texture decompression and the LLM weight-stream engine.
 - Kept (Francis kept Elementalist's splat engine, PR 136): a Gaussian splat primitive exposed as a D3D/Vulkan extension, for Elementalist's splat engine.
 - Kept (Francis kept Elementalist's hardware shading cache, PR 136): shading-cache invalidation hints in the API, for Elementalist's hardware shading cache.
-- (Already listed above as Kept via Elementalist: HWTD compile class on Darkmont, 3-tier compile, ISA-keyed caches for Druid + Elementalist, profile-guided recompiles.)
+- (Already listed above as Kept via Elementalist: HWTD compile class on Arctic Wolf, 3-tier compile, ISA-keyed caches for Druid + Elementalist, profile-guided recompiles.)
 
 ## Driver claims already on V1 pages (to keep consistent)
 - Eventide hub: four E1080 tiles present as one render device to drivers and games.

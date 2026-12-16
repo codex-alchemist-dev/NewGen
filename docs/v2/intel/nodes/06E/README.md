@@ -12,7 +12,7 @@ Labels used throughout: **[G]** grounded (public precedent with a number), **[E]
 | Claim | Where in the repo | Note |
 |---|---|---|
 | "0.6 nm-class", FinFlex GAA, efficiency-first | `Sony/XCD-LED`, `Intel/Eventide/CPU/LunarEclipse`, `Darkmont` | Name implies ~6 Å. No silicon channel exists at that scale (Si lattice constant is 0.543 nm). Treat the name as branding unless a physical gate-length story is added. |
-| +54% PPW vs 14A, +22% IPC (Darkmont on 06E vs Panther Lake E-core) | XCD-LED footnote, Darkmont | Source of the IPC figure is V1 Darkmont. Not reproduced here. |
+| +54% PPW vs 14A, +22% IPC (Darkmont on 06E vs Panther Lake E-core) | XCD-LED footnote, Darkmont | Source of the IPC figure is V1 Darkmont (now Arctic Wolf, 06E). Not reproduced here. |
 | Gate leakage < 0.3 nA/µm | XCD-LED footnote | Gate leakage only. Sub-threshold leakage, the main standby term, is not stated anywhere. |
 | Model: 60× logic, 9.2× SRAM, 0.10 energy/op vs 22 nm | `docs/v2/intel/eventide/floorplan/tiles_x9.json` → `nodes.06E` (flagged `grounded: false`) | The three numbers that drive every 06E area in the X9 floorplan. |
 | Tiles on 06E | `tiles_x9.json`: LP Island (16 UHE + 16 LPE), Druid D390 LP, LPNPU 88 TOPS, BionzXR (8 cores); E1080 SRAM base die | See section 7. |
@@ -52,7 +52,7 @@ Framing and exact words matter as much as the specs. Quotes below are copied fro
 1. **Rank (reading agreed with coordinator):** ILCE-0 says "06E — world's #2 node" and, in the footnote, "a generational leap beyond what any third-party foundry currently ships". These do not conflict. 06E is #2 behind Intel's own 04A and still ahead of every foundry. Record that reading in V2 copy.
 2. **Density/power comparator (V1 canon):** Druid's "−35% power per transistor vs 04A" is V1 canon and should win. 06E runs at a lower Vdd with low-leakage devices, so per-transistor power beats 04A even with less density. Express it on the energy curve (decision 4.6): 06E's efficiency point sits below 04A's. The `tiles_x9.json` model gives 06E 0.10 energy/op and 04A 0.08, so the model is the wrong way round at the energy-per-op level. Reconcile the fp.py per-op figures with the curve before any page quotes them.
 3. **Leakage comparator:** Lunar gives "<0.3 nA/µm" (a number). Druid gives "below TSMC N5" (a comparison, no number). Use the number where a number exists.
-4. **Gen-on-gen:** Darkmont's +22% IPC is "over Panther Lake's 14A node", while Lunar's +54% PPW is "over 14A" at node level. Keep the basis (node, per core, or product) in every line.
+4. **Gen-on-gen:** V1 Darkmont's (now Arctic Wolf) +22% IPC is "over Panther Lake's 14A node", while Lunar's +54% PPW is "over 14A" at node level. Keep the basis (node, per core, or product) in every line.
 5. **Node name:** "0.6nm" is used on every page. The Druid text says 06E is "developed in parallel" with 04A, and Eventide says 06E and 04A "share the same metallization pitch". This is the bond-compatible metal rule in section 4.7.
 6. **Druid standby:** "<50mW (full Xe4E die)" is a number on the Druid page only. No other page uses it.
 

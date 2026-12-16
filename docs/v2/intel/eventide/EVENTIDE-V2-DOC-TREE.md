@@ -18,7 +18,7 @@ docs/v2/intel/
         solar-eclipse/ (UHP · 04A) philosophy, pipeline (4×2 decode), cache, class-1 dispatch, V8 HyperBOOST
         sunset-cove/ (DP · 04A)    philosophy, P-SMT, pipeline (4×4 decode, ROB), cache, workloads
         lunar-eclipse/ (UHE · 06E) philosophy, pipeline (3×3 decode), perf/W curve, cache, highlights
-        darkmont/    (LPE · 06E)   always-on, workload map, pipeline + power states, context, features
+        darkmont/    (LPE · 06E · now Arctic Wolf; folder name kept)   always-on, workload map, pipeline + power states, context, features
       thread-director.md               (V1 Technology page)
       kache-kore.md                    (beats X3D, bLLC, 04A)
       affinity.md                      5 power modes

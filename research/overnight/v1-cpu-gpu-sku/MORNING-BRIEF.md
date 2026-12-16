@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R27). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R28). What V1 gets right: `STRENGTHS.md`.
 
 ## TL;DR (read this, then `READING-MAP.md`)
 
@@ -9,7 +9,7 @@ Research only, not V2. Everything below is about the V1 product as written on ma
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
 - **27 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
 - **54 open questions**: 5 are already settled in V2 (status from notes; the coordinator verifies).
-- **Real-world checks R1–R27** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
+- **Real-world checks R1–R28** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
 
 ## What V1 actually is (one paragraph)
 
@@ -96,6 +96,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **AFFINITY ladder** (`power/affinity-ladder.md`): all six V1 rungs, including Performance+ and Supersaver. Supersaver < Efficiency < Balanced < Performance < Unleashed holds on all 107 SKUs. Performance+ (dock, 175–300 W) is on the TD page but not printed on any SKU (AF-1). On the 8 i500/Ultra HK parts, "Unleashed" = 300 W, exactly the Performance+ ceiling (AF-2).
 - **Cache vs real cores** (`cpu/11-cache-vs-real.md`, R26): UHP and DP sit above Lion Cove at every level (DP L2 2×), and UHE matches it. SPE (0.22 MB L2/core) and LPE (1 MB per 4-core cluster vs real PTL LP-E's 4 MB) are Extend openings.
 - **Battery hours** (`power/battery-hours.md`): printed hours = Wh ÷ package W (phone ~370 h, laptop ~140 h in Supersaver). With a sourced panel range (R27) the screen-on figure is ~11–34 h for a phone and ~13–23 h for a laptop. BH-1: the label should say package-only. Panel watts per SKU is the missing V1 input (OQ 54, same as missing-tiles round 25).
+- **Xe5 core vs real** (`gpu/11-xe5-core-vs-real.md`, R28): lanes and RT units are 4× an Xe2 core per core. Per 128 lanes, Xe5 has 1 TMU vs 8, 0.36 ROP vs 4, and 48 KB L1 vs 256 KB. That is the per-core root of the fill and texture gap (GD-1); V2 already closed it.
 - **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
 
 ## Where it lives

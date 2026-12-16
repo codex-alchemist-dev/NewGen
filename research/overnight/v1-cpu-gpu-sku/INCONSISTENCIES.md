@@ -205,3 +205,9 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **BH-1 (M)** The SKU runtime lines (~370 h phone, ~140 h laptop in Supersaver) are package-only, printed beside "screen dimmed". Screen-on with a sourced panel range (R27): ~11–34 h phone, ~13–23 h laptop.
 - **BH-2 (context)** TD page day-in-the-life X9 Supersaver 0.8 W vs SKU floor 0.5 W: an in-rung value vs the assured floor, so not a conflict.
+
+## XC: Xe5 core balance (gpu/11-xe5-core-vs-real.md)
+
+- **XC-1 (M)** TMUs per 128 lanes: Xe5 1 vs Xe2 8 / Blackwell 4 (texture ~1.3× a 5090 per tile vs ~5× raster claim). Settled in V2.
+- **XC-2 (M)** ROPs per 128 lanes: Xe5 0.36 vs Xe2 4 / Blackwell 1.04. Settled in V2.
+- **XC-3 (L)** L1 per 128 lanes 48 KB vs Xe2 256 KB (= GD-10). Settled in V2.

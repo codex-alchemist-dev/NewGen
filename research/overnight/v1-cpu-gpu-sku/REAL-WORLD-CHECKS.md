@@ -59,3 +59,7 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 ## R27: phone display power (for battery-hours context)
 
 - Galaxy S III 4.8″ Super AMOLED: 300–600 mW at 50% brightness depending on content, 1,124 mW full white at max ([Carroll & Heiser](https://trustworthy.systems/publications/nicta_full_text/7044.pdf)). Dark mode saves only 3–9% at typical 30–50% brightness, 39–47% at 100% ([Purdue 2021](https://www.purdue.edu/newsroom/releases/2021/Q3/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think,-but-there-are-a-few-silver-linings.html)). Used for the 0.3–1.5 W panel range in `power/battery-hours.md`.
+
+## R28: Arc B580 per-core resources (for Xe5 balance)
+
+- 20 Xe cores, 2,560 shaders, 160 TMUs, 80 ROPs, 20 RT units ([TechSpot](https://www.techspot.com/specs/gpu/302088-intel-arc-b580.html)); 8 XVEs, 256 KB L1 per Xe core, 18 MB L2 ([TechPowerUp](https://techpowerup.com/review/intel-arc-b580-battlemage-unboxing-preview/2.html)). Per 128 lanes: 8 TMU, 4 ROP vs V1 Xe5 1 TMU, 0.36 ROP (`gpu/11-xe5-core-vs-real.md`).

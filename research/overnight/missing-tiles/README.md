@@ -96,3 +96,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round36/`: dedupe against v1-hub-tiles and v1-cpu-gpu-sku (4 N->E re-labels), `46-V1-ANALYSIS-DEDUPE.md`.
 - `round37/`: all 21 open questions for Francis with defaults, `47-QUESTIONS-FOR-FRANCIS.md`.
 - `round38/`: speculation loop on ranks 21-26, `loop_ranks21_26.py/.out`, `48-SPECULATION-LOOP-RANKS-21-26.md`.
+- `round39/`: speculation loop on ranks 27-35 (XB4 link dependency, merged-status cleanup), `loop_ranks27_35.py/.out`, `49-SPECULATION-LOOP-RANKS-27-35.md`.

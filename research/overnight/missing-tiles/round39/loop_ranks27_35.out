@@ -1,0 +1,5 @@
+# Round 39 numbers
+
+XB4 24 MP @ 30 fps, 16-bit: Bayer 1.44 GB/s, Hexa RAW 6-ch 8.64 GB/s vs V1 USB tunnel ~2.5 GB/s / tile-tech I1 PCIe tunnel ~8 GB/s (TB5) -> needs CAM1/TB6-class
+XB4 61 MP @ 30 fps, 16-bit: Bayer 3.66 GB/s, Hexa RAW 6-ch 21.96 GB/s vs V1 USB tunnel ~2.5 GB/s / tile-tech I1 PCIe tunnel ~8 GB/s (TB5) -> needs CAM1/TB6-class
+XB4 201 MP @ 5 fps, 16-bit: Bayer 2.01 GB/s, Hexa RAW 6-ch 12.06 GB/s vs V1 USB tunnel ~2.5 GB/s / tile-tech I1 PCIe tunnel ~8 GB/s (TB5) -> needs CAM1/TB6-class

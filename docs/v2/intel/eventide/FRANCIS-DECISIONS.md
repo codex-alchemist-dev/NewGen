@@ -23,6 +23,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **06E SRAM: separate rail plus Inversa assist cells.** Dated Dec 16 (Francis's card, relayed by the coordinator). Small hot arrays (L0, register files and similar) get Inversa read and write assist to run at 0.2 V with logic. Large arrays sit on a dynamic rail that parks around 0.45 V and scales with load. Both rails are fully dynamic. Details: nodes/06E/LOW-VOLTAGE-0.2V.md.
 - **ZAM: long-retention cells on 06E ("06E-M") and active power-down states.** Dated Dec 16 (Francis's card, relayed by the coordinator). Target retention at least 10× JEDEC (640 ms derived from the 64 ms window). Reason: V1's 0.5 W Supersaver floor needs both. Details: nodes/06E/DEC16.md section 5. ZAM's own V2 topic owns the design.
 
+## Dec 16: FOveros 2.0 LOCKED (relayed by coordinator, wording not recorded)
+
+- **FOveros 2.0 is locked (Dec 16).** Francis chose on a card to lock the four nodes once their checks closed, and they have. Any change to FOveros 2.0 now needs Francis's explicit go-ahead. Logged in docs/v2/intel/foveros-2/DECISIONS.md.
+
 ## Dec 16 card (relayed by coordinator, wording not recorded)
 
 - **FOveros 2.0 rings are athermal, with non-volatile trim and no heater power.** Dated Dec 16 (Francis card, relayed by coordinator 09:38 UTC). Exact wording: not recorded in the relay. Basis: heaters alone push the 2 kW package to about 118 °C, over V1's 105 °C Tj max; with athermal rings plus NV trim the 10 fJ/bit ledger closes at about 8.3 fJ, provided the QD comb holds about 30% wall-plug near 100 °C. Logged as DECISIONS N4 in docs/v2/intel/foveros-2/.

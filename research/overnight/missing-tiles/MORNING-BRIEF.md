@@ -1,25 +1,25 @@
 # Morning brief: tiles Eventide may be missing (overnight, Dec 15-16)
 
-Product research, not V2. **Every item is proposed; Francis decides.** Detail: `MORNING-BRIEF-APPENDIX.md`.
+Product research, not V2. **All proposed; Francis decides.** Detail: `MORNING-BRIEF-APPENDIX.md`.
 
 V1 already covers Xeon accelerators, TME-MK, Key Locker, Connected Standby and Refresh On Demand; none is re-proposed.
 
 ## Top proposals
-1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V; ~84 balls instead of ~5,000. With tile-tech's on-package IVR (R4-5) as one chain: 94.6 %, ~44 A in, 98.6 °C (r35).
+1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V; ~84 balls instead of ~5,000. Chained with tile-tech IVR R4-5: 94.6 %, ~44 A in, 98.6 °C (r35).
 2. **Memory tagging in ECC bits (B1):** 0.66 mm², zero capacity cost.
-3. **KV eviction + placement in Kache gain-cell tiers (C1, extends the kept XMX5 paged FP4 KV engine):** against the kept engine, 8B @128k 732 → 1,500 tok/s (2.05×) and 84 → 42 mJ/token; 70B 1.3×.
+3. **KV eviction + placement in Kache gain-cell tiers (C1, extends the kept XMX5 paged FP4 KV engine):** 8B @128k 732 → 1,500 tok/s (2.05×) and 84 → 42 mJ/token; 70B 1.3×.
 4. **ZAM row-grain activation (H1):** ~6-10 W saved at V1 rates, ~36-38 W at 2 kW.
 5. **PQC engine in the PSM (C2):** 0.4 mm²; merged into tile-tech's EGP item (r31).
 6. **Phone positioning + radios (G1/U1/N1):** V1's Killer S1 has no GNSS, UWB or satellite; ~3-4 mm² 14A-E.
-7. **In-chassis camera ports (CAM1):** every V1 SKU ingests sensors over "native USB-C / Thunderbolt"; 4 phone sensors need ~55 Gbps.
+7. **In-chassis camera ports (CAM1):** V1 ingests sensors over USB-C / Thunderbolt; 4 phone sensors need ~55 Gbps.
 
 ## Fit and families
 - **Locked X9 (B6c):** all 4 new tiles fit existing slack. 2 kW: 101 °C on top, or 91 °C budget-held (CPU+GPU −11-16 % watts).
 
 ## By area (one line each)
-- **I/O + Xeon:** CXL is the real gap; Xeon order C4 > A1 > C3; a RAS bundle.
+- **I/O + Xeon:** CXL dock memory = tile-tech IO3 (C4 merged, r41); Xeon order A1 > C3; RAS bundle.
 - **Phones:** Connected Standby budget ~19 → ~10 mW (PH1); cold boot ~262 → ~59 ms via UFS 5.0 inline hashing; skin-aware throttle; brownout limit.
-- **Camera/audio:** S-Log3, APV, night denoise, speaker protection, haptics. **Wireless:** Thread, NFC, iSIM; Wi-Fi 8 fits Killer.
+- **Camera/audio:** S-Log3, APV, night denoise, speaker protection. **Wireless:** Thread, NFC, iSIM; Wi-Fi 8 fits Killer.
 - **Storage:** decoder IP for the 97 Druid-only SKUs (ST1b; the P2P path is tile-tech IO4); inline crypto + crypto-erase (ST4/5); hibernate reserve (ST3).
 - **Power:** dual-EPR input (one 240 W EPR leaves ~19 W to charge X9, PW1); DrGaN stages, ~99 W saved at 2 kW (PW2); fuel gauge → brownout limit (PW5).
 - **Thermal:** online TIM/dock resistance, skin limits, noise-masked fan (TH2-4; TH1 = tile-tech T4).

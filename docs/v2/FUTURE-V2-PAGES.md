@@ -39,3 +39,6 @@ Kept by the coordinator. Every note a thread sends about a future V2 page goes h
 - Long-running thread: "Design the Intel graphics driver V2". Eventide, Elementalist and Druid will reference it heavily, and the coordinator relays relevant progress between them. Details wait until the page actually starts (Dom-tron).
 - Pillars (Dom-tron, Dec 15): a platform-agnostic core driver with per-platform optimization and packaging; open source under strong copyleft, so it can be shared ethically with Mesa; truly novel, forward-facing tech; leads the industry with many firsts (a "CUDA moment", but open).
 - Framing caution: open GPU drivers already exist (Mesa, the AMD and Intel Linux stacks, the IGC compiler). The accurate "first" is likely one open copyleft core shipped across Windows and Linux by a major vendor.
+
+## SKU pages (Eventide, Dec 16)
+- DSA (Data Streaming Accelerator) is on every SKU (Francis, card, Dec 16 20:26 PH). SKU pages must list DSA on all SKUs, not only the X-series Xeon. Source: Venusmont 4 V2 notes, P6 (docs/v2/intel/eventide/cpu/architecture/venusmont-4/v2-notes.md).

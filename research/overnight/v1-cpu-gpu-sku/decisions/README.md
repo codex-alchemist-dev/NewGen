@@ -1,6 +1,6 @@
 # Evidence briefs (Dec 16, research only, not V2)
 
-One brief per TOP-10 product question. **Start with `DEPENDENCIES.md`** for a suggested ruling order (some answers change what others mean). Each lays out what V1 says on every side (verbatim where possible), the SKU-model facts, readings V1 supports (Backed / Backed with a reading / Extend), the points that need a call, and options. **No rulings**: every answer is Francis's.
+One brief per TOP-10 product question. **Start with `DEPENDENCIES.md`** for a suggested ruling order (some answers change what others mean). `IMPACT.md` counts the SKU pages each option touches. Each lays out what V1 says on every side (verbatim where possible), the SKU-model facts, readings V1 supports (Backed / Backed with a reading / Extend), the points that need a call, and options. **No rulings**: every answer is Francis's.
 
 | # | Question | Brief | Headline fact |
 |---|---|---|---|

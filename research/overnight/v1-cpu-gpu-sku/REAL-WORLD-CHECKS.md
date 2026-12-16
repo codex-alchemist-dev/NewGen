@@ -63,3 +63,7 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 ## R28: Arc B580 per-core resources (for Xe5 balance)
 
 - 20 Xe cores, 2,560 shaders, 160 TMUs, 80 ROPs, 20 RT units ([TechSpot](https://www.techspot.com/specs/gpu/302088-intel-arc-b580.html)); 8 XVEs, 256 KB L1 per Xe core, 18 MB L2 ([TechPowerUp](https://techpowerup.com/review/intel-arc-b580-battlemage-unboxing-preview/2.html)). Per 128 lanes: 8 TMU, 4 ROP vs V1 Xe5 1 TMU, 0.36 ROP (`gpu/11-xe5-core-vs-real.md`).
+
+## R29: RTX 5060 Laptop (for the Druid "RTX 5060M equivalent" tier)
+
+- 3,328 CUDA cores, boost 952–1,455 MHz, TGP 45–100 W, 9.684 TFLOPS FP32, 572 AI TOPS ([Notebookcheck](https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html)). D390 = 1.78× FP32, 0.97× AI (`gpu/13-druid-core-vs-real.md`).

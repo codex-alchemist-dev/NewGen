@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R28). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R29). What V1 gets right: `STRENGTHS.md`.
 
 ## TL;DR (read this, then `READING-MAP.md`)
 
@@ -9,7 +9,7 @@ Research only, not V2. Everything below is about the V1 product as written on ma
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
 - **27 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
 - **54 open questions**: 5 are already settled in V2 (status from notes; the coordinator verifies).
-- **Real-world checks R1–R28** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
+- **Real-world checks R1–R29** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
 
 ## What V1 actually is (one paragraph)
 
@@ -98,7 +98,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **Battery hours** (`power/battery-hours.md`): printed hours = Wh ÷ package W (phone ~370 h, laptop ~140 h in Supersaver). With a sourced panel range (R27) the screen-on figure is ~11–34 h for a phone and ~13–23 h for a laptop. BH-1: the label should say package-only. Panel watts per SKU is the missing V1 input (OQ 54, same as missing-tiles round 25).
 - **Xe5 core vs real** (`gpu/11-xe5-core-vs-real.md`, R28): lanes and RT units are 4× an Xe2 core per core. Per 128 lanes, Xe5 has 1 TMU vs 8, 0.36 ROP vs 4, and 48 KB L1 vs 256 KB. That is the per-core root of the fill and texture gap (GD-1); V2 already closed it.
 - **I/O per SKU** (`gpu/12-io-lanes.md`): the PCIe ladder (16/28/64 lanes) holds. iDP cites 48 lanes on 101 SKUs that have 16–28 (IO-1). Xeon prints 2 Wi-Fi chips with 1 Killer tile (IO-2). Core 500 stages DirectStorage through DDR6 it doesn't have (IO-3). Phones list 4 TB6 ports (IO-4).
-- **Druid core vs real** (`gpu/13-druid-core-vs-real.md`): D390 FP32 (17.2 TFLOPS) is ~1.04× a real RTX 5060 Laptop, so its tier name holds. The XMX chain (XMX4E ~2× XMX2, XMX5 2× XMX4E) explains the Overview's "+340%" as a dense per-clock figure.
+- **Druid core vs real** (`gpu/13-druid-core-vs-real.md`): D390 FP32 (17.2 TFLOPS) is 1.78× a real RTX 5060 Laptop (9.68 TFLOPS, R29), and its AI is 553 vs 572 TOPS, so the tier name is conservative. The XMX chain (XMX4E ~2× XMX2, XMX5 2× XMX4E) gives +300%. The Overview's "+340%" still lacks a basis (GD-9 open).
 - **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
 
 ## Where it lives

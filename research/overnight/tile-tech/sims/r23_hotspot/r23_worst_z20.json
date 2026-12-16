@@ -1,0 +1,21 @@
+{
+ "r23_worst_z20": {
+  "total_W": 2028.9,
+  "peak_C": 111.3,
+  "top_peak_C": 111.3,
+  "stack_max_C": 109.1,
+  "photonic_zone_max_C": 98.3,
+  "photonic_zone_mean_C": 93.4,
+  "lower_tier_peak_C": 111.2,
+  "min_C": 59.9,
+  "base_peak_C": 111.2,
+  "gpu_max": 109.1,
+  "compute_max": 111.3,
+  "zam_max": 96.4,
+  "kache_top_max": 102.4,
+  "lpisland_max": 100.2,
+  "memctrl_max": 81.0,
+  "zam_stacks_W": 198.4,
+  "memctrl_W": 96.8
+ }
+}

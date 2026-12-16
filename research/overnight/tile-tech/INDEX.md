@@ -50,6 +50,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 22 sensitivity** (dossiers/R22-round22.md, C81): both battery routes rest on just two requirements. 06E-M retention needs ≥5.9× for 0.5 W (≥2.5× for 0.8 W; 10× keeps margin), and R10-1 alone is enough for 5.7 W. Every other line has ≥2× slack.
 
+**Round 23 dock sensitivity** (dossiers/R23-round23.md, C82, HotSpot): the IVR holds down to 92% (103.9 °C at ZAM 42 TB/s). The dock's worst corner is the load-bearing factor: 116.2 °C, so the HWTD governs to ~1.83 kW sustained there (an existing decision, not a new item).
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list

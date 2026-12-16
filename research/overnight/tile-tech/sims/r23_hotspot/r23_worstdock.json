@@ -1,0 +1,21 @@
+{
+ "r23_worstdock": {
+  "total_W": 2345.7,
+  "peak_C": 116.2,
+  "top_peak_C": 116.2,
+  "stack_max_C": 114.2,
+  "photonic_zone_max_C": 99.8,
+  "photonic_zone_mean_C": 94.8,
+  "lower_tier_peak_C": 116.2,
+  "min_C": 66.0,
+  "base_peak_C": 116.2,
+  "gpu_max": 114.2,
+  "compute_max": 116.2,
+  "zam_max": 104.5,
+  "kache_top_max": 105.1,
+  "lpisland_max": 103.0,
+  "memctrl_max": 93.3,
+  "zam_stacks_W": 409.6,
+  "memctrl_W": 202.4
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "r23_92": {
+  "total_W": 2446.4,
+  "peak_C": 103.9,
+  "top_peak_C": 103.9,
+  "stack_max_C": 102.0,
+  "photonic_zone_max_C": 87.8,
+  "photonic_zone_mean_C": 82.7,
+  "lower_tier_peak_C": 103.9,
+  "min_C": 54.4,
+  "base_peak_C": 103.9,
+  "gpu_max": 102.0,
+  "compute_max": 103.9,
+  "zam_max": 91.7,
+  "kache_top_max": 92.2,
+  "lpisland_max": 90.2,
+  "memctrl_max": 79.9,
+  "zam_stacks_W": 409.6,
+  "memctrl_W": 202.4
+ }
+}

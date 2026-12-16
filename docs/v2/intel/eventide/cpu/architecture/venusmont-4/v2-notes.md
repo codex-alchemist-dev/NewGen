@@ -450,3 +450,38 @@ Stacked logic tiers (tiers 1–3) must be cooled between and across tiers. SPE c
 
 ### Not sized
 Hybrid-bond pitch and via count for 288 cores, clock and power delivery across three tiers, and the 06E base cache layout.
+
+## Francis's Q1 pick: keep the 3-tier stack, size the heat path (coordinator relay, Dec 16 21:13 PH)
+
+Francis picked option (a): keep the 3-tier stack, add a heat path through the base plus a top-tier spreader, building on 04A's microfluidic stack cooling. Recorded as his **current** decision, open to change (not locked).
+
+### Inputs (from v2-docs, 04A)
+- X9 CPU block: 119 W on 43 mm² = 2.8 W/mm² single tier (04A STACKING.md §3).
+- Two active logic tiers double W/mm² in a footprint; the lower tier cannot reach the lid (same section).
+- Bonded diamond spreader: 3× Si (450 W/m·K) is the grounded lead route, 850 W/m·K stays S (04A RULINGS-AND-SPREADER.md).
+- Microfluidic cooling inside the logic tiers is listed in the 04A README thermal row; its numbers are not in the node docs and are not used here.
+
+### Sizing (coordinator estimates, derived; not measured)
+| Quantity | Estimate |
+|---|---|
+| Power density, 3 logic tiers in one footprint | 3 × 2.8 ≈ 8.4 W/mm² |
+| Per 3×3 cluster top footprint (1.0–1.15 mm², from PR 410) | ≈8–10 W per cluster |
+| Per SPE core (÷9) | ≈0.9–1.1 W (derived from the 04A density, not a per-core power figure) |
+| Flux through the stack | q ≈ 8.4 × 10⁶ W/m² |
+| Temperature drop per 1 µm of dielectric bond (k ≈ 1.4 W/m·K) | q·t/k ≈ 6 K |
+| Temperature drop through a 100 µm diamond spreader at 450 W/m·K | ≈1.9 K |
+| Same spreader at 850 W/m·K (S) | ≈1.0 K |
+
+Read-out: the spreader and the bond layers are small next to the lid and cooler, so the binding term is the lid-to-coolant resistance, which is not in the node docs and is not sized here. Heat, not area, remains the limit (STACKING.md rule R5: total W/mm² capped by the heat path to the lid).
+
+### Heat path, as proposed
+1. Top-tier diamond spreader (bonded, 3× Si route) on the top logic tier, to the lid.
+2. Thermal vias through the 06E base to a base-side spreader for the cache, which runs cooler.
+3. Microfluidic option inside the logic tiers, per the 04A STACKING note, if the lid path alone is short.
+4. Put the cooler, low-density tiers (cache, load/store SRAM-side) under the hot logic (STACKING.md §3).
+
+### Open: which logic tier sits at the bottom
+The tier farther from the lid runs hotter. In this split, tier 1 (front end and decode) sits lowest, next to the base, so it is the farthest from the lid and runs hottest by that rule. Tier 3 (AVX-512) sits highest. Whether the order should flip is a coordinator-level question, not decided here.
+
+### Still not sized
+Lid-to-coolant resistance, thermal-boundary resistance at the bond (the 850 S case), per-core power on SPE (the 0.9–1.1 W above is derived), and clock headroom at the stack.

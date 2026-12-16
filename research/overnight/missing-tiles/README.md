@@ -630,3 +630,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 267 (reconciliation A4+PW2, XB2, P4, DSP1, ST2)
 - No re-scores. DSP1 and CAM1 now share one Francis question (adding a MIPI C-PHY to the approved 14A-E PHY roster). P4 reuses the approved UCIe 1.1 48G PHY. Top 10 unchanged. See round267/300-RECONCILE-r51-55.md.
+
+## Round 268 (reconciliation complete)
+- All 59 items reconciled with Francis's kept V2 decisions. 2 re-scores (PH1-Z, R1-R7); top 10 unchanged. Francis questions: R5 withdrawal, A1 home, area items (P1, P2, ST4+ST5, B5), node-lock items (MIPI C-PHY on 14A-E for CAM1+DSP1; C7 NV flops on 04A/14A-E), platform-power owner. See round268/301-RECONCILE-final.md.

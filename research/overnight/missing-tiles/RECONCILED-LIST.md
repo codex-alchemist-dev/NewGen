@@ -59,3 +59,10 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 53 | P4 | Approved 14A-E UCIe 1.1 48G | Partner-chiplet use of the approved PHY | none |
 | 54 | DSP1 | V1 eDP 1.6; 14A-E PHY roster (no MIPI) | DSI-2 TX; shares CAM1 PHY question | none |
 | 55 | ST2 | None | Whole item | none |
+| 56 | A1 | V1 Xeon accelerators; kept node rule | Whole item; home = Francis question (b) | none |
+| 57 | C3 | Locked FOveros 2.0 parts | Off-package photonic I/O chiplet | none |
+| 58 | D2 | Floorplan 2DKR decompression | Shared compressed-surface format | none |
+| 59 | A8 | V1 2.5GbE | Xeon NIC + 1588; laptops via dock | none |
+| - | MF2+MF3 | Approved FOveros #3 KGS gate, #4 optical loopback | Already dropped as decided | n/a |
+
+**Reconciliation complete (r257-r268): 2 re-scores (PH1-Z, R1-R7), top 10 unchanged. Summary and Francis questions: round268/301-RECONCILE-final.md.**

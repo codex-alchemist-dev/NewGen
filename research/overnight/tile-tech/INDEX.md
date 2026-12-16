@@ -52,6 +52,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 23 dock sensitivity** (dossiers/R23-round23.md, C82, HotSpot): the IVR holds down to 92% (103.9 °C at ZAM 42 TB/s). The dock's worst corner is the load-bearing factor: 116.2 °C, so the HWTD governs to ~1.83 kW sustained there (an existing decision, not a new item).
 
+**Round 25 per family** (dossiers/R25-round25.md, C83; same basis as missing-tiles r70-r76): the X9 sets the retention spec (≥5.9×). U9-594H, not X9, is the tightest Efficiency case: ZAM is 53% of its 2.5 W even with R10-1, so R11-1/R12-1 (and Q7) matter most there. R10-1 is needed on every ZAM SKU. R4-5, R2-ZAM-1 and A1 apply to X9/X7/Xeon only.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -153,6 +155,6 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 4. Display: "96-bit" (6 × 16) vs the 5-channel figure shown on the page.
 5. R2-ZAM-1: hold ZAM at ≤95 °C at the 42 TB/s peak (floorplan).
 6. F5: comb standby power within the 0.5 W floor.
-7. R12-1: does idling clock/power domains inside a powered ZAM base die (refresh, contents and capacity untouched) sit within "stacks are never gated"?
+7. R12-1 (matters most on U9-594H, C83): does idling clock/power domains inside a powered ZAM base die (refresh, contents and capacity untouched) sit within "stacks are never gated"?
 8. E2 (C59): on CRT-VR, shade fresh content every scan pass (flat ~69 Gpx/s/eye, best motion clarity) or render at ~240 Hz with late warp (5-26 Gpx/s/eye)?
 9. Druid in Efficiency/Supersaver: hub "3W floor, no shutdown" vs TD page "Druid all power-cut". The Efficiency ledger is 2.48 W one way and 5.43 W the other (C74). Context (not a proposal): R18-3 Snapshot Resume would allow a power-cut with <1-frame resume at ~0.05-0.64 mW of IGZO refresh while cut.

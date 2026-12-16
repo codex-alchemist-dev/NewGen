@@ -1,0 +1,13 @@
+SKU                                ZAM SR std / 10x  % of Supersaver   ZAM idle / R10-1  % of Efficiency
+X9-599HKX                           1.29 / 0.129 W    258% ->  26%    6.40 /  1.76 W    112% ->  31%
+X7-579HKX                           0.97 / 0.097 W    193% ->  19%    4.80 /  1.32 W    117% ->  32%
+U9-594H (Core Ultra 500)            0.97 / 0.097 W    193% ->  19%    4.80 /  1.32 W    192% ->  53%
+C9-594H (Core 500)                  0.32 / 0.032 W     64% ->   6%    1.60 /  0.44 W     94% ->  26%
+I9-594HX (Core i500, DDR6)            n/a (not ZAM)
+P9-599HF (Atom phone, LPDDR6X)        n/a (not ZAM)
+
+retention needed for Supersaver 0.5 W if other lines = 0.28 W (C81): ZAM SR <= 0.22 W
+  X9-599HKX                        needs >= 5.9x JEDEC retention
+  X7-579HKX                        needs >= 4.4x JEDEC retention
+  U9-594H (Core Ultra 500)         needs >= 4.4x JEDEC retention
+  C9-594H (Core 500)               needs >= 1.5x JEDEC retention

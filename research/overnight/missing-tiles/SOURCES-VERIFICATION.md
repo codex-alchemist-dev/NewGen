@@ -614,3 +614,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r200 (ST2)
 - HWBusters, "Phison's computational SSD puts an NPU and 64GB of memory right next to the NAND" (Nov 21 2026), https://hwbusters.com/news/phisons-computational-ssd-puts-an-npu-and-64gb-of-memory-right-next-to-the-nand/. Fetched. Used: 36,800 DMIPS, 64 GB at 130 GB/s, frameworks, 10-100x claim, concept stage.
+
+## r201 (A1)
+- Intel Xeon 6 product brief (Feb 2025), https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-02/xeon-6-granite-rapids-product-brief.pdf. Fetched (stored copy Dec 15 2026; paraphrased). Used: DSA 2.0 2x throughput + transforms; IAA 2.0 improved bandwidth. No counts or enablement given.

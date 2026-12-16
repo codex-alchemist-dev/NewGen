@@ -208,3 +208,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r199 DSP1: DSI gap better grounded. Naming note (not a correction): VESA's real next eDP is 2.0 (Sep 2024); V1 has eDP 1.6 on the panel line and eDP 2.0 on the TB6 tunnel. Francis's call. No re-rank.
 
 - r200 ST2: Phison AI-SSD concept (Nov 2026) keeps the ST2b driver option alive. ST2a is unchanged. No re-rank.
+
+- r201 A1: DSA 2.0 / IAA 2.0 baseline; one shared DSA descriptor format with ST2a/ST4. No re-rank.

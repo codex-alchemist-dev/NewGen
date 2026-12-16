@@ -41,3 +41,5 @@ V1 names QAT, DSA, IAA and DLB on the Xeon X7/X9 SKU pages, but gives them no ti
 
 ## Open question for Francis
 Q: Should the Xeon accelerators (QAT, DSA, IAA) get their own small 06E "Data Engine" tile (2 per X9/X7), with DLB staying in the Thread Director tile?
+
+> **Update (round 201):** The Xeon 6 brief sets the baseline: DSA 2.0 (2x 1.0 throughput; CRC/DIF/delta transforms) and IAA 2.0. Proposed: the Data Engine targets 2.0-class or later and shares one DSA-class descriptor format with the I/O-tile ST2a/ST4 slices. No re-rank. See round201/215-A1-SECOND-PASS.md.

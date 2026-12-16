@@ -278,3 +278,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r234 PW3+PW4: shipping bypass is now load-reactive (OnePlus Jan 2026). PW3's novelty narrows to load forecast + shared skin budget. No re-rank.
 
 - r235 B6=AUD3: Windows (GameInput v2.2, WASAPI endpoints) carries haptics as audio, like Android. Proposed: Klangkerne haptic slots as their own WASAPI endpoint. No re-rank.
+
+- r236 P3: AMD XDNA (kernel 7.4 docs) still does mixed spatial (column) + temporal NPU scheduling. Proposed HWTD column quotas with time sharing inside. No re-rank. Summary r234-236 at round236/262.

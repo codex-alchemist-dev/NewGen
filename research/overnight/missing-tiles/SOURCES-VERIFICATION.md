@@ -738,3 +738,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 235 (B6=AUD3 third pass)
 - developer.microsoft.com games articles 2025/09 "GameInput PC v2.2 Adds Support for Haptics, Motion and More", fetched: haptics for "audio-driven devices", associated audio endpoint, targeted "via audio APIs like WASAPI". No device models named.
+
+## Round 236 (P3 third pass)
+- kernel.org/doc/html/v7.4-rc5/accel/amdxdna/amdnpu.html, fetched: column-boundary "spatially isolated partition"; "mixed spatial and temporal (time sharing) scheduling"; Phoenix/Hawk Point 6 contexts (4x5), Strix Point 16 contexts (4x8).

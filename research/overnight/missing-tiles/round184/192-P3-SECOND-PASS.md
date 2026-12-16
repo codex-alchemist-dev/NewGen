@@ -1,5 +1,7 @@
 # Round 184: P3 second pass (HNPU spatial partitions as HWTD-schedulable cores)
 
+> **Update (round 236):** Third pass: Linux 7.4-rc5 amdxdna docs confirm column-boundary spatial partitions plus time sharing (Strix 16 contexts on 4x8). HWTD quota = whole columns, time sharing inside. No re-rank. See round236/263-P3-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 35, value 1.07, conf 0.8. Status N.
 
 ## V1 re-check

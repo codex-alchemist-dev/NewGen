@@ -419,3 +419,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r316: security docs read: no duplicates of our area-security rows; FOveros link encryption adjacent to P1 (share PSM keys if both taken).
 - r317: Elementalist kept read: D2 impact 0.3->0.2; A7 and ST1b supported. Top 10 unchanged.
 - r318: SWEEP COMPLETE, see round318/354-SWEEP-COMPLETE.md (one table of every change r296-r317). Top 10 unchanged.
+- r319: CAM1 unchanged; CSI-2 v4.2 event-sensing payloads (likely) -> C10 can share the CAM1 PHY; add to node-lock Q 4a.

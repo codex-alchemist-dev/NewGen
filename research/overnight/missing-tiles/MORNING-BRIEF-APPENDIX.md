@@ -1103,3 +1103,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r317 (353-ELEMENTALIST-KEPT-READ): Kept Elementalist lines read in context. D2 impact 0.3->0.2 (kept "lossless compression on every memory path" covers most of it). Supports: A7 (kept direct input path to the display-tile warp), ST1b (Druid copy needs only the ~100 GB/s storage path). Top 10 unchanged.
 
 - r318 (354-SWEEP-COMPLETE): kept-decision sweep r296-r317 closed. Changes: C9 dropped; A8 re-scored twice; D2 trimmed; PH1-Z re-framed; H1 refined; ST3 flagged; LP-WUS question (R1+PH1); P1 and MF4 notes. Top 10 and live count (53) unchanged. Brief files at cap, so read 354 alongside HANDOFF.
+
+- r319 (355-FRESH-CAM1): CAM1 unchanged at rank 41. MIPI CSI-2 v4.2 (Q4 2025) appears to add event-sensing payloads, so C10's event sensor could share CAM1's CSI-2 PHY: one shared PHY for CAM1 + DSP1 + C10 strengthens node-lock question 4a.

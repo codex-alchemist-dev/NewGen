@@ -44,6 +44,35 @@ All proposals are additions. None changes a V1 spec. None is listed as zero-cost
 - **P3. Cluster power-gate ageing counters.** Count power-gate cycles and leakage drift per cluster and feed them to the 06E/04A ageing monitors, so the Vmin ladder and back-bias re-tune respond to real wear. Fencing stays on real failure only. Cost: counters as in P2. Basis: Francis's 30-year rule (margin plus idle self-healing, no runtime cost).
 - **P4. Always-on integrity check on one Darkmont cluster.** While the big cores sleep, one cluster reads the HWTD sensor logs and the security-tile alarms. Darkmont is idle most of the time, so the check costs little time budget. Cost: the cluster's active time, which must be measured. Basis: the approved security tile and HWTD telemetry.
 
+## Sourced context for the front end (Skymont, not Darkmont)
+
+These figures are for Skymont, the Lunar Lake and Arrow Lake E-core. Darkmont's own widths are still unsourced. Source: Chips and Cheese, "Skymont: Intel's E-cores reach for the sky".
+
+- Decode: three clusters of 3-wide decoders, 9 instructions per cycle. Measured fetch peak 48 B/cycle; each cluster capped near 16 B/cycle.
+- Rename and allocate: sustained 8 per cycle, so rename, not decode, limits throughput.
+- ROB 416 (Crestmont 256). Last-level BTB 8K targets (Crestmont 6K). First-level BTB 1K entries, zero-bubble taken branches, no second taken branch per cycle.
+- No micro-op cache and no loop buffer. The fetch and decode path is the only delivery route.
+- L2 4 MB per cluster; per-core L2 bandwidth doubles.
+
+## Bolder pass: candidates with gain, cost and precedent (coordinator request, Dec 16)
+
+Scope from the coordinator: the no-cost rule covers reliability and security add-ons, not core design. Each candidate lists its gain, its cost and its precedent. Costs are not sized yet; no candidate is called zero-cost.
+
+- **B1. Shadow-branch recovery in the decode path (Skia-style).** Darkmont decodes the unused head and tail bytes of cache lines the prefetcher already fetched, and keeps the direct unconditional branches and returns it finds in a small side buffer, looked up in parallel with the BTB.
+  - Gain: ~5.7% geomean speedup over an 8K-entry BTB on 16 front-end-bound applications, and ~2% more than spending the same storage on the BTB. Authors' gem5 simulation, Golden Cove-like core. Not measured on silicon. About 75% of BTB-missing branches already sit in lines fetched earlier.
+  - Cost: a 12.25 KB side buffer in the authors' configuration, to be scaled to Darkmont. Extra decode energy on lines that hold no useful branch. Both unsized.
+  - Why it suits compile: shader compilers are large-footprint, branchy and cold-code heavy, which is the front-end-bound profile.
+  - Precedent: Skia, arXiv 2408.12592.
+- **B2. Compiler-injected instruction prefetch (AsmDB-style).** The shader compiler inserts prefetch hints ahead of I-cache misses on hot compile paths. Darkmont needs one hint encoding and a small prefetch queue.
+  - Gain: AsmDB claims a 90% cut in I-cache misses, measured on warehouse-scale workloads, not on compilers. No speedup figure in the abstract. Compile-path gain unknown until tested.
+  - Cost: hint encoding (an ISA decision), a small queue. Power cost small. Area unsized.
+  - Precedent: AsmDB, Google and Stanford, front-end stalls in warehouse-scale computers.
+  - Needs an ISA decision before it is a Darkmont item.
+- **Considered, not proposed:**
+  - Wider rename (the 8-wide limit is Skymont's, and Darkmont's rename width is unsourced). Area cost large; route through the coordinator once sized.
+  - Compile-friendly bitset units (Francis's separate idea). Area cost; routed separately.
+  - Second taken branch per cycle. Predictor cost; no precedent in these sources.
+
 ## Considered and not proposed
 
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost breaks the Darkmont rule. Kept only for Lunar Eclipse and above.

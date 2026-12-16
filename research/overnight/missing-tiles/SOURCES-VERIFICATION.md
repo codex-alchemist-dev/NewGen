@@ -725,3 +725,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 231 (R1 third pass)
 - telecoms.com 510551, "Ericsson, Telia tech trial lowers 5G latency, boosts battery life" (15 Jul 2021), fetched: commercial 5G SA, RRC_INACTIVE, access latency up to 3x lower, shorter inactivity timer, up to 30% modem battery saving. Not a 2026 source; no newer public SA tail-power figure found.
+
+## Round 232 (C1+H4 third pass)
+- arXiv 2609.03515, Zeng et al., "What Matters for Aggressive Decoding-Time KV Eviction?" (Sep 2026), fetched. Table 7, Llama-3.1-8B, 20% budget: LongBench 44.92 vs 45.87, LongBench-v2 0.290 vs 0.288, RULER 82.65 vs 94.59. Headers parsed approximately.

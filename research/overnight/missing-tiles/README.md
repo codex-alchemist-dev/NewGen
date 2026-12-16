@@ -550,3 +550,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r230 B5 third pass (rank 27) + summary r228-230:** GSMA (May 2026) says eSIM phones go from 5 % to 10 % in 2026 with 73 % of operators live, while iSIM phones are still not commercial. B5 should present as eSIM today and iSIM where operators allow. No rank change.
 
 - **r231 R1 third pass:** Ericsson/Telia SA trial: RRC_INACTIVE shortens the radio tail (operator timer), doesn't remove it. Adaptive batching window rule stands. No re-rank. (round231/256)
+
+- **r232 C1(+H4) third pass:** 2026 eviction at 20% keep: LongBench -2%, RULER -12.6% (arXiv 2609.03515). Lossy half stays opt-in, off for retrieval-heavy contexts. No re-rank. (round232/257)

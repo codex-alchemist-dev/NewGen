@@ -1,5 +1,7 @@
 # Round 180: C1(+H4) second pass (KV eviction + bandwidth-balanced KV placement in Kache tiers)
 
+> **Update (round 232):** Third pass: arXiv 2609.03515 (Sep 2026), Llama-3.1-8B at a 20% keep budget: LongBench -2%, RULER -12.6%. Eviction stays opt-in (V1 "full context windows"), and it switches off for retrieval-heavy contexts. No re-rank. See round232/257-C1-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 30, value 1.19, conf 0.7. Status E (extends the kept Elementalist XMX5 paged FP4 KV engine and the kept Kache SRAM+IGZO tier tech).
 
 ## Earlier rounds re-read

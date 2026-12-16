@@ -7,7 +7,7 @@ Sources: V1 pages (quoted verbatim where cited), `FRANCIS-DECISIONS.md`, `cpu/ar
 
 ## 1. What V1 says each tier is (verbatim)
 
-- **L0 (instruction side, UHP Solar Eclipse):** "The 96 KB L0 extra-LLC is an additional on-core cache layer unique to the UHP tier that feeds the wide decode front-end without starving it." Also: "The 96 KB L0 extra-LLC is the outermost ring of the core's personal cache, serving as a second-level instruction buffer between L1 and the 4 MB L2." V1 uses both framings; see conflict C2.
+- **L0 (instruction side, UHP Solar Eclipse):** "The 96 KB L0 extra-LLC is an additional on-core cache layer unique to the UHP tier that feeds the wide decode front-end without starving it." Also: "The 96 KB L0 extra-LLC is the outermost ring of the core's personal cache, serving as a second-level instruction buffer between L1 and the 4 MB L2." V1 uses both framings; decided as D5.
 - **L0 (Sunset Cove, DP):** "The 128 KB L0 extra-LLC is the largest on-chip L0 in the Eventide lineup — larger than the Solar Eclipse's 96 KB."
 - **L0 (Venusmont SPE):** "L0: 24 KB / CORE (SHARED IN CLUSTER) feeds 4-wide decode · small L0 acceptable at 4-wide rate." V2 removes this (decided, see D1).
 - **L0 (Lunar Eclipse UHE, 06E):** "48 KB L0 extra-LLC" (V1 per-core). Not covered by the Dec 16 decision, which names UHP and DP only.
@@ -26,13 +26,13 @@ One row per core. Each row lists only the tiers that core has, on the node that 
 |---|---|---|---|---|---|
 | UHP Solar Eclipse | 04A | 96 KB, private (kept, Francis Dec 16) | 256 KB, private (kept) | 4 MB, private (kept) | 04A SRAM for all three |
 | DP Sunset Cove | 04A | 128 KB, private (kept, Francis Dec 16) | 512 KB, private (decided Dec 16; supersedes V1 256 KB) | 6 MB, private (kept) | 04A SRAM |
-| SPE Venusmont | 04A (V1); L2 on 06E base die (V2 note; L2 location still to confirm) | none (decided Francis Dec 16; supersedes V1 24 KB per core) | 128 KB, shared per 9-SPE cluster | 2 MB, shared per 9-SPE cluster | Cluster-level, not private |
-| UHE Lunar Eclipse | 06E | 48 KB, private (V1; not covered by a Dec 16 decision, conflict C5) | 128 KB, private | 3 MB, private | 06E SRAM; hot arrays on the 0.2 V assist cell (0.013–0.014 µm²/bit), large arrays on the 0.45 V rail (0.010 µm²/bit) |
+| SPE Venusmont | 04A (V1 core); L2 on 06E base die (decided, Francis Dec 16) | none (decided Francis Dec 16; supersedes V1 24 KB per core) | 128 KB, shared per 9-SPE cluster | 2 MB, shared per 9-SPE cluster | Cluster-level, not private |
+| UHE Lunar Eclipse | 06E | 48 KB, private (kept at V1 size, rule: L0 stays at V1 sizes) | 128 KB, private | 3 MB, private | 06E SRAM; hot arrays on the 0.2 V assist cell (0.013–0.014 µm²/bit), large arrays on the 0.45 V rail (0.010 µm²/bit) |
 | LPE Darkmont | 06E | none (V1 and V2) | 128 KB, shared per 4-core cluster | 1 MB, shared per 4-core cluster | 06E SRAM; same cell rules as UHE |
 | Xe5 GPU core (Elementalist) | 04A | 16 KB L0-data, private; L0-instruction shared per 16-core cluster (V1 size not stated separately) | 192 KB, private | none per core; 12 MB L2 is per tile (see §3) | 04A SRAM |
 
 Cell notes:
-- 04A cell size is not stated in the node docs read. Open.
+- 04A SRAM cell size: not stated in the node docs read. Unstated.
 - 06E signature cell: 0.010 µm² per bit on the 0.45 V rail for large arrays. Assist cell: about 0.013–0.014 µm² per bit for small hot arrays at 0.2 V. Both pending layout (LOW-VOLTAGE-0.2V.md).
 
 ## 3. Shared levels (V2)
@@ -43,8 +43,8 @@ Separate from the per-core table. These levels are common to the cores named.
 |---|---|---|---|---|
 | L3 | Compute Tile: UHP, DP and SPE cores | 04A | 24 MB per tile (decided Dec 16; supersedes V1 12 MB per tile, 48 MB across 4 tiles; X9 = 96 MB) | Decided. The V1 96 MB figure counts Compute Tile L3 only |
 | L3 | LP Island: UHE and LPE cores | 06E | 8 MB | V1 value |
-| Kache hot tier (L4 / bLLC) | All families, central, shared by all tiles | 04A SRAM | 4 GB bLLC in V1 | Decided Dec 16: hot tier on 04A |
-| Kache capacity tier | All families, central, shared by all tiles | 06E IGZO 2T0C gain cell (imec; retention above 10³ s, endurance above 10¹¹) | Sized by tier; V1 4 GB total | Decided Dec 16: capacity tiers on 06E |
+| Kache (L4), hot tier (bLLC is the V1 synonym) | All families, central, shared by all tiles | 04A SRAM | 4 GB bLLC in V1 | Decided Dec 16: hot tier on 04A |
+| Kache (L4), capacity tier (bLLC is the V1 synonym) | All families, central, shared by all tiles | 06E IGZO 2T0C gain cell (imec; retention above 10³ s, endurance above 10¹¹) | Sized by tier; V1 4 GB total | Decided Dec 16: capacity tiers on 06E |
 | GPU L2 | Xe5 tile, shared with the tile's cores | 04A | 12 MB per tile (48 MB across ×4 E1080) | V1 value |
 | GPU L3 | Xe5 tile, shared across Xe5-core clusters, RTU5 and XMX5 | 04A | 24 MB per tile | V1 value (Elementalist) |
 | GPU bin buffer | Raster cluster (shared with GPU L2) | 04A | 2 MB | V1 value |
@@ -58,19 +58,21 @@ Notes:
 - **D1. SPE has no L0** (Francis, Dec 16). Supersedes V1's 24 KB per-core L0 on Venusmont SPE.
 - **D2. DP L1 512 KB** (Francis, Dec 16). Supersedes V1's 256 KB on Sunset Cove.
 - **D3. L3 24 MB per Compute Tile** (Francis, Dec 16). Supersedes V1's 12 MB per tile. X9 = 96 MB counts Compute Tile L3 only. V1's 48 MB was 4 × 12 MB.
+- **D4. SPE L2 sits on the 06E base die** (Francis, Dec 16). The SPE core stays on 04A (V1).
+- **D5. Solar Eclipse L0 is "between L1 and L2"** (instruction side). V1's "outermost ring" is figure wording, not a separate location.
+- **D6. Lunar Eclipse L0 stays at V1 48 KB.** Francis's rule: L0 stays at V1 sizes unless a decision says otherwise.
 
 ## 5. Remaining conflicts for Francis
 
-- **C2. Solar Eclipse L0 position.** V1 calls the L0 "the outermost ring of the core's personal cache" and also "between L1 and the private 4 MB L2". The Dec 16 decision says "between L1 and L2". The table uses the decision. Pick one wording for the page.
-- **C5. Lunar Eclipse L0 (48 KB).** No Dec 16 decision covers UHE. It stays at V1 size until Francis says otherwise.
-- **C6. Kache capacity per SKU.** V1 gives 4 GB bLLC for the family. SKU pages show Kache size as "?". An earlier memory note claims Core 500 has 0.5–3 GB of Kache. That has not been verified here and is not used. Needs a check against the SKU generator before any lineup card.
-- **C7. Kache naming.** V1 uses "Kache Kore™ L4 / bLLC" on CPU pages and "L4 cache" on the ZAM page. Keep one name on the page.
+- **C6. Kache capacity per SKU.** V1 gives 4 GB bLLC for the family. SKU pages show Kache size as "?". An earlier memory note claims Core 500 has 0.5–3 GB of Kache; that is unverified and not used here. Open: Francis says the slices per family are still to be defined, so this comes later.
 
 ## 6. Open items (not decided)
 
+- Kache slices per family (C6). Later.
+- 04A SRAM cell size: unstated.
+
 - Latency in ns per tier. V1 gives relative classes only.
 - 04A SRAM cell size.
-- Lunar Eclipse L0 (C5).
 - Kache capacity per family and SKU (C6).
 
 ## 7. Source checks

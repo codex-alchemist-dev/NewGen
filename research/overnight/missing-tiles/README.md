@@ -636,3 +636,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 269 (consolidated Francis questions)
 - FRANCIS-QUESTIONS.md (620 words): 5 question groups from the reconciliation (R5 withdrawal, accelerator home, 4 area security items, 2 node-lock changes, platform-power owner), each with options, trade-offs and a proposed pick, plus pointers to the earlier open-question lists. HANDOFF not edited (at its word cap).
+
+## Round 270 (freshness pass, B1)
+- No newer ChkTag spec or silicon found than Intel's Apr 2026 LAM series (4-bit tags). B1 unchanged at rank 1. See round270/302-FRESH-B1.md.

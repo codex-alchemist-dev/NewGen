@@ -44,7 +44,7 @@ No answers are proposed here.
 
 ## E. Ownership overlaps
 27. Wake-on-voice: GNA (45 mW), LPNPU, or LPE (~0.5 W)? Two-stage GNA → LPNPU? **[Open]**
-28. SONAR: Killer RF + LPNPU compute; band Wi-Fi 7 (not 6/6E)? **[Open]**
+28. SONAR: Killer RF + LPNPU compute; band Wi-Fi 7 (not 6/6E)? **[Open]** Real precedent and options: [SONAR-REFERENCE](SONAR-REFERENCE.md).
 29. Camera RAW ingest: IPU or BionzXR? IPU on phones? **[Open]**
 30. VRV blocks: BionzXR, every E1080, or both? **[Open]**
 31. GNA: separate tile or block on Klangkerne? **[Open]**

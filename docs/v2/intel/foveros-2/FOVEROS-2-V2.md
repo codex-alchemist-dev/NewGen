@@ -117,7 +117,7 @@ Each item names what must be true.
 
 **5.1 Glass Light Layer (new fabric layer)** — PRECEDENT-PARTS
 Move the photonic fabric off the ring-modulator-on-silicon model into a glass-core layer with through-glass vias (6 µm TGV precedent). Tiles hybrid-bond to it. Glass has the low CTE (3 to 10 ppm/°C) and warpage that a large package needs. Intel is already building CPO prototypes on glass.
-- Must be true: glass waveguide loss low enough for the package-scale routes (no published number yet); TGV pitch and hybrid bond alignment for the optical I/O; the glass layer tolerates the 105 °C modulator limit (see 5.6).
+- Must be true: glass waveguide loss low enough for the package-scale routes (no published number yet); TGV pitch and hybrid bond alignment for the optical I/O; the glass layer tolerates the photonic operating range: external −55 to 125 °C, with self-heating held at Tj ≤105 °C by HWTD (see OPERATING-RANGE.md and 5.6).
 
 **5.2 Circuit Hub through Kache Kore** — GROUNDED principle, SPECULATIVE for GPU traffic
 Optical circuit switching (public precedent in hyperscaler pods) lets the scheduler set up light paths before the data moves. Kache Kore is the physical centre in V1, so it is the natural optical hub. Predictable traffic (GPU bisection, ZAM reads) gets a pre-set circuit, so the per-hop cost is flight plus endpoint conversion. No router on the path.
@@ -137,7 +137,7 @@ Share one laser across many tiles, cutting laser energy per bit. Push lanes to a
 - Must be true: wall-plug efficiency of the shared source (10 to 20% assumed); a modulator at 200 GHz class at about 1 mW (5 fJ/bit at 200 Gb/s, CALC); the fibre count and edge density fit the package.
 
 **5.6 Thermally isolated photonic layer** — MUST COME TRUE, from precedent
-M1000 modulators are stable only to 105 °C with feedback. The floorplan has ZAM at 115.6 °C (normal dock) and GPU at 140 °C at 2 kW (round 8, B3). What must come true: the photonic layer is thermally isolated from the hot logic, or it runs below 105 °C. This shapes where the glass layer and modulators can go in the B3 layout. It is a downstream impact (section 9).
+M1000 modulators are stable only to 105 °C with feedback. The floorplan has ZAM at 115.6 °C (normal dock) and GPU at 140 °C at 2 kW (round 8, B3). What must come true: the photonic layer is thermally isolated from the hot logic, or it stays inside its operating range (external −55 to 125 °C, self-heating Tj ≤105 °C; see OPERATING-RANGE.md). This shapes where the glass layer and modulators can go in the B3 layout. It is a downstream impact (section 9).
 
 **5.7 Dual-rail fallback (electrical sub-mm bridge + optical beyond)** — GROUNDED, breaks "always"
 Electrical sub-mm links (EMIB-T-style bridges) win below the crossover distance if P is small. Optical takes over above it. This is the honest route if F stays above P. It is the strongest electrical competitor named in ARCHITECTURE item 3.
@@ -173,8 +173,8 @@ Stacking is not limited to cache. Francis: anything can stack on 04A, and across
 
 **5A.4 Vertical links versus the photonic fabric** — GROUNDED principle
 - Vertical links inside a stack stay electrical through the bond. Photonic links run between tiles at the edges of the stack, or on the glass light layer (5.1).
-- The 105 °C modulator limit (5.6) matters more in tall stacks. Modulators must sit on the cool outer tier or on a separate thermally isolated layer.
-- Must be true: a stack-level rule that places photonic I/O on a tier that stays under 105 °C.
+- The photonic operating range (5.6; self-heating Tj ≤105 °C, OPERATING-RANGE.md) matters more in tall stacks. Modulators must sit on the cool outer tier or on a separate thermally isolated layer.
+- Must be true: a stack-level rule that places photonic I/O on a tier that stays at or under Tj 105 °C in self-heating.
 
 **5A.5 No architectural tier cap ("stackception")** — FRANCIS CANON, physical limits SPECULATIVE
 - Canon (Francis, Dec 15): FOveros 2.0 stacks without a tier limit. Stacked tiles can themselves be stacked. 04A has native stacking in its lithography process (V1 claim, not sourced here), so a monolithically stacked die can sit under another stacked die.
@@ -182,7 +182,7 @@ Stacking is not limited to cache. Francis: anything can stack on 04A, and across
   1. **Heat removal.** Each interior tier loses heat through the tiers above and below. What must come true: a tier-by-tier thermal model with absolute limits (the Tasa paper gives only deltas), and a cooling path to the top or bottom of the stack.
   2. **Power delivery.** Current must reach the lowest tier through every tier above it. What must come true: backside power and TSV current density (5A.2) scaled to the full stack depth, with IR drop bounded per tier.
   3. **Bond yield and alignment.** Each added tier adds a bond step. What must come true: bond yield per step high enough that the stack yield is acceptable, and alignment held at the bond pitch (5A.1).
-  4. **Photonic I/O placement.** The modulators must sit on a tier that stays under 105 °C (5.6). In a tall stack that is the outer tier, so the photonic layer cannot be buried inside the stack.
+  4. **Photonic I/O placement.** The modulators must sit on a tier that stays at or under Tj 105 °C in self-heating (5.6, OPERATING-RANGE.md). In a tall stack that is the outer tier, so the photonic layer cannot be buried inside the stack.
 - Reading: no architectural cap, but a practical cap set by heat, power and yield. The stack depth that is physically achievable is a target for the thermal model, not a number in this document.
 
 Downstream: 04E and 04A stacking rules, the floorplan B3 layout (tiers, not just a flat plane), and the GPU compute tiles all need to use this pillar. The coordinator should route the stacking rules to those threads.
@@ -231,7 +231,7 @@ The phrase "always" holds only if F ≤ P. Current precedent has F in the nanose
 ## 7. Thermal notes
 
 - Hybrid-bonded SRAM under logic is the floorplan approach and matches the Samsung thermal claim. Keep it.
-- The optical layer has the tightest temperature limit (105 °C, M1000). Keep it cool, see 5.6.
+- The optical layer has the tightest temperature limit. The M1000 modulators are stable to 105 °C with feedback, and this design's self-heating limit is also Tj ≤105 °C (OPERATING-RANGE.md). Keep it cool, see 5.6.
 - Absolute 3D stack temperature limits are not in the Tasa abstract. The full paper is needed before any limit is stated.
 
 ## 8. Decisions for Francis (decision cards)

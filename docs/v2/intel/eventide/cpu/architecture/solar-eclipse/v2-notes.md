@@ -13,46 +13,58 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
 - V8 section: "10 GHz. All 8." · "Inspired by the iconic firing order of a V8 engine"
 - Thread Director: "Class 1 — Frequency-Bound Dispatch"; "The Thread Director tile is dedicated silicon, not firmware."
 
-## V1 values that disagree with other V1 pages or with decided items
-
-These are listed so the coordinator can check them. Nothing here is a V2 decision.
-
-- Max turbo: page says 6.0 GHz; SKU pages (i9 597T, Core i-500 series) say 5.2 GHz.
-- V8 HyperBOOST clock: page says 10 GHz; SKU pages say 8.6 GHz.
-- Voltage floor: page says 0.35 V minimum; Francis decided 0.25 V headline with a 0.25/0.30/0.35 Vmin ladder on 04A.
-- Thermal conductivity: page says GaNSi peak 850 W/m·K and also "3× that of conventional silicon". Those two claims do not agree with each other (3× silicon is about 450 W/m·K at 150 W/m·K silicon). Needs a source.
-- Cache: page says "four-tier cache hierarchy" and then lists five levels (L0, L1, L2, L3, bLLC).
-- L3: page says 12 MB per tile, 48 MB total. Francis decided 24 MB per Compute Tile (X9 = 96 MB).
-
 ## Kept
 
-- **8-wide decode as 4×2 clusters.** (Earlier note; still kept.) Shortest timing paths for the 10 GHz burst and four taken-branch steers per clock.
-- **V8 HyperBOOST 10 GHz is a Solar Eclipse innovation.** 04A gives headroom only (Dirac-source cells, Frame-Time Lanes, clock mesh, heat channels). 10 GHz is not something 04A must deliver out of the box.
+- **8-wide decode as 4×2 clusters.** Shortest timing paths for the 10 GHz burst and four taken-branch steers per clock.
+- **V8 HyperBOOST 10 GHz is a Solar Eclipse innovation.** 04A gives headroom only (Dirac-source cells, Frame-Time Lanes, clock mesh, heat channels).
 - **Cache sizes at V1 values (Francis, Dec 16).** L0 96 KB, L1 256 KB, L2 4 MB unchanged.
 
-## Proposed (awaiting coordinator physics check)
+## Proposed: timing and power (awaiting coordinator physics check)
 
-Each item says what it costs. Items with a cost are flagged so the coordinator can decide.
+Each item states its cost. Items with a cost are flagged so the coordinator can decide.
 
-P1. **Per-cluster critical-path monitors with adaptive clock stretch.** Replica critical paths in each 2-wide cluster report timing slack; the clock stretches for a few cycles when a droop is detected, instead of holding a full static guardband. Feeds HWTD. Sensing cost is shared HWTD telemetry (Francis, Dec 16). Precedent: adaptive clock stretching and droop monitors in server CPUs (IBM POWER line; patent literature). Cost: replica-path area, not yet sized. Flag: area check needed.
+**P1. Per-cluster critical-path monitors with adaptive clock stretch.** Replica critical paths in each 2-wide cluster report timing slack. The clock stretches for a few cycles when a droop is detected, instead of holding a full static guardband. Feeds HWTD; sensing cost is shared HWTD telemetry (Francis, Dec 16). Precedent: adaptive clock stretching and droop monitors in server CPUs (IBM POWER line; patent literature). **Cost:** replica-path area, not yet sized. Area check needed.
 
-P2. **Staggered cluster wake inside a core.** The four clusters enable across a few cycles at burst start, not in one step, so the per-core current step (di/dt) is capped. Cost: a few cycles of ramp at burst start, so a small performance cost on short bursts. Flag: performance check needed.
+**P2. Staggered cluster wake inside a core.** The four clusters enable across a few cycles at burst start, so the per-core current step (di/dt) is capped. This is the rate limiter for the on-die decap (see numbers). **Cost:** a few cycles of ramp at burst start, a small performance cost on short bursts. Performance check needed.
 
-P3. **Cluster-aligned clock domains on the 04A clock mesh, with skew-tolerant handoff.** Each 4×2 cluster sits on its own mesh tile, so clock skew stays inside one cluster. Cost: handoff latency between clusters, and possible IPC loss when a fetch group straddles clusters. Flag: IPC check needed.
+**P3. Cluster-aligned clock domains on the 04A clock mesh, with skew-tolerant handoff.** Each 4×2 cluster sits on its own mesh tile, so clock skew stays inside one cluster. **Cost, explicit:** every cross-cluster handoff adds latency, and any fetch group that straddles two clusters loses steering slots. Expected IPC loss is not yet quantified; IPC check needed before this is kept.
 
-P4. **Hotspot-aware thread placement inside the V8 firing order.** HWTD chooses which of the eight cores takes a thread, based on per-core thermal telemetry, so the hottest core in the sequence is not the one that is already warm. Uses the existing TBM 5.0 telemetry. Zero added hardware.
+**P4. Hotspot-aware thread placement inside the V8 firing order.** HWTD chooses which of the eight cores takes a thread, based on per-core thermal telemetry, so the hottest core in the sequence is not the one that is already warm. Uses the existing TBM 5.0 telemetry. **Cost:** none in hardware; placement can lag a thermal change by one burst window.
+
+## Proposed: IPC (each with its costs)
+
+**I1. Cross-cluster bypass with a two-entry buffer.** When an instruction in one 2-wide cluster depends on a result from another, a two-entry bypass lets the value skip the register file. This recovers most of the straddle loss that P3 creates. **Cost:** bypass wiring and two entries of area per cluster pair; one extra cycle on dependencies that miss the buffer.
+
+**I2. Zero-bubble taken-branch steering via a micro-BTB.** A small micro-BTB, sized to the four taken-branch steers per clock, redirects fetch with no bubble on hot loops. **Cost:** micro-BTB area and lookup power on every fetch, plus a flush penalty on a wrong target that is larger in cycles at 10 GHz. Distinct from the Lunar Eclipse ahead-prediction item, which is kept for LNEC only.
+
+**I3. µOP cache burst prefetch ahead of V8 windows.** HWTD tells the L0 which µOP-cache lines the next burst window will need, so the µOP cache is warm when the window opens. **Cost:** L0 bandwidth shared with normal fetch, and prefetch energy that is wasted if HWTD predicts the wrong thread.
 
 ## Physics numbers for the coordinator (estimates unless marked)
 
-- **Cycle time.** 10 GHz = 100 ps per cycle. Sequential overhead (clock-to-Q plus setup) leaves roughly 75–85 ps of logic.
-- **Logic depth.** With FO4 at roughly 5–8 ps for a 04A-class node (estimate, to verify), a 100 ps cycle holds about 10–16 FO4 of logic. Hrishikesh et al. (ISCA 2002) found 6–8 FO4 to be the performance optimum, and Netburst ran at a similar depth. So 10 GHz means Netburst-class pipeline depth. Branch-mispredict penalty and L2 round-trip in cycles both grow. Source to verify: pages.hmc.edu FO4 notes; ISCA 2002 Hrishikesh et al.
-- **In-core wire delay.** A 0.84 mm² core is about 0.92 mm on a side. Repeated global wires at advanced nodes are roughly 50–100 ps/mm (estimate, to verify). So a corner-to-corner wire takes about one full cycle with repeaters. Any cross-cluster path must be pipelined. P3 depends on this.
-- **Droop.** ΔV = L·di/dt. Example: a 15 W core at 0.8 V draws about 19 A. A 19 A step in 1 ns through 10 pH of loop inductance gives about 0.19 V. In 100 ps it gives about 1.9 V. (Assumed values; the loop inductance needs a source.) The V8 sequence does not remove the step inside one core, so P1 and P2 and the on-package regulators (approved, 04A) carry the droop budget.
+- **Cycle time.** 10 GHz = 100 ps per cycle. Clock-to-Q plus setup leaves roughly 80–90 ps of logic.
+- **Logic depth.** Coordinator's correction applied: FO4 on 04A is about 2–4 ps. That gives 25–50 FO4 gross per 100 ps cycle, and about 20–45 FO4 of logic after flop overhead. That is shallow, not Netburst-class. The logic-depth argument from the 2002 study (optimum 6–8 FO4) therefore does not limit 10 GHz on 04A. The limits at 10 GHz are wires and memory, below.
+- **In-core wire delay.** A 0.84 mm² core is about 0.92 mm on a side. Repeated global wires at advanced nodes are roughly 50–100 ps/mm (estimate, to verify). A corner-to-corner wire is therefore about one cycle, so cross-cluster paths must be pipelined (P3, I1).
+- **Droop, recomputed with on-die decap.** Core area 0.84 mm² at about 1 µF/cm² of on-die decap gives about 8.4 nF per core. A 19 A core step charges that capacitor as follows:
+  - Unspread 19 A step over 100 ps: about 2.3 nC drawn, so about 0.27 V of droop. Over 1 ns: about 2.3 V. Decap alone cannot hold a step that fast.
+  - P2 spread over 400 ps, a linear ramp: about 3.8 nC, so about 0.45 V. Still too large for a 0.25–0.35 V logic domain.
+  - So decap cannot carry the first nanoseconds of a burst step, even with P2. The per-island regulators (approved for 04A) and the thick backside rails have to carry the step, and P2 needs a ramp of about 1 ns or longer to keep droop inside budget. The coordinator should confirm the decap density, since the margin depends on it.
 - **Hotspot.** 0.84 mm² at 10–25 W/mm² gives 8–21 W per core. The diamond carrier and heat channels (approved) are sized against this range.
-- **Memory latency in cycles.** At 10 GHz, a 4 MB L2 hit at about 4–5 ns is about 40–50 cycles. A bLLC access at about 25–30 ns (V1's −70% vs DRAM, with DRAM assumed near 80–100 ns) is about 250–300 cycles. The V8 burst therefore depends on L0 and L2 hit rates.
+- **Memory latency in cycles.** At 10 GHz, a 4 MB L2 hit at about 4–5 ns is about 40–50 cycles. A bLLC access at about 25–30 ns (V1's −70% vs DRAM, with DRAM assumed near 80–100 ns) is about 250–300 cycles. The V8 burst depends on L0 and L2 hit rates, which is why I3 exists.
 
 ## Open checks
 
 - In-core wire delay per cluster, with the actual 04A metal stack (needs 04A ELECTRICAL.md numbers).
-- Hotspot density over the 8-core firing sequence (needs the V8 power trace; overnight estimates only).
-- di/dt droop with the approved on-package regulators included.
+- On-die decap density on 04A, which sets the droop margin in the numbers above.
+- Hotspot density over the 8-core firing sequence (overnight estimates only).
+- IPC loss from P3 straddling, quantified, so P3 can be kept or dropped.
+
+## V1 conflicts for Francis
+
+These are V1 values that disagree with other V1 pages or with decided items. Nothing here is a V2 decision; Francis decides which value stands.
+
+- **Max turbo:** the Solar Eclipse page says 6.0 GHz; the i9 597T and Core i-500 SKU pages say 5.2 GHz.
+- **V8 HyperBOOST clock:** the page says 10 GHz; the SKU pages say 8.6 GHz.
+- **Voltage floor:** the page says 0.35 V minimum; Francis decided a 0.25 V headline with a 0.25/0.30/0.35 V Vmin ladder on 04A.
+- **Thermal conductivity:** the page says GaNSi peak 850 W/m·K and also "3× that of conventional silicon". These do not agree (3× silicon is about 450 W/m·K, against about 150 W/m·K for silicon). Needs a source.
+- **Cache wording:** the page says "four-tier cache hierarchy" and then lists five levels (L0, L1, L2, L3, bLLC).
+- **L3 size:** the page says 12 MB per tile, 48 MB total. Francis decided 24 MB per Compute Tile (X9 = 96 MB).

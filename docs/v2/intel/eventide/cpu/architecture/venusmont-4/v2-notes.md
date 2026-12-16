@@ -351,3 +351,20 @@ So B, the coordinator's lead, costs the most performance and saves the least are
 - Sourced absolute Lion, Golden Cove, Skymont and Gracemont areas (with and without L2) from an official or die-shot source.
 - A sourced 512-bit unit area.
 - Decode widths of Gracemont and Skymont, to check the "4-wide" comparison.
+
+## Slot-level check: one 3×3 SPE cluster vs one UHP slot (Francis's reason for 9×: a clean one-big-core-equals-nine layout)
+
+Basis (estimates, same SRAM basis as before: 06E signature cell 0.0105 µm²/bit, assist cell 0.0135, 1.3× overhead):
+- UHP core, excluding L2: **0.84 mm²** (overnight research figure; not verified as excluding L2).
+- UHP private L2, 4 MB: about **0.46 mm²** (4 MB × 0.115 mm² per MB).
+- **UHP slot = 1.30 mm²** (core + private L2).
+- Cluster shared L2, 2 MB: about **0.23 mm²**. Cluster L1 (192 KB) and L0-less front-end storage: about **0.03 mm²**.
+- SPE core, excluding L2: 0.78× to 1.25× a Skymont-class core, which is about **0.22 to 0.35 mm²** (Skymont-class core ≈ 0.84 × 0.332 = 0.28 mm², the reader figure).
+- **Cluster slot = 9 × (0.22 to 0.35) + 0.26 = 2.2 to 3.4 mm².**
+
+Results:
+- **Slot ratio:** one 9-core cluster is **1.7 to 2.6 UHP slots**. It does not fit one UHP slot.
+- Equivalent: a UHP slot holds **3.4 to 5.3 SPE cores** at slot level. This matches the core-level range (3.2 to 5.1 at 4×).
+- **Fit test:** a 9-core cluster fits one UHP slot (1.30 mm²) only if each SPE core, excluding L2, is **≤ 0.12 mm²**. That is about **0.42× a Skymont-class core**. The current lever estimates are 0.78× to 1.25×.
+
+Summary for the card: a clean one-big-core-equals-nine layout needs an SPE core about 0.42× a Skymont-class core. Every estimate here is 0.78× or larger.

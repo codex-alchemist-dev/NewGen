@@ -302,3 +302,7 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 ## Round 46: standing-rules audit (round46/56-RULES-AUDIT.md)
 - No live proposal breaks a standing rule (never-gate ZAM, central Kache / locked B6c, no coolant or chiller, Puretone, node rule, scalability through cores, Druid, FOveros 2.0 spelling).
 - Two fixes, no verdict changes: PW1 now uses V1's 70 Wh X9 pack (was 99 Wh; ~3.6 h at 19 W); C5's "chilled-dock only" wording is replaced by the canon VC-fin dock.
+
+## Round 47: brief re-read against rounds 31-46
+- B1 line now states the capacity trade (none at SEC-DED, ~10 % with chipkill, Q17). G1 line notes the NTN half is tile-tech W2.
+- New question 22 (in round37/47-QUESTIONS-FOR-FRANCIS.md): embedded NVM on 14A-E for C7 and MF4; default eMRAM, HZO ferroelectric as the in-house alternative.

@@ -6,11 +6,11 @@ V1 already covers Xeon accelerators, TME-MK, Key Locker, Connected Standby and R
 
 ## Top proposals
 1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V; ~84 balls instead of ~5,000. Chained with tile-tech IVR R4-5: 94.6 %, ~44 A in, 98.6 °C (r35).
-2. **Memory tagging in ECC bits (B1):** 0.66 mm², zero capacity cost.
+2. **Memory tagging in ECC bits (B1):** 0.66 mm²; no capacity cost at SEC-DED, ~10 % with chipkill (Q17, r40).
 3. **KV eviction + placement in Kache gain-cell tiers (C1, extends the kept XMX5 paged FP4 KV engine):** 8B @128k 732 → 1,500 tok/s (2.05×) and 84 → 42 mJ/token; 70B 1.3×.
 4. **ZAM row-grain activation (H1):** ~6-10 W saved at V1 rates, ~36-38 W at 2 kW.
 5. **PQC engine in the PSM (C2):** 0.4 mm²; merged into tile-tech's EGP item (r31).
-6. **Phone positioning + radios (G1/U1/N1):** V1's Killer S1 has no GNSS, UWB or satellite; ~3-4 mm² 14A-E.
+6. **Phone positioning + radios (G1/U1/N1):** V1's Killer S1 has no GNSS, UWB or satellite (NTN half = tile-tech W2); ~3-4 mm² 14A-E.
 7. **In-chassis camera ports (CAM1):** V1 ingests sensors over USB-C / Thunderbolt; 4 phone sensors need ~55 Gbps.
 
 ## Fit and families
@@ -39,4 +39,4 @@ V1 already covers Xeon accelerators, TME-MK, Key Locker, Connected Standby and R
 Doze, A2's standby %, panel self-refresh (already in V1 or V2), plus the 3 from loop 2; 10 merged into tile-tech (r31-35, r41).
 
 ## Questions for Francis
-1. C1 logic in the Kache tier stack? 2. DLB in the HWTD for every family, or Xeon only? 3. Xeon-only new tiles (C3, A1) in the product? 4. A UCIe partner-chiplet port on the photonic base? 5. Spare ZAM die per stack? 6. Phone chassis ≤3.3 K/W (Ceraluminesium back)? 7. Night denoise on IPU or LPNPU? 8. Claim "Wi-Fi 8 ready" (tile-tech W1)? 9. Keep a battery reserve so TB-memory SKUs always finish hibernating (X9 2 TB: 83 s, ~0.9 Wh)? 10. Decoder IP for the 97 Druid-only SKUs (ST1b)? 11. XCD-LED link: AV2 over iDP 1.0, or add eDP 2.5 (XB2)? 12. Atom package as a 3-level stack? 13. U9 HX: one taller ZAM stack + 4-tier Kache, or a bigger package than 35 × 30 mm? 14. On-battery gaming power for 599HF/594H (V1 lists charger only)? Context: `round28/` (heavy phone day fits ~42-67 min of gaming). 15. Require 06E-M ZAM ≥10× JEDEC retention? If not: skip refreshing empty arrays? 16. X9 ZAM idle (6.4 W) exceeds V1's 5.7 W Efficiency: low-power active idle, or does 5.7 W exclude memory? New 17-21 (chipkill ECC, power chain, panel watts, phone D390, XCD-LED codec): `round37/47-QUESTIONS-FOR-FRANCIS.md`.
+1. C1 logic in the Kache tier stack? 2. DLB in the HWTD for every family, or Xeon only? 3. Xeon-only tiles (C3, A1)? 4. A UCIe partner-chiplet port on the photonic base? 5. Spare ZAM die per stack? 6. Phone chassis ≤3.3 K/W (Ceraluminesium back)? 7. Night denoise on IPU or LPNPU? 8. Claim "Wi-Fi 8 ready" (tile-tech W1)? 9. Battery reserve so TB-memory SKUs always finish hibernating (X9 2 TB: 83 s, ~0.9 Wh)? 10. Decoder IP for the 97 Druid-only SKUs (ST1b)? 11. XCD-LED link: AV2 over iDP 1.0, or add eDP 2.5 (XB2)? 12. Atom package as a 3-level stack? 13. U9 HX: one taller ZAM stack + 4-tier Kache, or a bigger package than 35 × 30 mm? 14. On-battery gaming power for 599HF/594H (V1 lists charger only)? (r28: ~42-67 min fits a heavy day.) 15. Require 06E-M ZAM ≥10× JEDEC retention? If not: skip refreshing empty arrays? 16. X9 ZAM idle (6.4 W) exceeds V1's 5.7 W Efficiency: low-power idle, or 5.7 W excludes memory? New 17-22 (chipkill ECC, power chain, panel watts, phone D390, XCD-LED codec, 14A-E NVM): `round37/47-QUESTIONS-FOR-FRANCIS.md`.

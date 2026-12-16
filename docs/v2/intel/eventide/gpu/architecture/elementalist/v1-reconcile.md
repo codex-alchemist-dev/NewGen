@@ -16,7 +16,7 @@ Francis: read the V1 page and the surrounding V1 pages thoroughly; V1 outranks o
 - "512 shaders/core vs 256 in Xe2/Xe4E": Xe4E (Druid, 256/core) is right; Xe2 Battlemage is 128/core.
 - RTU5 "BVH4 ... instead of the industry-standard two": V2 is BVH8 + OBB; Xe2 is already 6-wide.
 - FOveros "3.2 TB/s bisection" vs hub 448 Tbps: V2 all-photonic ~1 Pbps, ~16 TB/s GPU bisection.
-- ZAM "2 dual-channel controllers, 5-6 TB/s" and "2 TB ZAM + 2 TB DDR6": V2 8 ZAM stacks ~42 TB/s, 2 TB X9 ZAM (Francis: 256 GB/stack x 8, floorplan ruling) on-package; external DRAM (DDR, LPDDR, CAMM, LPCAMM) is standard OEM-fitted RAM on the third memory controller, not on-package and fully optional (required only on APUs with no ZAM); the X9 controller supports up to 2 TB (Francis, Dec 16). V1's "4 TB total" is not a package figure.
+- ZAM "2 dual-channel controllers, 5-6 TB/s" and "2 TB ZAM + 2 TB DDR6": V2 8 ZAM stacks ~42 TB/s, 2 TB X9 ZAM (Francis: 256 GB/stack x 8, floorplan ruling) on-package; external DRAM (DDR, LPDDR, CAMM, LPCAMM) is standard OEM-fitted RAM on the third memory controller, not on-package and fully optional (required only on APUs with no ZAM); the third controller is one fixed unit on every SKU (unlike the optional second ZAM controller), so every SKU down to the cheapest supports up to 2 TB; the board and form factor set what is actually fitted (Francis, Dec 16). V1's "4 TB total" is not a package figure.
 - L3 24 MB/tile -> V2 512 MB stacked. L1 192 KB -> V2 1 MB L1/SLM per core.
 - Competitor table (RTX 5090, RX 9070 XT, Bolt Zeus, Adreno X2-90) needs the Rubin generation (RTX 6090 rumoured, R200) added.
 - "Synchronized display output" by the FOveros tile controller: per V2 rule, output belongs to the Eventide display tile.

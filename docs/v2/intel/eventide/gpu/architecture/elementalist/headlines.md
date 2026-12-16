@@ -20,7 +20,7 @@ Notes
 
 ## V1 contradictions that V2 already settles (for the page rewrite)
 - L3 12 MB vs 24 MB (V1 pages disagree): V2 = 512 MB stacked SRAM L3 per tile.
-- ZAM 2 TB (Elementalist page) vs 1 TB (Eventide): V2 = 2 TB X9 ZAM (Francis: 256 GB/stack x 8, floorplan ruling) on-package; external DRAM (DDR, LPDDR, CAMM, LPCAMM) is standard OEM-fitted RAM on the third memory controller, not on-package and fully optional (required only on APUs with no ZAM); the X9 controller supports up to 2 TB (Francis, Dec 16).
+- ZAM 2 TB (Elementalist page) vs 1 TB (Eventide): V2 = 2 TB X9 ZAM (Francis: 256 GB/stack x 8, floorplan ruling) on-package; external DRAM (DDR, LPDDR, CAMM, LPCAMM) is standard OEM-fitted RAM on the third memory controller, not on-package and fully optional (required only on APUs with no ZAM); the third controller is one fixed unit on every SKU (unlike the optional second ZAM controller), so every SKU down to the cheapest supports up to 2 TB; the board and form factor set what is actually fitted (Francis, Dec 16).
 - Xe2 "256 shaders per core": wrong, Xe2 has 128.
 - RTU "industry-standard BVH4/two-wide" line: wrong (Xe2 is 6-wide); V2 = BVH8 + OBB.
 - 3.2 TB/s tile bisection vs 448 Tbps FOveros: V2 = all-photonic ~1 Pbps aggregate, ~16 TB/s bisection.

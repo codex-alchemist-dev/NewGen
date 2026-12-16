@@ -413,3 +413,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r310: B4 unchanged (rank 37); not on 14A-E roster; v2-docs unchanged.
 - r311: PH1 unchanged (rank 38). Possible Francis radio question: LP-WUS receiver on the Killer S1 (helps R1 + PH1).
 - r312: R2 unchanged. A8 impact 1.7->1.0: tech-roster S4 10GbE on I/O is kept (missed in r301). S5 6G-ready front end kept as wording (cf. withdrawn X6).
+- r313: DSP3 unchanged. Full 14A-E roster read: no new overlaps beyond C9/A8; A2 partly touched (GNA ADC, proposed). Ranks 31-40 done.

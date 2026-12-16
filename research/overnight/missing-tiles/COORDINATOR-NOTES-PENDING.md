@@ -411,3 +411,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r308: H1 unchanged (rank 35); refinement: per-request row-grain mode so AI streams keep full rows (RoMe, arXiv 2512.01541).
 - r309: PW1 unchanged (rank 36); v2-docs unchanged.
 - r310: B4 unchanged (rank 37); not on 14A-E roster; v2-docs unchanged.
+- r311: PH1 unchanged (rank 38). Possible Francis radio question: LP-WUS receiver on the Killer S1 (helps R1 + PH1).

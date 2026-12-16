@@ -110,3 +110,6 @@ Laser 5.91 + trim 0.02/0.06 + mod drive 1.25 + ser/des 1.0/0.4 + receiverless 0.
 
 ## C91 (round 33) fabric heat at Unleashed (HotSpot grid 32, B6c copy)
 Basis R23 101.9 C. 67 W in edge zone: 103.7 C (edge 103.7). Combs on tiles: 103.6 C (edge 87.6). Both <105. Comb hot-WPE is the open requirement (20% hot -> ledger ~11 fJ/bit).
+
+## C92 (round 34) 2DKR data movement
+V1 peak 16x8K60 FP16 = 271 GB/s: ZAM 2.6 W, Kache SRAM 0.22 W, IGZO 0.65 W. Typical 25% cover + 2.5x compression = 29 GB/s; damage-only 1.4 GB/s. 16 FP16 8K layers = 4.2 GB (V1 Kache 4 GB). V1 0.8 W reached via Kache residency (R34-1). Glass refraction 4 MB window covers ±16 px.

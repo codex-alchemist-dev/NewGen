@@ -1,0 +1,11 @@
+Layer read bandwidth and energy at 8K60 (+ output write 8 B/px once):
+V1 worst: 16 full-screen FP16 layers                   270.7 GB/s | ZAM  2.599 W | Kache SRAM tier  0.217 W | Kache IGZO tier  0.650 W
+16 full-screen 10-bit (4 B) layers                     143.3 GB/s | ZAM  1.376 W | Kache SRAM tier  0.115 W | Kache IGZO tier  0.344 W
+typical desktop: 16 layers, 25% avg cover, 4 B          47.8 GB/s | ZAM  0.459 W | Kache SRAM tier  0.038 W | Kache IGZO tier  0.115 W
++ lossless UI compression 2.5x                          28.7 GB/s | ZAM  0.275 W | Kache SRAM tier  0.023 W | Kache IGZO tier  0.069 W
++ damage-only (K4): 5% of lines change per frame         1.4 GB/s | ZAM  0.014 W | Kache SRAM tier  0.001 W | Kache IGZO tier  0.003 W
+
+K1 vertical box accumulators: 369 KB (4 ch x 32-bit x 3 passes) -> SRAM, fine
+K1 refraction, max displacement  16 px:  3.93 MB line window (FP16) -> fits in a 4 MB local buffer
+K1 refraction, max displacement  64 px:  9.83 MB line window (FP16) -> needs Kache in a 4 MB local buffer
+K2 per-scanline coverage accumulator: 31 KB; 8K text at 1 Gglyph-px/s ~ 32 adds/px -> 6.4 mW at 0.2 pJ/add

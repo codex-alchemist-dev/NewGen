@@ -44,3 +44,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 31: link-loss budget (C89)
 - [x] Round 32: full per-bit fabric ledger (C90)
 - [x] Round 33: fabric heat at Unleashed (C91)
+- [x] Round 34: 2DKR speculation loop (C92)

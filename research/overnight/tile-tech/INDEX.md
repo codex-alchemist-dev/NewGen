@@ -70,6 +70,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 33 fabric heat** (dossiers/R33-round33.md, C91, HotSpot): 67 W of Unleashed fabric adds +1.7 C (103.6-103.7 C, under 105) whether combs sit on tiles or in the edge zone; on-tile keeps the edge 16 C cooler. Open requirement: the QD comb must hold ~30% WPE near 90-100 C, or sit at its tile's cool edge.
 
+**Round 34 2DKR loop** (dossiers/R34-round34.md, C92): the limit is data movement. V1's ~0.8 W at 16 layers 8K HDR is reached by R34-1 Kanvas Residency (layers pinned in Kache Kore, like V1's BVH residency; 0.22 W vs 2.6 W from ZAM), plus R34-2 lossless UI compression and R34-3 a 4 MB glass window buffer. K4 damage-only is the biggest lever (~20x).
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

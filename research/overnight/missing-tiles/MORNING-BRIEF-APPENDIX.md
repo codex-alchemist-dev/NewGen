@@ -323,3 +323,6 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 - C1 + K2/K6: the KV lane is 7 % of Kache's IGZO room on i500/Ultra/X9, but 56 % on low Core 500, so keep less there. Never apply K6's 1.5-2.8× to FP4 KV.
 - D1 + Jank Ledger + E3: D1 drops refresh only while the latency budget holds. Fewer frames × E3 gives −68 to −82 % GPU render energy on slow content (upper bound; panel savings from round 24 are separate).
 - A9 + I3: I3 covers the internal webcam's sensor; A9 gates every camera and enforces I3's "no frames leave" mode.
+
+## Round 52: D1 render side in Wh (round52/59-D1-RENDER-SIDE.md)
+- The frames D1 removes save 0.08 Wh/day (phone typical), 0.10 (phone heavy) and 0.34 (594H work day), adding ~24-30 % to its round 24 panel saving. D1 total: 0.39 / 0.51 / 1.46 Wh. Tile-tech E3 on top is tile-tech's saving and is shown separately.

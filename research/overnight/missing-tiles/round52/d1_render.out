@@ -1,0 +1,9 @@
+# Round 52: D1 render-side saving (Wh/day)
+
+| Day | slow-content h | D1 render saving (frame cut only) | + tile-tech E3 (36-64 %, upper bound) | round 24 D1 panel saving | D1 total (panel + render) | % of pack |
+|---|---|---|---|---|---|---|
+| Phone typical | 1.05 | 0.079 Wh | 0.107-0.129 Wh | 0.31 Wh | 0.39 Wh | 2.1 % |
+| Phone heavy | 1.30 | 0.097 Wh | 0.132-0.159 Wh | 0.41 Wh | 0.51 Wh | 2.7 % |
+| 594H work day | 1.68 | 0.336 Wh | 0.457-0.552 Wh | 1.12 Wh | 1.46 Wh | 2.1 % |
+
+Render side adds ~24-30 % to D1's round 24 panel saving; in absolute terms it is small (0.08-0.34 Wh/day) because slow content is light SoC work.

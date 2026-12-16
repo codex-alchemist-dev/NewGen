@@ -323,3 +323,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - NEXT BLOCK (proposed, starting r257): "kept-decision reconciliation". One round per ~5 items in rank order: re-word each item as an extension of the kept decision it touches, strip parts now covered, and re-score only where scope shrank (documented). Output a single RECONCILED-LIST.md at the end. A fourth evidence pass is not useful.
 
 - r257 reconcile 1-5: no re-scores. TH1/TH2 = thermal uses of kept Island Sense Mesh; MF4 medium -> Q22 NVM (not MRAM); B1 must state ECC trade vs kept soft-error ECC. RECONCILED-LIST.md started.
+
+- r258 reconcile 6-10: no re-scores. A3+MF1 rides kept ageing monitors (idle-only tests); PW5 brownout via kept regulators; DBG1 = chip-wide epoch extending Elementalist GPU stamps; ST4+ST5 = area -> Francis Q.

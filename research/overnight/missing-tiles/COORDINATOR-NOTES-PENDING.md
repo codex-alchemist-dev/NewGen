@@ -431,3 +431,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r328: A4+PW2 freshness: names the kept regulators' 'higher-voltage rail'; 2026 GaN chains ground it; 2 kW-only payoff. v2-docs f6a274c Elementalist hero line; watch base now f6a274c. No re-score.
 - r329: XB2 freshness: AV2 released, decoders only, no HW encoder IP. v2-docs 10 CPU-core V2 note commits to b0c9d49 (no tile decisions); watch base now b0c9d49. No re-score.
 - r330: P4 freshness: UCIe 4.0 released Nov 12 2026 (memory chiplets); no re-score. v2-docs feab9f1 Lunar Eclipse P7-P10; watch base now feab9f1.
+- r331: coordinator message SENT (18:47Z)
+- r331: STOPPED at coordinator's request (18:47Z, Francis awake). DSP1 pass not written. Final state = HANDOFF.md; ranks 1-52 freshness-passed.

@@ -67,7 +67,8 @@ Scope from the coordinator: the no-cost rule covers reliability and security add
   - Gain: AsmDB claims a 90% cut in I-cache misses, measured on warehouse-scale workloads, not on compilers. No speedup figure in the abstract. Compile-path gain unknown until tested.
   - Cost: hint encoding (an ISA decision), a small queue. Power cost small. Area unsized.
   - Precedent: AsmDB, Google and Stanford, front-end stalls in warehouse-scale computers.
-  - Needs an ISA decision before it is a Darkmont item.
+  - Option (coordinator, Dec 16): set the hint from the HWTD or driver compile job rather than from a new instruction. The compile job already runs on Darkmont, so the hint needs no new ISA encoding. Trade-off: the driver must know the hot paths, so profile data must come from the tiered-compile counters.
+  - Needs an ISA decision only if the hint is encoded in the instruction stream.
 - **Considered, not proposed:**
   - Wider rename (the 8-wide limit is Skymont's, and Darkmont's rename width is unsourced). Area cost large; route through the coordinator once sized.
   - Compile-friendly bitset units (Francis's separate idea). Area cost; routed separately.

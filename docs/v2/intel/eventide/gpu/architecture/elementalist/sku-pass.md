@@ -107,6 +107,7 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
 - The mapping below, one Elementalist per Core Ultra part. Suffix order is V / U / H / HK / HX.
 - HK and HX parts keep V1's Druid (U3 D310, U5 D330, U7 D360, U9 D390) alongside the Elementalist.
 - U, H and V parts carry the Elementalist only.
+- U9 row amended (Francis, Dec 17: "Iirc the E580 should be the lowest GPU for u9"): V / U / H / HK / HX = E580 / E750 / E770 / E1060 / E1080.
 - This supersedes §1's correction for U3/U5/U7 (HX parts: E580 / E770 / E1070; U9-595HX keeps E1080). Every Arc E GPU now has a host.
 
 Power basis: the V1 SKU generator (scripts/eventide-sku-model.js).
@@ -133,15 +134,15 @@ Power basis: the V1 SKU generator (scripts/eventide-sku-model.js).
 | U7-574H | E750 (22) | — | 11 / 35 | ~18 W | 3.2 GHz | ~2.01 GHz | 63% | 45.4 | below base |
 | U7-576HK | E770 (48) | D360 | 19 / 49 | ~24 W | 3.3 GHz | ~1.70 GHz | 52% | 83.7 | below base · docked Unleashed (650 W chip) reaches base |
 | U7-575HX | E1070 (176) | D360 | 16 / 44 | ~22 W | 2.7 GHz | ~0.87 GHz | 32% | 156.6 | **FLAG**: well below base |
-| U9-597V | E560 (12) | — | 8 / 29 | ~14 W | 3.0 GHz | ~2.32 GHz | 77% | 28.5 | below base |
-| U9-593U | E580 (18) | — | 10 / 33 | ~16 W | 3.1 GHz | ~2.12 GHz | 68% | 39.0 | below base |
+| U9-597V | E580 (18) | — | 8 / 29 | ~14 W | 3.1 GHz | ~2.02 GHz | 65% | 37.3 | below base |
+| U9-593U | E750 (22) | — | 10 / 33 | ~16 W | 3.2 GHz | ~1.97 GHz | 62% | 44.4 | below base |
 | U9-594H | E770 (48) | — | 14 / 40 | ~20 W | 3.3 GHz | ~1.57 GHz | 47% | 77.0 | **FLAG**: well below base |
 | U9-596HK | E1060 (150) | D390 | 24 / 58 | ~29 W | 2.8 GHz | ~1.10 GHz | 39% | 168.6 | **FLAG**: well below base · docked Unleashed (650 W chip) reaches base |
 | U9-595HX | E1080 (220) | D390 | 21 / 53 | ~26 W | 2.5 GHz | ~0.85 GHz | 34% | 191.7 | **FLAG**: well below base |
 
 Findings (est.):
 - **Hold near base (≥80%):** every V and U part on E310, E380 or E390 (U3-537V, U3-533U, U3-534H, U5-557V, U5-553U, U7-577V) and U3-536HK.
-- **Below base (50-80%):** U3-535HX E580, U5-554H E560, U5-556HK E580, U7-573U E560, U7-574H E750, U7-576HK E770, U9-597V E560, U9-593U E580. These are still sensible laptop clocks of 1.7-2.4 GHz.
+- **Below base (50-80%):** U3-535HX E580, U5-554H E560, U5-556HK E580, U7-573U E560, U7-574H E750, U7-576HK E770, U9-597V E580 (~2.0 GHz), U9-593U E750 (~2.0 GHz). These are still sensible laptop clocks of 1.7-2.4 GHz.
 - **FLAG, can't hold a reasonable clock (<50% of base):**
   - U5-555HX E770 ~1.57 GHz
   - U9-594H E770 ~1.57 GHz
@@ -153,4 +154,3 @@ Findings (est.):
 - Options for the flagged parts (my suggestions, not decided):
   - (a) Keep them and show a laptop base in the sheet, as clocks.md already does for E1080.
   - (b) Give HX a larger GPU share. HWTD can do this dynamically.
-  - (c) Swap U9-594H to E750.

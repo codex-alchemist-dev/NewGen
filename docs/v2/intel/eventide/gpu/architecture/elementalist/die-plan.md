@@ -50,19 +50,19 @@ Why not the coordinator's starting point (~48 for E770/E750, ~18 for E580/E560, 
   - The flag below covers this.
 
 ## 4. SKU hosts (Dec 17: Francis's direction "Elementalist, no Druid, on Core Ultra"; mapping = coordinator ruling under his delegation)
-Suffix order V / U / H / HK / HX. HK and HX keep V1's Druid as well; U, H and V carry the Elementalist only. Power and clock fit: sku-pass.md §6.
+Suffix order V / U / H / HK / HX. U9 row amended by Francis (E580 is U9's lowest GPU). HK and HX keep V1's Druid as well; U, H and V carry the Elementalist only. Power and clock fit: sku-pass.md §6.
 | Tier | V | U | H | HK | HX |
 |---|---|---|---|---|---|
 | U3 | E310 (537V) | E310 (533U) | E380 (534H) | E390 + D310 (536HK) | E580 + D310 (535HX) |
 | U5 | E380 (557V) | E390 (553U) | E560 (554H) | E580 + D330 (556HK) | E770 + D330 (555HX) |
 | U7 | E390 (577V) | E560 (573U) | E750 (574H) | E770 + D360 (576HK) | E1070 + D360 (575HX) |
-| U9 | E560 (597V) | E580 (593U) | E770 (594H) | E1060 + D390 (596HK) | E1080 + D390 (595HX) |
+| U9 | E580 (597V) | E750 (593U) | E770 (594H) | E1060 + D390 (596HK) | E1080 + D390 (595HX) |
 
 X7/X9 unchanged (E1080 x1/x2/x4). Every GPU now has a host. Per die:
 - GX1: E1080 (U9-595HX, X7, X9), E1070 (U7-575HX), E1060 (U9-596HK).
 - GX2: E770 (U5-555HX, U7-576HK, U9-594H).
-- GX3: E750 (U7-574H) and E580 (U3-535HX, U5-556HK, U9-593U).
-- GX4: E560 (U5-554H, U7-573U, U9-597V) and E390 (U3-536HK, U5-553U, U7-577V).
+- GX3: E750 (U7-574H, U9-593U) and E580 (U3-535HX, U5-556HK, U9-597V).
+- GX4: E560 (U5-554H, U7-573U) and E390 (U3-536HK, U5-553U, U7-577V).
 - GX5: E380 (U3-534H, U5-557V) and E310 (U3-537V, U3-533U).
 
 ## 5. Flags

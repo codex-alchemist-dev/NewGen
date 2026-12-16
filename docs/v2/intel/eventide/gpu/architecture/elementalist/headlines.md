@@ -1,5 +1,16 @@
 # Elementalist V2: headline numbers re-derived (Dec 15)
 
+## HERO LINE (approved by Francis, Dec 17 02:31 PH: "Beautiful.")
+**"One GPU, from the thinnest laptop to the most powerful workstation Intel has ever built."**
+
+Supporting numbers:
+- Up to ~30× RTX 5090 raster (~45× peak)
+- ~40× ray tracing
+- ~305 PF FP4 dense (X9, 4 tiles)
+
+V1 line, kept as the record: "Intel's Xe5 flagship GPU architecture… single coherent render device"
+
+
 > XMX5 count SETTLED (Francis card, Dec 16 23:14 PH): 16 full-size XMX5 per core = 3,520 per E1080 tile, run wide-and-slow. AI-mode figures re-derived at the same XMX power in ai-pf-target.md ("16 per core, wide-and-slow"): ~305 PF FP4 dense / ~593 PF sparse on four tiles (pending coordinator check).
 
 **DECIDED (Francis card, Dec 15): the V2 page claims these V2 numbers. PAGE RULE (Francis, Dec 15 later, overrides "labelled Targeted"): specs carry NO per-spec "Targeted" labels; one TRL note at the bottom of the page, like the other NewGen pages. "Targeted/speculative" tags below are internal notes only.**

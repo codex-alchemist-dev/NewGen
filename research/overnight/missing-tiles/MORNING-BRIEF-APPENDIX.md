@@ -345,3 +345,6 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 ## Round 57: uncovered categories (round57/63-UNCOVERED-CATEGORIES.md)
 - Echo cancellation is a real gap (V1 GNA lists noise suppression, speaker ID and wake word only). Folded into AUD1: multichannel AEC with a Klangkerne reference tap, ~0.4 mW (phone) to ~3.6 mW (X9), with no LPE wake during calls.
 - PTP/TSN: genlock doesn't need hardware timestamps (software PTP is 0.12 % of a 120 fps frame); hardware PTP is added to A8 for Xeon studio and fronthaul networks. Accessibility and USB4/TB are already covered.
+
+## Round 58: AEC in the day budgets (round58/64-AEC-IN-DAY-BUDGETS.md)
+- Against software AEC on the CPU, hardware AEC saves 0.04-0.09 Wh on the 594H and X9 days (≤0.14 %); the phone typical day has no calls. AUD1 now totals ~−0.15 to −0.19 Wh on the 594H work day. The morning-set active power is unchanged within rounding.

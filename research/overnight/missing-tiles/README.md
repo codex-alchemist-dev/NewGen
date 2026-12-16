@@ -114,3 +114,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round55/`: battery-profile sweep against V1 (wording fixes only), `62-BATTERY-PROFILE-SWEEP.md`.
 - round 56 (no folder): top-item precedents re-verified, appended to `SOURCES-VERIFICATION.md`.
 - `round57/`: uncovered categories (AEC folded into AUD1; hardware PTP into A8), `uncovered.py/.out`, `63-UNCOVERED-CATEGORIES.md`.
+- `round58/`: AEC in the day budgets (≤0.14 % of any day), `aec_day.py/.out`, `64-AEC-IN-DAY-BUDGETS.md`.

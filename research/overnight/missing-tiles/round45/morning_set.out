@@ -1,0 +1,19 @@
+# Round 45: morning set, combined cost
+
+| Item | Hosts | Atom mm2 | X9 mm2 | Phone standby mW | Active W |
+|---|---|---|---|---|---|
+| B1 tags in ECC bits | all cores, Kache, MC | 0.30 | 0.66 | 0.00 | 1.00 |
+| A2 sensor front end | LP Island (06E) | 0.75 | 0.75 | 0.05 | 0.00 |
+| C7 flop retention (04A/14A-E) | compute, GPU, I/O tiles | 0.50 | 2.70 | 0.00 | 0.00 |
+| MF4 store (256 KB MRAM) | PSM | 0.19 | 0.19 | 0.00 | 0.00 |
+| TH2 thermal-path R | HWTD firmware + V1 DTS | 0.00 | 0.00 | 0.00 | 0.00 |
+| A3+MF1 controller | PSM | 0.80 | 0.80 | 0.00 | 0.05 |
+| A3 agents (0.35 % per tile, A) | every tile | 0.51 | 8.75 | 0.00 | 0.00 |
+| AUD1 capture path | Klangkerne + V1 GNA (routing) | 0.00 | 0.00 | 0.00 | 0.00 |
+| ST4+ST5 inline crypto | I/O + PSM | 0.30 | 0.50 | 0.00 | 0.40 |
+| **Total** | | **3.35** | **14.35** | **0.05** | **1.45** |
+
+Atom: 3.3 mm2 = 2.3 % of V1 Atom silicon; round 15's all-adds figure was 9.8 mm2, so this set is 34 % of it
+X9: 14.4 mm2 vs B6c package 58.4 x 71.3 = 4164 mm2 (0.34 %)
+Phone standby: +0.05 mW = 0.5 % of PH1 10 mW (C7 lowers standby elsewhere; not credited here)
+Active: ~1.45 W at 176 W = 0.82 % (B1 tag checks and ST4 crypto at full storage rate are most of it)

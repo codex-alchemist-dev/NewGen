@@ -102,3 +102,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round42/`: dependency graph (A2 and question 17 unblock most), `dependency_graph.py/.out`, `52-DEPENDENCY-GRAPH.md`.
 - `round43/`: A2 load with all four dependents (fits; ~0.05 mW standby), `a2_load.py/.out`, `53-A2-LOAD-ALL-DEPENDENTS.md`.
 - `round44/`: MF4 MRAM store sizing (256 KB, sign at export, storm coalescing), `mf4_store.py/.out`, `54-MF4-MRAM-STORE.md`.
+- `round45/`: combined cost of the suggested morning set, `morning_set.py/.out`, `55-MORNING-SET-COST.md`.

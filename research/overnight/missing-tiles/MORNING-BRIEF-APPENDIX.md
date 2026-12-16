@@ -294,3 +294,7 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 - 256 KB of MRAM in the PSM (~0.19 mm²) holds ~111 days of normal RMA logging, at ~33 writes per cell in 10 years (real eMRAM: 1M cycles, 10-20 y at 150 °C).
 - Sign at readout, not per batch: ML-DSA-87 signatures would be ~96 % of the bytes. Coalesce error storms into per-source counters.
 - Requirement: 14A-E needs an MRAM BEOL option (Intel 22FFL precedent). C7 and MF4 share it.
+
+## Round 45: morning set cost (round45/55-MORNING-SET-COST.md)
+- B1, A2, C7+MF4, TH2, A3+MF1, AUD1 and ST4+ST5 together: Atom ~3.4 mm² (2.3 % of V1 Atom silicon), X9 ~14 mm² (0.34 % of B6c), phone standby +0.05 mW, ~1.5 W active at 176 W.
+- The real asks are question 17 (ZAM ECC organisation) and an MRAM option on 14A-E.

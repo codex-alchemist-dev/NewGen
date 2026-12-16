@@ -50,3 +50,8 @@
 | V1: phone D390 "max ~3W active"; Druid "Min active 3W (single EU)", "Max active 22W" | SKU/P9-599HF, GPU/Druid | Yes (repo) |
 | V1: XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 "Powered by HNPU + Xe5" | V1 hub AI rendering section | Yes (repo) |
 | V1: TD Druid frame classification and DVFS pre-scale | Technology/ThreadDirector | Yes (repo) |
+
+## Round 44 (fetched Dec 16)
+- NXP/TSMC 16 nm eMRAM: "one-million cycle endurance", "20-year data retention at 150°C". https://www.nxp.com/company/about-nxp/newsroom/NW-NXP-AND-TSMC-DELIVER-FIRST16NM-FINFET-MRAM (verified)
+- TSMC 22 nm 32 Mb eMRAM, ISSCC 2020: 0.0456 µm² bitcell, "1M cycle endurance for 1Mb data", "10 years data retention at 150C". https://semiwiki.com/semiconductor-manufacturers/tsmc/283868-tsmc-32mb-embedded-stt-mram-at-isscc2020/ (verified)
+- ML-DSA-87 signature 4,627 B (FIPS 204); Intel 22FFL STT-MRAM (IEDM 2018): from memory, not fetched this round.

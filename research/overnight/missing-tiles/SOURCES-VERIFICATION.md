@@ -448,3 +448,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r157 A3+MF1 second pass
 - SemiEngineering, "Silent Data Errors Redefine Test Coverage And Fleet Maintenance Strategies" (10 Sep 2026): https://semiengineering.com/silent-data-errors-redefine-test-coverage-and-fleet-maintenance-strategies/ (fetched; ~1/1000 servers, 80 % time-0 escapes, Intel 1.2 M CPUs: 5 % of tests catch ~50 %, >70 % caught by one test). G.
+
+## r158 PW5+PH5 second pass
+- EV-blog R_int vs temperature chart: https://ansh-bohrey.github.io/EV-blog/assets/bms-concepts/rint-temperature-chart.html (fetched; −20 °C 3-5× vs 25 °C; uncited -> A, secondary).
+- Honor battery buying guide: https://www.honor.com/uk/shop/buying-guide/best-phone-battery-features-for-you/ (fetched; Si-C, −20 °C charging, 11 min video at 10 % SoC, Magic6 Pro). G (vendor claim).
+- V1 SilCa cold lines: local grep (read-only).

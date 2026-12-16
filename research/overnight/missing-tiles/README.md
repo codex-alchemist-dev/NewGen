@@ -111,3 +111,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round52/`: D1 render-side saving in Wh, `d1_render.py/.out`, `59-D1-RENDER-SIDE.md`.
 - `round53/`: G1 + tile-tech W2 NTN interface and phone-day cost, `ntn_day.py/.out`, `60-G1-W2-NTN.md`.
 - `round54/`: PW5+PH5 ownership and phone headroom (V8 wording fix in round 7), `brownout.py/.out`, `61-FUEL-GAUGE-BROWNOUT.md`.
+- `round55/`: battery-profile sweep against V1 (wording fixes only), `62-BATTERY-PROFILE-SWEEP.md`.

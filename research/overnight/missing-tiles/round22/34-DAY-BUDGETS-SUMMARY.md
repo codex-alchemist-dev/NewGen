@@ -5,9 +5,9 @@ Sources: `round19/day_model.out`, `round20/laptop_day_model.out`, `round21/x9_da
 | Product (V1) | Day | V1 energy | All proposals | #1 mover | #2 | #3 | Biggest item no proposal touches |
 |---|---|---|---|---|---|---|---|
 | Atom Ultra 9 599HF phone, 18.5 Wh | typical | 12.7 Wh (69 %) | −7.1 % (−4.4 % without XB6) | XB6 direct audio (S, Wi-Fi headphones only) | C10 attention dimming (S) | CAM1 camera ports | Display (54 %) |
-| | heavy | 27.7 Wh (150 %) | −10.4 % | H2 LPDDR6-PIM | CAM1 | XB6 (S) | Gaming (37 %) |
+| | heavy | 27.7 Wh (150 %) | −10.4 % | H2 LPDDR6-PIM | CAM1 | XB6 (S) | Gaming (37 %; on-battery gaming is assumed, V1 lists it charger-only, Q14) |
 | Core Ultra 9 594H laptop, 70 Wh | work | 62.7 Wh (90 %) | −11.3 % | PH1-Z (a) sleep refresh, −6.2 % | C10 (S) | CAM1 / H1 | Display (~half of office load) |
-| | heavy | 87.6 Wh (125 %) | −13.3 % | PH1-Z (a), −5.4 % | C10 (S) | C5 | Build on battery |
+| | heavy | 87.6 Wh (125 %) | −13.3 % | PH1-Z (a), −5.4 % | C10 (S) | C5 | Build on battery (A: V1 Balanced/Performance are adapter-only) |
 | Xeon 9 599HKX laptop, 70 Wh | battery day | 93.2 Wh (133 %) | −29 % | PH1-Z (a), **−24.8 %** | C10 (S) | H1 | Display |
 | Xeon 7 579HKX workstation, docked (1,100 W) | docked day | 6.54 kWh | −35.8 % | C1 + C5 on LLM serving, **−27.7 %** | PW2 + A4, −4.9 % | H1, −2.5 % | Rendering (50 %) |
 

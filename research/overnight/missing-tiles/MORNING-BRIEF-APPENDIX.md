@@ -335,3 +335,6 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 ## Round 54: fuel gauge + brownout vs tile-tech (round54/61-FUEL-GAUGE-BROWNOUT.md)
 - Owners: PW5 measures R and SoH, PH5 enforces I_max in µs; tile-tech D2 (LDO rails), R4-4 (floors), R4-5 (dock IVR) and A1 Redline (dock only) don't overlap.
 - V1 check: V8 HyperBOOST is auto-disabled on battery, so round 7's "V8-style bursts" wording is fixed. On V1's battery profiles, only an aged phone at −20 °C browns out (radio + flash). With a question-14 gaming profile, an aged phone browns out at 0 °C. Question 14 now notes this.
+
+## Round 55: battery-profile sweep (round55/62-BATTERY-PROFILE-SWEEP.md)
+- ~60 hits checked against V1 (V8 is off on battery; Balanced/Performance are charger- or adapter-only on 599HF, 594H and X9). Two new wording fixes (round 32 PH5 push; round 22 summary marks on-battery builds and gaming as assumptions) on top of round 54's. No numbers changed.

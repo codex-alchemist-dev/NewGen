@@ -35,7 +35,7 @@ Items: TH1, ST4+ST5(+B3), XB6, PW5+PH5, DBG1. Before pushing each one, I checked
 - **Verdict:** stays N. It is linked to tile-tech R5-3 so the two are read together.
 
 ### PW5+PH5 fuel gauge + brownout limit
-- **Push:** the gauge's impedance estimate becomes a live current limit that the HWTD reads before every V8 or turbo burst. This avoids phone brownouts at cold, low charge (round 11: ~19 W limit at 10 % / 0 °C).
+- **Push:** the gauge's impedance estimate becomes a live current limit that the HWTD reads before every turbo burst (V8 HyperBOOST is PSU-only and auto-disabled on battery in V1; r55 wording fix). This avoids phone brownouts at cold, low charge (round 11: ~19 W limit at 10 % / 0 °C).
 - **Verdict:** stays N. No new number.
 
 ### DBG1 trace hub

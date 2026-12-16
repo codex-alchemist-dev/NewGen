@@ -705,3 +705,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 225 (P2 third pass)
 - Microsoft Learn, Windows Hello Enhanced Sign-in Security (updated 2026-02-19): https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/windows-hello-enhanced-sign-in-security
+
+## Round 226 (PH2 third pass)
+- gamingpcguru, DDR5 memory training slow boot (2026-12-05; no timings): https://gamingpcguru.com/ddr5-memory-training-slow-boot-2026/
+- AMD patent US 11,682,445 (memory context restore): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11682445

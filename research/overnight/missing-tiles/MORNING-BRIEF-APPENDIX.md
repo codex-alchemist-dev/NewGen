@@ -882,3 +882,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r224 ST3 third pass (rank 21):** Windows 11 Insider (Jul 2026) now hibernates sooner below 10 % battery; that layers cleanly over ST3's ~0.1-2 % hardware reserve, which still guarantees the write. No rank change.
 
 - **r225 summary r222-224 + P2 third pass (rank 22):** Windows Hello ESS (Feb 2026) runs the face match as VBS code with no NPU path, so P2's default is a PSM-owned LPNPU match that returns a signed result to VBS. No rank change.
+
+- **r226 PH2 third pass (rank 23):** the cached-training mechanism is grounded (AMD Memory Context Restore), but no public boot-time figure exists; the ~59 ms verified-boot estimate stays an assumption. No rank change.

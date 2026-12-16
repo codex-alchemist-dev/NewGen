@@ -1,5 +1,7 @@
 # Round 172: PH2 second pass (instant verified cold/update boot)
 
+> **Update (round 226):** Third pass: training-cache mechanism grounded (AMD Memory Context Restore, patents 11,176,986 / 11,682,445) but no public ms figure; ~200 ms / ~59 ms stay A. Rank 23 unchanged (round226/249).
+
 Research only; everything here is proposed. Francis decides. PH2 is rank 22 (value 1.60, confidence 0.8, status E). It extends V1's PSM Secure Boot Chain, Boot Guard, measured boot and SP800-193 anti-rollback.
 - First audit: r115 (round115/120). It grounded hash-on-read on dm-verity and the training cache on coreboot's MRC cache, and removed the C7 MRAM dependency.
 - It left #7 open: "what UFS 5.0 inline hashing actually does".

@@ -258,3 +258,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r224 ST3: Windows adaptive hibernate (Insider, Jul 2026) aligns with ST3. No change.
 
 - r225 P2: Windows ESS has no NPU path (2026). Proposed P2 default: PSM-owned LPNPU match, signed result to VBS.
+
+- r226 PH2: no change.

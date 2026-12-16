@@ -1,5 +1,7 @@
 # Round 199: DSP1 second pass (phone panel link: MIPI DSI-2 TX on Atom)
 
+> **Update (round 253):** Third pass: MIPI says C-PHY serves both CSI-2 and DSI-2 and is now at v3.1 (Dec 2025). 18-Wirestate is described for camera only, so the display trio runs standard C-PHY mode. Sharing with CAM1 holds. No re-rank. See round253/285-DSP1-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 54, value 0.23, conf 0.7. Status N. r143 re-scoped it: V1's eDP 1.6 covers a 1-lane internal link, and the remaining gap is a MIPI DSI-2 v2.2 TX port sharing CAM1's C-PHY.
 
 ## V1 re-check

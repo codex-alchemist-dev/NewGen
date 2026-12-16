@@ -936,3 +936,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r251 XB2 third pass:** AV2 v1.0 final (May 2026), but no hardware encoder yet; the 64-89x gap stands. No overlap with kept docs (AV2 only as BionzXR media codec). No re-rank. (round251/283; summary r249-251 in round251/282)
 
 - **r252 P4 third pass:** Cadence 32 GT/s UCIe taped out (Feb 2026), but multi-vendor 32G interop is still a vendor claim; certify partners at 16 GT/s. No overlap with kept FOveros docs. No re-rank. (round252/284)
+
+- **r253 DSP1 third pass:** MIPI C-PHY (now v3.1, Dec 2025) serves both CSI-2 and DSI-2, so sharing with CAM1 holds; the display trio uses standard mode (18-Wirestate is camera-only so far). No re-rank. (round253/285)

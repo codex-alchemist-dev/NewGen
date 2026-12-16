@@ -797,3 +797,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - community.cadence.com blog "Cadence Tapes Out 32GT/s UCIe IP Subsystem on Samsung 4nm Technology" (10 Feb 2026), fetched: SF4X, 4-32 Gbps, builds on silicon-proven 32G/16G IP, vendor interop claim, -40 to 125 C background recalibration.
 - awavesemi.com Intel/Alphawave interop page: redirects to qualcomm.com/data-center; not used.
 - Read-only origin/v2-docs grep UCIe: FOveros 2.0 comparator only (DECISIONS P7, FOVEROS-2-V2.md, ARCHITECTURE.md).
+
+## Round 253 (DSP1 third pass)
+- mipi.org/specifications/c-phy, fetched: supports CSI-2 and DSI-2 up to 4 m; latest C-PHY v3.1 (Dec 2025); v3.0 18-Wirestate described for camera applications.
+- VESA eDP 2.1 / 1.6 search: no 2026 eDP release found in results; not used.

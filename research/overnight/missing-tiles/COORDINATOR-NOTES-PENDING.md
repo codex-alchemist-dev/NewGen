@@ -312,3 +312,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r251 XB2: AV2 v1.0 final May 2026; no HW encoder; Q11 lean (iDP 1.0 + VDC-M) unchanged. No re-rank. Summary r249-251 at round251/282.
 
 - r252 P4: 32G UCIe silicon single-vendor (Cadence, Feb 2026); keep 16 GT/s partner certification. No overlap with kept FOveros (UCIe-A comparator only). No re-rank.
+
+- r253 DSP1: C-PHY v3.1 (Dec 2025) supports CSI-2 + DSI-2; shared CAM1/DSP1 PHY holds, display in standard mode. No re-rank.

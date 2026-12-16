@@ -1,0 +1,94 @@
+---
+name: 04a-electrical
+description: 04A device and interconnect electrical figures (Ion, Ioff, SS, Rc, wire/via R, IR droop) with Vdd, temperature and provenance
+---
+
+# 04A electrical sheet
+
+**Status:** DRAFT for coordinator check. Not merged.
+**Working script:** `electrical-calc.py` (same folder). Re-run it to reproduce every computed figure.
+
+## Summary (product voice)
+
+04A carries its current at very low voltage. Its device runs at a 0.25 V floor with a 0.30 V and 0.35 V ladder, and it holds a per-island droop budget that a 0.7 V node cannot match in relative terms. The device stacks three 2D sheets with antimony contacts behind a contact gate, and it draws its power from a diamond-spread backside network. The headline current figures are computed from the stack and anchored to published 2D results. Two numbers are not yet met: off-state leakage at the 1 pA/µm target, and the relative droop budget. Both are stated below with what would close them.
+
+## Provenance key
+
+- **S** = sourced: taken from a cited paper or from the docs.
+- **C** = computed here from the model in `electrical-calc.py`.
+- **A** = assumed: a design choice or model parameter not yet measured.
+
+## Conditions
+
+- Ion and Ieff: 25 °C, stated Vdd.
+- Ioff: 25 °C, Vgs = 0, stated Vdd. An 85 °C value is in the last section.
+- SS: 25 °C.
+
+## Device figures
+
+| Quantity | Vdd / condition | Value | Tag | Working / source |
+|---|---|---|---|---|
+| Ion, intrinsic (3-sheet, per µm footprint) | 1.0 V | 1025 µA/µm | C | 410 µA/µm single-sheet MoS₂ (TSMC IEDM 2022, S) × 2.5 for 3 sheets (A) |
+| Ion, intrinsic | 0.70 V | 582 µA/µm | C | α-power model, Vt 0.15 V, α 1.3 (A) |
+| Ion, intrinsic | 0.35 V | 156 µA/µm | C | same model |
+| Ion, intrinsic | 0.30 V | 108 µA/µm | C | same model |
+| Ion, intrinsic | 0.25 V | 64 µA/µm | C | same model |
+| Ieff (after contact R, Rc 42 Ω·µm) | 1.0 V | 992 µA/µm | C | series-R loss 3.3% |
+| Ieff | 0.70 V | 565 µA/µm | C | loss 2.9% |
+| Ieff | 0.35 V | 153 µA/µm | C | loss 2.1% |
+| Ieff | 0.30 V | 105 µA/µm | C | loss 2.0% |
+| Ieff | 0.25 V | 62 µA/µm | C | loss 1.7% |
+| Ioff (Vt 0.15 V, SS 40 mV/dec) | 0.25 V | ~178 pA/µm | C | 1 µA/µm reference at Vt, 3.75 decades (A reference) |
+| Ioff (SS 48 mV/dec, 85 °C-like) | 0.25 V | ~750 pA/µm | C | same method |
+| Ioff target | — | 1 pA/µm | S | roster / ROUND2 ledger line 5 (imec precedent) |
+| SS | 25 °C | 40 mV/dec | A | Dirac-source, simulated on 2D (IEDM 2024 HGr-DSFET, S); measured on CNT only (Qiu 2018, S) |
+| Contact Rc | — | 42 Ω·µm best; 50 Ω·µm planning | S / A | Sb(01-12) on MoS₂ (Li et al., Nature 2023); 209 Ω·µm average (S) |
+| Contact Rc, Cl-doped MoS₂ precedent | — | 0.5 kΩ·µm | S | Yang et al., arXiv 1406.4492 |
+| Ion/Ioff/SS measured for 3-sheet stack | — | not in docs | — | no 3-sheet 2D device demonstrated |
+
+### What the device numbers say
+
+1. **Ioff misses the target.** With Vt 0.15 V and SS 40 mV/dec, Ioff at 25 °C is about 180 pA/µm, roughly 180× above the 1 pA/µm target. Reaching 1 pA/µm at 40 mV/dec needs Vt ≈ 0.24 V (six decades). At 0.25 V that leaves only 10 mV of overdrive, so the 0.25 V floor and the leakage target conflict unless the reference current or SS changes. Two options for the coordinator: keep 1 pA/µm and accept a higher floor (about 0.30 V at Vt 0.24 V), or relax Ioff to a sub-nA level for the 0.25 V rung.
+2. **Ieff is contact-limited only weakly.** At Rc 42 Ω·µm the series loss is under 3.5% across the ladder, so the contact gate is not the limit on drive. Rc 50 Ω·µm changes Ieff by under 0.5%.
+3. **Drive at 0.25 V is low in absolute terms.** About 62 µA/µm. Dense logic at this drive needs wide fins or more sheets to match a 0.7 V node's current.
+
+## Interconnect figures
+
+| Quantity | Condition | Value | Tag | Source / working |
+|---|---|---|---|---|
+| Local metal M0 resistance | 16 nm pitch | 656 Ω/µm | S | imec, ROUND2 row 39; 40% of structures met target |
+| Implied M0 effective ρ | 8 × 16 nm line | ~84 µΩ·cm | C | from 656 Ω/µm |
+| Backside power rail (100 × 100 nm) | ρ 40 µΩ·cm | 40 Ω/µm | C | ρ assumed (A) |
+| Backside power rail (150 × 150 nm) | ρ 40 µΩ·cm | 17.8 Ω/µm | C | same |
+| Backside power rail (200 × 200 nm) | ρ 40 µΩ·cm | 10.0 Ω/µm | C | same |
+| Global metal R | — | not in docs | — | no 04A global-layer figure |
+| Backside via R | — | not in docs | — | no figure |
+| Ru backside | — | not in docs | — | no figure |
+
+Wire and via values for global and via layers are not in the docs and are not invented here. The rail rows use an assumed effective resistivity and only show the scale a backside rail needs.
+
+## IR-droop budget
+
+Relative droop for fixed tile power P and PDN resistance R is **d = P·R / V²**. Equal power and equal R give a relative droop that scales with 1/V².
+
+Budget requirement: relative droop at least 2× better than a 0.7 V node.
+
+| Ladder rung | Droop penalty vs 0.7 V node (same P, R) | PDN R must be at most | Equivalent reduction |
+|---|---|---|---|
+| 0.25 V floor | 7.8× | 0.064 × 0.7 V-node R | 15.7× lower |
+| 0.30 V | 5.4× | 0.092 × 0.7 V-node R | 10.9× lower |
+| 0.35 V | 4.0× | 0.125 × 0.7 V-node R | 8.0× lower |
+
+Taking the 0.7 V-node reference as frontside M0 at 656 Ω/µm, the 0.25 V rung needs a PDN of about **42 Ω/µm equivalent**. The backside rails above reach that only with about 100 × 100 nm cross-section at ρ 40 µΩ·cm, which is an assumption and not a demonstrated rail. **Not yet met as a figure.** What it takes: rails at the 150–200 nm scale or better ρ, plus the diamond-spread power taps and the Vmin ladder cutting the active island count so that P per island falls.
+
+## 85 °C note
+
+At 85 °C the subthreshold swing scales with T (about ×1.2) and Vt drops. Using SS 48 mV/dec gives Ioff ≈ 750 pA/µm at 0.25 V, 25 °C-equivalent Vt. An 85 °C Ioff with measured Vt is not in docs.
+
+## Open items
+
+- Measured Vt and α for a 3-sheet 2D stack: not in docs.
+- Global metal and via R, backside via R: not in docs.
+- Ru backside R: not in docs.
+- 85 °C Ioff from a device model: not in docs.
+- Decision needed: the 1 pA/µm target against the 0.25 V floor (see device point 1).

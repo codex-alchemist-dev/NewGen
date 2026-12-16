@@ -149,3 +149,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 22:43 PH: Frame-Time Lanes on the GPU (Francis card, relayed by coordinator)
 
 - **Elementalist uses 04A Frame-Time Lanes (roster item 33, Dirac-source cells) only on the Xe5 front end and the V8 burst critical paths, at about 6% area on those paths.** Clock figures unchanged: 6.2 GHz V8 burst, 5-6 GHz front end. Documented in `gpu/architecture/elementalist/clocks.md` and `tile-area.md`. Exact wording: not recorded in the relay.
+
+## Dec 16 23:11 PH: external DRAM capacity (Francis, relayed by coordinator)
+
+- **DDR, LPDDR, CAMM and LPCAMM are not on-package.** They are standard RAM that the laptop maker adds, run by the third memory controller, and fully optional (required only on APUs with no ZAM). Francis's words: "Those arent pakcaged like ZAM. Theyre standard RAM that the laptop manufacturer adds. Its completely optional (except for apus with no zam ofc)". **2 TB is the X9 controller's maximum supported external capacity, not a figure the package ships with.** V1's "2 TB ZAM + 2 TB DDR6 / 4 TB total" reads accordingly. Recorded in `gpu/architecture/elementalist/` (README, headlines, targets, v1-reconcile, rubin-compare).

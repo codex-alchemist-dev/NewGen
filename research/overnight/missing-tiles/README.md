@@ -174,3 +174,6 @@ round92/97-LPDDR6-DDR6-METADATA-RECHECK.md. JEDEC: LPDDR6 = 256 data + 16 metada
 
 ## Round 93: B1 re-rank
 round93/98-RERANK-B1.md. B1 conf 0.85 -> 0.875 (LPDDR6 metadata public); B1 4.38 leads alone, TH2 4.25 second; top 5 unchanged. HANDOFF trimmed.
+
+## Round 94: TDX integrity recheck
+round94/99-TDX-INTEGRITY-RECHECK.md. Intel doc: MAC 28/29b in ECC bits (reduced ECC, no sequestered memory); owner bit in ECC metadata or a table. US 12,066,888 = XOR-pattern TD bit, no correction loss. Q17f grounded + Intel's own option added; default unchanged. Proposed B1 conf 0.875 -> 0.9.

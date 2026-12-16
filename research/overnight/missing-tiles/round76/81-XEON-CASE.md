@@ -45,3 +45,5 @@ I recommend A. It keeps round 40's numbers and charges only confidential-computi
 ## Sources
 - enclaive, "Intel TDX: confidentiality and integrity": https://docs.enclaive.cloud/confidential-cloud/technology-in-depth/intel-tdx/technology/fundamentals/memory-encryption/confidentiality-and-integrity (28-bit MAC; TD-owner bit; CI vs LI).
 - US 12,066,888: title only, not read (https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12066888).
+
+> **Update (round 94):** Intel's SoC Memory Protection doc gives the MAC as 28 or 29 bits (it says both) and stores it in the ECC bits, at the cost of "reduced space for ECC codes". The owner bit goes in ECC metadata or a separate table. US 12,066,888 folds the TD bit into ECC with an XOR pattern and claims "no impact on the correction capability". The verdict stands; the owner-bit route is now grounded. See round94/99-TDX-INTEGRITY-RECHECK.md.

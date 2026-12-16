@@ -133,3 +133,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 92
 - JEDEC "LPDDR6 Key ..." slides, S. Moon, 2025-03-29 (jedec.org/sites/default/files/Seunghyun%20Moon_03_29_25_Final.pdf): LP6 288 bits = 256 data + 16 metadata + 16 DBI or link ECC/EDC; BL24; DM pin removed; meta region inside bank for inline ECC parity / poison bit. Verified.
 - ServeTheHome DDR6 preview: "support for multiple ECC implementations"; 96-bit width "4×24-bit?" unconfirmed; no ECC layout. Verified (still not public).
+
+## Round 94
+- Intel "SoC Memory Protection" doc 869103-0011 (cdrdv2-public.intel.com, 2026 WW23): Li/Ci definitions; MAC 29b (Section 2.3; 28b in the intro, inconsistent) SHA-3/Keccak-p[1600] stored in ECC memory, no sequestered memory, no bandwidth overhead, reduced ECC space and reliability; owner bit in ECC metadata or a separate in-memory table; MAC covers owner + poison bits. Verified.
+- US 12,066,888 (Google Patents): XOR fixed pattern into ECC bits keyed by the access-control field; mismatch = known syndrome; claims no impact on correction capability vs bit-stealing (which can prevent SDDC). Verified (abstract and description, first 100k characters).

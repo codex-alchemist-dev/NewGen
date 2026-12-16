@@ -1093,3 +1093,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r312 (347-FRESH-R2): R2 unchanged at rank 39 (no MLO power-save on the kept roster). Correction: roster S4 "10GbE on the I/O tile" is kept, so A8 impact 1.7->1.0 (only RDMA + 1588 remain). Roster S5 "6G-ready RF front end" is a kept wording-only version of withdrawn X6.
 
 - r313 (348-FRESH-DSP3, 349 roster read + 31-40 summary): DSP3 unchanged at rank 40 (must be Puretone-safe: per-primary LUTs). Full line-by-line read of the 14A-E roster found nothing beyond C9 and A8; A2 partly touched by a proposed GNA ADC (no re-score). Ranks 31-40 pass done; top 10 unchanged.
+
+- r314 (350-FRANCIS-DECISIONS-READ): full line-by-line read of FRANCIS-DECISIONS.md (165 lines). No new drops or re-scores; keyword sweeps confirmed. Note: MF4's RMA black box could also log service swaps of the kept replaceable regulator and light tiles.

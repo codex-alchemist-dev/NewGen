@@ -100,6 +100,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 42: [LP-ISLAND-POWER.md](LP-ISLAND-POWER.md) (UHE "1.2–8 W" per core vs per island unstated; per core reads naturally for an ST-turbo core (strong 06E claim) but means 128 W all-UHE on X9 and 24 W on Atom; LPE 0.18 W already backed in the sibling folder; folded into #46/#49).
 - Round 43: COMPETITOR-2028 lead #7 corrected (CPU/GPU/SKU research via coordinator): M5 Ultra shipped 25 Aug 2026 with up to 512 GB at 1.2 TB/s (Apple Newsroom), not the rumoured 768 GB, so the lead now reads V1 hub ZAM 1 TB = 2×, V1 unified 2 TB (ZAM+DDR6) = 4×, V2 2 TB ZAM = 4× (basis split after coordinator note).
 - Round 44: [MEDIA-POWER.md](MEDIA-POWER.md) (MFX 0.6–1.2 W believable vs a whole Lunar Lake laptop at ~2.7–2.9 W in video playback (C-grade); 8K120 AV2 at 1.2 W = half of Atom's envelope; IPU 8.5 W camera-pro scale; BionzXR has no power figure).
+- Round 45: [RADIO-AUDIO-POWER.md](RADIO-AUDIO-POWER.md) (Killer S1 idle <50 mW plausible, no active figure in V1 while radiated output alone is 100–200 mW per chain (BE200 guide); GNA 45 mW generous vs sub-mW KWS research; Klangkerne 31/412 mW plausible).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

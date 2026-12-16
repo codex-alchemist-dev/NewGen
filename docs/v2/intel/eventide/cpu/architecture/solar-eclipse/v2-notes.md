@@ -35,7 +35,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 ## Proposed: IPC (each with its costs)
 
-**I0. Long-latency load address and value prediction, UHP-specific.** Reuses the Lunar Eclipse design (domain-isolated predictor state, confidence gating, HWTD threshold set by the power envelope). The UHP difference: the predictor covers only long-latency loads (L2 misses and beyond, roughly 40 cycles and up at 10 GHz). Those loads hide a multi-cycle lookup and verify, so neither sits on the 100 ps critical path. **Cost:** predictor table area; verify logic; and a flush on a wrong value, which costs more cycles at 10 GHz than at lower clocks. Envelope gating (HWTD threshold, predictor off and tables power-gated at the lowest envelopes) is specified in the Lunar Eclipse notes.
+**I0. Long-latency load address and value prediction, UHP-specific.** Reuses the Lunar Eclipse design (domain-isolated predictor state, confidence gating, HWTD-gated). The UHP difference: the predictor covers only long-latency loads (L2 misses and beyond, roughly 40 cycles and up at 10 GHz). Those loads hide a multi-cycle lookup and verify, so neither sits on the 100 ps critical path. **Cost:** predictor table area; verify logic; and a flush on a wrong value, which costs more cycles at 10 GHz than at lower clocks. HWTD gating and power-gating rules are specified in the Lunar Eclipse notes.
 
 **I1. Cross-cluster bypass with a two-entry buffer.** When an instruction in one 2-wide cluster depends on a result from another, a two-entry bypass lets the value skip the register file. This recovers most of the straddle loss that P3 creates. **Cost:** bypass wiring and two entries of area per cluster pair; one extra cycle on dependencies that miss the buffer.
 

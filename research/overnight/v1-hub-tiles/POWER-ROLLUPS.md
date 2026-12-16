@@ -24,7 +24,7 @@ This is overnight research, not V2. The roll-ups use only V1 figures already gat
 **Reading:**
 - At full memory and GPU load, V1's 176 W leaves 0.08–0.14 W per core, which is about 15–25× below a real low-power laptop core at base.
 - The X9 Performance profile therefore can't run all 376 cores and full ZAM and full GPU at once. That is normal for a big chip; real chips share the budget dynamically. But V1 never states which blocks share it. This is a natural job for AFFINITY / HWTD, and V1's own framing ("complexity is managed by silicon") already points there.
-- With ZAM idle (no 45–54 W), the cores get about 0.26–0.29 W each. That is still a light per-core share, but plausible for 288 of the cores being small SPE.
+- With ZAM idle (no 45–54 W), the cores get about 0.22–0.26 W each. That is still a light per-core share, but plausible for 288 of the cores being small SPE.
 
 ## 2. X9, Unleashed 2,000 W (dock)
 

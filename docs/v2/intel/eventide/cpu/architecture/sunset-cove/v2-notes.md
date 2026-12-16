@@ -195,3 +195,10 @@ Francis: "Also all the cores should probably have APX, and the latest Nova lake 
 Coordinator ruling (Dec 16 20:54 UTC): Eventide's ISA is Francis's decision, not Nova Lake's. AVX10.2 at 512 bits on every Eventide core stands, whatever outside reports say. Only Intel's Nov 2025 confirmation is cited as precedent.
 
 **V1 conflict, superseded by V2:** the X9 SKU line says "AVX-512 (UHP/DP only)", and the Venusmont page says it "retains full-width AVX-512 and VNNI2". Under this decision every core gets 512-bit vectors, so the "UHP/DP only" line must change. Logged in docs/v2/FUTURE-V2-PAGES.md.
+
+## Francis's current decision: ahead branch prediction on both builds (Dec 16 21:37 UTC, relayed by coordinator)
+
+- **Ahead branch prediction (the Lunar Eclipse kept design) on both Sunset Cove builds** (4T and 2T). Recorded as Francis's current decision, not locked.
+- Basis: +4.4% IPC geomean and about 1.5× energy per prediction (ISCA 2025, as cited in the LNEC notes). The DP-specific gain is not measured.
+- V1 check: V1 DP has per-thread predictors only ("BRANCH PRED per-thread predictor"). Nothing in V1 conflicts with this.
+- Still open from the question set sent to the coordinator: the micro-BTB (F2) and the second L0 read port for the 4T build.

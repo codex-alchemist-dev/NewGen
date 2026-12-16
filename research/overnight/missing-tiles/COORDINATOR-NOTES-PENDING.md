@@ -308,3 +308,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r249 H2: no LPDDR6-PIM JESD published through Dec 2026; JEDEC frames it for edge + data centre. Keep gated. No re-rank.
 
 - r250 A4+PW2 OVERLAP: kept per-island regulators (<=2.4 V input, replaceable edge tiles) already cover the last step. A4 now = only the 48 V -> <=2.4 V input stage (no kept doc names it). r142/r197 ~1.4 V target superseded. No re-rank.
+
+- r251 XB2: AV2 v1.0 final May 2026; no HW encoder; Q11 lean (iDP 1.0 + VDC-M) unchanged. No re-rank. Summary r249-251 at round251/282.

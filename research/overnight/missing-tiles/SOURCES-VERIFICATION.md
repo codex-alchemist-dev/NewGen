@@ -788,3 +788,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 250 (A4+PW2 third pass)
 - arXiv 2606.25281 (Intal, Ebong, UNC Charlotte, Jun 2026), fetched (first 100k of 120k chars): LLC-DCX 900 W, 98.4% (4:1) and 98.0% (8:1) peak; LEGO-PoL 48 -> ~1.5 V at 300 A, no efficiency given.
 - Read-only: origin/v2-docs FRANCIS-DECISIONS.md (lines 77, 100, 104-106), 14A-E REPLACEABLE-EDGE-TILES.md (regulator input up to 2.4 V).
+
+## Round 251 (XB2 third pass)
+- phoronix.com/news/av2-1.0-specification-released (31 May 2026), fetched: AV2 v1.0 spec released (AVM reference); "a while before seeing new GPUs with built-in AV2 support"; dav2d CPU decoder.
+- Read-only origin/v2-docs grep "AV2": BionzXR media engines (floorplan areas, tiles_x9.json), 04A V1-FRAMING-DEEP.md "World-First AV2 Encode". No display-stream use.

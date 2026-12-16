@@ -1,5 +1,7 @@
 # Round 195: XB2 second pass (display-stream AV2 encoder for XCD-LED)
 
+> **Update (round 251):** Third pass: AV2 v1.0 spec released May 2026 (Phoronix), so spec risk is gone. Hardware AV2 is still expected to take "a while", and the 64-89x throughput gap stands. Kept docs use AV2 only as a BionzXR media codec, so there is no overlap. No re-rank. See round251/283-XB2-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 49 -> **52**. Conf 0.6 -> **0.5**, value 0.50 -> **0.42**. Status N. Morning Q11: XCD-LED link, AV2 over iDP 1.0 or add eDP 2.5?
 
 ## V1 re-check

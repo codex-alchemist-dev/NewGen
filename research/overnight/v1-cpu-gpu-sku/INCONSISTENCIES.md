@@ -237,3 +237,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **LS-1 (pointer)** Code-name line "successor to Lunar Lake + Panther Lake" sits in the real 2028 Titan Lake slot (leak). Lineage only.
 - **LS-2 (L, method)** Most "×" claims anchor on 2025 parts; the 2028 class (Feynman, Zen 7, M7 Ultra) has no public specs yet.
+
+## SM: CPU ST/MT vs real (cpu/12-st-mt-vs-real.md)
+
+- **SM-1 (M)** By V1's own IPC×clock, best ST ≈ 1.41× 388H = CB24 ~180 / GB6 ~4,250: 0.9× M5 (CB24), ~1.0× (GB6). ST lead over Apple rests on V8 bursts (8–40 ms). Relates to DN-1.
+- **SM-2 (data)** MT capacity per printed Max Turbo W: X9 ~161 CB24-eq/W vs 275HX ~12 (~13×); 376 cores at 176 W ≈ 0.47 W/core. Coordinator's physics call.

@@ -480,3 +480,14 @@ Bearings checked against this README (§1–18), `tech-roster.md`, the V1 14A-E 
 **Still open:** the 2DKR area (§17.1).
 
 **Process note:** PR 252 was merged on the first pass before these edits were applied, because a failed checkout did not stop the merge step. This follow-up PR carries the corrections.
+
+## 20. Sweep notes, Dec 16 (internal; no product-voice change)
+
+Tags for internal docs, per coordinator ruling:
+
+1. **Energy factor 0.22 and logic factor 14.0×** are NewGen extrapolations from 18A. Intel's own 14A anchors sit beside them: +15–20% perf/W, 1.3× density, 25–35% lower power vs 18A (Direct Connect 2025).
+2. **GDDR7 4.5 pJ/bit** (ZAM comparison, −73% / −60%) is a NewGen assumption. Source it from a vendor or paper before any copy uses it; until then it is tagged as an assumption.
+3. **D0 = 0.09 /cm²** (yield figures) is a NewGen assumption, tagged.
+4. **16K60 over TB6:** DSC at its standard 3:1 (10 bits per pixel) gives about 80 Gbps. Uncompressed 16K60 at 30 bits per pixel is about 239 Gbps (15360 × 8640 × 60 × 30). At 12 bits per pixel it is about 96 Gbps. All under TB6's 240 Gbps. Use 3:1 in the math. The earlier 4:1 figure was not needed.
+5. **PDK dates:** use Intel's own: PDK 0.9 out (Nov 2026), PDK 1.0 Q1 2027. A Tom's headline's "October PDK" is not used.
+6. **Wi-Fi 8 certification:** January 2028 (CES), per Wi-Fi NOW.

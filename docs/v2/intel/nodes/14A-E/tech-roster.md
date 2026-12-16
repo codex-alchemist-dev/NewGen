@@ -134,3 +134,7 @@ T2. **Array-gain uplink power mode.** Cross-chip uplink beamforming across the t
 
 Tile: Killer S1 (14A-E). Intel-stated: no. Both entries are NewGen design choices on the Intel 14A-E RF and PHY kit.
 
+
+## On-package regulation (proposed, Dec 16 sweep; internal)
+
+P-R1. **Integrated voltage regulation.** Based on: [Intel foundry power delivery white paper, Aug 2026](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-08/foundry-power-delivery-white-paper.pdf), C2VR figures: over 90% efficiency, 10 A/mm², input up to 2.4 V, thinned under 100 µm. Node not stated in the paper. Footnote disagreement: the footnote cites 12.7 W/mm² and 92% peak efficiency from a 2024 IEEE paper, which does not match the body text. Use the body figures only, and do not claim a 14A-E application without a source.

@@ -1,15 +1,22 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R33). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R36). What V1 gets right: `STRENGTHS.md`.
 
 ## TL;DR (read this, then `READING-MAP.md`)
 
 - V1's numbers are **internally consistent where they are generated**. All 107 SKU pages rebuild exactly from the model; headline = table on 5 of 5 arithmetic checks, and tile counts match.
 - The conflicts sit **between pages**: overview vs SKU GPU models (H1), family text vs SKU core counts (H5), and lineup vs SKU clocks (reconciled as sustained vs rated).
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
-- **27 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
+- **33 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
 - **54 open questions**: 5 are already settled in V2 (status from notes; the coordinator verifies).
-- **Real-world checks R1–R33** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
+- **Real-world checks R1–R36** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
+- **Against real parts (Dec 16 passes):**
+  - Every family's undocked turbo fits its real chassis. X9's 176 W is 0.68× a real 18" flagship's CPU+GPU draw.
+  - Best single-thread ≈ Apple M5 (CB24 ~180). The lead over Apple comes from V8 bursts.
+  - X9 multi-thread capacity ≈ 3× a 96-core Threadripper PRO. That is backed by the decided node factors when GPU/NPU/ZAM are mostly idle.
+  - V1's 2028 bets line up with real 2028 (14A HVM, Feynman stacking + CPO) or are deliberate counter-bets (5 core classes vs Titan Lake's one).
+  - Names follow one rule; the last digit is the suffix slot, not a rank.
+  - No contradictions with the hub-tiles folder (`RECONCILIATION.md`).
 
 ## What V1 actually is (one paragraph)
 
@@ -79,7 +86,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **4 tiles = one GPU**: B200, M-series Ultra and MI300X all ship it. Extend: the 3.2 TB/s GPU bisection uses only ~6% of the 56 TB/s fabric.
 - **67,830 TOPS**: reads as FP4 with sparsity (NVIDIA's basis), so each XMX5 is ~1.9× a Blackwell tensor core per clock. This matches the page's "2× per unit".
 
-## Late-night passes (Dec 15, 21:50–22:45Z)
+## Late-night passes (Dec 15 21:50Z – Dec 16 02:45Z)
 
 - **Hero numbers** (`skus/hero-numbers.md`): the 6 family flagships side by side, with one hero line each against today's parts.
 - **Second verbatim sweep** (`gpu/09-second-sweep.md`): every number on the CPU/GPU/Family/TD pages is cross-checked except 2, and both are resolved there. Starting from the real B580, V1's own XMX5 multipliers rebuild 9.22 vs 9.635 TOPS/unit. Xe5 L1 at 192 KB is below the real Xe2's 256 KB; this is already settled in V2 at 1 MB.

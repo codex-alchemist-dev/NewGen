@@ -211,3 +211,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 112 (D1 audit)
 - Microsoft DirectX blog "Dynamic refresh rate": 60 Hz for email/writing, seamless 120 Hz for inking/scrolling, VRR + WDDM 3.0, battery. Verified (fetched).
 - Android Developers "Frame rate": setFrameRate, FIXED_SOURCE, 24 Hz video → 120 Hz, non-seamless switches may black out. Verified (fetched).
+
+## Round 113 (CAM3-4 audit)
+- Wikipedia "Advanced Professional Video": royalty-free, intra-only, 10-16-bit, Android 16, Galaxy S26, FFmpeg, Resolve 20.2, RFC 9924 listed. Fetched (secondary; the IETF draft-lim-apv is the primary, not read).
+- Sony Xperia 1 VI feature page: S-Cinetone named; S-Log3 / log / 10-bit not mentioned. Verified (fetched).

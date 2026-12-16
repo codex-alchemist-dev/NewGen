@@ -23,3 +23,6 @@ AUD2 audit. V1 has no speaker protection (0 hits); the wH105 page already credit
 
 ## Round 112
 D1 audit. V1 has ROD ("to zero" when static) and Full VRR with per-display VRR curves, but no rate policy for slowly changing content, so D1 stays E. Windows 11 DRR (60 Hz for writing, seamless 120 Hz for inking/scrolling) and Android setFrameRate (cadence-matched video) ship the governor. D1's new part is the hardware 2DKR velocity signal (S), which works for apps that never declare a rate. Condition added: step only within VRR, no mode switches. Confidence 0.7 -> 0.75, value 1.87 -> 2.00, now ranked above AUD2.
+
+## Round 113
+CAM3-4 audit. V1 BionzXR already has ProRes ("First Non-Apple ProRes") and ProRes RAW, with no APV and no log curve on any Intel page. APV (royalty-free, intra-only, 10-16-bit) is in Android 16 and Galaxy S26 (Wikipedia; RFC 9924 listed). Reframed: CAM4's value is Android interchange plus royalty-free licensing, since ProRes already fills the mezzanine role. CAM3: the Xperia 1 VI page names S-Cinetone, not S-Log3, so the proposal becomes a preset pair S-Log3 + S-Cinetone (LUTs). Value 1.80 kept.

@@ -70,3 +70,5 @@ Taken from the SKU pages (Atom A3/A9 and Atom Ultra P3/P9):
 - **Area:** everything here fits inside existing tiles (IPU, Display, Klangkerne, BionzXR) except the CAM1 PHY, which is ~1–2 mm² of 14A-E (A). On Atom's 12 × 10 mm package that still needs a fit check; it is not done yet.
 
 > **Update (round 111):** For AUD2, "feeding external smart amps" becomes "I/V sense from simple Class-D amps with the model in Klangkerne" (the Apple TAS2764 + CoreAudio pattern), so speakers are protected whatever OS runs. This is the lesson of Asahi's speakersafetyd. See round111/116.
+
+> **Update (round 113):** CAM4: V1 already has hardware ProRes, so APV's value is Android interchange (Android 16, Galaxy S26) plus royalty-free licensing, not a new capability. CAM3: make it a preset pair S-Log3 + S-Cinetone; Sony's Xperia 1 VI page names S-Cinetone but not S-Log3. See round113/118.

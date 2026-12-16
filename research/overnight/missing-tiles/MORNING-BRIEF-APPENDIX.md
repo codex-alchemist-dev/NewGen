@@ -575,3 +575,6 @@ V1 has no speaker protection; the wH105 already credits Klangkerne with driver-a
 
 ## Round 112: D1 assumption audit
 V1 has ROD (zero refresh when static) and Full VRR, but no slow-content policy. Windows DRR and Android setFrameRate ship that governor; D1 adds the hardware 2DKR signal (S). Condition: VRR-only steps, input jump. Confidence 0.7 -> 0.75, value 2.00, now above AUD2. round112/117-D1-ASSUMPTION-AUDIT.md
+
+## Round 113: CAM3-4 assumption audit
+V1 has ProRes/ProRes RAW but no APV and no log curve. APV is royalty-free and intra, in Android 16 and Galaxy S26. Its value is Android interchange, not a new capability. S-Log3 on Sony phones is not confirmed (the Xperia page names S-Cinetone), so the preset becomes the pair S-Log3 + S-Cinetone. Confidence 0.9, value 1.80 kept. round113/118-CAM3-4-ASSUMPTION-AUDIT.md

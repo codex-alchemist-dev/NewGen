@@ -189,3 +189,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **The Eventide LPE core is Arctic Wolf, rebuilt on Intel 06E, replacing Darkmont.** Francis decided this in the project chat (Dec 16, 18:57 UTC): "LPE is now Arctic Wolf rebuilt on 06E rather than darkmont ig. Unless arctic wolf is somehow worse than darkmont..." Wording as quoted; not a card. V1 Darkmont's identity carries over. Notes: cpu/architecture/darkmont/v2-notes.md (folder name kept; rename note at its top). Prose in other V2 docs updated; V1 quotes unchanged.
 - **Caution (Francis, Dec 16 18:55 UTC):** Darkmont-as-rebuilt-on-06E differs from Intel's Darkmont, like 14A-E. Keep the rebin identity; add only things that do not redesign it.
+
+## Dec 16 2026 20:04 UTC: Both-Edge Clocking on the LPE core (KEPT, relayed by coordinator)
+
+- **Both-Edge Clocking kept for the Arctic Wolf LPE core (name TBD).** Francis's message: "Okay keep it then." Flip-flops latch on both edges, so the clock grid runs at half frequency for the same work. Coordinator estimate, not measured: 0.18 W to about 0.155–0.165 W per core, flip-flop area +10–20%. V1's 0.18 W remains the record. Notes: cpu/architecture/darkmont/v2-notes.md.

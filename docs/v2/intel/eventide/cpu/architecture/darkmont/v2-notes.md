@@ -71,6 +71,14 @@ Status: working notes. Kept items are decided. Proposed items await the coordina
 - **P5. APX (Intel Advanced Performance Extensions).** Proposed. Intel's ISA reference lists APX for Nova Lake. Proposed rationale: 32 general-purpose registers can cut spills in compiler code, which is the always-on compile job's workload. Cost: power is expected to be near zero. Not measured. Gain on spills: a coordinator estimate, not sourced. Precedent: Intel APX specification.
 - **P6. AVX10 at 256-bit width only (AVX10/256), power-gated when idle.** Proposed. Intel's ISA reference lists AVX10 for Nova Lake. The 256-bit level keeps V1's "no AVX-512 by design" stance. The unit is power-gated off when idle, so it never raises the 0.18 W floor. Cost: area and leakage for the unit, unsized. Power-gating behaviour is a design choice to be verified, not a sourced figure.
 
+## Kept: Both-Edge Clocking on the LPE core (Francis, Dec 16 20:04 UTC; name TBD)
+
+- **Decision.** Flip-flops latch on both clock edges, so the clock grid runs at half frequency for the same work. Francis kept it for the LPE core; the product name is still to be chosen.
+- **V1 stays the record.** V1 says 0.18 W per core. Show the V2 figure next to it, labelled as an estimate.
+- **V2 estimate (coordinator, not measured).** About 10–15% of core dynamic power saved, taking the LPE from about 0.18 W to about 0.155–0.165 W per core at the same performance. Flip-flop area +10–20%, about 1–3% of the core.
+- **Checks before any figure is quoted:** (1) the clock-tree power saving at half frequency, sized against the flip-flop count; (2) that logic paths still meet timing at the same performance; (3) the area figure, which is the largest unknown.
+- **Interaction with the other LPE proposals.** P7 (clock stretch) acts on the clock grid, so it must be re-checked against a half-frequency grid. P2 and P3 counters are unaffected. P8 (idle scrub) is unaffected.
+
 ## Round 2 proposals (coordinator, Dec 16 19:50 UTC; awaiting Francis)
 
 **V1 check first.** The V1 Darkmont page has no critical-path monitor, clock stretch or adaptive timing. Its only clocking terms are "clock-gate", "power-gate" and "finer-grained clock distribution". The V1 Solar Eclipse page mentions critical-path length only, not monitors. So P7 is new for the LPE core.

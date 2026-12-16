@@ -6,13 +6,13 @@ Goal: each physical die covers its top SKU, and its harvested (fused-down) versi
 ## 1. Every Arc E GPU in V1
 | GPU | Xe5 cores | Source | V2 clocks: docked base / max turbo / TVB / V8 (GHz) | CPU SKUs using it (V1) |
 |---|---|---|---|---|
-| E1080 | 220 per tile | overview + SKU pages | 2.5 / 4.0 / 4.2 / 6.2 | U9-595HX (x1), U7-575HX (x1, clocked below U9; coordinator ruling Dec 17), X7-577HX (x2), X7-578HK (x1), X7-579HKX (x2), X9-597HX (x4), X9-598HK (x2), X9-599HKX (x4) |
-| 200-core cut ("E980") | 200 | SKU pages only | dropped by Francis (Dec 16) | U7-575HX |
-| E1070, 176-core cut (SKU page "E770"; name set by Francis, Dec 17) | 176 | SKU pages only | 2.7 / 3.8 / 4.0 / 5.8 (coordinator ruling) | U5-555HX |
-| E1060, 150-core cut (SKU page "E580"; name set by Francis, Dec 17) | 150 | SKU pages only | 2.8 / 3.7 / 3.9 / 5.6 (coordinator ruling) | U3-535HX |
-| E770 | 48 | overview | 3.3 / 3.8 / 4.0 / 6.0 | none |
+| E1080 | 220 per tile | overview + SKU pages | 2.5 / 4.0 / 4.2 / 6.2 | U9-595HX (x1), X7-577HX (x2), X7-578HK (x1), X7-579HKX (x2), X9-597HX (x4), X9-598HK (x2), X9-599HKX (x4) |
+| 200-core cut ("E980") | 200 (generator error) | SKU pages only | dropped by Francis (Dec 16); U7 now takes E1070 | — |
+| E1070, 176-core cut (name set by Francis, Dec 17) | 176 | V2 (replaces E980) | 2.7 / 3.8 / 4.0 / 5.8 (coordinator ruling) | U7-575HX |
+| E1060, 150-core cut (name set by Francis, Dec 17) | 150 | V2 | 2.8 / 3.7 / 3.9 / 5.6 (coordinator ruling) | none yet |
+| E770 | 48 | overview + U5 SKU page | 3.3 / 3.8 / 4.0 / 6.0 | U5-555HX |
 | E750 | 22 | overview | 3.2 / 3.8 / 4.0 / 6.0 | none |
-| E580 | 18 | overview | 3.1 / 3.8 / 4.0 / 6.0 | none |
+| E580 | 18 | overview + U3 SKU page | 3.1 / 3.8 / 4.0 / 6.0 | U3-535HX |
 | E560 | 12 | overview | 3.0 / 3.75 / 3.95 / 6.0 | none |
 | E390 | 10 | overview | 2.9 / 3.6 / 3.8 / 5.8 | none |
 | E380 | 8 | overview | 2.8 / 3.5 / 3.7 / 5.6 | none |
@@ -20,7 +20,7 @@ Goal: each physical die covers its top SKU, and its harvested (fused-down) versi
 | GPU_CLASS leftovers (E310 64, E390 88 and 96, E560 128) | — | scripts/eventide-sku-model.js, exported but never used (INCONSISTENCIES DK-4) | — | none |
 
 Laptop and battery reference envelopes: clocks.md.
-Key gap: in V1 **no CPU SKU carries any of the seven small E dies**. Small-die SKU hosts are open (see §4).
+**Correction (coordinator, Dec 17):** the V1 SKU pages' GPU names are right; their 150/176/200 core counts were generator errors. E580 ships in U3-535HX and E770 in U5-555HX. E1060, E750, E560, E390, E380 and E310 have no host yet (coordinator asking Francis).
 
 ## 2. Proposed physical dies
 Per-core area basis (est.): E1080 net 04A logic ~375-383 mm² (with 16 XMX5/core) over 220 cores, less ~41 mm² of fixed blocks, gives **~1.52 mm² per Xe5 core**. Small dies have one 04A logic tier on a same-footprint 06E SRAM base with a scaled L3 (Francis card, Dec 16). The big die keeps the two-tier E1080 stack.
@@ -49,17 +49,17 @@ Why not the coordinator's starting point (~48 for E770/E750, ~18 for E580/E560, 
   - Small dies fuse per core.
   - The flag below covers this.
 
-## 4. SKU remap (proposal; names set by Francis Dec 17; U7 settled; small-die hosts still open)
-| CPU SKU | V1 GPU (cores) | Proposed GPU | Die | Note |
+## 4. SKU remap (coordinator correction, Dec 17; supersedes the earlier remap and U7 ruling)
+| CPU SKU | V1 page GPU | V2 GPU | Die | Note |
 |---|---|---|---|---|
-| U3-535HX | "E580" (150) | E1060 (150-core GX1 cut) | GX1 | core count kept |
-| U5-555HX | "E770" (176) | E1070 (176-core GX1 cut) | GX1 | core count kept |
-| U7-575HX | E980 (200), dropped | **full E1080 (220)**, clocked below U9: 2.5 / ~2.75 / 3.9 / 4.1 / 6.0 GHz (base / all-core / Max Turbo / TVB / V8) | GX1 | coordinator ruling on Francis's delegation (Dec 17); peaks are my fill-in |
-| U9-595HX, X7-*, X9-* | E1080 (220) x1/x2/x4 | E1080 | GX1 | unchanged; keep flagship peaks 4.0 / 4.2 / 6.2 |
-| none in V1 | E770, E750, E580, E560, E390, E380, E310 | small dies GX2-GX5 | GX2-GX5 | **open**: which CPU SKUs carry them? Candidates: Core i500 HX/HK (DDR6 only, no ZAM in V1, Druid today) or a discrete-style module. |
+| U3-535HX | E580 (page said 150 cores) | E580, 18 cores | GX3 (75%) | 150 was a generator error |
+| U5-555HX | E770 (page said 176) | E770, 48 cores | GX2 (100%) | 176 was a generator error |
+| U7-575HX | E980 (page said 200) | E1070, 176 cores | GX1 (80%) | E980 dropped by Francis |
+| U9-595HX, X7-*, X9-* | E1080 x1/x2/x4 | E1080 | GX1 | unchanged |
+| no host yet | — | E1060 (150), E750 (22), E560 (12), E390 (10), E380 (8), E310 (6) | GX1, GX3, GX4, GX5 | coordinator asking Francis |
 
 ## 5. Flags
-1. **150 of 220 = 68%**, just under the 70-90% band (NVIDIA has gone this deep, e.g. GA102 in the RTX 3070 Ti-class laptop parts). Options: keep it; raise U3's part to ~160 (73%, but that changes a V1 core count); or move U3 to GX2 (48 cores, a big step down).
+1. **150 of 220 = 68%**, just under the 70-90% band (NVIDIA has gone this deep, e.g. GA102 in the RTX 3070 Ti-class laptop parts). E1060 has no host after the Dec 17 correction (U3 takes E580), so this only matters if Francis gives it one; otherwise it is just a harvest bin.
 2. **Cluster counts.** 220, 150 and 176 are not all multiples of 16. Either GX1 fuses per core, or the core counts move to cluster multiples (e.g. 224 / 176 / 144). That would change V1 numbers, so it is Francis's call.
 3. **Five dies is a lot of masks on 04A plus 06E bases.** One alternative merges GX4 and GX5 into a single 12-core die (E310 at 6 of 12 = 50%). That is cheaper on masks but wastes half the die.
-4. **Small dies have no V1 host.** Without SKU hosts, GX2-GX5 have no product. This is the biggest open item.
+4. **Six GPUs have no host** (E1060, E750, E560, E390, E380, E310). GX2 (E770) and GX3 (E580) now have Core Ultra HX hosts; GX4 and GX5 have none at all. If no hosts appear, GX4/GX5 could be dropped and E1060 kept only as a harvest bin.

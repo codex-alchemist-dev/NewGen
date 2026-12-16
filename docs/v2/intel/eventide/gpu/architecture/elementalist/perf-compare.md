@@ -2,7 +2,7 @@
 
 Francis (Dec 16): "Give me the performances of those SKUs, their cuts, also their NVIDIA, AMD, APPLE, and QUALCOMM competitors... the performance and PPW comparisons." and "Performance AND PPW* those arent the same."
 
-Every Arc E- figure is my estimate (unchecked). Names: E1070 = 176-core cut, E1060 = 150-core cut (Francis card, Dec 17). Dies: die-plan.md. Clocks: clocks.md.
+Every Arc E- figure is my estimate (unchecked). Names: E1070 = 176-core cut, E1060 = 150-core cut (Francis card, Dec 17). Hosts (coordinator correction, Dec 17): U3-535HX = E580, U5-555HX = E770, U7-575HX = E1070, U9-595HX/X7/X9 = E1080; E1060, E750, E560, E390, E380, E310 have no host yet. Dies: die-plan.md. Clocks: clocks.md.
 
 ## Method
 - **FP32 TFLOPS** = Xe5 cores × 512 lanes × 2 × clock.

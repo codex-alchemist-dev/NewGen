@@ -218,3 +218,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r204 A8: no change; second pass finished (ranks 1-59). Third pass starts at rank 1 with fresh 2026 sources only where a verdict could move.
 
 - r205 B1: ChkTag tag width 4 bits now grounded (LWN 1059658, Intel upstream patch). ZAM chipkill 112+16 fit holds if the granule is 16 B. No change to the floorplan.
+
+- r206 TH2: sensor floor grounded (ISSCC 2026, 0.05 °C 3σ). Placement note: BJT-based sensor front ends can't sit on 2D-CFET 04A tiers; put them on 06E/14A-E dies or use MOS/resistor sensors on 04A.

@@ -635,3 +635,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 205 (B1 third pass)
 - LWN, "x86: Simplifying LAM": https://lwn.net/Articles/1059658/
 - LKML v2 1/4 "Shorten the default LAM tag width" (2026-02-24): https://lkml.org/lkml/2026/2/24/1142
+
+## Round 206 (TH2 third pass)
+- ISSCC 2026 21.4, Toth and Makinwa, Crossref record: https://api.crossref.org/works/10.1109%2FISSCC49663.2026.11409074
+- TU Delft repository record: https://repository.tudelft.nl/record/uuid:8fc175fc-bc1c-4af2-9102-53cdd4d021c2

@@ -1,5 +1,7 @@
 # Round 150: second pass on TH2 (lowest-confidence non-merged item in the value top 10)
 
+> **Update (round 206):** Third pass: on-chip sensor floor grounded by ISSCC 2026 21.4 (TU Delft, 0.05 °C 3σ, background-calibrated NPN). NPN front ends sit on 06E/14A-E dies, not 2D-CFET 04A. Rank 2 unchanged (round206/221).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## Why TH2

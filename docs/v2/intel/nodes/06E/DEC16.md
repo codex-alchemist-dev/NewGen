@@ -42,3 +42,14 @@ The V1 +54% is kept here as the V1 value only.
 - **Call:** power is fully dynamic. Every chip idles below 1 W.
 - **Consistency with V1:** the Lunar Eclipse core idles below 0.2 W with the gate off, the LP Island standby is under 0.2 W, and the Xe4E die draws under 50 mW in standby. All sit inside the 1 W idle floor.
 - **Meaning (coordinator, Dec 16):** "fully dynamic" means the power and clock envelope adapts to the environment. The standby Ioff figure (≤1 pA/µm at 0.30 V and 25 °C) and the sub-µW island retention stay as their own static term.
+
+## 5. ZAM cells on 06E ("06E-M"): decided (Francis, card, Dec 16)
+
+Relayed by the coordinator. Cross-reference only: ZAM's own V2 topic designs ZAM.
+
+- **Call:** ZAM gets both long-retention cells and active power-down states.
+- **06E cells:** ZAM's cell access transistors are built on 06E's low-leak devices. Target: retention at least 10× the JEDEC requirement.
+- **Derived target:** JEDEC's standard refresh window is 64 ms, so 10× is at least 640 ms of retention.
+- **Power-down states:** ZAM gets active power-down states.
+- **Why:** the overnight research says V1's 0.5 W Supersaver floor needs both. The coordinator's figure for ZAM idle today is about 6.4 W, mostly refresh. That figure is from the coordinator and is not re-derived here.
+- **Cross-reference:** ZAM's V2 topic (not yet started) owns the ZAM design.

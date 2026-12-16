@@ -1,0 +1,31 @@
+# 06E at 0.2 V: what operation needs
+
+Scope: the 0.2 V Inversa floor (DEC16.md, call 1). Docs only. Every item below is a requirement to check, not a result.
+
+## Energy
+- Energy per switch scales with V². 06E at 0.2 V is 36% below 04A at 0.25 V, and 67% below 04A at V1's 0.35 V minimum.
+
+## Transistor
+- **Inversa gain at 0.2 V:** not shown in the repo. The 0.3 to 0.4 V full swing was the earlier figure, and it needs its own measurement or model run at 0.2 V.
+- **Subthreshold leakage:** lower drain bias should lower leakage, so standby at 0.2 V is expected to be better than at 0.30 V. Needs the number.
+- **Standby Ioff:** ≤1 pA/µm at 0.30 V and 25 °C is the stated figure. A 0.2 V figure has to be added, along with 85 °C.
+
+## SRAM
+- **Signature cell at 0.2 V:** the cell must hold and read at 0.2 V with no assist circuits. This is the largest open risk. Precedent: 3 nm nanosheet SRAM with a 0.45 V cell supply, and assists (IEEE OJSSCS, Jan 2025). 0.2 V is well below that.
+- **Retention:** the retention flip-flops and Vault Ferro write at 0.2 V needs a switching check.
+
+## Timing
+- **Frequency curve:** the 4.8 GHz V1 turbo cannot be reached at 0.2 V. A frequency-voltage curve from 0.2 V to the turbo point is needed.
+- **Timing margin:** Edge Verify (TECH-PROPOSALS entry 2) is designed for near-threshold error detection. It is the proposed mechanism for this margin. Its replay cost is the open item there.
+
+## Clocks and power delivery
+- **Resonant clock mesh:** the mesh works at lower voltage, but the recovery figure (9 to 16%) is a 0.30 V-era estimate, so it needs re-running at 0.2 V.
+- **On-die regulator per island:** must hold 0.2 V with its own loss figure.
+
+## Proposed route for SRAM at 0.2 V (coordinator, Dec 16; proposed, not decided)
+- **Separate SRAM rail:** SRAM runs on its own rail at about 0.45 to 0.5 V, while logic runs at 0.2 V. The rail-to-logic level shifting is the new cost.
+- **Cell choice for arrays that must sit at 0.2 V:** 8T or 10T cells, or Inversa read and write assist. Each costs area. The signature cell's area (0.010 µm², ROUND2 §3) is for the 0.30 V case and must be re-checked with the added transistors.
+
+## Open
+- The four items above need numbers. None of them has one yet.
+- The IPC claim (+22%) is at equal voltage and frequency. Its operating point needs to be stated.

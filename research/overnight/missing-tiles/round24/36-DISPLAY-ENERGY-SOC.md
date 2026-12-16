@@ -49,3 +49,5 @@ All four together cut display energy about **10-12 %**, which buys roughly 25-35
 Panel watts per activity are the rounds 19-21 assumptions (1.3 W phone, 3-3.5 W 594H, 4-4.5 W X9). Emission share 70 % of OLED power (A). Changed-frame rates 15-40 Hz on "active" content (A). Link power 40-100 mW (A), half of selective-update savings credited to V1's eDP 1.6.
 
 Sources: [Samsung Display variable refresh, Note20](https://news.samsung.com/us/samsung-display-commercializes-new-variable-refresh-rate-technology-for-increasing-smartphone-power-savings-galaxy-note20/); PARVAI / ShutPix-class perceptual OLED dimming studies (found in search, numbers taken at the low end); VESA eDP 1.5 Panel Replay announcement.
+
+> **Update (round 112):** The D1 governor concept ships: Windows 11 DRR (60 Hz for writing, a seamless 120 Hz jump for inking and scrolling) and Android setFrameRate (cadence-matched video). D1's addition is the hardware 2DKR signal (S). Condition: step only within VRR, with no mode switches. Confidence 0.7 -> 0.75. See round112/117.

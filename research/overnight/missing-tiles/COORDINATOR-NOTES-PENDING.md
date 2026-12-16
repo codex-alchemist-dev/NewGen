@@ -20,3 +20,6 @@ P1 audit. Not a re-proposal: V1 TME-MK has no integrity, and V1 PSM anti-replay 
 
 ## Round 111
 AUD2 audit. V1 has no speaker protection (0 hits); the wH105 page already credits Klangkerne with "Driver-Aware DSP". Grounded by TI TAS2563 and by Apple's host-side model (TAS2764 I/V sense + CoreAudio plugin). New headline value: protection in Klangkerne is OS-independent. Asahi Linux had to write speakersafetyd because Apple's protection is OS-resident. Wording fix: use I/V-sense amps with the model in Klangkerne, not a second model on top of smart amps. Confidence 0.95, value 1.90 kept.
+
+## Round 112
+D1 audit. V1 has ROD ("to zero" when static) and Full VRR with per-display VRR curves, but no rate policy for slowly changing content, so D1 stays E. Windows 11 DRR (60 Hz for writing, seamless 120 Hz for inking/scrolling) and Android setFrameRate (cadence-matched video) ship the governor. D1's new part is the hardware 2DKR velocity signal (S), which works for apps that never declare a rate. Condition added: step only within VRR, no mode switches. Confidence 0.7 -> 0.75, value 1.87 -> 2.00, now ranked above AUD2.

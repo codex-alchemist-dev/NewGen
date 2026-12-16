@@ -572,3 +572,6 @@ Apple SEP Memory Protection Engine (AES-XEX + CMAC, anti-replay from A11) is the
 
 ## Round 111: AUD2 assumption audit
 V1 has no speaker protection; the wH105 already credits Klangkerne with driver-aware DSP. TI smart amps and Apple's host-side model (TAS2764 I/V sense + CoreAudio) ground it. The headline value is now OS independence (the Asahi speakersafetyd lesson). Wording fix: I/V-sense amps, not double protection on smart amps. Confidence 0.95, value 1.90 kept. round111/116-AUD2-ASSUMPTION-AUDIT.md
+
+## Round 112: D1 assumption audit
+V1 has ROD (zero refresh when static) and Full VRR, but no slow-content policy. Windows DRR and Android setFrameRate ship that governor; D1 adds the hardware 2DKR signal (S). Condition: VRR-only steps, input jump. Confidence 0.7 -> 0.75, value 2.00, now above AUD2. round112/117-D1-ASSUMPTION-AUDIT.md

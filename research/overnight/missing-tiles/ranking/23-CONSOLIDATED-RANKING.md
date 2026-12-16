@@ -61,8 +61,8 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 13 | A9 | Camera privacy engine | r1 | 1.2 | 6 | 0.5 | 0.9 | 2.16 | N |
 | 14 | TH4 | Ambient-masked fan control via GNA | r12 | 2.5 | 3 | 0.5 | 0.85 | 2.12 | N |
 | 15 | P1 | PSM memory integrity + anti-replay | r5 | 2.5 | 6 | 1.0 | 0.85 | 2.12 | E |
-| 16 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | r8,r14 | 1.5 | 4 | 0.5 | 0.95 | 1.90 | N |
-| 17 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | r24 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | E |
+| 16 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | r24 | 2.0 | 4 | 0.5 | 0.75 | 2.00 | E |
+| 17 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | r8,r14 | 1.5 | 4 | 0.5 | 0.95 | 1.90 | N |
 | 18 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | r1,r18 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | M |
 | 19 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | r8 | 1.5 | 4 | 0.5 | 0.9 | 1.80 | N |
 | 20 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | r7,r20 | 3.0 | 3 | 0.5 | 0.6 | 1.80 | E |
@@ -143,9 +143,9 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 32 | TH4 | Ambient-masked fan control via GNA | 1.06 |
 | 33 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | 1.05 |
 | 34 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | 1.00 |
-| 35 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | 0.95 |
-| 36 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.93 |
-| 37 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | 0.93 |
+| 35 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | 1.00 |
+| 36 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | 0.95 |
+| 37 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.93 |
 | 38 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
 | 39 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
 | 40 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.90 |

@@ -207,3 +207,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - TI TAS2563 product page: I/V-sense speaker protection, thermal + over-excursion, on-chip DSP. Verified (fetched).
 - speakersafetyd README: Apple protection lives in CoreAudio userspace plugins; temperature model from coil V/I; reduce power when hot. Verified (fetched).
 - wH105 Driver-Aware DSP line: verified verbatim in the repo.
+
+## Round 112 (D1 audit)
+- Microsoft DirectX blog "Dynamic refresh rate": 60 Hz for email/writing, seamless 120 Hz for inking/scrolling, VRR + WDDM 3.0, battery. Verified (fetched).
+- Android Developers "Frame rate": setFrameRate, FIXED_SOURCE, 24 Hz video → 120 Hz, non-seamless switches may black out. Verified (fetched).

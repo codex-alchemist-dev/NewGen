@@ -12,7 +12,7 @@ V1 gap: the Elementalist page sets no clock target. The Eventide lineup lists su
   - GPU Thermal Velocity Boost: +1-2 extra bins on any tile or slice running below its temperature threshold.
   - Turbo Boost Max-style favoured cores: the best-binned Xe5 cores on each tile get the top clocks for the heaviest waves.
   - GPU V8 HyperBOOST bursts (~5 GHz on low-occupancy phases) stay on top, pre-scheduled by HWTD like the CPU's V8 octets.
-  - Tags: mechanism grounded (Turbo Boost, TVB, Turbo Boost Max, V1 HWTD); per-slice clock islands on a GPU are research; the clock figures are speculative (depend on the efficiency route).
+  - Tags: mechanism grounded (Turbo Boost, TVB, Turbo Boost Max, V1 HWTD); per-slice clock islands are now backed by 04A per-island Vmin Ladder, dynamic back gate and per-island regulators (roster 39-41, Dec 16); the clock figures are speculative (depend on the efficiency route).
 
 ## Clock spec sheet per SKU (Francis, Dec 15: specs must list every tier; base fixed per coordinator)
 Definitions (Intel CPU-style, applied to Elementalist):
@@ -38,3 +38,8 @@ Definitions (Intel CPU-style, applied to Elementalist):
 **Flagship rule (Francis card, Dec 15: "i9 rule")**: like Intel's i9 vs i5 (lower base, highest max turbo), the E1080 keeps the lowest all-core base (power-bound, 880 cores) but owns the lineup's top peaks. Peaks are set by bin and timing, not core count, and the E1080 gets the top-binned Xe5 cores of the wafer (plus flagship-only high-performance cell variants on the favoured cores): Max Turbo 4.0 GHz, TVB 4.2 GHz, V8 burst 6.2 GHz. One or two busy tiles still run ~2.9 GHz+ all-core. Speculative.
 
 Tags: Base column is V1. Battery base at ~80% follows real GPUs (RTX 5090 base 2.01 / boost 2.41 = 83%). All other figures are speculative and depend on the efficiency route (whole-chip.md) and on deeper pipelines closing timing at 5+ GHz for V8 bursts. Druid D390 (2.4 GHz) belongs to the Druid page.
+
+## Node lock notes (Dec 16; clock figures unchanged, peak-clock question is with Francis)
+- 30-year life (≤0.1% cumulative, 04A 1.2 FIT, ageing monitors with no runtime derating): Max Turbo, TVB and V8 peaks are guard-banded at design, since they cannot fade with age.
+- Tj ≤105 °C is enforced by HWTD; the TVB threshold (~70 °C) sits inside it.
+- Cold start (external −55 °C): HWTD raises the Vmin ladder and back-gate bias until self-heating lifts Tj, so the kept "instant clock ramp" applies after warm-up.

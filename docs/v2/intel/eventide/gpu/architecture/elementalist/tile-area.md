@@ -26,3 +26,9 @@ SRAM is ~114 mm2 of the 348 mm2 before overhead (~33%), and SRAM barely shrinks 
 - 06E SRAM-optimised base die using a denser single-port bitcell for the moved L1/L2/cold registers.
 
 ## DECIDED (Francis cards, Dec 15): both KEPT. E1080 logic die ~305 mm2 (~17.5 x 17.5 mm), ~120 mm2 under the High-NA field.
+
+## Node lock update (coordinator rulings, Dec 16)
+- **Canon E1080 stack = locked floorplan B6c** (later Francis card; supersedes round 8's single die): two monolithic 04A logic tiers (~309 mm2 net logic split across them) / 06E SRAM base die (L1/SLM, L2 12 MB, cold registers, GRF-L4) / 06E L3 die (512 MB, holds the KPA pruning ALUs). Four layers, so FOveros P15 (microfluidic cooling inside stacks of 3+ tiers) and 04A roster items 24 (microfluidic cooling inside the logic tiers) and 34 (inter-tier heat channels) apply.
+- **SRAM on the 04A logic die (clarifies 04A roster 21, whose text stays unchanged because 04A is locked):** "no SRAM" means no bulk cache arrays. Register files (hot registers), XMX5 accumulators, XMX5 L1 AI SRAM, Kachelraster bin buffers and L0d/L0i stay on the 04A logic die on their own rail.
+- **06E arrays check:** signature cell 0.010 µm²/bit (0.0102-0.0105 with assist) on the 0.45 V dynamic rail. Base die ~452 MB ≈ 39 mm2 of array (~70-75 mm2 with periphery); L3 512 MB ≈ 45 mm2 of array (~80-90 mm2 die). Both fit the footprint; no change.
+- **OPEN for the floorplan (not placed here):** per-island on-package regulators (04A roster 41). Estimate: one tile at 300-375 W and ~0.5 V draws ~600-750 A; at C2VR 10 A/mm² that is ~60-75 mm2 of regulator per tile (~20-25% of the footprint).

@@ -11,4 +11,4 @@
 - **Kept: deeper flag file + deeper send queues.**
 - **Kept: split arrive/wait barriers** (precedent: NVIDIA since Ampere).
 - **Kept: denser (compacted) instruction encoding.**
-- **Kept: ECC on GRF/SLM + hardware context scrubbing** (closes LeftoverLocals-class leaks, CVE-2023-4969).
+- **Kept: ECC on GRF/SLM + hardware context scrubbing** (closes LeftoverLocals-class leaks, CVE-2023-4969). Node lock (Dec 16): ECC and scrub extend to L1, L2, L3, GRF-L4, bin buffers and accumulators, with upset counters to HWTD telemetry; DICE-style hardened latches only where the nodes put them (HWTD director state, regulator control, clock/PLL control).

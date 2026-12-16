@@ -36,3 +36,8 @@ These V1 Elementalist lines were missing from the V2 docs. They stand as written
 - Shader Binary Prefetch: "SBP Stage 2 is therefore not SPE-exclusive: on tiers without SPE it falls back to idle LPE (Darkmont) cores."
 - Multi-tile: "This is not SLI. This is not CrossFire. This is one GPU, built from four tiles, with single-GPU programming semantics." V2's per-frame load balancing (multi-tile.md) is internal work distribution under one device, never "SFR" in page wording.
 - API: "DXR 1.2, Vulkan RT 1.4". The V2 API audit (DXR 2.0, Vulkan 1.4 / Roadmap 2026) supersedes these upward; they are not dropped.
+
+## V1 framing (kept as V1, no rewrite; coordinator, Dec 16)
+- "FOveros 2.0 — a second-generation photonic interconnect": fine as written (FOveros 2.0 is the second Foveros).
+- "GEN-ON-GEN vs EMIB (PRIOR GEN)": kept as V1.
+- FOveros spec box "Compatible tiles: Xe5 GPU only": kept as V1 (V2 fabric carries all tiles' data, FOveros P11).

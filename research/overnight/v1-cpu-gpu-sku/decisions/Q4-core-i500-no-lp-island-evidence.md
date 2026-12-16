@@ -21,7 +21,7 @@ The family page defines Core i500 as **"The classic tier. No LP complexity."**: 
 | Arc Druid D310–D390 (7–14 Xe4E cores), "Always-on low-power 3D + desktop composition fallback" | every non-F i500 SKU | Lithography row: "Intel 06E · LP Island cores, Arc Druid, BionzXR, LPNPU" | Druid is listed as an LP-Island-node part (H9) |
 | "Intel® Wake on Voice: Yes (LPNPU-powered; always-on)" | i500 SKU pages | LPNPU | family page: LPNPU disabled |
 | "Thread Director Scheduling Classes: 5 hardware classes (UHP/DP/SPE/UHE/LPE)" | i500 SKU pages | UHE/LPE cores | i500 has no SPE, UHE or LPE ("Not present · no LP Island on Core i500") |
-| MESH/BVH dispatch "falls back to UHE/LPE" | overview Thread Director section | UHE/LPE | TD-2 |
+| MESH/BVH dispatch: "it falls back to UHE · Lunar Eclipse" (DP → UHE) and "on tiers without SPE it falls back to idle LPE · Darkmont" | overview Thread Director section | UHE/LPE | TD-2 |
 | LPNPU co-pilot and LP-Island-first battery mode for "every SKU" | overview AFFINITY: "On Battery … LP Island leads, compute and GPU tiles power-cut" | LP Island + LPNPU | TD-5; 12 of the 20 i500 SKUs are laptops (H/HX/HK) |
 | "HDR Support: … Dolby Vision 2 (via BionzXR tone-mapping)" | i500 SKU pages | BionzXR | "QuickSync BionzXR Cores: Not present" on the same page |
 | IPU camera pipeline with LPNPU co-processing | IPU card (MD-1) | LPNPU | no LPNPU |

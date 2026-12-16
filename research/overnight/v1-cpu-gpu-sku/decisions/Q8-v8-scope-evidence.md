@@ -19,7 +19,7 @@ V1 defines V8 as **"10 GHz. All 8."**: an 8-core UHP firing sequence, Unleashed-
 
 **SKU model comment:** "Only unlocked (K) SKUs can reach Unleashed AFFINITY, where V8 HyperBOOST and the top Elementalist tile count actually engage."
 
-**SKU pages (identical text on 46 SKUs):** "UHP V8 HyperBOOST (peak): 9.5–10 GHz · all 8 UHP cores, Ford-inspired V8 firing sequence 1-4-6-3-8-5-7-2, 8–40ms burst window, Unleashed AFFINITY™ only — requires external PSU + cooler, auto-disabled …".
+**SKU pages (identical text on 46 SKUs, clock 9.5–10 GHz):** "UHP V8 HyperBOOST (peak): [clock] · all 8 UHP cores, Ford-inspired V8 firing sequence 1-4-6-3-8-5-7-2, 8–40ms burst window, Unleashed AFFINITY™ only — requires external PSU + cooler, auto-disabled …".
 
 ## 3. Who carries the V8 row
 

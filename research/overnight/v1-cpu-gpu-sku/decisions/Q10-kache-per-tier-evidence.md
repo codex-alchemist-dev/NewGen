@@ -31,7 +31,7 @@ Every architecture-level mention in V1 says **4 GB, ~8 ns**. The SKU pages scale
 - **One number or a ladder?** If a ladder, the "4 GB" architecture lines become "up to 4 GB".
 - **X7 at 3 GB** below U9/I9 at 4 GB: intended (cost) or a slip? The Xeon tagline is "No compromise".
 - **U5 = U7 = 3 GB**: two tiers with the same capacity.
-- **Core i500 keeps Kache** (1–4 GB) while its family page sells "classic, no LP complexity" (see brief Q4).
+- **Core i500 keeps Kache** (1–4 GB) while its family page says "The classic tier. No LP complexity." (see brief Q4).
 - **Latency:** one figure (8 or 9 ns) plus the 12 ns Core 500 case.
 
 ## 5. Ways to settle it (options, not a ruling)

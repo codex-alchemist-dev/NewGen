@@ -476,3 +476,6 @@ Three scores changed: TH2 impact and cost, B1 confidence, DBG1 impact. TH2 and B
 
 ## Round 79: sources + HANDOFF trim
 LPDDR6 ~113 GB/s at 10.6 Gb/s is verified as an estimate. UPI per-link GB/s is unpublished, but the verdict holds. HANDOFF is trimmed to ~680 words. See `round79/84-SOURCES-AND-HANDOFF-TRIM.md`.
+
+## Round 80: fresh gap scan
+I checked 12 more candidates (PMIC, haptics, Qi2, fingerprint, barometer, TB5 retimers, eSIM, TCON, cell balancing, payment SE, ultrasonic proximity, lid sensors). All are already covered by V1, kept V2 decisions or live items. No new gaps; the count stays at 53. See `round80/85-FRESH-GAP-SCAN.md`.

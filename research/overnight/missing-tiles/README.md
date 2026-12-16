@@ -136,3 +136,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round77/`: Q17 rewritten as one question with sub-choices 17a-f, `82-Q17-CONSOLIDATED.md`.
 - `round78/`: re-rank with late findings (TH2/B1 tie; DBG1 to #7; top 5 unchanged), `83-RERANK-LATE-FINDINGS.md`.
 - `round79/`: sources pass (LPDDR6 BW ok; UPI per-link unpublished, verdict holds) + HANDOFF trim, `84-SOURCES-AND-HANDOFF-TRIM.md`.
+- `round80/`: fresh gap scan of 12 more categories (all covered; no new rows), `gap_scan.sh/.out`, `85-FRESH-GAP-SCAN.md`.

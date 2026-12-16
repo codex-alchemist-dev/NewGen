@@ -1,0 +1,12 @@
+PMIC | V1 4 | v2-docs md 0 | overnight 24 | this folder 11
+haptic | V1 0 | v2-docs md 0 | overnight 15 | this folder 15
+Qi2|wireless charg | V1 4 | v2-docs md 0 | overnight 1 | this folder 1
+fingerprint|biometric | V1 1 | v2-docs md 0 | overnight 6 | this folder 6
+barometer|pressure sensor | V1 0 | v2-docs md 0 | overnight 1 | this folder 1
+retimer|Thunderbolt 5|USB4 | V1 114 | v2-docs md 9 | overnight 35 | this folder 7
+eSIM|iSIM | V1 5 | v2-docs md 1 | overnight 12 | this folder 11
+TCON|timing controller | V1 8 | v2-docs md 1 | overnight 5 | this folder 5
+cell balanc|balancing | V1 8 | v2-docs md 3 | overnight 4 | this folder 1
+secure element|payment | V1 0 | v2-docs md 0 | overnight 3 | this folder 3
+ultrasonic|proximity | V1 4 | v2-docs md 1 | overnight 8 | this folder 2
+hall sensor|lid sensor|lid-angle|hinge | V1 1 | v2-docs md 0 | overnight 11 | this folder 9

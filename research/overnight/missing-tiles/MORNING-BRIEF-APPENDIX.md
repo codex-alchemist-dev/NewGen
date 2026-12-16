@@ -479,3 +479,6 @@ LPDDR6 ~113 GB/s at 10.6 Gb/s is verified as an estimate. UPI per-link GB/s is u
 
 ## Round 80: fresh gap scan
 I checked 12 more candidates (PMIC, haptics, Qi2, fingerprint, barometer, TB5 retimers, eSIM, TCON, cell balancing, payment SE, ultrasonic proximity, lid sensors). All are already covered by V1, kept V2 decisions or live items. No new gaps; the count stays at 53. See `round80/85-FRESH-GAP-SCAN.md`.
+
+## Round 81: V2 cross-check re-run
+Nothing has merged into v2-docs since the cross-check ran (last commit 18:33 UTC). All cited paths exist, and the cross-check header now explains its short path forms. No status changes; the count stays at 53. See `round81/86-V2-CROSSCHECK-RECHECK.md`.

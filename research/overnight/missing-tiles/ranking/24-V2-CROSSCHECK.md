@@ -1,6 +1,6 @@
 # Cross-check of every proposal against kept V2 decisions (Dec 16)
 
-This is research only. v2-docs was read, not changed: I grepped all 79 markdown files on it for each proposal's keywords and read every hit by hand. False hits were discarded, for example "Thread" matching Thread Director, and "fan" or "ECC" in unrelated contexts. **N** = new. **E** = extends a kept or approved V2 decision. **D** = already decided in V2, so it is dropped from the ranking. File paths are relative to `docs/v2/intel/`.
+This is research only. v2-docs was read, not changed: I grepped all 79 markdown files on it for each proposal's keywords and read every hit by hand. False hits were discarded, for example "Thread" matching Thread Director, and "fan" or "ECC" in unrelated contexts. **N** = new. **E** = extends a kept or approved V2 decision. **D** = already decided in V2, so it is dropped from the ranking. File paths are relative to `docs/v2/intel/`. Two shortenings: `elementalist/…` means `eventide/gpu/architecture/elementalist/…`, and `round12/areas.md` means `eventide/packaging/floorplan-x9/out/round12/areas.md` (round 81).
 
 | ID | Proposal | Status | v2-docs reference |
 |---|---|---|---|

@@ -1,5 +1,7 @@
 # 04A decisions log (Dec 15 2026)
 
+**Status: LOCKED (Dec 16, Francis card).** Any change to 04A needs Francis's explicit go-ahead.
+
 Each entry gives the decision, who decided it, and the time it was relayed to this thread (project time, as relayed). "Francis" is Francis Gabriel D. Robledo, the director. "Coordinator" is the coordinator session. Only Francis's decisions appear under "Decided". Coordinator rulings are listed under "Proposed by coordinator, awaiting Francis".
 
 ## Decided (Francis)

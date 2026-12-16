@@ -1,15 +1,15 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R37). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R38). What V1 gets right: `STRENGTHS.md`.
 
 ## TL;DR (read this, then `READING-MAP.md`)
 
 - V1's numbers are **internally consistent where they are generated**. All 107 SKU pages rebuild exactly from the model; headline = table on 5 of 5 arithmetic checks, and tile counts match.
 - The conflicts sit **between pages**: overview vs SKU GPU models (H1), family text vs SKU core counts (H5), and lineup vs SKU clocks (reconciled as sustained vs rated).
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
-- **35 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
+- **38 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
 - **54 open questions**: 5 are already settled in V2 (status from notes; the coordinator verifies).
-- **Real-world checks R1–R37** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
+- **Real-world checks R1–R38** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
 - **Against real parts (Dec 16 passes):**
   - Every family's undocked turbo fits its real chassis. X9's 176 W is 0.68× a real 18" flagship's CPU+GPU draw.
   - Best single-thread ≈ Apple M5 (CB24 ~180). The lead over Apple comes from V8 bursts.
@@ -114,6 +114,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **CPU ST/MT vs real** (`cpu/12-st-mt-vs-real.md`, R36): V1's own IPC×clock, anchored on the real 388H, puts best ST at CB24 ~180 / GB6 ~4,250, about Apple M5 level (0.9× in CB24); the lead over M5 comes from V8 bursts (SM-1). X9 MT capacity ~28k CB24-eq ≈ 3× a 96-core Threadripper PRO, ~13× a 275HX per printed watt, backed by the decided node factors (Dirac-source + Inversa + 04A energy), with GPU/NPU/ZAM mostly idle (SM-2; full-load share is 29–53 W, hub-tiles POWER-ROLLUPS).
 - **Name consistency** (`skus/name-consistency-check.md`): all 107 names follow one pattern, processor numbers match codes, and each suffix has one vertical. The last digit is the suffix slot, not a rank, so U9-597V is the cheapest U9. Low items: the same number under three brands (NC-1, 28 SKUs), suffix slots differ by line (NC-2), X has three meanings (NC-3), flat prices across suffixes (NC-4).
 - **GPU per SKU vs RTX 50 Laptop** (`gpu/14-sku-gpu-vs-rtx50-laptop.md`, R37): every Elementalist SKU's *peak* FP32 is 6.9–48.7× a 5090 Laptop. That peak belongs to the dock (4 × ~300–375 W); undocked at 15 W/tile, X9 is ~2× a 5090 Laptop. V1 prints peak next to undocked watts (GX-2, framing). Druid-only SKUs are 5050 Laptop class, and A9 matches a 5050 Laptop at max boost inside a 3 W phone (GX-3). GX-1 corrects R29: the 5060 Laptop spans 9.7–16.6 TFLOPS, so D390 is 1.04–1.78×.
+- **Media/display vs real** (`media/media-display-vs-real.md`, R38): V1 phones print 8K120 ProRes / 8K240 AV1, against the first real 8K60 phone (Sep 2026). The encode line is identical for 1 and 8 BionzXR cores (MV-1). The IPU ceiling (160–201 MP) is below a real 2026 phone ISP (320 MP; MV-3).
 - **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
 
 ## Where it lives

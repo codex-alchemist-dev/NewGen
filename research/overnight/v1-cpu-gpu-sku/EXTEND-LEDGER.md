@@ -41,5 +41,8 @@ Research only, not V2. **Extend** means V1's own numbers or a real baseline supp
 | 33 | D | One sentence on "slot digit = suffix slot", or rank by number inside each series (E-NC-a); give XL its own letter (E-NC-b) | skus/name-consistency-check | — |
 | 34 | B | "A phone with RTX 5050 Laptop FP32" (A9, 13.4 TFLOPS, 3 W) (E-GX-a) | gpu/14 | — |
 | 35 | C | Entry U3-535HX ($540) ≈ 7× a 5090 Laptop *peak* FP32; state the mode (E-GX-b, GX-2) | gpu/14 | — |
+| 36 | C | Stream count scaled by BionzXR cores (E-MV-a) | media/media-display-vs-real | — |
+| 37 | B | "8K120 on a phone, two years after the first 8K60 phone" (E-MV-b) | media/media-display-vs-real | — |
+| 38 | C | IPU ≥320 MP on flagships (E-MV-c) | media/media-display-vs-real | — |
 
-**Count:** 35 openings (26–27 added 23:40Z; 28–35 added Dec 16 ~02:00–03:00Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 24 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.
+**Count:** 38 openings (26–27 added 23:40Z; 28–38 added Dec 16 ~02:00–03:10Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 27 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.

@@ -109,3 +109,9 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 ## R37: RTX 50 Laptop lineup (for gpu/14-sku-gpu-vs-rtx50-laptop.md)
 
 - NVIDIA laptop compare page ([nvidia.com](https://www.nvidia.com/en-gb/geforce/laptops/compare.md)): 5090L 10,496 cores, 1,597–2,160 MHz, 1,824 TOPS, 95–150 W; 5080L 7,680, 1,500–2,287, 1,334, 80–150 W; 5070 Ti L 5,888, 1,447–2,220, 992, 60–115 W; 5070L 4,608, 1,425–2,347, 798, 50–100 W; 5060L 3,328, 1,455–2,497, 572, 45–100 W; 5050L 2,560, 1,500–2,662, 440, 35–100 W.
+
+## R38: media, camera, display (for media/media-display-vs-real.md)
+
+- Snapdragon 8 Elite Extreme Gen 6 (Sep 22 2026): ISP 320 MP capture, 108 MP zero shutter lag, 8Kp60 "a first for smartphones", 4Kp240 ([PetaPixel](https://petapixel.com/2026/09/22/snapdragon-8-elite-extreme-gen-6-finally-brings-8kp60-video-to-smartphones/)). Snapdragon 8 Elite Gen 5: triple 20-bit ISPs, first mobile APV ([Qualcomm](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-gen-5)).
+- Apple M5 Max / M5 Ultra (Mac Studio, Aug 2026): Max 2 enc / 1 dec / 2 ProRes / 1 AV1 dec, 128 GB; Ultra 4 / 2 / 4 / 1, **up to 512 GB**, 33 × 8K ProRes 422 30p streams, 8 × 6K60 displays; TB5 ([Newsshooter](https://www.newsshooter.com/2026/08/25/apple-mac-studio-with-m5-max-m5-ultra/)).
+- RTX 5090: 3 × 9th-gen NVENC, 2 × 6th-gen NVDEC, AV1; display 4K480 / 8K165 with DSC ([NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090.html)).

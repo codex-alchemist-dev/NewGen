@@ -254,3 +254,9 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **GX-1 (correction, my own)** R29 used a 952–1,455 MHz boost; NVIDIA lists 1,455–2,497 MHz, so the 5060 Laptop spans 9.7–16.6 TFLOPS and D390 is 1.04–1.78× (not a flat 1.78×). The tier claim still holds.
 - **GX-2 (M, framing)** SKU GPU FP32/AI is peak (6.9–48.7× 5090 Laptop) and belongs to docked/Unleashed (V2: 4 × ~300–375 W). Undocked 15 W/tile at the Unleashed rate (~1.5–1.6 TFLOPS/W) gives X9 ~90–100 TFLOPS (~2× 5090L), U9 one tile ~23. V1 prints peak next to undocked watts; a per-mode line fixes it. Revises backing-routes §2's undocked reading.
+
+## MV: media/display vs real (media/media-display-vs-real.md)
+
+- **MV-1 (L)** Max encode line identical on 1, 2–4 and 8 BionzXR cores; no stream count printed.
+- **MV-3 (L)** IPU ceiling 160 MP (P9/U9) / 201 MP (X) vs real 2026 phone ISP 320 MP capture (R38).
+- **MV-4 (pointer)** Non-Elementalist SKUs capped at 2 displays (DI-1 cause); real M5 Max drives 5.

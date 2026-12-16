@@ -274,3 +274,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r232 C1(+H4): KV eviction at 20% keep still loses ~12.6% on RULER (arXiv 2609.03515), ~2% on LongBench. Eviction stays opt-in; HWTD disables it for retrieval-heavy contexts. No re-rank.
 
 - r233 XB4: DNG plane cap of 4 verified (dng_sdk_limits.h). Proposed: Hexa RAW as a 6-colour CFA mosaic DNG; linear 6-plane export via Sony's own container. No re-rank. Summary r231-233 at round233/258.
+
+- r234 PW3+PW4: shipping bypass is now load-reactive (OnePlus Jan 2026). PW3's novelty narrows to load forecast + shared skin budget. No re-rank.

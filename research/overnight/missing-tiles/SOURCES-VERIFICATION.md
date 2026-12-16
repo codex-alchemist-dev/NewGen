@@ -731,3 +731,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 233 (XB4 third pass)
 - AOSP external/dng_sdk nougat-dr1-release source/dng_sdk_limits.h, fetched verbatim: kMaxSamplesPerPixel = 4; kMaxColorPlanes = kMaxSamplesPerPixel; kMaxCFAPattern = 8. Older SDK snapshot; the 2026 SDK was not checked.
+
+## Round 234 (PW3+PW4 third pass)
+- androidauthority.com 3636728 (30 Jan 2026), fetched: OnePlus bypass "now works during any high-demand task" (previously gaming mode only). No activation rule or thermal figure.
+- sammobile.com ?p=16644528 (29 Mar 2026), fetched: optimized battery charging uses ML on the charging routine, pauses ~80 %, thermal management "plays a role". No bypass content.

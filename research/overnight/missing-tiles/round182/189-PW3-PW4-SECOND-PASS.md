@@ -1,5 +1,7 @@
 # Round 182: PW3+PW4 second pass (charge-aware AFFINITY + bypass charging)
 
+> **Update (round 234):** Third pass: OnePlus bypass is now load-reactive ("any high-demand task", Android Authority, Jan 2026). Samsung ML charge timing (Mar 2026) is a charge predictor, not bypass. Forecast-driven bypass with a shared skin budget is still unfound. No re-rank. See round234/260-PW3-PW4-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 33, value 1.12, conf 0.9. Status N.
 
 ## V1 re-check

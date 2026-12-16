@@ -8,3 +8,4 @@ claude/project-thread-3x6egr under research/overnight/tile-tech/ (no PRs).
 - dossiers/  one file per tile: V1 baseline, already-kept V2 items (not re-proposed), papers, inventions, verdicts
 - sims/      first-principles scripts and tool runs backing the numbers
 - PROGRESS.md  which tile is next
+- MORNING-BRIEF.md  one-page summary for the morning

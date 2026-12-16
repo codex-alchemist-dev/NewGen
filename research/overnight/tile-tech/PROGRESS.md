@@ -34,3 +34,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 21: director deep sleep for phone/lid-closed standby (C80)
 - [x] Round 22: sensitivity, two load-bearing requirements (C81)
 - [x] Round 23: 2 kW dock sensitivity on HotSpot (C82)
+- [x] Round 24: MORNING-BRIEF.md one-pager

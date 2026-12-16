@@ -198,7 +198,7 @@ Status: **Proposed.** Coordinator to check before merge. Both are cheap in area,
 ### V1 check first (so nothing repeats V1)
 
 - **Prefetch.** V1 has no prefetch content on any Eventide page. A grep of `Intel/Eventide` on main finds no mention of "prefetch". The stream and stride prefetcher is new, not a repeat.
-- **DSA.** V1 lists the Data Streaming Accelerator only on the six X-series SKU pages: X7-577HX, X7-578HK, X7-579HKX, X9-597HX, X9-598HK, X9-599HKX. The description is "Hardware-accelerated data movement and transformation, offloading memcpy-class operations." The Core Xeon 500 family page does not list DSA. It lists 288+ SPE cores, vPro, Pluton and AFFINITY. No other family page lists DSA: Core Ultra 500, Core i500, Core 500 and Atom 500 do not. The Klangkerne tile page matched the search; it was not checked for a copy-engine claim.
+- **DSA.** V1 lists the Data Streaming Accelerator only on the six X-series SKU pages: X7-577HX, X7-578HK, X7-579HKX, X9-597HX, X9-598HK, X9-599HKX. The description is "Hardware-accelerated data movement and transformation, offloading memcpy-class operations." The Core Xeon 500 family page does not list DSA. It lists 288+ SPE cores, vPro, Pluton and AFFINITY. No other family page lists DSA: Core Ultra 500, Core i500, Core 500 and Atom 500 do not. The Klangkerne tile page matched the search only inside base64 font data. It makes no DSA claim.
 - So DSA is a Core Xeon 500 X-series feature in V1. The proposal below applies to those SKUs only.
 
 ### P5. Deeper stream and stride prefetch, per core

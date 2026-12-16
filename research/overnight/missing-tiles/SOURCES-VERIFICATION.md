@@ -372,3 +372,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Electronic Design, Infineon vertical power modules: https://www.electronicdesign.com/technologies/power/video/55362417/electronic-design-infineon-unveils-vertical-power-modules-to-supply-ai-silicon (title only). A.
 - v2-docs (read-only): docs/v2/intel/foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine (SC 2:1 1.4 -> 0.7 V, 85 % assumed, TSV 2.5 A/mm2).
 - V1: PowerVia 1.5/2.0 on node pages; SKU/U7-576HK AFFINITY table (Unleashed 300 W, power-delivery dock; V8 HB external PSU). G.
+
+## r143 DSP1 (phone panel link)
+- VESA, eDP 1.5 published (27 Oct 2021): https://vesa.org/?p=42700 (fetched; enhanced Panel Replay, PSR, link-off in vblank). G.
+- MIPI DSI-2 spec page: https://mipi.org/specifications/dsi-2 (fetched; v2.2 Jul 2024, C-PHY/D-PHY/A-PHY, >6 Gpixel/s, DSC + VDC-M, VRR). G.
+- V1: SKU/A3-533U Display Engine (iDP 1.0 5,120x2,880 @ 240 Hz, eDP 1.6, DP 2.1b, HDMI 2.2, DSC 1.2a); 0 MIPI/DSI hits. G.
+- DP/eDP 1/2/4-lane model and HBR3 8.1 Gbps per lane: standard DP knowledge, not re-fetched. G.

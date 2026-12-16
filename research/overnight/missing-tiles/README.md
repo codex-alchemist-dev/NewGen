@@ -301,3 +301,6 @@ NVMe has had the Computational Programs and SLM command sets since Jan 2024, but
 
 ### r142 A4+PW2 (on-package 48 V with Intel GaN)
 This is the 48 V -> ~1.4 V input stage that feeds the approved FOveros 2.0 power spine; V1 has PowerVia but no on-package conversion. Intel's IEDM 2025 300 mm GaN chiplet (78 V, logic on the same chiplet) is the PW2 stage, so confidence goes 0.7 -> 0.8, value 0.42, rank 52. Big flag: 400-550 W of conversion heat at 2 kW, not in the floorplan runs. The 1.4 V rail must stay sub-mm (1.7 kA), so the stages are distributed under the tiles. See round142/.
+
+### r143 DSP1 (phone panel link)
+The premise is corrected: every V1 SKU, Atom included, already lists eDP 1.6 next to iDP, and one eDP lane with DSC carries a phone panel (about 4.5 Gbps), so the "iDP Lite" profile is dropped. The only remaining gap is a MIPI DSI-2 v2.2 transmit port for third-party phone panels. V1 has no MIPI at all; the port would share CAM1's C-PHY, and it is Francis's call. Re-scoped, not re-scored: 0.23, rank 53. See round143/.

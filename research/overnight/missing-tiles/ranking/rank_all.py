@@ -48,7 +48,7 @@ rows=[
 ("C10=tile-tech I2","Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope)","r1,r18",2.0,4,0.5,0.7),
 ("DSP3","Display-pipe scaler/colour engine","r8",1.0,6,1.0,0.8),
 ("A1","Home tile for Xeon accelerators","r1,r6",4.0,1,4.0,0.8),
-("DSP1","One-lane iDP Lite (low priority)","r8",1.0,2,1.0,0.7),
+("DSP1","Phone panel link: 1-lane eDP 1.6 is already in V1; remaining gap = MIPI DSI-2 v2.2 TX on Atom, sharing CAM1 C-PHY (r143)","r8,r143",1.0,2,1.0,0.7),  # r143: re-scoped, not re-scored; V1 eDP 1.6 on every SKU covers a 1-lane internal link
 ("R1","Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9)","r26",1.5,4,0.5,0.6),  # r118: 0.7->0.6 (OS Doze already batches; R1 = radio-awake hint, saving is incremental)
 ("R2","MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt)","r26",1.0,3,0.5,0.8),
 ("D1","Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD)","r24",2.0,4,0.5,0.75),  # r112: 0.7->0.75 (Windows DRR + Android setFrameRate ship the governor and its judder handling; hardware signal stays S)

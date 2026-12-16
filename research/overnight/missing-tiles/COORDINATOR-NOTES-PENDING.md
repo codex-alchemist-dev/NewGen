@@ -379,3 +379,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r284: TH4 freshness: three newly cited patents (tonality avoidance etc.); unchanged.
 
 - r285: P1 unchanged. Caliptra 2.1 OCP L.O.C.K. (Oct 2025) = open precedent for ST4+ST5 storage keys + attested crypto-erase.
+
+- r286: AUD2 freshness: nothing new; unchanged.

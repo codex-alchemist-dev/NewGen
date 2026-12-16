@@ -685,3 +685,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 285 (freshness pass, P1)
 - P1 unchanged (rank 16). Found Caliptra 2.1 (Oct 2025): no memory integrity, but its OCP L.O.C.K. storage-key management with attested secure erase is an open precedent for ST4+ST5 (noted, no re-score). See round285/318-FRESH-P1.md.
+
+## Round 286 (freshness pass, AUD2)
+- No dated 2026 smart-amp news. AUD2 unchanged at rank 17. See round286/319-FRESH-AUD2.md.

@@ -1,5 +1,7 @@
 # Intel 14A-E node: V2 research notes
 
+**LOCKED — Dec 16 2026 20:48 PH (Francis). Any change needs Francis's explicit go-ahead.**
+
 Status: research draft (Dec 15 2026), for coordinator review before Francis's round.
 Scope: the 14A-E process node that hosts the Eventide ancillary tiles: memory controller (ZAM / DDR6 PHY), I/O, Display, Killer S1 (x2), IPU, MFX, PSM, GNA, 2DKR and the Klangkerne base die.
 

@@ -104,3 +104,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 72
 - LPDDR6 burst: Power Systems Design, "256 bits of actual user data … 32 bits handle the overhead (including masking, ECC, and EDC)"; DMI pins removed. Verified as quoted. The host-usable split is not public.
+
+## Round 73
+- arXiv 2601.11786, "ARM MTE Performance in Practice": Pixel 8 tags in reserved RAM (~3 %, 4/128), two reads on a miss; SPEC2006 ASYNC 1.08/1.18/1.08×, SYNC 1.56/1.23/1.14×; AmpereOne tags in ECC (66 B lines), no miss penalty, SYNC 1.03-1.10×; Apple M5 1.02×. Verified.

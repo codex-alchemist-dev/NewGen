@@ -1,0 +1,10 @@
+WS  256 MB, tag cache   0 KB: hit  0.0%, extra DRAM reads 100.0% of misses, 0.360 Wh/day = 1.95 % of pack
+WS  256 MB, tag cache  16 KB: hit 58.2%, extra DRAM reads 41.8% of misses, 0.150 Wh/day = 0.81 % of pack
+WS  256 MB, tag cache  64 KB: hit 58.4%, extra DRAM reads 41.6% of misses, 0.150 Wh/day = 0.81 % of pack
+WS  256 MB, tag cache 256 KB: hit 59.4%, extra DRAM reads 40.6% of misses, 0.146 Wh/day = 0.79 % of pack
+WS 1024 MB, tag cache   0 KB: hit  0.0%, extra DRAM reads 100.0% of misses, 0.360 Wh/day = 1.95 % of pack
+WS 1024 MB, tag cache  16 KB: hit 58.1%, extra DRAM reads 41.9% of misses, 0.151 Wh/day = 0.81 % of pack
+WS 1024 MB, tag cache  64 KB: hit 58.2%, extra DRAM reads 41.8% of misses, 0.150 Wh/day = 0.81 % of pack
+WS 1024 MB, tag cache 256 KB: hit 58.4%, extra DRAM reads 41.6% of misses, 0.150 Wh/day = 0.81 % of pack
+tag-cache SRAM: 64 KB ~ 0.052 mm2 at ~0.1 um2/bit incl. periphery (A, 04A-class)
+metadata route (AmpereOne-style): 0 extra reads, 0 Wh, 0 capacity -> needs >=8 host bits per 32 B in LPDDR6 metadata

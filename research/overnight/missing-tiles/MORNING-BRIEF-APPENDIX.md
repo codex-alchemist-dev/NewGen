@@ -440,3 +440,10 @@ See `round71/76-U9-594H-LAPTOP-CASE.md`.
 - New caveat on round 49: B1's tags on LPDDR6X need ≥8 host-usable metadata bits per 32 B, and JEDEC's split of the 32 overhead bits is not public. Otherwise they need a 3.1 % carve-out with a tag cache. Added to Q17.
 
 See `round72/77-P9-599HF-PHONE-CASE.md`.
+
+## Round 73: B1 tag cache on Atom
+- If LPDDR6 metadata can't hold the tags, the carve-out route needs a 16 KB tag cache (~0.013 mm²). It costs ~0.8 % of the phone pack per day, against 1.95 % with no cache (Pixel 8's double-read design).
+- The metadata route is free (AmpereOne precedent).
+- Proposed: ASYNC/ASYMM checking on phones. Pixel 8's SYNC geomean reaches 1.56× (arXiv 2601.11786).
+
+See `round73/78-B1-TAG-CACHE-ATOM.md`.

@@ -72,3 +72,26 @@ Figures marked "est." are first estimates to be sized, not measured. Gains are r
 
 - **Decode-cluster power gating (under HWTD).** Break-even idle time is T_be = E_wake / P_leak_saved. The inputs are the per-cluster wake energy and leakage. Both come from a McPAT or CACTI run on the DP front end, which the v2-toolbox provides, but not yet run. Wake latency for a full power gate is est. tens to hundreds of cycles, so the 128 KB L0 would need to cover it. Next step: size both numbers and take an idle-time histogram from a DP-representative trace. Not run yet.
 - **Thread-tagged branch predictor entries (no flush between threads).** Cost: tag bits, est. a small fraction of predictor area. Gain: avoids a flush on thread switch. Parked because it adds area without a measured gain.
+
+## Raptor-proof (proposed, awaiting coordinator)
+
+Goal, from Francis: Sunset Cove must never show the 13th/14th-gen instability pattern. That pattern had two parts: excessive voltage requests, and a microcode-level fault that shifted Vmin and degraded chips. Hyper-Threading was not the root cause of the voltage failure. Each item below is either already kept or a new addition, with cost and precedent.
+
+- **R1. Hardware Vmax clamp that firmware cannot override.** Fused in hardware, below the microcode layer. Cost: a comparator and fuse bank, negligible area. Gain: no firmware path can request a voltage above the clamp. Precedent: fused voltage limits in SoC power management (public). The 2024 Raptor Lake microcode voltage cap shows why it must sit below firmware, since a firmware cap can be patched out.
+- **R2. HWTD voltage-request limits.** HWTD rate-limits and bounds every voltage request from the OS or firmware. Cost: HWTD logic, already present. Basis: HWTD telemetry is kept as scalable director cores. Gain: a runaway request is bounded before it reaches the rail.
+- **R3. Ageing monitors feeding V/f (kept, node reliability work).** Ageing monitors feed HWTD and the Vmin ladder on 04A. Cost: zero beyond the approved sensors. Gain: Vmin tracks real degradation instead of a fixed guard band.
+- **R4. Critical-path monitors (new).** Per-island timing margin sensors read the real critical path and steer V/f. Cost: small, sensor-level area, shared with the Island Sense Mesh already approved for 04A. Precedent: IBM POWER critical-path monitors (public).
+- **R5. 105 °C self-heating cap (kept).** HWTD thermal control keeps Tj at or below 105 °C. Cost: zero, already approved. Gain: no thermal runaway from a high voltage state.
+- **R6. P-SMT domain isolation (new, applies to Lunar Eclipse's kept domain isolation).** SMT sibling threads sit in one security domain. Predictor and port state are tagged by domain and flushed on domain change. Cost: tag bits and a flush on domain switch (perf cost on switch only). Precedent: Linux core scheduling (2020) keeps SMT siblings in one trust domain. The Lunar Eclipse kept design uses the same split.
+
+## Erratum countermeasures for P-SMT (proposed, awaiting coordinator)
+
+Source for the erratum, read Dec 16: Intel's Nov 2026 specification update (ADL095, RPL081, MTL085, ARL080). Mechanism: "an abnormal case where certain conditions, combined with slow instructions on one thread, can delay the other thread." Intel does not name the triggering instructions or the delay length. Status: "No Fix" (no silicon revision planned). Possible firmware mitigation. Sources: Tom's Hardware and TechSpot, Dec 2026.
+
+- **E1. Per-thread starvation watchdog with bounded worst-case delay.** Each thread has a counter for cycles without progress, plus a comparator. When the bound is hit, arbitration forces fair service to the starved thread. Cost: one counter and comparator per thread, small. Gain: a worst-case bound that does not rely on luck. Precedent: IBM POWER SMT thread priority (public).
+- **E2. Formal verification of the SMT arbiter and shared-resource partitioning.** Proof that the arbiter is fair and that the port partition holds, before tape-out. Cost: verification effort, no silicon. Precedent: industry formal checks on arbiters and coherence RTL.
+- **E3. Fixed 10/10 port ownership, plus the idle-sibling release (P2), as a structural fairness guarantee.** Each thread owns its ten ports while the sibling is live, so the sibling cannot take them. Cost: none beyond P2. Limit to state in the notes: ports are protected, but the ROB, fill buffers and L1 are still shared. E1 must cover those too.
+- **E4. HWTD telemetry that flags thread-delay anomalies.** Extends P1 counters with per-thread delay histograms, so HWTD sees an anomaly before it becomes a fault. Cost: counters, part of P1. Precedent: HWTD telemetry itself (kept).
+- **E5. Field-patchable arbiter policy.** Thresholds and priority rules for E1 sit in microcode-loadable registers. An erratum then gets a firmware path, which is what "No Fix" denied. Cost: a small register file. Keep it out of the datapath so there is no per-cycle cost. Precedent: microcode updates (public).
+
+Open question for the coordinator: E3 protects ports only. Does the erratum's shared-resource delay also run through the ROB or the fill buffers? If so, E1 must watch those too, and E3 alone does not close the erratum.

@@ -137,28 +137,48 @@ Recommendation for the coordinator: get a sourced Lion Cove and Skymont area (wi
 - Required SPE size as a fraction of a Skymont-class core, k/9: **0.40–0.44 at 3.6–4×**. The earlier stack (about 0.42) closes at 4×, and is marginal at 3.6×. At 3× (excluding L2) it does not close (needs 0.33).
 - So the 9× closes on the with-L2 basis. The basis must be stated on any page or footnote.
 
-### KEPT trade-offs (Francis, Dec 16: keep 9× with all three)
+### Kept and dropped trade-offs (Francis, Dec 16, revised)
 
-- **T1 KEPT. Double-pumped AVX-512 on 256-bit datapaths.** Gain: about 0.1 mm² area cost, not a full wide unit. Cost: 512-bit ops take 2× the cycles. Precedent: Zen 4.
-- **T2 KEPT. One AVX-512 unit shared per 3 cores, HWTD steered.** Gain: about 0.13 mm² per core. Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
-- **T3 KEPT. L2 on the 06E base die.** Gain: about 0.35 mm² per core off the 04A logic die. Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
+- **T1 DROPPED. Double-pumped AVX-512.** Francis: keep FULL-width AVX-512. Superseded by T2 at full width. Recorded as a change, not a rejection of the idea.
+- **T2 KEPT. One full-width 512-bit AVX-512 unit shared per 3 cores, HWTD steered.** Gain: about 0.13 mm² per core saved versus a private unit (est., 0.20 mm² per full unit). Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
+- **T3 KEPT. L2 on the 06E base die.** Gain: about 0.35 mm² per core off the 04A logic die (est.). Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
 - The narrow 4-wide core is V1's own spec, so its IPC trade-off is not a new cost.
 
-## Sharing inside the 9-core cluster (Francis, Dec 16: share as much as possible)
+## Revised 9× closure (full-width AVX-512 shared per 3 cores)
 
-Basis: V1 gives the L0 as 24 KB per core (spec table and pipeline diagram), so the per-core L0 is V1's own spec. Francis notes L0 is fast but space-inefficient. The area for L0 depends on whether it is SRAM or flop-based. V1 does not say which. Every area below is an estimate. Per-core logic budget is about 0.088 mm² (see Physics check).
+Same basis as before: fractions of a 1.7 mm² Skymont-class core (estimates). Lion:Skymont with L2 is about 3.6–4× (sourced range), so SPE must be 0.40–0.44 of Skymont, about 0.68–0.75 mm² in these units.
 
-| Item | Share scope | Area saved per core (est.) | Latency or contention cost | Precedent | Verdict |
-|---|---|---|---|---|---|
-| L0, 24 KB per core (V1) | One L0 per 3 cores | SRAM at 0.0135 µm²/bit: about 0.0023 mm² per core saved (small). Flop-based L0: about 0.01–0.02 mm² saved | +1–2 cycles on L0 hit (arbitration across 3 cores) | none cited; Francis's own point | **Share one per 3 cores.** The SRAM saving is small, so the case rests on flop-based L0. Check which |
-| Branch predictor tables | Shared per cluster or per 3 cores | About 0.005–0.01 mm² per core (est., predictor about 5–10% of a small core, unsourced) | Table aliasing across threads. Per-thread history must stay private | Bulldozer shared front end (coordinator) | **Share the tables, keep history private.** Cross-thread sharing weakens isolation (see security note) |
-| L2 TLB and page walker | Per cluster | About 0.002–0.004 mm² per core (est.) | Miss contention when several cores walk at once | AMD shared L2 TLB (coordinator) | **Share.** Walks are rare |
-| Prefetchers | Per cluster, at L2 | About 0.001–0.002 mm² per core (est.) | Prefetch bandwidth is shared. Aggressiveness must be throttled per core | Intel and AMD shared-L2 prefetch (general) | **Share at L2 level.** Keep the per-core training stream private |
-| Microcode ROM | Per cluster | About 0.001 mm² per core (est.) | Sequencing contention on microcoded ops. Rare in V1 workloads | general practice | **Share.** Negligible area, negligible cost |
-| FP divider | Inside the shared AVX-512 unit (already KEPT, T2) | About 0.001 mm² per core (est.) | Divider contention across the shared group | included in T2 | **Share.** Already covered by T2 |
+| Step | Area (mm², est.) | Running total |
+|---|---|---|
+| Skymont-class baseline | | 1.70 |
+| R1 narrow 4-wide core (V1 spec) | −0.50 | 1.20 |
+| T3 L2 to 06E base die | −0.35 | 0.85 |
+| Private full-width AVX-512 (baseline for the saving) | +0.20 | 1.05 |
+| T2 shared per 3 cores (saves 2/3 of 0.20) | −0.13 | 0.92 |
+| Sharing pass, kept items (below) | −0.003 | 0.92 |
+| L1 on base die (option R5, not costed) | −0.10 | 0.82 |
 
-Summary:
-- Shareable per-core items add about 0.01–0.03 mm² per core (est.). That is a 10–30% cut to the 0.088 mm² logic budget, but the total is small. The large savings already sit in T1–T3.
-- Most of the gain is in the predictor and L0 choices. Both carry real trade-offs.
-- **Security note (zero-cost rule check):** shared branch predictor state between threads opens a cross-thread side channel. Sharing tables needs a per-thread tag or a flush policy. The cost is not zero. Flag this for Francis, with the security rule, before any predictor sharing is approved.
-- Ask for Francis: is the flop-based L0 case real? Sharing its SRAM form saves little. Latency and area of the flop form are not sourced yet.
+- With R5: 0.82 / 1.7 = **0.48 of Skymont**. Target is 0.40–0.44.
+- Without R5: 0.92 / 1.7 = **0.54 of Skymont**.
+- **Result: 9× does NOT close with full-width AVX-512.** Gap to 0.44 is about 0.06 Skymont-units (about 0.10 mm²), or about 0.17 mm² at 0.40.
+- Reach at 4×: 4 / 0.48 ≈ **8.3 SPE per UHP area**. At 3.6×: 3.6 / 0.48 ≈ **7.5**.
+- Options left (none costed for performance yet): a smaller private branch predictor (IPC cost, not estimated), a shared wide unit per 4 cores (about 0.02 Skymont saved, contention higher), a smaller L1 (cache-size cut). The coordinator decides.
+
+## Sharing pass, with performance impact (Francis rule: drop anything that seriously hurts performance, not just latency)
+
+Impact estimates below are unsourced and are my estimates only.
+
+| Item | Share scope | Area saved per core (est.) | Est. performance impact | Verdict |
+|---|---|---|---|---|
+| L0, 24 KB per core (V1) | One per 3 cores | 0.002 mm² (SRAM) to 0.02 mm² (if flop-based) | 1–2 cycles added to every L0 hit. Est. 2–5% IPC on L0-heavy code | **DROP.** Serious hit on the fastest level |
+| Branch predictor tables | Shared per cluster | 0.005–0.01 mm² | Accuracy loss from aliasing. Est. 1–3% IPC on mixed threads. Also a cross-thread side channel | **DROP** |
+| Prefetchers | Shared per cluster | 0.001–0.002 mm² | Throttling cuts coverage. Est. 1–3% on streaming code | **DROP.** Keep private |
+| L2 TLB and page walker | Per cluster | 0.002–0.004 mm² | Walks rare. Est. under 0.5% | **KEEP** |
+| Microcode ROM | Per cluster | about 0.001 mm² | Est. under 0.1%, rare microcoded ops | **KEEP** |
+| FP divider | Inside the shared AVX-512 unit | included in T2 | Divider contention among the three cores. Small, est. under 0.5% | **KEEP**, already in T2 |
+
+Result: the sharing pass keeps about 0.003 mm² per core (negligible). It does not move the 9× result.
+
+## Security note
+
+Shared branch predictor state across threads is a cross-thread side channel. It is dropped on performance grounds here, but it should be recorded as a security reason too.

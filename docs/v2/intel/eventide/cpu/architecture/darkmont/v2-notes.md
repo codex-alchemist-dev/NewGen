@@ -66,11 +66,13 @@ Status: working notes. Kept items are decided. Proposed items await the coordina
 - V1 already has predictive wake-ahead: the LPNPU forecasts runqueue state and pre-stages cores ("Predictive Core Preparation"), and "proactive wake from LPNPU predictions". So a compile-burst wake-ahead is V1 behaviour and not proposed.
 - V1 Thread Director routes software builds (compiler plus linker): "DP and SPE fan out across the compile; UHP takes the linker's critical path". The kept Elementalist item is a separate HWTD job class for GPU shader compiles, steered to the LPE core. Both stand (coordinator ruling).
 
-## Proposed: ISA for Arctic Wolf (coordinator ruling, Dec 16; awaiting Francis)
+## DECIDED: ISA for Arctic Wolf (Francis chose "Both" on a card, Dec 16 20:53 UTC; relayed by coordinator)
 
-- **P5. APX (Intel Advanced Performance Extensions).** Proposed. Intel's ISA reference lists APX for Nova Lake. Proposed rationale: 32 general-purpose registers can cut spills in compiler code, which is the always-on compile job's workload. Cost: power is expected to be near zero. Not measured. Gain on spills: a coordinator estimate, not sourced. Precedent: Intel APX specification.
-- **P6. AVX10 at 256-bit width only (AVX10/256), power-gated when idle.** Proposed. Intel's ISA reference lists AVX10 for Nova Lake. The 256-bit level keeps V1's "no AVX-512 by design" stance. The unit is power-gated off when idle, so it never raises the 0.18 W floor. Cost: area and leakage for the unit, unsized. Power-gating behaviour is a design choice to be verified, not a sourced figure.
-
+- **P5. APX (Intel Advanced Performance Extensions). DECIDED.** Intel's ISA reference lists APX for Nova Lake. Proposed rationale: 32 general-purpose registers can cut spills in compiler code, which is the always-on compile job's workload. Cost: power is expected to be near zero. Not measured. Gain on spills: a coordinator estimate, not sourced. Precedent: Intel APX specification.
+- **P6. AVX10.2 ISA at 512-bit width, executed on a 256-bit datapath (double-pumped), power-gated when idle. DECIDED.** Updated from the Dec 16 20:53 UTC decision.
+  - **Scope.** Francis's message (20:53 UTC): "all the cores should probably have APX, and the latest Nova lake". The coordinator reads that as every Eventide core getting the Nova Lake ISA baseline: APX plus AVX10.2 with 512-bit vectors. The coordinator has applied this baseline across the Eventide cores; Intel's Nov 2025 APX and AVX10.2 confirmation is the precedent.
+  - **Sourced.** Intel's ISA reference lists APX and AVX10.2 for Nova Lake (TechPowerUp, Nov 13 2025, "Intel officially confirms AVX10.2 and APX support in Nova Lake"). 512-bit execution on both P-cores and E-cores is a Linux kernel patch report (TechPowerUp, July 7 2026; Tom's Hardware). Intel has not officially announced 512-bit on E-cores.
+  - **Coordinator ruling.** Arctic Wolf executes AVX10.2/512 on a 256-bit datapath, double-pumped (the Zen 4 AVX-512 approach). Area and leakage stay near the 256-bit cost, so the ~0.15 W estimate holds. Area and power are estimates, not measured.
 ## Kept: Both-Edge Clocking on the LPE core (Francis, Dec 16 20:04 UTC; name TBD)
 
 - **Decision.** Flip-flops latch on both clock edges, so the clock grid runs at half frequency for the same work. Francis kept it for the LPE core; the product name is still to be chosen.

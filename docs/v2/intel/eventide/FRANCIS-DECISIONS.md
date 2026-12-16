@@ -193,3 +193,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 2026 20:04 UTC: Both-Edge Clocking on the LPE core (KEPT, relayed by coordinator)
 
 - **Both-Edge Clocking kept for the Arctic Wolf LPE core (name TBD).** Francis's message: "Okay keep it then." Flip-flops latch on both edges, so the clock grid runs at half frequency for the same work. Coordinator estimate, not measured: 0.18 W to about 0.155–0.165 W per core, flip-flop area +10–20%. V1's 0.18 W remains the record. Notes: cpu/architecture/darkmont/v2-notes.md.
+
+## Dec 16 2026 20:53 UTC: Arctic Wolf ISA, "Both" (DECIDED, Francis card, relayed by coordinator)
+
+- **APX and AVX10/256 for the Arctic Wolf LPE core.** Francis chose "Both" on a card. APX (32 general-purpose registers, coordinator estimate of fewer compiler spills at almost no power cost). AVX10 at 256-bit width only, power-gated when idle, so it never raises the 0.18 W floor. Intel's ISA reference lists both for Nova Lake; the core is not named there. Notes: cpu/architecture/darkmont/v2-notes.md.

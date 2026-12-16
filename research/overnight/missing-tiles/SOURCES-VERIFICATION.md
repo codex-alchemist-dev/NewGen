@@ -129,3 +129,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - imec "capacitor-less IGZO-based DRAM cell with excellent retention, endurance and gate length scaling" (2021): >400 s (2020), >10^3 s, >100 s at 14 nm; mechanisms have "different time kinetics and activation energies". No test temperature or Ea stated on the page. Verified.
 - TU Wien SISPAD 2023 (in4.iue.tuwien.ac.at/pdfs/sispad2023/SISPAD2023_1-2.pdf): simulated 2T0C retention "drops below 64 ms at 360 K", reachable in a 7-layer stacked array; temperature raises off-state leakage via a negative Vth shift. No Ea given. Verified (simulation, pessimistic bound).
 - Ea 0.4-0.7 eV and the 25 °C reading of imec's figures are assumptions (A).
+
+## Round 92
+- JEDEC "LPDDR6 Key ..." slides, S. Moon, 2025-03-29 (jedec.org/sites/default/files/Seunghyun%20Moon_03_29_25_Final.pdf): LP6 288 bits = 256 data + 16 metadata + 16 DBI or link ECC/EDC; BL24; DM pin removed; meta region inside bank for inline ECC parity / poison bit. Verified.
+- ServeTheHome DDR6 preview: "support for multiple ECC implementations"; 96-bit width "4×24-bit?" unconfirmed; no ECC layout. Verified (still not public).

@@ -29,3 +29,5 @@ This is research only, and everything here is proposed. The script is `core500_i
 - Wevolver, "JEDEC DDR6 preview" (Nov 18 2026): https://www.wevolver.com/article/jedec-ddr6-preview ("DDR6 ECC lines are not public"; 96 DQ; status "in development").
 
 > **Update (round 82):** at the 0.3 pJ/bit basis, I9-594HX 12 GB refresh is up to 8.6 % of Efficiency (4 GB: 2.9 %). See round82/87-CROSS-FOLDER-CHECK.md.
+
+> **Update (round 92):** DDR6 ECC layout is still not public (STH and Wevolver previews: "multiple ECC implementations", 4×24-bit unconfirmed). i500 conclusions stand.

@@ -512,3 +512,6 @@ round90/95-HOT-REFRESH-VS-C1.md. With spec cells, refresh+scrub costs C1 ≤3 % 
 
 ## Round 91: rules audit r82-90
 round91/96-RULES-AUDIT-R82-90.md. Clean on all rules; one update note on round 87 (60 °C label). No writes outside this folder.
+
+## Round 92: LPDDR6/DDR6 metadata recheck
+round92/97-LPDDR6-DDR6-METADATA-RECHECK.md. JEDEC: LPDDR6 = 256 data + 16 metadata + 16 DBI/link-ECC per 288. Atom B1 tags fit 8 of the 16 metadata bits on standard parts; carve-out becomes fallback (~0 % phone-day). DDR6 still not public. Proposed B1 conf 0.85 -> 0.875 at next re-rank.

@@ -36,3 +36,5 @@ This is added as a sub-point of Q17, because the Atom side of Q17 is not about c
 
 ## Sources
 - Power Systems Design, "LPDDR6 bandwidth math": https://www.powersystemsdesign.com/articles/lpddr6-bandwidth-math-what-you-gain-what-you-pay-what-you-measure/22/23664 ("256 bits of actual user data … remaining 32 bits handle the overhead (including masking, ECC, and EDC)"). The page's 288-bit figure fits one 12-bit sub-channel over BL24.
+
+> **Update (round 92):** JEDEC LPDDR6 slides give the 288-bit packet as 256 data + 16 metadata + 16 DBI/link ECC/EDC. B1 tags can use 8 of the 16 metadata bits on Atom (assumes LPDDR6X keeps the packet), so the carve-out route becomes a fallback. See round92/97-LPDDR6-DDR6-METADATA-RECHECK.md.

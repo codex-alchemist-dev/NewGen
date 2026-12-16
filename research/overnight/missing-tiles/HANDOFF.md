@@ -22,7 +22,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
   - b. Kache TEC-QED + tags, zero area.
   - c. Per-die, temperature-binned IGZO refresh + correcting scrub (r86-88): 12 GB ≈ 13 mW at idle, ~50 mW at 60 °C, ~0.3 W at 95 °C; needs ≥1,000 s cells at 25 °C.
   - d. Supersaver gates only empty or clean IGZO banks.
-  - e. Atom/i500: reserve metadata bits, or a 3.1 % carve-out + 16 KB tag cache.
+  - e. Atom: tags in 8 of LPDDR6's 16 standard metadata bits per 32 B (r92). i500 (DDR6 layout not public): reserve bits, or a 3.1 % carve-out + 16 KB tag cache.
   - f. Xeon TDX MAC in a cached table (else 31 % redundancy, −14 %).
 - **Q22:** MF4 needs 256 KB of NVM in the PSM (~0.19 mm², ~111 days of logs). 14A-E has no NVM today, so this is a proposal-space item: eMRAM or HZO ferroelectric.
 - **A4:** the 48 V on-package chain with tile-tech's IVR R4-5 reaches 94.6 % at 2 kW.

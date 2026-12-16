@@ -38,3 +38,5 @@ The carve-out route makes B1 cost the phone ~0.8 % of a day. Q17's Atom sub-poin
 - arXiv 2601.11786: https://arxiv.org/html/2601.11786v1
 
 > **Update (round 82):** v1-hub-tiles/MEMORY-POWER.md derives LPDDR6X at 5.2-6 pJ/bit. The tag-cache route then costs ~0.83-0.96 % of the phone pack per day, not 0.8 %.
+
+> **Update (round 92):** JEDEC LPDDR6 slides give the 288-bit packet as 256 data + 16 metadata + 16 DBI/link ECC/EDC. B1 tags can use 8 of the 16 metadata bits on Atom (assumes LPDDR6X keeps the packet), so the carve-out route becomes a fallback. See round92/97-LPDDR6-DDR6-METADATA-RECHECK.md.

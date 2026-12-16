@@ -4,9 +4,9 @@ The 06E transistor. A gate-all-around nanosheet with a ferroelectric gate stack.
 
 ## How it works
 
-A ferroelectric layer of hafnium zirconium oxide sits in the gate stack, in series with the gate oxide. As the gate voltage changes, the ferroelectric polarization flips, and in the flip it provides a negative capacitance. That amplifies the voltage seen by the channel, so the transistor switches more steeply than a standard MOSFET, below the 60 mV per decade limit.
+A ferroelectric layer of hafnium zirconium oxide sits in the gate stack, in series with the gate oxide. As the gate voltage changes, the ferroelectric polarization leans around the matched point and never fully reverses. In this matched negative-capacitance mode it provides a negative capacitance. That amplifies the voltage seen by the channel, so the transistor switches more steeply than a standard MOSFET, below the 60 mV per decade limit.
 
-The result is full switching at a low supply voltage, with the drive current the processor needs for IPC.
+The result is full switching of the transistor at a low supply voltage, with the drive current the processor needs for IPC.
 
 ## Why it matters for 06E
 

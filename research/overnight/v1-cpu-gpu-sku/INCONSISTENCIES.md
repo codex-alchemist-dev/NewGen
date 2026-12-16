@@ -260,3 +260,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **MV-1 (L)** Max encode line identical on 1, 2–4 and 8 BionzXR cores; no stream count printed.
 - **MV-3 (L)** IPU ceiling 160 MP (P9/U9) / 201 MP (X) vs real 2026 phone ISP 320 MP capture (R38).
 - **MV-4 (pointer)** Non-Elementalist SKUs capped at 2 displays (DI-1 cause); real M5 Max drives 5.
+
+## CN: wireless vs real (skus/connectivity-vs-real.md)
+
+- **CN-1 (M)** 99 SKUs launching 2028 print Wi-Fi 7; real Wi-Fi 8 certification Jan 2028, client chips in products end 2026 (R39). Pairs with missing-tiles C9.
+- **CN-2 (L)** Bluetooth Core 6.2 (Nov 2025) already superseded by 6.3 (May 2026).

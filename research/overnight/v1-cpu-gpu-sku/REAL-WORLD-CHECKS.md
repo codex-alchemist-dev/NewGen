@@ -115,3 +115,9 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 - Snapdragon 8 Elite Extreme Gen 6 (Sep 22 2026): ISP 320 MP capture, 108 MP zero shutter lag, 8Kp60 "a first for smartphones", 4Kp240 ([PetaPixel](https://petapixel.com/2026/09/22/snapdragon-8-elite-extreme-gen-6-finally-brings-8kp60-video-to-smartphones/)). Snapdragon 8 Elite Gen 5: triple 20-bit ISPs, first mobile APV ([Qualcomm](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-gen-5)).
 - Apple M5 Max / M5 Ultra (Mac Studio, Aug 2026): Max 2 enc / 1 dec / 2 ProRes / 1 AV1 dec, 128 GB; Ultra 4 / 2 / 4 / 1, **up to 512 GB**, 33 × 8K ProRes 422 30p streams, 8 × 6K60 displays; TB5 ([Newsshooter](https://www.newsshooter.com/2026/08/25/apple-mac-studio-with-m5-max-m5-ultra/)).
 - RTX 5090: 3 × 9th-gen NVENC, 2 × 6th-gen NVDEC, AV1; display 4K480 / 8K165 with DSC ([NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090.html)).
+
+## R39: wireless timeline (for skus/connectivity-vs-real.md)
+
+- Wi-Fi 8: standard 1H 2028, certification scheduled Jan 2028 ([Wi-Fi NOW](https://wifinowglobal.com/news-blog/wi-fi-8-standard-on-track-for-completion-in-1h2028-with-certification-scheduled-for-january-2028/)); Broadcom first Wi-Fi 8 chips ([heise](https://heise.de/-10777473)); Qualcomm FastConnect 8800, Wi-Fi 8 4×4 11.6 Gbps, "Bluetooth 7.0" HDT, UWB 802.15.4ab, consumer products by end 2026 ([PurePC](https://www.purepc.pl/qualcomm-fastconnect-8800-mobilny-chip-wi-fi-8-bluetooth-7-uwb-802-15-4ab)).
+- Bluetooth Core 6.2 Nov 2025 ([TechPowerUp](https://www.techpowerup.com/342634/the-bluetooth-sig-releases-bluetooth-core-6-2-specifications)); Core 6.3 6 May 2026 ([Bluetooth SIG](https://www.bluetooth.com/de/blog/just-released-bluetooth-core-6-3/)).
+- 6G: Release 21 final ASN.1 freeze March 2029 ([Qualcomm](https://www.qualcomm.com/news/onq/2026/06/6g-standardization-release-21-milestones)).

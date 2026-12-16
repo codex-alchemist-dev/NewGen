@@ -444,3 +444,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Value 1.33, rank 26 unchanged.
 - The spatial dimming saving is now grounded. The detection threshold is 0.39 %/deg (MDPI 2021). On a laptop that gives ~4-6 % mean luminance, or ~3-4 % with no eye tracker. VR's 11-34 % does not transfer.
 - Proposed: ramp ≤0.3 %/deg. Hue is untouched, so Puretone is safe.
+
+- **r179 R1 second pass:** 5G NSA tail ~20 s vs ~10 s LTE (Xu SIGCOMM 2020). This supports batching, but NSA-era numbers may not hold on SA networks. No re-rank. Proposed rule: the batching window adapts to the modem-reported RRC release time. (round179/185)

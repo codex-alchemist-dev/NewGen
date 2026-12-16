@@ -534,3 +534,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r178 D4 second pass
 - IEEE Access 2020 Peripheral Dimming: https://doaj.org/article/c52f3ddf76ec47509307b943226319b3 (fetched abstract; up to 34.4 % OLED power). G.
 - MDPI Electronics 10(16):1896 (2021): https://mdpi.com/2079-9292/10/16/1896 (fetched; threshold 0.39 %/deg, 0.3-0.5; mean 11.5 % saving; LCD greyscale caveat). G.
+
+## r179 (R1)
+- Xu et al., "Understanding Operational 5G..." (SIGCOMM 2020), https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/5G_measurement.pdf. Fetched OK. Used: NSA ~20 s tail vs ~10 s 4G; 1.67x short-burst energy. The power table did not extract, so it is not used.

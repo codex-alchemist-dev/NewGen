@@ -164,3 +164,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r177 ST1b second pass: area is now ~0.3-1 mm² on 06E, anchored on CAST LZ4-D (7 nm: 42.6 k gates + 549 kbit, ~3.9 GB/s/core). SRAM dominates; keep the history window private, not in Kache. This supports a yes on Q10. Value unchanged.
 
 - r178 D4 second pass: the saving is grounded at ~3-6 % of panel luminance on a laptop field of view (peripheral-dimming threshold 0.39 %/deg, MDPI 2021). VR studies show 11-34 %, but only for wide fields. D4 stays a minor laptop opt-in. Hue is untouched, so it is Puretone-safe. Value unchanged.
+
+- r179 R1: the 5G NSA tail is ~2x LTE (Xu 2020). Mechanism confirmed, no re-rank. Open: current SA/RRC_INACTIVE tail mW.

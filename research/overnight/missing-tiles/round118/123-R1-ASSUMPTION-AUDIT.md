@@ -29,3 +29,5 @@ Research only; everything here is proposed. Source: round26/38 (R1: HWTD + LP Is
 - Android Developers, "Optimize for Doze and App Standby".
 - Huang et al., MobiSys 2012 (cited, not re-fetched).
 - V1 Thread Director page (repo).
+
+> **Update (round 179):** Xu et al. SIGCOMM 2020: 5G NSA tail ~20 s vs ~10 s LTE, 1.67x short-burst energy. This supports the mechanism. No re-rank because NSA-era numbers may not hold on SA/RRC_INACTIVE. See round179/185-R1-SECOND-PASS.md.

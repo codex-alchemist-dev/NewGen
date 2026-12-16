@@ -113,3 +113,5 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Post-lock 04A: device-level security, zero-cost additions (Dec 16 20:07 PH, card go-ahead).** Fault detection at 0.25 V on the approved glitch, laser and EM sensors, alarms to the security tile, back-gate re-centring after a glitch. Power side channel hidden by regulators and thick rails. Anything needing area is listed as awaiting Francis. Documented in `docs/v2/intel/nodes/04A/SECURITY.md`.
 
 - **Post-lock 04A: soft-error handling (Dec 16 20:36 PH, card pick).** ECC and scrub on memories, upset counters to HWTD telemetry, DICE-style hardened latches only at HWTD director state, regulator control and clock/PLL control. Ferroelectric NV flops stay 06E only. Documented in `docs/v2/intel/nodes/04A/RELIABILITY.md`.
+
+- **Post-lock, all four nodes incl. 04A: operating range −40 to 125 °C Tj, auto grade (Dec 16 20:42 PH, card).** Cold fixed by temperature-compensated forward back-gate bias; hot fixed by reverse back-gate bias plus the Vmin ladder. 30-year life on the mission profile, 125 °C as rated maximum. Documented in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.

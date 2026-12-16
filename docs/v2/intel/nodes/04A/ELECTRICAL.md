@@ -21,7 +21,7 @@ description: 04A device and interconnect electrical figures (Ion, Ioff, SS, Rc, 
 ## Conditions
 
 - Ion and Ieff: 25 °C, stated Vdd.
-- Ioff: 25 °C, Vgs = 0, stated Vdd. An 85 °C value is in the last section.
+- Ioff: 25 °C, Vgs = 0, stated Vdd. The temperature range (−40 to 125 °C) is in the operating-range section.
 - SS: 25 °C.
 
 ## Device figures
@@ -39,7 +39,7 @@ description: 04A device and interconnect electrical figures (Ion, Ioff, SS, Rc, 
 | Ieff | 0.30 V | 105 µA/µm | C | loss 2.0% |
 | Ieff | 0.25 V | 62 µA/µm | C | loss 1.7% |
 | Ioff (Vt 0.15 V, SS 40 mV/dec) | 0.25 V | ~178 pA/µm | C | 1 µA/µm reference at Vt, 3.75 decades (A reference) |
-| Ioff (SS 48 mV/dec, 85 °C-like) | 0.25 V | ~750 pA/µm | C | same method |
+| Ioff, SS sensitivity 48 mV/dec (not a temperature point) | 0.25 V | ~750 pA/µm | C | same method, SS only; 85 °C is not used here, see the operating-range section |
 | Ioff target | — | 1 pA/µm | S | roster / ROUND2 ledger line 5 (imec precedent) |
 | SS | 25 °C | 40 mV/dec | A | Dirac-source, simulated on 2D (IEDM 2024 HGr-DSFET, S); measured on CNT only (Qiu 2018, S) |
 | Contact Rc | — | 42 Ω·µm best; 50 Ω·µm planning | S / A | Sb(01-12) on MoS₂ (Li et al., Nature 2023); 209 Ω·µm average (S) |
@@ -121,15 +121,36 @@ Reference only: the "2× better than a 0.7 V node" comparison is a coordinator w
 
 Taking the 0.7 V-node reference as frontside M0 at 656 Ω/µm, the 0.25 V rung needs a PDN of about **42 Ω/µm equivalent**. The backside rails above reach that only with about 100 × 100 nm cross-section at ρ 40 µΩ·cm, which is an assumption and not a demonstrated rail. **Not yet met as a figure.** Closers, in order of expected impact: (1) wider backside rails at the 150–200 nm scale or lower ρ; (2) diamond-spread power taps; (3) the Vmin ladder cutting active islands so P per island falls; (4) per-island on-package regulation (overnight research), which shortens the current path from regulator to island.
 
-## 85 °C note
+## Operating range: −40 to 125 °C Tj, auto grade (Dec 16, 20:42 PH)
 
-At 85 °C the subthreshold swing scales with T (about ×1.2) and Vt drops. Using SS 48 mV/dec gives Ioff ≈ 750 pA/µm at 0.25 V, 25 °C-equivalent Vt. An 85 °C Ioff with measured Vt is not in docs.
+Francis's card pick, for all four nodes. The 30-year life is quoted on the mission profile, with 125 °C as the rated maximum and not a continuous use point.
+
+**Subthreshold swing scales with temperature**, SS = 40 mV/dec × T/298 K: 31 mV/dec at −40 °C, 40 at 25 °C, 53 at 125 °C (computed). Vt moves about 1 mV/K, so Vt rises about +65 mV at −40 °C and falls about −100 mV at 125 °C (relative to 25 °C).
+
+| Corner | Vt shift (LVT / HVT) | Effect at 0.25 V (computed, Vt-only model) | Fix |
+|---|---|---|---|
+| Cold, −40 °C | +65 mV | LVT drive falls from 63 to ~18 µA/µm (about 3.5× slower). Leakage falls. | Forward back-gate bias, temperature-compensated from the existing sensors |
+| Hot, 125 °C | −100 mV | HVT leakage rises from 1 pA/µm to ~2.4 nA/µm; LVT leakage to ~116 nA/µm. | Reverse back-gate bias, plus the Vmin ladder stepping to 0.30 and 0.35 V |
+
+Both fixes reuse the decided dynamic back gate. Mobility and series-resistance effects are not in this Vt-only model, so the cold slowdown and hot leakage are first-order figures.
+
+**Back-gate swing needed across the range (open item resolved as numbers).** The total Vt shift is 165 mV (65 cold plus 100 hot). Swing = 0.165 V / coupling:
+
+| Coupling case | Swing across range | Within the 0.3 V cap? |
+|---|---|---|
+| Ideal, quantum capacitance → 0 (0.60) | 0.28 V | Yes, barely |
+| C_q 3 µF/cm² (0.28) | 0.58 V | No |
+| C_q 5 µF/cm² (0.24) | 0.68 V | No |
+| C_q 12 µF/cm² (0.16) | 1.0 V | No |
+
+Only the ideal coupling case fits under the 0.3 V cap. With realistic quantum capacitance, the back gate alone cannot compensate the full range. The Vmin ladder and HWTD cover the rest. This is open until C_q near threshold is measured for our stack.
 
 ## Open items
 
 - Measured Vt and α for a 3-sheet 2D stack: not in docs.
 - Global metal and via R, backside via R: not in docs.
 - Ru backside R: not in docs.
-- 85 °C Ioff from a device model: not in docs.
+- Mobility and series-resistance temperature dependence: not in the model.
+- Back-gate swing across the full range versus the 0.3 V cap: open until C_q is measured (see operating-range section).
 - Decision needed: the 1 pA/µm target against the 0.25 V floor (see device point 1). Open card with Francis. Options under consideration: dynamic back-gate Vt on the 2D channel via the backside layers, dual-Vt, or a higher floor.
 - Ioff card resolved (Dec 16): dual-Vt plus dynamic back gate. See the post-lock section. Back-gate swing and C_q need a measured source before the figure is final.

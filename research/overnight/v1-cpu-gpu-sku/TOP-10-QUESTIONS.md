@@ -13,7 +13,7 @@ This is research only, not V2. It covers product questions only and nothing abou
 | 7 | **Which Atom/Atom Ultra core counts are real?** The family text has 0–2 UHE and a P7 7-core foldable. The model has A9 3 UHE, P9 4 UHE and a P9-599HF 3+6 foldable. | It defines the phone chips' core configurations and which one is the foldable part. | Q25 (H5, M7) · brief: `decisions/Q7-atom-core-counts-evidence.md` |
 | 8 | **Where does V8 HyperBOOST exist?** One octet per Compute Tile or per package, what happens on 2/4/6-UHP parts, and is it only on unlocked (K) parts? 34 locked SKUs carry a V8 clock. | It sets which chips have the burst sequencer and how many UHP octets the silicon needs. | Q3, Q44 (H4, DN-4) · brief: `decisions/Q8-v8-scope-evidence.md` |
 | 9 | **Wi-Fi 7 or Wi-Fi 8 in a 2028 product?** Real Wi-Fi 8 certification is Jan 2028, and client Wi-Fi 8 chips ship from end 2026. Bluetooth 6.2 was superseded by 6.3 in May 2026. | It decides the Killer S1 radio generation on 99 SKUs (pairs with missing-tiles C9). | Q65 (CN-1, CN-2) · brief: `decisions/Q9-wifi8-evidence.md` |
-| 10 | **Kache Kore per tier: fixed 4 GB everywhere, or 0.5–4 GB by tier?** And 8 ns or 9 ns? | It sets the bLLC capacity, and so the stacked-tier silicon, on every SKU below the flagship. | Q22 (M4, CA-2) |
+| 10 | **Kache Kore per tier: fixed 4 GB everywhere, or 0.5–4 GB by tier?** And 8 ns or 9 ns? | It sets the bLLC capacity, and so the stacked-tier silicon, on every SKU below the flagship. | Q22 (M4, CA-2) · brief: `decisions/Q10-kache-per-tier-evidence.md` |
 
 ## Next five (in case there is time)
 

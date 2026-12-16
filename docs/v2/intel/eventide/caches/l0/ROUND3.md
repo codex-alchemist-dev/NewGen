@@ -63,6 +63,7 @@ Round 3 proposals for the L0. Speed items (H1–H7) are for UHP and DP. Efficien
 - **What it does.** Two fetches read the L0 bank in the same core cycle, one per port.
 - **Benefit.** Doubled read bandwidth on DP for four threads, without a 2× clock.
 - **Cost.** Second-port area and wiring. Not sized.
+- **Francis's current decision (not locked, Dec 17).** The second read port is on the 4-thread Sunset Cove build only. The 2-thread builds keep one port.
 - **Why not double-pump.** DP max turbo is 5.2 GHz, so a double-pumped array runs at 10.4 GHz. That is the UHP V8 class, and the 10 GHz UHP burst is itself a V2 timing task. It is not feasible as stated.
 
 ### H7. Fetch-directed prefetch from the predictor

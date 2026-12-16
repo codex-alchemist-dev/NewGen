@@ -58,7 +58,7 @@ rows=[
 ("P4","UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18)","r5,r18",2.0,1.5,1.5,0.7),  # r144: UCIe 3.0 (Aug 2025) adds 48/64 GT/s + chiplet manageability (FW update, open-drain event pins); Intel Foundry Chiplet Alliance targets interoperable + secure chiplets
 ("A8","High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE, Xeon)","r1",1.7,2,4.0,0.7),
 # withdrawn r18: ("C8","CGRA / eFPGA fabric tile","r1,r6",2.3,1.5,5.0,0.5),
-("C3","Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18)","r1,r6,r18",3.6,1.5,5.0,0.7),
+("C3","Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147)","r1,r6,r18,r147",3.6,2.0,5.0,0.7),  # r147: reach 1.5 -> 2.0: Passage L20 (6.4 Tbps, NPO, sampling late 2026) + vClick detachable fibre array fit a dock link on top laptops, not only Xeon
 # withdrawn r18: ("X6","6G-ready front-end headroom","r9",1.0,4,2.0,0.3),
 ("XB1=tile-tech DS1+DS2","Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon)","r14",3.0,5,1.5,0.7),
 ("XB2","Display-stream AV2 encoder for XCD-LED (link question open)","r14",2.5,4,2.0,0.6),

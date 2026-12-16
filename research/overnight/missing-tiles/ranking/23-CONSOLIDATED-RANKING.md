@@ -102,7 +102,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 54 | DSP1 | Phone panel link: 1-lane eDP 1.6 is already in V1; remaining gap = MIPI DSI-2 v2.2 TX on Atom, sharing CAM1 C-PHY (r143) | r8,r143 | 1.0 | 2 | 1.0 | 0.7 | 0.23 | N |
 | 55 | ST2 | Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141) | r10 | 1.5 | 2 | 1.5 | 0.6 | 0.20 | N |
 | 56 | A1 | Home tile for Xeon accelerators (QAT/DSA/IAA complex on 06E; DLB already homed in TD tile r136) | r1,r6,r146 | 4.0 | 1 | 3.0 | 0.8 | 0.18 | E |
-| 57 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | r1,r6,r18 | 3.6 | 1.5 | 5.0 | 0.7 | 0.13 | E |
+| 57 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | r1,r6,r18,r147 | 3.6 | 2.0 | 5.0 | 0.7 | 0.17 | E |
 | 58 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE, Xeon) | r1 | 1.7 | 2 | 4.0 | 0.7 | 0.10 | E |
 | 59 | D2 | Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145) | r24,r145 | 0.3 | 2 | 1.0 | 0.8 | 0.08 | E |
 
@@ -151,13 +151,13 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 40 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
 | 41 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.88 |
 | 42 | P2 | Secure biometric mode on LPNPU | 0.85 |
-| 43 | DSP3 | Display-pipe scaler/colour engine | 0.80 |
-| 44 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
-| 45 | A5 | DLB inside the HWTD for every family | 0.70 |
-| 46 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.70 |
-| 47 | B5 | Integrated SIM in the PSM | 0.68 |
-| 48 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
-| 49 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | 0.63 |
+| 43 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | 0.84 |
+| 44 | DSP3 | Display-pipe scaler/colour engine | 0.80 |
+| 45 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
+| 46 | A5 | DLB inside the HWTD for every family | 0.70 |
+| 47 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.70 |
+| 48 | B5 | Integrated SIM in the PSM | 0.68 |
+| 49 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
 | 50 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.60 |
 | 51 | B6=AUD3 | Audio-haptic waveform engine | 0.54 |
 | 52 | A1 | Home tile for Xeon accelerators (QAT/DSA/IAA complex on 06E; DLB already homed in TD tile r136) | 0.53 |

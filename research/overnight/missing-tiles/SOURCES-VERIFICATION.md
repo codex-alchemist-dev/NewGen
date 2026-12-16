@@ -396,3 +396,10 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Hot Chips 2023, Intel Gianos, Granite Rapids/Sierra Forest platform: https://hc2023.hotchips.org/assets/program/conference/day1/Platforms/HC2023.Intel.Gianos.v7.pdf (fetched; DSA/IAA/QAT/DLB on the I/O die, slide 11; compute die Intel 3). G. I/O die node (Intel 7) not in deck: A.
 - V1: X7/X9 SKU pages (QAT, DLB, IAA, DSA text). G.
 - Kept rules: Francis node rule (floorplan memory, Dec 15); r136 A5 DLB in TD tile; r141 ST2a inline IAA filter slice.
+
+## r147 C3 (photonic external I/O)
+- Futurum, Lightmatter + Flex 204.8 Tbps CPO tray (13 Oct 2026): https://futurumgroup.com/insights/lightmatter-and-flex-bring-2048-tbps-co-packaged-optics-into-open-racks/ (fetched; validation platform; production sampling 2027). G.
+- DCD, Passage L20 + vClick (12 Mar 2026): https://www.datacenterdynamics.com/en/news/lightmatter-unveils-passage-l20-photonic-interconnect-announces-vclick-optics-offering-for-high-volume-cpo-manufacturing/ (fetched; 6.4 Tbps NPO/OBO, sampling late 2026; detachable FAU). G.
+- Business Wire, L200 announcement (31 Mar 2025): https://www.businesswire.com/news/home/20250331315231/en/Lightmatter-Announces-Passage-L200-the-Fastest-Co-Packaged-Optics-for-AI (r18). G.
+- v2-docs (read-only): docs/v2/intel/foveros-2/PROPOSED-TECHNOLOGIES.md (external laser module, light in), DECISIONS.md P4, P10.
+- V1: 0 hits for co-packaged / optical port / external optical. G.

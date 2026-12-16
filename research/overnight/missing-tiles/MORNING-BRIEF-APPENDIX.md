@@ -657,3 +657,6 @@ Mostly covered already: the kept floorplan's 2DKR model includes decompress in a
 
 ### r146 A1 (home for the Xeon accelerators)
 Granite Rapids keeps DSA, IAA, QAT and DLB on the I/O die, never on the compute die. Under Francis's node rule, Eventide's version moves from r1's 14A-E to 06E (throughput logic that scales). DLB is already homed in the TD tile (r136), so the complex is QAT+DSA+IAA, about 3-6 mm2 each (A), 2 per X9/X7, and no locked block moves. Cost 4 -> 3, value 0.18, rank 56. See round146/.
+
+### r147 C3 (photonic external I/O)
+Lightmatter's CPO is still pre-production: the 204.8 Tbps tray (Oct 2026) is a validation platform and production sampling is 2027, which fits a 2028 product. New for C3: Passage L20 (6.4 Tbps, sampling late 2026) plus the vClick detachable fibre array make a fibre dock link for the docked X9 plausible. That is about 40x TB6, beside the Xeon L200 port. Reach 1.5 -> 2, value 0.17, rank 57. See round147/.

@@ -31,6 +31,16 @@ This is overnight research for the product: not V2, and not pages. Nothing here 
     - 1 is canon.
     - By tag, that is 57 tags on 52 questions, because five carry two.
 
+## Late-night reference rounds (37–45), one line each
+- [DISPLAY-LINK](DISPLAY-LINK.md): V1's 16K is 16384×9600 × 96-bit (6 primaries) = 18.1 Tbps. The "≈4.7 Tbps" label is a 3-primary TV-16K figure. Over two iDP ports, DSC-class 3:1 is enough. The DP 2.1b 16K480 row needs about 15:1 (question #52).
+- [NPU-EFFICIENCY](NPU-EFFICIENCY.md): HNPU INT8 is 8.6–10 TOPS/W at turbo, which is believable. LPNPU at ≥63 TOPS/W is fair if the 88 TOPS is INT4, but its precision is unlabelled.
+- [IO-LINK](IO-LINK.md): TB6 = 2× TB5, and NVMe 24 GB/s = 75% of PCIe 6.0 ×4, which is conservative.
+- [DRUID-SCALING](DRUID-SCALING.md): D390 at 17.2 TFLOPS / 22 W is about 4× B390 per watt, matching the 06E node factor. V1's "+58% PPW" is modest by comparison.
+- [LP-ISLAND-POWER](LP-ISLAND-POWER.md): UHE "1.2–8 W" doesn't say whether it is per core or per island.
+- COMPETITOR-2028 lead #7: the M5 Ultra shipped with 512 GB, not 768. V1 ZAM 1 TB = 2×, V2 2 TB = 4×.
+- [MEDIA-POWER](MEDIA-POWER.md): MFX at 0.6–1.2 W is believable next to a whole laptop at ~3 W in playback. BionzXR has no power figure.
+- [RADIO-AUDIO-POWER](RADIO-AUDIO-POWER.md): Killer S1 has no active power figure. GNA and Klangkerne figures are plausible.
+
 ## Where to look
 - **Whole chip:** [EVENTIDE-IN-ONE-PAGE](EVENTIDE-IN-ONE-PAGE.md) · [STORY-ARC](STORY-ARC.md) (V1's pitch, verbatim, in 11 acts) · [V1-FRAMING-QUOTES](V1-FRAMING-QUOTES.md)
 - **Per tile:** 19 [dossiers](dossiers/) · 28 [fact sheets](fact-sheets/README.md) (20 tiles, 6 families, 2 GPU lineups) · [TILE-NUMBERS](TILE-NUMBERS.md) · [TILE-CONNECTIONS](TILE-CONNECTIONS.md)

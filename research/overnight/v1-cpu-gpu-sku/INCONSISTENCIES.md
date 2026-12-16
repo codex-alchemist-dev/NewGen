@@ -249,3 +249,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **NC-2 (L)** Suffix slot digit differs by line (H = 3 on I/P, 4 on C/U; HX = 4/5/7; HK = 5/6/8; V = 4/5/7). The last digit is the suffix slot, not a rank (U9-597V is the cheapest U9).
 - **NC-3 (L)** Letter X = High Performance (HX), Xtreme (HKX), extra RAM (UXL/VXL/HXL/DXXL); HL/HXL print the plain H vertical.
 - **NC-4 (L)** Core 500 U/H/V within $2 per series; Core i500 H/HX/F/T identical price per series (turbo spans 2×); only HK +$60.
+
+## GX: GPU per SKU vs RTX 50 Laptop (gpu/14-sku-gpu-vs-rtx50-laptop.md)
+
+- **GX-1 (correction, my own)** R29 used a 952–1,455 MHz boost; NVIDIA lists 1,455–2,497 MHz, so the 5060 Laptop spans 9.7–16.6 TFLOPS and D390 is 1.04–1.78× (not a flat 1.78×). The tier claim still holds.
+- **GX-2 (data)** Elementalist SKUs = 6.9–48.7× 5090 Laptop FP32, 6.3–37× AI, in a 35–176 W package (PW-2 reading).

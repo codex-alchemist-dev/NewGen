@@ -66,7 +66,7 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 
 ## R29: RTX 5060 Laptop (for the Druid "RTX 5060M equivalent" tier)
 
-- 3,328 CUDA cores, boost 952–1,455 MHz, TGP 45–100 W, 9.684 TFLOPS FP32, 572 AI TOPS ([Notebookcheck](https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html)). D390 = 1.78× FP32, 0.97× AI (`gpu/13-druid-core-vs-real.md`).
+- 3,328 CUDA cores, boost 952–1,455 MHz, TGP 45–100 W, 9.684 TFLOPS FP32, 572 AI TOPS ([Notebookcheck](https://www.notebookcheck.net/Nvidia-GeForce-RTX-5060-Laptop-Benchmarks-and-Specs.934941.0.html)). D390 = 1.78× FP32, 0.97× AI (`gpu/13-druid-core-vs-real.md`). **Corrected by R37:** NVIDIA lists boost 1,455–2,497 MHz, so FP32 is 9.7–16.6 TFLOPS and D390 is 1.04–1.78×.
 
 ## R30: Skymont vs Raptor Cove (for the Lunar Eclipse "first" claim)
 
@@ -105,3 +105,7 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 - Cinebench 2024 / Geekbench 6.7: 388H 129.8 / 1,172, 3,020 / 17,694; M5 199 / 962–1,172, 4,195 / 16,995–18,054; M5 Pro 201 / 2,347, 4,295 / 28,436; X2 Elite Extreme 151 / 1,761, 3,826 / 23,204; 275HX MT 1,931 (CB24) / 19,270 (GB6.4); 9955HX MT 2,026 / 19,725 ([Notebookcheck X2 Elite Extreme analysis](https://www.notebookcheck.net/Qualcomm-Snapdragon-X2-Elite-Extreme-Analysis-Benchmarks-Efficiency-Serious-rival-for-Apple-and-a-problem-for-AMD-Intel.1266974.0.html)).
 - Threadripper PRO 9995WX: 173,452 Cinebench R23 stock ([wccftech](https://wccftech.com/amd-ryzen-threadripper-pro-9995wx-96-core-9965wx-24-core-cpus-benchmarked-flagship-scores-a-whopping-173452-points-in-cinbench/)); 186,800 at 5 GHz OC, ~947 W ([Igor'sLAB](https://www.igorslab.de/en/amd-threadripper-pro-9995wx-5-ghz-allcore-186-000-points-and-947-watts-for-breakfast/)).
 - Nova Lake leak: 52 cores (16P/32E/4LP), Coyote Cove ~+15% IPC over Lion Cove, bLLC 144 MB (288 MB dual) ([Notebookcheck](https://www.notebookcheck.net/Exorbitant-Intel-Nova-Lake-price-and-monstrous-specs-leak-with-52-cores-288-MB-bLLC-and-15-IPC-uplift-for-P-cores.1190609.0.html)); Zen 6 to clock higher than Nova Lake, Nova Lake to win IPC uplift (HXL leak, [Notebookcheck](https://www.notebookcheck.net/Zen-6-is-done-Intel-s-return-to-top-with-Nova-Lake-looks-possible-with-more-IPC-uplift-vs-Zen-6.1266976.0.html)).
+
+## R37: RTX 50 Laptop lineup (for gpu/14-sku-gpu-vs-rtx50-laptop.md)
+
+- NVIDIA laptop compare page ([nvidia.com](https://www.nvidia.com/en-gb/geforce/laptops/compare.md)): 5090L 10,496 cores, 1,597–2,160 MHz, 1,824 TOPS, 95–150 W; 5080L 7,680, 1,500–2,287, 1,334, 80–150 W; 5070 Ti L 5,888, 1,447–2,220, 992, 60–115 W; 5070L 4,608, 1,425–2,347, 798, 50–100 W; 5060L 3,328, 1,455–2,497, 572, 45–100 W; 5050L 2,560, 1,500–2,662, 440, 35–100 W.

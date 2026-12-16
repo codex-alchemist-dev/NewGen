@@ -62,6 +62,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Reading map | `READING-MAP.md` | per product: which files to read first + top 3 items each |
 | AFFINITY ladder | `power/affinity-ladder.md` | all six V1 rungs (incl. Performance+, Supersaver) vs 107 SKUs; order holds on all; Performance+ unprinted (AF-1), HK 300 W = Perf+ ceiling (AF-2) |
 | Cache vs real cores | `cpu/11-cache-vs-real.md` | per-core L0/L1/L2 vs Lion Cove / real Darkmont (R26): UHP/DP above real; SPE 0.22×, LPE 0.25× L2 per core (Extend) |
+| GPU per SKU vs RTX 50 Laptop | `gpu/14-sku-gpu-vs-rtx50-laptop.md` | FP32/AI for all 107 vs NVIDIA 5050–5090 Laptop (R37); Elementalist SKUs 6.9–48.7× 5090L; Druid-only = 5050L class; GX-1 corrects R29 |
 | Reconciliation (this side) | `RECONCILIATION.md` | Dec 16 passes mapped to hub-tiles files (POWER-ROLLUPS, COMPETITOR-2028, ATOM-POWER, MEMORY-POWER, NPU-EFFICIENCY, IO-LINK); no contradictions |
 | Name consistency | `skus/name-consistency-check.md` | all 107: pattern, processor numbers, vertical-per-suffix all hold; slot digit = suffix slot, not rank; NC-1 shared numbers across brands (28 SKUs), NC-2 suffix slots differ by line, NC-3 X has 3 meanings, NC-4 flat prices across suffixes |
 | CPU ST/MT vs real | `cpu/12-st-mt-vs-real.md` | V1 IPC×clock → CB24 equivalents for all 107, anchored on real 388H (R36); best ST ~0.9× M5 in CB24 (SM-1); X9 MT ~28k CB24-eq ≈ 3× 9995WX, ~13×/W vs 275HX (SM-2, SM-3) |
@@ -70,7 +71,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Battery hours | `power/battery-hours.md` | printed hours = Wh ÷ package W (370 h phone, 140 h laptop Supersaver); platform-adjusted ~34 / ~28 h (S); BH-1 package-only label |
 | Xe5 core vs real | `gpu/11-xe5-core-vs-real.md` | per-core/per-lane vs Xe2 (R28) and Blackwell: 4× lanes/RT, 0.5× TMU, 0.36× ROP, 0.75× L1; XC-1..3 settled in V2 |
 | I/O per SKU | `gpu/12-io-lanes.md` | PCIe ladder holds; IO-1 iDP 48 lanes on 16/28-lane parts (101), IO-2 Xeon 2 Wi-Fi chips vs 1 Killer tile, IO-3 Core 500 DDR6 staging w/o DDR6, IO-4 phones 4 TB ports |
-| Druid core vs real | `gpu/13-druid-core-vs-real.md` | D390 per core vs B390 Xe3: 2× lanes, 4× RT, XMX4E ~2× per clock; "RTX 5060M" conservative: 1.78× FP32, 0.97× AI (R29); GD-9 still open (+300% vs +340%) |
+| Druid core vs real | `gpu/13-druid-core-vs-real.md` | D390 per core vs B390 Xe3: 2× lanes, 4× RT, XMX4E ~2× per clock; "RTX 5060M" holds: 1.04–1.78× FP32 (R29 corrected by R37), 0.97× AI; GD-9 still open (+300% vs +340%) |
 | Price per capability | `prices/price-per-capability.md` | 0 dominated / 0 duplicate SKUs across 21 capability columns; $/core, $/TFLOP, $/TOPS per family |
 | Firsts check | `FIRSTS-CHECK.md` | all 12 first/fastest/ever claims vs real 2026 parts: 7 Backed, 2 with a reading, 2 Reword (FP64 vs real Xe-HPC new, FC-1) |
 | Memory vs LLMs | `skus/memory-vs-llm.md` | largest model per family at FP4/FP8/FP16; X9 holds Kimi K3 2.8T in ZAM (R33); U9 holds DeepSeek-V3 |

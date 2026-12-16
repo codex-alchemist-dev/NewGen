@@ -35,3 +35,5 @@ Research only; everything here is proposed. Source: round8/17 (CAM3, CAM4); genl
 - Wikipedia, "Advanced Professional Video" (citing Android Developers, Phoronix, Samsung).
 - Sony Xperia 1 VI feature page (sony.com.tw).
 - V1 BionzXR and IPU tile pages (repo).
+
+> **Update (round 169):** #6 is resolved. The Xperia 1 VII help guide has "S-Cinetone for mobile" and no S-Log3 anywhere, so S-Log3 on a NewGen device would be Sony's pro log where Sony's phone has none (a stronger lineage pitch). APV in 2026: Galaxy S26 Ultra, Snapdragon 8 Elite Gen 5, 8K30, APV Log, 422 HQ/LQ. See round169/174.

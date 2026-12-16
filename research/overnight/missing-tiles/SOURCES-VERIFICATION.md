@@ -496,3 +496,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r168 AUD2 second pass
 - TI SLYP715: https://ti.com/lit/pdf/SLYP715 (fetched; "doubles SPL from small speakers", bass extension; no dB). G existence / A magnitude.
 - TI SSZT848: https://ti.com/document-viewer/lit/html/SSZT848 (fetched; title/date only).
+
+## r169 CAM3-4 second pass
+- Sony Xperia 1 VII help guide PDF: https://helpguide.sony.net/mobile/xperia-1m7/v1/en/print.pdf (downloaded; "S-Cinetone for mobile"; 0 S-Log/S-Gamut/LUT hits). G.
+- Samsung Newsroom UK 9 Mar 2026 APV S26 Ultra: https://news.samsung.com/uk/for-creators-by-creators-samsungs-pro-grade-apv-codec-supported-on-galaxy-s26-ultra (fetched; Qualcomm co-dev, 8K30, APV HDR/Log, 422 HQ/LQ, -10 % storage). G.

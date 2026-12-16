@@ -144,3 +144,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r167 D1 second pass: kept 0.75 / rank 16. LG 1-120 Hz content-adaptive LCD shipped in 2026 (XPS 14, 43 h browsing). The static share is V1 ROD's. D1's differentiator is pre-composition hints (cadence lock, input pre-step). Proposed: cooperate with panel-side detection via an eDP/iDP hint. Sub-20 Hz needs an oxide backplane; do not assume one.
 
 - r168 AUD2 second pass: kept at 0.95 / rank 17. Benefit quoted at ~+3-6 dB plus bass extension (TI SLYP715 "doubles SPL"). Proposed: PSM-signed, factory-calibrated per-SKU speaker models that the OS can't override. This is the hardware form of the OS-independence headline and the guard against the Asahi-style damage risk.
+
+- r169 CAM3-4 second pass: kept at 0.9 / rank 19. Confirmed that the Xperia 1 VII ships S-Cinetone only, with no S-Log3. So NewGen S-Log3 = Sony pro log beyond Sony's own phone (lineage via α/Cinema Line + V1 BionzXR). APV: S26 Ultra (Mar 2026), Qualcomm co-dev, 8K30, APV Log. CAM3 needs 10-bit APV/ProRes, so pair it with CAM4.

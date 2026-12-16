@@ -397,3 +397,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 168: AUD2 second pass (round168/173-AUD2-SECOND-PASS.md)
 - Kept at 0.95, rank 17. The benefit is now quoted: TI says protection "doubles SPL from small speakers" and extends bass, which reads as about +3-6 dB.
 - New proposed rule: per-SKU speaker models are factory-calibrated and signed by the PSM, so the OS can't override them.
+
+## Round 169: CAM3-4 second pass (round169/174-CAM3-4-SECOND-PASS.md)
+- Kept at 0.9, rank 19.
+- The Xperia 1 VII has S-Cinetone only, with no S-Log3. A NewGen S-Log3 preset would put Sony's pro log curve where Sony's own phone has none, which is a stronger lineage pitch.
+- APV status in 2026: Galaxy S26 Ultra with Snapdragon 8 Elite Gen 5, 8K30, APV Log.

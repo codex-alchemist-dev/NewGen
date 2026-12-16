@@ -116,3 +116,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round57/`: uncovered categories (AEC folded into AUD1; hardware PTP into A8), `uncovered.py/.out`, `63-UNCOVERED-CATEGORIES.md`.
 - `round58/`: AEC in the day budgets (≤0.14 % of any day), `aec_day.py/.out`, `64-AEC-IN-DAY-BUDGETS.md`.
 - `HANDOFF.md`: ≤400-word note for the coordinator's wake-up summary (round 59).
+- `round60/`: "Start here" set as one package (wake conflicts + 3 rules), `package_loop.py/.out`, `65-START-HERE-PACKAGE-LOOP.md`.

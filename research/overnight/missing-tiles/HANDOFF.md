@@ -12,7 +12,7 @@ Product research, not V2. **Everything is proposed; Francis decides.** Nothing t
 1. Question 17 (ZAM ECC organisation), then B1, memory tagging in the ECC bits (ChkTag-compatible).
 2. A2 (sensor front end into GNA). It unblocks G1, A7, PH3+TH3 and TH4.
 3. C7 (flop retention), then MF4 (signed RMA black box).
-4. TH2, A3+MF1, AUD1 (now with echo cancellation), ST4+ST5.
+4. TH2, A3+MF1, AUD1 (now with echo cancellation), ST4+ST5. Three standby rules keep the set at +0.05 mW: A3 agents sleep with their tiles, MF1 never runs in Supersaver, and TH2 never injects a ping in standby (round 60).
 
 This set costs Atom ~3.4 mm² and X9 ~14 mm², adds no new tile, and adds +0.05 mW in phone standby.
 

@@ -348,3 +348,7 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 
 ## Round 58: AEC in the day budgets (round58/64-AEC-IN-DAY-BUDGETS.md)
 - Against software AEC on the CPU, hardware AEC saves 0.04-0.09 Wh on the 594H and X9 days (≤0.14 %); the phone typical day has no calls. AUD1 now totals ~−0.15 to −0.19 Wh on the 594H work day. The morning-set active power is unchanged within rounding.
+
+## Round 60: "Start here" set as one package (round60/65-START-HERE-PACKAGE-LOOP.md)
+- One real conflict: A3's margin agents polled every ~1 ms would wake a director 1,000×/s, about 5 mW or half of the phone's 10 mW standby, and would break tile-tech R4-4's root-only rule. Rule: agents are read only while their tile is powered.
+- MF1 scans only on the charger or in active use; TH2 measures natural load steps and never injects a ping in standby or on phones. With these rules, the set adds only A2's ~0.05 mW to standby.

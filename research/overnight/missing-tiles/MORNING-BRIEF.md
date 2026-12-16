@@ -4,7 +4,7 @@ Product research, not V2. **All proposed; Francis decides.** Detail: `MORNING-BR
 
 V1 already covers Xeon accelerators, TME-MK, Key Locker, Connected Standby and Refresh On Demand; none is re-proposed.
 
-**Start here (r42, r45):** question 17 → B1, then A2, then C7 → MF4. That set plus TH2, A3+MF1, AUD1 and ST4+ST5 costs Atom ~3.4 mm², X9 ~14 mm², no new tile.
+**Start here (r42, r45):** question 17 → B1, then A2, then C7 → MF4. That set plus TH2, A3+MF1, AUD1 and ST4+ST5 costs Atom ~3.4 mm², X9 ~14 mm², no new tile; A3's agents must sleep with their tiles, or standby doubles (r60).
 
 ## Top proposals
 1. **On-package 48 V power delivery (A4):** 2 kW ≈ 2,500 A at 0.8 V; ~84 balls instead of ~5,000. Chained with tile-tech IVR R4-5: 94.6 %, ~44 A in, 98.6 °C (r35).

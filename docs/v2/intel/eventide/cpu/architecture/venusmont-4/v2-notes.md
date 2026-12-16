@@ -386,3 +386,34 @@ Options for the card (no performance numbers were sized beyond the above):
 1. Keep 9 small = 1 big at slot level by making the cluster 1.5–2.5 UHP slots and calling it a 2-slot cluster (not clean).
 2. Accept the 9× wording only at core level (dropped per the 288-core decision).
 3. Shrink the SPE core far below Skymont-class (about 0.42×), which needs a new core design, not a trim.
+
+## Node basis and stacked footprint (coordinator checks, Dec 16 21:00 PH)
+
+### (1) Node basis: consistent, no mismatch
+- V1 Venusmont page: "Process node Intel 04A". V1 Solar Eclipse (UHP): Intel 04A. Both cores are on 04A.
+- The 0.84 mm² UHP figure and the SPE estimates are both **04A logic** basis.
+- L2 placement is on the 06E base die in our design (T3). For the slot check, both UHP and SPE are shown with L2 under the stack, so the comparison is like-for-like.
+- The 04A SRAM cell is not in the node docs, so no SRAM is sized on 04A. The SPE cluster is therefore not on 06E logic at all.
+
+### (2) Stacked footprint: two 04A logic tiers
+- Basis: the E1080 die (GX1) is two 04A logic tiers on a 06E base with a 512 MB L3 die (Elementalist die-plan, v2-docs). The E1080 stack is in V2 notes; V1 keeps the E1080 as a tile on 04A.
+- Split: tier 1 holds the nine cores and their L1. Tier 2 holds the AVX-512 units and cluster logic. L2 sits on the 06E base under the stack.
+- Footprint = half the logic per tier, plus 10% keep-out for hybrid-bond and vias (estimate).
+
+### Results (footprint in UHP slots; UHP slot = 0.84 mm² of 04A logic, L2 under the stack)
+
+| Layout | Cluster footprint | Slots |
+|---|---|---|
+| One 04A tier (cluster logic 2.0–3.2 mm²) | 2.0–3.2 mm² | **2.4–3.8** |
+| Two 04A tiers (each 1.1–1.8 mm² with keep-out) | 1.1–1.8 mm² | **1.3–2.1** |
+
+- **9 small = 1 big at footprint level needs an SPE core of about 0.17 mm²** (two tiers), or 0.12 mm² on one tier. That is about 0.6× and 0.42× a Skymont-class core.
+- The current estimates (0.78× to 1.25×) still give 1.3 to 2.1 slots on two tiers.
+
+### Costs not yet sized
+- Two stacked logic tiers at this density: the 04A STACKING note makes inter-tier cooling a condition. Heat is the likely limit before area is.
+- Hybrid-bond pitch and yield for 288 cores' worth of vias. Not sized.
+- Clock and power delivery across tiers. Not sized.
+
+### Summary for the card
+- Two 04A tiers bring the cluster to 1.3–2.1 UHP slots, not 1.0. Footprint-level 9× needs an SPE core of about 0.6× Skymont-class (two tiers), with heat and bonding not yet sized.

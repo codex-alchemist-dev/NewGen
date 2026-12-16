@@ -58,3 +58,13 @@ One chip, many identities: **0.5 W → 2,000 W** ("4,000×"). Three contexts —
 - **Names:** bLLC is expanded two ways ("beyond-Last-Level" vs "bandwidthLLC"), 2DKR is spelled three ways, and 14 instances of "Foveros 2.0" should be FOveros 2.0 ([GLOSSARY](GLOSSARY.md)).
 - **The catalog's "every SKU" claims don't survive the data.** HNPU, ZAM, LP Island and Druid are each missing from some families (69 of 107 SKUs have no ZAM) ([CATALOG-AUDIT](CATALOG-AUDIT.md)).
 - **Some GPU SKUs exist only in data.** E980 is only in skus.json, and D330/D360 likewise. D380 is on the hub but in no SKU. Core Ultra HX carries E580/E770/E980/E1080 ×1 ([FAMILY-MATRIX](FAMILY-MATRIX.md)).
+
+## Physical and power reality check (Dec 16, Rounds 24–35; reference only)
+- **Areas hold where V1 sizes logic.** The E1080 box (224.8 mm², 220 Xe5) sits inside the real GPU range at 04A. Only Kache and the IPU boxes are too small for planar SRAM, and V2's stacked tiers answer Kache. ([AREA-BENCHMARK](AREA-BENCHMARK.md), [AREA-CROSSCHECK](AREA-CROSSCHECK.md))
+- **Hottest tiles:** the V2 E1080 at 1.78 W/mm² per heat-path footprint, and the Compute Tile at 1.61 (RTX 5090 ≈ 0.76). ([POWER-DENSITY](POWER-DENSITY.md))
+- **The fabric is cheap and roomy:** 448 Tbps × 0.08 pJ/bit = 35.8 W, and V1's stated flows use only 16–21% of it. ([FABRIC-LOAD](FABRIC-LOAD.md))
+- **Kache bandwidth** is V1's one missing number. Real anchors put a fitting range at about 17–60 TB/s. ([KACHE-BANDWIDTH](KACHE-BANDWIDTH.md))
+- **ZAM's "−75% vs GDDR7" ≈ 1.1 pJ/bit**, which is the same as V2's 1.2. ([MEMORY-POWER](MEMORY-POWER.md))
+- **At 2 kW, V1's own numbers leave 115–120 W per Compute Tile,** which is V2's 119 W. V1 names the arbiter: the TD's "thermal budget allocation — all in hardware". ([POWER-ROLLUPS](POWER-ROLLUPS.md))
+- **Room to grow is in the small families.** Atom's tile set at X9 size is 3–4× a phone SoC, and TD's 2–3 W equals Atom's whole envelope. V1's "rescaled for a phone chassis" has no rescaled numbers yet. ([PACKAGE-BY-FAMILY](PACKAGE-BY-FAMILY.md), [ATOM-POWER](ATOM-POWER.md))
+- **New open questions #46–51** cover the per-family power split, Core 500 ZAM peak, and Atom memory, tiles and power, plus the HNPU area. ([OPEN-QUESTIONS](OPEN-QUESTIONS.md))

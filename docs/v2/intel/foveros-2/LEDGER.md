@@ -12,15 +12,26 @@ Status: proposed working ledger for the comb-fed coherent receiver (DECISIONS N5
 
 | Line | 32 G | 200 G | 512 G | Basis |
 |---|---|---|---|---|
-| Laser (QD comb 30%, 5.5 dB path, 16-QAM) | 0.9 | 0.9 | 0.9 | Derived: 0.4 × the PAM-8 coherent laser term (2.4). 16-QAM needs 4.25 dB less Eb/N0 than 8-PAM at BER 1e-3 (derived, AWGN formula, see below) |
+| Laser, all-in (variable 0.9 + comb fixed overhead) | 1.7 | 1.7 | 1.7 | Variable 0.9: 0.4 × the PAM-8 coherent laser term (2.4), QD comb 30%, 5.5 dB path, 16-QAM (see below). Fixed overhead 0.8 = 2 combs × 0.4 W (paper 1.31 W less about 0.9 W of light) ÷ 1 Pbps. Assumes uncooled comb, full fan-out (see Laser fan-out) |
 | LO share from the shared comb | 1.0 | 1.0 | 1.0 | Coordinator estimate (Dec 16); not sourced |
 | IQ modulator drive (driverless: last 04A logic stage and bond pad drive a BTO junction of 7 fF, 0.5 V, cool edge) | 0.55 | 0.55 | 0.55 | Derived: 0.27 junction-only × (8/7) for a 1 fF pad × 1.8 for 04A 2D-CFET parasitic overhead (coordinator figure, not re-read here) = 0.55. See Modulator line. Withdrawn 1.9 (see Correction) |
 | Serialiser, deserialiser and clock | 0.7 | 2.4 | 5.5 | 32 G: 0.4 + 0.3. 112 G: 1.0 + 0.5 (C90). 200 G and 512 G are a linear extrapolation (assumption, beyond the two points) |
 | Front end (receiverless line kept as placeholder) | 0.4 | 0.4 | 0.4 | Assumption. A coherent front end is not receiverless; this line is unverified |
 | Ring trim | 0.06 | 0.01 | 0.004 | Derived from 1 µW per ring (R30 basis), 2 rings |
-| **Total** | **3.6** | **5.2** | **8.4** | Sum of the lines |
+| **Total** | **4.4** | **6.0** | **9.2** | Sum of the lines |
 
-Alternative for 512 G: split into four 128 G wide-slow lanes, holding the serialiser and clock at the 112 G point (1.5). Total about 4.4 (assumption).
+Alternative for 512 G: split into four 128 G wide-slow lanes, holding the serialiser and clock at the 112 G point (1.5). Total about 5.2 (assumption).
+
+## Laser fan-out and comb count (Dec 16, coordinator correction)
+
+- Each comb line leaves at about 3.0 mW optical (270 mW usable light over 89 lines). Electrical-equivalent is that ÷ 0.3 WPE, about 10 mW.
+- The 0.9 variable term is already electrical, so WPE is applied once: optical need per lane = 0.3 × 0.9 fJ × rate. At 512 G that is 0.14 mW; the line fans out to about 22 receivers (about 13 dB ideal split). At 200 G it is about 56 (about 17 dB); at 32 G about 350 (about 25 dB).
+- Splitting is spatial reuse: each branch feeds its own modulator and carries independent data. Ideal split loss is power division only; excess loss and receiver sensitivity are not yet checked.
+- Bits per comb at full fan-out is about 1 Pbps in every column (89 × 10 mW ÷ 0.9 fJ). So 1 Pbps needs at least 2 combs (margin for LO lines and loss).
+- Fixed overhead per comb: 0.4 W (paper's 1.31 W less about 0.9 W of light, at its 3.3 Tb/s test load). Uncooled removes some TEC, so 0.4 W is a ceiling for the design point. Two combs: 0.8 fJ/bit. All-in laser 1.7 fJ/bit.
+- Upper bracket: both combs run at full 1.3 W each (light included), 2.6 W ÷ 1 Pbps = 2.6 fJ/bit all-in. Not the design point.
+- Sensitivity: at fan-out 4 per line (512 G), a comb carries about 0.18 Pbps, so 6 combs for 1 Pbps. All-in about 3.3 (0.9 light + 6 × 0.4 W overhead) to 7.8 fJ/bit (6 × 1.3 W, full power).
+- Not checked: splitter excess loss (a 350-way tree at 32 G is about 25 dB before excess); receiver sensitivity; LO comb lines, which take part of the 89. Trim and LO-share lines are separate.
 
 ## Comparison: PAM-8 coherent (earlier coordinator figure)
 
@@ -61,7 +72,8 @@ The earlier modulator line of 1.9 fJ/bit (and the 5.0 total built on it) assumed
 1. **Driver energy (largest gap).** The one measured silicon IQ 16-QAM result read (arXiv 2509.20584, abstract) reports 10 fJ/bit for modulation. The coordinator's reading is that this figure includes a conventional high-swing driver and an electrical DAC; I have not read the paper body to confirm that split. The demo line assumes the driverless segmented drive removes both. If a CMOS driver is needed at 200 G, the line is not 0.55.
 2. **BTO at operating temperature.** BTO's Curie temperature is near 120 °C, and r falls as it approaches it. The demo spec is recorded at 0.5 V, which needs the photonic edge to run cool (PROPOSED item 11). The hot-edge row (about 2.3 with drive chain, internal) assumes r halves at 100 °C. That is an assumption; the r(T) curve was not read.
 3. **Comb wall-plug at 90–100 °C.** Proposal PROPOSED item 11: if WPE falls from 30% to about 20% when hot, the laser term rises 1.5×, 32 G total +0.4.
-4. **Serialiser and clock slope.** 512 G on one serialiser is about 8.1 with the demo modulator. A wide-slow split (four 128 G lanes) gives about 4.1.
+4. **Serialiser and clock slope.** 512 G on one serialiser is about 9.2 with the all-in laser line. A wide-slow split (four 128 G lanes) gives about 5.2.
+4a. **Comb overhead.** Fixed comb overhead is 0.8 fJ/bit at 2 combs (0.4 W each). At full 1.3 W per comb the all-in laser line rises to 2.6 and the 512 G total to about 10.1, just over 10. Fan-out and comb count drive this line; see Laser fan-out.
 5. **Front end.** The receiverless 0.4 line is a placeholder for a coherent front end. Unverified.
 
 ## Path budget with replaceable light tile (Dec 16, post-lock, DECISIONS N7)
@@ -84,10 +96,10 @@ The earlier modulator line of 1.9 fJ/bit (and the 5.0 total built on it) assumed
 
 | Case | 32 G | 200 G | 512 G | 512 G split |
 |---|---|---|---|---|
-| **Demo (cool edge, 0.55)** | **3.6** | **5.2** | **8.4** | **4.4** |
-| Hot BTO, internal (2.3) | 5.4 | 7.0 | 10.1 | 6.1 |
-| TFLN fallback, internal (3.1) | 6.2 | 7.8 | 10.9 | 6.9 |
-| If the measured silicon IQ modulation (10) applied | 13.1 | 14.7 | 17.8 | 13.8 |
+| **Demo (cool edge, 0.55), all-in laser 1.7** | **4.4** | **6.0** | **9.2** | **5.2** |
+| Hot BTO, internal (2.3), all-in laser 1.7 | 6.2 | 7.8 | 10.9 | 6.9 |
+| TFLN fallback, internal (3.1), all-in laser 1.7 | 7.0 | 8.6 | 11.7 | 7.7 |
+| If the measured silicon IQ modulation (10) applied, all-in laser 1.7 | 13.9 | 15.5 | 18.6 | 14.6 |
 
 The hot-edge and TFLN rows are internal. Only the demo row goes into page-facing material.
 

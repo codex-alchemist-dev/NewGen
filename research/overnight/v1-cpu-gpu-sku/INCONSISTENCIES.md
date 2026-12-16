@@ -241,4 +241,4 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 ## SM: CPU ST/MT vs real (cpu/12-st-mt-vs-real.md)
 
 - **SM-1 (M)** By V1's own IPC×clock, best ST ≈ 1.41× 388H = CB24 ~180 / GB6 ~4,250: 0.9× M5 (CB24), ~1.0× (GB6). ST lead over Apple rests on V8 bursts (8–40 ms). Relates to DN-1.
-- **SM-2 (data)** MT capacity per printed Max Turbo W: X9 ~161 CB24-eq/W vs 275HX ~12 (~13×); 376 cores at 176 W ≈ 0.47 W/core. Coordinator's physics call.
+- **SM-2 (backed by decided node factors, coordinator Dec 16)** X9 ~161 CB24-eq/W vs 275HX ~12 (~13×); route = 04A Dirac-source + 06E Inversa (~3–4× V²) × 04A ~3× energy × wide-slow cores. Condition: GPU/NPU/ZAM mostly idle; at 176 W full load cores get 29–53 W (hub-tiles POWER-ROLLUPS §1); dock leaves 460–482 W for cores.

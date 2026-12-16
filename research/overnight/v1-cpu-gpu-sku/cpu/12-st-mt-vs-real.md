@@ -49,11 +49,16 @@ V1 never quotes a benchmark. It states per-core IPC and clocks against Panther L
   - V8 HyperBOOST (2.31×, cpu/07) would give CB24 ~300, but it lasts only 8–40 ms per burst, so a sustained ST benchmark would not show it.
   - DN-1 still applies: DP (1.41×) edges UHP (1.39×).
   - These are numbers only. Whether to raise the UHP IPC claim or keep V8 as UHP's edge is Francis's call.
-- **SM-2 (data): MT capacity per printed watt is far above real parts.**
+- **SM-2: MT capacity per printed watt is backed by the decided node factors (coordinator physics read, Dec 16 01:46Z).**
   - X9-599HKX is ~28,400 CB24-eq at 176 W, i.e. ~161 per W. A 275HX is 1,931 at 160 W (~12 per W) and a 9955HX ~2,026, so X9 is **~13×** per watt.
   - U9-595HX is ~4,480 at 53 W (~85 per W). I9-595HK is ~2,510 at 130 W (~19 per W).
-  - Most X9 capacity comes from 288 SPE cores, ~60% of its P-core equivalents. At 176 W across 376 cores that is ~0.47 W per core, against ~6.7 W per core for a 275HX at 160 W.
-  - This sits next to TD-2/TD-12 and the AFFINITY ladder; the physics call is the coordinator's. One reading: full MT capacity needs the docked rungs (Performance+ ~300 W, Unleashed 2,000 W), and 176 W is the undocked share.
+  - Per core, X9 is ~74 CB24-eq at ~0.4 W, against the 275HX's ~92 at ~6.7 W. That is ~80% of the per-core throughput at ~1/16 of the power, about 13× per-core efficiency.
+  - **Route (decided canon):**
+    - 04A Dirac-source steep slope plus 06E Inversa NC-FET (~0.3–0.4 V) restore Dennard scaling, worth ~3–4× in V².
+    - 04A's ~3× energy factor.
+    - Wide-but-slow cores at the efficiency point (288 SPE cores carry ~60% of X9's P-core equivalents).
+    - Together these give ~10–15×.
+  - **Condition: GPU, NPU and ZAM mostly idle.** The hub-tiles roll-up (`research-overnight/v1-hub-tiles/POWER-ROLLUPS.md` §1) shows that at 176 W with the 4 E1080s (60 W), ZAM (45–54 W) and the rest at full load, the 376 cores get only **29–53 W** (0.08–0.14 W per core). That is ~1/5–1/3 of the ~0.4 W per core the full capacity assumes. With ZAM idle the cores get 0.22–0.26 W each. On the dock (Unleashed 2,000 W), the same roll-up leaves 460–482 W for cores (~1.2–1.3 W each), which covers full MT capacity.
 - **SM-3 (Strength / Extend): a laptop-package workstation.** At its capacity, X9's MT is ~3× a 96-core Threadripper PRO 9995WX, and U9's is ~1.9× an M5 Pro. These are the strongest CPU hero lines V1's own numbers support.
 
 ## Per-SKU table (all 107)

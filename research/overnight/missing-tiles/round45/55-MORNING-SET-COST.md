@@ -22,7 +22,7 @@ The set is round 42's suggested order: B1, A2, C7 + MF4, TH2, A3+MF1, AUD1 and S
 - **Phone standby: +0.05 mW** (0.5 % of PH1's ~10 mW), all of it A2. C7 lowers standby elsewhere by holding tile state through power-cuts; that saving isn't credited here.
 - **Active: ~1.5 W at 176 W (0.8 %).** That is mostly B1's tag checks and ST4's crypto at full storage rate.
 - **Not counted in area: question 17's memory cost.** If Francis chooses chipkill-class ZAM with tags in the ECC bits, usable ZAM falls ~10 % (round 40). With SEC-DED-class ECC plus tags, the cost is the 12.5 % already budgeted, but there is no chipkill.
-- **Two requirements on nodes, not area:** an MRAM option on 14A-E (C7 and MF4, round 44), and B1 tag checks in every engine that touches memory, which needs driver work (round 31).
+- **Two requirements on nodes, not area:** an embedded NVM option on 14A-E, either MRAM or HZO ferroelectric (C7 and MF4, round 44), and B1 tag checks in every engine that touches memory, which needs driver work (round 31).
 
 ## Net effect
-No status changes. The whole morning set costs under 3 % of Atom silicon and well under 1 % of X9 silicon. Its real asks are the question 17 decision and the 14A-E MRAM option.
+No status changes. The whole morning set costs under 3 % of Atom silicon and well under 1 % of X9 silicon. Its real asks are the question 17 decision and the 14A-E NVM option.

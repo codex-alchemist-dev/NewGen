@@ -232,3 +232,47 @@ Checked against the V1 page on main, not resolved here.
 - So for the SPE there is no conflict. The page does say "8-wide" twice in text, once for the UHP ("the 8 or 10 of the UHP or DP cores") and once in the decode comparison ("4-wide decode vs 8-wide").
 - Note for the coordinator: the page's pipeline diagram also says "small L0 acceptable at 4-wide rate". That line is V1 wording, and it is the one place V1 discusses the L0 that Francis has now removed (see L0 decision).
 - Decision: flagged for the coordinator. Not resolved in these notes.
+
+## Round 3 proposals (coordinator request, Dec 16 19:50 PH)
+
+Status: **Proposed.** Each checked against V1 first. Coordinator to check before merge.
+
+### V1 check first
+
+- **Shadow-branch recovery:** no V1 content on the Venusmont page. Nothing on any Eventide page covers shadow branches or mispredict repair. The only V1 "shadow" is CET Shadow Stack, which is a different feature.
+- **Staggered wake:** V1 Venusmont has per-core gating only ("under 1 ns transition", sub-µW idle). It has no wake stagger. V1 Solar Eclipse has a stagger for V8 HyperBOOST windows (UHP cores). That is V1 content for the UHP, not the SPE, and is not repeated here.
+- **Critical-path and ageing monitors:** no V1 content on Venusmont. Ageing monitors to HWTD are already decided for 06E (reliability). Critical-path monitors are a V2 proposal on Solar Eclipse (its P1). This round reuses both for the SPE cluster.
+
+### Reuse sources (V2 proposals on other pages)
+
+- **Arctic Wolf B1** (shadow-branch recovery, Skia-style). Source: Arctic Wolf V2 notes, `darkmont/v2-notes.md` B1. Not yet on v2-docs main. Authors' figure: about 5.7% geomean on front-end-bound apps, in a Golden Cove-like simulation, with a 12.25 KB side buffer. That figure is not for this core and must be re-sized.
+- **Solar Eclipse P2** (staggered cluster wake). Source: `solar-eclipse/v2-notes.md` on v2-docs, P2. Cost there: a few cycles of ramp at burst start.
+- **Solar Eclipse P1** (critical-path monitors with adaptive clock stretch). Source: same file, P1. Replica path area not sized.
+
+### P7. Shadow-branch recovery in the SPE decode path (reuses Arctic Wolf B1)
+
+- The SPE has no L0 (decided), so every fetch goes through the 4-wide decode path. Shadow-branch recovery targets front-end-bound code, which is where the SPE is most exposed after the L0 removal.
+- Gain: the Skia authors report about 5.7% on front-end-bound apps, on a larger core. For the SPE this is an estimate and needs a simulation before any figure goes on a page.
+- Area: a 12.25 KB side buffer, scaled to the SPE. At the SRAM basis used in the notes (0.0135 µm² per bit, 1.3× overhead) that is about 0.0018 mm² per core, about 2% of the 0.088 mm² logic budget. Estimate.
+- Cost: extra decode energy. Estimate needed.
+
+### P8. Staggered wake across each cluster (reuses Solar Eclipse P2)
+
+- The nine cores of a cluster enable in stages at wake, and clusters enable in stages across the package, so 288 cores do not step their current at once.
+- Gain: caps the package-wide current step. Protects the decap budget (the Solar Eclipse P2 numbers apply per cluster).
+- Cost: a few tens of nanoseconds of ramp per wake, which is small against V1's sub-nanosecond gate transition. Burst start on a fully idle package waits for the last stage. Estimate.
+- Area: none beyond the wake sequencer (HWTD).
+
+### P9. Critical-path and ageing monitors to HWTD (reuses Solar P1 and the 06E ageing rule)
+
+- One replica critical path per 9-core cluster, plus one ageing monitor per cluster, both reporting to HWTD.
+- Gain: the clock or voltage margin is set from measured slack, and aged clusters are seen early. Both are zero runtime performance cost, consistent with the reliability rule.
+- Area: one replica path and one ageing monitor per cluster (32 clusters per X9 package, derived). Replica area not sized. Coordinator counts it as negligible, like the telemetry block.
+- Cost: none to performance. Sensing cost is shared HWTD telemetry (Francis, Dec 16).
+
+### Effect on the open density options
+
+- **Smaller private branch predictor** (open option in the 9× table): P7 adds a side buffer to the decode path. It works against that option, since it adds about 0.002 mm² per core.
+- **Shared wide unit per 4 cores** and **smaller L1** (other open options): not affected by P7–P9.
+- **9× result:** the three additions together add about 0.002 mm² per core. That moves the gap at 4× by under 0.01 of a Skymont-class core. The result stays as in Revised 9× closure: not closed on full-width AVX-512.
+- P8 and P9 do not change any area number in the 9× table beyond the negligible sensing terms.

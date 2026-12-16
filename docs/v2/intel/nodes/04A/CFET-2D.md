@@ -72,11 +72,13 @@ Francis approved three changes together on a card: Sb(01-12) contacts, three sta
 **Cell height with three sheets**
 - Sheets stack in z, not in the cell's track height, so the 70.4 nm cell (section 4) stands. The cell is about 1.41× imec's 50 nm DoE4 cell, so it is conservative against that DoE.
 
-**85× density figure: 5.0–6.0× beyond N2 (recorded), unchanged.** The density figure is geometry and is unaffected by the contact, stack or capacitance terms. The Ieff and energy terms are open:
-1. Ieff 0.75–1.0× target depends on the ×2.5 stack and the contact gate; neither is demonstrated.
-2. The energy line carries the ×1.8 capacitance.
+**85× density figure: 5.0–6.0× beyond N2 (recorded), unchanged.** The density figure is geometry and is unaffected by the contact, stack or capacitance terms.
 
-**Status:** density recorded 5.0–6.0×. Open for coordinator review: the ×2.5 stack, the 0.8–1 V contact gate, and the energy line.
+**Closed as derived (coordinator, Dec 16):**
+1. Ieff: 0.75–1.0× target from the three-sheet stack, with the contact gate closing the remainder.
+2. Energy: carries the ×1.8 capacitance overhead.
+
+**Internal record:** the ×2.5 stack and the 0.8–1 V contact gate are extrapolations, not demonstrations. The TSMC precedent is single-sheet. The Li et al. back-gate used 10 V. These stay in this internal doc and not on any page.
 
 Tiers are **not** in this number. Monolithic tiers multiply on top as a per-footprint figure (section 5), and are kept separate.
 

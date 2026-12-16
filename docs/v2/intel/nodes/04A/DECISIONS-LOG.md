@@ -70,6 +70,10 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 
 ## Decided (Francis, Dec 16)
 
+- **Sb(01-12) semimetal contacts with a contact gate (roster item 37):** Francis card, Dec 16 19:09 PH, post-lock. Based on Li et al., Nature 2023.
+- **Three-sheet 2D stack (roster item 38):** Francis card, Dec 16 19:09 PH, post-lock. Based on single-sheet TSMC GAA MoS₂ and Si nanosheet practice.
+- **Ieff 0.75–1.0× target and energy ×1.8 capacitance:** closed as derived, coordinator, Dec 16 11:12 UTC. Internal derivations in CFET-2D.md section 4a.
+
 - **Voltage floor: 04A stays at 0.25 V.** 06E Inversa moves to 0.2 V, so 06E stays the lowest-voltage node. Supersedes the V1 "0.35V min operating" line (V1 not edited). README.md section 3 and G3 still cite 0.35 V and are superseded by this entry.
 - **Kache tiers:** the SRAM hot tier is built on 04A. The IGZO capacity tiers are on 06E. Kache stays central. The V2 tiers apply to every family, sized by tier.
 - **Power and clocks:** fully dynamic. AFFINITY and the hardware Thread Director (HWTD) adapt to the environment, and every chip idles below 1 W.

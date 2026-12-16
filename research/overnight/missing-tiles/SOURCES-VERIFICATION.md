@@ -709,3 +709,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 226 (PH2 third pass)
 - gamingpcguru, DDR5 memory training slow boot (2026-12-05; no timings): https://gamingpcguru.com/ddr5-memory-training-slow-boot-2026/
 - AMD patent US 11,682,445 (memory context restore): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11682445
+
+## Round 227 (PH3+TH3 third pass)
+- SL Power / Advanced Energy, "Maximum allowable temperature" app note (PDF, text-searched; IEC 60601-1 Tables 23/24): https://www.advancedenergy.com/getmedia/8544158d-181a-4083-814e-90ffb75cf298/an_maximum_allowable_temperature.pdf
+- Advanced Energy blog (62368-1 2nd Ed. table 38, image only): https://www.advancedenergy.com/en-us/about/news/blog/design-considerations-for-maximum-temperature-per-iec-safety-standards/

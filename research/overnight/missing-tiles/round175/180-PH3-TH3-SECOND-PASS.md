@@ -1,5 +1,7 @@
 # Round 175: PH3+TH3 second pass (skin-temperature limit + predictive skin throttle)
 
+> **Update (round 227):** Third pass: 43 °C for ≥10 min contact is grounded in IEC 60601-1 Tables 23/24 (medical, all materials). Proposed: 43 °C design target, 48 °C IEC 62368-1 compliance limit. Rank 24 unchanged (round227/250).
+
 Research only; everything here is proposed. Francis decides. PH3+TH3 is rank 24 (value 1.33, status E/N).
 
 The first audit was r120 (round120/125). It found that Panther Lake STC and Intel DTT already do on-SoC skin control, and reframed PH3+TH3 as the HWTD forecast (seconds-to-limit) exported to AFFINITY and to the OS. It left the IEC 62368-1 TS1 values as A. Numbers were re-checked across r7, r12, r16, r21 and r120.

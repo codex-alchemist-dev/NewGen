@@ -540,3 +540,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r225 summary r222-224 + P2 third pass (rank 22):** Windows Hello ESS (Feb 2026) runs the face match as VBS code with no NPU path, so P2's default is a PSM-owned LPNPU match that returns a signed result to VBS. No rank change.
 
 - **r226 PH2 third pass (rank 23):** the cached-training mechanism is grounded (AMD Memory Context Restore), but no public boot-time figure exists; the ~59 ms verified-boot estimate stays an assumption. No rank change.
+
+- **r227 PH3+TH3 third pass (rank 24):** the 43 °C long-contact limit is grounded in medical standard IEC 60601-1 (≥10 min, all materials). Proposed: 43 °C design target, 48 °C IEC 62368-1 compliance limit. No rank change.

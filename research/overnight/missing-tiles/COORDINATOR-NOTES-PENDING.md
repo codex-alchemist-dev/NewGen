@@ -260,3 +260,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r225 P2: Windows ESS has no NPU path (2026). Proposed P2 default: PSM-owned LPNPU match, signed result to VBS.
 
 - r226 PH2: no change.
+
+- r227 PH3+TH3: skin targets: 43 °C design (IEC 60601-1 basis) / 48 °C compliance (IEC 62368-1 TS1).

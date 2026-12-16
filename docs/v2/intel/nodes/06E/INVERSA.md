@@ -10,7 +10,7 @@ The result is full switching at a low supply voltage, with the drive current the
 
 ## Why it matters for 06E
 
-- **Efficiency.** Switching energy follows the square of the supply voltage. An Inversa reaches full swing at 0.3 to 0.4 V, which sets the efficiency point of the node.
+- **Efficiency.** Switching energy follows the square of the supply voltage. An Inversa is designed to reach full swing at 0.2 V, the node's voltage floor (Francis, Dec 16; see DEC16.md). The earlier 0.3 to 0.4 V figure is superseded, and the 0.2 V gain still needs measuring (LOW-VOLTAGE-0.2V.md).
 - **IPC.** At low voltage, each cycle holds more logic. The short pipeline and single-cycle wakeup-select in the 06E core rely on that.
 - **Leakage.** The gate stack keeps the off-state current in the ultra-low-leakage family.
 

@@ -80,6 +80,18 @@ Status: working notes. Kept items are decided. Proposed items await the coordina
 - **Resonant clock mesh check (Dec 16 20:05 UTC).** The V1 LPE page has no resonant clock mesh: it has no "resonant" or "mesh" text. The resonant mesh is on the V1 Lunar Eclipse page (LC oscillator, "−30% clock power vs conventional" on 06E). The Eventide overview has a chip-level row "Clock network: Multi-Vt adaptive body biasing; resonant clock mesh", which does not say whether the LPE core is covered. Result: the saving stays at the coordinator's 10–15% figure for the LPE core as V1 describes it. If the overview row covers the LPE core, the two savings would multiply and the figure drops to about 8–12%. That reading is to be settled by Francis.
 - **Interaction with the other LPE proposals.** P7 (clock stretch) acts on the clock grid, so it must be re-checked against a half-frequency grid. P7 is noted for re-check. P2 and P3 counters are unaffected. P8 (idle scrub) is unaffected.
 
+## DECIDED: lowest LPE wattage (Francis, Dec 16 20:27 UTC, relayed by coordinator)
+
+- **Francis: "Whatever's the lowest possible wattage."** The Arctic Wolf LPE core gets two clock items, stacked:
+  1. **Resonant clock mesh**, V1 Lunar Eclipse technology, extended to the LPE core. The V1 LPE page did not have it; this is a new extension, not a V1 spec. V1 Lunar figure: about −30% clock-network power on 06E versus a conventional mesh.
+  2. **Both-Edge Clocking** (KEPT above).
+- **Coordinator estimate, not measured: about 0.15 W per core, down from V1's 0.18 W.** V1 stays the record; the V2 figure is shown next to it as an estimate.
+- **Costs.** The mesh adds on-die inductor area. On a core this small, that area is significant, and it is unsized. Both-Edge adds flip-flop area of +10–20% (estimate).
+- **Checks before any figure is quoted:**
+  1. The clock-network share of LPE core dynamic power is not sourced. The 0.15 W figure depends on it. Both savings act on the same clock power, so they overlap and do not simply add.
+  2. Mesh inductor area on the LPE core, in mm².
+  3. P7 (clock stretch) is re-checked against the mesh and the half-frequency grid.
+
 ## Round 2 proposals (coordinator, Dec 16 19:50 UTC; awaiting Francis)
 
 **V1 check first.** The V1 Darkmont page has no critical-path monitor, clock stretch or adaptive timing. Its only clocking terms are "clock-gate", "power-gate" and "finer-grained clock distribution". The V1 Solar Eclipse page mentions critical-path length only, not monitors. So P7 is new for the LPE core.

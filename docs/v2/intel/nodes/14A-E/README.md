@@ -454,3 +454,27 @@ Decided. Francis approved everything in 14A-E on Dec 16, 02:31 PH, relayed throu
 - Sources cited in §Sources above and the precedent table in §2.
 - V1 framing quotes: §12. V1 claims ledger: §14.1. V1 re-read and conflicts: §15.1. Fix list: §16.
 - Floorplan references: `docs/v2/intel/eventide/packaging/floorplan-x9/` (B6c locked layout, `out/tile-node-table.md`).
+
+## 19. Resume round (Dec 16): answers and corrections
+
+Bearings checked against this README (§1–18), `tech-roster.md`, the V1 14A-E pages (§15.1), and `docs/v2/intel/eventide/FRANCIS-DECISIONS.md`.
+
+**Decided (coordinator, Dec 16):**
+
+1. **2028 standards baseline (S1–S6) decided.** Francis picked "2028 standards + 6G-ready" on a decision card. Recorded in `tech-roster.md`.
+2. **Third memory controller.** X9 is 2 TB ZAM plus up to 2 TB on the external controller, 4 TB total. Spec sheets state only the maximum supported. The laptop maker picks the module type (LPDDR, CAMM, SODIMM and others).
+3. **Wi-Fi 8 on the Killer S1 tile.** Yes.
+4. **Tile sizes.** Fix the density model first, then resize the tiles to match (coordinator's call).
+5. **"6G-ready".** Product voice only: "6G-ready RF front end". No 6G spec claim.
+
+**Approval date (one entry):** the Francis go-signal in `FRANCIS-DECISIONS.md` is dated 2026-12-15 18:31 UTC. That is the same approval as the Dec 16 02:31 PH entries in §17. There is no conflict.
+
+**Corrections on this pass:**
+
+- The Wi-Fi 8 certification date was mid-2027 in an earlier draft. Wi-Fi NOW reports Wi-Fi Alliance certification at CES 2028 (January 2028), and Qualcomm gives final IEEE approval as May 2028. The roster now uses January 2028 for certification.
+- The RTL8127 price was not verified. Guru3D gives no price; ServeTheHome gives "$35-45 each" for PCIe cards and notes "$10ish" as a commonly quoted figure. The roster no longer cites a price.
+- The "tipping point" quote for 10GbE was not found on ServeTheHome, so it is not used.
+
+**Still open:** the 2DKR area (§17.1).
+
+**Process note:** PR 252 was merged on the first pass before these edits were applied, because a failed checkout did not stop the merge step. This follow-up PR carries the corrections.

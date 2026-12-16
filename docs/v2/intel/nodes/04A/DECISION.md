@@ -9,7 +9,7 @@ Note: Francis first tapped option B, then asked to repost the question, and then
 Option C is broadened: 04A stacks anything, SRAM and logic tiers. Per tier, the headline numbers stay at 85x logic and 0.08 energy per op, and the SRAM tier keeps 12.3x. Stacking adds conditions that must come true: bond pitch (1 µm or finer for logic-on-logic), backside power through the tiers, and inter-tier cooling. See STACKING.md. Per-tile layer counts are left to the floorplan stacking study and the Elementalist V2 thread.
 
 ## What this means for the headline
-- Logic 85x and energy 0.08 stay as headline numbers, with the conditions in README.md section 3 (two CFET tiers on top of A3 cells, and a 0.35 V floor).
+- Logic 85x and energy 0.08 stay as headline numbers, with the conditions in README.md section 3 (two CFET tiers on top of A3 cells, and a 0.25 V floor, set by Francis on Dec 16).
 - SRAM 12.3x is no longer a 04A claim. Kache Kore and GRF-L4 SRAM are on a hybrid-bonded stacked tier. Its node is still open.
 - Kache Kore tile area: ~414 mm² is the current number. Stacking keeps it off the 04A node, so the reticle issue under option B does not arise. The stacked tier's area, cost and heat still need a model.
 

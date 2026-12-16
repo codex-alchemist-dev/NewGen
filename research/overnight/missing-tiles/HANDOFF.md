@@ -45,6 +45,8 @@ Top 5 by value: B1, TH2, A3+MF1, G1, MF4.
 - PH5 no longer implies V8 HyperBOOST runs on battery.
 - On-battery builds and gaming are marked as assumptions (question 14).
 - The live count is corrected to 53.
+- Round 63's IGZO refresh first used 2 GB; it was corrected to 12 GB (5-53 mW at the tail-sized tREF).
+- Round 65's RTD noise went from 0.05 K to 0.1 K, so the estimator window moved to 50 ms (round 67).
 
 ## Open requirements for other threads
 - **14A-E:** embedded NVM (question 22).

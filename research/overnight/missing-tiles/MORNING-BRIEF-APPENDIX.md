@@ -407,3 +407,6 @@ See `round66/71-TILTED-DOCK-PARTIAL-CONTACT.md`.
 - RTD noise at 1 kHz is ~70 mK, not 50 mK. Round 65's estimator window moves from 20 ms to 50 ms, giving 0/100 false aborts at nominal and a 2.4× fault caught at 425 ms. It still fits the 1 s canon.
 
 See `round67/72-MIDPAD-DEBRIS-AND-SOURCES.md`.
+
+## Round 68: rules audit for rounds 61-67
+Clean. Wording only: round 61 gained an update note, and HANDOFF gained two "fixes made" lines. The brief is at 853 words. See `round68/73-RULES-AUDIT-R61-67.md`.

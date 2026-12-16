@@ -739,3 +739,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r307 (342-FRESH-P3): P3 unchanged at rank 34. AMD XDNA already partitions its NPU array by columns (6-16 contexts), decided by a host driver solver; P3's new part narrows to HWTD making that call in hardware.
 
 - r308 (343-FRESH-H1): H1 unchanged at rank 35. New counter-direction paper RoMe (SNU + Meta, Dec 2025) argues whole-row access for LLM decode (+12.5% channels, energy only 0.7-1.9% lower). Proposed refinement: MC picks row grain per request (sectored for random traffic, full-row for AI streams).
+
+- r309 (344-FRESH-PW1): PW1 unchanged at rank 36. No USB PD revision above 240 W; EU laptop USB-C rule (28 Apr 2026) widens the EPR charger pool but adds no aggregation precedent.

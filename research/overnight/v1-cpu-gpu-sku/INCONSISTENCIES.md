@@ -211,3 +211,10 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **XC-1 (M)** TMUs per 128 lanes: Xe5 1 vs Xe2 8 / Blackwell 4 (texture ~1.3× a 5090 per tile vs ~5× raster claim). Settled in V2.
 - **XC-2 (M)** ROPs per 128 lanes: Xe5 0.36 vs Xe2 4 / Blackwell 1.04. Settled in V2.
 - **XC-3 (L)** L1 per 128 lanes 48 KB vs Xe2 256 KB (= GD-10). Settled in V2.
+
+## IO: I/O per SKU (gpu/12-io-lanes.md)
+
+- **IO-1 (M)** iDP "over PCIe 6.0 ×16×3" (48 lanes) printed on 101 SKUs whose max PCIe lanes are 16 or 28.
+- **IO-2 (L)** Xeon "WiFi Chips: 2× X1 chips" vs 1 Killer S1 tile in the tile list; "X1" vs "Killer S1" naming (6 SKUs).
+- **IO-3 (L)** Core 500 DirectStorage path stages through DDR6, but Core 500 has no DDR6 (12 SKUs).
+- **IO-4 (L)** Phones print "Thunderbolt Ports: Up to 4" (49 SKUs).

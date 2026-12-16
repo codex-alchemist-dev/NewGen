@@ -64,6 +64,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Cache vs real cores | `cpu/11-cache-vs-real.md` | per-core L0/L1/L2 vs Lion Cove / real Darkmont (R26): UHP/DP above real; SPE 0.22×, LPE 0.25× L2 per core (Extend) |
 | Battery hours | `power/battery-hours.md` | printed hours = Wh ÷ package W (370 h phone, 140 h laptop Supersaver); platform-adjusted ~34 / ~28 h (S); BH-1 package-only label |
 | Xe5 core vs real | `gpu/11-xe5-core-vs-real.md` | per-core/per-lane vs Xe2 (R28) and Blackwell: 4× lanes/RT, 0.5× TMU, 0.36× ROP, 0.75× L1; XC-1..3 settled in V2 |
+| I/O per SKU | `gpu/12-io-lanes.md` | PCIe ladder holds; IO-1 iDP 48 lanes on 16/28-lane parts (101), IO-2 Xeon 2 Wi-Fi chips vs 1 Killer tile, IO-3 Core 500 DDR6 staging w/o DDR6, IO-4 phones 4 TB ports |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

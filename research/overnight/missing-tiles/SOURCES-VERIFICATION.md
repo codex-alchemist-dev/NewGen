@@ -642,3 +642,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 207 (MF4 third pass)
 - Seoul Economic Daily, Samsung 5 nm MRAM cell (2026-06-12): https://en.sedaily.com/finance/2026/06/12/samsung-builds-early-lead-in-dream-memory-achieves-world
+
+## Round 208 (AUD1 third pass)
+- Cadence HiFi 1 white paper: https://www.cadence.com/en_US/home/resources/white-papers/hifi-1-an-ultra-low-energ-dsp-for-tws-bluetooth-headset-and-always-on-applications-wp.html
+- arXiv 2509.07051 (KWS on STM32, no per-MAC energy): https://arxiv.org/abs/2509.07051

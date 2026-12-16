@@ -222,3 +222,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r206 TH2: sensor floor grounded (ISSCC 2026, 0.05 °C 3σ). Placement note: BJT-based sensor front ends can't sit on 2D-CFET 04A tiers; put them on 06E/14A-E dies or use MOS/resistor sensors on 04A.
 
 - r207 MF4: eMRAM now reaches 8 nm (Samsung, Feb 2026) with a 5 nm cell shown (VLSI 2026). Q22 (MF4 host node) remains Francis's; no floorplan change.
+
+- r208 AUD1: no change; 2 pJ/MAC stays A (no vendor publishes it), margin ≥28x.

@@ -1,5 +1,7 @@
 # Round 154: second pass on AUD1 (named capture path + multichannel AEC with a Klangkerne reference tap)
 
+> **Update (round 208):** Third pass: Cadence HiFi 1 paper gives only relative gains (14-63 % energy vs HiFi 3); still no public pJ/MAC. Verdict rests on the ≥28x break-even margin. Rank 4 unchanged (round208/224).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## Earlier work re-read

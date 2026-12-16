@@ -502,3 +502,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r206 TH2 third pass (rank 2):** ISSCC 2026 shows an on-chip sensor at 0.05 °C (3σ), ~7x below the 0.37 K ping signal; sensor front ends go on 06E/14A-E dies. No rank change.
 
 - **r207 MF4 third pass (rank 3) + summary r204-206:** Samsung 8 nm MRAM (Feb 2026) and a 5 nm cell (VLSI Jun 2026, to 150 °C) mean MF4's store isn't tied to a mature node; Q22 stays Francis's call. No rank change.
+
+- **r208 AUD1 third pass (rank 4):** still no public audio-DSP pJ/MAC (Cadence HiFi 1 gives only 14-63 % relative gains). The ≥28x break-even margin carries the verdict. No rank change.

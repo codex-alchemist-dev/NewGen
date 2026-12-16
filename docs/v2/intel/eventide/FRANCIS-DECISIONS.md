@@ -57,3 +57,4 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **The comb lasers and modulators sit on a package edge served by the dock cooling path.** Undocked, they rely on normal cooling plus dynamic throttling (AFFINITY). FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N6. Floorplan cross-reference: docs/v2/intel/eventide/packaging/floorplan-x9.md, not redesigned here.
 
+- **Post-lock 04A: Vmin Ladder (roster item 39).** Per-island floor 0.25 → 0.30 → 0.35 V, chosen by Island Sense Mesh; 0.25 V headline. Francis card, Dec 16 19:20 PH (reposted after a misclick). Cross-referenced to 06E's ladder. Exact wording: not recorded in the relay.

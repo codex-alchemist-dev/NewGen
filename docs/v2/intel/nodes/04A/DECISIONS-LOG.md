@@ -72,6 +72,7 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 
 - **Sb(01-12) semimetal contacts with a contact gate (roster item 37):** Francis card, Dec 16 19:09 PH, post-lock. Based on Li et al., Nature 2023.
 - **Three-sheet 2D stack (roster item 38):** Francis card, Dec 16 19:09 PH, post-lock. Based on single-sheet TSMC GAA MoS₂ and Si nanosheet practice.
+- **04A Vmin Ladder (roster item 39):** post-lock change, Francis card, Dec 16 19:20 PH (reposted after a misclick at 19:19; the reposted card stands). Per-island floor steps 0.25 → 0.30 → 0.35 V, chosen by the shared Island Sense Mesh. 0.25 V stays the headline. Cross-reference: 06E Vmin Ladder (06E/LOW-VOLTAGE-0.2V.md). Internal basis: 40 mV/dec is measured only on CNT (Qiu 2018); the 2D version is simulated (IEDM 2024 HGr-DSFET); at 60 mV/dec the floor is about 0.35 V.
 - **Ieff 0.75–1.0× target and energy ×1.8 capacitance:** closed as derived, coordinator, Dec 16 11:12 UTC. Internal derivations in CFET-2D.md section 4a.
 
 - **Voltage floor: 04A stays at 0.25 V.** 06E Inversa moves to 0.2 V, so 06E stays the lowest-voltage node. Supersedes the V1 "0.35V min operating" line (V1 not edited). README.md section 3 and G3 still cite 0.35 V and are superseded by this entry.

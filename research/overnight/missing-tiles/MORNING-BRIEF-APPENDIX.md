@@ -701,3 +701,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - No confidence or rank change.
 - New rules: dock magnets ≥20 mm from PSM (MF4), front-loaded scan campaign with mandatory seed rotation (MF1), NIST 800-88 Rev. 2 Purge conditions (ST4+ST5).
 - Corrections: TH2 ZAM ping 0.8 → 0.02 K, DBG1 basis = proposed F3.
+
+## Round 160: G1 second pass (round160/165-G1-SECOND-PASS.md)
+- Kept at 0.9, rank 11. The weakest number, area, is now bounded by the BCM4778 7 nm package (2.4 × 2.7 mm). G1+U1 is ~4.5-5.5 mm² on 14A-E (was 3-4).
+- New proposed option: add L6, after Qualcomm X105's 2026 quad-frequency GNSS (free cm-dm corrections, −25 % power).
+- V1 has 0 GNSS hits.

@@ -19,3 +19,5 @@ G1 holds, and its power is better than assumed: 6 mW continuous and ~0.6 mW batc
 
 ## Edits
 - Update note on round9/18. SOURCES entry, appendix, README.
+
+> **Update (round 160):** #4's area is now bounded. The BCM4778 package is 2.4 × 2.7 mm (~6.5 mm², 7 nm, including the regulator and LNAs), so GNSS is ~3-4 mm² on 14A-E and G1+U1 is ~4.5-5.5 mm² (A). No re-rank. There is also an L6 option, after Qualcomm X105's 2026 quad-frequency GNSS. See round160/165.

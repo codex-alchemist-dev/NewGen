@@ -456,3 +456,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r159 second-pass summary
 - No new sources; it collects r150-r158 entries above.
+
+## r160 G1 second pass
+- Broadcom BCM4778 PB: https://docs.broadcom.com/doc/4778-PB1 (fetched; 7 nm, 2.4x2.7 mm FCBGA, integrated SMPS; no mW, no die area). G (package bound).
+- Qualcomm OnQ 10 Jun 2026 quad-frequency GNSS: https://www.qualcomm.com/news/onq/2026/06/quad-frequency-gnss-location-accuracy (fetched; X105 L1/L2/L5/L6, -25 % GNSS power). G.
+- V1 Intel/Eventide/** GNSS/GPS/L5/UWB grep: 0 hits.

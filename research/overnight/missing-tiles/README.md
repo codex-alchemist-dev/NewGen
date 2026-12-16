@@ -430,3 +430,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Value 1.33 and rank 24 are unchanged.
 - The TS1 limit is now grounded: 48 °C for contact over 1 min, on any material (UL brief). 43 °C for long contact is still an assumption.
 - Proposed rule: treat the Ceraluminesium sapphire shell as metal-class. For 10 s-1 min contact that gives 51 °C, versus 60 °C for plastic.
+
+## Round 176: r172-r175 summary + open questions (round176/181, round176/182)
+- ST3 impact went 2.0 → 2.5 (knock-on of r166), and B5 confidence went 0.9 → 0.85 (iSIM adoption risk). PH2 and PH3+TH3 are kept, with new rules. The top 10 is unchanged.
+- The running list of Francis questions for r150-r175 has 7 new items: G1 L6, A9 hard-cut, TH4 fan tonality, PH1-Z gating, ST3 timer, B5 iSIM-first, PH3+TH3 metal-class limits.

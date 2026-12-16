@@ -523,3 +523,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r175 PH3+TH3 second pass
 - UL IEC 62368-1 touch-temp tech brief (2010): https://japan.ul.com/wp-content/uploads/sites/27/2014/06/1_techbrief_touchtemp.pdf (downloaded; TS1 >1 min 48/48 C, 10 s-1 min 51/60, 1-10 s 60/77, <1 s 70/94 metal/plastic; TS2 = TS1+10 K). G.
 - IEC 62368-1:2018 iTeh sample PDF (downloaded; contents only).
+
+## r176 summary + open questions
+- No new sources (collects r172-r175; questions list r150-r175).

@@ -1,0 +1,24 @@
+== 0.8 W reading route: base 0.41 W vs limit 0.8 W
+  ZAM SR @10x (R4-4)             0.129 -> 0.645: total 0.93 W BREAKS
+  TD R15-1                       0.080 -> 0.300: total 0.63 W ok
+  LPE core (E1 NTV)              0.090 -> 0.180: total 0.50 W ok
+  Killer+SONAR+Klang+GNA (V1)    0.063 -> 0.126: total 0.47 W ok
+  LPNPU retention (A)            0.030 -> 0.060: total 0.44 W ok
+  fabric Ember+seed              0.007 -> 0.014: total 0.42 W ok
+  Kache IGZO (A)                 0.005 -> 0.010: total 0.41 W ok
+  IPU IGZO (A)                   0.005 -> 0.010: total 0.41 W ok
+  every line 2x at once: 0.82 W BREAKS
+== 5.7 W Efficiency ledger: base 2.48 W vs limit 5.7 W
+  ZAM R10-12                     1.320 -> 6.400: total 7.56 W BREAKS
+  Druid retention (A)            0.050 -> 3.000: total 5.43 W ok
+  fabric R13                     0.033 -> 1.000: total 3.45 W ok
+  Kache+PMIC (A)                 0.300 -> 0.600: total 2.78 W ok
+  CPU 2 cores                    0.300 -> 0.600: total 2.78 W ok
+  I/O+Killer (A)                 0.250 -> 0.500: total 2.73 W ok
+  LP/sensing+display             0.140 -> 0.280: total 2.62 W ok
+  TD R15-1                       0.090 -> 0.180: total 2.57 W ok
+  every line 2x at once: 4.97 W ok
+== break-even ==
+  0.8 W: ZAM SR may use 0.520 W -> retention needed >= 2.5x JEDEC (was stated >=10x)
+  0.5 W: ZAM SR may use 0.220 W -> retention needed >= 5.9x JEDEC (was stated >=10x)
+  5.7 W Efficiency: ZAM may use 4.54 W -> R10-1 alone (1.76 W) is enough; R11-1/R12-1 are margin, not needed

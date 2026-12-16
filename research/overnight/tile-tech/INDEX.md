@@ -48,6 +48,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 21 director standby** (dossiers/R21-round21.md, C80): R15-1 as sized (31-50 mW) is 3-5× a phone's whole 10 mW Connected Standby. R21-1 director deep sleep (NV flops + µW wake controller) brings it to ~33 µW.
 
+**Round 22 sensitivity** (dossiers/R22-round22.md, C81): both battery routes rest on just two requirements. 06E-M retention needs ≥5.9× for 0.5 W (≥2.5× for 0.8 W; 10× keeps margin), and R10-1 alone is enough for 5.7 W. Every other line has ≥2× slack.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -142,7 +144,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 - Photonic tensor cores in the HNPU (rejected: Lightmatter's Nature 2025 chip is 0.84 TOPS/W).
 
 ## Questions for Francis surfaced by the research
-0. C18: 06E-M retention ≥10× JEDEC at ≤45 °C, so the 2 TB never-gated ZAM fits V1’s 0.5 W Supersaver floor.
+0. C18: 06E-M retention ≥10× JEDEC at ≤45 °C, so the 2 TB never-gated ZAM fits V1’s 0.5 W Supersaver floor. (C81: ≥5.9× is the true floor for 0.5 W, ≥2.5× for the 0.8 W reading case; 10× is the comfortable target.)
 1. D1: AVX-512 on UHE? This touches a V1 spec line.
 2. D2': shared BVH8 for Druid? This touches V1's "BVH2".
 3. R2-IPU-1: read "1 GB eSRAM" as stacked IGZO tiers?

@@ -137,9 +137,56 @@ Recommendation for the coordinator: get a sourced Lion Cove and Skymont area (wi
 - Required SPE size as a fraction of a Skymont-class core, k/9: **0.40–0.44 at 3.6–4×**. The earlier stack (about 0.42) closes at 4×, and is marginal at 3.6×. At 3× (excluding L2) it does not close (needs 0.33).
 - So the 9× closes on the with-L2 basis. The basis must be stated on any page or footnote.
 
-### Proposed trade-offs (flagged for Francis via the coordinator)
+### Kept and dropped trade-offs (Francis, Dec 16, revised)
 
-- **T1. Double-pumped AVX-512 on 256-bit datapaths.** Gain: about 0.1 mm² area cost, not a full wide unit. Cost: 512-bit ops take 2× the cycles. Precedent: Zen 4.
-- **T2. One AVX-512 unit shared per 3 cores, HWTD steered.** Gain: about 0.13 mm² per core. Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
-- **T3. L2 on the 06E base die.** Gain: about 0.35 mm² per core off the 04A logic die. Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
+- **T1 DROPPED. Double-pumped AVX-512.** Francis: keep FULL-width AVX-512. Superseded by T2 at full width. Recorded as a change, not a rejection of the idea.
+- **T2 KEPT. One full-width 512-bit AVX-512 unit shared per 3 cores, HWTD steered.** Gain: about 0.13 mm² per core saved versus a private unit (est., 0.20 mm² per full unit). Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
+- **T3 KEPT. L2 on the 06E base die.** Gain: about 0.35 mm² per core off the 04A logic die (est.). Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
 - The narrow 4-wide core is V1's own spec, so its IPC trade-off is not a new cost.
+
+## Revised 9× closure (full-width AVX-512 shared per 3 cores)
+
+Same basis as before: fractions of a 1.7 mm² Skymont-class core (estimates). Lion:Skymont with L2 is about 3.6–4× (sourced range), so SPE must be 0.40–0.44 of Skymont, about 0.68–0.75 mm² in these units.
+
+| Step | Area (mm², est.) | Running total |
+|---|---|---|
+| Skymont-class baseline | | 1.70 |
+| R1 narrow 4-wide core (V1 spec) | −0.50 | 1.20 |
+| T3 L2 to 06E base die | −0.35 | 0.85 |
+| Private full-width AVX-512 (baseline for the saving) | +0.20 | 1.05 |
+| T2 shared per 3 cores (saves 2/3 of 0.20) | −0.13 | 0.92 |
+| Sharing pass, kept items (below) | −0.003 | 0.92 |
+| L1 on base die (option R5, not costed) | −0.10 | 0.82 |
+
+- With R5: 0.82 / 1.7 = **0.48 of Skymont**. Target is 0.40–0.44.
+- Without R5: 0.92 / 1.7 = **0.54 of Skymont**.
+- **Result: 9× does NOT close with full-width AVX-512.** Gap to 0.44 is about 0.06 Skymont-units (about 0.10 mm²), or about 0.17 mm² at 0.40.
+- Reach at 4×: 4 / 0.48 ≈ **8.3 SPE per UHP area**. At 3.6×: 3.6 / 0.48 ≈ **7.5**.
+- Options left (none costed for performance yet): a smaller private branch predictor (IPC cost, not estimated), a shared wide unit per 4 cores (about 0.02 Skymont saved, contention higher), a smaller L1 (cache-size cut). The coordinator decides.
+
+## Sharing pass, with performance impact (Francis rule: drop anything that seriously hurts performance, not just latency)
+
+Impact estimates below are unsourced and are my estimates only.
+
+| Item | Share scope | Area saved per core (est.) | Est. performance impact | Verdict |
+|---|---|---|---|---|
+| L0, 24 KB per core (V1) | Removed (see L0 decision) | 0.031 mm² per cluster, 0.0034 per core (SRAM basis, est.) | see L0 decision | **REMOVED, KEPT** (Francis: "idt SPEs even need it") |
+| Branch predictor tables | Shared per cluster | 0.005–0.01 mm² | Accuracy loss from aliasing. Est. 1–3% IPC on mixed threads. Also a cross-thread side channel | **DROP** |
+| Prefetchers | Shared per cluster | 0.001–0.002 mm² | Throttling cuts coverage. Est. 1–3% on streaming code | **DROP.** Keep private |
+| L2 TLB and page walker | Per cluster | 0.002–0.004 mm² | Walks rare. Est. under 0.5% | **KEEP** |
+| Microcode ROM | Per cluster | about 0.001 mm² | Est. under 0.1%, rare microcoded ops | **KEEP** |
+| FP divider | Inside the shared AVX-512 unit | included in T2 | Divider contention among the three cores. Small, est. under 0.5% | **KEEP**, already in T2 |
+
+Result: the sharing pass keeps about 0.003 mm² per core (negligible). It does not move the 9× result.
+
+## Security note
+
+Shared branch predictor state across threads is a cross-thread side channel. It is dropped on performance grounds here, but it should be recorded as a security reason too.
+
+## L0 decision (Francis, Dec 16: "idt SPEs even need it")
+
+- **KEPT: the SPE core has no L0.** Same as Darkmont. This changes V1: the V1 spec table and pipeline diagram list "L0 24 KB per core". Recorded here as a decided change for the coordinator to carry to Francis, with the V1 wording.
+- **Area.** Removing the 24 KB per core L0 saves about 0.031 mm² per cluster (SRAM basis, 1.3× overhead, est.), or 0.0034 mm² per core.
+- **Cluster L1i growth (to cover the loss, within the saving).** V1's cluster L1 is 128 KB, shared instruction and data. Growing it by 64 KB costs about 0.009 mm² per cluster (est.). That is less than the 0.031 mm² saved, so the 9× budget holds. Net saving about 0.022 mm² per cluster, or 0.0024 per core.
+- **Performance, estimate only.** Instruction fetch now pays L1 hit latency on every fetch instead of the 1-cycle L0. Est. 1–3% on instruction-bound code. Not benchmarked. No loop or uop buffer is added here; that would be a new feature for Francis to decide.
+- **9× result.** The net area change is about 0.002 Skymont-units. The closure result does not move: 0.48 of Skymont with R5, 0.54 without. 9× still does not close with full-width AVX-512 (see Revised 9× closure).

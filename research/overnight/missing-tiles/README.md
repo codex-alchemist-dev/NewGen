@@ -741,3 +741,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r308 (343-FRESH-H1): H1 unchanged at rank 35. New counter-direction paper RoMe (SNU + Meta, Dec 2025) argues whole-row access for LLM decode (+12.5% channels, energy only 0.7-1.9% lower). Proposed refinement: MC picks row grain per request (sectored for random traffic, full-row for AI streams).
 
 - r309 (344-FRESH-PW1): PW1 unchanged at rank 36. No USB PD revision above 240 W; EU laptop USB-C rule (28 Apr 2026) widens the EPR charger pool but adds no aggregation precedent.
+
+- r310 (345-FRESH-B4): B4 unchanged at rank 37. Not on the approved 14A-E roster (only Wi-Fi/BT front end + Wi-Fi 8). 802.15.4ab approval still unconfirmed; sibling 4ac went to RevCom Apr 2026.

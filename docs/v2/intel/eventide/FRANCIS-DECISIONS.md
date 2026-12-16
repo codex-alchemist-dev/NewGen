@@ -113,3 +113,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Post-lock 04A: device-level security, zero-cost additions (Dec 16 20:07 PH, card go-ahead).** Fault detection at 0.25 V on the approved glitch, laser and EM sensors, alarms to the security tile, back-gate re-centring after a glitch. Power side channel hidden by regulators and thick rails. Anything needing area is listed as awaiting Francis. Documented in `docs/v2/intel/nodes/04A/SECURITY.md`.
 
 - **Post-lock 04A: soft-error handling (Dec 16 20:36 PH, card pick).** ECC and scrub on memories, upset counters to HWTD telemetry, DICE-style hardened latches only at HWTD director state, regulator control and clock/PLL control. Ferroelectric NV flops stay 06E only. Documented in `docs/v2/intel/nodes/04A/RELIABILITY.md`.
+
+## Dec 16 20:42 PH: operating range −40 to 125 °C, auto grade, all four nodes (Francis card, relayed by coordinator)
+
+- **Operating range for all four nodes, FOveros 2.0 included: −40 to 125 °C junction, auto grade.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N9. The photonic layer's BTO, comb, athermal ring and Sb₂Se₃ trim parts are listed as open in docs/v2/intel/foveros-2/OPERATING-RANGE.md. The older 0 to 105 °C lines are not yet updated.

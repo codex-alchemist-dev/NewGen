@@ -15,12 +15,12 @@ This is overnight research, not V2. It adds up every peak bandwidth V1 states th
 | ZAM ↔ MC ↔ tiles | "5–6 TB/s effective" (hub, ZAM, Elementalist) | 40–48 |
 | E1080 ↔ E1080 | "3.2 TB/s bisection" (Elementalist) | 25.6 |
 | Display engine out | "≈4.7 Tbps" stated; 18.1 Tbps if 16K@1200 Hz × 96 bit is uncompressed (DERIVED-NUMBERS) | 4.7–18.1 |
-| I/O tile | TB6 240 Gbps boost (port count not stated), PCIe 6.0 ×4 ~24 GB/s, USB4 80 Gbps | ~0.5–1.2 |
+| I/O tile | 4 × TB6 at 240 Gbps boost + 2 × PCIe 6.0 ×4 (see [IO-LINK](IO-LINK.md)) | ~1.5 |
 | Killer S1 | "Up to 11.5 Gbps combined" (×2 on dual-S1 SKUs) | 0.01–0.02 |
 | CPU ↔ Kache, GPU ↔ Kache | **not stated anywhere in V1** | ? |
-| **Total stated** | | **≈ 71–93 Tbps** |
+| **Total stated** | | **≈ 72–94 Tbps** |
 
-- **V1's stated flows fill only about 16–21% of 448 Tbps.** At 0.08 pJ/bit that is about **5.7–7.4 W**.
+- **V1's stated flows fill only about 16–21% of 448 Tbps.** At 0.08 pJ/bit that is about **5.8–7.5 W**.
 - **The headroom has no stated owner.** The biggest flow in a Kache-centred chip, cores and GPUs to Kache Kore, has no V1 bandwidth. Kache traffic is the natural candidate for the remaining ~355 Tbps, but V1 never says so. It is listed as an open item, not a conclusion.
 
 ## 3. Context: the V2 inputs already exceed 448 Tbps

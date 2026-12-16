@@ -445,3 +445,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Qualcomm US 11,625,064 B2 (granted 11 Apr 2023), sleep-clock-edge global counter sync in a chiplet system: https://patents.google.com/patent/US11625064 (fetched; skew <=2 XO cycles, some <1 cycle ~52 ns; purpose: chiplet timestamps + debug traces). G.
 - Tile-tech dossier 20-foveros-2-fabric.md F3 Comb Clock (PROPOSED, medium) - read-only.
 - v2-docs foveros-2/*.md: 0 timestamp hits (read-only git show).
+
+## r157 A3+MF1 second pass
+- SemiEngineering, "Silent Data Errors Redefine Test Coverage And Fleet Maintenance Strategies" (10 Sep 2026): https://semiengineering.com/silent-data-errors-redefine-test-coverage-and-fleet-maintenance-strategies/ (fetched; ~1/1000 servers, 80 % time-0 escapes, Intel 1.2 M CPUs: 5 % of tests catch ~50 %, >70 % caught by one test). G.

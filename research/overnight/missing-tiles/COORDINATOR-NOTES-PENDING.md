@@ -120,3 +120,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r155 ST4+ST5 second pass: kept 0.9. Cite SP 800-88 Rev. 2 (not Rev. 1): CE-as-Purge requires encryption from first write (ST4 on from provisioning), zeroizing every key incl. wrapping/derivation and escrow copies, FIPS 140 for federal claims. Rambus ICE 50 Gbps-2 Tbps -> 1 engine covers X9 384 Gb/s.
 
 - r156 DBG1 second pass: kept 0.9. CORRECTION: the global timestamp domain is tile-tech F3 Comb Clock = PROPOSED (medium), not kept; rank_all status text fixed. Precedent Qualcomm US 11,625,064 chiplet counter sync ~52 ns: fine for Jank Ledger (us); cross-tile ns ordering needs F3 or two-way per-link offset calibration on the deterministic 2.6-2.9 ns hops.
+
+- r157 A3+MF1 second pass: kept 0.9. Fleet data (SemiEngineering Sep 2026): SDE ~100-1,000 DPPM, 80 % time-0 escapes, Intel 1.2 M CPUs: >70 % of defects caught by exactly one test. MF1 cadence -> front-loaded early-life campaign (full rotated seed set over first 2-4 weeks, idle/on-charger), then ~1 scan/core/day; seed rotation mandatory.

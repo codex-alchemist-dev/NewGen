@@ -343,3 +343,6 @@ NIST SP 800-88 Rev. 2 keeps crypto-erase as Purge, with conditions: encrypted fr
 
 ### r156 DBG1 second pass
 Wording fix: DBG1's global time base comes from tile-tech F3 "Comb Clock", which is proposed, not kept. The rank status text is corrected; the value is unaffected. Precedent: Qualcomm syncs chiplet debug timestamps to ~52 ns (patent US 11,625,064), which is 20x+ better than the µs that frame-level jank capture needs. Ordering events across tiles at ns scale needs F3 or two-way link calibration. Stays 0.9, rank 7. See round156/.
+
+### r157 A3+MF1 second pass
+New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,000 servers, and 80 % are time-zero escapes. In Intel's study of 1.2 M CPUs, >70 % of defects were caught by exactly one test. MF1's cadence is reshaped: a dense early-life campaign with rotated seeds over the first 2-4 weeks, then a taper to ~1 scan per core per day for aging. Seed rotation becomes mandatory. Stays 0.9, rank 9. See round157/.

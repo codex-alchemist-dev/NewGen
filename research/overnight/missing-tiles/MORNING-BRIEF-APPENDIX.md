@@ -983,3 +983,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 270 (freshness pass, B1)
 - No newer ChkTag spec or silicon found than Intel's Apr 2026 LAM series (4-bit tags). B1 unchanged at rank 1. See round270/302-FRESH-B1.md.
+
+## Round 271 (freshness pass, TH2)
+- Nothing newer than the ISSCC 2026 0.05 °C on-chip sensor. TH2 unchanged at rank 2. See round271/303-FRESH-TH2.md.

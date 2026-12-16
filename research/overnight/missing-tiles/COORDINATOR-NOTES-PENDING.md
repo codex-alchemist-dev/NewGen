@@ -349,3 +349,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r269: FRANCIS-QUESTIONS.md written (top-level file in missing-tiles/): 5 grouped questions with options + proposed picks, and pointers to round37/47, round149/154, round176/182 lists. Ready to turn into decision cards if the coordinator wants.
 
 - r270: freshness pass started (top 10, one per round). B1: nothing newer than Apr 2026; unchanged.
+
+- r271: TH2 freshness: nothing newer than ISSCC 2026 sensor; unchanged.

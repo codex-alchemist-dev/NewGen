@@ -31,3 +31,5 @@ Labels: G grounded (source checked), A assumption, S speculative. D1 audited in 
 
 ## 5. Ranking
 Kept at **0.80** (rank 42). Precedent removes risk on the colour half but also removes novelty; the AI scaler half stays A. No change to rank_all.py.
+
+> **Update (round 189):** Sony 2026 BRAVIA "XR processing" upscales "older sources to near-4K quality" next to True RGB (per-primary) backlights. That gives the display-side AI-scaler half a NewGen-lineage precedent. No re-rank. See round189/199-DSP3-SECOND-PASS.md.

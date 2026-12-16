@@ -573,3 +573,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r188 (B4)
 - BusinessWire, FiRa Consortium 802.15.4ab specification update (Oct 21 2025), https://www.businesswire.com/news/home/20251021063989/en. Fetched (stored copy Oct 31 2026). Used: "forthcoming", "backward compatibility", "sensing capabilities".
 - FiRa release PDF (Sep 2025), https://www.firaconsortium.org/sites/default/files/2025-09/FiRa%20IEEE%20802.15.4ab%20Release%20-%20Final.pdf. Fetched. Same wording; it has no date in the body.
+
+## r189 (DSP3)
+- B&H Explora, "Sony's 2026 BRAVIA TVs & TRIO Soundbar Deliver True RGB & Immersive Sound", https://www.bhphotovideo.com/explora/node/128291. Fetched (stored copy, undated). Used: "upscale older sources to near-4K quality"; True RGB independent R/G/B LEDs. Retailer source, so treat as marketing.

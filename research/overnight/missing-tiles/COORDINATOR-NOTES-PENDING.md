@@ -184,3 +184,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r187 PW1: re-framed as dock-side dual-TB6 aggregation (V1 already requires a power-delivery dock). No re-rank. The input standard is still Francis's call.
 
 - r188 B4: FiRa confirms 4ab layers on 4z (backward compatible), so U1's 4z-first rule is grounded. No re-rank.
+
+- r189 DSP3: Sony BRAVIA XR lineage for the display-side scaler. No re-rank. Overlap with DS1/DS2 and the 2DKR overlay pipes is still open.

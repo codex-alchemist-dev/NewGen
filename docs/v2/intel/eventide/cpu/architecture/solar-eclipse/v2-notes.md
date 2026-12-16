@@ -20,6 +20,7 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
 - **Cache sizes at V1 values (Francis, Dec 16).** L0 96 KB, L1 256 KB, L2 4 MB unchanged.
 - **L0 read path gets Frame-Time Lanes (Francis, Dec 17).** About 6% area on those paths. The L0 read is on the V8 burst path. Source: caches/l0/ROUND3.md, H2.
 - **Hot-trace store across taken branches, hot paths only (Francis, Dec 17).** Applies to UHP. Source: caches/l0/ROUND2.md, Q2.
+- **Eclipse Syzygy: one shared internal state format for Lunar and Solar (Francis, Dec 16).** Both cores use the same format for decoded µops, predictor history, value-prediction confidence and hot L0 traces. A thread's state migrates with it on HWTD promotion or demotion, so a V8 burst starts warm. Francis framed it as a shared feature, not secret sauce. Mirrors the Lunar Eclipse notes; the Lunar entry is not yet on v2-docs, so this entry follows the coordinator's relay.
 - **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
 ## Proposed: timing and power (awaiting coordinator physics check)

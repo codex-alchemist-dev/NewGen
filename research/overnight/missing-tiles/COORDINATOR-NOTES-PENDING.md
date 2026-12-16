@@ -174,3 +174,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r182 PW3+PW4: corrected r125's "all app-triggered" claim with OPPO all-scenario and ROG Ally. PW3's predictive skin-budget split is still unshipped. No re-rank.
 
 - r183 AUD3: Android haptic-in-audio channels (HAPTIC_A|B) ground the Klangkerne TDM haptic slot. No re-rank. Windows path unchecked.
+
+- r184 P3: Intel NPU is already multi-context (temporal, A). The Linux 7.1 anti-DoS caps argue for hardware partitions. No re-rank.

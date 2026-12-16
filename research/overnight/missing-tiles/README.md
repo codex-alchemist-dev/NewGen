@@ -454,3 +454,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r182 PW3+PW4 second pass:** Bypass is no longer only app-triggered. OPPO/OnePlus all-scenario bypass (ColorOS 16) and ROG Ally plugged-in bypass + 24 h Instant Full-Charge exist (both NewGen lineage). None is load-predicted, so PW3 survives with a narrower novelty claim. No re-rank. (round182/189)
 
 - **r183:** Summary of r180-r182 (round183/190). **B6=AUD3 second pass:** AOSP already carries haptics as extra audio channels (HAPTIC_A|B), so Klangkerne only needs a sample-locked TDM pass-through to the driver IC. Open item moves A to G. No re-rank. (round183/191)
+
+- **r184 P3 second pass:** Intel's ivpu NPU driver already runs 128 contexts / 255 doorbells, and Linux 7.1 caps users at 64/127 to stop "NPU denial of service" (Phoronix Mar 2026). P3's spatial partitions would make that anti-starvation a hardware guarantee. No re-rank. (round184/192)

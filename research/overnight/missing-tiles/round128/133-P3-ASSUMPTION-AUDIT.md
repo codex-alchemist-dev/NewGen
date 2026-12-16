@@ -39,3 +39,5 @@ Kept at **1.07** (rank 36). XDNA confirms both the mechanism and the near-zero a
 1. An HNPU V2 thread (when Francis starts one) defines a column structure. Open.
 2. The HWTD exposes partition bind/merge as a scheduling primitive. S.
 3. OS NPU stacks accept multiple concurrent contexts (XDNA's driver already does). G.
+
+> **Update (round 184):** Intel ivpu is already multi-context (128 contexts / 255 doorbells; Linux 7.1 caps non-root at 64/127 to stop "NPU denial of service", Phoronix Mar 2026). Item 3 is G for Intel too. Spatial partitions give hardware anti-starvation. No re-rank. See round184/192-P3-SECOND-PASS.md.

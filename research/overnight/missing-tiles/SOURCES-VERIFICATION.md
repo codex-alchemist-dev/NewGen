@@ -553,3 +553,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r183 (B6=AUD3)
 - AOSP, "UX foundation for haptic framework", https://source.android.com/docs/core/interaction/haptics/haptics-ux-foundation. Fetched (stored copy Dec 12 2026). Used: haptic channels as extra audio channels, HAPTIC_A|B, Vibrator HAL external control, 150 Hz / 300 Hz / Q 8 and 4.
 - Android HapticGenerator reference page. Fetched, but only navigation came back, so it is not used.
+
+## r184 (P3)
+- Phoronix, "Linux 7.1 To Prevent Intel NPUs From Being Exhausted By Single Programs" (Mar 5 2026), https://phoronix.com/news/intel-npu-restrictions-linux-71. Fetched. Used: 64/127 non-root, 128/255 root, and the DoS rationale. No HWS or preemption detail.

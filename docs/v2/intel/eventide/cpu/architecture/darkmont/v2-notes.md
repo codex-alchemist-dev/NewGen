@@ -85,7 +85,7 @@ Coordinator asked to check V1 Thread Director first. Found in V1 (Intel/Eventide
 
 So a compile-burst wake-ahead is V1 behaviour. Nothing new is added here.
 
-One V1 conflict to flag: V1 Thread Director routes compilation to "DP and SPE fan out across the compile; UHP takes the linker's critical path". The kept Elementalist V2 decision moves shader compile to Darkmont. That is a change to a V1 routing line, not an addition, and the coordinator should carry it to Francis.
+Complementary, not a conflict: V1 Thread Director routes software builds ("DP and SPE fan out across the compile; UHP takes the linker's critical path"), meaning compiler plus linker. The kept Elementalist V2 item is a separate HWTD job class for GPU shader compiles, steered to Darkmont. Both stand. No Francis item needed (coordinator ruling, Dec 16).
 
 
 ## Considered and not proposed

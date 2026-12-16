@@ -93,6 +93,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | SKU tooltips | `skus/tooltip-check.md` | 16 shared tooltips × rows: generic tips on "Not present" rows, 8 row/tip mismatches, Wi-Fi tip says 5G everywhere, SoRT ladder (Core 500 ×1 < phones ×2) |
 | Capability cards | `skus/capability-cards-check.md` | 51 cards: 38 fixed-text on all 107 (8 name hardware the family lacks), 12 Xeon-only; vPro/AMT/SIPP/VMD on phones (Q69); AMX/TSX placement |
 | Row coverage | `skus/row-coverage.md` | 192 SKU row names vs dossiers; remaining rows checked; DID-1 GPU Device IDs keyed by tier+tiles (U7 E980 = X7 E1080 ID) |
+| Per-family index | `families/family-question-index.md` | every open question, brief and ID tonight's passes raised, grouped by family |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

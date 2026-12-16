@@ -150,6 +150,16 @@ These are the coordinator's targets for the 10 GHz V8 burst on UHP. They are not
 - **Full L0:** 0.08 to 0.10 ns, one cycle at 10 GHz.
 - **Effective fetch bubble:** 0 cycles, from S1 (address-ahead read) plus pipelining.
 
+## UHE L0 target (decided, Francis, Dec 17)
+
+- **Target:** L0 hit latency 0.5 ns on UHE.
+- **What it means.** One cycle up to 2 GHz. That covers the coordinator's estimated 1.6 to 2.5 GHz perf-per-watt sweet spot. At the V1 4.8 GHz max turbo, 0.5 ns is about 2.4 cycles, so the hit is about 3 cycles there.
+- **V1 clock figures (checked).** V1 Lunar Eclipse gives "4.8 GHz Max Turbo" and a base of 1.6 GHz. The 4.8 GHz is the non-burst ceiling; UHE has no V8 burst in V1.
+- **How it is reached (coordinator).** Banking, way prediction (Q3), low-swing bitlines (Q7) and early tag match (S6). No power-hungry items (S1, S3, S5, S9 stay off UHE).
+- **Power.** The UHE path adds no power-hungry items, so the target costs no extra energy per fetch.
+- **Estimate status.** The 1.6 to 2.5 GHz sweet-spot range is a coordinator estimate, not a V1 figure.
+- **Name candidate (not decided).** "HyperSpeed" is a name Francis likes for the L0. It is a candidate only.
+
 ## Carried from earlier rounds
 
 - Round 1: steer-line L0, clean-copy repair (decided), cluster-banked L0.

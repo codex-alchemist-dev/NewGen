@@ -304,3 +304,10 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Semiconductor Engineering, Chiplet Interfaces Embrace Failures: https://semiengineering.com/chiplet-interfaces-embrace-failures/ (fetched: UCIe/HBM spare lanes, e-fuse repair, BIST)
 - Intel Xeon 6 RAS Technical Paper: https://cdrdv2-public.intel.com/825951/Intel%20Xeon%206%20RAS%20Technical%20Paper%20June%2028%202024.pdf (title only)
 - V1: SKU/X9-599HKX Run Sure "machine-check recovery, memory mirroring, and rank-sparing"; hub "inline ECC"; no scrub/poison/row hammer
+
+## Round 131 (B4=U1+T1+F1)
+- IEEE 802.15 TG4ab: https://grouper.ieee.org/groups/802/15/pub/TG4ab.html (fetched: scope ranging, sensing, narrowband assist)
+- IEEE P802.15.4ab PAR extension (2025): https://mentor.ieee.org/802.15/dcn/25/15-25-0378-00-0000-p802-15-4ab-par-extension.pdf (title only)
+- MacRumors, Apple's latest Macs and iPads have hidden Thread radio (Jun 2024): https://www.macrumors.com/2024/06/05/hidden-thread-macs-ipads/ (fetched)
+- MacRumors, Apple adds Thread to iPhone 15 Pro: https://www.macrumors.com/2023/09/12/iphone-15-pro-thread-support (title only)
+- V1: S1 "Wi-Fi 7, Bluetooth 6.2 and 5G cellular with SONAR presence sensing"; no UWB/NFC/Thread

@@ -87,3 +87,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 19:46 PH: post-lock change, replaceable light tile (Francis card, relayed by coordinator)
 
 - **30-year life by twins at choke points and replaceable edge tiles, at no runtime cost.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N7. Parts: an unpowered third comb on the cooled edge, a spare fibre position per off-package attach, and comb lasers on a service-replaceable light tile that couples across a small gap. Reliability budget: chip-wide 3.8 FIT, FOveros 2.0 share 0.6 FIT. Floorplan not redesigned.
+
+## Dec 16 20:07 PH: security additions, zero-cost only (Francis go-ahead, relayed by coordinator)
+
+- **Optical tapping is not a practical attack: light stays in on-package waveguides, and the coherent receiver needs the comb's phase reference to decode.** Tamper sensing uses the receivers' existing power and BER monitors, which already report to HWTD, so a tap shows up as a sudden loss or BER rise and alerts the security tile. No new hardware. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N8. Written up in docs/v2/intel/foveros-2/SECURITY.md, with items that would need area or cost listed as awaiting Francis.

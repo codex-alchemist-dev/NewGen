@@ -66,8 +66,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 These are V1 values that disagree with other V1 pages or with decided items. Nothing here is a V2 decision; Francis decides which value stands.
 
-- **Max turbo:** the Solar Eclipse page says 6.0 GHz; the i9 597T and Core i-500 SKU pages say 5.2 GHz.
-- **V8 HyperBOOST clock:** the page says 10 GHz; the SKU pages (i9 597T and Core i-500) say 8.6 GHz. Coordinator direction (Dec 16): 10 GHz is the V1 figure, so the SKU lines should read 10 GHz. This PR changes notes only; the V1 SKU pages are not edited here, pending Francis.
+- **Max turbo and HyperBOOST are per-SKU ladders, not conflicts (Francis, Dec 16).** The i-500 SKU pages run from 5.2 GHz (i9 597T, i3 537T) to 5.9 GHz for UHP max turbo, and from 8.6 GHz to 9.9 GHz for HyperBOOST. The page's 10 GHz ceiling belongs to the top SKUs; lower-end SKUs such as the i9 597T do not get 10 GHz. The page's 6.0 GHz sits 0.1 GHz above the top SKU turbo step; flagged for Francis to confirm.
 - **Voltage floor:** the page says 0.35 V minimum; Francis decided a 0.25 V headline with a 0.25/0.30/0.35 V Vmin ladder on 04A.
 - **Thermal conductivity:** the page says GaNSi peak 850 W/m·K and also "3× that of conventional silicon". These do not agree (3× silicon is about 450 W/m·K, against about 150 W/m·K for silicon). Needs a source.
 - **Cache wording:** the page says "four-tier cache hierarchy" and then lists five levels (L0, L1, L2, L3, bLLC).

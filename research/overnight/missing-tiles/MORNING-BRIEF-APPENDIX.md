@@ -616,3 +616,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 128 (P3, round128/133): V1 HWTD already schedules the HNPU but has no spatial partitions. AMD XDNA kernel docs ground column partitions with per-partition PASID (16 contexts on Strix Point) and mixed spatial+temporal binding. New part = HWTD owns bind/merge. Value 1.07 kept.
 
 - Round 129 (H1, round129/134): V1 has no ZAM row/activation detail. NVIDIA FGDRAM (2x energy vs HBM2 via smaller effective rows) grounds the mechanism; the ~36 W at 20 TB/s estimate holds on A shares. New risk: the kept 1.2 pJ/bit may already include fine-grained activation (double count). Value 1.07 kept.
+
+- Round 130 (R1-R7, round130/135): V1 has inline ECC everywhere and Run Sure on Xeon only. HBM3 (on-die ECC, ECS scrub, RFM) and UCIe spare lanes make this bundle baseline practice. Gap found: no row-hammer protection for ZAM in V1 or the bundle, so R8 (RFM/PRAC-class) is proposed inside it. Value 1.05 kept.

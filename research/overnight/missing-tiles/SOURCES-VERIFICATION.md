@@ -298,3 +298,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Half-DRAM (ISCA 2014): https://computer.org/csdl/proceedings-article/isca/2014/06853217/12OmNzRZq3G (title only)
 - Subchannels (HPCA 2017): https://www.cs.utexas.edu/users/skeckler/pubs/HPCA_2017_Subchannels.pdf (title only)
 - V1: no ZAM row/bank/activation detail; only photonic pJ/bit figures
+
+## Round 130 (R1-R7)
+- Synopsys, What Designers Need to Know About HBM3: https://www.synopsys.com/designware-ip/technical-bulletin/hbm3-ip-dwtb.html (fetched: mandatory on-die ECC 272+32, ECS in self-refresh, RFM/ARFM row hammer)
+- Semiconductor Engineering, Chiplet Interfaces Embrace Failures: https://semiengineering.com/chiplet-interfaces-embrace-failures/ (fetched: UCIe/HBM spare lanes, e-fuse repair, BIST)
+- Intel Xeon 6 RAS Technical Paper: https://cdrdv2-public.intel.com/825951/Intel%20Xeon%206%20RAS%20Technical%20Paper%20June%2028%202024.pdf (title only)
+- V1: SKU/X9-599HKX Run Sure "machine-check recovery, memory mirroring, and rank-sparing"; hub "inline ECC"; no scrub/poison/row hammer

@@ -16,10 +16,12 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
 ## Kept
 
 - **8-wide decode as 4×2 clusters.** Shortest timing paths for the 10 GHz burst and four taken-branch steers per clock.
-- **V8 HyperBOOST 10 GHz is a Solar Eclipse innovation.** 04A gives headroom only (Dirac-source cells, Frame-Time Lanes, clock mesh, heat channels).
+- **10 GHz V8 HyperBOOST is V1 content** (Solar Eclipse page, "10 GHz. All 8."). Not a V2 item. V2 work below (P1/P2, droop and wire items) is what makes the V1 10 GHz hold. 04A gives headroom (Dirac-source cells, Frame-Time Lanes, clock mesh, heat channels).
 - **Cache sizes at V1 values (Francis, Dec 16).** L0 96 KB, L1 256 KB, L2 4 MB unchanged.
 
 ## Proposed: timing and power (awaiting coordinator physics check)
+
+These items are the V2 work that makes the V1 10 GHz burst hold on 04A (Francis, Dec 16: 10 GHz is V1).
 
 Each item states its cost. Items with a cost are flagged so the coordinator can decide.
 
@@ -65,7 +67,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 These are V1 values that disagree with other V1 pages or with decided items. Nothing here is a V2 decision; Francis decides which value stands.
 
 - **Max turbo:** the Solar Eclipse page says 6.0 GHz; the i9 597T and Core i-500 SKU pages say 5.2 GHz.
-- **V8 HyperBOOST clock:** the page says 10 GHz; the SKU pages say 8.6 GHz.
+- **V8 HyperBOOST clock:** the page says 10 GHz; the SKU pages (i9 597T and Core i-500) say 8.6 GHz. Coordinator direction (Dec 16): 10 GHz is the V1 figure, so the SKU lines should read 10 GHz. This PR changes notes only; the V1 SKU pages are not edited here, pending Francis.
 - **Voltage floor:** the page says 0.35 V minimum; Francis decided a 0.25 V headline with a 0.25/0.30/0.35 V Vmin ladder on 04A.
 - **Thermal conductivity:** the page says GaNSi peak 850 W/m·K and also "3× that of conventional silicon". These do not agree (3× silicon is about 450 W/m·K, against about 150 W/m·K for silicon). Needs a source.
 - **Cache wording:** the page says "four-tier cache hierarchy" and then lists five levels (L0, L1, L2, L3, bLLC).

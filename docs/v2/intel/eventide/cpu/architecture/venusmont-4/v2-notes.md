@@ -506,6 +506,9 @@ Lid-to-coolant budget (Tj 105 °C, coolant 35 °C, both assumptions):
 | P_core 0.3 W | ≈2.5 W/mm² | ≈0.5–1.8 K | ≈0.6 K | ≈26 K·mm²/W (0.26 K·cm²/W) |
 | P_core 1.0 W | ≈8.3 W/mm² | ≈1.6–6 K | ≈1.8 K | ≈7.8 K·mm²/W (0.078 K·cm²/W) |
 
-Reference for embedded microfluidics: van Erp et al., "Co-designing electronics with microfluidics for more sustainable cooling", Nature 585, 211–216 (2020) (EPFL). The coordinator's figures are 1.7 kW/cm² at ≈60 K rise, i.e. ≈0.035 K·cm²/W. These numbers are as cited by the coordinator; the full text was not checked in this entry, so they are to be verified against the paper.
+Reference for embedded microfluidics: van Erp, R., Soleimanzadeh, R., Nela, L. et al., "Co-designing electronics with microfluidics for more sustainable cooling", *Nature* 585, 211–216 (2020), https://doi.org/10.1038/s41586-020-2666-1.
+- Abstract: "heat fluxes exceeding 1.7 kilowatts per square centimetre can be extracted" (checked, abstract text).
+- Temperature rise: "a maximum surface temperature rise of 60 K" is in the Extended Data Fig. 6 caption, not the abstract (checked).
+- Implied: 60 K ÷ 1.7 kW/cm² ≈ 0.035 K·cm²/W. The paper's rise is a maximum surface value, so it is a reference point, not a like-for-like match to the lid-to-coolant budget above.
 
 Read-out: at ≈0.035 K·cm²/W demonstrated (cited), the 1.0 W case (0.078 K·cm²/W required) closes with margin. The 0.3 W case closes easily. Microfluidic cooling inside the logic tiers is therefore a sufficient option, not only a fallback. Still not sized: the lid-to-coolant path itself, the bond thermal-boundary resistance, and the coolant temperature.

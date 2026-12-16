@@ -1,0 +1,114 @@
+---
+name: 04a-electrical
+description: 04A device and interconnect electrical figures (Ion, Ioff, SS, Rc, wire/via R, IR droop) with Vdd, temperature and provenance
+---
+
+# 04A electrical sheet
+
+**Status:** Post-lock change (Francis card, Dec 16 19:27 PH) applied: dual-Vt plus dynamic back gate. Merged into v2-docs with coordinator OK.
+**Working script:** `electrical-calc.py` (same folder). Re-run it to reproduce every computed figure.
+
+## Summary (product voice)
+
+04A carries its current at very low voltage. Its device runs at a 0.25 V floor with a 0.30 V and 0.35 V ladder, and it holds a per-island droop budget that a 0.7 V node cannot match in relative terms. The device stacks three 2D sheets with antimony contacts behind a contact gate, and it draws its power from a diamond-spread backside network. The headline current figures are computed from the stack and anchored to published 2D results. Two numbers are not yet met: off-state leakage at the 1 pA/µm target, and the relative droop budget. Both are stated below with what would close them.
+
+## Provenance key
+
+- **S** = sourced: taken from a cited paper or from the docs.
+- **C** = computed here from the model in `electrical-calc.py`.
+- **A** = assumed: a design choice or model parameter not yet measured.
+
+## Conditions
+
+- Ion and Ieff: 25 °C, stated Vdd.
+- Ioff: 25 °C, Vgs = 0, stated Vdd. An 85 °C value is in the last section.
+- SS: 25 °C.
+
+## Device figures
+
+| Quantity | Vdd / condition | Value | Tag | Working / source |
+|---|---|---|---|---|
+| Ion, intrinsic (3-sheet, per µm footprint) | 1.0 V | 1025 µA/µm | C | 410 µA/µm single-sheet MoS₂ (TSMC IEDM 2022, S) × 2.5 for 3 sheets (A) |
+| Ion, intrinsic | 0.70 V | 582 µA/µm | C | α-power model, Vt 0.15 V, α 1.3 (A) |
+| Ion, intrinsic | 0.35 V | 156 µA/µm | C | same model |
+| Ion, intrinsic | 0.30 V | 108 µA/µm | C | same model |
+| Ion, intrinsic | 0.25 V | 64 µA/µm | C | same model |
+| Ieff (after contact R, Rc 42 Ω·µm) | 1.0 V | 992 µA/µm | C | series-R loss 3.3% |
+| Ieff | 0.70 V | 565 µA/µm | C | loss 2.9% |
+| Ieff | 0.35 V | 153 µA/µm | C | loss 2.1% |
+| Ieff | 0.30 V | 105 µA/µm | C | loss 2.0% |
+| Ieff | 0.25 V | 62 µA/µm | C | loss 1.7% |
+| Ioff (Vt 0.15 V, SS 40 mV/dec) | 0.25 V | ~178 pA/µm | C | 1 µA/µm reference at Vt, 3.75 decades (A reference) |
+| Ioff (SS 48 mV/dec, 85 °C-like) | 0.25 V | ~750 pA/µm | C | same method |
+| Ioff target | — | 1 pA/µm | S | roster / ROUND2 ledger line 5 (imec precedent) |
+| SS | 25 °C | 40 mV/dec | A | Dirac-source, simulated on 2D (IEDM 2024 HGr-DSFET, S); measured on CNT only (Qiu 2018, S) |
+| Contact Rc | — | 42 Ω·µm best; 50 Ω·µm planning | S / A | Sb(01-12) on MoS₂ (Li et al., Nature 2023); 209 Ω·µm average (S) |
+| Contact Rc, Cl-doped MoS₂ precedent | — | 0.5 kΩ·µm | S | Yang et al., arXiv 1406.4492 |
+| Ion/Ioff/SS measured for 3-sheet stack | — | not in docs | — | no 3-sheet 2D device demonstrated |
+
+### What the device numbers say
+
+1. **Ioff misses the target.** With Vt 0.15 V and SS 40 mV/dec, Ioff at 25 °C is about 180 pA/µm, roughly 180× above the 1 pA/µm target. Reaching 1 pA/µm at 40 mV/dec needs Vt ≈ 0.24 V (six decades). At 0.25 V that leaves only 10 mV of overdrive, so the 0.25 V floor and the leakage target conflict unless the reference current or SS changes. Two options for the coordinator: keep 1 pA/µm and accept a higher floor (about 0.30 V at Vt 0.24 V), or relax Ioff to a sub-nA level for the 0.25 V rung.
+2. **Ieff is contact-limited only weakly.** At Rc 42 Ω·µm the series loss is under 3.5% across the ladder, so the contact gate is not the limit on drive. Rc 50 Ω·µm changes Ieff by under 0.5%.
+3. **Drive at 0.25 V is low in absolute terms.** About 62 µA/µm. Dense logic at this drive needs wide fins or more sheets to match a 0.7 V node's current.
+
+## Post-lock change: dual-Vt and dynamic back gate (Dec 16)
+
+Francis approved on a card (Dec 16, 19:27 PH) a two-flavour threshold scheme with a dynamic back-gate bias. HWTD steers the bias per island through the shared Island Sense Mesh. The headline stays 0.25 V.
+
+| Item | Value | Tag | Working / source |
+|---|---|---|---|
+| LVT flavour, Vt | ≈ 0.15 V | A | drive flavour for hot and critical paths; 62 µA/µm Ieff at 0.25 V (C) |
+| HVT flavour, Vt | ≈ 0.24 V | C | Vt for 1 pA/µm at SS 40 mV/dec (six decades from the 1 µA/µm reference) |
+| Vt shift LVT→HVT | 0.09 V | C | 0.24 − 0.15 |
+| Top gate EOT / C_tg | 0.6 nm / 5.8 µF/cm² | S / C | CFET-2D §4a |
+| Back gate EOT / C_bg | 1.0 nm / 3.5 µF/cm² | A / C | back dielectric assumed; coordinator note ~1 nm |
+| Back-gate swing for 0.09 V, ideal (C_q → ∞) | 0.15 V | C | ΔV_bg = ΔV_t · C_tg / C_bg |
+| Back-gate swing, with channel quantum capacitance C_q = 3 / 5 / 8 / 12 µF/cm² | 0.32 / 0.37 / 0.45 / 0.55 V | C | ΔV_t = ΔV_bg · C_bg / (C_tg + C_bg + C_q) |
+| Back-gate energy per µm² per swing | 0.39 fJ (0.15 V), 2.4 fJ (0.37 V) | C | ½·C_bg·V² |
+
+**Reading.** The ideal 0.15 V swing needs quantum capacitance to be negligible. MoS₂ quantum capacitance is not negligible near threshold, so the realistic swing is 0.3–0.5 V and the design must budget for it. C_q is assumed here, not measured. Back-gate dielectric EOT is assumed.
+
+**Precedent (sourced, read status stated).** Dual-gate 2D FET back-gate threshold tuning: PMC8235638, "Effect of Back-Gate Voltage on the High-Frequency Performance of Dual-Gate MoS₂ Transistors". Read status: **unread**, seen in search results only. Quantum-capacitance limit: arXiv 1801.10345, "Band tail interface states and quantum capacitance in a monolayer MoS₂ FET". Read status: **unread**, seen in search results only. Both need reading before the swing figure is treated as sourced.
+
+## Interconnect figures
+
+| Quantity | Condition | Value | Tag | Source / working |
+|---|---|---|---|---|
+| Local metal M0 resistance | 16 nm pitch | 656 Ω/µm | S | imec, ROUND2 row 39; 40% of structures met target |
+| Implied M0 effective ρ | 8 × 16 nm line | ~84 µΩ·cm | C | from 656 Ω/µm |
+| Backside power rail (100 × 100 nm) | ρ 40 µΩ·cm | 40 Ω/µm | C | ρ assumed (A) |
+| Backside power rail (150 × 150 nm) | ρ 40 µΩ·cm | 17.8 Ω/µm | C | same |
+| Backside power rail (200 × 200 nm) | ρ 40 µΩ·cm | 10.0 Ω/µm | C | same |
+| Global metal R | — | not in docs | — | no 04A global-layer figure |
+| Backside via R | — | not in docs | — | no figure |
+| Ru backside | — | not in docs | — | no figure |
+
+Wire and via values for global and via layers are not in the docs and are not invented here. The rail rows use an assumed effective resistivity and only show the scale a backside rail needs.
+
+## IR-droop budget
+
+Relative droop for fixed tile power P and PDN resistance R is **d = P·R / V²**. Equal power and equal R give a relative droop that scales with 1/V².
+
+Reference only: the "2× better than a 0.7 V node" comparison is a coordinator working target, not a spec. Treat the table as a sizing guide.
+
+| Ladder rung | Droop penalty vs 0.7 V node (same P, R) | PDN R must be at most | Equivalent reduction |
+|---|---|---|---|
+| 0.25 V floor | 7.8× | 0.064 × 0.7 V-node R | 15.7× lower |
+| 0.30 V | 5.4× | 0.092 × 0.7 V-node R | 10.9× lower |
+| 0.35 V | 4.0× | 0.125 × 0.7 V-node R | 8.0× lower |
+
+Taking the 0.7 V-node reference as frontside M0 at 656 Ω/µm, the 0.25 V rung needs a PDN of about **42 Ω/µm equivalent**. The backside rails above reach that only with about 100 × 100 nm cross-section at ρ 40 µΩ·cm, which is an assumption and not a demonstrated rail. **Not yet met as a figure.** Closers, in order of expected impact: (1) wider backside rails at the 150–200 nm scale or lower ρ; (2) diamond-spread power taps; (3) the Vmin ladder cutting active islands so P per island falls; (4) per-island on-package regulation (overnight research), which shortens the current path from regulator to island.
+
+## 85 °C note
+
+At 85 °C the subthreshold swing scales with T (about ×1.2) and Vt drops. Using SS 48 mV/dec gives Ioff ≈ 750 pA/µm at 0.25 V, 25 °C-equivalent Vt. An 85 °C Ioff with measured Vt is not in docs.
+
+## Open items
+
+- Measured Vt and α for a 3-sheet 2D stack: not in docs.
+- Global metal and via R, backside via R: not in docs.
+- Ru backside R: not in docs.
+- 85 °C Ioff from a device model: not in docs.
+- Decision needed: the 1 pA/µm target against the 0.25 V floor (see device point 1). Open card with Francis. Options under consideration: dynamic back-gate Vt on the 2D channel via the backside layers, dual-Vt, or a higher floor.
+- Ioff card resolved (Dec 16): dual-Vt plus dynamic back gate. See the post-lock section. Back-gate swing and C_q need a measured source before the figure is final.

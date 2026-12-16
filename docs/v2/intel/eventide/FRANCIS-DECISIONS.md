@@ -58,3 +58,5 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **The comb lasers and modulators sit on a package edge served by the dock cooling path.** Undocked, they rely on normal cooling plus dynamic throttling (AFFINITY). FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N6. Floorplan cross-reference: docs/v2/intel/eventide/packaging/floorplan-x9.md, not redesigned here.
 
 - **Post-lock 04A: Vmin Ladder (roster item 39).** Per-island floor 0.25 → 0.30 → 0.35 V, chosen by Island Sense Mesh; 0.25 V headline. Francis card, Dec 16 19:20 PH (reposted after a misclick). Cross-referenced to 06E's ladder. Exact wording: not recorded in the relay.
+
+- **Post-lock 04A: dual-Vt plus dynamic back gate (Dec 16 19:27 PH, card).** Two threshold flavours (LVT ≈0.15 V for drive, HVT ≈0.24 V for leakage at 1 pA/µm). A back gate in the backside layers moves Vt per island, steered by HWTD through Island Sense Mesh. Headline stays 0.25 V. Logged as roster item 40 and in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.

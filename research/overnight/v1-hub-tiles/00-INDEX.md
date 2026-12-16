@@ -102,6 +102,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 44: [MEDIA-POWER.md](MEDIA-POWER.md) (MFX 0.6–1.2 W believable vs a whole Lunar Lake laptop at ~2.7–2.9 W in video playback (C-grade); 8K120 AV2 at 1.2 W = half of Atom's envelope; IPU 8.5 W camera-pro scale; BionzXR has no power figure).
 - Round 45: [RADIO-AUDIO-POWER.md](RADIO-AUDIO-POWER.md) (Killer S1 idle <50 mW plausible, no active figure in V1 while radiated output alone is 100–200 mW per chain (BE200 guide); GNA 45 mW generous vs sub-mW KWS research; Klangkerne 31/412 mW plausible).
 - Round 46: MORNING-BRIEF gains a one-line-each list of Rounds 37–45.
+- Round 47: [PSM-REFERENCE.md](PSM-REFERENCE.md) (no real security block publishes mm² or W (Titan M2, Pluton, Secure Enclave); fp anchor ≈17.7 mm² on 14A-E vs 41.2 render box; PSM's "platform power management sequencing" makes it a candidate home for the undrawn PMIC/PUNIT; PSM power uncounted in POWER-BUDGET).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

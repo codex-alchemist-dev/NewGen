@@ -87,3 +87,7 @@ The sources pass found no wrong numbers. Round 44's wording "Intel has shown" al
 | PW2 | Intel DrGaN (IEDM 2023) | [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/research-advancements-extend-moore-law.html): "a high-performance, large-scale integrated circuit solution – called “DrGaN” – for power delivery". [eeNews](https://www.eenewseurope.com/en/intel-moves-into-gan-with-high-performance-integrated-48v-driver/): GaN + CMOS "on 300mm silicon", 48 V focus. | verified. Intel gives **no efficiency figure**; round 11's 92 % vs 88 % Si is my assumption (A) and is already labelled so. |
 
 No doc line contradicts these sources, so no fixes are needed. One clarification is recorded: B1 is ChkTag-compatible at the ISA, while storing its tags in the ECC bits is my choice, not part of ChkTag.
+
+## Round 63
+- imec 2T0C IGZO (IEDM 2021): ">10^3 s" retention, ">100 s" at 14 nm, ">10^11" endurance; no tails, temperature or variability on the page. Verified via the imec article.
+- arXiv 2610.16255: retention not measured; spatial correlation "not identifiable". Verified.

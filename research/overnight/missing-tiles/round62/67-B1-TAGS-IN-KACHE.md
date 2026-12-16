@@ -22,3 +22,6 @@ Kache's IGZO gain-cell tiers lose charge over seconds, so their errors come from
 
 ## Net
 B1 fits Kache at zero area on the SRAM tier, and at most +2.8 % on the IGZO tiers. This closes round 61's "3.1 %" point; the figure is lower because the 16 bits ride on a 576-bit line, not a 512-bit one. It is added to Q17 as a sub-point.
+
+
+**Update (round 63):** the retention model shows TEC-QED is also safe on the IGZO tiers, and stronger than per-word SECDED there, given 8-way interleave and row sparing. The +2.8 % IGZO fallback is dropped. See `round63/`.

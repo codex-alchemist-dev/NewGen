@@ -368,3 +368,12 @@ See `round61/66-DOCK-CASE-PACKAGE-LOOP.md`.
 - K6-compressed lines always have room for the tag. GPU/NPU/KV pages run untagged.
 
 See `round62/67-B1-TAGS-IN-KACHE.md`.
+
+## Round 63: IGZO retention vs Kache ECC
+- With the published IGZO 2T0C anchors (imec: >10^3 s; >100 s at 14 nm) and swept tails, a line-wide TEC-QED code beats per-word SECDED on the IGZO tiers too.
+- At σ 0.5 decades and tREF 64 ms, SECDED gives 2.7e-4 uncorrectable lines/h against 3.8e-19 for TEC-QED.
+- Proposed: TEC-QED plus tags on all tiers, so round 62's +2.8 % fallback is dropped. This needs 8-way column interleave and row sparing.
+- Refresh costs about 2.7 mW.
+- Open: if real tails are as wide as σ 0.7, tREF must drop to 16-32 ms.
+
+See `round63/68-IGZO-RETENTION-ECC.md`.

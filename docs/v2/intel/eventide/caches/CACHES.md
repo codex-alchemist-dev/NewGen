@@ -64,14 +64,15 @@ Notes:
 
 ## 5. Remaining conflicts for Francis
 
-- **C6. Kache capacity per SKU.** V1 gives 4 GB bLLC for the family. SKU pages show Kache size as "?". An earlier memory note claims Core 500 has 0.5–3 GB of Kache; that is unverified and not used here. Open: Francis says the slices per family are still to be defined, so this comes later.
+- **C6. Kache capacity per SKU (partly resolved, Dec 16).** The V1 SKU data (`Intel/Eventide/SKU/skus.json`, the SKU truth) gives Kache sizes per family: Core 500 0.5–3 GB, Core i500 1–4 GB, Core Ultra 500 2–4 GB, Xeon 500 3–4 GB, Atom and Atom Ultra none. The "?" on SKU pages is only a tooltip mark. Open: the V2 slices per family and SKU, which Francis will set. Details in `caches/kache-kore/README.md` §4.
+- **V1 inconsistency (recorded, not fixed):** P9-599HF page text mentions Kache, but skus.json has none for it.
 
 ## 6. Open items (not decided)
 
 - Kache slices per family (C6). Later.
 - 04A SRAM cell size: unstated.
 
-- Latency in ns per tier. V1 gives relative classes only.
+- Latency in ns per tier. V1 gives only ~8 ns access and 9 ns X9 round trip. Coordinator estimate: IGZO tiers about 10–14 ns, hot tier at V1 speed.
 - 04A SRAM cell size.
 - Kache capacity per family and SKU (C6).
 

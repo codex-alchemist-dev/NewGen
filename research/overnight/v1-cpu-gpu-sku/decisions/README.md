@@ -15,4 +15,10 @@ One brief per TOP-10 product question. Each lays out what V1 says on every side 
 | 9 | Wi-Fi 7 or 8 | `Q9-wifi8-evidence.md` | Wi-Fi 8 is a reliability/latency generation; Killer S1's own features already aim there |
 | 10 | Kache per tier | `Q10-kache-per-tier-evidence.md` | Architecture: 4 GB, ~8 ns; SKUs: 0.5–4 GB, 9/12 ns; X7 3 GB < U9/I9 4 GB |
 
+## Runners-up
+
+| Topic | Brief | Headline fact |
+|---|---|---|
+| NPU headline + Core Ultra NPUs | `R1-npu-headline-evidence.md` | 256 = HNPU (INT2), 344 = +LPNPU, 352 = +GNA; Core Ultra tops out at 237 with a 20–32 TOPS LPNPU |
+
 New IDs logged while writing these: DK-1..4 (dock context, unused GPU classes), NC-6..10 (spelling and per-row name issues) in INCONSISTENCIES.md.

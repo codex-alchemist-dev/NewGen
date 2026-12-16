@@ -17,7 +17,7 @@ Proposed research, not decided. Francis decides. A = assumption. Script: hot_ref
 
 ## What it means
 1. **With round 88's cell requirement (≥~1,000 s at 25 °C, Ea ≤~0.55 eV), C1 loses at most ~3 % (2.05× → ≥1.99×) even with no hiding.**
-2. **A hiding rule takes that to ~0 (proposed).** C1's KV fills only ~7 % of the IGZO room, so ~93 % of subarrays can refresh whenever they like. For the KV subarrays, the refresh engine reads the C1 engine's page schedule and refreshes each one just after its per-token read. A decode reads every live KV page once per token, every ~0.7-2 ms on X9, which is well inside a 20-35 ms bin. This is the gain-cell version of DRAM refresh-access parallelisation. A read that lands on an open refresh also counts as that row's refresh, because a 2T0C read plus write-back is a refresh.
+2. **A hiding rule takes that to ~0 (proposed).** C1's KV fills only ~7 % of the IGZO room, so ~93 % of subarrays can refresh whenever they like. For the KV subarrays, the refresh engine reads the C1 engine's page schedule and refreshes each one just after its per-token read. A decode reads every live KV page once per token, every ~0.1-0.7 ms (1,500-10,500 tok/s), which is well inside a 20-35 ms bin. This is the gain-cell version of DRAM refresh-access parallelisation. A read that lands on an open refresh also counts as that row's refresh, because a 2T0C read plus write-back is a refresh.
 3. **Weak cells would break C1 under load**, down to 1.43× or worse at 95 °C. This is a second, independent reason for the round 88 cell requirement, alongside the 2-12 W of power.
 4. The scrub also follows round 87's idle-slot rule, so it competes with nothing at the spec-cell periods.
 

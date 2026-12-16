@@ -569,3 +569,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r187 (PW1)
 - Notebookcheck, "USB-C or barrel connector? Why some laptops in 2026 still rely on two charging ports" (Jun 18 2026), https://www.notebookcheck.net/USB-C-or-barrel-connector-Why-some-laptops-in-2026-still-rely-on-two-charging-ports.1324356.0.html. Fetched; paraphrased.
 - Razer Insider thread, https://insider.razer.com/systems-14/330w-100w-100w-charging-razer-blade-18-63543. Fetched. It has 0 replies and is not used as evidence.
+
+## r188 (B4)
+- BusinessWire, FiRa Consortium 802.15.4ab specification update (Oct 21 2025), https://www.businesswire.com/news/home/20251021063989/en. Fetched (stored copy Oct 31 2026). Used: "forthcoming", "backward compatibility", "sensing capabilities".
+- FiRa release PDF (Sep 2025), https://www.firaconsortium.org/sites/default/files/2025-09/FiRa%20IEEE%20802.15.4ab%20Release%20-%20Final.pdf. Fetched. Same wording; it has no date in the body.

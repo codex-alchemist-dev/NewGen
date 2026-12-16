@@ -182,3 +182,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r186 RAS: R8 (row hammer) is not ~0 cost. JEDEC PRAC is ~10 % perf / ~18.5 % DRAM energy, i.e. ~35-40 W on ZAM docked (A). Proposed: base-die counters coupled with H1. Question for Francis: always-on or threshold-adaptive. No re-rank.
 
 - r187 PW1: re-framed as dock-side dual-TB6 aggregation (V1 already requires a power-delivery dock). No re-rank. The input standard is still Francis's call.
+
+- r188 B4: FiRa confirms 4ab layers on 4z (backward compatible), so U1's 4z-first rule is grounded. No re-rank.

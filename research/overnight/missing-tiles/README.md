@@ -462,3 +462,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r186:** Summary of r183-r185 (round186/194). **R1-R7 second pass:** JEDEC PRAC row-hammer protection costs ~10 % performance and ~18.5 % DRAM energy (SAFARI). R8 is not ~0 cost, ~35-40 W on ZAM (A). Re-specified as base-die activation counters coupled with H1, keeping array timing unchanged. No re-rank. (round186/195)
 
 - **r187 PW1 second pass:** Still no laptop that aggregates two USB-C inputs, and 240 W bricks are "rare and expensive" (Notebookcheck Jun 2026). Proposed re-framing: aggregation lives in V1's required power-delivery dock (two TB6 feeds), with cap-while-charging on a single brick. No re-rank. (round187/196)
+
+- **r188 B4 second pass:** FiRa (Oct 2025) builds 802.15.4ab on 4z for backward compatibility and still calls 4ab "forthcoming". U1's 4z-first rule is now the industry path (A to G). No re-rank. (round188/197)

@@ -44,3 +44,5 @@ Kept at **0.94** (rank 39). Apple's Thread practice raises confidence in T1; 4ab
 1. 802.15.4ab publishes before Eventide ships, or U1 ships 4z first. A.
 2. PSM achieves payment-SE certification (F1) and TRE (B5) together. A.
 3. Atom 12 x 10 mm package fits the ~3-4 mm2 of S1 additions (open since round 9). Open.
+
+> **Update (round 188):** FiRa (Oct 2025) is building 4ab features on its 4z base "to ensure backward compatibility" and calls 4ab "forthcoming". The 4z-first rule is now G. No re-rank. See round188/197-B4-SECOND-PASS.md.

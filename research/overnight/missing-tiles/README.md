@@ -295,3 +295,6 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 
 ### r140 H2 (LPDDR6-PIM command support in the MC)
 V1 names no PIM, so this is a true gap for the no-ZAM families. JEDEC says its LPDDR6-PIM standard is "nearing completion" (Apr 2026). On V1's LPDDR6X-8600 to 10200, Atom 8B goes from 17-20 to 34-82 tok/s (corrects r18's 10400). It depends on vendor parts and creates bank contention. Confidence 0.6 -> 0.7, value 0.47, rank 51. See round140/.
+
+### r141 ST2 (near-storage filter / NVMe Computational Programs)
+NVMe has had the Computational Programs and SLM command sets since Jan 2024, but the device market has stalled: SmartSSD is nearly gone, ScaleFlux dropped computational storage, and the SNIA CS API is flat. Split the item. The core is an inline I/O-tile filter that works with any NVMe drive and reuses V1's IAA filter primitives on X9. CP host support becomes a driver-level option. Confidence 0.7 -> 0.6, value 0.20, rank 54. See round141/.

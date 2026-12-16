@@ -358,3 +358,10 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - HotHardware, JEDEC LPDDR6 roadmap (Apr 2026): https://hothardware.com/news/jedec-lpddr6-roadmap-memory-centric-computing (fetched; "nearing the completion" of LPDDR6 PIM; no date). G.
 - V1 Atom SKU pages: LPDDR6X-8600/9000/9400/9800/10200 (grep counts 20/22/23/26/4). G.
 - Samsung ~70 % energy saving and per-bank 8x: vendor claims, not re-verified. A.
+
+## r141 ST2 (near-storage filter / NVMe Computational Programs)
+- Computer Weekly, "NVM Express boosts computational storage standards": https://www.computerweekly.com/news/366567258/NVM-Express-boosts-computational-storage-standards (fetched; CP + SLM command sets 23 Jan 2024; few suppliers, no interchangeability). G.
+- UNH-IOL Computational Programs Conformance v24.0 (2025-07-29): https://www.iol.unh.edu/sites/default/files/testsuites/nvme/v24/UNH-IOL_Computational_Programs_Conformance_v24.0_2025.07.29.pdf (search result title only). G for existence.
+- TechRadar Pro (16 Sep 2025), SmartSSD fate: https://www.techradar.com/pro/samsung-and-amd-made-a-revolutionary-ssd-together-then-it-was-left-to-wither-in-the-shadows-and-nobody-knows-exactly-why (fetched; SmartSSD nearly gone, ScaleFlux dropped CS, SNIA CS API flat). G.
+- TechRadar, Phison NPU SSD: https://techradar.com/pro/phision-shows-off-a-new-ssd-design-with-its-own-npu-and-64gb-of-memory-which-it-says-can-cut-data-transfers-by-10-to-100-times (title only). A.
+- V1: Tile/IO (PCIe 6.0 x4 ~24 GB/s; Tier 3 storage QoS), Tile/ZAM (~32 GB/s diagram), SKU/X9-599HKX (IAA filtering). G.

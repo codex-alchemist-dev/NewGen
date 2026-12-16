@@ -86,3 +86,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r139 XB2: for Q11, VESA VDC-M over iDP 1.0 covers new 16K content up to ~870 Hz (DSC ~650 Hz); AV2 only needed above that. AV2 v1.0 spec released May 2026. Puretone risk = chroma error before Meridian's split. 0.50 kept.
 
 - r140 H2: JEDEC LPDDR6-PIM "nearing completion" (Apr 2026) -> conf 0.7, value 0.47, rank 51. Corrected r18's LPDDR6X-10400 to V1's 8600-10200: Atom 8B 17-20 -> 34-82 tok/s. No-ZAM counterpart of C5. Vendor-part dependency + bank contention flagged.
+
+- r141 ST2: split into ST2a inline I/O-tile filter (any NVMe drive; X9 reuses V1 IAA filter primitives, inline before DRAM write) + ST2b NVMe Computational Programs host support (driver-only option). Device CS market stalled (SmartSSD shelved, ScaleFlux dropped CS). conf 0.7 -> 0.6, value 0.20, rank 54. V1 has two NVMe figures (IO tile ~24 GB/s, ZAM diagram ~32 GB/s); not overruled.

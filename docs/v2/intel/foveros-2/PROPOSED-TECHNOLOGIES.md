@@ -63,7 +63,9 @@ Numbers:
 
 Based on: BEOL IVR study (Rahman et al., ISLPED 2025); buried power rails and nano-TSVs in backside PDN; Lightmatter thermal test chip TSV rating.
 
-## 6. Ring trim loop
+## 6. Ring trim loop (superseded Dec 16)
+
+Superseded by DECISIONS.md N4: rings are athermal with non-volatile trim and no heater power. The heater-only numbers below are kept as the case the decision avoids.
 
 Mechanism: each modulator ring has a heater that holds its resonance on its wavelength. A control loop reads the ring's optical power and trims the heater. Each ring is trimmed on its own.
 

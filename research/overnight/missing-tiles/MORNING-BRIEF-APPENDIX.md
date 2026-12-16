@@ -912,3 +912,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r239 PW1 third pass:** Still no laptop bonds two power inputs (Aug 2026). ROG Flux dock (260 W budget, 140 W Priority Mode) gives ASUS lineage for dock-side aggregation. No re-rank. (round239/267; summary r237-239 in round239/266)
 
 - **r240 B4 third pass:** 802.15.4ab D04 entered IEEE SA ballot in Feb 2026 (91.89% in LB227); approval by Dec 2026 unconfirmed. U1 built 4ab-ready, ships 4z + FiRa. No re-rank. (round240/268)
+
+- **r241 PH1 third pass (RE-RANK conf 0.8->0.7, stays rank 40):** measured 5G modules sleep at 22-35 mW in DRX vs the assumed 6 mW. PH1 splits into a Wi-Fi/LP tier (~10.5 mW, headline holds) and a cellular-attached tier (~25-40 mW). (round241/269)

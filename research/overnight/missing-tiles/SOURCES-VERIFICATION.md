@@ -755,3 +755,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 240 (B4 third pass)
 - grouper.ieee.org stds-802-lmsc msg00822 (2 Feb 2026, 802.15 WG chair), fetched: LB227 recirculation closed 8 Jan 2026 at 91.89%; SA ballot of P802.15.4ab-D04 to be initiated; RevCom package posted. No approval or publication date.
+
+## Round 241 (PH1 third pass)
+- comnets.etit.tu-dortmund.de Joerke_CCNC2025_AuthorsVersion.pdf (IEEE CCNC 2025), fetched: DRX average 34.8 mW (5G NR, Quectel RM520N), 21.9 mW (RedCap, RG255C, RRC Inactive DRX/eDRX), 21.8 mW (RedCap eDRX RRC Idle); connected waiting 252.6/588.2 mW.

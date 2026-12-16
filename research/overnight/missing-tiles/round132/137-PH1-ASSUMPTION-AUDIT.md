@@ -1,5 +1,7 @@
 # Round 132: PH1 assumption audit (phone-tier budget inside V1 Connected Standby)
 
+> **Update (round 241):** Third pass: measured 5G modules sleep at 21.9 mW (RedCap) to 34.8 mW (NR) in DRX (TU Dortmund, IEEE CCNC 2025), against the assumed 6 mW. Re-ranked conf 0.8 -> 0.7 (still rank 40). PH1 splits into a Wi-Fi/LP tier (~10.5 mW holds) and a cellular-attached tier (~25-40 mW). See round241/269-PH1-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides.
 Item: PH1 (round7/16 line 20, renamed in round 8), rank 40: a per-rail milliwatt budget for Atom/Atom Ultra **inside** V1's Connected Standby: ~19 mW today (41 days on 18.5 Wh) -> ~10 mW with partial-array self-refresh (PASR, 4 GB live) and retained LP Island state (76 days). PH1-Z (ZAM) was audited in round 114; this round covers the rest.
 Labels: G grounded (source checked), A assumption, S speculative.

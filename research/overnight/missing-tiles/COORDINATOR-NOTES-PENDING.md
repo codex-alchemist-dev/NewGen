@@ -288,3 +288,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r239 PW1: no shipping two-input laptop; ASUS ROG Flux dock (Aug 2026) = lineage for dock power budget/Priority Mode. Reliability-rule compliant. No re-rank. Summary r237-239 at round239/266.
 
 - r240 B4: 802.15.4ab D04 in SA ballot since Feb 2026; U1 silicon 4ab-ready to D04, ships 4z + FiRa. No re-rank.
+
+- r241 PH1 RE-RANK (conf 0.8->0.7, rank 40 kept, top 10 unchanged): 5G modem DRX measured 22-35 mW (TU Dortmund CCNC 2025) vs assumed 6 mW. "~2.5 months standby" only holds for the Wi-Fi/LP tier; cellular-attached standby ~25-40 mW.

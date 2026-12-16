@@ -13,7 +13,7 @@ rows=[
 ("B4=U1+T1+F1","UWB 802.15.4ab (extends SONAR) + Thread + NFC","r1,r9",2.5,5,2.0,0.9),
 ("CAM1","In-chassis multi-sensor camera ports","r8",3.5,3,2.0,0.9),
 ("A2","Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs)","r1,r7,r12",3.0,5,1.0,0.9),
-("PH1","Phone-tier budget inside V1 Connected Standby","r7",3.5,2,1.0,0.8),
+("PH1","Phone-tier budget inside V1 Connected Standby","r7",3.5,2,1.0,0.7),  # r241: 0.8->0.7 (Jorke/Schippers/Wietfeld, IEEE CCNC 2025, TU Dortmund: measured 5G modules in DRX 34.8 mW NR (Quectel RM520N) and 21.9 mW RedCap (RG255C) vs PH1 assumed modem DRX 6 mW; modules != phone-integrated modems, but the cellular-attached ~10 mW target is now in doubt; Wi-Fi-only/LP tier unaffected)
 ("PW5+PH5","Impedance fuel gauge + brownout current limit","r7,r11",3.0,5,1.0,0.9),
 ("TH2","Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too); dock ramp gate, 5 sensor pairs","r12,r31,r61-70",3.5,6,0.7,0.85),  # r78: impact 3.0->3.5 (parents MF4 + A4 ramp gate, catches a 108.9 C half-pad fault); cost 0.5->0.7 (10 RTDs + dock-link field)
 ("ST1b","(P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs","r10",3.0,5,1.5,0.8),

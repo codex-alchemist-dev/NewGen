@@ -475,4 +475,4 @@ Q17 is now one question with sub-choices 17a-f: ZAM chipkill, Kache TEC-QED, IGZ
 Three scores changed: TH2 impact and cost, B1 confidence, DBG1 impact. TH2 and B1 now tie at 4.25, and DBG1 rises to #7. The top 5 is unchanged. See `round78/83-RERANK-LATE-FINDINGS.md`.
 
 ## Round 79: sources + HANDOFF trim
-LPDDR6 ~113 GB/s at 10.6 Gb/s is verified as an estimate. UPI per-link GB/s is unpublished, but the verdict holds. HANDOFF is trimmed to ~630 words. See `round79/84-SOURCES-AND-HANDOFF-TRIM.md`.
+LPDDR6 ~113 GB/s at 10.6 Gb/s is verified as an estimate. UPI per-link GB/s is unpublished, but the verdict holds. HANDOFF is trimmed to ~680 words. See `round79/84-SOURCES-AND-HANDOFF-TRIM.md`.

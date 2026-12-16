@@ -110,47 +110,54 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
 - U9 row amended (Francis, Dec 17: "Iirc the E580 should be the lowest GPU for u9"): V / U / H / HK / HX = E580 / E750 / E770 / E1060 / E1080.
 - This supersedes §1's correction for U3/U5/U7 (HX parts: E580 / E770 / E1070; U9-595HX keeps E1080). Every Arc E GPU now has a host.
 
-Power basis: the V1 SKU generator (scripts/eventide-sku-model.js).
-- Balanced = tier tdpBase (U3 15, U5 18, U7 22, U9 28 W) × suffix tdpMult (V 0.30, U 0.35, H 0.50, HX 0.75, HK 0.85).
-- Performance = Balanced × 1.8 + 15 W.
-- Only HK is unlocked and reaches docked Unleashed (generator: 650 W chip).
-- **GPU budget = half the Performance chip power** (my assumption, for a light-CPU gaming load).
-- Clock in budget comes from the V/f model in §0, capped at the sheet base.
+Power basis:
+- **U / H / HK / V:** V1 SKU generator (scripts/eventide-sku-model.js).
+  - Balanced = tier tdpBase (U3 15, U5 18, U7 22, U9 28 W) × suffix tdpMult (V 0.30, U 0.35, H 0.50, HK 0.85).
+  - Performance = Balanced × 1.8 + 15 W.
+  - **GPU budget = half of Performance.** This is my assumption, for a light-CPU gaming load.
+  - Only HK reaches docked Unleashed (generator: 650 W chip).
+- **HX: Francis's Core Ultra HX power (Dec 16, relayed by the coordinator).**
+  - PBP ~55 W.
+  - MTP U3 125 / U5 160 / U7 200 / U9 250 W.
+  - Peaks 165 / 210 / 265 / 330 W.
+  - GPU budget = MTP − 30 W for a light CPU (my assumption).
+- Clocks come from the §0 V/f model, capped at the sheet base.
+- **Every laptop base is a dynamic reference envelope (coordinator ruling, option (a)).** The sheet shows it next to the docked/base clock. HWTD and AFFINITY raise clocks whenever there is power or thermal headroom (e.g. HX peaks, a lighter CPU, a dock).
 
-| SKU | GPU | Druid | Chip Balanced / Performance W | GPU budget (est.) | Base clock (sheet) | Clock in budget | Share of base | FP32 TFLOPS in budget | Flag |
+| SKU | GPU | Druid | Chip power W | GPU budget (est.) | Base clock (sheet) | Laptop base (reference envelope) | Share of base | FP32 TFLOPS in budget | Flag |
 |---|---|---|---|---|---|---|---|---|---|
 | U3-537V | E310 (6) | — | 4 / 22 | ~11 W | 2.7 GHz | ~2.64 GHz | 98% | 16.2 |  |
 | U3-533U | E310 (6) | — | 5 / 24 | ~12 W | 2.7 GHz | ~2.70 GHz | 100% | 16.6 |  |
 | U3-534H | E380 (8) | — | 8 / 29 | ~14 W | 2.8 GHz | ~2.63 GHz | 94% | 21.5 |  |
 | U3-536HK | E390 (10) | D310 | 13 / 38 | ~19 W | 2.9 GHz | ~2.67 GHz | 92% | 27.3 | docked Unleashed (650 W chip) reaches base |
-| U3-535HX | E580 (18) | D310 | 11 / 35 | ~18 W | 3.1 GHz | ~2.16 GHz | 70% | 39.8 | below base |
+| U3-535HX | E580 (18) | D310 | PBP ~55 / MTP 125 (peak 165) | ~95 W | 3.1 GHz | ~3.10 GHz | 100% | 57.1 |  |
 | U5-557V | E380 (8) | — | 5 / 24 | ~12 W | 2.8 GHz | ~2.48 GHz | 89% | 20.4 |  |
 | U5-553U | E390 (10) | — | 6 / 26 | ~13 W | 2.9 GHz | ~2.38 GHz | 82% | 24.3 |  |
 | U5-554H | E560 (12) | — | 9 / 31 | ~16 W | 3.0 GHz | ~2.37 GHz | 79% | 29.1 | below base |
 | U5-556HK | E580 (18) | D330 | 15 / 42 | ~21 W | 3.1 GHz | ~2.29 GHz | 74% | 42.3 | below base · docked Unleashed (650 W chip) reaches base |
-| U5-555HX | E770 (48) | D330 | 14 / 40 | ~20 W | 3.3 GHz | ~1.57 GHz | 47% | 77.0 | **FLAG**: well below base |
+| U5-555HX | E770 (48) | D330 | PBP ~55 / MTP 160 (peak 210) | ~130 W | 3.3 GHz | ~2.95 GHz | 89% | 144.8 |  |
 | U7-577V | E390 (10) | — | 7 / 28 | ~14 W | 2.9 GHz | ~2.43 GHz | 84% | 24.9 |  |
 | U7-573U | E560 (12) | — | 8 / 29 | ~14 W | 3.0 GHz | ~2.32 GHz | 77% | 28.5 | below base |
 | U7-574H | E750 (22) | — | 11 / 35 | ~18 W | 3.2 GHz | ~2.01 GHz | 63% | 45.4 | below base |
 | U7-576HK | E770 (48) | D360 | 19 / 49 | ~24 W | 3.3 GHz | ~1.70 GHz | 52% | 83.7 | below base · docked Unleashed (650 W chip) reaches base |
-| U7-575HX | E1070 (176) | D360 | 16 / 44 | ~22 W | 2.7 GHz | ~0.87 GHz | 32% | 156.6 | **FLAG**: well below base |
+| U7-575HX | E1070 (176) | D360 | PBP ~55 / MTP 200 (peak 265) | ~170 W | 2.7 GHz | ~2.15 GHz | 80% | 388.3 | below base |
 | U9-597V | E580 (18) | — | 8 / 29 | ~14 W | 3.1 GHz | ~2.02 GHz | 65% | 37.3 | below base |
 | U9-593U | E750 (22) | — | 10 / 33 | ~16 W | 3.2 GHz | ~1.97 GHz | 62% | 44.4 | below base |
 | U9-594H | E770 (48) | — | 14 / 40 | ~20 W | 3.3 GHz | ~1.57 GHz | 47% | 77.0 | **FLAG**: well below base |
 | U9-596HK | E1060 (150) | D390 | 24 / 58 | ~29 W | 2.8 GHz | ~1.10 GHz | 39% | 168.6 | **FLAG**: well below base · docked Unleashed (650 W chip) reaches base |
-| U9-595HX | E1080 (220) | D390 | 21 / 53 | ~26 W | 2.5 GHz | ~0.85 GHz | 34% | 191.7 | **FLAG**: well below base |
+| U9-595HX | E1080 (220) | D390 | PBP ~55 / MTP 250 (peak 330) | ~220 W | 2.5 GHz | ~2.18 GHz | 87% | 491.2 |  |
 
 Findings (est.):
-- **Hold near base (≥80%):** every V and U part on E310, E380 or E390 (U3-537V, U3-533U, U3-534H, U5-557V, U5-553U, U7-577V) and U3-536HK.
-- **Below base (50-80%):** U3-535HX E580, U5-554H E560, U5-556HK E580, U7-573U E560, U7-574H E750, U7-576HK E770, U9-597V E580 (~2.0 GHz), U9-593U E750 (~2.0 GHz). These are still sensible laptop clocks of 1.7-2.4 GHz.
-- **FLAG, can't hold a reasonable clock (<50% of base):**
-  - U5-555HX E770 ~1.57 GHz
-  - U9-594H E770 ~1.57 GHz
-  - U7-575HX E1070 ~0.87 GHz
-  - U9-596HK E1060 ~1.10 GHz (undocked; docked Unleashed reaches base)
-  - U9-595HX E1080 ~0.85 GHz
-- **Low clock is not low throughput.** The flagged big dies still deliver the most FP32 in the same watts (E1080 at 0.85 GHz is ~192 TFLOPS on ~26 W; E580 at 2.1 GHz is ~40). That is the wide-and-slow point. The flag is about the sheet clock, not performance.
-- **Small V/U chips:** V parts have 4-8 W Balanced. The GPU budget only exists in Performance (22-29 W chip), so on battery Balanced they fall to the clocks.md battery row or lower.
-- Options for the flagged parts (my suggestions, not decided):
-  - (a) Keep them and show a laptop base in the sheet, as clocks.md already does for E1080.
-  - (b) Give HX a larger GPU share. HWTD can do this dynamically.
+- **HX parts (at Francis's power):**
+  - U3-535HX E580 holds full base (needs ~59 W).
+  - U5-555HX E770 ~2.95 GHz (89%). It reaches ~3.2 GHz at the 210 W peak and needs ~202 W for 3.3 GHz.
+  - U7-575HX E1070 ~2.15 GHz (80%). It reaches ~2.4 GHz at the 265 W peak; full 2.7 GHz needs ~349 W.
+  - U9-595HX E1080 ~2.18 GHz (87%). It reaches ~2.4 GHz at the 330 W peak; full 2.5 GHz needs ~337 W.
+  - **So not every HX holds full base undocked.** E1070 and E1080 need more than the HX peak, and E770 only reaches its base near the peak. All four are ≥80%.
+- **Near base (≥80%):** every E310/E380/E390 V and U part, and U3-536HK.
+- **50-80%:** U5-554H, U5-556HK, U7-573U, U7-574H, U7-576HK, U9-597V, U9-593U (1.7-2.4 GHz).
+- **Under 50% of base:**
+  - U9-594H E770 ~1.57 GHz (47%).
+  - U9-596HK E1060 ~1.10 GHz undocked (39%); docked Unleashed reaches base.
+- Low clock is not low throughput. U9-596HK E1060 at ~1.1 GHz is ~169 TFLOPS in ~29 W, more than any small die at full clock.
+- V parts only have the GPU budget in Performance mode. In Balanced their chip is 4-8 W.

@@ -31,7 +31,7 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 25 | ST1b | Kept Elementalist game-compression engine | Same engine IP on Druid-only SKUs | none |
 | 26 | D4 | Puretone; kept display tile | Whole item (luma-only, opt-in) | none |
 | 27 | B5 | Kept PSM Pluton 2.1 + EGP | Whole item; PSM area -> Francis question | none |
-| 28 | C9=W1 | Merged into tile-tech W1 | n/a | n/a |
+| 28 | C9=W1 | Merged into tile-tech W1; **r296: already kept** (approved 14A-E roster S1, Wi-Fi 8 on Killer S1) | Nothing left | dropped |
 | 29 | R1 | V1 Killer S1, LP Island, HWTD telemetry | Radio-awake hint | none |
 | 30 | C1(+H4) | Kept XMX5 paged FP4 KV; kept Kache SRAM + IGZO tiers | Eviction + placement policy on both | none |
 | 31 | XB4 | Kept IPU 8.2 on 06E beside BionzXR | Whole item (wording: 06E IPU) | none |

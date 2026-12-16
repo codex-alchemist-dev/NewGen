@@ -72,39 +72,38 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 24 | ST1b | (P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
 | 25 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | r24 | 2.0 | 4 | 0.5 | 0.5 | 1.33 | N |
 | 26 | B5 | Integrated SIM in the PSM | r1,r9 | 1.0 | 4.5 | 0.5 | 0.85 | 1.27 | E |
-| 27 | C9=W1 (=tile-tech W1) | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | r1,r9,r18 | 2.1 | 6 | 1.5 | 0.9 | 1.26 | M |
-| 28 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | r26 | 1.5 | 4 | 0.5 | 0.6 | 1.20 | N |
-| 29 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | r7,r20 | 2.0 | 3 | 0.5 | 0.6 | 1.20 | E |
-| 30 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | r1,r3,r18 | 3.4 | 4.5 | 1.5 | 0.7 | 1.19 | E |
-| 31 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | r14 | 2.0 | 5 | 1.0 | 0.7 | 1.17 | N |
-| 32 | XB1=tile-tech DS1+DS2 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | r14 | 3.0 | 5 | 1.5 | 0.7 | 1.17 | M |
-| 33 | PW3+PW4 | Charge-aware AFFINITY + bypass charging | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
-| 34 | B6=AUD3 | Audio-haptic waveform engine | r1,r8 | 0.8 | 4.5 | 0.5 | 0.9 | 1.08 | N |
-| 35 | P3 | HNPU partitions as HWTD-schedulable cores | r5 | 2.0 | 4 | 1.0 | 0.8 | 1.07 | E |
-| 36 | H1 | ZAM row-grain activation | r3 | 4.0 | 3 | 1.5 | 0.8 | 1.07 | N |
-| 37 | PW1 | Dual-EPR input aggregation | r11 | 2.5 | 3 | 1.0 | 0.8 | 1.00 | N |
-| 38 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | r1,r9 | 2.5 | 5 | 2.0 | 0.9 | 0.94 | N |
-| 39 | PH1 | Phone-tier budget inside V1 Connected Standby | r7 | 3.5 | 2 | 1.0 | 0.7 | 0.82 | E |
-| 40 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | r26 | 1.0 | 3 | 0.5 | 0.8 | 0.80 | E |
-| 41 | DSP3 | Display-pipe scaler/colour engine | r8 | 1.0 | 6 | 1.0 | 0.8 | 0.80 | N |
-| 42 | CAM1 | In-chassis multi-sensor camera ports | r8 | 3.5 | 3 | 2.0 | 0.9 | 0.79 | N |
-| 43 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | r1,r18 | 3.5 | 3 | 1.5 | 0.6 | 0.70 | M |
-| 44 | A5 | DLB inside the HWTD for every family | r1 | 1.5 | 3.5 | 1.0 | 0.8 | 0.70 | E |
-| 45 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | r1 | 3.0 | 4 | 2.0 | 0.7 | 0.70 | E |
-| 46 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | r8 | 2.5 | 3 | 1.5 | 0.75 | 0.62 | E |
-| 47 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | r6 | 2.0 | 3 | 1.5 | 0.9 | 0.60 | E |
-| 48 | C7 | MRAM state retention for non-06E tiles | r1 | 2.7 | 5 | 2.5 | 0.6 | 0.54 | E |
-| 49 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | M |
-| 50 | H2 | LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140) | r3,r18 | 2.0 | 2 | 1.0 | 0.7 | 0.47 | N |
-| 51 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.8 | 0.42 | E |
-| 52 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.5 | 0.42 | N |
-| 53 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | r5,r18 | 2.0 | 1.5 | 1.5 | 0.7 | 0.23 | E |
-| 54 | DSP1 | Phone panel link: 1-lane eDP 1.6 is already in V1; remaining gap = MIPI DSI-2 v2.2 TX on Atom, sharing CAM1 C-PHY (r143) | r8,r143 | 1.0 | 2 | 1.0 | 0.7 | 0.23 | N |
-| 55 | ST2 | Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141) | r10 | 1.5 | 2 | 1.5 | 0.6 | 0.20 | N |
-| 56 | A1 | Home tile for Xeon accelerators (QAT/DSA/IAA complex on 06E; DLB already homed in TD tile r136) | r1,r6,r146 | 4.0 | 1 | 3.0 | 0.8 | 0.18 | E |
-| 57 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | r1,r6,r18,r147 | 3.6 | 2.0 | 5.0 | 0.7 | 0.17 | E |
-| 58 | D2 | Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145) | r24,r145 | 0.3 | 2 | 1.0 | 0.8 | 0.08 | E |
-| 59 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148) | r1,r148 | 1.7 | 1 | 4.0 | 0.7 | 0.05 | E |
+| 27 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | r26 | 1.5 | 4 | 0.5 | 0.6 | 1.20 | N |
+| 28 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | r7,r20 | 2.0 | 3 | 0.5 | 0.6 | 1.20 | E |
+| 29 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | r1,r3,r18 | 3.4 | 4.5 | 1.5 | 0.7 | 1.19 | E |
+| 30 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | r14 | 2.0 | 5 | 1.0 | 0.7 | 1.17 | N |
+| 31 | XB1=tile-tech DS1+DS2 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | r14 | 3.0 | 5 | 1.5 | 0.7 | 1.17 | M |
+| 32 | PW3+PW4 | Charge-aware AFFINITY + bypass charging | r11 | 2.5 | 3 | 1.0 | 0.9 | 1.12 | N |
+| 33 | B6=AUD3 | Audio-haptic waveform engine | r1,r8 | 0.8 | 4.5 | 0.5 | 0.9 | 1.08 | N |
+| 34 | P3 | HNPU partitions as HWTD-schedulable cores | r5 | 2.0 | 4 | 1.0 | 0.8 | 1.07 | E |
+| 35 | H1 | ZAM row-grain activation | r3 | 4.0 | 3 | 1.5 | 0.8 | 1.07 | N |
+| 36 | PW1 | Dual-EPR input aggregation | r11 | 2.5 | 3 | 1.0 | 0.8 | 1.00 | N |
+| 37 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | r1,r9 | 2.5 | 5 | 2.0 | 0.9 | 0.94 | N |
+| 38 | PH1 | Phone-tier budget inside V1 Connected Standby | r7 | 3.5 | 2 | 1.0 | 0.7 | 0.82 | E |
+| 39 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | r26 | 1.0 | 3 | 0.5 | 0.8 | 0.80 | E |
+| 40 | DSP3 | Display-pipe scaler/colour engine | r8 | 1.0 | 6 | 1.0 | 0.8 | 0.80 | N |
+| 41 | CAM1 | In-chassis multi-sensor camera ports | r8 | 3.5 | 3 | 2.0 | 0.9 | 0.79 | N |
+| 42 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | r1,r18 | 3.5 | 3 | 1.5 | 0.6 | 0.70 | M |
+| 43 | A5 | DLB inside the HWTD for every family | r1 | 1.5 | 3.5 | 1.0 | 0.8 | 0.70 | E |
+| 44 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | r1 | 3.0 | 4 | 2.0 | 0.7 | 0.70 | E |
+| 45 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | r8 | 2.5 | 3 | 1.5 | 0.75 | 0.62 | E |
+| 46 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | r6 | 2.0 | 3 | 1.5 | 0.9 | 0.60 | E |
+| 47 | C7 | MRAM state retention for non-06E tiles | r1 | 2.7 | 5 | 2.5 | 0.6 | 0.54 | E |
+| 48 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | M |
+| 49 | H2 | LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140) | r3,r18 | 2.0 | 2 | 1.0 | 0.7 | 0.47 | N |
+| 50 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.8 | 0.42 | E |
+| 51 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.5 | 0.42 | N |
+| 52 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | r5,r18 | 2.0 | 1.5 | 1.5 | 0.7 | 0.23 | E |
+| 53 | DSP1 | Phone panel link: 1-lane eDP 1.6 is already in V1; remaining gap = MIPI DSI-2 v2.2 TX on Atom, sharing CAM1 C-PHY (r143) | r8,r143 | 1.0 | 2 | 1.0 | 0.7 | 0.23 | N |
+| 54 | ST2 | Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141) | r10 | 1.5 | 2 | 1.5 | 0.6 | 0.20 | N |
+| 55 | A1 | Home tile for Xeon accelerators (QAT/DSA/IAA complex on 06E; DLB already homed in TD tile r136) | r1,r6,r146 | 4.0 | 1 | 3.0 | 0.8 | 0.18 | E |
+| 56 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | r1,r6,r18,r147 | 3.6 | 2.0 | 5.0 | 0.7 | 0.17 | E |
+| 57 | D2 | Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145) | r24,r145 | 0.3 | 2 | 1.0 | 0.8 | 0.08 | E |
+| 58 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148) | r1,r148 | 1.7 | 1 | 4.0 | 0.7 | 0.05 | E |
 
 ## Impact-led view (impact x reach/6 x confidence, cost ignored)
 | # | ID | Proposal | Score |
@@ -119,58 +118,58 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 8 | A2 | Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs) | 2.25 |
 | 9 | P1 | PSM memory integrity + anti-replay | 2.12 |
 | 10 | ST1b | (P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs | 2.00 |
-| 11 | C9=W1 (=tile-tech W1) | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | 1.89 |
-| 12 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | 1.88 |
-| 13 | MF4 | Signed RMA black box in MRAM over CSME out-of-band | 1.80 |
-| 14 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) + multichannel AEC via a Klangkerne reference tap (r57) | 1.80 |
-| 15 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | 1.78 |
-| 16 | XB1=tile-tech DS1+DS2 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | 1.75 |
-| 17 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | 1.67 |
-| 18 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | 1.60 |
-| 19 | H1 | ZAM row-grain activation | 1.60 |
-| 20 | CAM1 | In-chassis multi-sensor camera ports | 1.57 |
-| 21 | TH1=tile-tech T4 | Virtual hotspot sensors (+ per-tier sensors if stacked) | 1.40 |
-| 22 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | 1.40 |
-| 23 | C7 | MRAM state retention for non-06E tiles | 1.35 |
-| 24 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | 1.33 |
-| 25 | XB6 | Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose | 1.27 |
-| 26 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | 1.17 |
-| 27 | PW3+PW4 | Charge-aware AFFINITY + bypass charging | 1.12 |
-| 28 | A9 | Camera privacy engine | 1.08 |
-| 29 | P3 | HNPU partitions as HWTD-schedulable cores | 1.07 |
-| 30 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | 1.07 |
-| 31 | TH4 | Ambient-masked fan control via GNA | 1.06 |
-| 32 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | 1.05 |
-| 33 | PW1 | Dual-EPR input aggregation | 1.00 |
-| 34 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | 0.95 |
-| 35 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.94 |
-| 36 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
-| 37 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | 0.90 |
-| 38 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
-| 39 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.88 |
-| 40 | P2 | Secure biometric mode on LPNPU | 0.85 |
-| 41 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | 0.84 |
-| 42 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | 0.83 |
-| 43 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.82 |
-| 44 | DSP3 | Display-pipe scaler/colour engine | 0.80 |
-| 45 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
-| 46 | A5 | DLB inside the HWTD for every family | 0.70 |
-| 47 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
-| 48 | B5 | Integrated SIM in the PSM | 0.64 |
-| 49 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.60 |
-| 50 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.60 |
-| 51 | B6=AUD3 | Audio-haptic waveform engine | 0.54 |
-| 52 | A1 | Home tile for Xeon accelerators (QAT/DSA/IAA complex on 06E; DLB already homed in TD tile r136) | 0.53 |
-| 53 | H2 | LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140) | 0.47 |
-| 54 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | 0.40 |
-| 55 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | 0.35 |
-| 56 | ST2 | Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141) | 0.30 |
-| 57 | DSP1 | Phone panel link: 1-lane eDP 1.6 is already in V1; remaining gap = MIPI DSI-2 v2.2 TX on Atom, sharing CAM1 C-PHY (r143) | 0.23 |
-| 58 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148) | 0.20 |
-| 59 | D2 | Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145) | 0.08 |
+| 11 | B4=U1+T1+F1 | UWB 802.15.4ab (extends SONAR) + Thread + NFC | 1.88 |
+| 12 | MF4 | Signed RMA black box in MRAM over CSME out-of-band | 1.80 |
+| 13 | AUD1 | Named capture path (beamform -> GNA -> ambisonic) + multichannel AEC via a Klangkerne reference tap (r57) | 1.80 |
+| 14 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | 1.78 |
+| 15 | XB1=tile-tech DS1+DS2 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | 1.75 |
+| 16 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | 1.67 |
+| 17 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | 1.60 |
+| 18 | H1 | ZAM row-grain activation | 1.60 |
+| 19 | CAM1 | In-chassis multi-sensor camera ports | 1.57 |
+| 20 | TH1=tile-tech T4 | Virtual hotspot sensors (+ per-tier sensors if stacked) | 1.40 |
+| 21 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | 1.40 |
+| 22 | C7 | MRAM state retention for non-06E tiles | 1.35 |
+| 23 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | 1.33 |
+| 24 | XB6 | Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose | 1.27 |
+| 25 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | 1.17 |
+| 26 | PW3+PW4 | Charge-aware AFFINITY + bypass charging | 1.12 |
+| 27 | A9 | Camera privacy engine | 1.08 |
+| 28 | P3 | HNPU partitions as HWTD-schedulable cores | 1.07 |
+| 29 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | 1.07 |
+| 30 | TH4 | Ambient-masked fan control via GNA | 1.06 |
+| 31 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | 1.05 |
+| 32 | PW1 | Dual-EPR input aggregation | 1.00 |
+| 33 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | 0.95 |
+| 34 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.94 |
+| 35 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
+| 36 | R1-R7 | RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC) | 0.90 |
+| 37 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
+| 38 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.88 |
+| 39 | P2 | Secure biometric mode on LPNPU | 0.85 |
+| 40 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18; L20-class 6.4 Tbps dock link, r147) | 0.84 |
+| 41 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | 0.83 |
+| 42 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.82 |
+| 43 | DSP3 | Display-pipe scaler/colour engine | 0.80 |
+| 44 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
+| 45 | A5 | DLB inside the HWTD for every family | 0.70 |
+| 46 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
+| 47 | B5 | Integrated SIM in the PSM | 0.64 |
+| 48 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.60 |
+| 49 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.60 |
+| 50 | B6=AUD3 | Audio-haptic waveform engine | 0.54 |
+| 51 | A1 | Home tile for Xeon accelerators (QAT/DSA/IAA complex on 06E; DLB already homed in TD tile r136) | 0.53 |
+| 52 | H2 | LPDDR6-PIM command support in the MC (JEDEC standard nearing completion; Atom 8B 17-20 -> 34-82 tok/s, r140) | 0.47 |
+| 53 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | 0.40 |
+| 54 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | 0.35 |
+| 55 | ST2 | Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141) | 0.30 |
+| 56 | DSP1 | Phone panel link: 1-lane eDP 1.6 is already in V1; remaining gap = MIPI DSI-2 v2.2 TX on Atom, sharing CAM1 C-PHY (r143) | 0.23 |
+| 57 | A8 | High-speed Ethernet / RDMA NIC + IEEE 1588 HW timestamps (extends V1 Intel 2.5GbE; Xeon only, laptops via TB6/C3 dock, r148) | 0.20 |
+| 58 | D2 | Compressed 2DKR layer surfaces: decode already in floorplan 2DKR layer pipes; residual = one shared compressed-surface format across producers (r145) | 0.08 |
 
 ## Dropped as already decided in V2
 - MF2+MF3: foveros-2/PROPOSED-TECHNOLOGIES.md #3 Known-good stack gate, #4 Optical loopback test (decided)
+- C9=W1 (=tile-tech W1): kept in V2: approved 14A-E tech-roster S1, Wi-Fi 8 (802.11bn) on the Killer S1 (r296; was merged into tile-tech W1 r35)
 
 ## Withdrawn in round 18 (speculation loop 2)
 - C8: CGRA/eFPGA tile: only fits Xeon slack; no workload where it beats XMX5/HNPU/QAT-class blocks on perf/W (QuickLogic eFPGA on 18A exists if Francis wants it)

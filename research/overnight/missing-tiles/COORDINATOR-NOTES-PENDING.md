@@ -396,3 +396,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r293: ST1b unchanged (rank 24). DS 1.4 + GACL 1.2 final Dec 1 2026; kept Elementalist decoder already covers BC7.
 - r294: D4 unchanged (rank 25). New precedent: Intel SmartHDR on Panther Lake vPro (~20% panel power, global per-frame luma -> TCON). Not in V1/kept docs; possible zero-area companion for Francis.
 - r295: B5 unchanged (rank 26). No new iSIM phone/laptop; GSMA eSIM data same as r230.
+- r296: C9=W1 (Wi-Fi 8 on Killer S1) DROPPED as already kept: approved 14A-E roster S1 (tech-roster.md l.117, README l.470). Also covers tile-tech W1 (W2-W4 not covered). Ranks 28+ shift up one; top 10 unchanged.

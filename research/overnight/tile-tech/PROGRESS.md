@@ -30,3 +30,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 17: top 10 refreshed after round 16
 - [x] Round 18: second pass GNA/Kache/Druid (C76) + missing-tiles r36-49 cross-check (C77)
 - [x] Round 19: Balanced 55 W ledger + HotSpot (C78)
+- [x] Round 20: cross-mode synthesis table (C79)

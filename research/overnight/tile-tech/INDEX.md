@@ -44,6 +44,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 19 Balanced 55 W** (dossiers/R19-round19.md, C78, HotSpot): peak 51.7 °C, so Balanced is power-limited. IVR bypass, R10-1 and Lane Dimmer together free ~10.7 W (19%) for compute.
 
+**Round 20 cross-mode table** (dossiers/R20-round20.md, C79): one route per V1 X9 power figure. 0.8 W: R4-4 + R15-1 + IPU/LPNPU. 5.7 W: R10-1 + R13. 55 W: bypass + R10-1. 2 kW: IVR + F1 + retention. F1 and the IVR-with-bypass are needed at both ends.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list

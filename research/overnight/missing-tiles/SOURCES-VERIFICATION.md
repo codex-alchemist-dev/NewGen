@@ -156,3 +156,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Linux kernel docs, In-Field Scan (docs.kernel.org/7.0/arch/x86/ifs.html): tests take "up to 200 milliseconds"; SBAF batches 100-200 ms; all threads on the core offline during a test; move latency-sensitive apps first; no recommended interval. Verified.
 - Meta Engineering, "Detecting silent errors in the wild" (2022): Ripple ~2.5 billion test seeds per month, ~100 M fleet-seconds per month, tests in the hundreds of milliseconds, ~70 % of common SDC coverage in ~15 days vs ~6 months opportunistic. Verified.
 - Semiconductor Engineering, "Margin sensors in the wild": proteanTecs 448 margin agents on TSMC 5 nm; 10.77 % power saving (9-14 % typical); area "minimal" (no number). Verified.
+
+## Round 101
+- GPS World, "Broadcom launches its lowest power GNSS receiver for mobile, wearables" (BCM4778): 7 nm CMOS; 4 mW L1-only, 6 mW L1+L5 typical; 5× less power and 35 % smaller than the previous generation; integrated L1/L5 LNAs. Verified.
+- arXiv 2311.14523 Table I: NXP SR040/SR150 236 mW TX / 207 mW RX peak, ±10 cm; Qorvo DW3220 63 / 158 mW, ±5 cm; BLE ±60 cm. Verified (paper's own table; accuracy statements vary in its text).

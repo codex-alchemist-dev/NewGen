@@ -52,3 +52,5 @@ Research only, not V2. Francis decides every item. Numbers come from `wireless_m
 - **Wi-Fi 8** fits the Killer story well, but whether to claim it depends on the product year. 6G is a horizon claim only.
 - **Phone power:** every new radio must duty-cycle through the A2 front-end and stay inside PH1's ~10 mW Connected Standby budget. Unbatched GNSS alone would blow it.
 - **Area:** G1 + U1 + T1 + F1 ≈ 3–4 mm² of 14A-E on the S1 (A), the right node for RF per the node rule. A fit check on Atom's 12 × 10 mm package is still open, together with CAM1 from round 8.
+
+> **Update (round 101):** Broadcom BCM4778 (7 nm) tracks L1+L5 at ~6 mW typical (4 mW L1 only), not the ~15 mW assumed here. Batched at ~10 % that is ~0.6 mW. See round101/106-G1-ASSUMPTION-AUDIT.md.

@@ -195,3 +195,6 @@ round99/104-FOLD-R96-98.md. HANDOFF 710 (audits line; fixes list compressed), br
 
 ## Round 100: A3+MF1 audit
 round100/105-A3-MF1-ASSUMPTION-AUDIT.md. 200 ms scan hold grounded (kernel IFS doc); cadence Ripple-class (Meta: 70 % SDC coverage in ~15 days; rotate seeds). Agents: proteanTecs 9-14 % power via margin AVS (upside, not re-ranked). Confidence 0.9 kept.
+
+## Round 101: G1 audit
+round101/106-G1-ASSUMPTION-AUDIT.md. GNSS L1+L5 is 6 mW on BCM4778 (7 nm), not ~15 mW; batched ~0.6 mW. UWB peaks 55-236 mW, so on demand only. Area still an estimate. Confidence 0.9 kept.

@@ -40,6 +40,13 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
 
+## Dec 16 20:07 PH: device-level security for 06E, zero-cost items only (Francis go-ahead, relayed by coordinator 12:07 UTC)
+
+- **Disturb.** IGZO and ZAM gain cells hold charge on isolated nodes, with no shared plate, so hammer-style disturb is weak. Mitigation: the planned scrub and ECC, with no new hardware.
+- **Fault injection.** Glitch and fault detectors are the HWTD telemetry sensors already approved. Alarms go to the security tile. No new sensor area.
+- **Power side channel.** Per-island regulators hide each island's current from the package pins. No added cost.
+- Costed items are listed under 'Proposed, awaiting Francis' in nodes/06E/SECURITY.md and are not added. Detail: nodes/06E/SECURITY.md.
+
 ## Dec 16 20:05 PH: aged-island fix for 06E (Francis picked "Both" on a card, relayed by coordinator 12:06 UTC)
 
 - **Back-bias re-tune first, Vmin Ladder step-up as fallback.** A thin buried bias layer under each 06E island, like 04A's dynamic back gate, re-tunes threshold on aged islands. The step-up applies only when re-tuning runs out of range. Detail: nodes/06E/RELIABILITY.md fix 0; nodes/06E/ELECTRICAL.md §7c. Open: bias-layer sizing and range (Ioff moves about 180× per 100 mV).

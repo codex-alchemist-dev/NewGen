@@ -756,3 +756,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Main finding is the PH1-Z self-refresh floor correction: confidence 0.7 → 0.6, rank 16 → 20. LPDDR4X self-refresh at 25 °C is floor-dominated, so a 10× refresh cut gives 1.4-5.3× unless the periphery is gated too.
 - D1, AUD2, CAM3-4 and P2 are kept, with new rules.
 - The top 10 is unchanged. One possible Francis question: periphery gating vs resume latency.
+
+## Round 172: PH2 second pass (round172/177-PH2-SECOND-PASS.md)
+- Kept at 0.8, rank 22. UFS 5.0 inline hashing sits in the host controller interface (UFSHCI 5.0, JESD223G, Mar 2026). That puts it inside Eventide's I/O tile at line rate, so 96 MB verifies in ≈9 ms.
+- The algorithm is still unpublished. The PSM-signed root stays the trust anchor.

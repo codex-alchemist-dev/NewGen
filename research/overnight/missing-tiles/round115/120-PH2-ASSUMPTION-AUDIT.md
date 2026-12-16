@@ -35,3 +35,5 @@ Research only; everything here is proposed. Sources: round7/16 (PH2 model, 262 â
 - Android Open Source Project, "Implement dm-verity".
 - coreboot docs, "Sandy Bridge Raminit" (training results saved to flash).
 - JEDEC UFS 5.0 announcement (BusinessWire, Oct 2025).
+
+> **Update (round 172):** #7 placement is resolved. UFS 5.0 inline hashing is "in the host controller interface" (UFSHCI 5.0, JESD223G, Mar 2026), so it runs host-side in Eventide's I/O tile, at line rate (96 MB â‰ˆ 9 ms at 10.8 GB/s). The algorithm is still unpublished. The PSM-anchored root stays the trust point. See round172/177.

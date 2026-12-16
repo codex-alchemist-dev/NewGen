@@ -507,3 +507,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r171 ranks 16-21 second-pass summary
 - No new sources (collects r166-r170).
+
+## r172 PH2 second pass
+- StorageNewsletter 30 Mar 2026: https://www.storagenewsletter.com/2026/03/30/updated-jedec-universal-flash-storage-ufs-and-memory-interface-standards/ (fetched; JESD220H UFS 5.0, JESD223G UFSHCI 5.0, inline hashing, 10.8 GB/s, 46.6 Gb/s/lane). G.
+- Embedded Computing Design 26 Jun 2026: https://embeddedcomputing.com/technology/storage/advancing-flash-memory-performance-for-the-edge-ai-era (fetched; inline hashing in host controller interface). G.
+- JEDEC press release: fetch failed (server error).

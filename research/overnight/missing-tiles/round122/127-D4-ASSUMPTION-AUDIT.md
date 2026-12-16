@@ -42,3 +42,5 @@ Kept at **1.33** (rank 27). Precedent raises confidence that the effect is real,
 1. Francis wants an OPST/DPST-class global stage named in V2 at all (V1 names none). Open.
 2. The V1 VRS saliency map is usable at display resolution and cadence. S.
 3. Opt-in UX tests show no visible pumping at 5-10 %. A.
+
+> **Update (round 178):** The saving is now grounded. The peripheral-dimming threshold is 0.39 %/deg (0.3-0.5) (MDPI 2021). On a laptop field of view that gives ~4-6 % mean luminance (~3-4 % below the lower bound, which is needed without an eye tracker). The VR studies' 11-34 % does not transfer to laptops. Value kept. See round178/184.

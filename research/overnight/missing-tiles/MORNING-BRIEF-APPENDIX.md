@@ -783,3 +783,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Value 1.33, rank 25 unchanged.
 - Area is anchored on CAST decompressor synthesis: an LZ4 core at 7 nm is 42.6 k gates + 549 kbit at ~3.9 GB/s. At 48 GB/s that is ≈0.25 mm² for LZ4, or ~0.5-1 mm² with GDeflate/Zstd. r121 had 0.6-2 mm².
 - This supports Q10 = yes (Francis's call).
+
+## Round 178: D4 second pass (round178/184-D4-SECOND-PASS.md)
+- Value 1.33, rank 26 unchanged.
+- The spatial dimming saving is now grounded. The detection threshold is 0.39 %/deg (MDPI 2021). On a laptop that gives ~4-6 % mean luminance, or ~3-4 % with no eye tracker. VR's 11-34 % does not transfer.
+- Proposed: ramp ≤0.3 %/deg. Hue is untouched, so Puretone is safe.

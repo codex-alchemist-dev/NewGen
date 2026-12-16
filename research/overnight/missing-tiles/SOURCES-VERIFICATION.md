@@ -530,3 +530,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r177 ST1b second pass
 - CAST LZ4/Snappy-D ASIC brief: https://www.cast-inc.com/pdfs/cast_lz4snp-d-brief-asic.pdf-2 (fetched; 7 nm 500 MHz, 42.6 k gates + 549 kbit for 64-bit LZ4, 7.8 B/clk). G.
 - CAST ZipAccel-D ASIC brief: https://www.cast-inc.com/pdfs/cast_zipaccel-d-brief-asic.pdf (fetched; <200 k gates, ~3 B/clk at 40 nm). G.
+
+## r178 D4 second pass
+- IEEE Access 2020 Peripheral Dimming: https://doaj.org/article/c52f3ddf76ec47509307b943226319b3 (fetched abstract; up to 34.4 % OLED power). G.
+- MDPI Electronics 10(16):1896 (2021): https://mdpi.com/2079-9292/10/16/1896 (fetched; threshold 0.39 %/deg, 0.3-0.5; mean 11.5 % saving; LCD greyscale caveat). G.

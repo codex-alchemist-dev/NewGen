@@ -504,3 +504,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r170 P2 second pass
 - Whispering Pixels, arXiv 2401.08881: https://arxiv.org/html/2401.08881v1 (fetched; uninitialised GPU registers leak on Apple/NVIDIA/Qualcomm; 16/256 pixels per kernel; firmware register clear). G.
 - NC State GATEBLEED (8 Oct 2025): https://news.ncsu.edu/2025/10/ai-privacy-hardware-vulnerability/ (fetched; AMX power-gating timing side channel; MICRO 2025). G.
+
+## r171 ranks 16-21 second-pass summary
+- No new sources (collects r166-r170).

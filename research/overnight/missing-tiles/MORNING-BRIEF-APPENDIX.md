@@ -751,3 +751,8 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Kept at 0.85, rank 21. The time-shared LPNPU secure mode is now grounded by two published attack classes.
 - Whispering Pixels (2024) means the scrub must include registers and accumulators. GATEBLEED (2025) means power and clocks must be pinned during the match, and the match must run in constant time.
 - The dedicated-slice route stays the safer default where area allows.
+
+## Round 171: ranks 16-21 second-pass summary (round171/176-RANKS-16-21-SECOND-PASS-SUMMARY.md)
+- Main finding is the PH1-Z self-refresh floor correction: confidence 0.7 → 0.6, rank 16 → 20. LPDDR4X self-refresh at 25 °C is floor-dominated, so a 10× refresh cut gives 1.4-5.3× unless the periphery is gated too.
+- D1, AUD2, CAM3-4 and P2 are kept, with new rules.
+- The top 10 is unchanged. One possible Francis question: periphery gating vs resume latency.

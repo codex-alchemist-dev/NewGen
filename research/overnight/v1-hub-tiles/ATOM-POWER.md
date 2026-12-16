@@ -31,7 +31,7 @@ So V1's Atom 2–3 W and Atom Ultra 5–12 W sit inside real phone envelopes. **
 
 ## Findings (reference only)
 1. **On Atom, V1's Thread Director alone (2–3 W typical) equals the whole 2–3 W Performance envelope.** Druid's 3 W floor exceeds it, and the IPU's 8.5 W active is 3–4× it. The tile pages are written at laptop scale, and the Atom SKU pages never re-state them at phone scale.
-2. **Atom's 0.3 W Efficiency profile is used up by LPNPU idle or IPU standby alone.** It is 0.84 W short against V1's own always-on floor. This is the same tension as the 0.8 W Supersaver finding in [POWER-BUDGET](POWER-BUDGET.md), but tighter.
+2. **Atom's 0.3 W Efficiency profile is used up by LPNPU idle or IPU standby alone.** It falls 0.54 W short (0.84 vs 0.3) of V1's own always-on floor. This is the same tension as the 0.8 W Supersaver finding in [POWER-BUDGET](POWER-BUDGET.md), but tighter.
 3. **Atom Ultra's 5–12 W leaves room** for TD + Druid floor (5–6 W) only at its upper end. On the 5 W parts, TD + Druid floor is the whole budget.
 4. **Taken with [PACKAGE-BY-FAMILY](PACKAGE-BY-FAMILY.md)** (Atom silicon 3–5× a phone SoC), this points to one gap: V1 says Atom carries the same blocks "rescaled for a phone chassis", but gives no rescaled numbers, either areas or watts. The conditions under which V1's Atom figures close are listed below. No decisions.
 

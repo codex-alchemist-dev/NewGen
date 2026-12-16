@@ -53,7 +53,9 @@ From `Intel/Eventide/SKU/skus.json` (`cache.bllcGB`). V1 SKU pages do show these
 
 Named V1 points: X9-599HKX 4 GB; I9-597T 4 GB; U3-534H 2 GB; C3-534H 0.5 GB.
 
-Open for Francis: the V2 size per family and SKU (C6, see `../CACHES.md`). Proposal awaiting Francis: X9 at about 16 GB, from 3–4× density or a third thin 06E tier.
+Decided (Francis, Dec 17 03:33 PH, card): X9 Kache Kore = 16 GB. It is an SRAM hot tier plus IGZO tiers, with a third thin 06E tier if IGZO density lands below 4×.
+
+Proposed, awaiting Francis: per-family and per-SKU sizes scaled from X9 (4× the V1 size). See `SIZES-PROPOSAL.md`.
 
 ## 5. Technologies
 
@@ -81,7 +83,6 @@ Proposed, awaiting Francis (from the coordinator):
 - Sector tags of about 4 KB, or Alloy-style tags-in-data.
 - Hot tier at V1 speed (V1 ~8 ns access). IGZO tiers at about 10–14 ns, that is V1 plus about 2–5 ns. Coordinator estimate; V1 gives no ns per tier.
 - Near-zero idle leakage for the capacity tiers. Standby leakage stays a separate static term (Francis: every chip idles below 1 W).
-- X9 at about 16 GB (see §4).
 
 Research ideas, not decided:
 - LLM context engine on the Kache gain-cell tiers (overnight missing-tiles research, `/mnt/project-files/research-overnight/missing-tiles/`). KV-cache in Kache would need at least about 24 TB/s, and Kache's bandwidth is not stated in V1.

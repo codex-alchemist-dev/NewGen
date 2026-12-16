@@ -488,3 +488,24 @@ The always-busy integer core and front end sit on the top tier, next to the lid 
 
 ### Still not sized
 Lid-to-coolant resistance, thermal-boundary resistance at the bond (the 850 S case), per-core power on SPE (the 0.9–1.1 W above is derived), and clock headroom at the stack.
+
+## Heat path, revised (coordinator check, Dec 16 21:15 PH)
+
+Corrections to the Dec 16 21:13 PH heat-path sizing:
+- **Power is a scenario, not a pick.** V1 gives no per-SPE watt figure. Its wording: "Idle cores draw sub-µW. 288-core population remains viable at mobile TDP through selective activation." Flux = P_core ÷ per-core top area (0.11–0.13 mm²). Both scenarios are kept:
+  - P_core 0.3 W → ≈2.5 W/mm².
+  - P_core 1.0 W → ≈8.3 W/mm².
+  AVX-512 is power-gated most of the time, so the middle tier is not at full density on average. The worst case is still all cores active.
+- **Bonds.** Hybrid-bond oxide is about 0.2–0.5 µm, not 1 µm. Cu bond pads and dummy thermal pads raise effective k (value not sourced; 5 W/m·K used as a placeholder). Per interface at 0.5 µm oxide (k 1.4): ≈0.36 K per W/mm²; with the pad-raised k: ≈0.1 K per W/mm².
+- **Spreader** (100 µm, 450 W/m·K): ≈0.22 K per W/mm².
+
+Lid-to-coolant budget (Tj 105 °C, coolant 35 °C, both assumptions):
+
+| Scenario | Flux | Bonds (2 interfaces) | Spreader | Required R″ (lid-to-coolant, per footprint) |
+|---|---|---|---|---|
+| P_core 0.3 W | ≈2.5 W/mm² | ≈0.5–1.8 K | ≈0.6 K | ≈26 K·mm²/W (0.26 K·cm²/W) |
+| P_core 1.0 W | ≈8.3 W/mm² | ≈1.6–6 K | ≈1.8 K | ≈7.8 K·mm²/W (0.078 K·cm²/W) |
+
+Reference for embedded microfluidics: van Erp et al., "Co-designing electronics with microfluidics for more sustainable cooling", Nature 585, 211–216 (2020) (EPFL). The coordinator's figures are 1.7 kW/cm² at ≈60 K rise, i.e. ≈0.035 K·cm²/W. These numbers are as cited by the coordinator; the full text was not checked in this entry, so they are to be verified against the paper.
+
+Read-out: at ≈0.035 K·cm²/W demonstrated (cited), the 1.0 W case (0.078 K·cm²/W required) closes with margin. The 0.3 W case closes easily. Microfluidic cooling inside the logic tiers is therefore a sufficient option, not only a fallback. Still not sized: the lid-to-coolant path itself, the bond thermal-boundary resistance, and the coolant temperature.

@@ -992,3 +992,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 273 (freshness pass, AUD1)
 - No dated newer source. Framing note: Windows Voice Clarity / Voice Focus already clean the mic on the CPU; AUD1 moves that work to GNA with a Klangkerne echo reference, so the OS features become its clients. AUD1 unchanged at rank 4. See round273/305-FRESH-AUD1.md.
+
+## Round 274 (freshness pass, TH1)
+- Nothing newer than 2025. TH1 unchanged at rank 5; it is the estimator between Francis's dense real sensors, not a substitute. See round274/306-FRESH-TH1.md.

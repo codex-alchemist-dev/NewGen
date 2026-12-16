@@ -355,3 +355,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r272: MF4 freshness: nothing newer than the Nov 2026 CEA-Leti HZO deck; unchanged.
 
 - r273: AUD1 freshness: unchanged; framing note that Windows Voice Clarity/Voice Focus (CPU) become clients of AUD1's GNA path.
+
+- r274: TH1 freshness: nothing newer; unchanged.

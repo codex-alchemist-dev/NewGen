@@ -1,0 +1,11 @@
+nominal: laptop VC peak 50.34 C, mean 43.70; dock mean 39.10; R_est 0.0023 K/W
+gap  10%: laptop VC peak +0.27 K -> B6c Tj 95.0 C (98.9 with A4); pair reads vs own nominal: centre:1.02x gap-edge mid:1.64x far-edge mid:1.02x corner gap:1.68x corner far:1.02x
+gap  20%: laptop VC peak +0.90 K -> B6c Tj 95.6 C (99.5 with A4); pair reads vs own nominal: centre:1.06x gap-edge mid:2.57x far-edge mid:1.06x corner gap:2.68x corner far:1.07x
+gap  30%: laptop VC peak +2.37 K -> B6c Tj 97.1 C (101.0 with A4); pair reads vs own nominal: centre:1.16x gap-edge mid:3.88x far-edge mid:1.16x corner gap:4.10x corner far:1.18x
+gap  50%: laptop VC peak +14.21 K -> B6c Tj 108.9 C (112.8 with A4); pair reads vs own nominal: centre:2.05x gap-edge mid:8.42x far-edge mid:1.82x corner gap:9.07x corner far:1.90x
+tilt 10%: laptop VC peak +0.32 K -> B6c Tj 95.0 C (98.9 with A4); pair reads vs own nominal: centre:1.02x gap-edge mid:1.66x far-edge mid:1.02x corner gap:1.71x corner far:1.03x
+tilt 20%: laptop VC peak +1.03 K -> B6c Tj 95.7 C (99.6 with A4); pair reads vs own nominal: centre:1.07x gap-edge mid:2.36x far-edge mid:1.07x corner gap:2.46x corner far:1.08x
+tilt 30%: laptop VC peak +2.77 K -> B6c Tj 97.5 C (101.4 with A4); pair reads vs own nominal: centre:1.23x gap-edge mid:3.17x far-edge mid:1.19x corner gap:3.33x corner far:1.20x
+tilt 50%: laptop VC peak +7.31 K -> B6c Tj 102.0 C (105.9 with A4); pair reads vs own nominal: centre:1.68x gap-edge mid:4.85x far-edge mid:1.79x corner gap:5.16x corner far:1.85x
+model is linear, so each pair's ratio is the same at 1 kW as at 2 kW; round 65's transient estimator applies per pair
+4-pair layout = centre + gap-edge mid on each of the 4 edges is symmetric; here one edge is shown, the other 3 behave like far-edge

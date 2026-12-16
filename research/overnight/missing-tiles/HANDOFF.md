@@ -29,7 +29,7 @@ Top 5 by value: B1, TH2, A3+MF1, G1, MF4.
 ## Late findings (rounds 61-63)
 - **Dock case (2 kW):** no new heat or bandwidth conflict. Two proposed rules:
   - MF1 never scans a UHP core while V8 is armed.
-  - TH2 gates the 176 → 2,000 W ramp and aborts above 2.4× nominal contact resistance. This fits inside the 1 s canon: a live estimator catches a bad contact by 0.46 s, at ≤1 kW (round 65).
+  - TH2 gates the 176 → 2,000 W ramp and aborts above 2.4× nominal contact resistance. This fits inside the 1 s canon: a live estimator catches a bad contact by 0.46 s, at ≤1 kW (round 65). It needs 5 sensor pairs, centre plus each edge mid (round 66): a single pair misses a half-pad gap that would reach 108.9 °C.
   - DBG1's 64 MB ring exists only while a trace is armed.
 - **B1 in Kache:** a line-wide TEC-QED code plus the 16 tag bits fits in Kache's existing ECC bits on all tiers at zero area, for +1 cycle. It needs 8-way interleave and row sparing. Strip-at-fill is rejected.
 - **IGZO refresh (12 GB):** tREF is sized from the retention tail, profiled per die (RAIDR precedent). That gives ~0.2 s by default and 1-4 s on good bins, for 5-53 mW. In Supersaver only empty or clean banks are gated; K4 and R18-3 banks keep refreshing, at ~2.2 mW per live GB.

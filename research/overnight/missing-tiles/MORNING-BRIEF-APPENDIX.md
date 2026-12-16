@@ -392,3 +392,11 @@ See `round64/69-DEPENDENCY-RECHECK-R61-63.md`.
 - Needs: the dock-side sensor in the HWTD within ~10 ms. Open: tilted-dock partial contact (≥4 sensor pairs).
 
 See `round65/70-TH2-RAMP-GATE-TIMING.md`.
+
+## Round 66: tilted dock / partial contact
+- One centre sensor pair is not enough. It reads only 2.05× when half the pad has no contact, so it would let B6c reach 108.9 °C at 2 kW.
+- Proposed: 5 pairs (centre + each edge mid), each compared with its own calibrated nominal. Hold and re-seat if any edge pair reads >3.5×, the centre >1.5×, or the whole pad >2.4×.
+- This catches every case above 101 °C by ≤1 kW and passes harmless tilts (≤20-30 %).
+- Open: debris in the middle of the pad.
+
+See `round66/71-TILTED-DOCK-PARTIAL-CONTACT.md`.

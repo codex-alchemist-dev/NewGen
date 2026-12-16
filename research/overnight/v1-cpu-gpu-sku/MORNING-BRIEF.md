@@ -90,7 +90,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 
 - **Hero numbers** (`skus/hero-numbers.md`): the 6 family flagships side by side, with one hero line each against today's parts.
 - **Second verbatim sweep** (`gpu/09-second-sweep.md`): every number on the CPU/GPU/Family/TD pages is cross-checked except 2, and both are resolved there. Starting from the real B580, V1's own XMX5 multipliers rebuild 9.22 vs 9.635 TOPS/unit. Xe5 L1 at 192 KB is below the real Xe2's 256 KB; this is already settled in V2 at 1 MB.
-- **Extend ledger** (`EXTEND-LEDGER.md`): all 27 Extend openings, ranked. 5 are settled in V2, 1 is open, 4 are partly touched and 17 are uncovered. The V2 status comes from memory notes; the coordinator verifies it in the morning.
+- **Extend ledger** (`EXTEND-LEDGER.md`): all 41 Extend openings, ranked. 5 are settled in V2, 1 is open, 5 are partly touched and 30 have no V2 coverage (count as of Dec 16 03:50Z).
 - **SPE AVX-512** (`cpu/10-spe-avx512-flops.md`): X9 has 16.6–66.4 TFLOPS FP32, depending on the FMA port count (OQ 53). "Server Farm" is Backed on any reading.
 - **TD impact numbers** (`technology/td-impact-bases.md`): +48% PPW ≈ half the work moved to efficient classes. 97% retention ≈ a 9% power trim. −34% now has a named metric, Time Below Base: transients make up ~1/3 of reactive throttle time and are removed by <100 ns migration.
 - **Druid PPW** (`gpu/10-druid-ppw.md`): D390 has 2.24× the FP32 of the real Arc B390 (R25). So +58% (full load) and 2.56× (efficiency peak) are two operating points.
@@ -117,7 +117,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **Media/display vs real** (`media/media-display-vs-real.md`, R38): V1 phones print 8K120 ProRes / 8K240 AV1, against the first real 8K60 phone (Sep 2026). The encode line is identical for 1 and 8 BionzXR cores (MV-1). The IPU ceiling (160–201 MP) is below a real 2026 phone ISP (320 MP; MV-3).
 - **Wireless vs real** (`skus/connectivity-vs-real.md`, R39): 2028 SKUs print Wi-Fi 7 and Bluetooth 6.2, while real Wi-Fi 8 is certified Jan 2028 and Bluetooth 6.3 shipped May 2026 (CN-1, CN-2). 5G is right for 2028 because the 6G freeze is March 2029 (CN-3).
 - **Storage/I/O per SKU** (`skus/storage-io-per-sku.md`, R40): Gen6 NVMe at 24 GB/s and UFS 5.0 at ~7 GB/s land on the real 2028 timeline (client Gen6 SSDs late 2027; UFS 5.0 shipped 2026). The 8 i500 F/T SKUs carry three "desktop" signals (TS-2, CN-5, SIO-3), so one label fix covers all three.
-- **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
+- **OPEN-QUESTIONS refresh**: 66 questions (Q55–66 added Dec 16). 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged. Top 10 by product impact: `TOP-10-QUESTIONS.md`.
 
 ## Where it lives
 

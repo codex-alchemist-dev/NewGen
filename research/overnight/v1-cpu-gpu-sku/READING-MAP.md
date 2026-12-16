@@ -37,4 +37,10 @@ Research only, not V2. This is not a page plan; it lists which overnight files h
 | Media / IPU | media/media-ipu | IPU, BionzXR and MFX ladders (MD-1..4) |
 | Prices | prices/prices | X9 24% under the 6980P list; Atom Ultra $994 > Core Ultra $800 (PR-2) |
 
-Cross-cutting: `INCONSISTENCIES.md` (all IDs), `OPEN-QUESTIONS.md` (53), `EXTEND-LEDGER.md` (25 ranked), `STRENGTHS.md`, `REAL-WORLD-CHECKS.md` (R1–R25).
+Cross-cutting: `INCONSISTENCIES.md` (all IDs), `OPEN-QUESTIONS.md` (66; top 10 in `TOP-10-QUESTIONS.md`), `EXTEND-LEDGER.md` (41 ranked), `STRENGTHS.md`, `REAL-WORLD-CHECKS.md` (R1–R40).
+
+## Dec 16 passes (against real parts)
+
+- Power vs chassis: `power/tdp-vs-chassis.md` (TS). CPU ST/MT: `cpu/12-st-mt-vs-real.md` (SM). GPU per SKU vs RTX 50 Laptop: `gpu/14-sku-gpu-vs-rtx50-laptop.md` (GX). 2028 landscape: `skus/launch-landscape-2028.md` (LS).
+- Names: `skus/name-consistency-check.md` (NC). Media/display: `media/media-display-vs-real.md` (MV). Wireless: `skus/connectivity-vs-real.md` (CN). Storage/I/O: `skus/storage-io-per-sku.md` (SIO).
+- Cross-folder: `RECONCILIATION.md`. Questions: `TOP-10-QUESTIONS.md`.

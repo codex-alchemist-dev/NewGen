@@ -270,3 +270,26 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **SIO-2 (L)** DirectStorage path printed per family differs from the one tooltip ("DDR6 → ZAM → Kache"): Atom UFS → LPDDR6X, i500 no ZAM; only Core 500 is a real mismatch (IO-3).
 - **SIO-3 (L)** "TB6 host, optional" only on the 8 i500 F/T; with TS-2 and CN-5 that is three desktop signals on the same 8 SKUs.
+
+## ID lookup: IDs defined only in their dossier
+
+These IDs are strengths, data points, pointers or Backed items. They are defined in the dossier listed, not repeated above (consistency pass, Dec 16 03:55Z).
+
+| IDs | Dossier |
+|---|---|
+| CH-6, CH-7 | `cpu/06-overview-core-charts.md` |
+| DI-5 | `gpu/06-display-io.md` |
+| DM-8, DM-10 | `die-map/die-map.md` |
+| MD-4 | `media/media-ipu.md` |
+| HN-1 | `ai/tops-precision.md` |
+| SW-1 (settled in V2) | `gpu/09-second-sweep.md` |
+| PR-1 … PR-5 | `prices/prices.md`, `prices/price-per-capability.md` |
+| PW-4, PW-6 | `power/power-per-tier.md` |
+| RM-3, RM-4 | `skus/ram-ladder.md` |
+| TC-4 | `skus/tile-count-check.md` |
+| SM-3 | `cpu/12-st-mt-vs-real.md` |
+| GX-3, GX-4 | `gpu/14-sku-gpu-vs-rtx50-laptop.md` |
+| MV-2, MV-5 | `media/media-display-vs-real.md` |
+| CN-3, CN-4, CN-5 | `skus/connectivity-vs-real.md` |
+| SIO-1, SIO-4 | `skus/storage-io-per-sku.md` |
+| NC-5 | `skus/name-consistency-check.md` |

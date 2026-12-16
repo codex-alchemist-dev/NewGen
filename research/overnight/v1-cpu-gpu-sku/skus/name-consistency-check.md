@@ -1,6 +1,6 @@
 # SKU names, model numbers and suffix rules: a consistency check of all 107 SKUs
 
-This is research only, not V2. It builds on `skus/naming-story.md`, which covers the scheme and its Extend openings, and checks the rules mechanically across every SKU (the `skurows.json` extract of the generator output). Real-Intel references are general knowledge unless marked.
+This is research only, not V2. It builds on `skus/naming-story.md`, which covers the scheme and its Extend openings, and checks the rules mechanically across every SKU (a scratch extract of the generator output for all 107 SKUs; the same data as `skus/sku-matrix.csv`). Real-Intel references are general knowledge unless marked.
 
 ## What holds on all 107 (Backed)
 

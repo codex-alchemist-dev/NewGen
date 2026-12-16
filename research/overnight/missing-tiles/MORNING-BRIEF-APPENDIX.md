@@ -315,3 +315,6 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 - Full fits per family, out of 53 live items: Atom 34, Atom Ultra 33, Core 500 32, Core i500 22, Core Ultra 28, Xeon 37.
 - Core i500 (no HNPU/LPNPU) loses P2 and gets only partial A3+MF1 NPU tests, D4 and CAM5. H2 is the memory item for the no-ZAM families.
 - 14 items fit every family, most of the morning set among them. The brief's live count is corrected to 53.
+
+## Round 50: brief "Start here" line
+- Added near the top: question 17 → B1, then A2, then C7 → MF4; with TH2, A3+MF1, AUD1 and ST4+ST5 the set costs Atom ~3.4 mm² and X9 ~14 mm², with no new tile. To stay at ~840 words, the loops 2-3 line moved out of the brief (its content is under rounds 18 and 31 here) and the ±30 % sweep note was cut.

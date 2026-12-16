@@ -78,7 +78,7 @@ Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluste
 
 ## V1 conflicts for Francis (carried by the coordinator)
 
-1. **Name:** "Spammable Performance E-Core" (subhead), "SPE — Spammable E-Core" (spec table), "SPammable E-Core" (overview card). Which is canon?
+1. **Name: RESOLVED (coordinator ruling, Dec 16, under Francis's delegation).** Canon is "Spammable Performance E-Core" (SPE). V1 spec table "SPE — Spammable E-Core" and overview card "SPammable E-Core" need the same wording fix on their pages.
 2. **04A badge:** this page says "Intel 04A · 0.4nm-class GAA". The approved 04A hero is "The world's first process node below half a nanometre." The page wording may need an update.
 3. **GaNSi gate material:** V1 body text ("GaNSi gate material") and the overview 04A card. The 04A README says no GaN or GaN-Si gate stack is in production and marks the claim "Remove". Francis's call.
 4. **Voltage floor:** the overview 04A card says "0.35V min operating". Decided floor is 0.25 V with the Vmin Ladder. Not on this page, but this page's cluster islands depend on it.
@@ -86,7 +86,7 @@ Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluste
 ## Open questions (coordinator answers, Dec 16)
 
 1. SPE cache sizes: answered. Keep V1 sizes.
-2. Canon SPE expansion: carried to Francis (see V1 conflicts 1).
+2. Canon SPE expansion: resolved (see V1 conflicts 1).
 3. Cluster SRAM fit: redone on locked nodes above. About 0.05 mm² on 04A per cluster; logic budget about 0.088 mm² per core.
 4. Area for P2 and P3 is negligible per the coordinator. P1 regulator area is still open.
 

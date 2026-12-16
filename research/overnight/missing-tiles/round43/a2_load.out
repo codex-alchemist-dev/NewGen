@@ -1,0 +1,10 @@
+# Round 43: A2 load with all dependents
+
+Phone standby (IMU 50 Hz batched, 8 skin sensors @1 Hz, GNSS off): 0.052 mW = 0.5 % of PH1 10 mW, 0.10 % of V1 Supersaver 0.05 W
+Navigation (G1 10 % duty + IMU 100 Hz dead reckoning fused): 1.562 mW = 15.6 % of PH1 10 mW, 3.12 % of V1 Supersaver 0.05 W
+XR / head-tracked audio (IMU 2 kHz fused for A7 + tile-tech R5-3): 0.324 mW = 3.2 % of PH1 10 mW, 0.65 % of V1 Supersaver 0.05 W
+Laptop fan masking (TH4: PDM mic into V1 GNA acoustic context, + skin): 1.100 mW = 11.0 % of PH1 10 mW, 2.20 % of V1 Supersaver 0.05 W
+
+Without A2, 2 kHz IMU on an LPE core: core can't sleep between 0.5 ms samples -> >=0.18 W (V1 Darkmont min) = 555x the A2 figure
+Standby without A2 (LPE wakes at 50-200 Hz, 0.5-1 ms bursts, deep/ATOM-PHONE-GAP): 9-18 mW
+Area: 0.75 mm2 06E (r1 card), unchanged; the dependents add firmware and a FIFO, not silicon (A).

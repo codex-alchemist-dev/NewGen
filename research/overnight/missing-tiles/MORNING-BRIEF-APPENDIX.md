@@ -284,3 +284,8 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 - A2 unblocks 4 items (G1, A7, PH3+TH3, TH4); question 17 unblocks 3 (B1, P1, R1-R7); question 3 unblocks 2 (A1, C3).
 - 19 items need nothing first, including TH2, A3+MF1, AUD1 and ST4+ST5. MF4 is the only top-5 item with a proposal parent (C7 MRAM).
 - Suggested order: Q17 → B1, then A2, then C7 → MF4, then the free top items.
+
+## Round 43: A2 with all dependents (round43/53-A2-LOAD-ALL-DEPENDENTS.md)
+- One A2 (0.75 mm² 06E) carries G1, A7/R5-3, PH3+TH3 and TH4. Its standby load is ~0.05 mW (0.5 % of PH1's 10 mW); its 2 kHz IMU load for XR is ~0.32 mW.
+- Without A2, a 2 kHz IMU on an LPE core costs ≥0.18 W (~555×), and standby sensing costs 9-18 mW.
+- Design note: Klangkerne reads A2's FIFO directly for R5-3's 0.67 ms sub-blocks, with no hub wake.

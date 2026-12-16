@@ -100,3 +100,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round40/`: speculation loop on ranks 36-45 + ECC reconciliation (chipkill + tags feasible), `ecc_budget.py/.out`, `50-SPECULATION-LOOP-RANKS-36-45.md`.
 - `round41/`: speculation loop on ranks 46-59 (C4 merged into tile-tech IO3; CAM5, A8 N->E; every item now looped), `loop_ranks46_59.py/.out`, `51-SPECULATION-LOOP-RANKS-46-59.md`.
 - `round42/`: dependency graph (A2 and question 17 unblock most), `dependency_graph.py/.out`, `52-DEPENDENCY-GRAPH.md`.
+- `round43/`: A2 load with all four dependents (fits; ~0.05 mW standby), `a2_load.py/.out`, `53-A2-LOAD-ALL-DEPENDENTS.md`.

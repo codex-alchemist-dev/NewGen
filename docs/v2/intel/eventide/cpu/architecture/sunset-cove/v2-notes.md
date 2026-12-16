@@ -169,3 +169,13 @@ Each item is checked against V1 first. None re-proposes V1 content.
 1. **I2 status conflict.** The L0 ROUND2 doc says "Kept (Solar I2, Lunar P4)". The Solar Eclipse notes list I2 under Proposed. F2 here is treated as proposed until that is settled.
 2. **L0 decision dates.** The L0 docs date H2, H4, Q2, Q8 and Q10 as Dec 17. This note is dated Dec 16, and I have not changed those dates.
 3. **Clock.** The L0 target is at 5 GHz. The coordinator's note says 5.2 GHz; the 5.2 GHz figure is DP's V1 max turbo, and I have used it for the cycle check above.
+
+## DECIDED: two builds of the Sunset Cove architecture (Francis, card, Dec 16 2026, relayed Dec 16 20:22 UTC)
+
+Francis chose "Two builds" on a card. This replaces the PROPOSED entry above.
+
+- **Sunset Cove-4T:** Core i500 (DP-only tiles). Four threads per core, ROB about 1,024 (about 256 per thread at 4T), about +2 to 3% core area (coordinator estimate).
+- **Sunset Cove-2T:** Core Ultra 500 and Xeon 500 (DP plus SPE). Two threads per core, ROB 720 (V1).
+- Same ISA and microarchitecture in both builds. Only the thread state and register files differ.
+- Precedent: IBM POWER9 ships SMT4 and SMT8 variants of one core. AMD Zen 4 and Zen 4c are one architecture in two configurations.
+- Still open: the SMT4 build's second L0 read port (H6) is a DP proposal, not part of this decision.

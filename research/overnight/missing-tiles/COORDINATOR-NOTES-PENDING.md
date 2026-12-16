@@ -424,3 +424,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r321: A5 freshness: no V2 DLB decision; DLB current on Xeon 6; fold into director cores as a mode (TD tile area/power trade-off). No re-score.
 - r322: A7 freshness: no V2 pose source for kept late-warp; Snapdragon Reality Elite (Jun 2026) reference; share always-on sensor path. No re-score.
 - r323: CAM5 freshness: AI-ISP precedent (Chips&Media/Visionary.ai CES 2026) favours IPU placement over LPNPU. No re-score.
+- r324: R1-R7 freshness: poison + chipkill ZAM still the only new parts; HBM strong-ECC precedent; frame as fast-path detect / slow-path correct. No re-score.

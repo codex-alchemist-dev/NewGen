@@ -1113,3 +1113,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r322 (A7 XR pose unit, rank 44): V2 keeps late-warp + slice warp but no pose source, so A7 stays the extension that feeds them. Qualcomm Snapdragon Reality Elite (Jun 2026) is the current XR reference. Trade-off: only pays off when Eventide drives the headset directly; must share the always-on sensor path. No re-score. round322/358-FRESH-A7.md
 
 - r323 (CAM5 night-video denoise, rank 45): no V2 camera-denoise decision (V2 denoisers are GPU RT ones). Chips&Media + Visionary.ai AI-ISP (CES 2026) supports putting it in the IPU rather than the LPNPU. No re-score. round323/359-FRESH-CAM5.md
+
+- r324 (R1-R7 RAS bundle, rank 46): still only poison containment + chipkill-class ZAM ECC are new (rest kept). arXiv 2512.18152 (strong ECC for HBM in inference) and HBM4 RAS/telemetry ground them. Trade-off: strong ZAM codes must be "fast-path detect, slow-path correct" to meet the no-performance-cost rule. No re-score. round324/360-FRESH-R1-R7.md

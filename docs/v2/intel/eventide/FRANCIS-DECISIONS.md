@@ -76,3 +76,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Post-lock 04A and 06E: on-package regulators plus thick backside rails (Dec 16 19:33 PH, card).** A regulator under each low-voltage island, fed from a higher-voltage low-current rail; thick rails stay as margin. Droop applies only regulator to island. Logged as 04A roster item 41 and in `docs/v2/intel/nodes/04A/ELECTRICAL.md`. Regulator build sits with the 14A-E thread.
 
 - **Post-lock 04A: 30-year reliability design point (Dec 16 19:46 PH, card).** ≤0.1% cumulative over 30 years, built-in margin with no runtime cost: idle self-healing, ageing monitors feeding HWTD and the ladder, fencing on real failure only. 04A allocation 1.2 FIT of the ~3.8 FIT chip budget. Documented in `docs/v2/intel/nodes/04A/RELIABILITY.md`.
+
+## Dec 16 19:46 PH: post-lock change, replaceable regulator edge tiles (Francis card, relayed by coordinator)
+
+- **Regulator phases N+1 on every per-island regulator; a twin reference-clock PLL; regulator edge tiles are service-replaceable on a demountable power interface. Compute tiles stay permanently bonded.** Zero runtime cost to performance or efficiency. Budget: ≤0.1% over 30 years, about 3.8 FIT chip-wide; 14A-E takes 0.8 FIT. Detail in `docs/v2/intel/nodes/14A-E/REPLACEABLE-EDGE-TILES.md`. Exact card wording: not recorded in the relay.
+## Dec 16 19:46 PH: post-lock change, replaceable light tile (Francis card, relayed by coordinator)
+
+- **30-year life by twins at choke points and replaceable edge tiles, at no runtime cost.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N7. Parts: an unpowered third comb on the cooled edge, a spare fibre position per off-package attach, and comb lasers on a service-replaceable light tile that couples across a small gap. Reliability budget: chip-wide 3.8 FIT, FOveros 2.0 share 0.6 FIT. Floorplan not redesigned.

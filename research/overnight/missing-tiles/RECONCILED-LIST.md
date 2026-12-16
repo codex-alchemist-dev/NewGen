@@ -34,3 +34,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 28 | C9=W1 | Merged into tile-tech W1 | n/a | n/a |
 | 29 | R1 | V1 Killer S1, LP Island, HWTD telemetry | Radio-awake hint | none |
 | 30 | C1(+H4) | Kept XMX5 paged FP4 KV; kept Kache SRAM + IGZO tiers | Eviction + placement policy on both | none |
+| 31 | XB4 | Kept IPU 8.2 on 06E beside BionzXR | Whole item (wording: 06E IPU) | none |
+| 32 | XB1 | Merged into tile-tech DS1/DS2 | n/a | n/a |
+| 33 | PW3+PW4 | Kept per-island regulators + edge tiles (downstream) | Whole item; grouped with A4+PW2 upstream | none |
+| 34 | B6=AUD3 | None | Whole item (extends Klangkerne) | none |
+| 35 | P3 | Kept HWTD director cores; "scalability through cores" | Whole item | none |

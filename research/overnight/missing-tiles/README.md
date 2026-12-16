@@ -615,3 +615,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 262 (reconciliation D4, B5, C9=W1, R1, C1)
 - No re-scores. B5 (iSIM) uses PSM area, so it joins the Francis list with P1, P2 and ST4+ST5. C1 now builds on both kept XMX5 paged FP4 KV and the kept Kache IGZO tiers. Top 10 unchanged. See round262/295-RECONCILE-r26-30.md.
+
+## Round 263 (reconciliation XB4, XB1, PW3+PW4, B6=AUD3, P3)
+- No re-scores. PW3+PW4 and A4+PW2 now form one platform-power group upstream of the kept per-island regulators. P3 applies the kept "scalability through cores" principle to the HNPU. Top 10 unchanged. See round263/296-RECONCILE-r31-35.md.

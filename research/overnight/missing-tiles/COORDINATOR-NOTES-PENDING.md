@@ -333,3 +333,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r261: no re-scores. Francis questions under the zero-cost security rule now: P1, P2, ST4+ST5. ST1b = kept Elementalist decompressor IP reused on Druid-only SKUs.
 
 - r262: no re-scores. "Uses PSM area, Francis question" list is now P1, P2, ST4+ST5, B5.
+
+- r263: no re-scores. PW3+PW4 grouped with A4+PW2 (platform power upstream of kept regulators).

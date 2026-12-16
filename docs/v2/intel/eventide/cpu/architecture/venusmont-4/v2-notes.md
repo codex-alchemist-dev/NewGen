@@ -170,7 +170,7 @@ Impact estimates below are unsourced and are my estimates only.
 
 | Item | Share scope | Area saved per core (est.) | Est. performance impact | Verdict |
 |---|---|---|---|---|
-| L0, 24 KB per core (V1) | One per 3 cores | 0.002 mm² (SRAM) to 0.02 mm² (if flop-based) | 1–2 cycles added to every L0 hit. Est. 2–5% IPC on L0-heavy code | **DROP.** Serious hit on the fastest level |
+| L0, 24 KB per core (V1) | Removed (see L0 decision) | 0.031 mm² per cluster, 0.0034 per core (SRAM basis, est.) | see L0 decision | **REMOVED, KEPT** (Francis: "idt SPEs even need it") |
 | Branch predictor tables | Shared per cluster | 0.005–0.01 mm² | Accuracy loss from aliasing. Est. 1–3% IPC on mixed threads. Also a cross-thread side channel | **DROP** |
 | Prefetchers | Shared per cluster | 0.001–0.002 mm² | Throttling cuts coverage. Est. 1–3% on streaming code | **DROP.** Keep private |
 | L2 TLB and page walker | Per cluster | 0.002–0.004 mm² | Walks rare. Est. under 0.5% | **KEEP** |
@@ -182,3 +182,11 @@ Result: the sharing pass keeps about 0.003 mm² per core (negligible). It does n
 ## Security note
 
 Shared branch predictor state across threads is a cross-thread side channel. It is dropped on performance grounds here, but it should be recorded as a security reason too.
+
+## L0 decision (Francis, Dec 16: "idt SPEs even need it")
+
+- **KEPT: the SPE core has no L0.** Same as Darkmont. This changes V1: the V1 spec table and pipeline diagram list "L0 24 KB per core". Recorded here as a decided change for the coordinator to carry to Francis, with the V1 wording.
+- **Area.** Removing the 24 KB per core L0 saves about 0.031 mm² per cluster (SRAM basis, 1.3× overhead, est.), or 0.0034 mm² per core.
+- **Cluster L1i growth (to cover the loss, within the saving).** V1's cluster L1 is 128 KB, shared instruction and data. Growing it by 64 KB costs about 0.009 mm² per cluster (est.). That is less than the 0.031 mm² saved, so the 9× budget holds. Net saving about 0.022 mm² per cluster, or 0.0024 per core.
+- **Performance, estimate only.** Instruction fetch now pays L1 hit latency on every fetch instead of the 1-cycle L0. Est. 1–3% on instruction-bound code. Not benchmarked. No loop or uop buffer is added here; that would be a new feature for Francis to decide.
+- **9× result.** The net area change is about 0.002 Skymont-units. The closure result does not move: 0.48 of Skymont with R5, 0.54 without. 9× still does not close with full-width AVX-512 (see Revised 9× closure).

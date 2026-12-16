@@ -1,7 +1,7 @@
 # Round 127: B6=AUD3 assumption audit (audio-haptic waveform engine)
 
 Research only. Not V2. Everything here is **proposed**; Francis decides.
-Item: AUD3 = round 1's B6 (round8/17 line 61), rank 35: an 8 kHz haptic stream on Klangkerne, sample-locked to audio, ~0 mW, <0.05 mm2.
+Item: AUD3 = round 1's B6 (round8/17 line 61), rank 34: an 8 kHz haptic stream on Klangkerne, sample-locked to audio, ~0 mW, <0.05 mm2.
 Labels: G grounded (source checked), A assumption, S speculative. AUD1 (r103) and AUD2 (r116) already audited.
 
 ## 1. V1 check (done first)
@@ -32,7 +32,7 @@ Labels: G grounded (source checked), A assumption, S speculative. AUD1 (r103) an
 - Laptops rarely ship LRAs except haptic touchpads; reach is mostly phones, tablets, handhelds. A.
 
 ## 5. Ranking
-Kept at **1.08** (rank 35 before r126 moved PW1; check rank_all.out). Re-scoped smaller (sync + TDM channel), but cost was already 0.5 and impact 0.8, so value holds. No change to rank_all.py.
+Kept at **1.08** (now rank 34, after r126 moved PW1 down). Re-scoped smaller (sync + TDM channel), but cost was already 0.5 and impact 0.8, so value holds. No change to rank_all.py.
 
 ## 6. What would have to come true
 1. Klangkerne exposes a haptic TDM slot on its I2S/SoundWire output. A.

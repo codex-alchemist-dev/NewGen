@@ -612,3 +612,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 126 (PW1, round126/131): V1 "ON ADAPTER 15W – 175W" names no input standard. Arithmetic holds (220.6 W system, 19.4 W left, 3.6 h). No shipping laptop aggregates two USB-C inputs (Framework 16: one at a time), so confidence 0.9 -> 0.8, value 1.12 -> 1.00 (rank 38). Simpler alternative: cap Performance ~150 W while charging.
 
 - Round 127 (B6=AUD3, round127/132): V1 Eventide has no haptics (wH105 has a "Haptic nudge"). Cirrus CS40L26 already does audio-coupled haptics in the driver IC (DSP + waveform ROM) and Android has HapticGenerator, so AUD3 shrinks to a sample-locked haptic TDM channel from Klangkerne. Value 1.08 kept.
+
+- Round 128 (P3, round128/133): V1 HWTD already schedules the HNPU but has no spatial partitions. AMD XDNA kernel docs ground column partitions with per-partition PASID (16 contexts on Strix Point) and mixed spatial+temporal binding. New part = HWTD owns bind/merge. Value 1.07 kept.

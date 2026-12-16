@@ -287,3 +287,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Cirrus Logic CS40L26/26B: https://cirrus.com/products/cs40l26-26b (fetched: 130 MHz DSP, 18 KB waveform ROM, audio-coupled haptics over I2S, closed loop, 11 V boost, 5 ms wake)
 - Android HapticGenerator: https://developer.android.com/reference/android/media/audiofx/HapticGenerator (class page; description truncated)
 - V1: no haptic hits in Intel/Eventide; BangOlufsen/wH105 "Haptic nudge if poor seal detected"
+
+## Round 128 (P3)
+- Linux kernel docs, AMD NPU (amdxdna): https://docs.kernel.org/accel/amdxdna/amdnpu.html (fetched: column-boundary partitions, PASID per partition, 6/16 concurrent contexts, mixed spatial+temporal scheduling)
+- NVIDIA Multi-Instance GPU: https://www.nvidia.com/en-us/technologies/multi-instance-gpu/ (title only)
+- V1: SKU/U7-576HK "Scheduled by Thread Director alongside LPNPU and GPU XMX5 engines"; hub "all concurrently, with zero contention"

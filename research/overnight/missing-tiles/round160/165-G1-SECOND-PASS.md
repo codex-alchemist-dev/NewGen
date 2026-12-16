@@ -1,5 +1,7 @@
 # Round 160: G1 second pass (dual-frequency GNSS on the Killer S1)
 
+> **Update (round 215):** Third pass: Galileo HAS corrections also come free over the Internet (GSC), so the L6/E6 RF option only adds value offline. Re-scoped to offline-capable SKUs. Rank 11 unchanged (round215/234).
+
 Research only; everything here is proposed. Francis decides. G1 is rank 11 (value 2.25, confidence 0.9), the first item past the top 10. Its first audit was r101 (round101/106). Its numbers were re-checked across r9, r26, r31, r33, r53 and r101.
 
 ## V1 check (first)

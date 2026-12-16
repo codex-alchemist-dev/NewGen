@@ -236,3 +236,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r213 A3+MF1: Intel BFF/bitfix filter (Diamond Rapids, 2027) = new precedent for aging management; still Xeon-only, so A3+MF1 client reach holds.
 
 - r214: third pass on top 10 complete (round214/233). No re-rank. New proposed rules: BJT sensors off 04A, virtual hotspot exposed to OS, time-sync re-measure on recal, A3 agents manage HW error filters.
+
+- r215 G1: L6 option narrowed to offline-capable SKUs (HAS corrections available over Internet). No area change on the S1 by default.

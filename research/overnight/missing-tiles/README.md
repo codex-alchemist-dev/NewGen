@@ -516,3 +516,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r213 summary r210-212 + A3+MF1 third pass (rank 9):** Intel's new BFF driver (Aug 2026) manages a hardware "bitfix filter" for aging stuck bits, Xeon Diamond Rapids first. The client gap stands, and the filter needs an agent, which fits A3. No rank change.
 
 - **r214 PW5+PH5 third pass (rank 10) + top-10 third-pass summary:** no primary −20 °C resistance ratio found, so ×3.5 stays an assumption (the sensitivity carries the verdict). Third pass on the top 10 is done: no re-rank; four new design rules (round214/233).
+
+- **r215 G1 third pass (rank 11):** Galileo HAS corrections are also free over the Internet, so the proposed L6/E6 RF band only adds value offline. Option re-scoped to offline-capable SKUs; default stays L1+L5. No rank change.

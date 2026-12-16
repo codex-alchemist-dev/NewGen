@@ -667,3 +667,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 214 (PW5+PH5 third pass)
 - Novak and Mikolasek, Measurement Science Review 2026: https://reference-global.com/article/10.2478/msr-2026-0040
 - AAU, Batteries 11 (2025) EIS on NCR18650GA: https://vbn.aau.dk/ws/files/813599395/batteries-11-00011.pdf
+
+## Round 215 (G1 third pass)
+- European GNSS Service Centre, "What is Galileo HAS?": https://www.gsc-europa.eu/node/7066

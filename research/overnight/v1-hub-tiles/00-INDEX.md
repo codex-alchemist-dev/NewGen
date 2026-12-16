@@ -94,6 +94,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 36: consistency sweep. No broken links; no stale 45/36 counts left; "fictional" appears only for V1's own footers, iDP and DirectX 13 (correct uses); the 5090-class wording appears only as the noted correction. OPEN-QUESTIONS totals made exclusive (37 open-only + 5 partly + 6 V2 ruling + 2 V1 data + 1 canon = 51; 56 tags), after a coordinator count check.
 - Round 37: EVENTIDE-IN-ONE-PAGE gains an 8-line "Physical and power reality check" section summarising Rounds 24–35.
 - Round 38: [DISPLAY-LINK.md](DISPLAY-LINK.md) (V1 basis = 16384×9600 × 1200 Hz × 96 bpp (6 primaries × 16 bit) = 18.1 Tbps; "4.7 Tbps" is a 3-primary TV-16K figure; one iDP (PCIe 6.0 ×16×3 = 3.07 Tbps) needs 5.9:1, two ports 2.95:1 (inside DSC 3:1); NEW: DP 2.1b row 16K480 32-bit over 2×80 Gbps needs ~15:1).
+- Round 39: [NPU-EFFICIENCY.md](NPU-EFFICIENCY.md) (HNPU INT8 8.6–10 TOPS/W at turbo, believable; LPNPU ≥63 TOPS/W = 2026 macro frontier at whole-engine level, fair if the 88 is INT4, precision unlabelled; real NPU watts not public).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

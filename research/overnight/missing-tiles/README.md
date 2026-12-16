@@ -249,3 +249,6 @@ V1 binds Hello credentials to Pluton but names no protected matching path. Apple
 
 ## Round 118: R1 assumption audit
 V1 classifies and routes flows but never defers them. Android Doze already batches network work into maintenance windows, so R1's ~3 mW is an upper bound. R1 is reframed as a Killer S1 → HWTD radio-awake hint under the OS batching. Confidence 0.7 -> 0.6, value 1.20. round118/123-R1-ASSUMPTION-AUDIT.md
+
+## Round 119: B5 assumption audit
+V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified, "<1 sq mm") grounds B5. Fixes: area <1 mm², not <0.5; the PSM's iSIM enclave needs a GSMA SGP.18 / PP-0117 certification, which V1's FIPS 140-3 L2 does not cover. Confidence 0.9, value 1.35 kept. round119/124-B5-ASSUMPTION-AUDIT.md

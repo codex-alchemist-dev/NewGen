@@ -236,3 +236,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 118 (R1 audit)
 - Android Developers "Optimize for Doze and App Standby": suspends network, defers alarms, syncs and jobs to maintenance windows; RemoteNotification gives temporary network. Verified (fetched).
 - Huang et al. MobiSys 2012: the fetch hit an unrelated page; the tail figures are carried from round 26 (A).
+
+## Round 119 (B5 audit)
+- GSMArena (Feb 2023): Snapdragon 8 Gen 2 iSIM, "<1 sq mm", first GSMA iSIM certification, less power. Verified (fetched).
+- GSMA SGP.18 v1.2 (May 2025): Integrated eUICC certification via PP-0117; TRE certified with GSMA eSA or SOG-IS CC (EUCC). Verified (fetched).
+- Thales press release: fetch failed.

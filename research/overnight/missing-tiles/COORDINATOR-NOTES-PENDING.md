@@ -41,3 +41,6 @@ ST3 audit. Round 18's 83 s / 0.9 Wh assumed V1's 24 GB/s sequential rate for all
 
 ## Round 118
 R1 audit. V1 "Network Channel Flow Analysis" classifies and routes flows but never defers them, so R1 stays N. However, Android Doze already suspends network access and batches syncs and jobs into maintenance windows. Round 26's ~3 mW was measured against unbatched wakes, so it is now an upper bound. R1 is reframed as a Killer S1 → HWTD "radio already awake" hint that lets deferred work ride existing RRC tails. Confidence 0.7 -> 0.6 (first downgrade this audit series), value 1.40 -> 1.20.
+
+## Round 119
+B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS class names), so B5 stays E. Grounded by the Qualcomm/Thales Snapdragon 8 Gen 2 iSIM ("less than 1 sq mm", first GSMA iSIM certification). Fixes: area <1 mm² (was <0.5). GSMA SGP.18 requires the integrated TRE to be certified against PP-0117 via GSMA eSA or SOG-IS EUCC, which V1 PSM's FIPS 140-3 L2 does not cover; that is a programme requirement. Value 1.35 kept.

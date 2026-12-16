@@ -65,3 +65,5 @@ Qualcomm X2 Elite markets remote lock/wipe/locate over the modem. Eventide has C
 Merged: B2 → A2 (raises it), B7 → A7, B8 → A8/C.
 
 Sources: Apple M5 Pro/Max newsroom (Mar 2026); Qualcomm X2 Elite deep dive (HotHardware); ServeTheHome RTX Spark N1X overview; Intel community blog "ChkTag x86 Memory Safety" and AMD/Intel x86 EAG anniversary blog (Oct 2025); TechInsights Apple N1 floorplan (Wi-Fi 7/BT 6/Thread).
+
+> **Update (round 119):** B5 area is <1 mm² (shipping Snapdragon iSIM "less than 1 sq mm"), not <0.5. The integrated TRE needs a GSMA SGP.18 / PP-0117 certification (GSMA eSA or SOG-IS EUCC), separate from V1 PSM's FIPS 140-3 L2. See round119/124.

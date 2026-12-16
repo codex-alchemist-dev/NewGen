@@ -560,3 +560,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r235 B6=AUD3 third pass:** Windows GameInput v2.2 drives haptics as audio endpoints via WASAPI, so audio-carried haptics hold on Windows as well as Android. Klangkerne gets a haptic WASAPI endpoint. No re-rank. (round235/261)
 
 - **r236 P3 third pass:** Linux 7.4 amdxdna docs: column-boundary spatial partitions + time sharing, 16 contexts on Strix's 8 columns. HWTD quota = whole columns. No re-rank. (round236/263; summary r234-236 in round236/262)
+
+- **r237 H1 third pass:** Still no vendor HBM4 pJ/bit (Samsung Feb 2026: +40% efficiency, low-power work in the core die). HBM4 range stays A; array-side premise supported. No re-rank. (round237/264)

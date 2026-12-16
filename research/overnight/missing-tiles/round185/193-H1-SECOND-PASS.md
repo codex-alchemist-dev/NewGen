@@ -1,5 +1,7 @@
 # Round 185: H1 second pass (ZAM row-grain activation)
 
+> **Update (round 237):** Third pass: Samsung HBM4 (Feb 2026) and Siemens (Apr 2026) give only % gains, no pJ/bit; the HBM4 range stays A. Samsung puts low-power work in the core (array) die, which supports H1. No re-rank. See round237/264-H1-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 36, value 1.07, conf 0.8. Status N. Estimate (r3/r129): ~36 W at 20 TB/s docked (~19 % of the kept 192 W), ~1.5 W undocked.
 
 ## V1 re-check

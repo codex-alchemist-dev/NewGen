@@ -741,3 +741,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 236 (P3 third pass)
 - kernel.org/doc/html/v7.4-rc5/accel/amdxdna/amdnpu.html, fetched: column-boundary "spatially isolated partition"; "mixed spatial and temporal (time sharing) scheduling"; Phoenix/Hawk Point 6 contexts (4x5), Strix Point 16 contexts (4x8).
+
+## Round 237 (H1 third pass)
+- news.samsung.com "Samsung Ships Industry-First Commercial HBM4" (12 Feb 2026), fetched: 11.7 Gb/s, 3.3 TB/s/stack, 4 nm base die, 1c DRAM, 40% power efficiency vs HBM3E, low-power design in core die. No pJ/bit.
+- blogs.sw.siemens.com semiconductor-packaging 2026/04/24 hbm3e-hbm4-ic-design-guide, fetched: efficiency ratios only, no pJ/bit, no row/page detail.

@@ -280,3 +280,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r235 B6=AUD3: Windows (GameInput v2.2, WASAPI endpoints) carries haptics as audio, like Android. Proposed: Klangkerne haptic slots as their own WASAPI endpoint. No re-rank.
 
 - r236 P3: AMD XDNA (kernel 7.4 docs) still does mixed spatial (column) + temporal NPU scheduling. Proposed HWTD column quotas with time sharing inside. No re-rank. Summary r234-236 at round236/262.
+
+- r237 H1: no published HBM4 pJ/bit as of late 2026; Samsung targets core-die (array) power, supporting H1. Open Q for Francis unchanged: does ZAM 1.2 pJ/bit assume fine-grained rows? No re-rank.

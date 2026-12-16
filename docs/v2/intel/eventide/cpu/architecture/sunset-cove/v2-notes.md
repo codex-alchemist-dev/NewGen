@@ -68,7 +68,7 @@ Figures marked "est." are first estimates to be sized, not measured. Gains are r
 - **A7. Back-gate leakage trim on idle decode clusters (ties to the approved 04A dynamic back gate, 0.3 to 0.5 V swing).** Gain: cuts leakage of an idle cluster without losing state. Wake time is in the microsecond range for body bias, not the ns range of a clock gate. Area: back-gate routing, no added logic. Power: the saving applies only while the cluster stays idle. Precedent: forward and reverse body bias on FD-SOI.
 - **P2 (addition, from the ruling). Idle-sibling port release.** When one SMT thread parks, its 10 ports open to the active thread, so one thread runs at full width (20 ports). Gain: single-thread IPC when the sibling is idle. Area: gating only, est. negligible. Power: no added power at steady state.
 
-## Parked, with numbers (for coordinator weighing)
+## Parked, with numbers (CLOSED Dec 16 19:05 UTC; see the closing section below)
 
 - **Decode-cluster power gating (under HWTD).** Break-even idle time is T_be = E_wake / P_leak_saved. The inputs are the per-cluster wake energy and leakage. Both come from a McPAT or CACTI run on the DP front end, which the v2-toolbox provides, but not yet run. Wake latency for a full power gate is est. tens to hundreds of cycles, so the 128 KB L0 would need to cover it. Next step: size both numbers and take an idle-time histogram from a DP-representative trace. Not run yet.
 - **Thread-tagged branch predictor entries (no flush between threads).** Cost: tag bits, est. a small fraction of predictor area. Gain: avoids a flush on thread switch. Parked because it adds area without a measured gain.
@@ -96,3 +96,33 @@ Source for the erratum, read Dec 16: Intel's Nov 2026 specification update (ADL0
 - **E5. Field-patchable arbiter policy.** Thresholds and priority rules for E1 sit in microcode-loadable registers. An erratum then gets a firmware path, which is what "No Fix" denied. Cost: a small register file. Keep it out of the datapath so there is no per-cycle cost. Precedent: microcode updates (public).
 
 Open question for the coordinator: E3 protects ports only. Does the erratum's shared-resource delay also run through the ROB or the fill buffers? If so, E1 must watch those too, and E3 alone does not close the erratum.
+
+## Parked items: closed with coordinator estimates (Dec 16 19:05 UTC)
+
+Status: closed. These are coordinator estimates, not sourced figures. They come from the CACTI 7 array sizing below, plus the coordinator's scaling rules. No McPAT run closes them (the full-core and single-cluster McPAT runs did not finish).
+
+**Method**
+- CACTI 7 (built from the toolbox source) sized the cluster's three largest arrays at 22 nm: ROB slice, uop queue slice and L0 instruction buffer slice.
+- Area scaled ÷9, access time ÷3, read energy ÷5 versus 22 nm (coordinator rule).
+- Leakage scaled ÷10 on 04A (coordinator rule, assumes dual-Vt plus a dynamic back gate, the approved 04A design).
+- Cluster logic (decoders, rename slice) estimated at about 2× the arrays. Coordinator estimate, not sized.
+
+**Results, one decode cluster (coordinator estimates)**
+
+| Item | 22 nm (CACTI) | 04A (scaled) |
+|---|---|---|
+| Arrays, area | 0.0041 mm² (sum of three) | about 0.0004 mm² |
+| Arrays, access time | 0.09 to 0.23 ns | 0.03 to 0.08 ns |
+| Arrays, read energy | 0.0008 to 0.0067 nJ | 0.00008 to 0.0013 nJ |
+| Arrays, leakage | about 14 mW | about 1.4 mW |
+| Cluster logic | about 2× arrays (estimate) | about 2× arrays |
+| Cluster total | not stated | about 4 mW, about 0.012 mm² |
+
+Note: the 04A area row shows arrays only, the total area of 0.012 mm² includes cluster logic.
+
+**Break-even for decode-cluster power gating**
+- Wake latency for a power-gated unit: about 10 to 100 cycles (Hu et al., 2004, coordinator citation).
+- At the 10 GHz burst clock this is about 1 to 10 ns. Gating pays off for any idle stretch above about 10 ns.
+- Caveat: Sunset Cove's V1 max turbo is 5.2 GHz, not 10 GHz. At 5.2 GHz the same 10 to 100 cycles is about 2 to 19 ns, so the break-even threshold roughly doubles. The 10 GHz figure is the UHP burst clock, not DP's.
+
+**Thread-tagged branch predictor entries**: closed as parked, no new number. The tag bits fall under the same area scaling, and the coordinator's ruling is that it stays parked.

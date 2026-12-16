@@ -115,3 +115,8 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Post-lock 04A: soft-error handling (Dec 16 20:36 PH, card pick).** ECC and scrub on memories, upset counters to HWTD telemetry, DICE-style hardened latches only at HWTD director state, regulator control and clock/PLL control. Ferroelectric NV flops stay 06E only. Documented in `docs/v2/intel/nodes/04A/RELIABILITY.md`.
 
 - **Post-lock, all four nodes incl. 04A: operating range −40 to 125 °C Tj, auto grade (Dec 16 20:42 PH, card).** Cold fixed by temperature-compensated forward back-gate bias; hot fixed by reverse back-gate bias plus the Vmin ladder. 30-year life on the mission profile, 125 °C as rated maximum. Documented in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.
+## Dec 16 20:42 PH: operating range, all four nodes (Francis card, relayed by coordinator)
+
+- Operating junction temperature −40 °C to 125 °C, auto grade, for all four nodes. 125 °C is the rated maximum; the 30-year life is quoted on the mission profile. 14A-E range stated in `docs/v2/intel/nodes/14A-E/ELECTRICAL.md` §5; hot and cold Ion and Ioff are open items.
+
+- **Refinement, all four nodes incl. 04A (Dec 16 12:43 UTC, Francis): self-heating limit Tj ≤105 °C enforced by HWTD thermal control; external environment −55 to 125 °C.** Cold numbers at −55 °C. Documented in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.

@@ -121,29 +121,29 @@ Reference only: the "2× better than a 0.7 V node" comparison is a coordinator w
 
 Taking the 0.7 V-node reference as frontside M0 at 656 Ω/µm, the 0.25 V rung needs a PDN of about **42 Ω/µm equivalent**. The backside rails above reach that only with about 100 × 100 nm cross-section at ρ 40 µΩ·cm, which is an assumption and not a demonstrated rail. **Not yet met as a figure.** Closers, in order of expected impact: (1) wider backside rails at the 150–200 nm scale or lower ρ; (2) diamond-spread power taps; (3) the Vmin ladder cutting active islands so P per island falls; (4) per-island on-package regulation (overnight research), which shortens the current path from regulator to island.
 
-## Operating range: −40 to 125 °C Tj, auto grade (Dec 16, 20:42 PH)
+## Operating range: junction −55 to 125 °C external, self-heating ≤105 °C (Dec 16, 20:42 and 12:43 UTC)
 
-Francis's card pick, for all four nodes. The 30-year life is quoted on the mission profile, with 125 °C as the rated maximum and not a continuous use point.
+Francis's card pick, for all four nodes. The self-heating limit is **Tj ≤ 105 °C**, enforced by Hardware Thread Director thermal control. The external environment can drive the junction across **−55 to 125 °C**, space-grade cold end to automotive and space hot end, and the node must work across that whole range. The 30-year life is quoted on the mission profile, with 125 °C as the rated maximum and not a continuous use point.
 
-**Subthreshold swing scales with temperature**, SS = 40 mV/dec × T/298 K: 31 mV/dec at −40 °C, 40 at 25 °C, 53 at 125 °C (computed). Vt moves about 1 mV/K, so Vt rises about +65 mV at −40 °C and falls about −100 mV at 125 °C (relative to 25 °C).
+**Subthreshold swing scales with temperature**, SS = 40 mV/dec × T/298 K: 29 mV/dec at −55 °C, 40 at 25 °C, 53 at 125 °C (computed). Vt moves about 1 mV/K, so Vt rises about +80 mV at −55 °C and falls about −100 mV at 125 °C (relative to 25 °C).
 
 | Corner | Vt shift (LVT / HVT) | Effect at 0.25 V (computed, Vt-only model) | Fix |
 |---|---|---|---|
-| Cold, −40 °C | +65 mV | LVT drive falls from 63 to ~18 µA/µm (about 3.5× slower). Leakage falls. | Forward back-gate bias, temperature-compensated from the existing sensors |
+| Cold, −55 °C | +80 mV | LVT drive falls from 63 to ~9 µA/µm (about 7× slower). Leakage falls. | Forward back-gate bias, temperature-compensated from the existing sensors |
 | Hot, 125 °C | −100 mV | HVT leakage rises from 1 pA/µm to ~2.4 nA/µm; LVT leakage to ~116 nA/µm. | Reverse back-gate bias, plus the Vmin ladder stepping to 0.30 and 0.35 V |
 
-Both fixes reuse the decided dynamic back gate. Mobility and series-resistance effects are not in this Vt-only model, so the cold slowdown and hot leakage are first-order figures.
+Both fixes reuse the decided dynamic back gate. Mobility and series-resistance effects are not in this Vt-only model, so the cold slowdown and hot leakage are first-order figures. The cold slowdown is larger than the earlier −40 °C figure (about 3.5×), because the −55 °C corner adds 15 mV more Vt shift.
 
-**Back-gate swing needed across the range (open item resolved as numbers).** The total Vt shift is 165 mV (65 cold plus 100 hot). Swing = 0.165 V / coupling:
+**Back-gate swing needed across the range (open item, as numbers).** The total Vt shift is 180 mV (80 cold plus 100 hot). Swing = 0.18 V / coupling:
 
 | Coupling case | Swing across range | Within the 0.3 V cap? |
 |---|---|---|
-| Ideal, quantum capacitance → 0 (0.60) | 0.28 V | Yes, barely |
-| C_q 3 µF/cm² (0.28) | 0.58 V | No |
-| C_q 5 µF/cm² (0.24) | 0.68 V | No |
-| C_q 12 µF/cm² (0.16) | 1.0 V | No |
+| Ideal, quantum capacitance → 0 (0.60) | 0.30 V | At the cap |
+| C_q 3 µF/cm² (0.28) | 0.64 V | No |
+| C_q 5 µF/cm² (0.24) | 0.74 V | No |
+| C_q 12 µF/cm² (0.16) | 1.1 V | No |
 
-Only the ideal coupling case fits under the 0.3 V cap. With realistic quantum capacitance, the back gate alone cannot compensate the full range. The Vmin ladder and HWTD cover the rest. This is open until C_q near threshold is measured for our stack.
+Only the ideal coupling case reaches the 0.3 V cap, and only just. With realistic quantum capacitance, the back gate alone cannot compensate the full range. The Vmin ladder and HWTD cover the rest. This stays open until C_q near threshold is measured for our stack.
 
 ## Open items
 

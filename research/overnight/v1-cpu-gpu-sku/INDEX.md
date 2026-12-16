@@ -62,6 +62,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Reading map | `READING-MAP.md` | per product: which files to read first + top 3 items each |
 | AFFINITY ladder | `power/affinity-ladder.md` | all six V1 rungs (incl. Performance+, Supersaver) vs 107 SKUs; order holds on all; Performance+ unprinted (AF-1), HK 300 W = Perf+ ceiling (AF-2) |
 | Cache vs real cores | `cpu/11-cache-vs-real.md` | per-core L0/L1/L2 vs Lion Cove / real Darkmont (R26): UHP/DP above real; SPE 0.22×, LPE 0.25× L2 per core (Extend) |
+| Name consistency | `skus/name-consistency-check.md` | all 107: pattern, processor numbers, vertical-per-suffix all hold; slot digit = suffix slot, not rank; NC-1 shared numbers across brands (28 SKUs), NC-2 suffix slots differ by line, NC-3 X has 3 meanings, NC-4 flat prices across suffixes |
 | CPU ST/MT vs real | `cpu/12-st-mt-vs-real.md` | V1 IPC×clock → CB24 equivalents for all 107, anchored on real 388H (R36); best ST ~0.9× M5 in CB24 (SM-1); X9 MT ~28k CB24-eq ≈ 3× 9995WX, ~13×/W vs 275HX (SM-2, SM-3) |
 | Launch landscape 2028 | `skus/launch-landscape-2028.md` | what V1 meets in its 2028 launch year (14A HVM, Titan Lake, Zen 7, M7 Ultra, Feynman CPO + stacking; R35); 7 Backed; LS-1, LS-2 |
 | TDP vs chassis | `power/tdp-vs-chassis.md` | package base/turbo for all 107 vs web-checked phone, fanless, thin, 16" HX, 18" flagship budgets (R34); undocked ladder fits; X9 176 W = 0.68× a real 18" system; TS-1…TS-4 |

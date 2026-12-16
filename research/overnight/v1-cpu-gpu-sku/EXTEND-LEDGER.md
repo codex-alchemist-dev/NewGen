@@ -38,5 +38,6 @@ Research only, not V2. **Extend** means V1's own numbers or a real baseline supp
 | 30 | B | Photonic inside the package in the year Feynman brings co-packaged optics between packages (E-LS-a) | skus/launch-landscape-2028 | Partly: V2 FOveros all-photonic ~1 Pbps |
 | 31 | C | Five core classes while Intel's 2028 Titan Lake merges to one Unified Core (E-LS-b, leak) | skus/launch-landscape-2028 | — |
 | 32 | A | X9 MT ~28k CB24-eq ≈ 3× a 96-core Threadripper PRO 9995WX in a laptop package; U9 ~1.9× M5 Pro (SM-3) | cpu/12 | — |
+| 33 | D | One sentence on "slot digit = suffix slot", or rank by number inside each series (E-NC-a); give XL its own letter (E-NC-b) | skus/name-consistency-check | — |
 
-**Count:** 32 openings (26–27 added 23:40Z; 28–32 added Dec 16 ~02:00–02:30Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 21 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.
+**Count:** 33 openings (26–27 added 23:40Z; 28–33 added Dec 16 ~02:00–02:30Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 22 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.

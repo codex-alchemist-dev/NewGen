@@ -242,3 +242,10 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 
 - **SM-1 (M)** By V1's own IPC×clock, best ST ≈ 1.41× 388H = CB24 ~180 / GB6 ~4,250: 0.9× M5 (CB24), ~1.0× (GB6). ST lead over Apple rests on V8 bursts (8–40 ms). Relates to DN-1.
 - **SM-2 (backed by decided node factors, coordinator Dec 16)** X9 ~161 CB24-eq/W vs 275HX ~12 (~13×); route = 04A Dirac-source + 06E Inversa (~3–4× V²) × 04A ~3× energy × wide-slow cores. Condition: GPU/NPU/ZAM mostly idle; at 176 W full load cores get 29–53 W (hub-tiles POWER-ROLLUPS §1); dock leaves 460–482 W for cores.
+
+## NC: name consistency (skus/name-consistency-check.md)
+
+- **NC-1 (L)** 12 number+suffix strings shared by 28 SKUs across brands (533U = Atom 3, Core 3, Core Ultra 3; 593H = Core i9 and Atom Ultra 9). Codes stay unique via the line letter.
+- **NC-2 (L)** Suffix slot digit differs by line (H = 3 on I/P, 4 on C/U; HX = 4/5/7; HK = 5/6/8; V = 4/5/7). The last digit is the suffix slot, not a rank (U9-597V is the cheapest U9).
+- **NC-3 (L)** Letter X = High Performance (HX), Xtreme (HKX), extra RAM (UXL/VXL/HXL/DXXL); HL/HXL print the plain H vertical.
+- **NC-4 (L)** Core 500 U/H/V within $2 per series; Core i500 H/HX/F/T identical price per series (turbo spans 2×); only HK +$60.

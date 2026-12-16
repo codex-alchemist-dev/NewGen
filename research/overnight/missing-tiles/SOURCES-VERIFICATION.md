@@ -348,3 +348,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Google Store, Night Sight Video with Video Boost: https://store.google.com/intl/en/ideas/articles/night-sight-video/ (fetched: on-device Tensor denoise + cloud Video Boost)
 - Qualcomm Snapdragon 8 Elite Gen 5 product brief (fetched r135): ultra-low-light 4K60 capture, 4K30 AI noise reduction
 - V1: Tile/IPU "Per-Scene Denoising", "Multi-Band Noise Reduction", "on-die neural compute fabric", "Within 40ms of sensor readout"
+
+## Round 139 (XB2)
+- Phoronix, AV2 v1.0 Specification Released: https://phoronix.com/news/av2-1.0-specification-released (fetched: released late May 2026; HW support a while away)
+- VESA display compression codecs: https://vesa.org/vesa-display-compression-codecs/ (fetched: DSC 3.75:1 @8 bpp 30-bit; VDC-M 5:1 @6 bpp 30-bit)
+- V1: Sony/XCD-LED "AV2 / eDP2.5 / PCIe 6.0", Meridian; Eventide Tile/Display iDP 1.0 ~768 Gbps, 16K@1200Hz, 96-bit

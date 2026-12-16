@@ -82,3 +82,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r137 A7: framed as the pose source for V1's existing consumers (VRV2 head-motion compensation, XeLL Pro+ warp). Scope = head/world pose + depth only (eye tracking has its own page). 0.70 kept.
 
 - r138 CAM5: utilization correction (peak 11-28 % -> ~23-57 % effective of LPNPU) strengthens Q7's default = IPU neural fabric (IPU on 06E per approved move). 4K30 grounded by Qualcomm; 4K60 frontier. 0.58 kept.
+
+- r139 XB2: for Q11, VESA VDC-M over iDP 1.0 covers new 16K content up to ~870 Hz (DSC ~650 Hz); AV2 only needed above that. AV2 v1.0 spec released May 2026. Puretone risk = chroma error before Meridian's split. 0.50 kept.

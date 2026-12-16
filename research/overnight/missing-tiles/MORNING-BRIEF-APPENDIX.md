@@ -634,3 +634,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 137 (A7, round137/142): V1 compensates head motion (BionzXR VRV2, XeLL Pro+ warp) but has no block that measures pose (no IMU/VIO/SLAM). Apple R1 (12 ms) and XR2 Gen 2 (dedicated XR blocks, 10 cameras) both use dedicated tracking silicon. Scope kept to head/world pose + depth (no eye tracking). Value 0.70 kept.
 
 - Round 138 (CAM5, round138/143): V1 IPU's AI steers a classic multi-band NR and has its own "on-die neural compute fabric". 4K60 at 20-50 kOP/px is 10-25 TOPS: 11-28 % of the LPNPU at peak, ~23-57 % at realistic utilization, so the IPU fabric (06E per the approved move) is the better home. Qualcomm ships 4K30 AI NR; Google still sends night video to the cloud. Value 0.58 kept.
+
+- Round 139 (XB2, round139/144): AV2 v1.0 shipped May 2026. Over V1's 768 Gbps iDP, DSC carries ~650 Hz and VDC-M ~870 Hz of new 16K frames, so AV2 display-stream coding is only needed for 870-1,200 Hz. Gives Francis a cheaper Q11 fallback. Chroma must stay visually lossless (Puretone after Meridian's 6-primary split). Value 0.50 kept.

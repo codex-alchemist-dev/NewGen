@@ -119,7 +119,7 @@ Francis's goal: the LPE, at about 0.15 W, handles light browsing (scrolling), vi
 1. **V1's own workload map is above 0.15 W.** The V1 LPE page lists email about 0.2 W, music about 0.4 W, background sync about 0.3 W, notifications about 0.2 W. A 0.15 W per-core figure is below V1's own email number. So the 0.15 W has to be per core with the work spread over clusters, or the workload numbers need restating. This is a V1-consistency point to settle, not a V2 proposal.
 2. **Frequency-power curve.** No V1 curve, no V2 curve. Without it the "snappy" claim cannot be checked. A 0.15 W core may only reach the base clock, not 3.0 GHz.
 3. **Real-world anchor.** The Cortex-A520 "0.1–0.2 W at about 2 GHz" anchor is not confirmed. Arm's own A520 page gives only relative figures: "22% lower power at comparable performance" (fuse.wikichip, ISO-process, no node or conditions). I could not find an absolute watt figure in readable sources. I have not used the anchor.
-4. **Browsing is JS-heavy.** The LPE core is in-order-class in V1's pipeline description? Not stated; width is unsourced (see the decode-width note). Frame-rate-limited scroll is handled by the 2DKR path, but page JavaScript is not.
+4. **Browsing is JS-heavy.** V1 gives no width or IPC for the LPE core, so page-JavaScript throughput cannot be estimated. Scroll is handled by the 2DKR path, but page JavaScript is not.
 5. **Tabs and memory.** "Hundreds of tabs" in the Lunar goal is a memory and cache question, not an LPE one. Not in this ledger.
 6. **Scope.** Francis's second target (Lunar Eclipse at 5 W running office work at last-gen P-core speed) is a separate Lunar V2 question and is not in this ledger.
 

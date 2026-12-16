@@ -145,6 +145,14 @@ Both fixes reuse the decided dynamic back gate. Mobility and series-resistance e
 
 Only the ideal coupling case reaches the 0.3 V cap, and only just. With realistic quantum capacitance, the back gate alone cannot compensate the full range. The Vmin ladder and HWTD cover the rest. This stays open until C_q near threshold is measured for our stack.
 
+**Cold start (coordinator ruling, Dec 16 12:44 UTC).** A running chip heats its own junction well above ambient, so a −55 °C junction happens only at power-on or in deep idle.
+
+- At cold start, Hardware Thread Director steps the Vmin ladder up to 0.30 V or 0.35 V and uses the back gate, within its 0.3 V cap, to pull threshold back.
+- Once self-heating lifts the junction, the island drops back to 0.25 V.
+- Cold leakage is orders of magnitude lower than hot leakage, so the brief higher-voltage window at start costs little net energy. This is stated qualitatively; it is not yet computed from the numbers above.
+- The back gate alone cannot cover the full cold swing at realistic quantum capacitance (see the table above). The higher ladder rung carries the rest of the cold-start margin. C_q stays open.
+
+
 ## Open items
 
 - Measured Vt and α for a 3-sheet 2D stack: not in docs.

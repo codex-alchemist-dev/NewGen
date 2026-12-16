@@ -440,3 +440,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - NIST SP 800-88 Rev. 2 FAQ (dated 16 Jul 2026): https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf (fetched; CE = Purge under conditions: FIPS 140, no prior plaintext, >=128-bit, zeroize all target keys, verification + validation). G.
 - NIST SP 800-88r2 final page: https://csrc.nist.gov/pubs/sp/800/88/r2/final (search result). G.
 - Rambus ICE-IP-338: https://www.rambus.com/security/inline-memory-encryption/ice-ip-338/ (fetched; AES-XTS/GCM, 50 Gbps-2 Tbps, inline disk encryption; no area/power). G throughput.
+
+## r156 DBG1 second pass
+- Qualcomm US 11,625,064 B2 (granted 11 Apr 2023), sleep-clock-edge global counter sync in a chiplet system: https://patents.google.com/patent/US11625064 (fetched; skew <=2 XO cycles, some <1 cycle ~52 ns; purpose: chiplet timestamps + debug traces). G.
+- Tile-tech dossier 20-foveros-2-fabric.md F3 Comb Clock (PROPOSED, medium) - read-only.
+- v2-docs foveros-2/*.md: 0 timestamp hits (read-only git show).

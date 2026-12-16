@@ -340,3 +340,6 @@ No vendor publishes an audio-DSP pJ/MAC (Cadence HiFi gives only MACs per cycle)
 
 ### r155 ST4+ST5 second pass
 NIST SP 800-88 Rev. 2 keeps crypto-erase as Purge, with conditions: encrypted from the first write, every key in the chain zeroized (escrow copies included), and FIPS 140 for federal use. Those become ST4/ST5 design rules. Rambus's inline cipher engine scales from 50 Gbps to 2 Tbps, so one engine covers X9's 384 Gb/s. Energy and area stay A (no vendor publishes them). Stays 0.9, rank 6. See round155/.
+
+### r156 DBG1 second pass
+Wording fix: DBG1's global time base comes from tile-tech F3 "Comb Clock", which is proposed, not kept. The rank status text is corrected; the value is unaffected. Precedent: Qualcomm syncs chiplet debug timestamps to ~52 ns (patent US 11,625,064), which is 20x+ better than the µs that frame-level jank capture needs. Ordering events across tiles at ns scale needs F3 or two-way link calibration. Stays 0.9, rank 7. See round156/.

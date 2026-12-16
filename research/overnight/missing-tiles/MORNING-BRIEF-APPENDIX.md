@@ -986,3 +986,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 271 (freshness pass, TH2)
 - Nothing newer than the ISSCC 2026 0.05 °C on-chip sensor. TH2 unchanged at rank 2. See round271/303-FRESH-TH2.md.
+
+## Round 272 (freshness pass, MF4)
+- Nothing newer than the Nov 2026 CEA-Leti HZO deck (>10^10 endurance), which covers a black box's low write rate. MF4 unchanged at rank 3. See round272/304-FRESH-MF4.md.

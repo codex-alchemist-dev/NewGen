@@ -351,3 +351,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r270: freshness pass started (top 10, one per round). B1: nothing newer than Apr 2026; unchanged.
 
 - r271: TH2 freshness: nothing newer than ISSCC 2026 sensor; unchanged.
+
+- r272: MF4 freshness: nothing newer than the Nov 2026 CEA-Leti HZO deck; unchanged.

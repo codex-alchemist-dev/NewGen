@@ -23,7 +23,7 @@ Scope: the 0.2 V Inversa floor (DEC16.md, call 1). Docs only. Every item below i
 - **On-die regulator per island:** must hold 0.2 V with its own loss figure.
 
 ## SRAM at 0.2 V: decided (Francis, card, Dec 16)
-- **Assist cells:** small, hot arrays (L0, register files and similar) get Inversa read and write assist, so they run all the way down to 0.2 V with logic.
+- **Assist cells:** small, hot arrays (L0, register files and similar) get Inversa read and write assist. They run down to 0.2 V with logic as a per-island target, set by the Vmin Ladder below, not as a cell-level promise.
 - **Separate rail:** the large arrays sit on a dynamic rail that parks around 0.45 V and scales with load.
 - **Both rails are fully dynamic.** The rail-to-logic level shifting is the new cost.
 - **Closed (Dec 16, pending a layout):** the cells are fixed as two stated sizes. See section below.
@@ -46,7 +46,7 @@ Two cells, both stated (Francis, card, Dec 16):
 | Cell | Use | Rail | Area | Density | Basis |
 |---|---|---|---|---|---|
 | Signature cell | Large arrays | 0.45 V dynamic rail | 0.010 µm² per bit (planning number 0.0102 to 0.0105 µm² with per-column assist) | about 9.2× vs 04A model | ROUND2 §3 model; per-column assist estimate by device count |
-| Assist cell (8T-style) | Small hot arrays (L0, register files) at 0.2 V | 0.2 V with logic | about 0.013 to 0.014 µm² per bit | about 6.6× to 7.1× | 6T plus two devices, about +33% devices, about +30% to +40% area |
+| Assist cell (8T-style) | Small hot arrays (L0, register files) | 0.2 V per-island target (Vmin Ladder) with logic | about 0.013 to 0.014 µm² per bit | about 6.6× to 7.1× | 6T plus two devices, about +33% devices, about +30% to +40% area |
 
 - The signature cell's 0.010 µm² is the density figure from the 9.2× model. The assist figure is an estimate by device count. The numbers are pending a layout.
 - Density against the 3.5× fallback: the assist cell still sits above it.

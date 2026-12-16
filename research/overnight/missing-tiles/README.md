@@ -572,3 +572,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r241 PH1 third pass (RE-RANK conf 0.8->0.7, stays rank 40):** measured 5G modules sleep at 22-35 mW in DRX vs the assumed 6 mW. PH1 splits into a Wi-Fi/LP tier (~10.5 mW, headline holds) and a cellular-attached tier (~25-40 mW). (round241/269)
 
 - **r242 R2 MLO third pass:** 802.11be bounds EMLSR padding/transition delays at <=256 µs each, so switching is sub-ms (G). Park to EMLSR first. No re-rank. (round242/271; summary r240-242 in round242/270)
+
+- **r243 DSP3 third pass:** Sony's May 2026 BRAVIA release confirms per-primary RGB LED drive but not XR video upscaling. Scaler lineage back to A; lineage line = "Sony per-primary RGB drive". No re-rank. (round243/272)

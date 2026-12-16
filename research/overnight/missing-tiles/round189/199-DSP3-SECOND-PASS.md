@@ -1,5 +1,7 @@
 # Round 189: DSP3 second pass (display-pipe AI scaler + colour engine)
 
+> **Update (round 243):** Third pass: Sony's own BRAVIA 9 II / 7 II release (27 May 2026) confirms independently driven RGB LEDs but names no processor and no video upscaling. The scaler lineage drops back to A (retailer copy only); lineage now reads "Sony BRAVIA per-primary RGB drive". No re-rank. See round243/272-DSP3-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 42, value 0.80, conf 0.8. Status N (partly covered: floorplan 2DKR overlay pipes with scaler + HDR).
 
 ## V1 re-check

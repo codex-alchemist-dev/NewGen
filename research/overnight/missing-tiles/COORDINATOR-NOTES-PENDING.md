@@ -292,3 +292,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r241 PH1 RE-RANK (conf 0.8->0.7, rank 40 kept, top 10 unchanged): 5G modem DRX measured 22-35 mW (TU Dortmund CCNC 2025) vs assumed 6 mW. "~2.5 months standby" only holds for the Wi-Fi/LP tier; cellular-attached standby ~25-40 mW.
 
 - r242 R2 (MLO): EMLSR switch delays <=256 µs + <=256 µs per standard; gaming budget safe. No re-rank. Summary r240-242 at round242/270.
+
+- r243 DSP3: Sony's own May 2026 release backs per-primary RGB LED drive, not XR video upscaling (only B&H says that). Use "based on Sony BRAVIA per-primary RGB drive" as lineage. No re-rank.

@@ -762,3 +762,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 242 (R2 MLO third pass)
 - patchwork.kernel.org linux-wireless 20250327051320.3253783-4-quic_ramess (v5, 27 Mar 2025), fetched: EMLSR padding delay 32-256 µs, transition delay 16-256 µs, transition timeout in TUs.
 - rtings.com router research wifi-7-mlo (Feb 2026): only meta description loaded; not used as evidence.
+
+## Round 243 (DSP3 third pass)
+- sony.mediaroom.com 2026-05-27 BRAVIA 9 II / 7 II RGB TVs release, fetched: independently driven R/G/B LEDs, RGB Backlight Master Drive Pro; no processor named, no video upscaling (audio 3D Surround Upscaling only).

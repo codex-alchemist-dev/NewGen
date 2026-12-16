@@ -75,11 +75,13 @@ No answers are proposed here.
 50. Atom and Atom Ultra tile areas. At X9-size boxes the tile set is 3–5× a flagship phone SoC (~110–130 mm²). V1 says "rescaled for a phone chassis" but draws no smaller tiles ([PACKAGE-BY-FAMILY](PACKAGE-BY-FAMILY.md)). **[Open]**
 51. HNPU area. The V2 floorplan's anchor (22 mm² N3B + 32 MB, ≈6 mm² on 04A) is ~9× below V1's 54.4 mm² box and small for V1's TOPS. This is a floorplan input question, not a V1 fix ([AREA-CROSSCHECK](AREA-CROSSCHECK.md)). **[Open]**
 
-**Totals: 51 questions, 56 tags.** Five questions carry two tags (#11, #18 and #39 are V2 ruling + Open; #40 is kept + Open; #45 is V1 data + Open).
-- **37 are open only.**
+52. Display link labels. Is "≈4.7 Tbps" (a 3-primary TV-16K figure) meant to stay? And can the DP 2.1b row (16K 480 Hz 32-bit over 2 × 80 Gbps, which needs ~15:1) be lowered or credited to VRV? ([DISPLAY-LINK](DISPLAY-LINK.md)) **[Open]**
+
+**Totals: 52 questions, 57 tags.** Five questions carry two tags (#11, #18 and #39 are V2 ruling + Open; #40 is kept + Open; #45 is V1 data + Open).
+- **38 are open only.**
 - 5 are partly open and partly settled (the five two-tag questions above).
 - 6 have a V2 ruling only (#9, 15, 19, 21, 41, 43).
 - 2 are answered by V1 data only (#8, #16).
 - 1 is canon (#5 spelling).
-- Check: 37 + 5 + 6 + 2 + 1 = 51. By tag: Open 42, V2 ruling 9, V1 data 3, canon/kept 2 = 56.
-- #46–51 were added in Round 35 from the reference rounds 24–34.
+- Check: 38 + 5 + 6 + 2 + 1 = 52. By tag: Open 43, V2 ruling 9, V1 data 3, canon/kept 2 = 57.
+- #46–51 were added in Round 35 and #52 in Round 38, from the reference rounds 24–34.

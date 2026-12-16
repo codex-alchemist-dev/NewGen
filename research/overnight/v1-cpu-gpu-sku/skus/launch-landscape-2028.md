@@ -2,7 +2,7 @@
 
 This is research only, not V2, and gives numbers and dates only. Real roadmaps were web-checked on Dec 16 2026 (R35). Leaks are marked as leaks.
 
-The SKU pages print "Launch Date Q1–Q4 2028" (generator: Q(1 + n mod 4) 2028) and the code-name line "Eventide · one-off generation, spiritual successor to Lunar Lake + Panther Lake". So the real competition is what ships in 2027–2028, not the 2025 parts most dossiers compare against (RTX 5090, 285K, B390, Snapdragon 8 Elite Gen 5).
+The SKU pages print "Launch Date Q2 2028" or "Q4 2028" (generator: Q(1 + n mod 4) 2028; tiers are 3/5/7/9, so only Q2 and Q4 occur, see LD-1) and the code-name line "Eventide · one-off generation, spiritual successor to Lunar Lake + Panther Lake". So the real competition is what ships in 2027–2028, not the 2025 parts most dossiers compare against (RTX 5090, 285K, B390, Snapdragon 8 Elite Gen 5).
 
 ## Real 2027–2028 roadmap (R35)
 
@@ -42,3 +42,11 @@ The SKU pages print "Launch Date Q1–Q4 2028" (generator: Q(1 + n mod 4) 2028) 
 
 - **E-LS-a.** "Photonic *inside* the package in the year the industry's first co-packaged optics arrive *between* packages" (Feynman CPO NVLink, 2028).
 - **E-LS-b.** "Five core classes when everyone else merges to one" (Titan Lake Unified Core, 2028 leak). This frames the HWTD as the reason Eventide can afford more core kinds.
+
+## LD-1 (L, correction + product): two launch waves, set by a formula
+
+- The generator sets `launchQ = "Q" + (1 + (tier.n % 4)) + " 2028"`. Tiers are 3, 5, 7, 9, so n mod 4 is 3, 1, 3, 1: **tiers 5 and 9 launch Q2 2028 (54 SKUs), tiers 3 and 7 launch Q4 2028 (53 SKUs)**. No SKU launches in Q1 or Q3. (This file and two others said "Q1–Q4"; corrected.)
+- The pattern splits every family: U9 and U5 ship in Q2, U7 and U3 in Q4; X9 in Q2, X7 in Q4; the same for A, C, I, P.
+- Real Intel launches usually bring the 9/7/5 tiers together and fill the 3 tier later (e.g. Core Ultra 200 launches). A 7-tier arriving two quarters after its 9 and 5 siblings has no close real precedent.
+- *Reading:* the formula looks like a placeholder for "staggered launch" rather than a planned calendar.
+- Question for Francis (Q68): keep the Q2/Q4 split, or set a real launch calendar (e.g. flagships + 7 first, 3-tier and phones later)?

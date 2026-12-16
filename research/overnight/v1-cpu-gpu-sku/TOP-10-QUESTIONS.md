@@ -1,4 +1,4 @@
-# Top 10 product questions for Francis (from the 67 in OPEN-QUESTIONS.md)
+# Top 10 product questions for Francis (from the 68 in OPEN-QUESTIONS.md)
 
 This is research only, not V2. It covers product questions only and nothing about pages or layout. Questions are ranked by how much the answer changes the Eventide **product**: which chips exist, what silicon they carry, and what they deliver. Settled-in-V2 items are left out. Nothing here is decided; each answer is Francis's.
 

@@ -24,7 +24,7 @@ This is research only, not V2. Real dates were web-checked on Dec 16 2026 (R39).
 ## Findings
 
 - **CN-1 (M): V1 launches in 2028 on Wi-Fi 7, the year Wi-Fi 8 is certified.**
-  - All 99 SKUs with a Killer tile print Wi-Fi 7 (802.11be) with Q1–Q4 2028 launch dates.
+  - All 99 SKUs with a Killer tile print Wi-Fi 7 (802.11be) with Q2 or Q4 2028 launch dates.
   - Real Wi-Fi 8 certification is scheduled for Jan 2028, and Wi-Fi 8 client silicon (FastConnect 8800) reaches consumer products by end 2026.
   - So a 2028 flagship platform on Wi-Fi 7 would be a generation behind real 2027–28 laptops and phones.
   - Missing-tiles C9 already carries the Wi-Fi 8 idea; this is the SKU-sheet side of it.

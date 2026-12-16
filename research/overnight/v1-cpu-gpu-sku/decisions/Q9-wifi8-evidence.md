@@ -13,7 +13,7 @@ All 99 Killer-equipped SKUs launch in 2028 on **Wi-Fi 7 (802.11be) and Bluetooth
 - "Dual chips = 8 total bands available to MLO scheduler"; DoubleShot Pro "combines both WiFi 7 chips' bandwidth for non-gaming downloads, then instantly segregates back to single-chip operation for gaming"
 - "AI LinkBoost: Machine-learning-driven band and channel switching predicts interference and pre-emptively changes frequency allocation 200ms be[fore]…"
 - "Cloud Game Signal Algorithm: Specialized latency prediction and bandwidth allocation for cloud gaming"
-- SKU pages: "WiFi Specification: Intel® Killer™ Wi-Fi 7 (802.11be) — via Killer SignalBoost S1"; launch dates Q1–Q4 2028.
+- SKU pages: "WiFi Specification: Intel® Killer™ Wi-Fi 7 (802.11be) — via Killer SignalBoost S1"; launch dates Q2 or Q4 2028.
 
 ## 3. Real timeline (from R39, plus a fresh check)
 

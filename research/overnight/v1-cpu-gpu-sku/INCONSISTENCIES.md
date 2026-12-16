@@ -314,3 +314,4 @@ These IDs are strengths, data points, pointers or Backed items. They are defined
 | NC-10 | Druid class by name | Atom Ultra family "Bigger Arc Druid class than Atom 500" | same core count at each tier (P3 D330/7 = A3 D310/7 … A9 = P9 = D390/14) | decisions/Q7, H1 |
 | TT-5 | SoRT tooltip spelling | SKU tooltip "stacked on the Klangkerne audio tile via Foveros 2.0" (all 107) | FOveros 2.0 elsewhere | names only (skus/tooltip-check.md) |
 | TT-6 | SoRT clusters by family | Core 500 ×1 | Atom/Atom Ultra/i500/Ultra ×2, Xeon ×4 | skus/tooltip-check.md |
+| LD-1 | Launch quarters by formula | tiers 5/9: Q2 2028 | tiers 3/7: Q4 2028 (no Q1/Q3); X7 ships two quarters after X9 | skus/launch-landscape-2028.md |

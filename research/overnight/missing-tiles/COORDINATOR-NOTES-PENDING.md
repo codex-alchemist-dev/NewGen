@@ -56,3 +56,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r124 XB4: correction: α0 V1 page names "6-CH SPECTRAL DEMOSAIC" in BIONZ-XR, so keep a 6-ch registration/demosaic stage. Default 6x6 matrix must be Puretone-sparse (pure M -> display M only). Placement IPU 8.2 vs BionzXR tile = Francis. 1.17 kept.
 
 - r125 PW3+PW4: bypass charging is shipping in-lineage (Sony Xperia HS power control, ROG Phone, Samsung with PPS), all app-triggered. Eventide's new part = HWTD load-predicted bypass/fast-charge split (PW3). 1.12 kept.
+
+- r126 PW1: re-ranked 1.12 -> 1.00 (no shipping dual-USB-C aggregation precedent). Arithmetic confirmed (3.6 h on one 240 W at X9 Performance). Alternative for Francis: cap ~150 W package while charging instead of two inputs.

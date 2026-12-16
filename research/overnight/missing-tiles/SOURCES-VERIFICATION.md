@@ -275,3 +275,10 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Android Authority, Galaxy bypass charging: https://androidauthority.com/galaxy-s23-bypass-charging-feature-more-phones-3282489 (fetched: PPS charger, >20 %, game in foreground)
 - XDA, ROG Phone 3 Bypass Charging: https://www.xda-developers.com/rog-phone-3-bypass-charging-game-genie/ (title only)
 - V1: SKU/P9-597DXL (Performance 12 W "On charger"), SKU/U7-576HK (Unleashed "auto-disabled on battery"); no bypass charging, no USB PD/EPR named
+
+## Round 126 (PW1)
+- Plugable, What is 240W USB Extended Power Range: https://plugable.com/blogs/news/what-is-240w-usb-extended-power-range-epr (fetched: 28/36/48 V at 5 A, AVS 15-48 V 100 mV, cable marking, 63 V caps)
+- BGR, Why do some laptops have two charging ports: https://bgr.com/2212479/why-some-laptops-have-two-charging-ports/ (fetched: "from either side")
+- Framework community, both 240 W and 60 W chargers at once: https://community.frame.work/t/can-i-use-both-the-240w-and-the-60w-charger-at-the-same-time/80650 (fetched: one at a time, community answer)
+- TI SSZTD49 (BQ25756/TPS26750): https://ti.com/lit/SSZTD49 (title only)
+- V1: Technology/ThreadDirector "ON ADAPTER 15W – 175W"; hub "Up to 4x TB6"

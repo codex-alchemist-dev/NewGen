@@ -264,3 +264,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 124 (XB4, round124/129): V1 IPU is Bayer-only; the α0 page itself names a "6-CH SPECTRAL DEMOSAIC", so XB4 keeps a registration/demosaic stage (round 14 said none). Camera->display matrix must be Puretone-sparse. Foveon (3 layers, still Stage 2 in 2026) and Huawei spectral sensors ground the host side. Value 1.17 kept.
 
 - Round 125 (PW3+PW4, round125/130): V1 has no bypass charging or PD standard, but ties Performance to the charger (phone 12 W "On charger"). Sony HS power control, Samsung (PPS) and ROG ship app-triggered bypass, so PW4 is precedent and PW3's load-predicted policy is the new part. Value 1.12 kept.
+
+- Round 126 (PW1, round126/131): V1 "ON ADAPTER 15W – 175W" names no input standard. Arithmetic holds (220.6 W system, 19.4 W left, 3.6 h). No shipping laptop aggregates two USB-C inputs (Framework 16: one at a time), so confidence 0.9 -> 0.8, value 1.12 -> 1.00 (rank 38). Simpler alternative: cap Performance ~150 W while charging.

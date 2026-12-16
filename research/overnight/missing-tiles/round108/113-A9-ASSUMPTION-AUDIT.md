@@ -35,3 +35,5 @@ Research only; everything here is proposed. Source: 01-CATEGORY-A §A9 (round 1)
 - Daring Fireball, "Apple Exclaves and the Secure Design of the MacBook Neo's On-Screen Camera Indicator" (Mar 2026), quoting Guilherme Rambo.
 - Microsoft Learn, "Windows Hello Enhanced Sign-in Security".
 - LinuxSecurity, "Intel Partner Security Engine" (Core Ultra Series 2, isolation; no camera mention). The Intel community blog redirected and was not read.
+
+> **Update (round 162):** #6 upgraded to G-pattern / A. The ThinkPad X230 webcam LED bypass (2024) shows a GPIO LED is not enough; Apple's secure-exclave overlay (2026) is the shipping fix. Rules added (proposed): PSM-signed camera firmware; optional hard-cut switch with the indicator rail on the sensor rail. See round162/167.

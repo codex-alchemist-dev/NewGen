@@ -710,3 +710,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 161: A2 second pass (round161/166-A2-SECOND-PASS.md)
 - Kept 0.9, rank 12. Fusion power now grounded on ST ISPU: 6-axis fusion 226 µA (~0.41 mW), events 4-27 µA. Quote A2 ~10-50 µW batching, ≤~0.4 mW fusion (2 mW = pessimistic bound).
 - Proposed rule: A2 accepts smart-sensor events as well as raw streams (ST in-sensor route is the alternative).
+
+## Round 162: A9 second pass (round162/167-A9-SECOND-PASS.md)
+- Kept at 0.9, rank 13. The secure overlay indicator (#6) is upgraded to a grounded pattern. The 2024 X230 webcam attack showed a GPIO LED can be bypassed. Apple's 2026 exclave overlay is the shipping fix.
+- Proposed rules: the PSM signs and measures camera firmware; an optional hard-cut switch (Librem 16 style) for privacy SKUs.

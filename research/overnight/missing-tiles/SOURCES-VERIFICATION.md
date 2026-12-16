@@ -466,3 +466,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - ST ISPU presentation: https://www.st.com/content/dam/st-developer-zone/st-edge-ai-suite/edge-ai-explained/pdf/presentation-intelligent-sensor-processing-unit.pdf (fetched; 6-axis fusion 226 µA, 9-axis 370-380 µA, events 4-27 µA, 8 kGE core). G.
 - Mouser LSM6DSO16IS: https://www.mouser.in/new/stmicroelectronics/stm-lsm6dso16is-inemo-inertial-module/ (fetched; 0.59/0.46 mA combo). G.
 - V1 Intel/Eventide/** sensor hub/ISH/IMU/fusion/batching grep: 0 hits.
+
+## r162 A9 second pass
+- CybersecurityNews X230 webcam LED bypass (Nov 2024): https://cybersecuritynews.com/hackers-can-access-laptop-webcams/ (fetched; LED on separate GPIO; firmware rewritable over USB). G.
+- Yanko Design Librem 16 (Aug 2026): https://www.yankodesign.com/2026/08/08/most-laptops-mute-your-camera-in-software-this-one-cuts-the-wire/ (fetched; camera+mic electrically disconnected). G.
+- Schneier Mar 2026: https://www.schneier.com/blog/archives/2026/03/apples-camera-indicator-lights.html (search result only).
+- V1 Intel/Eventide/** kill switch/shutter/indicator/overlay grep: 0 hits.

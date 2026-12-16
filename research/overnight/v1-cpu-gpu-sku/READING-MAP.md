@@ -37,7 +37,7 @@ Research only, not V2. This is not a page plan; it lists which overnight files h
 | Media / IPU | media/media-ipu | IPU, BionzXR and MFX ladders (MD-1..4) |
 | Prices | prices/prices | X9 24% under the 6980P list; Atom Ultra $994 > Core Ultra $800 (PR-2) |
 
-Cross-cutting: `INCONSISTENCIES.md` (all IDs), `OPEN-QUESTIONS.md` (69; top 10 in `TOP-10-QUESTIONS.md`), `EXTEND-LEDGER.md` (41 ranked), `STRENGTHS.md`, `REAL-WORLD-CHECKS.md` (R1–R40).
+Cross-cutting: `INCONSISTENCIES.md` (all IDs), `OPEN-QUESTIONS.md` (69; top 10 in `TOP-10-QUESTIONS.md`), `EXTEND-LEDGER.md` (48 ranked), `STRENGTHS.md`, `REAL-WORLD-CHECKS.md` (R1–R40).
 
 ## Dec 16 early-morning passes
 

@@ -45,7 +45,7 @@ The V8 clock is also binned per suffix (HX 9.8, HK 9.9, HKX 10.0 GHz), while the
 ## 5. Readings V1 supports
 
 1. **Per-tile octet** (Backed with a reading). Every full Compute Tile in the model carries 8 UHP; X7 = 2 × 8, X9 = 4 × 8. "All 8" reads naturally as "all 8 on a tile".
-2. **Scaled sequences on smaller parts** (Extend). A "V4" or "V6" firing sequence on 4/6-UHP parts (V2 on U3) keeps the feature and the Ford naming lineage, at lower burst throughput. Car engines come in V4/V6/V8 too.
+2. **Scaled sequences on smaller parts** (Extend). A "V4" or "V6" firing sequence on 4/6-UHP parts (a twin on the 2-UHP U3) keeps the feature and the Ford naming lineage, at lower burst throughput. Car engines come in V4/V6/V8 too.
 3. **V8 as a K-only feature** (Backed). The Solar Eclipse page and the model comment both tie V8 to Unleashed, which only K parts reach. Locked parts would show plain max turbo only.
 
 ## 6. Points that need a call
@@ -62,7 +62,7 @@ The V8 clock is also binned per suffix (HX 9.8, HK 9.9, HKX 10.0 GHz), while the
 | Option | What it means | SKUs with V8 |
 |---|---|---|
 | **A. K-only, per tile, 8 UHP only** | V8 on unlocked parts with full 8-UHP tiles; locked and smaller parts show plain turbo. | I7/I9/U9 HK (3) + X HK/HKX (4) = 7 |
-| **B. K-only, scaled sequences** | V8 on all 12 unlocked parts; V4/V6 naming on smaller ones. | 12 |
+| **B. K-only, scaled sequences** | V8 on all 12 unlocked parts; V4/V6 (twin on U3) naming on smaller ones. | 12 |
 | **C. Every Compute-Tile part, dock-gated** | Keep the row on all 46; reword "Unleashed only" so locked parts can burst when docked. | 46 |
 | **D. Per package** | One octet per chip, even on X9 (other tiles run plain turbo during a burst). | as A, B or C |
 

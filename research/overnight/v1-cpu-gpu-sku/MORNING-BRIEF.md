@@ -8,7 +8,7 @@ Research only, not V2. Everything below is about the V1 product as written on ma
 - V1's numbers are **internally consistent where they are generated**. All 107 SKU pages rebuild exactly from the model; headline = table on 5 of 5 arithmetic checks, and tile counts match.
 - The conflicts sit **between pages**: overview vs SKU GPU models (H1), family text vs SKU core counts (H5), and lineup vs SKU clocks (reconciled as sustained vs rated).
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
-- **41 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
+- **48 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
 - **69 open questions** (15 added from the Dec 16 passes; the 10 that change the product most are in `TOP-10-QUESTIONS.md`): 5 are already settled in V2 (status from notes; the coordinator verifies).
 - **Real-world checks R1–R40** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
 - **Against real parts (Dec 16 passes):**
@@ -91,7 +91,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 
 - **Hero numbers** (`skus/hero-numbers.md`): the 6 family flagships side by side, with one hero line each against today's parts.
 - **Second verbatim sweep** (`gpu/09-second-sweep.md`): every number on the CPU/GPU/Family/TD pages is cross-checked except 2, and both are resolved there. Starting from the real B580, V1's own XMX5 multipliers rebuild 9.22 vs 9.635 TOPS/unit. Xe5 L1 at 192 KB is below the real Xe2's 256 KB; this is already settled in V2 at 1 MB.
-- **Extend ledger** (`EXTEND-LEDGER.md`): all 41 Extend openings, ranked. 5 are settled in V2, 1 is open, 5 are partly touched and 30 have no V2 coverage (count as of Dec 16 03:50Z).
+- **Extend ledger** (`EXTEND-LEDGER.md`): all 48 Extend openings, ranked. 5 are settled in V2, 1 is open, 5 are partly touched and 30 have no V2 coverage (count as of Dec 16 03:50Z).
 - **SPE AVX-512** (`cpu/10-spe-avx512-flops.md`): X9 has 16.6–66.4 TFLOPS FP32, depending on the FMA port count (OQ 53). "Server Farm" is Backed on any reading.
 - **TD impact numbers** (`technology/td-impact-bases.md`): +48% PPW ≈ half the work moved to efficient classes. 97% retention ≈ a 9% power trim. −34% now has a named metric, Time Below Base: transients make up ~1/3 of reactive throttle time and are removed by <100 ns migration.
 - **Druid PPW** (`gpu/10-druid-ppw.md`): D390 has 2.24× the FP32 of the real Arc B390 (R25). So +58% (full load) and 2.56× (efficiency peak) are two operating points.
@@ -132,7 +132,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **Launch waves** (LD-1, Q68): the generator gives tiers 5/9 Q2 2028 and tiers 3/7 Q4 2028 (no Q1/Q3).
 - **Capability cards** (`skus/capability-cards-check.md`): 51 cards, 38 fixed-text on all 107; 8 name hardware the family lacks; vPro/AMT/SIPP/VMD on phones (Q69).
 - **Row coverage** (`skus/row-coverage.md`): all 192 SKU row names checked; GPU Device IDs follow tier + tiles, not the GPU (DID-1).
-- Counts now: **69 open questions**, R1–R40, 41 Extend openings.
+- Counts now: **69 open questions**, R1–R40, 48 Extend openings.
 
 ## Where it lives
 

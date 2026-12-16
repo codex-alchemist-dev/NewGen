@@ -29,7 +29,7 @@ Counted from the SKU model (`buildModel` on all 107 codes) and the SKU page rows
 | | B. Family canon | 13 (A9 ×6, P9 ×7 incl. HF) + 6 P7 | legend HF line |
 | | C. Two foldables | +1 new code (P7 foldable) | family pages' ranges |
 | #8 V8 scope | A. K-only, 8 UHP only | 39 rows drop V8 (46 − 7 kept) | Solar Eclipse page |
-| | B. K-only, scaled | 34 locked rows drop V8; 5 unlocked <8-UHP rows reworded (V2/V4/V6) | Solar Eclipse page |
+| | B. K-only, scaled | 34 locked rows drop V8; 5 unlocked <8-UHP rows reworded (V4/V6/twin) | Solar Eclipse page |
 | | C. Every Compute-Tile part, dock-gated | 46 reworded ("Unleashed only" → dock) | Solar Eclipse V8 section |
 | #9 Wi-Fi | A. Wi-Fi 8 + BT 6.3 | 99 (every Killer S1 SKU) | Killer S1 tile page |
 | | B. Keep Wi-Fi 7 | 0 | none |

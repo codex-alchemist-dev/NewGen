@@ -47,5 +47,12 @@ Research only, not V2. **Extend** means V1's own numbers or a real baseline supp
 | 39 | B | Wi-Fi 8 + Bluetooth 6.3/7-class on Killer S1 SKUs (E-CN-a, with missing-tiles C9) | skus/connectivity-vs-real | — |
 | 40 | C | "5G-Advanced + NTN satellite" on phones (E-CN-b) | skus/connectivity-vs-real | — |
 | 41 | D | Gen6 NVMe 28 GB/s (real Gen6 rate) instead of 24 (E-SIO-a) | skus/storage-io-per-sku | — |
+| 42 | A | Core Ultra HKX: V1's legend already defines "HKX = Unlocked mobile with higher end GPU"; the model's gpuHigh would give a U9 HKX one E1080 + Unleashed (halo laptop below Xeon) | decisions/Q5 | — |
+| 43 | B | Spec sheets per AFFINITY context (battery / adapter / dock), using V1's own per-profile E1080 tile counts | decisions/Q2 | — |
+| 44 | B | Killer S1 features (AI LinkBoost, gaming latency, dual-chip band segregation) framed as Wi-Fi 8 "Ultra High Reliability" goals | decisions/Q9 | — |
+| 45 | C | V4/V6 firing sequences on 4/6-UHP parts (a twin on 2-UHP U3), keeping the Ford engine lineage below 8 UHP | decisions/Q8 | — |
+| 46 | C | Two foldables: P7 (7-core, family page) + P9-599HF (9-core, model) | decisions/Q7 | — |
+| 47 | B | NPU headline with precision: "256 TOPS INT2 / 180 INT4" | decisions/R1 | — |
+| 48 | C | i500 Wake on Voice on GNA (which i500 keeps) instead of LPNPU | decisions/Q4 | — |
 
-**Count:** 41 openings (26–27 added 23:40Z; 28–41 added Dec 16 ~02:00–03:40Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 30 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.
+**Count:** 48 openings (26–27 added 23:40Z; 28–41 added Dec 16 ~02:00–03:40Z; 42–48 from the decision briefs, ~07:30Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 37 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.

@@ -33,7 +33,7 @@ Quoted from the V1 pages. These words stay as the product identity. V2 numbers a
 | Hot tier | 04A | SRAM, with the control logic and KPA prune logic | Decided Dec 16 (Francis) |
 | Capacity tiers | 06E | IGZO 2T0C gain cell (imec: retention above 10³ s, endurance above 10¹¹, 14 nm gate length, BEOL-stackable) | Decided Dec 16 (Francis) |
 | Gain-cell stack (roster item 22) | 04A roster | One SRAM hot tier, IGZO 2T0C tiers above it in the back end; about 3–4× the capacity of an all-SRAM stack. Based on imec IGZO 2T0C and Kioxia OCTRAM | Decided, Francis Dec 15 |
-| Placement | Package | Kache stays central; never under the GPUs. Locked floorplan: two stacked 06E tiers in the central slot (B6c) | Decided Dec 15 |
+| Placement | Package | Kache stays central; never under the GPUs. Current floorplan (B6c, open to change): two stacked 06E tiers in the central slot | Decided Dec 15 |
 
 Refresh: Heat-Aware Refresh Ladder (decided Dec 16). IGZO refresh follows measured temperature. Clean Kache lines are re-fetched above a threshold; dirty lines get a shorter refresh. The retention figure above 85 °C is unverified and stays an open gate.
 

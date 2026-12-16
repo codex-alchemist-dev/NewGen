@@ -767,3 +767,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r321 (A5 DLB in HWTD, rank 43): V2 keeps director-core HWTD but has no DLB decision, so A5 stays an extension. DLB still current on Xeon 6; no client chip has a hardware queue manager. Trade-off: queue SRAM grows the 6.8 mm2 always-on TD tile. No re-score. round321/357-FRESH-A5.md
 
 - r322 (A7 XR pose unit, rank 44): V2 keeps late-warp + slice warp but no pose source, so A7 stays the extension that feeds them. Qualcomm Snapdragon Reality Elite (Jun 2026) is the current XR reference. Trade-off: only pays off when Eventide drives the headset directly; must share the always-on sensor path. No re-score. round322/358-FRESH-A7.md
+
+- r323 (CAM5 night-video denoise, rank 45): no V2 camera-denoise decision (V2 denoisers are GPU RT ones). Chips&Media + Visionary.ai AI-ISP (CES 2026) supports putting it in the IPU rather than the LPNPU. No re-score. round323/359-FRESH-CAM5.md

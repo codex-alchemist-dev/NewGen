@@ -771,3 +771,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 245 (A5 third pass)
 - danglingpointers.substack.com "Extended User Interrupts (xUI)" (Oct 2025) reviewing ASPLOS 2025 paper (Aydogmus et al.), fetched: UIPI 1,360 cycles end to end on Sapphire Rapids, receiver flush dominant; tracked interrupts save 414 cycles (simulation). Linux UINTR mainline status not stated.
+
+## Round 246 (A7 third pass)
+- financialcontent.com Press Advantage release (30 Jun 2026), fetched: Play For Dream Dream X built on Snapdragon Reality Elite (CPU, GPU, dedicated NPU). No tracking hardware detail.

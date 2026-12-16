@@ -298,3 +298,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r244 CAM1: C-PHY v3.0 (75 Gbps short channel) supports 3 trios for the 55 Gbps worst case. No re-rank.
 
 - r245 A5: UIPI = 1,360 cycles on SPR (xUI ASPLOS 2025). Proposed: HWTD queues terminate in director cores, xUI-style replies. No re-rank. Summary r243-245 at round245/274.
+
+- r246 A7: Play For Dream Dream X (Jun 2026) = Snapdragon Reality Elite. A7 reach is tethered/PC-VR from Eventide devices. No re-rank.

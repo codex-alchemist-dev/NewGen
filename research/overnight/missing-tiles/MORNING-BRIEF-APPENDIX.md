@@ -922,3 +922,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r244 CAM1 third pass:** MIPI C-PHY v3.0 = +30-35% per lane, up to 75 Gbps over a short channel, consistent with 3 trios x ~25 Gbps (~36% headroom). No re-rank. (round244/273)
 
 - **r245 A5 third pass:** Intel UIPI costs ~1,360 cycles (receiver flush; xUI, ASPLOS 2025). HWTD messages terminate in director cores; replies use xUI-style tracked delivery. No re-rank. (round245/275; summary r243-245 in round245/274)
+
+- **r246 A7 third pass:** Play For Dream's 2026 Dream X uses Qualcomm Snapdragon Reality Elite, so standalone headsets won't carry Eventide. A7 reach = Eventide laptops/handhelds driving tethered CRT-VR. No re-rank. (round246/276)

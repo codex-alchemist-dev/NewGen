@@ -1,5 +1,7 @@
 # Round 192: A7 second pass (vision & XR pose unit: kHz IMU/VIO)
 
+> **Update (round 246):** Third pass: Play For Dream's Dream X (Jun 2026) runs Qualcomm Snapdragon Reality Elite, so the reach caveat is now G. A7 reach = Eventide laptops/handhelds driving tethered CRT-VR, plus any first-party Atom headset. No re-rank. See round246/276-A7-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 46, value 0.70, conf 0.7. Status N. r137 estimate: 4-8 mm2 on 06E (A, no published block area).
 
 ## V1 re-check

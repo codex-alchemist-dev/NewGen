@@ -5,7 +5,7 @@ description: 04A device and interconnect electrical figures (Ion, Ioff, SS, Rc, 
 
 # 04A electrical sheet
 
-**Status:** Post-lock change (Francis card, Dec 16 19:27 PH) applied: dual-Vt plus dynamic back gate. Merged into v2-docs with coordinator OK.
+**Status:** Post-lock changes applied: dual-Vt plus dynamic back gate (Dec 16 19:27 PH), and on-package regulators with thick rails (Dec 16 19:33 PH). Working script: `electrical-calc.py`, `electrical-regdroop.py`.
 **Working script:** `electrical-calc.py` (same folder). Re-run it to reproduce every computed figure.
 
 ## Summary (product voice)
@@ -73,6 +73,24 @@ Francis approved on a card (Dec 16, 19:27 PH) a two-flavour threshold scheme wit
 - **Quantum capacitance (read, adverse).** arXiv 1801.10345 gives C_Q ≈ 84 µF/cm² for monolayer MoS₂ in strong accumulation. Using that value in the coupling formula gives ΔV_bg ≈ 2.5 V, which is not usable. C_Q near threshold is much smaller than the accumulation value, and the paper gives no number at threshold. So the swing depends on C_Q at the operating point, and our 3–12 µF/cm² range is an assumption until that is measured for our stack.
 
 **Working rule.** Plan on 0.3–0.5 V, as the coordinator set, with the lab shift (0.27 V) as the floor. Do not state a swing figure on a page until C_Q near threshold is sourced for a monolayer or three-sheet stack. Back-gate dielectric EOT (1 nm here) remains assumed; the lab device used 20 nm, which would lower coupling.
+
+## Post-lock change: on-package regulators and thick rails (Dec 16, 19:33 PH)
+
+Francis approved on a card, for both 04A and 06E low-voltage domains: a regulator directly under each island, fed from a higher-voltage, low-current rail, with thick backside rails kept as margin.
+
+- **Regulator source.** Intel foundry power-delivery white paper, Aug 2026 (C2VR figures, cited in `nodes/14A-E/tech-roster.md` item P-R1): over 90% efficiency, 10 A/mm², input up to 2.4 V, thinned under 100 µm. **Read status: cited via the 14A-E roster, not read by this thread.** The 14A-E roster notes a footnote disagreement (12.7 W/mm² and 92% from a 2024 IEEE paper); use the body figures only. The node the paper used is not stated. Regulator placement and build are owned by the 14A-E thread.
+- **Droop model now applies only from regulator to island.** Upstream droop is the regulator's job. The model is a uniform load over span L fed from one edge: ΔV ≈ J·ρ_s·L²/12, with J = 10 A/mm² (the regulator's capability, used here as the design ceiling), ρ = 40 µΩ·cm (assumed).
+
+| Rail | Sheet R | Island span | Drop | % of 0.25 V | Tag |
+|---|---|---|---|---|---|
+| Thin, 150 nm | 2.67 Ω/sq | 50 µm | 5.6 mV | 2.2% | C, A (ρ) |
+| Thin, 150 nm | 2.67 Ω/sq | 100 µm | 22 mV | 8.9% | C, A (ρ) |
+| Thick, 300 nm | 1.33 Ω/sq | 50 µm | 2.8 mV | 1.1% | C, A (ρ) |
+| Thick, 300 nm | 1.33 Ω/sq | 100 µm | 11 mV | 4.4% | C, A (ρ) |
+
+**Reading.** With regulators in place, a 50 µm island on thin rails sits at about 2% droop at full regulator current. Thick rails halve it. Islands near 100 µm need thick rails to stay under about 5%. The earlier "2× better than a 0.7 V node" comparison is no longer used as a target (coordinator). The regulator's efficiency and dropout are not included here, and the 10 A/mm² ceiling is a capability figure, not a measured design point.
+
+**Open.** Regulator efficiency at 0.25 V output, dropout, and input-rail voltage are not in these docs. Island span per island type is not yet fixed.
 
 ## Interconnect figures
 

@@ -276,3 +276,28 @@ Status: **Proposed.** Each checked against V1 first. Coordinator to check before
 - **Shared wide unit per 4 cores** and **smaller L1** (other open options): not affected by P7–P9.
 - **9× result:** the three additions together add about 0.002 mm² per core. That moves the gap at 4× by under 0.01 of a Skymont-class core. The result stays as in Revised 9× closure: not closed on full-width AVX-512.
 - P8 and P9 do not change any area number in the 9× table beyond the negligible sensing terms.
+
+## Nova Lake ISA baseline: APX and AVX10.2 on every core (DECIDED, Francis, Dec 16 20:53 PH)
+
+Basis for the decision: Intel confirmed AVX10.2 and APX support for Nova Lake (TechPowerUp, Nov 13 2025, https://www.techpowerup.com/342881/intel-officially-confirms-avx10-2-and-apx-support-in-nova-lake; also Phoronix). The headline-level confirmation was checked here. The Intel document itself was not.
+
+### V1 check
+- V1 Venusmont keeps full-width AVX-512 and VNNI2. AVX10.2 with 512-bit vectors is the same width, so the vector change is mainly the AVX10.2 instruction set, not new width.
+- V1 says nothing about APX on any Eventide page. APX is new.
+
+### What is decided
+- Every SPE core gets APX (32 general registers instead of 16) and AVX10.2 with 512-bit vectors.
+
+### Area estimate (for the 9× card; estimates, not sourced)
+- Register file: assume the integer physical register file grows by about 32 entries at 64 bits, about 2,048 bits. At about 0.5 µm² per bit for a multi-ported file, that is about 0.001 mm² raw, or about 0.0013 mm² with 1.3× overhead.
+- Rename map: 16 more architectural entries, each about 9 bits, flop-based. Negligible.
+- Decoder: APX adds REX2 prefix forms to the 4-wide decode path. Estimate about 0.001 mm² per core, unsourced.
+- **Total: about 0.001–0.003 mm² per core, about 1–3% of the 0.088 mm² logic budget.**
+
+### Effect on the 9× card
+- The open gap at 4× is about 0.06 of a Skymont-class unit, about 0.1 mm² (see Revised 9× closure). APX adds about 0.001–0.002 Skymont-class units. It moves the reach from about 8.3× to about 8.2× at 4×. The 9× result does not change.
+- APX also means fewer spills and memory operations. That is a performance gain. It has not been sized for the SPE in these notes, so no gain figure is given here.
+
+### Open
+- Size the APX register file on the SPE's actual physical register count. The 32-entry growth is an assumption.
+- Check the Intel APX and AVX10.2 documents directly before any page quotes them.

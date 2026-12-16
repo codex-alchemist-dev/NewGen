@@ -377,3 +377,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r283: D1 freshness: XPS 14 + LG 1-120 Hz = 43 h browsing (Apr 2026) as supporting data; unchanged.
 
 - r284: TH4 freshness: three newly cited patents (tonality avoidance etc.); unchanged.
+
+- r285: P1 unchanged. Caliptra 2.1 OCP L.O.C.K. (Oct 2025) = open precedent for ST4+ST5 storage keys + attested crypto-erase.

@@ -1026,3 +1026,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 284 (freshness pass, TH4)
 - Only patents found; three newly cited (tonality avoidance US 12,457,714; noise reshaping US 12,081,952; e-conference fan mitigation US 12,204,296) support the fan-tonality question and the AUD1 link. Unchanged at rank 15. See round284/317-FRESH-TH4.md.
+
+## Round 285 (freshness pass, P1)
+- P1 unchanged (rank 16). Found Caliptra 2.1 (Oct 2025): no memory integrity, but its OCP L.O.C.K. storage-key management with attested secure erase is an open precedent for ST4+ST5 (noted, no re-score). See round285/318-FRESH-P1.md.

@@ -1,0 +1,21 @@
+Trim must fit in 2.4 fJ/bit after ~1 fJ ring drive -> per ring <= 134 uW
+
+heater, plain (25 mW/FSR, 1 nm fab+thermal):  2500.0 uW/ring =  44.64 fJ/bit
+   battery        1786 rings     4.464 W
+   docked        17857 rings    44.643 W
+   unleashed    142857 rings   357.143 W
+
+heater, undercut (3 mW/FSR, 1 nm):   300.0 uW/ring =   5.36 fJ/bit
+   battery        1786 rings     0.536 W
+   docked        17857 rings     5.357 W
+   unleashed    142857 rings    42.857 W
+
+athermal clad + undercut heater (3 mW/FSR, 0.2 nm residual):    60.0 uW/ring =   1.07 fJ/bit
+   battery        1786 rings     0.107 W
+   docked        17857 rings     1.071 W
+   unleashed    142857 rings     8.571 W
+
+NV PCM/ferroelectric trim + athermal, EO hold (~1 uW leak):     1.0 uW/ring =   0.02 fJ/bit
+   battery        1786 rings     0.002 W
+   docked        17857 rings     0.018 W
+   unleashed    142857 rings     0.143 W

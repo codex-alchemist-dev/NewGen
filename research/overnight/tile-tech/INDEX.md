@@ -62,6 +62,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 29 comb-laser floor** (dossiers/R29-round29.md, C87; real QD comb >30% PCE, Kerr microcomb 5.6% all-in): the laser takes ~2/3 of the decided 10 fJ/bit at every rung (battery 0.66 W, docked 6.6 W, Unleashed 53 W at 6 dB). It holds only with a QD-class comb at >=30%, <=6 dB link loss and near-zero-power ring trim; today's Kerr microcombs need 35 fJ/bit. Dark-link mode covers dark states; any lit state costs >=~0.3 W (one comb), confirming R13.
 
+**Round 30 ring trim** (dossiers/R30-round30.md, C88): plain thermal ring heaters alone cost ~45 fJ/bit (357 W at Unleashed), 4.5x the whole decided budget. R30-1 Set-and-Forget Rings (one-time PCM trim + athermal cladding + electro-optic hold under the decided EO rings) brings trim to ~0.02 fJ/bit and keeps rings tuned while links are dark.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

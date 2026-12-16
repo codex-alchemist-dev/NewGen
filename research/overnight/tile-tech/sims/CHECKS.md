@@ -98,3 +98,6 @@ Scaling rule for every CACTI result here: CACTI 7's smallest node is 22 nm. I co
 
 ## C87 (round 29) comb-laser wall-plug floor
 Laser fJ/bit = 0.5 fJ x loss / WPE. QD comb 30% @6 dB = 6.6 fJ (66% of 10 fJ); 20% = 10 fJ; Kerr microcomb 5.6% = 35 fJ (fails). Floor W at 6 dB (QD 30/20%): battery 0.66/1.0, docked 6.6/10, Unleashed 53/80. Lit unit = 1 QD comb ~0.3 W elec (confirms R13). Dark-link mode covers dark states; lit floor ~0.3 W. Sources PMC10879486, arXiv 2310.20157. Script sims/round29_comb_floor.py.
+
+## C88 (round 30) ring trim power
+Budget for trim ~2.4 fJ/bit -> <=134 uW/ring (2 rings/lambda, 112 Gbps). Plain heater 45 fJ/bit (357 W Unleashed), undercut 5.4 fJ (43 W), athermal+undercut 0.2 nm 1.1 fJ (8.6 W), NV trim + EO hold 0.02 fJ (0.14 W). Efficiencies = typical literature ranges (assumption). Script sims/round30_ring_trim.py.

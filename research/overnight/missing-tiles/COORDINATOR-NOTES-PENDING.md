@@ -8,3 +8,6 @@ PW5+PH5 audit. Grounded by Apple iPhone performance management (HT208387: impeda
 
 ## Round 107
 XB6 audit (TH1 skipped: owned by tile-tech T4). Qualcomm XPAN (Snapdragon S7 Pro) ships 24-bit/96 kHz lossless Wi-Fi headset audio, P2P or via AP: the same format the wH105 page promises. Sub-2 ms stays S: an R-TWT study gives <3 ms average at a 4 ms period, so it needs a ≤~1 ms period plus XB6's OS bypass. Air time is 4-31 µs per block; head pose costs 13-19 kb/s. V1 Sonoral still has no listener-pose input. Confidence 0.8 -> 0.85, value 2.40 -> 2.55, order unchanged (#8).
+
+## Round 108
+A9 camera privacy audit. V1 has no camera gate or indicator; its privacy line is SONAR's "no camera". A9 is complementary to P2 (P2 covers biometric matching, A9 every frame). It is grounded by the Apple MacBook Neo indicator ("even with root or kernel privileges", exclave blit) and Windows Hello ESS (isolated camera pathway into VBS). Round 1's "Lunar Lake PSE camera/ISP security" precedent is not confirmed by sources and is downgraded to A. New dependency: a PSM-owned indicator overlay plane in the display path. Confidence 0.9 kept, no re-rank.

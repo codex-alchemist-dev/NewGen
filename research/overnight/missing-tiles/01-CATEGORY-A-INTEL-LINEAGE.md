@@ -95,3 +95,5 @@ V1 baseline is in 00-V1-BASELINE.md. The rule from coordinator-mistakes.md appli
 7-12. A5 Task Queue, A8 Network/IPU, A9 Camera Privacy, A10 Kache QoS (A5/A9/A10 are extensions of existing tiles).
 
 Sources: Diamond Rapids Hot Chips 2026 keynote (cdrdv2-public.intel.com/926846), ServeTheHome Panther Lake launch, Intel In-Field Scan docs (docs.kernel.org/arch/x86/ifs), Intel accelerator engine briefs (DSA/IAA/QAT/DLB).
+
+> **Update (round 108):** The PSE "camera/ISP security" claim is not confirmed; sources describe PSE only as an isolated engine on Core Ultra Series 2. The precedent is now Apple MacBook Neo secure camera indicator + Windows Hello ESS isolated camera path (both G). Adds a dependency: a PSM-owned indicator overlay plane. See round108/113.

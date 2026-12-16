@@ -560,3 +560,6 @@ Grounded by Apple iPhone performance management and Intel reactive PL4 (Vsys_cri
 
 ## Round 107: XB6 assumption audit
 Qualcomm XPAN grounds the 96/24 lossless Wi-Fi headset link. Sub-2 ms stays S (needs a ≤~1 ms R-TWT period + OS bypass). Head pose costs 13-19 kb/s. Confidence 0.8 -> 0.85, value 2.55, still #8. round107/112-XB6-ASSUMPTION-AUDIT.md
+
+## Round 108: A9 assumption audit
+V1 has no camera privacy gate (its privacy line is SONAR "no camera"). Apple MacBook Neo indicator and Windows ESS ground A9. The PSE camera claim is downgraded (not confirmed). New dependency: a PSM-owned indicator overlay. Confidence 0.9 kept. round108/113-A9-ASSUMPTION-AUDIT.md

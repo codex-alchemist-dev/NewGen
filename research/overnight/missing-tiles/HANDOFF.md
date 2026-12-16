@@ -24,16 +24,17 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
   - d. Supersaver gates only empty or clean IGZO banks.
   - e. Atom: tags in 8 of LPDDR6's 16 metadata bits per 32 B (r92). i500 (DDR6 not public): reserve bits, or a 3.1 % carve-out + tag cache.
   - f. Xeon TDX MAC in a cached table (else 31 % redundancy, −14 %).
-- **Q22:** MF4 needs 256 KB of NVM in the PSM (~0.19 mm², ~111 days of logs). 14A-E has no NVM today, so this is a proposal-space item: eMRAM or HZO ferroelectric.
+- **Q22:** MF4 needs 256 KB of NVM in the PSM (~0.19 mm², ~111 days of logs); 14A-E has none. Intel 22FFL eMRAM fits it (r97).
 - **A4:** the 48 V on-package chain with tile-tech's IVR R4-5 reaches 94.6 % at 2 kW.
 - **C1:** KV placement in Kache gives 2.05× (8B @128k). On low-end Core 500, C1 should keep less KV.
-- **All levers together:** the X9 battery day falls from 133 % to 99 % of the pack.
+- **All levers:** X9 battery day 133 % → 99 % of the pack.
 
 ## Late findings (rounds 61-78; detail in the appendix)
 - **Every family checked** (X9 at 2 kW, X7 at 1,100 W, U9-594H, P9-599HF, Core 500, Core i500, Xeon 1S-8S). Nothing in the Start-here set is harmful anywhere.
 - **Dock rules (X9, X7-579HKX):**
   - MF1 skips armed V8 cores.
   - TH2 gates the 1 s ramp with a live estimator (50 ms window) and 5 sensor pairs, and catches a bad contact by ~0.43 s at ≤1 kW. One pair would miss a half-pad gap that reaches 108.9 °C.
+  - TH2's undocked ping needs a raw sub-0.1 K sensor readout (Intel's DTS shows 1 °C); phone ping ~1-2 W (r96).
   - Abort lines are per SKU: X9 2.4-3.2×, X7 7.3-8.1×. No pad on non-V8 SKUs.
 - **DBG1:** Jank Ledger trigger, ~7 frames in the 64 MB ring; ZAM spill for long captures; never over UPI.
 - **IGZO refresh (r82-88):** in-array refresh keeps flips, so a correcting scrub is needed; temperature-binned, ~0.5 % of 594H Efficiency at idle.

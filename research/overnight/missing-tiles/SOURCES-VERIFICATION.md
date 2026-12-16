@@ -143,3 +143,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - TI LM95231 product page: remote diode 0.125 °C LSB (0.03125 °C with filtering), ±0.75 °C max remote accuracy. Verified.
 - arXiv 2508.10515 (virtual sensing for IGBT solder degradation): simulation-only; delamination area MAE 1.17 % at ~±1 K T1 noise, 2.13 % at γ 2.0; voiding 3.7-6.8 %. Verified.
 - Intel Core Series 3 datasheet DTS page: fetched, accuracy text not in the returned content. Not verified.
+
+## Round 97
+- WikiChip Fuse, "Intel Expands 22FFL With Production-Ready RRAM and MRAM" (ISSCC 2019): MRAM cell 216 × 225 nm = 0.0486 µm²; 10.6 Mb/mm²; 10-year retention −40 to 105 °C and at 200 °C; endurance 10^6; read 4 ns at 0.9 V; write <1 µs; >99.9 % bit yield; production-ready. Verified.
+- NXP/TSMC 16 nm FinFET eMRAM press release: up to 10^6 update cycles, 20-year retention at 150 °C. Verified.

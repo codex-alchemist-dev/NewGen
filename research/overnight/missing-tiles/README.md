@@ -618,3 +618,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 263 (reconciliation XB4, XB1, PW3+PW4, B6=AUD3, P3)
 - No re-scores. PW3+PW4 and A4+PW2 now form one platform-power group upstream of the kept per-island regulators. P3 applies the kept "scalability through cores" principle to the HNPU. Top 10 unchanged. See round263/296-RECONCILE-r31-35.md.
+
+## Round 264 (reconciliation H1, R1-R7, PW1, B4, PH1)
+- R1-R7 re-scored (impact 3.5->2.0, rank 37->47): Francis already kept ECC + scrub, spare HWTD director cores, DICE latches and FOveros lane spares; only poison containment and chipkill-class ZAM ECC remain. Others unchanged. Top 10 unchanged. See round264/297-RECONCILE-r36-40.md.

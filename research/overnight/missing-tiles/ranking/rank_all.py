@@ -18,7 +18,7 @@ rows=[
 ("TH2","Online thermal-path resistance + HWTD thermal ping (TIM/VC/dock, undocked too); dock ramp gate, 5 sensor pairs","r12,r31,r61-70",3.5,6,0.7,0.85),  # r78: impact 3.0->3.5 (parents MF4 + A4 ramp gate, catches a 108.9 C half-pad fault); cost 0.5->0.7 (10 RTDs + dock-link field)
 ("ST1b","(P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs","r10",3.0,5,1.5,0.8),
 ("ST4+ST5(+B3)","Inline storage crypto keyed from PSM + one-command crypto-erase","r1,r10",3.0,6,1.0,0.9),
-("R1-R7","RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC)","r6",3.5,3,1.5,0.9),
+("R1-R7","RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC)","r6",2.0,3,1.5,0.9),  # r264: impact 3.5->2.0 (kept by Francis Dec 16: ECC + scrub on IGZO/ZAM/SRAM with upset counters to HWTD covers patrol scrub + Kache ECC; HWTD spare director cores + DICE latches cover the lockstep root role (R5 withdrawal = Francis question); approved FOveros lane spare map covers sparing. Remaining new: poison containment + chipkill-class ZAM ECC)
 ("DBG1","Cross-tile trace hub with global FOveros timestamp; Jank Ledger trigger, selective capture","r13,r69,r105",3.0,6,1.0,0.9),  # r78: impact 2.5->3.0 (Jank Ledger trigger gives ~7 frames of pre-trigger trace); r105: needs a rate-sized 64-192 MB ring or ZAM spill at real PT rates, impact kept
 ("P1","PSM memory integrity + anti-replay","r5",2.5,6,1.0,0.85),  # r110: 0.8->0.85 (Apple SEP Memory Protection Engine = same design, replay from A11)
 ("TH4","Ambient-masked fan control via GNA","r12",2.5,3,0.5,0.85),  # r109: 0.8->0.85 (prior art: HP US11720154B2 et al.; tonal margin cuts 40 dBA gain to +16-29 %)

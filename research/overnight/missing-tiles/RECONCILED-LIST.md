@@ -39,3 +39,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 33 | PW3+PW4 | Kept per-island regulators + edge tiles (downstream) | Whole item; grouped with A4+PW2 upstream | none |
 | 34 | B6=AUD3 | None | Whole item (extends Klangkerne) | none |
 | 35 | P3 | Kept HWTD director cores; "scalability through cores" | Whole item | none |
+| 36 | H1 | Kept ZAM 1.2 pJ/bit | Whole item (offered to ZAM V2 topic) | none |
+| 37 | R1-R7 | Kept ECC+scrub, HWTD spare cores, DICE, FOveros lane spares | Poison containment + chipkill-class ZAM ECC | impact 3.5->2.0, rank 37->47 |
+| 38 | PW1 | None | Whole item; platform-power group | none |
+| 39 | B4 | None | Whole item | none |
+| 40 | PH1 | Kept idle <1 W | Whole item (tens of mW inside the 1 W ceiling) | none |

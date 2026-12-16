@@ -230,3 +230,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r210 ST4+ST5: OS precedent shipping (Panther Lake HW BitLocker). No change.
 
 - r211 DBG1: new rule for the non-F3 time-sync fallback: re-measure offsets on every link recalibration (UCIe 3.0 runtime recal; same for photonic link retunes), with a sync-epoch stamp.
+
+- r212 XB6: no change. Wi-Fi 8 P2P features (TXSPG/Co-CR) noted for Killer S1 timeframe.

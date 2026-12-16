@@ -1,5 +1,7 @@
 # Round 151: second pass on XB6 (Killer S1 <-> Klangkerne Wi-Fi 7 direct audio + head pose)
 
+> **Update (round 212):** Third pass: 802.11bn (Wi-Fi 8) adds P2P TXSPG/Co-CR, LLI, NPCA; goal is -25 % p95 latency, certification Dec 2027. Helps the dedicated link; sub-2 ms stays S. Rank 8 unchanged (round212/229).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## Why XB6

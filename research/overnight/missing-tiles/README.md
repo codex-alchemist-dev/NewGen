@@ -510,3 +510,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r210 summary r207-209 + ST4+ST5 third pass (rank 6):** hardware BitLocker ships on Panther Lake (up to 70 % CPU-cycle saving, keys in a protected in-SoC store, SSD sees only ciphertext), the same design as ST4. No rank change.
 
 - **r211 DBG1 third pass (rank 7):** UCIe 3.0's runtime link recalibration can shift latency mid-run, so the fallback time sync must re-measure tile offsets on every recal and stamp a sync epoch. No rank change.
+
+- **r212 XB6 third pass (rank 8):** Wi-Fi 8 (802.11bn) adds P2P latency features and targets -25 % p95 latency (cert Dec 2027); helps the dedicated link, sub-2 ms stays speculative. No rank change.

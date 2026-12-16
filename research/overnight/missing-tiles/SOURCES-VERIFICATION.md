@@ -656,3 +656,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 211 (DBG1 third pass)
 - Synopsys, UCIe 3.0 IP blog: https://www.synopsys.com/blogs/chip-design/ucie-3-0-chiplet-ip-solutions.html
+
+## Round 212 (XB6 third pass)
+- Samsung Research, IEEE 802.11bn UHR (Wi-Fi 8): https://research.samsung.com/blog/IEEE-802-11bn-Ultra-High-Reliability-UHR-Wi-Fi-8

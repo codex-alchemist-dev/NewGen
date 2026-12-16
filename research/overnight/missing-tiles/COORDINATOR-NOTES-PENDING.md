@@ -359,3 +359,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r274: TH1 freshness: nothing newer; unchanged.
 
 - r275: ST4 freshness: hardware-accelerated BitLocker shipped in Win 11 25H2 (Dec 2025); OS-path risk closed; unchanged at 0.9.
+
+- r276: DBG1 freshness: MIPI Debug Over UCIe (in development, v1.0 expected 2026) = standard trace framing for UCIe-attached tiles; DBG1's global timestamp stays its own addition. Unchanged.

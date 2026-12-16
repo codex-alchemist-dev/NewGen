@@ -654,3 +654,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 275 (freshness pass, ST4+ST5)
 - Hardware-accelerated BitLocker shipped with Windows 11 25H2 (Dec 2025 reports), closing r227's "OS path stalls" risk. Already at 0.9, so no re-score; rank 6. See round275/307-FRESH-ST4.md.
+
+## Round 276 (freshness pass, DBG1)
+- New: MIPI Debug Over UCIe (v1.0 expected 2026; run control + trace over UCIe, no timestamps on its page). Proposed: DBG1 uses that framing on UCIe-attached tiles and partner chiplets; the global FOveros timestamp stays DBG1's own. No re-score; rank 7. See round276/308-FRESH-DBG1.md.

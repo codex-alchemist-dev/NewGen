@@ -1,5 +1,7 @@
 # Round 169: CAM3-4 second pass (S-Log3 preset + APV codec)
 
+> **Update (round 222):** Third pass: Xperia 1 VIII (May 2026) help guide still lists only S-Cinetone for mobile; no S-Log/LUT/10-bit. Lineage pitch holds. Rank 19 unchanged (round222/244).
+
 Research only; everything here is proposed. Francis decides. CAM3-4 is rank 19 (value 1.80, confidence 0.9, status N). Rank 18 C10 is merged into tile-tech I2, so it was skipped. The first audit was r113 (round113/118). It reframed APV as "Android interchange + royalty-free", since V1 BionzXR already has ProRes. It also left "Sony phones ship S-Log3" as A (not confirmed). Numbers were re-checked across r8, r17 and r113.
 
 ## V1 check (first)

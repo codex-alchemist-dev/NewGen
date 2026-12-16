@@ -250,3 +250,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r220 D1: re-ranked 16 -> 14 (conf 0.8) on the Intel IIDT 2.0 + BOE per-region refresh precedent. Top 10 unchanged.
 
 - r221 AUD2: no change; the loudness gain needs a measurement on a NewGen chassis.
+
+- r222 CAM3-4: Xperia 1 VIII (2026) still no S-Log3. No change.

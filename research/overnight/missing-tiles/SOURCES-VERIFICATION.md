@@ -693,3 +693,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 221 (AUD2 third pass)
 - Cirrus Logic, laptop audio smart amplifiers: https://cirrus.com/products/audio/boosted-amplifiers/laptop-audio
 - TI SSZT700 (body not captured): https://ti.com/document-viewer/lit/html/SSZT700
+
+## Round 222 (CAM3-4 third pass)
+- Sony Xperia 1 VIII help guide (PDF, text-searched): https://helpguide.sony.net/mobile/xperia-1m8/v1/en/print.pdf

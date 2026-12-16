@@ -74,3 +74,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 - **Post-lock 04A: dual-Vt plus dynamic back gate (Dec 16 19:27 PH, card).** Two threshold flavours (LVT ≈0.15 V for drive, HVT ≈0.24 V for leakage at 1 pA/µm). A back gate in the backside layers moves Vt per island, steered by HWTD through Island Sense Mesh. Headline stays 0.25 V. Logged as roster item 40 and in `docs/v2/intel/nodes/04A/ELECTRICAL.md`.
 
 - **Post-lock 04A and 06E: on-package regulators plus thick backside rails (Dec 16 19:33 PH, card).** A regulator under each low-voltage island, fed from a higher-voltage low-current rail; thick rails stay as margin. Droop applies only regulator to island. Logged as 04A roster item 41 and in `docs/v2/intel/nodes/04A/ELECTRICAL.md`. Regulator build sits with the 14A-E thread.
+
+## Dec 16 19:46 PH: post-lock change, replaceable light tile (Francis card, relayed by coordinator)
+
+- **30-year life by twins at choke points and replaceable edge tiles, at no runtime cost.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N7. Parts: an unpowered third comb on the cooled edge, a spare fibre position per off-package attach, and comb lasers on a service-replaceable light tile that couples across a small gap. Reliability budget: chip-wide 3.8 FIT, FOveros 2.0 share 0.6 FIT. Floorplan not redesigned.

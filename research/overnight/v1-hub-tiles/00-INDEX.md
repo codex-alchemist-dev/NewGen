@@ -106,6 +106,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 48: [ZAM-DENSITY.md](ZAM-DENSITY.md): V1 ZAM 4.27 GB/mm² (11× HBM4 16-Hi), V2 die 1.54; V2 5.25 TB/s per stack = real ZAM 0.25 Tb/s per mm²; V1 bandwidth conservative.
 - Round 49: [KILLER-STANDARDS.md](KILLER-STANDARDS.md): V1 Wi-Fi 7 + BT 6.2 are a generation behind real 2026 parts (FastConnect 8800: Wi-Fi 8, 4×4, "Bluetooth 7"); Wi-Fi 8 cert Jan 2028, IEEE May 2028; 6G from 2029; 320 MHz is 6 GHz only; options A/B/C (none chosen). Also ZAM-DENSITY addendum: 32/48/64 layers need 0.385/0.257/0.193 Gb/mm² per layer (vs 1α die 0.315).
 - Round 50: [IO-STANDARDS.md](IO-STANDARDS.md): PCIe 6.0 + 24 GB/s NVMe matches real 2028–29 client SSDs (25 GB/s); client PCIe 7.0 unlikely by 2028 (PCIe 8.0 spec 2028); TB6 160/240 needs a USB4 v3/optical base, not v2; "USB4 Gen 5" not a real name; 10GbE ~$10/~2 W by 2026; options (none chosen).
+- Round 51: [CODEC-STANDARDS.md](CODEC-STANDARDS.md): AV2 spec released 9 Jun 2026; only AV2 decoder IP exists (Chips&Media, VeriSilicon), so "World-First AV2 Encode" still holds; YouTube AV2 early 2027; Intel first with VVC decode (Lunar Lake); options for #33/#34 (none chosen).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

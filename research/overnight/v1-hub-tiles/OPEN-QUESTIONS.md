@@ -51,8 +51,8 @@ No answers are proposed here.
 32. Druid in Supersaver: power-cut (TD) or "no shutdown, 3 W floor" (hub)? **[Open]**
 
 ## F. Media, display, I/O, wireless, audio
-33. MFX: AV1 encode? 8K60 or 8K120? VVC/VP8 on tile page? **[Open]**
-34. BionzXR AV1 8K240: encode or decode? Sony heritage years (V1 off by 1–3 years). **[Open]**
+33. MFX: AV1 encode? 8K60 or 8K120? VVC/VP8 on tile page? **[Open]** Real-roadmap check and options: [CODEC-STANDARDS](CODEC-STANDARDS.md).
+34. BionzXR AV1 8K240: encode or decode? Sony heritage years (V1 off by 1–3 years). **[Open]** Real-roadmap check and options: [CODEC-STANDARDS](CODEC-STANDARDS.md).
 35. Display: 96-bit = RGBMCY × 16 bpc? Standard 16K or 16384×9600? iDP physical layer and name? DSC stated? **[Open]**
 36. I/O: TB6 or TB5, PCIe 6 or 7, USB4 naming, "Need" name, Ethernet speed. **[Open]** Real-roadmap check and options: [IO-STANDARDS](IO-STANDARDS.md).
 37. Killer: Wi-Fi 8 / BT 6.2+ / 5G-Advanced for 2028? MIMO maths; 320 MHz only in 6 GHz. **[Open]** Real-roadmap check and options: [KILLER-STANDARDS](KILLER-STANDARDS.md).

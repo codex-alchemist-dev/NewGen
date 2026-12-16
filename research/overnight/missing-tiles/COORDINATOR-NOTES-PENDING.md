@@ -70,3 +70,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r131 B4: U1 reframed to ship 802.15.4z first (4ab got a PAR extension in 2025); T1 grounded by Apple (iPhone 15 Pro+, M3/M4 Macs/iPads); F1 + B5 share a PSM certification burden. 0.94 kept.
 
 - r132 PH1: LPDDR5X datasheet self-refresh = 0.39 mW/GB (G) -> 21.3 / 10.5 mW, 36 / 73 days. Headline holds. Retained state re-cited to kept 06E ferroelectric NV flops (not C7 MRAM). 0.93 kept.
+
+- r133 R2 (MLO parking): best framing = V1's own Bluetooth "Power-Saving Default" rule applied to Wi-Fi 7 MLO (STR -> EMLSR when no game). Mechanism shipping; new part is HWTD-driven policy. 0.80 kept.

@@ -317,3 +317,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Lexar LPDDR5X power guide: https://lexarenterprise.com/lpddr5x-power-consumption-guide/ (fetched; its 5-8 mW/GB conflicts with the datasheet, not used)
 - Computerworld, Pixel 4 standby power: https://www.computerworld.com/article/3451983/pixel-4-standby-power.html (fetched: Pixel 3a 3 points overnight)
 - V1: CPU/Darkmont Connected Standby "sub-2W"; SKU/P9-597DXL Supersaver 0.05W (display on)
+
+## Round 133 (R2 MLO link parking)
+- Cisco Meraki, Wi-Fi 7 (802.11be) Technical Guide: https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wi-Fi_7_(802.11be)_Technical_Guide (fetched: STR and EMLSR implemented by most clients; EMLSR = less power)
+- Comparison of STR and EMLSR Performance in Wi-Fi 7 MLO: https://arxiv.org/abs/2501.04149 (abstract fetched)
+- V1: Tile/KillerS1 "Full MLO · simultaneous band aggregation"; Bluetooth "Power-Saving Default ... (−35% RX power vs. LLL sustained mode)"

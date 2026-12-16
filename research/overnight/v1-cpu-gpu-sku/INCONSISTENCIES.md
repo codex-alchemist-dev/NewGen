@@ -253,4 +253,4 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 ## GX: GPU per SKU vs RTX 50 Laptop (gpu/14-sku-gpu-vs-rtx50-laptop.md)
 
 - **GX-1 (correction, my own)** R29 used a 952–1,455 MHz boost; NVIDIA lists 1,455–2,497 MHz, so the 5060 Laptop spans 9.7–16.6 TFLOPS and D390 is 1.04–1.78× (not a flat 1.78×). The tier claim still holds.
-- **GX-2 (data)** Elementalist SKUs = 6.9–48.7× 5090 Laptop FP32, 6.3–37× AI, in a 35–176 W package (PW-2 reading).
+- **GX-2 (M, framing)** SKU GPU FP32/AI is peak (6.9–48.7× 5090 Laptop) and belongs to docked/Unleashed (V2: 4 × ~300–375 W). Undocked 15 W/tile at the Unleashed rate (~1.5–1.6 TFLOPS/W) gives X9 ~90–100 TFLOPS (~2× 5090L), U9 one tile ~23. V1 prints peak next to undocked watts; a per-mode line fixes it. Revises backing-routes §2's undocked reading.

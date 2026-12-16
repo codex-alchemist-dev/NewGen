@@ -30,8 +30,8 @@ This is research only, not V2. Druid is V1 analysis only (Druid V2 is Francis's 
 | Core 500 | Druid | 6.1–13.4 | 5050 Laptop range | 5–15 W |
 | Core i500 (non-F) | Druid | 6.1–13.4 | 5050 Laptop range; F parts have no iGPU (real Intel F rule, **Backed**) | 25–130 W |
 | Core Ultra 500 (non-HX) | Druid | 6.1–13.4 | 5050 Laptop range | 9–43 W |
-| Core Ultra 500 HX | 1× E580 / E770 / E980 / E1080 + Druid | 313–518 | 6.9–11.4× a 5090 Laptop at max boost | 35–53 W |
-| Core Xeon 500 | 1–4× E1080 + Druid LP | 532–2,208 | 11.7–48.7× a 5090 Laptop | 87–176 W |
+| Core Ultra 500 HX | 1× E580 / E770 / E980 / E1080 + Druid | 313–518 peak (locked: no Unleashed; undocked ~23 TFLOPS on E1080 at 15 W, GX-2) | peak 6.9–11.4× a 5090 Laptop | 35–53 W |
+| Core Xeon 500 | 1–4× E1080 + Druid LP | 532–2,208 peak (docked); X9 ~90–100 undocked (GX-2) | peak 11.7–48.7×; undocked ~2× a 5090 Laptop | 87–176 W undocked; 750–2,000 W Unleashed |
 
 ## Findings
 
@@ -39,10 +39,18 @@ This is research only, not V2. Druid is V1 analysis only (Druid V2 is Francis's 
   - R29 used Notebookcheck's 952–1,455 MHz boost, which gives 9.68 TFLOPS. NVIDIA's own page lists 1,455–2,497 MHz, which gives 9.7–16.6.
   - So the D390 lineup card (17.2 TFLOPS at 2.4 GHz) is **1.04–1.78×** a 5060 Laptop, not a flat 1.78×. The SKU D390 at 1.87 GHz (13.4 TFLOPS) is 0.81–1.39×. AI is 553 vs 572 TOPS (0.97×).
   - **Reading (Backed with a reading):** "RTX 5060M equivalent" holds on FP32 at the lineup clock against even the top-boost 5060 Laptop, and on AI it is at parity. The earlier "conservative" wording in gpu/13 is softened to "holds".
-- **GX-2 (data): every Elementalist SKU clears an RTX 5090 Laptop many times over.**
-  - FP32 is 6.9× (U3-535HX, E580 at 2.04 GHz) to 48.7× (X9-599HKX). AI TOPS are 6.3× (11,520) to 37× (67,584) a 5090 Laptop's 1,824.
-  - All of it fits inside a 35–176 W *package*, while the 5090 Laptop alone draws 95–150 W.
-  - This is the same per-tile 15 W reading as PW-2 and backing-routes §2 (sustained-profile reading; at ~0.75 GHz an E1080 is still ~1.6× an RTX 5090 desktop). No new physics here; these are numbers for the coordinator.
+- **GX-2 (M, V1 framing point): the peak FP32 belongs to the docked mode; undocked gives a fraction of it** (power basis per coordinator, Dec 16 02:46Z).
+  - The SKU FP32 above is shaders × 2 × the SKU clock, i.e. **peak**. On X9-599HKX that is ~2.2 PFLOPS (48.7× a 5090 Laptop).
+  - Running it inside the undocked package's ~60 W of GPU would take ~25–37 TFLOPS/W, ~140–200× a desktop RTX 5090 (~0.18 TFLOPS/W). The decided V2 route (~8–10× data-movement efficiency, ~300–375 W per E1080 tile) does not reach that.
+  - So peak belongs to **docked/Unleashed**, where the V2 basis puts all four E1080s at ~300–375 W each on the 2 kW dock.
+
+  | Mode | GPU power basis | X9-599HKX FP32 | vs 5090 Laptop (45.3) | U9-595HX FP32 (1 tile) |
+  |---|---|---|---|---|
+  | **Docked / Unleashed (peak)** | V2: 4 × ~300–375 W (V1 generator: 350 W/tile) | ~2,200 TFLOPS (SKU clock) | ~49× | U9 has no Unleashed (PW-1) |
+  | **Undocked Performance (sustained)** | V1 generator: 15 W per tile, 60 W on X9 | ~90–100 TFLOPS at the Unleashed rate of ~1.5–1.6 TFLOPS/W (PW-2) | **~2×** | ~23 TFLOPS at 15 W (~0.5×, between a 5070 Ti and a 5080 Laptop at max boost) |
+
+  - **Framing point for Francis:** V1 prints one GPU number per SKU (peak at the SKU clock) next to an undocked Performance watt figure. A per-mode line ("docked peak / undocked sustained") would keep the hero number while stating its power basis. This also revises the more generous undocked reading in `efficiency/backing-routes.md` §2 ("~1.6× an RTX 5090 at ~0.75 GHz in the Performance envelope"). That reading assumed ~11 TFLOPS/W; the coordinator's basis is the Unleashed rate.
+  - The locked HX SKUs (U3–U9 HX, X9-597HX) never reach Unleashed (PW-1), so for them only the undocked row applies.
 - **GX-3 (Strength): the iGPU-only SKUs sit in the 5050 Laptop class at phone and thin-laptop power.**
   - A9 (D390 at 1.87 GHz, 13.4 TFLOPS) matches a 5050 Laptop at max boost (13.6) inside a 3 W phone package.
   - Every Druid-only SKU (6.1–13.4 TFLOPS) is at or above a 5050 Laptop at its minimum boost (7.7) except the 7-core D310/D330 parts (6.1).
@@ -52,11 +60,11 @@ This is research only, not V2. Druid is V1 analysis only (Druid V2 is Francis's 
 ## Extend openings
 
 - **E-GX-a.** "A phone with RTX 5050 Laptop FP32" (A9 at 3 W). Every number is V1's own, plus NVIDIA's spec page.
-- **E-GX-b.** "The entry Core Ultra HX (U3-535HX, $540, 35 W) has ~7× an RTX 5090 Laptop's FP32." This is the cheapest Elementalist SKU as a hero line.
+- **E-GX-b.** "The entry Core Ultra HX (U3-535HX, $540) carries ~7× an RTX 5090 Laptop's *peak* FP32." Undocked at 35 W, the GX-2 basis gives a fraction of that, so state the mode.
 
 ## Per-SKU table (all 107)
 
-| SKU | GPU (tiles) | Elementalist FP32 | Druid (cores, GHz) FP32 | Druid AI TOPS | Elem. AI TOPS | Max Turbo W | RTX 50 Laptop class (FP32) | vs 5090L max |
+| SKU | GPU (tiles) | Elementalist FP32 | Druid (cores, GHz) FP32 | Druid AI TOPS | Elem. AI TOPS | Max Turbo W | RTX 50 Laptop class (peak FP32) | peak vs 5090L max |
 |---|---|---|---|---|---|---|---|---|
 | A3-533U | — | — | D310 (7, 1.69) 6.1 | 277 | — | 2 | below 5050L | 0.13× |
 | A3-534V | — | — | D310 (7, 1.69) 6.1 | 277 | — | 2 | below 5050L | 0.13× |

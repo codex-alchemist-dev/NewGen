@@ -57,7 +57,7 @@ The SKU "GPU Boost Clock" (2.04–2.45 GHz) is the rated tile boost reached unde
 - Near-threshold operation at ~0.45 V on 04A with usable yield. **S**. NTV libraries are already on the Elementalist V2 route list.
 - The "+15 W per tile" is read as an increment on a Balanced-derived base that already includes GPU power. **G** (that's how the formula is written).
 
-**Verdict: backed under the sustained-profile reading.** It doesn't require 35 TFLOPS/W. At ~0.75 GHz an E1080 tile is still ~1.6× an RTX 5090 inside the Performance envelope.
+**Verdict: backed under the sustained-profile reading.** *(Revised Dec 16, GX-2 in `gpu/14`: per the coordinator's power basis, the undocked rate is the Unleashed ~1.5–1.6 TFLOPS/W, so X9 undocked is ~90–100 TFLOPS and peak belongs to the dock.)* It doesn't require 35 TFLOPS/W. At ~0.75 GHz an E1080 tile is still ~1.6× an RTX 5090 inside the Performance envelope.
 
 ---
 

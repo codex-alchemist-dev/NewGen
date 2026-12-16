@@ -40,6 +40,6 @@ Research only, not V2. **Extend** means V1's own numbers or a real baseline supp
 | 32 | A | X9 MT ~28k CB24-eq ≈ 3× a 96-core Threadripper PRO 9995WX in a laptop package; U9 ~1.9× M5 Pro (SM-3) | cpu/12 | — |
 | 33 | D | One sentence on "slot digit = suffix slot", or rank by number inside each series (E-NC-a); give XL its own letter (E-NC-b) | skus/name-consistency-check | — |
 | 34 | B | "A phone with RTX 5050 Laptop FP32" (A9, 13.4 TFLOPS, 3 W) (E-GX-a) | gpu/14 | — |
-| 35 | B | Entry U3-535HX ($540, 35 W) ≈ 7× a 5090 Laptop FP32 (E-GX-b) | gpu/14 | — |
+| 35 | C | Entry U3-535HX ($540) ≈ 7× a 5090 Laptop *peak* FP32; state the mode (E-GX-b, GX-2) | gpu/14 | — |
 
 **Count:** 35 openings (26–27 added 23:40Z; 28–35 added Dec 16 ~02:00–03:00Z). 5 are settled in V2, 1 is open in V2 (awaiting Francis), 5 are partly touched, and 24 have no V2 coverage. The 17 uncovered ones are mostly CPU, TD, Druid, naming and family items. They are ready for the threads Francis starts next.

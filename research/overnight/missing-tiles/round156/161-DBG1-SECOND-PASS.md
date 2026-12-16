@@ -1,5 +1,7 @@
 # Round 156: second pass on DBG1 (cross-tile trace hub with global timestamp; Jank Ledger trigger)
 
+> **Update (round 211):** Third pass: UCIe 3.0 adds runtime recalibration + deterministic priority sideband. Rule: re-measure tile offsets on every link recal and stamp a sync epoch in the trace. Rank 7 unchanged (round211/228).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## Earlier work re-read

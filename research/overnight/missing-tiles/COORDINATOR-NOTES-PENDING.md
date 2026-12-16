@@ -228,3 +228,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r209 TH1=T4: tile-tech T4 owner may want the Blackwell hotspot data point (107 vs ~68 °C, hidden BJT array). Suggest exposing the virtual hotspot to the OS.
 
 - r210 ST4+ST5: OS precedent shipping (Panther Lake HW BitLocker). No change.
+
+- r211 DBG1: new rule for the non-F3 time-sync fallback: re-measure offsets on every link recalibration (UCIe 3.0 runtime recal; same for photonic link retunes), with a sync-epoch stamp.

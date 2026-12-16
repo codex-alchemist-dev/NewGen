@@ -653,3 +653,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 210 (ST4+ST5 third pass)
 - HW Cooling, Windows 11 hardware disk encryption on Panther Lake: https://www.hwcooling.net/en/windows-11-introduces-hardware-disk-encryption-with-panther-lake-chips/
 - Microsoft announcement (Windows IT Pro blog): https://techcommunity.microsoft.com/blog/windows-itpro-blog/announcing-hardware-accelerated-bitlocker/4474609
+
+## Round 211 (DBG1 third pass)
+- Synopsys, UCIe 3.0 IP blog: https://www.synopsys.com/blogs/chip-design/ucie-3-0-chiplet-ip-solutions.html

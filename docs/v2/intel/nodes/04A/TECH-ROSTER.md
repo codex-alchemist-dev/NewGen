@@ -14,7 +14,7 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 
 **5. 2D channels on the Low Power Island.** Atom-thin semiconductor channels on the 06E low-power island cut off-state leakage, because the band gap suppresses it. Based on complementary MoS₂/WSe₂ results (imec, ASML and TSMC, 2026).
 
-**6. Near-threshold operation at 0.25 V.** Sub-threshold threshold-voltage control of ±2 mV lets logic run at 0.35 V. Energy per switch falls with V², so this is 0.15× the energy of 0.65 V. Based on near-threshold logic research and SRAM assist in production.
+**6. Near-threshold operation at 0.25 V.** Sub-threshold threshold-voltage control of ±2 mV lets logic run at 0.25 V. Energy per switch falls with V², so at 0.25 V it is 0.15× the energy of 0.65 V. Based on near-threshold logic research and SRAM assist in production.
 
 **7. Shared-gate vertical wire.** In a two-tier stack, one gate runs through to the other tier as a local vertical wire. This removes a routing layer per tier and shortens the path between tiers, freeing routing for density. Stacked tiers share the gate and this vertical wire, so the two-tier cell needs no separate contact layer.
 

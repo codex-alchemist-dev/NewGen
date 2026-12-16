@@ -66,9 +66,20 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 - **Two names kept:** "Intel 04A" and "Half-Nanometer Performance Node" (coordinator, 13:19).
 - **Framing claims:** "the most advanced transistor node Intel has ever mass-produced" and "world's most advanced mobile node" kept in product voice (17:32).
 
+## Decided (Francis, Dec 16)
+
+- **Voltage floor: 04A stays at 0.25 V.** 06E Inversa moves to 0.2 V, so 06E stays the lowest-voltage node. Supersedes the V1 "0.35V min operating" line (V1 not edited). README.md section 3 and G3 still cite 0.35 V and are superseded by this entry.
+- **Kache tiers:** the SRAM hot tier is built on 04A. The IGZO capacity tiers are on 06E. Kache stays central. The V2 tiers apply to every family, sized by tier.
+- **Power and clocks:** fully dynamic. AFFINITY and the hardware Thread Director (HWTD) adapt to the environment, and every chip idles below 1 W.
+- **Not 04A, recorded for the log:** 24 MB L3 per Compute Tile, so X9 has 96 MB. CPU L0 is the instruction-side buffer at V1 sizes (UHP 96 KB, DP 128 KB). L1 is 256 KB on UHP and 512 KB on DP. L2 is unchanged.
+
+## Still open (04A)
+
+- **85× density breakdown:** lands at 4.0–4.55× against the 4.5× needed beyond N2 (CFET-2D.md section 4). The shortfall is stated as a range, not closed.
+
 ## Proposed by coordinator, awaiting Francis
 
-- **Voltage floor (0.25 V vs 0.35 V):** still open. 06E runs at 0.3–0.4 V, so the 04A floor is not settled. The 0.25 V derivation (40 mV/dec steep slope, iso-leakage, 1.0× baseline off-state current) stays on the record. Francis to rule.
+- (none open for 04A as of Dec 16. The voltage floor is decided, see below.)
 
 ## Dropped by Francis
 

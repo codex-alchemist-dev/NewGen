@@ -430,3 +430,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r153 MF4 second pass
 - arXiv 2409.05584, "Impact of external magnetic fields on STT-MRAM": https://arxiv.org/pdf/2409.05584 (fetched; standby up to a few hundred mT; write errors from a few tens to ~100 mT; Toggle MRAM 2.5-15 mT). G.
 - Dock magnet field: own on-axis cylinder-magnet calculation (Br 1.3 T, 10 mm dia, 3 mm thick; A).
+
+## r154 AUD1 second pass
+- Cadence Tensilica HiFi DSP family product brief: https://www.cadence.com/en_US/home/resources/product-briefs/tensilica-hifi-dsp-family-pb.html (fetched; MACs/cycle table; no energy figures). G for MACs/cycle.
+- Ceva-BX1 audio DSP IP (Design & Reuse): https://design-reuse.com/sip/modern-audio-dsp-designed-for-battery-operated-high-performance-audio-and-voice-applications-ip-47462 (fetched; no public power data). Noted.
+- Break-even pJ/MAC: own calculation from r98 upper MAC rates and the 0.18 W LPE-core figure (r57/r98).

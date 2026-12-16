@@ -678,3 +678,6 @@ B1's weakest number is ChkTag's tag geometry, assumed MTE-like (4 bits per 16 B)
 
 ### r153 MF4 second pass
 The dock-magnet risk to MF4's STT-MRAM is now quantified. Standby holds even at ~280 mT, but writes are only safe up to a few tens of mT (arXiv 2409.05584). A 10 mm NdFeB latch magnet gives ~25 mT at 10 mm (marginal) and ~5 mT at 20 mm. Rule: keep dock latch magnets ≥20 mm from the PSM tile, or use the kept 06E ferroelectric route. MF4 stays 0.9, rank 3. See round153/.
+
+### r154 AUD1 second pass
+No vendor publishes an audio-DSP pJ/MAC (Cadence HiFi gives only MACs per cycle), so this round bounds the number instead. AUD1 beats waking an LPE core up to 57 pJ/MAC on X9 and 225 pJ/MAC on the phone, which is a ≥28x margin over the assumed 2 pJ/MAC. Even 10x worse, the phone costs ≤16 mW while capturing. AUD1 stays at 0.9, rank 4. See round154/.

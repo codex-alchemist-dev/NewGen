@@ -97,3 +97,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - BCH check bits: textbook bound ≤ m·t (+1 for extra detection); m = 10 for 528 bits, so DEC-TED = 21 and TEC-QED = 31. Consistent with round 62.
 - RTD noise: Analog Devices, "High-accuracy temperature measurements" (https://www.analog.com/en/resources/technical-articles/highaccuracy-temperature-measurements.html): ~7 mK noise-free at 10 sps, so ~70 mK at 1 kHz by √N. Round 65's 0.05 K was slightly optimistic; re-run at 0.1 K with a 50 ms window (round 67).
 - imec IGZO: see round 63.
+
+## Round 69
+- easyperf, Intel PT: "less than 1 byte per instruction", "at least 100 MB/s of encoded data", ~5 % overhead. Verified.
+- Georgia Tech ISTC-ARSA PT gzip experiment: no numeric ratio in the text, so 1.5-3× stays an assumption.

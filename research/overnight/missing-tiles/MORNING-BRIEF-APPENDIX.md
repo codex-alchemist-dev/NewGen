@@ -410,3 +410,11 @@ See `round67/72-MIDPAD-DEBRIS-AND-SOURCES.md`.
 
 ## Round 68: rules audit for rounds 61-67
 Clean. Wording only: round 61 gained an update note, and HANDOFF gained two "fixes made" lines. The brief is at 853 words. See `round68/73-RULES-AUDIT-R61-67.md`.
+
+## Round 69: DBG1 trace depth
+- A full-system trace fills the 64 MB ring in ~8 ms. Selective capture (8 critical-path cores at ~100 MB/s each, PT-class) gives 7-14 frames before the trigger.
+- Proposed: the Jank Ledger (tile-tech A1') is the trigger.
+- Long capture: ZAM spill on X9/Core 500 (seconds to minutes, 1-82 mW). Atom: a 256 MB LPDDR6X carve-out at ≤1 GB/s, allocated only while armed.
+- Compression adds only 1.5-3×, because PT is already compressed.
+
+See `round69/74-DBG1-TRACE-DEPTH.md`.

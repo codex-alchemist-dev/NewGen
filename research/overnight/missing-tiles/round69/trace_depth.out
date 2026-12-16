@@ -1,0 +1,22 @@
+X9 Kache ring 64 MB                  full-system 8 GB/s   comp x1: depth       7.8 ms, pre-trigger      0.7 frames @120 Hz
+X9 Kache ring 64 MB                  full-system 8 GB/s   comp x2: depth      15.6 ms, pre-trigger      1.4 frames @120 Hz
+X9 Kache ring 64 MB                  8 cores x 100 MB/s   comp x1: depth      78.1 ms, pre-trigger      7.0 frames @120 Hz
+X9 Kache ring 64 MB                  8 cores x 100 MB/s   comp x2: depth     156.2 ms, pre-trigger     14.1 frames @120 Hz
+X9 Kache ring 64 MB                  1 core               comp x1: depth     625.0 ms, pre-trigger     56.2 frames @120 Hz
+X9 Kache ring 64 MB                  1 core               comp x2: depth    1250.0 ms, pre-trigger    112.5 frames @120 Hz
+X9 ZAM spill 16 GB (0.8 % of 2 TB)   full-system 8 GB/s   comp x1: depth    2000.0 ms, pre-trigger    180.0 frames @120 Hz, write power 82 mW
+X9 ZAM spill 16 GB (0.8 % of 2 TB)   full-system 8 GB/s   comp x2: depth    4000.0 ms, pre-trigger    360.0 frames @120 Hz
+X9 ZAM spill 16 GB (0.8 % of 2 TB)   8 cores x 100 MB/s   comp x1: depth   20000.0 ms, pre-trigger   1800.0 frames @120 Hz, write power 8 mW
+X9 ZAM spill 16 GB (0.8 % of 2 TB)   8 cores x 100 MB/s   comp x2: depth   40000.0 ms, pre-trigger   3600.0 frames @120 Hz
+X9 ZAM spill 16 GB (0.8 % of 2 TB)   1 core               comp x1: depth  160000.0 ms, pre-trigger  14400.0 frames @120 Hz, write power 1 mW
+X9 ZAM spill 16 GB (0.8 % of 2 TB)   1 core               comp x2: depth  320000.0 ms, pre-trigger  28800.0 frames @120 Hz
+Atom LPDDR6X carve-out 256 MB        8 cores x 100 MB/s   comp x1: depth     312.5 ms, pre-trigger     28.1 frames @120 Hz, write power 34 mW
+Atom LPDDR6X carve-out 256 MB        8 cores x 100 MB/s   comp x2: depth     625.0 ms, pre-trigger     56.2 frames @120 Hz
+Atom LPDDR6X carve-out 256 MB        1 core               comp x1: depth    2500.0 ms, pre-trigger    225.0 frames @120 Hz, write power 4 mW
+Atom LPDDR6X carve-out 256 MB        1 core               comp x2: depth    5000.0 ms, pre-trigger    450.0 frames @120 Hz
+Atom SRAM 4 MB (A)                   8 cores x 100 MB/s   comp x1: depth       4.9 ms, pre-trigger      0.4 frames @120 Hz
+Atom SRAM 4 MB (A)                   8 cores x 100 MB/s   comp x2: depth       9.8 ms, pre-trigger      0.9 frames @120 Hz
+Atom SRAM 4 MB (A)                   1 core               comp x1: depth      39.1 ms, pre-trigger      3.5 frames @120 Hz
+Atom SRAM 4 MB (A)                   1 core               comp x2: depth      78.1 ms, pre-trigger      7.0 frames @120 Hz
+X9 ZAM share at 8 GB/s: 0.019 % of 42 TB/s
+Atom: 1 GB/s on LPDDR6X (assumed ~100-150 GB/s peak) = 0.7-1 %; 8 GB/s would be 5-8 % -> cap at 1 GB/s

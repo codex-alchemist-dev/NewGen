@@ -39,7 +39,13 @@ The coordinator's suggested 1-4 s tREF holds only if the median is near imec's 1
 ## Proposed
 - TEC-QED with B1 tags on **all** Kache tiers, which drops round 62's +2.8 % IGZO fallback. This needs 8-way column interleave and row sparing.
 - **Retention-profiled tREF:** each die's tail is measured at test and tREF is set per die or bin. This follows RAIDR-style retention-aware DRAM refresh (Liu et al., ISCA 2012). The default is 0.2 s, and the target is 1-4 s on good bins.
-- **Supersaver rule:** at 0.2 s and 0.05 pJ/bit, refresh is ~27 mW, which is 5 % of X9's or the 594H's 0.5 W Supersaver budget. In Supersaver the IGZO tiers drain instead: clean lines are dropped, dirty lines are written back to ZAM/DDR, and the tiers are power-gated. Atom has no Kache, so phones are unaffected.
+- **Supersaver rule (conditional, sits alongside tile-tech K4 and R18-3):** tile-tech relies on IGZO staying live in low-power states. K4 keeps bulk retention there, and R18-3 holds a Druid snapshot (context for Francis's Druid question). So the IGZO is **not** drained wholesale. Instead:
+  - Empty and clean-only banks are power-gated; clean lines can be re-fetched.
+  - Banks occupied by K4 or R18-3 data keep refreshing.
+  - Refresh power scales with occupancy, ~27 mW × (occupied GB / 12) at 0.2 s and 0.05 pJ/bit. For example, 1 GB kept live is ~2.2 mW, or 0.45 % of a 0.5 W Supersaver budget.
+  - Supersaver runs at low Tj, so retention there should be longer and tREF could stretch further. That is not modelled here.
+
+  Whether K4/R18-3 occupancy is worth its refresh cost is Francis's call. It is listed under Q17.
 
 ## Trade-off up front
 If real IGZO tails are σ 0.7 decades with a 100 s median, the safe tREF is ~15 ms, and refresh costs 75-750 mW at full Kache. That is a real power line on Balanced and Performance. The spread needs measured array data, and is flagged to Francis as a sub-point of Q17.

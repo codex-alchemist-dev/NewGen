@@ -374,7 +374,7 @@ See `round62/67-B1-TAGS-IN-KACHE.md`.
 - Proposed: TEC-QED plus tags on all tiers, which drops round 62's +2.8 %. This needs 8-way interleave and row sparing.
 - tREF is sized from the tail: ~0.2 s at a 100 s median with σ 0.5; 1-4 s only with a ~10^3 s median or a tight tail.
 - Refresh for the 12 GB of IGZO is 5-53 mW at 0.2 s. At DRAM-habit 64 ms it would be 18-181 mW; the first pass's 2.7 mW used a wrong 2 GB.
-- Proposed: retention-profiled tREF per die (RAIDR precedent), and IGZO tiers drained and gated in Supersaver.
+- Proposed: retention-profiled tREF per die (RAIDR precedent), and, in Supersaver, only empty or clean IGZO banks gated. Banks holding tile-tech K4 or R18-3 data keep refreshing, ~2.2 mW per live GB.
 - Open: the real tail width. If σ is 0.7, refresh reaches 75-750 mW.
 
 See `round63/68-IGZO-RETENTION-ECC.md`.

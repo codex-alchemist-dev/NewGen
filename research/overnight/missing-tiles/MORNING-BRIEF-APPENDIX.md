@@ -669,3 +669,6 @@ Every non-merged ranked item now has an assumption audit (r120-r148 covered the 
 
 ### r150 TH2 second pass
 Telemetry accuracy (±1 %) has no public figure (TI VR14 parts keep it under NDA), so it stays A, and r96 already showed it can't change the verdict. A 1-D check corrects r96's ZAM ping signal from 0.8 K to ~0.02 K: large dies can't be pinged. But a TIM fault's signal and its heating are the same quantity, so the faults TH2 can't see barely matter. High-flux tiles (small tiles, the CPU block under load) show 0.4-0.5 K. TH2 stays at 0.85, rank 2. See round150/.
+
+### r151 XB6 second pass
+A second vendor now ships the link format: vivo's TWS 5 Pro sends 96/24 lossless over a Wi-Fi Direct-style link at 4.6 Mb/s, matching r107's arithmetic. But shipping Wi-Fi audio latency is ~42 ms against the canon sub-2 ms, so latency stays speculative. One caution goes to the wH105 page owner: vivo's battery halves on Wi-Fi. XB6 stays at 0.85, rank 8. See round151/.

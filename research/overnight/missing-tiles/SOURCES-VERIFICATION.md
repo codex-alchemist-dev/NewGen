@@ -416,3 +416,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - TI TPS536C9T product page: https://www.ti.com/product/TPS536C9T (fetched; VR14 SVID, multi-slope IMON calibration; no public accuracy figure, datasheet NDA). G for features; accuracy stays A.
 - TI TPS546C25 datasheet section: https://www.ti.com/document-viewer/lit/html/SLVSI25/GUID-B5E87152-3654-404F-9CB4-D8D2E82304D5 (fetched; READ_IOUT equation, 95 us update; accuracy not in fetched text). A.
 - 1-D die/TIM resistances: own calculation (Si k 130, LM TIM 25 um k 20 + 0.75e-6 contact; A). ZAM power from floorplan round 14 (410 W at 42 TB/s).
+
+## r151 XB6 second pass
+- SoundGuys, vivo TWS 5 Pro Wi-Fi earbuds (1 Jul 2026): https://www.soundguys.com/vivo-tws-5-pro-wi-fi-earbuds-159365/ (fetched; 4.6 Mb/s 96/24 lossless, 42 ms low-latency mode, 11 h BT vs 5 h Wi-Fi). G.
+- Android Authority, Qualcomm XPAN update (7 May 2026): https://androidauthority.com/qualcomm-xpan-update-2026-3663562/ (fetched; no new products named; power parity claim; no latency figure). G/A.
+- V1/NewGen: BangOlufsen/wH105 (Wi-Fi 7 Direct 96/24 sub-2 ms; battery 62/48/38 h). Canon.

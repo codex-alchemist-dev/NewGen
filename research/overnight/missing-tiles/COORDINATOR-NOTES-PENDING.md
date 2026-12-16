@@ -339,3 +339,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r264: R1-R7 mostly covered by kept reliability decisions; re-scored to rank 47 (remaining: poison containment, chipkill-class ZAM ECC). R5 lockstep withdrawal question now cites kept spare director cores. PW1 joins the platform-power group.
 
 - r265: no re-scores. CAM1 camera PHY (C-PHY) is absent from the approved 14A-E PHY roster -> Francis question under the node lock.
+
+- r266: no re-scores. C7 (HZO NV flops on 04A/14A-E) is a post-lock node change: 04A RELIABILITY.md l.82 states NV flops are 06E-only -> Francis question.

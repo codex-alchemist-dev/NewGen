@@ -49,3 +49,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 43 | CAM1 | Approved 14A-E PHY roster (no camera PHY) | Whole item; 14A-E PHY addition -> Francis | none |
 | 44 | C5 | Merged into tile-tech Z3 | n/a | n/a |
 | 45 | A5 | V1 Xeon DLB; kept HWTD director cores | Whole item | none |
+| 46 | A7 | Kept late-warp engine (display tile) | Pose/VIO feeding the kept warp | none |
+| 47 | CAM5 | V1 per-scene denoise; IPU on 06E | Per-pixel raw video denoise | none |
+| 48 | C7 | Kept 06E NV flops; 04A says not used on 04A | HZO NV flops on 04A/14A-E; node-lock -> Francis | none |
+| 49 | C4 | Merged into tile-tech IO3 | n/a | n/a |
+| 50 | H2 | Kept MC tile on 14A-E | PIM commands in the kept DDR ctrl | none |

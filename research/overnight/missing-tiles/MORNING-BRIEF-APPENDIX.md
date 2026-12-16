@@ -968,3 +968,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 265 (reconciliation R2, DSP3, CAM1, C5, A5)
 - No re-scores. CAM1's camera PHY is not on the approved 14A-E roster, so putting it there is a Francis question under the node lock. Top 10 unchanged. See round265/298-RECONCILE-r41-45.md.
+
+## Round 266 (reconciliation A7, CAM5, C7, C4, H2)
+- No re-scores. C7 is now a node-lock question: the kept ferroelectric NV flops are 06E-only, and 04A RELIABILITY.md says so. Top 10 unchanged. See round266/299-RECONCILE-r46-50.md.

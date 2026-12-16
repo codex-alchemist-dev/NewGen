@@ -77,7 +77,7 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 
 ## 04A items reopened or open (Dec 16)
 
-- **85× density breakdown:** recorded as 5.0–6.0× (Dec 16 card, backside routing plus a 12% shorter cell). **Reopened by the post-lock contacts change (Dec 16 19:09 PH):** with the taller three-sheet cell the range is 4.2–5.1×, so it is not closed. See CFET-2D.md section 4a.
+- **85× density breakdown:** recorded 5.0–6.0× beyond N2 (Dec 16 card). The post-lock contacts change does not move the density figure, since it is geometry. Ieff (0.75–1.0× target with a ×2.5 stack) and the energy line (×1.8 capacitance) are open. See CFET-2D.md section 4a.
 
 ## Proposed by coordinator, awaiting Francis
 

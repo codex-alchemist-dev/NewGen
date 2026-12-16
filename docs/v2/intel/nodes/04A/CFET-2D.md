@@ -52,28 +52,31 @@ So 85× holds as S, with the 2D-specific CPP shrink named as the key bet. Withou
 
 ## 4a. Post-lock change: contacts, sheet stack and parasitics (Francis card, Dec 16 19:09 PH)
 
-Francis approved three changes together on a card. Post-lock, logged here and in FRANCIS-DECISIONS.md. Not closed: the numbers below are for coordinator review.
+Francis approved three changes together on a card: Sb(01-12) contacts, three stacked 2D sheets per device, and heavy contact doping. Logged post-lock in DECISIONS-LOG.md and FRANCIS-DECISIONS.md. Coordinator review of the numbers below is pending.
 
-**Inputs**
-- Semimetal contact: Sb(01-12) on monolayer MoS2. Li et al., *Nature* 613, 274 (2023), "Approaching the quantum limit in two-dimensional semiconductor contacts". Lowest measured Rc is **42 Ω·µm** at channel density about 3×10¹³ cm⁻², near the quantum limit of 29.6 Ω·µm at that density. **The average reported is about 209 Ω·µm.** The paper's ab initio work says the low value needs back-gate-induced doping of the contact region (about 28 kΩ·µm with no bias, about 155 Ω·µm at 10 V back-gate).
-- Three stacked 2D sheets per device: coordinator's card, about 3× drive per footprint. No source read for this; treated as an assumption.
-- Heavy doping at the contacts, toward imec's ≤10 Ω·µm target. No number or source read; treated as an assumption.
-- Baseline and target (imec, arXiv 2607.12707, 2026): imec's A2 target CPP 36 nm, Lg 10 nm, cell height 42 nm. The 2D baseline gives 0.3–0.4× target Ieff at Rc 42 Ω·µm. Target speed needs Rc ≤10 Ω·µm.
+**Contact resistance (planning figure)**
+- Li et al., *Nature* 613, 274 (2023), Sb(01-12) on monolayer MoS2: lowest measured Rc **42 Ω·µm**, at channel density about 3×10¹³ cm⁻² (quantum limit 29.6 Ω·µm at that density). **Average reported: 209 Ω·µm.** The paper's ab initio work says the low value needs back-gate-induced doping of the contact region.
+- Planning figure: the **209 Ω·µm average**, undoped, as the honest baseline. The Bi figure (123 Ω·µm) stays as history.
+- Route to ~50 Ω·µm (NewGen, inferred, not demonstrated): an electrostatic contact gate under each contact, fed from the backside power network. With EOT 0.6 nm, C ≈ 5.8 µF/cm² and n = CV/q ≈ 3.6×10¹³ cm⁻² per volt, so about 0.8–1 V gives the 3×10¹³ of the Li et al. low value. The Li et al. back-gate used 10 V (their ab initio case), so 1 V is an extrapolation.
+- Doping precedent: chloride doping of MoS2 reaches a record **0.5 kΩ·µm** (Yang et al., arXiv 1406.4492, 2014). That is ten times worse than the 50 Ω·µm planning figure. Doping alone does not reach ≤10 Ω·µm on this precedent.
+- The ~50 Ω·µm planning figure with the contact gate is the coordinator's estimate. No measured gated-contact Rc was found.
 
-**Planning figure.** The 123 Ω·µm Bi figure is kept as history. The planning figure is now the Sb contact at **42 Ω·µm (best case, gated)** and **209 Ω·µm (average)**. The average is worse than imec's baseline, so it is the figure that must be cleared.
+**Drive with three sheets**
+- TSMC IEDM 2022 (paper 34.5): monolayer MoS2 GAA nanosheet nFET, 40 nm Lg, about **410 µA/µm at 1 V**. Single sheet. Stacking was not demonstrated.
+- The ×2.5 per footprint for three sheets is an assumption. It allows for shared-contact series loss. No stacked-2D precedent was read.
+- Derived Ieff: imec baseline 0.3–0.4× target at Rc 42 Ω·µm (arXiv 2607.12707). At ×2.5: **0.75–1.0× target** at Rc 42. At Rc 50 the baseline sits lower, and the contact gate is needed to hold the 0.75–1.0 range.
 
-**Effective Ieff against imec's requirement (derived, approximate)**
-- At Rc 42 Ω·µm with no doping and one sheet: 0.3–0.4× target (imec baseline).
-- With three sheets at the coordinator's assumed ~3×: 0.9–1.2× target, before any series-resistance loss. Three sheets share one contact, so the series loss grows with the stack. The 3× is not derived; a shortfall is possible.
-- At Rc 209 Ω·µm (average): not derived here. imec's baseline already falls short at 42, so the average case does not clear target without the doping and stack assumptions above.
+**Parasitic capacitance (energy, not density)**
+- Cell area does not change with capacitance, so the penalty sits in energy and speed. imec DoE4 total capacitance rises from about 0.05 fF to about 0.09 fF (×1.8), with parasitic overhead 2–2.5× channel capacitance. The energy line carries the ×1.8.
 
-**Parasitic penalty at 36 nm CPP.** Parasitic capacitance does not change cell area, so it does not enter the 85× density figure directly. It enters energy and speed. imec's DoE4 total capacitance rises from about 0.05 fF (baseline) to about 0.09 fF (about ×1.8), and parasitic overhead over channel capacitance is about 2–2.5×. This is the penalty to carry into the energy figure, not the density figure.
+**Cell height with three sheets**
+- Sheets stack in z, not in the cell's track height, so the 70.4 nm cell (section 4) stands. The cell is about 1.41× imec's 50 nm DoE4 cell, so it is conservative against that DoE.
 
-**Cell height with three sheets.** The 70.4 nm cell (section 4) assumed no stack growth. imec's DoE4 is about 19% taller than its 42 nm target (50 ÷ 42). Applied to 70.4 nm, that gives about 84 nm, and the cell-height step falls from ×1.13 to about ×0.955 (80 ÷ 84).
+**85× density figure: 5.0–6.0× beyond N2 (recorded), unchanged.** The density figure is geometry and is unaffected by the contact, stack or capacitance terms. The Ieff and energy terms are open:
+1. Ieff 0.75–1.0× target depends on the ×2.5 stack and the contact gate; neither is demonstrated.
+2. The energy line carries the ×1.8 capacitance.
 
-**Recomputed 85× (with the taller-cell case).** Low end 4.0 × 1.11 × 0.955 = **4.2×**; high end 4.55 × 1.18 × 0.955 = **5.1×**, against 4.5× needed. So the range is no longer clear of 4.5× across its full width. It clears only at the top, and only if the stack stays near 70 nm. Without the taller cell (section 4 numbers), the range stays 5.0–6.0×.
-
-**Status: not closed.** Open to the coordinator: (1) the 3× drive per footprint and the doping benefit need a source; (2) the cell height with three sheets needs a cell-level nm figure; (3) whether the 85× energy figure carries the ×1.8 capacitance penalty.
+**Status:** density recorded 5.0–6.0×. Open for coordinator review: the ×2.5 stack, the 0.8–1 V contact gate, and the energy line.
 
 Tiers are **not** in this number. Monolithic tiers multiply on top as a per-footprint figure (section 5), and are kept separate.
 

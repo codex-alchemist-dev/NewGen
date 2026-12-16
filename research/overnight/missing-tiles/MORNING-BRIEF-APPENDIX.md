@@ -926,3 +926,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r246 A7 third pass:** Play For Dream's 2026 Dream X uses Qualcomm Snapdragon Reality Elite, so standalone headsets won't carry Eventide. A7 reach = Eventide laptops/handhelds driving tethered CRT-VR. No re-rank. (round246/276)
 
 - **r247 CAM5 third pass:** CVPR 2026 paper measures 4K30 raw denoise at 12.9 ms / 244 mA at 5 V (~1.2 W) on a phone NPU. Latency firmer; r138's 0.16-0.40 W looks optimistic. No re-rank. (round247/277)
+
+- **r248 C7 third pass:** CEA-Leti 22 nm HZO FeRAM: >10^10 cycles (exponent lost in extraction), 1.2 V array. A 30-year life needs 10^8-10^9, so it fits Francis's reliability rule. No re-rank. (round248/279; summary r246-248 in round248/278)

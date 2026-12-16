@@ -777,3 +777,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 247 (CAM5 third pass)
 - lumen-cvpr26.github.io raw-to-raw-extreme-low-light-enhancement paper.pdf (CVPR 2026), fetched: Galaxy S25 Plus Hexagon NPU, 4K30, 5 V supply; BRQ 12.91 ms / 244 mA; B 20.53 ms / 503 mA; A 25.32 ms / 621 mA; targets <33 ms, <250 mA. No GMACs.
+
+## Round 248 (C7 third pass)
+- semi.org files 2026-11 04_Laurent_Grenouillet.pdf (CEA-Leti), fetched: "> 10[exponent lost] cycling endurance" and array operation to 1.2 V (S. Martin, VLSI 2026, 22 nm 1T-1C); 0.047 µm2 bitcell; 0.0028 µm2 3D FeCap; 125 C retention (Okuno, VLSI 2020, 130 nm).

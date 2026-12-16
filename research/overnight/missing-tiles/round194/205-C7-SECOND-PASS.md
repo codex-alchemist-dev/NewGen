@@ -1,5 +1,7 @@
 # Round 194: C7 second pass (non-volatile flop state for 04A and 14A-E tiles)
 
+> **Update (round 248):** Third pass: CEA-Leti (SEMI deck, Nov 2026; VLSI 2026) reports >10^10 cycling (exponent lost in extraction) and 1.2 V array operation for 22 nm HZO FeRAM. 30-year life needs 10^8-10^9 cycles, so it fits Francis's reliability rule. NV flops on 04A need a local write boost. No re-rank. See round248/279-C7-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 48, value 0.54, conf 0.6. Status E.
 
 **Framing kept (coordinator, after r103):** on 06E tiles C7 adds nothing. It rides Francis's kept 06E ferroelectric NV flops (Vault Ferro). C7 is only the **extension of that decision to 04A and 14A-E tiles**, and Q22 is only about those tiles.

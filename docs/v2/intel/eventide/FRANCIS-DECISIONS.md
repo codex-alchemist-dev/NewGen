@@ -167,3 +167,8 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 23:33 PH: Arc E- lineup naming (coordinator ruling on Francis's delegation)
 
 - Francis handed this call to the coordinator: "Idk. Both were done with AI help, so I must have missed it...... Youre much smarter than my past AIs, so ill give you a bit of steering wheel here." **Both V1 lineups are real parts.** Overview small dies keep their names (E770 48, E750 22, E580 18, E560 12, E390 10, E380 8, E310 6 cores). The SKU generator's cut-down E1080 tiles are renamed: E880 = 150 cores (was "E580"), E960 = 176 cores (was "E770"), E980 = 200 cores (kept). SKU pages keep V1 core counts; only clashing GPU names change. Recorded in `gpu/architecture/elementalist/sku-pass.md`.
+
+## Dec 16 23:34 PH: Arc E- small dies (Francis cards, relayed by coordinator)
+
+- **Clocks: the small dedicated dies (E770 to E310) keep V1's clocks as their docked base, and a laptop row is added.** Recorded in `gpu/architecture/elementalist/clocks.md`. Exact wording: not recorded in the relay.
+- **Stack: the small dedicated dies use one 04A logic tier on the 06E base with a scaled L3. The cut E1080 tiles (E880, E960, E980) keep the two-tier E1080 stack.** Recorded in `gpu/architecture/elementalist/sku-pass.md`. Exact wording: not recorded in the relay.

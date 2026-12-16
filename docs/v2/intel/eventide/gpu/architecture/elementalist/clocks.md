@@ -33,7 +33,36 @@ Definitions (Intel CPU-style, applied to Elementalist):
 | E560 | 12 | 2.4 GHz | 3.0 GHz | 3.35 GHz | 3.75 GHz | 3.95 GHz | 6.0 GHz |
 | E390 | 10 | 2.3 GHz | 2.9 GHz | 3.2 GHz | 3.6 GHz | 3.8 GHz | 5.8 GHz |
 | E380 | 8 | 2.2 GHz | 2.8 GHz | 3.1 GHz | 3.5 GHz | 3.7 GHz | 5.6 GHz |
-| E310 | - | 2.1 GHz | 2.7 GHz | 3.0 GHz | 3.4 GHz | 3.6 GHz | 5.4 GHz |
+| E310 | 6 | 2.1 GHz | 2.7 GHz | 3.0 GHz | 3.4 GHz | 3.6 GHz | 5.4 GHz |
+| E980 (cut E1080 tile) | 200 | see laptop table | 2.6 GHz | ~2.85 GHz | 3.9 GHz | 4.1 GHz | 6.0 GHz |
+| E960 (cut E1080 tile) | 176 | see laptop table | 2.7 GHz | ~2.95 GHz | 3.8 GHz | 4.0 GHz | 5.8 GHz |
+| E880 (cut E1080 tile) | 150 | see laptop table | 2.8 GHz | ~3.05 GHz | 3.7 GHz | 3.9 GHz | 5.6 GHz |
+
+Cut-tile rows (base, Max Turbo, TVB, V8): coordinator ruling (Dec 16), following the i9 rule (flagship lowest base, top peaks). All-core turbo ~base x1.1 is my fill-in (as E1080's 2.75/2.5).
+
+## Docked base vs laptop and battery base
+Francis card (Dec 16 23:34 PH): small dies keep V1 clocks as their docked base, and a laptop row is added. The Base column above is the **docked** base. The laptop and battery rows below are sized to GPU power with the sku-pass.md V/f model (estimates: 04A Ieff ladder, P ~ f·V², E1080 anchor 1.36-1.70 W/core at 2.5 GHz, mid value used). GPU budgets are my assumption:
+- Small dedicated dies: 35 W laptop (AFFINITY Performance, 55-95 W chip) and 15 W battery (Balanced, 45 W chip cap).
+- Cut tiles and the single E1080 on Core Ultra HX (35-53 W chip): 25 W laptop and 15 W battery.
+A laptop or battery base never exceeds the docked base.
+
+| SKU | Cores | Docked base | Laptop base (GPU W) | Battery base (15 W) |
+|---|---|---|---|---|
+| E1080 (1 tile, U9 HX) | 220 | 2.5 GHz | ~0.8 GHz (25 W) | ~0.6 GHz |
+| E980 | 200 | 2.6 GHz | ~0.85 GHz (25 W) | ~0.65 GHz |
+| E960 | 176 | 2.7 GHz | ~0.9 GHz (25 W) | ~0.7 GHz |
+| E880 | 150 | 2.8 GHz | ~1.0 GHz (25 W) | ~0.75 GHz |
+| E770 | 48 | 3.3 GHz | ~1.95 GHz (35 W) | ~1.4 GHz |
+| E750 | 22 | 3.2 GHz | ~2.5 GHz (35 W) | ~1.9 GHz |
+| E580 | 18 | 3.1 GHz | ~2.7 GHz (35 W) | ~2.05 GHz |
+| E560 | 12 | 3.0 GHz | ~3.0 GHz (35 W) | ~2.35 GHz |
+| E390 | 10 | 2.9 GHz | 2.9 GHz (fits) | ~2.5 GHz |
+| E380 | 8 | 2.8 GHz | 2.8 GHz (fits) | ~2.65 GHz |
+| E310 | 6 | 2.7 GHz | 2.7 GHz (fits) | 2.7 GHz (fits) |
+
+- Peaks (Max Turbo, TVB, V8) are unchanged in laptop mode. HWTD reaches them on a few cores or in short bursts, as it does on the CPU.
+- OPEN: the older "Battery base" column (~80% of base, e.g. E1080 at 2.0 GHz) does not fit the 45 W battery envelope (220 cores at 2.0 GHz is about 150-190 W, est.). The power-sized battery row above is my proposal to replace it, awaiting the coordinator.
+
 
 **Flagship rule (Francis card, Dec 15: "i9 rule")**: like Intel's i9 vs i5 (lower base, highest max turbo), the E1080 keeps the lowest all-core base (power-bound, 880 cores) but owns the lineup's top peaks. Peaks are set by bin and timing, not core count, and the E1080 gets the top-binned Xe5 cores of the wafer (plus flagship-only high-performance cell variants on the favoured cores): Max Turbo 4.0 GHz, TVB 4.2 GHz, V8 burst 6.2 GHz. One or two busy tiles still run ~2.9 GHz+ all-core. Speculative.
 

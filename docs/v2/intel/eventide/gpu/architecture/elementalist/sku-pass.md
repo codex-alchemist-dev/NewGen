@@ -82,8 +82,8 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
 
 ## 4. Questions (for the coordinator / Francis)
 1. ~~Which lineup is canon~~ SETTLED: both (ruling in §1). E880/E960/E980 clocks need rows (they previously borrowed the small dies' 3.1/3.3 GHz).
-2. Do small SKUs keep V1's higher boost clocks as their docked base, with a lower laptop row added? Or does V2 reset them toward the efficient 2.5 GHz point?
-3. Small SKUs: one 04A logic tier plus a scaled L3, or the full E1080 stack?
+2. ~~Small-SKU clocks~~ SETTLED (Francis card, Dec 16 23:34 PH): V1 clocks are the docked base, and laptop and battery rows are added (clocks.md). The E880/E960/E980 clocks are a coordinator ruling.
+3. ~~Small-SKU stack~~ SETTLED (Francis card, Dec 16 23:34 PH): the small dedicated dies use one 04A logic tier on the 06E base with a scaled L3. The cut E1080 tiles (E880, E960, E980) keep the two-tier E1080 stack.
 4. E980: add it to the lineup and clock sheet, or rename U7-575HX's GPU?
 5. Which ZAM stack count does each Elementalist host get (I9 has no ZAM in V1)?
 

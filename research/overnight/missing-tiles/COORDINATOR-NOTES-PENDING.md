@@ -206,3 +206,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r198 P4: multi-vendor UCIe interop is proven at 16G (Mar 2026), so the partner port should be certified there and 48G is optional. No re-rank. Also from r197: the floorplan's 2 kW re-runs should include ~600 W of converter heat.
 
 - r199 DSP1: DSI gap better grounded. Naming note (not a correction): VESA's real next eDP is 2.0 (Sep 2024); V1 has eDP 1.6 on the panel line and eDP 2.0 on the TB6 tunnel. Francis's call. No re-rank.
+
+- r200 ST2: Phison AI-SSD concept (Nov 2026) keeps the ST2b driver option alive. ST2a is unchanged. No re-rank.

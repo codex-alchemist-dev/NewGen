@@ -611,3 +611,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r199 (DSP1)
 - VESA Taipei Workshop deck (Oct 2025), https://vesa.org/wp-content/uploads/2025/10/VESA-Taipei-Workshop_Oct-2025.pdf. Fetched (first 100k of 108k characters). Used: eDP 2.0 v1.0 published Sep 2024 (DP 2.1 based, UHBR10/13.5/20); ~95 % notebook penetration, high-end tablets, automotive; phones only via DP Alt Mode.
+
+## r200 (ST2)
+- HWBusters, "Phison's computational SSD puts an NPU and 64GB of memory right next to the NAND" (Nov 21 2026), https://hwbusters.com/news/phisons-computational-ssd-puts-an-npu-and-64gb-of-memory-right-next-to-the-nand/. Fetched. Used: 36,800 DMIPS, 64 GB at 130 GB/s, frameworks, 10-100x claim, concept stage.

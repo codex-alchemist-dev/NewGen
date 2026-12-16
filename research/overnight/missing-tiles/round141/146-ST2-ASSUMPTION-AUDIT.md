@@ -40,3 +40,5 @@ Split the item, and rank it on the host part:
 
 ## Open question for Francis
 Q: Should the I/O tile get an inline near-storage filter (IAA-class primitives in the NVMe path), with Computational Programs host support only as a driver-level option?
+
+> **Update (round 200):** Phison (SC26, Nov 2026) previewed a computational SSD with an NPU and 64 GB at 130 GB/s (10-100x less transfer claimed; concept stage). The device side is showing signs of life, but the 0.6 confidence is held. The internal 130 GB/s vs the ~24-32 GB/s host link shows the gap near-storage filtering saves. No re-rank. See round200/213-ST2-SECOND-PASS.md.

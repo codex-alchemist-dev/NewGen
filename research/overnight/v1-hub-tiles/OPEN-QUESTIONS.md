@@ -29,7 +29,7 @@ No answers are proposed here.
 ## C. Kache Kore and memory
 15. Kache physical form. **[V2 has a ruling]**: SRAM hot tier + IGZO 2T0C gain-cell tiers, central, never under GPUs (FRANCIS-DECISIONS).
 16. Kache by family. **[V1 data answers]**: Core 500 0.5–3 GB, i500 1–4, Ultra 2–4, Xeon 3–4, Atoms none. Hub doesn't say.
-17. Kache latency 8 vs 9 ns; Kache bandwidth (V1 has none). **[Open]**
+17. Kache latency 8 vs 9 ns; Kache bandwidth (V1 has none). **[Open]** Real anchors: V-Cache 2.5 TB/s per CCD, MI300 Infinity Cache 17 TB/s. The V1-implied range is about 17–60 TB/s, and V1's fabric has ~355 Tbps unassigned ([KACHE-BANDWIDTH](KACHE-BANDWIDTH.md), [FABRIC-LOAD](FABRIC-LOAD.md)).
 18. ZAM ceiling. **[V2 has a ruling]**: 2 TB on X9 (256 GB/stack ×8). The max-unified figure (2 / 3 / 4 TB across V1 pages) is still **[Open]**.
 19. Memory controller: own tile? **[V2 has a ruling]**: one MC tile with 2 ZAM controllers + 1 DDR controller, on 14A-E.
 20. ZAM near-memory compute (hub only)? **[Open]**
@@ -63,14 +63,20 @@ No answers are proposed here.
 40. Profiles: five or six (Performance+ kept, per Francis); EFFICIENCY or CASUAL; Performance 95 or 175 W. **[Open]** except Performance+ **[kept]**.
 41. Dock. **[V2 has a ruling]**: VC-fin pumpless dock (canon 2 kW case); thermal-gate pad on top-end + V8-capable units.
 42. 0.8 W Supersaver closure (POWER-BUDGET conditions). **[Open]**
+46. Per-family power split. V1 names the arbiter: the hub's TD card says it handles "thermal budget allocation — all in hardware". But V1 gives no numbers for how each budget is split. At X9 176 W full load, V1's own blocks leave 0.08–0.14 W per core ([POWER-ROLLUPS](POWER-ROLLUPS.md)). **[Open]**
+47. Is Core 500's ZAM bandwidth a peak/burst figure? At full rate it is 32–37 W against a 5–15 W Performance TDP, and the same applies to the low-TDP Core Ultra parts ([MEMORY-POWER](MEMORY-POWER.md)). **[Open]**
+48. Atom memory: LPDDR6X bandwidth and power are not stated. At about 5–6 pJ/bit, 50 GB/s ≈ 2–2.4 W against a 2–3 W envelope ([MEMORY-POWER](MEMORY-POWER.md)). **[Open]**
+49. Does Atom get rescaled tile figures? The tile pages' TD 2–3 W, Druid 3 W floor and IPU 8.5 W each meet or exceed Atom's 2–3 W envelope ([ATOM-POWER](ATOM-POWER.md)). **[Open]**
 
 ## H. Physical
 43. Every stated die area disagrees with its render box (2DKR ~4 vs 72 mm²). **[V2 has a ruling]** for X9 via the floorplan's sized parts. V1 files are unchanged.
 44. LP Island bonded to Compute (Druid page) or photonic peer (hub). **[Open]**
 45. LP Island sizes per family ("Full" = 4+4 on Ultra, 16+16 on Xeon). **[V1 data answers]** the counts; naming is **[Open]**.
+50. Atom and Atom Ultra tile areas. At X9-size boxes the tile set is 3–5× a flagship phone SoC (~110–130 mm²). V1 says "rescaled for a phone chassis" but draws no smaller tiles ([PACKAGE-BY-FAMILY](PACKAGE-BY-FAMILY.md)). **[Open]**
+51. HNPU area. The V2 floorplan's anchor (22 mm² N3B + 32 MB, ≈6 mm² on 04A) is ~9× below V1's 54.4 mm² box and small for V1's TOPS. This is a floorplan input question, not a V1 fix ([AREA-CROSSCHECK](AREA-CROSSCHECK.md)). **[Open]**
 
-**Totals: 45 questions.**
+**Totals: 51 questions.**
 - V1 data answers 3 (#8, #16, #45 counts).
 - V2 has a ruling, fully or partly, on 9 (#9, 11, 15, 18, 19, 21, 39, 41, 43).
 - Two more are canon or kept by Francis (#5 spelling, #40 Performance+).
-- The rest are open.
+- The rest are open. #46–51 were added in Round 35 from the reference rounds 24–34.

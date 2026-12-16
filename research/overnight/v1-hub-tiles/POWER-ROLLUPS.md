@@ -23,7 +23,7 @@ This is overnight research, not V2. The roll-ups use only V1 figures already gat
 
 **Reading:**
 - At full memory and GPU load, V1's 176 W leaves 0.08–0.14 W per core, which is about 15–25× below a real low-power laptop core at base.
-- The X9 Performance profile therefore can't run all 376 cores and full ZAM and full GPU at once. That is normal for a big chip; real chips share the budget dynamically. But V1 never states which blocks share it. This is a natural job for AFFINITY / HWTD, and V1's own framing ("complexity is managed by silicon") already points there.
+- The X9 Performance profile therefore can't run all 376 cores and full ZAM and full GPU at once. That is normal for a big chip; real chips share the budget dynamically. V1 names the arbiter. The hub's Thread Director card says it "Handles 5-class core arbitration, tile sleep/wake, GPU escalation, NPU offload decisions, and thermal budget allocation — all in hardware, at sub-100ns latency." The TD page's loop step "Thermal, Power & AFFINITY Check" says it will "Query per-core thermal headroom and the active AFFINITY™ contract." **So V1 names the arbiter (TD) but gives no numbers for how the 176 W is split.**
 - With ZAM idle (no 45–54 W), the cores get about 0.22–0.26 W each. That is still a light per-core share, but plausible for 288 of the cores being small SPE.
 
 ## 2. X9, Unleashed 2,000 W (dock)
@@ -56,4 +56,4 @@ This is overnight research, not V2. The roll-ups use only V1 figures already gat
 | **Core Ultra 500** | Full-rate ZAM is 0.6–5.1× TDP on the 9–53 W parts. The tile set fills about 76–86% of a whole HX package. The Elementalist parts are locked at 35–53 W and never reach Unleashed (sibling PW-1). (MEMORY-POWER, PACKAGE-BY-FAMILY) |
 | **Core Xeon 500 / X9** | At 176 W full load, 0.08–0.14 W per core is left. At 2 kW, the E1080 and Compute Tile densities are the hottest: 1.56–1.78 and 1.61 W/mm². The CPU share at 2 kW agrees with V2. (this file, POWER-DENSITY) |
 
-**Common thread:** the tile pages give one set of watts written at laptop and X9 scale, and the SKU pages give family envelopes that are 10–100× smaller at the low end. V1 doesn't state the per-family scaling between the two, or who arbitrates the shared budget (AFFINITY/HWTD). That is one open item spanning every family, for Francis.
+**Common thread:** the tile pages give one set of watts written at laptop and X9 scale, and the SKU pages give family envelopes that are 10–100× smaller at the low end. **V1 names the arbiter**: the Thread Director's "thermal budget allocation — all in hardware" (hub). **But V1 gives no per-family numbers** for how each family's tile figures scale or how the budget is split. That is one open item spanning every family, for Francis.

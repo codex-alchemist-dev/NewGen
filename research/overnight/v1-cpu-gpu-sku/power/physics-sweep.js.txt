@@ -1,0 +1,19 @@
+// Physics sanity sweep: P = C * f * V(f)^2 per core, real-node baseline, then node factor.
+const m=require("/home/user/NewGen/scripts/eventide-sku-model.js");const r=require("/tmp/work/skurows.json");
+const V=f=>0.6+0.1*f;                 // volts vs GHz (big-core-class DVFS line, assumption)
+const C={uhp:3.64,dp:4.0,spe:0.8,uhe:2.0,lpe:0.5}; // W/(GHz*V^2), real 3nm-class anchors
+const P=(c,f)=>C[c]*f*V(f)**2;
+const GPU_C=9.2/(2.5*V(2.5)**2);       // Xe5 core (512 lanes) = 4x an Xe2/Xe3 iGPU core (~2.3 W at 2.5 GHz: Arc 140V / B390 class)
+const DRUID_C=GPU_C/2;                // Xe4E core = half an Xe5 core's lanes
+const uncore=b=>b.computeTiles?4+3*b.computeTiles:1.5;
+const out=[];
+for(const c of Object.keys(r)){const b=m.buildModel(c);
+ const n={uhp:b.uhpTotal,dp:b.dpTotal,spe:b.speTotal,uhe:b.uheCores,lpe:b.lpeCores};
+ const base={uhp:b.uhpBase,dp:b.dpBase,spe:b.speBase,uhe:b.uheBase,lpe:b.lpeBase};
+ const turbo={uhp:b.uhpTurbo,dp:b.dpTurbo,spe:b.speTurbo,uhe:b.uheTurbo,lpe:b.lpeTurbo};
+ let cpuBase=uncore(b),cpuTurbo=uncore(b),st=0;
+ for(const k in n){if(!n[k])continue;cpuBase+=n[k]*P(k,base[k]);cpuTurbo+=n[k]*P(k,turbo[k]);st=Math.max(st,P(k,turbo[k]))}
+ const gpu=(b.xe5Total||0)*GPU_C*(b.gpuBoostClock||0)*V(b.gpuBoostClock||0)**2;
+ const druid=(b.druidXeCores||0)*DRUID_C*(b.druidBoost||0)*V(b.druidBoost||0)**2;
+ out.push({c,form:b.form,vert:r[c].rows["Vertical Segment"]||"",pbp:b.tdp.balanced,mtp:b.tdp.performance,unl:b.tdp.unleashed,cpuBase,cpuTurbo,st,gpu,druid});}
+require("fs").writeFileSync("/tmp/work/psweep.json",JSON.stringify(out));

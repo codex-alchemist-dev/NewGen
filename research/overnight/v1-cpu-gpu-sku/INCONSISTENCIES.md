@@ -318,3 +318,6 @@ These IDs are strengths, data points, pointers or Backed items. They are defined
 | CC-6 | AMX location | Xeon AMX card: "on DP cores" | DL Boost card "on UHP/DP cores"; Solar Eclipse ISA pill AMX present | skus/capability-cards-check.md |
 | CC-7 | TSX scope | TSX card on X only | Solar Eclipse page: TSX-NI present on UHP (also in U and I) | skus/capability-cards-check.md |
 | DID-1 | GPU Device IDs | U7-575HX E980 and X7-578HK E1080 both 0xE10701 | single-tile E1080 has two IDs (U9 0xE10901, X7-578HK 0xE10701) | skus/row-coverage.md |
+| PS-1 | Undocked GPU boost vs MTP | stated GPU boost on 10 Elementalist SKUs | GPU alone needs 1.9–4.9× MTP at the decided 10–15× node factor | power/physics-sweep.md |
+| PS-2 | Base clocks vs PBP | all cores at base on Core Ultra U/V and X9 | 9 SKUs over PBP at 10× (8–54%), 1 at 15× | power/physics-sweep.md |
+| PS-3 | D390 range on phones | Druid card "3W – 22W (adaptive)" | ships on A9/P7/P9 phones (MTP 3–12 W) | power/physics-sweep.md |

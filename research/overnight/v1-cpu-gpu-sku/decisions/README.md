@@ -26,3 +26,4 @@ One brief per TOP-10 product question. **Start with `DEPENDENCIES.md`** for a su
 | Max memory (DDR6 +1 or +2 TB) | (open in V2; ZAM 2 TB approved Dec 16) | not re-briefed here |
 
 New IDs logged while writing these: DK-1..4 (dock context, unused GPU classes), NC-6..10 (spelling and per-row name issues) in INCONSISTENCIES.md.
+- [SPOT-AUDIT-0857Z.md](SPOT-AUDIT-0857Z.md): brief counts re-checked against the model; all match.

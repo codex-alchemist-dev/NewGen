@@ -41,3 +41,4 @@ Order: 01 CPU cores · 02 Thread Director/HWTD + AFFINITY · 03 LP Island · 04 
 - [x] Round 28: cross-check vs other overnight folders (C86)
 - [x] Round 29: comb-laser wall-plug floor (C87)
 - [x] Round 30: ring trim power (C88)
+- [x] Round 31: link-loss budget (C89)

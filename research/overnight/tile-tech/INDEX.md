@@ -64,6 +64,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 30 ring trim** (dossiers/R30-round30.md, C88): plain thermal ring heaters alone cost ~45 fJ/bit (357 W at Unleashed), 4.5x the whole decided budget. Existing F1 (athermal + NV trim) sizes at 0.02-1.1 fJ/bit, so with R29's laser share F1 becomes load-bearing for the decided 10 fJ/bit at every rung (sizing, no new item).
 
+**Round 31 link loss** (dossiers/R31-round31.md, C89): a typical comb-to-detector path is ~9.2 dB, so the laser alone needs ~14 fJ/bit (111 W at Unleashed), breaking the decided 10 fJ/bit. Five fixes reach 5.5 dB: comb on the sending tile, <=8 rings per bus, ~0.3 dB FOveros 2.0 couplers, 0.05 dB/cm SiN, tighter margin. The coupler is the load-bearing package requirement. Under wide-slow lanes F1's NV trim is even more required.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

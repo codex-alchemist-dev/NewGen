@@ -1,0 +1,24 @@
+comb -> bus transition (hybrid QD on Si/SiN)             0.5  1.0  2.0
+comb sharing tree excess (1:8, 3 stages x)               0.3  0.6  1.2
+on-tile waveguide (~2 cm, SiN 0.1-0.5 dB/cm)             0.2  0.4  1.0
+bus pass-by: N off-resonant rings x 0.02-0.08 dB         0.3  1.3  3.0
+modulator on-resonance IL + OMA penalty                  1.0  1.5  2.5
+tile -> FOveros 2.0 coupler (out)                        0.3  0.8  1.5
+package waveguide (up to ~6 cm B6c, 0.05-0.3 dB/cm)      0.3  1.0  1.8
+FOveros 2.0 -> tile coupler (in)                         0.3  0.8  1.5
+receiver drop ring + pass-by                             0.4  0.8  1.5
+crosstalk / margin penalty                               0.5  1.0  1.5
+TOTAL dB                                                 4.1  9.2 17.5
+  best     WPE 30%: laser    4.3 fJ/bit -> Unleashed     34 W (budget 80 W total)
+  best     WPE 20%: laser    6.4 fJ/bit -> Unleashed     51 W (budget 80 W total)
+  typical  WPE 30%: laser   13.9 fJ/bit -> Unleashed    111 W (budget 80 W total)
+  typical  WPE 20%: laser   20.8 fJ/bit -> Unleashed    166 W (budget 80 W total)
+  poor     WPE 30%: laser   93.7 fJ/bit -> Unleashed    750 W (budget 80 W total)
+  poor     WPE 20%: laser  140.6 fJ/bit -> Unleashed   1125 W (budget 80 W total)
+
+Typical -> 6 dB needs 3.2 dB removed
+  short buses: <=8 rings/bus (pass-by 1.3->0.3)                     -1.0 -> 8.2 dB
+  direct tile-to-tile: one evanescent FOveros coupler pair 0.3+0.3  -1.0 -> 7.2 dB
+  comb on the sending tile (no transition to package laser)         -0.5 -> 6.7 dB
+  low-loss SiN package waveguide 0.05 dB/cm                         -0.7 -> 6.0 dB
+  receiverless margin trim (penalty 1.0->0.5)                       -0.5 -> 5.5 dB

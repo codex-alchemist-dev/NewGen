@@ -716,3 +716,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 228 (ST1b third pass)
 - Microsoft DirectX blog, DirectStorage 1.4 adds Zstandard (2026-03-11): https://devblogs.microsoft.com/directx/directstorage-1-4-release-adds-support-for-zstandard/
+
+## Round 229 (D4 third pass)
+- V1 local read: Sony/XCD-LED/index.html (128×64 dimming zones per backlight layer, "zone gating is power management only"); Intel/Eventide/SKU/* (107 pages list XCD-LED). No web source used; the V1 read was decisive.

@@ -888,3 +888,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r227 PH3+TH3 third pass (rank 24):** the 43 °C long-contact limit is grounded in medical standard IEC 60601-1 (≥10 min, all materials). Proposed: 43 °C design target, 48 °C IEC 62368-1 compliance limit. No rank change.
 
 - **r228 summary r225-227 + ST1b third pass (rank 25):** DirectStorage 1.4 (Mar 2026) standardises Zstd with ≤256 KB chunks plus GACL (up to 50 % better ratios), CPU/GPU paths only. ST1b's decoder matches that set and appears to Windows as Druid's GPU path through the driver. No rank change.
+
+- **r229 D4 third pass (rank 26):** Eventide's XCD-LED panel (V1) saves power through 128×64 backlight zones on separate RGB and MCY layers, so D4 dims zones. New Puretone rule: scale both layers' zones equally. No rank change.

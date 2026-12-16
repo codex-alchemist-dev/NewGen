@@ -1,5 +1,7 @@
 # Round 178: D4 second pass (luminance-only perceptual budgeting on the NPU)
 
+> **Update (round 229):** Third pass: Eventide panels are XCD-LED (V1): RGB and MCY backlights with independent 128×64 zones, "zone gating is power management only". D4 dims zones; both layers' zones must scale equally (Puretone). Rank 26 unchanged (round229/253).
+
 Research only; everything here is proposed. Francis decides. D4 is rank 26 (value 1.33, confidence 0.5, status N).
 
 D4 reuses V1's LPNPU saliency map, which today feeds Elementalist VRS 3.0 ("Saliency- and motion-aware, on existing hardware"). It uses that map to dim luminance outside the region being read. It is luminance only, so there are **no hue moves** and it is Puretone-safe. It is opt-in, and off in viewfinder, creator/reference and HDR-mastering modes.

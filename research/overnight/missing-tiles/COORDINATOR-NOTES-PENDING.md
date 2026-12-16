@@ -416,3 +416,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r313: DSP3 unchanged. Full 14A-E roster read: no new overlaps beyond C9/A8; A2 partly touched (GNA ADC, proposed). Ranks 31-40 done.
 - r314: full read of FRANCIS-DECISIONS.md: no changes; MF4 could log replaceable-tile swaps (note only).
 - r315: 06E + 04A decision logs read in full: no changes.
+- r316: security docs read: no duplicates of our area-security rows; FOveros link encryption adjacent to P1 (share PSM keys if both taken).

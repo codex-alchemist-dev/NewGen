@@ -1097,3 +1097,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r314 (350-FRANCIS-DECISIONS-READ): full line-by-line read of FRANCIS-DECISIONS.md (165 lines). No new drops or re-scores; keyword sweeps confirmed. Note: MF4's RMA black box could also log service swaps of the kept replaceable regulator and light tiles.
 
 - r315 (351-NODE-DECISIONS-READ): full read of 06E DECISIONS.md + 04A DECISIONS-LOG.md. No changes. Supports: PH1 (06E retention flops <1 µW per island), PW5+PH5 (10 GHz V8 burst, staggered tier wake). Francis dropped tier spares; no row depends on them.
+
+- r316 (352-FOVEROS-14AE-SECURITY-READ): full read of FOveros/14A-E decisions and all four SECURITY.md files. None of P1, P2, ST4+ST5, B5 duplicates a costed "awaiting Francis" item. FOveros link encryption is adjacent to P1 (in flight vs at rest; shared PSM keys). No re-scores.

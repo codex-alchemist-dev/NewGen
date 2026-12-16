@@ -157,3 +157,5 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 23:14 PH: AI headline precision (Francis card, relayed by coordinator)
 
 - **Headline AI figure is dense FP4. INT4 stays in the spec table.** Recorded in `gpu/architecture/elementalist/README.md` and `headlines.md`. Exact wording: not recorded in the relay.
+
+- **Follow-up (Francis, Dec 16 23:15 PH): the third memory controller is one fixed unit on every SKU, unlike the ZAM controllers (two units, the second optional). So every SKU, down to the cheapest, supports up to 2 TB of external RAM; the board and form factor set what is actually fitted.** Francis's words: "considering the third controller is a fixed unit unlike ZAM controller that has 2 units and you can optionally choose to take one... I guess all the units down to the cheapest support 2TB?"

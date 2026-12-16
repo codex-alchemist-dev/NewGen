@@ -17,7 +17,7 @@ Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each it
 | Q9 | Self-test under HWTD | New | All with L0 | Proposal |
 | Q10 | Spare rows on L0 arrays | New | All with L0 | Decided (Francis, Dec 17): allowed, about 1–3% of L0 area, used by Q9 repair |
 | Q11 | 04A cell option for L0 | Open | UHP, DP | Open (cell size unstated) |
-| — | Steer-line L0 (zero-bubble taken branches) | Kept (Solar I2, Lunar P4) | — | Not re-proposed |
+| — | Steer-line L0 (zero-bubble taken branches) | Solar I2 proposed; Lunar P4 kept | — | Not re-proposed |
 | — | Clean-copy repair | Decided Dec 17 | — | Not re-proposed |
 
 ## V1 status checks
@@ -110,7 +110,7 @@ Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each it
 
 ## Not re-proposed
 
-- **Steer-line L0 (zero-bubble taken branches).** Kept: Solar Eclipse I2 (micro-BTB) and Lunar Eclipse P4 (two-level BTB).
+- **Steer-line L0 (zero-bubble taken branches).** Solar Eclipse I2 (micro-BTB) is proposed, awaiting the coordinator's physics check. Lunar Eclipse P4 (two-level BTB) is kept.
 - **Clean-copy repair (parity plus refetch).** Decided Dec 17. Approved exception to the 04A ECC and scrub plan for clean L0 lines.
 - **Per-thread reservation.** Decided in the Sunset Cove ruling.
 

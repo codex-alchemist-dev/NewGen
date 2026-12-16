@@ -54,3 +54,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r123 C1+H4: split into C1-placement (lossless default, 2.05x on 8B@128k only if Kache >=10 TB/s, an unset number) and C1-eviction (opt-in; 20 % eviction loses quality per arXiv 2510.13334; V1 HNPU says "full context windows"). X9 must split pages by bandwidth. 1.19 kept.
 
 - r124 XB4: correction: α0 V1 page names "6-CH SPECTRAL DEMOSAIC" in BIONZ-XR, so keep a 6-ch registration/demosaic stage. Default 6x6 matrix must be Puretone-sparse (pure M -> display M only). Placement IPU 8.2 vs BionzXR tile = Francis. 1.17 kept.
+
+- r125 PW3+PW4: bypass charging is shipping in-lineage (Sony Xperia HS power control, ROG Phone, Samsung with PPS), all app-triggered. Eventide's new part = HWTD load-predicted bypass/fast-charge split (PW3). 1.12 kept.

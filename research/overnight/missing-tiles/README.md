@@ -262,3 +262,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 123 (C1+H4, round123/128): V1 has no KV mechanism or Kache bandwidth; HNPU promises "full context windows". Literature shows quality loss at 20 % eviction (DefensiveKV fixes 2.3-4.3x of it), so split into lossless placement (default; 2.05x at Kache >=10 TB/s) and opt-in eviction. Value 1.19 kept.
 
 - Round 124 (XB4, round124/129): V1 IPU is Bayer-only; the α0 page itself names a "6-CH SPECTRAL DEMOSAIC", so XB4 keeps a registration/demosaic stage (round 14 said none). Camera->display matrix must be Puretone-sparse. Foveon (3 layers, still Stage 2 in 2026) and Huawei spectral sensors ground the host side. Value 1.17 kept.
+
+- Round 125 (PW3+PW4, round125/130): V1 has no bypass charging or PD standard, but ties Performance to the charger (phone 12 W "On charger"). Sony HS power control, Samsung (PPS) and ROG ship app-triggered bypass, so PW4 is precedent and PW3's load-predicted policy is the new part. Value 1.12 kept.

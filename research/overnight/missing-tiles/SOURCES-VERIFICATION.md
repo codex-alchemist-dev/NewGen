@@ -269,3 +269,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - PetaPixel, Sigma Is Finally Making Progress With Its Full Frame Foveon Sensor (Mar 2026): https://petapixel.com/2026/03/11/sigma-is-finally-making-progress-with-its-full-frame-foveon-sensor/ (fetched: 3 layers, Stage 2, noise problems)
 - GSMArena, Huawei teases spectral image sensor for Mate 70 series: https://m.gsmarena.com/huawei_teases_spectral_image_sensor_for_mate_70_series-news-65416.php (fetched: "Red Maple", colour accuracy, no channel count)
 - V1: Intel/Eventide/Tile/IPU (Bayer CFA, 8 stages incl. demosaic); Sony/ILCE-0 (6-layer Hexa BSI, "6-CH SPECTRAL DEMOSAIC")
+
+## Round 125 (PW3+PW4)
+- Sony support, HS power control: https://www.sony.co.uk/electronics/support/articles/00264201 (fetched: "The battery doesn't get charged when this feature is ON")
+- Android Authority, Galaxy bypass charging: https://androidauthority.com/galaxy-s23-bypass-charging-feature-more-phones-3282489 (fetched: PPS charger, >20 %, game in foreground)
+- XDA, ROG Phone 3 Bypass Charging: https://www.xda-developers.com/rog-phone-3-bypass-charging-game-genie/ (title only)
+- V1: SKU/P9-597DXL (Performance 12 W "On charger"), SKU/U7-576HK (Unleashed "auto-disabled on battery"); no bypass charging, no USB PD/EPR named

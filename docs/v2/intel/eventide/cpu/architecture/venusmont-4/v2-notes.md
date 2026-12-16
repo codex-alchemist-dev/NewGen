@@ -1,6 +1,6 @@
 # Venusmont 4 (SPE) V2 notes
 
-Status: first batch and the locked-node area redo done (Dec 16 2026). Coordinator approved P1–P4 and the merge after the redo. Nothing here is a page plan.
+Status: first batch and the node-area redo done (Dec 16 2026). Coordinator approved P1–P4 and the merge after the redo. Nothing here is a page plan.
 V1 source: `Intel/Eventide/CPU/Venusmont/index.html` (main). Overview card: `Intel/Eventide/index.html` (Venusmont card).
 
 ## V1 framing (verbatim)
@@ -29,14 +29,14 @@ Name conflict (V1 uses three forms): subhead "Spammable Performance E-Core"; spe
 
 ## Kept (decided items that apply to Venusmont 4)
 
-- 04A locked (Dec 16). Changes need Francis's go-ahead. Node heroes approved (04A: "The world's first process node below half a nanometre.").
+- 04A current pick (Dec 16), open to change. Francis has not locked it; many rounds of back and forth remain. Node heroes approved (04A: "The world's first process node below half a nanometre.").
 - Kache: SRAM hot tier on 04A, IGZO capacity on 06E; Kache stays central. Venusmont's L4 path touches the 04A hot tier.
 - L3 24 MB per compute tile (X9 = 96 MB). V1's 12 MB per tile is superseded. Per-core L3 share rises from about 167 KB to about 333 KB at 288 cores.
 - HWTD = scalable director cores. Cluster scheduling stays with HWTD.
 - Power fully dynamic; every chip idles below 1 W. Per-core fine gating (V1) stays.
 - Reliability rule: nothing that costs performance, efficiency or meaningful area.
 - Sensors everywhere, with the sensing cost shared as HWTD telemetry (Francis, Dec 16).
-- Per-island regulators and thick backside rails on 04A (Dec 16 card). The Vmin Ladder on 04A is 0.25/0.30/0.35 V (Dec 16 post-lock change).
+- Per-island regulators and thick backside rails on 04A (Dec 16 card). The Vmin Ladder on 04A is 0.25/0.30/0.35 V (Dec 16 change, open to change).
 - Operating range: external −55 to 125 °C, self-heating Tj ≤ 105 °C enforced by HWTD.
 
 ## Proposed (awaiting coordinator checks)
@@ -57,7 +57,7 @@ B2. **AVX-512 upper-lane power gating in SPE cores.** The wide units gate when a
 
 B3. **Cluster sleep with L2 kept on its own rail.** Whole 9-SPE clusters gate while their L2 stays on the 06E dynamic rail (about 0.45 V). Gain: a woken cluster does not refill L2 from Kache, which avoids the warm-up cost. Cost: L2 keeps leaking on its rail while the cluster sleeps. Precedent: 06E dynamic rail already decided for large arrays; per-island gating is decided on 04A.
 
-## Physics check (redo, Dec 16 2026, on the locked nodes)
+## Physics check (redo, Dec 16 2026, on the current node picks)
 
 Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluster L2 can sit on the 06E SRAM base die under the stack. Figures are from `docs/v2/intel/nodes` on v2-docs.
 - 06E signature cell (large arrays, 0.45 V rail): 0.010 µm²/bit (planning 0.0102–0.0105). Used: 0.0105.
@@ -87,7 +87,7 @@ Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluste
 
 1. SPE cache sizes: answered. Keep V1 sizes.
 2. Canon SPE expansion: resolved (see V1 conflicts 1).
-3. Cluster SRAM fit: redone on locked nodes above. About 0.05 mm² on 04A per cluster; logic budget about 0.088 mm² per core.
+3. Cluster SRAM fit: redone on the current node picks above. About 0.05 mm² on 04A per cluster; logic budget about 0.088 mm² per core.
 4. Area for P2 and P3 is negligible per the coordinator. P1 regulator area is still open.
 
 ## AVX-512 check (coordinator arithmetic, reviewed Dec 16)
@@ -97,13 +97,13 @@ Coordinator's arithmetic, all estimates:
 - 04A logic density "about 40× N3" (coordinator). Used to scale to about 0.04 mm² per 4-wide core.
 - Full-width AVX-512 adds 30–50% (Zen 4 and Sapphire Rapids precedent, not sourced here). Gives about 0.06 mm² per core, inside the 0.088 mm² logic budget.
 
-Review against the locked docs:
+Review against the current node docs:
 - The docs do not contain a 40× ratio between 04A and N3. They give 04A logic at 85× vs Intel 22 nm (04A README), and N3B logic at 13× vs 22 nm (14A-E README). That makes 04A about 6.5× N3B.
 - On that ratio a 1.7 mm² N3 core scales to about 0.26 mm², about three times the 0.088 mm² budget. AVX-512 at +30–50% makes that worse.
-- So the 9× does **not** close on the locked figures as written. It closes only if 04A logic density is about 40× N3. The locked docs do not support that.
+- So the 9× does **not** close on the current figures as written. It closes only if 04A logic density is about 40× N3. The current node docs do not support that.
 - Open: a sourced Skymont core area (and whether it includes its L2), and the source for the 40× ratio. Both go to the coordinator.
 
-Status of the 9× claim: **not confirmed** on the locked-doc ratio. Carried to the coordinator with this arithmetic.
+Status of the 9× claim: **not confirmed** on the current node-doc ratio. Carried to the coordinator with this arithmetic.
 
 ## Closing 9× (coordinator request, Dec 16): routes and throughput cost
 

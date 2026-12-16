@@ -17,7 +17,7 @@ This is research only, not V2 and not page work. Every item is **proposed**, and
 
 **Two requirements carry all of it (C81):** 06E-M retention of at least ~6× JEDEC (10× is the comfortable target), and R10-1. Every other line has at least 2× slack. On the dock, the worst-corner dock (116.2 °C) is the load-bearing factor, and the HWTD governs it to ~1.83 kW, as already decided (C82).
 
-**Per family (C83):** the X9 sets the retention spec. U9-594H is the tightest Efficiency case, with ZAM at 53% of its 2.5 W even with R10-1, so Q7 matters most there. R10-1 is needed on every ZAM SKU.
+**Per family (C83):** the X9 sets the retention spec. U9-594H is the tightest Efficiency case, with ZAM at 53% of its 2.5 W even with R10-1, so R11-1/R12-1 (power-down states inside powered stacks, never gating; Q7 is Francis's call) matter most there. R10-1 is needed on every ZAM SKU.
 
 ## Top 10 (INDEX.md)
 1. R4-4 06E-M retention
@@ -35,7 +35,7 @@ This is research only, not V2 and not page work. Every item is **proposed**, and
 The top three:
 - **Q0:** does 06E-M carry ≥10× retention? ≥6× is the floor.
 - **Q9:** is Druid power-cut or on a 3 W floor? The V1 hub and TD pages disagree, and the answer sets the battery margin.
-- **Q7:** does base-die domain idling fit "never gated"? It is now margin only.
+- **Q7:** does base-die domain idling inside a powered stack fit "never gated"? It is margin on X9 and real margin on U9-594H.
 
 ## Cross-checks
 - Consistent with the missing-tiles rounds 36-49: A2 ↔ R5-3/R15-1, C7/MF4 ↔ L1/K4, and Q15/Q16/Q18 (C77).

@@ -52,7 +52,7 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 23 dock sensitivity** (dossiers/R23-round23.md, C82, HotSpot): the IVR holds down to 92% (103.9 °C at ZAM 42 TB/s). The dock's worst corner is the load-bearing factor: 116.2 °C, so the HWTD governs to ~1.83 kW sustained there (an existing decision, not a new item).
 
-**Round 25 per family** (dossiers/R25-round25.md, C83; same basis as missing-tiles r70-r76): the X9 sets the retention spec (≥5.9×). U9-594H, not X9, is the tightest Efficiency case: ZAM is 53% of its 2.5 W even with R10-1, so R11-1/R12-1 (and Q7) matter most there. R10-1 is needed on every ZAM SKU. R4-5, R2-ZAM-1 and A1 apply to X9/X7/Xeon only.
+**Round 25 per family** (dossiers/R25-round25.md, C83; same basis as missing-tiles r70-r76): the X9 sets the retention spec (≥5.9×). U9-594H, not X9, is the tightest Efficiency case: ZAM is 53% of its 2.5 W even with R10-1, so R11-1/R12-1 (power-down states inside powered stacks, never gating; Q7 is Francis's call) matter most there. R10-1 is needed on every ZAM SKU. R4-5, R2-ZAM-1 and A1 apply to X9/X7/Xeon only.
 
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 

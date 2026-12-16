@@ -14,7 +14,7 @@ Status: all PROPOSED. Script sims/round25_families.py. SKU power figures come fr
 
 **Findings**
 1. **The X9 sets the retention requirement.** At ≥5.9×, every ZAM SKU passes. C9 would need only 1.5×.
-2. **U9-594H is the tightest Efficiency case, not X9.** Six stacks against a 2.5 W budget leave ZAM at 53% of Efficiency even with R10-1. Here R11-1 and R12-1 are real margin (→ 40%). That makes the R12-1 never-gate question (Q7) matter most on U9, not on X9.
+2. **U9-594H is the tightest Efficiency case, not X9.** Six stacks against a 2.5 W budget leave ZAM at 53% of Efficiency even with R10-1. Here R11-1 and R12-1 are real margin (→ 40%). Both are strictly power-down states inside powered stacks: every stack stays powered, refresh and contents stay intact, and DVFS keeps full capacity. Neither is gating. Whether R12-1's domain idling fits that rule is still Francis's call (Q7), and U9 is where his answer matters most.
 3. Without R10-1, X9, X7 and U9 all exceed their Efficiency budget on ZAM idle alone, and C9 uses 94% of its budget. **R10-1 is needed on every ZAM SKU.**
 
 ## The other top-10 items by family

@@ -305,7 +305,7 @@
    "si_fill": true
   },
   "battery15": {
-   "label": "On battery ~15 W (Efficiency), ZAM gated to 1 active stack, Kache Kore as main memory",
+   "label": "On battery ~15 W (Efficiency), HWTD holds ZAM to 1 active stack, Kache Kore as main memory",
    "cooling": "laptop_quiet",
    "compute": [
     0.2,

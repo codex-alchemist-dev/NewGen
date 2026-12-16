@@ -37,7 +37,7 @@ V1 record (before the ruling):
 
 Other V1 conflicts that touch the GPU:
 - Every Elementalist SKU in Core Ultra is HX, locked at 35–53 W. No Core Ultra HK (300 W Unleashed) carries an Elementalist (PW-1).
-- X9-597HX ships 4x E1080 but has no Unleashed/dock figure. Its Performance-profile TDP is 146 W, and AFFINITY allows "1–2 tiles" in Performance and "All 4 tiles" only in Unleashed (DK-1).
+- X9-597HX ships 4x E1080 but has no Unleashed/dock figure. Its Performance-profile TDP is 146 W, and AFFINITY instructs HWTD to use "1–2 tiles" in Performance and "All 4 tiles" only in Unleashed (DK-1).
 - The SKU generator's ZAM bandwidth is about 3.6–5.5 TB/s and set by suffix, not stack count (RM-1). V2 has 8 stacks at about 42 TB/s.
 - The V2 ZAM ladder lists I9 with 6 stacks, but V1 Core i500 has no ZAM (DDR6 ≤256 GB only).
 - V1 TOPS uses a flat ~9.63 per XMX5 unit on every model, whatever the clock.
@@ -63,7 +63,7 @@ Peak ZAM bandwidth is about 5.25 TB/s per stack. The bytes/op column uses peak b
 ## 3. Findings
 1. **Small SKUs pay for their high clocks.** V1 gives the smaller parts the higher boost (3.0–3.3 GHz vs E1080's 2.5). On 04A that is 0.6–0.7 V, so each core costs 2–3x an E1080 core. For example, E770 (48 cores) at 3.3 GHz is about 180–225 W, against a 55–95 W Performance envelope (whole chip). **Laptop base clocks for E770/E750/E580 do not fit any non-docked envelope.** They fit only docked/Unleashed. The clocks.md "Base" column may need a laptop row, the way battery base already has one.
 2. **SKU-generator "big" parts on Core Ultra HX (150–220 cores, locked at 35–53 W) can't run near 2.5 GHz.** At 35–53 W the whole tile sits at about 1.0 GHz (0.25 V Vmin rung, 0.15–0.19 W/core → 26–42 W for 176–220 cores). That is still a lot of GPU: 220 cores at 1 GHz ≈ 0.4x the base raster of a full tile. The 0.25 V ladder is what makes these SKUs work at all.
-3. **Battery** (AFFINITY: battery envelope 0.5–45 W, Efficiency = Elementalist off, Balanced = 1 tile):
+3. **Battery** (AFFINITY instructs HWTD: battery envelope 0.5–45 W, Efficiency = Elementalist off, Balanced = 1 tile):
    - A whole E1080 tile at the 0.25 V rung (~1 GHz) is about 33–42 W. That only fits by taking nearly the entire 45 W.
    - Every lineup small SKU (E310–E770) runs on battery at 1.77 GHz/0.35 V in 3–30 W. So battery works for all E SKUs, but E1080-class parts sit near the 1 GHz rung.
 4. **16 XMX5 per core on small SKUs.**
@@ -122,7 +122,7 @@ Power basis:
   - Peaks 165 / 210 / 265 / 330 W.
   - GPU budget = MTP − 30 W for a light CPU (my assumption).
 - Clocks come from the §0 V/f model, capped at the sheet base.
-- **Every laptop base is a dynamic reference envelope (coordinator ruling, option (a)).** The sheet shows it next to the docked/base clock. HWTD and AFFINITY raise clocks whenever there is power or thermal headroom (e.g. HX peaks, a lighter CPU, a dock).
+- **Every laptop base is a dynamic reference envelope (coordinator ruling, option (a)).** The sheet shows it next to the docked/base clock. HWTD raises clocks whenever there is power or thermal headroom, with AFFINITY as its input (e.g. HX peaks, a lighter CPU, a dock).
 
 | SKU | GPU | Druid | Chip power W | GPU budget (est.) | Base clock (sheet) | Laptop base (reference envelope) | Share of base | FP32 TFLOPS in budget | Flag |
 |---|---|---|---|---|---|---|---|---|---|

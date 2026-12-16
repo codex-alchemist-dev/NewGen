@@ -1,0 +1,11 @@
+item                                                           112G    32G
+laser (QD comb 30%, 5.5 dB path; R29/R31)                      5.91   5.91
+ring trim F1 (1 uW/ring, 2 rings; R30)                         0.02   0.06
+ring modulator drive (C 10 fF, 0.5 V, CV^2/4, driver x2)       1.25   1.25
+serialiser/deserialiser in 04A (wide-slow: light mux)          1.00   0.40
+receiverless front end (PD -> latch, no TIA)                   0.40   0.40
+forwarded clock + phase align (no full CDR)                    0.50   0.30
+TOTAL fJ/bit                                                   9.08   8.33   (decided ~10)
+  battery     0.83 W at 32G lanes  vs   1.0 W
+  docked      8.33 W at 32G lanes  vs  10.0 W
+  unleashed  66.61 W at 32G lanes  vs  80.0 W

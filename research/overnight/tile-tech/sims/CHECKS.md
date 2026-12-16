@@ -104,3 +104,6 @@ Budget for trim ~2.4 fJ/bit -> <=134 uW/ring (2 rings/lambda, 112 Gbps). Plain h
 
 ## C89 (round 31) link-loss budget
 Path best/typical/poor 4.1/9.2/17.5 dB. Decided 10 fJ/bit reached via five path requirements (<=5.5 dB); contrast: unoptimised 9.2 dB = 13.9 fJ/bit laser. Requirement set (short buses, 0.3 dB FOveros 2.0 couplers, on-tile comb, 0.05 dB/cm SiN, margin) -> 5.5 dB, ~6 fJ/bit. Wide-slow: trim fJ/bit scales 1/rate; F1 NV trim stays 0.06 fJ at 32 Gbps, heater option 3.75 fJ above trim share. Element losses = literature ranges (assumption).
+
+## C90 (round 32) full per-bit fabric ledger
+Laser 5.91 + trim 0.02/0.06 + mod drive 1.25 + ser/des 1.0/0.4 + receiverless 0.4 + clock 0.5/0.3 = 9.1 (112G) / 8.3 (32G) fJ/bit vs decided ~10. Rungs at 32G: 0.83 / 8.3 / 67 W. Laser ~2/3; other lines 2x slack. No TEC assumed.

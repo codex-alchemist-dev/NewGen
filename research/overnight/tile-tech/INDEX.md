@@ -66,6 +66,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 31 link loss** (dossiers/R31-round31.md, C89): the decided 10 fJ/bit is reached through five path requirements (<=5.5 dB; contrast: an unoptimised 9.2 dB path would need ~14 fJ/bit for the laser): comb on the sending tile, <=8 rings per bus, ~0.3 dB FOveros 2.0 couplers, 0.05 dB/cm SiN, tighter margin. The coupler is the load-bearing package requirement. Under wide-slow lanes F1's NV trim is even more required.
 
+**Round 32 fabric ledger** (dossiers/R32-round32.md, C90): the decided ~10 fJ/bit is reached at 9.1 fJ/bit (112G lanes) or 8.3 (32G wide-slow): laser 5.9, modulator 1.25, ser/des 0.4-1.0, clock 0.3-0.5, receiverless 0.4, trim ~0.05. Rungs: battery 0.83 W, docked 8.3 W, Unleashed 67 W. The laser path (R29+R31) is the only line without 2x slack.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

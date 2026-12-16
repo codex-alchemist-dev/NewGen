@@ -303,3 +303,17 @@ So B, the coordinator's lead, costs the most performance and saves the least are
 1. Get sourced absolute areas for Lion Cove, Skymont and a 4-wide narrow core, with and without L2. The narrow core and the AVX unit size drive this result.
 2. Size the SPE private AVX-512 unit from the Skymont and Zen 4 datapaths. The +0.20 is the largest unsourced number.
 3. Decide with Francis between: (i) accept about 5–6 SPE per UHP area (the honest result on current numbers), (ii) find a larger area cut in the core itself (narrower front end, smaller ROB and ports), (iii) a 9× claim restated on a different basis. Option B is not a route to 9× without the vector throughput cost above.
+
+## DECISION (Francis, card, Dec 16 20:54 PH): keep 288 SPE cores on X9; drop the 9× wording
+
+- Keep 288 SPE cores on X9 (4 compute tiles). The 9× ratio is no longer the constraint.
+- No per-core trims. Options A, B and C are cancelled.
+- The density ratio in V2 becomes the achieved figure, and the 9× wording is dropped from every V2 page.
+- APX on every core (see the APX section; PR 407).
+
+### Extra area this decision implies (CORRECTED, see the CORRECTION section above)
+
+- The coordinator's note used an SPE area growth of about 8% and a ratio of about 8.3×. **Both rest on the mis-sized table that this section corrects.** With the corrected numbers, the SPE core is about 0.73 of a Skymont-class core, against a 9× target of 0.44.
+- Keeping 288 cores at that size means the SPE area grows by about **0.73 / 0.44 ≈ 1.66, roughly +66%**, not +8%. Ratio at 4×: about 5.5 SPE per UHP area, and about 4.9 at 3.6×.
+- **Compute-tile area.** The X9 floorplan (04A README, section 5) gives a compute tile of 43 mm² per tile, four tiles. The SPE share of that 43 mm² is not sized in these notes. The 66% growth applies to the SPE share, so the compute-tile increase depends on how much of the 43 mm² is SPE. Needs the floorplan model (`fp.py`) to size it.
+- The +8% in the coordinator's note should be re-checked against the corrected table before it goes to Francis.

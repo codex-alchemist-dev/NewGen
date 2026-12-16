@@ -120,3 +120,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round61/`: "Start here" set on the 2 kW dock case (2 scheduling rules, DBG1 allocation rule, B1-tags-in-Kache open point), `dock_package.py/.out`, `66-DOCK-CASE-PACKAGE-LOOP.md`.
 - `round62/`: B1 tags inside Kache ECC (TEC-QED repack on SRAM tier, +2.8 % on IGZO tiers, strip-at-fill rejected), `kache_tags.py/.out`, `67-B1-TAGS-IN-KACHE.md`.
 - `round63/`: IGZO retention-error model (TEC-QED safe on all Kache tiers with interleave + row sparing; drops round 62 fallback), `igzo_retention.py/.out` (first pass, 2 GB: superseded), `igzo_retention_v2.py/.out` (12 GB, tail-sized tREF), `68-IGZO-RETENTION-ECC.md`.
+- `round64/`: brief + HANDOFF refresh for r61-63, dependency re-check (TH2 now parents MF4 + A4 ramp gate), `69-DEPENDENCY-RECHECK-R61-63.md`.

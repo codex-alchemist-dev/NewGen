@@ -4,7 +4,7 @@ Product research, not V2. **Everything is proposed; Francis decides.** Nothing t
 
 ## Where everything is
 - Folder: `/mnt/project-files/research-overnight/missing-tiles/` (copied to branch `claude/project-thread-5llci9` under `research/overnight/missing-tiles/`; no PR).
-- Read first: `MORNING-BRIEF.md` (~840 words). Detail by round: `MORNING-BRIEF-APPENDIX.md`. File map: `README.md`. Sources: `SOURCES-VERIFICATION.md`.
+- Read first: `MORNING-BRIEF.md` (~850 words). Detail by round: `MORNING-BRIEF-APPENDIX.md`. File map: `README.md`. Sources: `SOURCES-VERIFICATION.md`.
 - Ranking: `ranking/23-CONSOLIDATED-RANKING.md` (53 live items).
 - Questions for Francis: `round37/47-QUESTIONS-FOR-FRANCIS.md` (22 questions, each with a default).
 
@@ -25,6 +25,15 @@ Top 5 by value: B1, TH2, A3+MF1, G1, MF4.
 - **C1:** KV placement in Kache gives 2.05× (8B @128k). On low-end Core 500, C1 should keep less KV.
 - **All levers together:** the X9 battery day falls from 133 % to 99 % of the pack.
 - **Families:** full fits per family are in `round49/`. Core i500 has no NPUs.
+
+## Late findings (rounds 61-63)
+- **Dock case (2 kW):** no new heat or bandwidth conflict. Two proposed rules:
+  - MF1 never scans a UHP core while V8 is armed.
+  - TH2 gates the 176 → 2,000 W ramp and aborts above 2.4× nominal contact resistance. Fitting this inside the 1 s canon is open.
+  - DBG1's 64 MB ring exists only while a trace is armed.
+- **B1 in Kache:** a line-wide TEC-QED code plus the 16 tag bits fits in Kache's existing ECC bits on all tiers at zero area, for +1 cycle. It needs 8-way interleave and row sparing. Strip-at-fill is rejected.
+- **IGZO refresh (12 GB):** tREF is sized from the retention tail, profiled per die (RAIDR precedent). That gives ~0.2 s by default and 1-4 s on good bins, for 5-53 mW. In Supersaver only empty or clean banks are gated; K4 and R18-3 banks keep refreshing, at ~2.2 mW per live GB.
+- **Open, under Q17:** the real IGZO tail width. At σ 0.7 decades, refresh is 75-750 mW.
 
 ## Merged into tile-tech (10)
 - Whole items (7): C2 → P1, C10 → I2, C5 → Z3, TH1 → T4, XB1 → DS1/DS2, C9 → W1, C4 → IO3.

@@ -378,3 +378,10 @@ See `round62/67-B1-TAGS-IN-KACHE.md`.
 - Open: the real tail width. If σ is 0.7, refresh reaches 75-750 mW.
 
 See `round63/68-IGZO-RETENTION-ECC.md`.
+
+## Round 64: brief/HANDOFF refresh + dependency re-check
+- HANDOFF.md gains a "Late findings (r61-63)" section. The brief gains the r61 dock rules and the B1/Kache/IGZO line, and was trimmed to stay at ~850 words.
+- Dependency graph: Q17 now also covers Kache's ECC, and TH2 now parents both MF4 and the A4 dock ramp gate.
+- The free-to-start list is unchanged.
+
+See `round64/69-DEPENDENCY-RECHECK-R61-63.md`.

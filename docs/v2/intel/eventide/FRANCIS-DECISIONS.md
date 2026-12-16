@@ -105,3 +105,5 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 20:07 PH: 04A device-level security (same card, relayed by coordinator)
 
 - **Post-lock 04A: device-level security, zero-cost additions (Dec 16 20:07 PH, card go-ahead).** Fault detection at 0.25 V on the approved glitch, laser and EM sensors, alarms to the security tile, back-gate re-centring after a glitch. Power side channel hidden by regulators and thick rails. Anything needing area is listed as awaiting Francis. Documented in `docs/v2/intel/nodes/04A/SECURITY.md`.
+
+- **Post-lock 04A: soft-error handling (Dec 16 20:36 PH, card pick).** ECC and scrub on memories, upset counters to HWTD telemetry, DICE-style hardened latches only at HWTD director state, regulator control and clock/PLL control. Ferroelectric NV flops stay 06E only. Documented in `docs/v2/intel/nodes/04A/RELIABILITY.md`.

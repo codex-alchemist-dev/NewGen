@@ -39,3 +39,5 @@ Kept at **1.07** (rank 37). FGDRAM strengthens the mechanism, but the double-cou
 1. Francis states whether ZAM's 1.2 pJ/bit assumes full-row or fine-grained activation. Open (new question).
 2. ZAM row size (V1 silent). A.
 3. Base-die grain-select fits within the ZAM logic die at ~1 %. A.
+
+> **Update (round 185):** HBM interface alone is 0.29-0.5 pJ/bit (ISSCC 2023 / VLSID 2025). HBM4 is 20-40 % better than HBM3E with no absolute pJ/bit published. ZAM 1.2 is ~2-2.5x below HBM4 (A), not 3x, and is mostly array-side, so the activation share looks plausible. The double-count question stays open. No re-rank. See round185/193-H1-SECOND-PASS.md.

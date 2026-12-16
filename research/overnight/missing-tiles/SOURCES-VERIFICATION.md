@@ -556,3 +556,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r184 (P3)
 - Phoronix, "Linux 7.1 To Prevent Intel NPUs From Being Exhausted By Single Programs" (Mar 5 2026), https://phoronix.com/news/intel-npu-restrictions-linux-71. Fetched. Used: 64/127 non-root, 128/255 root, and the DoS rationale. No HWS or preemption detail.
+
+## r185 (H1)
+- BEP Research, "The Bandwidth Tax", https://newsletter.bepresearch.com/p/the-bandwidth-tax. Fetched (stored copy Nov 30 2026). Used: HBM3 interface 0.29 pJ/bit (Chae ISSCC 2023), host PHY 0.5 pJ/bit (Mehta VLSID 2025); HBM4 relative efficiency claims. No activation breakdown.
+- The Register, SK hynix HBM4 mass production (Sep 12 2025), https://tollbit.theregister.com/2025/09/12/sk_hynix_hbm4_mass_production. Fetched. Used: 2,048 I/O, 10 Gb/s, >40 % efficiency.
+- HBM3E ~3.5-4 pJ/bit full access: rule of thumb, NOT re-sourced (A).

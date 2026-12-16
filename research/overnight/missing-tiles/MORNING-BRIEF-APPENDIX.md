@@ -800,3 +800,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r183:** Summary of r180-r182 (round183/190). **B6=AUD3 second pass:** AOSP already carries haptics as extra audio channels (HAPTIC_A|B), so Klangkerne only needs a sample-locked TDM pass-through to the driver IC. Open item moves A to G. No re-rank. (round183/191)
 
 - **r184 P3 second pass:** Intel's ivpu NPU driver already runs 128 contexts / 255 doorbells, and Linux 7.1 caps users at 64/127 to stop "NPU denial of service" (Phoronix Mar 2026). P3's spatial partitions would make that anti-starvation a hardware guarantee. No re-rank. (round184/192)
+
+- **r185 H1 second pass:** HBM interface alone is 0.29-0.5 pJ/bit, and HBM4 is 20-40 % better than HBM3E. ZAM's kept 1.2 pJ/bit is ~2-2.5x below HBM4 (A) and mostly array-side, so the row-grain headroom is plausible. The double-count question for Francis stays open. No re-rank. (round185/193)

@@ -176,3 +176,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r183 AUD3: Android haptic-in-audio channels (HAPTIC_A|B) ground the Klangkerne TDM haptic slot. No re-rank. Windows path unchecked.
 
 - r184 P3: Intel NPU is already multi-context (temporal, A). The Linux 7.1 anti-DoS caps argue for hardware partitions. No re-rank.
+
+- r185 H1: corrected "~3x below HBM" to ~2-2.5x vs HBM4 (A). The photonic I/O share is tiny, so the activation share is plausible. Still needs Francis: does 1.2 pJ/bit assume fine-grained rows? No re-rank.

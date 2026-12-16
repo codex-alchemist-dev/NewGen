@@ -282,3 +282,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Framework community, both 240 W and 60 W chargers at once: https://community.frame.work/t/can-i-use-both-the-240w-and-the-60w-charger-at-the-same-time/80650 (fetched: one at a time, community answer)
 - TI SSZTD49 (BQ25756/TPS26750): https://ti.com/lit/SSZTD49 (title only)
 - V1: Technology/ThreadDirector "ON ADAPTER 15W – 175W"; hub "Up to 4x TB6"
+
+## Round 127 (B6=AUD3)
+- Cirrus Logic CS40L26/26B: https://cirrus.com/products/cs40l26-26b (fetched: 130 MHz DSP, 18 KB waveform ROM, audio-coupled haptics over I2S, closed loop, 11 V boost, 5 ms wake)
+- Android HapticGenerator: https://developer.android.com/reference/android/media/audiofx/HapticGenerator (class page; description truncated)
+- V1: no haptic hits in Intel/Eventide; BangOlufsen/wH105 "Haptic nudge if poor seal detected"

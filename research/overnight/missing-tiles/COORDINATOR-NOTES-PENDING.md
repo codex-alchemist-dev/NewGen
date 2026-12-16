@@ -58,3 +58,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r125 PW3+PW4: bypass charging is shipping in-lineage (Sony Xperia HS power control, ROG Phone, Samsung with PPS), all app-triggered. Eventide's new part = HWTD load-predicted bypass/fast-charge split (PW3). 1.12 kept.
 
 - r126 PW1: re-ranked 1.12 -> 1.00 (no shipping dual-USB-C aggregation precedent). Arithmetic confirmed (3.6 h on one 240 W at X9 Performance). Alternative for Francis: cap ~150 W package while charging instead of two inputs.
+
+- r127 B6=AUD3: re-scoped smaller: waveform DSP lives in CS40L-class driver ICs already (audio-coupled haptics over I2S); Eventide adds only a sample-locked haptic TDM slot on Klangkerne. 1.08 kept.

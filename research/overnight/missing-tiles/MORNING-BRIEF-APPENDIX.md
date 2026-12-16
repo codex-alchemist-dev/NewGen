@@ -610,3 +610,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 125 (PW3+PW4, round125/130): V1 has no bypass charging or PD standard, but ties Performance to the charger (phone 12 W "On charger"). Sony HS power control, Samsung (PPS) and ROG ship app-triggered bypass, so PW4 is precedent and PW3's load-predicted policy is the new part. Value 1.12 kept.
 
 - Round 126 (PW1, round126/131): V1 "ON ADAPTER 15W – 175W" names no input standard. Arithmetic holds (220.6 W system, 19.4 W left, 3.6 h). No shipping laptop aggregates two USB-C inputs (Framework 16: one at a time), so confidence 0.9 -> 0.8, value 1.12 -> 1.00 (rank 38). Simpler alternative: cap Performance ~150 W while charging.
+
+- Round 127 (B6=AUD3, round127/132): V1 Eventide has no haptics (wH105 has a "Haptic nudge"). Cirrus CS40L26 already does audio-coupled haptics in the driver IC (DSP + waveform ROM) and Android has HapticGenerator, so AUD3 shrinks to a sample-locked haptic TDM channel from Klangkerne. Value 1.08 kept.

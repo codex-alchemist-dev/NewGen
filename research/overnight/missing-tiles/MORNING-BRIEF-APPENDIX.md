@@ -1011,3 +1011,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 279 (freshness pass, PW5+PH5; block summary)
 - PW5+PH5: new supporting source TI BQ41Z50/Z90 Dynamic Z-Track (Aug 2025), unchanged at rank 10.
 - Freshness pass r270-r279 complete: no re-scores, top 10 unchanged; three items gained supporting sources (ST4 BitLocker shipped, DBG1 MIPI Debug Over UCIe, A3 arXiv 2508.01786). See round279/312-FRESH-SUMMARY.md.
+
+## Round 280 (freshness pass, G1)
+- New supporting source: u-blox F11 (Jul 2026), dual-band L1/L5 at ~7 mW with "Selective L5", the same only-when-needed idea as G1's A2 batching. Unchanged at rank 11. See round280/313-FRESH-G1.md.

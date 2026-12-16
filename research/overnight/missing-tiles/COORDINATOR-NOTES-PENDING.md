@@ -367,3 +367,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r278: A3+MF1 freshness: unchanged; new supporting source arXiv 2508.01786 (Stanford/Google, 10x test escapes).
 
 - r279: FRESHNESS PASS (top 10) COMPLETE: no re-scores, top 10 unchanged. Summary round279/312-FRESH-SUMMARY.md. Next block: freshness pass on ranks 11-20.
+
+- r280: freshness pass ranks 11-20 started. G1: u-blox F11 (Jul 2026, ~7 mW, Selective L5) as supporting source; unchanged.

@@ -115,7 +115,7 @@ Basis (coordinator, Dec 16): comb WPE falls from about 30% to about 20% when hot
 
 Precedent: QD comb at 30% peak ex-facet, 25 °C, 200 mA (Sci. Rep. 2024, PMC10879486, read: abstract). No data above room temperature in that paper.
 
-Status: decided by Francis (Dec 16, 19:14 PH card). Post-lock change, logged as DECISIONS N6. When undocked, the comb and modulators rely on normal cooling plus dynamic throttling (AFFINITY). Floorplan placement is cross-referenced, not redesigned here.
+Status: decided by Francis (Dec 16, 19:14 PH card). Post-lock change, logged as DECISIONS N6. When undocked, the comb and modulators rely on normal cooling plus dynamic throttling by HWTD, with AFFINITY as its input. Floorplan placement is cross-referenced, not redesigned here.
 
 ## 12. BTO-on-silicon Pockels microring (proposed, not decided)
 

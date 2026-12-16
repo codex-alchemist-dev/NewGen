@@ -24,8 +24,8 @@ Twenty-seven named technologies for FOveros 2.0, with the physical idea behind e
 | 18 | Thirty-Eight Micron Stack Profile | Sets the total height the photonic and hybrid-bond layers add to the package | Layer thickness budget | 38 µm total | V1 Klangkerne |
 | 19 | Zero-Copy Coherent Fabric | Every tile reads every other tile's memory with no copy | Hardware coherency across the photonic fabric | Under 8 ns coherent access | V1 Elementalist |
 | 20 | Photonic Ray Mesh | Ray and BVH traffic moves over the light mesh | Mesh topology shared by all graphics tiles | Mesh rate follows the fabric ladder (row 21) | V1 Elementalist |
-| 21 | Fabric DVFS Ladder | Fabric power follows demand in steps | Battery and docked rate steps | Battery 0.1 Pbps; docked 1 Pbps (top tier) | Multi-tile fabric |
-| 22 | Dark Links | Optical lanes power off in low-power mode and wake on the copper rail | Lanes dark until a copper wake signal arrives | Battery tier 0.1 Pbps at about 1 W; silicon ring and TFLN lanes both go dark | V1 copper control and power; multi-tile fabric |
+| 21 | Fabric DVFS Ladder | Fabric power follows demand in steps | HWTD rate steps, with AFFINITY as input | Battery 0.1 Pbps; docked 1 Pbps (top tier) | Multi-tile fabric |
+| 22 | Dark Links | Optical lanes power off when HWTD selects low power and wake on the copper rail | Lanes dark until a copper wake signal arrives | Battery tier 0.1 Pbps at about 1 W; silicon ring and TFLN lanes both go dark | V1 copper control and power; multi-tile fabric |
 | 23 | In-Fabric Multicast and Reduce | One send reaches many tiles; partial sums reduce in the fabric | Broadcast waveguide splitters with reduce nodes | One send, many receives | Multi-tile fabric |
 | 24 | Per-Frame Tile Balance | Hardware work distribution rebalances tile load every frame across the fabric | Frame-level work moves between tiles on the photonic mesh | Rebalanced each frame | Multi-tile fabric |
 | 25 | Photonic Coherence Fabric | Keeps every tile's cache coherent across the mesh | Coherency messages ride the photonic mesh | Under 2 ns signalling | V1 SKU coherency line |

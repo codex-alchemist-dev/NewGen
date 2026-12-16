@@ -40,7 +40,7 @@ Definitions (Intel CPU-style, applied to Elementalist):
 Cut-tile rows (base, Max Turbo, TVB, V8): coordinator ruling (Dec 16), following the i9 rule (flagship lowest base, top peaks). All-core turbo ~base x1.1 is my fill-in (as E1080's 2.75/2.5).
 
 ## Docked base vs laptop and battery base (reference envelopes)
-The laptop and battery rows are **reference envelopes**, not caps. Every figure is dynamic (Francis): HWTD and AFFINITY raise clocks whenever cooling and the power source allow. The power-sized battery row replaces the old ~80%-of-base battery column (coordinator, Dec 16).
+The laptop and battery rows are **reference envelopes**, not caps. Every figure is dynamic (Francis): HWTD raises clocks whenever cooling and the power source allow, with AFFINITY as its input. The power-sized battery row replaces the old ~80%-of-base battery column (coordinator, Dec 16).
 Francis card (Dec 16 23:34 PH): small dies keep V1 clocks as their docked base, and a laptop row is added. The Base column above is the **docked** base. The laptop and battery rows below are sized to GPU power with the sku-pass.md V/f model (estimates: 04A Ieff ladder, P ~ f·V², E1080 anchor 1.36-1.70 W/core at 2.5 GHz, mid value used). GPU budgets are **assumed placeholders**:
 - Small dedicated dies: 35 W laptop (AFFINITY Performance, 55-95 W chip) and 15 W battery (Balanced, 45 W chip cap).
 - Cut tiles and the single E1080 on Core Ultra HX (35-53 W chip): 25 W laptop and 15 W battery.

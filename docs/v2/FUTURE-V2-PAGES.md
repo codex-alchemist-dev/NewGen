@@ -42,3 +42,10 @@ Kept by the coordinator. Every note a thread sends about a future V2 page goes h
 
 ## SKU pages (Eventide, Dec 16)
 - DSA (Data Streaming Accelerator) is on every SKU (Francis, card, Dec 16 20:26 PH). SKU pages must list DSA on all SKUs, not only the X-series Xeon. Source: Venusmont 4 V2 notes, P6 (docs/v2/intel/eventide/cpu/architecture/venusmont-4/v2-notes.md).
+
+## CPU graphs: shape notes (Francis, Dec 16 20:48 PH, from the Sunset Cove thread)
+
+Shape only. No numbers. Coordinator physics note: the SPE line stays near-linear, because it adds dense cores at efficient voltage, while the other lines bend over. So SPE pulls away at the top end; it is not literally exponential.
+
+- **Single-thread performance and perf per watt:** UHE is the dark horse. UHP is the top performer.
+- **Multi-thread perf per watt:** UHE dominates the low end. DP (SMT) is the strongest across the middle, even with SPE running. SPE takes over at the top end of the watt range.

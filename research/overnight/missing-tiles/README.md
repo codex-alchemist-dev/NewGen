@@ -556,3 +556,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r233 XB4 third pass:** DNG SDK caps colour planes at 4 (verified). Hexa RAW goes out as a 6-colour CFA mosaic DNG; linear six planes stay inside IPU 8.2. No re-rank. (round233/259; summary r231-233 in round233/258)
 
 - **r234 PW3+PW4 third pass:** OnePlus bypass now load-reactive (Jan 2026); Samsung ML predicts charge timing only. Forecast-driven bypass + shared skin budget still unfound. No re-rank. (round234/260)
+
+- **r235 B6=AUD3 third pass:** Windows GameInput v2.2 drives haptics as audio endpoints via WASAPI, so audio-carried haptics hold on Windows as well as Android. Klangkerne gets a haptic WASAPI endpoint. No re-rank. (round235/261)

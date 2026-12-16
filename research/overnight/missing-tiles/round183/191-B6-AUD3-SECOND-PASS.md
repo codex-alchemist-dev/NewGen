@@ -1,5 +1,7 @@
 # Round 183: B6=AUD3 second pass (audio-haptic sync + haptic TDM channel)
 
+> **Update (round 235):** Third pass: Windows GameInput v2.2 (Sep 2025) drives audio-driven haptics through audio endpoints via WASAPI, so audio-carried haptics hold on Windows too (touchpads still HID, A). Klangkerne exposes the haptic slots as their own WASAPI endpoint. No re-rank. See round235/261-B6-AUD3-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 34, value 1.08, conf 0.9. Status N. r127 re-scoped it to Klangkerne sample-lock plus an I2S/TDM haptic channel; the waveform DSP stays in the driver IC (CS40L26-class).
 
 ## V1 re-check

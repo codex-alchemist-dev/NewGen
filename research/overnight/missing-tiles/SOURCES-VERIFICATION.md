@@ -735,3 +735,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 234 (PW3+PW4 third pass)
 - androidauthority.com 3636728 (30 Jan 2026), fetched: OnePlus bypass "now works during any high-demand task" (previously gaming mode only). No activation rule or thermal figure.
 - sammobile.com ?p=16644528 (29 Mar 2026), fetched: optimized battery charging uses ML on the charging routine, pauses ~80 %, thermal management "plays a role". No bypass content.
+
+## Round 235 (B6=AUD3 third pass)
+- developer.microsoft.com games articles 2025/09 "GameInput PC v2.2 Adds Support for Haptics, Motion and More", fetched: haptics for "audio-driven devices", associated audio endpoint, targeted "via audio APIs like WASAPI". No device models named.

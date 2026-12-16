@@ -36,3 +36,5 @@ The carve-out route makes B1 cost the phone ~0.8 % of a day. Q17's Atom sub-poin
 
 ## Sources
 - arXiv 2601.11786: https://arxiv.org/html/2601.11786v1
+
+> **Update (round 82):** v1-hub-tiles/MEMORY-POWER.md derives LPDDR6X at 5.2-6 pJ/bit. The tag-cache route then costs ~0.83-0.96 % of the phone pack per day, not 0.8 %.

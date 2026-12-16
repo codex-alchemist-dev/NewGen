@@ -482,3 +482,6 @@ I checked 12 more candidates (PMIC, haptics, Qi2, fingerprint, barometer, TB5 re
 
 ## Round 81: V2 cross-check re-run
 Nothing has merged into v2-docs since the cross-check ran (last commit 18:33 UTC). All cited paths exist, and the cross-check header now explains its short path forms. No status changes; the count stays at 53. See `round81/86-V2-CROSSCHECK-RECHECK.md`.
+
+## Round 82: cross-folder conflict check
+round82/87-CROSS-FOLDER-CHECK.md. One real gap: IGZO refresh energy basis (mine 0.01-0.1 vs tile-tech R18-3 0.1-0.3 pJ/bit). At 0.3, U9 refresh up to 6.2 % and i500 up to 8.6 % of Efficiency; strengthens 17c/17d. LPDDR6X 5.2-6 pJ/bit -> Atom tag-cache 0.83-0.96 %/day. K4, R2-IPU-1, R25, merges consistent.

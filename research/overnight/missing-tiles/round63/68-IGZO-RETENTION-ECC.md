@@ -54,3 +54,5 @@ If real IGZO tails are σ 0.7 decades with a 100 s median, the safe tREF is ~15 
 - Liu et al., "RAIDR: Retention-Aware Intelligent DRAM Refresh", ISCA 2012 (precedent for profiled refresh).
 - imec, "Capacitor-less IGZO-based DRAM cell with excellent retention, endurance and gate length scaling" (IEDM 2021): https://www.imec-int.com/en/articles/capacitor-less-igzo-based-dram-cell-excellent-retention-endurance-and-gate-length-scaling
 - arXiv 2610.16255: https://arxiv.org/pdf/2610.16255
+
+> **Update (round 82):** tile-tech R18-3 uses 0.1-0.3 pJ/bit (periphery included). With 0.3 the 12 GB refresh at 0.2 s is up to ~155 mW, and 1 GB live in Supersaver up to ~13 mW (2.6 %). Rules unchanged; 17c/17d matter more. See round82/87-CROSS-FOLDER-CHECK.md.

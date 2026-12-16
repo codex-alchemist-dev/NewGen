@@ -138,3 +138,6 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round79/`: sources pass (LPDDR6 BW ok; UPI per-link unpublished, verdict holds) + HANDOFF trim, `84-SOURCES-AND-HANDOFF-TRIM.md`.
 - `round80/`: fresh gap scan of 12 more categories (all covered; no new rows), `gap_scan.sh/.out`, `85-FRESH-GAP-SCAN.md`.
 - `round81/`: V2 cross-check re-run (no merges since; paths verified; no status changes), `86-V2-CROSSCHECK-RECHECK.md`.
+
+## Round 82: cross-folder conflict check
+round82/87-CROSS-FOLDER-CHECK.md. One real gap: IGZO refresh energy basis (mine 0.01-0.1 vs tile-tech R18-3 0.1-0.3 pJ/bit). At 0.3, U9 refresh up to 6.2 % and i500 up to 8.6 % of Efficiency; strengthens 17c/17d. LPDDR6X 5.2-6 pJ/bit -> Atom tag-cache 0.83-0.96 %/day. K4, R2-IPU-1, R25, merges consistent.

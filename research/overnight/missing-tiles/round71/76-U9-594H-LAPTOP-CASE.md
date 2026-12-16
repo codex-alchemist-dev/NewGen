@@ -29,3 +29,5 @@ This is research only, and everything here is proposed. The script is `u9_594h.p
 
 ## Flag
 - U9-594H's V2 IGZO room is assumed to be round 51's 12 GB for Core Ultra. V1's L4 is 4 GB. Both are shown.
+
+> **Update (round 82):** at tile-tech's 0.3 pJ/bit basis, 12 GB IGZO refresh at 0.2 s is up to 6.2 % of Efficiency (not 2.1 %). Tile-tech R25 also finds ZAM at 53 % of this SKU's Efficiency. See round82/87-CROSS-FOLDER-CHECK.md.

@@ -38,7 +38,7 @@ No answers are proposed here.
 ## D. AI engines
 22. Precision of each headline TOPS (HNPU INT2, LPNPU ?, E1080 = FP4-sparse by derivation, Druid INT4). **[Open]** (COMPETITOR-CLAIMS takeaway 1)
 23. HNPU: own tile or part of Compute Tile; "low config" on Core 500 in TOPS. **[Open]**
-24. XeSS 5.0 on HNPU, XMX5 or both. **[Open]**
+24. XeSS 5.0 on HNPU, XMX5 or both. **[Open]** Real precedent (Auto SR on NPU) and options: [XESS-PLACEMENT](XESS-PLACEMENT.md).
 25. Count the PSM "TDT NPU"? **[Open]**
 26. XMX TOPS that don't scale with clock (GPU tiers). **[Open]**
 

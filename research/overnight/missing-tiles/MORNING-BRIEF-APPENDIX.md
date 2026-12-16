@@ -818,3 +818,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r192:** Summary of r189-r191 (round192/202). **A7 second pass:** Navion (MIT, 65 nm, 2 M gates + 854 kB SRAM, 2-24 mW, IMU to 52 kHz) scales to ~0.5 mm2 per VIO engine and ~2-5 mm2 for XR (A), at single-digit mW. No re-rank (reach-limited). (round192/203)
 
 - **r193 CAM5 second pass:** CVPR 2026 raw-to-raw UHD extreme-low-light video denoise runs at 30 fps, <33 ms, <250 mA on mobile, grounding 4K30. Raw-domain placement also supports the IPU-fabric answer to Q7. **Conf 0.7 -> 0.75 (value 0.62, rank 47 unchanged).** (round193/204)
+
+- **r194 C7 second pass:** CEA-Leti (VLSI 2026) shows BEOL HZO FeRAM at 22 nm, wake-up-free, in two BEOL schemes. That supports reusing the kept 06E ferroelectric stack on 04A/14A-E tiles and removing the MRAM endurance cap. Q22 lean to HZO is strengthened. No re-rank. (round194/205)

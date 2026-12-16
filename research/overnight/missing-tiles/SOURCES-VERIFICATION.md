@@ -589,3 +589,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r193 (CAM5)
 - CVPR 2026 poster 37087, "Efficient Real-Time Raw-to-Raw Denoising for Extreme Low-Light Ultra HD Video on Mobile Devices", https://cvpr.thecvf.com/virtual/2026/poster/37087. Fetched (abstract). Used: UHD 4K/8K, <1 lx, <33 ms, <250 mA at 30 fps.
 - PocketDVDNet, https://arxiv.org/html/2601.16780. Fetched. Used: 0.65 M vs 2.48 M parameters, 30 % faster, 480p runtimes. No GMACs given.
+
+## r194 (C7)
+- DQ India, "CEA-Leti scales ferroelectric RAM to 22nm node..." (Jun 17 2026, VLSI 2026), https://www.dqindia.com/semiconductors/cea-leti-scales-ferroelectric-ram-to-22nm-node-unlocking-denser-more-efficient-memory-for-edge-ai-12042136. Fetched. Used: 22 nm, two BEOL schemes, 0.047 µm2 at 1.3 V, 2.5x smaller than SRAM, wake-up-free, ~80 % o-phase. No endurance or retention figure given.

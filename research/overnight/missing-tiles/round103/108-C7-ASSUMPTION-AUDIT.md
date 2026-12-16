@@ -21,3 +21,5 @@ C7 holds under a new rule: **NV save on deep power-cuts only, capped per day; sh
 
 ## Framing note (coordinator, after round 103)
 On 06E tiles, C7 adds nothing new. It rides Francis's kept 06E ferroelectric NV flops (Vault Ferro, Dec 15 node round), which already supply endurance-grade NVM there. Tile-tech also moves L1 onto those flops. C7 is an **extension** of that decision to 04A and 14A-E tiles, not a re-proposal. Q22 is only about the 14A-E and 04A tiles. The deep-cut-only rule applies to those tiles if they use retention-grade MRAM. Reusing the kept ferroelectric stack there would remove the cap.
+
+> **Update (round 194):** CEA-Leti (VLSI 2026) shows BEOL HZO FeRAM at 22 nm (two BEOL schemes, 0.047 µm2 1T-1C at 1.3 V, wake-up-free). That supports reusing the kept 06E ferroelectric stack as a BEOL module on 04A/14A-E tiles. Q22 lean to HZO is strengthened. Endurance is still A. No re-rank. See round194/205-C7-SECOND-PASS.md.

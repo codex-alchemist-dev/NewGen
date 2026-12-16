@@ -194,3 +194,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r192 A7: Navion anchors the area/power (~2-5 mm2, mW-class on 06E). No re-rank. Reach still depends on headset makers.
 
 - r193 CAM5: conf 0.7 -> 0.75 (CVPR 2026 UHD raw low-light video denoise on mobile). Rank unchanged. Q7 default (IPU fabric) strengthened.
+
+- r194 C7: BEOL HZO at 22 nm (CEA-Leti VLSI 2026) supports the kept ferroelectric stack as a BEOL add-on for non-06E tiles. Q22 lean to HZO is strengthened. Framing kept (06E is already covered). No re-rank.

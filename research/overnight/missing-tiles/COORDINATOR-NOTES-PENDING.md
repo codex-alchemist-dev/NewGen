@@ -363,3 +363,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r276: DBG1 freshness: MIPI Debug Over UCIe (in development, v1.0 expected 2026) = standard trace framing for UCIe-attached tiles; DBG1's global timestamp stays its own addition. Unchanged.
 
 - r277: XB6 freshness: still 42 ms best shipping Wi-Fi audio (vivo, Jul 2026); unchanged.
+
+- r278: A3+MF1 freshness: unchanged; new supporting source arXiv 2508.01786 (Stanford/Google, 10x test escapes).

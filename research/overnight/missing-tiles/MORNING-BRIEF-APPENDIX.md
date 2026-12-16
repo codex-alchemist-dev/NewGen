@@ -1004,3 +1004,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 277 (freshness pass, XB6)
 - Nothing faster than vivo's 42 ms Wi-Fi earbuds (Jul 2026). XB6 unchanged at rank 8; the sub-2 ms canon question stays open. See round277/309-FRESH-XB6.md.
+
+## Round 278 (freshness pass, A3+MF1)
+- Nothing newer than Aug 2026. Added a supporting source: Mitra et al. with Google (arXiv 2508.01786, Aug 2025), "10x test escapes", which backs idle-only in-field tests. Unchanged at rank 9. See round278/310-FRESH-A3.md.

@@ -868,3 +868,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r217 A9 third pass (rank 13):** Schneier (Mar 2026) endorses Apple's on-screen camera indicator but warns a simple one can be drawn over. New requirement: the PSM-owned indicator plane is blended last, above every OS plane. No rank change.
 
 - **r218 TH4 third pass (rank 14):** laptop blowers whine at ~2-9 kHz (strict prominence bar); dock fans at ~120-300 Hz (looser bar). TH4 should go on the VC-fin dock fans first. No rank change.
+
+- **r219 summary r216-218 + P1 third pass (rank 15):** Battering RAM (<$50 DDR4 interposer) replays ciphertext to break SGX and SEV-SNP, which grounds P1's integrity + freshness. In-package ZAM limits the laptop exposure to the external DDR channel. No rank change.

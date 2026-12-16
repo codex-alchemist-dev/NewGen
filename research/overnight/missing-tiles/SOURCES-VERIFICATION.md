@@ -681,3 +681,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 218 (TH4 third pass)
 - Notebookcheck, Noctua engineer on fan design limits (2025-08-05): https://www.notebookcheck.net/Noctua-s-attempt-to-make-the-perfect-fan-Noctua-engineer-outlines-limitations-in-current-fan-design.1078972.0.html
+
+## Round 219 (P1 third pass)
+- Keysight, DRAM interposer attacks on confidential computing (2025-10-22): https://www.keysight.com/blogs/en/tech/nwvs/2025/10/22/security-highlight-dram-interposer-attacks-on-confidential-computing
+- The Hacker News, Battering RAM: https://thehackernews.com/2025/10/50-battering-ram-attack-breaks-intel.html

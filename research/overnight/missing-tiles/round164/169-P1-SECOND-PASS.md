@@ -1,5 +1,7 @@
 # Round 164: P1 second pass (PSM memory integrity + anti-replay)
 
+> **Update (round 219):** Third pass: Battering RAM (<$50 interposer, aliasing replay on SGX + SEV-SNP) and WireTap ground P1's need. In-package ZAM narrows exposure to the external DDR channel and Xeon. Rank 15 unchanged (round219/240).
+
 Research only; everything here is proposed. Francis decides. P1 is rank 15 (value 2.12, confidence 0.85, status E). It extends the kept GPU confidential computing and V1's isolated PSM memory. The first audit was r110 (round110/115). It grounded P1 on Apple's SEP Memory Protection Engine and SGX MEE, and corrected the r33 "several-fold" claim to ~1.6×. I re-checked the numbers across r5, r33, r92, r94 and r110.
 
 ## V1 check (first)

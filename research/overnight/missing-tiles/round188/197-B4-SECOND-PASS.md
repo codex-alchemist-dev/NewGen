@@ -1,5 +1,7 @@
 # Round 188: B4=U1+T1+F1 second pass (UWB + Thread + NFC on the Killer S1)
 
+> **Update (round 240):** Third pass: P802.15.4ab-D04 entered IEEE SA ballot in Feb 2026 (LB227 91.89%). Approval by Dec 2026 is unconfirmed. U1 is built 4ab-ready to D04 and ships 4z + FiRa. No re-rank. See round240/268-B4-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 39, value 0.94, conf 0.8 (unchanged since r131).
 
 ## V1 re-check

@@ -752,3 +752,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 239 (PW1 third pass)
 - engadget.com 2243628 (31 Aug 2026), fetched: dual charging ports for side choice/peripherals; no aggregation mentioned.
 - notebookcheck.net ROG Flux dock article (announced 24 Aug 2026, updated 5 Oct 2026), fetched: 260 W total, Priority Mode 140 W to main device, Dual Laptop Mode 2x100 W.
+
+## Round 240 (B4 third pass)
+- grouper.ieee.org stds-802-lmsc msg00822 (2 Feb 2026, 802.15 WG chair), fetched: LB227 recirculation closed 8 Jan 2026 at 91.89%; SA ballot of P802.15.4ab-D04 to be initiated; RevCom package posted. No approval or publication date.

@@ -286,3 +286,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r238 R1-R7: checked against Francis's Dec 16 reliability rule (no perf/efficiency/area cost; twins only at choke points). R8 row-hammer must be base-die counters with ~0 runtime cost (PRACtical precedent). Open for Francis: is the HWTD root a choke point (lockstep R5)? No re-rank.
 
 - r239 PW1: no shipping two-input laptop; ASUS ROG Flux dock (Aug 2026) = lineage for dock power budget/Priority Mode. Reliability-rule compliant. No re-rank. Summary r237-239 at round239/266.
+
+- r240 B4: 802.15.4ab D04 in SA ballot since Feb 2026; U1 silicon 4ab-ready to D04, ships 4z + FiRa. No re-rank.

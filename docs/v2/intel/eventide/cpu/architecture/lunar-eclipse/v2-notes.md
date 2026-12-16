@@ -230,15 +230,15 @@ V1 check: no Umbra, Penumbra, slack-based steering, or split register file appea
 ### What it is
 
 1. **Two lane clusters, each with its own scheduler and queue, both issuing every cycle.** Umbra is a few fast lanes. Penumbra is wide lanes, running near Vmin on their own regulator island. A cross-cluster bypass costs one extra cycle. Precedent for a cross-cluster bypass penalty: the Alpha 21264 integer clusters and the AMD Bulldozer integer clusters (from memory; not re-checked).
-2. **Steering by slack, not only by critical or non-critical.** An instruction with one cycle or more of slack goes to penumbra. Precedent: Fields, Bodík and Hill, "Slack: Maximizing Performance Under Technological Constraints," ISCA 2002, confirmed by its ISCA 2002 listing. The criticality precedent is Fields et al. ISCA 2001 (from memory; not re-checked).
+2. **Steering by slack, not only by critical or non-critical.** An instruction with one cycle or more of slack goes to penumbra. Precedent: Fields, Bodík and Hill, "Slack: Maximizing Performance Under Technological Constraints," ISCA 2002 (confirmed from its ISCA 2002 listing). The earlier criticality-prediction paper by the same group is from memory and not re-checked; its year is not used in any claim here.
 3. **Split register files.** A small hot register file sits on umbra; a larger, slower one sits on penumbra.
-4. **Umbra owns the load path from L0; penumbra uses L1.** See the conflict below.
+4. **Umbra owns the L0 load path; penumbra uses L1.** On Lunar Eclipse the L0 target is 0.5 ns: single-cycle up to 2 GHz, about 3 cycles at the 4.8 GHz turbo (Francis, decided; round 4).
 5. **HWTD sets the umbra-to-penumbra ratio, live.** At the lowest operating points umbra is gated and penumbra carries all work. Under heavy instruction-level parallelism, HWTD can raise a penumbra island's voltage so it acts as extra umbra lanes. The ratio is HWTD's decision from its telemetry and AFFINITY instructions. Nothing here is envelope-gated.
 6. **Estimate (coordinator, not measured):** about 25 to 35% lower energy per instruction at equal performance on Lunar Eclipse.
 
-### Conflict to resolve before any card
+### Ruling (coordinator, Dec 16)
 
-- Point 4 says umbra owns the single-cycle L0 load path. The decided Lunar Eclipse L0 target is 0.5 ns, one cycle up to 2 GHz and about 3 cycles at the 4.8 GHz turbo (this document, round 3). A single-cycle L0 load on umbra at 4.8 GHz contradicts that target. Either point 4 means the L0 load takes the umbra path in about 3 cycles, or the L0 target changes. Decision needed.
+The conflict is resolved in favour of the 0.5 ns L0 target. Umbra owns the L0 load path, which is about 3 cycles at 4.8 GHz, not a single cycle. The single-cycle figure applies only up to 2 GHz.
 
 ### Open checks
 

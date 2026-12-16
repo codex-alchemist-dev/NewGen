@@ -58,7 +58,7 @@ Francis approved the FOveros 2.0 items below. Items are listed with their origin
 | N2 | SoRT: four SoRT dies as two 2-high stacks on the 18 mm² Klangkerne base (V1 has one 7.2 mm² die). Two 7.2 mm² footprints (14.4 mm²) fit the 18 mm² base (CALC). Stack height is about 80 µm per stack (coordinator estimate, not measured: two 38 µm dies plus a hybrid-bond layer) | Francis | Dec 16 | Coordinator relay |
 | N3 | Naming: the copper Klangkerne bond ("Foveros 2.0 hybrid bond", ASSI 2.0 in V1) and the copper cross-die bond are plain copper Foveros. FOveros 2.0 is the photonic fabric only | Francis | Dec 16 | Coordinator relay |
 
-| N4 | FOveros 2.0 rings are athermal, with non-volatile trim and no heater power. Basis (overnight research): heaters alone push the 2 kW package to about 118 °C, over V1's 105 °C Tj max. With athermal rings plus NV trim, the 10 fJ/bit ledger closes at about 8.3 fJ, provided the QD comb holds about 30% wall-plug efficiency near 100 °C. Precedent to verify and cite: athermal rings with negative-thermo-optic TiO2 cladding (Kishore et al., Columbia, 2013); non-volatile phase-change trim (GST on silicon, Zheng et al., Stanford, 2018) | Francis (card) | Dec 16 | Coordinator relay |
+| N4 | FOveros 2.0 rings are athermal, with non-volatile trim and no heater power. Basis (overnight research): heaters alone push the 2 kW package to about 118 °C, over V1's 105 °C Tj max. With athermal rings plus NV trim, the 10 fJ/bit ledger closes at about 8.3 fJ, provided the QD comb holds about 30% wall-plug efficiency near 100 °C. Precedent to verify and cite: athermal rings with negative-thermo-optic TiO2 cladding (Kishore et al., Columbia, 2013); non-volatile GST trim at 1310 nm (Nature Communications 2025, DOI 10.1038/s41467-025-64126-2; measured on a silicon microring: 0.42 nm resonance shift between GST states at 1310 nm, 2.73 dB insertion loss in the amorphous state, cryogenic sub-4 K demonstration). Writing GST needs heating pulses (crystallise near 423 K, melt near 923 K): holding power is zero, write energy is not. Zheng et al. (Stanford, 2018) was checked and rejected for this use: C-band only, and crystalline-state loss about 7.6 dB/µm | Francis (card) | Dec 16 | Coordinator relay |
 
 ## Awaiting Francis
 
@@ -73,7 +73,7 @@ Coordinator decisions on Dec 16: the shared microcomb is a parked path to 10 fJ/
 - Receiverless landing numbers, pass-through loss budget, and circuit set-up time: not measured.
 - Proposed items not yet in the roster: see PROPOSED-TECHNOLOGIES.md.
 - QD comb wall-plug (open, decides the ledger): overnight research puts the 10 fJ/bit ledger at about 8.3 fJ with athermal rings (N4), provided the QD comb holds about 30% wall-plug at 90–100 °C. Otherwise it is about 11 fJ/bit. The 10 fJ/bit target (D4) stays the V2 target until that result is in.
-- Precedent checks (Dec 16). Search results gave titles and abstracts only; the full papers were not read. GST trim has an absorption and insertion-loss cost at 1310 nm that has not been checked here.
+- Precedent checks (Dec 16). Verified: the Nature Communications 2025 GST trim paper (1310 nm, measured numbers above). Not verified: the TiO2-clad athermal ring precedent (Columbia, 2013), checked from its abstract only. Not verified: loss and resonance behaviour of GST near 100 °C; the 2025 demo is cryogenic.
 
 ## Not decided here
 

@@ -175,4 +175,4 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 ## Dec 17 ~00:08 PH: Arc E- cut-tile names (Francis card, relayed by coordinator)
 
-- **E1070 = the 176-core cut E1080 tile (U5-555HX); E1060 = the 150-core cut E1080 tile (U3-535HX).** Replaces the coordinator's interim E960/E880 names. Recorded in `gpu/architecture/elementalist/clocks.md`, `sku-pass.md`, `die-plan.md`, `perf-compare.md`. Exact wording: not recorded in the relay.
+- **E1070 = the 176-core cut E1080 tile (U5-555HX); E1060 = the 150-core cut E1080 tile (U3-535HX).** Replaces the coordinator's interim E960/E880 names. Recorded in `gpu/architecture/elementalist/clocks.md`, `sku-pass.md`, `die-plan.md`, `perf-compare.md`. Card: "Name the two cut-down E1080 parts E1070 and E1060?" Francis chose "E1070 and E1060".

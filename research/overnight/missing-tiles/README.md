@@ -673,3 +673,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 281 (freshness pass, A2)
 - Nothing newer than r236's ISH precedent; the Core Series 3 ISH lists an I3C controller, and Linux ISH firmware ships for Dell/HP Panther Lake laptops. Unchanged at rank 12. See round281/314-FRESH-A2.md.
+
+## Round 282 (freshness pass, A9)
+- Nothing newer than the Mar 2026 MacBook Neo exclave-indicator coverage. A9 unchanged at rank 13. See round282/315-FRESH-A9.md.

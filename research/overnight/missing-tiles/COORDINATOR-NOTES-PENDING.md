@@ -371,3 +371,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r280: freshness pass ranks 11-20 started. G1: u-blox F11 (Jul 2026, ~7 mW, Selective L5) as supporting source; unchanged.
 
 - r281: A2 freshness: unchanged (Core Series 3 ISH has I3C; Linux ISH firmware on Dell/HP Panther Lake).
+
+- r282: A9 freshness: nothing newer than Mar 2026; unchanged.

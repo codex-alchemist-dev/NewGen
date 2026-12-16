@@ -329,3 +329,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r259 reconcile 11-15: no re-scores. D1 rides kept display-tile XeLL scheduler (power side); A9 on kept display-tile overlay planes; A2 platform sensors distinct from Island Sense Mesh.
 
 - r260: PH1-Z (ZAM sleep refresh) mostly covered by Francis's kept 06E-M long-retention + active power-down (FRANCIS-DECISIONS l.24). Remaining TCSR + 06E periphery-floor gating is a note for the ZAM V2 topic; re-scored to rank 29. P1 memory integrity/anti-replay needs area -> Francis question under the zero-cost security rule.
+
+- r261: no re-scores. Francis questions under the zero-cost security rule now: P1, P2, ST4+ST5. ST1b = kept Elementalist decompressor IP reused on Druid-only SKUs.

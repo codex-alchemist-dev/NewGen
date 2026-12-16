@@ -609,3 +609,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 
 ## Round 260 (reconciliation ranks 16-20)
 - PH1-Z re-scored (impact 3.0->2.0, rank 20->29): Francis already kept 06E-M ZAM long retention + active power-down; only temp-compensated SR and periphery-floor gating remain. P1 needs area, so it is a Francis question. AUD2, C10, CAM3-4 touch nothing kept. Top 10 unchanged. See round260/293-RECONCILE-r16-20.md.
+
+## Round 261 (reconciliation ST3, P2, PH2, PH3+TH3, ST1b)
+- No re-scores. P2 needs area, so it is a Francis question. PH2 now signs with the approved 14A-E TPM 2.0 v1.85 PQC keys. ST1b stays new because the kept decompressor lives only on Elementalist tiles. Top 10 unchanged. See round261/294-RECONCILE-r21-25.md.

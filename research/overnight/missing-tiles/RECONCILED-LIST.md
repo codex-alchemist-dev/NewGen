@@ -24,3 +24,8 @@ Research only. Not V2. One row per item, in rank order. "Kept" = Francis decisio
 | 18 | C10=tile-tech I2 | None (Island Sense Mesh is on-die only) | Whole item | none |
 | 19 | CAM3-4 | None | Whole item | none |
 | 20 | PH1-Z | Kept 06E-M ZAM long-retention (>=10x JEDEC) + active power-down | Temp-compensated SR + periphery-floor gating; note for ZAM V2 topic | impact 3.0->2.0, rank 20->29 |
+| 21 | ST3 | Idle <1 W; ZAM 06E-M retention + power-down | Whole item (energy reserve for image write-out) | none |
+| 22 | P2 | Zero-cost security rule; V1 Windows Hello root | Whole item; needs area -> Francis question | none |
+| 23 | PH2 | V1 Boot Guard/Secure Boot; approved 14A-E TPM 2.0 v1.85 PQC | Inline storage hashing feeding the kept chain | none |
+| 24 | PH3+TH3 | Island Sense Mesh (die); HWTD Tj 105 C | Chassis skin sensors + skin model in HWTD | none |
+| 25 | ST1b | Kept Elementalist game-compression engine | Same engine IP on Druid-only SKUs | none |

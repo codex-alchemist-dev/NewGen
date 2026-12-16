@@ -295,3 +295,27 @@ performance
 
 - Where the knee falls, in watts and in performance: needs the node voltage ceiling and floor, and a simulation.
 - Whether the stage-2 marginal performance per watt stays above the UHP, DP and SPE marginal at all-core maximum. The coordinator's argument is physics, not measured; it needs the X9 power envelope to test.
+
+## ISA baseline: APX and AVX10.2 on every Eventide core (decided, Francis, Dec 16 evening)
+
+Decision: every Eventide core gets the Nova Lake ISA baseline: APX and AVX10.2, with 512-bit vectors. This supersedes the V1 Lunar ISA list where they conflict, and X2 (APX on Lunar) moves from proposed to decided.
+
+Public basis: Intel confirmed AVX10.2 and APX for Nova Lake (TechPowerUp, Nov 13, 2025, https://www.techpowerup.com/342881/intel-officially-confirms-avx10-2-and-apx-support-in-nova-lake). TechPowerUp reported AVX-512 on both P-cores and E-cores (July 7, 2026, https://www.techpowerup.com/350572/intel-nova-lake-to-feature-avx-512-on-both-p-cores-and-e-cores). The headlines were checked by search; the articles' bodies were not read.
+
+### V1 override, stated plainly
+
+- V1 Lunar Eclipse page: "AVX-512 is not present on the UHE core. This is an explicit 06E efficiency tradeoff." The ISA line strikes AVX-512 ("Strikethrough = not available on UHE tier. AVX-512 excluded — 06E efficiency tradeoff.").
+- V1 Lunar also says: "When a workload genuinely requires AVX-512 ... the Thread Director will route it to UHP, DP, or SPE cores." That routing is superseded for Lunar by the baseline below.
+- V1 Darkmont page strikes AVX-512 too. The Darkmont V2 notes already list the same question as open (P6, AVX10 at 256-bit only). This decision should be read across to Darkmont by the coordinator.
+- AMX stays absent on Lunar (V1). The baseline lists APX and AVX10.2 only.
+
+### What Lunar gets
+
+- **APX (decided, was X2).** 32 general-purpose registers, as in the Intel APX article. Prototype figures (about 10% fewer loads, more than 20% fewer stores, about 10% fewer instructions on SPEC CPU2017 Integer) are the only sourced figures; the power claim is qualitative. The ledger's row D moves from "unverified ISA" to decided baseline; its multiplier range (1.00 to 1.11) is unchanged.
+- **AVX10.2, 512-bit (decided).** Coordinator ruling: 512-bit operations run double-pumped on the 256-bit penumbra lanes. Each 512-bit op takes two cycles on those lanes. Cost is per-op latency and throughput at 512 bits, not extra 512-bit silicon. V1's argument for leaving AVX-512 out of Lunar was idle leakage through large datapaths; a double-pumped datapath is the answer to that.
+
+### Points to settle
+
+1. **Double-pump on Lunar vs full width on Venusmont.** Francis decided full-width AVX-512 on Venusmont and dropped the double-pump there (Venusmont notes, T1 dropped). The coordinator's Lunar ruling is double-pumped. These are different cores with different tradeoffs, but the reason should be stated in the record. Francis to confirm.
+2. **Performance on 512-bit code.** Two cycles per 512-bit op halves that code's throughput on Lunar. This is the stated cost; no simulation yet.
+3. **Darkmont.** The same baseline question applies to the LPE core and is not decided here.

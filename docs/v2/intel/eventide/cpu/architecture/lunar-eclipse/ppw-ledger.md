@@ -19,7 +19,7 @@ Ranges are for the item alone. Multipliers are only multiplied together where th
 | A | Umbra/Penumbra execution | Kept | Energy per instruction −25 to −35% at equal performance | 1.33 to 1.54 | Coordinator | Yes |
 | B | Both-Edge Clocking (on top of resonant mesh) | Decided | Core dynamic power −8 to −12% | 1.09 to 1.14 | Coordinator | Yes |
 | C | X1 decode-once persistent µOP store | Proposed | Decoder share on hot code; capped at 3 to 10% of package power | 1.00 to 1.11 (hot-code fraction not sized) | Hirki et al. (Haswell decode share), Chips and Cheese (Zen 2 cross-check) | Bound only |
-| D | APX, 32 GPRs (if Eventide ISA includes it) | Proposed, unverified ISA | About 10% fewer instructions, fewer loads and stores on SPEC CPU2017 Int prototype | 1.00 to 1.11 | Intel APX article | Prototype figure, applicability unverified |
+| D | APX, 32 GPRs (decided Eventide baseline, Dec 16) | Decided | About 10% fewer instructions, fewer loads and stores on SPEC CPU2017 Int prototype | 1.00 to 1.11 | Intel APX article | Prototype figure, applicability unverified |
 | E | Ahead branch prediction | Kept (V1-era decision) | +4.4% IPC at about 1.5× energy per prediction (ISCA 2025). Net perf/W = 1.044 / (1 + 0.5 × f), f = prediction share of core energy, not sized | 1.00 to 1.04 | ISCA 2025 (via Elementalist thread) | f unknown |
 | F | Load address and value prediction, HWTD-gated threshold (P11) | Kept, P11 proposed | Gate removes wrong-prediction flush energy at low confidence | Not sized | None sourced | Yes |
 | G | Memory renaming | Kept | Store-to-load forwarding at rename; fewer load-port accesses | Not sized | AMD Zen 2+ (no figure) | Yes |

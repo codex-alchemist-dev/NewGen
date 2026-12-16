@@ -122,3 +122,6 @@ Killer: ADC 26 mW/chain; download ~1.27 W (RX 0.62); 5 Gbps upload 3.4 W plain -
 
 ## C95 (round 37) IPU/BionzXR/MFX limits
 BionzXR 8K240 7.96 Gpx/s at 18 W = 2.26 nJ/px (holds); ref traffic 119 GB/s = 1.15 W ZAM -> 0.1 W Kache. IPU 13.4 Gpx/s at 8.5 W = 0.63 nJ/px (holds). MFX 8K120 0.15-0.30 nJ/px (0.6 W end at best-in-class). IPU->BionzXR 119 Gbps: 1.2 mW photonic vs ~119 mW copper.
+
+## C96 (round 38) NPU limits
+HNPU 32/22.5/15 TOPS/W (INT2/4/8 at 8 W). LPNPU 63 TOPS/W vs CIM 36-89 (holds). 13B 128k decode from ZAM: MHA FP16 KV 1,093 mJ/token (~22 W at 20 tok/s); GQA-8 INT4 KV 114 mJ (2.3 W). XeSS 48 MB vs 32 MB scratchpad: 16 MB overflow 37 mW ZAM / 3 mW Kache. Kache residency asks (R34-R38) ~1-1.5 GB peak docked.

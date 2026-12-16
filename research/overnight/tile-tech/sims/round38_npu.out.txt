@@ -1,0 +1,11 @@
+HNPU efficiency (V1 ladder at ~8 W sustained): INT2 32, INT4 22.5, INT8 15.0 TOPS/W
+13B MHA FP16 KV    ctx   32k: KV   26.8 GB; read/token   33.3 GB ->    320 mJ/token from ZAM; at 1 TB/s  30.0 tok/s
+13B MHA FP16 KV    ctx  128k: KV  107.4 GB; read/token  113.9 GB ->   1093 mJ/token from ZAM; at 1 TB/s   8.8 tok/s
+13B GQA-8 FP16 KV  ctx   32k: KV    5.4 GB; read/token   11.9 GB ->    114 mJ/token from ZAM; at 1 TB/s  84.3 tok/s
+13B GQA-8 FP16 KV  ctx  128k: KV   21.5 GB; read/token   28.0 GB ->    269 mJ/token from ZAM; at 1 TB/s  35.7 tok/s
+13B GQA-8 INT4 KV  ctx   32k: KV    1.3 GB; read/token    7.8 GB ->     75 mJ/token from ZAM; at 1 TB/s 127.5 tok/s
+13B GQA-8 INT4 KV  ctx  128k: KV    5.4 GB; read/token   11.9 GB ->    114 mJ/token from ZAM; at 1 TB/s  84.3 tok/s
+
+XeSS on HNPU: V1 model 32-48 MB INT2 'SRAM resident' vs 32 MB scratchpad -> up to 16 MB over
+  overflow 16 MB streamed per frame at 240 fps from ZAM: 37 mW; from Kache SRAM: 3 mW
+LPNPU: 88 TOPS / 1.4 W = 63 TOPS/W (digital SRAM CIM 36-89 TOPS/W INT8 published -> N1 route holds)

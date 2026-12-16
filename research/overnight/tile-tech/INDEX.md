@@ -78,6 +78,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 37 IPU/BionzXR/MFX** (dossiers/R37-round37.md, C95): all V1 media figures hold on pJ/px. Tightest: MFX 0.6 W at 8K120 (best real decoders); R37-2 decodes straight into R36-1's compressed scan-out format to keep it. R37-1 puts BionzXR reference frames in Kache, compressed (1.15 -> 0.1 W). Wording flag: V1's IPU-BionzXR "direct copper" link is FOveros 2.0 under the kept all-photonic rule.
 
+**Round 38 NPUs** (dossiers/R38-round38.md, C96): TOPS/W figures hold (LPNPU 63 within published CIM). The limit is V1's 13B "full context" on a 6-8 W HNPU: KV traffic at 128k is ~22 W with full-head FP16 KV, 2.3 W with GQA + INT4 KV. R38-1 shares XMX5's kept KV page format with the HNPU; R38-2 pins XeSS weights over the 32 MB scratchpad in Kache (V1 says 32-48 MB). Kache residency asks from R34-R38 total ~1-1.5 GB docked.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

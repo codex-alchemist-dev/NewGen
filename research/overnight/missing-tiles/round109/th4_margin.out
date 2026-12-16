@@ -1,0 +1,12 @@
+room 35 dBA, tonal margin 0 dB: allowance + 5.0 dB -> rpm x1.26, heat removal +  20 %
+room 35 dBA, tonal margin 3 dB: allowance + 2.0 dB -> rpm x1.10, heat removal +   8 %
+room 35 dBA, tonal margin 6 dB: allowance + 0.0 dB -> rpm x1.00, heat removal +   0 %
+room 40 dBA, tonal margin 0 dB: allowance +10.0 dB -> rpm x1.58, heat removal +  45 %
+room 40 dBA, tonal margin 3 dB: allowance + 7.0 dB -> rpm x1.38, heat removal +  29 %
+room 40 dBA, tonal margin 6 dB: allowance + 4.0 dB -> rpm x1.20, heat removal +  16 %
+room 45 dBA, tonal margin 0 dB: allowance +15.0 dB -> rpm x2.00, heat removal +  74 %
+room 45 dBA, tonal margin 3 dB: allowance +12.0 dB -> rpm x1.74, heat removal +  56 %
+room 45 dBA, tonal margin 6 dB: allowance + 9.0 dB -> rpm x1.51, heat removal +  39 %
+room 50 dBA, tonal margin 0 dB: allowance +20.0 dB -> rpm x2.51, heat removal + 109 %
+room 50 dBA, tonal margin 3 dB: allowance +17.0 dB -> rpm x2.19, heat removal +  87 %
+room 50 dBA, tonal margin 6 dB: allowance +14.0 dB -> rpm x1.91, heat removal +  67 %

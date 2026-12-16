@@ -563,3 +563,6 @@ Qualcomm XPAN grounds the 96/24 lossless Wi-Fi headset link. Sub-2 ms stays S (n
 
 ## Round 108: A9 assumption audit
 V1 has no camera privacy gate (its privacy line is SONAR "no camera"). Apple MacBook Neo indicator and Windows ESS ground A9. The PSE camera claim is downgraded (not confirmed). New dependency: a PSM-owned indicator overlay. Confidence 0.9 kept. round108/113-A9-ASSUMPTION-AUDIT.md
+
+## Round 109: TH4 assumption audit
+The core idea is prior art (HP 2019 patent and older), so TH4 is grounded but not novel. A tonality margin cuts the 40 dBA gain to +16-29 %. Needs a fan-aware noise estimate. Confidence 0.8 -> 0.85, value 2.12, order unchanged. round109/114-TH4-ASSUMPTION-AUDIT.md

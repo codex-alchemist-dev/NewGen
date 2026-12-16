@@ -39,3 +39,5 @@ This is research only, not V2. Francis decides every item. The numbers come from
 - **The biggest real gap is TH2.** Nothing in V1 watches the thermal path itself (TIM, VC, dock contact). The sensors V1 already has can measure it from ordinary power steps, and the same method gates the 2 kW dock ramp.
 - **The most inventive item is TH4.** It uses GNA's existing "acoustic context" to let the fan hide under room noise, which gives up to ~45 % more cooling in a normal room while the fan stays masked by the room (A).
 - **Area:** TH1, TH2 and TH4 are HWTD/GNA firmware plus tiny logic. TH3 and TH5 ride the A2 front-end. No new tile.
+
+> **Update (round 109):** The core idea is prior art (HP US 11,720,154 B2, 2019, and older patents), so TH4 is grounded but no longer "the most inventive". With a 3-6 dB tonality margin, the 40 dBA gain is +16-29 %, not +45 %. Also needs a fan-aware noise estimate. See round109/114.

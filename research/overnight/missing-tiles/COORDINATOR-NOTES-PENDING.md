@@ -11,3 +11,6 @@ XB6 audit (TH1 skipped: owned by tile-tech T4). Qualcomm XPAN (Snapdragon S7 Pro
 
 ## Round 108
 A9 camera privacy audit. V1 has no camera gate or indicator; its privacy line is SONAR's "no camera". A9 is complementary to P2 (P2 covers biometric matching, A9 every frame). It is grounded by the Apple MacBook Neo indicator ("even with root or kernel privileges", exclave blit) and Windows Hello ESS (isolated camera pathway into VBS). Round 1's "Lunar Lake PSE camera/ISP security" precedent is not confirmed by sources and is downgraded to A. New dependency: a PSM-owned indicator overlay plane in the display path. Confidence 0.9 kept, no re-rank.
+
+## Round 109
+TH4 audit. V1 has "fans audible", "thermal silence" and GNA "Acoustic Context Awareness", but no fan control tied to room noise, so TH4 stays N. However, the core idea is prior art: HP US 11,720,154 B2 (2019) uses a mic to measure ambient noise and allows more fan noise in loud rooms, and older patents exist. Round 12's "most inventive" label is withdrawn. NewGen's additions are GNA scene classes, a fan-aware estimate, a tonality margin, AFFINITY dBA budgets, pre-spin and the dock. The 40 dBA gain drops from +45 % to +16-29 % with a 3-6 dB tonal margin. Confidence 0.8 -> 0.85, impact kept, value 2.12, order unchanged.

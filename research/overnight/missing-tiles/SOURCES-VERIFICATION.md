@@ -193,3 +193,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Apple Platform Security, MacBook Neo camera indicator. Verified via Daring Fireball's quotation of the guide (fetched).
 - Microsoft Learn, Windows Hello ESS: isolated camera-to-VBS pathway. Verified (fetched).
 - Intel PSE: LinuxSecurity says Core Ultra Series 2, isolation, no camera mention (fetched). The Intel blog redirected to search (not read). Round 1's "camera/ISP security" claim is DOWNGRADED to A.
+
+## Round 109 (TH4 audit)
+- Google Patents US11720154B2 (HP, 2019): ambient-noise microphone, more fan noise allowed in louder rooms. Fetched (description only).
+- US 9,311,909 / 8,295,504 / 6,591,198: titles from search, not read.
+- ECMA-74 / ECMA-418: titles only.

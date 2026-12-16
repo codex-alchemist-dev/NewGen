@@ -21,7 +21,7 @@ rows=[
 ("R1-R7","RAS bundle (poison, patrol scrub, chipkill ZAM, lockstep HWTD root, FOveros retry/sparing, Kache ECC)","r6",3.5,3,1.5,0.9),
 ("DBG1","Cross-tile trace hub with global FOveros timestamp; Jank Ledger trigger, selective capture","r13,r69,r105",3.0,6,1.0,0.9),  # r78: impact 2.5->3.0 (Jank Ledger trigger gives ~7 frames of pre-trigger trace); r105: needs a rate-sized 64-192 MB ring or ZAM spill at real PT rates, impact kept
 ("P1","PSM memory integrity + anti-replay","r5",2.5,6,1.0,0.8),
-("TH4","Ambient-masked fan control via GNA","r12",2.5,3,0.5,0.8),
+("TH4","Ambient-masked fan control via GNA","r12",2.5,3,0.5,0.85),  # r109: 0.8->0.85 (prior art: HP US11720154B2 et al.; tonal margin cuts 40 dBA gain to +16-29 %)
 ("PW1","Dual-EPR input aggregation","r11",2.5,3,1.0,0.9),
 ("PW3+PW4","Charge-aware AFFINITY + bypass charging","r11",2.5,3,1.0,0.9),
 ("PH3+TH3","Skin-temperature limits and predictive skin throttle","r7,r12",2.5,4,1.0,0.8),

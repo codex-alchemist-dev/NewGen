@@ -59,7 +59,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 11 | G1 | Dual-frequency GNSS (batched via A2; prerequisite for tile-tech W2 NTN) | r1,r9,r31 | 3.0 | 5 | 1.0 | 0.9 | 2.25 | N |
 | 12 | A2 | Sensor I/O + batching front-end feeding GNA (incl. skin, hinge, free-fall inputs) | r1,r7,r12 | 3.0 | 5 | 1.0 | 0.9 | 2.25 | E |
 | 13 | A9 | Camera privacy engine | r1 | 1.2 | 6 | 0.5 | 0.9 | 2.16 | N |
-| 14 | TH4 | Ambient-masked fan control via GNA | r12 | 2.5 | 3 | 0.5 | 0.8 | 2.00 | N |
+| 14 | TH4 | Ambient-masked fan control via GNA | r12 | 2.5 | 3 | 0.5 | 0.85 | 2.12 | N |
 | 15 | P1 | PSM memory integrity + anti-replay | r5 | 2.5 | 6 | 1.0 | 0.8 | 2.00 | E |
 | 16 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | r8,r14 | 1.5 | 4 | 0.5 | 0.95 | 1.90 | N |
 | 17 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | r24 | 2.0 | 4 | 0.5 | 0.7 | 1.87 | E |
@@ -140,9 +140,9 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 29 | PW1 | Dual-EPR input aggregation | 1.12 |
 | 30 | A9 | Camera privacy engine | 1.08 |
 | 31 | P3 | HNPU partitions as HWTD-schedulable cores | 1.07 |
-| 32 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | 1.05 |
-| 33 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | 1.00 |
-| 34 | TH4 | Ambient-masked fan control via GNA | 1.00 |
+| 32 | TH4 | Ambient-masked fan control via GNA | 1.06 |
+| 33 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | 1.05 |
+| 34 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | 1.00 |
 | 35 | AUD2(+XB5) | Speaker-protection DSP (wH105 page credits Klangkerne with it) | 0.95 |
 | 36 | PH1 | Phone-tier budget inside V1 Connected Standby | 0.93 |
 | 37 | D1 | Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD) | 0.93 |

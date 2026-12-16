@@ -21,10 +21,10 @@ Ranks 27-32 include three items already handled: ST1b, C9 (merged into tile-tech
 - **XB4 needs a fatter camera link.** The α0 RAW is "16-bit native per channel (96-bit raw)", so it is 6× a Bayer stream.
   - 24 MP at 30 fps: 1.44 → 8.6 GB/s.
   - 61 MP at 30 fps: 22 GB/s.
-  - 201 MP at 5 fps: 12 GB/s.
+  - 201 MP burst at 5 fps: 12 GB/s.
   - V1's USB 3.2 tunnel carries ~2.5 GB/s, and tile-tech I1's TB5 PCIe tunnel ~8 GB/s (A). Neither carries Hexa video.
   - So XB4 needs **CAM1-class in-chassis ports** (for an internal Hexa sensor) or a **TB6-class PCIe tunnel** to the α0 (V1 TB6 is 160-240 Gbps, i.e. 20-30 GB/s).
-  - Stills at 201 MP fit I1 (12 GB per second of burst against ~8 GB/s, so ~1.5 s per frame). Video does not.
+  - Stills fit: one 201 MP Hexa frame is 201 M × 12 B = 2.41 GB, so ~0.3 s over I1 (~8 GB/s) and ~1 s even over V1's USB tunnel (~2.5 GB/s). Video does not fit. (Corrected: an earlier draft said ~1.5 s.)
   - XB4 is therefore read together with CAM1 and tile-tech I1.
 - **C1 + K2 + K6:**
   - A Kache Lane quota (K2) reserves KV capacity, so a GPU frame burst can't evict a running LLM's hot KV.

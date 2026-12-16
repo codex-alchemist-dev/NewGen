@@ -55,7 +55,7 @@ Named V1 points: X9-599HKX 4 GB; I9-597T 4 GB; U3-534H 2 GB; C3-534H 0.5 GB.
 
 Decided (Francis, Dec 17 03:33 PH, card): X9 Kache Kore = 16 GB. It is an SRAM hot tier plus IGZO tiers, with a third thin 06E tier if IGZO density lands below 4×.
 
-Proposed, awaiting Francis: per-family and per-SKU sizes scaled from X9 (4× the V1 size). See `SIZES-PROPOSAL.md`.
+Decided (Francis, Dec 17 2026, card): every family is 4× its V1 size, capped so that no non-X9 SKU reaches 16 GB (non-X9 tops out at 12 GB). Per-SKU table in `SIZES-PROPOSAL.md`.
 
 ## 5. Technologies
 

@@ -40,6 +40,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
 
+## Dec 16 19:33 PH: post-lock change to 04A and 06E low-voltage domains (Francis-approved on a card, relayed by coordinator 11:33 UTC)
+
+- **Per-island on-package regulators, plus thick backside rails as margin.** Based on the Intel C2VR (>90% efficiency, 10 A/mm², foundry power-delivery white paper, Aug 2026, p. 7). IR droop recomputed in nodes/06E/ELECTRICAL.md §7b: the droop path runs regulator to island only.
+
 ## Dec 16 19:08 PH: post-lock change to 06E (Francis-approved on a card, relayed by coordinator 11:08 UTC)
 
 - **Vmin Ladder.** Hot arrays on the 0.2 V assist cells step 0.20, 0.25, 0.30 V per island, chosen by Island Sense Mesh variation sensors. Large arrays stay on the 0.45 V rail. Logged in nodes/06E/DECISIONS.md and nodes/06E/LOW-VOLTAGE-0.2V.md.

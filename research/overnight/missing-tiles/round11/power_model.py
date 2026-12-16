@@ -3,8 +3,8 @@ print("== X9 laptop on one USB-C EPR input (240 W max, G: USB PD 3.1+) ==")
 pkg=176; vr=0.90; plat=25; epr=240   # V1 Performance 176 W; A: VR eff, platform rest
 sys=pkg/vr+plat; head=epr-sys
 print(f"Performance: package {pkg} W -> system ~{sys:.0f} W; EPR headroom for charging {head:.0f} W")
-wh=99
-print(f"99 Wh pack at {head:.0f} W: ~{wh/head:.1f} h (CC-equivalent) -> charging effectively pauses under Performance")
+wh=70   # V1 SKU/X9-599HKX "70 Wh representative pack" (r46 fix; was 99)
+print(f"{wh} Wh pack at {head:.0f} W: ~{wh/head:.1f} h (CC-equivalent) -> charging effectively pauses under Performance")
 print(f"2x EPR inputs (480 W): {480-sys:.0f} W free -> 1C ({wh} W) charge alongside full Performance")
 print()
 print("== Phone: charge + compute share one skin budget ==")

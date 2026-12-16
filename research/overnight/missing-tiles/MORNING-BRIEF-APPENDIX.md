@@ -298,3 +298,7 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 ## Round 45: morning set cost (round45/55-MORNING-SET-COST.md)
 - B1, A2, C7+MF4, TH2, A3+MF1, AUD1 and ST4+ST5 together: Atom ~3.4 mm² (2.3 % of V1 Atom silicon), X9 ~14 mm² (0.34 % of B6c), phone standby +0.05 mW, ~1.5 W active at 176 W.
 - The real asks are question 17 (ZAM ECC organisation) and an embedded NVM option on 14A-E (MRAM or HZO ferroelectric).
+
+## Round 46: standing-rules audit (round46/56-RULES-AUDIT.md)
+- No live proposal breaks a standing rule (never-gate ZAM, central Kache / locked B6c, no coolant or chiller, Puretone, node rule, scalability through cores, Druid, FOveros 2.0 spelling).
+- Two fixes, no verdict changes: PW1 now uses V1's 70 Wh X9 pack (was 99 Wh; ~3.6 h at 19 W); C5's "chilled-dock only" wording is replaced by the canon VC-fin dock.

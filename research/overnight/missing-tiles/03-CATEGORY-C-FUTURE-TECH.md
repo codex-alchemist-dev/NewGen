@@ -37,7 +37,7 @@ Same conventions as files 01-02 (G = grounded, S = speculative, sizes are estima
 **V1 hook:** the hub already calls ZAM "a near-memory solution combining compute logic with DRAM stacks on the FOveros 2.0 base tile". V1 named the compute logic but never said what it computes. This makes it concrete (an addition, not a correction).
 **Precedent (G):** Samsung HBM-PIM (Aquabolt-XL, 2021) and LPDDR5-PIM, SK hynix AiM (GDDR6-AiM, 2022), UPMEM DPUs; academic: Newton, AttAcc (PIM for attention, ASPLOS 2024).
 **Why:** single-batch LLM decode reads every weight once per token; at 70B INT4 that is ~35 GB per token. Fabric-side that costs bandwidth and FOveros energy; in-stack it costs only internal DRAM reads. Typical PIM gains 2-4× decode speed and 2-3× energy (AttAcc range).
-**Fit:** in ZAM base dies (DRAM-process logic, S), managed by ZAM controller; the Context Engine (C1) places KV in PIM-capable ZAM pages for attention. Thermal caveat: floorplan thread shows ZAM already runs hot (66-134 °C range in rounds); PIM adds heat, so duty-limited or chilled-dock only.
+**Fit:** in ZAM base dies (DRAM-process logic, S), managed by ZAM controller; the Context Engine (C1) places KV in PIM-capable ZAM pages for attention. Thermal caveat: floorplan thread shows ZAM already runs hot (66-134 °C range in rounds); PIM adds heat, so it is duty-limited and power-matched on the canon VC-fin dock (no chiller; r46 fix). C5 is now merged into tile-tech Z3 (r35).
 
 ## C6. GNSS (dual-frequency) + Satellite NTN messaging — RANK 11 overall (RANK 2 for Atom)
 **What:** a GNSS receiver baseband (GPS/Galileo/BeiDou/GLONASS/NavIC, L1+L5 dual-band) and 3GPP Rel-17/18 non-terrestrial-network support in the 5G modem (satellite SOS and texting).

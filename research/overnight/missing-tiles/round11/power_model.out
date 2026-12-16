@@ -1,7 +1,7 @@
 == X9 laptop on one USB-C EPR input (240 W max, G: USB PD 3.1+) ==
 Performance: package 176 W -> system ~221 W; EPR headroom for charging 19 W
-99 Wh pack at 19 W: ~5.1 h (CC-equivalent) -> charging effectively pauses under Performance
-2x EPR inputs (480 W): 259 W free -> 1C (99 W) charge alongside full Performance
+70 Wh pack at 19 W: ~3.6 h (CC-equivalent) -> charging effectively pauses under Performance
+2x EPR inputs (480 W): 259 W free -> 1C (70 W) charge alongside full Performance
 
 == Phone: charge + compute share one skin budget ==
 30 W charge: heat in phone ~1.1 W -> SoC can keep 3.9 W of the ~5.0 W skin budget

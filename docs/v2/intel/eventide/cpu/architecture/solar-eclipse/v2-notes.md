@@ -20,6 +20,7 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
 - **Cache sizes at V1 values (Francis, Dec 16).** L0 96 KB, L1 256 KB, L2 4 MB unchanged.
 - **L0 read path gets Frame-Time Lanes (Francis, Dec 17).** About 6% area on those paths. The L0 read is on the V8 burst path. Source: caches/l0/ROUND3.md, H2.
 - **Hot-trace store across taken branches, hot paths only (Francis, Dec 17).** Applies to UHP. Source: caches/l0/ROUND2.md, Q2.
+- **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
 ## Proposed: timing and power (awaiting coordinator physics check)
 
@@ -54,7 +55,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 ## L0 tie-ins and a physics flag
 
 - **Single-cycle L0 at 5 GHz is not single-cycle at 10 GHz.** The round-4 target is an L0 hit of 0.2 ns, which is one cycle at 5 GHz. At the 10 GHz V8 burst the same 0.2 ns is two cycles. The V8 burst L0 path is therefore two cycles, not one, and the Frame-Time Lanes item (H2) has to fit that two-cycle budget. Coordinator to confirm.
-- **Dual-path fetch (H4) is decided for DP only, on idle fetch slots.** It is not carried to UHP here. UHP has no idle fetch slots during the 10 GHz burst, so a UHP version would be a new proposal with a fetch-power cost. Not proposed in this file.
+- **Dual-path fetch (H4) is decided for UHP as well as DP.** Francis's card asked about both. It is HWTD-gated: it runs only on idle fetch slots, and stays off during bursts that have none. It is listed under Kept, not proposed.
 
 ## Physics numbers for the coordinator (estimates unless marked)
 

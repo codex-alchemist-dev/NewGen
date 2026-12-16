@@ -98,3 +98,16 @@ Kept item: load address and load value prediction, domain-isolated (unchanged). 
 - **Memory-bound detector (V2 addition to HWTD telemetry, not V1).** A per-core stall counter in the style of top-down memory-bound analysis, fed to HWTD. It fits the sensors-everywhere rule. The V1 page names no such counter.
 - **Precedent:** confidence-thresholded value prediction is the standard way predictors limit mispredict cost. Specific precedent for HWTD-set thresholds: none sourced; this is a Eventide design choice, not a precedent claim.
 
+
+## Round 3 (Dec 16, evening): proposals, checked against V1 and v2-docs
+
+V1 check: the V1 Lunar Eclipse page has no critical-path monitor, no clock stretch, and no ageing monitor (searched the page text for "critical", "stretch", "ageing", "monitor": no matches). The resonant mesh and multi-Vt ABB are the V1 clock and leakage items.
+
+- **P12. Critical-path monitors with clock stretch on LNEC clusters (extension of P7, not new).** Replica critical paths sit in each 3-wide decode cluster and report timing slack to HWTD. The clock stretches for a few cycles on a detected droop, instead of holding a static guardband. This is the Solar Eclipse P1 mechanism (solar-eclipse/v2-notes.md, P1) applied to LNEC's clusters. P7 above already lists clock stretch; P12 adds the monitor detail. Gain: guardband comes off the voltage floor. Cost: one replica monitor per cluster, small area; sensing cost is shared HWTD telemetry. Precedent: Solar Eclipse P1 cites adaptive clock stretching and droop monitors in server CPUs. Not simulated.
+- **P13. Ageing monitors feeding HWTD (core-level application of an approved node item).** The node decision already applies: ageing monitors on every island feed HWTD and the voltage ladder (nodes/04A/RELIABILITY.md; 06E RELIABILITY.md; FRANCIS-DECISIONS, Dec 16 19:46 PH). This item only asks that LNEC's clusters report through them. No new hardware is proposed here. Cost: zero beyond the approved sensors. Gain: Vmin tracking as the core ages, with no runtime derating. V1 has no ageing monitor on this core, so this is an addition at the core level.
+
+## L0 target for UHE (Francis decision, relayed by the coordinator, Dec 16)
+
+- **Target: L0 hit latency 0.5 ns.** One cycle up to 2 GHz. About 3 cycles at the 4.8 GHz turbo (0.5 ns × 4.8 GHz = 2.4 cycles, rounded up).
+- **Mechanisms that reach it**, from caches/l0/ (proposals in the L0 rounds, not all decided for UHE): banking (cluster-banked L0, Q1 in ROUND2); way prediction (Q3); low-swing bitlines (Q7 in ROUND2, extended by E3 in ROUND3); early tag match (S6 in ROUND4); drowsy ways under HWTD (E1 in ROUND3, retention floor 0.30 V on 06E); predictive bank wake (E2 in ROUND3, with round-1 bank sleep).
+- **Conflict to flag.** caches/l0/ROUND4.md sets a 0.2 ns, one-cycle-at-5-GHz target for UHP and DP and says UHE is exempt unless Francis says otherwise. The 0.5 ns UHE target is the coordinator's relayed decision and is not yet in the L0 docs. The L0 README also keeps the UHE L0 at V1's 48 KB. Recorded here as the UHE target; the L0 README should carry it too, to be confirmed by Francis.

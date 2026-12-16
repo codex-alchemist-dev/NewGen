@@ -400,3 +400,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r297: R1 unchanged (now rank 27). Rel-19 LP-WUS complements it; whether S1 gets an LP-WUS receiver is a possible Francis radio question.
 - r298: PH1-Z unchanged (rank 28), re-framed: extend kept Heat-Aware Refresh Ladder (IGZO, FRANCIS-DECISIONS l.82) to ZAM self-refresh + gate 06E periphery floor.
 - r299: C1 unchanged (rank 29). Software tiering precedent (Dynamo, LMCache); placement engine must respect kept Heat-Aware Refresh Ladder for dirty KV pages.
+- r300: XB4 unchanged. Ranks 21-30 freshness done (C9 dropped as kept, PH1-Z re-framed). HANDOFF merge line now marks C9 as kept.

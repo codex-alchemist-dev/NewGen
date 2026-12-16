@@ -42,7 +42,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
 - **Open:** IGZO tail width and Ea, and the LPDDR6/DDR6 metadata layout.
 
 ## Merged into tile-tech (10)
-- Whole items (7): C2 → P1, C10 → I2, C5 → Z3, TH1 → T4, XB1 → DS1/DS2, C9 → W1, C4 → IO3.
+- Whole items (7): C2 → P1, C10 → I2, C5 → Z3, TH1 → T4, XB1 → DS1/DS2, C9 → W1 (kept), C4 → IO3.
 - Partial merges (3): C6's NTN half → W2, CAM2 genlock → B3, ST1's P2P path → IO4.
 
 ## Fixes made overnight (no verdicts changed)

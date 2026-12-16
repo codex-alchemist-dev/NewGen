@@ -721,3 +721,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r298 (332-FRESH-PH1Z): Francis's kept Heat-Aware Refresh Ladder (IGZO/Kache, Dec 16) means PH1-Z's ZAM TCSR half is now an extension of a kept mechanism; periphery gating stays new. No re-score; rank 28.
 
 - r299 (333-FRESH-C1): kept XMX5 paged FP4 KV still has no eviction/tier placement; NVIDIA Dynamo + LMCache show multi-tier KV policy in software. New link: dirty KV pages must respect the kept Heat-Aware Refresh Ladder. No re-score; rank 29.
+
+- r300 (334-FRESH-XB4, 335 summary): XB4 unchanged (multispectral phone sensors still auxiliary). Ranks 21-30 pass done: 1 drop (C9, already kept), 1 re-frame (PH1-Z), 9 unchanged; top 10 unchanged. Next: kept-decision sweep over ranks 31-53 against Francis's Dec 16 post-lock decisions.

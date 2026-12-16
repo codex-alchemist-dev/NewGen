@@ -24,23 +24,24 @@ Definitions (Intel CPU-style, applied to Elementalist):
 - **Front-end domain**: command processor, geometry front end and raster setup, ~5-6 GHz on every SKU.
 - **Battery base** (separate row): guaranteed clock on battery / default power mode, ~80% of base.
 
-| SKU | Xe5 cores | Battery base | Base | Turbo (all-core) | Max Turbo | TVB | V8 burst |
+| SKU | Xe5 cores | Battery base | Base (docked) | Turbo (all-core) | Max Turbo | TVB | V8 burst |
 |---|---|---|---|---|---|---|---|
-| E1080 (per tile, x4) | 220 | 2.0 GHz | 2.5 GHz | 2.75 GHz | 4.0 GHz | 4.2 GHz | 6.2 GHz |
-| E770 | 48 | 2.6 GHz | 3.3 GHz | 3.6 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
-| E750 | 22 | 2.6 GHz | 3.2 GHz | 3.5 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
-| E580 | 18 | 2.5 GHz | 3.1 GHz | 3.45 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
-| E560 | 12 | 2.4 GHz | 3.0 GHz | 3.35 GHz | 3.75 GHz | 3.95 GHz | 6.0 GHz |
-| E390 | 10 | 2.3 GHz | 2.9 GHz | 3.2 GHz | 3.6 GHz | 3.8 GHz | 5.8 GHz |
-| E380 | 8 | 2.2 GHz | 2.8 GHz | 3.1 GHz | 3.5 GHz | 3.7 GHz | 5.6 GHz |
-| E310 | 6 | 2.1 GHz | 2.7 GHz | 3.0 GHz | 3.4 GHz | 3.6 GHz | 5.4 GHz |
-| E960 (cut E1080 tile) | 176 | see laptop table | 2.7 GHz | ~2.95 GHz | 3.8 GHz | 4.0 GHz | 5.8 GHz |
-| E880 (cut E1080 tile) | 150 | see laptop table | 2.8 GHz | ~3.05 GHz | 3.7 GHz | 3.9 GHz | 5.6 GHz |
+| E1080 (per tile, x4) | 220 | see envelope table | 2.5 GHz | 2.75 GHz | 4.0 GHz | 4.2 GHz | 6.2 GHz |
+| E770 | 48 | see envelope table | 3.3 GHz | 3.6 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
+| E750 | 22 | see envelope table | 3.2 GHz | 3.5 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
+| E580 | 18 | see envelope table | 3.1 GHz | 3.45 GHz | 3.8 GHz | 4.0 GHz | 6.0 GHz |
+| E560 | 12 | see envelope table | 3.0 GHz | 3.35 GHz | 3.75 GHz | 3.95 GHz | 6.0 GHz |
+| E390 | 10 | see envelope table | 2.9 GHz | 3.2 GHz | 3.6 GHz | 3.8 GHz | 5.8 GHz |
+| E380 | 8 | see envelope table | 2.8 GHz | 3.1 GHz | 3.5 GHz | 3.7 GHz | 5.6 GHz |
+| E310 | 6 | see envelope table | 2.7 GHz | 3.0 GHz | 3.4 GHz | 3.6 GHz | 5.4 GHz |
+| E960 (cut E1080 tile) | 176 | see envelope table | 2.7 GHz | ~2.95 GHz | 3.8 GHz | 4.0 GHz | 5.8 GHz |
+| E880 (cut E1080 tile) | 150 | see envelope table | 2.8 GHz | ~3.05 GHz | 3.7 GHz | 3.9 GHz | 5.6 GHz |
 
 Cut-tile rows (base, Max Turbo, TVB, V8): coordinator ruling (Dec 16), following the i9 rule (flagship lowest base, top peaks). All-core turbo ~base x1.1 is my fill-in (as E1080's 2.75/2.5).
 
-## Docked base vs laptop and battery base
-Francis card (Dec 16 23:34 PH): small dies keep V1 clocks as their docked base, and a laptop row is added. The Base column above is the **docked** base. The laptop and battery rows below are sized to GPU power with the sku-pass.md V/f model (estimates: 04A Ieff ladder, P ~ f·V², E1080 anchor 1.36-1.70 W/core at 2.5 GHz, mid value used). GPU budgets are my assumption:
+## Docked base vs laptop and battery base (reference envelopes)
+The laptop and battery rows are **reference envelopes**, not caps. Every figure is dynamic (Francis): HWTD and AFFINITY raise clocks whenever cooling and the power source allow. The power-sized battery row replaces the old ~80%-of-base battery column (coordinator, Dec 16).
+Francis card (Dec 16 23:34 PH): small dies keep V1 clocks as their docked base, and a laptop row is added. The Base column above is the **docked** base. The laptop and battery rows below are sized to GPU power with the sku-pass.md V/f model (estimates: 04A Ieff ladder, P ~ f·V², E1080 anchor 1.36-1.70 W/core at 2.5 GHz, mid value used). GPU budgets are **assumed placeholders**:
 - Small dedicated dies: 35 W laptop (AFFINITY Performance, 55-95 W chip) and 15 W battery (Balanced, 45 W chip cap).
 - Cut tiles and the single E1080 on Core Ultra HX (35-53 W chip): 25 W laptop and 15 W battery.
 A laptop or battery base never exceeds the docked base.
@@ -59,7 +60,7 @@ A laptop or battery base never exceeds the docked base.
 | E310 | 6 | 2.7 GHz | 2.7 GHz (fits) | 2.7 GHz (fits) |
 
 - Peaks (Max Turbo, TVB, V8) are unchanged in laptop mode. HWTD reaches them on a few cores or in short bursts, as it does on the CPU.
-- OPEN: the older "Battery base" column (~80% of base, e.g. E1080 at 2.0 GHz) does not fit the 45 W battery envelope (220 cores at 2.0 GHz is about 150-190 W, est.). The power-sized battery row above is my proposal to replace it, awaiting the coordinator.
+- The old ~80%-of-base battery values (e.g. E1080 at 2.0 GHz) are replaced: 220 cores at 2.0 GHz is about 150-190 W (est.), over the 45 W battery envelope.
 
 
 **Flagship rule (Francis card, Dec 15: "i9 rule")**: like Intel's i9 vs i5 (lower base, highest max turbo), the E1080 keeps the lowest all-core base (power-bound, 880 cores) but owns the lineup's top peaks. Peaks are set by bin and timing, not core count, and the E1080 gets the top-binned Xe5 cores of the wafer (plus flagship-only high-performance cell variants on the favoured cores): Max Turbo 4.0 GHz, TVB 4.2 GHz, V8 burst 6.2 GHz. One or two busy tiles still run ~2.9 GHz+ all-core. Speculative.

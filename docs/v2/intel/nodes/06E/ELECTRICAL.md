@@ -1,0 +1,116 @@
+# 06E electrical sheet: Ion, Ioff, SS, contact Rc, wire and via R, IR droop
+
+Status: draft for coordinator review. Not merged. Internal doc.
+
+## Summary (product voice)
+
+06E is built for low voltage. At 0.20 to 0.30 V the device runs on a small charge per switch, and standby leakage stays at picoamps per micron. The Inversa gate stack steepens the switch below the 60 mV/dec room-temperature limit. The current figures here are computed from first principles and sourced precedents, not measured. Each figure is tagged as computed (C), sourced (S) or assumed (A).
+
+Tags: **[S]** sourced, with a link or repo reference. **[C]** computed from the stated formula and inputs. **[A]** assumed input, to be replaced by a model or measurement. Every number below states its Vdd and temperature.
+
+## 1. Inputs
+
+| Input | Value | Tag | Source or basis |
+|---|---|---|---|
+| Ioff, 0.30 V, 25 °C | ≤ 1 pA/µm | S | LOW-VOLTAGE-0.2V.md §Standby; DEC16 §4 |
+| Ioff, 0.30 V, 85 °C | not in repo | — | DECISIONS.md refers to "an 85 °C figure" but gives no value. The repo does not state it. See §6. |
+| Thermal voltage kT/q at 298 K | 25.7 mV | C | physics |
+| Thermal voltage kT/q at 358 K (85 °C) | 30.9 mV | C | physics |
+| Drain-induced barrier lowering (DIBL) | 50 mV/V | A | GAA nanosheet typical range, assumed |
+| Ion precedent, 04A-class device | 220 µA/µm at 1 V, SS 72 mV/dec | S | 04A ROUND2-LEDGER (imec/Soitec top-device precedent). Not a 06E measurement. |
+| Copper effective resistivity at 20 nm lines | 3.5 µΩ·cm | A | size-effect estimate, assumed |
+| Per-island power at each Vdd | 0.5 W | A | planning assumption for IR droop only |
+
+## 2. Subthreshold swing (SS)
+
+Baseline (no ferroelectric): SS₀ = 2.303·kT/q.
+
+- 25 °C: SS₀ = 2.303 × 25.7 = **59.2 mV/dec** [C]
+- 85 °C: SS₀ = 2.303 × 30.9 = **71.0 mV/dec** [C]
+
+Inversa (negative capacitance) lowers the swing by the factor (1 − C_d/|C_fe|), where C_d is the depletion capacitance and C_fe the magnitude of the ferroelectric capacitance. The ratio is not measured. Assumed ratio C_d/|C_fe| = 0.25 [A]:
+
+- 25 °C: SS = 59.2 × 0.75 = **44.4 mV/dec** [C, from A]
+- 85 °C: SS = 71.0 × 0.75 = **53.3 mV/dec** [C, from A]
+
+Range from C_d/|C_fe| = 0.15 to 0.35: 25 °C gives 50.3 to 38.5 mV/dec. [C]
+
+Note: SS below 60 mV/dec is only real if |C_fe| exceeds C_d, which is the negative-capacitance condition. No measured Inversa SS at 0.2 V exists in the repo.
+
+## 3. Off-state leakage (Ioff)
+
+Ioff depends on Vdd through DIBL. Lower drain bias raises the effective threshold, so Ioff falls.
+
+Ioff(V_ds) = Ioff(0.30 V) × 10^(−DIBL·ΔV / SS), with ΔV = 0.30 − V_ds.
+
+- **0.20 V, 25 °C:** ΔV = 0.10 V, DIBL·ΔV = 5 mV, SS = 44.4 mV/dec. Factor 10^(−0.113) = 0.77. Ioff = 1.0 × 0.77 = **0.77 pA/µm** [C, from A]
+- **0.25 V, 25 °C:** ΔV = 0.05 V, factor 10^(−0.056) = 0.88. Ioff = **0.88 pA/µm** [C, from A]
+- **0.30 V, 25 °C:** **1 pA/µm** [S]
+
+Ioff at 85 °C is not stated in the repo. A computed estimate uses the threshold temperature coefficient of −1 mV/K [A] (threshold falls 60 mV from 25 °C to 85 °C) and the SS values from §2. Let V₀ be the 25 °C threshold at Vds = 0.30 V. The ratio of Ioff at 85 °C to 25 °C is 10^(3.76·V₀ + 1.13). With V₀ = 0.20 V [A]:
+
+- **0.30 V, 85 °C: about 75 pA/µm** [C, from A]. Range for V₀ from 0.15 to 0.25 V: 49 to 115 pA/µm. [C]
+
+This estimate is a model result, not a sourced figure. It replaces nothing in the repo until the 85 °C number is measured or modelled by the node team.
+
+## 4. Drive current (Ion)
+
+Scaled from the 04A-class precedent, using Ion ∝ (V − V_t)^1.3 [A] with V_t = 0.12 V [A]:
+
+| Vdd | Ion (µA/µm) | Tag |
+|---|---|---|
+| 0.20 V | about 9.7 | [C, from A and S] |
+| 0.25 V | about 18 | [C, from A and S] |
+| 0.30 V | about 28 | [C, from A and S] |
+| 0.45 V | about 61 | [C, from A and S] |
+
+Method check: 220 × ((V − 0.12)/0.88)^1.3. Inversa's extra drive is not included. These are scale estimates, not device numbers.
+
+## 5. Contact resistance (Rc)
+
+No sourced Rc for a silicon nanosheet contact on 06E is in the repo. The 04A figures (42 and 209 Ω·µm) are for MoS₂ channels and do not apply to 06E silicon.
+
+Computed illustration, with assumed inputs [A]: contact resistivity ρc = 10⁻⁹ Ω·cm² = 0.1 Ω·µm². Contact area 20 nm × 30 nm = 6×10⁻⁴ µm².
+
+- R_contact = ρc / A = 0.1 / 6×10⁻⁴ = **167 Ω per contact** [C, from A]
+- Normalised to a 30 nm contact width: 167 × 0.03 = **about 5 Ω·µm** [C, from A]
+
+Target: at most 30 Ω·µm per contact width [A]. Rc is not sourced for Si on 06E, so this stays marked assumed until a contact study exists.
+
+## 6. Wire and via resistance
+
+Copper lines, 20 nm wide × 30 nm tall, ρ = 3.5 µΩ·cm [A]:
+
+- Per µm of length: R = ρ·L / A = 3.5×10⁻⁸ Ω·m × 10⁻⁶ m / (6×10⁻¹⁶ m²) = **58 Ω/µm** [C, from A]
+
+Via, 20 nm × 20 nm cross-section, 30 nm tall:
+
+- R = ρ·h / A = 3.5×10⁻⁸ × 3×10⁻⁸ / 4×10⁻¹⁶ = **2.6 Ω per via** [C, from A]
+
+Precedent: Intel PowerVia reports via resistance 24 to 49% lower than front-side routing [S, README §5]. No 06E-specific wire or via figure is sourced.
+
+## 7. IR-droop budget
+
+Budget: 5% of rail. Current per island at 0.5 W [A]: I = P / V.
+
+| Rail | Rail (V) | Droop budget (mV) | Current per island (A) | Max PDN R (mΩ) |
+|---|---|---|---|---|
+| Logic, Vmin Ladder step 1 | 0.20 | 10.0 | 2.50 | **4.0** |
+| Vmin Ladder step 2 | 0.25 | 12.5 | 2.00 | 6.25 |
+| Vmin Ladder step 3 | 0.30 | 15.0 | 1.67 | 9.0 |
+| SRAM large-array rail | 0.45 | 22.5 | 1.11 | **20.3** |
+
+All values [C, from A]. The 0.20 V case needs a power-delivery network at or below 4 mΩ per island. The 0.45 V SRAM rail has about five times more budget. As the Vmin Ladder steps up, the budget loosens. Note the 58 Ω/µm figure in §6: one 1 µm copper wire alone is far above the budget, so the network must be a wide, parallel backside mesh [C].
+
+## 8. Open items and what would close each
+
+1. Ioff at 85 °C: needs a measured or modelled value. Closes the 75 pA/µm estimate.
+2. SS with Inversa: needs the C_d/|C_fe| ratio, or a measured SS at 0.2 V. Closes the 44 mV/dec estimate.
+3. Ion at 0.2 to 0.3 V: needs a 06E device model. Closes the scaled values in §4.
+4. Contact Rc: needs a silicon contact study on the decided stack. Closes the 5 Ω·µm estimate.
+5. Wire and via R: needs 06E back-end geometry and a measured resistivity at 20 nm. Closes §6.
+6. IR droop: needs the real island power and PDN geometry. Closes §7.
+
+## 9. Corrections to earlier notes
+
+- The 60 pA/µm figure at 85 °C, recorded in an earlier summary, does not appear in any repo doc. Only "an 85 °C figure" is named (DECISIONS.md, standby leakage). This sheet does not treat 60 as sourced.

@@ -51,7 +51,7 @@ Sources read (read-only): `gpu/architecture/elementalist/` (targets, rubin-compa
 - **Capacity:** ZAM page "Up to 1 TB" ZAM and "2 TB Max Unified — 1 TB ZAM + 1 TB DDR6"; skus.json X9 "2 TB on-package ZAM + up to 1 TB DDR6" (= 3 TB); V2 = 2 TB ZAM + up to 2 TB external on every SKU.
 - **Bandwidth:** V1 "5–6 TB/s Total Bandwidth — 2× dual-channel ZAM", "2–3 TB/s per controller" (2×(2–3) = 4–6, stated "5–6 effective"); V2 ~42 TB/s peak.
 - **Third controller:** V1 "+1× dual-ch DDR6", "Higher SKUs only — Core Ultra 500 and Xeon 500"; V2 = fixed on every SKU, any standard DDR/LPDDR/CAMM/LPCAMM.
-- **"the base configuration uses no DDR memory at all"** and "primary memory for every Eventide SKU" vs V1 skus.json Core i500 "Up to 256 GB DDR6 (conventional — no ZAM)". V2 ladder lists I9 with 6 stacks.
+- **"the base configuration uses no DDR memory at all"** and "primary memory for every Eventide SKU" vs V1 skus.json Core i500 "Up to 256 GB DDR6 (conventional — no ZAM)". V2 ladder lists "I9" with 6 stacks (likely a Core Ultra i9-class SKU; see Question 6).
 - **Controller node:** V1 "Intel 14A-E Controller", labelled "efficiency process node" (06E is the efficiency node). V2 ZAM base die is 06E.
 - **Near-memory compute:** hub says ZAM combines "compute logic with DRAM stacks"; tile page never names any compute. V2 kept blend/BVH/ray-cull logic in the base die.
 - **Kache latency line:** "~8 ns … comparable to dedicated GDDR7" (GDDR7 load latency is hundreds of ns; undersells Kache).
@@ -83,7 +83,7 @@ _(Appended as the coordinator forwards them. Format: date · source thread · no
 3. Kache Kore total size with IGZO tiers (SRAM 4 GB hot tier + ~3–4× in IGZO?), and its bandwidth target against the 60–100 TB/s aim.
 4. Is the AI decode gap (~7,000 ops/byte) to be closed by ZAM bandwidth, Kache (KV/weights), base-die decode compute, or accepted as a prefill-strong design?
 5. Per-SKU ZAM capacity and bandwidth for the 6/4/2-stack rungs (V1 skus.json gives Core 500 32–72 GB, Core Ultra 64–512 GB, X7 1 TB).
-6. Does Core i500 carry ZAM in V2 (V1 skus.json: no ZAM; V2 ladder: I9 6 stacks)?
+6. Ambiguity to resolve later: "I9" in the V2 stack ladder (targets.md) probably means a Core Ultra i9-class SKU, not Core i500 (coordinator, Dec 16). V1 skus.json gives Core i500 DDR6 only, no ZAM. Confirm which family the I9 rung belongs to and whether Core i500 carries ZAM in V2.
 7. Memory controller tile node in V2: 14A-E (V1, overnight floorplan note) or folded into the 06E base dies?
 8. Name for page use: "Z-Angle Memory" (tile page, real program) vs "Zettascale Attached Memory" (hub).
 9. External RAM speed grades the fixed third controller supports (V1: DDR6-9600+ / LPDDR6X-10400), and is CAMM/LPCAMM the same controller mode?

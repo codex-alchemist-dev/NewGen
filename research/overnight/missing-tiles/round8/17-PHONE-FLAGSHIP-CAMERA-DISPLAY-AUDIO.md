@@ -68,3 +68,5 @@ Taken from the SKU pages (Atom A3/A9 and Atom Ultra P3/P9):
 - **Audio needs almost no silicon.** V1's GNA, Klangkerne and Sonoral already hold the pieces. AUD1 names the capture path; AUD2 and AUD3 are small DSP additions.
 - **Not tiles:** Privacy Display (panel), generative edits (NPU software), ZSL at 200 MP (memory policy).
 - **Area:** everything here fits inside existing tiles (IPU, Display, Klangkerne, BionzXR) except the CAM1 PHY, which is ~1–2 mm² of 14A-E (A). On Atom's 12 × 10 mm package that still needs a fit check; it is not done yet.
+
+> **Update (round 111):** For AUD2, "feeding external smart amps" becomes "I/V sense from simple Class-D amps with the model in Klangkerne" (the Apple TAS2764 + CoreAudio pattern), so speakers are protected whatever OS runs. This is the lesson of Asahi's speakersafetyd. See round111/116.

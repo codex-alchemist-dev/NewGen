@@ -202,3 +202,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 110 (P1 audit)
 - Apple Platform Security, Secure Enclave MPE: AES-XEX, CMAC, replay protection from A11/S4, halt until reboot on mismatch. Verified (fetched).
 - Gueron, ePrint 2016/204: abstract only (integrity tree, small internal root). No overhead numbers read.
+
+## Round 111 (AUD2 audit)
+- TI TAS2563 product page: I/V-sense speaker protection, thermal + over-excursion, on-chip DSP. Verified (fetched).
+- speakersafetyd README: Apple protection lives in CoreAudio userspace plugins; temperature model from coil V/I; reduce power when hot. Verified (fetched).
+- wH105 Driver-Aware DSP line: verified verbatim in the repo.

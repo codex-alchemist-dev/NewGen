@@ -20,7 +20,7 @@ Research only; everything here is proposed. Source: round5/14 (P1), round 33 (EC
   - Split counters bring it to 14.3 % (2.3 MB), about 1.6×.
   - Round 33's 16.3 % sits in that range.
   - To go further, shorten the MAC. A TDX-size 28 b MAC plus split counters gives ~7 %. That is a security-margin trade for Francis.
-- **Verdict:** holds. Confidence goes from 0.8 to 0.85 (Apple ships the same design), impact 2.5 is kept, value 2.00 → 2.13, and the order is unchanged.
+- **Verdict:** holds. Confidence goes from 0.8 to 0.85 (Apple ships the same design), impact 2.5 is kept, value 2.00 → 2.12, and the order is unchanged.
 
 ## Assumptions
 | # | Assumption | Label | Check |

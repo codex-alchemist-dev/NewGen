@@ -225,3 +225,6 @@ The core idea is prior art (HP 2019 patent and older), so TH4 is grounded but no
 
 ## Round 110: P1 assumption audit
 Apple SEP Memory Protection Engine (AES-XEX + CMAC, anti-replay from A11) is the same design, so P1 is grounded. Fix: split counters cut the table ~1.6x, not several-fold (14-23 %; ~7 % with a 28 b MAC). Stays off B1's ECC bits. Confidence 0.8 -> 0.85, order unchanged. round110/115-P1-ASSUMPTION-AUDIT.md
+
+## Round 111: AUD2 assumption audit
+V1 has no speaker protection; the wH105 already credits Klangkerne with driver-aware DSP. TI smart amps and Apple's host-side model (TAS2764 I/V sense + CoreAudio) ground it. The headline value is now OS independence (the Asahi speakersafetyd lesson). Wording fix: I/V-sense amps, not double protection on smart amps. Confidence 0.95, value 1.90 kept. round111/116-AUD2-ASSUMPTION-AUDIT.md

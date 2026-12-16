@@ -17,3 +17,6 @@ TH4 audit. V1 has "fans audible", "thermal silence" and GNA "Acoustic Context Aw
 
 ## Round 110
 P1 audit. Not a re-proposal: V1 TME-MK has no integrity, and V1 PSM anti-replay covers attestation only. Apple SEP MPE is the same design (AES-XEX + CMAC, replay protection from A11/S4); Gueron's SGX MEE is the second precedent. P1 stays off B1's ECC bits (separate table) and differs from TDX by adding freshness. Correction to round 33: split counters cut the table ~1.6× (23.4 % → 14.3 %), not several-fold; a 28 b MAC gives ~7 %. New question for Francis: MAC size (56-64 b recommended). Confidence 0.8 -> 0.85, order unchanged.
+
+## Round 111
+AUD2 audit. V1 has no speaker protection (0 hits); the wH105 page already credits Klangkerne with "Driver-Aware DSP". Grounded by TI TAS2563 and by Apple's host-side model (TAS2764 I/V sense + CoreAudio plugin). New headline value: protection in Klangkerne is OS-independent. Asahi Linux had to write speakersafetyd because Apple's protection is OS-resident. Wording fix: use I/V-sense amps with the model in Klangkerne, not a second model on top of smart amps. Confidence 0.95, value 1.90 kept.

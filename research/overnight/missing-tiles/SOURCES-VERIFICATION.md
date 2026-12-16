@@ -745,3 +745,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 237 (H1 third pass)
 - news.samsung.com "Samsung Ships Industry-First Commercial HBM4" (12 Feb 2026), fetched: 11.7 Gb/s, 3.3 TB/s/stack, 4 nm base die, 1c DRAM, 40% power efficiency vs HBM3E, low-power design in core die. No pJ/bit.
 - blogs.sw.siemens.com semiconductor-packaging 2026/04/24 hbm3e-hbm4-ic-design-guide, fetched: efficiency ratios only, no pJ/bit, no row/page detail.
+
+## Round 238 (R1-R7 third pass)
+- arXiv 2507.18581 abstract (PRACtical, Nazaraliyev et al., Jul 2025), fetched: +8% avg (up to 20%) performance, -19% energy vs state of the art; subarray-level counter update; bank-level recovery isolation; <6% degradation under performance attacks.

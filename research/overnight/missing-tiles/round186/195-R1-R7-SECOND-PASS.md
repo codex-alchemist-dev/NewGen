@@ -1,5 +1,7 @@
 # Round 186: R1-R7 (+R8) second pass (RAS bundle)
 
+> **Update (round 238):** Third pass: PRACtical (arXiv 2507.18581) recovers +8% perf / -19% energy over PRAC via subarray-level counters and bank-level recovery isolation, supporting base-die counters. Under Francis's Dec 16 reliability rule (no performance/efficiency cost), R8 must be the ~0-runtime-cost form; the lockstep HWTD root twin is flagged for his choke-point call. No re-rank. See round238/265-R1-R7-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 37, value 1.05, conf 0.9. Status E (FOveros 2.0 lane spare map covers the lane-sparing part). r130 added **R8 = RFM/PRAC-class row-hammer management in the ZAM controllers** at "~0 area".
 
 ## V1 re-check

@@ -282,3 +282,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r236 P3: AMD XDNA (kernel 7.4 docs) still does mixed spatial (column) + temporal NPU scheduling. Proposed HWTD column quotas with time sharing inside. No re-rank. Summary r234-236 at round236/262.
 
 - r237 H1: no published HBM4 pJ/bit as of late 2026; Samsung targets core-die (array) power, supporting H1. Open Q for Francis unchanged: does ZAM 1.2 pJ/bit assume fine-grained rows? No re-rank.
+
+- r238 R1-R7: checked against Francis's Dec 16 reliability rule (no perf/efficiency/area cost; twins only at choke points). R8 row-hammer must be base-die counters with ~0 runtime cost (PRACtical precedent). Open for Francis: is the HWTD root a choke point (lockstep R4)? No re-rank.

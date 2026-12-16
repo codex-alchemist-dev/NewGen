@@ -20,7 +20,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
 - **Q17 (now 17a-f, one question):**
   - a. ZAM chipkill + tags at 25 % (−10 % usable).
   - b. Kache TEC-QED + tags, zero area.
-  - c. Per-die IGZO tREF (0.2 s default, 5-53 mW).
+  - c. Per-die IGZO tREF (0.2 s default; 12 GB = 5-155 mW over 0.01-0.3 pJ/bit, r82).
   - d. Supersaver gates only empty or clean IGZO banks.
   - e. Atom/i500: reserve metadata bits, or a 3.1 % carve-out + 16 KB tag cache.
   - f. Xeon TDX MAC in a cached table (else 31 % redundancy, −14 %).
@@ -36,7 +36,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
   - TH2 gates the 1 s ramp with a live estimator (50 ms window) and 5 sensor pairs, and catches a bad contact by ~0.43 s at ≤1 kW. One pair would miss a half-pad gap that reaches 108.9 °C.
   - Abort lines are per SKU: X9 2.4-3.2×, X7 7.3-8.1×. No pad on non-V8 SKUs.
 - **DBG1:** Jank Ledger trigger, ~7 frames in the 64 MB ring; ZAM spill for long captures; never over UPI.
-- **B1 and memory ECC:** see Q17a-f above. IGZO refresh peaks at 2.1-2.9 % of Efficiency on 594H and i500.
+- **B1 and memory ECC:** see Q17a-f above. IGZO refresh peaks at 6.2 % (594H) and 8.6 % (i500) of Efficiency at the periphery-inclusive 0.3 pJ/bit basis tile-tech uses (r82); one shared basis is proposed.
 - **Re-rank (round 78):** TH2 and B1 tie at 4.25; the top 5 is unchanged.
 - **Open:** the IGZO tail width (at σ 0.7 decades, refresh is 75-750 mW), and the LPDDR6/DDR6 metadata layout.
 

@@ -485,3 +485,6 @@ Nothing has merged into v2-docs since the cross-check ran (last commit 18:33 UTC
 
 ## Round 82: cross-folder conflict check
 round82/87-CROSS-FOLDER-CHECK.md. One real gap: IGZO refresh energy basis (mine 0.01-0.1 vs tile-tech R18-3 0.1-0.3 pJ/bit). At 0.3, U9 refresh up to 6.2 % and i500 up to 8.6 % of Efficiency; strengthens 17c/17d. LPDDR6X 5.2-6 pJ/bit -> Atom tag-cache 0.83-0.96 %/day. K4, R2-IPU-1, R25, merges consistent.
+
+## Round 83: refresh range carried through
+round83/88-REFRESH-RANGE-CARRIED.md. HANDOFF, brief (849 words) and Q17c/17d now use 0.01-0.3 pJ/bit at 0.2 s (12 GB 5-155 mW; 594H up to 6.2 %, i500 8.6 %). Ranking unchanged (no item's score depends on refresh energy).

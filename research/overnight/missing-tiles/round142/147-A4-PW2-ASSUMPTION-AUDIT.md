@@ -63,3 +63,5 @@ This round's 400-550 W figure applies to a different topology: 48 V -> 1.4 V, th
 - **The question for whoever reconciles them:** does the spine's SC stage replace R4-5's final step, or follow it? If it replaces it, r35's numbers stand. If it follows, the SC efficiency is the lever, as stated above.
 
 The distributed-stage point (1.4 V rail ~1.7 kA must stay sub-mm) still holds for any 1.4 V intermediate. r35's 12 V intermediate avoids it, which is one more reason to prefer r35's chain. Confidence and value are unchanged (0.8, 0.42). Q18 in round37 ("one chain or pick one") is the existing Francis question, so there is no new question.
+
+> **Update (round 197):** The published 48 V -> 1 V 450 A VRM (Princeton MSC-PoL) is 91.7 % peak / 85.8 % full load. The central first-stage assumption moves to ~88 % at full load, so package conversion heat at 2 kW is ~525-675 W (not 400-550). Floorplan re-runs should use ~600 W. No re-rank. See round197/209-A4-PW2-SECOND-PASS.md.

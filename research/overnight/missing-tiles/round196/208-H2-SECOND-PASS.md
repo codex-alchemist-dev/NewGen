@@ -1,6 +1,6 @@
 # Round 196: H2 second pass (LPDDR6-PIM command support in the MC)
 
-Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 53 (after r195 moved XB2 down), value 0.47, conf 0.7 (raised from 0.6 in r140). Status N. The no-ZAM counterpart of C5, for Atom, Atom Ultra and Core i500.
+Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 50 (after r195 moved XB2 down to 52), value 0.47, conf 0.7 (raised from 0.6 in r140). Status N. The no-ZAM counterpart of C5, for Atom, Atom Ultra and Core i500.
 
 ## V1 re-check
 Re-grepped Intel/Eventide/** (style and script stripped) for PIM, processing-in-memory and in-memory compute. **Zero hits** (count printed in this round's run). r140 stands: Atom SKUs list LPDDR6X-8600..10200, and V1 has no external-DRAM compute. G.

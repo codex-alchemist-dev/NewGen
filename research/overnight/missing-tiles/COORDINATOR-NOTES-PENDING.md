@@ -200,3 +200,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r195 XB2: conf 0.6 -> 0.5, rank 52. The AV2 display-stream band is 64-89x beyond first AV2 HW. Q11 lean: iDP 1.0 + VDC-M, with AV2 later. AV2 as a media codec in V1 is unaffected.
 
 - r196 H2: LPDDR6-PIM is still "nearly complete" (Jun 2026), with no release found. Conf held. Ship gated on JEDEC. No re-rank.
+
+- r197 A4+PW2: conversion heat at 2 kW docked revised to ~525-675 W (central ~600 W). This is relevant for the floorplan thread's 2 kW VC-fin runs, which count tile power only. No re-rank.

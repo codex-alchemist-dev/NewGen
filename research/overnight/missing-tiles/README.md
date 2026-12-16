@@ -480,3 +480,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r195:** Summary of r192-r194 (round195/206). **XB2 second pass:** The first AV2 HW IP decodes 8K60 (~2 Gpx/s) and no encoder IP exists. XB2's 870-1,200 Hz band needs 128-177 Gpx/s (64-89x). **Conf 0.6 -> 0.5, rank 49 -> 52.** Q11 lean: iDP 1.0 + VESA VDC-M. (round195/207)
 
 - **r196 H2 second pass:** JEDEC JC-42.6 (EE Times Japan, Jun 2026) still calls LPDDR6-PIM "nearly complete", with no date, and no release was found by Dec 2026. Conf 0.7 held. Proposed: MC PIM support ships gated on the JEDEC release. No re-rank. (round196/208)
+
+- **r197 A4+PW2 second pass:** The published 48 V -> 1 V 450 A VRM is 91.7 % peak / 85.8 % full load (Princeton MSC-PoL). With a ~88 % first stage, package conversion heat at 2 kW is ~525-675 W, not 400-550. Floorplan re-runs should use ~600 W. No re-rank. (round197/209)

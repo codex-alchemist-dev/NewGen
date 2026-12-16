@@ -600,3 +600,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r196 (H2)
 - EE Times Japan, "LPDDR6、データセンターにも活路:LPDDR6-PIMの規格も完成間近" (Jun 5 2026), https://eetimes.itmedia.co.jp/ee/spv/2606/05/news079.html. Fetched; summarised in English by the tool. Used: "nearly complete", JC-42.6 chair/vice-chair statements, no PIM figures.
 - HPCwire JEDEC LPDDR6 roadmap: fetch failed (client error), not used.
+
+## r197 (A4+PW2)
+- Princeton, "MSC-PoL" 48-to-1-V 450 A VRM (TPEL; TechRxiv Feb 2023), https://oar.princeton.edu/bitstream/88435/pr1cr5nc4t/1/TPEL_MSC-PoL.pdf. Fetched (abstract). Used: 91.7 % peak, 85.8 % full load, 621-724 W/in3.
+- IBM "94.7% ... 48V-to-1V/3.3V hybrid converter": research.ibm.com 404, so the title is from the search listing only.

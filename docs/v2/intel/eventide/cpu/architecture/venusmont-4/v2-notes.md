@@ -89,3 +89,18 @@ Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluste
 2. Canon SPE expansion: carried to Francis (see V1 conflicts 1).
 3. Cluster SRAM fit: redone on locked nodes above. About 0.05 mm² on 04A per cluster; logic budget about 0.088 mm² per core.
 4. Area for P2 and P3 is negligible per the coordinator. P1 regulator area is still open.
+
+## AVX-512 check (coordinator arithmetic, reviewed Dec 16)
+
+Coordinator's arithmetic, all estimates:
+- Skymont-class core about 1.7 mm² on N3 (figure not yet sourced).
+- 04A logic density "about 40× N3" (coordinator). Used to scale to about 0.04 mm² per 4-wide core.
+- Full-width AVX-512 adds 30–50% (Zen 4 and Sapphire Rapids precedent, not sourced here). Gives about 0.06 mm² per core, inside the 0.088 mm² logic budget.
+
+Review against the locked docs:
+- The docs do not contain a 40× ratio between 04A and N3. They give 04A logic at 85× vs Intel 22 nm (04A README), and N3B logic at 13× vs 22 nm (14A-E README). That makes 04A about 6.5× N3B.
+- On that ratio a 1.7 mm² N3 core scales to about 0.26 mm², about three times the 0.088 mm² budget. AVX-512 at +30–50% makes that worse.
+- So the 9× does **not** close on the locked figures as written. It closes only if 04A logic density is about 40× N3. The locked docs do not support that.
+- Open: a sourced Skymont core area (and whether it includes its L2), and the source for the 40× ratio. Both go to the coordinator.
+
+Status of the 9× claim: **not confirmed** on the locked-doc ratio. Carried to the coordinator with this arithmetic.

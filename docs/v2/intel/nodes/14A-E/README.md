@@ -442,6 +442,7 @@ Decided. Francis approved everything in 14A-E on Dec 16, 02:31 PH, relayed throu
 | Dec 16 02:31 | Yield and BOM figures (derived: defect density × area, D0 0.09 per cm²; tile yield above 98% under about 20 mm²; 14A-E under 9% of package silicon). | Francis |
 | Dec 16 02:31 | ZAM vs GDDR7 method (DRAM-only about −73% at 1.2 vs 4.5 pJ/bit; about −60% with controller; about 10.4 Gbps per wire). | Francis |
 | Dec 16 02:31 | Certification claims kept with design figures and no certificate numbers. | Francis |
+| Dec 16 | Killer S1 transmit path: Doherty + DPD power amplifier, and an array-gain uplink power mode (about 0.55 W at 5 Gbps upload, overnight simulation, estimates). | Francis, on a card |
 | Dec 16 02:31 | Floorplan corrections F1–F5 (IPU and Thread Director to 06E, logic factor, ZAM 2 TB, PSM). | Francis |
 
 ### 17.1 Open (not decided)

@@ -132,5 +132,5 @@ T1. **Doherty + DPD power amplifier.** The Killer S1 transmit chain uses a Doher
 
 T2. **Array-gain uplink power mode.** Cross-chip uplink beamforming across the two S1 chips, using all 8 chains, so the same uplink rate needs less transmit power. Overnight simulation (coordinator): 5 Gbps upload at 17 dBm on 8 chains draws about 3.4 W with a plain PA, about 0.8 W with array gain, and about 0.55 W with array gain plus Doherty and DPD. V1's 0.8–1.2 W envelope holds. The simulation figures are internal estimates, not measured.
 
-Tile: Killer S1 (14A-E). Intel-stated: no. Both entries are NewGen design choices on Intel's 14A-E RF and PHY kit (§S1 and the inherited analog baseline).
+Tile: Killer S1 (14A-E). Intel-stated: no. Both entries are NewGen design choices on the Intel 14A-E RF and PHY kit.
 

@@ -1,5 +1,7 @@
 # Consolidated ranking of every live proposal (rounds 1-18, all proposed)
 
+> **Live count (r49):** 10 merges into tile-tech, r31-r41: 7 whole items (C2 → P1 is outside the 59 rows; C10, C5, TH1, XB1, C9 and C4 are the 6 M rows) and 3 partial merges whose remainders stay live (C6's NTN half → W2, leaving G1; CAM2 genlock → B3, leaving CAM3-4; ST1's P2P path → IO4, leaving ST1b). 59 rows − 6 M rows = 53 live.
+
 This is research only, not V2. **Every item is proposed; Francis decides.** Scores are my judgment (A), computed in `rank_all.py`. Each item has:
 - **Impact** (0-5) for the product.
 - **Reach**: how many of the 6 families it helps.

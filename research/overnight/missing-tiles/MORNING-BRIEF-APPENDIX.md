@@ -311,6 +311,7 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 - All V1 quotes re-found verbatim (2.5GbE, LPNPU 88 TOPS <1.4 W, Per-Scene Denoising, sub-40 ms video, X9 70 Wh). ML-DSA-87 4,627 B verified against FIPS 204 Table 1 via RFC 9964. Intel 22FFL MRAM (IEDM 2018: >10 y, >10^6 cycles) verified, as "shown", not "shipping". No number changed.
 
 ## Round 49: per-family fit refresh (round49/57-PER-FAMILY-FIT-REFRESH.md)
+- Live-count reconciliation: 10 merges = 7 whole (C2 outside the 59 rows + 6 M rows) + 3 partial (C6 NTN half, CAM2 genlock, ST1 P2P path; G1, CAM3-4, ST1b stay live). 59 − 6 = 53 live.
 - Full fits per family, out of 53 live items: Atom 34, Atom Ultra 33, Core 500 32, Core i500 22, Core Ultra 28, Xeon 37.
 - Core i500 (no HNPU/LPNPU) loses P2 and gets only partial A3+MF1 NPU tests, D4 and CAM5. H2 is the memory item for the no-ZAM families.
 - 14 items fit every family, most of the morning set among them. The brief's live count is corrected to 53.

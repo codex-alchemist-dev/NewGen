@@ -76,4 +76,4 @@ Merged (see tile-tech): TH1 -> T4, C10 -> I2, C9 -> W1, XB1 -> DS1/DS2, C5 -> Z3
 - **Every-family items** (fit everywhere, so worth building once): TH2, B1, MF4, AUD1, ST4+ST5, XB6, DBG1, A2, A9, D1, R2, DSP3, C7, D2. Most of the round 42 morning set is on this list.
 
 ## Count fix
-The ranking has **53 live items** after the merges (59 rows minus 6 merged rows). The brief said "~44 live", which was wrong. It now says 53.
+The ranking has **53 live items** after the merges (59 rows minus 6 merged rows). The brief said "~44 live", which was wrong. It now says 53. Reconciling with round 41's "10 merges": 10 merges into tile-tech, r31-r41: 7 whole items (C2 → P1 is outside the 59 rows; C10, C5, TH1, XB1, C9 and C4 are the 6 M rows) and 3 partial merges whose remainders stay live (C6's NTN half → W2, leaving G1; CAM2 genlock → B3, leaving CAM3-4; ST1's P2P path → IO4, leaving ST1b). 59 rows − 6 M rows = 53 live.

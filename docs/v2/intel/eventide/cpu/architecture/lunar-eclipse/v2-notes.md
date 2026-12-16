@@ -220,3 +220,28 @@ Decision: kept for the Lunar Eclipse. Flip-flops latch on both clock edges, so t
 ### HWTD
 
 Not stated by the coordinator; no HWTD gate is recorded for this item.
+
+## Umbra and Penumbra execution (kept, Francis, Dec 16 evening)
+
+Kept as the Eclipse family's signature technology, shared by Lunar Eclipse and Solar Eclipse. Product voice. Gain is a coordinator estimate; nothing here is simulated, and no area is sized.
+
+V1 check: no Umbra, Penumbra, slack-based steering, or split register file appears in any V1 Eventide page (searched every CPU, family and tile page text). V1's execution text stays as V1 wrote it: "INT EXECUTION PORTS: ALU · AGU · branch" and "FP / VECTOR PORTS: AVX2 · VNNI · SSE4.2". The umbra and penumbra split is new.
+
+### What it is
+
+1. **Two lane clusters, each with its own scheduler and queue, both issuing every cycle.** Umbra is a few fast lanes. Penumbra is wide lanes, running near Vmin on their own regulator island. A cross-cluster bypass costs one extra cycle. Precedent for a cross-cluster bypass penalty: the Alpha 21264 integer clusters and the AMD Bulldozer integer clusters (from memory; not re-checked).
+2. **Steering by slack, not only by critical or non-critical.** An instruction with one cycle or more of slack goes to penumbra. Precedent: Fields, Bodík and Hill, "Slack: Maximizing Performance Under Technological Constraints," ISCA 2002 (confirmed from its ISCA 2002 listing). The earlier criticality-prediction paper by the same group is from memory and not re-checked; its year is not used in any claim here.
+3. **Split register files.** A small hot register file sits on umbra; a larger, slower one sits on penumbra.
+4. **Umbra owns the L0 load path; penumbra uses L1.** On Lunar Eclipse the L0 target is 0.5 ns: single-cycle up to 2 GHz, about 3 cycles at the 4.8 GHz turbo (Francis, decided; round 4).
+5. **HWTD sets the umbra-to-penumbra ratio, live.** At the lowest operating points umbra is gated and penumbra carries all work. Under heavy instruction-level parallelism, HWTD can raise a penumbra island's voltage so it acts as extra umbra lanes. The ratio is HWTD's decision from its telemetry and AFFINITY instructions. Nothing here is envelope-gated.
+6. **Estimate (coordinator, not measured):** about 25 to 35% lower energy per instruction at equal performance on Lunar Eclipse.
+
+### Ruling (coordinator, Dec 16)
+
+The conflict is resolved in favour of the 0.5 ns L0 target. Umbra owns the L0 load path, which is about 3 cycles at 4.8 GHz, not a single cycle. The single-cycle figure applies only up to 2 GHz.
+
+### Open checks
+
+- Area of the second scheduler and queue, and of the split register files.
+- The cross-cluster bypass cost against the 25 to 35% estimate, once the bypass rate is measured.
+- Regulator behaviour when HWTD raises a penumbra island's voltage (interacts with the Vmin ladder and the per-island regulators already kept for 06E).

@@ -8,7 +8,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 2. `OPEN-QUESTIONS.md`: questions only Francis can settle, grouped by product (66). **`TOP-10-QUESTIONS.md`** ranks the 10 that change the product most.
 3. `REAL-WORLD-CHECKS.md`: places where V1 states a real-world fact that web sources contradict (never auto-corrected).
 4. `MASTER-SKU-TABLE.md`: family summary + all 107 SKUs in one table.
-5. `decisions/`: evidence briefs for the TOP-10 questions, V1 evidence on every side, no rulings. H1 (GPU lineup) first.
+5. `decisions/README.md`: evidence briefs for all 10 TOP-10 questions, V1 evidence on every side, no rulings.
 
 ## Dossiers
 

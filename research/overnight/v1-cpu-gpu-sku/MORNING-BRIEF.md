@@ -4,6 +4,7 @@ Research only, not V2. Everything below is about the V1 product as written on ma
 
 ## TL;DR (read this, then `READING-MAP.md`)
 
+- **Evidence briefs for all TOP-10 questions** (`decisions/README.md`): V1 evidence on every side, options, no rulings. Biggest new facts: V1's AFFINITY table already sets E1080 tiles per profile (dock = all 4), so the 4-tile X9-597HX with no dock never lights all 4; below Xeon no SKU has Unleashed + Elementalist, though V1's legend defines HKX for it.
 - V1's numbers are **internally consistent where they are generated**. All 107 SKU pages rebuild exactly from the model; headline = table on 5 of 5 arithmetic checks, and tile counts match.
 - The conflicts sit **between pages**: overview vs SKU GPU models (H1), family text vs SKU core counts (H5), and lineup vs SKU clocks (reconciled as sustained vs rated).
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.

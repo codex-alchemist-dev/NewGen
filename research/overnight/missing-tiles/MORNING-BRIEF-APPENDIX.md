@@ -524,3 +524,6 @@ round94/99-TDX-INTEGRITY-RECHECK.md. Intel doc: MAC 28/29b in ECC bits (reduced 
 
 ## Round 95: B1 conf 0.9
 round95/100-RERANK-B1-0.9.md. B1 4.50, TH2 4.25; order and top 5 unchanged. Only DDR6 (i500) still open.
+
+## Round 96: TH2 assumption audit
+round96/101-TH2-ASSUMPTION-AUDIT.md. Dock gate grounded. Undocked ping needs a sub-0.1 K raw sensor readout (Intel DTS exposes 1 °C; remote-diode parts reach 0.03-0.125 °C). Phone ping ~1-2 W, not 20 W. Confidence stays 0.85.

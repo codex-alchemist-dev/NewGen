@@ -137,3 +137,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 94
 - Intel "SoC Memory Protection" doc 869103-0011 (cdrdv2-public.intel.com, 2026 WW23): Li/Ci definitions; MAC 29b (Section 2.3; 28b in the intro, inconsistent) SHA-3/Keccak-p[1600] stored in ECC memory, no sequestered memory, no bandwidth overhead, reduced ECC space and reliability; owner bit in ECC metadata or a separate in-memory table; MAC covers owner + poison bits. Verified.
 - US 12,066,888 (Google Patents): XOR fixed pattern into ECC bits keyed by the access-control field; mismatch = known syndrome; claims no impact on correction capability vs bit-stealing (which can prevent SDDC). Verified (abstract and description, first 100k characters).
+
+## Round 96
+- Linux kernel coretemp doc (kernel.org v7.3): Intel DTS "measurement resolution is 1 degree C"; values are a delta from TjMax. Verified.
+- TI LM95231 product page: remote diode 0.125 °C LSB (0.03125 °C with filtering), ±0.75 °C max remote accuracy. Verified.
+- arXiv 2508.10515 (virtual sensing for IGBT solder degradation): simulation-only; delamination area MAE 1.17 % at ~±1 K T1 noise, 2.13 % at γ 2.0; voiding 3.7-6.8 %. Verified.
+- Intel Core Series 3 datasheet DTS page: fetched, accuracy text not in the returned content. Not verified.

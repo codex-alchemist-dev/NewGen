@@ -40,6 +40,10 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
 
+## Dec 16 19:46 PH: 30-year reliability target for 06E (Francis-decided on a card, relayed by coordinator 11:47 UTC)
+
+- **30 years at use conditions, floor 20 years, ≤0.1% cumulative failure** (3.8 FIT chip-wide; 06E share 1.2 FIT). Margin designed in; idle self-healing; ageing monitors feeding HWTD and the ladders, at zero runtime performance or efficiency cost. Fixes: in-poor IGZO channel for the 2T0C tiers; Vmin-drift ladder step. Fencing: HWTD fences only on real failure; twins and replaceable tiles on edge choke points, not 06E compute or memory. Detail: nodes/06E/RELIABILITY.md. Open for Francis: whether the ladder step is rare (aged islands only) or fixed at design time, since a step to 0.30 V costs 2.25× energy per switch on that island.
+
 ## Dec 16 19:43 PH: Inversa operating mode (Francis-decided on a card, relayed by coordinator 11:43 UTC)
 
 - **Matched negative-capacitance mode.** The polarisation leans around the matched point each transition and never fully reverses. Same steep switching at 0.2 V. Logged in nodes/06E/DECISIONS.md and INVERSA.md wording.
@@ -74,3 +78,6 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16 19:46 PH: post-lock change, replaceable regulator edge tiles (Francis card, relayed by coordinator)
 
 - **Regulator phases N+1 on every per-island regulator; a twin reference-clock PLL; regulator edge tiles are service-replaceable on a demountable power interface. Compute tiles stay permanently bonded.** Zero runtime cost to performance or efficiency. Budget: ≤0.1% over 30 years, about 3.8 FIT chip-wide; 14A-E takes 0.8 FIT. Detail in `docs/v2/intel/nodes/14A-E/REPLACEABLE-EDGE-TILES.md`. Exact card wording: not recorded in the relay.
+## Dec 16 19:46 PH: post-lock change, replaceable light tile (Francis card, relayed by coordinator)
+
+- **30-year life by twins at choke points and replaceable edge tiles, at no runtime cost.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N7. Parts: an unpowered third comb on the cooled edge, a spare fibre position per off-package attach, and comb lasers on a service-replaceable light tile that couples across a small gap. Reliability budget: chip-wide 3.8 FIT, FOveros 2.0 share 0.6 FIT. Floorplan not redesigned.

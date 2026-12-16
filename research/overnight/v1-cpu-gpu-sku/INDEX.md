@@ -88,6 +88,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | #6 evidence brief | `decisions/Q6-st-lead-core-evidence.md` | UHP 1.39× vs DP 1.41× PTL at turbo; what 6.5 GHz or +IPC would give; 4 options |
 | #7 evidence brief | `decisions/Q7-atom-core-counts-evidence.md` | family pages (UHE ≤2, P7 7-core foldable) vs model (A9 3+5, P9 4+6, P9-599HF 3+6 foldable); Druid by name not cores |
 | #8 evidence brief | `decisions/Q8-v8-scope-evidence.md` | V8 row on 46 SKUs: 25 with <8 UHP, 34 locked; per-tile vs per-package; 4 options with SKU counts |
+| #9 evidence brief | `decisions/Q9-wifi8-evidence.md` | Killer S1 Wi-Fi 7/BT 6.2 vs real 2028 (Wi-Fi 8 UHR, BT 6.3); S1's own features already match Wi-Fi 8 goals |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 
 ## Method

@@ -1,5 +1,7 @@
 # Round 152: second pass on B1 (memory tagging in ECC bits, checked at the MC)
 
+> **Update (round 205):** Third pass: ChkTag tag WIDTH = 4 bits is now grounded (Intel "x86: Simplifying LAM" patches, Feb-Apr 2026, LWN 1059658). Granule still A. Rank 1 unchanged (round205/220).
+
 Research only. Proposed; Francis decides. Not V2.
 
 ## Earlier work re-read

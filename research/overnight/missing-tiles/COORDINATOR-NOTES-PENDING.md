@@ -216,3 +216,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r203 D2: no change. Floorplan already sizes 2DKR decompress (4.5) + FBC enc/dec (0.6 mm2); residual is a format contract, no area change.
 
 - r204 A8: no change; second pass finished (ranks 1-59). Third pass starts at rank 1 with fresh 2026 sources only where a verdict could move.
+
+- r205 B1: ChkTag tag width 4 bits now grounded (LWN 1059658, Intel upstream patch). ZAM chipkill 112+16 fit holds if the granule is 16 B. No change to the floorplan.

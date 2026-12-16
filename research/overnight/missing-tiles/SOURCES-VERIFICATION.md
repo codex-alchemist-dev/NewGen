@@ -631,3 +631,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Intel newsroom, E830/E610 launch: https://newsroom.intel.com/data-center/intel-unveils-high-performance-power-efficient-ethernet-solutions
 - Intel E830 product brief: https://cdrdv2-public.intel.com/789775/Intel%20Ethernet%20Controller%20E830%20Product%20Brief.pdf
 - Mouser E830-CQDA2 listing: https://www.mouser.com/new/intel/intel-e830-cqda2-network-adapters/
+
+## Round 205 (B1 third pass)
+- LWN, "x86: Simplifying LAM": https://lwn.net/Articles/1059658/
+- LKML v2 1/4 "Shorten the default LAM tag width" (2026-02-24): https://lkml.org/lkml/2026/2/24/1142

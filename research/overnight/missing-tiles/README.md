@@ -496,3 +496,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r203 D2 (rank 58):** V1 "lossless compression" = Xeon QAT only; AFBC format-modifier contract unchanged in Linux 7.x. Residual is a shared surface format across 2DKR producers. No rank change.
 
 - **r204 summary r201-203 + A8 (rank 59):** Intel E830 (200 GbE, RDMA, 1588 PTP + PTM) is the IP base for the Xeon NIC; laptops keep it in the dock. No rank change. **Second pass complete over all 59 ranked items.**
+
+- **r205 B1 third pass (rank 1):** ChkTag uses 4-bit tags (Intel LAM patches, Feb-Apr 2026), so B1's wide-tag risk is gone; granule still assumed 16 B. No rank change.

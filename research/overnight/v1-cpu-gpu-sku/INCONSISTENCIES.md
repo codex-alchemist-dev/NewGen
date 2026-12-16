@@ -232,3 +232,8 @@ Already logged and confirmed: H2 (2 / 3 / 4 TB max memory), M4 (Kache 4 GB / ~8 
 - **TS-2 (L)** 8 i500 F/T SKUs: Vertical "Desktop" but Use Conditions "Laptop"; only SKUs at Tj 100 °C (matches real desktop parts).
 - **TS-3 (L)** "Minimum Assured Power" = Supersaver floor (0.5/0.05 W) in V1 vs lowest OEM PL1 (8/15/45 W) at real Intel. Naming collision.
 - **TS-4 (pointer)** Thermal-solution text: 6 Xeon "Datacenter liquid / air", 8 HK "Unleashed dock (liquid-assisted) or OEM cooler", 93 "OEM-specified". Recorded as printed.
+
+## LS: launch landscape (skus/launch-landscape-2028.md)
+
+- **LS-1 (pointer)** Code-name line "successor to Lunar Lake + Panther Lake" sits in the real 2028 Titan Lake slot (leak). Lineage only.
+- **LS-2 (L, method)** Most "×" claims anchor on 2025 parts; the 2028 class (Feynman, Zen 7, M7 Ultra) has no public specs yet.

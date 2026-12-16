@@ -91,3 +91,11 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 - Core Ultra X9 388H: min 15 W, base 25 W, PL2 80 W ([Notebookcheck](https://www.notebookcheck.net/Intel-Core-Ultra-X9-388H-Processor-Benchmarks-and-Specs.1148259.0.html)).
 - MSI Titan 18 HX AI: ~261 W combined CPU+GPU sustained, 400 W adapter ([Notebookcheck](https://www.notebookcheck.net/MSI-Titan-18-HX-AI-A2XWJG-Review-No-holds-barred-Core-Ultra-9-285HX-and-175-W-RTX-5090-Laptop-performance.1010632.0.html)).
 - Phones: ~6 W sustained skin limit (forum-sourced, [wccftech](https://wccftech.com/new-results-show-smartphone-thermal-capabilities-have-hit-a-wall-in-cooling-chipsets/amp/)); Snapdragon 8 Elite Gen 5 ~19 W CPU MT, ~12 W GPU ([Notebookcheck](https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Elite-Gen-5-vs-Dimensity-9500-and-Apple-A19-Pro-in-efficiency-analysis.1123883.0.html)).
+
+## R35: 2027–2028 roadmaps (for skus/launch-landscape-2028.md)
+
+- Intel 14A: risk production 2027, HVM 2028 ([TechPowerUp](https://www.techpowerup.com/351048/intel-14a-node-goes-into-risk-production-in-2h-2027-volume-production-in-2028)).
+- Nova Lake late 2026/2027 on 18A, bLLC SKUs ([Wikipedia](https://en.wikipedia.org/wiki/Nova_Lake_(microprocessor))). Razer Lake 2027, Titan Lake 2028 with first Unified Core, Hammer Lake brings SMT back (MLID leak via [Notebookcheck](https://www.notebookcheck.net/Detailed-Intel-desktop-and-laptop-CPU-roadmap-reveals-resurrection-of-dead-feature-with-2nd-gen-Unified-Cores.1303066.0.html)).
+- AMD Zen 7 "Florence" 2028, no specs disclosed ([Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/amd-reveals-cpu-architecture-roadmap-through-2028-following-zen-6-venice-launch-zen-7-florence-to-debut-in-2028-alongside-diversified-product-family-confirms-zen-8-ravenna-in-development)).
+- Apple M7 Pro/Max late 2027, M7 Ultra 2028 (Bloomberg via [TNW](https://thenextweb.com/news/apple-m7-chips-skips-m6)).
+- Nvidia Rubin Ultra 2027 (1 TB HBM4E); Feynman 2028 with logic stacking, custom HBM and first CPO NVLink ([Tom's Hardware](https://www.tomshardware.com/pc-components/gpus/nvidia-updates-data-center-roadmap-with-rosa-cpu-and-stacked-feynman-gpus-optical-nvlink-groq-lpus-with-nvfp4-and-nvlink-also-on-deck)).

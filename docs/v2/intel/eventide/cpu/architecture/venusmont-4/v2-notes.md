@@ -216,6 +216,7 @@ Status: **Proposed.** Coordinator to check before merge. Both are cheap in area,
 - Gain: SPE cores keep running compute while the copy engine moves data. Suited to file transfer and parallel bulk work.
 - Cost: DSA setup has a fixed overhead, so small copies stay on the cores. The DSA shares the memory path with the SPE clusters, so a large copy can compete with compute traffic. Mitigation: a size threshold, set by HWTD.
 - **Fallback on SKUs without DSA** (every family except the X-series Core Xeon 500 SKUs, in V1): bulk copies stay on the SPE cores, as today. Nothing new is added there, so the fallback is no change, not a loss.
+- **Open question for Francis:** whether DSA should also appear on non-X SKUs. V1 lists it only on the X-series pages. This proposal does not add it to any other SKU.
 - Area: routing logic in HWTD. Negligible (est.). DSA itself is already in V1 on the six X-series SKUs; this proposal adds no new engine.
 - Precedent: Intel DSA is a shipping Xeon accelerator (general public product; not re-checked in this pass).
 

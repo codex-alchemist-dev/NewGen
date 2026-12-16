@@ -699,3 +699,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 223 (PH1-Z third pass)
 - JEDEC LPDDR6 release (Business Wire, 2025-07-09): https://www.businesswire.com/news/home/20250709315796/en/JEDEC-Releases-New-LPDDR6-Standard-to-Enhance-Mobile-and-AI-Memory-Performance
+
+## Round 224 (ST3 third pass)
+- Windows Latest, Windows 11 adaptive hibernate policy (2026-08-08): https://windowslatest.com/2026/08/08/windows-11-users-were-right-about-modern-standby-and-microsoft-is-fixing-it-with-hibernation

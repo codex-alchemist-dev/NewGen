@@ -254,3 +254,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r222 CAM3-4: Xperia 1 VIII (2026) still no S-Log3. No change.
 
 - r223 PH1-Z: floorplan-relevant proposal: separate low-voltage sleep rail for ZAM periphery on the 06E base die (arrays stay powered, no gating).
+
+- r224 ST3: Windows adaptive hibernate (Insider, Jul 2026) aligns with ST3. No change.

@@ -878,3 +878,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r222 summary r219-221 + CAM3-4 third pass (rank 19):** Sony's 2026 Xperia 1 VIII still has no S-Log (help guide: S-Cinetone for mobile only), so CAM3's "S-Log3 where Sony's phone has none" pitch holds. No rank change.
 
 - **r223 PH1-Z third pass (rank 20):** LPDDR6 splits and lowers VDD2 to cut the self-refresh floor. Proposed: a separate ZAM periphery sleep rail on the 06E base die (stacks never gated). No rank change.
+
+- **r224 ST3 third pass (rank 21):** Windows 11 Insider (Jul 2026) now hibernates sooner below 10 % battery; that layers cleanly over ST3's ~0.1-2 % hardware reserve, which still guarantees the write. No rank change.

@@ -1,5 +1,7 @@
 # Round 173: ST3 second pass (guaranteed-hibernate battery reserve, TB-memory SKUs)
 
+> **Update (round 224):** Third pass: Windows 11 Insider (Jul 2026) adds adaptive hibernate (less above 80 %, sooner below 10 %). Layers cleanly over ST3's 0.1-1.3 Wh hardware reserve; time trigger still Eventide-side. Rank 21 unchanged (round224/246).
+
 Research only; everything here is proposed. Francis decides. ST3 is rank 23 (value 1.40, confidence 0.7, status N). It came from r10 and was re-scoped in r18.
 - r117 (round117/122) audited it:
   - fixed the sustained-write assumption (SLC cache);

@@ -166,3 +166,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r178 D4 second pass: the saving is grounded at ~3-6 % of panel luminance on a laptop field of view (peripheral-dimming threshold 0.39 %/deg, MDPI 2021). VR studies show 11-34 %, but only for wide fields. D4 stays a minor laptop opt-in. Hue is untouched, so it is Puretone-safe. Value unchanged.
 
 - r179 R1: the 5G NSA tail is ~2x LTE (Xu 2020). Mechanism confirmed, no re-rank. Open: current SA/RRC_INACTIVE tail mW.
+
+- r180 C1(+H4): Dynamo KVBM precedent means tiered KV placement is G. No re-rank. Proposed rule: write-through, reuse-gated, IGZO demote-not-refresh. Still blocked on a Kache bandwidth figure from Francis.

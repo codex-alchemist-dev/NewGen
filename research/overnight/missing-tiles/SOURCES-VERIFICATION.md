@@ -537,3 +537,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r179 (R1)
 - Xu et al., "Understanding Operational 5G..." (SIGCOMM 2020), https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/5G_measurement.pdf. Fetched OK. Used: NSA ~20 s tail vs ~10 s 4G; 1.67x short-burst energy. The power table did not extract, so it is not used.
+
+## r180 (C1+H4)
+- NVIDIA Dynamo KVBM overview, https://docs.nvidia.com/dynamo/v1.4.0/knowledge-base/modular-components/kvbm/overview. Fetched (stored copy Dec 10 2026). Used: write-through, tier list. It gives no numbers.
+- NVIDIA blog "How to Reduce KV Cache Bottlenecks with NVIDIA Dynamo" (Sep 18 2025), https://developer.nvidia.com/blog/how-to-reduce-kv-cache-bottlenecks-with-nvidia-dynamo. Fetched. Used: Vast 35 GB/s to one H100; WEKA 270 GB/s across 8 H100s; the "offload pays when..." condition. TTFT is given without a multiplier.

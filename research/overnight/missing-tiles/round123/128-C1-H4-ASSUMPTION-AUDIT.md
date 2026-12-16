@@ -43,3 +43,5 @@ Kept at **1.19** (rank 30). The eviction half weakens (quality loss at 20 %), bu
 1. Francis sets a Kache bandwidth figure (>=10 TB/s mainstream; >=~24 TB/s for all-in-Kache on X9). Open.
 2. Eviction ships opt-in with defensive scoring (DefensiveKV-class). A.
 3. IGZO tier refresh/demotion energy for KV is small vs the 42 mJ/token saved. S.
+
+> **Update (round 180):** NVIDIA Dynamo KVBM (write-through, multi-tier, GPU->host->RDMA->SSD->object) makes tiered KV placement G. No published multiplier exists, so 2.05x is still model-only. No re-rank. Proposed: write-through and reuse-gated, with retention-expired IGZO pages demoted rather than refreshed. See round180/187-C1-H4-SECOND-PASS.md.

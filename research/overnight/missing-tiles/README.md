@@ -446,3 +446,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Proposed: ramp ≤0.3 %/deg. Hue is untouched, so Puretone is safe.
 
 - **r179 R1 second pass:** 5G NSA tail ~20 s vs ~10 s LTE (Xu SIGCOMM 2020). This supports batching, but NSA-era numbers may not hold on SA networks. No re-rank. Proposed rule: the batching window adapts to the modem-reported RRC release time. (round179/185)
+
+- **r180 C1(+H4) second pass:** NVIDIA Dynamo KVBM (a write-through, multi-tier KV cache) makes the lossless placement half production-precedented (A to G). No published multiplier exists, so 2.05x is still model-only. No re-rank. Proposed: write-through and reuse-gated, demoting retention-expired IGZO pages. Kache bandwidth is still Francis's call. Also see the r177-r179 summary. (round180/186-187)

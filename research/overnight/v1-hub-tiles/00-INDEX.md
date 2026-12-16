@@ -98,7 +98,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 40: [IO-LINK.md](IO-LINK.md) (TB6 = exactly 2× TB5; NVMe 24 GB/s = 75% of PCIe 6.0 ×4 raw, conservative; I/O aggregate ≈1.47 Tbps (FABRIC-LOAD I/O row corrected to ~1.5, total 72–94 Tbps)).
 - Round 41: [DRUID-SCALING.md](DRUID-SCALING.md) (D390 = 17.2 TFLOPS at 22 W = 0.78 TFLOPS/W, about 4× B390's 0.19–0.20 (7.7 TFLOPS at 38–40 W GT, measured); consistent with the 06E vs N3 energy factor (3.3×); V1's own +58% PPW is modest next to its numbers; 1.57 W/core is in the real range).
 - Round 42: [LP-ISLAND-POWER.md](LP-ISLAND-POWER.md) (UHE "1.2–8 W" per core vs per island unstated; per core reads naturally for an ST-turbo core (strong 06E claim) but means 128 W all-UHE on X9 and 24 W on Atom; LPE 0.18 W already backed in the sibling folder; folded into #46/#49).
-- Round 43: COMPETITOR-2028 lead #7 corrected (CPU/GPU/SKU research via coordinator): M5 Ultra shipped 25 Aug 2026 with up to 512 GB at 1.2 TB/s (Apple Newsroom), not the rumoured 768 GB, so the 2 TB lead rises from 2.6× to 4×.
+- Round 43: COMPETITOR-2028 lead #7 corrected (CPU/GPU/SKU research via coordinator): M5 Ultra shipped 25 Aug 2026 with up to 512 GB at 1.2 TB/s (Apple Newsroom), not the rumoured 768 GB, so the lead now reads V1 hub ZAM 1 TB = 2×, V1 unified 2 TB (ZAM+DDR6) = 4×, V2 2 TB ZAM = 4× (basis split after coordinator note).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

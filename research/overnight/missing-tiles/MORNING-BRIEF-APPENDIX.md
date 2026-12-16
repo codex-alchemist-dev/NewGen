@@ -529,4 +529,4 @@ round95/100-RERANK-B1-0.9.md. B1 4.50, TH2 4.25; order and top 5 unchanged. Only
 round96/101-TH2-ASSUMPTION-AUDIT.md. Dock gate grounded. Undocked ping needs a sub-0.1 K raw sensor readout (Intel DTS exposes 1 °C; remote-diode parts reach 0.03-0.125 °C). Phone ping ~1-2 W, not 20 W. Confidence stays 0.85.
 
 ## Round 97: MF4 audit + TH2 line
-round97/102-MF4-ASSUMPTION-AUDIT.md. MF4 area/retention/endurance grounded on Intel 22FFL eMRAM (10.6 Mb/mm², 10 yr at 105-200 °C, 10^6 writes vs ~3,650 at daily wrap). Open: host node (Q22). New flag: dock magnets vs STT-MRAM. Confidence 0.9 kept. HANDOFF gains the r96 TH2 readout line (707 words).
+round97/102-MF4-ASSUMPTION-AUDIT.md. MF4 area/retention/endurance grounded on Intel 22FFL eMRAM (10.6 Mb/mm², 10 yr at 105-200 °C, 10^6 writes vs ~3,650 at daily wrap). Open: host node (Q22). New flag: dock magnets vs STT-MRAM. Confidence 0.9 kept. HANDOFF gains the r96 TH2 readout line (714 words).

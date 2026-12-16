@@ -18,5 +18,5 @@ MF4 (round 13): a 256 KB ring of fault and crash records, signed and read out-of
 MF4's physics and area are grounded on Intel's own production eMRAM. The only open item is which node hosts the NVM (Q22), which is Francis's call. New small flag: dock magnets vs STT-MRAM (#7), which leans Q22 toward the ferroelectric route on docked SKUs, or toward shielding. **Confidence stays 0.9. No re-rank.**
 
 ## Edits
-- HANDOFF: the Q22 line now cites the 22FFL fit; a TH2 line was added from round 96; one line tightened (707 words).
+- HANDOFF: the Q22 line now cites the 22FFL fit; a TH2 line was added from round 96; one line tightened (714 words).
 - SOURCES entry. Q22's text already names the 22FFL precedent and both routes. The dock-magnet flag is recorded here and in the appendix.

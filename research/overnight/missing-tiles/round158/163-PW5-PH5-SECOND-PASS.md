@@ -1,5 +1,7 @@
 # Round 158: PW5+PH5 second pass (impedance fuel gauge + brownout current limit)
 
+> **Update (round 214):** Third pass: no primary numeric −20 °C ratio found (MSR 2026 covers 15-55 °C; Batteries 2025 figure only). ×3.5 stays A; low-SOC rise (+29 % at 15 % SOC, 15 °C) confirmed. Rank 10 unchanged (round214/232).
+
 Research only; everything here is proposed. This builds on round 11 (origin), round 54 (fuel gauge + brownout), round 55 (profile sweep) and round 106 (assumption audit, which corrected the laptop figure to ~55-120 W). Per the round 149 lesson, I grepped round*/ for PW5's numbers first. Nothing here contradicts the earlier rounds.
 
 ## V1 check (first)

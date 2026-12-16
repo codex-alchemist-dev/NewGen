@@ -858,3 +858,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r212 XB6 third pass (rank 8):** Wi-Fi 8 (802.11bn) adds P2P latency features and targets -25 % p95 latency (cert Dec 2027); helps the dedicated link, sub-2 ms stays speculative. No rank change.
 
 - **r213 summary r210-212 + A3+MF1 third pass (rank 9):** Intel's new BFF driver (Aug 2026) manages a hardware "bitfix filter" for aging stuck bits, Xeon Diamond Rapids first. The client gap stands, and the filter needs an agent, which fits A3. No rank change.
+
+- **r214 PW5+PH5 third pass (rank 10) + top-10 third-pass summary:** no primary −20 °C resistance ratio found, so ×3.5 stays an assumption (the sensitivity carries the verdict). Third pass on the top 10 is done: no re-rank; four new design rules (round214/233).

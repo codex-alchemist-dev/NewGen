@@ -1,10 +1,8 @@
 # FOveros 2.0: proposed technologies
 
-Status: decided by Francis (Dec 16 02:31 PH), except item 2 (faceplate laser module), which awaits Francis's pick between the two laser routes. Items here are not in the decided roster (TECH-ROSTER.md, 24 items) and are not in DECISIONS.md. Each item lists its mechanism, numbers where precedent gives them, and "Based on" lines for precedent. Where a number is not sourced, the row says so.
+Status: decided by Francis (Dec 16 02:31 PH). Item 2 (faceplate laser module) was dropped on Dec 16 (DECISIONS.md, N1). Items here are not in the decided roster (TECH-ROSTER.md, 24 items) and are not in DECISIONS.md. Each item lists its mechanism, numbers where precedent gives them, and "Based on" lines for precedent. Where a number is not sourced, the row says so.
 
 Sources are listed at the end. Numbers marked **derived** are not sourced; each one shows its arithmetic and assumptions. They are not measurements.
-
-Decision note: item 2 is a second route beside ruling R3 (integrated laser for generation 1). Francis decides between them.
 
 ## 1. Glass core carrier
 
@@ -23,22 +21,9 @@ Based on: Intel glass core substrate (EMIB demonstration, NEPCON Japan thick-cor
 
 Timing: the glass carrier is a 2030-class item in the public roadmap. It is listed here because the FOveros 2.0 fabric needs a glass core to carry light.
 
-## 2. Faceplate laser module
+## 2. Faceplate laser module (dropped Dec 16)
 
-Mechanism: the laser sits outside the package in a hot-swappable module at the faceplate, away from the heat of the compute tiles. Light reaches the package through fibre and an edge coupler. This moves the laser's heat and reliability budget out of the stack.
-
-Numbers:
-- Laser module design output: 400 mW (UHP lasers), built on a 600 mW Raman pump platform.
-- Wavelength: 1311 nm, O-band.
-- Reliability: 9 FIT at 60% confidence, 23 FIT at 90% confidence. Production rating 20 FIT at 400 mW. OIF target 50 FIT for laser sources.
-- Raman heritage: about 30,000 hours life test at 35 °C and 600 mW.
-- Wall-plug efficiency (derived): the photon voltage bound at 1310 nm is hν/e = 0.95 V. At a 1.5–2.0 V operating point that caps wall-plug at 47–63%. With realistic slope efficiency and threshold, assume 25%. Then 400 mW out needs 1.6 W in.
-- Fibres per module (derived): −12 dBm receiver sensitivity at 200 Gb/s, plus a 13 dB link budget, gives 1.26 mW launch per wavelength. 400 mW feeds about 318 wavelengths, or about 20 fibres at 16 wavelengths.
-- Operating case (derived): up to about 70 °C, so the laser junction stays under 100 °C with the 13 °C rise in the source.
-
-Based on: OIF-ELSFP-01.0 external laser small form factor pluggable (ELSFP) implementation agreement; ELSFP as a faceplate pluggable for co-packaged optics; Lumentum UHP laser reliability white paper (June 2026).
-
-Relation to R3: ruling R3 keeps an integrated laser per chiplet for generation 1, with the shared comb as the route to 10 fJ/bit. This item offers an external module as a second route, feeding the comb source from outside the package. It sits beside R3, and Francis decides between the two.
+Dropped. V1's integrated laser stands (DECISIONS.md, N1). No external laser module is in the design, and its numbers and sources are removed.
 
 ## 3. Known-good stack gate
 
@@ -112,7 +97,7 @@ Based on: link calibration in co-packaged optics and the M1000 feedback loop.
 
 ## 10. Edge coupler array
 
-Mechanism: an array of edge couplers takes fibre from the faceplate module (item 2) into the glass carrier (item 1). The array is aligned in one pass for all fibres.
+Mechanism: an array of edge couplers takes fibre from the faceplate I/O into the glass carrier (item 1). The external laser module is dropped (item 2). The array is aligned in one pass for all fibres.
 
 Numbers (derived): a bare facet with a 9.2 µm fibre mode against a 3 µm silicon mode loses 4.6 dB, from mode overlap. A spot-size converter that matches the mode to within 10% brings the loss to about 0.04 dB per facet.
 
@@ -123,8 +108,6 @@ Based on: fibre-to-chip edge coupling in silicon photonics (general practice).
 ## Sources
 
 - Tom's Hardware, glass substrate roadmap examined: https://www.tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined
-- TE Connectivity, ELSFP: https://www.te.com/en/products/connectors/pluggable-connectors-cages/intersection/elsfp.html
-- Lumentum, ELSFP reliability white paper (June 2026): https://www.lumentum.com/sites/default/files/2026-06/elsfpreliability-wp-cl-ae.pdf
 - Cadence, 3D IC test and KGD strategies: https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/3d-ic-test-and-reliability-kgd-strategies-access-architecture-and-failure-mod
 - SemiEngineering, HBM shifts testing left: https://semiengineering.com/hbm-shifts-testing-left-to-preserve-ai-chip-yield/
 - Rahman et al., ISLPED 2025, BEOL IVR and backside PDN: https://gtcad.gatech.edu/www/papers/Rahman-ISLPED25.pdf

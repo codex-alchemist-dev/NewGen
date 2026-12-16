@@ -22,8 +22,8 @@ Dates are Dec 2026. "Francis" is Francis Robledo (goals and canon). Items under 
 |---|---|---|
 | C1 | Photonic Scheduling Bus (roster row 26): the Thread Director scheduling bus is FOveros 2.0 photonic | V1 Eventide index, core section |
 | C2 | Photonic Coherence Fabric (roster row 25): hardware cache coherency across tiles, under 2 ns signalling | V1 SKU generator |
-| C3 | Cross-Die Bond (roster row 27): the 04A and 06E bond under FOveros 2.0, with no bridge chip | V1 Druid page |
-| C4 | V1 gen-1 energy is 0.08 pJ/bit. At 448 Tbps that is about 36 W (CALC), which keeps the ×31 comparison | V1 Eventide index stats |
+| C3 | Cross-Die Bond (roster row 27): the 04A and 06E bond is plain Foveros (copper), with no bridge chip. Naming call, Dec 16 (N3) | V1 Druid page |
+| C4 | V1's energy figure is 0.08 pJ/bit. At 448 Tbps that is about 36 W (CALC), which keeps the ×31 comparison | V1 Eventide index stats |
 | C5 | V1 "photons travel faster through the waveguide medium than electrons through copper" stays as V1 wording | V1 Eventide index; data/quotes.json |
 
 ## Decided by Francis (Dec 16 02:31 PH)
@@ -35,30 +35,34 @@ Francis approved the FOveros 2.0 items below. Items are listed with their origin
 | P1 | Cross-tile fabric and vertical bond stay as two named layers | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 2A, item 6 |
 | P2 | Stack depth limit is stated as a power-density limit (W/mm²), not a tier count | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C(b) |
 | P3 | Photonic layer goes on the coolest region of the floorplan (the I/O edge), away from CPU and GPU | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
-| P4 | Lane count for 1 Pbps: about 312 fibres at 16 wavelengths × 200 Gb/s is accepted for the silicon-ring route | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
+| P4 | Lane count for 1 Pbps: about 312 fibres at 16 wavelengths × 200 Gb/s is accepted for the fabric lanes | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
 | P5 | Dual-rail copper fallback (5.7) stays in reserve, not in the baseline | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
 | P6 | Modulation format stays PAM-8, driven directly from logic with no SerDes | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 2A, item 5 |
 | P7 | Comparator for the V1 "−70%" and "×31" claims is copper FOveros 1.0 (V1's own lineage). UCIe-A may be noted in one line | Francis | Dec 16 02:31 PH | Thread messages |
 | P8 | Bisection is stated once, as 16 TB/s GPU bisection on X9 | Francis | Dec 16 02:31 PH | Thread messages |
 | P9 | Electrical PHY comparator at 1–2 ns (TX and RX, adapter included) is stated with the fabric figures | Francis | Dec 16 02:31 PH | Thread messages |
-| P10 | Gen 1 aggregate is 448 Tbps (140 fibres × 16 λ × 200 Gb/s). Second tier is 1 Pbps on TFLN | Francis | Dec 16 02:31 PH | Thread messages |
+| P10 | Fabric aggregate is 1 Pbps (V2 spec). V1's 448 Tbps (140 fibres × 16 λ × 200 Gb/s) is kept as the V1 value in the change table | Francis | Dec 16 02:31 PH | Thread messages |
 | P11 | Multi-tile GPU unification is enabled by FOveros 2.0. The full claim lives on the Elementalist thread | Francis | Dec 16 02:31 PH | Thread messages |
-| P12 | Gen-1 modulator is silicon microring. TFLN carries the 1 Pbps route | Francis | Dec 16 02:31 PH | V2-SCIENCE.md Part 3 |
+| P12 | The fabric uses silicon microring and TFLN dual-pol lanes. Silicon microring is the shipping-energy reference (V2-SCIENCE A) | Francis | Dec 16 02:31 PH | V2-SCIENCE.md Part 3 |
 | P14 | Glass light layer is the light layer, based on low-loss glass waveguides at about 0.1 dB/cm | Francis | Dec 16 02:31 PH | V2-SCIENCE.md Part 3 |
 | P15 | Microfluidic cooling inside stacks of three or more tiers | Francis | Dec 16 02:31 PH | V2-SCIENCE.md Part 3 |
 | P16 | Router: 0.5 ns per packet, 0 ns circuit set-up | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C |
 | P17 | Fixed E-O/O-E overhead is 25–30 ps at every reach. Flight adds on top (about 7 ps/mm in SiN) | Francis | Dec 16 02:31 PH | FOVEROS-2-V2.md section 5C(a) |
 | P18 | Rename "Attojoule Link Stack" (roster row 13). The number is 10 fJ/bit, which is 10,000 aJ, so the name uses a different unit from the number | Francis | Dec 16 02:31 PH | Audit batch 4, C5 |
 
+## Decided by Francis (Dec 16, relayed by coordinator)
+
+| # | Decision | Who | When | Source |
+|---|---|---|---|---|
+| N1 | Laser: V1's integrated laser stands (per chiplet, as V1 describes it). The external laser module is dropped, so PROPOSED-TECHNOLOGIES.md item 2 is removed. Eventide has no gen 1 or gen 2: V2 is a richer rewrite of the same release, so the generational framing is removed. | Francis | Dec 16 | Coordinator relay |
+| N2 | SoRT: four SoRT dies as two 2-high stacks on the 18 mm² Klangkerne base (V1 has one 7.2 mm² die). Two 7.2 mm² footprints (14.4 mm²) fit the 18 mm² base (CALC). Stack height is about 80 µm per stack (coordinator estimate, not measured: two 38 µm dies plus a hybrid-bond layer) | Francis | Dec 16 | Coordinator relay |
+| N3 | Naming: the copper Klangkerne bond ("Foveros 2.0 hybrid bond", ASSI 2.0 in V1) and the copper cross-die bond are plain copper Foveros. FOveros 2.0 is the photonic fabric only | Francis | Dec 16 | Coordinator relay |
+
 ## Awaiting Francis
 
-The laser route stays as two routes. Francis picks between them.
+Nothing is awaiting Francis from this thread on Dec 16.
 
-| # | Proposal | Who | When | Source |
-|---|---|---|---|---|
-| P13 | Laser: integrated per chiplet now; one shared microcomb is the route to 10 fJ/bit | Coordinator (Q2) | Dec 15 | V2-SCIENCE.md Part 3 |
-- Faceplate laser module (PROPOSED-TECHNOLOGIES.md, item 2), the second route beside R3.
-- Rename "Attojoule Link Stack" is decided (P18). Check the roster row name at the next roster pass.
+Coordinator decisions on Dec 16: the shared microcomb is a parked path to 10 fJ/bit (see Parked); the SoRT stack height is a labelled estimate; 1 Pbps is the V2 spec. Nothing is open from this log.
 
 ## Parked or not decided
 
@@ -66,6 +70,7 @@ The laser route stays as two routes. Francis picks between them.
 - Waveguide loss on glass: the 0.1 dB/cm figure is a proposal (P14), not a measurement.
 - Receiverless landing numbers, pass-through loss budget, and circuit set-up time: not measured.
 - Proposed items not yet in the roster: see PROPOSED-TECHNOLOGIES.md.
+- Reference only, not decided (Dec 16): overnight research puts the 10 fJ/bit ledger at about 8.3 fJ, provided the QD comb holds about 30% wall-plug efficiency at 90–100 °C. Otherwise it is about 11 fJ/bit. The 10 fJ/bit target stays as the V2 target (D4) until that result is in.
 
 ## Not decided here
 

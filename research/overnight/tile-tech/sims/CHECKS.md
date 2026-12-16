@@ -107,3 +107,6 @@ Path best/typical/poor 4.1/9.2/17.5 dB. Decided 10 fJ/bit reached via five path 
 
 ## C90 (round 32) full per-bit fabric ledger
 Laser 5.91 + trim 0.02/0.06 + mod drive 1.25 + ser/des 1.0/0.4 + receiverless 0.4 + clock 0.5/0.3 = 9.1 (112G) / 8.3 (32G) fJ/bit vs decided ~10. Rungs at 32G: 0.83 / 8.3 / 67 W. Laser ~2/3; other lines 2x slack. No TEC assumed.
+
+## C91 (round 33) fabric heat at Unleashed (HotSpot grid 32, B6c copy)
+Basis R23 101.9 C. 67 W in edge zone: 103.7 C (edge 103.7). Combs on tiles: 103.6 C (edge 87.6). Both <105. Comb hot-WPE is the open requirement (20% hot -> ledger ~11 fJ/bit).

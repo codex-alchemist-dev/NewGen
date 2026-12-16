@@ -68,6 +68,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 32 fabric ledger** (dossiers/R32-round32.md, C90): the decided ~10 fJ/bit is reached at 9.1 fJ/bit (112G lanes) or 8.3 (32G wide-slow): laser 5.9, modulator 1.25, ser/des 0.4-1.0, clock 0.3-0.5, receiverless 0.4, trim ~0.05. Rungs: battery 0.83 W, docked 8.3 W, Unleashed 67 W. The laser path (R29+R31) is the only line without 2x slack.
 
+**Round 33 fabric heat** (dossiers/R33-round33.md, C91, HotSpot): 67 W of Unleashed fabric adds +1.7 C (103.6-103.7 C, under 105) whether combs sit on tiles or in the edge zone; on-tile keeps the edge 16 C cooler. Open requirement: the QD comb must hold ~30% WPE near 90-100 C, or sit at its tile's cool edge.
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

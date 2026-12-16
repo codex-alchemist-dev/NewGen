@@ -1,0 +1,40 @@
+{
+ "r33_edge": {
+  "total_W": 2441.7,
+  "peak_C": 103.7,
+  "top_peak_C": 102.7,
+  "stack_max_C": 100.8,
+  "photonic_zone_max_C": 103.7,
+  "photonic_zone_mean_C": 91.4,
+  "lower_tier_peak_C": 102.7,
+  "min_C": 54.3,
+  "base_peak_C": 103.7,
+  "gpu_max": 100.8,
+  "compute_max": 102.7,
+  "zam_max": 90.8,
+  "kache_top_max": 93.1,
+  "lpisland_max": 90.0,
+  "memctrl_max": 79.5,
+  "zam_stacks_W": 409.6,
+  "memctrl_W": 202.4
+ },
+ "r33_ontile": {
+  "total_W": 2441.7,
+  "peak_C": 103.6,
+  "top_peak_C": 103.6,
+  "stack_max_C": 101.7,
+  "photonic_zone_max_C": 87.6,
+  "photonic_zone_mean_C": 82.5,
+  "lower_tier_peak_C": 103.5,
+  "min_C": 54.4,
+  "base_peak_C": 103.5,
+  "gpu_max": 101.7,
+  "compute_max": 103.6,
+  "zam_max": 91.6,
+  "kache_top_max": 92.1,
+  "lpisland_max": 90.1,
+  "memctrl_max": 79.9,
+  "zam_stacks_W": 409.6,
+  "memctrl_W": 202.4
+ }
+}

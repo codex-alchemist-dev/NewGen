@@ -695,3 +695,9 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Kept at 0.9, rank 10. The weakest number is the −20 °C resistance ×3.5. A secondary source gives 3-5×, so ×3.5 sits at the low end. A higher multiplier only strengthens PH5.
 - Honor markets the exact 10 % / −20 °C corner (Magic6 Pro, 11 min of video), which supports reach on phones.
 - The top-10 second pass is complete (r150-r158), with no top-10 change.
+
+## Round 159: second-pass summary (round159/164-SECOND-PASS-SUMMARY.md)
+- All 9 non-merged top-10 items had their weakest number re-checked.
+- No confidence or rank change.
+- New rules: dock magnets ≥20 mm from PSM (MF4), front-loaded scan campaign with mandatory seed rotation (MF1), NIST 800-88 Rev. 2 Purge conditions (ST4+ST5).
+- Corrections: TH2 ZAM ping 0.8 → 0.02 K, DBG1 basis = proposed F3.

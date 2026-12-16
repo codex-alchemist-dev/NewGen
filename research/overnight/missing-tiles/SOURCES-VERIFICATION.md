@@ -453,3 +453,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - EV-blog R_int vs temperature chart: https://ansh-bohrey.github.io/EV-blog/assets/bms-concepts/rint-temperature-chart.html (fetched; −20 °C 3-5× vs 25 °C; uncited -> A, secondary).
 - Honor battery buying guide: https://www.honor.com/uk/shop/buying-guide/best-phone-battery-features-for-you/ (fetched; Si-C, −20 °C charging, 11 min video at 10 % SoC, Magic6 Pro). G (vendor claim).
 - V1 SilCa cold lines: local grep (read-only).
+
+## r159 second-pass summary
+- No new sources; it collects r150-r158 entries above.

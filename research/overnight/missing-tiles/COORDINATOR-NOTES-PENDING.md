@@ -124,3 +124,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r157 A3+MF1 second pass: kept 0.9. Fleet data (SemiEngineering Sep 2026): SDE ~100-1,000 DPPM, 80 % time-0 escapes, Intel 1.2 M CPUs: >70 % of defects caught by exactly one test. MF1 cadence -> front-loaded early-life campaign (full rotated seed set over first 2-4 weeks, idle/on-charger), then ~1 scan/core/day; seed rotation mandatory.
 
 - r158 PW5+PH5 second pass: kept 0.9 / rank 10. The −20 °C R multiplier ×3.5 (A) is at the low end of a secondary 3-5× band, and a higher multiplier strengthens PH5. Honor (2025) markets 10 % SoC at −20 °C on Si-C phones. Top-10 second pass DONE (r150-r158), no top-10/top-5 change.
+
+- r159 second-pass summary (round159/164): top-10 second pass is complete. There are no confidence or rank changes. Rules gained for MF4, MF1 and ST4+ST5. Corrections for TH2 (ZAM ping ~0.02 K) and DBG1 (F3 is proposed). Next: third pass on ranks 11-15.

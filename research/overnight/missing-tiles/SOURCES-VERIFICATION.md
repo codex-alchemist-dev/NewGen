@@ -378,3 +378,10 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - MIPI DSI-2 spec page: https://mipi.org/specifications/dsi-2 (fetched; v2.2 Jul 2024, C-PHY/D-PHY/A-PHY, >6 Gpixel/s, DSC + VDC-M, VRR). G.
 - V1: SKU/A3-533U Display Engine (iDP 1.0 5,120x2,880 @ 240 Hz, eDP 1.6, DP 2.1b, HDMI 2.2, DSC 1.2a); 0 MIPI/DSI hits. G.
 - DP/eDP 1/2/4-lane model and HBR3 8.1 Gbps per lane: standard DP knowledge, not re-fetched. G.
+
+## r144 P4 (UCIe partner-chiplet port)
+- ServeTheHome, "UCIe 3.0 spec released" (5 Aug 2025): https://www.servethehome.com/ucie-3-0-spec-released-with-big-speed-up-for-chiplets/ (fetched; 48/64 GT/s, manageability framework, open-drain event pins, runtime recalibration). G.
+- Business Wire, UCIe Consortium 3.0 release: https://www.businesswire.com/news/home/20250805909613/en/UCIe-Consortium-Introduces-3.0-Specification-With-64-GTs-Performance-and-Enhanced-Manageability (search result). G.
+- Intel Foundry Chiplet Alliance: https://www.intel.com/content/www/us/en/foundry/accelerator/chiplet-alliance.html (fetched; interoperable + secure chiplets; members not in text). G existence.
+- v2-docs (read-only): docs/v2/intel/nodes/14A-E/tech-roster.md ("UCIe 1.1 at 48G ... Klangkerne and PSM interconnect to the photonic base"; Cadence 18A IP source).
+- V1: 0 hits for UCIe / chiplet / partner chiplet. G.

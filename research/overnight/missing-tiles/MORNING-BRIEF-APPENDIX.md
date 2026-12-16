@@ -648,3 +648,6 @@ This is the 48 V -> ~1.4 V input stage that feeds the approved FOveros 2.0 power
 
 ### r143 DSP1 (phone panel link)
 The premise is corrected: every V1 SKU, Atom included, already lists eDP 1.6 next to iDP, and one eDP lane with DSC carries a phone panel (about 4.5 Gbps), so the "iDP Lite" profile is dropped. The only remaining gap is a MIPI DSI-2 v2.2 transmit port for third-party phone panels. V1 has no MIPI at all; the port would share CAM1's C-PHY, and it is Francis's call. Re-scoped, not re-scored: 0.23, rank 53. See round143/.
+
+### r144 P4 (UCIe partner-chiplet port)
+V1 has no open die port (0 UCIe hits). The port fits the photonic rule because UCIe is only the die-to-base hop, as in the approved Klangkerne/PSM bridge. UCIe 3.0 (Aug 2025) adds the manageability a partner die needs, and Intel runs a secure-chiplet alliance, so confidence goes 0.6 -> 0.7 (value 0.23, rank 53). Flags: a partner die needs PSM isolation and the known-good-stack gate. Target UCIe 3.0, because 48 GT/s is a 3.0 rate. See round144/.

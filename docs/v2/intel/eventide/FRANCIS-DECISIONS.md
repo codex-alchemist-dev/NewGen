@@ -39,3 +39,8 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 16: post-lock change to FOveros 2.0 (Francis-approved on a card, relayed by coordinator 17:55 PH)
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
+
+## Dec 16 19:06 PH: post-lock change to FOveros 2.0 (Francis-approved on a card, relayed by coordinator)
+
+- **Comb-fed coherent receiver (self-homodyne), with 16-QAM as the primary lane format and PAM-8 as the fallback.** FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N5. Francis's 11:07 UTC message asked for 16-QAM to be added. Ledger in docs/v2/intel/foveros-2/LEDGER.md.
+

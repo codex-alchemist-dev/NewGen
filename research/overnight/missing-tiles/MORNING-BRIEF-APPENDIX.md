@@ -706,3 +706,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - Kept at 0.9, rank 11. The weakest number, area, is now bounded by the BCM4778 7 nm package (2.4 × 2.7 mm). G1+U1 is ~4.5-5.5 mm² on 14A-E (was 3-4).
 - New proposed option: add L6, after Qualcomm X105's 2026 quad-frequency GNSS (free cm-dm corrections, −25 % power).
 - V1 has 0 GNSS hits.
+
+## Round 161: A2 second pass (round161/166-A2-SECOND-PASS.md)
+- Kept 0.9, rank 12. Fusion power now grounded on ST ISPU: 6-axis fusion 226 µA (~0.41 mW), events 4-27 µA. Quote A2 ~10-50 µW batching, ≤~0.4 mW fusion (2 mW = pessimistic bound).
+- Proposed rule: A2 accepts smart-sensor events as well as raw streams (ST in-sensor route is the alternative).

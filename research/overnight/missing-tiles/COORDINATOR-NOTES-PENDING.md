@@ -128,3 +128,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r159 second-pass summary (round159/164): top-10 second pass is complete. There are no confidence or rank changes. Rules gained for MF4, MF1 and ST4+ST5. Corrections for TH2 (ZAM ping ~0.02 K) and DBG1 (F3 is proposed). Next: third pass on ranks 11-15.
 
 - r160 G1 second pass: kept 0.9 / rank 11. Area is bounded by the BCM4778 package (6.5 mm² at 7 nm), giving G1+U1 ~4.5-5.5 mm² on 14A-E. Proposed L6 option (Qualcomm X105, Jun 2026, ships L1/L2/L5/L6). Possible Francis question: should G1 be L1+L5 or L1+L5+L6 on phone/Atom SKUs?
+
+- r161 A2 second pass: kept 0.9 / rank 12. ST ISPU grounds fusion at ~0.41 mW (226 µA) and events at 7-50 µW; A2 quote tightened. Proposed: A2 accepts pre-processed smart-sensor events too (in-sensor processing is the honest alternative).

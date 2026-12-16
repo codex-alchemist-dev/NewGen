@@ -25,3 +25,5 @@ A2 holds. The one correction is its power for continuous fusion. That should be 
 
 ## Edits
 - Update note on deep/ATOM-PHONE-GAP.md. SOURCES entry, appendix, README.
+
+> **Update (round 161):** #1 grounded tighter: ST ISPU 6-axis fusion 226 µA (~0.41 mW), event detectors 4-27 µA. Quote A2 as ~10-50 µW batching/events, ≤~0.4 mW fusion; 2 mW is the pessimistic discrete bound. Proposed: accept smart-sensor events as well as raw streams. See round161/166.

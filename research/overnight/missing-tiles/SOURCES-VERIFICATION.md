@@ -461,3 +461,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Broadcom BCM4778 PB: https://docs.broadcom.com/doc/4778-PB1 (fetched; 7 nm, 2.4x2.7 mm FCBGA, integrated SMPS; no mW, no die area). G (package bound).
 - Qualcomm OnQ 10 Jun 2026 quad-frequency GNSS: https://www.qualcomm.com/news/onq/2026/06/quad-frequency-gnss-location-accuracy (fetched; X105 L1/L2/L5/L6, -25 % GNSS power). G.
 - V1 Intel/Eventide/** GNSS/GPS/L5/UWB grep: 0 hits.
+
+## r161 A2 second pass
+- ST ISPU presentation: https://www.st.com/content/dam/st-developer-zone/st-edge-ai-suite/edge-ai-explained/pdf/presentation-intelligent-sensor-processing-unit.pdf (fetched; 6-axis fusion 226 µA, 9-axis 370-380 µA, events 4-27 µA, 8 kGE core). G.
+- Mouser LSM6DSO16IS: https://www.mouser.in/new/stmicroelectronics/stm-lsm6dso16is-inemo-inertial-module/ (fetched; 0.59/0.46 mA combo). G.
+- V1 Intel/Eventide/** sensor hub/ISH/IMU/fusion/batching grep: 0 hits.

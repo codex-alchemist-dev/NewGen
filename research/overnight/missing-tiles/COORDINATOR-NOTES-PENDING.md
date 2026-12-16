@@ -204,3 +204,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r197 A4+PW2: conversion heat at 2 kW docked revised to ~525-675 W (central ~600 W). This is relevant for the floorplan thread's 2 kW VC-fin runs, which count tile power only. No re-rank.
 
 - r198 P4: multi-vendor UCIe interop is proven at 16G (Mar 2026), so the partner port should be certified there and 48G is optional. No re-rank. Also from r197: the floorplan's 2 kW re-runs should include ~600 W of converter heat.
+
+- r199 DSP1: DSI gap better grounded. Naming note (not a correction): VESA's real next eDP is 2.0 (Sep 2024); V1 has eDP 1.6 on the panel line and eDP 2.0 on the TB6 tunnel. Francis's call. No re-rank.

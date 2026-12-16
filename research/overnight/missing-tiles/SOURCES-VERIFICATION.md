@@ -608,3 +608,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r198 (P4)
 - UCIe Consortium, "Chiplet Summit 2026: UCIe momentum across a growing ecosystem" (Mar 5 2026), https://www.uciexpress.org/post/chiplet-summit-2026-ucie-momentum-across-a-growing-ecosystem. Fetched (stored copy Dec 15 2026). Used: first live UCIe-S interop demo (Intel + Cadence, Cameron Creek, 16G PHY); UCIe 3.0 award; named members.
 - Alphawave "Intel and Alphawave Semi demonstrate UCIe interoperability": redirected to qualcomm.com, not followed, not used.
+
+## r199 (DSP1)
+- VESA Taipei Workshop deck (Oct 2025), https://vesa.org/wp-content/uploads/2025/10/VESA-Taipei-Workshop_Oct-2025.pdf. Fetched (first 100k of 108k characters). Used: eDP 2.0 v1.0 published Sep 2024 (DP 2.1 based, UHBR10/13.5/20); ~95 % notebook penetration, high-end tablets, automotive; phones only via DP Alt Mode.

@@ -29,3 +29,5 @@ DSP1 is re-scoped, not re-scored. Value stays 0.23, rank 54 (was 53 before r144 
 
 ## Open question for Francis
 Q: Do Atom phones need a MIPI DSI-2 port for third-party panels, or are they eDP/iDP-only (NewGen panels)?
+
+> **Update (round 199):** VESA (Oct 2025) places eDP in notebooks, tablets and auto, not phones, so the DSI gap for Atom phones is better grounded. VESA's real next version after eDP 1.5 is eDP 2.0 (Sep 2024). V1 uses eDP 1.6 (panel) and eDP 2.0 (TB6 tunnel), and the naming alignment is Francis's call. No re-rank. See round199/212-DSP1-SECOND-PASS.md.

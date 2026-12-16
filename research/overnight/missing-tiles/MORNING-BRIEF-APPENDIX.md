@@ -828,3 +828,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r197 A4+PW2 second pass:** The published 48 V -> 1 V 450 A VRM is 91.7 % peak / 85.8 % full load (Princeton MSC-PoL). With a ~88 % first stage, package conversion heat at 2 kW is ~525-675 W, not 400-550. Floorplan re-runs should use ~600 W. No re-rank. (round197/209)
 
 - **r198:** Summary of r195-r197 (round198/210). **P4 second pass:** The first live multi-vendor UCIe-S silicon interop (Intel + Cadence, 16G) was shown Mar 2026. The partner port should be certified at 16 GT/s (~32 GB/s per direction for x16, plenty for partner dies), with 48/64 GT/s optional. No re-rank. (round198/211)
+
+- **r199 DSP1 second pass:** VESA (Oct 2025) places eDP in notebooks, tablets and cars, not phones, so the MIPI DSI-2 gap for Atom phones is better grounded. Naming note for Francis: VESA went eDP 1.5 -> 2.0 (Sep 2024). V1 uses eDP 1.6 (panel) and eDP 2.0 (TB6 tunnel), and both can stand. No re-rank. (round199/212)

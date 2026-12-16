@@ -421,3 +421,7 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r166's self-refresh floor reverses r117's claim that hibernation would be rare. 2 TB sleep at 10× refresh is 0.19-0.94 W, so 1 Wh lasts ~1-5 h and overnight hibernation is routine on TB SKUs.
 - Hibernate write power: the 9100 PRO draws 7.2-8.8 W per drive, so 40 W is conservative.
 - Impact 2.0 → 2.5, value 1.40 → 1.75. The top 10 is unchanged.
+
+## Round 174: B5 second pass (round174/179-B5-SECOND-PASS.md)
+- The silicon is proven, but consumer-phone iSIM isn't: ~0.8 M devices in 2024, mostly IoT, and no named phone. Confidence 0.9 → 0.85, value 1.35 → 1.28.
+- Proposed: the PSM TRE presents iSIM or eSIM profiles, with an optional eUICC footprint where operators require it.

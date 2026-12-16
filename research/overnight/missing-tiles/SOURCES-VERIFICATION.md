@@ -515,3 +515,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r173 ST3 second pass
 - Samsung 9100 PRO datasheet Rev. 2.0: https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf (downloaded; active avg write 7.2/7.9/8.2/8.8 W). G.
+
+## r174 B5 second pass
+- 1GLOBAL 7 Jan 2026: https://www.1global.com/blog/mobile-operators/isim-and-the-future-of-connected-devices (fetched; vendor-biased; ~0.8 M iSIM devices 2024; eUICC ~5x5 mm; no consumer phone named). A/G-context.
+- GSMA iSIM page: fetch failed (client error).

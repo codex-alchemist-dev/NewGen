@@ -41,7 +41,7 @@ rows=[
 ("A5","DLB inside the HWTD for every family","r1",1.5,3.5,1.0,0.8),
 ("CAM3-4","S-Log3 preset, APV codec (genlock merged into tile-tech B3)","r8",1.5,4,0.5,0.9),
 ("AUD2(+XB5)","Speaker-protection DSP (wH105 page credits Klangkerne with it)","r8,r14",1.5,4,0.5,0.95),
-("B5","Integrated SIM in the PSM","r1,r9",1.0,4.5,0.5,0.9),
+("B5","Integrated SIM in the PSM","r1,r9",1.0,4.5,0.5,0.85),  # r174: 0.9->0.85 (silicon proven, but ~0.8 M iSIM devices in 2024, mostly IoT; no named consumer phone; GSMA experts expect eSIM to stay the majority)
 ("B6=AUD3","Audio-haptic waveform engine","r1,r8",0.8,4.5,0.5,0.9),
 ("P2","Secure biometric mode on LPNPU","r5",1.5,4,0.5,0.85),  # r116: 0.8->0.85 (Apple Secure Neural Engine = protected NPU portion, shipping)
 ("ST2","Inline near-storage filter in the I/O-tile NVMe path (+ NVMe Computational Programs host support, optional; r141)","r10",1.5,2,1.5,0.6),  # r141: device-side CS market stalled (SmartSSD shelved, ScaleFlux dropped CS, SNIA CS API flat); host filter kept

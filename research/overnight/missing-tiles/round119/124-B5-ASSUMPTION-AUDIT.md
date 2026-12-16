@@ -32,3 +32,5 @@ Research only; everything here is proposed. Source: 02-CATEGORY-B §B5 (round 1)
 - GSMArena, "Qualcomm and Thales announce commercially deployable iSIM in modified Snapdragon 8 Gen 2".
 - GSMA SGP.18 v1.2 (Integrated eUICC security evaluation).
 - The Thales press release failed to fetch (client error); not used.
+
+> **Update (round 174):** Deployment check. As of 2026 there are ~0.8 M iSIM devices (2024, mostly IoT) and no named consumer iSIM phone; GSMA experts expect eSIM to stay the majority. Confidence 0.9 → 0.85. Proposed: the PSM TRE presents iSIM or eSIM profiles, plus an optional eUICC footprint where operators require it. See round174/179.

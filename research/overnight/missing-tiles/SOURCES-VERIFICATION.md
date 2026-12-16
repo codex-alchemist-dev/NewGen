@@ -311,3 +311,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - MacRumors, Apple's latest Macs and iPads have hidden Thread radio (Jun 2024): https://www.macrumors.com/2024/06/05/hidden-thread-macs-ipads/ (fetched)
 - MacRumors, Apple adds Thread to iPhone 15 Pro: https://www.macrumors.com/2023/09/12/iphone-15-pro-thread-support (title only)
 - V1: S1 "Wi-Fi 7, Bluetooth 6.2 and 5G cellular with SONAR presence sensing"; no UWB/NFC/Thread
+
+## Round 132 (PH1)
+- Micron LPDDR5X MT62F512M32D1 datasheet: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7182/MT62F512M32D1.pdf (fetched: Table 16 IDD6 at 25 C typical -> 0.77 mW per 16 Gb package)
+- Lexar LPDDR5X power guide: https://lexarenterprise.com/lpddr5x-power-consumption-guide/ (fetched; its 5-8 mW/GB conflicts with the datasheet, not used)
+- Computerworld, Pixel 4 standby power: https://www.computerworld.com/article/3451983/pixel-4-standby-power.html (fetched: Pixel 3a 3 points overnight)
+- V1: CPU/Darkmont Connected Standby "sub-2W"; SKU/P9-597DXL Supersaver 0.05W (display on)

@@ -620,3 +620,5 @@ V1 has no SIM of any kind (0 hits). The Snapdragon 8 Gen 2 iSIM (GSMA-certified,
 - Round 130 (R1-R7, round130/135): V1 has inline ECC everywhere and Run Sure on Xeon only. HBM3 (on-die ECC, ECS scrub, RFM) and UCIe spare lanes make this bundle baseline practice. Gap found: no row-hammer protection for ZAM in V1 or the bundle, so R8 (RFM/PRAC-class) is proposed inside it. Value 1.05 kept.
 
 - Round 131 (B4=U1+T1+F1, round131/136): V1 has no UWB, NFC or Thread radio. Apple ships Thread in iPhones and has it in M3/M4 Macs and iPads, which grounds T1. 802.15.4ab needed a PAR extension, so U1 should ship 4z (FiRa) with a 4ab path. F1 needs payment-SE certification of the PSM. Value 0.94 kept.
+
+- Round 132 (PH1, round132/137): Micron LPDDR5X datasheet gives 0.39 mW/GB self-refresh (round 7 assumed 0.3), so standby is 21.3 mW today and 10.5 mW with PASR + retained LP Island state (73 days on 18.5 Wh). A good phone today is ~43 mW (Pixel 3a, 3 points overnight). Retention now cites kept 06E ferroelectric NV flops, not MRAM. Value 0.93 kept.

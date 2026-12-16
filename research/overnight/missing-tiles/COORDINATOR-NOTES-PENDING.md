@@ -68,3 +68,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r130 R1-R7: confirmed vs HBM3/UCIe practice. NEW sub-item R8: ZAM row-hammer management (RFM/PRAC-class) is in neither V1 nor the bundle; added inside R1-R7 at ~0 area. Patrol scrub 23 MB/s, 0.22 mW confirmed. 1.05 kept.
 
 - r131 B4: U1 reframed to ship 802.15.4z first (4ab got a PAR extension in 2025); T1 grounded by Apple (iPhone 15 Pro+, M3/M4 Macs/iPads); F1 + B5 share a PSM certification burden. 0.94 kept.
+
+- r132 PH1: LPDDR5X datasheet self-refresh = 0.39 mW/GB (G) -> 21.3 / 10.5 mW, 36 / 73 days. Headline holds. Retained state re-cited to kept 06E ferroelectric NV flops (not C7 MRAM). 0.93 kept.

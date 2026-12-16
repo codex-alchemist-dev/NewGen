@@ -604,3 +604,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## r197 (A4+PW2)
 - Princeton, "MSC-PoL" 48-to-1-V 450 A VRM (TPEL; TechRxiv Feb 2023), https://oar.princeton.edu/bitstream/88435/pr1cr5nc4t/1/TPEL_MSC-PoL.pdf. Fetched (abstract). Used: 91.7 % peak, 85.8 % full load, 621-724 W/in3.
 - IBM "94.7% ... 48V-to-1V/3.3V hybrid converter": research.ibm.com 404, so the title is from the search listing only.
+
+## r198 (P4)
+- UCIe Consortium, "Chiplet Summit 2026: UCIe momentum across a growing ecosystem" (Mar 5 2026), https://www.uciexpress.org/post/chiplet-summit-2026-ucie-momentum-across-a-growing-ecosystem. Fetched (stored copy Dec 15 2026). Used: first live UCIe-S interop demo (Intel + Cadence, Cameron Creek, 16G PHY); UCIe 3.0 award; named members.
+- Alphawave "Intel and Alphawave Semi demonstrate UCIe interoperability": redirected to qualcomm.com, not followed, not used.

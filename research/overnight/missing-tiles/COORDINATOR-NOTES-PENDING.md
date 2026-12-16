@@ -202,3 +202,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r196 H2: LPDDR6-PIM is still "nearly complete" (Jun 2026), with no release found. Conf held. Ship gated on JEDEC. No re-rank.
 
 - r197 A4+PW2: conversion heat at 2 kW docked revised to ~525-675 W (central ~600 W). This is relevant for the floorplan thread's 2 kW VC-fin runs, which count tile power only. No re-rank.
+
+- r198 P4: multi-vendor UCIe interop is proven at 16G (Mar 2026), so the partner port should be certified there and 48G is optional. No re-rank. Also from r197: the floorplan's 2 kW re-runs should include ~600 W of converter heat.

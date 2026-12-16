@@ -8,7 +8,7 @@ Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 51
 Re-grepped Intel/Eventide/** (style and script stripped) for 48 V, IVR/FIVR/DLVR and PowerVia (counts printed in this round's run). Consistent with r142:
 - PowerVia is on-die backside power on all three nodes.
 - No package-level conversion stage, and no FIVR/IVR/DLVR, is named.
-- The 48 V hit is the same Elementalist false match r142 found.
+- This regex finds no 48 V hit (r142's single hit was an Elementalist false match).
 G.
 
 ## New evidence

@@ -29,3 +29,5 @@ One exposed UCIe port on the FOveros 2.0 photonic base, so a partner die can joi
 
 ## Open question for Francis
 Q: Should the photonic base expose one UCIe 3.0 partner port (PSM-isolated, known-good-stack gated) so NewGen members' dies can join Eventide packages?
+
+> **Update (round 198):** The first live multi-vendor UCIe-S silicon interop (Intel + Cadence, Cameron Creek, 16G) was shown at Chiplet Summit, Mar 2026. Proposed: certify the partner port at 16 GT/s interop (x16 is ~32 GB/s per direction, 3-30x the need), with 48/64 GT/s optional. No re-rank. See round198/211-P4-SECOND-PASS.md.

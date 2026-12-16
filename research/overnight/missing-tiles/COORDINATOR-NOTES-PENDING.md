@@ -399,3 +399,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r296: C9=W1 (Wi-Fi 8 on Killer S1) DROPPED as already kept: approved 14A-E roster S1 (tech-roster.md l.117, README l.470). Also covers tile-tech W1 (W2-W4 not covered). Ranks 28+ shift up one; top 10 unchanged.
 - r297: R1 unchanged (now rank 27). Rel-19 LP-WUS complements it; whether S1 gets an LP-WUS receiver is a possible Francis radio question.
 - r298: PH1-Z unchanged (rank 28), re-framed: extend kept Heat-Aware Refresh Ladder (IGZO, FRANCIS-DECISIONS l.82) to ZAM self-refresh + gate 06E periphery floor.
+- r299: C1 unchanged (rank 29). Software tiering precedent (Dynamo, LMCache); placement engine must respect kept Heat-Aware Refresh Ladder for dirty KV pages.

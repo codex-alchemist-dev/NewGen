@@ -1063,3 +1063,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r297 (331-FRESH-R1): not kept anywhere; 3GPP Rel-19 LP-WUS (low-power paging receiver) cuts idle listening and stacks with R1's fewer tails. R1 unchanged, now rank 27.
 
 - r298 (332-FRESH-PH1Z): Francis's kept Heat-Aware Refresh Ladder (IGZO/Kache, Dec 16) means PH1-Z's ZAM TCSR half is now an extension of a kept mechanism; periphery gating stays new. No re-score; rank 28.
+
+- r299 (333-FRESH-C1): kept XMX5 paged FP4 KV still has no eviction/tier placement; NVIDIA Dynamo + LMCache show multi-tier KV policy in software. New link: dirty KV pages must respect the kept Heat-Aware Refresh Ladder. No re-score; rank 29.

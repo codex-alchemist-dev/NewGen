@@ -774,3 +774,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 246 (A7 third pass)
 - financialcontent.com Press Advantage release (30 Jun 2026), fetched: Play For Dream Dream X built on Snapdragon Reality Elite (CPU, GPU, dedicated NPU). No tracking hardware detail.
+
+## Round 247 (CAM5 third pass)
+- lumen-cvpr26.github.io raw-to-raw-extreme-low-light-enhancement paper.pdf (CVPR 2026), fetched: Galaxy S25 Plus Hexagon NPU, 4K30, 5 V supply; BRQ 12.91 ms / 244 mA; B 20.53 ms / 503 mA; A 25.32 ms / 621 mA; targets <33 ms, <250 mA. No GMACs.

@@ -300,3 +300,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r245 A5: UIPI = 1,360 cycles on SPR (xUI ASPLOS 2025). Proposed: HWTD queues terminate in director cores, xUI-style replies. No re-rank. Summary r243-245 at round245/274.
 
 - r246 A7: Play For Dream Dream X (Jun 2026) = Snapdragon Reality Elite. A7 reach is tethered/PC-VR from Eventide devices. No re-rank.
+
+- r247 CAM5: 4K30 night denoise measured at 12.9 ms, ~1.2 W (5 V x 244 mA, may be whole-device) on S25+ NPU. Power estimate in r138 is likely optimistic. No re-rank.

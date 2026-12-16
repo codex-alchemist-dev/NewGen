@@ -580,3 +580,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r245 A5 third pass:** Intel UIPI costs ~1,360 cycles (receiver flush; xUI, ASPLOS 2025). HWTD messages terminate in director cores; replies use xUI-style tracked delivery. No re-rank. (round245/275; summary r243-245 in round245/274)
 
 - **r246 A7 third pass:** Play For Dream's 2026 Dream X uses Qualcomm Snapdragon Reality Elite, so standalone headsets won't carry Eventide. A7 reach = Eventide laptops/handhelds driving tethered CRT-VR. No re-rank. (round246/276)
+
+- **r247 CAM5 third pass:** CVPR 2026 paper measures 4K30 raw denoise at 12.9 ms / 244 mA at 5 V (~1.2 W) on a phone NPU. Latency firmer; r138's 0.16-0.40 W looks optimistic. No re-rank. (round247/277)

@@ -1,5 +1,7 @@
 # Round 193: CAM5 second pass (per-pixel night-video denoise)
 
+> **Update (round 247):** Third pass: the CVPR 2026 full paper measures 4K30 raw denoise at 12.91 ms and 244 mA at 5 V (~1.2 W, whole-device vs incremental not stated) on the S25 Plus Hexagon NPU. Latency is firmer; r138's 0.16-0.40 W looks optimistic. No re-rank. See round247/277-CAM5-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 47. Value 0.58 -> **0.62**, conf 0.7 -> **0.75**. Status E (extends V1 IPU Per-Scene Denoising). Morning Q7: IPU neural fabric (default) or LPNPU?
 
 ## V1 re-check

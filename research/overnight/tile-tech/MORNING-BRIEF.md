@@ -1,6 +1,6 @@
 # Tile-tech overnight research: morning brief (Dec 16)
 
-This is research only, not V2 and not page work. Every item is **proposed**, and Francis decides. Full detail is in INDEX.md (top 10, the full table with V1 coverage and case tags, and nine questions for Francis), sims/CHECKS.md (checks C1-C82) and dossiers/.
+This is research only, not V2 and not page work. Every item is **proposed**, and Francis decides. Full detail is in INDEX.md (top 10, the full table with V1 coverage and case tags, and nine questions for Francis), sims/CHECKS.md (checks C1-C83) and dossiers/.
 
 ## What the night produced
 - **Coverage:** dossiers for all 20 tiles. Tile 21, the missing-tiles survey, is owned by research-overnight/missing-tiles/. There were 23 rounds after that, and **every INDEX row has a check**.
@@ -16,6 +16,8 @@ This is research only, not V2 and not page work. Every item is **proposed**, and
 | Unleashed 2 kW (dock) | R4-5 on-package IVR (≥92%) + F1 athermal rings + retention | 100.7 °C at ZAM 42 TB/s (C67). Classic ring heaters would give 117.8 °C. |
 
 **Two requirements carry all of it (C81):** 06E-M retention of at least ~6× JEDEC (10× is the comfortable target), and R10-1. Every other line has at least 2× slack. On the dock, the worst-corner dock (116.2 °C) is the load-bearing factor, and the HWTD governs it to ~1.83 kW, as already decided (C82).
+
+**Per family (C83):** the X9 sets the retention spec. U9-594H is the tightest Efficiency case, with ZAM at 53% of its 2.5 W even with R10-1, so Q7 matters most there. R10-1 is needed on every ZAM SKU.
 
 ## Top 10 (INDEX.md)
 1. R4-4 06E-M retention

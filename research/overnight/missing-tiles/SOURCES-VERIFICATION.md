@@ -646,3 +646,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 208 (AUD1 third pass)
 - Cadence HiFi 1 white paper: https://www.cadence.com/en_US/home/resources/white-papers/hifi-1-an-ultra-low-energ-dsp-for-tws-bluetooth-headset-and-always-on-applications-wp.html
 - arXiv 2509.07051 (KWS on STM32, no per-MAC energy): https://arxiv.org/abs/2509.07051
+
+## Round 209 (TH1=T4 third pass)
+- Igor's Lab, Blackwell hotspot IBHE estimation + register findings: https://www.igorslab.de/en/blackwell-hotspot-ibhe-estimation-register-findings-download-nvidia-question/

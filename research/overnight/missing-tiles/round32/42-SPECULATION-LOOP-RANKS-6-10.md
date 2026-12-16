@@ -1,5 +1,7 @@
 # Round 32: speculation loop on ranks 6-10
 
+> **Update (round 209):** TH1 third pass: Blackwell RTX 5070 Ti hotspot 107 °C vs ~67-68 °C reported (Igor's Lab), estimated from power + temperature in the field. The 3-6 K between-sensor assumption is conservative. No re-rank (round209/225).
+
 Research only, not V2. Everything is **proposed**; Francis decides. Numbers: `loop_ranks6_10.py` / `.out` ((A) = assumption).
 Items: TH1, ST4+ST5(+B3), XB6, PW5+PH5, DBG1. Before pushing each one, I checked it against V1, the kept v2-docs, and the tile-tech, v1-hub-tiles and v1-cpu-gpu-sku research.
 

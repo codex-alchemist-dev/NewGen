@@ -224,3 +224,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r207 MF4: eMRAM now reaches 8 nm (Samsung, Feb 2026) with a 5 nm cell shown (VLSI 2026). Q22 (MF4 host node) remains Francis's; no floorplan change.
 
 - r208 AUD1: no change; 2 pJ/MAC stays A (no vendor publishes it), margin ≥28x.
+
+- r209 TH1=T4: tile-tech T4 owner may want the Blackwell hotspot data point (107 vs ~68 °C, hidden BJT array). Suggest exposing the virtual hotspot to the OS.

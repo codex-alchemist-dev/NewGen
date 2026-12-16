@@ -59,3 +59,30 @@ Each item gives gain, area and power cost, and precedent. Area and power are not
 - Chips and Cheese, "Skymont: Intel's E-cores reach for the sky" (read in full, Dec 16): https://chipsandcheese.com/p/skymont-intels-e-cores-reach-for-the-sky. Decode, rename, ROB, BTB and cache figures above come from it.
 - ISCA 2025 ahead branch prediction: +4.4% IPC geomean, ~1.5× energy per prediction (from the Elementalist V2 thread).
 - Apple M2/M3 load address and value prediction; AMD Zen 2 memory renaming (from the Elementalist V2 thread).
+
+## Bolder pass (Dec 16, second round)
+
+Every item below was checked against V1 (page text above) and the v2-docs tree. Overlaps are named, not re-proposed. Gains are not yet simulated; they are stated as the reason for the item, and each needs a gem5 or equivalent run before a number is quoted.
+
+Precedent facts are from the Chips and Cheese Skymont article, read in full on Dec 16:
+- Integer schedulers 16 → 20 entries, four schedulers with two ports each.
+- Seven AGUs: three load, four store. The data cache takes two stores per cycle.
+- Store-to-load forwarding 2 cycles, against Crestmont's 3 to 7.
+- L1 data latency 4 cycles (a regression from 3, not copied here).
+- L2 TLB 3072 → 4096 entries; L1 DTLB 48 entries.
+- Branch order buffer 96 entries, covering 23% of the 416-entry ROB.
+- The article does not describe clock gating or clock stretching.
+
+- **P7. Adaptive clock stretch on LNEC clusters (extension, not new).** Solar Eclipse V2 proposes per-cluster critical-path monitors with adaptive clock stretch (its P1). LNEC would use the same mechanism on its 3×3 clusters. Gain: droop margin comes off the voltage floor, so the 0.25 V headline has more room. Cost: one replica monitor per cluster, small area. Precedent: AMD Steamroller adaptive clocking (RealWorldTech, https://www.realworldtech.com/steamroller-clocking/, read at summary level only). Physics of stretch under 3×3: to verify with the Solar Eclipse droop numbers.
+- **P8. Two-cycle store-to-load forwarding and two store ports to L1D.** V1 gives no forwarding latency for LNEC. Gain: store-heavy code and short dependency chains through memory; memory renaming (kept) already removes some of these, so the gain overlaps with it. Cost: forwarding network and store-queue CAM, small to moderate area. Precedent: Skymont 2-cycle forwarding and two stores per cycle.
+- **P9. L2 TLB at 4096 entries behind a 48-entry L1 DTLB.** V1 names no TLB sizes. Gain: fewer page walks for working sets near the 3 MB L2. Cost: TLB SRAM. A 4096 × 8 B array is 32 KB, below CACTI 7's 16-way range at 22 nm, so it is unsized. Precedent: Skymont (3072 → 4096 entries, 48-entry L1 DTLB).
+- **P10. 96-entry branch order buffer.** Sized against the 416-entry ROB in P3; covers about 23% of the ROB. Gain: how many speculative branches can be outstanding while the ROB runs deep. Cost: BOB storage, unsized. Precedent: Skymont (96 entries; the article notes it shrank relative to Crestmont, so the depth is a choice, not a default).
+
+Items rejected in this pass, to keep the list honest:
+- A third load port per thread: that is Sunset Cove's A4 and is a DP question. LNEC is single-thread (SMT None, V1).
+- Wider L1 latency or a 3-cycle L1D: a V1-sized clock question for the 4.8 GHz target; not proposed here.
+- Anything that changes L2 size: the kept decision is "L2 unchanged".
+
+Open for the coordinator:
+- Gains need a simulation. gem5 is in the toolbox. Say whether to run it before the merge.
+- Skymont retire width is still not stated in the article.

@@ -14,5 +14,5 @@ Nazaraliyev et al., "PRACtical: Subarray-Level Counter Update and Bank-Level Rec
 ## What it changes
 - Moving counter updates off the per-row precharge path recovers most of PRAC's ~10 % / ~18 % cost (A: the baselines are not identical). That supports r186's base-die-counter rule (S -> A/G for direction).
 - **Francis's reliability rule now applies.** R8 is only acceptable in a form with ~0 runtime cost. Proposed: base-die counters (array timing untouched) plus bank-level isolation, so only the attacked bank pays during recovery. Normal workloads see no tRC change.
-- Also check against the same rule: R4 "lockstep HWTD root" is a twin. Francis allows twins only at choke points (comb laser, regulator phase, PLL, fibre port). The HWTD root is arguably a choke point, but that call is his. Flagged, not changed.
+- Also check against the same rule: R5 "lockstep HWTD root director" is a twin. Francis allows twins only at choke points (comb laser, regulator phase, PLL, fibre port). The HWTD root is arguably a choke point, but that call is his. Flagged, not changed.
 - No re-rank. Conf stays 0.9.

@@ -186,3 +186,6 @@ round96/101-TH2-ASSUMPTION-AUDIT.md. Dock gate grounded. Undocked ping needs a s
 
 ## Round 97: MF4 audit + TH2 line
 round97/102-MF4-ASSUMPTION-AUDIT.md. MF4 area/retention/endurance grounded on Intel 22FFL eMRAM (10.6 Mb/mm², 10 yr at 105-200 °C, 10^6 writes vs ~3,650 at daily wrap). Open: host node (Q22). New flag: dock magnets vs STT-MRAM. Confidence 0.9 kept. HANDOFF gains the r96 TH2 readout line (714 words).
+
+## Round 98: AUD1 audit
+round98/103-AUD1-ASSUMPTION-AUDIT.md. Reference tap grounded (Windows requires a loopback stream for AEC). New requirement: decorrelation for correlated speaker feeds (non-uniqueness). AEC cost restated consistently: phone 0.03-1.6, 594H 0.08-4.2, X9 0.12-6.3 mW. Confidence 0.9 kept.

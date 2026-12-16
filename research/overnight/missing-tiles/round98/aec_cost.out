@@ -1,0 +1,4 @@
+per pair: FDAF 2.5 MMAC/s, time-domain NLMS 131 MMAC/s
+phone  3x2= 6 pairs: 0.03-1.6 mW
+594H   4x4=16 pairs: 0.08-4.2 mW
+X9     4x6=24 pairs: 0.12-6.3 mW

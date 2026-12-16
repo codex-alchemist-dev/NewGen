@@ -27,3 +27,5 @@ Before proposing anything, I grepped V1 (tile-tech/v1-text, v1-cpu-gpu-sku/verba
   - AUD1 gains multichannel AEC with a Klangkerne reference tap (~0.4-3.6 mW).
   - A8 gains hardware PTP for Xeon.
 - Accessibility and USB4/TB are already covered.
+
+> **Update (round 98):** AEC cost restated on one basis (16 kHz, 256 ms tail): phone 0.03-1.6 mW, 594H 0.08-4.2 mW, X9 0.12-6.3 mW (frequency-domain to time-domain). Multichannel AEC also needs decorrelation of correlated speaker feeds (non-uniqueness problem); time-varying all-pass or train-then-freeze is proposed. See round98/103-AUD1-ASSUMPTION-AUDIT.md.

@@ -53,7 +53,7 @@ No answers are proposed here.
 ## F. Media, display, I/O, wireless, audio
 33. MFX: AV1 encode? 8K60 or 8K120? VVC/VP8 on tile page? **[Open]** Real-roadmap check and options: [CODEC-STANDARDS](CODEC-STANDARDS.md).
 34. BionzXR AV1 8K240: encode or decode? Sony heritage years (V1 off by 1–3 years). **[Open]** Real-roadmap check and options: [CODEC-STANDARDS](CODEC-STANDARDS.md).
-35. Display: 96-bit = RGBMCY × 16 bpc? Standard 16K or 16384×9600? iDP physical layer and name? DSC stated? **[Open]**
+35. Display: 96-bit = RGBMCY × 16 bpc? Standard 16K or 16384×9600? iDP physical layer and name? DSC stated? **[Open]** Real-standards check: [DISPLAY-STANDARDS](DISPLAY-STANDARDS.md).
 36. I/O: TB6 or TB5, PCIe 6 or 7, USB4 naming, "Need" name, Ethernet speed. **[Open]** Real-roadmap check and options: [IO-STANDARDS](IO-STANDARDS.md).
 37. Killer: Wi-Fi 8 / BT 6.2+ / 5G-Advanced for 2028? MIMO maths; 320 MHz only in 6 GHz. **[Open]** Real-roadmap check and options: [KILLER-STANDARDS](KILLER-STANDARDS.md).
 38. Audio: SoRT on GPU BVH or own BLAS; analog output in-package; SoRT clusters per family; 7.2 mm² × 4 vs 18 mm² base. **[Open]**

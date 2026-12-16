@@ -89,6 +89,7 @@ Out of scope here (sibling folders): the 5 CPU core pages, 3 GPU pages and 107 S
 - Round 31: [PACKAGE-BY-FAMILY.md](PACKAGE-BY-FAMILY.md) (V1 boxes per family vs real classes: Atom/Atom Ultra 3–5× a flagship phone SoC; Core Ultra silicon ≈0.76–0.86× a whole HX package (37.5×30.2 mm); fixed tiles (421 mm²) dominate small families).
 - Round 32: [ATOM-POWER.md](ATOM-POWER.md) (V1 Atom perf 2–3 W / Atom Ultra 5–12 W fit real phones (SD 8 Elite Gen 5 peak 24.1 W with fan); but TD 2–3 W alone = Atom's whole envelope, Druid 3 W floor exceeds it, IPU 8.5 W is 3–4×; 0.3 W eff = LPNPU idle alone).
 - Round 33: [MEMORY-POWER.md](MEMORY-POWER.md) (V1 ZAM −75% vs GDDR7 ≈1.1 pJ/bit = V2's 1.2; full-rate ZAM is 32–37 W vs Core 500's 5–15 W TDP (2–7×); X9 26–31% of 176 W; Atom LPDDR6X power unbudgeted, 50 GB/s ≈ 2–2.4 W vs 2–3 W envelope).
+- Round 34: [POWER-ROLLUPS.md](POWER-ROLLUPS.md) (X9 176 W full load leaves 0.08–0.14 W/core (LNL 258V ≈2.1 W/core at 17 W base); X9 2 kW leaves 115–120 W per Compute Tile = V2's 119 W; per-family unbudgeted table).
 
 ## Web checks done (real-world facts used in dossiers)
 - Thunderbolt 5 = USB4 v2, DP 2.1, 80/120 Gbps, 2× TB4 PCIe — [Intel newsroom](https://www.intel.com/content/www/us/en/newsroom/news/intel-introduces-thunderbolt-5-standard.html)

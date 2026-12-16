@@ -338,3 +338,6 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 
 ## Round 55: battery-profile sweep (round55/62-BATTERY-PROFILE-SWEEP.md)
 - ~60 hits checked against V1 (V8 is off on battery; Balanced/Performance are charger- or adapter-only on 599HF, 594H and X9). Two new wording fixes (round 32 PH5 push; round 22 summary marks on-battery builds and gaming as assumptions) on top of round 54's. No numbers changed.
+
+## Round 56: top-item precedents re-verified (SOURCES-VERIFICATION.md)
+- ChkTag (Intel + AMD ISA, announced Oct 2025, still being specified; tag storage unspecified, so B1's ECC-bit storage is my choice), IFS "up to 200 milliseconds", Intel Trace Hub, JEDEC "close to finalizing" LPDDR6-PIM, and Intel "DrGaN" all verified. DrGaN has no published efficiency, so the 92 % stays (A). No doc fixes needed.

@@ -467,3 +467,6 @@ See `round75/80-CORE500-I500-CASES.md`.
 - Correction: V1 X9 has 376 cores, not 372; MF1 rises 1.1 %.
 
 See `round76/81-XEON-CASE.md`.
+
+## Round 77: Q17 consolidated
+Q17 is now one question with sub-choices 17a-f: ZAM chipkill, Kache TEC-QED, IGZO tREF, Supersaver gating, no-ZAM memories, and Xeon TDX. Each has a default. HANDOFF and the brief are mirrored. See `round77/82-Q17-CONSOLIDATED.md`.

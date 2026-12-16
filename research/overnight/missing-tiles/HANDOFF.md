@@ -19,7 +19,13 @@ This set costs Atom ~3.4 mm² and X9 ~14 mm², adds no new tile, and adds +0.05 
 Top 5 by value: B1, TH2, A3+MF1, G1, MF4.
 
 ## Key numbers
-- **Q17:** chipkill-class ZAM plus tags fit at 25 % redundancy (AmpereOne SymbolECC precedent). That costs ~10 % usable ZAM, or ~11 % more raw bits.
+- **Q17 (now 17a-f, one question):**
+  - a. ZAM chipkill + tags at 25 % (−10 % usable).
+  - b. Kache TEC-QED + tags, zero area.
+  - c. Per-die IGZO tREF (0.2 s default, 5-53 mW).
+  - d. Supersaver gates only empty or clean IGZO banks.
+  - e. Atom/i500: reserve metadata bits, or a 3.1 % carve-out + 16 KB tag cache.
+  - f. Xeon TDX MAC in a cached table (else 31 % redundancy, −14 %).
 - **Q22:** MF4 needs 256 KB of NVM in the PSM (~0.19 mm², ~111 days of logs). 14A-E has no NVM today, so this is a proposal-space item: eMRAM or HZO ferroelectric.
 - **A4:** the 48 V on-package chain with tile-tech's IVR R4-5 reaches 94.6 % at 2 kW.
 - **C1:** KV placement in Kache gives 2.05× (8B @128k). On low-end Core 500, C1 should keep less KV.
@@ -35,7 +41,7 @@ Top 5 by value: B1, TH2, A3+MF1, G1, MF4.
 - **IGZO refresh (12 GB):** tREF is sized from the retention tail, profiled per die (RAIDR precedent). That gives ~0.2 s by default and 1-4 s on good bins, for 5-53 mW. In Supersaver only empty or clean banks are gated; K4 and R18-3 banks keep refreshing, at ~2.2 mW per live GB.
 - **U9-594H laptop:** IGZO refresh is 0.2-2.1 % of the 2.5 W Efficiency budget, so per-die tREF matters most here (round 71).
 - **Phone (P9-599HF):** with no ZAM, B1 needs either LPDDR6 host metadata (free; JEDEC split not public) or a 3.1 % carve-out with a 16 KB tag cache (~0.8 % of the pack per day). ASYNC checking is the phone default (rounds 72-73).
-- **Open, under Q17:** the real IGZO tail width, and the LPDDR6 metadata split. At σ 0.7 decades, refresh is 75-750 mW.
+- **Open, under Q17c/e:** the real IGZO tail width, and the LPDDR6/DDR6 metadata layout. At σ 0.7 decades, refresh is 75-750 mW.
 
 ## Merged into tile-tech (10)
 - Whole items (7): C2 → P1, C10 → I2, C5 → Z3, TH1 → T4, XB1 → DS1/DS2, C9 → W1, C4 → IO3.

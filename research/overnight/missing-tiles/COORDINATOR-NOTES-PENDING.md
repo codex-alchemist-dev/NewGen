@@ -422,3 +422,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r319: CAM1 unchanged; CSI-2 v4.2 event-sensing payloads (likely) -> C10 can share the CAM1 PHY; add to node-lock Q 4a.
 - r320: C5 freshness: SK hynix + Samsung aHBM base-die MAC/PE roadmaps ground C5; heat caps stack height; aHBM base-die telemetry/aging sensors = 'based on' line for HWTD sensors. No re-score.
 - r321: A5 freshness: no V2 DLB decision; DLB current on Xeon 6; fold into director cores as a mode (TD tile area/power trade-off). No re-score.
+- r322: A7 freshness: no V2 pose source for kept late-warp; Snapdragon Reality Elite (Jun 2026) reference; share always-on sensor path. No re-score.

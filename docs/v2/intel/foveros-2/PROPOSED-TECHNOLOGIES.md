@@ -117,6 +117,30 @@ Precedent: QD comb at 30% peak ex-facet, 25 °C, 200 mA (Sci. Rep. 2024, PMC1087
 
 Status: proposed only. Francis has not decided this.
 
+## 12. BTO-on-silicon Pockels microring (proposed, not decided)
+
+Mechanism: a barium titanate film on the silicon ring gives a Pockels (field-driven) index change, with no carrier dynamics, so the ring needs sub-volt drive.
+
+Numbers: r42 = 923 pm/V (Abel et al., Nature Materials 2019, read: abstract), against about 250 pm/V for the read silicon junction. The hot-edge case assumes r halves near 100 °C (assumption, unread).
+
+Based on: Abel et al. 2019 (read: abstract). Curie temperature and r(T): unread.
+
+## 13. Driverless two-segment drive (proposed, not decided)
+
+Mechanism: each ring has two electrode segments, binary-weighted, driven straight from logic swing. No driver amplifier and no electrical DAC. Two segments give four levels per arm, which 16-QAM needs.
+
+Numbers: LSB junction about 6.6 fF and MSB about 13.2 fF in the read Z-shape array (Nature Communications 2024, read).
+
+Based on: Z-shape segmented microring array (read: abstract and capacitance); segmented ring PAM-4 optical DAC (Berkeley EECS-2017-23, unread); dual-path driver co-design (doi 10.3390/mi17030370, unread).
+
+## 14. Sub-7 fF junction on the hybrid bond (proposed, not decided)
+
+Mechanism: a microdisk or microring junction of 5 to 7 fF, bonded directly over the 04A logic through the 0.4 µm hybrid bond, so wire capacitance is close to zero.
+
+Numbers: 0.9 fJ/bit at 25 Gb/s and 0.5 Vpp (Timurdogan et al., Nature Communications 2014, read: abstract and key figures). Demo modulator line: 0.55 fJ/bit at 7 fF, 0.5 V, cool edge, drive chain included (LEDGER.md). The cool-edge operating point depends on item 11.
+
+Based on: Timurdogan et al. 2014 (read). Hybrid bond pitch: PROPOSED item 8 / TECH-ROSTER row 8.
+
 ## Sources
 
 - Tom's Hardware, glass substrate roadmap examined: https://www.tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined

@@ -46,6 +46,7 @@ Francis approved everything in 06E. These items came out of the coordinator's ro
 
 - **Vmin Ladder:** hot 0.2 V assist-cell arrays step 0.20, 0.25, 0.30 V per island, chosen by Island Sense Mesh. Large arrays stay on the 0.45 V rail.
 - **Heat-Aware Refresh Ladder:** IGZO refresh set by measured temperature; clean Kache lines re-fetched above a threshold.
+- **Sensor cost:** Island Sense Mesh sensors are shared with HWTD telemetry (Francis, Dec 16 11:08 UTC). Booked as HWTD telemetry, not ladder overhead. HWTD is not designed here.
 - **Retention citation:** above 10³ s single-device at room temperature; Science Advances 2025 array above 100 s at room temperature. The 85 °C figure is unverified.
 - Details: LOW-VOLTAGE-0.2V.md (post-lock section).
 

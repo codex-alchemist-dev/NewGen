@@ -84,6 +84,7 @@ V2 status comes from the project's V2 memory notes, not from reading v2-docs (bl
 51. **XMX5 basis** (merged into 13; gpu/09-second-sweep.md SW-2): should the "+340% AI TOPS/unit vs Xe2" and "2× vs XMX2/XMX4E" lines state precision and sparsity, and should the baseline be XMX4E (text) or XMX2 (badge)?
 52. ~~**Xe5 L1** (SW-1)~~ **Settled in V2**: 1 MB L1/SLM per Xe5 core (Francis, Elementalist V2).
 53. **SPE FMA ports** (cpu/10-spe-avx512-flops.md): 1 or 2 512-bit FMA per SPE? That sets X9 AVX-512 at 16.6–66.4 TFLOPS FP32.
+54. **Panel watts per SKU** (power/battery-hours.md BH-1; also missing-tiles round 25): V1 gives none. Should runtimes stay package-only, or carry a platform figure?
 
 ## Research context now available for earlier questions (nothing decided)
 

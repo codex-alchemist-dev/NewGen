@@ -55,3 +55,7 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 ## R26: Lion Cove cache hierarchy (for UHP/DP/UHE cache context)
 
 - L0 data 48 KB (4 cycles), new L1 192 KB (9 cycles), L2 up to 3 MB per core (17 cycles) ([Chips and Cheese](https://chipsandcheese.com/2024/06/03/intels-lion-cove-architecture-preview)). V1 UHP 96/256 KB/4 MB, DP 128/256 KB/6 MB, UHE 48/128 KB/3 MB (`cpu/11-cache-vs-real.md`).
+
+## R27: phone display power (for battery-hours context)
+
+- Galaxy S III 4.8″ Super AMOLED: 300–600 mW at 50% brightness depending on content, 1,124 mW full white at max ([Carroll & Heiser](https://trustworthy.systems/publications/nicta_full_text/7044.pdf)). Dark mode saves only 3–9% at typical 30–50% brightness, 39–47% at 100% ([Purdue 2021](https://www.purdue.edu/newsroom/releases/2021/Q3/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think,-but-there-are-a-few-silver-linings.html)). Used for the 0.3–1.5 W panel range in `power/battery-hours.md`.

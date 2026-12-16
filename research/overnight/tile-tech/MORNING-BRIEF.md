@@ -19,6 +19,10 @@ This is research only, not V2 and not page work. Every item is **proposed**, and
 
 **Per family (C83):** the X9 sets the retention spec. U9-594H is the tightest Efficiency case, with ZAM at 53% of its 2.5 W even with R10-1, so R11-1/R12-1 (power-down states inside powered stacks, never gating; Q7 is Francis's call) matter most there. R10-1 is needed on every ZAM SKU.
 
+## FOveros 2.0 fabric: how the decided ~10 fJ/bit is reached (rounds 29-32)
+- Full ledger 8.3-9.1 fJ/bit (C90): laser ~5.9 (2/3 of every bit), modulator 1.25, ser/des + clock 0.7-1.5, receiverless 0.4, ring trim ~0.05.
+- Reached through: a QD-class comb at >=30% on the sending tile (R29); a <=5.5 dB path with ~0.3 dB FOveros 2.0 couplers and <=8 rings per bus (R31); F1 non-volatile ring trim (R30). Dark-link mode covers dark states; any lit state costs >=~0.3 W (one comb).
+
 ## Top 10 (INDEX.md)
 1. R4-4 06E-M retention
 2. R15-1 event-driven root director

@@ -66,6 +66,7 @@ Overnight research, Dec 15–16 2026. **V1 only, research only**: nothing here c
 | Xe5 core vs real | `gpu/11-xe5-core-vs-real.md` | per-core/per-lane vs Xe2 (R28) and Blackwell: 4× lanes/RT, 0.5× TMU, 0.36× ROP, 0.75× L1; XC-1..3 settled in V2 |
 | I/O per SKU | `gpu/12-io-lanes.md` | PCIe ladder holds; IO-1 iDP 48 lanes on 16/28-lane parts (101), IO-2 Xeon 2 Wi-Fi chips vs 1 Killer tile, IO-3 Core 500 DDR6 staging w/o DDR6, IO-4 phones 4 TB ports |
 | Druid core vs real | `gpu/13-druid-core-vs-real.md` | D390 per core vs B390 Xe3: 2× lanes, 4× RT, XMX4E ~2× per clock; "RTX 5060M" conservative: 1.78× FP32, 0.97× AI (R29); GD-9 still open (+300% vs +340%) |
+| Price per capability | `prices/price-per-capability.md` | 0 dominated / 0 duplicate SKUs across 21 capability columns; $/core, $/TFLOP, $/TOPS per family |
 | Numbers addendum | `NUMBERS-TABLE-ADDENDUM.md` | CPU/GPU/SKU rows missing from the hub thread's NUMBERS-TABLE.md (+3 amend rows) |
 | Verbatim | `verbatim/*.txt` | line-numbered text of every page read (L### refs in dossiers) |
 

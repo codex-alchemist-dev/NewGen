@@ -52,3 +52,4 @@ The counterweight to `INCONSISTENCIES.md`. Everything here was checked against t
 - **TD's three impact numbers are reachable from V1's own class and timing numbers** (`technology/td-impact-bases.md`): +48% PPW from ~half the work on efficient classes, 97% retention from a ~9% power trim, and −34% Time Below Base from <100 ns migration.
 - **The photonic fabric is right-sized for the Ray Mesh** (`efficiency/gpu-backing-routes.md` §1a). 448 Tbps forwards ~1 in 5 of the ×4 E1080's ~5 Trays/s at ~36 W.
 - **67,830 TOPS and 26.8× RT rebuild from unit counts** (`efficiency/gpu-backing-routes.md`). The RTU5 count alone gives 5.4× unit-clocks per tile vs the 4.2× claimed, and XMX5 rebuilds from real B580 XMX2 using V1's own multipliers.
+- **No dominated or duplicate SKUs** (`prices/price-per-capability.md`). Across 21 capability columns, every pricier SKU beats each cheaper sibling in its family on at least one, and no two SKUs are identical.

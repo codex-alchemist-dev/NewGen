@@ -33,7 +33,7 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
 - **ISA baseline on every Eventide core: APX and AVX10.2 with full 512-bit vectors (Francis, Dec 16).** Matches the Nova Lake baseline. Intel publicly confirmed AVX10.2 and APX for Nova Lake in November 2025 (Phoronix; TechPowerUp, 13 Nov 2025). 512-bit on every core follows Francis's decision. Intel's November 2025 confirmation is cited as precedent only: a Linux patch and HotHardware report 512-bit across cores, and a later compiler leak questioned it.
   - **Against V1.** V1 Solar Eclipse has neither APX nor AVX10. Its page lists AVX-512, AMX, VNNI2, TSX-NI, CET, ENQCMD and CLDEMOTE. Its SKU pages list AVX2, AVX-512 (UHP and DP only), AMX-Tile, AMX-INT8, AMX-BF16, AES-NI and SHA-NI.
   - **Change from V1.** V1 has AVX-512 on UHP and DP only. This baseline extends 512-bit vectors to every core, so the Venusmont and Darkmont pages are affected too.
-  - **Physics flag.** A full 512-bit datapath on the umbra lanes would fight their small hot register file. Umbra probably takes 512-bit ops as multi-cycle or split ops, and penumbra carries the full-width vector work. Coordinator to decide.
+  - **Where 512-bit lives.** Full-width 512-bit datapaths sit on the penumbra lanes. Steering sends vector ops there, since they are rarely on the critical path. Umbra stays scalar and integer, with its small hot register file.
 - **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
 ## Proposed: timing and power (awaiting coordinator physics check)

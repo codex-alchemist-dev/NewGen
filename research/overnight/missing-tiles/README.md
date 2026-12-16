@@ -737,3 +737,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r306 (341-FRESH-B6): B6=AUD3 unchanged at rank 33. Razer Dynamic Haptics (Mar 2026) mixes authored effects with real-time audio-to-haptics in host software; B6's case stays sample-locked sync at DSP power.
 
 - r307 (342-FRESH-P3): P3 unchanged at rank 34. AMD XDNA already partitions its NPU array by columns (6-16 contexts), decided by a host driver solver; P3's new part narrows to HWTD making that call in hardware.
+
+- r308 (343-FRESH-H1): H1 unchanged at rank 35. New counter-direction paper RoMe (SNU + Meta, Dec 2025) argues whole-row access for LLM decode (+12.5% channels, energy only 0.7-1.9% lower). Proposed refinement: MC picks row grain per request (sectored for random traffic, full-row for AI streams).

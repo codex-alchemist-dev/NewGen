@@ -408,3 +408,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r305: PW3+PW4 unchanged (rank 32); v2-docs unchanged since e408aaa.
 - r306: B6=AUD3 unchanged (rank 33); v2-docs unchanged since e408aaa.
 - r307: P3 unchanged (rank 34); AMD XDNA column partitions are precedent; v2-docs unchanged.
+- r308: H1 unchanged (rank 35); refinement: per-request row-grain mode so AI streams keep full rows (RoMe, arXiv 2512.01541).

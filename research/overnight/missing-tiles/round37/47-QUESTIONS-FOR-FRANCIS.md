@@ -11,7 +11,7 @@ Questions 1-16 match the morning brief. Questions 17-21 are new since round 24.
 | 5 | Spare ZAM die per stack? | `round15/` | no; RAS bundle sparing instead |
 | 15 | Require 06E-M ZAM ≥10× JEDEC retention (+ TCSR)? If not: skip refreshing empty arrays (PASR)? | `round20/`, `round21/`, tile-tech R4-4 | yes (route a, keeps the never-gate rule) |
 | 16 | X9 ZAM idle (6.4 W) exceeds V1's 5.7 W Efficiency: low-power active idle, or does 5.7 W exclude memory? | `round21/` | being sized by tile-tech |
-| **17** | **Chipkill-class ZAM ECC?** If yes, B1's tags no longer fit in the ECC bits (76 > ~64 bits per line) and need a carve-out (64 GB at 2 TB). | `round33/` | SEC-DED-class ECC + B1 tags in ECC bits; P1 uses its own MAC table |
+| **17** | **Chipkill-class ZAM ECC?** Possible *with* B1 tags in the ECC bits (AmpereOne SymbolECC precedent, round 40) at ~25 % redundancy: ~10 % less usable ZAM (2,048 → ~1,843 GB) or ~11 % more raw bits. Otherwise SEC-DED-class at 12.5 % with no chipkill. | `round33/`, `round40/` | chipkill + tags, keeping 2 TB usable with more raw bits (Francis's call on cost) |
 
 ## Power and thermal
 | # | Question | Context | Default assumed |

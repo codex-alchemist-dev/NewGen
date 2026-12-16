@@ -1,0 +1,6 @@
+# Round 40 ECC budget
+
+12.5 % (DDR5-like, r33 assumption): 64 spare bits per 64 B line
+25 % (SymbolECC-64-14+2 organisation): 128 spare bits per 64 B line
+SymbolECC-64-14+2 per line: 8 x 14 = 112 check bits (chipkill-class symbol code) + 8 x 2 = 16 tag bits = 128 -> fits exactly; P1 MAC (28) stays in its own table (r33).
+Capacity cost at fixed raw dies: usable falls by 1 - 1.125/1.25 = 10 % (2048 GB -> 1843 GB), or keep 2 TB usable with ~11 % more raw bits per stack.

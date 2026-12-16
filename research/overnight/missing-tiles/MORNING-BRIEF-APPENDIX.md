@@ -269,3 +269,6 @@ PH2 and P2 re-labelled E (V1 Boot Guard; V1 Hello root in Pluton). ST3 read with
 
 ## Round 39: loop on the unlooped items of ranks 27-35 (`round39/49-SPECULATION-LOOP-RANKS-27-35.md`)
 XB4 Hexa RAW is 6x Bayer (24 MP30 = 8.6 GB/s; 61 MP30 = 22 GB/s): beyond V1's USB tunnel and tile-tech I1's TB5 tunnel, so Hexa video needs CAM1-class ports or a TB6-class tether; 201 MP stills (2.41 GB/frame) take ~0.3 s over I1, ~1 s over V1 USB. C1 paired with tile-tech Kache K2 Lanes + K6 compressed residency. D4 backs off by ambient light. Merged items now marked M in the ranking.
+
+## Round 40: loop on ranks 36-45 + ECC reconciliation (`round40/50-SPECULATION-LOOP-RANKS-36-45.md`)
+Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (SymbolECC, tags in ECC bits, 99.98 % unbounded-fault correction) fits chipkill-class + B1 tags at ~25 % redundancy, costing ~10 % usable ZAM (or ~11 % more raw bits). Question 17 re-framed as a capacity-cost call. PH1 and A5 re-labelled E. CAM1 value up (XB4 depends on it).

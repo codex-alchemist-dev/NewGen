@@ -1,6 +1,6 @@
 # Morning brief: V1 CPU / GPU / SKU analysis (overnight, Dec 15–16)
 
-Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R32). What V1 gets right: `STRENGTHS.md`.
+Research only, not V2. Everything below is about the V1 product as written on main (e240fba). Details: `INDEX.md` → dossiers; full lists in `INCONSISTENCIES.md` (H/M/L, TD, DM, DR, ME items), `OPEN-QUESTIONS.md` (54, with a research-context table for earlier ones), `REAL-WORLD-CHECKS.md` (R1–R33). What V1 gets right: `STRENGTHS.md`.
 
 ## TL;DR (read this, then `READING-MAP.md`)
 
@@ -9,7 +9,7 @@ Research only, not V2. Everything below is about the V1 product as written on ma
 - Most bold claims have a **backing route** with real precedent: Druid 553 TOPS, V8 10 GHz, 288 SPE, Ray Mesh, 26.8× RT, 67,830 TOPS, 4 tiles as one GPU.
 - **27 Extend openings** where V1 undersells itself (`EXTEND-LEDGER.md`), e.g. 376 not 372 cores, 4× not 2× shaders vs Xe2, and 18 tile types not 12.
 - **54 open questions**: 5 are already settled in V2 (status from notes; the coordinator verifies).
-- **Real-world checks R1–R32** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
+- **Real-world checks R1–R33** are web-sourced. V1 is right on 192 MB X3D, the 288-core Xeon and the SMT return.
 
 ## What V1 actually is (one paragraph)
 
@@ -101,6 +101,7 @@ From `efficiency/backing-routes.md`, `efficiency/cpu-backing-routes.md` and `eff
 - **Druid core vs real** (`gpu/13-druid-core-vs-real.md`): D390 FP32 (17.2 TFLOPS) is 1.78× a real RTX 5060 Laptop (9.68 TFLOPS, R29), and its AI is 553 vs 572 TOPS, so the tier name is conservative. The XMX chain (XMX4E ~2× XMX2, XMX5 2× XMX4E) gives +300%. The Overview's "+340%" still lacks a basis (GD-9 open).
 - **Price per capability** (`prices/price-per-capability.md`): 0 dominated and 0 duplicate SKUs across 21 capability columns. Core Ultra HX is the cheapest GPU compute at ~$1.5 per TFLOP; Atom Ultra is the dearest per core at $70–99.
 - **Firsts check** (`FIRSTS-CHECK.md`): of 12 first/fastest/ever claims, 7 are Backed against real 2026 parts and 2 hold with a reading. Reword: "first native FP64 Intel has ever shipped" (real Xe-HPC has 1:1 FP64, R31) and the already-logged Druid RT "first". The AV2-encoder first holds: the spec landed May 2026 with no hardware yet (R32).
+- **Memory vs LLMs** (`skus/memory-vs-llm.md`): X9's 2 TB ZAM holds Kimi K3 (2.8 T, MXFP4, July 2026) on-package. U9's 512 GB holds DeepSeek-V3. Phones hold ~70–85B at FP4.
 - **OPEN-QUESTIONS refresh**: 53 questions. 5 are settled in V2, 2 are partly settled and 1 is open in V2; 13 and 51 are merged.
 
 ## Where it lives

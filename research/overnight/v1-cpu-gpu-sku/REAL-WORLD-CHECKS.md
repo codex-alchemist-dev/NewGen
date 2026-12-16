@@ -79,3 +79,7 @@ V1 (`CPU_SunsetCove.txt` L35–L37): "the reintroduction of Hyper-Threading to t
 ## R32: AV2 status (for "industry's first shipping AV2 hardware encoder")
 
 - AV2 v1.0 specification released 31 May 2026; no hardware encoder shipping; GPUs with AV2 "will likely be a while" ([Phoronix](https://phoronix.com/news/av2-1.0-specification-released)).
+
+## R33: largest open LLMs (for the memory-ladder fits)
+
+- Kimi K3: 2.8 T parameters, 16 of 896 experts per token, MXFP4 weights, released ~July 16–17 2026 ([Tom's Hardware](https://tomshardware.com/tech-industry/artificial-intelligence/moonshot-releases-2-8-trillion-parameter-kimi-k3)). Kimi K2: 1 T parameters, July 2025 ([HPCwire](https://www.hpcwire.com/2025/07/16/chinas-moonshot-ai-releases-trillion-parameter-model-kimi-k2/)). X9's 2 TB ZAM holds K3 at FP4 (`skus/memory-vs-llm.md`).

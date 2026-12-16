@@ -134,3 +134,6 @@ Pinned: X9 docked 2.21 GB (55% of 4 GB; 16% with V2 tiers), X9 laptop 1.32 (33%)
 
 ## C99 (round 41) frame-gen traffic
 28 B per generated px: 4K240 42 GB/s, 4K1200 251 GB/s (2.4 W ZAM), 16K1200 4.7 TB/s (45.6 W ZAM, 3.8 W Kache). Fused multi-output pass ~32 vs ~252 B/px per 10 frames -> ~0.6 TB/s at 16K1200. Slot 0.83 ms at 1200 Hz.
+
+## C100 (round 42) CPU hotspot density
+Solar Eclipse ~0.84 mm2 on 04A. 6.0/6.5/10 GHz: 8.4/9.9/20.7 W = 9.9/11.7/24.6 W/mm2. Spreading rise bare Si ~43/51/106 K vs diamond layer ~3.4/4.0/8.5 K (semi-infinite model). Hotspot tau ~12 ms vs V1 burst 8-40 ms. Power per core and V/f assumed.

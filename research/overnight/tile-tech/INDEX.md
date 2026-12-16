@@ -86,6 +86,8 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 
 **Round 41 frame generation** (dossiers/R41-round41.md, C99): at 16K@1200 Hz frame gen is memory-bound (4.7 TB/s, ~45% of a tile's ZAM share), not compute-bound. R41-1 fused multi-output frame gen reads the sources once per render interval and writes compressed slices (~8x less, ~0.6 TB/s); the kept late-warp keeps each frame current. Morning brief refreshed with rounds 33-40.
 
+**Round 42 CPU hotspots** (dossiers/R42-round42.md, C100): at 04A density a Solar Eclipse core is ~0.84 mm2 and ~10-12 W/mm2 at 6.0-6.5 GHz (~25 W/mm2 at the 10 GHz V8 burst), so spreading out of the core is the limit. V1's 8-40 ms rotating bursts match the ~12 ms hotspot time constant. R42-1 diamond carrier under the decided backside power cuts the spreading rise ~12x (51 -> 4 K at 6.5 GHz).
+
 ## Full list
 
 | ID | Tile | Proposal (one line) | V1 coverage | G/S | Check | Case |

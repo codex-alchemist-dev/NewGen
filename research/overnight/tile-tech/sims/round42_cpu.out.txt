@@ -1,0 +1,8 @@
+Solar Eclipse core on 04A: ~0.84 mm2 (fp.py: 4.4 mm2 N3B x 13/85 x 1.25)
+   6.0 GHz @1.15 V:   8.4 W,   9.9 W/mm2; spreading rise through Si                      42.9 K
+   6.0 GHz @1.15 V:   8.4 W,   9.9 W/mm2; spreading rise through CVD diamond spreader     3.4 K
+   6.5 GHz @1.2 V:   9.9 W,  11.7 W/mm2; spreading rise through Si                      50.6 K
+   6.5 GHz @1.2 V:   9.9 W,  11.7 W/mm2; spreading rise through CVD diamond spreader     4.0 K
+  10.0 GHz @1.4 V:  20.7 W,  24.6 W/mm2; spreading rise through Si                     105.9 K
+  10.0 GHz @1.4 V:  20.7 W,  24.6 W/mm2; spreading rise through CVD diamond spreader     8.5 K
+Hotspot thermal time constant (a^2/alpha, Si): 12 ms  vs V1 V8 burst window 8-40 ms

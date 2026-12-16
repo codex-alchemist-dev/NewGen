@@ -38,3 +38,6 @@ P2 audit. V1 binds Hello credentials to Pluton but names no protected matching p
 
 ## Round 117
 ST3 audit. Round 18's 83 s / 0.9 Wh assumed V1's 24 GB/s sequential rate for all 2 TB. Real SSDs write fast only into their SLC cache: Samsung 9100 Pro 2 TB does 12.9 GB/s for 226 GB, then ~1.9 GB/s. That makes a full 2 TB image ~10.8 Wh (~4.8 Wh with both X9 SSDs). Re-scoped: size the image from in-use pages (Windows hiberfile 40 %/20 % of RAM) and cap it to the cache, giving 0.1-1.3 Wh, so the ~1 Wh reserve holds. PH1-Z's 0.13 W sleep makes hibernate the critical-battery action only. Value 1.40 kept.
+
+## Round 118
+R1 audit. V1 "Network Channel Flow Analysis" classifies and routes flows but never defers them, so R1 stays N. However, Android Doze already suspends network access and batches syncs and jobs into maintenance windows. Round 26's ~3 mW was measured against unbatched wakes, so it is now an upper bound. R1 is reframed as a Killer S1 → HWTD "radio already awake" hint that lets deferred work ride existing RRC tails. Confidence 0.7 -> 0.6 (first downgrade this audit series), value 1.40 -> 1.20.

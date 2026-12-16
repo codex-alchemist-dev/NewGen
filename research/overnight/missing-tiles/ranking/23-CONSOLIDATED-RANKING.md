@@ -69,12 +69,12 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 21 | P2 | Secure biometric mode on LPNPU | r5 | 1.5 | 4 | 0.5 | 0.85 | 1.70 | E |
 | 22 | PH2 | Instant verified cold/update boot via UFS 5.0 inline hashing | r7,r10 | 2.0 | 6 | 1.0 | 0.8 | 1.60 | E |
 | 23 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | r10,r18 | 2.0 | 3 | 0.5 | 0.7 | 1.40 | N |
-| 24 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | r26 | 1.5 | 4 | 0.5 | 0.7 | 1.40 | N |
-| 25 | B5 | Integrated SIM in the PSM | r1,r9 | 1.0 | 4.5 | 0.5 | 0.9 | 1.35 | E |
-| 26 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | r7,r12 | 2.5 | 4 | 1.0 | 0.8 | 1.33 | N |
-| 27 | ST1b | (P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
-| 28 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | r24 | 2.0 | 4 | 0.5 | 0.5 | 1.33 | N |
-| 29 | C9=W1 (=tile-tech W1) | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | r1,r9,r18 | 2.1 | 6 | 1.5 | 0.9 | 1.26 | M |
+| 24 | B5 | Integrated SIM in the PSM | r1,r9 | 1.0 | 4.5 | 0.5 | 0.9 | 1.35 | E |
+| 25 | PH3+TH3 | Skin-temperature limits and predictive skin throttle | r7,r12 | 2.5 | 4 | 1.0 | 0.8 | 1.33 | N |
+| 26 | ST1b | (P2P path = tile-tech IO4) decoder IP for 97 Druid-only SKUs | r10 | 3.0 | 5 | 1.5 | 0.8 | 1.33 | E |
+| 27 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | r24 | 2.0 | 4 | 0.5 | 0.5 | 1.33 | N |
+| 28 | C9=W1 (=tile-tech W1) | Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18) | r1,r9,r18 | 2.1 | 6 | 1.5 | 0.9 | 1.26 | M |
+| 29 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | r26 | 1.5 | 4 | 0.5 | 0.6 | 1.20 | N |
 | 30 | C1(+H4) | KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18) | r1,r3,r18 | 3.4 | 4.5 | 1.5 | 0.7 | 1.19 | E |
 | 31 | XB4 | Hexa RAW 6-channel path in IPU 8.2 (alpha0) | r14 | 2.0 | 5 | 1.0 | 0.7 | 1.17 | N |
 | 32 | XB1=tile-tech DS1+DS2 | Puretone + Skip-Scan feeder in the Display Engine (CRT-VR scan silicon) | r14 | 3.0 | 5 | 1.5 | 0.7 | 1.17 | M |
@@ -155,10 +155,10 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 44 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
 | 45 | A5 | DLB inside the HWTD for every family | 0.70 |
 | 46 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; image capped to SSD fast-write window, 0.1-1.3 Wh; full 2 TB ~10.8 Wh, r117) | 0.70 |
-| 47 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.70 |
-| 48 | B5 | Integrated SIM in the PSM | 0.68 |
-| 49 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
-| 50 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | 0.63 |
+| 47 | B5 | Integrated SIM in the PSM | 0.68 |
+| 48 | D4 | Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe) | 0.67 |
+| 49 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | 0.63 |
+| 50 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.60 |
 | 51 | B6=AUD3 | Audio-haptic waveform engine | 0.54 |
 | 52 | A1 | Home tile for Xeon accelerators | 0.53 |
 | 53 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | 0.40 |

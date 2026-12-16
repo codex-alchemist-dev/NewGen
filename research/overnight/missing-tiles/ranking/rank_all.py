@@ -49,7 +49,7 @@ rows=[
 ("DSP3","Display-pipe scaler/colour engine","r8",1.0,6,1.0,0.8),
 ("A1","Home tile for Xeon accelerators","r1,r6",4.0,1,4.0,0.8),
 ("DSP1","One-lane iDP Lite (low priority)","r8",1.0,2,1.0,0.7),
-("R1","Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9)","r26",1.5,4,0.5,0.7),
+("R1","Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9)","r26",1.5,4,0.5,0.6),  # r118: 0.7->0.6 (OS Doze already batches; R1 = radio-awake hint, saving is incremental)
 ("R2","MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt)","r26",1.0,3,0.5,0.8),
 ("D1","Content-adaptive refresh governor (2DKR velocity hint -> HWTD, beyond V1 ROD)","r24",2.0,4,0.5,0.75),  # r112: 0.7->0.75 (Windows DRR + Android setFrameRate ship the governor and its judder handling; hardware signal stays S)
 ("D4","Luminance-only perceptual budgeting on NPU (opt-in, Puretone-safe)","r24",2.0,4,0.5,0.5),

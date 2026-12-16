@@ -246,3 +246,6 @@ V1 binds Hello credentials to Pluton but names no protected matching path. Apple
 
 ## Round 117: ST3 assumption audit
 24 GB/s is sequential; real SSDs drop to ~1.9 GB/s after the SLC cache (9100 Pro), so a full 2 TB hibernate costs ~10.8 Wh, not 0.9. Re-scoped: the image is sized from in-use pages (Windows 40 %/20 %) and capped to the cache, giving 0.1-1.3 Wh. PH1-Z makes hibernate the critical-battery action only. Confidence 0.7, value 1.40 kept. round117/122-ST3-ASSUMPTION-AUDIT.md
+
+## Round 118: R1 assumption audit
+V1 classifies and routes flows but never defers them. Android Doze already batches network work into maintenance windows, so R1's ~3 mW is an upper bound. R1 is reframed as a Killer S1 → HWTD radio-awake hint under the OS batching. Confidence 0.7 -> 0.6, value 1.20. round118/123-R1-ASSUMPTION-AUDIT.md

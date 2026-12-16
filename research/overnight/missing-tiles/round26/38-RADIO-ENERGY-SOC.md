@@ -52,3 +52,5 @@ V1 gives the S1 its link intelligence (LinkBoost, prioritisation). It says nothi
 - No item needs new silicon beyond small HWTD/LP Island queue logic.
 
 Basis: RRC tail-energy studies (TailEnder-class, G), Wi-Fi 7 EMLSR (IEEE 802.11be, G); all savings fractions are (A).
+
+> **Update (round 118):** Android Doze already batches network access, syncs and jobs into maintenance windows, so R1's ~3 mW (measured against unbatched wakes) is an upper bound. R1 is reframed as a Killer S1 → HWTD "radio already awake" hint that piggybacks deferred work on existing tails. Confidence 0.7 -> 0.6. See round118/123.

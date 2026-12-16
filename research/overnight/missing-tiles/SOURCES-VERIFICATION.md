@@ -232,3 +232,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 117 (ST3 audit)
 - Tom's Hardware, Samsung 9100 Pro review p.2: 2 TB has a 226 GB SLC cache, ~12.9 GB/s inside, just below 1.9 GB/s after. Verified (fetched).
 - TenForums hiberfile tutorial: full = 40 %, reduced = 20 % of RAM. Verified (fetched; compression not stated).
+
+## Round 118 (R1 audit)
+- Android Developers "Optimize for Doze and App Standby": suspends network, defers alarms, syncs and jobs to maintenance windows; RemoteNotification gives temporary network. Verified (fetched).
+- Huang et al. MobiSys 2012: the fetch hit an unrelated page; the tail figures are carried from round 26 (A).

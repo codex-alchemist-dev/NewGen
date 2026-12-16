@@ -156,3 +156,6 @@ round86/91-IGZO-REFRESH-ENERGY.md. In-array 2T0C refresh 0.02-0.2 pJ/bit (0.05 c
 
 ## Round 87: scrub side effects
 round87/92-SCRUB-SIDE-EFFECTS.md. Scrub 4.5 GB/s for 12 GB (≤0.11 % of Kache BW, idle-slot scheduled). Autonomous power-gated scrubber: 0.12 mW per live GB-ish, wakes nothing else. V1 L4 sizes: C9/U9/i500 0.7-0.9 % of Efficiency central.
+
+## Round 88: temperature-compensated refresh
+round88/93-TEMP-COMPENSATED-REFRESH.md. Round 86 default = ~60 °C Kache with 1,000 s RT cells. Idle (≤45 °C) 12 GB ≈ 13 mW (~0.5 % of 594H Efficiency); 85-95 °C 0.2-0.3 W central. Cell requirement ≥~1,000 s at 25 °C, Ea ≤~0.55 eV (100 s cells: 2-12 W hot). Temperature-binned table proposed; Q17c, HANDOFF, brief updated.

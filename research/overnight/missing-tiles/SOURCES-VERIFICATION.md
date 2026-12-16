@@ -124,3 +124,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - Ha 2018, Stanford DRAM energy thesis (vlsiwiki.stanford.edu/people/alum/pdf/1810_Ha_DRAMEnergy.pdf): bitline charge/discharge dominates row and refresh energy; model defaults BLSA 40 fF, cell 10 fF; E = α·C·Vint·Vext. Verified (first 100k characters read). No per-bit refresh figure in the read part.
 - imec "capacitor-less IGZO DRAM" article: >400 s (IEDM 2020), >1,000 s retention, <10 ns write, practically unlimited endurance (IEDM 2021), >4.5 h later work. Verified. No voltage, capacitance or energy figures.
 - No public array-level 2T0C refresh energy found; round 86's 0.02-0.2 pJ/bit is an assumption-built estimate (A).
+
+## Round 88
+- imec "capacitor-less IGZO-based DRAM cell with excellent retention, endurance and gate length scaling" (2021): >400 s (2020), >10^3 s, >100 s at 14 nm; mechanisms have "different time kinetics and activation energies". No test temperature or Ea stated on the page. Verified.
+- TU Wien SISPAD 2023 (in4.iue.tuwien.ac.at/pdfs/sispad2023/SISPAD2023_1-2.pdf): simulated 2T0C retention "drops below 64 ms at 360 K", reachable in a 7-layer stacked array; temperature raises off-state leakage via a negative Vth shift. No Ea given. Verified (simulation, pessimistic bound).
+- Ea 0.4-0.7 eV and the 25 °C reading of imec's figures are assumptions (A).

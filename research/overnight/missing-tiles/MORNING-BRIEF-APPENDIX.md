@@ -944,3 +944,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r255 A1 third pass:** Diamond Rapids puts two QAT/DSA/IAA complexes on each Fabric Hub (I/O) tile. Count matches r201; home refines to the Xeon I/O tile. No overlap. No re-rank. (round255/288) **Third pass now covers all 59 items.**
 
 - **r256 THIRD PASS COMPLETE (all 59 items):** 2 re-ranks (D1 up, PH1 down), top 10 unchanged. Eight items now partly sit on Francis decisions logged overnight (A4+PW2, R1-R7, A3+MF1, TH1/TH2, PH1-Z, PH3+TH3, C7, P1/P2). Kept DICE latches at the HWTD director answer the R5 lockstep question. (round256/289)
+
+- **r257 reconciliation ranks 1-5:** no scope shrank enough to re-score. TH1/TH2 become thermal uses of the kept Island Sense Mesh (stronger). MF4 medium moves from MRAM to the Q22 NVM (HZO lean). B1 must state its ECC trade against the kept soft-error ECC. (round257/290; RECONCILED-LIST.md started)

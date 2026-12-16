@@ -321,3 +321,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 
 - r256 THIRD PASS COMPLETE (round256/289). Re-ranks: D1 0.75->0.8, PH1 0.8->0.7; top 10 unchanged. OVERLAPS with Francis's Dec 16 decisions: A4+PW2 (kept regulators), R1-R7 (kept ECC/scrub covers R3/R7; kept DICE latches at HWTD director answer R5 -> propose withdrawing lockstep), A3+MF1 (kept ageing monitors), TH1/TH2 (kept Island Sense Mesh + HWTD thermal), PH1-Z (kept 06E-M ZAM power-down), PH3+TH3 (kept op range), C7, P1/P2 (area -> Francis).
 - NEXT BLOCK (proposed, starting r257): "kept-decision reconciliation". One round per ~5 items in rank order: re-word each item as an extension of the kept decision it touches, strip parts now covered, and re-score only where scope shrank (documented). Output a single RECONCILED-LIST.md at the end. A fourth evidence pass is not useful.
+
+- r257 reconcile 1-5: no re-scores. TH1/TH2 = thermal uses of kept Island Sense Mesh; MF4 medium -> Q22 NVM (not MRAM); B1 must state ECC trade vs kept soft-error ECC. RECONCILED-LIST.md started.

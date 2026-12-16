@@ -387,3 +387,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r288: CAM3-4 freshness: nothing beyond r169's S26 Ultra/Android 16 APV; unchanged.
 
 - r289: FRESHNESS PASS ranks 11-20 COMPLETE, no re-scores. ST3: Microsoft adaptive hibernate shipping (Nov 2026 blog); suggest wording "hibernate energy reserve". Next: ranks 21-30.
+
+- r290: freshness pass ranks 21-30 started. P2: Nov 2026 Hello update is UX only; unchanged.

@@ -1042,3 +1042,6 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 ## Round 289 (freshness pass ST3; ranks 11-20 summary)
 - ST3: Microsoft's adaptive hibernate shipped Nov 2026 (OEM hibernate timeout still honoured; Windows "Standby Reserve" setting retired, so ST3 should say "hibernate energy reserve"). No re-score.
 - Freshness pass ranks 11-20 complete: no re-scores, top 10 unchanged. See round289/323-FRESH-11-20-SUMMARY.md.
+
+## Round 290 (freshness pass, P2)
+- Microsoft's Nov 2026 Hello update adds UX changes only; ESS still matches in VBS, not on an NPU. P2 unchanged at rank 21. See round290/324-FRESH-P2.md.

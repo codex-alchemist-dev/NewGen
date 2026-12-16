@@ -316,3 +316,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r253 DSP1: C-PHY v3.1 (Dec 2025) supports CSI-2 + DSI-2; shared CAM1/DSP1 PHY holds, display in standard mode. No re-rank.
 
 - r254 ST2: mainline Linux won't carry NVMe Computational Programs without consensus; ST2b = Intel/Windows driver option. No re-rank. Summary r252-254 at round254/286.
+
+- r255 A1: Diamond Rapids = 2 QAT/DSA/IAA complexes per Fabric Hub tile; A1 home refines to Xeon I/O tile. No re-rank. Third pass complete over all 59 items.

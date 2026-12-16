@@ -804,3 +804,7 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## Round 254 (ST2 third pass)
 - docs.kernel.org/7.3/nvme/feature-and-quirk-policy.html, fetched: three criteria (release spec or ratified TP; no conflict with Linux/driver design; clear value and wide consensus); vendor-specific extensions generally unsupported. No mention of Computational Programs.
+
+## Round 255 (A1 third pass)
+- servethehome.com "Intel Diamond Rapids the 2027 Intel Xeon at Hot Chips 2026" (24 Aug 2026), fetched: each Fabric Hub tile has two accelerator complexes (QAT, DSA, IAA); two Fabric Hub tiles per package; DLB not mentioned; no versions.
+- Read-only origin/v2-docs grep QAT|DSA|IAA: only ML-DSA (14A-E roster S2), unrelated.

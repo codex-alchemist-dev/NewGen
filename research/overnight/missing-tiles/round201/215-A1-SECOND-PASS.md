@@ -1,5 +1,7 @@
 # Round 201: A1 second pass (home tile for the Xeon accelerators: QAT/DSA/IAA "Data Engine" on 06E)
 
+> **Update (round 255):** Third pass: Diamond Rapids (Hot Chips 2026, STH) puts "two accelerator complexes housing QAT, DSA, and IAA" on each Fabric Hub tile. The two-complex count matches; the home refines to the Xeon I/O tile (06E Data Engine only if no room; node call is Francis's). No kept-doc overlap. No re-rank. See round255/288-A1-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 56, value 0.18, conf 0.8 (cost cut 4.0 -> 3.0 in r146). Status E (V1 SKU-page Xeon accelerators).
 
 **Extension framing kept:**

@@ -9,7 +9,7 @@ Sources: V1 pages (quoted verbatim where cited), `FRANCIS-DECISIONS.md`, `cpu/ar
 
 - **L0 (instruction side, UHP Solar Eclipse):** "The 96 KB L0 extra-LLC is an additional on-core cache layer unique to the UHP tier that feeds the wide decode front-end without starving it." Also: "The 96 KB L0 extra-LLC is the outermost ring of the core's personal cache, serving as a second-level instruction buffer between L1 and the 4 MB L2." V1 uses both framings; see conflict C2.
 - **L0 (Sunset Cove, DP):** "The 128 KB L0 extra-LLC is the largest on-chip L0 in the Eventide lineup — larger than the Solar Eclipse's 96 KB."
-- **L0 (Venusmont SPE):** "L0: 24 KB / CORE (SHARED IN CLUSTER) feeds 4-wide decode · small L0 acceptable at 4-wide rate." V2 removes this; see conflict C1.
+- **L0 (Venusmont SPE):** "L0: 24 KB / CORE (SHARED IN CLUSTER) feeds 4-wide decode · small L0 acceptable at 4-wide rate." V2 removes this (decided, see D1).
 - **L0 (Lunar Eclipse UHE, 06E):** "48 KB L0 extra-LLC" (V1 per-core). Not covered by the Dec 16 decision, which names UHP and DP only.
 - **L0 (Darkmont LPE, 06E):** none in V1. Darkmont has no L0 in V1 and keeps its V1 hierarchy.
 - **L1:** V1 calls it "L1 I-Cache + D-Cache" (private, UHP 256 KB, DP 256 KB, UHE 128 KB) and, for LPE and Venusmont, a cluster-shared L1 (LPE 128 KB per 4-core cluster; SPE 128 KB per 9-SPE cluster).
@@ -26,7 +26,7 @@ One row per core. Each row lists only the tiers that core has, on the node that 
 |---|---|---|---|---|---|
 | UHP Solar Eclipse | 04A | 96 KB, private (kept, Francis Dec 16) | 256 KB, private (kept) | 4 MB, private (kept) | 04A SRAM for all three |
 | DP Sunset Cove | 04A | 128 KB, private (kept, Francis Dec 16) | 512 KB, private (decided Dec 16; supersedes V1 256 KB) | 6 MB, private (kept) | 04A SRAM |
-| SPE Venusmont | 04A (V1); L2 on 06E base die (V2 note, conflict C1) | none (decided Francis Dec 16; supersedes V1 24 KB per core) | 128 KB, shared per 9-SPE cluster | 2 MB, shared per 9-SPE cluster | Cluster-level, not private |
+| SPE Venusmont | 04A (V1); L2 on 06E base die (V2 note; L2 location still to confirm) | none (decided Francis Dec 16; supersedes V1 24 KB per core) | 128 KB, shared per 9-SPE cluster | 2 MB, shared per 9-SPE cluster | Cluster-level, not private |
 | UHE Lunar Eclipse | 06E | 48 KB, private (V1; not covered by a Dec 16 decision, conflict C5) | 128 KB, private | 3 MB, private | 06E SRAM; hot arrays on the 0.2 V assist cell (0.013–0.014 µm²/bit), large arrays on the 0.45 V rail (0.010 µm²/bit) |
 | LPE Darkmont | 06E | none (V1 and V2) | 128 KB, shared per 4-core cluster | 1 MB, shared per 4-core cluster | 06E SRAM; same cell rules as UHE |
 | Xe5 GPU core (Elementalist) | 04A | 16 KB L0-data, private; L0-instruction shared per 16-core cluster (V1 size not stated separately) | 192 KB, private | none per core; 12 MB L2 is per tile (see §3) | 04A SRAM |

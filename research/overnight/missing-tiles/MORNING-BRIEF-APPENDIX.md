@@ -272,3 +272,10 @@ XB4 Hexa RAW is 6x Bayer (24 MP30 = 8.6 GB/s; 61 MP30 = 22 GB/s): beyond V1's US
 
 ## Round 40: loop on ranks 36-45 + ECC reconciliation (`round40/50-SPECULATION-LOOP-RANKS-36-45.md`)
 Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (SymbolECC, tags in ECC bits, 99.98 % unbounded-fault correction) fits chipkill-class + B1 tags at ~25 % redundancy, costing ~10 % usable ZAM (or ~11 % more raw bits). Question 17 re-framed as a capacity-cost call. PH1 and A5 re-labelled E. CAM1 value up (XB4 depends on it).
+
+## Round 41: loop on ranks 46-59 (round41/51-SPECULATION-LOOP-RANKS-46-59.md)
+- C4 merged into tile-tech IO3 (CXL dock memory); only two-machine pooling remains. 10 merges total.
+- CAM5 N→E: extends V1 IPU Per-Scene Denoising; 10-25 TOPS = 11-28 % of the 88 TOPS LPNPU, ~0.16-0.40 W, one-frame stage fits the 40 ms video path.
+- A8 N→E: extends V1 Intel 2.5GbE; 100-400 GbE RDMA moves a 2 TB ZAM checkpoint in 0.7-2.7 min vs ~109 min.
+- C7 narrowed to flop state on 04A/14A-E tiles (SRAM retention = tile-tech L1/K4/R2-IPU-1). A7 shares the kHz IMU feed with tile-tech R5-3.
+- Every ranked item has now been looped at least once.

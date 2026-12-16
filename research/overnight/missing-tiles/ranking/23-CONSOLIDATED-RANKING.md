@@ -90,10 +90,10 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 44 | C5=tile-tech Z3 | GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18) | r1,r18 | 3.5 | 3 | 1.5 | 0.6 | 0.70 | M |
 | 45 | A5 | DLB inside the HWTD for every family | r1 | 1.5 | 3.5 | 1.0 | 0.8 | 0.70 | E |
 | 46 | A7 | Vision & XR pose unit (kHz IMU/VIO); warp itself already kept | r1 | 3.0 | 4 | 2.0 | 0.7 | 0.70 | E |
-| 47 | CAM5 | Per-pixel night-video denoise | r8 | 2.5 | 3 | 1.5 | 0.7 | 0.58 | N |
+| 47 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | r8 | 2.5 | 3 | 1.5 | 0.7 | 0.58 | E |
 | 48 | C7 | MRAM state retention for non-06E tiles | r1 | 2.7 | 5 | 2.5 | 0.6 | 0.54 | E |
 | 49 | XB2 | Display-stream AV2 encoder for XCD-LED (link question open) | r14 | 2.5 | 4 | 2.0 | 0.6 | 0.50 | N |
-| 50 | C4 | CXL 3.2 / 4.0 | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | N |
+| 50 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | r1,r5 | 2.5 | 2 | 1.5 | 0.9 | 0.50 | M |
 | 51 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | r3,r18 | 2.0 | 2 | 1.0 | 0.6 | 0.40 | N |
 | 52 | A4+PW2 | On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages | r1,r11 | 5.0 | 2.5 | 4.0 | 0.7 | 0.36 | E |
 | 53 | ST2 | NVMe Computational Programs + near-storage filter | r10 | 1.5 | 2 | 1.5 | 0.7 | 0.23 | N |
@@ -102,7 +102,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 56 | D2 | Compressed 2DKR layer surfaces (extends floorplan FB compression) | r24 | 0.5 | 2 | 1.0 | 0.8 | 0.13 | E |
 | 57 | A1 | Home tile for Xeon accelerators | r1,r6 | 4.0 | 1 | 4.0 | 0.8 | 0.13 | E |
 | 58 | C3 | Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18) | r1,r6,r18 | 3.6 | 1.5 | 5.0 | 0.7 | 0.13 | E |
-| 59 | A8 | High-speed Ethernet / RDMA NIC | r1 | 1.7 | 2 | 4.0 | 0.7 | 0.10 | N |
+| 59 | A8 | High-speed Ethernet / RDMA NIC (extends V1 Intel 2.5GbE, Xeon) | r1 | 1.7 | 2 | 4.0 | 0.7 | 0.10 | E |
 
 ## Impact-led view (impact x reach/6 x confidence, cost ignored)
 | # | ID | Proposal | Score |
@@ -147,10 +147,10 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 38 | C10=tile-tech I2 | Event-sensor port + event binner feeding the LPNPU (Sony/Prophesee; 36 uW ULP, r18 re-scope) | 0.93 |
 | 39 | CAM3-4 | S-Log3 preset, APV codec (genlock merged into tile-tech B3) | 0.90 |
 | 40 | PH1-Z | Sleep refresh: 06E-M ZAM >=10x JEDEC retention + temp-compensated SR, contents kept (512 GB 322 -> 32 mW; PASR only as alt, r20) | 0.90 |
-| 41 | CAM5 | Per-pixel night-video denoise | 0.88 |
+| 41 | CAM5 | Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41) | 0.88 |
 | 42 | P2 | Secure biometric mode on LPNPU | 0.80 |
 | 43 | DSP3 | Display-pipe scaler/colour engine | 0.80 |
-| 44 | C4 | CXL 3.2 / 4.0 | 0.75 |
+| 44 | C4=tile-tech IO3 | CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41) | 0.75 |
 | 45 | A5 | DLB inside the HWTD for every family | 0.70 |
 | 46 | ST3 | Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh) | 0.70 |
 | 47 | R1 | Tail-aware radio traffic batching via HWTD/LP Island (standby ~-3 mW of 18.9) | 0.70 |
@@ -161,7 +161,7 @@ Round 8's AUD3 = **B6**. Round 10's ST4 extends **B3**. Each appears once below,
 | 52 | A1 | Home tile for Xeon accelerators | 0.53 |
 | 53 | R2 | MLO link parking at low load (extends V1 Full MLO; Killer gaming band exempt) | 0.40 |
 | 54 | H2 | LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18) | 0.40 |
-| 55 | A8 | High-speed Ethernet / RDMA NIC | 0.40 |
+| 55 | A8 | High-speed Ethernet / RDMA NIC (extends V1 Intel 2.5GbE, Xeon) | 0.40 |
 | 56 | ST2 | NVMe Computational Programs + near-storage filter | 0.35 |
 | 57 | P4 | UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18) | 0.30 |
 | 58 | DSP1 | One-lane iDP Lite (low priority) | 0.23 |

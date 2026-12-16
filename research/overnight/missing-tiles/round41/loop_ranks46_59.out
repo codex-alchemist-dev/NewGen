@@ -1,0 +1,12 @@
+# Round 41 numbers
+
+CAM5 4K60 @ 20 kOP/px: 10.0 TOPS = 11 % of LPNPU, ~0.16 W at V1 LPNPU efficiency (63 TOPS/W)
+CAM5 4K60 @ 50 kOP/px: 24.9 TOPS = 28 % of LPNPU, ~0.40 W at V1 LPNPU efficiency (63 TOPS/W)
+CAM5 latency: one pipelined frame = 16.7 ms; fits the 40 ms video path if classic stages stay under 23.3 ms (A). Tile-tech I4 (full learned demosaic+denoise) stays stills-only.
+A8 V1 2.5GbE: 0.31 GB/s; 2 TB ZAM checkpoint over it: 109.2 min
+A8 10GbE: 1.25 GB/s; 2 TB ZAM checkpoint over it: 27.3 min
+A8 100GbE RDMA: 12.50 GB/s; 2 TB ZAM checkpoint over it: 2.7 min
+A8 400GbE RDMA: 50.00 GB/s; 2 TB ZAM checkpoint over it: 0.7 min
+C7 04A CPU tile state (A): 4 Mbit of flop state; at ~1 pJ/bit MRAM write (A) save = 4 uJ per power-cut
+C7 E1080 regs outside GRF (A): 8 Mbit of flop state; at ~1 pJ/bit MRAM write (A) save = 8 uJ per power-cut
+H2: Atom/Atom Ultra and Core i500 have no ZAM (V1 SKU pages), so tile-tech Z3 cannot reach them; H2 stays the only near-memory decode route for those families (r18: Atom 8B 21 -> 42-83 tok/s).

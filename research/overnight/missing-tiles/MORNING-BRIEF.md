@@ -33,7 +33,7 @@ V1 already covers Xeon accelerators, TME-MK, Key Locker, Connected Standby and R
 
 - **Loops 2-3 (r18, r31):** 3 withdrawn; ZAM-base-die GEMV = tile-tech Z3 (~3.2× 70B decode); event vision shrinks to a port + binner.
 
-**Full ranking (~45 live after 9 merges into tile-tech, r35):** `ranking/23-CONSOLIDATED-RANKING.md`, cross-check in `ranking/24-V2-CROSSCHECK.md`. My top 5 (after loop 3, r31): B1, TH2, A3+MF1, G1, MF4.
+**Full ranking (~44 live after 10 merges into tile-tech, r35+r41):** `ranking/23-CONSOLIDATED-RANKING.md`, cross-check in `ranking/24-V2-CROSSCHECK.md`. My top 5 (after loop 3, r31): B1, TH2, A3+MF1, G1, MF4.
 
 ## Withdrawn overnight
 Doze, A2's standby %, panel self-refresh (already in V1 or V2), plus the 3 from loop 2; 9 merged into tile-tech (r31-35).

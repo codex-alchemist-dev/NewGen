@@ -98,3 +98,4 @@ Top 5: on-package power delivery; hardware memory tagging (x86 ChkTag); LLM cont
 - `round38/`: speculation loop on ranks 21-26, `loop_ranks21_26.py/.out`, `48-SPECULATION-LOOP-RANKS-21-26.md`.
 - `round39/`: speculation loop on ranks 27-35 (XB4 link dependency, merged-status cleanup), `loop_ranks27_35.py/.out`, `49-SPECULATION-LOOP-RANKS-27-35.md`.
 - `round40/`: speculation loop on ranks 36-45 + ECC reconciliation (chipkill + tags feasible), `ecc_budget.py/.out`, `50-SPECULATION-LOOP-RANKS-36-45.md`.
+- `round41/`: speculation loop on ranks 46-59 (C4 merged into tile-tech IO3; CAM5, A8 N->E; every item now looped), `loop_ranks46_59.py/.out`, `51-SPECULATION-LOOP-RANKS-46-59.md`.

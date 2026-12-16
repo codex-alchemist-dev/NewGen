@@ -29,7 +29,7 @@ rows=[
 ("MF4","Signed RMA black box in MRAM over CSME out-of-band","r13",2.0,6,0.5,0.9),
 ("TH1=tile-tech T4","Virtual hotspot sensors (+ per-tier sensors if stacked)","r12",2.0,6,0.5,0.7),
 ("PH2","Instant verified cold/update boot via UFS 5.0 inline hashing","r7,r10",2.0,6,1.0,0.8),
-("C4","CXL 3.2 / 4.0","r1,r5",2.5,2,1.5,0.9),
+("C4=tile-tech IO3","CXL 3.2 / 4.0 dock memory (two-machine pooling remains, r41)","r1,r5",2.5,2,1.5,0.9),
 ("A7","Vision & XR pose unit (kHz IMU/VIO); warp itself already kept","r1",3.0,4,2.0,0.7),
 ("ST3","Guaranteed-hibernate battery reserve for TB-memory SKUs (r18 re-scope; X9 2 TB = 83 s, ~0.9 Wh)","r10,r18",2.0,3,0.5,0.7),
 ("C9=W1 (=tile-tech W1)","Wi-Fi 8 UHR (shipping silicon: Qualcomm FastConnect 8800, Broadcom; r18)","r1,r9,r18",2.1,6,1.5,0.9),
@@ -37,7 +37,7 @@ rows=[
 ("C5=tile-tech Z3","GEMV/decode op in the kept ZAM base-die logic, power-matched (~3.2x 70B decode, r18)","r1,r18",3.5,3,1.5,0.6),
 ("C7","MRAM state retention for non-06E tiles","r1",2.7,5,2.5,0.6),
 ("P3","HNPU partitions as HWTD-schedulable cores","r5",2.0,4,1.0,0.8),
-("CAM5","Per-pixel night-video denoise","r8",2.5,3,1.5,0.7),
+("CAM5","Per-pixel night-video denoise (extends V1 IPU Per-Scene Denoising; LPNPU 11-28 %, r41)","r8",2.5,3,1.5,0.7),
 ("A5","DLB inside the HWTD for every family","r1",1.5,3.5,1.0,0.8),
 ("CAM3-4","S-Log3 preset, APV codec (genlock merged into tile-tech B3)","r8",1.5,4,0.5,0.9),
 ("AUD2(+XB5)","Speaker-protection DSP (wH105 page credits Klangkerne with it)","r8,r14",1.5,4,0.5,0.95),
@@ -56,7 +56,7 @@ rows=[
 ("D2","Compressed 2DKR layer surfaces (extends floorplan FB compression)","r24",0.5,2,1.0,0.8),
 ("H2","LPDDR6-PIM command support in the MC (JEDEC track, Samsung+SK hynix; Atom 8B 21 -> 42-83 tok/s, r18)","r3,r18",2.0,2,1.0,0.6),
 ("P4","UCIe partner-chiplet port on the photonic base (reuses approved 14A-E UCIe 1.1 48G, r18)","r5,r18",2.0,1.5,1.5,0.6),
-("A8","High-speed Ethernet / RDMA NIC","r1",1.7,2,4.0,0.7),
+("A8","High-speed Ethernet / RDMA NIC (extends V1 Intel 2.5GbE, Xeon)","r1",1.7,2,4.0,0.7),
 # withdrawn r18: ("C8","CGRA / eFPGA fabric tile","r1,r6",2.3,1.5,5.0,0.5),
 ("C3","Photonic external I/O chiplet (Lightmatter L200/L200X class, 8-17x V1 UPI, r18)","r1,r6,r18",3.6,1.5,5.0,0.7),
 # withdrawn r18: ("X6","6G-ready front-end headroom","r9",1.0,4,2.0,0.3),
@@ -73,7 +73,7 @@ STATUS={"A4+PW2":"E foveros-2/PROPOSED-TECHNOLOGIES.md #5 Deep-stack power spine
 "ST1b":"E elementalist/game-compression.md (kept engine)","R1-R7":"E foveros-2/PROPOSED-TECHNOLOGIES.md #7 Lane spare map covers R5 sparing","P1":"E elementalist/final-sweep.md kept GPU confidential computing",
 "TH1":"E nodes/06E/TECH-PROPOSALS.md #3 Island Sense Mesh","A7":"E elementalist/api-feature-audit.md kept late-warp + beam-raced slice warp","C7":"E nodes/06E/TECH-PROPOSALS.md #1 Vault Ferro (NV flops)",
 "P3":"E elementalist/final-sweep.md kept MIG-style partitioning","XB1":"E elementalist/api-feature-audit.md kept beam-raced slice warp on the display tile",
-"R2":"E V1 Killer S1 Full MLO","D1":"E V1 Refresh On Demand + TD Display ROD Coordination","D2":"E floorplan 2DKR parts-based sizing (FB compression)","ST4+ST5(+B3)":"E V1 PSM BitLocker Key Isolation (keys in Pluton)","DBG1":"E tile-tech 20 FOveros 2.0 fabric global timestamp domain (kept latency timestamps)","A2":"E V1 LP Island on every SKU + always-on inference NPU (v1-hub-tiles INNOVATION-INVENTORY)","A1":"E V1 SKU-page Xeon accelerators + MC tile on 14A-E (v1-hub-tiles inventory)","C3":"E V1 FiberOptic-VEROS photonic interconnect (v1-hub-tiles inventory)","B5":"E V1 5G Sub-6/mmWave on the Killer S1 tile (v1-hub-tiles inventory)","PH2":"E V1 PSM Intel Boot Guard verified + measured boot","P2":"E V1 PSM Windows Hello hardware root bound to Pluton","C9=W1 (=tile-tech W1)":"M merged into tile-tech W1 (r35)","XB1=tile-tech DS1+DS2":"M merged into tile-tech DS1/DS2 (r35)","C5=tile-tech Z3":"M merged into tile-tech Z3 (r35)","TH1=tile-tech T4":"M merged into tile-tech T4 (r35)","C10=tile-tech I2":"M merged into tile-tech I2 (r34)","PH1":"E V1 Connected Standby (phone-tier budget inside it)","A5":"E V1 Xeon SKU-page DLB","DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","PH1-Z":"E research-overnight/tile-tech C18/C29/C65 (06E-M retention requirement; 06E-M ZAM cells kept in elementalist/targets.md)","C5":"E elementalist/targets.md kept feed-gap fix: Logic in the ZAM base die","P4":"E nodes/14A-E/tech-roster.md approved UCIe 1.1 48G (Klangkerne/PSM to photonic base)"}
+"R2":"E V1 Killer S1 Full MLO","D1":"E V1 Refresh On Demand + TD Display ROD Coordination","D2":"E floorplan 2DKR parts-based sizing (FB compression)","ST4+ST5(+B3)":"E V1 PSM BitLocker Key Isolation (keys in Pluton)","DBG1":"E tile-tech 20 FOveros 2.0 fabric global timestamp domain (kept latency timestamps)","A2":"E V1 LP Island on every SKU + always-on inference NPU (v1-hub-tiles INNOVATION-INVENTORY)","A1":"E V1 SKU-page Xeon accelerators + MC tile on 14A-E (v1-hub-tiles inventory)","C3":"E V1 FiberOptic-VEROS photonic interconnect (v1-hub-tiles inventory)","B5":"E V1 5G Sub-6/mmWave on the Killer S1 tile (v1-hub-tiles inventory)","PH2":"E V1 PSM Intel Boot Guard verified + measured boot","P2":"E V1 PSM Windows Hello hardware root bound to Pluton","C9=W1 (=tile-tech W1)":"M merged into tile-tech W1 (r35)","XB1=tile-tech DS1+DS2":"M merged into tile-tech DS1/DS2 (r35)","C5=tile-tech Z3":"M merged into tile-tech Z3 (r35)","TH1=tile-tech T4":"M merged into tile-tech T4 (r35)","C10=tile-tech I2":"M merged into tile-tech I2 (r34)","PH1":"E V1 Connected Standby (phone-tier budget inside it)","A5":"E V1 Xeon SKU-page DLB","DSP3":"N (partly covered: floorplan round12/areas.md 2DKR overlay pipes with scaler + HDR)","PH1-Z":"E research-overnight/tile-tech C18/C29/C65 (06E-M retention requirement; 06E-M ZAM cells kept in elementalist/targets.md)","C5":"E elementalist/targets.md kept feed-gap fix: Logic in the ZAM base die","C4=tile-tech IO3":"M merged into tile-tech IO3 (r41)","CAM5":"E V1 IPU Per-Scene Denoising (multi-band NR)","A8":"E V1 I/O tile Intel 2.5GbE 802.3bz","P4":"E nodes/14A-E/tech-roster.md approved UCIe 1.1 48G (Klangkerne/PSM to photonic base)"}
 rows=[r for r in rows if not STATUS.get(r[0],"N").startswith("D")]
 
 out=[]

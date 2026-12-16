@@ -44,7 +44,7 @@ Product check: 2.0 × (1.10 to 1.25) × 1.8 = **4.0 to 4.55×** beyond N2, again
 
 **Closed (Dec 16, Francis card).** The gap is closed by backside signal routing on top of backside power, plus a shorter 2D-CFET cell. Two factors are added to the product above:
 - Routing frees 10–15% of cell area: ×1.11–1.18.
-- Shorter cell: about 12% shorter (×1.13). 2D channels below 1 nm need no fin-pitch margin, which frees about one track of a stacked CFET cell's height. The exact nm from the cell is to be written into this section; the 12% is the coordinator's basis.
+- Shorter cell: baseline is the imec A7 CFET cell, 80 nm high, 4.5 tracks (README.md section 2 table). A 12% cut is 9.6 nm, leaving 70.4 nm (ratio 80 ÷ 70.4 = 1.136, used as 1.13). The cut comes from 2D channels below 1 nm needing no fin-pitch margin (coordinator's basis). One full track is 80 ÷ 4.5 = 17.8 nm, which is 22% of the cell. So the 12% cut is about half a track, not one track as first written.
 
 Applied: low end 4.0 × 1.11 × 1.13 = **5.0×**; high end 4.55 × 1.18 × 1.13 = **6.1×**, against the 4.5× needed. Recorded target: **5.0–6.0× beyond N2**, closing 85×.
 

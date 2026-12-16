@@ -1,0 +1,11 @@
+# Round 57 numbers
+
+## AEC inside AUD1 (multichannel: one adaptive filter per mic x speaker reference)
+phone: 3 mics x 2 speaker refs = 6 filters, 100 ms tail -> ~180 MMAC/s, ~0.4 mW at 2 pJ/MAC
+594H laptop: 4 mics x 4 speaker refs = 16 filters, 250 ms tail -> ~1200 MMAC/s, ~2.4 mW at 2 pJ/MAC
+X9 laptop: 4 mics x 6 speaker refs = 24 filters, 250 ms tail -> ~1800 MMAC/s, ~3.6 mW at 2 pJ/MAC
+Without a hardware reference tap from Klangkerne, AEC needs the CPU to copy the render stream back: an LPE core can't sleep during calls (V1 Darkmont min 0.18 W).
+
+## Shared hardware time base (extends A8 + DBG1; feeds tile-tech B3 genlock)
+software PTP timestamps (A): ~10000 ns -> frame-sync error at 120 fps = 0.1200 % of a frame; audio at 48 kHz = 0.480 samples
+hardware PTP timestamps in the NIC (A, typical): ~50 ns -> frame-sync error at 120 fps = 0.0006 % of a frame; audio at 48 kHz = 0.002 samples

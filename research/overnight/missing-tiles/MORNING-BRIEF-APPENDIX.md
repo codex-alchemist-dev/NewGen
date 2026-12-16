@@ -341,3 +341,7 @@ Round 33's ECC conflict was too pessimistic: round 6's AmpereOne precedent (Symb
 
 ## Round 56: top-item precedents re-verified (SOURCES-VERIFICATION.md)
 - ChkTag (Intel + AMD ISA, announced Oct 2025, still being specified; tag storage unspecified, so B1's ECC-bit storage is my choice), IFS "up to 200 milliseconds", Intel Trace Hub, JEDEC "close to finalizing" LPDDR6-PIM, and Intel "DrGaN" all verified. DrGaN has no published efficiency, so the 92 % stays (A). No doc fixes needed.
+
+## Round 57: uncovered categories (round57/63-UNCOVERED-CATEGORIES.md)
+- Echo cancellation is a real gap (V1 GNA lists noise suppression, speaker ID and wake word only). Folded into AUD1: multichannel AEC with a Klangkerne reference tap, ~0.4 mW (phone) to ~3.6 mW (X9), with no LPE wake during calls.
+- PTP/TSN: genlock doesn't need hardware timestamps (software PTP is 0.12 % of a 120 fps frame); hardware PTP is added to A8 for Xeon studio and fronthaul networks. Accessibility and USB4/TB are already covered.

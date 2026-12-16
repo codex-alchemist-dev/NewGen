@@ -58,16 +58,16 @@ Ten technologies past V1. Each has precedent, the number it buys, and G (grounde
 ## Part 3: open questions for Francis (the coordinator takes these to him)
 
 **Rulings recorded (coordinator, Dec 15, per the picks below):**
-- Q1: silicon microring for the 448 Tbps route, TFLN as the 1 Pbps route.
-- Q2: integrated laser now. The microcomb is the route to 10 fJ/bit. The pump needs a cut of about 100× (labelled S).
+- Q1: silicon microring for shipping-energy lanes, TFLN for the 1 Pbps fabric.
+- Q2: integrated laser now. The microcomb is a parked path to 10 fJ/bit. The pump needs a cut of about 100× (labelled S).
 - Q3: glass light layer, pending a measured waveguide loss.
 - Q4: microfluidic cooling inside stacks of three or more tiers.
 
 **Q1. Which modulator for the 1 Pbps fabric?**
-- A. Silicon microring (grounded: Intel OCI, M1000, about 1 mW). Pick for the 448 Tbps route.
+- A. Silicon microring (grounded: Intel OCI, M1000, about 1 mW). Pick for shipping-energy lanes.
 - B. Thin-film lithium niobate MZM (512 Gb/s per λ, 110 GHz, 4 V). Fewer wavelengths and fibres, but energy per bit is unreported.
 - C. Electro-optic polymer (low Vπ, temperature-rated). Lab precedent only.
-- **My pick:** A for the 448 Tbps route, B for the 1 Pbps route. Reason: A has shipping energy; B cuts fibre count by about 2.5×.
+- **My pick:** A for shipping-energy lanes, B for the 1 Pbps fabric. Reason: A has shipping energy; B cuts fibre count by about 2.5×.
 
 **Q2. Where does the laser come from?**
 - A. Integrated per chiplet (Intel OCI style). Grounded, but about 5 pJ/bit today.

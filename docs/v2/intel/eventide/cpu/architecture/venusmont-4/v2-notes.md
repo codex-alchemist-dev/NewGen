@@ -78,7 +78,7 @@ Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluste
 
 ## V1 conflicts for Francis (carried by the coordinator)
 
-1. **Name:** "Spammable Performance E-Core" (subhead), "SPE — Spammable E-Core" (spec table), "SPammable E-Core" (overview card). Which is canon?
+1. **Name: RESOLVED (coordinator ruling, Dec 16, under Francis's delegation).** Canon is "Spammable Performance E-Core" (SPE). V1 spec table "SPE — Spammable E-Core" and overview card "SPammable E-Core" need the same wording fix on their pages.
 2. **04A badge:** this page says "Intel 04A · 0.4nm-class GAA". The approved 04A hero is "The world's first process node below half a nanometre." The page wording may need an update.
 3. **GaNSi gate material:** V1 body text ("GaNSi gate material") and the overview 04A card. The 04A README says no GaN or GaN-Si gate stack is in production and marks the claim "Remove". Francis's call.
 4. **Voltage floor:** the overview 04A card says "0.35V min operating". Decided floor is 0.25 V with the Vmin Ladder. Not on this page, but this page's cluster islands depend on it.
@@ -86,7 +86,7 @@ Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluste
 ## Open questions (coordinator answers, Dec 16)
 
 1. SPE cache sizes: answered. Keep V1 sizes.
-2. Canon SPE expansion: carried to Francis (see V1 conflicts 1).
+2. Canon SPE expansion: resolved (see V1 conflicts 1).
 3. Cluster SRAM fit: redone on locked nodes above. About 0.05 mm² on 04A per cluster; logic budget about 0.088 mm² per core.
 4. Area for P2 and P3 is negligible per the coordinator. P1 regulator area is still open.
 
@@ -190,3 +190,36 @@ Shared branch predictor state across threads is a cross-thread side channel. It 
 - **Cluster L1i growth (to cover the loss, within the saving).** V1's cluster L1 is 128 KB, shared instruction and data. Growing it by 64 KB costs about 0.009 mm² per cluster (est.). That is less than the 0.031 mm² saved, so the 9× budget holds. Net saving about 0.022 mm² per cluster, or 0.0024 per core.
 - **Performance, estimate only.** Instruction fetch now pays L1 hit latency on every fetch instead of the 1-cycle L0. Est. 1–3% on instruction-bound code. Not benchmarked. No loop or uop buffer is added here; that would be a new feature for Francis to decide.
 - **9× result.** The net area change is about 0.002 Skymont-units. The closure result does not move: 0.48 of Skymont with R5, 0.54 without. 9× still does not close with full-width AVX-512 (see Revised 9× closure).
+
+## Round 2 proposals (Francis approved on a card, Dec 16 19:29 PH; relayed by coordinator)
+
+Status: **Proposed.** Coordinator to check before merge. Both are cheap in area, which protects the 9× density target.
+
+### V1 check first (so nothing repeats V1)
+
+- **Prefetch.** V1 has no prefetch content on any Eventide page. A grep of `Intel/Eventide` on main finds no mention of "prefetch". The stream and stride prefetcher is new, not a repeat.
+- **DSA.** V1 lists the Data Streaming Accelerator only on the six X-series SKU pages: X7-577HX, X7-578HK, X7-579HKX, X9-597HX, X9-598HK, X9-599HKX. The description is "Hardware-accelerated data movement and transformation, offloading memcpy-class operations." The Core Xeon 500 family page does not list DSA. It lists 288+ SPE cores, vPro, Pluton and AFFINITY. No other family page lists DSA: Core Ultra 500, Core i500, Core 500 and Atom 500 do not. The Klangkerne tile page matched the search only inside base64 font data. It makes no DSA claim.
+- So DSA is a Core Xeon 500 X-series feature in V1. The proposal below applies to those SKUs only.
+
+### P5. Deeper stream and stride prefetch, per core
+
+- Each SPE core gets a stream and stride prefetcher with a deeper look-ahead, so the core sees its next block coming.
+- Scope: **per core, private.** Prefetchers are not shared (see Sharing pass).
+- Gain: streaming work (file transfer, bulk parallel work) hits in L1 more often. Nothing in the proposal changes the per-core compute.
+- Cost: prefetch traffic from many cores at once loads the cluster L2 and the Kache bandwidth. Mitigation: HWTD telemetry throttles prefetch depth per core when the shared path is busy.
+- Area: small (per-core prefetch tables, est. 0.001–0.002 mm² per core, from the sharing estimate; not sourced).
+- Precedent: stride and stream prefetchers are standard in shipping x86 cores (general practice; no specific citation in this pass).
+
+### P6. HWTD routes bulk copies to the DSA copy engine
+
+- On Core Xeon 500 X-series SKUs with DSA, HWTD spots bulk copy requests from SPE clusters (memcpy-class) and routes them to the DSA. The copy then runs off the cores.
+- Gain: SPE cores keep running compute while the copy engine moves data. Suited to file transfer and parallel bulk work.
+- Cost: DSA setup has a fixed overhead, so small copies stay on the cores. The DSA shares the memory path with the SPE clusters, so a large copy can compete with compute traffic. Mitigation: a size threshold, set by HWTD.
+- **Fallback on SKUs without DSA** (every family except the X-series Core Xeon 500 SKUs, in V1): bulk copies stay on the SPE cores, as today. Nothing new is added there, so the fallback is no change, not a loss.
+- **Open question for Francis:** whether DSA should also appear on non-X SKUs. V1 lists it only on the X-series pages. This proposal does not add it to any other SKU.
+- Area: routing logic in HWTD. Negligible (est.). DSA itself is already in V1 on the six X-series SKUs; this proposal adds no new engine.
+- Precedent: Intel DSA is a shipping Xeon accelerator (general public product; not re-checked in this pass).
+
+### Items judged not worth their area at 288 cores (Francis / coordinator, for the record)
+
+- Value prediction, ahead branch prediction and memory renaming. Not proposed.

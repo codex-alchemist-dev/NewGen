@@ -397,3 +397,4 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r294: D4 unchanged (rank 25). New precedent: Intel SmartHDR on Panther Lake vPro (~20% panel power, global per-frame luma -> TCON). Not in V1/kept docs; possible zero-area companion for Francis.
 - r295: B5 unchanged (rank 26). No new iSIM phone/laptop; GSMA eSIM data same as r230.
 - r296: C9=W1 (Wi-Fi 8 on Killer S1) DROPPED as already kept: approved 14A-E roster S1 (tech-roster.md l.117, README l.470). Also covers tile-tech W1 (W2-W4 not covered). Ranks 28+ shift up one; top 10 unchanged.
+- r297: R1 unchanged (now rank 27). Rel-19 LP-WUS complements it; whether S1 gets an LP-WUS receiver is a possible Francis radio question.

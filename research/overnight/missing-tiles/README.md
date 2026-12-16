@@ -715,3 +715,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r295 (329-FRESH-B5): no new iSIM consumer device; GSMA May 2026 eSIM figures unchanged from r230. B5 unchanged at rank 26.
 
 - r296 (330-FRESH-C9): **C9=W1 dropped as already kept**: the approved 14A-E roster item S1 puts Wi-Fi 8 (802.11bn) on the Killer S1 (tech-roster.md l.117; README l.470). Earlier passes missed it. Ranks 28+ move up one; top 10 and live count (53) unchanged. tile-tech W1 is covered too; W2-W4 are not.
+
+- r297 (331-FRESH-R1): not kept anywhere; 3GPP Rel-19 LP-WUS (low-power paging receiver) cuts idle listening and stacks with R1's fewer tails. R1 unchanged, now rank 27.

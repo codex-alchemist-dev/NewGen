@@ -7,15 +7,15 @@ Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each it
 | # | Technology | V1 status | Core | Verdict |
 |---|---|---|---|---|
 | Q1 | Hybrid byte and µOP lines | Extends V1 µOP cache | UHP, DP | Proposal |
-| Q2 | Trace capture across taken branches | New | UHP, DP | Proposal |
+| Q2 | Hot-trace store across taken branches | New | UHP, DP | Decided (Francis, Dec 17): hot paths only |
 | Q3 | Way prediction | New | UHE, DP | Proposal (energy) |
 | Q4 | Compressed L0 storage | New | UHE | Proposal, needs decode latency check |
-| Q5 | Per-thread L0 partitions, SMT2 and SMT4 | SMT2 kept (reservation); SMT4 not in V1 | DP | Kept for SMT2; SMT4 open |
+| Q5 | Per-thread L0 partitions, SMT2 and SMT4 | SMT2 kept (reservation); SMT4 build decided (Dec 16) | DP | Kept for SMT2; four partitions on the SMT4 build |
 | Q6 | Profile-hint L0 prefetch | Extends AFFINITY profiles and kept I3 | All with L0 | Proposal |
 | Q7 | Near-threshold bitlines for the L0 | Extends 06E assist cell | UHE | Proposal |
-| Q8 | Domain tags and flush on switch | New | All with L0 | Proposal |
+| Q8 | Domain tags, with HWTD choosing partition or flush | New | All with L0 | Decided (Francis, Dec 17): HWTD picks per switch |
 | Q9 | Self-test under HWTD | New | All with L0 | Proposal |
-| Q10 | Spare rows on L0 arrays | New | All with L0 | Open: conflicts with the no-area-cost rule |
+| Q10 | Spare rows on L0 arrays | New | All with L0 | Decided (Francis, Dec 17): allowed, about 1–3% of L0 area, used by Q9 repair |
 | Q11 | 04A cell option for L0 | Open | UHP, DP | Open (cell size unstated) |
 | — | Steer-line L0 (zero-bubble taken branches) | Kept (Solar I2, Lunar P4) | — | Not re-proposed |
 | — | Clean-copy repair | Decided Dec 17 | — | Not re-proposed |
@@ -35,9 +35,11 @@ Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each it
 - **Cost.** Line size grows with the µOP pointers. Decoder and µOP cache must agree on invalidation.
 - **Precedent.** Pentium 4 trace cache stored decoded µOPs in the fetch path (Rotenberg, Bennett and Smith, MICRO 1996). Zen 4 op cache, 6.75K ops (Chips and Cheese). Golden Cove decoded stream buffer, about 4K entries.
 
-## Q2. Trace capture across taken branches (new)
+## Q2. Hot-trace store across taken branches (new; decided Dec 17: hot paths only)
 
-- **What it does.** The L0 stores a trace of up to a fixed number of basic blocks in the order they executed, following taken branches. Fetch reads one trace line instead of several steering steps.
+- **Decision.** A small trace store for the few hottest paths that HWTD identifies, on UHP and DP. Clustered decode and the micro-BTB cover the rest. Build latency, duplication and power are the costs the Pentium 4 trace cache showed, so the store stays small.
+
+- **What it does.** The L0 stores a trace of a few basic blocks in the order they executed, following taken branches, only for the hot paths HWTD names. Fetch reads one trace line instead of several steering steps.
 - **Benefit.** One fetch covers several taken branches. Pairs with the four taken-branch steers per clock on Solar Eclipse.
 - **Cost.** Traces duplicate code that appears in several paths. Partial hits and trace-fill logic add area. A trace that leaves its path flushes.
 - **Precedent.** Rotenberg, Bennett and Smith, "Trace Cache: A Low Latency Approach to High Bandwidth Instruction Fetching," MICRO 1996.
@@ -56,10 +58,12 @@ Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each it
 - **Cost.** Decompression sits on the fetch path. At UHP clocks it is too slow; the proposal is UHE only. Compressed lines need a size tag.
 - **Precedent.** Base-Delta-Immediate compression, Pekhimenko et al., PACT 2012, for data caches. The instruction-side version is an extension of that work, not a shipped product.
 
-## Q5. Per-thread L0 partitions, SMT2 and SMT4 (SMT2 kept, SMT4 open)
+## Q5. Per-thread L0 partitions, SMT2 and SMT4 (SMT2 kept; SMT4 build decided)
 
 - **SMT2 (kept).** The Sunset Cove ruling reserves a per-thread minimum in every shared structure, including L0 ports. No new proposal here.
-- **SMT4 (open).** If the Core i500 SMT4 build is confirmed, the L0 needs four partitions. Cost: each partition is smaller, so thread-private hit rate falls as thread count rises. Needs a source before a decision.
+- **SMT4 build (decided, Francis, Dec 16 19:36 UTC, Sunset Cove V2 notes).** Four threads per core on the SMT4 build, with a ROB of about 1,024 entries (about 256 per thread). The 2-thread build keeps the V1 720-entry ROB. The L0 on the SMT4 build needs four partitions. Cost: each partition is smaller, so thread-private hit rate falls as thread count rises.
+- **Which tiles (proposed, not decided).** The SMT4 build on Core i500's DP-only tiles, and the 2-thread build on Core Ultra 500 and Xeon 500. This split is in the Sunset Cove notes as a proposal.
+- **Correction.** An earlier draft of this round said no SMT4 source existed. That was a V1-only check; the decision is in the V2 Sunset Cove notes.
 - **Security tie-in.** Partitions are also the isolation boundary in Q8.
 
 ## Q6. Profile-hint L0 prefetch (extends AFFINITY profiles and kept I3)
@@ -76,7 +80,9 @@ Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each it
 - **Cost.** Sense amplifiers are slower and need more margin. Low swing adds noise sensitivity, which the parity-plus-refetch repair (decided) covers.
 - **Precedent.** Intel's wide-range IA-32 processor, 280 mV to 1.2 V in 32 nm (Jain et al., ISSCC 2012). Near-threshold logic and SRAM are the reference point.
 
-## Q8. Domain tags and flush on switch (new)
+## Q8. Domain tags, with HWTD choosing partition or flush (new; decided Dec 17)
+
+- **Decision.** Domain tags sit on every L0 line. HWTD chooses per switch: partition the L0 for frequent switches, flush it for rare ones.
 
 - **What it does.** Each L0 line carries a domain tag (process or VM). A switch flushes or partitions the L0 by domain, so one domain's fetch history cannot be read by another.
 - **Benefit.** Closes instruction-side timing channels across domains. Works with the TME-MK memory protection V1 already has.
@@ -90,11 +96,12 @@ Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each it
 - **Cost.** Test time during idle; zero cost while busy. Test patterns need a small controller.
 - **Precedent.** Built-in self-test on large SRAM arrays is standard in production. Not cited to a specific paper.
 
-## Q10. Spare rows on L0 arrays (open, conflicts with the rule)
+## Q10. Spare rows on L0 arrays (decided Dec 17: allowed, about 1–3% of L0 area)
 
 - **What it does.** Each L0 bank carries a few spare rows that replace failed rows found by Q9.
 - **Benefit.** Repairs a fault in place instead of disabling the bank.
-- **Cost.** Spare rows cost area on the L0. Francis's reliability rule says nothing that costs meaningful area; spare rows are a direct area cost, so this needs his decision.
+- **Decision.** Spare rows are allowed, sized at about 1–3% of L0 area, and are used by the Q9 self-test repair. This is an approved exception to the no-meaningful-area rule.
+- **Cost.** Spare rows take about 1–3% of L0 area.
 - **Precedent.** Row and column redundancy on large SRAM arrays, standard in production.
 
 ## Q11. 04A cell option for the L0 (open)
@@ -109,9 +116,8 @@ Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each it
 
 ## Open items for the coordinator
 
-- Source for the SMT4 build on Core i500 (Q5). Not found in V1.
 - 04A cell size (Q11), needed before any L0 area or timing figure.
-- Whether Q10 spare rows are allowed under the rule that nothing costs meaningful area.
+- Which tiles get the SMT4 build versus the 2-thread build (Q5, proposed).
 - Latency of way prediction at 10 GHz (Q3) and decompression at 10 GHz (Q4). Not sized.
 
 ## Sources

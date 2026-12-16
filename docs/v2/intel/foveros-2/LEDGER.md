@@ -18,7 +18,7 @@ Status: proposed working ledger for the comb-fed coherent receiver (DECISIONS N5
 | Serialiser, deserialiser and clock | 0.7 | 2.4 | 5.5 | 32 G: 0.4 + 0.3. 112 G: 1.0 + 0.5 (C90). 200 G and 512 G are a linear extrapolation (assumption, beyond the two points) |
 | Front end (receiverless line kept as placeholder) | 0.4 | 0.4 | 0.4 | Assumption. A coherent front end is not receiverless; this line is unverified |
 | Ring trim | 0.06 | 0.01 | 0.004 | Derived from 1 µW per ring (R30 basis), 2 rings |
-| **Total** | **4.4** | **6.0** | **9.2** | Sum of the lines |
+| **Total** | **4.9** | **6.5** | **9.7** | Sum of the lines, laser at 2.2 with the replaceable light tile (N7; was 1.7 before) |
 
 Alternative for 512 G: split into four 128 G wide-slow lanes, holding the serialiser and clock at the 112 G point (1.5). Total about 5.2 (assumption).
 
@@ -96,7 +96,7 @@ The earlier modulator line of 1.9 fJ/bit (and the 5.0 total built on it) assumed
 
 | Case | 32 G | 200 G | 512 G | 512 G split |
 |---|---|---|---|---|
-| **Demo (cool edge, 0.55), all-in laser 1.7** | **4.4** | **6.0** | **9.2** | **5.2** |
+| **Demo (cool edge, 0.55), all-in laser 2.2 (light tile, N7)** | **4.9** | **6.5** | **9.7** | **5.7** |
 | Hot BTO, internal (2.3), all-in laser 1.7 | 6.2 | 7.8 | 10.9 | 6.9 |
 | TFLN fallback, internal (3.1), all-in laser 1.7 | 7.0 | 8.6 | 11.7 | 7.7 |
 | If the measured silicon IQ modulation (10) applied, all-in laser 1.7 | 13.9 | 15.5 | 18.6 | 14.6 |

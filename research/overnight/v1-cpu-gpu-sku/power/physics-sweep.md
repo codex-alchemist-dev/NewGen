@@ -48,7 +48,7 @@ Research only, not V2. Reference numbers only, no rulings: the physics call is t
 
 - **GPU per-tile power vs the coordinator's basis.** This model gives ~196 W per E1080 tile at 2.45 GHz at 10× (131 W at 15×). The coordinator's V2 basis is ~300–375 W per tile at 2.5 GHz. The ~1.5–2.9× gap comes from the anchors (iGPU-class W/core, not dGPU-class). The coordinator owns which basis stands.
 - Flag 1 restates GX-2 and DK-1 in watts. It is the same finding seen from the power side: stated GPU boost clocks are dock clocks, or need the CPU near idle.
-- Flag 2 depends on V(f). At 1.8 GHz SPE base, V = 0.78 V. If the 06E/04A steep-slope devices run base clocks at ~0.4–0.5 V, which is what the NC-FET and Dirac-source canon implies, the V² term alone gives a further ~2.5–3.5×, and every T1 flag clears at 10×.
+- Flag 2 is sensitive to where in the decided 10–15× band the node lands. Every T1 flag clears at ~15.4× (X9-597HX is the binding case), and all but X9-597HX clear at 15×. The steep-slope V² gain is already inside the 10–15× factor, so it isn't added again here.
 - None of this rules anything: these are the numbers to hand Francis if he asks whether the SKU power rows are physically consistent.
 
 Related: power/tdp-vs-chassis.md, cpu/12-st-mt-vs-real.md (SM-2), gpu/14-sku-gpu-vs-rtx50-laptop.md (GX-2), decisions/Q2 (DK-1).

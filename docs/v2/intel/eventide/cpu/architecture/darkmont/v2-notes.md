@@ -92,6 +92,39 @@ Status: working notes. Kept items are decided. Proposed items await the coordina
   2. Mesh inductor area on the LPE core, in mm².
   3. P7 (clock stretch) is re-checked against the mesh and the half-frequency grid.
 
+## Light-use ledger at 0.15 W per LPE core (coordinator request, Dec 16 20:38 UTC)
+
+Francis's goal: the LPE, at about 0.15 W, handles light browsing (scrolling), video watching and Zoom or Meet snappily. The coordinator does the physics. These are sourced figures and gaps, not a physics check.
+
+**V1 already claims the goal.** The V1 Eventide overview says the LPE is "all within the LPE's sustained operational envelope": "Video playback, Zoom calls, web browsing, and background tasks". So the target is V1 content stated as an envelope, not a new block. The gap is the number.
+
+**Offload (V1), so the CPU does less:**
+- Scrolling and window composition run on the 2DKR compositor, the "2D Kanvas" path: "keeps scrolling silky while GPUs sleep" (V1 GPU/2DKanvas page).
+- Video decode for streaming and calls: MFX QuickSync Low-Power on 14A-E ("handles all routine decode (streaming, video calls, background capture review)"). BionzXR is for encode and AI upscaling.
+- Camera and call video: IPU 8.2 ISP pipeline (encode on H.265/VP9 or lossless).
+- Audio: Klangkerne tile. Wake and scene AI: LPNPU, 88 TOPS under 1.5 W.
+- So the LPE's job in a call or a video is UI, JS and call control, not codec work.
+
+**Power ledger (per core, W):**
+| Item | Value | Source | Status |
+|---|---|---|---|
+| V1 min operating power per core | 0.18 | V1 LPE page | record |
+| Both-Edge Clocking, dynamic power | −10 to −15% | coordinator estimate | kept, est. |
+| Resonant clock mesh, clock network | −30% on the mesh, stacked ~55–62% clock network | V1 Lunar figure; coordinator combined | decided, est. |
+| Combined | ~0.15 | coordinator estimate | estimate only |
+| Vdd point | not stated for LPE | V1 gives only the −80 mV bin; 06E Vmin ladder 0.20/0.25/0.30 V is for SRAM and islands | gap |
+| Achievable frequency at 0.15 W | not stated | V1 gives base 0.8 GHz, turbo 3.0 GHz, no curve | gap |
+
+**Gaps, for the coordinator:**
+1. **V1's own workload map is above 0.15 W.** The V1 LPE page lists email about 0.2 W, music about 0.4 W, background sync about 0.3 W, notifications about 0.2 W. A 0.15 W per-core figure is below V1's own email number. So the 0.15 W has to be per core with the work spread over clusters, or the workload numbers need restating. This is a V1-consistency point to settle, not a V2 proposal.
+2. **Frequency-power curve.** No V1 curve, no V2 curve. Without it the "snappy" claim cannot be checked. A 0.15 W core may only reach the base clock, not 3.0 GHz.
+3. **Real-world anchor.** The Cortex-A520 "0.1–0.2 W at about 2 GHz" anchor is not confirmed. Arm's own A520 page gives only relative figures: "22% lower power at comparable performance" (fuse.wikichip, ISO-process, no node or conditions). I could not find an absolute watt figure in readable sources. I have not used the anchor.
+4. **Browsing is JS-heavy.** The LPE core is in-order-class in V1's pipeline description? Not stated; width is unsourced (see the decode-width note). Frame-rate-limited scroll is handled by the 2DKR path, but page JavaScript is not.
+5. **Tabs and memory.** "Hundreds of tabs" in the Lunar goal is a memory and cache question, not an LPE one. Not in this ledger.
+6. **Scope.** Francis's second target (Lunar Eclipse at 5 W running office work at last-gen P-core speed) is a separate Lunar V2 question and is not in this ledger.
+
+**What helps (kept or proposed, cited above):** Both-Edge Clocking (kept); resonant mesh (decided); P7 clock stretch (proposed, gated by area); P2/P3 counters (negligible area); P8 idle scrub (no performance cost); the power-gated clusters (V1). **Proposed APX** would cut spills in JS-adjacent compiler code, minor for browsing.
+
 ## Round 2 proposals (coordinator, Dec 16 19:50 UTC; awaiting Francis)
 
 **V1 check first.** The V1 Darkmont page has no critical-path monitor, clock stretch or adaptive timing. Its only clocking terms are "clock-gate", "power-gate" and "finer-grained clock distribution". The V1 Solar Eclipse page mentions critical-path length only, not monitors. So P7 is new for the LPE core.

@@ -75,7 +75,7 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 
 ## Still open (04A)
 
-- **85× density breakdown:** lands at 4.0–4.55× against the 4.5× needed beyond N2 (CFET-2D.md section 4). The shortfall is stated as a range, not closed.
+- **85× density breakdown:** closed Dec 16 (Francis card). Backside signal routing on top of backside power, plus a shorter 2D-CFET cell (about 12%, coordinator's basis). Recorded target 5.0–6.0× beyond N2 against 4.5× needed (CFET-2D.md section 4).
 
 ## Proposed by coordinator, awaiting Francis
 

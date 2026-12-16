@@ -42,7 +42,13 @@ Product check: 2.0 × (1.10 to 1.25) × 1.8 = **4.0 to 4.55×** beyond N2, again
 - At the top of the cell-height range (1.25×), the product reaches 85× (≈4.55 vs 4.5).
 - At the bottom (1.1×), it gives about **76×** (85 × 4.0 / 4.5).
 
-So 85× holds as S at the upper end of the range, with the 2D-specific CPP shrink named as the key bet. Without the 2D CPP term (roadmap-only pitch and DTCO, ~1.5×), the total is about 3.3–3.8× beyond N2, or roughly 63–72× vs 22 nm.
+**Closed (Dec 16, Francis card).** The gap is closed by backside signal routing on top of backside power, plus a shorter 2D-CFET cell. Two factors are added to the product above:
+- Routing frees 10–15% of cell area: ×1.11–1.18.
+- Shorter cell: about 12% shorter (×1.13). 2D channels below 1 nm need no fin-pitch margin, which frees about one track of a stacked CFET cell's height. The exact nm from the cell is to be written into this section; the 12% is the coordinator's basis.
+
+Applied: low end 4.0 × 1.11 × 1.13 = **5.0×**; high end 4.55 × 1.18 × 1.13 = **6.1×**, against the 4.5× needed. Recorded target: **5.0–6.0× beyond N2**, closing 85×.
+
+So 85× holds as S, with the 2D-specific CPP shrink named as the key bet. Without the 2D CPP term (roadmap-only pitch and DTCO, ~1.5×), the total is about 3.3–3.8× beyond N2, or roughly 63–72× vs 22 nm.
 
 Tiers are **not** in this number. Monolithic tiers multiply on top as a per-footprint figure (section 5), and are kept separate.
 

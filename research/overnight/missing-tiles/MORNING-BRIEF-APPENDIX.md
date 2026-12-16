@@ -515,3 +515,6 @@ round91/96-RULES-AUDIT-R82-90.md. Clean on all rules; one update note on round 8
 
 ## Round 92: LPDDR6/DDR6 metadata recheck
 round92/97-LPDDR6-DDR6-METADATA-RECHECK.md. JEDEC: LPDDR6 = 256 data + 16 metadata + 16 DBI/link-ECC per 288. Atom B1 tags fit 8 of the 16 metadata bits on standard parts; carve-out becomes fallback (~0 % phone-day). DDR6 still not public. Proposed B1 conf 0.85 -> 0.875 at next re-rank.
+
+## Round 93: B1 re-rank
+round93/98-RERANK-B1.md. B1 conf 0.85 -> 0.875 (LPDDR6 metadata public); B1 4.38 leads alone, TH2 4.25 second; top 5 unchanged. HANDOFF trimmed.

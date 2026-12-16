@@ -3,7 +3,7 @@ value = impact(0-5) * reach(families of 6)/6 * confidence(0.3-1) / cost(0.5 firm
 Merged duplicates are listed under one row."""
 rows=[
 ("A4+PW2","On-package 48 V power delivery (input stage of a chain with tile-tech R4-5 IVR) with Intel DrGaN stages","r1,r11",5.0,2.5,4.0,0.7),
-("B1","Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible)","r1,r31,r62-77",5.0,6,1.0,0.85),  # r78: conf 0.9->0.85, LPDDR6/DDR6 metadata not public, Xeon TDX fit (Q17e/f)
+("B1","Memory tagging in ECC bits, checked at the MC for every engine (ChkTag-compatible)","r1,r31,r62-77,r92",5.0,6,1.0,0.875),  # r78: conf 0.9->0.85 (LPDDR6/DDR6 metadata, Xeon TDX fit); r93: 0.85->0.875, LPDDR6 16 metadata bits now public (JEDEC), DDR6 still open
 ("C1(+H4)","KV eviction + bandwidth-balanced KV placement in Kache gain-cell tiers on top of the kept XMX5 paged FP4 KV engine (2.05x vs kept, r18)","r1,r3,r18",3.4,4.5,1.5,0.7),
 ("H1","ZAM row-grain activation","r3",4.0,3,1.5,0.8),
 # ("C2","PQC engine in the PSM","r1",4.4,6,1.0,0.9),  # merged r31 into tile-tech P1 Quantum-safe EGP

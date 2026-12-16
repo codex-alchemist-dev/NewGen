@@ -4,7 +4,7 @@ Product research, not V2. **All proposed; Francis decides.** Nothing touched doc
 
 ## Where everything is
 - Folder: `/mnt/project-files/research-overnight/missing-tiles/`, copied to branch `claude/project-thread-5llci9` (no PR).
-- Read first: `MORNING-BRIEF.md` (~850 words). Detail by round: `MORNING-BRIEF-APPENDIX.md`. File map: `README.md`. Sources: `SOURCES-VERIFICATION.md`.
+- Read first: `MORNING-BRIEF.md`. Detail: `MORNING-BRIEF-APPENDIX.md`. Files: `README.md`. Sources: `SOURCES-VERIFICATION.md`.
 - Ranking: `ranking/23-CONSOLIDATED-RANKING.md` (53 live items).
 - Questions for Francis: `round37/47-QUESTIONS-FOR-FRANCIS.md` (22 questions, each with a default).
 
@@ -22,7 +22,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
   - b. Kache TEC-QED + tags, zero area.
   - c. Per-die, temperature-binned IGZO refresh + correcting scrub (r86-88): 12 GB ≈ 13 mW at idle, ~50 mW at 60 °C, ~0.3 W at 95 °C; needs ≥1,000 s cells at 25 °C.
   - d. Supersaver gates only empty or clean IGZO banks.
-  - e. Atom: tags in 8 of LPDDR6's 16 standard metadata bits per 32 B (r92). i500 (DDR6 layout not public): reserve bits, or a 3.1 % carve-out + 16 KB tag cache.
+  - e. Atom: tags in 8 of LPDDR6's 16 metadata bits per 32 B (r92). i500 (DDR6 not public): reserve bits, or a 3.1 % carve-out + tag cache.
   - f. Xeon TDX MAC in a cached table (else 31 % redundancy, −14 %).
 - **Q22:** MF4 needs 256 KB of NVM in the PSM (~0.19 mm², ~111 days of logs). 14A-E has no NVM today, so this is a proposal-space item: eMRAM or HZO ferroelectric.
 - **A4:** the 48 V on-package chain with tile-tech's IVR R4-5 reaches 94.6 % at 2 kW.
@@ -37,7 +37,7 @@ Cost: Atom ~3.4 mm², X9 ~14 mm², no new tile, +0.05 mW phone standby. Top 5: B
   - Abort lines are per SKU: X9 2.4-3.2×, X7 7.3-8.1×. No pad on non-V8 SKUs.
 - **DBG1:** Jank Ledger trigger, ~7 frames in the 64 MB ring; ZAM spill for long captures; never over UPI.
 - **IGZO refresh (r82-88):** in-array refresh keeps flips, so a correcting scrub is needed; temperature-binned, ~0.5 % of 594H Efficiency at idle.
-- **Re-rank (r78):** TH2 and B1 tie at 4.25; top 5 unchanged.
+- **Re-rank (r78, r93):** B1 4.38 then TH2 4.25; top 5 unchanged.
 - **Open:** IGZO tail width and Ea, and the LPDDR6/DDR6 metadata layout.
 
 ## Merged into tile-tech (10)

@@ -183,3 +183,10 @@ When HWTD promotes a thread from Lunar Eclipse to Solar Eclipse, or demotes it b
 - Sizing of the state and of the transfer, once the format is fixed.
 - A sourced precedent for predictor-state migration; none has been found yet.
 - The Solar Eclipse thread mirrors this section; its L0 numbers (96 KB) are V1 and are not restated here.
+
+### Transfer cost (coordinator estimate, not sized in these notes)
+
+- Migratable state: about 100 to 200 KB (predictor tables, the hot slice of the L0 and µOP store, value confidence).
+- Transfer over the photonic fabric at about 1 TB/s per link: 100 KB is about 0.1 µs; 200 KB is about 0.2 µs. The coordinator's comparison to a V8 window rests on the V8 window length, which is not stated in these notes.
+- The state can stream lazily, hottest first, so the target starts on its hottest entries before the full transfer completes.
+- Caveat: the 1 TB/s figure is per link. A migration that uses one link is the case above; more links would shorten it, not lengthen it.

@@ -252,3 +252,9 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 121 (ST1b)
 - AnandTech, Storage Matters: Xbox, PS5 and a new era of gaming, p2: https://at-web1.www.anandtech.com/show/15848/storage-matters-xbox-ps5-new-era-of-gaming/2 (fetched: PS5 8-9/22 GB/s, ~9 Zen 2 cores; XSX 4.8/6 GB/s, ~5 cores)
 - V1 grep: DirectStorage 2.0 on 108 pages, no decode stage; IAA/QAT only on Xeon pages (SKU/X9-599HKX)
+
+## Round 122 (D4)
+- Intel Core Series 3 datasheet, Display Power Savings Technologies: https://edc.intel.com/content/www/us/en/design/platforms/core-processor-series-3-datasheet-volume-1-of-2/display-power-savings-technologies/ (fetched: names DPST 8.0, OPST 1.1, PSR2/Panel Replay, LRR; no bodies)
+- Wikipedia, Intel Display Power Saving Technology: https://en.wikipedia.org/wiki/Intel_Display_Power_Saving_Technology (title/summary only)
+- Dell KB 000135009, LCD brightness constantly changing with Intel Display Power Setting: https://www.dell.com/support/kbdoc/en-us/000135009 (title only)
+- V1: Intel/Eventide/GPU/Elementalist VRS 3.0 "Saliency- and motion-aware" (LPNPU)

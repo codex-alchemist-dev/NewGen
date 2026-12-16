@@ -48,3 +48,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r120 PH3+TH3: V1 has no skin-temperature limit (Tj 105 only). Precedent: Panther Lake datasheet "Skin Temperature Control", Intel DTT, Android Thermal HAL skin sensor + getThermalHeadroom. Reframed as extension (HWTD RC skin forecast exported to AFFINITY/OS). IEC TS1 values = A. 1.33 kept.
 
 - r121 ST1b: V1 DirectStorage 2.0 names no decode stage on any SKU; QAT/IAA Xeon-only. Console fixed-function decoders (PS5 Kraken ~9 Zen 2 cores; XSX ~5) ground it. 8 vs 80 pJ/B remain A. 1.33 kept. Still Question 10 for Francis.
+
+- r122 D4: V1 has no content-adaptive display luminance; V1 Elementalist VRS 3.0 already uses an LPNPU saliency model. Panther Lake DPST 8.0/OPST 1.1 = precedent, so D4 = spatial extension reusing that map. 1.33 kept.

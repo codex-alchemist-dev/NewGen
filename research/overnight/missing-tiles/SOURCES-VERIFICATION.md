@@ -792,3 +792,8 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 ## Round 251 (XB2 third pass)
 - phoronix.com/news/av2-1.0-specification-released (31 May 2026), fetched: AV2 v1.0 spec released (AVM reference); "a while before seeing new GPUs with built-in AV2 support"; dav2d CPU decoder.
 - Read-only origin/v2-docs grep "AV2": BionzXR media engines (floorplan areas, tiles_x9.json), 04A V1-FRAMING-DEEP.md "World-First AV2 Encode". No display-stream use.
+
+## Round 252 (P4 third pass)
+- community.cadence.com blog "Cadence Tapes Out 32GT/s UCIe IP Subsystem on Samsung 4nm Technology" (10 Feb 2026), fetched: SF4X, 4-32 Gbps, builds on silicon-proven 32G/16G IP, vendor interop claim, -40 to 125 C background recalibration.
+- awavesemi.com Intel/Alphawave interop page: redirects to qualcomm.com/data-center; not used.
+- Read-only origin/v2-docs grep UCIe: FOveros 2.0 comparator only (DECISIONS P7, FOVEROS-2-V2.md, ARCHITECTURE.md).

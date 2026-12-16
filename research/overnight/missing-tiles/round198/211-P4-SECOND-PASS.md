@@ -1,5 +1,7 @@
 # Round 198: P4 second pass (UCIe partner-chiplet port on the photonic base)
 
+> **Update (round 252):** Third pass: Cadence taped out 32 GT/s UCIe on Samsung SF4X (Feb 2026), building on silicon-proven 32G IP, but multi-vendor 32G interop is still a vendor claim. Certify partners at 16 GT/s. Kept FOveros docs use UCIe-A only as a comparator, so no overlap. No re-rank. See round252/284-P4-THIRD-PASS.md.
+
 Research only. Not V2. Everything here is **proposed**; Francis decides. Rank 53, value 0.23, conf 0.7 (raised in r144). Status E.
 
 **Extension framing kept:**

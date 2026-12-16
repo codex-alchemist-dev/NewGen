@@ -310,3 +310,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r250 A4+PW2 OVERLAP: kept per-island regulators (<=2.4 V input, replaceable edge tiles) already cover the last step. A4 now = only the 48 V -> <=2.4 V input stage (no kept doc names it). r142/r197 ~1.4 V target superseded. No re-rank.
 
 - r251 XB2: AV2 v1.0 final May 2026; no HW encoder; Q11 lean (iDP 1.0 + VDC-M) unchanged. No re-rank. Summary r249-251 at round251/282.
+
+- r252 P4: 32G UCIe silicon single-vendor (Cadence, Feb 2026); keep 16 GT/s partner certification. No overlap with kept FOveros (UCIe-A comparator only). No re-rank.

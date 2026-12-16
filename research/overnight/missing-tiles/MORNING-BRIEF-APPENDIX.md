@@ -934,3 +934,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r250 A4+PW2 third pass (OVERLAP flagged):** Francis already kept per-island regulators fed from a <=2.4 V rail plus replaceable regulator tiles. A4 narrows to the 48 V -> <=2.4 V input stage (48->6 V GaN DCX ~98%). No re-rank. (round250/281)
 
 - **r251 XB2 third pass:** AV2 v1.0 final (May 2026), but no hardware encoder yet; the 64-89x gap stands. No overlap with kept docs (AV2 only as BionzXR media codec). No re-rank. (round251/283; summary r249-251 in round251/282)
+
+- **r252 P4 third pass:** Cadence 32 GT/s UCIe taped out (Feb 2026), but multi-vendor 32G interop is still a vendor claim; certify partners at 16 GT/s. No overlap with kept FOveros docs. No re-rank. (round252/284)

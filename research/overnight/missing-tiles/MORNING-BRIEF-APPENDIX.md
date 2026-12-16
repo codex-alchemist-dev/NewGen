@@ -663,3 +663,6 @@ Lightmatter's CPO is still pre-production: the 204.8 Tbps tray (Oct 2026) is a v
 
 ### r148 A8 (high-speed Ethernet)
 10GBASE-T costs ~2.5 W per port (Intel E610-XT2, 5.1 W for two ports), so for laptops it belongs in the dock. V1's TB6 (160 Gbps) and the proposed C3 fibre dock link already carry a dock NIC. A8 stays only as an on-die RoCE NIC for Xeon, folded into the C3 question. Reach 2 -> 1, value 0.05, rank 59. That finishes the audit pass: every non-merged item in the ranking now has an assumption audit. See round148/.
+
+### r149 audit-pass summary + correction
+Every non-merged ranked item now has an assumption audit (r120-r148 covered the tail). The top 10 is untouched, and the brief's top 5 and "53 live" stand. Nine values changed; the biggest moves are H2 and A4 up, and D2 and A8 down. Six new Francis questions are listed, de-duplicated against round 37. Correction to r142: r35 already modelled the A4 chain (94.6 %, 115 W, 98.6 °C at 2 kW). The 400-550 W case only applies if the FOveros 2.0 spine's SC stage follows that chain. See round149/.

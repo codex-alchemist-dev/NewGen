@@ -408,3 +408,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 - ServeTheHome, "New Intel E610 NICs shown for low power 10GBASE-T and 2.5GbE" (5 Jul 2025): https://www.servethehome.com/new-intel-e610-nics-shown-for-low-power-10gbase-t-and-2-5gbe/ (fetched; XT2 5.1 W dual 10GBASE-T, IT4 7.2 W typ). G.
 - Intel newsroom, E610/E830 launch (Feb 2025): https://newsroom.intel.com/data-center/intel-unveils-high-performance-power-efficient-ethernet-solutions (search result). G existence.
 - V1: hub + Tile/IO (Intel 2.5GbE, 802.3bz, x1 PCIe Gen 3; TB6 160/240 Gbps); 0 hits 10GbE/25GbE/RDMA/RoCE. G.
+
+## r149 consolidation
+- No new external sources. Cross-checked: round35/45-TILE-TECH-DEDUPE.md addendum (A4 chain 94.6 %, 115 W, 98.6 C), round37/47-QUESTIONS-FOR-FRANCIS.md (Q3, Q4, Q7, Q10, Q11, Q18), round31/41 + round78/83 (judgment-based top 5).

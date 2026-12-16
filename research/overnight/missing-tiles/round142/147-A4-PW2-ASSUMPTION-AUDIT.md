@@ -51,3 +51,15 @@ A4 (r1) is an on-package power-conversion layer. PW2 (r11) adds Intel GaN power 
 
 ## Open question for Francis
 Q: Should the X9/Xeon package carry its own 48 V input stage (distributed Intel GaN chiplets under each high-power tile, feeding the FOveros 2.0 power spine), with the conversion heat (~400-550 W at 2 kW) added to the dock thermal budget?
+
+## Correction (round 149)
+This round missed r35's addendum (round35/45-TILE-TECH-DEDUPE.md). That addendum had already modelled the A4 chain:
+- 48 V in, a GaN 48 -> 12 V stage at the package edge (~97.5 %, A), then tile-tech's R4-5 on-package IVR at ~97 %.
+- Result: **94.6 % end to end, 115 W conversion loss on the package, 98.6 °C at 2 kW, ~44 A in (~90 balls).**
+- So the conversion heat **was** modelled thermally for that chain. "Not in the B6c runs" was wrong for r35's topology.
+
+This round's 400-550 W figure applies to a different topology: 48 V -> 1.4 V, then the FOveros 2.0 spine's per-tier SC 2:1 at the V2 doc's assumed 85-90 %. The correct form of the flag:
+- **If the spine's per-tier SC stage is added after r35's 94.6 % chain**, total efficiency falls to 80-85 %. Package loss rises from 115 W to ~350-490 W at 2 kW (95 % SC: ~230 W). That is only modelled for r35's chain without the spine.
+- **The question for whoever reconciles them:** does the spine's SC stage replace R4-5's final step, or follow it? If it replaces it, r35's numbers stand. If it follows, the SC efficiency is the lever, as stated above.
+
+The distributed-stage point (1.4 V rail ~1.7 kA must stay sub-mm) still holds for any 1.4 V intermediate. r35's 12 V intermediate avoids it, which is one more reason to prefer r35's chain. Confidence and value are unchanged (0.8, 0.42). Q18 in round37 ("one chain or pick one") is the existing Francis question, so there is no new question.

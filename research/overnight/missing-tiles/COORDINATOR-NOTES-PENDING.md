@@ -102,3 +102,7 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r147 C3: L200 "available 2026" -> announced; Lightmatter production sampling 2027 (Futurum, Oct 2026 OCP tray = validation platform). New: L20-class 6.4 Tbps (sampling late 2026) + vClick detachable FAU -> fibre dock link for the docked X9 (~40x TB6), sharing the faceplate with the V2 external laser module (light in vs data out). Reach 1.5 -> 2.0, value 0.17, rank 57. Consumer dock-cycle durability of fibre = S.
 
 - r148 A8: laptops covered by TB6 + dock NIC (10GBASE-T ~2.5 W/port, E610-XT2 5.1 W dual -> PHY belongs in the dock); Xeon on-die RoCE stays, folded into the C3 question. Reach 2 -> 1, value 0.05, rank 59. ALL non-M items in rank_all now have an assumption audit (r120-r148 this session + earlier rounds).
+
+- r149 CORRECTION to r142: r35 addendum already modelled the A4 chain (48 V -> GaN 12 V 97.5 % -> R4-5 IVR 97 % = 94.6 %, 115 W on package, 98.6 C at 2 kW, ~44 A). r142's 400-550 W only applies if the FOveros 2.0 spine's per-tier SC (85-90 % assumed in the V2 doc) FOLLOWS that chain (-> ~350-490 W). Open reconciliation: does the spine's SC replace R4-5's final step or follow it? Existing Francis Q18 covers the chain choice.
+
+- r149 summary: audit pass complete; top 10 + brief top 5 + "53 live" unchanged. 6 new Francis questions (H2 PIM, ST2a filter, DSP1 DSI-2, C3 dock link, H1 ZAM pJ/bit basis, PW1 cap alternative) in round149/154-AUDIT-PASS-SUMMARY.md. Floorplan items: A4 spine-vs-R4-5 reconciliation; A1 06E Data Engine slot.

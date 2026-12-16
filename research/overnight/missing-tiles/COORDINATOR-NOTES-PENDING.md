@@ -190,3 +190,5 @@ B5 audit. V1 has 0 SIM/eSIM/iSIM/eUICC hits (earlier "esim" matches were CSS cla
 - r190 CAM1: Rx power assumption is conservative (0.93 pJ/b published), so ~51 mW. No re-rank. Atom package fit is still open.
 
 - r191 A5: re-specified as ADM-style messaging into the HWTD director cores (policy in firmware), not a DLB copy. Proposed answer to Morning Q2: every family, in that form. No re-rank.
+
+- r192 A7: Navion anchors the area/power (~2-5 mm2, mW-class on 06E). No re-rank. Reach still depends on headset makers.

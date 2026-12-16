@@ -36,3 +36,5 @@ Both shipping XR leaders put tracking in a **dedicated block**, not the big NPU 
 
 ## 5. Ranking
 Kept at **0.70** (rank 46). Precedent supports a dedicated block (0.7 confidence holds); reach depends on headset makers. No change to rank_all.py.
+
+> **Update (round 192):** Navion (MIT, JSSC 2019): 65 nm, 2 M gates + 854 kB SRAM, 2-24 mW stereo VIO, IMU up to 52 kHz. Scaled, that is ~0.5 mm2 per engine and ~2-5 mm2 for XR camera counts (A), at single-digit mW. No re-rank (reach-limited). See round192/203-A7-SECOND-PASS.md.

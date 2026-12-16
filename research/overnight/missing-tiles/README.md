@@ -470,3 +470,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - **r190 CAM1 second pass:** A published C-PHY trio receiver runs at 0.93 pJ/bit at 18.24 Gb/s, so four-stream Rx is ~51 mW (not ~82). Power was never the limit; Atom package area is. No re-rank. (round190/200)
 
 - **r191 A5 second pass:** ADM (ASPLOS 2010) shows core messaging plus a software policy matches hardware task queues and beats them by up to 70 %. A5 re-specified as ADM-style queues into the programmable HWTD director cores, with the V1 DLB staying on Xeon. Proposed Q2 answer: every family, as programmable messaging. No re-rank. (round191/201)
+
+- **r192:** Summary of r189-r191 (round192/202). **A7 second pass:** Navion (MIT, 65 nm, 2 M gates + 854 kB SRAM, 2-24 mW, IMU to 52 kHz) scales to ~0.5 mm2 per VIO engine and ~2-5 mm2 for XR (A), at single-digit mW. No re-rank (reach-limited). (round192/203)

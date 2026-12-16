@@ -582,3 +582,6 @@ No doc line contradicts these sources, so no fixes are needed. One clarification
 
 ## r191 (A5)
 - Sanchez, Yoo, Kozyrakis, "Flexible Architectural Support for Fine-Grain Scheduling" (ASPLOS 2010), https://web.stanford.edu/~kozyraki/publication/2010-adm-asplos. Fetched; abstract paraphrased by the tool. Used: matches Carbon, up to 70 % better with tailored policy, tens to hundreds of cores.
+
+## r192 (A7)
+- Suleiman et al., "Navion: A 2mW Fully Integrated Real-Time Visual-Inertial Odometry Accelerator for Autonomous Navigation of Nano Drones" (JSSC 2019), https://arxiv.org/html/1809.05780. Fetched. Used: 65 nm, 2 M gates, 854 kB SRAM, 2/24 mW, 752x480, IMU up to 52 kHz, 0.28 % error. Die area is not stated on the page.

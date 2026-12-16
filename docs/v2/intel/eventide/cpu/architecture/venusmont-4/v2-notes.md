@@ -417,3 +417,36 @@ Options for the card (no performance numbers were sized beyond the above):
 
 ### Summary for the card
 - Two 04A tiers bring the cluster to 1.3–2.1 UHP slots, not 1.0. Footprint-level 9× needs an SPE core of about 0.6× Skymont-class (two tiers), with heat and bonding not yet sized.
+
+## DECIDED: 3×3 grid in one UHP slot, 3-tier vertical split (Francis card, relayed by coordinator, Dec 16 21:00 PH)
+
+Francis: "stack whatever is needed under each core ... All I care is that the cores show up as a 3×3 grid in renders." Recorded as DECIDED, with the 288-core count (Dec 16 20:54 PH card), full-width AVX-512 per 3 cores, and the cooling condition below.
+
+### Split (per SPE core, vertical)
+- Tier 1 (04A): front end + decode.
+- Tier 2 (04A): integer, scheduler, ROB.
+- Tier 3 (04A): AVX-512 units + load/store.
+- Base (06E): L1 instruction and data arrays, and the 2 MB cluster L2.
+
+The top view stays a 3×3 grid. Nothing in this split changes the core count or the full-width AVX-512 decision.
+
+### Sizing (coordinator estimates, ratios only)
+Basis: UHP core = 1 big-core unit = 0.84 mm² (04A, Solar Eclipse). Both cores are on 04A, so the ratio is node-consistent. The 0.31 ratio is Gracemont vs Golden Cove on Intel 7 and is applied here as a ratio only, which is an assumption.
+
+| Quantity | Estimate | mm² (04A, from 0.84) |
+|---|---|---|
+| SPE full core, 0.31 × UHP core | 0.31× | ≈0.26 |
+| 3-tier top footprint per core | 0.13–0.15× | ≈0.11–0.13 |
+| 9 cores (3×3 top footprint) | 1.2–1.35× | ≈1.0–1.15 |
+| UHP slot (core + 0.46 mm² L2) | 1.55× | 1.30 |
+
+Fit: 9 cores take about 1.0–1.15 mm² of the 1.30 mm² slot, leaving about 0.15–0.30 mm² (≈12–23%) for cluster logic. Caveats:
+- The 0.84 mm² UHP core and the 0.46 mm² L2 are overnight-research figures, not confirmed as excluding L2 on the same basis.
+- The 0.31 ratio is Intel 7 Gracemont vs Golden Cove, applied to a 04A SPE. Gracemont is probably smaller than an SPE, so 0.31 is likely a floor.
+- An earlier two-tier target of ≈0.17 mm² per core (see "Node basis and stacked footprint") is superseded by this 3-tier split.
+
+### Condition: cooling
+Stacked logic tiers (tiers 1–3) must be cooled between and across tiers. SPE cores run at low clocks, so this is a condition for the layout, not yet sized. Heat, not area, is the likely limit (see the 04A STACKING note).
+
+### Not sized
+Hybrid-bond pitch and via count for 288 cores, clock and power delivery across three tiers, and the 06E base cache layout.

@@ -137,9 +137,28 @@ Recommendation for the coordinator: get a sourced Lion Cove and Skymont area (wi
 - Required SPE size as a fraction of a Skymont-class core, k/9: **0.40–0.44 at 3.6–4×**. The earlier stack (about 0.42) closes at 4×, and is marginal at 3.6×. At 3× (excluding L2) it does not close (needs 0.33).
 - So the 9× closes on the with-L2 basis. The basis must be stated on any page or footnote.
 
-### Proposed trade-offs (flagged for Francis via the coordinator)
+### KEPT trade-offs (Francis, Dec 16: keep 9× with all three)
 
-- **T1. Double-pumped AVX-512 on 256-bit datapaths.** Gain: about 0.1 mm² area cost, not a full wide unit. Cost: 512-bit ops take 2× the cycles. Precedent: Zen 4.
-- **T2. One AVX-512 unit shared per 3 cores, HWTD steered.** Gain: about 0.13 mm² per core. Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
-- **T3. L2 on the 06E base die.** Gain: about 0.35 mm² per core off the 04A logic die. Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
+- **T1 KEPT. Double-pumped AVX-512 on 256-bit datapaths.** Gain: about 0.1 mm² area cost, not a full wide unit. Cost: 512-bit ops take 2× the cycles. Precedent: Zen 4.
+- **T2 KEPT. One AVX-512 unit shared per 3 cores, HWTD steered.** Gain: about 0.13 mm² per core. Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
+- **T3 KEPT. L2 on the 06E base die.** Gain: about 0.35 mm² per core off the 04A logic die. Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
 - The narrow 4-wide core is V1's own spec, so its IPC trade-off is not a new cost.
+
+## Sharing inside the 9-core cluster (Francis, Dec 16: share as much as possible)
+
+Basis: V1 gives the L0 as 24 KB per core (spec table and pipeline diagram), so the per-core L0 is V1's own spec. Francis notes L0 is fast but space-inefficient. The area for L0 depends on whether it is SRAM or flop-based. V1 does not say which. Every area below is an estimate. Per-core logic budget is about 0.088 mm² (see Physics check).
+
+| Item | Share scope | Area saved per core (est.) | Latency or contention cost | Precedent | Verdict |
+|---|---|---|---|---|---|
+| L0, 24 KB per core (V1) | One L0 per 3 cores | SRAM at 0.0135 µm²/bit: about 0.0023 mm² per core saved (small). Flop-based L0: about 0.01–0.02 mm² saved | +1–2 cycles on L0 hit (arbitration across 3 cores) | none cited; Francis's own point | **Share one per 3 cores.** The SRAM saving is small, so the case rests on flop-based L0. Check which |
+| Branch predictor tables | Shared per cluster or per 3 cores | About 0.005–0.01 mm² per core (est., predictor about 5–10% of a small core, unsourced) | Table aliasing across threads. Per-thread history must stay private | Bulldozer shared front end (coordinator) | **Share the tables, keep history private.** Cross-thread sharing weakens isolation (see security note) |
+| L2 TLB and page walker | Per cluster | About 0.002–0.004 mm² per core (est.) | Miss contention when several cores walk at once | AMD shared L2 TLB (coordinator) | **Share.** Walks are rare |
+| Prefetchers | Per cluster, at L2 | About 0.001–0.002 mm² per core (est.) | Prefetch bandwidth is shared. Aggressiveness must be throttled per core | Intel and AMD shared-L2 prefetch (general) | **Share at L2 level.** Keep the per-core training stream private |
+| Microcode ROM | Per cluster | About 0.001 mm² per core (est.) | Sequencing contention on microcoded ops. Rare in V1 workloads | general practice | **Share.** Negligible area, negligible cost |
+| FP divider | Inside the shared AVX-512 unit (already KEPT, T2) | About 0.001 mm² per core (est.) | Divider contention across the shared group | included in T2 | **Share.** Already covered by T2 |
+
+Summary:
+- Shareable per-core items add about 0.01–0.03 mm² per core (est.). That is a 10–30% cut to the 0.088 mm² logic budget, but the total is small. The large savings already sit in T1–T3.
+- Most of the gain is in the predictor and L0 choices. Both carry real trade-offs.
+- **Security note (zero-cost rule check):** shared branch predictor state between threads opens a cross-thread side channel. Sharing tables needs a per-thread tag or a flush policy. The cost is not zero. Flag this for Francis, with the security rule, before any predictor sharing is approved.
+- Ask for Francis: is the flop-based L0 case real? Sharing its SRAM form saves little. Latency and area of the flop form are not sourced yet.

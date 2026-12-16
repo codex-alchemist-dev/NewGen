@@ -1,0 +1,14 @@
+mW at one refresh per 0.2 s:
+case                                                 0.01     0.03      0.1      0.3
+R18-3 Druid snapshot 64 MB                           0.03     0.08     0.27     0.81
+R18-3 Druid snapshot 256 MB                          0.11     0.32     1.07     3.22
+K4 Kache IGZO 4 GB (V1 Kache size)                   1.72     5.15    17.18    51.54
+K4 Kache IGZO 12 GB (missing-tiles r51 V2 room)      5.15    15.46    51.54   154.62
+
+Impact on the ledgers (K4 line was 5 mW):
+  K4 Kache IGZO 4 GB (V1 Kache size): 1.7-52 mW; 0.8 W route base 0.41 W -> 0.41-0.46 W; Supersaver C65 0.248 W -> 0.24-0.29 W
+  K4 Kache IGZO 12 GB (missing-tiles r51 V2 room): 5.2-155 mW; 0.8 W route base 0.41 W -> 0.41-0.56 W; Supersaver C65 0.248 W -> 0.25-0.40 W
+12 GB @0.3 0.431 ZAM SR budget 0.069 retention >= 18.7 x
+4 GB @0.3 0.328 ZAM SR budget 0.172 retention >= 7.5 x
+4 GB @0.1 0.293 ZAM SR budget 0.207 retention >= 6.2 x
+1 GB live @0.3 0.289 ZAM SR budget 0.211 retention >= 6.1 x

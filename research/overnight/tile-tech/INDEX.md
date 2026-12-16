@@ -56,6 +56,8 @@ Runners-up: S1 Wave Lane + Schroeder crossover (C4, C7, C31); R5-1 Event Overlay
 
 **Round 26 Xeon** (dossiers/R26-round26.md, C84): the HWTD checks hold at V1's 376 cores. R26-1 is how a 1S-8S Xeon keeps V1's "<100ns Decision Latency": every decision stays socket-local, and cross-socket balancing runs at a 0.1-1 ms grain (an addition).
 
+**Round 27 IGZO refresh** (dossiers/R27-round27.md, C85; shared basis with missing-tiles r82: 0.2 s, 0.01-0.3 pJ/bit): Kache IGZO refresh is 1.7-155 mW, not ~0.02 mW. The 0.8 W route still holds (≤0.56 W). For the 0.5 W floor, keep only ≤1 GB of IGZO live in Supersaver (missing-tiles r63 rule); retention then stays at ≥6× rather than ~19×.
+
 Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17), Glass Unit inline (C9), VDC-6P codec (C8), per-tile PQC attestation with HW ML-DSA (C24), display-direct decode (C25), rTWT gaming slot (C26).
 
 ## Full list
@@ -151,7 +153,7 @@ Runners-up with checks: K6 two-level Kache compression (C15), Whisper NTV (C17),
 - Photonic tensor cores in the HNPU (rejected: Lightmatter's Nature 2025 chip is 0.84 TOPS/W).
 
 ## Questions for Francis surfaced by the research
-0. C18: 06E-M retention ≥10× JEDEC at ≤45 °C, so the 2 TB never-gated ZAM fits V1’s 0.5 W Supersaver floor. (C81: ≥5.9× is the true floor for 0.5 W, ≥2.5× for the 0.8 W reading case; 10× is the comfortable target.)
+0. C18: 06E-M retention ≥10× JEDEC at ≤45 °C, so the 2 TB never-gated ZAM fits V1’s 0.5 W Supersaver floor. (C81/C85: ≥5.9× is the true floor for 0.5 W if Kache keeps ≤1 GB IGZO live in Supersaver, ~19× if a 12 GB room stays live at 0.3 pJ/bit; ≥2.5× for the 0.8 W reading case; 10× is the comfortable target.)
 1. D1: AVX-512 on UHE? This touches a V1 spec line.
 2. D2': shared BVH8 for Druid? This touches V1's "BVH2".
 3. R2-IPU-1: read "1 GB eSRAM" as stacked IGZO tiers?

@@ -190,3 +190,33 @@ When HWTD promotes a thread from Lunar Eclipse to Solar Eclipse, or demotes it b
 - Transfer over the photonic fabric at about 1 TB/s per link: 100 KB is about 0.1 µs; 200 KB is about 0.2 µs. The coordinator's comparison to a V8 window rests on the V8 window length, which is not stated in these notes.
 - The state can stream lazily, hottest first, so the target starts on its hottest entries before the full transfer completes.
 - Caveat: the 1 TB/s figure is per link. A migration that uses one link is the case above; more links would shorten it, not lengthen it.
+
+## Both-Edge Clocking for UHE (decided, Francis, Dec 16 evening; name TBD)
+
+Decision: kept for the Lunar Eclipse. Flip-flops latch on both clock edges, so the clock grid runs at half frequency for the same work. NOT on Solar Eclipse: V8 start and stop makes duty-cycle control fragile there.
+
+### V1 check
+
+- V1 has the resonant clock mesh: "the resonant mesh reduces clock network power by approximately 30%". V1 has no dual-edge or double-pumped clocking on this core. The grep of V1 text found no "edge" or "duty" entries.
+- The v2-docs grep found only the L0 double-pump rejection (caches/l0 ROUND3 H6, for DP at 5.2 GHz, which would need 10.4 GHz) and the Venusmont AVX-512 double-pump item (T1, dropped). Neither conflicts: UHE runs at 4.8 GHz, and Both-Edge Clocking is a clock-grid change, not an array double-pump.
+
+### Figures (coordinator estimates, not measured)
+
+- Clock power saved: about 35 to 45% on top of the resonant mesh. The two multiply rather than add: the resonant mesh recycles energy per cycle, and both-edge latching halves the cycles. Against a conventional mesh, the combined clock-network saving is about 55 to 62% (0.70 × 0.55 to 0.70 × 0.65 of the conventional figure).
+- Core dynamic power saved: about 8 to 12%, because the clock network is a smaller share of Lunar's dynamic power than the earlier 10 to 15% estimate assumed.
+- Flip-flop area: +10 to 20%, about 1 to 3% of the core.
+
+### Points to settle before these figures go in a node or a page
+
+1. **Baseline (settled by the coordinator).** The 35 to 45% is measured on top of the resonant mesh's 30%, not against a conventional mesh. The savings multiply; they do not add.
+2. **Duty cycle.** Both-edge latching needs a clean 50/50 duty cycle. The resonant mesh gives one (coordinator note). Skew and hold margin at both edges are not sized.
+3. **Flip-flop area.** The +10 to 20% flip-flop area is the cost; it is shown as a share of the core, not of the clock network.
+
+### Precedent
+
+- Dual-edge-triggered flip-flop research (general; no single paper cited here).
+- Pentium 4 double-pumped ALUs (V1 Eventide does not reference it; the precedent is general knowledge, not re-checked by search).
+
+### HWTD
+
+Not stated by the coordinator; no HWTD gate is recorded for this item.

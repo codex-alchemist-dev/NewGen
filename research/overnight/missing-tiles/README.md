@@ -723,3 +723,5 @@ New fleet data (SemiEngineering, Sep 2026): silent data errors run at ~1 in 1,00
 - r299 (333-FRESH-C1): kept XMX5 paged FP4 KV still has no eviction/tier placement; NVIDIA Dynamo + LMCache show multi-tier KV policy in software. New link: dirty KV pages must respect the kept Heat-Aware Refresh Ladder. No re-score; rank 29.
 
 - r300 (334-FRESH-XB4, 335 summary): XB4 unchanged (multispectral phone sensors still auxiliary). Ranks 21-30 pass done: 1 drop (C9, already kept), 1 re-frame (PH1-Z), 9 unchanged; top 10 unchanged. Next: kept-decision sweep over ranks 31-53 against Francis's Dec 16 post-lock decisions.
+
+- r301 (336-KEPT-SWEEP-31-53): kept-decision sweep over value ranks 31-58. No drops. A8 cost 4.0->2.0 (approved 14A-E roster already puts 56G Ethernet and 224G Ultra Ethernet SerDes PHYs on the I/O tile); C4 partly covered (CXL 3.0 PHY kept). Top 10 unchanged.

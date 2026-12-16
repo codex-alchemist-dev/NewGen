@@ -202,13 +202,13 @@ Decision: kept for the Lunar Eclipse. Flip-flops latch on both clock edges, so t
 
 ### Figures (coordinator estimates, not measured)
 
-- Clock power saved: about 35 to 45%.
-- Core dynamic power saved: about 10 to 15%.
+- Clock power saved: about 35 to 45% on top of the resonant mesh. The two multiply rather than add: the resonant mesh recycles energy per cycle, and both-edge latching halves the cycles. Against a conventional mesh, the combined clock-network saving is about 55 to 62% (0.70 × 0.55 to 0.70 × 0.65 of the conventional figure).
+- Core dynamic power saved: about 8 to 12%, because the clock network is a smaller share of Lunar's dynamic power than the earlier 10 to 15% estimate assumed.
 - Flip-flop area: +10 to 20%, about 1 to 3% of the core.
 
 ### Points to settle before these figures go in a node or a page
 
-1. **Baseline for the 35 to 45%.** V1's resonant mesh already cuts clock-network power by about 30%. If the 35 to 45% is measured against a conventional mesh, the combined saving is not the sum with the 30%. The baseline needs stating.
+1. **Baseline (settled by the coordinator).** The 35 to 45% is measured on top of the resonant mesh's 30%, not against a conventional mesh. The savings multiply; they do not add.
 2. **Duty cycle.** Both-edge latching needs a clean 50/50 duty cycle. The resonant mesh gives one (coordinator note). Skew and hold margin at both edges are not sized.
 3. **Flip-flop area.** The +10 to 20% flip-flop area is the cost; it is shown as a share of the core, not of the clock network.
 

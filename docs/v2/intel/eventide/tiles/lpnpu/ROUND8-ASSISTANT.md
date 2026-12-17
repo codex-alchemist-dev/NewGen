@@ -2,6 +2,8 @@
 
 Status: PROPOSED, docs only. Requested by the coordinator in round 8. Nothing here is decided.
 
+**Superseded figures (round 11).** The LPNPU Kache port is now proposed at 0.5 TB/s. Here it was assumed at 0.1 TB/s. Burst speeds in §5 rise about 5× (1B about 675 tok/s without speculation). Energy per token and mW figures do not change, because they are set by bits read, not by the rate.
+
 **V1 flag (for Francis).** V1 gives the LPNPU three roles: "Always-On Inference" (keyword, SONAR), "Hardware Thread Director Co-Pilot" and "System Intelligence Layer". A conversational assistant is not one of them. This would be a **fifth proposed role**. The fourth is the LPNPU draft model in `../hnpu/ROUND3-REVIEW.md` §5. V1's identity line is kept: "Eventide's intelligence layer that never sleeps."
 
 ## 1. What it is

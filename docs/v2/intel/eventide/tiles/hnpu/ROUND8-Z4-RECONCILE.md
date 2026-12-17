@@ -40,23 +40,28 @@ What changes in my notes:
 | a game at 10 TB/s | ~46 W | **~1,770** |
 | a heavy GPU load at 20 TB/s | ~91 W | ~1,440 |
 
-## 3. Long context: KV in Kache (from the Kache Kore V2 thread, round 4, PR 615, not merged)
+## 3. Long context: KV in Kache (from the Kache Kore V2 thread, rounds 4–5, PRs 615 and 632, not merged)
 
-- Model: Llama 3 8B, FP8 KV at 64 KB per token, giving 8 GiB at 128k context. That fits in a 12–16 GB Kache. Atom has no Kache.
-- Correction for that note: the HNPU scratchpad is **32 MB** (V1). The 8 MB tile SRAM is the LPNPU's. The coordinator's ruling keeps the HNPU's hot layers and hot KV in its 32 MB. On the Kache proposal, long-context KV spills to Kache instead of ZAM.
-- My figures for 8B INT4 decode at 128k context, batch 1, using the HNPU ports from `ROUND3-REVIEW.md` §1:
+- Kache round 5 replaces its round-4 FP8 figures. KV uses the kept XMX5 paged FP4 format, which is **4.19 GB at 128k** for Llama 3 8B. Weights are INT4 and stream from ZAM in parallel.
+- Kache thread figures (X9, ZAM at 42 TB/s, whole-chip view):
+  - Memory energy per token: 79 mJ with KV in ZAM, against 43–51 mJ with all KV in Kache.
+  - Break-even Kache bandwidth: 21.5 TB/s.
+  - An HWTD balanced split never loses speed: 1.24× at 10 TB/s of Kache bandwidth, with energy 14–17% lower.
+- Correction for the round-4 note: the HNPU scratchpad is **32 MB** (V1). The 8 MB tile SRAM is the LPNPU's. The coordinator's ruling keeps the HNPU's hot layers and hot KV in its 32 MB. Long-context KV spills to Kache rather than ZAM.
+- My figures for the HNPU's own path: 8B INT4 at 128k context, FP4 KV, batch 1, using the HNPU ports from `ROUND3-REVIEW.md` §1.
 
 | Path | Bytes per verify step | Limit | tok/s, no speculation | tok/s, τ 4 (assumed for long context) |
 |---|---|---|---|---|
-| Weights and KV both from ZAM (1 TB/s port) | 4.04 + 8.6 GB | memory | ~79 | ~320 |
-| **Weights from ZAM (1 TB/s), KV from Kache (4 TB/s cap), in parallel** | max(4.04 ms, 2.15 ms) | weight stream | **~250** | **~990** |
+| Weights and KV both from ZAM (1 TB/s port) | 4.04 + 4.19 GB | memory | ~120 | ~490 |
+| **Weights from ZAM (1 TB/s), KV from Kache (4 TB/s cap), in parallel** | max(4.04 ms, 1.05 ms) | weight stream | **~250** | **~990** |
 
 - Energy per token, memory only, no speculation:
-  - Weights from ZAM: 4.04 GB × 8 × 0.57 pJ/bit ≈ 18 mJ (rated).
-  - KV: 8.9–24.7 mJ from Kache (Kache thread), against ~82 mJ from ZAM at 1.2 pJ/bit.
-  - Totals: **about 27–43 mJ per token** with KV in Kache, against **about 57 mJ** with KV in ZAM at the rated 0.57 pJ/bit, or ~120 mJ with everything at the decided 1.2 pJ/bit.
+  - Weights from ZAM at the rated 0.57 pJ/bit: about 18 mJ.
+  - KV from Kache (0.13–0.36 pJ/bit): about 4–12 mJ, giving **about 22–30 mJ per token**.
+  - KV from ZAM at 0.57 pJ/bit: about 19 mJ, giving about 37 mJ per token.
+- With FP4 KV, the HNPU's 1 TB/s weight stream is the limit on both paths. Kache roughly doubles speed against ZAM-only (about 250 against about 120 tok/s) and cuts memory energy by 20–40%.
 - Compute check for τ 4 with a 60-token verify tree: about 0.96 TOP per step, about 3.8 ms at 256 TOPS. That is roughly equal to the 4.04 ms weight stream, so about 990 tok/s is the ceiling on both counts.
-- Status: I support the Kache spill. It is a Kache thread proposal waiting on Francis, and I have not adopted it in my numbers until it merges.
+- Status: I support the Kache spill and the HWTD balanced split. Both are Kache thread proposals waiting on Francis, and I have not adopted them in my numbers until they merge.
 
 ## 4. Questions for the coordinator
 

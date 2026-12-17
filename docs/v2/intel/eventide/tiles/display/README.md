@@ -1,4 +1,4 @@
-# Display Tile V2 (Unified Display Engine), rounds 1–12
+# Display Tile V2 (Unified Display Engine), rounds 1–13
 
 Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.
@@ -854,6 +854,11 @@ Every case is now under 1.3 W even at baseline, except 16K full-screen video on 
 **Result.** Typical full-motion 16K@1200 SDR drive comes to about 0.6 W, and the worst case is held to 3.0 W. This answers C15's docked-only figure with a route. The panel's 1200 Hz maximum (V1) is unchanged.
 
 **One more flag (C17).** V1's 16K@1200 means an 86.8 ns line time. Driving a full-height column in that time is beyond today's IGZO, so route E or E′ is needed for 1200 Hz on this panel whatever its power. For Francis, with C15.
+
+## 3l. Round 13: external-monitor items for 2D Kanvas X10 (its round 19, PR 677; all PROPOSED)
+- **E5. Inline DSC.** The DSC encoder takes 2DKR's inline-composed stream slice by slice, so damaged slices are never written to memory and read back. With Compressed Hold (E3) on, each damaged slice is written once, compressed, into the hold copy. That is about 4× fewer bits than an uncompressed write-back, with no read-back.
+- **E3 update: Compressed Hold in Kache.** While an external monitor is attached, the compressed hold copy lives in Kache (8.3 MB at 4K, 33 MB at 8K, small against the 3 GB L4). Re-reads fall from 5 to 0.4 pJ/bit. The 48 Hz static re-read drops from 16 mW to 1.3 mW at 4K (8.3 MB × 8 × 48 × 0.4 pJ) and from 64 mW to 5 mW at 8K. This helps every compositor, Druid included.
+- **2DKR's day figure supports E4.** Without Panel Replay, the always-trained PHY sets a floor of 0.32 Wh per 8-hour day at 4K144, whatever the compositor. With Panel Replay plus inline DSC, 2DKR's SoC-side day is 0.077 Wh. Recommendation for Francis: make Panel Replay a requirement for an Xe-sync Certified tier (XS9).
 
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).

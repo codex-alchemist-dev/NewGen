@@ -1,4 +1,4 @@
-# Eventide hub and families V2 · Summary for review (rounds 1–4f, Dec 17 2026)
+# Eventide hub and families V2 · Summary for review (rounds 1–4g, Dec 17 2026)
 
 Status: **every item here is Proposed.** Nothing is kept until Francis decides. This file only gathers what rounds 1–4f already contain, with figures and where to find them. It is not a page plan. Each figure's basis and tag (`F` Francis, `C` coordinator, `U` unchecked tile figure, `A` estimate) are in the file named.
 
@@ -15,10 +15,10 @@ Scope: the Intel/Eventide hub and the six families (Atom 500, Atom Ultra 500, Co
 | Chip idle | "<1 W" rule (Francis) | today 63–184 mW at 40 °C (Atom 500 to X9) | IDLE-LEDGER.md |
 | Chip idle, ≤0.1 W stretch | — | **19–43 mW at 40 °C** on every family; X9 59 mW at 85 °C (76 mW in the first ~1.8 s) | IDLE-LEDGER.md |
 | Desktop, 2D Kanvas vs Druid cut per frame | — | 8 h day 4K 0.10 vs 0.43 Wh (4.5×), 16K 1.12 vs 7.69 Wh (6.9×); page load 10.7 vs 29.1 mJ | ROUND-2-ROLLUP.md |
-| Chip power, browse / 4K video / call (U7) | LPE "sustained operational envelope" covers all three | **73 / 162 / 199 mW** with no V1 change (video with the Kache ring and Media's M1+M4; call with B1+B2). With the Francis option M2: video 114 mW | ACTIVE-LEDGER.md |
-| Battery life, 16" on 70 Wh | — | **109 h browse, 105 h 4K video, 63 h call** (no V1 change) | ACTIVE-LEDGER.md |
-| Battery life, 14" on 99 Wh | — | **183 h browse, 172 h 4K video, 98 h call** | ACTIVE-LEDGER.md |
-| "Phone battery life" headline | Francis headline | holds at 1.7–4.8× a flagship phone's ~38 h of video | ACTIVE-LEDGER.md |
+| Chip power, browse / 4K video / call (U7) | LPE "sustained operational envelope" covers all three | **73 / 162 / 146 mW** with no V1 change (video with the Kache ring and Media's M1+M4; call with Media round 8's 19.8 mW call path). With the Francis option M2: video 114 mW | ACTIVE-LEDGER.md |
+| Battery life, 16" on 70 Wh | — | **109 h browse, 105 h 4K video, 86 h call** (no V1 change; call with a sourced 82 mW camera) | ACTIVE-LEDGER.md |
+| Battery life, 14" on 99 Wh | — | **183 h browse, 172 h 4K video, 139 h call** | ACTIVE-LEDGER.md |
+| "Phone battery life" headline | Francis headline | holds at 2.3–4.8× a flagship phone's ~38 h of video | ACTIVE-LEDGER.md |
 
 ## 2. Idle ledger, per family
 
@@ -55,9 +55,9 @@ The biggest items left are radio and security: Killer at 8 mW per chip, PSM at 6
 | Browse, 4K at 120 Hz | 73 mW | Arctic Wolf 22.5 (duty × 0.15 W), base 18.2, ZAM 9.6, Wi-Fi 9.2, 2D Kanvas 8.3 |
 | 4K60 video in a window, Kache ring | 162 mW (114 with M2) | MFX decode 93 (M1), base 18.2, Arctic Wolf 12, Wi-Fi 10.9, Display 10, 2D Kanvas 6.1, reference reads 5.7 (M4), frame writes 3 |
 | 4K60 video, frames in ZAM | 207 mW (159 with M2) | as above, with reference reads 29 and frame traffic 30 in ZAM |
-| 1080p30 video call | 199 mW (193 with M2) | Arctic Wolf 60, IPU 37, BionzXR encode 31 (B1+B2), base 18.2, MFX 12, Wi-Fi 10.9 |
+| 1080p30 video call | 146 mW | Arctic Wolf 60, call path 19.8 (camera link receiver, ISP, segmentation, ROI encode; Media round 8), base 18.2, MFX 12, Wi-Fi 10.9 |
 
-These use Media round 5 (PR 639) with no V1 change. Before it, video was 209 mW and the call 315 mW, and the reference reads (29 mW from ZAM) were missing. In a call the chip is now smaller than the camera module and the panel. No GPU runs in any of the three uses.
+These use Media round 5 (PR 639) with no V1 change. Before it, video was 209 mW and the call 315 mW, and the reference reads (29 mW from ZAM) were missing. Media round 8 (PR 673) then cut the call path to 19.8 mW, and a sourced camera sensor (OmniVision OV02C, 82.2 mW) replaced the assumed 300 mW module. In a call the panel (0.47 W) is now the largest item, then the chip, then the camera. No GPU runs in any of the three uses.
 
 ## 4. Files
 
@@ -107,4 +107,4 @@ Every quoted V1 string in the hub and family files was checked against the V1 pa
 
 ## PRs (all merged into v2-docs)
 
-504, 528, 532 (rounds 1–2); 556, 561, 572, 582, 589, 595, 629 (idle rounds 3–3g); 608, 616, 623, 629, 637 (active rounds 4–4e); 656 (round 4f); self-audit in this PR.
+504, 528, 532 (rounds 1–2); 556, 561, 572, 582, 589, 595, 629 (idle rounds 3–3g); 608, 616, 623, 629, 637 (active rounds 4–4e); 656 (round 4f); 670 (self-audit); round 4g in this PR.

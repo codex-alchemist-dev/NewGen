@@ -4,6 +4,8 @@ Working notes from the "Design Sonoral and AcoustX V2" thread (Dec 17 2026). Doc
 
 **Status: Proposed, round 1.** Nothing here is Kept. Francis decides. Hardware numbers come from the SoRT thread (`audio/sort/`, PR 476) and are cited, not re-derived. The SoRT thread owns the silicon; this file owns the pipeline that runs on it.
 
+> **Superseded figures (round 14 read-back):** Throughput figures here (85×, 522,000 paths, 139 mW bound, 5.6 mW) are round 1–2 history. Latest: ~121× worst of five scenes (743k paths per die), 4.7 mW reference scene, per [FIGURES.md](FIGURES.md) and [sonoral-v2-summary.md](sonoral-v2-summary.md).
+
 **Figure sheet:** [FIGURES.md](FIGURES.md) (latest value per item). File format: [ablx-v2.md](ablx-v2.md). Companion file: [acoustx.md](acoustx.md) (the open API Sonoral implements). Round 2: [sonoral-round-2.md](sonoral-round-2.md) (whole pipeline priced: 5.6 mW reference scene). Round 3: [sonoral-round-3.md](sonoral-round-3.md) (itemised power, Timewarp waterfall ≈1.3 ms wired, bake measured). Round 4: [sonoral-round-4.md](sonoral-round-4.md) (dispatch, X9 merge, compat path, Deterministic Race). Round 5: [sonoral-round-5.md](sonoral-round-5.md) (measured 76×, Atom, per-tier power).
 
 ## 1. V1 framing (read Dec 17, full text of `Technology/Sonoral`)

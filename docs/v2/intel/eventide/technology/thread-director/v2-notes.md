@@ -514,6 +514,70 @@ What is lost with the LPNPU off: only the learned model's long-range patterns (a
 
 V1 change: none (GNA fallback is V1). New: the C8 wording conflict, and the predictor's size.
 
+## 3g. Round 9 (Dec 17): P11 Island Reflex, a hardwired freeze-then-confirm path
+
+Script: `sim/reflex_trip.py`. It is arithmetic on stated inputs, not a simulation or a measurement.
+
+### What already exists (not re-proposed)
+
+- **Droop:** droop detectors with adaptive clock stretch act within 1–2 cycles (Solar P1; 04A and 06E ELECTRICAL).
+- **Overvoltage:** each per-island regulator has an output clamp and disconnect at the fused maximum: 1.0 V on 04A, about 0.9 V on 06E (voltage ladder, Francis card).
+- **Hard short:** the fault survival rating is 220 A per core rail, with the short clamped and the island disconnected (current ladder, Francis card). Both node sheets leave the disconnect's response time open.
+
+Nothing covers the band between the 60 A operating peak and the 220 A fault: a core drawing far more than any workload should, but not yet a short. Today that case goes through the director path, at 0.31 µs grounded or 0.12–0.16 µs stretch. Most of that time is detection plus decision.
+
+### P11. Island Reflex (PROPOSED)
+
+What: each core island gets a local trip path that acts without the director, then hands the decision to it.
+
+1. **Sense.** A comparator reads the voltage drop across the island's own power-switch header, which acts as a free current shunt. The 04A thread estimates the header at 0.12 mΩ. At the trip threshold, 1.5× the operating peak (90 A), the drop is 10.8 mV, against 7.2 mV at peak. A trimmed comparator offset of about 0.5 mV keeps the two apart.
+2. **Freeze, state kept.** After two consecutive samples above the threshold, the island's root clock gate stops the clock. The registers keep their state, and switching current stops within a cycle.
+3. **Cut only if the current does not fall.** If the current is still above the threshold 2 ns after the freeze, it is not workload current, because the clock is stopped. The island's power switch then opens, ramping slowly enough to keep neighbours within 20 mV. That 20 mV sits inside the 15–20 mV unplanned-droop budget that the neighbours' own clock stretch already absorbs.
+4. **Director confirms.** The trip latch reaches the director over one fabric hop (≤10 ns), and the director decides in under 100 ns.
+   - After a freeze, it either resumes the island (a false trip loses no state) or holds it and migrates the work.
+   - After a cut, it logs a fault, re-dispatches the work and reports to the ageing and security paths.
+   - It can also re-arm the trip or retune each island's threshold.
+
+Budget:
+
+| Stage | Time |
+|---|---|
+| Comparator on header drop | 0.3–1.0 ns |
+| Persistence filter (2 samples at 1 GHz) | 1.0–2.0 ns |
+| Local wire to clock gate and switch drivers | 0.05–0.1 ns |
+| Island clock gate (1 cycle at 5 to 1 GHz) | 0.2–1.0 ns |
+| **Freeze, state kept** | **1.6–4.1 ns** |
+| Then for a cut: 2 ns check that current fell, switch opens in 0.1–0.3 ns (04A thread estimate), ramp keeps neighbours ≤20 mV | |
+| **Hard cut at 90 A** | **3.8–8.2 ns** (ramp 0.14–1.8 ns at 0.03–0.4 pH) |
+| **Hard cut at 220 A** | **4.0–10.8 ns** (ramp 0.33–4.4 ns) |
+| Director confirms | about 110 ns after the latch |
+
+The coordinator asked whether the reflex can reach 20–50 ns. It reaches **about 2–4 ns to freeze and 4–11 ns to cut**, about 5× under that target and 30–80× faster than the director path (0.12–0.31 µs).
+
+Why it matters, in figures:
+- Take a 30 A excess above what the regulator holds (90 A against 60 A), drawn from the 2 µF of burst decap per core (04A sheet).
+- With the reflex, the island droops about **61 mV** by the time it freezes.
+- Through the director path, the same excess drawn from decap alone would collapse the rail first: the linear arithmetic gives 1.8 V of droop at 0.12 µs and 4.7 V at 0.31 µs. In practice the regulator current limit and the clamps catch it, but only after the island has browned out.
+- So the reflex stops a runaway core before its own rail sags, and it gives the open "island disconnects" item on both node sheets a response time: **4–11 ns**.
+
+False trips:
+- The threshold sits 50% above the operating peak, and HWTD never schedules a step that large: every 30 A wake is planned and ramped.
+- A false freeze costs about 0.11 µs of stall and loses no state. At one false trip per second, that is 0.11 ppm of throughput.
+- A hard cut needs current that stays high with the clock stopped, and workload current cannot do that.
+
+Cost (assumptions):
+- **Area:** a comparator, a 2-flop filter, a latch and a few gates per island, about 100 µm² each, or about 0.01 mm² across 108 CPU islands.
+- **Power:** 10–50 µW per active island for a comparator clocked at 1 GHz; a cut island's comparator is off with it. Under 0.1 mW at idle with a few islands awake, and about 1–5 mW with all 108 active.
+- **Rule fit:** P11 fits the zero-cost rule only if this counts as negligible. Francis decides.
+
+Thermal is not on this path. Tj moves on millisecond time constants, so the 0.31 µs director path is already about 3,000× faster than needed. A local over-temperature comparator could share the trip latch as a backstop in case the director is unresponsive. That is optional and not sized here.
+
+06E uses the same structure with its own header resistance and threshold. Not sized here; it needs the 06E header figure.
+
+Trade-off for Francis: in its first few nanoseconds the reflex acts without HWTD, and Francis's rule is that HWTD gates everything. The reflex never chooses a placement, clock or power state: it only freezes, and HWTD then decides everything, including whether to resume. In this it is like the decided clamps and the clock stretch, which already act below HWTD. Whether a freeze reflex fits the rule is Francis's call.
+
+V1 change: none. V1's tile power-cut <1 µs and decision <100 ns both stand. P11 extends the decided clamp and disconnect ladder.
+
 ## 4. Overlaps and what this thread does not re-propose
 
 - Memory-bound stall counter: proposed in `cpu/architecture/lunar-eclipse/v2-notes.md` (memory-bound detector, V2 addition to HWTD telemetry). This thread consumes it. Not re-proposed.
@@ -528,7 +592,8 @@ V1 change: none (GNA fallback is V1). New: the C8 wording conflict, and the pred
 
 - Round 6 open: C8 (LPNPU "never powers down" vs "even when the LPNPU does") is on Francis's list. Stretch sensor-to-cut 0.12–0.16 µs: the 04A thread estimates a 0.1–0.3 ns switch, so a 2.4 ns ramp is the plan (estimate, not yet on the 04A sheet).
 
-- Wait for rulings on C1–C8 and Q1–Q4 (all on Francis's list).
+- Wait for rulings on C1–C8 and Q1–Q4 (all on Francis's list), and on whether P11 fits "HWTD gates everything".
+- P11 on 06E needs the 06E header resistance.
 - Atom is sized (section 3, P1). X9 director count: working on 9 (PROPOSED, section 3b); Francis picks. Per-unit load is 13% (V1 scheduling units), 42% upper bound.
 - P2 and P3 now use DERIVED and coordinator-estimate inputs (section 3a). The per-domain rail capacitance still needs the node team. The 5 W per core for P2 is unsourced.
 - P4's island count is now sized at 108 CPU islands. Add GPU, memory and I/O islands once their gating granularity is fixed.

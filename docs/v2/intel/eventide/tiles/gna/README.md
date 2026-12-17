@@ -71,7 +71,9 @@ No TOPS figure is given in V1 for GNA 5.0. Note: the V1 hub and LPNPU pages give
 ## 6. Round 1 rulings (coordinator, Dec 17) and area estimate
 
 Rulings:
-- GNA placement (section 2, item 2): the coordinator will ask the Klangkerne thread. Open until that answer lands.
+- GNA placement (section 2, item 2), answered by the Klangkerne thread: GNA is its own 14A-E tile, coupled directly to Klangkerne. Every V1 source puts it on 14A-E and none puts it in the 06E LP island: `tile-catalog.js` has its own "GNA Tile" entry on Intel 14A-E; the SKU lithography rows put GNA under 14A-E ancillary; the hub card reads "Intel 14A-E · Direct hardware path to Klangkerne". PROPOSED: record GNA as a separate 14A-E tile with a direct path to Klangkerne.
+- V1 conflict logged: the GNA page integration row says "Klangkerne tile (direct coupling on uncore)", which reads as GNA sitting inside the Klangkerne tile. The other V1 sources say its own tile. Needs Francis or a V1 fix.
+- V1 conflict logged (power): the GNA page gives 45 mW max active; the SKU generator gives under 100 mW typical. Both are V1 figures; the page should state which is max and which is typical.
 - Wake-on-voice and noise suppression: logged as an ownership question for Francis; both tiles can run it under HWTD.
 
 Area estimate (ESTIMATE, not precedent): 0.5 TOPS INT8 at the same assumed density is about 0.1 mm² of array. Adding its local SRAM and audio interfaces, about 1 to 3 mm². Coordinator to replace with a precedent.

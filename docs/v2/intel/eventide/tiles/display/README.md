@@ -503,6 +503,67 @@ Code drift in LSB (nominal cell / 100× tail cell):
 - Each plane carries a ready fence from its source. A band commits only when every plane that touches it has signalled ready (same band-atomic rule as D26). Fence slots: 16 planes × 6 outputs = 96. Fence signals ride the HWTD path (V1 < 100 ns), so they fit easily inside a 6.51 µs band window.
 - A late source does not stall the others: its band keeps the previous content (D26) and the other planes' bands proceed.
 
+## 3g. Round 7 (all PROPOSED)
+
+All figures come from `figures.py`, in the ROUND 7 section.
+
+### D40 plane fences under Quick Scan (new-pages XS3, PR 578)
+- In Quick Scan, the game plane's fence starts the scan. The whole frame then goes out at the fastest pace the link allows, in 128 zone-locked bands (D18).
+- **Fence latch.** Every other plane's fence is sampled once, when the scan starts. Examples are a 2DKR UI plane and a Druid video plane. The scan carries the newest ready frame of each plane, so one scan never shows two frames of the same plane, even when the scan is long.
+  - A plane that becomes ready mid-scan goes out in the next scan or in the Event Scan pass that follows.
+  - A single-band update, such as a keypress, takes a D25 insert instead.
+  - Each scan does 128 bands × 16 planes = 2,048 fence checks. That cost is trivial.
+- **Insert during a Quick Scan.** A keypress block costs the game frame 6.66 µs: 0.15 µs of link time for the block plus one 6.51 µs panel band. The keypress waits at most one band slot of the current scan (see the table).
+
+Scan lengths for 16K (16384 × 9600) on PCIe 6.0 at 64 Gb/s per lane. A 15360-wide panel is 6.25% shorter in every row.
+
+| Link mode | Lanes (D16) | Bits per frame | Scan length | Band slot (worst keypress wait) | Highest full-frame rate |
+|---|---|---|---|---|---|
+| 96-bit raw | ×48 | 15.10 Gbit | 4.92 ms | 38.4 µs | 203 fps |
+| iDP-Pack 60-bit, lossless (D27) | ×48 | 9.44 Gbit | 3.07 ms | 24.0 µs | 326 fps |
+| iDP-Pack + coding 3.7:1 | ×48 | 2.55 Gbit | 0.833 ms (panel limit) | 6.51 µs | 1,200 fps |
+| 96-bit raw | ×16 (HWTD holds the ladder down) | 15.10 Gbit | 14.7 ms | 115 µs | 68 fps |
+| iDP-Pack, lossless | ×16 | 9.44 Gbit | 9.22 ms | 72.0 µs | 109 fps |
+| iDP-Pack + coding 3.7:1 | ×16 | 2.55 Gbit | 2.49 ms | 19.5 µs | 401 fps |
+
+- Above a mode's highest full-frame rate, Quick Scan stops helping, and Event Scan (damage only) carries the motion instead.
+- On iDP-Light (D17), every mode scans in 0.833 ms. PCIe 7.0 halves each scan length (conflict C4, open).
+- Nothing here changes D40's rule. The fence latch only fixes when each fence is read.
+
+### D38 map storage and update energy per year
+- **Where the maps live.** The display tile is power-cut when the screen is static, so its SRAM copy is lost every time it sleeps. Three places hold the maps:
+  - Factory gain map: written once into the panel's own NOR flash and never rewritten. It stays with the panel, so a replaced panel brings its own calibration.
+  - Aging counters (64 KB): checkpointed into 8 rotating slots in the same panel NOR.
+  - Working gain map (384 KB): rebuilt in system memory from the two above, once a day and at boot. A rebuild costs 47 µJ, or 17 mJ a year.
+  - Keeping both maps in retention SRAM instead would cost 37 µW. That would double the 41 µW static display path, so it is rejected.
+- **Lazy fetch on wake.** The tile fetches gains only for damaged blocks, along with their pixels. That is 12 B per block against 56 KB of pixels (0.021%).
+  - One keypress block costs 0.48 nJ.
+  - A full-screen first frame costs 15.7 µJ, and the fetch streams in while the frame is scanning.
+- **Counters integrate on change.** The hint engine (D19) averages each zone over 100 ms and adds level × time 10 times a second.
+  - That costs 1.05 µW while the screen is on, or 11 J a year at 8 hours a day.
+  - Updating every zone on every 1,200 Hz frame would cost 1.3 kJ a year.
+  - On a static screen the tile does no work at all. At wake it adds idle time × the last level, which is exact because a static screen holds the same level the whole time.
+- **Checkpoints.** The counters are written to NOR every hour and at each sleep, about 18 times a day. Each write is 46 mJ at about 0.7 µJ per byte (an estimate from typical SPI NOR datasheets), so 301 J a year.
+  - Over 30 years that is 197,100 writes, or 24,637 per slot across 8 slots. NOR endurance is 100k, so the margin is 4×.
+  - A lost hour of counts is 1 hour in 30 years.
+- **Total.** About 0.3 kJ a year, or about 0.09 Wh a year, mostly the NOR checkpoints.
+
+### HDR small-window peak path (4,000 nits)
+The V1 XCD-LED panel is 18 inches and 16:10 (38.8 × 24.2 cm). Each of its 8,192 zones covers 11.5 mm². V1 rates it at 10,000 cd/m² sustained and 21,000 cd/m² peak on one layer, and tandem mode starts above about 10,000. So 4,000 nits is a sustained level on a single layer for this panel, not a burst. The tile's part, step by step:
+
+1. **Block Max sideband (new).** Each source writes one 16-bit maximum level per 64 × 75 block next to its plane and hands it over with the D40 fence. That is 64 KB for a full plane, and only damaged blocks are sent. Because compose happens at scan-out, the tile cannot see a frame's highlights before it scans. The sideband lets it know them first. With several planes, the tile takes the largest value per zone as an upper bound. Sources must agree to this cross-tile item: GPU tiles, Druid and 2DKR.
+2. **Zone hints ahead of the beam.** The D19 hint for each zone row reaches Meridian at least one zone row (2 bands, 13.0 µs at 1,200 Hz) before that row scans, so the backlight is already at level when the pixels land. In the worst case this is 315 Mbps of hint traffic, or 1.26 mW.
+3. **Predictive peak budget.** From the hints, the tile predicts the panel's light power for the coming frame and hands the figure to HWTD (D20).
+   - At 4,000 nits, assuming 30–80 lm/W panel efficacy (an estimate):
+     - 1% window (82 zones): 0.15–0.39 W.
+     - 2% window: 0.30–0.79 W.
+     - 10% window: 1.5–3.9 W.
+     - The other 90% of the screen at 200 nits: 0.66–1.8 W.
+   - When HWTD's power curve allows less, the tile rolls highlights off through the D37 LUT stage in the same frame. A panel-side limiter can only react one frame late. The roll-off is ramped over at least 0.5 s so it does not pump, except at a hard power limit.
+4. **Heat.** 4,000 nits is below the 10,000 sustain rating, so per-zone heat (D20) does not limit it, and the peak can hold indefinitely.
+5. **Tile power.** The tile spends nothing extra at peak. The pixels have the same bit count, compose does the same work, and the link carries the same bits. Only the hints and the sideband are added, at about 1 mW worst case. The watts are in the panel.
+6. **Pulse-Sync (XS4).** A 25% pulse at a 4,000-nit average needs 16,000 nits instantaneous. That is above 10,000, so Meridian's tandem mode handles it (V1). The tile's budget counts it the same way.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.
@@ -516,6 +577,8 @@ Code drift in LSB (nominal cell / 100× tail cell):
 10. D28: confirm the 0.10 FIT display tile allocation out of 14A-E's 0.8 FIT, and the twin timing PLL as a choke-point twin.
 11. D31: iDP panel-link encryption stays parked unless Francis asks for it.
 12. D32 Gamut Fold changes V1's "MCY channels are discarded" on RGB displays. It needs Francis's OK.
+13. Block Max sideband (round 7 HDR path): GPU tiles, Druid and 2DKR would each write one 16-bit maximum per block alongside their planes. This is a cross-tile request.
+14. D38 masters live in the panel's NOR. That needs the panel maker (Sony/ASUS) to provide about 1 MB of NOR with 100k-cycle endurance.
 
 ## 5. Files
 - `docs/v2/intel/eventide/tiles/display/README.md` (this file)

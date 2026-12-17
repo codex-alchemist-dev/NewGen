@@ -395,6 +395,44 @@ The root idles at about 0.1–0.3 mW, well under the hub's current 1–10 mW est
 
 Ways to beat it: run the root from the 32 kHz always-on clock between events and accept a microsecond wake, which brings it to about 0.04 mW.
 
+## 3e. Round 5 (Dec 17): LPNPU phase forecasting for the video-call case
+
+Script: `sim/forecast_sweep.py`. It is a model on synthetic traces, run on a fresh draw of the video call + office scenario, with the same statistics as round 4.
+
+Targets set by the coordinator: under 50 misplacements per 1,000 decisions, and under 3% EDP gap.
+
+### P10. Forecast-horizon placement (receding horizon)
+
+What: the LPNPU forecasts each thread's kind for the next h epochs. Each epoch, HWTD runs a Viterbi over that forecast window from the thread's current class and takes only the first step. With a perfect forecast over the whole trace, this equals the oracle.
+
+Sweep results: EDP gap and misplacements per 1,000, by forecast accuracy (rows) and horizon h in 100 µs epochs (columns).
+
+| Accuracy | h = 1 | h = 4 | h = 10 (1 ms) | h = 20 | h = 40 |
+|---|---|---|---|---|---|
+| 88% | 8.2% / 409 | 2.3% / 77 | **2.1% / 25** | 0.9% / 17 | 2.7% / 13 |
+| 90% | 8.2% / 409 | 2.3% / 76 | **2.0% / 23** | 0.8% / 15 | 2.6% / 11 |
+| 95% | 6.7% / 409 | 0.8% / 74 | 0.4% / 17 | 0.7% / 10 | 0.2% / 5 |
+| 99% | 6.7% / 409 | 0.6% / 71 | 0.1% / 8 | 0.1% / 3 | 0.1% / 2 |
+| 100% | 6.7% / 409 | 0.6% / 71 | 0.1% / 8 | 0.1% / 3 | 0.1% / 2 |
+
+What the sweep shows:
+- **The horizon matters more than the accuracy.** A one-epoch forecast cannot get under 400 misplacements per 1,000, even when it is perfect, because it cannot see that a move will pay back later.
+- **Answer to the coordinator's question:** 88% accuracy with a 1 ms (10-epoch) horizon meets both targets, at 25 per 1,000 and a 2.1% gap. 88% is what a plain online Markov predictor already reaches on this trace (88.4%, measured in the script).
+- Pushing accuracy to 95% with a 1 ms horizon gives 17 per 1,000 and a 0.4% gap.
+- Very long horizons at low accuracy pay for compounding forecast errors (2.7% at h = 40, 88%).
+
+Caveat: the model uses the same accuracy at every depth. A real predictor loses accuracy further ahead, so the 1 ms point is the safe one to quote.
+
+### Predictor choice
+
+Real video calls have a rhythm, such as 10 ms audio packets and 33 ms video frames. On a synthetic trace with a 10 ms rhythm (3% jitter), a period detector reaches **95.6%** and a first-order Markov predictor only 45.9% (script, `periodic_trace`). The LPNPU should run both and use whichever is scoring better per thread. Both are tiny: 16 counters per thread for Markov, and one period register plus a short history for the period detector.
+
+### Cost
+
+- Plan compute: 400 threads × 10 epochs × 25 operations per 100 µs is about 0.01 TOPS. That is about 0.01% of the LPNPU's 88 TOPS (V1).
+- Where it runs: the LPNPU computes each thread's 1 ms plan in the background and writes it into the P6 policy tables. The director follows the plan in its usual <100 ns. A sensor event (P4) overrides the plan at once.
+- V1 change: none. It is how V1's "Prediction, Not Reaction" and the LPNPU co-pilot are carried out in silicon.
+
 ## 4. Overlaps and what this thread does not re-propose
 
 - Memory-bound stall counter: proposed in `cpu/architecture/lunar-eclipse/v2-notes.md` (memory-bound detector, V2 addition to HWTD telemetry). This thread consumes it. Not re-proposed.

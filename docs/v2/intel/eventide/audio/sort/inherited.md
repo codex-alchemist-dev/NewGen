@@ -8,6 +8,7 @@ Listed so no SoRT round re-proposes or contradicts them.
 - Security: zero-cost items only. Costed items are listed as awaiting Francis, never added.
 - Reliability: 30-year life, ≤0.1% cumulative (≈3.8 FIT chip-wide; 04A share 1.2 FIT). No performance, efficiency or meaningful area cost; no runtime derating, no spare cores.
 - Fully dynamic power and clocks; every chip idles below 1 W.
+- **HWTD schedules every unit independently (Francis, Dec 17; V1 since day one, never present it as new):** any unit can run its own work whenever the OS needs it (e.g. four E1080s and a Druid on unrelated jobs). For SoRT this means each die or core can serve different work. V1's narrower line still holds inside a die's audio block: "SoRT never arbitrates: its scheduling domain is the audio block, alone, always."
 - Nodes 04A, 06E, 14A-E and FOveros 2.0 are LOCKED. SoRT stays on 04A (V1); Klangkerne stays on 14A-E.
 - No page plans. Document only.
 - **Follow V1 (Francis, Dec 17):** "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile." Every proposal carries a V1 purpose check (round-1-proposals.md).

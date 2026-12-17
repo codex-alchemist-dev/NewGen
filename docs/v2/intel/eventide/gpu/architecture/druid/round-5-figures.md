@@ -82,7 +82,7 @@ Steps: HID poll 62.5 µs + direct input path 35 µs (2D Kanvas round 12) + game 
 |---|---|
 | Native, XeLL, Quick Scan | **13.8 ms** |
 | XeSS Quality, XeLL, Quick Scan | **10.7 ms** |
-| XeSS Quality + MFG ×2, interpolation (holds one base frame) | 18.2 ms |
+| XeSS Quality + MFG ×2, interpolation (holds one base frame) | 18.2 ms (superseded: 19.5 ms, see §J) |
 | XeSS Quality + MFG ×2, extrapolation (no held frame) | 12.0 ms |
 | Camera turn through the late-warp engine (display tile, KEPT) | **~0.7 ms** |
 | Reference: B390 laptop today (native 47.7 fps, one queued frame, 60 Hz LCD) | ~60 ms |
@@ -160,5 +160,38 @@ The 1440p column in §A is therefore good to about **−11% / +12%**. Pages shou
 | 15 W (~91 fps) | 27.1 W / 7.9 vs 16.8 W | **2.5 h** (2.3) | **3.1 h** (2.9) | **4.1 h** (3.9) | +6% |
 
 Bracketed figures are without power-cut. The gain grows with menu share: at 30% menus it roughly doubles.
+
+## J. Round 7: input-to-photon with Xe-MFG ×2, ×3 and ×4
+
+**Model.** Cyberpunk Ultra 1080p at 22 W, median band, XeSS Quality.
+- The base render is 6.13 ms and each generated frame costs 1.30 ms. Generated frames share the GPU, so one base interval = 6.13 + (N − 1) × 1.30 ms.
+- Fixed path: HID 62.5 µs + direct input 35 µs + CPU 4 ms + Quick Scan to mid-screen 0.42 ms + panel 0.1 ms = 4.61 ms.
+- **Interpolation** holds the newest real frame for one interval, so it adds a second interval. **Extrapolation** shows predicted frames after the real one and holds nothing.
+
+| Mode | Output | Interpolation | Extrapolation |
+|---|---|---|---|
+| ×2 | 269 fps | 19.5 ms | **12.0 ms** |
+| ×3 | 344 fps | 22.1 ms | **13.3 ms** |
+| ×4 | 399 fps | 24.7 ms | **14.6 ms** |
+| Camera turn via the late-warp engine, any mode | — | ~0.7 ms | ~0.7 ms |
+
+This replaces the ×2 interpolation figure in §D (18.2 ms), which left the generated frame's GPU time out of the render path. With extrapolation, every MFG mode stays under 15 ms, against ~60 ms for a B390 laptop today.
+
+## K. Round 7: quoted 1440p floor (e = 1.0)
+
+Per review, pages quote **1440p = 1080p × 0.562** as the floor. The §A 1440p column (×0.631) stays as the typical value.
+
+| 1440p floor, median band | 8 W | 15 W | 22 W |
+|---|---|---|---|
+| Lowest / median / highest of the 11 runs | 21 / 37 / 78 | 32 / 58 / 121 | 38 / 69 / 144 |
+
+## L. Round 7: battery life at a 30% menu share
+
+`python3 round5/round6.py 0.30`, output in `round5/battery30.txt`. Same assumptions as §I.
+
+| GPU power | 15% menus: 60 / 75 / 99 Wh | 30% menus: 60 / 75 / 99 Wh | Gain from power-cut (15% → 30%) |
+|---|---|---|---|
+| 8 W | 3.8 / 4.7 / 6.2 h | **4.2 / 5.2 / 6.9 h** | +4% → **+10%** |
+| 15 W | 2.5 / 3.1 / 4.1 h | **2.8 / 3.5 / 4.6 h** | +6% → **+13%** |
 
 Sources: Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.

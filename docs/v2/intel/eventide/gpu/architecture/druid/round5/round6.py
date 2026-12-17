@@ -31,7 +31,8 @@ for e in (0.6, 0.7, 0.8, 0.9, 1.0):
 
 print("\n3. BATTERY LIFE, gaming (hours). Druid power-cut in 2D menus and loading screens (residual 3.7 mW)")
 REST = {8: dict(cpu=4.0, display=3.0, zam=1.0, other=1.5), 15: dict(cpu=6.0, display=3.0, zam=1.6, other=1.5)}  # [A] W
-MENU = 0.15            # [A] share of session time in 2D menus and loading screens
+import sys
+MENU = float(sys.argv[1]) if len(sys.argv) > 1 else 0.15   # [A] share of session time in 2D menus and loading screens
 MENU_2DKR = 0.10       # [A] W, 2D Kanvas drawing the menu
 for W in (8, 15):
     rest = sum(REST[W].values())

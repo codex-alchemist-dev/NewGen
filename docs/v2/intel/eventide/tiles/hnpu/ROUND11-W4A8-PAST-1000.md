@@ -98,7 +98,7 @@ From the Druid V2 thread. Sources: `gpu/architecture/druid/round-5-figures.md` �
    - Adding uncore, fabric receive and L2 ring traffic gives about 2.2–3.7 W in total.
    - Recomputed for case C (HNPU 7 W + Druid 3 W over a 4.45 ms pass, plus 18.4 mJ of ZAM per pass at τ 5.3–5.9): **about 10.6–11.9 mJ per token, about 84–94 tok/J**. Case A is about 92–103 tok/J.
    - **C now costs almost no efficiency.** It no longer needs an energy-permitting mode. The no-3D rule still applies.
-   - Efficiency option: Druid at the 0.20 V floor runs at about 172 TOPS for about 1.0–1.7 W, about 0.65× the energy per op. C then lands at about 1,120–1,250 tok/s.
+   - Efficiency option: Druid at the 0.20 V floor runs at about 172 TOPS for about 1.0–1.7 W, about 0.65× the energy per op. Verify then takes about 3.9 ms, still under the 4.04 ms weight read, so C keeps the same **1,190–1,330 tok/s** at less power, about 90–100 tok/J. **Recommended: Druid's share runs at the 0.20 V floor by default.**
 4. **Sync.**
    - Druid's side is about 104 ns warm wake, or about 1.6 µs from a deep cut, plus sub-µs fabric hops.
    - The 60 µs was my inter-engine protocol. With in-fabric multicast and reduce, it is expected to fall to a few µs. That would add about 1% to C.

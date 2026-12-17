@@ -69,37 +69,64 @@ Items marked **[V1 CHANGE]** change a V1 spec and need Francis's explicit approv
 - At 201 MP, 16-bit: 402 MB per frame. At 10 GB/s raw link rate, that is 24.9 fps; at 80% protocol efficiency, 19.9 fps. V1's USB tunnel caps the same stream at 6.2 fps.
 - The 80% efficiency is an assumption to measure. Keep the USB tunnel as the fallback for cameras that do not carry TB5.
 
-**IP-8. Fibre-dock raw ingest for 201 MP at 30 fps or more. [V2 ADDITION; coordinator request, Dec 17]**
-- Raw stream at 201 MP, 30 fps:
-  - 16-bit packed: 402 MB × 30 = 12.1 GB/s = 96.5 Gbps. Above the 80 Gbps TB5 rate, so TB5 cannot carry it.
-  - 12-bit packed: 301.5 MB × 30 = 9.0 GB/s = 72.4 Gbps. Fits TB5 at 90% of its rate, with no room for protocol overhead.
-- Fibre-dock path (proposed): four fibre lanes at 32 Gbps each = 128 Gbps raw.
-  - 16-bit at 30 fps: 96.5 Gbps on 128 Gbps = 75% utilisation, with 25% headroom for protocol and framing.
-  - 12-bit at 30 fps: 72.4 Gbps = 57%.
-- The 32 Gbps per lane is an assumption to check against the dock fibre port design. The electrical side (SerDes, drivers, receiver) is not priced here.
-- Optical energy only, for scale: the approved FOveros modulator demo is 0.55 fJ/bit. At 96.5 Gbps that is 53 µW of modulator energy. It excludes the electrical side, so it is not a link power figure.
-- Cost: a fibre-dock port on the IPU tile edge, and the 16-bit or 12-bit choice is a product decision (12-bit packed is common for camera RAW output; 16-bit keeps V1's "16-bit RAW" line).
+**IP-8. Fibre-dock raw ingest, priced (round 2). [V2 ADDITION; PROPOSED]**
 
-**IP-4. Preview lane separate from the full-quality lane.**
-- A 1/4-scale ISP path feeds the live tethered preview. At 4K60 a frame is 16.7 ms; a two-frame pipeline gives about 33 ms. Proposed preview latency ≤ 40 ms.
-- The full-quality path keeps V1's "<85 ms for 24 MP".
-- Cost: one extra scaler path per lane group; no extra stage.
+Requirement: 201 MP, 16-bit or 12-bit packed RAW, 30 fps or more.
+- 16-bit: 402 MB × 30 = 12.06 GB/s = **96.5 Gbps**.
+- 12-bit packed: 301.5 MB × 30 = 9.05 GB/s = **72.4 Gbps**.
 
-**IP-5. Re-plan the on-die memory so the tile fits. [V1 CHANGE; needs Francis, since it moves area]**
-- Frame buffers become stripe-based. A stripe is 256 rows. For a 3:2 sensor at 201 MP (about 17,366 × 11,577 px), one stripe at 16 bits is 8.9 MB. Three stripes in flight (one per pipeline stage group) are about 27 MB.
-- Basis: 27 MB = 216 Mb. At 68 Mb/mm² that is 3.2 mm²; at the 3.5× fallback (about 26 Mb/mm²) it is 8.3 mm². The 256 MB figure becomes a 27 MB working set.
-- Models and LUTs (V1: "1 GB eSRAM") move to ZAM with a local cache. The local cache is a sizing item (suggested 64 MB) for the floorplan run. Not computed yet.
-- The 3:2 aspect is an assumption. The stripe figure changes with the sensor shape.
+**Lane rate chosen: one 200 Gb/s wavelength (16-QAM, comb-fed coherent receiver).**
+- Sourced: 200 Gb/s per wavelength is the silicon-ring rate in P4 (`docs/v2/intel/foveros-2/DECISIONS.md`), and the comb-fed coherent receiver with 16-QAM as primary format is N5 (same file). TECH-ROSTER row 7 gives 200 Gb/s per wavelength on the shared comb.
+- One wavelength carries both ingest cases: 96.5 Gbps is 48% of it, 72.4 Gbps is 36%. The 12-bit case leaves margin for the framing overhead.
+- Alternative kept for comparison: four 32 Gb/s wide-slow lanes (128 Gb/s). 96.5 Gbps is 75% of that. The ledger's 32 G column is the lower serialiser line, but it needs four receivers and a fan-out of about 350 per comb line (LEDGER.md).
 
-**IP-6. IPU hands off; BionzXR encodes. [V1 CHANGE: removes the second encoder]**
-- IPU stage 8 outputs ISP frames (RAW or processed) to BionzXR over the on-die 06E link. BionzXR does all H.265, VP9, AV1, AV2 and ProRes encode (its V1 job).
-- Removes the duplicate encoder in §3.4. Gains: one encoder owner; IPU stays ISP-only.
-- Cost: the IPU's own H.265/VP9 path (V1 "Hardware video encode") is retired. BionzXR must be awake for any IPU output that is encoded.
+**Energy per bit, from the FOveros 2.0 ledger (200 G column, `LEDGER.md`), at the ingest rate.**
 
-**IP-7. AI weights in ZAM, not on the IPU. [V1 CHANGE: moves the "burned into the on-die fabric" line]**
-- Per-camera lens and scene models are loaded from ZAM under the V1 ZAM/TME-MK protection. The IPU holds only the working set (IP-5).
-- Basis: the V1 page says models are updated "annually". Annual updates fit a store that can be replaced; they do not need on-die fabric.
-- Cost: ZAM read traffic on each scene-model load. Basis not yet computed.
+| Line | fJ/bit (ledger) | Ingest, 16-bit (96.5 Gbps) | Ingest, 12-bit (72.4 Gbps) |
+|---|---|---|---|
+| Laser variable (light tile, N7) | 1.4 | 0.14 mW | 0.10 mW |
+| Laser fixed overhead (2 combs × 0.4 W) | 0.8 at 1 Pbps | see comb row below | see comb row below |
+| IQ modulator drive (demo, driverless) | 0.55 | 0.05 mW | 0.04 mW |
+| LO share from the shared comb | 1.0 | 0.10 mW | 0.07 mW |
+| Front end (placeholder) | 0.4 | 0.04 mW | 0.03 mW |
+| Serialiser, deserialiser and clock | 2.4 | 0.23 mW | 0.17 mW |
+| Ring trim | 0.01 | ~0 | ~0 |
+
+Read as written, the photonic variable energy at 200 G is 5.7 fJ/bit (6.5 total less the 0.8 comb overhead). At ingest rate that is about **0.55 mW (16-bit) and 0.41 mW (12-bit)**. This is the figure a shared comb charges the ingest path.
+
+**Comb fixed overhead: the number that matters at ingest load.**
+- The ledger's 0.8 fJ/bit comb overhead is only small because it is spread over 1 Pbps. At ingest load it is the whole cost.
+- Dedicated comb (the dock has its own two active combs, one standby unpowered): 2 × 0.4 W = **0.8 W**, for both ingest cases, since the comb runs whether or not the link is full.
+- Upper bracket (both combs at full 1.3 W each, light included): **2.6 W**.
+- Shared comb (ingest takes one branch of the fabric comb, fan-out about 56 at 200 G): the fixed cost is already paid by the fabric; the ingest adds only the variable line above, about 0.5 mW.
+- Proposal: share the fabric comb for ingest. A dedicated dock comb costs 0.8 W for a 96.5 Gbps stream, which is 9% of the IPU's 8.5 W active budget on its own.
+
+**Serialiser unit check (must be settled before any total is quoted).**
+- The ledger lists the serialiser line as **0.4 + 0.3 = 0.7 fJ/bit at 32 G** and **1.0 + 0.5 = 1.5 at 112 G**, in fJ. Electrical SerDes in the sourced anchors is far larger: UCIe-A copper die-to-die at 0.25 pJ/bit; Intel OCI co-packaged 5 pJ/bit; CPO review 4.6–7 pJ/bit; pluggable about 15 pJ/bit (`V2-SCIENCE.md` rows 2 and 17).
+- A 1000× gap between these values indicates the serialiser line was written in pJ, not fJ. The totals (4.9 / 6.5 / 9.7) mix units if so.
+- Priced both ways below. The pJ reading is the one that matches the sourced anchors.
+
+**Ingest watts, both unit readings, at 200 G, one wavelength, shared comb.**
+
+| Case | 16-bit, 96.5 Gbps | 12-bit, 72.4 Gbps |
+|---|---|---|
+| Variable, ledger read as fJ throughout | 0.55 mW | 0.41 mW |
+| Variable, serialiser and front end read as pJ | 0.27 W | 0.20 W |
+| Comb overhead, dedicated 2 combs | 0.8 W | 0.8 W |
+| **Total, shared comb, pJ reading** | **0.27 W** | **0.20 W** |
+| **Total, dedicated combs, pJ reading** | **1.07 W** | **1.00 W** |
+| Total, dedicated combs, upper bracket (2.6 W) | 2.87 W | 2.80 W |
+
+Sanity check against sourced per-bit anchors at 96.5 Gbps: Intel OCI 5 pJ/bit gives 0.48 W; CPO 4.6–7 pJ/bit gives 0.44–0.68 W; pluggable 15 pJ/bit gives 1.45 W. The shared-comb pJ reading (0.27 W) sits under the OCI anchor, which matches a driverless modulator. The dedicated reading (1.07 W) sits between OCI and pluggable.
+
+**Camera-side transmitter is not priced.** The Tx on the dock or camera side is outside the IPU tile and needs its own ledger. Only the IPU-side receiver, serialiser, and comb share are priced here.
+
+**Fallback without the fibre dock:** the USB 3.2 tunnel (20 Gbps) stays as the non-TB5 path (6.2 fps at 201 MP, 16-bit). It has no fibre-dock cost.
+
+**Trade-offs to decide**
+- 200 G single wavelength (one receiver, fan-out 56, 0.27 W shared) vs four 32 G lanes (four receivers, fan-out 350, similar per-bit cost, more receiver area). Recommendation: 200 G, one wavelength.
+- Shared comb (0.27 W, needs fabric comb fan-out to be honoured) vs dedicated dock comb (1.07 W, simpler but costs 0.8 W standing).
+
 
 ## 5. Open questions for the coordinator (round 1)
 
@@ -109,6 +136,7 @@ Items marked **[V1 CHANGE]** change a V1 spec and need Francis's explicit approv
 4. Latency headline (§3.2). Pick one end-to-end figure for the headline and state which pipeline it covers.
 5. Scene AI cadence (§3.7, IP-2). Confirm two contexts vs every second frame.
 6. The "Lunar Lake / Meteor Lake era" wording: retired, per the 14A-E ruling. Confirm.
+7. (Round 2) Serialiser unit in the FOveros 2.0 ledger: fJ or pJ? This changes the ingest total by about 1000× on the serialiser line. Needs the ledger author.
 
 ## 6. Sources used this round
 

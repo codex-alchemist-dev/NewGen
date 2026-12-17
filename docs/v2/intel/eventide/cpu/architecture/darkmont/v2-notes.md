@@ -168,6 +168,20 @@ Not proposed (nothing here must exceed the 0.15 W budget): a larger ROB or wider
 - **Status.** Kept as the core's signature invention. Its polish is still in progress with the coordinator, so figures for buffer size, exit cost and power saving are working numbers, not measured.
 - **Open.** Buffer area on a 0.15 W core, unsized. Exit-mispredict cost per loop, unsized.
 
+### Hush Loop polish (Dec 17 2026, PROPOSED, working numbers)
+
+Status: docs only, PROPOSED. Nothing here is measured on Arctic Wolf.
+
+**1. Loop sizes (not measured here).** The requested profile (DynamoRIO, Intel SDE or gem5 on a browser JIT, a WebRTC or video-call path, and a video player) was not run in this session. What was checked: Intel SDE's download host answers, but the URL tried returned a non-binary page, so no SDE binary was obtained. DynamoRIO's GitHub releases return 403 from this container. gem5 sources are reachable, but building gem5 and capturing real browser traces is beyond this pass. A search for published loop-size distributions for JS and video workloads found no source with loop-size coverage numbers. The one JS paper checked (Musleh and Pai, 2015) reports no loop sizes. So the 128-, 256- and 512-µop coverage figures are open, and they remain the first measurement to run.
+
+**2. Bigger than single loops (proposal, sized estimates).** Options to hold whole loop nests and hot traces in the same buffer:
+- A: 256 µop buffer for single innermost loops (current spec). About 2.5 KB of µop storage at ~10 B per µop. Working figure only.
+- B: 512 µop buffer holding one loop nest of up to two levels. About 5 KB of µop storage. Costs more area and leakage, which must be checked against the 0.15 W budget.
+- C: 256 µop buffer plus a 4-entry trace tag table for hot straight-line traces that span a taken branch. About 2.5 KB plus about 64 B of tags. Replays a trace at the taken-branch boundary; a mispredict at a trace exit is the only cost.
+Option A keeps the buffer on the V1 detector's scale. B and C are not proposed as additions; they are alternatives for Francis to weigh. Sizes assume ~10 bytes per µop and are not taken from a design.
+
+**3. Front-end power share (published figure found, with a caveat).** Bose et al. (the LPX prototype), as quoted in Albonesi et al. (ISCA 2003, [isca03_1.pdf](https://www.csl.cornell.edu/~albonesi/research/papers/isca03_1.pdf)), state that the front end consumes "about 20% of the net chip system power and about 35% of each processor core." This is for a high-performance out-of-order core, not a 0.15 W efficiency core, so it is an upper bound for the front end's share on Arctic Wolf, not a substitute for a measured figure. No published front-end share for a low-power core was found. The 0.11–0.12 W front-end estimate could not be located in this file; it should be checked against its source before it is kept or dropped.
+
 ## Considered and not proposed
 
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost. Kept only for Lunar Eclipse and above.

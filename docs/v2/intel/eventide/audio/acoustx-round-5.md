@@ -2,6 +2,8 @@
 
 **Status: Proposed, round 5 (Dec 17 2026).** Nothing here is Kept. Francis decides. Every v1.2 call stays valid.
 
+> **Superseded figures (round 14 read-back):** X27's figures (Atom 405,500 vs Core 500 467,000; maximum 312,000) are superseded. The latest figures are Atom 393k vs Core 500 743k and a maximum of 303k (round 12). The rule itself (pin to the lowest tier) is unchanged.
+
 ## X25. Reverb-zone hints that learn from the trace
 
 - **V1.** "Parametric reverb-zone hints" are a listener-only feature in V1's matrix. V1 leaves the late tail to Klangkerne's FDN.

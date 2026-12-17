@@ -2,6 +2,8 @@
 
 **Status: Proposed, round 2 (Dec 17 2026).** Nothing here is Kept. Francis decides. Builds on round 1 ([sonoral.md](sonoral.md)) and on the SoRT thread's hardware (PR 476). The SoRT treelet cache (S5) and the ~85× route (R4) are **favoured by Francis, proposed**. Every number comes from [`tools/sonoral_model.py`](tools/sonoral_model.py) (output in [`tools/sonoral_model.out`](tools/sonoral_model.out)) unless it is quoted from V1 or SoRT. Model constants are estimates for 04A, with low / mid / high ranges.
 
+> **Superseded figures (round 14 read-back):** 85×, 522,000 paths and 5.6 mW are superseded by measured locality (round 5: 76×) and then SoRT rounds 4–5 (round 12: ~121×, 4.7 mW). The 3.0 ms Timewarp figure is corrected in round 3. Latest values are in [FIGURES.md](FIGURES.md).
+
 V1 purpose kept on every item: fixed-function acoustic ray tracing, one 2.67 ms deadline that "is never allowed to be late", "SoRT never arbitrates", "Seven resolvers. Zero shaders.", "feature-uniform and quantity-scaled".
 
 ## Headline figures (proposed)

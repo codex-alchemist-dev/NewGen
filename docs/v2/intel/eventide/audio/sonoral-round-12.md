@@ -43,7 +43,7 @@ On the S5 tiers, Horizon Tail is a minor term for early paths and a single-digit
 | Cost (estimate) | Value |
 |---|---|
 | Energy per portal hit | ~17 pJ |
-| 1% / 10% / 25% of 768k paths leaving the set | 0.05 / 0.50 / 1.24 mW |
+| 1% / 10% / 25% of 768k paths leaving the set (round-9 basis; ~3% lower at 743k) | 0.05 / 0.50 / 1.24 mW |
 | Traversal those paths no longer spend (budget freed for more paths) | ~1 / 11 / 27 mW |
 | Accumulator SRAM, 64 / 256 portals | 2.2 / 9.0 KB |
 | Silicon | one flag bit per primitive, one accumulator bank |

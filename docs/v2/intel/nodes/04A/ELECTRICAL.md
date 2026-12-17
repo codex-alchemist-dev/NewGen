@@ -190,7 +190,12 @@ The ratings are set by the clamps upstream of the cores, so a core never sees mo
 
 **How the ladder fits together.** The 48 V input is brought down to the intermediate rail, which the clamps hold at 1.4 V soft and 2.0 V hard. The per-island regulators step that down to each core rail. The 04A normal range, 0.25–0.5 V, contains the Vmin ladder (0.25, 0.30, 0.35 V) and the back-gate-compensated range above it. The 0.7 V emergency ceiling is an HWTD action, and the 1.0 V fused maximum is hardware, not software.
 
-**Open.** The 06E fused maximum (about 0.9 V) is an estimate and not characterised. The 5.0 V package survival figure has not been checked against the regulator's switching stress.
+**Conversion and protection (coordinator follow-up, same approval).**
+
+1. **First conversion stage, 48 V to the 1.4 V intermediate rail.** Placed on the board or at the package edge, upstream of the per-island regulators. This follows the 48 V-to-point-of-load converter precedent. The per-island regulators are downstream of it.
+2. **Per-island output clamp and disconnect at 1.0 V.** Each per-island regulator has an output clamp and a disconnect set at 1.0 V. If a regulator fails high, the clamp and disconnect stop it passing the 1.4 V intermediate rail to a core. The 1.0 V value matches the 04A hardware-fused absolute maximum.
+
+**Open.** The 06E fused maximum (about 0.9 V) is an estimate and not characterised. The 48 V converter's topology, efficiency and location are not sized. The clamp's response time against a fast overvoltage is not measured. The 5.0 V package survival figure has not been checked against the regulator's switching stress.
 
 ## Open items
 

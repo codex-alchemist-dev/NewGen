@@ -133,11 +133,11 @@ Proposed bank: **discrete modes up to f_s**, plus **cluster resonators spaced on
 
 ---
 
-## 5. Shared pose from the Vision/XR tile (new-pages pitch P3, PR 568)
+## 4. Shared pose from the Vision/XR tile (new-pages pitch P3, PR 568)
 
 **Answer: yes, Klangkerne can take its pose from the shared source, under three conditions. Klangkerne keeps its own fusion as the fallback for audio-only listening.**
 
-### 5a. Format: publish the predictor state, not a finished pose
+### 4a. Format: publish the predictor state, not a finished pose
 - P3 says each consumer "asks for the pose" at its own time: band scan time for the display, ear time for audio. Klangkerne needs that pose **per sample** (Stream profile, §1), at 48 kHz. A request-and-reply link per sample would add a round trip every 20.8 µs.
 - So the tile should **publish its predictor state**, and each consumer evaluates the prediction itself: θ(t) = θ₀ + ω·Δt + ½·α·Δt² (round 7 §1). Evaluating that on Klangkerne is a handful of MACs per sample.
 - **Proposed record, sent at every 8 kHz IMU update (48 B):**
@@ -152,13 +152,13 @@ Proposed bank: **discrete modes up to f_s**, plus **cluster resonators spaced on
 
 - Bandwidth: 48 B × 8 kHz ≈ **384 KB/s**, negligible on any package link.
 
-### 5b. Latency
-- The Stream profile's wired head turn to ear is ≈0.36 ms, with ≈0.17 ms in the pose stage (round 8 §1b). The shared path must not add to that.
-- **Condition 1:** the hop from the Vision/XR tile (06E, per P3) to Klangkerne (14A-E) must stay under about **10 µs**. Otherwise it adds ≥3% to the 0.36 ms figure. An on-package hop over FOveros 2.0 or the package fabric is expected to be well under this, but the figure belongs to the I/O and fabric threads.
+### 4b. Latency
+- The Stream profile's wired head turn to ear is ≈0.36 ms, with ≈0.17 ms in the pose stage (§1b). The shared path must not add to that.
+- **Condition 1:** the hop from the Vision/XR tile (06E, per P3) to Klangkerne (14A-E) must stay under about **10 µs**. Otherwise it adds ≥3% to the 0.36 ms figure. Thread Director V2 round 3 (PR 525, `technology/thread-director/v2-notes.md`) sources a fabric hop at **≤10 ns**, so the condition holds with about 1,000× margin (coordinator, Dec 17). The Vision/XR tile itself is still only a pitch.
 - **Condition 2:** both tiles must stamp time on one shared timebase. Klangkerne is the system audio clock master (K12), so the timestamp must convert exactly to sample time. A common package time counter that both tiles read is enough.
 - **Condition 3:** the IMU stream must reach the Vision/XR tile as directly as it reaches Klangkerne today: isochronous and not batched. P3's own "What has to come true" already lists this.
 
-### 5c. When Klangkerne uses which source (HWTD decides)
+### 4c. When Klangkerne uses which source (HWTD decides)
 | Case | Pose source | Why |
 |---|---|---|
 | XR headset or XR window (picture and sound turn together) | **Shared P3 state** | One estimate, so picture and sound cannot disagree |
@@ -168,13 +168,13 @@ Proposed bank: **discrete modes up to f_s**, plus **cluster resonators spaced on
 - Both sources run **the same predictor** (round 7: constant acceleration, 4 ms slope window, horizon cap on abrupt stops). So a handover between them is seamless: it happens at a pose-sample boundary, and the two estimates agree to well under 0.001°.
 - **Tier-Invariant mode (§2):** pose is user input and lies outside the determinism boundary in either case.
 
-### 5d. Cost
+### 4d. Cost
 - Taking the shared state: an 8 kHz record reader plus per-sample evaluation, ≈0.01 mW. Klangkerne's own fusion powers down while the shared state is used, saving ≈0.02 mW.
 - No change to V1. Pose tracking is a V2 addition on both sides.
 
 ---
 
-## 4. Roll-up of this round
+## 5. Roll-up of this round
 
 | Item | Power | Area | Latency |
 |---|---|---|---|
@@ -182,4 +182,4 @@ Proposed bank: **discrete modes up to f_s**, plus **cluster resonators spaced on
 | Tier-Invariant: K15 fixed point + ordered sum | ≈+0.01 mW | 0 | 0 added block latency |
 | K19 Tiefton Deep Bank (256, multirate) | ≈0.11 mW per zone and listener (V1 line 0.9 mW) | ~1.5 KB per zone | 0 (filter delay hidden in path delay) |
 
-Questions for the coordinator: (0) §5 asks the I/O/fabric owner to confirm the Vision/XR-to-Klangkerne hop is under 10 µs. (1) Sonoral must agree to the fixed IR swap point in Tier-Invariant mode (§2c). (2) The Stream profile names a new fixed-function lane inside V1's Hallraum power domain. Does this need Francis, or is it a detail?
+Questions for the coordinator: (0) answered: hop ≤10 ns per PR 525 (§4b). (1) Sonoral must agree to the fixed IR swap point in Tier-Invariant mode (§2c). (2) The Stream profile names a new fixed-function lane inside V1's Hallraum power domain. Does this need Francis, or is it a detail?

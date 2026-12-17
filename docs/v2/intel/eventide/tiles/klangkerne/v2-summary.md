@@ -1,4 +1,4 @@
-# Klangkerne V2 · Summary for review (rounds 1–13, joint power table, control surface; self-audited Dec 17 2026)
+# Klangkerne V2 · Summary for review (rounds 1–14, joint power table, control surface; self-audited Dec 17 2026)
 
 Status: **every item here is Proposed.** Nothing is kept until Francis decides. This file only gathers what rounds 1–13 already contain, with figures and where to find them. It is not a page plan. Each figure's basis, cost and "must come true" are in the round named.
 
@@ -56,6 +56,7 @@ Status: **every item here is Proposed.** Nothing is kept until Francis decides. 
 | H1–H5 | Headphone side | load sensing, impedance fingerprint, adaptive drive, output impedance, load-aware Hallraum | 4 |
 | — | Stream profile / Stream Lane | per-sample head-tracked path inside V1's Hallraum domain (**item on Francis's morning list**) | 8 |
 | — | Tier-Invariant support | K15 fixed point, source-ID-order sum, Sonoral D4 fixed swap point (lowest tier Atom with T7 + T8: K = 1 to ≈197k paths, K = 2 to the 303k maximum) | 8, 10 |
+| — | Horizon Tail (Klangkerne side) | far-zone tails from Sonoral's G_b and t₀: shared ZAM delay lines, RT60-clustered FDN banks, ≈3.5 mW at 64 zones × 4 listeners | 14 |
 | — | Control surface | user / title / HWTD-only controls mapped onto V1's Sonica groups | control-surface.md |
 
 ## 3. For Francis (gathered from the rounds and the coordinator's notes)

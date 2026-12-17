@@ -1,4 +1,4 @@
-# Eventide families: overview (round 1, PROPOSED)
+# Eventide families: overview (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Content only. Product voice. Page planning belongs to Francis.
 
@@ -59,7 +59,11 @@ Source: `scripts/eventide-sku-model.js` TIER_TABLE, read as-is. Several cells di
 1. Atom and Atom Ultra: ZAM present or absent (V1 text vs V1 SKU pages). Blocks every Atom memory line.
 2. Director core counts for Core 500, Core i500, Core Ultra 500, Core Xeon X7 and the Atom Ultra line.
 3. LP Island L3 for the 06E families (V1 8 MB, not decided).
-4. Corrections to family stats, once Francis rules on the SKU model: Core 500 core count, Atom Ultra P7 core count, Core Ultra E1080 scope.
+4. Corrections to family stats, once Francis rules on the SKU model: Core 500 core count and Atom Ultra P7 core count. (Core Ultra E1080 scope is superseded: Francis directed an Elementalist on every Core Ultra part, Dec 17.)
+
+## Round 2
+
+Per-family power, area and performance from the merged tile rounds: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md). Druid can shut off when there is no 3D work (Francis, Dec 17). No figure assumes an awake Druid. Core Ultra now carries an Elementalist on every part, with Druid on HK and HX only (Dec 17).
 
 ---
 Round 1, Dec 17 2026. Docs only, branch `claude/project-thread-9p2vgj`, draft PR into `v2-docs`.

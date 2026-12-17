@@ -1,4 +1,4 @@
-# Core i500: V2 content (round 1, PROPOSED)
+# Core i500: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Product voice. Content only.
 
@@ -33,3 +33,13 @@ From `scripts/generate-eventide-family-pages.js` (CoreI500).
 
 - Director core count for this family.
 - Whether the Core i500 NPU stays disabled in V2 (V1 says "No NPU — HNPU and LPNPU both disabled").
+
+## Round 2: figures from the tile V2 rounds (PROPOSED)
+
+Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
+- Graphics: Arc Druid D310–D390 only (no Elementalist, V1), off whenever there is no 3D work (Francis, Dec 17). The desktop runs on 2D Kanvas.
+- AI: no HNPU or LPNPU (V1). GNA stays (0.5 TOPS at 45 mW, proposed). Open: which NPU runs the PSM tile's TDT on i500.
+- Media and camera: MFX decode on every part. IPU 32–64 MP. No BionzXR.
+- Audio: two SoRT dies, 1.04 M ray paths per block, 758 mW combined peak.
+- Memory: DDR6, no ZAM (V1). Kache latency 9 ns (V1).
+- Open: the HX suffix means "higher end GPU" in V1, but i500 has no Elementalist.

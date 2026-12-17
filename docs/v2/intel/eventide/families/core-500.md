@@ -1,4 +1,4 @@
-# Core 500: V2 content (round 1, PROPOSED)
+# Core 500: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Product voice. Content only.
 
@@ -34,3 +34,13 @@ V1 conflict: the stat "2 Cores present" disagrees with the tier table (C3 has 4 
 - Core 500 core count in the family stat (V1 "2 Cores present").
 - Director core count for this family.
 - LP Island L3 in V2.
+
+## Round 2: figures from the tile V2 rounds (PROPOSED)
+
+Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
+- Graphics: Arc Druid D310–D390 only, and off whenever there is no 3D work (Francis, Dec 17). The desktop runs on 2D Kanvas, 1-core class: under 1 W in every measured case, 0.68 Wh for an 8-hour 4K desktop day, 6.0 ms typing input-to-photon at 120 Hz.
+- Fanless point, with numbers: the always-on idle ledger is about 0.23 W before ZAM and Kache retention, inside the 1 W rule.
+- AI: LPNPU 88 TOPS at about 63 TOPS/W, standby under 50 mW. HNPU low configuration (24–48 in the SKU model). GNA 0.5 TOPS at 45 mW.
+- Media: MFX AV1 8K120 decode at 1.0 W (0.25 nJ/px). No BionzXR and no IPU (V1).
+- Audio: one SoRT die. 522,000 ray paths per block (about 85× V1) at V1's 412 mW combined peak.
+- Memory: ZAM 32–72 GB (V1 SKU pages) on two stacks. Bandwidth about 10.5 TB/s vs V1 "5–6 TB/s" is open. Kache latency 12 ns (V1).

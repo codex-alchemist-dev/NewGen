@@ -1,0 +1,71 @@
+# Klangkerne V2 · Summary for review (rounds 1–13, Dec 17 2026)
+
+Status: **every item here is Proposed.** Nothing is kept until Francis decides. This file only gathers what rounds 1–13 already contain, with figures and where to find them. It is not a page plan. Each figure's basis, cost and "must come true" are in the round named.
+
+## 1. Spec sheet: V1 against V2 proposed
+
+| Spec | V1 (quoted) | V2 proposed | Round |
+|---|---|---|---|
+| Dynamic range | "125 dB" A-weighted | ≥130 dB unweighted (≈132 dB(A)) at every volume step; design point ≈135.6 dB; 140 dB moonshot from −10 dB volume down | 3, 4 |
+| …across temperature | — | ≥134.3 dB design point at 125 °C, ≈137 dB at −55 °C; 130 dB held everywhere | 13 |
+| THD+N, 1 kHz | "<0.005% @ 1 kHz, −3 dBFS" | ≤−120 dB (0.0001%) | 5 |
+| THD+N, 20 kHz | — | ≤−105 dB | 5 |
+| Crosstalk | — | balanced ≤−130 dB; single-ended at the jack ≤−110 dB | 5 |
+| Headphone drive | "200mW @ 32Ω" | 200 mW @ 32 Ω balanced (S-Master Drive, class-G); adaptive 8–600 Ω | 2, 4 |
+| Headphone output impedance | (line out "<100Ω") | <0.1 Ω, or a chosen virtual value | 4 |
+| Inputs | input channels named, no spec | 8 digital mics; headset ADC ≥100 dB(A); line-in ≥120 dB(A), 125 stretch | 12 |
+| Monitoring round trip | — | ≈0.25 ms | 12 |
+| Head turn to ear, wired | (V1 raw 2.9 ms; full RT 6.5 ms) | ≈0.36 ms physical (Stream profile); ≈0 perceived (prediction error <0.001°) | 6, 7, 8 |
+| Head turn to ear, Wi-Fi headset | — | ≈4–6 ms physical; ≈0.1° error | 6 |
+| Sample-rate conversion | — | ≤−150 dB hardware ASRC, fixed point (Tier-Invariant) | 3, 8 |
+| Native formats | "44.1kHz–384kHz/8–32-bit" | + native DSD, bit-perfect 384 kHz path | 3 |
+| Tiefton | "up to 48 modes", "48 biquad resonators", 0.9 mW | 48 discrete modes kept + cluster resonators; bank 128 (256 live rooms); ≈0.11 mW at 3 kHz multirate | 8 |
+| Power: full acoustic / raw / idle | 412 / 31 / 1.8 mW | unchanged as V1 states; adds Trickle playback ≈1.2–1.3 mW on headphones (≈16 mW on speakers, transducer-dominated) | 10, 11 |
+| Wake, Trickle → raw | — | ≈2–5 µs; full spatial <0.2 ms | 11 |
+| Reliability | — | twin audio PLL, N+1 pump, ECC on coefficients; ≤0.1 FIT planning share | 13 |
+
+## 2. Proposals, one line each
+
+| ID | Name | One line | Round |
+|---|---|---|---|
+| K1 | Klang Cores | the DSP grid as 8 identical, separately gated audio cores on every SKU | 1 |
+| K2 | Deadline scheduling | HWTD schedules audio jobs earliest-deadline-first (detail of V1 HWTD) | 1 |
+| K3 | Micro-block raw path | raw path in small blocks, matching V1's 1.0 ms mixer figure | 1, 2 |
+| K4 | Partitioned convolution | zero-delay partitioned convolution; HRTF folded into the IR; frequency-domain mix | 1, 3 |
+| K5 | Echo reference tap | sample-aligned reference for the GNA echo canceller | 1 |
+| K6 | Speaker Guard | excursion and thermal protection for built-in speakers | 1 |
+| K7 | Sweet Spot Follow | head-tracked crosstalk cancellation on speakers | 1 |
+| K8 | Room Fit | Tiefton fitted to the real room from a measurement | 1 |
+| K9 | Haptics | **flagged: may change the tile's point; recommend parking** | 1 |
+| K10 | S-Master Drive | fully digital output stage, class-G pump, capacitive feedback | 1–4 |
+| K11 | Full object counts | Atmos/DTS:X at full object counts | 1 |
+| K12 | Audio clock master | one audio clock for the system; inputs and outputs on it | 1, 12 |
+| K13 | Tiefton Live | event-driven modal re-solve on geometry changes | 1, 8 |
+| K14 | Native DSD, bit-perfect | DSD and bit-perfect 384 kHz to the output | 3 |
+| K15 | Hardware ASRC | ≤−150 dB ASRC that also applies SoRT's Doppler | 3, 8 |
+| K16 | Late HOA rotation | rotates SoRT's 7th-order field at output (Sonoral "Acoustic Timewarp") | 5 |
+| K17 | Ear Fit | laptop speakers and bud mics refine V1's photogrammetry HRTF delta | 7 |
+| K18 | Level-True Listening | true eardrum SPL: ISO 226 loudness compensation, H.870 dose meter | 7 |
+| K19 | Tiefton Deep Bank | discrete modes below Schroeder + cluster resonators to 300 Hz | 8 |
+| K20 | Phantom Bass | missing-fundamental bass on small speakers; modal path has no IMD | 9 |
+| K21 | Hearing Fit | calibrated hearing test + Media Assist; **hearing-aid mode flagged for Francis** | 9 |
+| K22 | Trickle Playback | playback state below V1 raw mode, chosen by HWTD from what is addressed | 10, 11 |
+| K23 | Core-grain power-cut | V1 power-cut applied inside the tile; leakage 1.8 → ≈0.5 mW in Trickle | 11 |
+| K24 | Capture path | mics, headset ADC, 120 dB line-in, ≈0.25 ms monitoring | 12 |
+| H1–H5 | Headphone side | load sensing, impedance fingerprint, adaptive drive, output impedance, load-aware Hallraum | 4 |
+| — | Stream profile / Stream Lane | per-sample head-tracked path inside V1's Hallraum domain (**item on Francis's morning list**) | 8 |
+| — | Tier-Invariant support | K15 fixed point, source-ID-order sum, Sonoral D4 fixed swap point | 8, 10 |
+
+## 3. For Francis (gathered from the rounds and the coordinator's notes)
+- Q1: bond naming ("Foveros 2.0 hybrid bond · ASSI 2.0" in V1 tile text against "FOveros 2.0" in the hub). His naming call. Not a typo claim.
+- Q7: whether the micro-step electrical features apply to 14A-E (nodes locked, nothing proposed).
+- K9 haptics: park or keep.
+- K21 hearing-aid mode (medical device).
+- Stream Lane (item, not a decision).
+- Q12: hardware mic-mute and indicator (costs area; zero-cost security rule).
+- V1 conflicts #1–19 (v1-conflicts.md), especially #13 (analog on 14A-E) and #19 (Tiefton 48 modes against the 140–220 Hz blend).
+
+## 4. Corrections made along the way (so nobody reads an old figure)
+- Round 3 feedback power was wrong (it ignored V²/R). Round 4 §4b fixed it with capacitive feedback.
+- Round 1 K13 said 48 modes reach 200 Hz. They reach about 140 Hz in 100 m³ (round 8).
+- The round 11 memory-retention wording is now cited from Druid round-3-figures.md D15. The deep cut is HWTD's choice.

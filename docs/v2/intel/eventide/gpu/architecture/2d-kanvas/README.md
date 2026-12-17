@@ -30,6 +30,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-12.md](round-12.md) | Round 12: fair baselines (Druid cut per frame, V1 2DKR, every unit gated by HWTD); desktop day and page load redone; sub-1 ms typing waterfall at 1,000 Hz (script: round-12-calc.py) |
 | [round-13.md](round-13.md) | Round 13: speculative echo (measured 98–99.8% right), Event Scan/D25 typing 0.14 ms, retained 0.26 mW, page load 26×, burst gating 16× (scripts round-13-*.py) |
 | [round-14.md](round-14.md) | Round 14: hour of 4K YouTube in a window (zero-copy video plane, vs Druid and MPO, Kache decode ring), scroll energy per screen at 1,000 Hz (corrects round 6), Exposé and snap animations, echo correctness at 240 Hz (flagged pairs: 0 errors measured), glyph-miss service vs frame budget, 0.26 mW retention derivation (scripts: round-14-calc.py, round-14-echo-flags.py) |
+| [round-15.md](round-15.md) | Round 15: scroll, Exposé and Snap as Display planes (tall Kache surface, per-band origin, MIP scaler), sticky/fixed planes (11 of 16), blend-cost reconciliation, Block Max sideband (script: round-15-calc.py) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

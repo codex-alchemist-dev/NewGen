@@ -1,4 +1,4 @@
-# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–14
+# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–15
 
 Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–14; details and scripts are in the round files.
 
@@ -86,6 +86,7 @@ V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes 
 - **Video in a window (round 14).** One hour of 4K60 YouTube in a 2560 × 1440 window, zero-copy video plane: **17 mWh vs Druid compose 81 mWh (4.9×)**, and 1.8× against Druid plus Display-plane overlay (MPO). With MFX decoding into a Kache ring: **6.1 mWh, 11.5× vs Druid, 3.2× vs MPO**.
 - **Scrolling (round 14).** Per 4K screen scrolled: **80 mJ at 1,000 Hz, 9.6 mJ at 120 Hz**, 14× under Druid. Every pixel moves, so the whole screen is recomposed each frame; this corrects round 6's 0.9 mW strip-only figure. A 4K 1,000 Hz scroll fills one Kanvas Core.
 - **Window animations (round 14).** Exposé with 8 windows: 71 mJ at 1,000 Hz, 9.0 mJ at 120 Hz (10–11×). Window snap: 40 / 4.9 mJ (12×). Animation curves run in hardware (K7).
+- **Scroll and window animation as Display planes (round 15).** 2DKR keeps the scrolled layer as a tall Kache surface; Display reads it at a moving origin per band, so 2DKR only rasterises the revealed strip: **0.35 mW of its own at 1,000 Hz** (round 6's strip figure is right for 2DKR's share). The system still reads and sends every pixel: per 4K screen scrolled at 1,000 Hz **44.8 mJ** (5:1) or **10.1 mJ** at the measured 52.7:1, vs round 14's 80. Exposé 37.9 / 8.3 mJ, Snap 27.1 / 5.5 mJ. Gains assume Display's 0.5 pJ blend; at 2DKR's 5.6 pJ they shrink to 1.0–1.9× (open, X7). With planes, Druid + plane is within 1.0–1.8× of 2DKR + plane on scroll. Block Max sideband for Display accepted (X8): 64 KB per 16K plane from codec metadata.
 
 ## 7. Latency (chip side, ms; 1 kHz poll, OS 0.3, app 1.0)
 

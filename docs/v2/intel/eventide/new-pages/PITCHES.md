@@ -142,7 +142,7 @@ Round 3 sources: Display `tiles/display/README.md` D13, D15, D16, D21–D23, D25
   - D16 Lane Ladder: the link powers ×1, ×4, ×16 or ×48 lanes to match the damage. Static: 0 lanes. Typing: ×1.
   - D19 Zone Hints: the display tile hands XCD-LED's Meridian controller the peak level of each damaged zone. In an example with 2% of zones at peak, backlight power is about 93% lower than driving every zone at peak.
   - Power by scenario, 16K-class panel (Display power table):
-    - Static desktop: a static screen is in Deep standby (coordinator ruling, follows V1). The display tile is power-cut, so the whole display path is the panel's ≈ 41 µW (TCON Deep 40 µW + 0.94 µW hold). The Hot window, ≈ 9.7 mW, applies only for a short time after input. (Display round 6–7; replaces the earlier 1.7 mW Hot / 51 µW Deep.)
+    - Static desktop: a static screen is in Deep standby (coordinator ruling, follows V1). The display tile is power-cut, so the whole display path is the panel's ≈ 41 µW (TCON Deep 40 µW + 0.94 µW hold). The Hot window applies only for a short time after input (0.5 s by default, 0.25–2 s set by HWTD): ≈ 4.3 mW with Display's proposed default, Hot ×1 with an L0p-style ramp (one lane ready, three lanes warm). Display's first version, with the link held at ×4, was ≈ 9.7 mW. (Display round 6–7; replaces the earlier 1.7 mW Hot / 51 µW Deep.)
     - Typing: about 6 mW of link power on one lane.
     - 24 Hz video in a quarter of the screen: about 60 mW of link power.
     - Scrolling: about 1.45 W of link power.
@@ -420,9 +420,14 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - XMX5 paged FP4 KV path. KEPT.
 
 **New technologies, with figures (PROPOSED)**
-- Against the kept XMX5 paged FP4 path: 2.05×, from 732 to 1,500 tok/s for an 8B model at 128k context (round 18, accepted as proposed).
+- Where the long-context figure comes from: 2.05×, from 732 to 1,500 tok/s for an 8B model at 128k context, against the kept XMX5 paged FP4 path (GPU side, X9). This is the overnight research run C1 (missing-tiles round 18, `c1_rerun.py`, commit 41a47de on a research branch). It is research, not a merged V2 thread figure. The coordinator accepted it as a pitch figure in round 1. The same run found that moving all of the KV cache into Kache is a loss on X9 at 10 TB/s (0.47×), so placement has to be bandwidth-balanced.
+- Merged V2 figures (HNPU V2 rounds 5–7, PRs 590, 598, 611, PROPOSED), Llama 3.1 8B on the HNPU:
+  - Decode, grounded: about 665–745 tok/s at W4A8. That is speculative decoding at an acceptance length of 5.3–5.9, with an assumed 5–15% loss for W4A8.
+  - Decode, stretch: about 2,000 tok/s at W2A8 with 2:4 sparsity, EAGLE heads matched to the shipped model and an HWTD-adaptive draft tree. HNPU calls this its least certain figure.
+  - Time to first token, 4,096-token prompt: about 0.57 s at W4A8, down to about 0.24 s at W2A8 with 2:4.
+  - 70B on X9: decode through ZAM's Z4 In-Stack Decode (about 2,500 tok/s rated, ZAM round 3), with the HNPU doing prefill. The HNPU alone is compute-bound on 70B, at about 390–445 tok/s with a 4 TB/s port.
 - Trade-off: keeping all of the KV cache in Kache only wins if Kache bandwidth reaches about 24 TB/s. V1 gives no Kache bandwidth, so that number is open.
-- Area: 1 to 3 mm² (research estimate). To size.
+- Area: the LLM engine additions on the HNPU are about 0.35–0.6 mm² on 04A, 5–8% of a 7.1 mm² tile (HNPU round 7). They are 2:4 sparsity decode, ZAM and Kache read ports, and draft-tree control. The W4A8/W2A8 MACs replace the INT4/INT2 datapath in place. This replaces the round 1 research estimate of 1–3 mm².
 
 **What has to come true**
 - Kache Kore reaches about 24 TB/s to the GPU and NPU tiles. V1 gives no Kache bandwidth, so this is the deciding number. Below it, the kept XMX5 paged path through ZAM stays the better route.

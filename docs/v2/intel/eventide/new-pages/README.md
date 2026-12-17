@@ -36,7 +36,8 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 7. **Efficiency deepened (own pick):** E2 now uses ZAM V2 rounds 2–4 (idle 2.2–45 mW by SKU, replacing the 6.4 W early estimate). E3 now uses Thread Director round 4 (root 0.04–0.3 mW idle, replacing 50–100 mW). New E4 static-screen ledger: the chip side draws about 2.5–46 mW with a still page (static display path ≈ 41 µW after Display round 6–7), so panel watts decide the hours.
 8. **Sensor hub and DLB (own pick):** the sensor hub gets a ≤ 0.5 mW always-on budget against MediaTek TINY precedent (under 1 mW, halved in 2015). DLB gets the ISCA 2024 findings (host enqueue cost; AccDirect −10% host CPU power, +14–50% throughput) as the case for placing DLB in HWTD. Intel publishes no absolute DLB rate, so it stays to size.
 9. **HEADLINES.md added (coordinator ask):** one sheet with the strongest claim per pitch, its latest merged figure, source PR and what has to come true. Display round 6–7 figures folded in: static display path ≈ 41 µW (tile power-cut) and D40 Quick Scan fences.
-10. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
+10. **Reconciliations (coordinator):** (a) The LLM row and pitch 8 now lead with HNPU rounds 5–7 (PRs 590, 598, 611). The 1,500 tok/s / 2.05× long-context figure is kept as research, with its origin named (overnight run C1, missing-tiles round 18, commit 41a47de). The pitch area now uses HNPU round 7 (0.35–0.6 mm²). (b) The Hot window uses Display's proposed default Hot ×1, ≈ 4.3 mW. The 9.7 mW was Display's first ×4 version. Display's own power-table note still says ≈ 9.7 mW (flagged to coordinator).
+11. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 
 ## Round 3 changes
 

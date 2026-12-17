@@ -34,6 +34,13 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
   - **Against V1.** V1 Solar Eclipse has neither APX nor AVX10. Its page lists AVX-512, AMX, VNNI2, TSX-NI, CET, ENQCMD and CLDEMOTE. Its SKU pages list AVX2, AVX-512 (UHP and DP only), AMX-Tile, AMX-INT8, AMX-BF16, AES-NI and SHA-NI.
   - **Change from V1.** V1 has AVX-512 on UHP and DP only. This baseline extends 512-bit vectors to every core, so the Venusmont and Darkmont pages are affected too.
   - **Where 512-bit lives.** Full-width 512-bit datapaths sit on the penumbra lanes. Steering sends vector ops there, since they are rarely on the critical path. Umbra stays scalar and integer, with its small hot register file.
+- **Highlight: fine-grain steps for turbo headroom (decided at node level for 04A and 06E, Francis, Dec 16 and Dec 17).** The core's turbo comes from three finer grains on the 04A per-island regulators and PLL:
+  - **Voltage steps of about 1–2 mV.** At the 0.25 V floor, that is about 0.4–0.8% of supply. Island ripple is held to 2 mV peak by interleaved phases and on-die decap, so the steps are not masked.
+  - **Current budgets of about 10 mA per island,** allotted by HWTD. This is a power-budget grain, separate from the voltage grain.
+  - **Clock steps of about 1 MHz** from a fractional-N digital PLL, glitch-free with zero stall cycles. Confirmed by Francis, Dec 17. The Lunar Lake 16.67 MHz step is the reference point.
+  - **Framing.** Watts saved at these steps become clock under the power limit, so the gain appears as burst or sustained frequency inside the same envelope. HWTD packs the budget exactly.
+  - **Open.** Ripple, regulator settling at 1–2 mV steps, PLL retune settling for 1 MHz steps, and the 10 mA budget's accuracy under ageing are not measured. The turbo gain is not quantified.
+  - **Cost.** Regulator and PLL control logic only; nothing is added to the compute path. Area and power are not sized.
 - **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
 ## Proposed: timing and power (awaiting coordinator physics check)

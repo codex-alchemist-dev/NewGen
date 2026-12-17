@@ -757,6 +757,35 @@ Ambient-matched brightness is common practice. The light term here comes from th
 - 2D Kanvas's rejection of row shifts inside the IGZO hold is agreed: analog copies drift.
 - Needs the panel maker, like D13 and D14.
 
+## 3j. Round 10: one panel drive figure, agreed basis with 2D Kanvas (PROPOSED)
+
+**Where the two figures came from.**
+- 2D Kanvas's "about 50 µJ per 4K frame" is round 2's 1 pJ per subpixel write × 6 writes per pixel at 3840 × 2160.
+- Round 8's 829 µJ is 15 pJ × 6 writes at 3840 × 2400.
+- Round 8 retired the 1 pJ figure, so the gap is the write energy: about 15×.
+
+**Agreed basis (proposed to 2D Kanvas through the coordinator).**
+- **Writes = damaged pixels × subpixels actually driven.** Only blocks in the damage set are written (D1/D15). Undamaged pixels cost nothing.
+- **Subpixels per pixel:**
+  - SDR content: 3. White comes from the RGB layer (P8), and the MCY shutters stay parked.
+  - Wide-gamut or HDR content that uses both layers: 6.
+- **Energy per write:** 15 pJ on the route (P5) and 50 pJ as the baseline. The 1 pJ figure is retired everywhere.
+- A scroll damages every pixel, so a scrolled frame is a full frame on this basis.
+
+| Panel | Writes per pixel | Full frame at 15 pJ | Full frame at 50 pJ | Scroll at 1 kHz, 15 pJ |
+|---|---|---|---|---|
+| 4K 3840 × 2160 | 3 (SDR) | 373 µJ | 1,244 µJ | 0.37 W |
+| 4K 3840 × 2160 | 6 | 747 µJ | 2,488 µJ | 0.75 W |
+| 4K laptop 3840 × 2400 | 3 (SDR) | 415 µJ | 1,382 µJ | 0.41 W |
+| 16K 15360 × 9600 | 3 (SDR) | 6.64 mJ | 22.1 mJ | 6.6 W |
+| 16K 15360 × 9600 | 6 | 13.3 mJ | 44.2 mJ | 13.3 W |
+
+**Recommended single figure for cross-tile use:** a 4K SDR full frame costs 373 µJ (15 pJ × 3 writes × 3840 × 2160), scaled by the damaged fraction.
+
+**What this changes:**
+- Round 8 section L used 6 writes per pixel for SDR office work and video. On the SDR basis, its refresh terms halve, so the section L totals are conservative.
+- D45 Panel Scroll Store, at 4K and a 1 kHz scroll on the SDR basis: the display path falls from 747 mW to 483 mW, a 1.55× gain. That replaces the 1.29× figure, which used 6 writes.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.

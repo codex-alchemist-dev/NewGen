@@ -12,3 +12,63 @@ Each has a recommendation. None is decided.
 - **Q8. Druid bursts.** Elementalist has GPU V8 HyperBOOST. **Recommend** no V8 on Druid: 06E is built for moderate clocks, and HWTD hands burst work to Elementalist where both exist. On Druid-only parts, normal turbo to the V1 peak.
 - **Q9. False "firsts".** RTU4 "first time in Intel's lineup" and "none at this tier" are false (v1-conflicts.md B1–B3). **Recommend** reframing RTU4 around quality-per-watt and area-light sampling, which stay true.
 - **Q10. PPW claim.** V1's +58% vs B390 looks understated against V1's own shader count and clock (v1-conflicts.md B5). Needs the coordinator's physics check before V2 sets a number.
+
+---
+
+# Round 1 challenges (Lumen, relayed by the coordinator, Dec 17)
+
+Answers below give numbers where they could be derived and say **unsized** where they could not. Arithmetic marked "mine" is for the coordinator to check.
+
+## D1. L2 area (coordinator's math, recorded)
+- 16 MB = 134 Mbit × 0.010 µm²/bit = 1.34 mm² of cells. ×1.5 for periphery ≈ 2.0 mm². The ~3 mm² estimate holds with margin.
+- The signature cell is SRAM on the 0.45 V dynamic rail, so it needs no refresh.
+
+## D2. Idle-lane run length vs gating break-even
+- **Break-even (Warped Gates, GTX 480 model):** 14 cycles (9 to 24 explored); 3-cycle wake; 5-cycle idle-detect window.
+- **What their data says:** at the instruction-type level most idle periods are only a few cycles. With conventional gating, 83.4% of idle periods were shorter than the detect window and only 6.5% paid back. Gating-aware issue (GATES) raised that to 18.9%, and Blackout (a forced minimum sleep) to 45.7% (hotspot benchmark, their Fig. 3).
+- **Lane groups are different from unit types.** A lane group left empty by a partially filled wave (triangle-edge quads, helper lanes, tail waves, divergent branches) stays empty for that wave's whole life, usually hundreds of cycles or more. But an XVE interleaves up to 16 resident waves, so a lane group can sleep only when every resident wave leaves it empty. Run length is then set by occupancy, not by the wave.
+- **Game run-length distribution: unsized.** There are no public per-lane idle traces for games. To size it, run Accel-Sim/GPGPU-Sim on graphics-like traces with lane masks logged per cycle per XVE.
+- **Policy until sized:** issue logic groups waves by lane mask where it can, plus Blackout's minimum sleep equal to break-even. On Inversa, break-even should be shorter than on GTX 480's 40 nm, but the 06E sleep-transistor energy is unsized.
+
+## D3. How frame cost is predicted, and what happens on a miss
+- **Prediction inputs, all known before the frame runs:** the frame's command stream is submitted before execution, so HWTD reads draw/dispatch counts, index counts, dispatch grid sizes and bound render-target sizes. Add the last N frames' measured cost per pass, per-pass counters, and the display tile's next flip time. A scene cut changes the command stream itself, so the predictor sees it at submission, not after the miss.
+- **Checkpoints:** progress counters (passes or draws retired) are compared with the time budget at about 50% and 75% of the frame.
+- **Miss policy (proposed): boost, never drop.** If a checkpoint shows the frame behind, HWTD steps straight to the part's V1 peak clock for the rest of the frame. The ~1 MHz glitch-free clock steps and per-island regulators make the jump in microseconds. Flip metering then presents on time. The cost is a short power spike inside the existing peak envelope.
+- **Guard band:** the target finish is the deadline minus a margin that grows after any miss and shrinks after a run of on-time frames.
+- **Unsized:** miss rate per title and the energy cost of the guard band. Precedent for the structure: Radeon Chill and per-frame DVFS research. Measured accuracy for this predictor does not exist yet.
+
+## D5. Who builds the shared BVH8, and the bandwidth
+- **Builder:** compute shaders, as on every shipping GPU, with no dedicated build unit. On packages with both GPUs, the GPU that owns the scene builds and refits, normally Elementalist. On Druid-only parts, Druid runs the same build kernel. That depends on Q1, since a shared ISA lets one kernel run on both. Refit is a compute pass every frame for animated geometry.
+- **Compressed node size:** the CWBVH 8-wide node is 80 B (Ylitie et al. 2017). RTU5's oriented boxes add per-child rotation data; my planning figure is ~128 B per node (unsized until RTU5's node layout is written).
+- **BVH2 vs BVH8 traffic (mine):** one BVH8 level replaces about 3 BVH2 levels (log₂8 = 3). Three BVH2 node fetches at ~64 B = 192 B, against one 80–128 B BVH8 fetch, is about 1.5–2.4× fewer bytes per descent.
+- **RTU4 cache bandwidth at D390 (mine):** 56 RTU4 × 2.4 GHz, one 8-wide node per 4 clocks (multi-clock testing with 2 box testers) ≈ 33.6 G nodes/s × 128 B ≈ 4.3 TB/s from the RT/L1 caches. That is on-tile cache bandwidth, not DRAM; DRAM traffic depends on hit rate (unsized). The tile is on 06E; it is not part of the LP Island cores (see Q6).
+
+## D7. FP4/FP6/ternary: area and who uses it
+- **Area: unsized.** Structurally, FP4 (E2M1) and FP6 products fit inside V1's FP8 multiplier lanes. The block scale (one shared exponent per 32 values in the OCP MX formats) is applied once per block after the dot product. Ternary weights use the INT path, needing only sign and zero handling. My order-of-magnitude estimate is under 5% of XMX4E area; there is no published area breakdown to cite.
+- **Who uses it at 3–22 W:**
+  - Local LLMs (3–8B class) are bound by memory bandwidth when generating text, so 4-bit weights roughly halve bytes per token against INT8/FP8. The gain is bandwidth more than compute.
+  - Image generation: FP4 diffusion models already ship for NVIDIA's FP4 hardware.
+  - Ternary 1.58-bit models (Microsoft BitNet b1.58 2B4T, open weights).
+  - The Xe-family upscaler and frame-gen models, if their next versions quantize to FP4.
+  - The main gain is portability: one quantized file runs on XMX4E and XMX5.
+
+## D8. Coherence and migration latency
+- **Memory view:** both GPUs reach the same unified ZAM pool over FOveros 2.0, with one address space. Proposed coherence is GPU-style, not snooping: release/acquire at queue and fence boundaries. A queue that moves flushes its dirty L2 lines to ZAM first. That matches how GPUs already handle queues.
+- **Migrate only at frame or command-buffer boundaries.** Then no in-flight wave state moves; only the queue pointer and pipeline state (kilobytes) move.
+- **Latency (mine):** HWTD dispatch is under 100 ns (V1). The worst-case dirty flush of a full 16 MB Druid L2 at an assumed ~200 GB/s is about 80 µs; typical dirty data is far smaller. Against a 4–16 ms frame that is under 2% worst case. Druid's ZAM bandwidth is unsized; 200 GB/s is a placeholder.
+
+## Q1. Cost of a full Xe5 decoder at Druid scale, and the fallback
+- **Area/power: unsized.** Xe instructions are fixed width (128-bit, with 64-bit compacted forms), so decode is a small share of an XVE. The real cost is the sequencer that runs wide Xe5 operations (XeAVX-2048, 32-wide waves, inline XMX calls) over several clocks on Druid's narrower lanes. My estimate is a low single-digit percent of an Xe4E core; it needs an RTL-level estimate.
+- **Fallback: binary translation at load time.** The compile tiers already run on Arctic Wolf (kept in Elementalist V2). Add a tier that translates an Xe5 binary to Xe4E once, caches the result keyed on ISA version, and reuses it. Precedent: NVIDIA PTX-to-SASS JIT, Apple Rosetta 2. Cost: zero silicon on Druid. Cons: translated code loses Xe5-only speedups, and D8 queue migration needs both binaries cached.
+- **Recommendation:** decode in hardware if the estimate stays in low single digits; otherwise use translation.
+
+## PPW: is V1's 2.2× real performance?
+- **No, 2.2× is peak FP32** (3,584 × 2 × 2.4 GHz ≈ 17.2 TFLOPS vs B390's 1,536 × 2 × 2.5 GHz ≈ 7.7). Games scale less than peak FLOPs.
+- **Treating +58% as game PPW, V1 conflicts with itself (mine, from Notebookcheck's B390 review):**
+  - B390 at full power: Cyberpunk 2077 1080p Ultra 47.7 fps with the GPU drawing ~38–40 W.
+  - RTX 5060 Laptop (100 W TGP system): 0.498 fps/W at 155.7 W measured at the wall, so ~77.5 fps.
+  - V1 says D390 is "RTX 5060M-class raster at 22W peak". ~77.5 fps at 22 W against B390's 47.7 fps at ~39 W is about 2.9× B390's game PPW.
+  - At only +58% game PPW, D390 at 22 W gives ≈ 47.7 × 1.58 × 22/39 ≈ 42.5 fps. That is below B390 and far below the 5060 laptop GPU.
+- **So V1's "+58% PPW" and "RTX 5060M-class at 22 W" cannot both hold for games.** One must change. The choice between them goes to Francis via the coordinator. Caveats: the wall and GPU power figures are not like for like, and Cyberpunk is one title.
+
+Sources added: Warped Gates paper (MICRO 2013, PDF at courses.e-ce.uth.gr); Notebookcheck, "Intel Panther Lake Arc B390 performance and efficiency analysis"; Ylitie, Karras, Laine, HPG 2017 (research.nvidia.com).

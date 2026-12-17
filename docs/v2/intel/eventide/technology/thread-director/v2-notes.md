@@ -205,6 +205,37 @@ Coordinator estimate: a core at about 5 W for a 3 ms frame uses about 15 mJ of d
 
 Leakage cost of stretching: a 04A decode cluster leaks about 4 mW (Sunset Cove table). Over the extra 4.5 ms that is about 18 µJ per cluster. The saving is about 500× that. The conclusion holds for any core drawing more than about 10 mW of dynamic power, so it does not hinge on the 5 W figure. The limit in section 3 still applies: UI, video and capped non-interactive content only.
 
+## 3b. X9 director-core count and sensor-to-cut latency budget (follow-up, Dec 17)
+
+### Director cores on X9: 8 or 9
+
+Same model as P1: 376 physical cores, 10,000 events/s per core steady, 100,000 events/s per core in a V8 burst (assumptions), 100 ns per decision (V1 bound).
+
+| Director cores | Steady load | Burst load | Burst utilization |
+|---|---|---|---|
+| 8 (tile catalog) | 0.38 core | 3.76 cores | 47% |
+| 9 (decision wording: 4 compute + 4 E1080 + root) | 0.38 core | 3.76 cores | 42% |
+
+Both counts hold the burst under the 50% target. The count does not change the sizing; it only changes headroom. Francis decides which is meant. If the root is a ninth core, the tile catalog (24 mm² for 8 cores) needs updating to match.
+
+### Sensor-to-power-cut latency budget
+
+Each stage below is a V1 figure, a P4 figure, or a node-sheet figure, as marked.
+
+| Stage | Budget | Source |
+|---|---|---|
+| Threshold detect plus report to HWTD | ≤1 µs | P4 (assumption: one fabric hop plus decode) |
+| HWTD decision | <100 ns | V1 TD page ("<100 nanoseconds") |
+| Full tile power-cut | <1 µs | V1 TD page latency table |
+| **Total, sensor to power cut** | **≤2.1 µs** | sum of the rows above |
+
+Per-island regulator response is about 1 ns (`nodes/04A/ELECTRICAL.md`, marked open, not measured). It sits below the cut and does not add to the total.
+
+Notes:
+- The total assumes one decision per event. A burst of events queues behind the 8 or 9 director cores; at 47% load a queued decision adds one decision time (100 ns), not a whole queue.
+- Power-cut is the slowest stage. Any event that needs a faster response than 2.1 µs must be handled by the regulator, not by HWTD.
+- Wake is not in this budget. V1 gives wake at 1–10 ns for cores and microseconds for tiles.
+
 ## 4. Overlaps and what this thread does not re-propose
 
 - Memory-bound stall counter: proposed in `cpu/architecture/lunar-eclipse/v2-notes.md` (memory-bound detector, V2 addition to HWTD telemetry). This thread consumes it. Not re-proposed.
@@ -218,6 +249,6 @@ Leakage cost of stretching: a 04A decode cluster leaks about 4 mW (Sunset Cove t
 ## 5. Next round
 
 - Wait for rulings on C1–C4 and Q1–Q4.
-- Atom is sized (section 3, P1).
+- Atom is sized (section 3, P1). X9 director count: 8 and 9 both hold the burst under 50% (section 3b). Francis picks which.
 - P2 and P3 now use DERIVED and coordinator-estimate inputs (section 3a). The per-domain rail capacitance still needs the node team. The 5 W per core for P2 is unsourced.
 - P4's island count is now sized at 108 CPU islands. Add GPU, memory and I/O islands once their gating granularity is fixed.

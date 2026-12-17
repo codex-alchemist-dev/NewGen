@@ -1,6 +1,6 @@
 # Sonoral™ and AcoustX V2: figure sheet (latest value per item)
 
-**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); round 11 = CTS 1.3 test-vector plan ([acoustx-round-11.md](acoustx-round-11.md)); summary: [sonoral-v2-summary.md](sonoral-v2-summary.md); round 14 = read-back: every round file carries a "Superseded figures" note; round 13 = Horizon Tail end to end + X29 ([sonoral-round-13.md](sonoral-round-13.md)); round 12 = Horizon Tail on SoRT ([sonoral-round-12.md](sonoral-round-12.md)) + figures moved to SoRT round 5 (five scenes, [sort/round-5.md](sort/round-5.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
+**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); round 11 = CTS 1.3 test-vector plan ([acoustx-round-11.md](acoustx-round-11.md)); summary: [sonoral-v2-summary.md](sonoral-v2-summary.md); round 15 = T7/T8 bake cost measured + SoRT Horizon Tail answers ([sonoral-round-15.md](sonoral-round-15.md)); round 14 = read-back: every round file carries a "Superseded figures" note; round 13 = Horizon Tail end to end + X29 ([sonoral-round-13.md](sonoral-round-13.md)); round 12 = Horizon Tail on SoRT ([sonoral-round-12.md](sonoral-round-12.md)) + figures moved to SoRT round 5 (five scenes, [sort/round-5.md](sort/round-5.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
 
 R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 
@@ -67,6 +67,8 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Diffraction-edge flagging | **7.7 ms** |
 | 48-mode low-frequency solve, 100 m³ room | **0.37 s** (V1 Tiefton FEM: ~4 s per zone) |
 | 50k-triangle re-bake region on 8 CPU cores (estimate) | **~15 ms ≈ 6 blocks** |
+| T7 SAH acoustic BLAS build (SoRT builder, one core) | **~0.2 M tris/s; 64 ms per room; 0.9–20.6 s per whole scene** (2.1–2.3× median split) |
+| T8 foliage volumes | **halves forest triangles (1.92 → 0.95 M); SAH build 10.0 → 4.7 s** |
 
 ## AcoustX v1.3 draft
 
@@ -88,7 +90,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Occlusion records | callbacks | **20 B per source per block** | 5 |
 | Zone hints | parametric hints | **traced RT60 per band, 32 B per zone per block** | 5 |
 | Zone Streaming (X28) | whole scene in bLLC | **neighbourhood resident (15 rooms S5 / 3.8 Atom), 50 µs per room refill, Horizon Tail for rays leaving the set; ≤22 µW** | 9 |
-| Horizon Tail (round 12) | — | **portal proxy + per-portal accumulator (36 B); ~17 pJ per hit; 0.05–1.24 mW at 1–25% leak, frees 1–27 mW of traversal; 40 B record per zone to Klangkerne** | 12 |
+| Horizon Tail (rounds 12, 15) | — | **portal = reserved "portal material" LUT entry + 64-bit zone-residency mask (no new bit per primitive); 12–13 pJ per hit (SoRT r6); ≤1.2 mW at 25% leak (17 pJ bound); 40 B record per zone to Klangkerne** | 12, 15 |
 | Horizon Tail end to end (round 13, with Klangkerne round 14) | — | **~1–2 mW typical (8–16 far zones), ≤3.5 mW Klangkerne + ≤1.2 mW SoRT worst case; 300 ms far-zone lines in ZAM (1.8 MB for 64); X29 source→zone id** | 13 |
 
 ## Open for Francis

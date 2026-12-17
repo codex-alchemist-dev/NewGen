@@ -30,7 +30,7 @@ Method: Notebookcheck's B390 fps at ~39 W GPU (1080p, same review as the PPW bas
 | Baldur's Gate 3 | 44.6 | ~86 | |
 | Final Fantasy XV | 54.1 | ~104 | |
 | Strange Brigade | 99.4 | ~191 | |
-| GTA V | 45.1 | ~87 | likely CPU-bound; GPU estimate only |
+| GTA V | 45.1 | ~86 | likely CPU-bound; GPU estimate only |
 | Dota 2 Reborn | 111.8 | ~214 | CPU-bound; GPU estimate only |
 | X-Plane 11.11 | 41.2 | ~79 | CPU-bound; GPU estimate only |
 

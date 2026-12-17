@@ -1,0 +1,4 @@
+scene=1 dyn=1 n=1024 refit-only age=0.5s | dyn steps/path 11.27 nodes/path 40.1 
+scene=1 dyn=1 n=1024 refit-only age=1s | dyn steps/path 12.81 nodes/path 41.9 
+scene=1 dyn=1 n=1024 refit-only age=2s | dyn steps/path 16.35 nodes/path 44.9 
+scene=1 dyn=1 n=1024 refit-only age=4s | dyn steps/path 21.83 nodes/path 50.1 

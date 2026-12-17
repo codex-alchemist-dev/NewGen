@@ -1,0 +1,4 @@
+scene=1 dyn=1 n=1024 | paths touching a mover 29.0%
+scene=1 dyn=1 n=256 | paths touching a mover 4.5%
+scene=2 dyn=1 n=1024 | paths touching a mover 2.5%
+scene=0 dyn=2 n=384 | paths touching a mover 27.3%

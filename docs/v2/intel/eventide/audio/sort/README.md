@@ -18,6 +18,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-3.md](round-3.md) | Round 3: Morton sort, wavefront, bounce LOD, coarse proxy; ~94× without new V1 changes, Atom ~43× |
 | [round-4.md](round-4.md) | Round 4: 3 scenes (rooms, vaulted museum, urban). Worst scene ~59× with the round-3 tree, ~125× with an SAH tree (T7). T3 accuracy within one JND (LOD skin). S6 clustering, S7 late reverb |
 | [round-5.md](round-5.md) | Round 5: S6 source tests measured (+18–34% at 256 voices), office clutter 160×, forest worst at 80× (121× with T8 foliage volumes), Horizon Tail shares for Sonoral |
+| [round-6.md](round-6.md) | Round 6: T8 foliage accuracy (within forest-to-forest spread), Horizon Tail portal hardware answers for Sonoral |
+| [v2-summary.md](v2-summary.md) | **Summary for Francis: spec sheet V1 vs V2, proposals, his open calls** |
 | [tools/energy_model.py](tools/energy_model.py) | Energy-per-step model behind round 2 |
 
 ## V1 pages read (Dec 17, re-read after Francis's "read V1 and surrounding V1" rule)

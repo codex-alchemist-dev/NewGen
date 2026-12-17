@@ -94,6 +94,24 @@ Display PR 624 confirms that D3's 0.5 pJ is blend-only. 2DKR's 5.6 pJ per layer-
 
 On its own, the plane path is a small gain: 1.0–1.9×, most of it from 2DKR staying power-cut rather than from cheaper blending. 2DKR's own scroll power stays 0.35 mW at 1,000 Hz. The large gain comes from the Panel Scroll Store (§2), which removes the full-screen panel link.
 
-## 5. Open
+## 5. Reconciled with Display (PR 635, D45): the whole display path
+
+Display's D45 accepts the store, and finds the whole display path gains only **1.29×**. The difference from §2 is panel drive. Display now uses **15 pJ per subpixel write** (low-swing columns with charge sharing; 50 pJ baseline), 6 writes per pixel. This round used D1's earlier 1 pJ, which Display itself marks as optimistic. 2DKR adopts 15 pJ, with 50 pJ as the sensitivity.
+
+At 4K and a 1 kHz scroll, every pixel is rewritten each frame, so drive is 746 µJ per frame at 15 pJ and 2,488 µJ at 50 pJ. The store does not change it.
+
+| Whole display path, per 4K screen at 1,000 Hz, electrical link | Drive 15 pJ | Drive 50 pJ |
+|---|---|---|
+| Druid composes (round 14) | 1,647 mJ | 2,517 mJ |
+| 2DKR composes (round 14) | 619 | 1,490 |
+| 2DKR + Display plane (round 15) | 609 | 1,480 |
+| **2DKR + Panel Scroll Store** (round 16) | **410 (1.49× vs plane)** | **1,281 (1.16×)** |
+
+- **Why 1.49× here vs Display's 1.29×.** Display used a 3840 × 2400 panel, store reads at 0.5 pJ/bit and no compositor term. This table uses 3840 × 2160, 0.4 pJ/bit, and includes the compositor's own work. Both are right for their inputs, and both say the same thing.
+- **6.4× (§2) is the link and compositor alone.** On the whole display path the store is worth 1.2–1.5×. **Scrolling is bound by panel drive.**
+- **The lever that is left is the refresh rate, not the store.** Drive per screen is fixed per frame, so a screen scrolled at 120 Hz costs 49 mJ against 410 mJ at 1,000 Hz (8.4×). K8 lets HWTD choose: 1,000 Hz only while the eye is tracking a slow scroll, which is when the extra frames are visible, and a lower rate during a fast fling. That is a cadence policy for HWTD. It is not a fixed tier.
+- **Desktop day with the 15 pJ drive** (round-17-calc.py, updated): the panel side is 0.084 Wh at 4K and 1.60 Wh at 16K on the electrical link. System ratios vs Druid become **4.0× at 4K and 3.8× at 16K** (round 17 said 6.1× / 5.9×). Compositor only, they stay 9.5× / 9.2×.
+
+## 6. Open
 
 - **X9 for the Display tile and the panel maker:** the TCON Panel Scroll Store, the iDP Scroll Region command and override blocks.

@@ -611,3 +611,48 @@ Not sized. No sourced per-abort energy figure was found in this pass. Form for t
 1. n (addresses per task) is the number that decides 2048 vs 4096 vs hierarchical. Please provide a value or a measured range.
 2. Abort energy needs a per-abort energy source.
 3. Consequential items go to Francis on a card (his 19:26 UTC rule), including the L3 change.
+
+## PROPOSED: Swarm sizing, revised (coordinator order, Dec 17 20:41 UTC)
+
+Footprint assumption (not sourced; the per-task footprints in the Swarm papers were not read in this pass): **32 read lines and 16 write lines per task.** In-flight count: 288 cores × 64 tasks = **18,432 tasks chip-wide**, or 256 per tile (4 cores × 64), 72 tiles.
+
+### Per-filter size, Bloom formulas
+m = −n·ln p / (ln 2)², k = (m/n)·ln 2.
+
+| Filter | n | m for p ≤ 1% | k |
+|---|---|---|
+| read | 32 | 307 bits | 6.6 (use 7) |
+| write | 16 | 153 bits | 6.6 (use 7) |
+
+### The 1% target fails at the real in-flight count
+A check tests an address against every in-flight filter in its scope. The probability that a check hits at least one spurious filter is 1 − (1 − p)^N:
+
+| Filter sizing (p ≤ 1% each) | per-check, tile (N = 256) | per-check, chip (N = 18,432) |
+|---|---|---|
+| 1% per filter | 0.92 | 1.00 |
+
+So a per-filter target of 1% is far too loose. The same sizes must hold a per-check target. For per-check ≤ 10⁻³:
+
+| Scope | Per-filter p | Read filter | Write filter |
+|---|---|---|---|
+| Tile (N = 256), hierarchical | 3.9 × 10⁻⁶ | 829 bits (k = 18) | 415 bits (k = 18) |
+| Chip (N = 18,432), flat | 5.4 × 10⁻⁸ | 1,114 bits (k = 24) | 557 bits (k = 24) |
+
+Bytes per task, tile-scoped: about 104 B read and 52 B write, so about 156 B per task (the bits are per task; the tile scope needs the per-tile check, not a bigger chip-wide array). Flat chip-scoped: about 209 B per task. For 18,432 tasks, the tile-scoped design needs about 2.9 MB of signature SRAM and the flat design about 3.8 MB (estimates).
+
+### Hierarchy (the fallback, now the preferred route)
+- Per-tile filters checked first (256 tasks per tile).
+- A hub summary, one entry per tile, is checked only when the tile filter hits. Its size is not sized here: a union of 256 filters saturates, so the hub needs its own design. This is open.
+- Result: the tile scope needs the 829 / 415-bit filters, not the chip-wide 1,114 / 557 bits.
+
+### Correction to the earlier section
+The Dec 17 20:02 UTC section used a per-check target over 64 entries per tile and a footprint of 16–64 lines. It understated in-flight count: the real tile-level count is 256 tasks, so the earlier per-check numbers were optimistic by about 4× in N. The per-filter 2048-bit Swarm figure still holds as Swarm's configuration; it is not enough at 256 tasks per tile for a 10⁻³ per-check target at this footprint.
+
+### Abort energy: formula, not sized
+E_abort ≈ (W_wasted cycles × ops per cycle × E_op) + (rollback log entries × E_log_write). E_op and E_log_write are not sourced, so no number is given. The rollback log size per task is also not sourced. Under Fractal's domain rule, the cascade stays inside the domain, which bounds W_wasted to the domain's descendants.
+
+### Open inputs for the coordinator
+1. The per-task footprint: confirm 32 read / 16 write, or give the paper's measured numbers.
+2. E_op and E_log_write for the 04A SPE node. These are not in the node docs.
+3. The hub summary design (one entry per tile).
+4. The L3 change is consequential: it needs Francis's card before it is Kept.

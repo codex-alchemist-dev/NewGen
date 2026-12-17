@@ -166,6 +166,33 @@ Model inputs are the assumed values from §2 to §4 [A]: threshold falls about 1
 - The bias-voltage range is open: about 0.3 to 0.9 V forward for cold, and about 0.3 to 1.2 V reverse for hot, at body coefficients from 0.085 to 0.3. The bias layer needs sizing (§7c) before the range is fixed.
 - The cold result (no overdrive at 0.20 V without compensation) depends on the assumed threshold coefficient and drive scaling. A measured 06E device at −55 °C would replace it.
 
+## 7e. Micro-voltage, micro-current and micro-clock steps (post-lock addition, Francis card, Dec 17)
+
+Francis's card: "Add micro-voltage and micro-current steps to 06E's per-island regulators?" → "Add to 06E and 04A". Decided. Parts:
+
+1. **Voltage steps, about 1 to 2 mV,** on the per-island on-package regulators.
+2. **Current budgets, about 10 mA per island,** allotted by HWTD.
+3. **Clock steps, about 1 MHz,** from a fractional-N digital PLL. Switching is glitch-free and takes zero stall cycles.
+
+**Purpose.** Each core sits just above its real Vmin, and HWTD gets a near-continuous power and performance dial. Lunar Lake's clock steps are the reference Francis gave; the coordinator's note gives its step as 16.67 MHz. That figure is not verified in this pass. [unverified]
+
+**Cost.** Regulator control logic and the PLL's fractional divider. Nothing on the compute path. Area and power of the added control logic are not sized. [open]
+
+**Computed sizes, from the §4 and §7 inputs [A].**
+
+| Step | Size | Relative to operating point | Basis |
+|---|---|---|---|
+| Voltage step, 1.5 mV at 0.20 V | 0.75% of rail | about 1.5% change in dynamic energy per switch (energy ∝ V²) | [C, from A] |
+| Current budget, 10 mA per island | 0.4% of the 2.5 A island current at 0.20 V | [C, from A] |
+| Clock step, 1 MHz at 4.8 GHz | about 0.02% of the top clock | [C] |
+
+**Interaction with the Vmin Ladder and back-bias re-tune (§7c, RELIABILITY.md).** The Vmin Ladder steps are coarse (0.20, 0.25, 0.30 V). The micro-voltage steps trim inside each coarse step, so the island can sit just above its measured Vmin. Back-bias re-tune sets the long-term threshold. The micro steps are the fast trim on top of both. [design]
+
+**Open.**
+- The Lunar Lake 16.67 MHz figure is unverified.
+- The micro-voltage steps need a regulator that holds 1 to 2 mV resolution at 10 A/mm² (C2VR basis, §7b). Not checked against the C2VR paper.
+- Whether a voltage step of 1.5 mV stays above the regulator's own ripple is not computed.
+
 ## 8. Open items and what would close each
 
 1. Ioff at 85 °C: needs a measured or modelled value. Closes the 75 pA/µm estimate.

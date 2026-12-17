@@ -47,7 +47,8 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
     - V1 quotes: every V1-attributed quote was checked against the V1 page text. Three are corrected to V1's exact wording: "No upper refresh cap.", "Frame-locked and preemptive." and "A Day In The Life". The other V1 quotes match. Quotes from precedent and V2 docs are attributed to those sources, not to V1.
     - Product voice: one "target" was changed to "goal". "Speculative" appears only as a technique name (speculative echo, speculative decoding), per the coordinator ruling. There is no "envelope gated", no "Foveros 2.0" spelling, and no TRL, concept or fictional labels.
     - Page plans: none. There are no section layouts, acts or page structure. "Layout" appears only as the 96-bit data layout (C7).
-13. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
+13. **Runtimes round 4f (families thread, PR 656):** row 4 and the efficiency pitch now show 109 / 105 / 63 h (16 in, 70 Wh) and 183 / 172 / 98 h (14 in, 99 Wh), with chip power 73 / 162 / 199 mW and 1.7–4.8× a flagship phone. The MFX M2 option (Francis, V1 change) takes video to 114 h and 189 h. PR 637 has merged, so that condition is dropped.
+14. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 
 ## Round 3 changes
 

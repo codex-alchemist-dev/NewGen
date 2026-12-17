@@ -259,11 +259,12 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Goal (Francis): at 5 W total platform power, all office work at last-generation P-core speed.
 - Current figure: the Lunar ledger reaches 2.8 to 4.3× perf/W over the V1 parity point. The low end is still short of the goal; levers F, G, H, I and K are not yet sized.
 
-**Runtimes by use, itemised (Eventide families round 4e, PR 637, open at the time of writing, PROPOSED).** Every system line is itemised, with the Display tile's own panel figures:
-- 16-inch laptop, 70 Wh: browse about 109 h, 4K video about 93 h, video call about 56 h.
-- 14-inch laptop, 99 Wh: browse up to about 183 h, 4K video about 151 h, video call about 87 h.
-- Against a flagship phone at about 38 h of video: 1.5–2.9× on 16 in / 70 Wh, up to 4.8× on 14 in / 99 Wh.
-- With speakers instead of headphones: video 91 h, call 56 h.
+**Runtimes by use, itemised (Eventide families rounds 4e–4f, PRs 637 and 656, PROPOSED).** Every system line is itemised. The figures use the Display tile's panel figures (4K video panel 0.40 W, Display round 10, PR 650) and Media round 5's codec cuts (PR 639), with reference-frame reads counted.
+- 16-inch laptop, 70 Wh: browse about 109 h, 4K video about 105 h, video call about 63 h.
+- 14-inch laptop, 99 Wh: browse about 183 h, 4K video about 172 h, video call about 98 h.
+- Chip power for browse / video / call: 73 / 162 / 199 mW. Round 4e had 73 / 209 / 315 mW.
+- Against a flagship phone's ~38 h of video: 1.7–4.8×.
+- Francis option, MFX M2: a V1 change that takes the AV1 8K120 peak from 1.0 W to about 0.48 W. Video chip power falls to 114 mW, and video runtime rises to about 114 h (16 in / 70 Wh) and about 189 h (14 in / 99 Wh). This is his call.
 
 **Battery hours on a 70 Wh laptop battery (computed: capacity ÷ platform power)**
 - 0.8 W (V1 Supersaver, reading): 87.5 h.
@@ -313,7 +314,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - The Q5 always-on 06E part of 2D Kanvas is decided. Round 13's 0.26 mW retained figure needs its smallest form, the always-on micro-core on the 06E rail.
 - The root director's idle figure holds once the clock source is chosen (E3). The 32 kHz option trades a microsecond of wake for about 0.04 mW.
 
-**Sources.** V1: Thread Director (AFFINITY contexts, "A Day In The Life"), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d, families `ACTIVE-LEDGER.md` (PR 637). Research (not V2): `research-overnight/` day-energy and tile-tech studies.
+**Sources.** V1: Thread Director (AFFINITY contexts, "A Day In The Life"), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d, families `ACTIVE-LEDGER.md` §2a (PRs 637, 656). Research (not V2): `research-overnight/` day-energy and tile-tech studies.
 
 ---
 

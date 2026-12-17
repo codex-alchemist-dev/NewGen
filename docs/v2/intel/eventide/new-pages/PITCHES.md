@@ -268,6 +268,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - 14-inch laptop, 99 Wh: browse about 183 h, 4K video about 172 h, video call about 98 h.
 - Chip power for browse / video / call: 73 / 162 / 199 mW. Round 4e had 73 / 209 / 315 mW.
 - Against a flagship phone's ~38 h of video: 1.7–4.8×.
+- Video call update (families round 4g, PR 681, open at the time of writing): Media round 8 (PR 673) cuts the call path (camera link receiver, ISP, segmentation, encode) to 19.8 mW. A sourced camera sensor, the OmniVision OV02C at 82.2 mW active per its product brief, replaces the 300 mW assumption. Chip power for a call is 146 mW. Call runtime: about 86 h on 16 in / 70 Wh, about 121 h on 16 in / 99 Wh, about 139 h on 14 in / 99 Wh. No V1 change. The camera figure is for the sensor's 1080p60 top mode, so it is an upper bound for a 1080p30 call. Against the phone's ~38 h, the range is now 2.3–4.8×.
 - Francis option, MFX M2: a V1 change that takes the AV1 8K120 peak from 1.0 W to about 0.48 W. Video chip power falls to 114 mW, and video runtime rises to about 114 h (16 in / 70 Wh) and about 189 h (14 in / 99 Wh). This is his call.
 
 **Battery hours on a 70 Wh laptop battery (computed: capacity ÷ platform power)**
@@ -315,6 +316,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Francis confirms that page-exact refresh (Z7) fits "stacks never gated" (ZAM open question 4).
 - Panel emission watts per SKU are set, because the lit screen is the biggest battery item and refresh on demand does not cut it.
 - Lunar levers F, G, H, I and K are sized, to close the low end of the 5 W office-work goal.
+- The region-of-interest encode and the 0.25 V call path hold (Media round 8 conditions C1–C4), for the call runtimes.
 - The Q5 always-on 06E part of 2D Kanvas is decided. Round 13's 0.26 mW retained figure needs its smallest form, the always-on micro-core on the 06E rail.
 - The root director's idle figure holds once the clock source is chosen (E3). The 32 kHz option trades a microsecond of wake for about 0.04 mW.
 

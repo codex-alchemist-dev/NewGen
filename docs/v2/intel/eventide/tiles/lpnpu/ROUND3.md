@@ -29,7 +29,7 @@ The Darkmont V2 notes quote V1's LPE page: "<1 ns power gating" and sub-µW clus
 
 ## 4. Clock and TOPS at 0.2 V (coordinator review, alpha-power model)
 
-Using f ∝ (V − 0.12)^1.3 ÷ V, anchored at 0.6 GHz at 0.2 V: the LPNPU runs **about 31 TOPS at 0.2 V for about 0.10 W, about 318 TOPS/W** (dynamic). At 0.25 V: 47 TOPS, 0.23 W, 204 TOPS/W. Full table in `../hnpu/ROUND3-REVIEW.md` §4. This closes the round-2 open item on the 0.2 V clock, on the model.
+On the 06E curve (Vt 0.12 V, α 1.3, anchored at 2 GHz at 0.30 V): the 06E clock is **1.05 GHz at 0.2 V** and 1.57 GHz at 0.25 V. The LPNPU runs **about 31 TOPS at 0.2 V for about 0.10 W, about 318 TOPS/W** (dynamic). At 0.25 V: 47 TOPS, 0.23 W, 204 TOPS/W. Full table in `../hnpu/ROUND3-REVIEW.md` §4. This closes the round-2 open item on the 0.2 V clock, on the model.
 
 ## 5. Drafting for HNPU speculative decode (PROPOSED, role addition flagged)
 

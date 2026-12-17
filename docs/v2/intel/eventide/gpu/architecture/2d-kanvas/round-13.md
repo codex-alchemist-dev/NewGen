@@ -108,7 +108,7 @@ Mean page in mJ, first byte to final pixel, display work only:
 ## 5. Vector bursts: the leakage term and finer gating
 
 **Shader warm, bottom-up** (replaces the 3 µJ guess):
-- Each woken Xe core refills about 8 KB of shader code and 4 KB of constants and descriptors from its retained L2, at about 1 pJ/bit: **≈ 98 nJ per core, 1.4 µJ for all 14** (range 0.5–3 µJ).
+- Each woken Xe core refills about 8 KB of shader code and 4 KB of constants and descriptors from its retained L2, at about 1 pJ/bit: **≈ 98 nJ per core, 2.0 µJ for all 20** (V2 Druid has 20 Xe cores, D10 "Go wide"; range 0.7–4 µJ).
 - Small shapes wake one core.
 - This is a derivation, not a measurement. I'm asking the Druid thread to check it in GPGPU-Sim/AccelWattch (cold vs warm launch of a composition kernel).
 
@@ -118,8 +118,9 @@ Mean page in mJ, first byte to final pixel, display work only:
 |---|---|---|---|---|---|
 | Icon 48 px | 1.28 µJ | 0.039 | 33× | 0.033 | **39×** |
 | Button 400 × 96 | 4.94 µJ | 0.464 | 11× | 0.273 | **18×** |
-| Card 1200 × 800 | 98.4 µJ | 11.5 | 9× | 6.27 | **16×** |
+| Card 1200 × 800 | 99.0 µJ | 11.5 | 9× | 6.27 | **16×** |
 | Full-screen 4K SVG | 832 µJ | 98.9 | 8× | 53.3 | **16×** |
 
+- Ratios are unchanged at 20 cores. The extra 6 cores add 0.6 µJ of warm, which is under 1% of Druid's total for large shapes, and small shapes wake one core.
 - **Finer gating lifts large shapes from 8× to 16×.** Icon ratios fall from round 12's 106× to 39×, because Druid's shader warm is now 0.1 µJ for one core instead of 3 µJ.
 - With 4 engines the time quarters but the active area quadruples, so leakage energy does not change.

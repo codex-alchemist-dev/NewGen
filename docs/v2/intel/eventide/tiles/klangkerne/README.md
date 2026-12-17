@@ -25,6 +25,7 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [round-12.md](round-12.md) | Round 11 memory wording fixed; K24 capture path (8 digital mics, headset ADC, 120 dB line-in, one clock with output, ≈0.25 ms monitoring round trip) |
 | [round-13.md](round-13.md) | Decided reliability/temperature rules applied: 130 dB held −55…125 °C (≥134.3 dB design point), twin audio PLL, N+1 class-G pump, ECC/scrub on coefficients, DICE at pump/PLL control, output EM sizing, DAC→ADC idle ageing monitor, ≤0.1 FIT planning share |
 | [v2-summary.md](v2-summary.md) | One-file summary for review: V1 vs V2 spec sheet, K1–K24 + H1–H5 one-liners, items for Francis, corrections |
+| [joint-power-table.md](joint-power-table.md) | Joint Klangkerne + SoRT power by state and V1 domain (draft; SoRT rows owned by Sonoral/SoRT) |
 | [open-questions.md](open-questions.md) | Q1–Q12 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → Klangkerne as a whole (power, latency, output specs).

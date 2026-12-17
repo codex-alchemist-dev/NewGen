@@ -4,6 +4,8 @@
 
 ## 1. Per-tier SoRT power by workload (replaces round 5 M3)
 
+> **Superseded in round 12:** SoRT round 5 adds two scenes. The worst of five is 121× (Atom 32×) with T7 + T8. The per-tier row is now 4.7 / 13.8 / 49.8 mW (Atom 10.9 / 41.4 / 167). See FIGURES.md. The table below is kept as the round 9 record.
+
 | Tier (dies) | Path capacity per block | V1 reference 6,144 | 24,576 | 100,000 | 400,000 | 1,000,000 |
 |---|---|---|---|---|---|---|
 | Core 500 (×1) | 768,000 | **4.6 mW** | 13.5 | 48.6 | 188 | — |

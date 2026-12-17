@@ -143,6 +143,13 @@ Figures from `round3/stack_hwtd.py` (output in `round3/stack_hwtd.txt`). The sta
 | 18 W | 88.8 (20) | 39.3 | 2.26× |
 | 22 W | 97.6 (20) | 42.4 | 2.30× |
 
+**Why Cyberpunk at 22 W moved from ~91 to ~98 fps.** Round 2's ~91 fps came from the 3.40× chain (worst title + Kache RT compression + Inversa library). Round 3 changes three lines in that chain:
+- Leakage share 30% → 10% (bottom-up, §1). D10 moves from ×1.45 to ×1.70.
+- The "Inversa library" ×1.08 is dropped, because every 06E cell is already Inversa (§2).
+- Regulators ×1.06 → D14 ×1.086 (§3).
+
+Net: 3.66× without Kache, which is 98.5 fps at 22 W. The curve above shows 97.6 because of its 2 mV voltage steps. With Kache it is 3.77×, ~101 fps. The named-title list in round-2-figures.md (×3.40) stays as the conservative set. At ×3.77, every title there rises by about 11%.
+
 **What must come true.**
 - The recycler responds within nanoseconds. Switched-capacitor converters switch at hundreds of MHz, so this is plausible.
 - Round-robin wave dispatch across layers keeps imbalance under 20% of layer current.

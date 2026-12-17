@@ -38,7 +38,16 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 9. **HEADLINES.md added (coordinator ask):** one sheet with the strongest claim per pitch, its latest merged figure, source PR and what has to come true. Display round 6–7 figures folded in: static display path ≈ 41 µW (tile power-cut) and D40 Quick Scan fences.
 10. **Reconciliations (coordinator):** (a) The LLM row and pitch 8 now lead with HNPU rounds 5–7 (PRs 590, 598, 611). The 1,500 tok/s / 2.05× long-context figure is kept as research, with its origin named (overnight run C1, missing-tiles round 18, commit 41a47de). The pitch area now uses HNPU round 7 (0.35–0.6 mm²). (b) The Hot window uses Display's proposed default Hot ×1, ≈ 4.3 mW. The 9.7 mW was Display's first ×4 version. Display's own power-table note still says ≈ 9.7 mW (flagged to coordinator).
 11. **NPU round 8 and runtimes (coordinator):** pitch 8 adds the 70B Z4 line with TME-MK on (about 2,100 rated / 3,540 stretch, replacing 2,500 / 4,890) and the LPNPU always-on assistant (about 0.45 mW, under 100 ms, proposed fifth LPNPU role pending Francis), from PR 633. The efficiency pitch and HEADLINES row 4 add the families runtimes from PR 637, which was still open at the time of writing: 109 / 93 / 56 h on 16 in / 70 Wh, up to 183 / 151 / 87 h on 14 in / 99 Wh.
-12. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
+12. **Self-audit (coordinator ask, Dec 17).** Checked all three files for stale figures, V1 quotes, product voice and page plans.
+    - Stale figures, now fixed:
+      - Klangkerne head turn: 1.3 ms → about 0.36 ms wired (round 8 Stream profile).
+      - Keypress: 0.14 ms is per echoed key; the mean by font is 0.15–0.18 ms (2DKR round 14, Inter echoes 74%).
+      - Gaming ×4 extrapolation: 14.6 ms is now the conservative figure. 12.4 ms with D19 band-raced rendering, 8.5 ms with XeLL just in time, esports 2.75–3.6 ms (Druid round 8 §M).
+      - Every other superseded number appears only in "replaces" context.
+    - V1 quotes: every V1-attributed quote was checked against the V1 page text. Three are corrected to V1's exact wording: "No upper refresh cap.", "Frame-locked and preemptive." and "A Day In The Life". The other V1 quotes match. Quotes from precedent and V2 docs are attributed to those sources, not to V1.
+    - Product voice: one "target" was changed to "goal". "Speculative" appears only as a technique name (speculative echo, speculative decoding), per the coordinator ruling. There is no "envelope gated", no "Foveros 2.0" spelling, and no TRL, concept or fictional labels.
+    - Page plans: none. There are no section layouts, acts or page structure. "Layout" appears only as the 96-bit data layout (C7).
+13. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 
 ## Round 3 changes
 

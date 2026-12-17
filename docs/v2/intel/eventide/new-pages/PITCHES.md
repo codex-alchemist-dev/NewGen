@@ -12,7 +12,7 @@ Round 2 to round 4 changes are listed in [README.md](README.md). Round 3 adds cr
 
 **What it is.** Xe-sync is Intel's next step past variable refresh rate (VRR). With VRR, the panel waits for each frame. With Xe-sync, the GPU, the display tile and the panel share one timing: each frame is sent at the link's full speed, at any frame rate from 0 Hz to the panel's maximum, with a flicker correction for every frame time. The name is Francis's.
 
-**Why it earns its own page.** V1 gives VRR one line on the Display tile ("Full VRR + Adaptive Sync", "no upper refresh cap", an independent VRR curve per display). VRR as shipped today has four known limits. Xe-sync answers each one in silicon. Gamers feel this feature directly (smoothness, input delay, motion clarity), and it needs its own certification story.
+**Why it earns its own page.** V1 gives VRR one line on the Display tile ("Full VRR + Adaptive Sync", "No upper refresh cap.", an independent VRR curve per display). VRR as shipped today has four known limits. Xe-sync answers each one in silicon. Gamers feel this feature directly (smoothness, input delay, motion clarity), and it needs its own certification story.
 
 **The four limits of VRR today (precedent)**
 1. **The floor.** Below the panel's minimum rate, frames are shown more than once (AMD Low Framerate Compensation: frames "automatically display multiple times"). On OLED, crossing that boundary causes a visible jump in shade.
@@ -29,11 +29,11 @@ Round 2 to round 4 changes are listed in [README.md](README.md). Round 3 adds cr
   - D13 In-Pixel Hold: an IGZO gain cell per subpixel holds a frame for 1,000 s, with 0.94 µW keep-alive on a 16K panel. SRAM in the pixel holds it indefinitely on small panels. This is the panel mechanism behind XS1.
   - D15 Event Scan: damaged blocks stamped with the scan line they belong to, no whole frames. Block arrival to photon is one band, 5.6–6.5 µs at 1200 Hz, plus any wait for the scan (≤ 0.83 ms). This is the transport Quick Scan (XS3) rides on.
   - D21 Six-Core Genlock and D22 Stereo Pair: up to six panels, or both eyes, within one line (≤ 86.8 ns). XS8 uses these.
-  - D23 Output Budget Arbiter: each display core has a guaranteed slot (V1 I/O tile: display tunnels "frame-locked and preemptive", < 100 µs), with damage-driven demand granted on top. A game plane at full rate never starves a second panel.
+  - D23 Output Budget Arbiter: each display core has a guaranteed slot (V1 I/O tile: display tunnels "Frame-locked and preemptive.", < 100 µs), with damage-driven demand granted on top. A game plane at full rate never starves a second panel.
   - D25 Priority Band Insert: one damaged band is written out of scan order in one band slot (7.8 µs at 1,000 Hz). Keypress wake-to-photon is about 0.25 ms; without D25 it is about 1.24 ms worst case. 2D Kanvas agreed to D25 in its round 13, for damage groups that fit in one band (a glyph, the caret, a small widget). Groups that span several bands keep the beam-racing rule, so nothing tears.
   - D26 atomic band commit: a band is never half old and half new, so Event Scan never tears at a block edge.
 - PROPOSED (2D Kanvas V2, round 13): chip-side keystroke to photon at a 1,000 Hz scan.
-  - With speculative echo and Event Scan: about 0.14 ms (118–158 µs). 2DKR draws the typed glyph at the caret as soon as the key arrives, while the app handles the key in parallel. When the app commits its real glyph run, 2DKR reconciles. The echo is right 98–99.8% of the time with the font's pair adjustments (measured against HarfBuzz on 4,000 keystrokes per case). A miss is replaced about 0.15 ms later, inside one 1,000 Hz frame.
+  - With speculative echo and Event Scan: about 0.14 ms (118–158 µs) for an echoed key. Echo coverage depends on the font (2D Kanvas round 14): Inter echoes 74% of keys, so its mean is about 0.18 ms; DejaVu Sans and JetBrains Mono average about 0.15 ms. 2DKR draws the typed glyph at the caret as soon as the key arrives, while the app handles the key in parallel. When the app commits its real glyph run, 2DKR reconciles. The echo is right 98–99.8% of the time with the font's pair adjustments (measured against HarfBuzz on 4,000 keystrokes per case). A miss is replaced about 0.15 ms later, inside one 1,000 Hz frame.
   - App path with Event Scan: about 0.29 ms, which matches Display's 0.25 ms.
   - Round 12's 0.76 ms mean (beam racing without Event Scan) is superseded.
   - What is left is mostly the USB poll (62.5 µs) and the input path (35 µs). 2DKR's own share is about 10 µs.
@@ -209,7 +209,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - PROPOSED: instant clock ramp and scan-order sliced rendering.
 - Cross-links (PROPOSED, other threads):
   - Display D22 Stereo Pair: both eyes of a VR headset scan within one line of each other, and each eye refreshes on its own schedule. The bandwidth is 7.64 Tbps uncompressed (2 × 8K at 1200 Hz, 96-bit), or 1.27 Tbps with VRV2 6:1. Conflict C9 is still open for Francis.
-  - Klangkerne round 6 is the audio half of low-latency play. A head turn reaches the ear in about 1.3 ms on a wired headset with an 8 kHz IMU. The sound field is rotated to the head pose predicted for the moment the sound reaches the ear, which leaves an error of about 0.005°. The minimum audible angle is about 1°. A Wi-Fi headset takes about 4–6 ms, with about 0.1° of error.
+  - Klangkerne rounds 6 and 8 are the audio half of low-latency play. A head turn reaches the ear in about 0.36 ms on a wired headset with the per-sample Stream profile (0.53 ms with look-ahead, round 8), down from round 6's 1.3 ms. The sound field is rotated to the head pose predicted for the moment the sound reaches the ear, which leaves an error of about 0.005°. The minimum audible angle is about 1°. A Wi-Fi headset takes about 4–6 ms, with about 0.1° of error.
 
 **Key claims for the page, laptop gaming on Druid with Quick Scan (round 5, PROPOSED).** Model estimates from the Druid V2 thread (`druid/round-5-figures.md`, PR 576), for a D390 V2 laptop at 22 W, Cyberpunk 2077 Ultra 1080p, median band. Druid's own numbers are its thread's; this list only puts them next to Xe-sync. All are model estimates calibrated on today's Arc B390, not measurements.
 - **Frame rate.** Native 108 fps. XeSS 5.0 Quality 163 fps. Xe-MFG 2.0 from that base: 269 fps at ×2, 344 at ×3, 399 at ×4.
@@ -226,11 +226,13 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
     | ×3 | 344 fps | 13.3 ms | 22.1 ms |
     | ×4 | 399 fps | 14.6 ms | 24.7 ms |
 
+    Druid round 8 (§M, D19 band-raced rendering, PROPOSED) brings ×4 extrapolation down to 12.4 ms. With XeLL starting the CPU frame just in time, it reaches 8.5 ms. The 14.6 ms above is the conservative figure. In a latency-optimal esports mode (no frame generation, no XeSS, D19 on), CPU-bound titles reach about 2.75–3.6 ms input to photon.
+
   - Camera turn through the late-warp engine (display tile, KEPT): about 0.7 ms.
   - Reference: a B390 laptop today, native 47.7 fps with one queued frame on a 60 Hz LCD: about 60 ms.
 - **What Quick Scan adds.** Every frame crosses the link in 0.833 ms at any frame rate, so the bottom of the screen is never a full frame period behind the top. At the native 108 fps, the scan takes 0.83 ms where classic pacing would take 9.26 ms, so the bottom row arrives 8.4 ms sooner. (computed) A laptop panel runs Quick Scan on PCIe 6.0 ×16 with iDP-Pack (XS3 link table).
 - **Headline claim the figures support.** A thin laptop at 22 W plays Cyberpunk 2077 Ultra at 1080p at 163 fps with upscaling, with about 11 ms input to photon. Today's B390 laptop takes about 60 ms.
-- **Frame generation claim the figures support.** 399 fps at ×4 with 14.6 ms input to photon by extrapolation. That is about a quarter of today's B390 laptop at native 47.7 fps (about 60 ms).
+- **Frame generation claim the figures support.** 399 fps at ×4 with 12.4 ms input to photon by extrapolation with band-raced rendering, or 14.6 ms conservative. That is about a quarter of today's B390 laptop at native 47.7 fps (about 60 ms).
 
 **Trade-off.** Splat and shading-cache support costs about +0.5 to 0.7% of the Elementalist tile, still under the High-NA field (kept, Dec 15). The shading cache and splat primitive need engine and API support (driver V2 notes).
 
@@ -251,7 +253,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 
 **What it is.** The story page for Eventide's efficiency. Headline direction (Francis): even the strongest laptops get phone battery life when browsing, watching video or in meetings. The standard laptop envelope is a dynamic 0.5 to 15 W curve, heavily weighted toward 0.5 W. Power and clocks adapt to the environment through AFFINITY and HWTD. Every chip idles below 1 W.
 
-**Why it earns its own page.** V1 tells this story in pieces: Darkmont's 1 to 5 W system draw, Lunar's 1.2 to 8 W range, Supersaver at 0.5 to 5 W, and a "Day in the life" at 0.8 W reading on a train. No V1 page puts the chain together, and V2 adds the energy work that closes it.
+**Why it earns its own page.** V1 tells this story in pieces: Darkmont's 1 to 5 W system draw, Lunar's 1.2 to 8 W range, Supersaver at 0.5 to 5 W, and "A Day In The Life" at 0.8 W reading on a train. No V1 page puts the chain together, and V2 adds the energy work that closes it.
 
 **Design goal and current figure (both stated, per coordinator)**
 - Goal (Francis): at 5 W total platform power, all office work at last-generation P-core speed.
@@ -299,7 +301,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 | **Chip side, static page** | **C3/C9 about 2.5–11 mW, U7 about 4.8–22 mW, X9 about 12–46 mW** | sum |
 
   - What this says: with the picture still, the chip side draws milliwatts, against V1's 0.8 W Supersaver reading figure. Nearly all of the remaining platform power is panel light, radios and the sensors. Panel watts per SKU are the open input that decides the hours.
-  - For activity, Francis's target for the LPE cores is 0.15 W for browsing, video and meetings (LPE ledger, PR 399: fits, about 1.5–2 GHz estimated).
+  - For activity, Francis's goal for the LPE cores is 0.15 W for browsing, video and meetings (LPE ledger, PR 399: fits, about 1.5–2 GHz estimated).
 
 **Honest gaps.** Panel watts per SKU are the missing V1 input. The 5 W goal is not met at the low end. ZAM power-down states are needed for the figures above.
 
@@ -311,7 +313,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - The Q5 always-on 06E part of 2D Kanvas is decided. Round 13's 0.26 mW retained figure needs its smallest form, the always-on micro-core on the 06E rail.
 - The root director's idle figure holds once the clock source is chosen (E3). The 32 kHz option trades a microsecond of wake for about 0.04 mW.
 
-**Sources.** V1: Thread Director (AFFINITY contexts, Day in the life), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d, families `ACTIVE-LEDGER.md` (PR 637). Research (not V2): `research-overnight/` day-energy and tile-tech studies.
+**Sources.** V1: Thread Director (AFFINITY contexts, "A Day In The Life"), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d, families `ACTIVE-LEDGER.md` (PR 637). Research (not V2): `research-overnight/` day-energy and tile-tech studies.
 
 ---
 
@@ -456,7 +458,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 **V2 technologies featured**
 - Late-warp engine, beam-raced slice warp and direct input path on the display tile. KEPT.
 - PROPOSED (Display V2): D12 band timing, 64 rows per band, 5.56 µs per band at 1200 Hz. D18 offers 75-row bands (6.51 µs) aligned to XCD-LED's dimming zones. D22 Stereo Pair scans both eyes within one line of each other.
-- PROPOSED (Klangkerne round 6): head turn to ear in about 1.3 ms on a wired headset with an 8 kHz IMU, about 4–6 ms over Wi-Fi. The sound field is rotated to the pose predicted for the moment the sound reaches the ear, with an error of about 0.005° wired and about 0.1° over Wi-Fi.
+- PROPOSED (Klangkerne rounds 6 and 8): head turn to ear in about 0.36 ms on a wired headset with the Stream profile (0.53 ms with look-ahead; round 6's 1.3 ms is superseded), about 4–6 ms over Wi-Fi. The sound field is rotated to the pose predicted for the moment the sound reaches the ear, with an error of about 0.005° wired and about 0.1° over Wi-Fi.
 
 **New technologies, with figures (PROPOSED)**
 - *P1. Pose to the warp, per band.* With beam-raced warp, the pose used for any band is at most one band old when it is scanned: 5.56 µs at 1200 Hz with 64-row bands, 6.51 µs with 75-row bands. (computed from D12, D18)

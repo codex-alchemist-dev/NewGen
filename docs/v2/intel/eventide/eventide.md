@@ -80,7 +80,7 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
 
 - **Druid can shut off (Francis, Dec 17, verbatim):** "druid does NOT have to stay awake… It can shut off when no 3d acceleration is needed." The hub's V1 D390 line "Always-on in Eventide" no longer holds for V2. HWTD cuts Druid's rail whenever there is no 3D work, and 2D Kanvas carries the desktop.
 - **"Every function. Its own silicon." in numbers:**
-  - 2D Kanvas: desktop under 1 W in every measured case, under 0.16 W at 4K120 with 4 layers, 0.68 Wh for an 8-hour 4K desktop day.
+  - 2D Kanvas: desktop under 1 W in every measured case, under 0.16 W at 4K120 with 4 layers. Desktop-day energy: pending 2DKR round 12 (power-cut Druid baseline).
   - Display: 0 W of panel drive on a static desktop (refresh on demand).
   - MFX: AV1 8K120 decode at 1.0 W.
   - LPNPU: listening and presence for under 50 mW.

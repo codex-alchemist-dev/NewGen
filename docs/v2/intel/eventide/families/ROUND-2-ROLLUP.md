@@ -43,8 +43,7 @@ BionzXR, IPU and SoRT counts are the V1 SKU-page counts that the tile docs verif
 ### Desktop and display
 - **2D Kanvas on every family.** Desktop power under 1 W in every measured case. Strict worst 0.85 W with 1 GB of Kache, 0.63 W with 2 GB. Composition at 4K120 with 4 layers costs under 0.16 W.
 - **Typing input-to-photon at 120 Hz:** 6.0 ms. Scroll and drag at 1,000 Hz: 1.63 ms.
-- **Desktop day (8 h):** 0.68 Wh at 4K and 1.39 Wh at 16K. Druid is off for the whole day, which Francis's ruling now allows.
-- **Page load, display work only:** 122 mJ on 2D Kanvas against 4,523 mJ on Druid, 37× less (13 measured pages).
+- **Desktop day and page-load energy vs Druid:** removed. The earlier comparison used an awake-Druid baseline. pending 2DKR round 12 (power-cut Druid baseline).
 - **Panel drive with refresh on demand:** a static desktop is 0 W of panel drive. A laptop-class 3840×2400 panel costs 3.3 mW at 60 Hz. A phone-class 1080×2400 panel costs 0.93 mW at 60 Hz. A 16K panel costs 1.13 W at 1,200 Hz full-screen and 0.057 W at 5% damage.
 
 ### AI

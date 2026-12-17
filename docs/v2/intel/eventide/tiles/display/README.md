@@ -20,7 +20,14 @@ Core point of the tile in V1, kept unchanged in V2:
 - Thread Director (V1 given, not new here): the latency table lists "Frame-end detection, display tile redirect" at 100–500 ns and "Full tile power-gate (FOveros 2.0)". HWTD power-cutting is a V1 given. V2 uses it and does not pitch it as new.
 - I/O tile (V1): "Display Tunnels (iDP / DP 2.1). Frame-locked and preemptive. Any display refresh cycle gets guaranteed latency <100 μs."
 - Panel precedent (XCD-LED V1): "Sub-µW idle per shutter cluster" and "Native Refresh Rate 250 kHz. No interpolation."
-- Refresh-on-demand is not in V1. V1 has VRR (adaptive sync), which is a rate, not a stop.
+- Refresh on demand IS in V1, on the Thread Director page (correction; round 1 wrongly said it was not). V1 wording, verbatim:
+  - "Refresh On Demand: The display pipeline drops below the industry's 1Hz floor — to zero. The panel simply does not refresh until content changes. A static page costs the display engine nothing at all."
+  - Thread Director feature table: "Display Refresh-On-Demand Coordination".
+  - "System Quiescence: Coordinates refresh-on-demand (0Hz display) and the tickless OS idle state — the whole machine goes still between events, and wakes before you notice it was gone."
+  - Day in the life (X9 599HKX, "Reading on the train", 0.8W): "Screen at 0Hz between page turns."
+  - Related V1 givens on the same page: "True Tile Power-Cut: FOveros 2.0 doesn't clock-gate idle tiles — it cuts their power entirely." and "a dark link leaks nothing."
+  - So 0 Hz, HWTD coordination and the tile power-cut are V1 givens. V2 (D1, D2, D11–D15, D25, D26) adds the mechanism, the panel-side hold, wake timing and figures. It does not pitch refresh on demand as new.
+  - Tension to note: V1 says a static page "costs the display engine nothing at all". D11/D14's Hot standby keeps the tile's timing PLL locked (about 0.5 mW). Proposed reconciliation: Deep = the display tile is fully power-cut by HWTD (V1 True Tile Power-Cut, 0 W on the tile), and Hot is used only for a short window after input. The panel's own standby (D14) is outside the display engine.
 
 Tone for pages stays product voice. Do not use "speculative", "S", "target" or "PROPOSED" in page copy (Francis, Dec 15). Labels stay in this doc only.
 

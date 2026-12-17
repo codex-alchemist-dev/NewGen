@@ -80,3 +80,29 @@ The ZAM thread's round 11 (`memory/ZAM-V2-ROUND11.md` §3, merged) proposes a ne
   - The round-3 activation conditions hold.
   - About 1.3% of the base die is given to extra XTS engines.
 - It is the stretch of the stretch. The 70B lines below it stay at about 2,100 tok/s rated and about 3,540 tok/s stretch.
+
+## 6. Druid thread's corrections to case C (Dec 17)
+
+From the Druid V2 thread. Sources: `gpu/architecture/druid/round-5-figures.md` §G and `round-3-figures.md` §4–5.
+
+1. **Rate confirmed.**
+   - XMX4E has no mixed W4A8 path. W4A8 runs at the INT8 rate: about 276 TOPS on D390 V2 (20 cores at 1.68 GHz).
+   - At the 0.20 V floor it is about 172 TOPS.
+   - A W4A8 path at the INT4 rate would need new XMX4E silicon. That is not proposed.
+2. **Bandwidth.**
+   - Druid's 256–400 GB/s is its HWTD ZAM allocation for gaming, not a port cap.
+   - A 1 TB/s FOveros 2.0 receive costs about 0.08 W (at about 10 fJ/bit).
+   - Must come true: Druid's fabric port receives at least 1 TB/s, and the weights stream through a small L2 ring rather than staying resident.
+3. **Power is about 3 W, not 12 W.**
+   - V1 gives XMX4E "3-5W during inference". At V2's 262 mV that becomes 1.6–2.7 W.
+   - Adding uncore, fabric receive and L2 ring traffic gives about 2.2–3.7 W in total.
+   - Recomputed for case C (HNPU 7 W + Druid 3 W over a 4.45 ms pass, plus 18.4 mJ of ZAM per pass at τ 5.3–5.9): **about 10.6–11.9 mJ per token, about 84–94 tok/J**. Case A is about 92–103 tok/J.
+   - **C now costs almost no efficiency.** It no longer needs an energy-permitting mode. The no-3D rule still applies.
+   - Efficiency option: Druid at the 0.20 V floor runs at about 172 TOPS for about 1.0–1.7 W, about 0.65× the energy per op. Verify then takes about 3.9 ms, still under the 4.04 ms weight read, so C keeps the same **1,190–1,330 tok/s** at less power, about 90–100 tok/J. **Recommended: Druid's share runs at the 0.20 V floor by default.**
+4. **Sync.**
+   - Druid's side is about 104 ns warm wake, or about 1.6 µs from a deep cut, plus sub-µs fabric hops.
+   - The 60 µs was my inter-engine protocol. With in-fabric multicast and reduce, it is expected to fall to a few µs. That would add about 1% to C.
+5. **Lunar rule (nothing adds latency to Druid's 3D).**
+   - When 3D work arrives, HWTD stops Druid's verify share at the next sub-pass boundary, and the HNPU finishes it.
+   - Sub-pass size proposed: **one GEMM of one layer, about 15–25 µs** (a 3 ms verify spans 32 layers × 4–7 GEMMs).
+   - If Druid drops out mid-pass, that pass runs at the HNPU-alone rate (case A). A game frame never waits on a verify.

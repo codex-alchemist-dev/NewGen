@@ -117,7 +117,37 @@ Wider lanes: each lane runs XTS on a whole 64 B line per clock (four AES blocks 
 3. Z5 does not change the V1 latency line (+~40% vs GDDR7), which stays the general figure.
 4. Round 1 P7 link figure is corrected (section 1).
 
-## 6. Open questions (for Francis's morning list)
+## 6. ZAM standby and retention power per family (for the hub roll-up)
+Basis: the decided self-refresh of 0.161 W per 256 GB stack at 640 ms works out to 0.63 mW per GB. Refresh scales with capacity held. Capacities are the V1 SKU-page figures; V2 per-SKU capacity is decided only for X9 (2 TB). Stack counts follow the decided ladder (C/low-U 2, mid 4, U9/X7 6, X9 8). Idle footprint assumed for Z7: 8 GB on Core 500, 16 GB on Core Ultra, 64 GB on Xeon. Periphery floor is a design point of ≤5 mW per stack on the 06E base die (not measured).
+
+| Family / SKU | ZAM | Stacks | Decided refresh (flat 640 ms) | Z6 bins | Z6 + Z7 (used pages only) | Periphery floor | **Idle total, Z6 + Z7 + floor** |
+|---|---|---|---|---|---|---|---|
+| Core 500, C3 | 32 GB | 2 | 20 mW | 1.4 mW | 0.4 mW | 10 mW | **~10 mW** |
+| Core 500, C9 | 72 GB | 2 | 45 mW | 3.3 mW | 0.4 mW | 10 mW | **~10 mW** |
+| Core Ultra 500, U3 | 64 GB | 2 | 40 mW | 2.9 mW | 0.7 mW | 10 mW | **~11 mW** |
+| Core Ultra 500, U7 | 256 GB | 4 | 161 mW | 11.6 mW | 0.7 mW | 20 mW | **~21 mW** |
+| Core Ultra 500, U9 | 512 GB | 6 | 322 mW | 23.1 mW | 0.7 mW | 30 mW | **~31 mW** |
+| Core Xeon 500, X7 | 1 TB | 6 | 644 mW | 46.3 mW | 2.9 mW | 30 mW | **~33 mW** |
+| Core Xeon 500, X9 | 2 TB | 8 | 1,288 mW | 92.6 mW | 2.9 mW | 40 mW | **~43 mW** |
+| Core i500 | none (external DDR6) | 0 | — | — | — | — | not ZAM; external DRAM path, cut by P1 when idle |
+| Atom 500 / Atom Ultra 500 | none (LPDDR6X) | 0 | — | — | — | — | not ZAM |
+
+- Every Eventide family's ZAM idle falls below 50 mW at the Z6 + Z7 design point, under a tenth of V1's 0.5 W Supersaver floor.
+- The decided periphery floor is not recorded. If it is above 5 mW per stack, the floor column dominates.
+- Temperature: values are at ≤85 °C. Refresh roughly doubles per +10 °C above that. The floor does not.
+- **Kache retention is not included.** Kache Kore (SRAM hot tier on 04A, IGZO tiers on 06E) belongs to the Kache thread, so those figures should come from there. The IGZO precedent (imec: >400 s retention, 7 ks at 85 °C cited) suggests the IGZO tiers' refresh is small next to ZAM's; the SRAM hot tier's leakage is the larger term.
+
+## 7. C-series bandwidth: 10.5 TB/s vs V1's 5–6 TB/s
+- V1: every ZAM SKU page, Core 500 included, says "2× dual-channel ZAM controllers, 2–3 TB/s each". The tile page badge says "5–6 TB/s Total Bandwidth".
+- V2: the decided ladder gives C-series 2 stacks. At 5.25 TB/s per stack, that is 10.5 TB/s peak (16 TB/s with Z9).
+- Power at full rate on a 5–15 W Core 500: 10.5 TB/s costs ~101 W at decided energy, ~48 W rated, ~27 W stretch. 5.5 TB/s costs ~53 W, ~25 W or ~14 W. Neither rate can be sustained inside a Core 500's power, at any energy tier.
+- What a Core 500 can sustain: with a 3 W memory share, ~0.31 TB/s (decided), ~0.66 TB/s (rated), ~1.2 TB/s (stretch). HWTD's DVFS sets the rate. Peaks are short bursts.
+- Two ways to state it on the page (Francis's choice):
+  1. Keep V1's "5–6 TB/s" for Core 500 as the rated peak (stacks clocked at about half rate). This needs no V1 change and matches V1 wording on every C-series SKU page.
+  2. State 10.5 TB/s as the V2 peak and flag it as a change to V1.
+- Option 1 keeps V1's words and costs nothing. The extra peak on a fanless part can only be used in bursts.
+
+## 8. Open questions (for Francis's morning list)
 1. Take the rated energy figure (0.57 pJ/bit) as the V2 ZAM figure, or keep 1.2?
 2. Raise per-stack bandwidth to 8 TB/s (X9 64 TB/s), or keep 42 TB/s?
 3. Raise capacity to 342 GB or 512 GB per stack (X9 2.7 or 4 TB), or keep 256 GB?
@@ -125,3 +155,5 @@ Wider lanes: each lane runs XTS on a whole 64 B line per clock (four AES blocks 
 5. In-Stack Decode: put a GEMV engine in each ZAM base die, sized ~44–86 TOPS FP4 per stack?
 6. A typical-use duty cycle for ZAM (none exists), so that typical power can be stated beside peak.
 7. Are the retention bins (99% at 10.24 s) the measurement goal for 06E-M?
+8. C-series bandwidth on the page: V1's "5–6 TB/s" (half-rate stacks, no V1 change) or 10.5 TB/s (V2 peak, flagged change)?
+9. ZAM periphery floor per stack: is ≤5 mW the design point for the hub roll-up?

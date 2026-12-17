@@ -257,7 +257,7 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Answer to the query.** Total on-rail capacitance is larger than the deep-trench pool alone, because on-package capacitors add to it. But the on-package value has not been sized, so no total figure is supported by the docs. The defensible number is the DTC lower bound of about 1.5–4 µF per core. The 2 µF requirement falls within that range.
 
-**Discrepancy to resolve.** A coordinator note of Dec 17 (about 20:40 UTC) said to size the DTC at about 5 µF per core. The DTC density and footprint above give 1.5–4 µF, so 5 µF needs either a larger footprint (about 5–10 mm² at 0.5–1 µF/mm²) or a higher-density DTC. Neither is in the docs.
+**Resolved (coordinator, Dec 17).** The 5 µF per core figure was unsupported and is dropped. The trench pool of 1.5–4 µF per core is used, which covers the 2 µF requirement.
 
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 

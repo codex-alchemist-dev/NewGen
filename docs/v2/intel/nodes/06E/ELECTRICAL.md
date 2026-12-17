@@ -257,6 +257,16 @@ Status: **proposed, not decided.** Pending Francis's go-ahead. Parallels the 04A
 
 **4. Telemetry-based current budgets.** The 10 mA island budgets (§7e) and the §7g current ceiling are set from measured regulator current telemetry. Leakage drift with temperature is then tracked through the Island Sense Mesh, without a separate model. [design; proposed]
 
+**Proposed additions, pending Francis (coordinator note, Dec 17 20:40 UTC).**
+
+- **(a) Current steps by island type.** The 1 µA step applies only to gated and retention islands, which get a low-range current sense. Active rails resolve about 1/1000 of full scale. [proposed] The 10 mA island budget in §7e and the 1 µA floor in §7g should be reconciled against this: at 1/1000 of a 60 A ceiling, the active-rail resolution is about 60 mA, which is coarser than the 10 mA budget. [open]
+- **(b) Supply noise on load steps.** The 2 mV ripple figure in §7e is steady state only. For load steps the plan has three parts [proposed]:
+  - HWTD staggered ramps of 10 ns or more, so the regulator can track them.
+  - On-die deep-trench capacitance plus backside rails carry the first nanosecond.
+  - A 15 to 20 mV droop budget, absorbed by clock stretch.
+  Target impedance for a 30 A step at a 20 mV budget is 20 mV / 30 A = **0.67 mΩ**, not 67 µΩ as the coordinator note states; the 67 µΩ figure is off by a factor of 10 [C]. Holding that step with decoupling alone over a 10 ns ramp needs ΔQ = I·t = 300 nC, so C = 300 nC / 20 mV = **15 µF** [C, from A]. That matches the note.
+- **(c) Timing.** Slew about 5 mV/ns, so 100 mV takes 20 ns. Settling about 20 ns. V-lead about 40 ns per 100 mV, which is the 20 ns slew plus the 20 ns settling [C]. Droop detector response within one cycle [proposed]. None is measured.
+
 **Open (proposed items).**
 - Regulator slew rate (dV/dt), settling time, V-lead time and droop-detector response. None is measured.
 - The Vt is the §4 fit value (0.12 V). Re-fit the alpha-power model at the 06E corners before quoting the slope. [open]

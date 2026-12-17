@@ -440,3 +440,24 @@ print("16K full-screen refresh at 1200 Hz: %.1f W at 50 pJ, %.1f W at 15 pJ, %.2
       % (refresh(px16, 1200, 50e-12), refresh(px16, 1200, 15e-12), refresh(px16, 1200, 1e-12)))
 print("FRC at 250 kHz, 10%% of subpixels toggling, 15 pJ: %.0f W (so FRC stays off for SDR)" % (px16*6*0.1*250e3*15e-12))
 print("discrete LED driver quiescent 16,384 channels x 20 uW = %.0f mW" % (16384*20e-6*1e3))
+
+# =====================================================================
+# Round 9: laptop panel day energy, ambient-adaptive nits, 16K full-motion
+# drive by rate (C15 context). PROPOSED, estimates as in round 8.
+# =====================================================================
+print("\n=== ROUND 9 ===")
+day = [("office light docs", 5, 200, 0.40, 0.90, 3.0, 1), ("office dark mode", 1, 200, 0.20, 0.70, 3.0, 1),
+       ("video 24 fps", 2, 300, 0.25, 0.45, 24.0, 4)]
+for res in ("16K 15360x9600", "4K 3840x2400"):
+    px = RES[res]
+    b = r = 0.0
+    for name, hrs, nits, apl, z, hz, nrw in day:
+        b += hrs*(light(16, nits, apl, z) + refresh(px, hz, 50e-12) + 0.10)
+        f = nrw if res.startswith("16K") else 1
+        r += hrs*(light(16, nits, apl, z, r=0.5) + refresh(px, hz, 15e-12)/f + 0.05)
+    print("16in %s 8-h day (5 h docs, 1 h dark, 2 h video): baseline %.2f Wh, routes %.2f Wh, avg %.2f / %.2f W" % (res, b, r, b/8, r/8))
+for lux, nits in ((50, 100), (300, 200), (500, 250), (1000, 350)):
+    print("ambient %4d lux -> %d nits: office docs light (routes) %.2f W" % (lux, nits, light(16, nits, 0.40, 0.90, r=0.5)))
+px = RES["16K 15360x9600"]
+for hz in (60, 120, 240, 480, 1200):
+    print("16K full-motion drive at %4d Hz: %.1f W at 15 pJ, %.1f W at 50 pJ" % (hz, refresh(px, hz, 15e-12), refresh(px, hz, 50e-12)))

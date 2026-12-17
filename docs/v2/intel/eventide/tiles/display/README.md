@@ -695,6 +695,51 @@ Figures are from `figures.py` ROUND 8. Two of them are estimates: PHY at 3 pJ pe
 - **Blend cost (ask 3):** D3's 0.5 pJ per pixel-plane covers only the blend arithmetic. It excludes fetch, decompression and format conversion. For like-for-like comparisons, use 2DKR's 5.6 pJ per layer-pixel. The D11 power table's compose column is therefore a lower bound.
 - **Plane counts (ask 4):** agreed. Scroll uses 11 planes and Exposé 12, both within 16, so the 96 fence slots are unchanged.
 
+## 3i. Round 9: panel energy for the battery headline (all PROPOSED)
+
+Figures are from `figures.py` ROUND 9. They use the same estimates as round 8 section L.
+
+### Panel energy over an 8-hour laptop day
+The day is 5 hours of documents, 1 hour of dark-mode work and 2 hours of full-screen video, on a 16-inch panel.
+
+| Panel | Baseline | With routes P1–P6 | Average power |
+|---|---|---|---|
+| 16K | 7.97 Wh | 3.88 Wh | 1.00 → 0.49 W |
+| 4K | 5.23 Wh | 3.54 Wh | 0.65 → 0.44 W |
+
+With the routes, a 16K panel costs only about 10% more over the day than a 4K one, because refresh on demand and Native-Res Write remove most of the resolution cost. The light term is the same at any resolution and dominates.
+
+### D43. Panel Power Ledger to HWTD
+- For each frame, the tile predicts the panel's power before scan-out: light from the zone hints (D19), refresh from the damaged-block count × write energy, and Meridian. It reports this to HWTD, extending D20.
+- HWTD's power curve then sees the whole display path, panel included, and not only the chip. The hub's ledger shows the panel is the biggest single load on battery.
+- It is one 32-bit figure per frame, so the cost is negligible.
+
+### D44. Ambient-matched luminance
+Ambient-matched brightness is common practice. The light term here comes from the routes model.
+
+| Room | Panel luminance | Light power, office documents (16-inch) |
+|---|---|---|
+| Dim, 50 lux | 100 nits | 0.21 W |
+| Office, 300 lux | 200 nits | 0.42 W |
+| Bright office, 500 lux | 250 nits | 0.53 W |
+| 1,000 lux | 350 nits | 0.74 W |
+
+- HWTD sets the target from the ambient sensor (shared HWTD telemetry), and the user's offset always wins. Every row stays under 1 W.
+
+### C15 in context: 16K full-motion drive by refresh rate
+
+| Rate | Drive at 15 pJ per write | Drive at 50 pJ per write |
+|---|---|---|
+| 60 Hz | 0.8 W | 2.7 W |
+| 120 Hz | 1.6 W | 5.3 W |
+| 240 Hz | 3.2 W | 10.6 W |
+| 480 Hz | 6.4 W | 21.2 W |
+| 1,200 Hz | 15.9 W | 53.1 W |
+
+- Full-motion drive grows in step with the refresh rate. HWTD reads D43 and chooses the full-motion game rate on its power curve, so a 1,200 Hz full-screen game is a docked case.
+- Typing, video and scrolling never approach these figures, because they are damage-only (P1).
+- The panel's maximum rate is unchanged (V1 1200 Hz). This is a flag for Francis (C15), not a change.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.

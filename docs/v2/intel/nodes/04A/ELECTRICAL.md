@@ -259,6 +259,21 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Resolved (coordinator, Dec 17).** The 5 µF per core figure was unsupported and is dropped. The trench pool of 1.5–4 µF per core is used, which covers the 2 µF requirement.
 
+## Proposed: power-gate loop inductance per domain (Thread Director query, pending Francis)
+
+Asked by the Thread Director design (staged gate fingers): a fault cut keeps the rail within 5 mV only if the loop inductance per power domain is at most 33 pH. Computed from the backside-rail geometry on this sheet (script: `electrical-loopL.py`).
+
+| Path | Geometry (assumed where marked) | Loop inductance |
+|---|---|---|
+| On-die backside VDD/VSS rail pairs | 150 nm rails, 1 µm pitch (assumed), 2 mm domain width (assumed, core 3–4 mm²), distributed load | 0.008 pH (100 µm finger spacing) to 0.08 pH (1 mm travel) |
+| Same, thick 300 nm rails | as above | 0.003 to 0.034 pH |
+| Vertical path, per-island regulator under the island | 50 µm high, 40 µm pillar pitch (assumed), ~1,100 pairs over 3.5 mm² | 0.025 pH |
+| Same, coarser | 100 µm high, 100 µm pitch (assumed), ~175 pairs | 0.32 pH |
+
+**Result: about 0.03 to 0.4 pH per domain**, roughly 100x under the 33 pH bound. It also clears 10 pH, the bound at the 0.5 A/ns di/dt limiter rate (the 33 pH figure implies a cut di/dt of about 0.15 A/ns). Package and board inductance sit behind the per-island regulator and its trench capacitance, so they are outside the domain loop.
+
+Open: rail pitch, pillar pitch and height are assumptions; the regulator ~1 ns response (open item above) still governs anything slower than the local capacitance can hold.
+
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 
 The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.

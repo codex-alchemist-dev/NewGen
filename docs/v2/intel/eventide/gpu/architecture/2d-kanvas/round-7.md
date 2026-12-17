@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 7: dynamic cost, noise lever, Q5 split, more primitives, desktop day
 
+> **File status (round 18 audit, Dec 17):** The noise lever and the Q5 split still hold. The desktop day is superseded by round 17 (0.046 / 0.83 Wh).
+
 Status: **Proposed, awaiting Francis.** Scripts: `round-7-calc.py`; noise-lever measurement in `measure/measure3.py` and `measure/results-pass3-noise-lever.json`.
 Up front, carried from round 6: strict worst on measured frames = **0.85 W** with 1 GB of Kache. Lossless noise floor = **3.3:1**.
 

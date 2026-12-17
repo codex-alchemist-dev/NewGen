@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 11: vector engines vs area, page-load energy
 
+> **File status (round 18 audit, Dec 17):** Vector-engine counts still hold. Page load is superseded: 1.06 mJ vs Druid 28.0 mJ, compositor only (round 13).
+
 Status: everything here is **Proposed**. Script: `round-11-calc.py`. Glyph counts are measured (`measure/glyphs.json.gz`).
 
 ## 1. How many vector engines (K2)

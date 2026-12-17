@@ -23,3 +23,8 @@ Each has a recommendation. None is decided.
 - **Q5:** no. This thread stays on SoRT; Sonoral and AcoustX are not assigned. S10's API side (multi-listener, hearing queries in AcoustX) is out of scope here; only the SoRT hardware side stays.
 - **Q6:** exact questions for the Klangkerne thread were sent to the coordinator.
 - **Parking S11–S13:** confirmed.
+
+## Klangkerne V2 thread items (via coordinator, Dec 17)
+- **K4 (zero-delay partitioned convolution):** no change to SoRT's handoff rate or format (one parametric IR per block). Proposed addition: SoRT flags per block which tap range changed (early, late, or both) so Klangkerne re-transforms only the affected partitions. Cost: a few bits per block in the IR Assembler. Proposed.
+- **K8 (Room Fit):** (a) virtual scenes: Klangkerne reads SoRT's .ablx proxy in place in bLLC; (b) real room: Klangkerne owns measurement and fit, SoRT traces the candidate rooms it is handed, as an HWTD class below the audio block. This replaces parked S12; the room-capture idea lives with Klangkerne. Proposed.
+- Conflicts #3 (412 mW vs 420/840 mW) and #5 (LUT 1 KB, not 8 KB) are to be listed the same way on both threads.

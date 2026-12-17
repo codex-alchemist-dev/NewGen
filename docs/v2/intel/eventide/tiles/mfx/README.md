@@ -19,7 +19,7 @@ Stats (V1): "−35% Power vs PTL"; "AV2 Decode Ready"; "14A-E Process Node"; "De
 
 Power (V1):
 - Table: "Typical Power 0.8–1.2W (streaming)"; "Thermal Design: Low-power, passive-friendly".
-- "MFX QuickSync Low-Power on Intel 14A-E delivers up to 35% lower power consumption than Panther Lake's previous-gen QuickSync".
+- "MFX QuickSync Low-Power on 14A-E delivers up to 35% lower power consumption than Panther Lake's previous-gen QuickSync".
 - Chart: "1.85W PTL QuickSync (Previous Generation)", "1.2W MFX QuickSync LP (Intel 14A-E)", "1.15W BionzXR (Decode)".
 
 Decode codec table (V1, the MFX page):
@@ -36,7 +36,7 @@ SKU blocks (V1, all 107 SKUs): "Function: Low-power decode". Core i500 family te
 
 - MFX is the routine decode engine; BionzXR is the encode engine. V2 keeps that partition. Decode cost is stated per pixel so the two tiles compare on one axis.
 - Node: 14A-E. The "−35%" figure is a NewGen figure, worded so it does not read as Intel's 14A-vs-18A number (14A-E README ruling, Dec 16 02:31). V2 keeps that wording.
-- HWTD gates every MFX feature, using telemetry (for example a memory-bound stall counter, a V2 addition). No "envelope gated" wording (Francis rule, Dec 17).
+- HWTD gates every MFX feature, using telemetry (for example a memory-bound stall counter, a V2 addition) (Francis rule, Dec 17).
 - Scalability through cores: MFX decode is built from identical lanes (MX-5).
 
 ## 3. V1 conflicts found (for coordinator ruling; V1 pages not edited)
@@ -48,6 +48,8 @@ SKU blocks (V1, all 107 SKUs): "Function: Low-power decode". Core i500 family te
 5. **Battery life claim.** "Battery life +15–20%" has no method, no baseline and no test condition on the page. It is the one claim that would need a source before a page line.
 6. **"Up to 35%".** Intel's 35% is 14A vs 18A at matched performance (14A-E README). The NewGen figure is 1.85 W → 1.2 W on the chart, which is −35.1%. The two are kept apart by wording. V2 keeps the NewGen figure and its method (14A-E ruling, Dec 16).
 7. **AV2 decode cost per pixel is higher than AV1 in V1.** AV2 at 1.2 W for 8K120 = 0.30 nJ/px; AV1 at 1.0 W = 0.25 nJ/px (MX-1). V1 describes AV2 as "Future codec, advanced compression" and is silent on the cost. The page should state the trade.
+8. **Saving against BionzXR (round 7 audit).** The hub says MFX runs decode "~35% lower power than BionzXR for sustained playback". The MFX page says it "maintains efficiency parity with BionzXR decode", and its chart has MFX at 1.2 W against BionzXR (Decode) at 1.15 W. The page's 35% is against Panther Lake QuickSync (1.85 W). The hub line needs a ruling: compare with PTL, or state parity with BionzXR.
+9. **"Typical Power 0.8–1.2W (streaming)" vs typical streams (round 7 audit).** At V1's own AV1 energy per pixel (MX-1), 4K60 AV1 is 0.12 W and 1080p30 is 0.016 W. The 0.8–1.2 W range matches the 8K rows of V1's table (H.265 8K60 0.8 W, AV1 8K120 1.0 W, AV2 8K120 1.2 W), not common 4K or 1080p streaming. Proposal: label the range as the 8K streaming case and add the 4K60 figure.
 
 ## 4. V2 proposals (all PROPOSED; product voice; hard figures with basis)
 
@@ -67,6 +69,7 @@ Items marked **[V1 CHANGE]** change a V1 spec and need Francis's explicit approv
 - Proposed design point: AV2 at 1.0 W for 8K120 (3.98 Gpx/s) = 0.25 nJ/px, equal to AV1.
 - Basis: V1 says AV2 is "Future codec, advanced compression". The energy cost now sits 20% above AV1 on the V1 table. Matching AV1 removes the penalty.
 - Cost: entropy-decode work per bin, to be checked in the decoder design. Not a derating; the same pixel rate.
+- Status (round 4, coordinator): option A kept for the page (1.2 W, plus HWTD DVFS); the 1.0 W design point (option B, +25% lane area) is on Francis's list. Sizing: `ROUND4-MX2-SIZING.md`.
 
 **MX-3. Concurrent-stream budget for calls and background capture.**
 - Four 1080p60 HEVC calls plus one 4K60 HEVC stream: 4 × 124.4 + 497.7 = 995 Mpx/s, about 1.0 Gpx/s. That is 25% of the AV1 8K120 rate (3.98 Gpx/s).
@@ -80,7 +83,7 @@ Items marked **[V1 CHANGE]** change a V1 spec and need Francis's explicit approv
 
 **MX-5. Decode stall counters as HWTD telemetry. [V2 ADDITION; zero performance cost]**
 - Each lane exposes a memory-bound stall counter to HWTD (Francis: sensors everywhere so HWTD has more information).
-- HWTD uses the counter to decide frame-rate and lane-wake decisions. The features are HWTD-gated, not envelope-gated.
+- HWTD uses the counter to decide frame-rate and lane-wake decisions. HWTD gates the features.
 - Cost: counter logic only; no performance cost. Area not sized.
 
 **MX-6. Battery line, computed from V1 figures. [V1 CHANGE: wording, figure replaces "+15–20%"]**
@@ -132,7 +135,7 @@ Rulings applied (coordinator, Dec 17):
 
 Still open:
 1. 8K max header ("8K @ 60fps") vs codec table ("8K 120 fps"): V1 inconsistency. A keeps 8K120 in the codec table; the header 8K60 needs a ruling.
-2. MX-2 (AV2 at 1.0 W, V1 CHANGE) and MX-9 (B or C): on Francis's morning list.
+2. MX-2 (option A kept by the coordinator; 1.0 W as option B) and MX-9 (B or C): on Francis's morning list.
 3. VVC and VP8 figures (MX-8) rest on neighbouring V1 rows, not on measurement.
 
 ## 6. Sources used this round

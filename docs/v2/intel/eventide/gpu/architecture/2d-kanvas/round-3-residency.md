@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 3: 16K residency and ZAM-backed power with damage tracking
 
+> **File status (round 18 audit, Dec 17):** Superseded for power by round 6 (measured frames, strict worst 0.85 W with 1 GB Kache). Kache residency (X6) still holds.
+
 Status: **Proposed, awaiting Francis.** Script: `round-3-calc.py` (same energy inputs as round 2: ZAM 1.8 pJ/bit, Kache 0.4 pJ/bit, logic 15 pJ per layer-px, link 9.7 fJ/bit).
 
 ## 1. V1 Kache capacity vs the 16K residency need

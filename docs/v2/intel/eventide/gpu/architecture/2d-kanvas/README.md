@@ -33,6 +33,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-15.md](round-15.md) | Round 15: scroll, Exposé and Snap as Display planes (tall Kache surface, per-band origin, MIP scaler), sticky/fixed planes (11 of 16), blend-cost reconciliation, Block Max sideband (script: round-15-calc.py) |
 | [round-16.md](round-16.md) | Round 16: panel link correction (never in 2DKR figures), Panel Scroll Store in the TCON (strip-only link, 6.4×), in-pixel IGZO shift rejected, round 15 restated on the 5.6 pJ blend (script: round-16-calc.py) |
 | round-17-calc.py | Round 17: desktop day restated with round 13–15 unit models; compositor-only and system ratios (SUMMARY updated) |
+| (round 18) | Self-audit: file-status line at the top of every round file, V1 quote fixed in round 8 ("Alpha blend units: 8 parallel"), "predictive echo" added as a name option in SUMMARY (technique name stays "speculative echo"), retired 1 pJ drive figures replaced, ratios labelled compositor only or system |
+| [round-19.md](round-19.md) | Round 19: external-monitor desktop day (4K144, 8K60; Compressed Hold, Panel Replay, Hold in Kache, inline DSC). >5× vs Druid on the system path only with Panel Replay (6.4–6.9×) (script: round-19-calc.py) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

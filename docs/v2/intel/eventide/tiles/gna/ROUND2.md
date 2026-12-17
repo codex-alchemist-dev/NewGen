@@ -1,6 +1,10 @@
 # GNA 5.0 — V2 round 2: more technology, harder numbers
 
 Status: PROPOSED, docs only, nothing decided. Follows V1: GNA 5.0 stays "The Engine That Never Sleeps", the ultra-low-power audio co-processor for Klangkerne, on Intel 14A-E, under 1 mW idle, 45 mW max active (V1 page). Round 1 recorded it as its own 14A-E tile with a direct path to Klangkerne (proposed). Every item adds to that.
+
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §0 8.7 mm²: recommended cut to about 2.6 mm²; compute-in-memory would come out of the freed space (`../hnpu/ROUND7-70B-TTFT.md` §3).
+- §2 resident models → 2 MB set with a 1.6M INT4 noise model (`ROUND3.md` §1).
 Read before writing: round 1 (`README.md`), 14A-E tech roster (`nodes/14A-E/tech-roster.md`), X9 floorplan model.
 
 ## 0. Correction to round 1 (area) and a new flag
@@ -12,7 +16,7 @@ Read before writing: round 1 (`README.md`), 14A-E tech roster (`nodes/14A-E/tech
 ## 1. Charge-domain compute-in-memory macros
 
 14A-E is the analog-friendly node, with dense MIM capacitors already on the roster. Proposed: GNA's DNN path moves into **charge-domain SRAM compute-in-memory** macros, where the multiply-accumulate happens as charge sharing on capacitors inside the SRAM array. Based on the Princeton and EnCharge line of charge-domain CIM.
-- Target: **about 44 TOPS/W INT8** at the macro.
+- Proposed: **about 44 TOPS/W INT8** at the macro.
 - At V1's 45 mW max active: **about 2 TOPS INT8**. Round 1 proposed 0.5 TOPS; this raises it 4×.
 - Four macros of 0.5 TOPS each, so HWTD can gate them one by one (scalable cores principle).
 - The GMM and 1D/2D convolution paths from V1 stay; CIM is added under the DNN path.

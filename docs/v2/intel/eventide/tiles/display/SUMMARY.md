@@ -1,6 +1,6 @@
 # Display Tile V2: start here (summary for Francis)
 
-This page summarises `README.md` (rounds 1–9) and `figures.py`. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
+This page summarises `README.md` (rounds 1–13) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
 
 ## What V1 says (kept as is)
 - **Unified Display Engine on Intel 14A-E.** "One Controller. Six Displays. No Limits." No-MUX, so any GPU tile can drive any display.
@@ -44,7 +44,7 @@ This page summarises `README.md` (rounds 1–9) and `figures.py`. Every V2 item 
 - **System:**
   - D7/D20 telemetry; D43 Panel Power Ledger to HWTD; D44 ambient-matched luminance.
   - D33 Cadence Lock; D36 writeback.
-  - E3 Compressed Hold; E4 Panel Replay first.
+  - E3 Compressed Hold (in Kache while an external monitor is attached); E4 Panel Replay first; E5 inline DSC from 2DKR.
   - D45 Panel Scroll Store (asked for by 2D Kanvas). It cuts scroll link traffic 12×, but the whole display path only 1.55× on the SDR basis, because panel drive is unchanged.
   - Panel drive basis, agreed in round 10: damaged pixels × driven subpixels (3 for SDR, 6 for both layers) × 15 pJ. A 4K SDR full frame costs 373 µJ.
 
@@ -58,11 +58,13 @@ This page summarises `README.md` (rounds 1–9) and `figures.py`. Every V2 item 
 7. **C8 refresh units.** 1200 Hz frame rate or 250 kHz per-pixel?
 8. **C9 per-eye 8K@1200 VR.** It needs 7.64 Tbps, which exceeds even PCIe 7.0. It fits on D17 iDP-Light.
 9. **C10 HDMI version.** 2.2 or 2.1 FRL?
-10. **C15 16K@1200 full-motion panel drive.** 16–53 W at realistic write energy (round 2's 1 pJ per write was optimistic). It is a docked load; the battery headline is unaffected.
+10. **C15 16K@1200 full-motion panel drive (15360 × 9600, 16:10).** On the round 10 basis at 15360 wide it is 8.0 W for SDR (3 writes) and 15.9 W with both layers (6 writes) at 15 pJ, or 27–53 W at 50 pJ. Round 2's 1 pJ per write was optimistic. Round 12 route (coherence, split columns, charge recycling, block skip, HWTD rate pick): typical about 0.6 W, worst case held at 3.0 W. C17: the 86.8 ns line time at 1200 Hz needs split columns (route E). It is a docked load; the battery headline is unaffected.
 11. **C16 250 kHz FRC.** It cannot run continuously (about 330 W). Proposal: FRC off for SDR.
-12. **D17 iDP-Light.** Replaces V1's electrical PCIe panel transport with 2 fibres through the hinge. It is the only way to carry 16K@1200 96-bit uncompressed.
-13. **D32 Gamut Fold.** Changes V1's "MCY channels are discarded" on RGB outputs.
-14. **Smaller items:**
+12. **C17 16K@1200 line time.** 86.8 ns per row; full-height IGZO columns cannot settle in it. Needs route E (dual-ended split columns, 174 ns) or E′ (8 in-panel segments, 694 ns).
+13. **D17 iDP-Light.** Replaces V1's electrical PCIe panel transport with 2 fibres through the hinge. It is the only way to carry 16K@1200 96-bit uncompressed.
+14. **D32 Gamut Fold.** Changes V1's "MCY channels are discarded" on RGB outputs.
+15. **Panel Replay as an Xe-sync tier bar.** External monitors without Panel Replay leave a 0.32 Wh/day PHY floor at 4K144 whatever the compositor; with it plus inline DSC (E5) and Compressed Hold in Kache, the SoC side is 0.077 Wh/day. Recommendation: require Panel Replay for a Certified tier (tier names are Francis's).
+16. **Smaller items:**
     - C11–C14: SKU tiers, the 2D Kanvas 8K60 limit, tile area, and display logic placement.
     - D28: the 0.10 FIT allocation.
     - D31: link encryption stays parked.

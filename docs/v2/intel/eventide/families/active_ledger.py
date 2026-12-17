@@ -126,3 +126,46 @@ bl = {c: round(70/(((t + PANEL16.get(c,0.43)*1e3 + rest + (CAM_MW if 'call' in c
 sp = {c: round(70/(((t + PANEL16.get(c,0.43)*1e3 + rest + (CAM_MW if 'call' in c else 0) + SPK_EXTRA)/1e3)/EFF2)) for c, t in allc.items() if 'Browse' not in c}
 print("16in 70 Wh, keyboard backlight on:", bl)
 print("16in 70 Wh, speakers instead of headphones:", sp)
+
+# Round 4f: Media round 5 cuts (PR 639). Column A = no V1 change (default). Column B = Francis options (V1 change).
+# MFX ROUND5-4K60-CUT: M1 lanes at 0.65 V -> 4K60 decode 93 mW (no V1 change); M2 2021-precedent lanes + M1 -> 45 mW
+# (V1 CHANGE: 8K120 peak 1.0 -> ~0.48 W). Reference reads were missing from the ledger: 3.0 GB/s, 29 mW from ZAM at
+# 1.2 pJ/bit; M4 Kache-resident references with lossless compression 5.7 mW (no V1 change; compression -40% is A).
+# BionzXR ROUND5-CALL-ENCODE-CUT: B1 one core at 0.25 V + B2 call preset -> 1080p30 encode 31 mW (no V1 change).
+# The same M1/M2 ratios are applied to the call's 1080p30 decode (A).
+M1 = 93/mW(MFX, px4k60); M2 = 45/mW(MFX, px4k60)
+REF_ZAM, REF_KACHE = 29.0, 5.7
+BXR_CALL = 31.0
+v, c_ = tot["4K60 video in a window, 1 h"], tot["Video call, 1080p30 both ways"]
+dec4k, dec1080, enc = mW(MFX, px4k60), mW(MFX, px1080p30), mW(BXR, px1080p30)
+r4f = {
+ "4K video, ZAM frames":      (v - dec4k + dec4k*M1 + REF_ZAM,   v - dec4k + dec4k*M2 + REF_ZAM),
+ "4K video, Kache ring + M4": (kr - dec4k + dec4k*M1 + REF_KACHE, kr - dec4k + dec4k*M2 + REF_KACHE),
+ "Video call":                (c_ - enc + BXR_CALL - dec1080 + dec1080*M1, c_ - enc + BXR_CALL - dec1080 + dec1080*M2),
+}
+print("\nRound 4f chip mW, A no V1 change / B Francis options:")
+for k, (a, b) in r4f.items(): print(f"   {k:28s} {a:6.0f} / {b:6.0f}")
+# Display round 10 (PR 650) adds a 4K video panel figure: 0.40 W on the routes (16"), replacing the 8K 0.43 stand-in.
+PANEL_R10 = {"browse": 0.47, "video": 0.40, "call": 0.47}
+b0 = tot["Browse (4K, 120 Hz, 8% damage)"]; r4f = {"Browse": (b0, b0), **r4f}
+print("Round 4f runtime (h), 16in70 / 14in70 / 16in99 / 14in99, column A then B:")
+for k, ab in r4f.items():
+    kind = "call" if "call" in k else ("video" if "video" in k else "browse")
+    pnl = PANEL_R10[kind]; extra = CAM_MW if kind == "call" else 0
+    for lab, t in zip("AB", ab):
+        res = [B/(((t + pnl*sc*1e3 + rest + extra)/1e3)/EFF2) for B in (70, 99) for sc in (1.0, 0.8)]
+        print(f"   {k:28s} {lab}: " + " / ".join(f"{x:.0f}" for x in res))
+
+# Round 4g: Media round 8 call path (IPU ROUND8-CALL-PATH-30MW, PR 673) and a sourced camera module.
+# Call path (camera link receiver 3.9 + ISP + LPNPU segmentation + BionzXR ROI encode): 19.8 mW at 0.25 V, 14.1 at 0.20 V.
+# It replaces IPU 37.3 + BionzXR 31 (round 4f column A). Same-die handoff (C5): ZAM frame traffic 5 -> 1 mW.
+# Camera module: OmniVision OV02C product brief, 82.2 mW active (1080p60 figure, an upper bound for 1080p30), replaces 300 (A).
+CALL_PATH = {"0.25 V": 19.8, "0.20 V": 14.1}
+CAM_OV02C = 82.2
+callA = r4f["Video call"][0]
+print("\nRound 4g call (chip mW; runtime h 16in70 / 14in70 / 16in99 / 14in99):")
+for lab, cp in CALL_PATH.items():
+    t = callA - mW(IPU, px1080p30) - BXR_CALL + cp - 5 + 1
+    for cam_lab, cam in (("ledger camera 300", CAM_MW), ("OV02C 82.2", CAM_OV02C)):
+        res = [B/(((t + 0.47*sc*1e3 + rest + cam)/1e3)/EFF2) for B in (70, 99) for sc in (1.0, 0.8)]
+        print(f"   {lab}, {cam_lab:18s} chip {t:5.1f}: " + " / ".join(f"{x:.0f}" for x in res))

@@ -1,4 +1,4 @@
-# Thread Director (HWTD) V2: morning summary (Dec 17–18, 2026)
+# Thread Director (HWTD) V2: morning summary (Dec 17–18, 2026; refreshed after the round 8 self-audit)
 
 Everything here is PROPOSED. Nothing is decided until Francis rules. Full detail, sources and working are in `v2-notes.md` (sections 1–3f) and the scripts in `sim/`. Every model result is from synthetic traces, not a measurement.
 
@@ -20,6 +20,7 @@ V1's identity stands unchanged: a hardware Thread Director that decides in **<10
 | P8 | Lockstep root director | +0.85 mm² on 06E, <1 ns on root decisions | Francis call (reliability rule) |
 | P9 | Faster tile cut | Sensor-to-cut **0.31 µs** grounded; **0.12–0.16 µs** stretch | Inside V1's <1 µs |
 | P10 | 1 ms forecast-horizon placement (receding-horizon plan, every 100 µs) | Within 0.2–2.6% of a perfect scheduler (below) | None |
+| P11 | Island Reflex: local freeze-then-confirm trip between the 60 A peak and the 220 A fault | Freeze 2–4 ns (state kept), cut 4–11 ns; director confirms in about 0.11 µs; island droop held to about 61 mV | None (extends the decided clamp and disconnect ladder) |
 | — | Hybrid rhythm + Markov predictor (round 6) | Gaming: 2 ms-ahead calls right 60% vs 31% reactive | None (how V1's prediction lands in silicon) |
 
 ## Key figures
@@ -47,7 +48,7 @@ Findings that shape the design:
 - Forecast depth pays off in preparing ahead (V1's frequency, voltage and cache pre-warming), more than in picking the core.
 - With the LPNPU off, V1's GNA keeps prediction running. The round-6 predictor costs about 250 ops and 0.35 KB per active thread per 100 µs, which is 0.05–0.15 mW at idle (20 threads).
 
-Sensor-to-cut (P9): detect 10–50 ns + fabric hop ≤10 ns + decision <100 ns + staged cut 200 ns = **0.31 µs**. Stretch **0.12–0.16 µs** if the power switch opens in about 2.4 ns (04A loop 0.03–0.4 pH keeps that within 5 mV; open time to come from the 04A thread).
+Sensor-to-cut (P9): detect 10–50 ns + fabric hop ≤10 ns + decision <100 ns + staged cut 200 ns = **0.31 µs**. Stretch **0.12–0.16 µs** if the cut ramps over about 2.4 ns instead of 200 ns. The 04A loop (0.03–0.4 pH) keeps that within 5 mV, and the 04A thread estimates the switch itself opens in 0.1–0.3 ns, so the switch is not the limit (estimate, not yet on the 04A sheet).
 
 Power and area: 8 director cores = 6.8 mm² on 06E (V2 floorplan); a 9th adds ~0.85 mm². Root idle with the display at 0 Hz is **0.1–0.3 mW** (0.04 mW on the 32 kHz clock between events).
 
@@ -62,10 +63,18 @@ Power and area: 8 director cores = 6.8 mm² on 06E (V2 floorplan); a 9th adds ~0
 - **C7** 10 GHz is V8 HyperBOOST *effective*; Solar's peak clock is 6.0 GHz.
 - **C8** LPNPU: 87 SKU pages say it "never powers down"; the TD page says prediction continues "even when the LPNPU does" sleep.
 - Director count on X9: 8 or 9 (root separate or one of the eight).
+- **P11:** the Island Reflex freezes an island in 2–4 ns without HWTD, then HWTD decides. Does that fit "HWTD gates everything"? The decided clamps and clock stretch already act below HWTD in the same way.
 
 ## Still needed from other threads
 
-- 04A: power-switch open time (for the 0.12–0.16 µs stretch).
+- 04A: put the 0.1–0.3 ns switch open-time estimate on its electrical sheet (offered by the 04A thread, needs a coordinator OK).
 - Node team: per-domain rail capacitance (P3 uses the 2 µF burst-decap figure) and per-island active leakage (P2).
 - GPU, memory and I/O island counts to extend P4's 108.
 - Captured traces (gem5 or hardware) to replace the synthetic ones; the scripts take any trace in the same form.
+
+## Audit (round 8)
+
+All TD files were checked for stale figures, V1 quotes, voice and gating wording:
+- Every V1 quote was re-matched against the V1 pages. Quotes stitched from table cells are now shown cell by cell, and one Elementalist quote gained its missing word ("existing").
+- Superseded figures are now marked where they first appear: the 1.2 µs sensor-to-cut (now 0.31 µs), 8 directors at 47% (now 9 PROPOSED, 13% per V1 unit), the 24 mm² director block (now 6.8 mm² on 06E) and P3's example E_cycle (now 9.6–13.6 µJ DERIVED).
+- No "envelope gated" wording, and no fixed battery or dock tiers. AFFINITY appears only as an instruction to HWTD, and "battery" appears only in workload names.

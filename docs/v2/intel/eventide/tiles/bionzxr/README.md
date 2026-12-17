@@ -40,7 +40,7 @@ Hub, IPU and MFX placement: BionzXR on 06E. IPU 8.2 moved to 06E by Francis (Dec
 
 - BionzXR is the encode and computational-media engine. Streaming decode is an MFX job (V1 "Offloads BionzXR from routine decode work"). V2 keeps that split.
 - Already V1, not presented as new: AV2/AV1/VVC/H.265/H.264/VP9/ProRes/VRV1/VRV2 encode, 8-core scaling, Sony USB-C and Thunderbolt 5 plug-and-play, tone-mapping for HDR10+ and Dolby Vision, HWTD-driven tile sleep and wake, per-SKU core counts.
-- HWTD gates every BionzXR feature. No "envelope gated" wording (Francis rule, Dec 17).
+- HWTD gates every BionzXR feature (Francis rule, Dec 17).
 - Scalability through cores: the 8 cores are identical, and SKU variants change only the count (V1 already does this).
 
 ## 3. V1 conflicts found (for coordinator ruling; V1 pages not edited)
@@ -107,3 +107,6 @@ See the round 3 files in this folder. All items PROPOSED.
 
 ## Round 5
 Cutting the 1080p30 call encode line: `ROUND5-CALL-ENCODE-CUT.md`.
+
+## Round 8
+Call path (IPU + BionzXR) under 30 mW, and the camera-module finding: `../ipu/ROUND8-CALL-PATH-30MW.md`.

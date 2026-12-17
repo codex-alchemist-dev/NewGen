@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 9: tear-free beam racing per tile
 
+> **File status (round 18 audit, Dec 17):** Per-tile beam racing still holds. With Display's Event Scan (D25), single-band keypresses skip the beam wait (round 13).
+
 Status: **Proposed** (refines K1 + inline composition). Script: `round-9-calc.py` (analytic result checked by Monte Carlo).
 
 ## The rule

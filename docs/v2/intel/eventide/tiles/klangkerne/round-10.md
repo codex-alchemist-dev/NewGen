@@ -4,7 +4,7 @@ Status: everything here is **Proposed**. Nothing is kept until Francis decides. 
 
 ## 1. Sonoral D4 "Deterministic Race" against the fixed-partition condition (round 8 §2c)
 
-**Sonoral's answer (PR 579, D4):** in Tier-Invariant mode the IR swap lands exactly K partitions of 64 samples after the block-aligned commit. K is fixed when the scene is created, from the lowest tier's worst-case trace. **Updated (SoRT round 4, Sonoral audit):** the lowest tier is now Atom. K = 1 up to about 221k paths, K = 2 up to the Tier-Invariant maximum of 340k paths. (The first version quoted Core 500 at about 200k / 400k; that figure is superseded.) Free Race applies everywhere else.
+**Sonoral's answer (PR 579, D4):** in Tier-Invariant mode the IR swap lands exactly K partitions of 64 samples after the block-aligned commit. K is fixed when the scene is created, from the lowest tier's worst-case trace. **Updated (Sonoral, Dec 17 22:06 UTC; SoRT round 5 worst of five scenes, FIGURES.md and `tools/sonoral_model.py` R12b):** the lowest tier is now Atom, at 393k paths per block with T7 + T8 (32× per die). K = 1 up to about 197k paths (≈4.4 ms). K = 2 up to the Tier-Invariant maximum of 303k (0.77 × 393k, a 23% guard band; ≈5.7 ms). Without T8, Atom is 11× (135k): K = 1 to about 68k, maximum about 104k. (Earlier versions said Core 500 ≈200k / 400k, then Atom 221k / 340k. Both are superseded.) Free Race applies everywhere else.
 
 **Confirmed: this meets the condition.** The swap index depends only on K and the block count, both identical on every tier, so the convolution switches IRs on the same sample everywhere.
 

@@ -13,7 +13,7 @@
  *  - SoRT never arbitrates the audio block: all deadline behaviour is reported, not chosen.
  *
  * Item map: X1-X8 round 1 (acoustx.md), X9-X16 round 2, X17-X20 round 3,
- *           X21-X24 round 4, X25-X27 round 5, X28 round 9.
+ *           X21-X24 round 4, X25-X27 round 5, X28 round 9, X29 round 13.
  */
 #ifndef ACX_V13_H
 #define ACX_V13_H
@@ -59,12 +59,12 @@ typedef struct acxDeviceCaps {
     uint32_t tapFractionBits;         /* 6 -> 1/64 sample */
     /* quantities: scale by tier */
     uint32_t dies;                    /* 1 / 2 / 4 */
-    uint32_t pathsPerBlock;           /* e.g. 768,000 Core 500 (SoRT r4, T7) */
+    uint32_t pathsPerBlock;           /* e.g. 743,000 Core 500 (SoRT r5, T7+T8) */
     uint32_t sourcesMax;              /* 1,024 / 2,048 / 4,096 */
     uint32_t listenerSlots;           /* 4 / 8 / 16 (4 vs 8 on 1-die: Francis) */
     uint64_t diffractionEvalsPerSec;  /* ~256M per die, 3rd order */
     uint32_t residentStoreBytes;      /* X28: 4 MB S5, 1 MB Atom store */
-    uint32_t pathsPerBlockLowestTier; /* X27: what ACX_BUDGET_TIER_LOWEST resolves to */
+    uint32_t pathsPerBlockLowestTier; /* X27: what ACX_BUDGET_TIER_LOWEST resolves to (~303k today) */
 } acxDeviceCaps;
 acxResult acxDeviceGetCaps(acxDeviceCaps *out);                              /* X1 */
 
@@ -114,7 +114,7 @@ bool      acxSceneNeedsBake(const acxScene *s);                              /* 
 acxResult acxSceneReadbackIR(acxScene *s, acxListener *l, void *dst, size_t bytes, size_t *written);
 
 /* ---------- materials: X4 transmission, X12 custom slots ---------- */
-#define ACX_BANDS 8                        /* octave bands, 63 Hz - 8 kHz */
+#define ACX_BANDS 8                        /* octave bands, 125 Hz - 16 kHz (ISO), per FIGURES */
 typedef struct acxMaterialDesc {
     float absorption[ACX_BANDS];
     float scattering[ACX_BANDS];
@@ -156,6 +156,12 @@ typedef struct acxZoneStreamDesc {    /* X28 */
 } acxZoneStreamDesc;
 acxResult acxSceneSetZoneStreaming(acxScene *s, const acxZoneStreamDesc *d);   /* X28 */
 acxResult acxZonePin(acxScene *s, uint32_t zoneId, bool pinned);               /* X28 */
+
+/* X29: source -> zone membership (16-bit id), sent once and again on change.
+ * Klangkerne routes each far zone's sources into that zone's Horizon feed;
+ * SoRT carries no audio. Default: the implementation infers it from the source position. */
+#define ACX_ZONE_AUTO 0xFFFFu
+acxResult acxSourceSetZone(acxScene *s, uint32_t sourceId, uint16_t zoneId);   /* X29 */
 
 /* ---------- X26: occlusion, batched per block (20 B per source) ---------- */
 typedef struct acxOcclusionRecord {

@@ -232,6 +232,10 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
   - Reference: a B390 laptop today, native 47.7 fps with one queued frame on a 60 Hz LCD: about 60 ms.
 - **What Quick Scan adds.** Every frame crosses the link in 0.833 ms at any frame rate, so the bottom of the screen is never a full frame period behind the top. At the native 108 fps, the scan takes 0.83 ms where classic pacing would take 9.26 ms, so the bottom row arrives 8.4 ms sooner. (computed) A laptop panel runs Quick Scan on PCIe 6.0 ×16 with iDP-Pack (XS3 link table).
 - **Headline claim the figures support.** A thin laptop at 22 W plays Cyberpunk 2077 Ultra at 1080p at 163 fps with upscaling, with about 11 ms input to photon. Today's B390 laptop takes about 60 ms.
+- **Low end (Druid round 13, PROPOSED).** Below about 9 W, Druid runs all cores at the 0.20 V floor for part of each frame and then cuts the whole stack (D16). That gives a straight line of about 7.6 fps per watt from 0.5 W to about 9 W, against 4.9 fps/W at 22 W.
+  - Cyberpunk 2077 Ultra 1080p (median band): about 23 fps at 3 W and 38 fps at 5 W (about 39–62 fps with XeSS Quality). One frame renders in 14.8 ms at 3 W.
+  - Against V1 at the same power: about 1.7–1.8× at 1–5 W, 2.2× at 8 W, 2.55× at 22 W.
+  - The smallest Atom (A3, 3 W SoC base) runs real AAA games, not only casual 3D. Casual 3D titles fit under about 2.4 W even at 120 fps.
 - **Frame generation claim the figures support.** 399 fps at ×4 with 12.4 ms input to photon by extrapolation with band-raced rendering, or 14.6 ms conservative. That is about a quarter of today's B390 laptop at native 47.7 fps (about 60 ms).
 
 **Trade-off.** Splat and shading-cache support costs about +0.5 to 0.7% of the Elementalist tile, still under the High-NA field (kept, Dec 15). The shading cache and splat primitive need engine and API support (driver V2 notes).
@@ -245,7 +249,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Druid's round 5 figures hold up when measured. They are model estimates calibrated on B390 benchmarks, and the 1440p column rests on an assumed pixels^−0.8 scaling.
 - The game's own CPU time (4 ms assumed) stays small. It is the largest single step in the input-to-photon chain after the GPU frame.
 
-**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`, `api-feature-audit.md`, `README.md`; Display D22; Klangkerne `round-6.md`; Druid `round-5-figures.md` (PRs 576, 588 §J). Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
+**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`, `api-feature-audit.md`, `README.md`; Display D22; Klangkerne `round-6.md`; Druid `round-5-figures.md` (PRs 576, 588 §J, §M), `round-13-low-end.md`. Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
 
 ---
 
@@ -259,11 +263,13 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Goal (Francis): at 5 W total platform power, all office work at last-generation P-core speed.
 - Current figure: the Lunar ledger reaches 2.8 to 4.3× perf/W over the V1 parity point. The low end is still short of the goal; levers F, G, H, I and K are not yet sized.
 
-**Runtimes by use, itemised (Eventide families round 4e, PR 637, open at the time of writing, PROPOSED).** Every system line is itemised, with the Display tile's own panel figures:
-- 16-inch laptop, 70 Wh: browse about 109 h, 4K video about 93 h, video call about 56 h.
-- 14-inch laptop, 99 Wh: browse up to about 183 h, 4K video about 151 h, video call about 87 h.
-- Against a flagship phone at about 38 h of video: 1.5–2.9× on 16 in / 70 Wh, up to 4.8× on 14 in / 99 Wh.
-- With speakers instead of headphones: video 91 h, call 56 h.
+**Runtimes by use, itemised (Eventide families rounds 4e–4f, PRs 637 and 656, PROPOSED).** Every system line is itemised. The figures use the Display tile's panel figures (4K video panel 0.40 W, Display round 10, PR 650) and Media round 5's codec cuts (PR 639), with reference-frame reads counted.
+- 16-inch laptop, 70 Wh: browse about 109 h, 4K video about 105 h, video call about 63 h.
+- 14-inch laptop, 99 Wh: browse about 183 h, 4K video about 172 h, video call about 98 h.
+- Chip power for browse / video / call: 73 / 162 / 199 mW. Round 4e had 73 / 209 / 315 mW.
+- Against a flagship phone's ~38 h of video: 1.7–4.8×.
+- Video call update (families round 4g, PR 681): Media round 8 (PR 673) cuts the call path (camera link receiver, ISP, segmentation, encode) to 19.8 mW. A sourced camera sensor, the OmniVision OV02C at 82.2 mW active per its product brief, replaces the 300 mW assumption. Chip power for a call is 146 mW. Call runtime: about 86 h on 16 in / 70 Wh, about 121 h on 16 in / 99 Wh, about 139 h on 14 in / 99 Wh. No V1 change. The camera figure is for the sensor's 1080p60 top mode, so it is an upper bound for a 1080p30 call. Against the phone's ~38 h, the range is now 2.3–4.8×.
+- Francis option, MFX M2: a V1 change that takes the AV1 8K120 peak from 1.0 W to about 0.48 W. Video chip power falls to 114 mW, and video runtime rises to about 114 h (16 in / 70 Wh) and about 189 h (14 in / 99 Wh). This is his call.
 
 **Battery hours on a 70 Wh laptop battery (computed: capacity ÷ platform power)**
 - 0.8 W (V1 Supersaver, reading): 87.5 h.
@@ -310,10 +316,11 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Francis confirms that page-exact refresh (Z7) fits "stacks never gated" (ZAM open question 4).
 - Panel emission watts per SKU are set, because the lit screen is the biggest battery item and refresh on demand does not cut it.
 - Lunar levers F, G, H, I and K are sized, to close the low end of the 5 W office-work goal.
+- The region-of-interest encode and the 0.25 V call path hold (Media round 8 conditions C1–C4), for the call runtimes.
 - The Q5 always-on 06E part of 2D Kanvas is decided. Round 13's 0.26 mW retained figure needs its smallest form, the always-on micro-core on the 06E rail.
 - The root director's idle figure holds once the clock source is chosen (E3). The 32 kHz option trades a microsecond of wake for about 0.04 mW.
 
-**Sources.** V1: Thread Director (AFFINITY contexts, "A Day In The Life"), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d, families `ACTIVE-LEDGER.md` (PR 637). Research (not V2): `research-overnight/` day-energy and tile-tech studies.
+**Sources.** V1: Thread Director (AFFINITY contexts, "A Day In The Life"), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d, families `ACTIVE-LEDGER.md` §2a (PRs 637, 656). Research (not V2): `research-overnight/` day-energy and tile-tech studies.
 
 ---
 
@@ -430,10 +437,12 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 **New technologies, with figures (PROPOSED)**
 - Where the long-context figure comes from: 2.05×, from 732 to 1,500 tok/s for an 8B model at 128k context, against the kept XMX5 paged FP4 path (GPU side, X9). This is the overnight research run C1 (missing-tiles round 18, `c1_rerun.py`, commit 41a47de on a research branch). It is research, not a merged V2 thread figure. The coordinator accepted it as a pitch figure in round 1. The same run found that moving all of the KV cache into Kache is a loss on X9 at 10 TB/s (0.47×), so placement has to be bandwidth-balanced.
 - Merged V2 figures (HNPU V2 rounds 5–7, PRs 590, 598, 611, PROPOSED), Llama 3.1 8B on the HNPU:
-  - Decode, grounded: about 665–745 tok/s at W4A8. That is speculative decoding at an acceptance length of 5.3–5.9, with an assumed 5–15% loss for W4A8.
+  - Decode, new headline (HNPU round 11, PR 676): about 1,000–1,150 tok/s at W4A8 from the HNPU alone at V1 power. The draft tree is matched to the weight read, using the tree size HWTD already picks. It needs no new hardware. The one condition is that the acceptance length at a 30-token tree is at least 4.4 (the fit gives 4.5–5.0). With LPNPU drafting: about 1,100–1,250 tok/s. The Kache KV spill holds the 1,000+ line out to 32k context.
+  - Stretch at W4A8 with 2:4 sparsity (no INT2): about 1,400–1,700 tok/s. Its precedent is Sparse-Llama-3.1-8B-2of4. The moonshot stays INT2 with 2:4 at about 2,000 tok/s.
+  - Decode, conservative floor: about 665–745 tok/s at W4A8. That is speculative decoding at an acceptance length of 5.3–5.9, with an assumed 5–15% loss for W4A8.
   - Decode, stretch: about 2,000 tok/s at W2A8 with 2:4 sparsity, EAGLE heads matched to the shipped model and an HWTD-adaptive draft tree. HNPU calls this its least certain figure.
   - Time to first token, 4,096-token prompt: about 0.57 s at W4A8, down to about 0.24 s at W2A8 with 2:4.
-  - 70B on X9: decode runs through ZAM's Z4 In-Stack Decode, with the HNPU doing prefill. At W4A8 with TME-MK memory encryption on (V1 runs it on every family): about 2,100 tok/s rated, about 3,540 tok/s stretch (HNPU round 8, PR 633). These replace the earlier 2,500 / 4,890, which now read as figures with encryption off. The HNPU alone is compute-bound on 70B, at about 390–445 tok/s with a 4 TB/s port.
+  - 70B on X9: decode runs through ZAM's Z4 In-Stack Decode, with the HNPU doing prefill. At W4A8 with TME-MK memory encryption on (V1 runs it on every family): about 2,100 tok/s rated, about 3,540 tok/s stretch (HNPU round 8, PR 633). These replace the earlier 2,500 / 4,890, which now read as figures with encryption off. The ZAM thread's round 11 (merged) proposes an In-Stack Decode stretch of about 11,400 tok/s for 70B INT4 with TME-MK on: 0.09 pJ/bit in the stack, limited by power at 290 W. It is the stretch of the stretch. It needs AES at about 0.5 GHz on 06E at 0.30 V, a 100 mV eye through 9–12 layers, and about 1.3% of the base die for extra XTS engines. The HNPU alone is compute-bound on 70B, at about 390–445 tok/s with a 4 TB/s port.
   - Always-on assistant (LPNPU round 8, PR 633, PROPOSED): a 1B model on the LPNPU averages about 0.45 mW over a busy hour (about 1.1 mW for 3B), with the first word in under 100 ms (about 130 ms for 3B). This would be a fifth LPNPU role. V1 gives the LPNPU three, and the HNPU draft model is the proposed fourth. The role is pending Francis. V1's identity line stays: "Eventide's intelligence layer that never sleeps."
 - Trade-off: keeping all of the KV cache in Kache only wins if Kache bandwidth reaches about 24 TB/s. V1 gives no Kache bandwidth, so that number is open.
 - Area: the LLM engine additions on the HNPU are about 0.35–0.6 mm² on 04A, 5–8% of a 7.1 mm² tile (HNPU round 7). They are 2:4 sparsity decode, ZAM and Kache read ports, and draft-tree control. The W4A8/W2A8 MACs replace the INT4/INT2 datapath in place. This replaces the round 1 research estimate of 1–3 mm².

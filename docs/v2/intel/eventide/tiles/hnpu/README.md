@@ -1,6 +1,13 @@
 # HNPU (Intel 04A) — V2 notes, round 1
 
 Status: round 1 for the coordinator. Docs only. Nothing here is decided. Every V2 item is PROPOSED, in product voice, and sits on top of V1.
+
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §3 P1 decode at 100–200 GB/s placeholders → ZAM Direct 1 TB/s port (`ROUND2.md` §1); 8B is now about 665–780 tok/s grounded and about 2,000 tok/s stretch (`ROUND4`–`ROUND7`).
+- §3 P1 prefill ceiling of about 11,000 tok/s → 4k time to first token of 0.57 s at W4A8 and 0.24 s at W2A8 + 2:4 (`ROUND7-70B-TTFT.md` §2).
+- §3 P3 example of 16 tiles × 16 TOPS → 32 cores × 8 TOPS (`ROUND2.md` §7).
+- §2 conflict 6 (Lunar Lake): the coordinator ruled that the comparison is NPU 4 at 48 TOPS, not 120.
+- Area estimate → 7.1 mm² floorplan model (`ROUND2.md` §0), about 7.5–7.7 mm² with the LLM engine (`ROUND7-70B-TTFT.md` §5).
 Scope: the High-performance NPU tile, the AI compute engine on Intel 04A. V1 page: `Intel/Eventide/Tile/HNPU/index.html`.
 Sibling notes: `../lpnpu/README.md`, `../gna/README.md`.
 
@@ -64,7 +71,7 @@ Throughput ceilings are peak. Tokens/s use the stated formulas so the coordinato
 - Scaling: the array is N identical tiles, so more tiles means more throughput with the same scheduler. This follows the Eventide core principle ("scalability through cores").
 - Tile count is a design choice. Example: 16 tiles × 16 TOPS INT2 = 256 TOPS. Coordinator to choose.
 
-### P4. Efficiency target
+### P4. Efficiency
 - Peak 256 TOPS INT2 at 6–8 W gives 32–43 TOPS/W. V1 states about 35 TOPS/W, which sits in that range.
 - P2 with 2:4 pruning: 512 TOPS at the same 6–8 W gives 64–85 TOPS/W on pruned models.
 - Both are peak, system-level numbers would be lower.

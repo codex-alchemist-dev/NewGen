@@ -2,6 +2,8 @@
 
 **Status: Proposed, round 3 (Dec 17 2026).** Nothing here is Kept. Francis decides. Answers the coordinator's four review challenges and adds the bake and Tiefton-handoff items. The SoRT treelet cache (S5, R4 route) stays **favoured by Francis, proposed**. Models: [`tools/sonoral_model.py`](tools/sonoral_model.py) (`.out` beside it) and [`tools/bake_bench.py`](tools/bake_bench.py) (measured on this container).
 
+> **Superseded figures (round 14 read-back):** The 85× / 94× / 522,000 / 5.6 mW figures are superseded (round 5: 76×; round 12: ~121×, 743k per die, 4.7 mW). The method (85× = energy ratio × cache gain, counted once) still holds. Latest values are in [FIGURES.md](FIGURES.md).
+
 **Correction carried from round 2.** Round 2 put Acoustic Timewarp at 3.0 ms (V1 raw path + 0.1 ms). That left out pose sensing and transport. Klangkerne K16 (PR 540) and round 6 (PR 546) give the agreed figures below; round 2 is edited to match.
 
 ## C1. The 5.6 mW, itemised (V1 reference scene, Core 500, mid values)

@@ -118,3 +118,7 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 - **Current rating ladder (Francis card, Dec 17 2026; 04A cores).** Minimum current step 1 µA (Precision Power slices, about 1% of island draw). Operating peak about 60 A per core (Solar Eclipse burst at 0.5 V plus headroom). Fault survival 220 A per core rail (short clamped, island disconnects). Two HWTD levers: delivery side slides the intermediate rail 1.0–1.4 V to minimise loss; core side chooses wide-and-slow or narrow-and-fast for the same watts. Current is set by logic at a given V and clock, not by HWTD independently. FOveros docked tiles at 0 W = power switch open, nA leakage only; no change to FOveros. Recorded in ELECTRICAL.md.
 
 - (Dec 17 2026) Proposed (Thread Director query, pending Francis): power-gate loop inductance per domain ~0.03-0.4 pH from backside-rail + regulator-pillar geometry, vs 33 pH bound for a 5 mV fault cut (and 10 pH at the 0.5 A/ns limiter). ELECTRICAL.md + electrical-loopL.py.
+
+- (Dec 17 2026) Proposed (Thread Director query, pending Francis): island power-switch open time ~0.1-0.3 ns (header ~5 m width, ~6-10 nF gate, staged fingers); the 5 mV L·di/dt bound sets the ramp (2.4 ns at 0.4 pH). ELECTRICAL.md.
+
+- (Dec 17 2026) Added MORNING-SUMMARY.md (decided / proposed-pending-Francis / open-data), coordinator suggestion.

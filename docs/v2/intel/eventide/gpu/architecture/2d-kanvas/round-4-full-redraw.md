@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 4: full redraw at V1 16384×9600 and V1 96-bit
 
+> **File status (round 18 audit, Dec 17):** Superseded by round 6 (measured compression, L5): the strict worst on real frames is 0.85 W.
+
 Status: **Proposed, awaiting Francis.** Script: `round-4-calc.py`. Target unchanged: 16K60 at V1's 16384×9600, layers at V1's 96-bit (12 B/px). ZAM 1.8 pJ/bit, Kache 0.4 pJ/bit, link 9.7 fJ/bit (as in rounds 2–3).
 
 Starting point (round 3): full redraw from Kache at 2:1 and 15 pJ per layer-pixel = **1.30 W**.

@@ -76,16 +76,16 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
 - [Atom Ultra 500](families/atom-ultra-500.md)
 - [Round 2 roll-up across families](families/ROUND-2-ROLLUP.md)
 - [Round 3 idle ledger and ≤0.1 W stretch](families/IDLE-LEDGER.md)
-- [Round 4 active-use ledger: browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md). On Display's own panel figures, a 16" U7 laptop on 70 Wh gets about 109 h browsing, 93 h 4K video and 56 h of video calls (14"/99 Wh: 183 / 151 / 87 h; batteries assumed), against about 38 h of video on a flagship phone.
+- [Round 4 active-use ledger: browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md). On Display's own panel figures, a 16" U7 laptop on 70 Wh gets about 109 h browsing, 105 h 4K video and 86 h of video calls with Media's round 5 and round 8 cuts, a sourced camera sensor and no V1 change (14"/99 Wh: 183 / 172 / 139 h; batteries assumed), against about 38 h of video on a flagship phone.
 
 ## Round 2: hub-level figures from the tile V2 rounds (PROPOSED)
 
 - **Druid can shut off (Francis, Dec 17, verbatim):** "druid does NOT have to stay awake… It can shut off when no 3d acceleration is needed." The hub's V1 D390 line "Always-on in Eventide" no longer holds for V2. HWTD cuts Druid's rail whenever there is no 3D work, and 2D Kanvas carries the desktop.
 - **"Every function. Its own silicon." in numbers:**
   - 2D Kanvas: desktop under 1 W in every measured case, under 0.16 W at 4K120 with 4 layers. Desktop day (8 h) vs a Druid that HWTD cuts every frame: 4K 0.10 vs 0.43 Wh (4.5×), 16K 1.12 vs 7.69 Wh (6.9×). Page load 10.7 vs 29.1 mJ (2.7×; 6.6× with the Q5 split). `[2DKR r12 · C]`
-  - Display: 0 W of panel drive on a static desktop (refresh on demand).
-  - MFX: AV1 8K120 decode at 1.0 W.
-  - LPNPU: listening and presence for under 50 mW.
+  - Display: 0 W of panel drive on a static desktop (refresh on demand). A 16" 4K panel draws about 0.40 W for video and 0.47 W for office work (Display round 10); a still screen still costs its light.
+  - MFX: AV1 8K120 decode at 1.0 W (V1). 4K60 decode at about 93 mW with no V1 change (Media round 5, M1).
+  - LPNPU: listening and presence on an always-on Sentinel core at about 22 µW (V1: "<0.3W Idle" for the tile).
   - SoRT: about 85× V1's acoustic rays at V1's power.
 - **Idle (round 3, [IDLE-LEDGER.md](families/IDLE-LEDGER.md)):** with Display at 0 Hz, today's tile figures give 63–184 mW at 40 °C (Atom 500 to X9). At 85 °C X9 is about 210 mW with Kache on the accepted retention ladder (667 mW if Kache were left at its park rail), all well inside Francis's 1 W rule. The proposed ≤0.1 W stretch reaches 19–43 mW at 40 °C on every family (X9 59 mW at 85 °C with ZAM round 7's hot figures, about 76 mW in the first ~1.8 s of an idle before Kache's ladder reaches step 2), with every V1 always-on feature kept. `[this doc · A, built from tagged tile figures]`
 - **AI on the package:** HNPU 256 TOPS INT2 (about 512 with 2:4 sparsity), LPNPU 88, GNA 0.5. Elementalist E1080 ×4 adds 306 PF FP4 dense / 593 PF sparse.

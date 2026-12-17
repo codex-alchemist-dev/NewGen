@@ -286,3 +286,29 @@ PJ_BIT_ZAM = 1.0   # off-die read, estimate
 for rate in (1, 10):
     print(f"  {rate} room swaps/s: {rate*room_b*8*PJ_BIT_ZAM*1e-12*1e6:.1f} uW")
 print(f"  Horizon Tail record per non-resident zone: 64 B (X25 prior); 1,000 zones = {1000*64/1024:.0f} KB always resident")
+
+# ---------------- Round 12 additions ----------------
+print("\n== R12: Horizon Tail on SoRT (portal proxies, per-portal accumulators) ==")
+HIT_PJ = 8 * 0.1 + 36 * 8 * 0.05 + 2.0   # 8 band adds + 36 B accumulator RMW + compare/control (estimate)
+print(f"  energy per portal hit: ~{HIT_PJ:.0f} pJ")
+for leak in (0.01, 0.05, 0.10, 0.25):
+    hits = pd_c8 * leak
+    mw = hits * HIT_PJ * 1e-12 / BLOCK * 1e3
+    saved_steps = hits * STEPS_PER_PATH * 0.5          # a leaked path would have spent ~half its steps beyond the portal
+    saved_mw = saved_steps * STEP_R8 * 1e-12 / BLOCK * 1e3
+    print(f"  {leak*100:4.0f}% of 768k paths leave the resident set: {mw:5.2f} mW for accumulation, ~{saved_mw:5.1f} mW of traversal not spent")
+for portals in (64, 256):
+    print(f"  {portals} portals x 36 B accumulators: {portals*36/1024:.1f} KB SRAM")
+print(f"  Horizon record per zone per listener: 40 B; 64 zones x 4 listeners: {64*4*40/1024:.0f} KB/block, {64*4*40/BLOCK/1e6:.1f} MB/s")
+# coupled-room return fraction: eta = S / (S + A_z), Sabine A = 0.161 V / T
+for S, V, T in ((2.0, 100, 1.0), (2.0, 2000, 2.5), (10.0, 500, 1.5)):
+    A = 0.161 * V / T
+    print(f"  portal {S:4.1f} m2 into {V:5.0f} m3, T60 {T} s: A = {A:6.1f} m2, return fraction {S/(S+A):.3f}")
+
+# ---------------- Round 12b: SoRT round 5 (five scenes; T7 + T8 foliage volumes) ----------------
+print("\n== R12b: worst of five scenes: Core 121x, Atom 32x (T7+T8); 80x / 11x without T8 ==")
+for lc, la in ((121.0, 32.0), (80.0, 11.0)):
+    st = 26.0 * 85.0 / lc
+    ast = 210e-3 / (6144 * la * 42 / BLOCK) * 1e12
+    pdc, pa = int(6144 * lc), int(2 * 6144 * la)
+    print(f"  {lc:.0f}x/{la:.0f}x: die {pdc:,}, X9 {4*pdc:,}, Atom pkg {pa:,}; ref {scene_power(PATHS_REF, st, 1):.2f} mW, Atom {scene_power(PATHS_REF, ast, 1):.2f} mW; invariant {int(0.77*min(pa, pdc)):,}, K=1 to {pa//2:,}")

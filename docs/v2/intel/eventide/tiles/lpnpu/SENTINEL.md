@@ -21,7 +21,7 @@ Status: PROPOSED, docs only. Asked for by the coordinator from the hub idle ledg
 | Gated Sentinel and main-core logic | about 1 µW | about 20 µW | assumed, leakage through power switches |
 | **Total** | **about 22 µW** | **about 60 µW** | |
 
-- Target proposed: **≤50 µW typical, ≤0.1 mW hot.** That is 100× below the ledger's 5 mW and 10× under the asked-for 1 mW.
+- Proposed: **≤50 µW typical, ≤0.1 mW hot.** That is 100× below the ledger's 5 mW and 10× under the asked-for 1 mW.
 - The wake domain dominates. Its 20 µW is the number to size next.
 - If Francis keeps wake-on-voice on the LPNPU (open question), the Sentinel adds a 1M-parameter keyword model: about 0.6 µW of compute plus 1 MB more retention (0.4 µW at 25 °C, 38 µW hot). The total stays under 0.1 mW. GNA still supplies the audio and the voice-activity event.
 

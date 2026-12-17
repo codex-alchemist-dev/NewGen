@@ -1,6 +1,6 @@
 # ZAM memory tile V2: summary of rounds 1–8 (for the morning)
 
-Refreshed after the round 10 audit (Dec 17). Status: everything here is PROPOSED unless it is marked decided. Francis decides. Detail and sources are in `ZAM-V2-ROUND1.md` to `ROUND8.md`, in this folder.
+Refreshed after round 11 (Dec 17); the thread is holding here until Francis rules. Status: everything here is PROPOSED unless it is marked decided. Francis decides. Detail and sources are in `ZAM-V2-ROUND1.md` to `ROUND11.md`, in this folder.
 
 ## 1. What stays from V1 (verbatim anchors)
 - "Intel Z-Angle Memory". "Each ZAM stack contains multiple DRAM dies connected via wide I/O interfaces".
@@ -13,9 +13,10 @@ Refreshed after the round 10 audit (Dec 17). Status: everything here is PROPOSED
 |---|---|---|---|---|
 | Energy per moved bit | ~1.1 pJ/bit | 1.2 pJ/bit | **0.57** | **0.32** (0.21 with sub-row activation) |
 | + TME-MK at line rate (R6) | — | — | +0.08 pJ/bit | +0.08 |
+| All-in with TME-MK, over-engineered route (R11) | — | — | — | **~0.158 pJ/bit** blended (0.135 streams); ~0.12 per user bit. X9 ≈ 53 W at 42 TB/s. Coordinator checked the arithmetic. |
 | X9 bandwidth | 5–6 TB/s | ~42 TB/s (8 stacks) | 64 TB/s option (R2 Z9, changes a decided figure) | — |
 | X9 ZAM power at 42 TB/s | — | ~403 W | ~192 W | ~108 W |
-| In-Stack Decode, 70B INT4, X9, TME-MK on (R3, R8 reply to HNPU) | — | — | **~2,100 tok/s** (74 TB/s at 290 W) | **~3,540 tok/s** |
+| In-Stack Decode, 70B INT4, X9, TME-MK on (R3, R8 reply to HNPU) | — | — | **~2,100 tok/s** (74 TB/s at 290 W) | **~3,540 tok/s**; ceiling with every round 11 lever: **~11,400 tok/s** (0.09 pJ/bit in-stack, ~400 TB/s at 290 W; sent to the NPU thread) |
 | Latency (R5): row hit / closed / conflict | "raw access latency is approximately 40% higher than GDDR7" | — | 31 / 45 / 59 ns | 24 / 31 / 38 ns on near rows |
 | Idle per stack, refresh basis (R5) | — | 161 mW (commodity basis, no temperature) | 28 mW all-in at ≤45 °C, flat 640 ms | — |
 | ZAM idle per family, ≤45 °C (R5–R6) | — | — | C 1.7 · U3 1.8 · U7 3.4 · U9 5.0 · X7 5.6 · X9 7.3 mW (stretch floor + Z6/Z7 + scrub) | — |
@@ -44,6 +45,7 @@ Refreshed after the round 10 audit (Dec 17). Status: everything here is PROPOSED
 | QoS | Four classes | 0.25 TB/s real-time reserve; 20% latency cap; In-Stack Decode capped at 70% of bank time (it never binds, since decode is power-bound) | R5 |
 | E1 | Three-tier ECC with Layer-Kill | On-die SEC, line symbol code, a layer erasure across 8+1 layers; 30-year FIT plan | R6 |
 | S1–S5 | **Hammer Shield** | Restore-aware per-victim counters; victim refreshes in freed refresh slots; Kache Shield and Sweep Pass; HWTD telemetry; Activation Credit. Accepted by the coordinator as proposed | R7 |
+| L1–L6 | Two-Rung Base Die, compress-then-encrypt, Hush Bonds, 0.1 V Z-Path, Bank-Edge XTS, AES-128 option | Route to ~0.158 pJ/bit all-in with TME-MK; L1 costs ≈1.3% base-die area (flagged) | R11 |
 | M1 | IGZO Access Cell | 06E IGZO vertical FET as the 1T1C cell transistor (OCTRAM-style). Closes the 85 °C retention question by design | R8 |
 
 ## 4. Corrections and findings Francis should know
@@ -72,6 +74,7 @@ Refreshed after the round 10 audit (Dec 17). Status: everything here is PROPOSED
 8. **C-series page figure:** 5–6 TB/s (no V1 change) or 10.5 TB/s (flagged)?
 9. **Measurements:** 06E-M retention distribution at 45, 85, 95 and 105 °C; capacitor leakage if M1 is chosen.
 10. **Controller mapping** for 8 stacks.
+12. **Round 11:** adopt the Two-Rung Base Die (≈1.3% base-die area)? 128-bit XTS keys? Headline 0.158 per moved bit or 0.12 per user bit?
 11. **The ZAM name** on the hub ("Z-Angle" against "Zettascale").
 
 Resolved since the rounds were written: the cell-type question (R6 Q1) is answered by R7 and R8. H1 counters (R6 Q2) are superseded by Hammer Shield. The 0.161 W question (R3 Q2, R4 Q1) is answered by R5.

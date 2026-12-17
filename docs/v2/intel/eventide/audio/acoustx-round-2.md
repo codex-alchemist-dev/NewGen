@@ -2,6 +2,8 @@
 
 **Status: Proposed, round 2 (Dec 17 2026).** Nothing here is Kept. Francis decides. Builds on round 1 ([acoustx.md](acoustx.md), X1–X8). Figures for Sonoral come from [sonoral-round-2.md](sonoral-round-2.md). Every v1.2 call and both headers stay valid.
 
+> **Superseded figures (round 14 read-back):** `ACX_BUDGET_TIER_C` (X11) is replaced by `ACX_BUDGET_TIER_LOWEST` (X27, round 5). All items are consolidated in [acx_v13.h](acoustx-v13/acx_v13.h) (round 10).
+
 V1 purpose kept: "AcoustX defines what acoustic propagation hardware must do — not how any vendor builds it." Two headers, one binary, royalty-free.
 
 ## Headline figures (proposed)

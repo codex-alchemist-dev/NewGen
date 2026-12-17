@@ -15,7 +15,7 @@ Status: summary of rounds 1–8. Every V2 item is PROPOSED. Nothing below is dec
 | Scratchpad | 32 MB | Kept as the working set (hot layers, hot KV, current weight block) |
 | Where weights live | not stated ("7B–13B with full context") | "Run from on-package ZAM, hot layers and KV in tile SRAM" (coordinator wording); 3B pinned in Kache |
 | Cores | "distributed tile-array" | 32 cores × 8 TOPS, gated per core by HWTD |
-| 8B decode | not stated | **~665–780 tok/s** (W4A8 + EAGLE-3-class speculation); stretch **~2,000 tok/s** (W2A8 + 2:4, matched heads, adaptive tree), 177–205 tok/J |
+| 8B decode | not stated | Headline **~1,000–1,150 tok/s** at W4A8, with an HWTD-matched 30-token tree; conservative floor ~665–745. Stretch **~1,500–1,700 tok/s** with W4A8 2:4 (sourced recovery). Moonshot ~2,000 tok/s with W2A8 + 2:4, 177–205 tok/J |
 | 8B prefill, 4k prompt | not stated | TTFT **0.57 s** W4A8, **0.24 s** W2A8 + 2:4 |
 | 70B | "7B–13B" only | Via ZAM In-Stack Decode on X9: **~2,100 tok/s rated, ~3,540 stretch** (memory encryption on). The HNPU's own path is ~390–445 tok/s |
 | Long context | "full context windows" | FP4 paged KV; 8B at 128k: ~250 tok/s with KV in Kache vs ~120 from ZAM only |
@@ -110,10 +110,13 @@ GNA 5.0
 - **HNPU:**
   - 256 TOPS INT2 dense (V1), 512 effective with 2:4.
   - 118 TOPS/W at 0.25 V.
-  - 8B at ~665–780 tok/s grounded, ~2,000 tok/s stretch.
+  - 8B: headline ~1,000–1,150 tok/s at W4A8 (round 11 route A). For that to hold, τ at a 30-token tree must be ≥ 4.4 at W4A8.
+  - 8B floor: ~665–745 tok/s (conservative).
+  - 8B stretch: ~1,500–1,700 tok/s with W4A8 2:4. Accuracy recovery is sourced from Sparse-Llama-3.1-8B-2of4, 98.4%.
+  - 8B moonshot: ~2,000 tok/s with INT2 + 2:4.
   - 3B from Kache at ~2,500 tok/s.
   - 4k-prompt first token in 0.24–0.57 s.
-- **70B on X9** (ZAM In-Stack Decode, HNPU sharding): ~2,100 tok/s rated, ~3,540 stretch, ~1,770 during a 10 TB/s game.
+- **70B on X9** (ZAM In-Stack Decode, HNPU sharding): ~2,100 tok/s rated, ~3,540 stretch, ~1,770 during a 10 TB/s game; ZAM round 11 ceiling ~11,400 (the stretch of the stretch, proposed).
 - **LPNPU:**
   - 88 TOPS under 1.4 W (V1).
   - 318 TOPS/W at 0.2 V.
@@ -125,4 +128,25 @@ GNA 5.0
   - Noise suppression under 5 ms.
   - 0.6–0.8 mW listening for the wake word.
 
-Assumed and still to size: LPNPU memory port (0.1 TB/s), speculation acceptance on small models, ZAM self-refresh exit time, Kache bandwidth (Kache thread proposes 48 TB/s).
+Assumed and still to size: the LPNPU Kache port, now proposed at 0.5 TB/s (round 11). It serves the parallel drafting and the assistant; round 8 had assumed 0.1 TB/s. Also: speculation acceptance on small models, ZAM self-refresh exit time, Kache bandwidth (Kache thread proposes 48 TB/s).
+
+## 5. Round 10 self-audit (Dec 17)
+
+- **V1 quotes.** Every quoted V1 string in the three V1-framing sections and in the round notes was checked by script against the V1 page text: HNPU, LPNPU and GNA, plus the IPU and BionzXR pages quoted in HNPU round 7. All match. The only differences are spacing and the page's own punctuation.
+- **Superseded figures.** Each older file now opens with a "Superseded figures (round 10 audit)" list that points to the newer figure: 12 files. The main replacements:
+  - 70B: 2,500 / 4,890 → 2,100 / 3,540 with TME-MK on.
+  - 8B grounded: 782 → 665–745 as W4A8.
+  - tok/J: 220 → 186.
+  - LPNPU always-on floor: 50 mW and 5 mW → about 22 µW.
+  - LPE resume: 50 µs → under 1 ns.
+  - GNA: 0.5 → about 2 TOPS, 8.7 → about 2.6 mm² recommended.
+  - HNPU cores: 16 × 16 → 32 × 8 TOPS.
+- **Product voice.** Removed "target" and "speculative" wording from proposal lines in 11 places. A rule note that read "envelope gated" now reads "HWTD gates everything". "Speculative decoding", the name of the technique, is kept.
+- This summary now gives the grounded 8B line as 665–745 tok/s, the W4A8 figure from round 7. It previously said 665–780.
+
+## 6. Round 11 rulings (coordinator, Dec 17, all proposed)
+
+1. 8B headline: ~1,000–1,150 tok/s (route A). Condition: "τ at 30 tokens ≥ 4.4 at W4A8". The conservative floor stays at 665–745.
+2. LPNPU Kache port: proposed at 0.5 TB/s.
+3. Druid as a second verify engine was sent to the Druid thread. It applies only when Druid has no 3D work.
+4. W4A8 2:4 becomes the stretch at ~1,500–1,700. INT2 + 2:4 at ~2,000 becomes the moonshot.

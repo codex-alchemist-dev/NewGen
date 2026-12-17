@@ -1,0 +1,59 @@
+Model: D390 V2 20 cores 1.68 GHz @ 262 mV = 22 W; Cyberpunk Ultra 1080p 108 fps (median band)
+Floor 200 mV = 1.05 GHz; per-core power at floor 444 mW; energy/op at floor vs 262 mV: 0.65x
+Minimum energy per op at 159 mV (0.52 GHz); the 200 mV floor is 1.224x of it
+
+1. LOW-END POWER CURVE: Cyberpunk 2077 Ultra 1080p fps (median band) by die and GPU watts
+   W     D390(20c)   D360(16c)   D330(12c)   D310(8c)
+   0.5     3.8 (20c 0.06)     3.8 (16c 0.07)     3.7 (12c 0.10)     3.7 ( 8c 0.14)
+     1     7.5 (20c 0.12)     7.5 (16c 0.15)     7.5 (12c 0.19)     7.5 ( 8c 0.29)
+   1.5    11.3 (20c 0.18)    11.3 (16c 0.22)    11.3 (12c 0.29)    11.3 ( 8c 0.44)
+     2    15.1 (20c 0.23)    15.1 (16c 0.29)    15.1 (12c 0.39)    15.0 ( 8c 0.58)
+     3    22.7 (20c 0.35)    22.7 (16c 0.44)    22.6 (12c 0.58)    22.5 ( 8c 0.87)
+     4    30.3 (20c 0.47)    30.2 (16c 0.59)    30.2 (12c 0.78)    28.8 ( 8c 1.12)
+     5    37.8 (20c 0.59)    37.8 (16c 0.73)    37.7 (12c 0.97)    32.5 ( 8c 1.26)
+     6    45.4 (20c 0.70)    45.4 (16c 0.88)    43.2 (12c 1.12)    36.0 ( 8c 1.40)
+     8    60.5 (20c 0.94)    57.6 (16c 1.12)    50.8 (12c 1.31)    41.3 ( 8c 1.60)
+   (fps; in brackets: active cores and GHz; where the GHz is below 1.05 it is the frame-average of D16 floor-then-cut)
+   D390 fps per watt at  2 W: 7.56
+   D390 fps per watt at  5 W: 7.57
+   D390 fps per watt at  8 W: 7.57
+   D390 fps per watt at 22 W: 4.93
+
+2. CASUAL 3D at 1080p, D390 V2, power to hold the frame rate (Lunar rule: frame finishes well inside its slot)
+   browser WebGL / 2.5D UI             60 fps:  0.08 W via floor-then-cut (20c 1.05 GHz 200 mV), frame done in  0.15 ms of 16.7
+                                               race at 2.4 GHz instead:  0.22 W, done in  0.06 ms
+   browser WebGL / 2.5D UI            120 fps:  0.16 W via floor-then-cut (20c 1.05 GHz 200 mV), frame done in  0.15 ms of 8.3
+                                               race at 2.4 GHz instead:  0.43 W, done in  0.06 ms
+   light 3D (indie, esports at low)    60 fps:  0.24 W via floor-then-cut (20c 1.05 GHz 200 mV), frame done in  0.44 ms of 16.7
+                                               race at 2.4 GHz instead:  0.65 W, done in  0.19 ms
+   light 3D (indie, esports at low)   120 fps:  0.48 W via floor-then-cut (20c 1.05 GHz 200 mV), frame done in  0.44 ms of 8.3
+                                               race at 2.4 GHz instead:  1.29 W, done in  0.19 ms
+   mobile-class 3D (medium)            60 fps:  0.64 W via floor-then-cut (20c 1.05 GHz 200 mV), frame done in  1.19 ms of 16.7
+                                               race at 2.4 GHz instead:  1.72 W, done in  0.52 ms
+   mobile-class 3D (medium)           120 fps:  1.27 W via floor-then-cut (20c 1.05 GHz 200 mV), frame done in  1.19 ms of 8.3
+                                               race at 2.4 GHz instead:  3.44 W, done in  0.52 ms
+   older AAA at low                    60 fps:  1.19 W via floor-then-cut (20c 1.05 GHz 200 mV), frame done in  2.22 ms of 16.7
+                                               race at 2.4 GHz instead:  3.23 W, done in  0.97 ms
+   older AAA at low                   120 fps:  2.38 W via floor-then-cut (20c 1.05 GHz 200 mV), frame done in  2.22 ms of 8.3
+                                               race at 2.4 GHz instead:  6.45 W, done in  0.97 ms
+
+3. SAME LOADS ON EACH DIE at 60 fps (W)
+   browser WebGL / 2.5D UI            D390 0.08  D360 0.08  D330 0.08  D310 0.08
+   light 3D (indie, esports at low)   D390 0.24  D360 0.24  D330 0.24  D310 0.24
+   mobile-class 3D (medium)           D390 0.64  D360 0.64  D330 0.64  D310 0.64
+   older AAA at low                   D390 1.19  D360 1.19  D330 1.20  D310 1.20
+
+4. V1 D390 (14 cores, 42.5 fps at 2.4 GHz / 357 mV / 22 W; V1 per-EU gating; same 0.20 V floor and duty cycling)
+    1 W: V2    7.5 fps vs V1   4.3 fps (1.75x)
+    2 W: V2   15.1 fps vs V1   8.7 fps (1.73x)
+    3 W: V2   22.7 fps vs V1  13.7 fps (1.66x)
+    5 W: V2   37.8 fps vs V1  21.3 fps (1.77x)
+    8 W: V2   60.5 fps vs V1  27.8 fps (2.17x)
+   15 W: V2   90.1 fps vs V1  36.8 fps (2.45x)
+   22 W: V2  108.4 fps vs V1  42.4 fps (2.55x)
+
+5. PHONE / ATOM BATTERY, casual 3D session (D390 V2 in Atom Ultra P7/P9; display + SoC rest assumed)
+   browser WebGL / 2.5D UI            60 fps: GPU 0.08 W, platform 1.78 W -> 5,000 mAh (19.4 Wh): 10.9 h
+   light 3D (indie, esports at low)   60 fps: GPU 0.24 W, platform 1.94 W -> 5,000 mAh (19.4 Wh): 10.0 h
+   mobile-class 3D (medium)           60 fps: GPU 0.64 W, platform 2.34 W -> 5,000 mAh (19.4 Wh):  8.3 h
+   older AAA at low                   60 fps: GPU 1.19 W, platform 2.89 W -> 5,000 mAh (19.4 Wh):  6.7 h

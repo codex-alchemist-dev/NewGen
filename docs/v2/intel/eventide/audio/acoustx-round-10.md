@@ -1,6 +1,8 @@
 # AcoustX V2, round 10: v1.3 header consolidation
 
 **Status: Proposed.** Francis decides. The draft header is [`acoustx-v13/acx_v13.h`](acoustx-v13/acx_v13.h). It compiles alone (C11, `-Wall -Wextra -pedantic`, no warnings). [`acoustx-v13/size_check.c`](acoustx-v13/size_check.c) asserts the record sizes stated in earlier rounds:
+
+> **Superseded figures (round 14 read-back):** The 340k figure for `pathsPerBlockLowestTier` is superseded by 303k (SoRT round 5, round 12).
 - `acxZoneHint` is 32 B
 - `acxOcclusionRecord` is 20 B
 - 48 presets plus 16 custom slots equal V1's 64 LUT entries

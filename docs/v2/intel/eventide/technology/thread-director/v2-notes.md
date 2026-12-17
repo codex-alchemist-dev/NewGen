@@ -2,7 +2,7 @@
 
 Status: round 1 for the coordinator. Nothing here is decided. Every item is PROPOSED unless it says "kept" or "approved" and cites the decision.
 Scope: the in-fabric scheduler tile V1 calls "Thread Director" (TD), including AFFINITY enforcement and the MESH/BVH dispatch class.
-Physics and figures: the coordinator checks them. Figures marked *assumption* are inputs I chose, not sourced values.
+Physics and figures: the coordinator checks them. Figures marked *assumption* are inputs chosen in this thread, not sourced values.
 
 ## 0. Rules this round follows
 
@@ -31,7 +31,7 @@ Latency table (TD page, "Decision Type / Latency"):
 
 OS-side comparison figures on the same page, which do not match each other (section 2, C4):
 - Hero: "decisions land 1,000–10,000× faster than any scheduler tick"
-- Stat strip: "<100ns Decision Overhead, 500× faster than OS scheduler context switches"
+- Stat strip (cells): "<100ns" / "Decision Overhead" / "500× faster than OS scheduler context switches"
 - Comparison table: HW Thread Director "<100ns", OS Scheduler "~10-50μs"
 
 Five core classes (TD page and hub):
@@ -42,7 +42,7 @@ Five core classes (TD page and hub):
 - LPE "Always-on LP Island cores… 16 cores · Intel 06E · Always-on"
 
 Dispatch classes (CPU pages):
-- Solar Eclipse: "Class 1 — Frequency-Bound Dispatch. Only frequency-bound threads routed to UHP. Thread Director classifies by instruction profile, not manual hints."
+- Solar Eclipse (title / text): "Frequency-Bound Dispatch" / "Only frequency-bound threads routed to UHP. Thread Director classifies by instruction profile, not manual hints."
 - Sunset Cove: "Class 2 — IPC-Bound MT. Thread Director routes threads here when instruction-level parallelism is high…"
 - Venusmont: "HW THREAD DIRECTOR · CLASS 3 — PARALLEL DENSITY DISPATCH"
 - Lunar Eclipse: "TD dispatch priority Class 0 — First Assignment"
@@ -67,9 +67,9 @@ Claimed results (TD page, "Measured Impact"): PPW uplift by workload Gaming +42%
 
 Data sheet (TD page): Process node "Intel 04A"; Decision latency "<100 nanoseconds"; GPU dispatch class "MESH/BVH · 2-stage (DP/UHE → SPE/LPE)"; AFFINITY envelope "0.5W – 2,000W (SKU-dependent)"; Power draw "~2-3W Typical".
 
-SKU pages (checked X9-599HKX and U3-537V): X9 "Total Physical Cores 376", "Total Logical Threads 400", UHP 32, DP 24, SPE 288, UHE 16, LPE 16. U3-537V: UHP 2, SPE 9, UHE 4, LPE 4. SKU text: "Thread Director Scheduling Classes: A dedicated in-fabric scheduling tile making hardware-native, sub-100ns core/GPU/NPU placement decisions."
+SKU pages (checked X9-599HKX and U3-537V): X9 "Total Physical Cores 376", "Total Logical Threads 400", UHP 32, DP 24, SPE 288, UHE 16, LPE 16. U3-537V: UHP 2, SPE 9, UHE 4, LPE 4. SKU row (label / text): "Thread Director Scheduling Classes" / "A dedicated in-fabric scheduling tile making hardware-native, sub-100ns core/GPU/NPU placement decisions."
 
-GPU pages: Druid "Adaptive clock stepping… 32-step adaptive ladder", per-shader power gating. Elementalist: MESH/BVH fallback "(DP under Performance/Unleashed, UHE under Balanced/Efficiency)… an extension of Thread Director's profile-aware dispatch". 2D Kanvas: "The Eventide driver stack implements hardware-level API routing that separates 2D and 3D rendering at the command level."
+GPU pages: Druid "Adaptive clock stepping… 32-step adaptive ladder", per-shader power gating. Elementalist: MESH/BVH fallback "(DP under Performance/Unleashed, UHE under Balanced/Efficiency)… an extension of Thread Director's existing profile-aware dispatch". 2D Kanvas: "The Eventide driver stack implements hardware-level API routing that separates 2D and 3D rendering at the command level."
 
 Node decisions already read into V2 (not V1): Francis, Dec 16: "Power and clocks fully dynamic: AFFINITY and HWTD adapt to the environment; every chip idles below 1 W." Francis, HWTD decision (FRANCIS-DECISIONS.md): "HWTD = scalable director cores (Atom 1, X9 ~8, one root, spares)."
 
@@ -115,7 +115,7 @@ Inputs:
 Worked numbers, X9 (376 physical cores):
 - Steady: 376 × 10,000 = 3.76 M events/s × 100 ns = 0.376 director-core seconds per second. That is 0.38 of one core, or 4.7% of eight.
 - Burst: 376 × 100,000 = 37.6 M events/s × 100 ns = 3.76 cores busy. Across 8 director cores that is 47%, which is under the 50% target.
-- Result: 8 director cores hold the X9 burst at 47% of capacity. Fewer than 8 fails the 50% target during V8 windows.
+- Result: 8 director cores hold the X9 burst at 47% of capacity. Fewer than 8 fails the 50% target during V8 windows. (Superseded: 9 directors PROPOSED and the per-unit count of 13%, sections 3b and 3d.)
 
 Atom (sized, from the Atom SKU pages: A3 6 cores, A5 7, A7 and A9 8 physical cores): at 8 cores the steady load is 8 × 10,000 = 80,000 events/s × 100 ns = 0.008 director-core seconds per second; the burst is 0.08 cores. One director core runs the Atom at about 8% of its time in a burst, which matches Francis's decision of "Atom = 1".
 
@@ -123,7 +123,7 @@ Counting conflict (for Francis): the decision wording "X9 = 8 (one per compute t
 
 Gain: the scheduler stops being a fixed box; a new core type or a bigger package just adds director cores by the formula. Consistent with the principle "scalability through cores". No change to V1 latency.
 
-Cost and risk: the tile catalog sizes the director block at 24 mm² on N3B (8 cores, 4× the assumed V1-era tile, which is itself assumed). That area figure is a floorplan assumption, not a measurement. The formula assumes events are independent; a shared-cluster wake could bunch them (tail risk, not modeled).
+Cost and risk (area superseded: the V2 floorplan gives 6.8 mm² for 8 directors on 06E, section 3b): the tile catalog sizes the director block at 24 mm² on N3B (8 cores, 4× the assumed V1-era tile, which is itself assumed). That area figure is a floorplan assumption, not a measurement. The formula assumes events are independent; a shared-cluster wake could bunch them (tail risk, not modeled).
 
 ### P2. CPU-side frame pacing under HWTD (overlaps Druid's frame-deadline clocking on the GPU side)
 
@@ -155,7 +155,7 @@ Why it matters: at 1,000 wakes per second that is 50 mW of wake energy against 2
 
 Gain: avoids a net loss in short-idle, bursty loads (typing, scrolling bursts), with no change to the power-cut latency of <1 µs V1 quotes.
 
-Open: real E_cycle and P_saved per tile are not in the V2 node sheets. The example numbers are assumptions until the coordinator supplies them.
+Open: real E_cycle and P_saved per tile are not in the V2 node sheets. The example numbers are assumptions; section 3a replaces them with DERIVED figures (E_cycle 9.6–13.6 µJ, t_be about 1 ms).
 
 V1 change: none. It is a policy on top of "Tile Sleep / Wake Orchestration".
 
@@ -168,7 +168,7 @@ Island count (sized now, from the V1 counts in the X9 SKU and tile data): CPU po
 Worked numbers: 16-bit sample per island.
 - Polled at 10 kHz: 108 × 10,000 × 16 bits = 17.3 Mb/s of telemetry traffic.
 - Event-driven, with 1% of samples crossing a threshold: 0.17 Mb/s, a 100× reduction.
-- Latency from threshold crossing to HWTD: ≤1 µs (*assumption*, one fabric hop plus decode).
+- Latency from threshold crossing to HWTD: ≤1 µs (*assumption*, one fabric hop plus decode). Refined in 3b: detect 10–50 ns plus a ≤10 ns hop.
 
 Why: Francis asked for sensors all over the chip so HWTD has more information (Dec 16). Polling every island at full rate costs fabric bandwidth that the telemetry needs for other things. Threshold reporting keeps the information and drops the traffic.
 
@@ -230,7 +230,7 @@ Area: the V2 floorplan gives 6.8 mm² for 8 director cores on 06E (`packaging/fl
 | Fabric hop to the director | ≤10 ns | Shipping co-packaged-optics precedent, "under 10 ns per hop" (`foveros-2/ARCHITECTURE.md`). The FOveros 2.0 target is sub-100 ps plus router time. |
 | HWTD decision | <100 ns | V1 TD page |
 | Full tile power-cut | <1 µs | V1 TD page latency table |
-| **Total, sensor to power cut** | **about 1.12–1.16 µs, so about 1.2 µs** | sum of the rows above |
+| **Total, sensor to power cut** | **about 1.12–1.16 µs, so about 1.2 µs** (superseded by P9: 0.31 µs, section 3d) | sum of the rows above |
 
 Round 2's 2.1 µs is superseded. The power-cut itself is now about 86–89% of the budget. The per-island regulator (about 1 ns, `nodes/04A/ELECTRICAL.md`, open) handles anything faster.
 
@@ -378,7 +378,7 @@ Note (round 6): the 04A sheet now gives the domain loop inductance as 0.03–0.4
 | Staged tile cut (P9) | about 200 ns |
 | **Total** | **0.31 µs** (up to 0.36 µs with the slowest detector) |
 
-Sensor-to-cut: **0.31 µs** (grounded). Stretch: **about 0.12–0.16 µs** (detect 10–50 ns + hop ≤10 ns + decision <100 ns + cut about 2.4 ns). What has to come true for the stretch: the power switch opens in about 2.4 ns (open time to come from the 04A thread). V1's "<1 µs" cut stays the V1 figure; both sit inside it. P9 is PROPOSED.
+Sensor-to-cut: **0.31 µs** (grounded). Stretch: **about 0.12–0.16 µs** (detect 10–50 ns + hop ≤10 ns + decision <100 ns + cut ramp about 2.4 ns). What has to come true: the rail current ramps down over about 2.4 ns instead of 200 ns. The 04A thread estimates the switch itself opens in about 0.1–0.3 ns (staged fingers with local drivers, about 6–10 nF total gate load, about 3 nJ per cut; estimate, not on the 04A sheet), so the switch is not the limit; the 2.4 ns is a deliberate ramp set by L·I/5 mV at 0.4 pH (0.18 ns at 0.03 pH). V1's "<1 µs" cut stays the V1 figure; both sit inside it. P9 is PROPOSED.
 
 ### Root director idle power (for the hub's family idle ledger)
 
@@ -439,7 +439,7 @@ Real video calls have a rhythm, such as 10 ms audio packets and 33 ms video fram
 Script: `sim/predictor_depth.py`. A model on synthetic traces, not a measurement. 2,000 epochs of 100 µs (200 ms) per trace. Oracle: exact per-thread DP from `placement_oracle.py`.
 
 Traces:
-- **Gaming** (60 fps on battery with Druid): a CPU render thread with a 16.7 ms frame (167 epochs): game logic (latency), draw submission (throughput), memory-bound culling, then waiting on Druid. Plus a 10 ms audio thread and 4 job-system workers locked to the frame with 10% per-epoch noise. Frames wobble by ±2 epochs.
+- **Gaming** (60 fps with Druid): a CPU render thread with a 16.7 ms frame (167 epochs): game logic (latency), draw submission (throughput), memory-bound culling, then waiting on Druid. Plus a 10 ms audio thread and 4 job-system workers locked to the frame with 10% per-epoch noise. Frames wobble by ±2 epochs.
 - **Compile / build**: 24 compiler processes with long throughput and memory-bound phases and no rhythm, plus a link-like latency thread and a build driver.
 - **Video call**: 30 fps video (333 epochs), 10 ms audio, a frame-locked UI thread and 3 office threads.
 
@@ -514,6 +514,70 @@ What is lost with the LPNPU off: only the learned model's long-range patterns (a
 
 V1 change: none (GNA fallback is V1). New: the C8 wording conflict, and the predictor's size.
 
+## 3g. Round 9 (Dec 17): P11 Island Reflex, a hardwired freeze-then-confirm path
+
+Script: `sim/reflex_trip.py`. It is arithmetic on stated inputs, not a simulation or a measurement.
+
+### What already exists (not re-proposed)
+
+- **Droop:** droop detectors with adaptive clock stretch act within 1–2 cycles (Solar P1; 04A and 06E ELECTRICAL).
+- **Overvoltage:** each per-island regulator has an output clamp and disconnect at the fused maximum: 1.0 V on 04A, about 0.9 V on 06E (voltage ladder, Francis card).
+- **Hard short:** the fault survival rating is 220 A per core rail, with the short clamped and the island disconnected (current ladder, Francis card). Both node sheets leave the disconnect's response time open.
+
+Nothing covers the band between the 60 A operating peak and the 220 A fault: a core drawing far more than any workload should, but not yet a short. Today that case goes through the director path, at 0.31 µs grounded or 0.12–0.16 µs stretch. Most of that time is detection plus decision.
+
+### P11. Island Reflex (PROPOSED)
+
+What: each core island gets a local trip path that acts without the director, then hands the decision to it.
+
+1. **Sense.** A comparator reads the voltage drop across the island's own power-switch header, which acts as a free current shunt. The 04A thread estimates the header at 0.12 mΩ. At the trip threshold, 1.5× the operating peak (90 A), the drop is 10.8 mV, against 7.2 mV at peak. A trimmed comparator offset of about 0.5 mV keeps the two apart.
+2. **Freeze, state kept.** After two consecutive samples above the threshold, the island's root clock gate stops the clock. The registers keep their state, and switching current stops within a cycle.
+3. **Cut only if the current does not fall.** If the current is still above the threshold 2 ns after the freeze, it is not workload current, because the clock is stopped. The island's power switch then opens, ramping slowly enough to keep neighbours within 20 mV. That 20 mV sits inside the 15–20 mV unplanned-droop budget that the neighbours' own clock stretch already absorbs.
+4. **Director confirms.** The trip latch reaches the director over one fabric hop (≤10 ns), and the director decides in under 100 ns.
+   - After a freeze, it either resumes the island (a false trip loses no state) or holds it and migrates the work.
+   - After a cut, it logs a fault, re-dispatches the work and reports to the ageing and security paths.
+   - It can also re-arm the trip or retune each island's threshold.
+
+Budget:
+
+| Stage | Time |
+|---|---|
+| Comparator on header drop | 0.3–1.0 ns |
+| Persistence filter (2 samples at 1 GHz) | 1.0–2.0 ns |
+| Local wire to clock gate and switch drivers | 0.05–0.1 ns |
+| Island clock gate (1 cycle at 5 to 1 GHz) | 0.2–1.0 ns |
+| **Freeze, state kept** | **1.6–4.1 ns** |
+| Then for a cut: 2 ns check that current fell, switch opens in 0.1–0.3 ns (04A thread estimate), ramp keeps neighbours ≤20 mV | |
+| **Hard cut at 90 A** | **3.8–8.2 ns** (ramp 0.14–1.8 ns at 0.03–0.4 pH) |
+| **Hard cut at 220 A** | **4.0–10.8 ns** (ramp 0.33–4.4 ns) |
+| Director confirms | about 110 ns after the latch |
+
+The coordinator asked whether the reflex can reach 20–50 ns. It reaches **about 2–4 ns to freeze and 4–11 ns to cut**, about 5× under that target and 30–80× faster than the director path (0.12–0.31 µs).
+
+Why it matters, in figures:
+- Take a 30 A excess above what the regulator holds (90 A against 60 A), drawn from the 2 µF of burst decap per core (04A sheet).
+- With the reflex, the island droops about **61 mV** by the time it freezes.
+- Through the director path, the same excess drawn from decap alone would collapse the rail first: the linear arithmetic gives 1.8 V of droop at 0.12 µs and 4.7 V at 0.31 µs. In practice the regulator current limit and the clamps catch it, but only after the island has browned out.
+- So the reflex stops a runaway core before its own rail sags, and it gives the open "island disconnects" item on both node sheets a response time: **4–11 ns**.
+
+False trips:
+- The threshold sits 50% above the operating peak, and HWTD never schedules a step that large: every 30 A wake is planned and ramped.
+- A false freeze costs about 0.11 µs of stall and loses no state. At one false trip per second, that is 0.11 ppm of throughput.
+- A hard cut needs current that stays high with the clock stopped, and workload current cannot do that.
+
+Cost (assumptions):
+- **Area:** a comparator, a 2-flop filter, a latch and a few gates per island, about 100 µm² each, or about 0.01 mm² across 108 CPU islands.
+- **Power:** 10–50 µW per active island for a comparator clocked at 1 GHz; a cut island's comparator is off with it. Under 0.1 mW at idle with a few islands awake, and about 1–5 mW with all 108 active.
+- **Rule fit:** P11 fits the zero-cost rule only if this counts as negligible. Francis decides.
+
+Thermal is not on this path. Tj moves on millisecond time constants, so the 0.31 µs director path is already about 3,000× faster than needed. A local over-temperature comparator could share the trip latch as a backstop in case the director is unresponsive. That is optional and not sized here.
+
+06E uses the same structure with its own header resistance and threshold. Not sized here; it needs the 06E header figure.
+
+Trade-off for Francis: in its first few nanoseconds the reflex acts without HWTD, and Francis's rule is that HWTD gates everything. The reflex never chooses a placement, clock or power state: it only freezes, and HWTD then decides everything, including whether to resume. In this it is like the decided clamps and the clock stretch, which already act below HWTD. Whether a freeze reflex fits the rule is Francis's call.
+
+V1 change: none. V1's tile power-cut <1 µs and decision <100 ns both stand. P11 extends the decided clamp and disconnect ladder.
+
 ## 4. Overlaps and what this thread does not re-propose
 
 - Memory-bound stall counter: proposed in `cpu/architecture/lunar-eclipse/v2-notes.md` (memory-bound detector, V2 addition to HWTD telemetry). This thread consumes it. Not re-proposed.
@@ -526,9 +590,10 @@ V1 change: none (GNA fallback is V1). New: the C8 wording conflict, and the pred
 
 ## 5. Next round
 
-- Round 6 open: C8 (LPNPU "never powers down" vs "even when the LPNPU does") is on Francis's list. Stretch sensor-to-cut 0.12–0.16 µs needs the 04A power-switch open time (about 2.4 ns).
+- Round 6 open: C8 (LPNPU "never powers down" vs "even when the LPNPU does") is on Francis's list. Stretch sensor-to-cut 0.12–0.16 µs: the 04A thread estimates a 0.1–0.3 ns switch, so a 2.4 ns ramp is the plan (estimate, not yet on the 04A sheet).
 
-- Wait for rulings on C1–C4 and Q1–Q4.
+- Wait for rulings on C1–C8 and Q1–Q4 (all on Francis's list), and on whether P11 fits "HWTD gates everything".
+- P11 on 06E needs the 06E header resistance.
 - Atom is sized (section 3, P1). X9 director count: working on 9 (PROPOSED, section 3b); Francis picks. Per-unit load is 13% (V1 scheduling units), 42% upper bound.
 - P2 and P3 now use DERIVED and coordinator-estimate inputs (section 3a). The per-domain rail capacitance still needs the node team. The 5 W per core for P2 is unsourced.
 - P4's island count is now sized at 108 CPU islands. Add GPU, memory and I/O islands once their gating granularity is fixed.

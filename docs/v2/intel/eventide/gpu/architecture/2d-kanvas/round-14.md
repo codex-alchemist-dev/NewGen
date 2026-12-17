@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 14: video in a window, smooth scrolling at 1,000 Hz, window animations, echo at 240 Hz, retention source
 
+> **File status (round 18 audit, Dec 17):** All ratios here are compositor only. Whole display path (panel link and SDR drive added, round 16 §5): scroll vs Druid is 3.4×. Scrolling as planes and with the Panel Scroll Store: rounds 15–16.
+
 Status: everything here is **Proposed**. Script: `round-14-calc.py`. Unit models are the same as rounds 12–13:
 - **2DKR:** gated per frame, retained part 0.26 mW, leakage only in the blocks that are powered.
 - **Druid:** cut per frame, with its D15 wake and residual and its measured shader warm (PR 565).

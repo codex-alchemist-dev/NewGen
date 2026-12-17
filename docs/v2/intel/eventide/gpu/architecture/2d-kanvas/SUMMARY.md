@@ -1,6 +1,6 @@
-# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–9
+# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–10
 
-Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–9; details and scripts are in the round files.
+Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–10; details and scripts are in the round files.
 
 ## 1. Identity (V1, unchanged)
 > "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt."
@@ -65,12 +65,18 @@ Most of the win is the awake floor, not the per-pixel energy. Druid and Elementa
 |---|---|---|---|
 | Cached glyph blit (subpixel, up to 6 coverage samples) | 10 Gpx/s per core | < 10 µs per typed character | ~1.5 nJ per glyph |
 | New glyph raster | ~20 M glyphs/s per core | ~50 ns | ~2.3 nJ |
-| Vector paths (K2) | 5 Gpx/s per engine | 2560 × 1600 window 0.82 ms | ~8 pJ/px |
+| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px average (vs ~100 pJ/px GPU compute model, 19–25×) |
 | Backdrop blur (K3) | 20 G quarter-px/s | 4K full screen 0.10 ms | ~6 pJ/px |
 | Scroll as offset (K7) | Revealed strip only | Next band | 0.9 mW (4K1000) |
 | Video-plane overlay | 16K60 video = 1 layer pipe | Flip-metered | ~3 pJ/px |
 | Cursor plane | 256 × 256 layer | 4.8 ms at 120 Hz chip side | ≈ 0.1 mW |
 | HDR tone-map (PQ/HLG/scRGB) | Full pipe rate | Inline, 0 added | ~2 pJ/px |
+
+## 6b. Round 10 additions
+- **Vector rasteriser (K2 detail).** Sparse strips in fixed function: flattener → 4 × 4 tiler → analytic coverage on boundary tiles only → interior spans to the blend units. A GPU has more raw raster throughput (~340 G px/s on Druid). 2DKR wins on energy per pixel and on not needing the 3 W floor.
+- **Glyph cache, measured** on 13 real pages (157,782 glyphs): **86.4% hit** on first load, 87.9% warm. Worst first screen: 660 new glyphs = **33 µs, 1.5 µJ**. Shaping stays on the CPU (HarfBuzz measured 5.9–9.0 M glyphs/s; largest first screen 0.29 ms). Analytic up to 48 px, MSDF above.
+- **Multi-monitor.** 4K240 + 8K120 + 4K60 on independent scan clocks, EDF with cores partitioned per output. Full-redraw worst = 4 cores; typical = 1 core. Lead FIFOs (2.95 MB) fit the 16K budget.
+- **Accessibility.** Zoom 0.5 mW typical (text re-rasterised sharp). Lens magnifier 1.7 mW. Colour filters, invert, greyscale, high contrast, large cursor and reduced motion add 0.
 
 ## 7. Latency (chip side, ms; 1 kHz poll, OS 0.3, app 1.0)
 

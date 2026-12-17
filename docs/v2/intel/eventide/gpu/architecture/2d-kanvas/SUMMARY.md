@@ -1,6 +1,6 @@
-# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–10
+# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–11
 
-Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–10; details and scripts are in the round files.
+Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–11; details and scripts are in the round files.
 
 ## 1. Identity (V1, unchanged)
 > "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt."
@@ -77,6 +77,8 @@ Most of the win is the awake floor, not the per-pixel energy. Druid and Elementa
 - **Glyph cache, measured** on 13 real pages (157,782 glyphs): **86.4% hit** on first load, 87.9% warm. Worst first screen: 660 new glyphs = **33 µs, 1.5 µJ**. Shaping stays on the CPU (HarfBuzz measured 5.9–9.0 M glyphs/s; largest first screen 0.29 ms). Analytic up to 48 px, MSDF above.
 - **Multi-monitor.** 4K240 + 8K120 + 4K60 on independent scan clocks, EDF with cores partitioned per output. Full-redraw worst = 4 cores; typical = 1 core. Lead FIFOs (2.95 MB) fit the 16K budget.
 - **Accessibility.** Zoom 0.5 mW typical (text re-rasterised sharp). Lens magnifier 1.7 mW. Colour filters, invert, greyscale, high contrast, large cursor and reduced motion add 0.
+- **Vector engines (round 11).** 1.2 mm² each. One engine runs a 4K240 full-screen vector redraw at 20% of the frame, but 16K60 at 94%. So: 1 engine on 1–2-core parts, 2 on 16K parts, 4 on X9 (4.8 mm², 7% of the tile).
+- **Page load, first byte to final pixel (round 11).** Display work only, 13 measured pages: **2DKR 122 mJ (≈ 47 mJ with the Q5 split) vs Druid 4,523 mJ, 37× less**. Dynamic work alone: 2.15 vs 22.5 mJ (10×). The awake floor decides it.
 
 ## 7. Latency (chip side, ms; 1 kHz poll, OS 0.3, app 1.0)
 

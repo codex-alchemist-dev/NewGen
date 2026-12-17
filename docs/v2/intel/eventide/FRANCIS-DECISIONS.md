@@ -220,3 +220,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 17 2026 18:54 UTC: card "Mark every listed core technology as approved in the notes?" answered "Yes, approve all" (Francis, relayed by coordinator)
 
 - **Card: "You'd like every Eventide core's technology roster settled. All ~70 items move to Kept. Declined ones stay out."** Francis chose "Yes, approve all", with the note "Unless ofc you deem any of them consequential or massive, which then, yeah send cards." Applied to Arctic Wolf (LPE): every still-proposed item is KEPT (see the Dec 17 18:53 UTC entry). DECLINED stays out (X8, no SMT). Nothing in this batch was judged consequential or massive: all items are docs and estimates, so no extra card was sent. Nothing is locked.
+
+## Dec 17 2026 20:00 UTC: "Hush Loop" approved as Arctic Wolf's signature invention (Francis chat message, relayed by coordinator)
+
+- **Francis: "Hush Loops is novel. good idea."** Recorded as KEPT, signature, polish in progress. Hot loops replay from a loop buffer with fetch, decode, branch prediction and L1i power-gated. Working spec: 128–256 µop buffer, one mispredict at loop exit. Extends the V1 loop stream detector. Notes: cpu/architecture/darkmont/v2-notes.md.

@@ -1,0 +1,79 @@
+# Druid V2 round 1: proposals (awaiting coordinator check, then Francis)
+
+Status of every item: **Proposed, awaiting Francis.** Nothing here is decided.
+Each item names the V1 line it builds on (v1-framing.md), its precedent, its cost, and what must come true. Items run from the most grounded to the boldest.
+
+Druid's V1 identity stays the frame: "Efficiency, redefined." and "the maximum useful work per milliwatt." Every item below is aimed at energy per useful frame or per useful inference, not at peak throughput, which stays Elementalist's job.
+
+---
+
+## D1. Deep 06E L2 (signature-cell cache)
+- **What.** Give each Druid part a large L2 built from the approved 06E signature cell (0.010 µm²/bit on the 0.45 V dynamic rail). Starting point for D390: 16 MB.
+- **V1 check.** V1 gives no Druid cache sizes. New.
+- **Why.** On a low-power GPU, DRAM traffic is a large share of energy per frame. A bigger on-die cache keeps the working set on the tile.
+- **Precedent.** Panther Lake Arc B390 doubled L2 to 16 MB (Intel: 17–36% less fabric traffic vs 8 MB). Adreno X2 carries 21 MB of on-chip GPU memory.
+- **Cost.** 16 MB = 134 Mbit × 0.010 µm² ≈ 1.3 mm² of cells, roughly 2.5–3 mm² with periphery (my estimate; CACTI cannot model 06E). Rail parks at 0.45 V and scales with load (approved).
+- **Must come true.** The 06E signature cell closes its pending layout.
+
+## D2. Lane-group gating with a gating-aware issue
+- **What.** V1 gates per EU. V2 adds gating inside the EU: SIMD lane groups that a divergent or narrow wave leaves idle sleep for that wave, and the issue logic clusters same-type instructions (FP, INT, transcendental) so idle units stay idle long enough to pay back the gating.
+- **V1 check.** V1: "Every shader, every matrix unit, every ray tracing core is individually power-gated" and per-EU 1-cycle sleep. Lane-group gating and gating-aware issue are not in V1.
+- **Precedent.** Warped Gates (MICRO 2013): gating-aware scheduling saved 31.6% of integer-unit and 46.5% of FP-unit static energy at under 1% performance and area.
+- **Cost.** Sleep transistors at lane-group grain and a small scheduler change. No performance cost if the break-even window is enforced.
+- **Must come true.** 06E Inversa sleep/wake energy is low enough for windows of tens of cycles.
+
+## D3. Frame-deadline clocking
+- **What.** V1's ladder follows ALU utilization. V2 clocks to the frame deadline: the display tile already knows the next flip (flip metering, kept in Elementalist V2), HWTD predicts the frame's work and sets each Xe4E core's voltage and clock so the frame lands just before its deadline, using the approved ~1 MHz / ~1–2 mV micro steps. Idle time after an early frame becomes lower voltage instead of sleep.
+- **V1 check.** V1: "32-step frequency ladder based on real-time ALU utilization feedback". Deadline control is new; the micro steps are an approved node feature that replaces the 32-step granularity (see open-questions.md Q7).
+- **Precedent.** AMD Radeon Chill (frame-rate-targeted clocks), display-linked GPU clocks in phones, deadline-driven DVFS in GPU research.
+- **Cost.** HWTD logic only. Sensors and regulators already exist.
+- **Must come true.** Per-frame work prediction good enough that misses are rare; a guard band covers the rest so frame pacing never suffers.
+
+## D4. On-chip binning mode with tile elimination
+- **What.** Druid gains a binned (tile-based) render mode: geometry is binned, each screen tile is shaded entirely in on-chip tile memory, and only finished tiles are written out. Tiles whose CRC matches the previous frame are not written at all. Immediate mode stays for heavy geometry; the driver or hardware picks per render pass.
+- **V1 check.** Not in V1 Druid. Elementalist V2 kept a bin buffer for blending and OIT, so the concept is in the family; Druid's version targets bandwidth and energy.
+- **Precedent.** Intel Gen11 position-only tile-based rendering (PTBR); Arm Mali tile-based rendering and Transaction Elimination; Apple TBDR.
+- **Cost.** Tile memory (sized with D1) and binning logic.
+- **Must come true.** Mode selection does not cost frame time on geometry-heavy games.
+
+## D5. One BVH for both GPUs (RTU4 reads the RTU5 format)
+- **What.** RTU4 moves from BVH2 to the BVH8 + oriented-box compressed format that RTU5 uses, so a scene's acceleration structure is built once and traversed by either GPU. RTU4 keeps a small traverser that tests a wide node over several clocks, so its area stays low.
+- **V1 check.** V1 RTU4 is "BVH2 (binary traversal)". Area-light importance sampling stays as RTU4's signature, untouched.
+- **Precedent.** Compressed wide BVHs (Ylitie, Karras, Laine, HPG 2017): fewer node fetches and lower memory traffic for incoherent rays. Xe2/Xe3 already use wide BVH nodes.
+- **Cost.** Wider node decode in RTU4.
+- **Must come true.** D-series RT throughput holds at its power budget with multi-clock node tests. Depends on Q1 (shared ISA and formats).
+
+## D6. Many-light reservoir sampling in RTU4
+- **What.** Extend V1's hardware area-light importance sampling to scenes with many lights: a small reservoir-resampling unit picks the lights worth a shadow ray per pixel and reuses picks across neighbours and frames.
+- **V1 check.** V1 samples single area lights in hardware. Many-light resampling is new.
+- **Precedent.** ReSTIR DI (Bitterli et al., SIGGRAPH 2020), shipped in software in AAA path-traced modes. No hardware unit is known.
+- **Cost.** A small ALU block and a reservoir buffer per RTU4.
+- **Must come true.** Fixed-function resampling matches the software algorithms games use, or exposes enough knobs.
+
+## D7. XMX4E formats match XMX5
+- **What.** XMX4E adds block-scaled FP4 and FP6 and ternary weights next to V1's INT4/INT8/FP8/BF16, so one quantized model runs on XMX4E and XMX5 without re-quantizing.
+- **V1 check.** V1 formats are INT4, INT8, FP8, BF16. New formats only.
+- **Precedent.** OCP Microscaling (MX) formats; NVFP4; ternary LUT GEMM (kept for XMX5).
+- **Cost.** Format decode and scale logic in each XMX4E unit.
+- **Must come true.** Francis decides whether Druid's AI headline also moves to FP4 dense (Elementalist's did).
+
+## D8. Druid as the GPU's efficiency cores (hybrid GPU under HWTD)
+- **What.** On packages with both GPUs (X7, X9, HK, HX), HWTD treats Druid and Elementalist as one hybrid GPU, the way it treats P and E cores. It places queues by job class: UI and light 3D, video overlay, async compute, post-processing and XMX4E inference go to Druid; main rendering goes to Elementalist; a queue can move between them when load changes. Elementalist tiles stay gated longer on light loads.
+- **V1 check.** V1 has Druid "handling sub-threshold GPU tasks without waking Elementalist tiles" and XMX4E running alongside XMX5. Splitting one application's work across both GPUs under one scheduler, and moving a live queue, is new.
+- **Precedent.** Intel Thread Director on hybrid CPUs; DirectX 12 explicit multi-adapter (integrated GPU doing post-processing for a discrete GPU).
+- **Cost.** GPU job classes in HWTD (director cores already decided); context save and restore over FOveros 2.0 into the unified ZAM pool.
+- **Must come true.** Q1 (one ISA) is answered yes, or migration is limited to queues compiled for both.
+
+## D9. Hush Frames
+- **What.** The GPU counterpart of Arctic Wolf's Hush Loop. When an application resubmits the same command stream (UI animation loops, static HUD passes, menu screens), Druid replays it from a recorded front-end trace while the command processor and geometry front end are power-gated. Combined with D4's tile elimination, unchanged regions are neither re-shaded nor re-written.
+- **V1 check.** Not in V1. V1 power states: "Standby · low-activity · full (no shutdown)"; Hush Frames sits inside the low-activity state and does not add a shutdown.
+- **Precedent.** Hush Loop (Arctic Wolf V2, kept as signature); DirectX 12 bundles (pre-recorded command lists); Arm Transaction Elimination.
+- **Cost.** A small trace buffer and a change detector on bound resources.
+- **Must come true.** Reliable detection that inputs (constants, textures, time) are unchanged; any change falls back to normal execution with no visible effect.
+
+---
+
+## Considered, not proposed
+- **Resonant clock mesh.** AMD Piledriver shipped resonant clocking, but resonance is tuned to a narrow frequency band and falls back to conventional mode off-band. That works against D3's continuous micro-step clocking.
+- **SRAM compute-in-memory XMX4E.** Strong research precedent (digital CIM macros at ISSCC), but always-on AI belongs to the LPNPU in V1's four-engine split, and burst AI on XMX4E gains little from CIM.
+- **Forecast-style threads or GPU V8 bursts on Druid.** Francis rejected forecast threads as an inferior V8. Whether Druid gets any V8 burst at all is Q8.

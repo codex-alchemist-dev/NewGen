@@ -76,7 +76,7 @@ Default per HWTD: warm-cut for 2D-only stretches. Deep-cut only after the 2D Kan
 ## 6. New technologies (round 3)
 
 ### D14. Stacked Islands (voltage-stacked shader array)
-- **What.** The 20 cores sit in 4 layers of 5 cores, wired in series: 4 × 262 mV = a **1.05 V** rail. Current falls from 84 A to 21 A. A small charge-recycling regulator between layers carries only the mismatch current. HWTD keeps the layers balanced by dispatching the same kind of work to each layer and gating cores in matching sets, which is how GPU work naturally runs. Per-island micro-voltage trims (approved 06E) set each layer's node voltage.
+- **What.** The 20 cores sit in 4 **electrical** layers of 5 cores, wired in series: 4 × 262 mV = a **1.05 V** rail. Current falls from 84 A to 21 A. A small charge-recycling regulator between layers carries only the mismatch current. HWTD keeps the layers balanced by dispatching the same kind of work to each layer and gating cores in matching sets, which is how GPU work naturally runs. Per-island micro-voltage trims (approved 06E) set each layer's node voltage.
 - **V1 check.** Not in V1. It changes power delivery only, not Druid's role or ISA.
 - **Precedent.** Zou et al., MICRO 2018, "Voltage-Stacked GPUs": **92.3% system power-delivery efficiency**, 12.3 points over a single-layer delivery system, cutting 61.5% of delivery loss, and 88% less area overhead than a circuit-only solution.
 - **Figures.** ×1.09 vs board regulation (replaces round 2's ×1.06, which was not valid at 262 mV). Copper and bumps carry a quarter of the current.
@@ -153,3 +153,21 @@ Net: 3.66× without Kache, which is 98.5 fps at 22 W. The curve above shows 97.6
 **What must come true.**
 - The recycler responds within nanoseconds. Switched-capacitor converters switch at hundreds of MHz, so this is plausible.
 - Round-robin wave dispatch across layers keeps imbalance under 20% of layer current.
+
+## 9. D14 clarifications (coordinator review)
+
+**Layers are electrical, not physical.** D14 "layers" are voltage-stack layers on the same die, side by side in the plane, as in Zou et al. Each layer is a group of 5 cores whose ground is the next layer's supply. There are no stacked dies and no change to the Druid tile's 3D build. Thermals are the same as an unstacked 20-core floorplan: one die, one Tj map under HWTD's 105 °C self-heating cap. No per-layer Tj or thermal stack is needed.
+
+**A cut never adds latency to other units.**
+- Druid's stack has its own rail from its own per-island regulators, so cutting or DVFS-stepping it touches no other unit's supply.
+- Cuts and DVFS steps are whole-stack only, so no other unit waits on a layer rebalance.
+- The 2DKR, the display tile, Elementalist and the CPUs keep running throughout. HWTD only redirects Druid's work (V1 path swap, 100–500 ns).
+
+**di/dt at the rail.**
+- *Normal cut.* HWTD cuts at a frame boundary, after the stack has gone to clock-gated idle. The step is from ~0.2 A (about 0.2 W idle at 1.05 V) to 0. That is negligible.
+- *Forced cut under load* (e.g. a thermal emergency). HWTD first steps the clock down over ~100 ns, so 21 A → 0 in 100 ns, or **~0.21 A/ns** on the 1.05 V rail.
+- *Wake, charge phase.* The inrush is limited to ~5 A on the stack rail. The charge per layer (0.92 µF × 262 mV ≈ 0.24 µC) flows through all layers in series, so charging takes ~48 ns. That is ~0.1 A/ns at the edges, matching the round 3 wake figure.
+- *Wake, load ramp.* The 5 sets of 4 cores start 20 ns apart. That spreads the 0 → 21 A load step over ~100 ns: **~0.21 A/ns**, instead of ~21 A/ns for an instant start.
+- *Totals.* The first waves run at ~104 ns and full load arrives at ~200 ns. Both are inside the V1 100–500 ns path swap, so the staged ramp adds no latency anyone sees.
+
+Precedent for staggered domain wake: per-core power-gate sequencing in shipping CPUs, which limits rush current the same way.

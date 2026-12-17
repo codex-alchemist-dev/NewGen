@@ -21,6 +21,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals D1–D9 with precedent, cost and what must come true |
 | [round-2-figures.md](round-2-figures.md) | V2 spec sheet, named-title estimates, figures per item, D11–D13 |
 | [ppw/](ppw/) | Perf-per-watt build-up (script, SVG, table) |
+| [round-3-figures.md](round-3-figures.md) | Open items closed (static share, Inversa area, low-V regulators, ZAM bandwidth), wake energy and time under HWTD power-cut, D14–D16, round 3 PPW chain |
+| [round3/](round3/) | Round 3 script and results |
 | [open-questions.md](open-questions.md) | Q1–Q10 (Q1 closed by Francis), challenge answers, Francis report items |
 | [lane-trace/](lane-trace/) | D2 lane-idle trace: GPGPU-Sim patch, proxies, results |
 

@@ -87,7 +87,7 @@ Each item lists its V1 line and what must come true. Items marked "SoRT" depend 
 
 **P7. Multi-listener inside the block (SoRT S10).** Several listeners per scene; queries run inside the block, so there is no second scheduling domain. V1 check: consistent with "SoRT never arbitrates". Hearing queries for game AI are flagged in SoRT round 1 as a question for Francis: output would go to gameplay, not to ears. Not proposed here.
 
-**P8. Acoustic BLAS compressed for the core node store (SoRT round 2 §2).** BVH8 with 8-bit quantized child boxes, about 80 B per node instead of about 256 B. Per-core L0 node store (about 32 KB) and the 4 MB die treelet cache (S5). V1 check: V1 says "One cache. One exception." S5 changes that line. Q2 for Francis. Without S5 the gain is about 3–7× (SoRT round 2 case B), with S5 + L0 + sorting + compressed nodes it is about 85× (case E). Must come true: a locality trace on real acoustic BLAS scenes (SoRT round 2 hit rates 80 / 19 / 1% are assumptions).
+**P8. Acoustic BLAS compressed for the core node store (SoRT round 2 §2). Treelet cache S5 favoured by Francis, proposed.** BVH8 with 8-bit quantized child boxes, about 80 B per node instead of about 256 B. Per-core L0 node store (about 32 KB) and the 4 MB die treelet cache (S5). V1 check: V1 says "One cache. One exception." S5 changes that line. Q2 for Francis. Without S5 the gain is about 3–7× (SoRT round 2 case B), with S5 + L0 + sorting + compressed nodes it is about 85× (case E). Must come true: a locality trace on real acoustic BLAS scenes (SoRT round 2 hit rates 80 / 19 / 1% are assumptions).
 
 **P9. Ray coherence sorting (SoRT round 2 §2).** Rays binned by origin and direction before traversal, so neighbouring rays reuse treelets. V1 check: new, but inside the TE pipeline, not a new block. Must come true: sorting cost stays inside the block budget.
 
@@ -130,6 +130,15 @@ Reading: at the same reference scene, the V2 step energy is far below V1's 118 m
 - **Q2.** S5 treelet cache (P8): V1's "One cache. One exception." sentence is the main V1 line this changes. Keep, or rewrite with the sorted-locality alternative (no S5, about 7× at mid values)?
 - **Q3.** Benchmark SoRT column (§5): filled as a bound (about 139 mW). The SoRT thread should extend its model to DU, BDU and IRA to replace the bound.
 - **Q4.** Sonica vs AcoustX (cross-ref to acoustx.md Q1): does `listener.h` reach SoRT through Sonica, or directly?
+
+## 6b. Conflicts logged for Francis (not decided)
+
+- Motion-to-ear: Sonoral 6.4 ms vs Klangkerne 6.5 ms (C5). Francis to pick one figure.
+- "Five blocks" with four listed (C1). Francis to confirm the LUT is the fifth block.
+- Atom's acoustic BLAS: V1 says bLLC (Kache Kore); Atom has none (C4). Modelled in SoRT round 2, Francis to choose the home.
+- Tier naming: phone tier (Atom, Atom Ultra, ×2 in the generator) not named on Sonoral (C6).
+- "Zero watts" (AcoustX) vs 1.8 mW leakage (Klangkerne) (see acoustx.md A1).
+- Sonica vs AcoustX naming (acoustx.md A3, Q4).
 
 ## 7. Sources used
 

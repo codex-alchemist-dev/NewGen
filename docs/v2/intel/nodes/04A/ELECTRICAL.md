@@ -153,6 +153,24 @@ Only the ideal coupling case reaches the 0.3 V cap, and only just. With realisti
 - The back gate alone cannot cover the full cold swing at realistic quantum capacitance (see the table above). The higher ladder rung carries the rest of the cold-start margin. C_q stays open.
 
 
+## Fine-grain steps: micro-voltage, micro-current, fine clock (decided, post-lock)
+
+Francis's card pick (Dec 16 2026, 21:06 PH, post-lock addition), applied to 04A and 06E. The motivation: finer steps give the scheduler more operating points to snap to at any moment. Three parts:
+
+1. **Voltage steps, about 1–2 mV**, on the per-island on-package regulators (roster item 41). At the 0.25 V floor, 1–2 mV is about 0.4–0.8% of the supply (computed).
+2. **Current budgets, about 10 mA per island**, allotted by Hardware Thread Director. This is a power-budget grain, separate from the voltage grain.
+3. **Clock steps, about 1 MHz**, from a fractional-N digital PLL, with glitch-free, zero-stall switching. The reference point is Lunar Lake's 16.67 MHz step, **verified** (Intel's published figure, as checked by the coordinator). At a 3 GHz-class clock, 1 MHz is about 0.03% (computed).
+
+**Confirmed (Francis, Dec 17 2026, 12:34 UTC).** The 1 MHz clock steps are confirmed.
+
+**Island ripple budget.** Island supply ripple is held to ≤2 mV peak, using multiphase interleaving of the per-island regulators plus on-die decap. This is what lets the fine steps pay off: at 2 mV peak, the ripple is about the same size as a 1–2 mV voltage step (computed comparison, at 0.25 V about 0.8%). Ripple larger than the step would mask it.
+
+**Where the win lands on 04A.** Turbo. Watts saved at finer steps become clock under power limits, so the gain shows up as sustained or burst frequency inside the same envelope. The gain is not quantified here.
+
+**Cost.** Regulator control logic and the PLL control. Nothing is added to the compute path, so the cost is on the control side only. The cost has not been sized in area or power.
+
+**Open.** Ripple of 2 mV peak is a budget, not yet measured. Settling time of the regulator at 1–2 mV steps, retune settling for 1 MHz steps (a fractional-N retune changes the divider without a full relock), and the 10 mA budget's accuracy under the ageing monitors: none are measured.
+
 ## Open items
 
 - Measured Vt and α for a 3-sheet 2D stack: not in docs.

@@ -1,6 +1,6 @@
 # Sonoral™ and AcoustX V2: figure sheet (latest value per item)
 
-**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
+**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
 
 R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 
@@ -17,7 +17,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Energy per ray-path | 51 nJ | **~1.6 nJ** (scaled 76× → 125×) | 8 |
 | SoRT peak per die | 210 mW TE | **346 mW** (TE + DU + BDU + IRA) | SoRT r2 |
 | Whole audio chain, reference scene | — | **≈46 mW** (SoRT + Klangkerne); Klangkerne joint table 42–48 mW, 49–55 with S7 late paths (+6.8) | 3, 8 |
-| Per-tier SoRT power, 6,144 / 24,576 / 100k paths | — | **6.0 / 19 / 75 mW** (Kache tiers, round 5 76× basis; lower at 125×); Atom ×1.8 | 5 |
+| Per-tier SoRT power, 6,144 / 24,576 / 100k paths | — | **4.6 / 13.5 / 48.6 mW** (Kache tiers, 125×); Atom 9.9 / 37.6 / 149 mW | 9 |
 | X9 inter-die IR merge, 16 listeners | — | **2.95 GB/s, 1.2 mW** | 4 |
 | Dispatch imbalance (static hash) | — | **0.8–3.1%** (2σ) | 4 |
 | Ray coherence sorting | — | **always on for Atom; HWTD's choice elsewhere** | 5 |
@@ -87,6 +87,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | HRTF profiles | device default | **SOFA (AES69) import, opaque handle**; 98 KB HOA decoder per profile | 3 |
 | Occlusion records | callbacks | **20 B per source per block** | 5 |
 | Zone hints | parametric hints | **traced RT60 per band, 32 B per zone per block** | 5 |
+| Zone Streaming (X28) | whole scene in bLLC | **neighbourhood resident (15 rooms S5 / 3.8 Atom), 50 µs per room refill, Horizon Tail for rays leaving the set; ≤22 µW** | 9 |
 
 ## Open for Francis
 

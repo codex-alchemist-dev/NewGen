@@ -125,3 +125,21 @@
   Tier-Invariant ceiling: lowest 442,368 -> 340,623 paths (23% guard); Race trace 2.05 ms -> K = 2
   K = 1 holds up to ~221,184 paths on Atom
   Without T7 (round-3 tree), worst scene ~59x: per die ~362k. 36 lanes cap rooms scene at ~134x.
+
+== R9: per-tier SoRT power at SoRT round 4 locality (Core 125x, Atom 36x, T7) ==
+  Core 500                 V1 refere:   4.6 256 src x:  13.5   100,000:  48.6   400,000: 188.2 1,000,000:   n/a mW  (cap 768,000)
+  Atom / Atom Ultra        V1 refere:   9.9 256 src x:  37.6   100,000: 149.3   400,000: 592.4 1,000,000:   n/a mW  (cap 442,368)
+  Core i500 / Core Ultra   V1 refere:   4.6 256 src x:  13.5   100,000:  48.6   400,000: 188.2 1,000,000: 468.7 mW  (cap 1,536,000)
+  Xeon / X9                V1 refere:   4.6 256 src x:  13.5   100,000:  48.6   400,000: 188.2 1,000,000: 468.7 mW  (cap 3,072,000)
+
+== R9: X28 zone streaming (.ablx, S5 / Atom store) ==
+  one room: 271 KB; refill one room at 5.5 GB/s: 50 us
+  S5 4 MB: 15.1 rooms resident
+  Atom 1 MB: 3.8 rooms resident
+  listener  1.5 m/s crosses a 5 m room in   3333 ms = 1250.0 blocks; refill fits 66,138x over
+  listener  6.0 m/s crosses a 5 m room in    833 ms =  312.5 blocks; refill fits 16,534x over
+  listener 30.0 m/s crosses a 5 m room in    167 ms =   62.5 blocks; refill fits 3,307x over
+  listener 80.0 m/s crosses a 5 m room in     62 ms =   23.4 blocks; refill fits 1,240x over
+  1 room swaps/s: 2.2 uW
+  10 room swaps/s: 22.2 uW
+  Horizon Tail record per non-resident zone: 64 B (X25 prior); 1,000 zones = 62 KB always resident

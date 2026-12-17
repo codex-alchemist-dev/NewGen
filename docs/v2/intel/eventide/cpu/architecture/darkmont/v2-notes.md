@@ -159,6 +159,15 @@ Re-read: V1 LPE page covers 06E node, −80 mV bin, sub-µW cluster idle, <1 ns 
 
 Not proposed (nothing here must exceed the 0.15 W budget): a larger ROB or wider decode (V1 pipeline choice; would move the core), and any extra always-on unit beyond the cluster's existing LPNPU link.
 
+## KEPT, signature: Hush Loop (Francis approved, Dec 17 20:00 UTC; polish in progress)
+
+- **What.** Hot loops replay from a loop buffer while fetch, decode, branch prediction and the L1 instruction cache are fully power-gated. The front end is off for the whole loop body.
+- **Working spec (coordinator, Dec 17).** A 128–256 µop buffer, sized for video, Meet and JavaScript loops. The only cost is one mispredict at loop exit.
+- **V1 check.** The V1 LPE page already has a "uOP CACHE / LOOP STREAM DETECTOR" block in its pipeline diagram. Hush Loop extends that existing detector; it is not a new block. The new part is full front-end shutdown during replay, which V1 does not describe.
+- **Precedent.** Intel Loop Stream Detector, extended to full front-end shutdown.
+- **Status.** Kept as the core's signature invention. Its polish is still in progress with the coordinator, so figures for buffer size, exit cost and power saving are working numbers, not measured.
+- **Open.** Buffer area on a 0.15 W core, unsized. Exit-mispredict cost per loop, unsized.
+
 ## Considered and not proposed
 
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost. Kept only for Lunar Eclipse and above.

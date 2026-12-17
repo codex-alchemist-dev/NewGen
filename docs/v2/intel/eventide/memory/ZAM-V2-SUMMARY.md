@@ -1,6 +1,6 @@
 # ZAM memory tile V2: summary of rounds 1–8 (for the morning)
 
-Status: everything here is PROPOSED unless it is marked decided. Francis decides. Detail and sources are in `ZAM-V2-ROUND1.md` to `ROUND8.md`, in this folder.
+Refreshed after the round 10 audit (Dec 17). Status: everything here is PROPOSED unless it is marked decided. Francis decides. Detail and sources are in `ZAM-V2-ROUND1.md` to `ROUND8.md`, in this folder.
 
 ## 1. What stays from V1 (verbatim anchors)
 - "Intel Z-Angle Memory". "Each ZAM stack contains multiple DRAM dies connected via wide I/O interfaces".
@@ -16,7 +16,7 @@ Status: everything here is PROPOSED unless it is marked decided. Francis decides
 | X9 bandwidth | 5–6 TB/s | ~42 TB/s (8 stacks) | 64 TB/s option (R2 Z9, changes a decided figure) | — |
 | X9 ZAM power at 42 TB/s | — | ~403 W | ~192 W | ~108 W |
 | In-Stack Decode, 70B INT4, X9, TME-MK on (R3, R8 reply to HNPU) | — | — | **~2,100 tok/s** (74 TB/s at 290 W) | **~3,540 tok/s** |
-| Latency (R5): row hit / closed / conflict | "~40% above GDDR7" | — | 31 / 45 / 59 ns | 24 / 31 / 38 ns on near rows |
+| Latency (R5): row hit / closed / conflict | "raw access latency is approximately 40% higher than GDDR7" | — | 31 / 45 / 59 ns | 24 / 31 / 38 ns on near rows |
 | Idle per stack, refresh basis (R5) | — | 161 mW (commodity basis, no temperature) | 28 mW all-in at ≤45 °C, flat 640 ms | — |
 | ZAM idle per family, ≤45 °C (R5–R6) | — | — | C 1.7 · U3 1.8 · U7 3.4 · U9 5.0 · X7 5.6 · X9 7.3 mW (stretch floor + Z6/Z7 + scrub) | — |
 | ZAM idle per family, 85 °C (R7) | — | — | C 3.6 · U3 5.5 · U7 7.2 · U9 8.8 · X7 20.5 · X9 22.3 mW, **conditional** on 06E-M's 10× margin holding at 85 °C | With M1: 1.6–6.9 mW (R8) |
@@ -75,3 +75,13 @@ Status: everything here is PROPOSED unless it is marked decided. Francis decides
 11. **The ZAM name** on the hub ("Z-Angle" against "Zettascale").
 
 Resolved since the rounds were written: the cell-type question (R6 Q1) is answered by R7 and R8. H1 counters (R6 Q2) are superseded by Hammer Shield. The 0.161 W question (R3 Q2, R4 Q1) is answered by R5.
+
+## 7. Audit (round 10)
+- **V1 quotes:** every quote in rounds 1–8 was checked against the text of the V1 Eventide pages. Fixed:
+  - Round 1: five sentences cut mid-way now end in "…", and the photonic line now reads "448 Tbps of aggregate bandwidth at 0.08 pJ/bit".
+  - Round 2: two paraphrases presented as quotes now use V1's own words: "Memory power draw −75%" and "raw access latency is approximately 40% higher than GDDR7".
+  - The quotes that remain are V1 text or are attributed to their own source (decisions, papers).
+- **Stale figures:** rounds 1–7 now carry a "Superseded in later rounds" banner under the title. Each banner names the newer figure and the round that has it. The text below each banner is unchanged.
+- **Product voice:** the technology rosters contain no speculative or TRL wording. "Target" appears only when quoting the decided 06E-M retention target.
+- **Decode stretch with TME-MK:** 0.21 + 0.08 = 0.29 pJ/bit, because INT4 weights barely compress. Round 6's ~0.25 assumes compression first.
+

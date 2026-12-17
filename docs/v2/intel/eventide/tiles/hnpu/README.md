@@ -73,9 +73,8 @@ Throughput ceilings are peak. Tokens/s use the stated formulas so the coordinato
 - Keep V1's 0.5–1.2 ms per frame. Add a per-frame budget: at 120 fps a frame is 8.33 ms, so 0.5–1.2 ms is 6–14% of the frame.
 - Weight block for the upscaler stays resident; the model is streamed per frame in P1, so the upscaler's 32–48 MB footprint is re-stated as "weights streamed, working set under 32 MB" (to confirm with XeSS thread).
 
-### P6. Hero line (keep V1 identity wording, add V2 numbers only)
-- Keep: "256 TOPS. On the World's Most Advanced Node."
-- Proposed sub-line: "Runs 8-billion-parameter models at 25–50 tokens per second per bandwidth tier, and up to 2× that on pruned models." (PROPOSED; depends on P1 and P2 and the bandwidth figure.)
+### P6. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in section 1 stay as the reference.
 
 ## 4. Boundary with LPNPU and GNA
 - HNPU owns large inference (LLM, XeSS, diffusion, transcription at scale).

@@ -7,6 +7,7 @@ Working notes from the "Design Druid V2" thread (started Dec 17 2026). Document 
 - "Elementalist to druid is solar eclipse to lunar eclipse basically."
 - Every Druid proposal is judged on performance per watt and on snappiness at low power, not on peak performance.
 - By the Lunar Eclipse rule (Francis, Dec 17), nothing may slow work or snappiness: no efficiency trick that adds latency.
+- Standing rule (Francis, Dec 17): "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile."
 
 Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
 

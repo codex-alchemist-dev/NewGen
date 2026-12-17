@@ -97,3 +97,23 @@ Criteria: performance per watt, and snappiness at low power (the Lunar Eclipse r
 | D9 Hush Frames | Gain: front end off on repeated streams | Neutral: replay is no slower | Keep. |
 
 The only item the brief changes is D3: it now runs only where latency doesn't matter. All items remain proposed, awaiting Francis.
+
+
+---
+
+## V1 purpose check (Francis rule, Dec 17: "Never change the entire point of a tile.")
+Druid's V1 point is an always-on, efficiency-first LP iGPU: "Efficiency, redefined.", "the maximum useful work per milliwatt", "handling sub-threshold GPU tasks without waking Elementalist tiles", XMX4E as GPU-coupled burst AI, and RTU4 "quality-per-watt over raw throughput".
+
+| Item | Effect on V1's point | Flag |
+|---|---|---|
+| D1 L2 | Adds detail (V1 gives no cache size) and serves efficiency | None |
+| D2 Lane-group gating | Finer version of V1's defining per-shader gating | None |
+| D3 Deadline clocking | Changes what drives V1's ladder (frame deadline instead of ALU utilization) only for latency-tolerant frames; V1's utilization control stays for the rest | None (scoped) |
+| D4 Binned mode | Adds an efficiency mode; immediate mode stays | None |
+| D5 RTU4 reads BVH8 | Changes a V1 spec (BVH2), keeps RTU4's quality-per-watt role and area-light signature; RTU4 still does not chase RTU5 throughput | Minor: a V1 spec line changes |
+| D6 Reservoir sampling | Extends V1's area-light sampling | None |
+| D7 XMX4E formats | Adds formats; burst GPU-coupled AI role unchanged | None |
+| D8 Hybrid GPU | **Extends the role.** V1 Druid keeps work off Elementalist at low load. D8 also has Druid take side queues while Elementalist is busy, which raises Druid's activity during heavy gaming. Its point is unchanged only if HWTD gives Druid that work when it lowers package energy | **Flag: role extension, needs Francis's yes** |
+| Q1 option B (full Xe5 decode) | **Blurs V1's identity line** "Xe4E is not a cut-down Xe5" by making Druid an Xe5-ISA machine | **Flag.** Option A (own ISA plus shared IR) keeps V1's identity, which strengthens the recommendation for A |
+| Q8 no V8 on Druid | Keeps V1's efficiency point | None |
+| Q9 reframe RTU4 "firsts" | Changes V1 wording only because it is factually false; RTU4's role is kept | Wording only |

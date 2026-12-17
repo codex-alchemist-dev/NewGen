@@ -202,4 +202,4 @@ Accepted by Lumen; unchanged.
      - How: Druid runs every Xe5 instruction, with wide operations sequenced over several clocks.
      - Gain: one binary and one cache, and the locked Elementalist wording stands. Waves could someday move mid-dispatch.
      - Cost: decode and sequencer area and power, unsized (estimated low single-digit percent of an Xe4E core). Druid runs Xe5-only features slower than Elementalist does.
-   - **Recommendation:** Option A, unless Francis wants mid-dispatch migration later. D8 works with either.
+   - **Recommendation:** Option A, unless Francis wants mid-dispatch migration later. D8 works with either. Option A also keeps V1's identity line "Xe4E is not a cut-down Xe5"; option B blurs it (Francis rule: never change the point of a tile).

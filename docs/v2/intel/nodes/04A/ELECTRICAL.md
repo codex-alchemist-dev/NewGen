@@ -197,7 +197,13 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Consistency check (computed, flagged).** Items 3 and 5 do not agree. A 5 mV/ns regulator delivers almost no correction in its first nanosecond, so the 1 ns reaction assumed in item 3 is not what the slew figure allows. Taking the regulator as silent for 20 ns to settling, a 30 A step on 5 µF of on-die capacitance droops about 120 mV, and on 15 µF about 40 mV. Neither meets the 2 mV steady-state figure unaided. Planned HWTD ramps avoid the step. The unplanned case relies on the 15–20 mV detector budget, which the figures above do not yet support. This needs resolving before the droop budget is treated as closed.
 
-**Resolved as proposed (pending Francis):** current resolution, the 67 µΩ target impedance, the 15 µF requirement, and the shared-droop approach. **Open:** the 1 ns versus slew inconsistency above; a 60 A operating peak would need about 30 µF for the same 1 ns budget and is not sized here.
+**Resolved as proposed (pending Francis), coordinator ruling (Dec 17):**
+
+1. **Unplanned steps.** HWTD issues every island wake, so a full 30 A step is always planned. Unplanned steps are bursts inside a running core, about 10 A or less within a few ns. On-die deep-trench capacitance is sized at about 5 µF per core. Adaptive clock stretch absorbs droop up to about 10% of V (roughly 25–50 mV at 0.25–0.5 V). Arithmetic (computed): 10 A over 20 ns into 5 µF gives about 40 mV, inside the stretch budget. The 2 mV figure stays as steady-state ripple only.
+2. **Two impedances, two budgets.** Ripple target 2 mV / 30 A ≈ 67 µΩ (steady state). Droop budget 20 mV / 30 A ≈ 0.67 mΩ (transient). Both are correct for different budgets.
+3. **Precedent (coordinator-cited, not read here).** Shipping adaptive-clocking designs from Intel, AMD and IBM are said to tolerate about 10% droop at reduced clock without errors. Unverified in this thread.
+
+**Flagged after the ruling (computed).** The 60 A peak is covered only because it is planned. If the same 60 A arrived unplanned inside a running core, 60 A over 20 ns into 5 µF gives about 240 mV, far beyond the 25–50 mV stretch budget. The planned-ramp argument therefore depends on every peak being a scheduled wake. This needs confirming before the 60 A peak is treated as closed.
 
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 

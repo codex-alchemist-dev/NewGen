@@ -66,6 +66,40 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 **I3. µOP cache burst prefetch ahead of V8 windows.** HWTD tells the L0 which µOP-cache lines the next burst window will need, so the µOP cache is warm when the window opens. **Cost:** L0 bandwidth shared with normal fetch, and prefetch energy that is wasted if HWTD predicts the wrong thread.
 
+## Proposed: extremes round (Dec 17, Francis: fill the niche)
+
+Every item below is PROPOSED. V1 was checked first: none of these appear on the Solar Eclipse page, except where marked. Kept and decided items are not repeated. Each item states its cost.
+
+**X1. Razor-style speculative timing on umbra.** Shadow latches on critical endpoints catch late signals, and a late op replays. This removes most of the timing guard band on the V8 path. Precedent: Razor (Ernst et al., MICRO 2003). **Cost:** shadow latches, and a replay penalty on each timing miss. Not sized.
+
+**X2. Runahead execution on long misses.** On a last-level miss, penumbra keeps executing speculatively to prefetch, so the 250 to 300 cycle bLLC wait is used. Precedent: Mutlu et al., HPCA 2003. **Cost:** pre-execution energy, and a flush on return. Overlaps I0 on the same loads, so the two must be combined or chosen between.
+
+**X3. Store-set memory dependence prediction.** Loads wait only on the stores they are known to depend on. Precedent: Chrysos and Emer, ISCA 1998. **Cost:** two predictor tables, and lookup timing at 10 GHz (check needed).
+
+**X4. TAGE-family direction predictor, replacing the hybrid.** V1 reads "indirect + cond. hybrid", so this replaces that predictor. Precedent: the TAGE family, which won the branch prediction championship track. **Cost:** tagged table storage and lookup energy. Lookup must fit the fetch loop in cycles at 10 GHz.
+
+**X5. Perceptron predictor on penumbra only.** Hard branches, which HWTD classifies, go to a perceptron predictor. Precedent: Jimenez and Lin, HPCA 2001. **Cost:** adder-tree power, paid only on penumbra.
+
+**X6. Operand-width clock gating on umbra ALUs.** Upper bits of narrow operands are gated. Precedent: Brooks and Martonosi, HPCA 1999. **Cost:** width detection, which sits on the ALU path and needs a timing check.
+
+**X7. Fine-grained cluster sleep under HWTD.** A 2-wide cluster sleeps between bursts of work, with HWTD choosing when. **Cost:** wake latency, measured in cycles at 10 GHz, so the wake must be hidden by steering.
+
+**X8. Pointer authentication on indirect branches and returns.** V1 Solar has CET but no pointer signing. Precedent: ARM pointer authentication, ARMv8.3. **Cost:** per-domain key storage, and a MAC on the indirect-branch path (a few cycles; check needed).
+
+**X9. Penumbra at its own low voltage.** Penumbra runs at half clock, so it can sit at the 0.25 V floor with the Vmin ladder. Energy per op falls with the square of voltage. **Cost:** a dedicated regulator island, which the 04A on-package regulators already provide.
+
+**X10. Zero-operand skipping on penumbra vector lanes.** Multiplies with a zero operand are skipped. Precedent: LazyGPU zero-skipping in the Elementalist notes, applied to CPU lanes. **Cost:** zero-detect per lane.
+
+**X11. Penumbra ROB at 256 entries, umbra ROB small.** V1 calls the back end "deliberately streamlined", so this keeps umbra small and gives penumbra depth. **Cost:** ROB area and wakeup power on penumbra. Overlaps the DP ROB, which is not in scope here.
+
+**X12. Helper threads on idle penumbra lanes.** Penumbra runs slices of the umbra thread's future code to prefetch and resolve branches, with no SMT added. V1 says "No SMT, by design", so this gives multithreading benefit without a second hardware thread. Precedent: speculative slices (Zilles and Sohi, 2001). **Cost:** penumbra power, gated by HWTD.
+
+**X13. Temporal streaming prefetch into the L2.** Repeated miss sequences are replayed from a history buffer. Precedent: Wenisch et al., ISCA 2005 (citation to verify). **Cost:** history-buffer storage and bandwidth to the bLLC.
+
+**X14. Comb-referenced clock for the umbra PLL.** The approved FOveros 2.0 comb is used as a low-jitter reference for the umbra PLL. **Cost:** a photonic-to-electrical reference path with a jitter budget that is not yet set. Touches the locked FOveros 2.0 interface, so it needs Francis's go-ahead.
+
+**X15. Adiabatic charge recovery on the penumbra clock tree only.** Precedent: adiabatic logic (Athas et al., 1994). **Cost:** large complexity, not shown at this scale. Inventive, unverified; included for completeness.
+
 ## L0 tie-ins and a physics flag
 
 - **Single-cycle L0 at 5 GHz is not single-cycle at 10 GHz.** The round-4 target is an L0 hit of 0.2 ns, which is one cycle at 5 GHz. At the 10 GHz V8 burst the same 0.2 ns is two cycles. The V8 burst L0 path is therefore two cycles, not one, and the Frame-Time Lanes item (H2) has to fit that two-cycle budget. Coordinator to confirm.

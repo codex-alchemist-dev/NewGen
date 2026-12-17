@@ -461,3 +461,14 @@ for lux, nits in ((50, 100), (300, 200), (500, 250), (1000, 350)):
 px = RES["16K 15360x9600"]
 for hz in (60, 120, 240, 480, 1200):
     print("16K full-motion drive at %4d Hz: %.1f W at 15 pJ, %.1f W at 50 pJ" % (hz, refresh(px, hz, 15e-12), refresh(px, hz, 50e-12)))
+
+# --- D45 Panel Scroll Store (2D Kanvas X9, round 16) -------------------
+print("\n--- D45 scroll store ---")
+px4 = 3840*2400; hz = 1000
+link_full = 82.9e9*4e-12; link_ss = 6.8e9*4e-12; store = 82.9e9*0.5e-12
+drive = refresh(px4, hz, 15e-12)
+print("4K 1 kHz scroll: link %.0f -> %.0f mW (4 pJ/bit), store read %.0f mW, panel drive %.0f mW at 15 pJ (unchanged)"
+      % (link_full*1e3, link_ss*1e3, store*1e3, drive*1e3))
+print("  total %.2f W -> %.2f W (%.2fx)" % (link_full+drive, link_ss+store+drive, (link_full+drive)/(link_ss+store+drive)))
+for mb in (2, 11):
+    print("  store %d MB retention at 10 pW/bit: %.2f mW (power-gated when not scrolling)" % (mb, mb*8e6*10e-12*1e3))

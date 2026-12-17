@@ -740,6 +740,23 @@ Ambient-matched brightness is common practice. The light term here comes from th
 - Typing, video and scrolling never approach these figures, because they are damage-only (P1).
 - The panel's maximum rate is unchanged (V1 1200 Hz). This is a flag for Francis (C15), not a change.
 
+### D45. Panel Scroll Store (2D Kanvas X9, its round 16, PR 631): accepted as PROPOSED
+- 2D Kanvas proposes that the TCON keep a coded scroll store, with a new iDP Scroll Region command. It carries a rectangle, an origin and the new strip, and several regions can be in flight at once. The tile composes override blocks on top, such as a sticky header, fixed elements and the cursor. The idea descends from the VGA start-address register and the Amiga scroll registers.
+- The tile side fits existing parts. Scroll Region rides D15 Event Scan. Override blocks are ordinary damaged blocks, committed band-atomically (D26). D41 origin curves give the origin for each band.
+- **Display-side figures at 4K and a 1 kHz scroll** (`figures.py` D45):
+
+  | Cost | Without the store | With the store |
+  |---|---|---|
+  | Link | 332 mW | 27 mW |
+  | Scroll-store reads | none | 41 mW |
+  | Panel drive (15 pJ per write) | 829 mW | 829 mW |
+  | Display path total | 1.16 W | 0.90 W |
+
+- The store cuts link traffic 12×, but the whole display path gains only 1.29×. The panel still rewrites every pixel each frame, and that drive cost stays as it is. The 6.4× figure covers the link alone.
+- The store is power-gated whenever nothing is scrolling. Held in retention instead, it would cost 0.16–0.88 mW for 2–11 MB.
+- 2D Kanvas's rejection of row shifts inside the IGZO hold is agreed: analog copies drift.
+- Needs the panel maker, like D13 and D14.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.
@@ -759,5 +776,6 @@ Ambient-matched brightness is common practice. The light term here comes from th
 16. C16: V1 FRC at 250 kHz cannot run continuously (≈ 330 W at 10% toggling); proposed FRC off for SDR (P4). For Francis.
 
 ## 5. Files
+- `docs/v2/intel/eventide/tiles/display/SUMMARY.md` (start here)
 - `docs/v2/intel/eventide/tiles/display/README.md` (this file)
 - `docs/v2/intel/eventide/tiles/display/figures.py` (arithmetic; run with `python3 -I figures.py`)

@@ -108,3 +108,59 @@ Sources added: Warped Gates paper (MICRO 2013, PDF at courses.e-ce.uth.gr); Note
 # Questions for Francis' report
 
 1. **D390 efficiency claim (V1 conflicts with itself).** V1 says "+58% PPW vs B390" and "RTX 5060M-class raster at 22W peak". Using Notebookcheck's B390 review: B390 gives ~47.7 fps in Cyberpunk 2077 at 1080p Ultra with the GPU near 39 W, and an RTX 5060 Laptop gives ~77.5 fps. 5060-class at 22 W is about 2.9× B390's game PPW; +58% gives only ~42.5 fps at 22 W, below B390. One of the two must change: raise the PPW claim to match the 5060 target, or lower the raster target to fit +58%.
+
+---
+
+# Loop 2 (Lumen, Dec 17). All items stay proposed.
+
+## Q1 revisited: two ISAs plus one IR, or full Xe5 decode
+Lumen's point holds: shaders ship as DXIL or SPIR-V, and D8 migrates only at command-buffer edges, so no wave ever moves mid-dispatch. Full Xe5 decode in Druid only pays if waves must move mid-dispatch, which D8 does not need. Both options are written up for Francis below (see "Questions for Francis' report", item 2).
+
+**Note on the locked item.** Elementalist V2 (locked Dec 17) kept "one ISA for Druid and Elementalist" (shader-compile.md item 4). Option A changes that wording, so it needs Francis's explicit go-ahead. Option B keeps it.
+
+## D2 revisited: lane-group gating vs V1's whole-XVE gating
+- **Lumen is right that Warped Gates measured unit types, not lane groups.** My D2 cited it for the gating-aware issue, not for lane-group run lengths.
+- **Partial quads do not empty lanes.** Helper lanes in a 2×2 quad still execute (they feed derivatives), so triangle edges do not leave lanes idle. Empty lanes come only from unfilled tail waves, small dispatches and branch divergence. With up to 16 waves resident per XVE, a lane group is empty across all of them only rarely.
+- **Whole-XVE gating is already V1** (EU = XVE: "Each EU … deep sleep state within a single clock cycle"). So D2's increment over V1 is the lane-group part plus the gating-aware issue.
+- **Expectation:** most of the saving is in V1's whole-XVE gating. Lane-group gating likely adds little in raster.
+- **Measurement:** the lane-mask trace in progress will log both side by side, as idle runs per whole XVE and per 4/8-lane group, on the same proxies. If lane groups add under ~2% static energy over whole-XVE gating, I'll recommend dropping the lane-group part and keeping only the gating-aware issue.
+
+## D3 revisited: the boost spike, Sprint Reservoir, CPU-bound frames
+- **Boost to the needed clock, not to peak (policy change).** At a checkpoint the remaining work and time are both known, so HWTD sets f = remaining work ÷ remaining time × (1 + g). Boosting to peak is only the last resort.
+  - With e = 20% at the 50% checkpoint, the needed clock is about 1.4× the target clock, not peak.
+  - Since energy per op scales roughly with V², a proportional boost costs much less than a jump to peak.
+- **Spike size (mine):** worst case is about +10 W for the rest of one frame (≤ 8 ms at 60 fps), about 40–80 mJ. That fits inside the V1 adaptive envelope (D390 3–22 W). Die and package thermal time constants are far longer than one frame, so heat is not the limit. The limits are regulator current, which HWTD already budgets per island in ~10 mA steps, and battery peak current.
+- **Sprint Reservoir style buffering:** not needed for one-frame spikes, since the package's own heat capacity absorbs them. It would matter only for repeated misses over seconds, which the adaptive guard band prevents. Recommend no PCM for Druid; the coordinator should check this against Solar's Sprint Reservoir sizing.
+- **CPU-bound frames:** if the CPU submits late, the GPU's window shrinks. HWTD schedules the CPU cores too, so it sees which side is late and raises the clock of the late side. A late submit raises the CPU core's clock rather than over-clocking Druid to recover. Only HWTD can do this, because it owns both.
+
+## D5 revisited: refit cost and node traffic without the 16 MB L2
+**Refit of ~1M dynamic triangles per frame at D390 (mine):**
+- Leaves at 4 triangles each give 250k leaves and about 36k BVH8 internal nodes.
+- Traffic:
+  - Read positions and indices: about 18 MB (0.5M vertices × 12 B plus 1M × 12 B of indices).
+  - Write leaf blocks with vertex positions in the leaves (as RTU5 does): about 36 MB.
+  - Read and write internal nodes: about 9 MB (36k × 128 B, both ways).
+  - Total: about 63 MB per refit.
+- At a placeholder 200 GB/s of Druid memory bandwidth that is about 0.32 ms, about 2% of a 16.7 ms frame. Compute is negligible (about 30 FLOPs per triangle, about 30 MFLOP).
+
+**Node traffic without the L2 (mine, placeholders flagged):**
+- The BVH is about 4.6 MB of internal nodes plus about 36 MB of leaves.
+- V1's RTU4 effects (AO, soft shadows, one-bounce reflections) at 1080p need about 2 rays per pixel, about 4M rays per frame, about 250M rays/s at 60 fps.
+- Assumptions: about 20 node visits per ray, half of them missing the RT/L1 caches, at 128 B each, giving about 1.3 KB of memory traffic per ray. 250M rays/s then needs about 320 GB/s, above the 200 GB/s placeholder.
+- With the 16 MB L2, all internal nodes (4.6 MB) plus part of the leaves stay on the tile, so the miss traffic drops well below the placeholder.
+- **Conclusion:** node traffic does not fit without D1's L2 at V1's RT effect targets. D1 and D5 belong together. Unsized: Druid's real memory bandwidth and the RT/L1 hit rate.
+
+## D7, D8
+Accepted by Lumen; unchanged.
+
+2. **One ISA, or two ISAs plus one IR (Q1).** Shaders ship as DXIL or SPIR-V, and Druid and Elementalist would swap work only at command-buffer edges (D8), never mid-wave.
+   - **Option A, two ISAs plus one shared IR.**
+     - How: Druid keeps its own ISA, and the compile tiers on Arctic Wolf compile each shader once per GPU from the same IR.
+     - Gain: zero extra silicon on Druid, and each GPU gets code tuned to its own widths.
+     - Costs: on packages with both GPUs every shader is compiled twice, with two cache entries and a precompiled-shader database twice the size. Waves can never move mid-dispatch.
+     - Changes the locked Elementalist V2 item "one ISA for Druid and Elementalist", so it needs Francis's go-ahead.
+   - **Option B, full Xe5 decode in Druid.**
+     - How: Druid runs every Xe5 instruction, with wide operations sequenced over several clocks.
+     - Gain: one binary and one cache, and the locked Elementalist wording stands. Waves could someday move mid-dispatch.
+     - Cost: decode and sequencer area and power, unsized (estimated low single-digit percent of an Xe4E core). Druid runs Xe5-only features slower than Elementalist does.
+   - **Recommendation:** Option A, unless Francis wants mid-dispatch migration later. D8 works with either.

@@ -40,18 +40,18 @@ fam = {
 }
 RET_A = 19       # Kache RETENTION.md option A: 0.30 V rail + reverse back gate, about 19x lower
 # LPNPU Sentinel 22 uW typical / 60 uW hot; SONAR compute 0.3 uW, the S1 front end (<=5 mW) is the real cost (lpnpu/SENTINEL.md)
-HWTD_ROOT = 3.0   # ASSUMPTION mid of 1-10 mW range
+HWTD_ROOT = 0.23  # Thread Director round 4 (PR 575): 0.08-0.23 mW at 40 C, 0.11-0.26 mW at 85 C; top end used
 def now(f, T):
     d = dict(PSM=15, Killer=25*f["killer"], IO=10*f["ports"],
              LPNPU=(0.022 if T < 85 else 0.06) if f["lpnpu"] else 0, SONAR=5.0003*f["killer"] if f["lpnpu"] else 5,
-             GNA=1, Audio=1.8, KR2D=0.26, Display=0.5, HWTD=HWTD_ROOT,
+             GNA=1, Audio=1.8, KR2D=0.26, Display=0.5, HWTD=HWTD_ROOT if T < 85 else 0.26,
              CutTiles=(1.7 if T >= 85 else 1.0)*f["cut"],
              Kache=kache_mW(f["kache"], T), ZAM=f["zam"][0 if T < 85 else 1])
     return d
 def stretch(f, T):
     d = dict(PSM=6, Killer=8*f["killer"], IO=1,
              LPNPU=(0.022 if T < 85 else 0.06) if f["lpnpu"] else 0, SONAR=4*f["killer"] if f["lpnpu"] else 1,
-             GNA=0.1, Audio=1.8, KR2D=0.26, Display=0.01, HWTD=HWTD_ROOT,
+             GNA=0.1, Audio=1.8, KR2D=0.26, Display=0.01, HWTD=HWTD_ROOT if T < 85 else 0.26,
              CutTiles=0.2*f["cut"],
              Kache=kache_mW(f["kache"], T, keep_MB=64 if f["kache"] else 0)/RET_A, ZAM=f["zs"][0 if T < 85 else 1])
     return d
@@ -68,7 +68,7 @@ print("U7 str40 breakdown:", {k: round(v, 2) for k, v in stretch(fam['Core Ultra
 print("X9 str40 breakdown:", {k: round(v, 2) for k, v in stretch(fam['Core Xeon 500 (X9)'], 40).items()})
 
 print()
-HR = (1, 10)
+HR = (0.11, 0.26)
 for n, f in fam.items():
-    lo = sum(stretch(f, 85).values()) - HWTD_ROOT + HR[0]; hi = lo - HR[0] + HR[1]
-    print(f"{n:26s} stretch85 with HWTD root 1-10 mW: {lo:6.1f}-{hi:6.1f} mW")
+    lo = sum(stretch(f, 85).values()) - 0.26 + HR[0]; hi = lo - HR[0] + HR[1]
+    print(f"{n:26s} stretch85 with HWTD root 0.11-0.26 mW: {lo:6.1f}-{hi:6.1f} mW")

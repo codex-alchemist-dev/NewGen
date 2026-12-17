@@ -39,7 +39,7 @@ V1 conflict: the stat "2 Cores present" disagrees with the tier table (C3 has 4 
 
 Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Graphics: Arc Druid D310–D390 only, and off whenever there is no 3D work (Francis, Dec 17). The desktop runs on 2D Kanvas, 1-core class: under 1 W in every measured case (8 h desktop day at 4K: 0.10 Wh, 4.5× below a Druid that HWTD cuts every frame; 2DKR round 12), 6.0 ms typing input-to-photon at 120 Hz.
-- Fanless point, with numbers: the round 3 idle ledger gives C9 about 113 mW at 40 °C with ZAM and Kache included, and about 27 mW on the ≤0.1 W stretch ([IDLE-LEDGER.md](IDLE-LEDGER.md)).
+- Fanless point, with numbers: the round 3 idle ledger gives C9 about 110 mW at 40 °C with ZAM and Kache included, and about 24 mW on the ≤0.1 W stretch ([IDLE-LEDGER.md](IDLE-LEDGER.md)).
 - AI: LPNPU 88 TOPS at about 63 TOPS/W, standby under 50 mW. HNPU low configuration (24–48 in the SKU model). GNA 0.5 TOPS at 45 mW.
 - Media: MFX AV1 8K120 decode at 1.0 W (0.25 nJ/px). No BionzXR and no IPU (V1).
 - Audio: one SoRT die. 522,000 ray paths per block (about 85× V1) at V1's 412 mW combined peak.

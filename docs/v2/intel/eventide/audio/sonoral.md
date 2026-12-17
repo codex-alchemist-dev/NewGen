@@ -15,7 +15,7 @@ Quoted verbatim from `Intel/Eventide/Technology/Sonoral/index.html`.
 - Headline block: "SoRT · Sound Ray Tracing", "AcoustX Conformant", "Intel 04A · 7.2 mm²", "Foveros 2.0 on Klangkerne", "96M ray-steps/s", "Traversal Engine, per cluster", "2.67 ms", "Audio-block deadline · 128 smp @ 48 kHz", "1–4 clusters", "Feature-uniform · quantity-scaled", "118 mW".
 - Microarchitecture: "Five blocks. One deadline." and "every block exists because a closed-form acoustic quantity wanted silicon."
 - Block table: Traversal Engine TE (96M ray-steps/s @ 210 mW peak), Diffraction Unit DU (2.4M edge evaluations/s), Binaural Divergence Unit BDU (512 paths/frame forked · 1.08× ray overhead), IR Assembler IRA (8-frame history · 2,048-tap staging buffer), Material LUT (64 × 8 bands × 16-bit = 8 KB · 1-cycle).
-- Tiers: "Core 500 ×1 · 6,144 ray-paths · 64 sources"; "Laptop-class ×2 · 12,288 · 128"; "Xeon 500 ×4 · 24,576 · 256".
+- Tiers (V1 tier table, paraphrased; not a verbatim quote): Core 500 ×1, 6,144 ray-paths, 64 sources; Laptop-class ×2, 12,288, 128; Xeon 500 ×4, 24,576, 256.
 - Tier rule: "Scaling is feature-uniform and quantity-scaled."
 - Fixed resolvers: "Seven resolvers. Zero shaders." Distance Attenuation, Doppler, Material Coefficient Fetch, UTD Edge Diffraction, Woodworth ITD / Head-Shadow ILD, Source Directivity, Ambisonic / HOA Encode.
 - Memory: "One cache. One exception." and "The design duplicates nothing — except one 8 KB table, on purpose."
@@ -35,9 +35,9 @@ Full list in `audio/sort/v1-conflicts.md`. The ones that change what this page s
 | C1 | "Five blocks." Block table lists four (TE, DU, BDU, IRA); LUT is the fifth | Counting only | Keep "Five blocks. One deadline." and name the LUT as the fifth block explicitly |
 | C2 | Material LUT "64 × 8 bands × 16-bit = 8 KB" | 64 × 8 × 16 bit = 1 KB | V1 arithmetic error. Logged; V2 uses 1 KB (P5) |
 | C3 | "96M ray-steps/s @ 210 mW" and "9 ns bLLC round-trip would cost ~22 potential ray-steps" | Two rates, 2.2 nJ/step vs 86 pJ/step | Reconciled in SoRT round 2 §1: logic about 2.4 G steps/s, memory holds it to 0.1–0.2 G steps/s |
-| C4 | "Acoustic BLAS lives in shared bLLC (Kache Kore)" | Atom has no Kache Kore | Atom BLAS in ZAM/DRAM, modelled in SoRT round 2 §8–9 |
+| C4 | "The acoustic BLAS lives in shared bLLC (Kache Kore)" | Atom has no Kache Kore | Atom BLAS in ZAM/DRAM, modelled in SoRT round 2 §8–9 |
 | C5 | Motion-to-ear 6.4 ms (Sonoral) vs 6.5 ms (Klangkerne) | Rounding | Use 6.5 ms on both pages in V2 (Klangkerne owns the headline) |
-| C6 | "Core 500 ×1 / Laptop-class ×2 / Xeon 500 ×4" | Phone tier (Atom, Atom Ultra) is ×2 in the generator, not named here | Name the phone tier in the tier table; no new tier |
+| C6 | V1 tier table rows Core 500 ×1, Laptop-class ×2, Xeon 500 ×4 | Phone tier (Atom, Atom Ultra) is ×2 in the generator, not named here | Name the phone tier in the tier table; no new tier |
 | C7 | "Zero watts" in AcoustX; "Unaddressed silicon draws nothing but leakage: 1.8 mW" in Klangkerne | Two different claims on one page family | Cross-referenced in acoustx.md, Q4 |
 
 ## 3. Pipeline spec (proposed)

@@ -490,3 +490,23 @@ print("2DKR's ~50 uJ per 4K frame = %.2f pJ per subpixel at 6 writes (round 2's 
 d = 3840*2400*3*1000*15e-12
 print("D45 at SDR basis: link 332 + drive %.0f mW = %.0f mW -> 27 + 41 + %.0f = %.0f mW (%.2fx)"
       % (d*1e3, 332+d*1e3, d*1e3, 68+d*1e3, (332+d*1e3)/(68+d*1e3)))
+
+# --- Round 10b: round 8 laptop totals restated on the 3-write SDR basis --
+print("\n--- laptop totals, SDR 3 writes/px ---")
+def refresh3(px, hz, ew): return px*3*hz*ew
+for diag in (16, 14):
+    for res in ("16K 15360x9600", "8K 7680x4800", "4K 3840x2400"):
+        px = RES[res]
+        for name, nits, apl, z, hz, nrw in cases:
+            base = light(diag, nits, apl, z) + refresh3(px, hz, 50e-12) + 0.10
+            nrw_f = 1 if px <= RES["4K 3840x2400"] else (nrw if res.startswith("16K") else min(nrw, 2))
+            rt = light(diag, nits, apl, z, r=0.5) + refresh3(px, hz, 15e-12)/nrw_f + 0.05
+            nm = rt - light(diag, nits, apl, z, r=0.5) + light(diag, nits, apl, z, r=0.5, gain=2.0)
+            print("  %d in %-15s %-26s base %.2f W ; routes %.2f W ; + narrow %.2f W" % (diag, res, name, base, rt, nm))
+    for res in ("16K 15360x9600", "4K 3840x2400"):
+        px = RES[res]; b = r = 0.0
+        for name, hrs, nits, apl, z, hz, nrw in day:
+            b += hrs*(light(diag, nits, apl, z) + refresh3(px, hz, 50e-12) + 0.10)
+            f = nrw if res.startswith("16K") else 1
+            r += hrs*(light(diag, nits, apl, z, r=0.5) + refresh3(px, hz, 15e-12)/f + 0.05)
+        print("  %d in %s 8-h day: baseline %.2f Wh, routes %.2f Wh (avg %.2f / %.2f W)" % (diag, res, b, r, b/8, r/8))

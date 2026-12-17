@@ -786,6 +786,27 @@ Ambient-matched brightness is common practice. The light term here comes from th
 - Round 8 section L used 6 writes per pixel for SDR office work and video. On the SDR basis, its refresh terms halve, so the section L totals are conservative.
 - D45 Panel Scroll Store, at 4K and a 1 kHz scroll on the SDR basis: the display path falls from 747 mW to 483 mW, a 1.55× gain. That replaces the 1.29× figure, which used 6 writes.
 
+### Round 8 laptop totals, restated on the SDR basis (3 writes per pixel)
+These figures supersede the section L table and the round 9 day energy. Light and electronics are unchanged; only the refresh terms change. Figures are from `figures.py`, "laptop totals, SDR 3 writes/px".
+
+| Panel | Content | 16-inch, baseline → routes (narrow) | 14-inch, baseline → routes (narrow) |
+|---|---|---|---|
+| 16K | Office, light documents | 0.75 → 0.49 W (0.39) | 0.61 → 0.39 W (0.31) |
+| 16K | Office, dark mode | 0.62 → 0.36 W (0.29) | 0.51 → 0.29 W (0.24) |
+| 16K | Full-screen video, 24 fps | 1.07 → 0.43 W (0.35) | 0.97 → 0.35 W (0.29) |
+| 16K | Static, 0 Hz | 0.68 → 0.47 W (0.37) | 0.55 → 0.37 W (0.29) |
+| 8K | Office, light documents | 0.70 → 0.48 W | 0.56 → 0.38 W |
+| 8K | Full-screen video, 24 fps | 0.67 → 0.41 W | 0.57 → 0.33 W |
+| 4K | Office, light documents | 0.69 → 0.47 W | 0.55 → 0.37 W |
+| 4K | Full-screen video, 24 fps | 0.57 → 0.40 W | 0.47 → 0.32 W |
+
+| 8-hour day (5 h documents, 1 h dark mode, 2 h video) | 16-inch | 14-inch |
+|---|---|---|
+| 16K | 6.51 → 3.68 Wh (0.81 → 0.46 W average) | 5.52 → 2.96 Wh (0.69 → 0.37 W) |
+| 4K | 5.14 → 3.51 Wh (0.64 → 0.44 W) | 4.15 → 2.79 Wh (0.52 → 0.35 W) |
+
+Every case is now under 1.3 W even at baseline, except 16K full-screen video on a 16-inch panel (1.07 W, which is still under). With the routes, every case is under 0.5 W.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.

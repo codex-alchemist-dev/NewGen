@@ -9,11 +9,11 @@ This page summarises `README.md` (rounds 1–9) and `figures.py`. Every V2 item 
 
 ## The V2 headline, in figures
 - **Static screen.** The display tile is power-cut (0 W). The panel holds the image in-pixel for up to 1,000 s, and its refresh side costs about 41 µW. Light is separate and is the dominant cost (next point).
-- **Laptop panel (16-inch XCD-LED).** With routes P1–P8:
-  - Office: 0.38–0.51 W.
-  - Full-screen video: 0.47 W.
+- **Laptop panel (16-inch XCD-LED), SDR basis (round 10).** With routes P1–P8:
+  - Office: 0.36–0.49 W.
+  - Full-screen video: 0.43 W (16K).
   - Static: 0.47 W.
-  - An 8-hour day: 3.9 Wh, against 8.0 Wh baseline.
+  - An 8-hour day: 3.7 Wh at 16K, against 6.5 Wh baseline (14-inch: 3.0 Wh).
   - The hub's phone-battery headline needs under 1.3 W. Every case is under 1 W with the routes.
 - **Wake from 0 Hz to first line.** About 40 µs Hot, about 115 µs Deep, published ceiling 0.15 ms. Third-party panels take about one frame.
 - **Keystroke to photon at a 1,000 Hz scan.** About 0.14 ms with 2D Kanvas speculative echo, 0.25–0.29 ms through the app. The display tile's own share is 29 µs or less.

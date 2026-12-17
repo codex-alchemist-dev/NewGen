@@ -19,6 +19,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round13/](round13/) | round13.py and results.txt |
 | [round-14-canvas.md](round-14-canvas.md) | WebGL canvas inside a 2DKR desktop: per-frame cut figures, D22 Vsync pre-wake, static canvases |
 | [round14/](round14/) | round14.py and results.txt |
+| [round-15-cold-wake.md](round-15-cold-wake.md) | Cold wake ladder, break-even gaps, hiding with V1 TD prediction, D23 hot-set snapshot, D24 instant-on clock, D25 Kache parking |
+| [round15/](round15/) | round15.py and results.txt |
 | [v2-summary.md](v2-summary.md) | One-page summary for review: spec sheet V1 vs V2, every proposal in one line, questions for Francis |
 | [v1-framing.md](v1-framing.md) | V1 Druid page, hub, family and SKU text, quoted verbatim |
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1 and V1-vs-real-world conflicts, web-checked |

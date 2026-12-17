@@ -16,4 +16,6 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).
 
+Standing rule (Francis, Dec 17, relayed): "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile." Every proposal carries a purpose check in round-1-proposals.md.
+
 Identity that every V2 item must keep (V1): "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers." No proposal here adds a shader, a 3D ALU or a Z-buffer.

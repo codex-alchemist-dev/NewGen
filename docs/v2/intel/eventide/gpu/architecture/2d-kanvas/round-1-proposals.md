@@ -5,6 +5,27 @@ Each item names the V1 line it builds on (v1-framing.md), its precedent, its cos
 
 V1's identity stays the frame: "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers." Every item below is fixed-function. The aim of round 1: **the GPUs never wake for the desktop**, on any panel Eventide can drive.
 
+## Purpose check (Francis rule, Dec 17)
+
+V1's point for 2DKR: dedicated shader-free 2D silicon that renders and composites the whole desktop and the 2D overlays, at sub-millisecond latency and under a watt, so the 3D GPUs never spend work or power on it. Each item below is checked against that.
+
+| Item | Purpose check |
+|---|---|
+| K1 damage / tile elimination | Fits. Same job, less work per frame. |
+| K2 Vector Engine | Fits. More of the desktop stays on 2DKR; still fixed-function 2D. |
+| K3 Backdrop Blur | Fits. Same reason as K2. |
+| K4 RGB+MCY | Fits. Same composition, carried in full colour. |
+| K5 Kanvas Cores | Fits. Same pipeline, scaled by cores (Francis's "scalability through cores"). |
+| K6 output targets | Fits. V1's targets raised to the Display tile's. |
+| K7 Kanvas Motion | Fits, with a note: taking pointer/wheel input is a new duty for 2DKR. It serves V1's own line "keeps scrolling silky while GPUs sleep", but if Francis wants 2DKR to stay render-only, the input half can drop and the animation half stays. |
+| K8 cadence telemetry | Fits. Reports what 2DKR already knows; HWTD decides. |
+| K9 Secure Top Layer | Fits, with a note: adds a security use for one existing layer. Still composition; no new function on the tile. |
+| K10 API routing | Fits. Extends V1's routing table. |
+| Q3 (Druid fallback) | **Flag.** Would narrow Druid's V1 role as "desktop composition fallback". Recommendation revised: keep V1's fallback line as it is; K2/K3 only make it rarer. |
+| Q5 (06E) | Not proposed. |
+
+None of K1–K10 changes the point of the tile.
+
 ---
 
 ## K1. Damage-driven composition with tile elimination

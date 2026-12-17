@@ -84,3 +84,25 @@ The Klangkerne thread's short-block waterfall is 3.7 ms full-RT motion-to-ear an
 | Largest budget that fits in 1.05 ms | — | — | 16,000 paths (2.6× V1) | **206,000 paths (33× V1)** |
 
 **Confirmed: traversal fits in ≤1.05 ms in both V2 cases.** In short-block mode, HWTD caps each die's ray budget at the 1.05 ms figure (206 k paths with S5, 16 k without). The full 2.67 ms budgets in section 3 apply to normal blocks only. V1's own rate could not run short blocks at all.
+
+## 7. Logic cap: lanes needed for the ~85× (case E)
+
+Case E needs 210 mW ÷ 26 pJ ≈ **8.1–8.2 G steps/s** per die. V1's "22 steps per 9 ns" implies one traversal pipeline at about **2.44 G steps/s** (one step per clock at the 0.4 ns / 2.5 GHz LUT cycle). With one V1-style pipeline, the gain is capped by logic, not energy.
+
+| For Francis's report | Steps/s per die | Ray-paths per 2.67 ms block per die | × V1 | TE power |
+|---|---|---|---|---|
+| Logic-capped: S5 + compressed nodes, one V1-rate pipeline | 2.44 G | 155,000 | **~25×** | ~63 mW (2.44 G × 26 pJ) |
+| With extra lanes: S5 + compressed + S4 sound cores | 8.2 G | 522,000 | **~85×** | ~210 mW (V1's TE peak) |
+
+**Sizing the extra lanes.** The target needs ~3.4× one V1 pipeline. Two ways to get it:
+- **4 fast lanes at ~2.5 GHz.** Smallest area, but 2.5 GHz needs a higher voltage than 04A's 0.25–0.30 V floor. Logic energy rises roughly with V² (estimate ~4× at 0.5 V), so the step cost goes to ~44 pJ and the gain drops to ~50×. Not recommended.
+- **32 slow lanes at ~0.26 G steps/s each (~260 MHz, near the 0.25–0.30 V floor).** This is S4 (sound cores). It keeps the 6 pJ logic figure, and HWTD gates lanes the scene doesn't need. **Recommended.**
+
+**Area of 32 lanes (estimate).** One lane is 8 reduced-precision box testers, a triangle tester, a ray stack and control. That is roughly 1–2 M transistors, taken as 2–20 M with a 10× margin for wiring and pipeline state. At 04A's ~1,400 MTr/mm² (85× Intel 22 nm's ~16.5 MTr/mm²), 32 lanes ≈ **0.05–0.45 mm²**. Each lane's 32 KB L0 is already counted in the 0.55 mm² of SRAM. **Total added: about 0.6–1.0 mm², 8–14% of the 7.2 mm² die.**
+
+**Power check against the 346 mW die peak.** TE at 8.2 G steps/s × 26 pJ ≈ 214 mW, about V1's 210 mW TE share. DU, BDU and IRA stay within 136 mW. **Die peak stays at ~346 mW.** Leakage from the extra lanes is gated by HWTD when they're idle (04A HVT leakage ~1 pA/µm; not computed per lane).
+
+**Must come true (flagged):**
+1. **The 80 / 19 / 1% hit rates (L0 / S5 / bLLC) are assumptions.** They need a locality trace of acoustic BLAS traversal on real scenes, with and without coherence sorting. Every × figure with S5 depends on them.
+2. A lane's step costs ~6 pJ of logic at ~0.25–0.30 V (estimate, not synthesized).
+3. Box testers on 8-bit quantized boxes stay conservative (no missed hits); the HPG 2016 method shows this is possible.

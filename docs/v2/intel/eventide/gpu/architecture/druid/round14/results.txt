@@ -1,0 +1,20 @@
+Floor: 20 cores 1.05 GHz at 200 mV = 8.85 W (+40 mW uncore)
+
+1. CANVAS ONLY (V1 routing: DWM -> 2DKR, WebGL's D3D/Vulkan -> Druid), warm-cut between frames
+   640x360 animated ad / widget    60 Hz: Druid   12.6 mW, renders in     16 us, wake+warm  0.6% of frame energy
+   640x360 animated ad / widget   120 Hz: Druid   21.4 mW, renders in     16 us, wake+warm  0.7% of frame energy
+   1280x720 map or browser game    60 Hz: Druid   38.9 mW, renders in     66 us, wake+warm  0.2% of frame energy
+   1280x720 map or browser game   120 Hz: Druid   74.1 mW, renders in     66 us, wake+warm  0.2% of frame energy
+   1920x1080 full-window WebGL     60 Hz: Druid   82.8 mW, renders in    148 us, wake+warm  0.1% of frame energy
+   1920x1080 full-window WebGL    120 Hz: Druid  161.8 mW, renders in    148 us, wake+warm  0.1% of frame energy
+
+2. BETWEEN FRAMES: warm-cut vs deep-cut with the PLL pre-woken from the display tile's next vsync
+   640x360 animated ad / widget   60 Hz: warm   12.6 mW, deep + pre-wake   10.6 mW (15.9% less), added latency 0 (PLL locked before the rAF callback)
+   1280x720 map or browser game   60 Hz: warm   38.9 mW, deep + pre-wake   36.9 mW ( 5.1% less), added latency 0 (PLL locked before the rAF callback)
+   1920x1080 full-window WebGL    60 Hz: warm   82.8 mW, deep + pre-wake   80.8 mW ( 2.4% less), added latency 0 (PLL locked before the rAF callback)
+
+3. STATIC OR SLOW CANVAS (page redraws only on change; Druid deep-cut between redraws, 2DKR keeps the last surface on its overlay layer)
+   1280x720 canvas redrawn 60x per second: Druid  36.89 mW
+   1280x720 canvas redrawn 10x per second: Druid   7.57 mW
+   1280x720 canvas redrawn  1x per second: Druid   2.29 mW
+   1280x720 canvas redrawn  0x per second: Druid   1.70 mW

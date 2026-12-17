@@ -686,3 +686,10 @@ E_abort ≈ (W_wasted cycles × ops per cycle × E_op) + (rollback log entries �
 ### Status
 - PROPOSED (signature, favoured by Francis, polish in progress).
 - The L3 directory change is consequential and stays flagged for Francis's card.
+
+## PROPOSED: Swarm signature SRAM, which tasks carry signatures (coordinator note, Dec 17 20:42 UTC)
+
+- Only tasks that have started running carry read and write signatures: running tasks, plus finished-but-uncommitted entries in the commit queue. Queued tasks that have not started have no read or write set, so they carry nothing.
+- **Working figure: about 4.6 MB chip-wide** (4,608 commit-queue entries × two 4096-bit filters). This is the bound for the signature-bearing set.
+- **Upper bound, not applicable:** about 18.9 MB if every queued task (18,432 at 64 per core) carried two 4096-bit filters. That does not apply, because queued tasks carry no signatures.
+- The abort-energy estimate (about 28 nJ) and the 8-way × 512-bit filter form are unchanged.

@@ -103,7 +103,7 @@ V1 wording items, logged in v1-conflicts.md:
 
 ## 9. Cross-tile dependencies
 See cross-tile-dependencies.md:
-- Display tile scan counter with jitter ≤ 3 µs.
+- Display tile scan counter with jitter ≤ 3 µs (met: Display D10, about 0.15 µs).
 - Scan start on demand.
 - 0.1 ms direct input path.
 - Late-band repeat.

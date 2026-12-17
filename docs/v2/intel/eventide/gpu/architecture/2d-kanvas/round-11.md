@@ -23,7 +23,7 @@ At 4.8 mm², four engines are 7% of the 66 mm² X9 tile. Everyday UI paths are s
 
 ## 2. Browser page load: first byte to final pixel
 
-**What is counted.** Only the display work: glyph raster and blits, fills and paths, image blits, composition of the progressive paints, and the unit's awake floor. Network, parsing, style, layout, JavaScript, shaping and image decode are left out. They are the same on both paths and run on the CPU and media engine.
+**What is counted.** Only the display work: glyph raster and blits, fills and paths, image blits, and composition of the progressive paints. Network, parsing, style, layout, JavaScript, shaping and image decode are left out. They are the same on both paths and run on the CPU and media engine.
 
 **Assumptions** (same for both paths):
 - 4K screen, with the first screen plus one screen of raster-ahead margin rendered (Chromium-style).
@@ -31,7 +31,9 @@ At 4.8 mm², four engines are 7% of the 66 mm² X9 tile. Everyday UI paths are s
 - 8 progressive paints at 50% damage, inside a 1.5 s load window.
 - Glyph counts measured for those two screens on each of 13 real pages: 284–4,958 glyphs, 184–1,222 of them unique.
 
-**Per-unit energy.** 2DKR figures come from rounds 6, 7 and 10. Druid's are a model: raster ~100 pJ/px (round 10), image sample and write ~50 pJ/px, composition ~142 pJ/layer-px (round 6), and the V1 "3W sustained active floor".
+> **Superseded in round 12.** Francis (Dec 17): HWTD power-cuts Druid whenever no 3D work is queued, so Druid is never kept awake for 2D. Every "awake floor" baseline is removed. Fair comparisons (Druid cut and woken per frame, 2DKR gated the same way, and V1 2DKR) are in round-12.md.
+
+**Per-unit energy.** 2DKR figures come from rounds 6, 7 and 10. Druid's are a model: raster ~100 pJ/px (round 10), image sample and write ~50 pJ/px, composition ~142 pJ/layer-px (round 6).
 
 | Component (mean page) | 2DKR | Druid |
 |---|---|---|
@@ -40,13 +42,9 @@ At 4.8 mm², four engines are 7% of the 66 mm² X9 tile. Everyday UI paths are s
 | Image blits | 0.015 mJ | 0.25 mJ |
 | Composition, 8 paints | 1.99 mJ (0.74 with L5) | 18.8 mJ |
 | **Dynamic total** | **2.15 mJ** | **22.5 mJ (10×)** |
-| Awake floor over 1.5 s | 120 mJ on 14A-E (≈ 45 mJ with the Q5 06E split) | 4,500 mJ |
-| **Total, first byte → final pixel** | **122 mJ** (≈ 47 mJ split) | **4,523 mJ (37×)** |
 
-What it says:
-- The **per-pixel work is 10× cheaper** on 2DKR. Even so, both dynamic totals are a few millijoules.
-- **The awake floor decides the result.** Druid kept awake for the 1.5 s load costs 4.5 J, against 0.12 J for 2DKR on 14A-E and about 0.05 J with the Q5 split. That is **37× less**, or about 95× with the split.
-- **Text barely matters.** The measured glyph counts change the total by less than 1% from page to page. Glyph work is microjoules; composition and the floor are what count. This is why the per-page totals come out nearly identical.
-- A fairer best case for Druid is to gate it between paints, which leaves only dynamic energy (22.5 mJ) plus wake costs. 2DKR is still 10× lower there, and it needs no wake/sleep cycling to get its number.
+Totals with wake costs and each unit gated per paint are in round 12: **2DKR 10.7 mJ (4.4 mJ with the Q5 split) vs Druid 23.9 mJ**.
+
+- **Text barely matters.** The measured glyph counts change the total by less than 1% from page to page. Glyph work is microjoules; composition is what counts.
 
 **What must come true.** Browsers send their raster and composition to 2DKR (K10: Skia/Viz routing). Pages that use WebGL or WebGPU still go to Druid or Elementalist by design (V1 routing: Direct3D/Vulkan → Arc). Only the 2D content is counted here.

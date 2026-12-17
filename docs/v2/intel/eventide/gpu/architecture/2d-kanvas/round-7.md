@@ -1,11 +1,11 @@
-# 2D Kanvas V2 round 7: awake cost, noise lever, Q5 split, more primitives, desktop day
+# 2D Kanvas V2 round 7: dynamic cost, noise lever, Q5 split, more primitives, desktop day
 
 Status: **Proposed, awaiting Francis.** Scripts: `round-7-calc.py`; noise-lever measurement in `measure/measure3.py` and `measure/results-pass3-noise-lever.json`.
 Up front, carried from round 6: strict worst on measured frames = **0.85 W** with 1 GB of Kache. Lossless noise floor = **3.3:1**.
 
 ## 1. Why no 3D axis: two separate costs
 
-Round 6 put the floor inside the watts. Here the two costs are split. Same work throughout: a 4K120 desktop, 4 layers = 4.0 G layer-px/s.
+Dynamic energy only. Same work throughout: a 4K120 desktop, 4 layers = 4.0 G layer-px/s.
 
 **(a) Dynamic energy per composited layer-pixel**
 
@@ -15,16 +15,9 @@ Round 6 put the floor inside the watts. Here the two costs are split. Same work 
 | Druid | ~142 | 0.57 W |
 | Elementalist | ~162 | 0.65 W |
 
-**(b) Cost of being awake to composite at all**
-
-| Unit | Awake cost | Source |
-|---|---|---|
-| **2DKR** | **< 0.1 W** | V1: "Idle power <0.1W (static desktop)" |
-| Druid | **3 W** | V1: "3W sustained active floor", which lists "Windows animation effects" |
-| Elementalist | **≥ 5 W** | V1 2DKR page: GPUs in "desktop idle" draw "5–12 watts" |
+> **Superseded in round 12.** Francis (Dec 17): HWTD power-cuts Druid whenever no 3D work is queued, so Druid is never kept awake for 2D. Every "awake floor" baseline is removed. Fair comparisons (Druid cut and woken per frame, 2DKR gated the same way, and V1 2DKR) are in round-12.md.
 
 - **Dynamic.** Per pixel, 2DKR is about 10× cheaper.
-- **Awake (the stronger argument).** Before a single pixel is drawn, a 3D GPU costs 30–50× more just to stay ready. That is the whole case for cutting the 3D axis.
 
 ## 2. The noise-stress page and the L6 lever
 
@@ -99,6 +92,9 @@ The floorplan's node factors give 06E/14A-E logic density 60/14 = 4.3×, SRAM 2.
 
 ## 5. Desktop-day energy budget
 
+> **Superseded in round 12.** Francis (Dec 17): HWTD power-cuts Druid whenever no 3D work is queued, so Druid is never kept awake for 2D. This table also used a fixed 0.08 W 2DKR static; round 12 gates 2DKR per frame too. Fair comparisons (Druid cut and woken per frame, 2DKR gated the same way, and V1 2DKR) are in round-12.md.
+
+
 **Day:** 3 h browsing, 3 h office, 2 h video in a browser window.
 
 | Activity | Refresh (set by K8) | Layers | Damage per refresh | Other |
@@ -121,7 +117,6 @@ The floorplan's node factors give 06E/14A-E logic density 60/14 = 4.3×, SRAM 2.
 | 4K, Q5 split | 36 mW | 31 mW | 40 mW | **0.28 Wh** |
 | 16K, all on 14A-E | 186 mW | 83 mW | 290 mW | **1.39 Wh** |
 | 16K, Q5 split | 118 mW | 34 mW | 207 mW | **0.87 Wh** |
-| For scale: the same day on Druid's V1 floor alone | | | | **24 Wh** (3 W × 8 h) |
 
 - **The whole desktop, all day, costs 0.3–1.4 Wh.** That is about 1–4% of a 40 Wh laptop battery.
 - 16K browsing and video wake one 14A-E Kanvas Core in the split option; that is included.

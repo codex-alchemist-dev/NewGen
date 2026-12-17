@@ -123,25 +123,25 @@ Per Kanvas Core at the assumed 1.25 GHz; all figures are my estimates.
 
 ## 7. Why no 3D axis
 
-> Corrected in round 7 §1: dynamic energy and the cost of being awake are now shown separately (0.06 / 0.57 / 0.65 W dynamic; < 0.1 / 3 / ≥ 5 W awake).
+> **Superseded in round 12.** Francis (Dec 17): HWTD power-cuts Druid whenever no 3D work is queued, so Druid is never kept awake for 2D. Every "awake floor" baseline is removed. Fair comparisons (Druid cut and woken per frame, 2DKR gated the same way, and V1 2DKR) are in round-12.md.
 
 Energy per composited layer-pixel (6-channel FP16 blend, one layer). Estimates:
 
-| Unit | Dynamic pJ per layer-px | Breakdown | Floor while compositing |
-|---|---|---|---|
-| **2DKR** | **15** (5.6–9.6 with L5; 4 for opaque copy) | Fixed-function fetch, decompress, blend; no write-back | ~0 (HWTD-gated cores) |
-| Druid (Xe4E, 06E) | ~142 | ~24 shader ops × 1.28 pJ (V1: 22 W at 17.2 TFLOPS) = 31; texture path 15; render-target read-modify-write 24 B in L2 ≈ 96 | **3 W** (V1: "3W sustained active floor", which lists "Windows animation effects") |
-| Elementalist (Xe5, 04A) | ~162 | Performance-node ops ~1.5× Druid's = 46; texture 20; RMW 96 | ≥5 W (V1 2DKR page: GPUs in "desktop idle" draw "5–12 watts") |
+| Unit | Dynamic pJ per layer-px | Breakdown |
+|---|---|---|
+| **2DKR** | **15** (5.6–9.6 with L5; 4 for opaque copy) | Fixed-function fetch, decompress, blend; no write-back |
+| Druid (Xe4E, 06E) | ~142 | ~24 shader ops × 1.28 pJ (V1: 22 W at 17.2 TFLOPS) = 31; texture path 15; render-target read-modify-write 24 B in L2 ≈ 96 |
+| Elementalist (Xe5, 04A) | ~162 | Performance-node ops ~1.5× Druid's = 46; texture 20; RMW 96 |
 
 **4K120 desktop, 4 layers** (4.0 G layer-px/s):
 
 | Unit | Watts |
 |---|---|
 | **2DKR** | **0.06 W** |
-| Druid | 0.56 W + 3 W floor = **3.6 W** |
-| Elementalist | 0.65 W + ≥5 W floor = **≥5.6 W** |
+| Druid | **0.56 W** (dynamic; HWTD cuts it between frames, wake cost in round 12) |
+| Elementalist | **0.65 W** (dynamic) |
 
-- Per pixel, 2DKR is about **9–11× cheaper in dynamic energy** and **60–90× cheaper at the wall**.
-- The gap comes from what a 3D pipeline must carry for every 2D pixel: shader issue, texture filtering, and a render target it reads and writes back, plus a 3D unit that cannot sleep while it composites.
+- Per pixel, 2DKR is about **9–11× cheaper in dynamic energy**. With both units gated per frame, round 12 gives the whole-day figure.
+- The gap comes from what a 3D pipeline must carry for every 2D pixel: shader issue, texture filtering, and a render target it reads and writes back, plus a context restore every time HWTD wakes it to composite.
 - V1's "−85% desktop idle W" is conservative against these figures.
 - **Must come true.** These are my estimates, not measurements. They should be checked with GPGPU-Sim/AccelWattch (in the V2 toolbox) on a composition kernel.

@@ -318,12 +318,12 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - **DSA (Data Streaming Accelerator):** copy, dualcast, CRC, DIF, fill, compare, delta create/apply, cache flush. About 30 GB/s per device, fabric-limited; 4 devices reach about 90 GB/s. Asynchronous offload beats a CPU copy from about 256 B; synchronous from about 4 KB.
 - **QAT (QuickAssist):** compression and crypto. Intel claims up to 95% fewer cores and up to 2× throughput for level-1 compression.
 - **IAA (In-Memory Analytics Accelerator):** decompression, filter and scan. Intel claims up to 3× RocksDB performance.
-- **DLB (Dynamic Load Balancer):** hardware queue scheduling. Figures to size.
+- **DLB (Dynamic Load Balancer):** hardware queue scheduling, with up to 8 priority levels (Intel). Published figures are relative only. An ISCA 2024 study found that DLB clearly outperforms software load balancers, but the host cores still spend many cycles preparing and enqueuing descriptors. Its AccDirect fix cut system-wide host CPU power by 10% at the same performance. It also gave 14–50% more throughput than a commodity hardware load balancer, with comparable p99 latency. Intel publishes no absolute enqueue rate, so Eventide's figure is still to size.
 
 **V2 technologies featured**
 - DSA on every SKU. KEPT (PR 396).
 - Shares GDeflate, Zstd and LZ4 with the Elementalist V2 decompressor. KEPT.
-- PROPOSED: DLB placed inside the Thread Director, so queue scheduling and core scheduling share one brain.
+- PROPOSED: DLB placed inside the Thread Director, so queue scheduling and core scheduling share one brain. This addresses the cost the ISCA 2024 study found: cores enqueue to a HWTD director over the same path HWTD already uses for its <100 ns placement decisions, with no separate descriptor round trip. This pitch estimates the gain at the study's 10% host-CPU power saving or better. Not yet sized.
 
 **New technologies, with figures (PROPOSED)**
 - *A1. Engines as cores.* Following "scalability through cores", each accelerator is built from engines that scale per SKU (the Xeon DSA has 4 engines and 8 work queues per device). HWTD powers engines on and off one at a time. Engine counts per family: to size.
@@ -336,7 +336,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Placing DLB inside the Thread Director is ruled on, since it touches V1 HWTD.
 - QAT and IAA on client SKUs are a separate call. Only DSA is decided for every SKU.
 
-**Sources.** V1 Xeon 500 SKU pages; V1 Thread Director. V2: Venusmont 4 V2 notes (P6), FUTURE-V2-PAGES.md (DSA on every SKU). Precedent: [DSA analysis on Sapphire Rapids (arXiv 2305.02480)](https://arxiv.org/html/2305.02480v5), [Intel 4th gen Xeon storage engines brief](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2022-12/storage-engines-4th-gen-xeon-brief.pdf).
+**Sources.** V1 Xeon 500 SKU pages; V1 Thread Director. V2: Venusmont 4 V2 notes (P6), FUTURE-V2-PAGES.md (DSA on every SKU). Precedent: [DSA analysis on Sapphire Rapids (arXiv 2305.02480)](https://arxiv.org/html/2305.02480v5), [Intel 4th gen Xeon storage engines brief](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2022-12/storage-engines-4th-gen-xeon-brief.pdf), [DLB performance analyses (ISCA 2024)](https://garbolou.github.io/publication/2024-dlb-isca), [Intel DLB proof points](https://www.intel.com/content/www/us/en/developer/articles/technical/proof-points-of-dynamic-load-balancer-dlb.html).
 
 ---
 
@@ -355,7 +355,8 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - *S1. Batched sensing.* Sensors fill a FIFO in the hub, and the cores wake only when a batch is ready. A 100 Hz IMU read by a core means 100 wakes a second. Batched to one second, it means 1 wake a second, 100× fewer. (computed)
 - *S2. Ambient light to the display tile.* The light sensor feeds the display tile directly, for brightness and colour temperature, with no core wake. Precedent: G-SYNC Pulsar monitors ship an ambient light sensor for the same job.
 - *S3. Skin temperature to HWTD.* Chassis skin sensors feed HWTD's thermal model, so fan and clock policy follow what the user's hands feel.
-- Size: 0.5 to 1.5 mm² on 06E (research estimate). Power: to size.
+- Size: 0.5 to 1.5 mm² on 06E (research estimate).
+- Power, precedent: MediaTek's TINY sensor hub adds under 1 mW for always-on sensing (about 0.26 mA at 3.8 V), and its 2015 version halved its 2014 motion-detection power of about 1 mW. Eventide's hub runs on the 06E LP Island at the Vmin Ladder rails (0.20–0.30 V, KEPT). Proposed hub budget: ≤ 0.5 mW always-on, which matches the newer TINY hub. That is about 0.1% of the 0.5 W bottom of the laptop envelope, and small next to the static-screen chip side of 2.6–47 mW (pitch 4, E4). Not yet sized for 06E.
 - Cross-link (Klangkerne round 6, PROPOSED): head-tracking pose is not batched. A headset's 8 kHz gyro stream goes on an isochronous path straight to Klangkerne, where fixed-function fusion takes about 0.05 ms. The hub batches only slow sensors, so S1 never adds delay to head tracking. Pose for speakers comes from the IPU camera at 60–120 fps.
 
 **What has to come true**
@@ -364,7 +365,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Hub power is sized. It must stay well under the 0.5 W floor of the laptop envelope, or it undoes the wakes it saves.
 - The split between the hub, the LPNPU (presence, wake-on-voice) and the GNA is agreed, so no sensor is read twice.
 
-**Sources.** V1 LPNPU, GNA 5.0 and PSM pages. V2: FRANCIS-DECISIONS.md (Island Sense Mesh). Precedent: [Linux kernel, Intel ISH](https://docs.kernel.org/6.9/hid/intel-ish-hid.html). Research: missing-tiles items A2, PH3 and TH3.
+**Sources.** V1 LPNPU, GNA 5.0 and PSM pages. V2: FRANCIS-DECISIONS.md (Island Sense Mesh). Precedent: [Linux kernel, Intel ISH](https://docs.kernel.org/6.9/hid/intel-ish-hid.html), [MediaTek, TINY System Sensor Hub](https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/White_Papers/TINY-System-Sensor-Hub.pdf). Research: missing-tiles items A2, PH3 and TH3.
 
 ---
 

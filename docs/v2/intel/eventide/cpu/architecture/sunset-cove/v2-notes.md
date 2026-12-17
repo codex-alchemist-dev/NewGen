@@ -298,3 +298,33 @@ Card question: "Mark every listed core technology as approved in the notes?" Car
 **Not kept (stay out):** Z3 memory tagging (parked, card "Keep it parked"). Thread-tagged predictor entries (closed as parked, Dec 16 19:05 UTC). Decode-cluster power gating (closed with coordinator estimates, Dec 16 19:05 UTC). 40-port option (rejected, Dec 16).
 
 **Note for the L0 thread:** the L0 items (H1 to H7, Q1 to Q11, S1 to S9) live in docs/v2/intel/eventide/caches/l0/ and are not part of this card. Their own "kept" labels need checking there.
+
+## Gaming signature round: Branch Runahead on the idle SMT slot (PROPOSED, Dec 17 2026 20:39 UTC, relayed by coordinator)
+
+Brief: Scout (data runahead) gives 0 to 5% on games. Look at Branch Runahead, which pre-computes the outcomes of hard-to-predict branches on a spare context. Everything here is PROPOSED. No page plans.
+
+**Source numbers (Pruett and Patt, MICRO 2021; paper PDF at utw10235.utweb.utexas.edu/pub/PruettPatt_BranchRunahead.pdf)**
+- Headline (Big configuration, unlimited storage): branch MPKI down **47.5%**, average IPC up **16.9%**.
+- Mini (17 KB): MPKI down 43.6%, IPC up 13.7%. Core-Only (9 KB): MPKI down 37.5%, IPC up 8.2%.
+- Targeted branches: misprediction rate down an average **55%** over TAGE-SC-L; an 80 KB TAGE-SC-L has a negligible effect on the same branches.
+- Suites: SPEC CPU2017 Integer Speed, SPEC CPU2006 Integer, GAP. Only benchmarks with average MPKI above 2 were used. The paper does not report a games number.
+- Chain cache: 32 chains (2 KB) for Core-Only and Mini; 1024 entries for Big. Runs on a dedicated Dependence Chain Engine.
+- Baseline core in the paper: 4-wide issue, 256-entry ROB, 92-entry reservation station, 3.2 GHz, 64 KB TAGE-SC-L. Sunset Cove's window is 720 entries, wider than the paper's core, so the paper's gains are an upper reference for DP, not a direct prediction.
+
+**Estimate for games on Sunset Cove (coordinator estimate, not measured)**
+- Assumption: games are branch-heavy in AI, physics broadphase and script dispatch, but their hard branches are fewer and less pointer-chained than SPEC int and GAP. The MPKI>2 filter in the paper already picks the hard cases.
+- Sunset Cove starts with a stronger predictor than the paper's baseline: TAGE-class (A1), perceptron beside it (X6), ahead prediction (F1). That leaves fewer hard branches to target.
+- Range: **2 to 8% IPC on games**, with the Big-configuration figure of 16.9% as the ceiling on SPEC-like code and the Core-Only figure of 8.2% as the low end. Games do not reach double digits on this estimate.
+
+**Scout and Branch Runahead as one engine**
+- Proposal: one runahead engine on the idle SMT slot (X7 scope, parked or idle sibling only) runs both data runahead (Scout) and branch runahead (dependence chains of hard branches).
+- Shared cost: one chain engine and one small chain cache. Branch Runahead's 2 KB Core-Only chain cache is the reference size.
+- Gate: the engine runs only when the sibling is parked or idle, so E1 and E3 reservations hold on the active thread.
+
+**If games stay under 10%: next-best gaming idea on the idle slot**
+- Slipstream-style redundant execution (Purser, Sundaramoorthy and Rotenberg, ASPLOS 2000): the idle context runs a reduced copy of the stream, and the active thread verifies it. Gain: fewer stalls on predictable paths; gaming gain unmeasured. Cost: the second context's energy and the verify path. Citation to confirm before the page.
+- Flag: not verified against the paper in this round. Treat as a lead, not a number.
+
+**Open for the coordinator**
+- The 2 to 8% games range is an estimate. A games trace would settle it: branch MPKI on a representative frame, split by hard-branch share.
+- The Scout 0 to 5% figure is the coordinator's. I did not find Scout's basis in docs/v2, so I have not checked it.

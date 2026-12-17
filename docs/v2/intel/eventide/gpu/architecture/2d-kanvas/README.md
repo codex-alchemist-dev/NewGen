@@ -15,6 +15,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals K1–K10 with V1 check, precedent, cost and what must come true |
 | [round-2-k6-budget.md](round-2-k6-budget.md) | Round 2: time, bandwidth, power and area at K6's targets (script: round-2-calc.py) |
 | [round-3-residency.md](round-3-residency.md) | Round 3: V1 Kache vs 16K residency, fallback route, ZAM-backed watts with damage tracking (script: round-3-calc.py) |
+| [round-4-full-redraw.md](round-4-full-redraw.md) | Round 4: full redraw at V1 16384×9600 and 96-bit (Puretone-sparse compression, tile skip, Kache) (script: round-4-calc.py) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

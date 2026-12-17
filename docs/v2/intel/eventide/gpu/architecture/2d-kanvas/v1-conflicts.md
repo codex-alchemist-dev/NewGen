@@ -16,8 +16,8 @@ Every item was checked against the V1 source on main (paths in v1-framing.md), a
 | A8 | "Single clock cycle per line" | "processes these operations in a single clock cycle per line" | Same page: "Alpha blend units 8 parallel" | An 8K line is 7,680 pixels. One line per clock needs ~7,680 pixels per clock; 8 blend units give 8. Workable reading: one command per line, pixels streamed through the 16 layer pipes. Wording question only. |
 | A9 | Elementalist credit | Page: "GPU freed for 3D 100%" | Elementalist page: "2DKR offload 1.04×", "+3–5% effective 3D throughput" | Not a contradiction (100% = no 3D shader time spent on UI; 1.04× = what that buys). Elementalist V2 carries 1.04× unchanged (v1-reconcile.md item 7). |
 
-| A10 | 16K size | — | Display page 16384×9600; SKU generator 15360×9600 | Both carried in round 3. |
-| A11 | Channels | — | Display page: RGB + C + Y, "5-channel"; XCD-LED page: 6-primary RGBMCY | Affects K4 channel count. |
+| A10 | 16K size | — | Display page 16384×9600; SKU generator 15360×9600 | Both carried in rounds 3–4. Recorded Dec 17. |
+| A11 | Channels | — | Display page: RGB + C + Y, "5-channel"; XCD-LED page: 6-primary RGBMCY | Affects K4 channel count. The Display page's "32-bit precision" per R, G and B also does not add up to its own 96-bit total. Recorded Dec 17. |
 | A12 | UI animation | Routing: Windows.UI.Composition → 2DKR | Druid page: "Windows animation effects", "UI compositing in light games" on Druid; Display page VR case: "Integrated powers desktop UI" | Not a conflict (HWTD rule): each unit runs this work whenever HWTD places it there. |
 
 ## B. V1 against V2 decisions already made

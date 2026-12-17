@@ -382,3 +382,23 @@ Kept on the coordinator's ruling, Dec 17: P4 (an L1-BTB miss into a larger L2 BT
 X1 (persistent µop store in the Kache IGZO tier) is DECLINED on Francis's card of Dec 17 ("Skip it"): hot code decodes again after switches.
 
 Declined and parked items stay as they are: T1, T4, T5, T6, T7, T9, T10, T12 declined; T11 parked.
+
+## Signature technology: Blink (Kept, Francis card-approved Dec 17; polish in progress)
+
+Francis approved Blink as Lunar Eclipse's signature invention. The coordinator is still polishing it, so the constraints below are working values. Nothing here changes a decided node item.
+
+**What it does.** The core's logic fully powers off between keystrokes and frames, and wakes in nanoseconds. Its state is kept in the 06E ferroelectric non-volatile flops.
+
+**Node basis (decided, verified on v2-docs).**
+- Retention flip-flops, ferroelectric on the same HZO stack as Inversa, keep sequential state through sleep with zero standby power (`docs/v2/intel/nodes/06E/TECH-STACK.md`, "Retention flip-flops").
+- Cold-state registers keep register-array state across sleep in a ferroelectric polarization state (same file, "Cold-state registers").
+- RELIABILITY.md is explicit that these flops keep state through sleep, not through a radiation strike during activity, and that a flop not in sleep still needs normal logic protection. Blink does not change that: an upset during an active burst is not covered.
+
+**Working constraints (coordinator estimates, not measured or in the node docs).**
+- L1 and L2 are NOT powered off. They stay in low-voltage retention so caches stay warm across a Blink.
+- HWTD triggers Blink only when predicted idle exceeds the break-even point, about 1 µs (estimate).
+- Restore is parallel across all non-volatile flops, about 10–50 ns (estimate), and is hidden behind the wake signal.
+
+**Snappiness check (for the coordinator).** The restore time is on the wake path. Francis's rule is that nothing adds latency. The 10–50 ns restore is therefore a latency cost, even if hidden, and needs a yes from the coordinator that the wake signal covers it. TECH-STACK.md also says a core "resumes in microseconds" from sleep. That is the deeper sleep state. Blink is shorter-lived, so the two should be stated apart on any page.
+
+**Open.** Restore time and break-even are estimates. Area of the added flops and the power of the sequencing logic are not sized. The 1 µs break-even depends on the flop write cost, which the node docs do not give.

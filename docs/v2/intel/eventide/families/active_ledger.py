@@ -155,3 +155,17 @@ for k, ab in r4f.items():
     for lab, t in zip("AB", ab):
         res = [B/(((t + pnl*sc*1e3 + rest + extra)/1e3)/EFF2) for B in (70, 99) for sc in (1.0, 0.8)]
         print(f"   {k:28s} {lab}: " + " / ".join(f"{x:.0f}" for x in res))
+
+# Round 4g: Media round 8 call path (IPU ROUND8-CALL-PATH-30MW, PR 673) and a sourced camera module.
+# Call path (camera link receiver 3.9 + ISP + LPNPU segmentation + BionzXR ROI encode): 19.8 mW at 0.25 V, 14.1 at 0.20 V.
+# It replaces IPU 37.3 + BionzXR 31 (round 4f column A). Same-die handoff (C5): ZAM frame traffic 5 -> 1 mW.
+# Camera module: OmniVision OV02C product brief, 82.2 mW active (1080p60 figure, an upper bound for 1080p30), replaces 300 (A).
+CALL_PATH = {"0.25 V": 19.8, "0.20 V": 14.1}
+CAM_OV02C = 82.2
+callA = r4f["Video call"][0]
+print("\nRound 4g call (chip mW; runtime h 16in70 / 14in70 / 16in99 / 14in99):")
+for lab, cp in CALL_PATH.items():
+    t = callA - mW(IPU, px1080p30) - BXR_CALL + cp - 5 + 1
+    for cam_lab, cam in (("ledger camera 300", CAM_MW), ("OV02C 82.2", CAM_OV02C)):
+        res = [B/(((t + 0.47*sc*1e3 + rest + cam)/1e3)/EFF2) for B in (70, 99) for sc in (1.0, 0.8)]
+        print(f"   {lab}, {cam_lab:18s} chip {t:5.1f}: " + " / ".join(f"{x:.0f}" for x in res))

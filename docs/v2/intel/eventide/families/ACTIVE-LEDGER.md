@@ -1,6 +1,6 @@
 # Eventide families: active-use ledger, browse / video / call (round 4, PROPOSED)
 
-Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases; round 4f folds in Media round 5 (PR 639: MFX M1/M2/M4, BionzXR B1+B2), adds the missing reference-read line, and uses Display round 10's 4K video panel figure (PR 650). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
+Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases; round 4g uses Media round 8's call path and a sourced camera module (PR 673); round 4f folds in Media round 5 (PR 639: MFX M1/M2/M4, BionzXR B1+B2), adds the missing reference-read line, and uses Display round 10's 4K video panel figure (PR 650). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
 
 **Headline under test (Francis):** "even the strongest laptops get phone battery life when browsing, watching video or in meetings." HWTD runs the dynamic 0.5–15 W curve, heavily biased to 0.5 W. Nothing here is "envelope gated": HWTD picks every state.
 
@@ -125,7 +125,7 @@ The table below keeps the round 4 panel sensitivity. It still uses the old 0.1 W
 | Video call | 315 mW | 52 h | 37 h | 23 h |
 
 **Read:**
-- **The headline holds, with room.** With the Display tile's own panel figures and every system line itemised, a 16" laptop on 70 Wh gets about 109 h of browsing, 105 h of 4K video and 63 h of video calls (section 2a, no V1 change), against about 38 h of video on a flagship phone. That is 1.7–2.9× the phone on 16"/70 Wh, and up to 4.8× on 14"/99 Wh. Narrow mode (0.27–0.41 W, Display PR 624) adds more.
+- **The headline holds, with room.** With the Display tile's own panel figures and every system line itemised, a 16" laptop on 70 Wh gets about 109 h of browsing, 105 h of 4K video (section 2a) and 86 h of video calls (section 2b), all with no V1 change, against about 38 h of video on a flagship phone. That is 2.3–2.9× the phone on 16"/70 Wh, and up to 4.8× on 14"/99 Wh. Narrow mode (0.27–0.41 W, Display PR 624) adds more.
 - **The panel is still the largest item**, at 0.40–0.47 W (Display rounds 8–10), against a chip of 0.07–0.20 W (section 2a). The camera module is next in calls. The panel comes in under half the 1 W the round 4 check assumed, so the earlier 1 W rows were pessimistic. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. The headline now depends on the shipped panels matching Display's figures, and on brightness: Display D44 gives 0.74 W at 350 nits for 16" office documents.
 - The camera module (sensor, about 3–8 nJ/px per the IPU round 3 anchors) sits outside the chip and costs about as much as the whole chip in a call.
 
@@ -164,7 +164,31 @@ How these match Media's own figures: Media quotes about 231 mW falling to about 
 | 4K video, Kache ring + M4 | **105** / 114 h | **121** / 134 h | **149** / 162 h | **172** / 189 h |
 | Video call | **63** / 63 h | **69** / 70 h | **89** / 89 h | **98** / 98 h |
 
-In a call, the chip (about 0.2 W) is now smaller than the camera module (0.3 W `A`) and the panel (0.47 W). The phone check now reads 1.7–2.9× a flagship phone's ~38 h on 16"/70 Wh (call to browse) and up to 4.8× on 14"/99 Wh, all in column A.
+In a call, the chip (about 0.2 W) is now smaller than the camera module (0.3 W `A`) and the panel (0.47 W). Section 2b supersedes the call row. The phone check now reads 1.7–2.9× a flagship phone's ~38 h on 16"/70 Wh (call to browse) and up to 4.8× on 14"/99 Wh, all in column A.
+
+## 2b. Call path under 30 mW and a sourced camera module (round 4g)
+
+Media round 8 (IPU ROUND8-CALL-PATH-30MW, PR 673) replaces two call lines. None of these routes changes a V1 figure.
+- **Call path, 19.8 mW at 0.25 V (14.1 mW at 0.20 V).** It contains:
+  - the camera link receiver, 3.9 mW, a line that was missing before;
+  - the call-mode ISP;
+  - LPNPU person segmentation;
+  - BionzXR ROI encode.
+
+  It replaces IPU 37.3 + BionzXR 31 mW. `[Media r8 · U]`
+- **Same-die handoff (C5):** IPU to BionzXR on 06E. ZAM frame traffic falls from 5 to about 1 mW. `[Media r8 · U]`
+- **Camera module: 82.2 mW, OmniVision OV02C, active** ([product brief](https://www.ovt.com/wp-content/uploads/2022/01/OV02C-PB-v1.0-WEB.pdf)). It replaces the 300 mW assumption. The brief states no mode; the sensor's top mode is 1080p60, so this is an upper bound for 1080p30. `[real part · U]`
+
+| Call case (16" panel 0.47 W, system lines 37 mW, 90% conversion) | Chip | Camera | 16", 70 Wh | 14", 70 Wh | 16", 99 Wh | 14", 99 Wh |
+|---|---|---|---|---|---|---|
+| Round 4f, column A | 199 mW | 300 mW (A) | 63 h | 69 h | 89 h | 98 h |
+| Round 8 path at 0.25 V, old camera | 146 mW | 300 mW (A) | 66 h | 73 h | 93 h | 104 h |
+| **Round 8 path at 0.25 V, OV02C** | **146 mW** | **82 mW** | **86 h** | **98 h** | **121 h** | **139 h** |
+| Round 8 path at 0.20 V, OV02C | 141 mW | 82 mW | 86 h | 99 h | 122 h | 140 h |
+
+- **Check against Media's figures.** Media gets 151 mW and 85 h / 120 h. Media started from the round 4e call, which has no round 5 M1 cut on the 1080p30 decode. That cut removes about 4 mW, which accounts for the difference.
+- **The camera decided the gain.** With the 300 mW assumption, even a 0 mW media path stops near 67 h. With the sourced sensor, the call reaches 86 h on 16"/70 Wh, about 2.3× the phone's ~38 h.
+- **The 0.20 V point adds little.** It gains under 1 h, so 0.25 V is the default.
 
 ## 3. Open
 

@@ -19,6 +19,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).
 
+Standing rule: HWTD rule (Francis, Dec 17): HWTD schedules every unit independently; any unit can run its own work whenever the OS needs it (e.g. 4 separate E1080s plus a separate Druid on different jobs). V1 behaviour from day 1, never a new item or a role change.
+
 Standing rule (Francis, Dec 17): "Make sure V2 threads first thing to ever does is read V1 and surrounding V1." See v1-reread.md for the pages read and the V1 check of every proposal.
 
 Standing rule (Francis, Dec 17, relayed): "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile." Every proposal carries a purpose check in round-1-proposals.md.

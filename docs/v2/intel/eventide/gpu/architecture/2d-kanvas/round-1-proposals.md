@@ -17,11 +17,11 @@ V1's point for 2DKR: dedicated shader-free 2D silicon that renders and composite
 | K4 RGB+MCY | Fits. Same composition, carried in full colour. |
 | K5 Kanvas Cores | Fits. Same pipeline, scaled by cores (Francis's "scalability through cores"). |
 | K6 output targets | Fits. V1's targets raised to the Display tile's. |
-| K7 Kanvas Motion | **Duty expansion (the only one; flag in Francis's report).** Fits, with a note: taking pointer/wheel input is a new duty for 2DKR. It serves V1's own line "keeps scrolling silky while GPUs sleep", but if Francis wants 2DKR to stay render-only, the input half can drop and the animation half stays. |
+| K7 Kanvas Motion | Fits. Under the HWTD rule, 2DKR running scroll/animation playback when HWTD places that work there is V1 behaviour, not a role change. Direct input reuses V1's hardware input read (hub XeLL Pro+). Kept visible in Francis's report as the item that adds the most to 2DKR's command set. |
 | K8 cadence telemetry | Fits. Reports what 2DKR already knows; HWTD decides. |
 | K9 Secure Top Layer | Fits, with a note: adds a security use for one existing layer. Still composition; no new function on the tile. |
 | K10 API routing | Fits. Extends V1's routing table. |
-| Q3 (Druid fallback) | **Flag.** Would narrow Druid's V1 role as "desktop composition fallback". Recommendation revised: keep V1's fallback line as it is; K2/K3 only make it rarer. |
+| Q3 (Druid fallback) | Withdrawn. Under the HWTD rule, HWTD can place desktop work on Druid or 2DKR whenever the OS needs; not a role question. |
 | Q5 (06E) | Not proposed. |
 
 None of K1–K10 changes the point of the tile.
@@ -39,7 +39,7 @@ None of K1–K10 changes the point of the tile.
 ## K2. Kanvas Vector Engine (fixed-function paths)
 - **What.** A fixed-function analytic-coverage rasteriser for what modern UIs are made of beyond rectangles: rounded rectangles, Bézier paths and strokes, linear/radial gradients, drop shadows (box-shadow as an analytic blur of a rounded rect), clip paths. No programmable shading.
 - **V1 check.** V1 rasterises rectangles scanline by scanline and has a glyph/subpixel-AA unit. Curves, gradients and shadows are not in V1. New.
-- **Why.** Modern UIs (Fluent, Material, web) are rounded, shadowed and gradient-filled. Without this, those frames fall back to Druid (A5), which wakes a 3D GPU for the desktop.
+- **Why.** Modern UIs (Fluent, Material, web) are rounded, shadowed and gradient-filled. Without this, HWTD has to place those frames on Druid, which wakes a 3D GPU for the desktop.
 - **Precedent.** Fixed-function vector GPUs for OpenVG (e.g. VeriSilicon/Vivante GC355-class cores in embedded SoCs); analytic-coverage path rendering in Skia and Vello; Slug for GPU glyph and curve coverage.
 - **Cost.** Est. 1.0–1.5 mm² (coverage evaluator, gradient and shadow LUT units). Power only when paths are on screen; HWTD gates it.
 - **Must come true.** The driver maps Direct2D / Skia path ops onto the engine (K10) with matching anti-aliasing, so output matches the software reference.

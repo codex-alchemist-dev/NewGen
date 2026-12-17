@@ -52,7 +52,7 @@ Rule (Francis, Dec 17, relayed): "Make sure V2 threads first thing to ever does 
 - **Druid:** the 3 W floor covers "UI compositing in light games, hardware video decode overlay, Windows animation effects".
 - **Hub XeLL Pro+:** "Reads mouse and controller input at the hardware level, shifts the completed frame in the direction of motion before it reaches the display".
 
-## New V1-vs-V1 conflicts (added to v1-conflicts.md)
+## New V1-vs-V1 conflicts (added to v1-conflicts.md; A12 cleared by the HWTD rule)
 
 - **A10. 16K size.** The Display page says 16384×9600. The SKU generator says 15360×9600. Round 3 now carries both.
 - **A11. Channel count.**
@@ -75,9 +75,9 @@ Rule (Francis, Dec 17, relayed): "Make sure V2 threads first thing to ever does 
 | K6 targets | No | Raises 2DKR's 8K60 toward the Display tile's 16K, which is still below the Display tile's 1,200 Hz. |
 | **Round 2/3 storage at 8 B/px** | **Flag** | V1 transport is 96-bit (12 B/px), and its MCY is 16-bit. 8 B/px is fine for RGB and 10-bit layers. Layers that carry full V1-depth MCY need 12 B/px. At V1 depth the 16K full redraw from Kache is 1.22 W (15360×9600) or 1.30 W (16384×9600), so under 1 W does not hold for a full redraw. At 10% damage with everything in ZAM it is 0.89 W and 0.95 W: it holds, with a thin margin. |
 | **Round 2 "full redraw under 1 W at 16K60"** | **Flag** | True only at 15360×8640. At V1's 16384×9600 it is 1.06 W even at 8 B/px. The realistic-damage figures stay under 1 W at every V1 size. |
-| K7 Kanvas Motion | No | V1 already reads input at the hardware level (XeLL Pro+), and the TD resumes on input. Still flagged as the one duty expansion for 2DKR. |
+| K7 Kanvas Motion | No | V1 already reads input at the hardware level (XeLL Pro+), and TD resumes on input. Under the HWTD rule it is not a role change. |
 | K8 cadence telemetry | No | Extends TD "Display Refresh-On-Demand Coordination". |
 | K9 Secure Top Layer | No | Uses one of V1's 16 layers. |
 | K10 routing | No | Extends V1's table. |
 | Inline composition (round 2c) | No | V1 already has "the display controller reads directly from the overlay compositor's output buffer"; this goes one step further. |
-| Q3 Druid fallback | No (revised) | Druid keeps its V1 lines, including "Windows animation effects". A12 goes to the coordinator. |
+| Q3 Druid fallback | Withdrawn | HWTD rule: either unit takes desktop work whenever HWTD places it. A12 is not a conflict. |

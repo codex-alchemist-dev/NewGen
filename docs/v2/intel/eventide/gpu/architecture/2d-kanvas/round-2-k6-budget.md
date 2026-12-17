@@ -132,4 +132,4 @@ Per SKU class:
 
 ## 4. K7
 
-K7 stays as written. In Francis's report it is flagged as **the one duty expansion**: 2DKR takes pointer, wheel and touchpad input through the Display tile's direct input path. Every other round 1 and round 2 item keeps 2DKR's V1 job.
+K7 stays as written. Under the HWTD rule (any unit runs its own work whenever HWTD places it), K7 is not a role change. In Francis's report it is still listed as the item that adds the most to 2DKR's command set: animation playback, plus pointer, wheel and touchpad input through V1's existing hardware input read.

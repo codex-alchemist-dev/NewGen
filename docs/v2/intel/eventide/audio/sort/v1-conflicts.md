@@ -22,7 +22,7 @@ V1 against V1 (page vs page, page vs SKU pages and generator), and V1 against th
 ## D. Tiers and families
 
 9. **Sonoral names three tiers (Core 500 ×1, Laptop-class ×2, Xeon 500 ×4).** The generator gives Atom 500 (A) and Atom Ultra 500 (P), the phone tier, ×2. Phones get twice the Core 500 ray budget.
-10. **Atom has no Kache Kore** (generator comment; V2 Kache SIZES-PROPOSAL: "Atom = none"), but Sonoral says "The acoustic BLAS lives in shared bLLC (Kache Kore)". On Atom (49 SKUs) the BLAS has no stated home.
+10. **Atom has no Kache Kore** (generator comment; V2 Kache SIZES-PROPOSAL: "Atom = none"), but Sonoral says "The acoustic BLAS lives in shared bLLC (Kache Kore)". On Atom (49 SKUs) the BLAS has no stated home. Modelled in round-2-energy.md §8–9: V1's own memory design on Atom's LPDDR gives ~0.8× of V1's stated 6,144 paths per cluster, so V1's Atom figure is not supported by V1's architecture.
 11. **Core i500 has no ZAM** ("classic DDR memory", generator comment), but Sonoral says HRTF sets, transducer profiles and IR history "ride ... ZAM bandwidth", and Hallraum profiles load "from ZAM in under 0.2 ms". Klangkerne thread territory for Hallraum; noted here because SoRT's IR history is named too.
 
 ## E. Naming

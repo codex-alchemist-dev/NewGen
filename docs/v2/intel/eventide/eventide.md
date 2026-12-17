@@ -75,17 +75,18 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
 - [Atom 500](families/atom-500.md)
 - [Atom Ultra 500](families/atom-ultra-500.md)
 - [Round 2 roll-up across families](families/ROUND-2-ROLLUP.md)
+- [Round 3 idle ledger and ≤0.1 W stretch](families/IDLE-LEDGER.md)
 
 ## Round 2: hub-level figures from the tile V2 rounds (PROPOSED)
 
 - **Druid can shut off (Francis, Dec 17, verbatim):** "druid does NOT have to stay awake… It can shut off when no 3d acceleration is needed." The hub's V1 D390 line "Always-on in Eventide" no longer holds for V2. HWTD cuts Druid's rail whenever there is no 3D work, and 2D Kanvas carries the desktop.
 - **"Every function. Its own silicon." in numbers:**
-  - 2D Kanvas: desktop under 1 W in every measured case, under 0.16 W at 4K120 with 4 layers. Desktop-day energy: pending 2DKR round 12 (power-cut Druid baseline).
+  - 2D Kanvas: desktop under 1 W in every measured case, under 0.16 W at 4K120 with 4 layers. Desktop day (8 h) vs a Druid that HWTD cuts every frame: 4K 0.10 vs 0.43 Wh (4.5×), 16K 1.12 vs 7.69 Wh (6.9×). Page load 10.7 vs 29.1 mJ (2.7×; 6.6× with the Q5 split). `[2DKR r12 · C]`
   - Display: 0 W of panel drive on a static desktop (refresh on demand).
   - MFX: AV1 8K120 decode at 1.0 W.
   - LPNPU: listening and presence for under 50 mW.
   - SoRT: about 85× V1's acoustic rays at V1's power.
-- **Idle:** the always-on tiles' merged figures sum to about 0.23 W, before ZAM and Kache retention. That is inside Francis's 1 W rule with room.
+- **Idle (round 3, [IDLE-LEDGER.md](families/IDLE-LEDGER.md)):** with Display at 0 Hz, today's tile figures give 85–218 mW at 40 °C (Atom 500 to X9) and up to 428 mW at 85 °C, all well inside Francis's 1 W rule. The proposed ≤0.1 W stretch reaches 24–91 mW at 40 °C on every family, with every V1 always-on feature kept. `[this doc · A, built from tagged tile figures]`
 - **AI on the package:** HNPU 256 TOPS INT2 (about 512 with 2:4 sparsity), LPNPU 88, GNA 0.5. Elementalist E1080 ×4 adds 306 PF FP4 dense / 593 PF sparse.
 - **Graphics (Elementalist hero line, approved Dec 17):** "One GPU, from the thinnest laptop to the most powerful workstation Intel has ever built." X9: about 30× RTX 5090 raster typical, about 45× compute-bound, about 40× ray tracing.
 - **Memory:** X9 ZAM 2 TB in 8 stacks at about 42 TB/s, against V1's "5–6 TB/s" and "Up to 2 TB" (2 TB unchanged).

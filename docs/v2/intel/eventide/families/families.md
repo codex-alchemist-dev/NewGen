@@ -63,7 +63,7 @@ Source: `scripts/eventide-sku-model.js` TIER_TABLE, read as-is. Several cells di
 
 ## Round 2
 
-Per-family power, area and performance from the merged tile rounds: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md). Druid can shut off when there is no 3D work (Francis, Dec 17). No figure assumes an awake Druid. Core Ultra now carries an Elementalist on every part, with Druid on HK and HX only (Dec 17).
+Per-family power, area and performance from the merged tile rounds: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md). Idle ledger per always-on block, with wake latencies, and the ≤0.1 W stretch: [IDLE-LEDGER.md](IDLE-LEDGER.md) (round 3). Druid can shut off when there is no 3D work (Francis, Dec 17). No figure assumes an awake Druid. Core Ultra now carries an Elementalist on every part, with Druid on HK and HX only (Dec 17).
 
 ---
 Round 1, Dec 17 2026. Docs only, branch `claude/project-thread-9p2vgj`, draft PR into `v2-docs`.

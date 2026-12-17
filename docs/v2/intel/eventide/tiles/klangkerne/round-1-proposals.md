@@ -27,6 +27,12 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 
 ---
 
+### V1 contradiction flags (after full re-read of Sonoral and AcoustX, Dec 17)
+- **K8 Room Fit, SoRT tracing candidate rooms "as a lower HWTD class"** (agreed with SoRT V2) contradicts Sonoral: "SoRT never arbitrates: its scheduling domain is the audio block, alone, always." Fix proposed: candidate-room traces run only when no AcoustX title holds SoRT (the TE is otherwise ungated idle), never as a second class beside live audio; or the fit runs on Klang Cores alone.
+- **SoRT's S8 short-block mode (64 samples, 1.33 ms)**, which round-2 §6 builds on, changes V1's stated contract "an impulse-response update is due every 2.67 ms" and "IR lands within one audio block". Fix proposed: 2.67 ms stays the default contract; short-block is an opt-in listener.h mode. The 3.7 ms waterfall applies only in that mode.
+- **K1 Klang Cores** must keep V1's four named power domains ("mixer/DSP · TE+DU · BDU+IRA · Hallraum"); per-core gating sits inside the mixer/DSP domain, it does not replace the four.
+- No other proposal contradicts V1.
+
 ## K1. Klang Cores: the DSP grid as scalable audio cores
 - **What.** V1's "mixer/DSP grid" becomes an array of identical audio DSP cores (wide-SIMD, VLIW, 24/32-bit fixed point plus FP32), each with its own small local memory, power gate and clock. HWTD places every audio stream, effect chain, Atmos/DTS:X render and Tiefton bank on cores as jobs, gates idle cores, and adds cores to a job when a mix grows. The fixed-function engines (K4 convolution, Tiefton biquads, FIR inversion) are also built as repeatable units that HWTD schedules the same way.
 - **V1 check.** V1 names a "mixer/DSP grid" and "FDN and convolution engines" but gives no core count, no structure and no tier scaling; the Klangkerne SKU section is identical on every SKU. New.

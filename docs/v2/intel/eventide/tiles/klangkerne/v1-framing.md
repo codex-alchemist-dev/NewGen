@@ -2,6 +2,11 @@
 
 Source: `main` branch, read Dec 17 2026. Quotes are copied as written, including spelling and casing. Framing and exact words matter as much as specs.
 
+## 0. V1 pages read (re-read in full Dec 17 20:47 UTC, Francis's read-V1-first rule)
+- Read end to end: `Intel/Eventide/Tile/Klangkerne/index.html` (incl. chart scripts), `Intel/Eventide/Technology/Sonoral/index.html`, `Intel/Eventide/Technology/AcoustX/index.html`, `Intel/Eventide/Tile/GNA/index.html`.
+- Read for every Klangkerne/SoRT/audio passage: `Intel/Eventide/index.html` (hub: Klangkerne, GNA, Sonoral, AcoustX cards), `Intel/Eventide/assets/tile-catalog.js` (klangkerne, sort), `Intel/Eventide/assets/tile-sizes.js`, `scripts/generate-eventide-skus.js` + `scripts/eventide-sku-model.js` (audio sections, SoRT clusters, hasZam), generated SKU pages (X9-599HKX, C5-555V checked), `scripts/eventide-glossary.js`, `Intel/Eventide/Technology/ThreadDirector/index.html`, `Intel/Eventide/Tile/IO/index.html`, `BangOlufsen/wH105/index.html`, `data/quotes.json`, `data/divisions.json`, homepage `index.html`.
+- Overnight research used as reference only: tile-tech dossier 19, missing-tiles AUD1/AUD2/B6/XB6, v1-hub-tiles (AREA-AUDIT, RADIO-AUDIO-POWER, V1-FRAMING-QUOTES).
+
 ## 1. Tile page — `Intel/Eventide/Tile/Klangkerne/index.html`
 
 ### Header and hero
@@ -104,6 +109,17 @@ Source: `main` branch, read Dec 17 2026. Quotes are copied as written, including
 - Rows: "Mixer / DSP Grid — Multi-channel real-time mixing and effects DSP" · "Tiefton Resonator Bank — Physical-modeling resonance synthesis for spatial reverb" · "Hallraum Output Stage — Final transducer-matched rendering + codec bridge" · "Intel® Smart Sound Technology — Yes — accelerated by the GNA tile" · "Intel® High Definition Audio — Yes"
 - Lithography row: "Intel 14A-E · MFX, IPU, 2DKR, I/O, Klangkerne, PSM, Killer S1, Display, GNA"
 - Model: SoRT clusters 1 (Core 500) / 2 (laptop class) / 4 (Xeon 500); the Klangkerne section does not scale by tier.
+
+## 4b. Sonoral and AcoustX lines that bind Klangkerne
+- Sonoral: "Five blocks. One deadline." — "an impulse-response update is due every 2.67 ms , and it is never allowed to be late."
+- Sonoral: "the line turns amber at the hybrid-bond handoff — from there on, the parametric IR belongs to Klangkerne's FDN/convolution engines and the Hallraum output stage. That color seam is the architecture boundary."
+- Sonoral: "SoRT never arbitrates: its scheduling domain is the audio block, alone, always. That is why its frame impact is exactly 0.0% and why its latency has no long tail."
+- Sonoral resolver: "Ambisonic / HOA Encode … Emits scene-agnostic soundfield components for downstream mixers and the codec bridge without a render-to-channels detour."
+- Sonoral resolver: Doppler is "mapped to a resample ratio" (the resampling itself is downstream).
+- Sonoral memory: "HRTF sets, transducer profiles and IR history ride the central memory controller and ZAM bandwidth"; "Transducer profiles 64–256 KB , signed, loaded on device handshake"; "Material LUT … 64 entries × 8 bands × 16-bit = 8 KB".
+- Sonoral debt 02: "Runtime refit covers transforms and visibility; it does not re-decimate."
+- AcoustX: "acxSceneCommit(scene); /* IR lands within one audio block */"; "Absence of a caller is the power switch. Competitive titles that want the 2.9 ms raw path simply don't make the call."; listener.h adds "Codec bridge Atmos / DTS:X objects from the parametric domain", "Parametric reverb-zone hints".
+- GNA: "The intelligence backbone of the Klangkerne audio stack"; pipeline "Microphone Array → GNA 5.0 → Klangkerne Audio Engine → Speakers / Headphones"; "Acoustic Context Awareness … tune processing parameters dynamically".
 
 ## 5. Other pages that use Klangkerne
 - Thread Director: "audio on Klangkerne"; "Video call + notes … Klangkerne owns audio."

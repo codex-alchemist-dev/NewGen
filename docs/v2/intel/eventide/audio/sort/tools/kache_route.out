@@ -1,0 +1,9 @@
+1. Kache only, no L0 (0.4 pJ/bit)                                262.0 pJ   0.80 G/s     50,891 paths    8.3x
+2a. L0 32 KB @80% + Kache, one V1-rate pipeline                   67.4 pJ   3.11 G/s    154,921 paths   25.2x  (capped at 2.44 G/s)
+2b. L0 32 KB @80% + Kache, 32 slow lanes (S4)                     67.4 pJ   3.11 G/s    197,707 paths   32.2x
+3a. Atom, BLAS in LPDDR (4 pJ/bit), no local store              2566.0 pJ   0.08 G/s      5,196 paths    0.8x
+3b. Atom, 1 MB node store @95% (Atom only)                       152.2 pJ   1.38 G/s     87,581 paths   14.3x
+3c. Atom, 1 MB store + 1000:1 proxy (4x smaller) @98%, 1 pipeline    76.0 pJ   2.76 G/s    154,921 paths   25.2x  (capped at 2.44 G/s)
+3c'. same, 2 lanes                                                76.0 pJ   2.76 G/s    175,402 paths   28.5x
+
+1 MB of 04A SRAM: 0.063 mm^2 cells, ~0.10 mm^2 with periphery

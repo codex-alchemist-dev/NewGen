@@ -244,3 +244,57 @@ Brief (Francis, Dec 17 12:20 UTC): push Sunset Cove to the extreme of its niche 
 - X4 and A4 both target memory-level parallelism. Pick one, or define how they combine.
 - Z3 has a per-access cost, so it cannot be treated as zero-cost.
 - X3 and X7 both use idle or spare capacity. Their interaction with E1 and E3 needs a check.
+
+## KEPT: every proposed item on Sunset Cove (Francis, card, Dec 17 2026 18:54 UTC: "Yes, approve all")
+
+Card question: "Mark every listed core technology as approved in the notes?" Card note: "All ~70 items move to Kept. Declined ones stay out." Francis chose "Yes, approve all" (relayed by coordinator). Everything still marked proposed in these notes moves here. Declined, parked and closed items stay out. Each entry is kept as written in its section above; the one-line label below is a pointer, not a new description.
+
+**Front end and predictors**
+- F1: ahead branch prediction, both builds (Lunar Eclipse kept design).
+- F2: micro-BTB, zero-bubble taken branches (Solar Eclipse I2). Open flag: the L0 ROUND2 doc still says "Kept (Solar I2, Lunar P4)". That line must be fixed by the L0 thread, since this card approves the item, not the doc's wording.
+- F3: staggered cluster wake at burst start (Solar Eclipse P2).
+- A1: TAGE-class predictor with longer history.
+- A2: load address and value prediction, domain-isolated (Lunar Eclipse design).
+- A3: memory renaming at rename (Lunar Eclipse design).
+- A4: third load port per thread. **Overlap:** with X4 below. Both kept; the coordinator's open question on how they combine stays open.
+- A5: 16-wide retire.
+- A6: per-thread stride and IP prefetch.
+- A7: back-gate leakage trim on idle decode clusters.
+
+**Scheduling, pipeline and IPC**
+- P1: per-thread HWTD telemetry counters.
+- P2: idle-sibling port release (delivers V1's "full execution width").
+- X1: move and zero-idiom elimination at rename.
+- X2: criticality-aware issue.
+- X3: runahead on long misses, gated to the active thread's reserved ports.
+- X4: Load Slice Core path. **Overlap:** with A4. Both kept.
+- X5: larger fill buffers and MSHRs with per-thread reservation.
+- X6: perceptron component beside TAGE (A1).
+- X7: helper threads from a parked or idle sibling.
+- M1: ICOUNT-style fetch with HWTD override.
+
+**Efficiency**
+- F-1: operand (narrow-width) gating on integer ALUs.
+- F-2: per-port clock gating by occupancy.
+- F-3: early physical-register release (citation still to confirm).
+
+**Special-purpose throughput**
+- Z1: AMX-FP16 and FP8 for local inference.
+- Z2: GFNI and VAES.
+
+**Reliability, security and erratum (P-SMT)**
+- R1: hardware Vmax clamp the firmware cannot override.
+- R2: HWTD voltage-request limits.
+- R4: critical-path monitors.
+- R6: P-SMT domain isolation.
+- E1: per-thread starvation watchdog with bounded delay, covering every shared structure (the coordinator's scope ruling).
+- E2: formal verification of the SMT arbiter and shared-resource partitioning.
+- E3: fixed 10/10 port ownership plus idle-sibling release, as a structural fairness guarantee.
+- E4: HWTD telemetry that flags thread-delay anomalies.
+- E5: field-patchable arbiter policy.
+
+**Two builds and ISA:** the SMT4 build's second L0 read port (4T only) was decided on the card earlier, Dec 17 12:17 UTC. Nothing else changes here.
+
+**Not kept (stay out):** Z3 memory tagging (parked, card "Keep it parked"). Thread-tagged predictor entries (closed as parked, Dec 16 19:05 UTC). Decode-cluster power gating (closed with coordinator estimates, Dec 16 19:05 UTC). 40-port option (rejected, Dec 16).
+
+**Note for the L0 thread:** the L0 items (H1 to H7, Q1 to Q11, S1 to S9) live in docs/v2/intel/eventide/caches/l0/ and are not part of this card. Their own "kept" labels need checking there.

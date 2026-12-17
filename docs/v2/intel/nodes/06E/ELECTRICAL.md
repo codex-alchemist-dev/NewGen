@@ -198,7 +198,7 @@ Francis approved this ladder. Docs only; no new area or cost is claimed.
 
 | Level | Value | Where it applies |
 |---|---|---|
-| System input | up to 48 V | Board input to the power stage |
+| System input | up to 48 V | Board input to the first conversion stage |
 | Intermediate rail, soft clamp | 1.4 V | Feeds the per-island on-package regulators |
 | Intermediate rail, hard clamp | 2.0 V | Upstream of the regulators |
 | Package survival | 5.0 V | Any internal rail survives this, rated for survival only |
@@ -206,11 +206,17 @@ Francis approved this ladder. Docs only; no new area or cost is claimed.
 | Core rail, HWTD emergency ceiling | 0.65 V | Set by HWTD; a short-term limit |
 | Core rail, hardware-fused absolute max | about 0.9 V | Estimate, not characterised |
 
-The clamps sit upstream of the regulators, so a core is meant never to see more than its fused maximum. [design intent]
+**Conversion chain (coordinator note, Dec 17 18:00 UTC).**
+- **Stage 1, 48 V to 1.4 V intermediate rail.** A first conversion stage sits on the board or at the package edge. It is a hybrid switched-capacitor or factorised converter, the class used for 48 V point-of-load conversion [S, coordinator; precedent names only, not re-read]. The C2VR per-island stage stays downstream, so the 34:1 ratio is never asked of the C2VR part.
+- **Stage 2, 1.4 V to 0.20 to 0.45 V.** The per-island on-package regulators (§7b). The C2VR input range covers this step.
+
+**Regulator output clamp.** Each per-island regulator has an output clamp plus disconnect at the core's fused maximum (06E about 0.9 V). A regulator that fails high cannot pass 1.4 V to a core: the clamp caps the output, and the disconnect isolates the island. [design; not characterised]
+
+The clamps sit upstream of the regulators, and the per-island clamp sits at the core, so a core is meant never to see more than its fused maximum. [design intent]
 
 **Open, found in this pass.**
-- **Conversion ratio.** 48 V to 1.4 V is a ratio of about 34 to 1. The C2VR paper cited in §7b accepts "up to 2.4 V input" [S, foundry white paper, p. 7]. The 48 V to 1.4 V stage is therefore not covered by the cited part. It needs a separate stage, which the docs do not name. [open]
-- **Regulator failure mode.** The claim that a core never sees more than 0.9 V relies on the regulator output being limited below the intermediate rail. If a regulator fails high, its output could reach 1.4 V, above the 0.9 V fused maximum, before the clamp acts. The docs do not state an output clamp on each regulator. [open]
+- **Stage 1 part.** Not chosen. The precedent names are not a part number, and the efficiency and size of stage 1 are not computed. [open]
+- **Clamp response time.** Whether the clamp acts before a fast overshoot stresses the core's transistors is not characterised. [open]
 - **Emergency ceiling.** The 0.65 V HWTD ceiling and the 0.9 V fused maximum are not characterised. The gap between them is a design margin, not a measured one. [open]
 
 ## 8. Open items and what would close each

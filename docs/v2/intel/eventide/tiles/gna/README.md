@@ -77,3 +77,5 @@ Rulings:
 - Wake-on-voice and noise suppression: logged as an ownership question for Francis; both tiles can run it under HWTD.
 
 Area estimate (ESTIMATE, not precedent): 0.5 TOPS INT8 at the same assumed density is about 0.1 mm² of array. Adding its local SRAM and audio interfaces, about 1 to 3 mm². Coordinator to replace with a precedent.
+
+Withdrawn in round 2: the X9 floorplan model gives 8.7 mm² on 14A-E. See ROUND2.md §0.

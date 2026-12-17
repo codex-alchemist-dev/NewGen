@@ -510,3 +510,32 @@ for diag in (16, 14):
             f = nrw if res.startswith("16K") else 1
             r += hrs*(light(diag, nits, apl, z, r=0.5) + refresh3(px, hz, 15e-12)/f + 0.05)
         print("  %d in %s 8-h day: baseline %.2f Wh, routes %.2f Wh (avg %.2f / %.2f W)" % (diag, res, b, r, b/8, r/8))
+
+# =====================================================================
+# Round 12: 16K@1200 full-motion SDR panel drive under 3 W (C15 route).
+# Panel 15360 x 9600, 16:10. Base: 15 pJ per write at random-data average
+# (column energy C*V*|dV|, random mean |dV| = 1/3 FS), 3 writes per SDR px.
+# =====================================================================
+print("\n=== ROUND 12 ===")
+W, H, HZ = 15360, 9600, 1200
+base = W*H*3*HZ*15e-12
+print("base 16K@1200 SDR drive (15360x9600, 16:10): %.2f W ; line time %.1f ns" % (base, 1/HZ/H*1e9))
+# measured row-to-row coherence on two 1920x1080 Blender renders in repo (toolbox die-render):
+meas = {"hero_preview_1920": 0.042, "closeup_preview": 0.122}
+coh = 0.20                                    # design factor, >= 1.6x the worst measured
+print("measured coherence factor (mean |dV| / random): %s ; design %.2f" % (meas, coh))
+gate = 92160*1e-15*15**2*H*HZ                 # row line: 92,160 crossings x 1 fF, 15 V IGZO gate swing (estimates)
+print("gate lines: %.1f nJ per row -> %.2f W at 1200 Hz" % (92160*1e-15*15**2*1e9, gate))
+steps = [("B row-to-row coherence (content)", coh), ("E dual-ended split columns (half C, 2x line time)", 0.5),
+         ("A charge recycling on the residual swing", 0.7), ("D skip unchanged blocks (segmented gates, typical game)", 0.7)]
+p = base
+for name, f in steps:
+    p *= f
+    print("  after %-55s x%.2f -> %.2f W" % (name, f, p))
+print("typical total incl. gate: %.2f W" % (p+gate))
+worst = base*0.5*0.7
+print("noise-like content (coherence 1.0, no block skip): %.2f W + gate %.2f = %.2f W" % (worst, gate, worst+gate))
+print("  HWTD rate pick to hold 3.0 W on noise content: %.0f Hz" % (HZ*(3.0-gate)/worst))
+for fps in (240, 480, 720, 1200):
+    print("  rendered %4d fps (held between frames, XS1): typical %.2f W, noise %.2f W" % (fps, p*fps/HZ+gate*fps/HZ, worst*fps/HZ+gate*fps/HZ))
+print("E' 8 in-panel column segments: line time %.0f ns, column C /8" % (1/HZ/H*1e9*8))

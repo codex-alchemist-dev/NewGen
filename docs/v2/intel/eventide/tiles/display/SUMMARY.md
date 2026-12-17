@@ -58,7 +58,7 @@ This page summarises `README.md` (rounds 1–11) and `figures.py`. It was last r
 7. **C8 refresh units.** 1200 Hz frame rate or 250 kHz per-pixel?
 8. **C9 per-eye 8K@1200 VR.** It needs 7.64 Tbps, which exceeds even PCIe 7.0. It fits on D17 iDP-Light.
 9. **C10 HDMI version.** 2.2 or 2.1 FRL?
-10. **C15 16K@1200 full-motion panel drive.** On the round 10 basis at 15360 wide it is 8.0 W for SDR (3 writes) and 15.9 W with both layers (6 writes) at 15 pJ, or 27–53 W at 50 pJ. Round 2's 1 pJ per write was optimistic. It is a docked load; the battery headline is unaffected.
+10. **C15 16K@1200 full-motion panel drive (15360 × 9600, 16:10).** On the round 10 basis at 15360 wide it is 8.0 W for SDR (3 writes) and 15.9 W with both layers (6 writes) at 15 pJ, or 27–53 W at 50 pJ. Round 2's 1 pJ per write was optimistic. Round 12 route (coherence, split columns, charge recycling, block skip, HWTD rate pick): typical about 0.6 W, worst case held at 3.0 W. C17: the 86.8 ns line time at 1200 Hz needs split columns (route E). It is a docked load; the battery headline is unaffected.
 11. **C16 250 kHz FRC.** It cannot run continuously (about 330 W). Proposal: FRC off for SDR.
 12. **D17 iDP-Light.** Replaces V1's electrical PCIe panel transport with 2 fibres through the hinge. It is the only way to carry 16K@1200 96-bit uncompressed.
 13. **D32 Gamut Fold.** Changes V1's "MCY channels are discarded" on RGB outputs.

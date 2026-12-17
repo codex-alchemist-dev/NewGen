@@ -4,7 +4,7 @@ Status: everything here is **Proposed**. Nothing is kept until Francis decides. 
 
 **Coordinator ask:** can V1's 1.8 mW leakage line shrink under HWTD power-cut of the unused Klang Cores (V1 True Tile Power-Cut), so that K22 Trickle on headphones lands near 1–1.5 mW? And what is the wake time from Trickle to full raw mode?
 
-**V1 basis (quoted).** Thread Director page: "True Tile Power-Cut: FOveros 2.0 doesn't clock-gate idle tiles — it cuts their power entirely … Off means off." "Full power-cut of idle tiles in microseconds, proactive wake from LPNPU predictions." Klangkerne page: "Unaddressed silicon draws nothing but leakage: 1.8 mW."
+**V1 basis (quoted).** Thread Director page: "True Tile Power-Cut FOveros 2.0 doesn't clock-gate idle tiles — it cuts their power entirely … Off means off." "Full power-cut of idle tiles in microseconds, proactive wake from LPNPU predictions." Klangkerne page: "Unaddressed silicon draws nothing but leakage: 1.8 mW."
 
 V1 cuts whole tiles. Klangkerne must stay on while audio plays, so V1's 1.8 mW is the leakage of a tile that is on but unaddressed. **K23 (below) applies V1's power-cut inside the tile, per Klang Core and per memory block.** That is the same mechanism at a finer grain, so the tile's point is unchanged.
 
@@ -24,7 +24,7 @@ V1 cuts whole tiles. Klangkerne must stay on while audio plays, so V1's 1.8 mW i
 In Trickle, HWTD does the following.
 - **Cuts** every Klang Core, the K4 units, the FDN and Tiefton logic, using power switches (V1's power-cut at core grain). The residual leakage through the switches is estimated at about 2% of the block.
 - **Cuts** memory that only holds disposable state: FDN and IR delay memory (a reverb tail starts again from silence) and the HRTF set when no spatial render is addressed (V1: HRTF sets load "from ZAM in under 0.2 ms").
-- **Keeps in retention, by default,** the Klang Cores' instruction memory and the active Hallraum profile. This is a design choice. It costs about +0.03 mW (estimate) and keeps the wake at 2–5 µs (§4). It follows the Druid V2 practice (round-3-figures.md, D15), which cites Francis: "power cutting stuff like memory is bad". HWTD can still power-cut this memory too (Francis: HWTD can power-cut anything). When it does so is HWTD's choice, by break-even (§4).
+- **Keeps in retention, by default,** the Klang Cores' instruction memory and the active Hallraum profile. This is a design choice. It costs about +0.03 mW (estimate) and keeps the wake at 2–5 µs (§4). It follows the Druid V2 practice (round-3-figures.md, D15), which records, per Francis (relayed), that power-cutting memory is bad. HWTD can still power-cut this memory too (Francis: HWTD can power-cut anything). When it does so is HWTD's choice, by break-even (§4).
 - **Moves Trickle's processing off the Klang Core onto the Stream Lane** (round 8), which already runs the Hallraum filter, EQ biquads and K18 per sample. K15 ASRC is fixed-function. No Klang Core needs to run, so K22's ≈0.3 mW core line goes away.
 
 **Leakage in Trickle**
@@ -80,6 +80,6 @@ Speakers do not change much (≈16 mW in round 10), because the transducer's own
 - Per-core power switches and retention-capable instruction memory on 14A-E (standard practice: power gating with retention SRAM).
 - The leakage split in §1 holds roughly. If the Hallraum domain leaks more than 15%, Trickle rises proportionally (at 25%: ≈1.4 mW, still in target).
 - A ±0.6 V class-G step (K10 detail).
-- HWTD's Trickle selection follows what is addressed, as in V1 ("nothing wakes unless it is addressed"). Nothing is envelope gated.
+- HWTD's Trickle selection follows what is addressed, as in V1 ("nothing wakes unless it is addressed"). HWTD gates everything.
 
 **Precedent.** Power gating with state-retention SRAM in phone SoCs and microcontrollers; low-power audio islands that play audio while the main SoC sleeps; class-G headphone amplifiers with multiple rail steps (common in phone audio codecs).

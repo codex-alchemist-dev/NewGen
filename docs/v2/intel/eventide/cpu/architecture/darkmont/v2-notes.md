@@ -144,6 +144,21 @@ Francis's goal: the LPE, at about 0.15 W, handles light browsing (scrolling), vi
   - **Verdict for now:** proposed, but the 0.18 W floor is not affected if the monitors are power-gated with the cluster. The area check is the gate.
 - **P8. Idle-cluster ECC scrub.** The inherited 06E ECC and scrub (node item) can run during a cluster's clock-gated idle state, which draws under 0.01 W in V1, rather than as a separate wake. Power-gated clusters lose their SRAM contents, so the scrub runs only in clock-gated time. Cost: scrub energy, small and unsized. Gain: memory errors are caught between bursts, with no performance cost. Precedent: DRAM patrol scrubbing.
 
+## Extremes for the LPE niche (PROPOSED, coordinator request Dec 17; Francis's "fill the niche completely")
+
+Re-read: V1 LPE page covers 06E node, −80 mV bin, sub-µW cluster idle, <1 ns power gating, per-cluster DVFS, LPNPU wake and prediction, CET, FOveros photonic Kache access, 128 KB L1 and 1 MB L2 per cluster, 8 MB L3, "area-optimized TAGE", and the uOP cache / loop stream detector (pipeline diagram). "SMT None" is a spec line; only AVX-512, AMX and P-SMT are called deliberate exclusions. Nothing below repeats those. Precedents are from the literature and were not re-fetched in this session; sources to be checked before any page text.
+
+- **X1. Drowsy L2 ways.** Idle L2 ways drop to a retention voltage that keeps data and wakes in a few cycles. Gain: lower L2 leakage on the sub-µW idle path. Cost: a few cycles on a drowsy hit; retention-supply area, small. Precedent: drowsy caches (Flautner et al., ISCA 2002).
+- **X2. Pipeline gating.** Fetch is throttled while the branch predictor is low-confidence, so wrong-path work is not spent at all. Gain: energy per instruction on the efficiency path. Cost: a small throughput loss on hard-to-predict code, plus confidence-estimator area. Precedent: pipeline gating (Manne, Klauser, Grunwald, ISCA 1998).
+- **X3. Interrupt and wakeup coalescing in hardware.** Notification, timer and sensor events are batched into one wake, with a per-event latency budget set by HWTD. Gain: fewer cluster wakes, so more time in sub-µW. Cost: bounded latency, which HWTD sets per event class; near-zero area. Precedent: NAPI interrupt coalescing in Linux networking.
+- **X4. Cache-line compression in L2.** Base-delta-immediate compression, so the cluster's 1 MB L2 holds more of a browsing working set at the same SRAM area. Gain: effective capacity, fewer L3 trips. Cost: decompression latency on hits and a compressor, unsized. Precedent: BDI (Pekhimenko et al., PACT 2012).
+- **X5. JavaScript number-conversion instruction.** A single instruction for the JS double-to-int32 conversion, the hot step in page scripts. Gain: fewer instructions on JS-heavy browsing. Cost: one small functional unit. Precedent: Arm FJCVTZS, added in ARMv8.3-A for JavaScript. Needs an ISA decision on Intel's side.
+- **X6. Adaptive body bias on the LPE core.** Per-cluster body bias, as V1 Lunar's "multi-Vt ABB" does on the UHE cores; the LPE core currently inherits 06E node items only. Gain: lower leakage at the sub-µW idle point and tighter Vmin. Cost: bias-well area and bias-generator power, unsized. Extends V1 Lunar, not a new block.
+- **X7. Retention flops in the always-on cluster state.** Cluster state is kept on power-gating, so the cluster wakes without a cache refill. Gain: faster wake on the interrupt path. Cost: retention leakage; this trades against the sub-µW idle target, so it needs a number. Precedent: retention flops in mobile CPUs.
+- **X8. Two-thread fine-grained interleave without SMT resources.** Question, not proposal yet: V1 says only "SMT None"; it does not call SMT a deliberate exclusion. Gain: cache-miss hiding for background tasks. Cost: throughput per thread, and a question for Francis whether V1's SMT line is a choice.
+
+Not proposed (nothing here must exceed the 0.15 W budget): a larger ROB or wider decode (V1 pipeline choice; would move the core), and any extra always-on unit beyond the cluster's existing LPNPU link.
+
 ## Considered and not proposed
 
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost. Kept only for Lunar Eclipse and above.

@@ -47,3 +47,24 @@ Answered in ROUND3-REVIEW §3: the 8.7 mm² is not swapped with the HNPU. It is 
 - V1's INT4 and INT2 rates read as W4A8 and W2A8 (§0).
 - 70B decode on X9 through ZAM Z4, with the HNPU doing prefill (§1).
 - GNA input cut to about 2.6 mm² (§3).
+
+## 5. LLM engine area on the HNPU (for the accelerator pitch)
+
+The X9 floorplan model gives the whole HNPU as 7.1 mm² on 04A: about 3.4 mm² of MAC and vector logic, 2.8 mm² for the 32 MB scratchpad, ×1.15 overhead. The LLM features from rounds 2–7 mostly reuse that silicon. What they add (ESTIMATES, as a share of the tile):
+
+| Addition | What it is | Estimate |
+|---|---|---|
+| W4A8 / W2A8 mixed MACs | replace the INT4/INT2 datapath in place; narrow-weight multipliers are smaller than INT8 × INT8 | about 0 (in place) |
+| 2:4 sparsity | index decode and operand muxes in front of the MAC rows | 5–10% of logic, about 0.2–0.35 mm² |
+| ZAM and Kache read ports | two DMA engines, double-buffer control, HWTD pin handshake | about 0.1–0.15 mm² |
+| Draft and tree control | tree mask builder, accept/reject compare, KV rollback | about 0.05–0.1 mm² |
+| **Total LLM engine additions** | | **about 0.35–0.6 mm², 5–8% of the tile** |
+
+So the LLM-capable HNPU is about **7.5–7.7 mm² on 04A**. Pitch line: about **33–34 dense TOPS per mm²**, or 67–68 effective with 2:4. EAGLE heads, TEAL, matched training and HWTD tree control are software and policy, with no area.
+
+## 6. Vision and XR area: not an NPU block in V1
+
+- V1 gives camera vision to the **LPNPU as a service for the IPU**: "LPNPU Scene Classification & Adaptive ISP", "LPNPU real-time scene classification, <40 ms inference" (V1 IPU page). It runs on the LPNPU's existing cores, inside the 4.0 mm² tile. At 88 TOPS, a scene classifier finishes far inside 40 ms, so no added area is proposed.
+- XR video belongs to **BionzXR** (V1 media page: "VR content creation pipelines depend on sub-10ms encode latency ... Day-one hardware support in BionzXR"). No NPU ownership.
+- V1 wording conflict, logged: the IPU page also says the AI models are "burned into the IPU's on-die neural compute fabric", which reads as a separate NPU inside the IPU, while the same page says "All LPNPU inference is local". For the IPU and LPNPU threads to settle.
+- So: **no separate Vision or XR area in the NPU tiles.** If a later V2 page wants an XR perception engine (tracking, depth, hand pose), that is a new block for Francis, not an NPU addition.

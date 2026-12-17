@@ -72,3 +72,24 @@
   IRA record 20 B -> 36 B (32-bit fixed-point per band): +7.7 pJ/path, +23 uW on the reference scene
   largest invariant budget 400,000 paths (77% of case E, 23% guard band): 273 mW on Core 500, under the 346 mW die peak
   latency: 0 added (same block, same handoff); Race allowed
+
+== R4: dispatch across sound cores (case E, one die) ==
+  16,327 ray-paths per core per block
+  static partition, path-cost CV 0.5: expected core imbalance ~0.78% (2 sigma, independent paths)
+  static partition, path-cost CV 1.0: expected core imbalance ~1.57% (2 sigma, independent paths)
+  static partition, path-cost CV 2.0: expected core imbalance ~3.13% (2 sigma, independent paths)
+
+== R4: X9 inter-die IR merge over the copper Foveros bond ==
+   1 listeners:     480 KB/block,  0.18 GB/s,  0.07 mW at 0.05 pJ/bit
+   4 listeners:    1920 KB/block,  0.74 GB/s,  0.29 mW at 0.05 pJ/bit
+  16 listeners:    7680 KB/block,  2.95 GB/s,  1.18 mW at 0.05 pJ/bit
+
+== R4: compat.h source-out buffers ==
+    256 sources, mono FP32 48 kHz:    49.2 MB/s to the title
+   1024 sources, mono FP32 48 kHz:   196.6 MB/s to the title
+   4096 sources, mono FP32 48 kHz:   786.4 MB/s to the title
+
+== R4: CTS reference tracer run time (V1 CPU software rate: 96.7 M steps/s on 4 P-cores) ==
+  1e+08 paths per golden scene:      43 s single precision, ~     87 s double precision
+  1e+09 paths per golden scene:     434 s single precision, ~    868 s double precision
+  200 scenes at 1e8 paths, double precision: 4.8 h

@@ -168,3 +168,31 @@ inv_budget = 400_000
 p = inv_budget * (trav + res + ira_fixed) * 1.3 * 1e-12 / BLOCK * 1e3 + 46.2
 print(f"  largest invariant budget {inv_budget:,} paths (77% of case E, 23% guard band): {p:.0f} mW on Core 500, under the 346 mW die peak")
 print(f"  latency: 0 added (same block, same handoff); Race allowed")
+
+# ---------------- Round 4 additions ----------------
+import math
+print("\n== R4: dispatch across sound cores (case E, one die) ==")
+paths = 522_466
+per_core = paths / CORES_PER_DIE
+print(f"  {per_core:,.0f} ray-paths per core per block")
+for cv in (0.5, 1.0, 2.0):   # coefficient of variation of one path's step count
+    print(f"  static partition, path-cost CV {cv}: expected core imbalance ~{cv/math.sqrt(per_core)*100*2:.2f}% (2 sigma, independent paths)")
+
+print("\n== R4: X9 inter-die IR merge over the copper Foveros bond ==")
+taps, rec = 8192, 20
+for lst in (1, 4, 16):
+    bytes_blk = taps * rec * 3 * lst                 # three remote dies send partial IRs
+    bw = bytes_blk / BLOCK
+    for pj in (0.05,):
+        print(f"  {lst:2d} listeners: {bytes_blk/1024:7.0f} KB/block, {bw/1e9:5.2f} GB/s, {bw*8*pj*1e-12*1e3:5.2f} mW at {pj} pJ/bit")
+
+print("\n== R4: compat.h source-out buffers ==")
+for n in (256, 1024, 4096):
+    print(f"  {n:5d} sources, mono FP32 48 kHz: {n*48000*4/1e6:7.1f} MB/s to the title")
+
+print("\n== R4: CTS reference tracer run time (V1 CPU software rate: 96.7 M steps/s on 4 P-cores) ==")
+rate = PATHS_REF * STEPS_PER_PATH / BLOCK
+for paths_ref in (1e8, 1e9):
+    t = paths_ref * STEPS_PER_PATH / rate
+    print(f"  {paths_ref:.0e} paths per golden scene: {t:7.0f} s single precision, ~{2*t:7.0f} s double precision")
+print(f"  200 scenes at 1e8 paths, double precision: {200*2*1e8*STEPS_PER_PATH/rate/3600:.1f} h")

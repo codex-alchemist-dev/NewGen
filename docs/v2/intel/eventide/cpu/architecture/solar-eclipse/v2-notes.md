@@ -43,6 +43,20 @@ Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined it
   - **Cost.** Regulator and PLL control logic only; nothing is added to the compute path. Area and power are not sized.
 - **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
+## Kept: thermal buffer, Sprint Reservoir (Francis, Dec 17: approved; polish in progress)
+
+A phase-change heat buffer under each core absorbs burst heat during V8 10 GHz bursts, so the core can run longer at the burst clock before its junction reaches the cap.
+
+- **Material (coordinator working spec, to be checked).** A low-melt metallic PCM in the In-Bi-Sn class, melting around 60–85 °C, which is below the 105 °C Tj cap. Latent heat about 28 J/g, with high thermal conductivity. Paraffin is rejected: too insulating for this heat flux.
+- **Placement.** Sealed in micro-cavities inside the approved CVD diamond carrier under the backside power network (04A, Francis card Dec 16).
+- **Energy (estimate).** A 0.84 mm² core footprint with 0.5 mm depth holds about 0.42 mm³ of PCM. At about 8 g/cm³ and 28 J/g, that is about 0.09 J per core, or about 0.11 J per mm² of footprint.
+- **Extra burst time (estimate).** Buffer energy divided by the heat above what the core can shed. At 15 W in and 5 W out, about 10 ms. At 21 W in and 5 W out, about 6 ms. This gives the "several ms" of extra full-burst time per core. The 5 W shed figure is an assumption, not a measured value.
+- **Physics checks, open.**
+  - Charge-recovery time: the PCM must re-solidify inside the 8–40 ms burst cycle, or the buffer starts each burst partly charged. Not yet computed.
+  - Containment: liquid indium-class metal wets diamond poorly and can attack some barrier layers. The cavity and liner need a materials check.
+  - Electrical: the buffer sits under the backside power network, so the metal needs isolation from the rails. Not yet designed.
+  - Conductivity: the buffer is only useful if heat reaches it faster than the core heats up. This needs the same thermal path check as the diamond carrier.
+
 ## Kept: timing and power (approved, Francis card Dec 17: "Yes, approve all")
 
 Open physics checks stay written in each item. Approval does not close them.

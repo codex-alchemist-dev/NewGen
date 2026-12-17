@@ -89,4 +89,32 @@ Steps: HID poll 62.5 µs + direct input path 35 µs (2D Kanvas round 12) + game 
 
 All of these stay inside the Lunar rule: none of Druid's V2 items adds latency. Frame generation's extra time is the cost of the user's chosen mode: interpolation adds one base frame and extrapolation adds none. It is shown so the user can choose.
 
+## E. D17 and D18 fit Xe4E's own ISA (review)
+
+Both are microarchitecture only. They add no new encodings, no new instructions and no compiler hints, and Xe4E binaries stay exactly as V1 defines them.
+- **D17 register-file cache.** This is the hardware-managed form: Gebhart et al., ISCA 2011, where the cache is filled and evicted by hardware. Two things it is not:
+  - Not the compile-time-managed register hierarchy from the same group (MICRO 2011), which needs operand-level encoding.
+  - Not NVIDIA-style operand-reuse flags, which are bits in the instruction word.
+  Druid's operand reuse is detected in hardware, by comparing source register numbers of consecutive instructions from the same thread.
+- **D18 uniform detection.** The hardware checks values at writeback and tags the register as uniform (Xiang et al., ICS 2013, a hardware scheme). The instruction stream is unchanged.
+
+## F. One table: per-technology PPW gains, worst title
+
+Overlap is removed (D17+D18 counted once at ×1.07). Leakage on D10's +43% area is its own line. Voltage margin and conversion loss each appear once. Target: RTX 5060 Laptop-class at 22 W = **2.88× B390**. The ≥10% bar = **3.17×**. Script: `round5/gain_table.py`.
+
+| Step | Gain | Cumulative vs B390 | Cyberpunk Ultra 1080p fps at 22 W | Margin over target | Meets ≥10%? |
+|---|---|---|---|---|---|
+| V1 D390 baseline (+58%, V1 claim) | x1.580 | 1.58x | 42.5 | -45% | no |
+| D1 16 MB L2 (memory traffic -30%) | x1.080 | 1.71x | 45.9 | -41% | no |
+| D4 binning, worst-title floor | x1.030 | 1.76x | 47.3 | -39% | no |
+| D2 lane-group gating (beyond V1 per-EU gating) | x1.010 | 1.78x | 47.8 | -38% | no |
+| 06E micro-voltage steps (voltage margin only) | x1.120 | 1.99x | 53.5 | -31% | no |
+| D14 Stacked Islands (conversion loss only) | x1.086 | 2.16x | 58.1 | -25% | no |
+| D10 20 cores wide-and-slow, dynamic energy only | x1.855 | 4.01x | 107.8 | +39% | yes |
+| Leakage on +43% area (10% share, own term) | x0.914 | 3.66x | 98.5 | +27% | yes |
+| RT compression into Kache (not on Atom) | x1.030 | 3.77x | 101.4 | +31% | yes |
+| D17 + D18 RF cache + uniform detection (overlap removed) | x1.070 | 4.03x | 108.5 | +40% | yes |
+
+The bar is crossed at D10. After leakage it still holds at +27%, and every later step adds to it. On Atom (no Kache) the end figure is 3.91×, +36%.
+
 Sources: Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.

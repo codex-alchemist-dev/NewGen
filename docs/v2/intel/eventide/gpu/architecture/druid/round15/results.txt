@@ -1,0 +1,33 @@
+1. WAKE LADDER: latency to the first instruction, then to a warm first frame
+   Warm-cut wake (PLL locked, L2 retained):
+      rail ramp (D14 stack, staged at 20 A)                          0.05 us   0.28 uJ
+      HWTD sequencing                                                0.05 us   0.00 uJ
+      state restore from GPU Blink NV flops (on-die, ~2 Mbit)        0.01 us   0.22 uJ
+      shader warm from retained L2 (20 cores)                        0.20 us   0.78 uJ
+      TOTAL     0.30 us, 1.28 uJ
+   Deep-cut adds the PLL lock:     1.50 us -> total     1.80 us
+   Full cut (L2 dropped) adds the refill of what the first frame touches, plus cold shader fetch and TLB:
+      WebGL canvas frame       refill  1.0 MB     2.62 us  0.010 mJ; total cold wake     6.84 us = 0.08% of a 120 Hz frame
+      light game frame         refill  4.0 MB    10.49 us  0.040 mJ; total cold wake    14.70 us = 0.18% of a 120 Hz frame
+      AAA frame (whole L2)     refill 16.0 MB    41.94 us  0.161 mJ; total cold wake    46.16 us = 0.55% of a 120 Hz frame
+
+2. BREAK-EVEN GAPS (stay in the shallower state below the gap, go deeper above it)
+   85 C: clock-gated -> warm-cut after     2.55 us; warm -> deep after     1.50 us
+        deep -> full cut (WebGL canvas frame, refill 0.010 mJ) after  0.006 s
+        deep -> full cut (light game frame, refill 0.040 mJ) after  0.024 s
+        deep -> full cut (AAA frame (whole L2), refill 0.161 mJ) after  0.098 s
+   25 C: clock-gated -> warm-cut after     2.54 us; warm -> deep after     1.50 us
+        deep -> full cut (WebGL canvas frame, refill 0.010 mJ) after  0.010 s
+        deep -> full cut (light game frame, refill 0.040 mJ) after  0.041 s
+        deep -> full cut (AAA frame (whole L2), refill 0.161 mJ) after  0.164 s
+   Druid is never kept on: the only 'stay' states are cut states; clock-gated idle lasts at most ~2.5 us.
+
+3. OVER-ENGINEERED COLD WAKE (full cut -> first frame ready)
+   WebGL canvas frame       demand-fill    10.36 us | D23 hot-set stream     3.02 us | +D24 fast clock     3.02 us | +D25 Kache parking     1.45 us | started early by V1 TD prediction: 0 on the critical path
+   light game frame         demand-fill    30.02 us | D23 hot-set stream    10.89 us | +D24 fast clock    10.89 us | +D25 Kache parking     4.59 us | started early by V1 TD prediction: 0 on the critical path
+   AAA frame (whole L2)     demand-fill   108.66 us | D23 hot-set stream    42.34 us | +D24 fast clock    42.34 us | +D25 Kache parking    17.18 us | started early by V1 TD prediction: 0 on the critical path
+
+4. ENERGY PER COLD WAKE (full cut -> first frame), and what it buys
+   WebGL canvas frame       from ZAM  0.014 mJ (= deep-cut residual for  0.008 s at 85 C); with D25 from Kache  0.006 mJ, break-even  0.004 s
+   light game frame         from ZAM  0.044 mJ (= deep-cut residual for  0.026 s at 85 C); with D25 from Kache  0.014 mJ, break-even  0.008 s
+   AAA frame (whole L2)     from ZAM  0.165 mJ (= deep-cut residual for  0.097 s at 85 C); with D25 from Kache  0.044 mJ, break-even  0.027 s

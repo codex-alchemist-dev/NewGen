@@ -1,4 +1,4 @@
-# Core Ultra 500: V2 content (round 1, PROPOSED)
+# Core Ultra 500: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Product voice. Content only.
 
@@ -12,7 +12,7 @@ From `scripts/generate-eventide-family-pages.js` (CoreUltra500).
 - Features: "Single Compute Tile with limited SPE cores"; "Up to ×1 Arc® Elementalist E1080 (X-suffix only)"; "BionzXR media cores (up to 4)"; "Full AFFINITY™ power system, Supersaver → Unleashed"
 - Use: "The everyday Eventide experience. Flagship laptop tier."
 
-V1 conflict: the stat "1× Arc E1080 (X-suffix)" applies to the whole family. The SKU model puts E1080 on U9-595HX only. U3, U5 and U7 X-suffix parts carry E580, E770 and E980.
+V1 conflict (round 1): the stat "1× Arc E1080 (X-suffix)" applies to the whole family, but the SKU model puts E1080 on U9-595HX only. **Superseded in round 2:** Francis directed an Elementalist on every Core Ultra part (Dec 17), E980 is retired, and U7-575HX carries E1070. See Round 2 below.
 
 ## V2 technologies that apply
 
@@ -35,5 +35,19 @@ V1 conflict: the stat "1× Arc E1080 (X-suffix)" applies to the whole family. Th
 ## Open for Francis
 
 - Director core count for this family.
-- E1080 scope in the family stat and feature line (see conflict above).
 - LPNPU TOPS per tier.
+
+## Round 2: figures from the tile V2 rounds (PROPOSED)
+
+Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
+- **Graphics: Elementalist on every part (Francis direction, Dec 17).** Druid stays only on HK and HX parts (U3 D310, U5 D330, U7 D360, U9 D390) and is off whenever there is no 3D work. Per tier, suffix order V / U / H / HK / HX:
+  - U3: E310 / E310 / E380 / E390 / E580
+  - U5: E380 / E390 / E560 / E580 / E770
+  - U7: E390 / E560 / E750 / E770 / E1070
+  - U9: E580 / E750 / E770 / E1060 / E1080
+- Laptop GPU compute runs from about 16 TFLOPS FP32 (U3-537V) to about 491 TFLOPS (U9-595HX).
+- HX power (Francis, Dec 16): PBP about 55 W; MTP U3 125 / U5 160 / U7 200 / U9 250 W; peaks 165 / 210 / 265 / 330 W.
+- AI: HNPU up to 256 TOPS INT2 (about 512 with 2:4 sparsity) at 6–8 W. 8B model decode about 665–745 tok/s (W4A8 with speculation), stretch about 2,000 tok/s (NPU-V2-SUMMARY). LPNPU 88 TOPS.
+- Media: BionzXR 2 / 3 / 4 / 4 cores. Sustained AV2 8K60 about 4.5 W. VRV2 2 ms or less. IPU 64–160 MP.
+- Audio: two SoRT dies, 1.04 M ray paths per block, 758 mW combined peak.
+- Memory: ZAM 64–512 GB (V1 SKU pages) plus optional external RAM. Kache latency 9 ns (V1).

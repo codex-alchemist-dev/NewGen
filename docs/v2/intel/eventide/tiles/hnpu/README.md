@@ -1,6 +1,13 @@
 # HNPU (Intel 04A) — V2 notes, round 1
 
 Status: round 1 for the coordinator. Docs only. Nothing here is decided. Every V2 item is PROPOSED, in product voice, and sits on top of V1.
+
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §3 P1 decode at 100–200 GB/s placeholders → ZAM Direct 1 TB/s port (`ROUND2.md` §1); 8B is now about 665–780 tok/s grounded and about 2,000 tok/s stretch (`ROUND4`–`ROUND7`).
+- §3 P1 prefill ceiling of about 11,000 tok/s → 4k time to first token of 0.57 s at W4A8 and 0.24 s at W2A8 + 2:4 (`ROUND7-70B-TTFT.md` §2).
+- §3 P3 example of 16 tiles × 16 TOPS → 32 cores × 8 TOPS (`ROUND2.md` §7).
+- §2 conflict 6 (Lunar Lake): the coordinator ruled that the comparison is NPU 4 at 48 TOPS, not 120.
+- Area estimate → 7.1 mm² floorplan model (`ROUND2.md` §0), about 7.5–7.7 mm² with the LLM engine (`ROUND7-70B-TTFT.md` §5).
 Scope: the High-performance NPU tile, the AI compute engine on Intel 04A. V1 page: `Intel/Eventide/Tile/HNPU/index.html`.
 Sibling notes: `../lpnpu/README.md`, `../gna/README.md`.
 
@@ -64,7 +71,7 @@ Throughput ceilings are peak. Tokens/s use the stated formulas so the coordinato
 - Scaling: the array is N identical tiles, so more tiles means more throughput with the same scheduler. This follows the Eventide core principle ("scalability through cores").
 - Tile count is a design choice. Example: 16 tiles × 16 TOPS INT2 = 256 TOPS. Coordinator to choose.
 
-### P4. Efficiency target
+### P4. Efficiency
 - Peak 256 TOPS INT2 at 6–8 W gives 32–43 TOPS/W. V1 states about 35 TOPS/W, which sits in that range.
 - P2 with 2:4 pruning: 512 TOPS at the same 6–8 W gives 64–85 TOPS/W on pruned models.
 - Both are peak, system-level numbers would be lower.
@@ -73,9 +80,8 @@ Throughput ceilings are peak. Tokens/s use the stated formulas so the coordinato
 - Keep V1's 0.5–1.2 ms per frame. Add a per-frame budget: at 120 fps a frame is 8.33 ms, so 0.5–1.2 ms is 6–14% of the frame.
 - Weight block for the upscaler stays resident; the model is streamed per frame in P1, so the upscaler's 32–48 MB footprint is re-stated as "weights streamed, working set under 32 MB" (to confirm with XeSS thread).
 
-### P6. Hero line (keep V1 identity wording, add V2 numbers only)
-- Keep: "256 TOPS. On the World's Most Advanced Node."
-- Proposed sub-line: "Runs 8-billion-parameter models at 25–50 tokens per second per bandwidth tier, and up to 2× that on pruned models." (PROPOSED; depends on P1 and P2 and the bandwidth figure.)
+### P6. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in section 1 stay as the reference.
 
 ## 4. Boundary with LPNPU and GNA
 - HNPU owns large inference (LLM, XeSS, diffusion, transcription at scale).
@@ -99,3 +105,5 @@ Rulings:
 - Conflict 6 (Lunar Lake): V1 error. Lunar Lake NPU 4 is up to 48 TOPS; 120 TOPS is the whole platform (CPU + GPU + NPU). Sources: AnandTech Lunar Lake deep dive, "New NPU: Intel NPU 4, Up to 48 Peak TOPS" (https://at-web1.www.anandtech.com/show/21425/intel-lunar-lake-architecture-deep-dive-lion-cove-xe2-and-npu4/4); The Register, June 2024 (https://www.theregister.com/on-prem/2024/06/04/intel-details-how-lunar-lake-pc-chips-deliver-120-tops/340601). No comparison on any page may use 120 TOPS for Lunar Lake.
 
 Area estimate (ESTIMATE, not precedent): the search did not return a published NPU die-area figure to derive TOPS/mm² from, so this uses an assumed INT2 array density of about 4 TOPS/mm² including local routing, plus about 8 to 12 mm² for 32 MB of scratchpad SRAM. Result: about 70 to 90 mm² for the HNPU at 256 TOPS. Replace with a real precedent when the coordinator has one.
+
+Withdrawn in round 2: the X9 floorplan model gives 7.1 mm² on 04A. See ROUND2.md §0.

@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 2: making V1's point hold at K6's targets
 
+> **File status (round 18 audit, Dec 17):** The time budget and core counts here still hold. Its energy inputs (15 pJ per layer-px, link 9.7 fJ/bit) are superseded: L5 gives 5.6 pJ (round 6), and 9.7 fJ/bit is only the FOveros 2.0 hop to the Display tile (round 16). The panel link and drive are outside these figures.
+
 > Round 3 update: V1's 16K is 15360 × 9600 (+11% pixels), which puts the full redraw from Kache at 0.99 W. Full 16K residency (2.36 GB) is too large a share of a 3–4 GB Kache, so 16K uses the fallback route in round-3-residency.md.
 
 Status: **Proposed, awaiting Francis.** Nothing here is decided. The K6 targets are not trimmed.

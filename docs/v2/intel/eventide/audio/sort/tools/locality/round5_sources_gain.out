@@ -1,0 +1,18 @@
+V1 91.1 nJ/path. Config I + T7 (SAH), listener-out paths, source spheres r = 0.5 m.
+
+scene   sources src nodes src leaves hits/path scene pJ  src pJ    +%  R4 gain Atom +% Atom gain
+rooms      none      0.00       0.00     0.000      608       0     0     150x       0      115x
+rooms        64      4.03       0.40     0.008      607      82    14     132x      10      104x
+rooms       256      7.61       3.88     0.927      609     206    34     112x      26       91x
+rooms      1024     18.57       8.08     2.548      608     481    79      84x      61       71x
+rooms      4096     35.08      17.74     8.339      608     949   156      59x     120       52x
+museum     none      0.00       0.00     0.000      606       0     0     150x       0      107x
+museum       64      3.54       0.29     0.011      607      71    12     134x       8       99x
+museum      256      5.46       2.31     0.390      607     140    23     122x      17       92x
+museum     1024     12.49       3.96     0.556      607     300    49     101x      36       79x
+museum     4096     19.85       6.78     2.964      608     486    80      83x      58       68x
+urban      none      0.00       0.00     0.000      658       0     0     138x       0       57x
+urban        64      4.43       1.70     0.011      659     111    17     118x       7       53x
+urban       256      4.77       1.75     0.085      659     118    18     117x       7       53x
+urban      1024      7.10       3.34     0.396      659     188    29     108x      12       51x
+urban      4096     10.73       5.00     1.678      660     285    43      97x      19       48x

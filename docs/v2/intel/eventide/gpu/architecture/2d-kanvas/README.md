@@ -22,11 +22,19 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-4-full-redraw.md](round-4-full-redraw.md) | Round 4: full redraw at V1 16384×9600 and 96-bit (Puretone-sparse compression, tile skip, Kache) (script: round-4-calc.py) |
 | [round-5-colour-heavy.md](round-5-colour-heavy.md) | Round 5: colour-heavy case, levers L1–L3 priced, measurement plan for the compression ratio (script: round-5-calc.py) |
 | [round-6-2dkr-native.md](round-6-2dkr-native.md) | Round 6: measured Chromium frames, L5, strict worst without L4, 06E in V1, lineage, native primitives, why no 3D axis (scripts round-6-*.py, data in measure/) |
-| [round-7.md](round-7.md) | Round 7: dynamic vs awake cost, noise lever L6 (measured), Q5 split in full, text/video/cursor/HDR primitives, desktop-day budget (script: round-7-calc.py) |
+| [round-7.md](round-7.md) | Round 7: dynamic cost, noise lever L6 (measured), Q5 split in full, text/video/cursor/HDR primitives, desktop-day budget (script: round-7-calc.py) |
 | [round-8.md](round-8.md) | Round 8: V1 framing verbatim beside every V2 claim; chip-side input-to-photon for typing, scroll, drag vs Druid composition (script: round-8-calc.py) |
 | [round-9.md](round-9.md) | Round 9: tear-free per-tile beam racing; typing 6.0 ms at 120 Hz and 2.34 ms at 1,000 Hz on a scanning panel; race-window price (script: round-9-calc.py) |
 | [round-10.md](round-10.md) | Round 10: sparse-strip vector rasteriser, measured glyph-cache hit rates + shaping cost, 3-panel scheduling, accessibility as scaler/LUT ops (script: round-10-calc.py, data measure/glyphs.json.gz) |
 | [round-11.md](round-11.md) | Round 11: vector engines 1/2/4 vs area; browser page-load display energy, first byte to final pixel, vs Druid (script: round-11-calc.py) |
+| [round-12.md](round-12.md) | Round 12: fair baselines (Druid cut per frame, V1 2DKR, every unit gated by HWTD); desktop day and page load redone; sub-1 ms typing waterfall at 1,000 Hz (script: round-12-calc.py) |
+| [round-13.md](round-13.md) | Round 13: speculative echo (measured 98–99.8% right), Event Scan/D25 typing 0.14 ms, retained 0.26 mW, page load 26×, burst gating 16× (scripts round-13-*.py) |
+| [round-14.md](round-14.md) | Round 14: hour of 4K YouTube in a window (zero-copy video plane, vs Druid and MPO, Kache decode ring), scroll energy per screen at 1,000 Hz (corrects round 6), Exposé and snap animations, echo correctness at 240 Hz (flagged pairs: 0 errors measured), glyph-miss service vs frame budget, 0.26 mW retention derivation (scripts: round-14-calc.py, round-14-echo-flags.py) |
+| [round-15.md](round-15.md) | Round 15: scroll, Exposé and Snap as Display planes (tall Kache surface, per-band origin, MIP scaler), sticky/fixed planes (11 of 16), blend-cost reconciliation, Block Max sideband (script: round-15-calc.py) |
+| [round-16.md](round-16.md) | Round 16: panel link correction (never in 2DKR figures), Panel Scroll Store in the TCON (strip-only link, 6.4×), in-pixel IGZO shift rejected, round 15 restated on the 5.6 pJ blend (script: round-16-calc.py) |
+| round-17-calc.py | Round 17: desktop day restated with round 13–15 unit models; compositor-only and system ratios (SUMMARY updated) |
+| (round 18) | Self-audit: file-status line at the top of every round file, V1 quote fixed in round 8 ("Alpha blend units: 8 parallel"), "predictive echo" added as a name option in SUMMARY (technique name stays "speculative echo"), retired 1 pJ drive figures replaced, ratios labelled compositor only or system |
+| [round-19.md](round-19.md) | Round 19: external-monitor desktop day (4K144, 8K60; Compressed Hold, Panel Replay, Hold in Kache, inline DSC). >5× vs Druid on the system path only with Panel Replay (6.4–6.9×) (script: round-19-calc.py) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

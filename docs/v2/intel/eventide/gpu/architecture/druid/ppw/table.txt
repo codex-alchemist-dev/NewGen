@@ -1,0 +1,66 @@
+target 2.88x B390; +10% margin needs 3.17x
+
+D10 sizing (06E model):
+  16 cores @ 2.10 GHz, 313 mV, leakage 20%: x1.22, area +14%
+  16 cores @ 2.10 GHz, 313 mV, leakage 30%: x1.19, area +14%
+  18 cores @ 1.87 GHz, 283 mV, leakage 20%: x1.41, area +29%
+  18 cores @ 1.87 GHz, 283 mV, leakage 30%: x1.34, area +29%
+  20 cores @ 1.68 GHz, 262 mV, leakage 20%: x1.56, area +43%
+  20 cores @ 1.68 GHz, 262 mV, leakage 30%: x1.45, area +43%
+  24 cores @ 1.40 GHz, 232 mV, leakage 20%: x1.77, area +71%
+  24 cores @ 1.40 GHz, 232 mV, leakage 30%: x1.58, area +71%
+
+Typical title:
+  V1 D390 (+58%)                                                           x1.58  cum 1.58   42.5 fps @22W
+  D1 16 MB L2                                                              x1.08  cum 1.71   45.9 fps @22W
+  D4 Kachelraster + tile elimination (typical title)                       x1.15  cum 1.96   52.8 fps @22W
+  D2 lane-group gating                                                     x1.01  cum 1.98   53.3 fps @22W
+  Micro-voltage steps (approved 06E)                                       x1.12  cum 2.22   59.7 fps @22W
+  Per-island regulators (approved)                                         x1.06  cum 2.35   63.3 fps @22W
+  D10 wide-and-slow 20 cores @ 1.68 GHz, 262 mV (30% leakage)              x1.45  cum 3.41   91.8 fps @22W
+  => 3.41x B390, +18% vs 5060 Laptop-class target
+
+Worst title (D4 floor):
+  V1 D390 (+58%)                                                           x1.58  cum 1.58   42.5 fps @22W
+  D1 16 MB L2                                                              x1.08  cum 1.71   45.9 fps @22W
+  D4 floor (worst title: depth prepass, ~no overdraw)                      x1.03  cum 1.76   47.3 fps @22W
+  D2 lane-group gating                                                     x1.01  cum 1.78   47.8 fps @22W
+  Micro-voltage steps (approved 06E)                                       x1.12  cum 1.99   53.5 fps @22W
+  Per-island regulators (approved)                                         x1.06  cum 2.11   56.7 fps @22W
+  D10 wide-and-slow 20 cores @ 1.68 GHz, 262 mV (30% leakage)              x1.45  cum 3.06   82.2 fps @22W
+  => 3.06x B390, +6% vs 5060 Laptop-class target
+
+Worst title + RT compression into Kache:
+  V1 D390 (+58%)                                                           x1.58  cum 1.58   42.5 fps @22W
+  D1 16 MB L2                                                              x1.08  cum 1.71   45.9 fps @22W
+  D4 floor (worst title: depth prepass, ~no overdraw)                      x1.03  cum 1.76   47.3 fps @22W
+  D2 lane-group gating                                                     x1.01  cum 1.78   47.8 fps @22W
+  Micro-voltage steps (approved 06E)                                       x1.12  cum 1.99   53.5 fps @22W
+  Per-island regulators (approved)                                         x1.06  cum 2.11   56.7 fps @22W
+  D10 wide-and-slow 20 cores @ 1.68 GHz, 262 mV (30% leakage)              x1.45  cum 3.06   82.2 fps @22W
+  RT compression into Kache                                                x1.03  cum 3.15   84.7 fps @22W
+  => 3.15x B390, +9% vs 5060 Laptop-class target
+
+Worst title + Kache RT compression + Inversa library:
+  V1 D390 (+58%)                                                           x1.58  cum 1.58   42.5 fps @22W
+  D1 16 MB L2                                                              x1.08  cum 1.71   45.9 fps @22W
+  D4 floor (worst title: depth prepass, ~no overdraw)                      x1.03  cum 1.76   47.3 fps @22W
+  D2 lane-group gating                                                     x1.01  cum 1.78   47.8 fps @22W
+  Micro-voltage steps (approved 06E)                                       x1.12  cum 1.99   53.5 fps @22W
+  Per-island regulators (approved)                                         x1.06  cum 2.11   56.7 fps @22W
+  D10 wide-and-slow 20 cores @ 1.68 GHz, 262 mV (30% leakage)              x1.45  cum 3.06   82.2 fps @22W
+  RT compression into Kache                                                x1.03  cum 3.15   84.7 fps @22W
+  Inversa low-leakage library in the shader array (leakage share 30% -> 20%) x1.08  cum 3.40   91.5 fps @22W
+  => 3.40x B390, +18% vs 5060 Laptop-class target
+
+Typical title + Kache RT compression + Inversa library:
+  V1 D390 (+58%)                                                           x1.58  cum 1.58   42.5 fps @22W
+  D1 16 MB L2                                                              x1.08  cum 1.71   45.9 fps @22W
+  D4 Kachelraster + tile elimination (typical title)                       x1.15  cum 1.96   52.8 fps @22W
+  D2 lane-group gating                                                     x1.01  cum 1.98   53.3 fps @22W
+  Micro-voltage steps (approved 06E)                                       x1.12  cum 2.22   59.7 fps @22W
+  Per-island regulators (approved)                                         x1.06  cum 2.35   63.3 fps @22W
+  D10 wide-and-slow 20 cores @ 1.68 GHz, 262 mV (30% leakage)              x1.45  cum 3.41   91.8 fps @22W
+  RT compression into Kache                                                x1.03  cum 3.51   94.6 fps @22W
+  Inversa low-leakage library in the shader array (leakage share 30% -> 20%) x1.08  cum 3.80  102.1 fps @22W
+  => 3.80x B390, +32% vs 5060 Laptop-class target

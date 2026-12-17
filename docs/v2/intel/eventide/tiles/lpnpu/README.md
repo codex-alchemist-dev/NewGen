@@ -1,6 +1,12 @@
 # LPNPU (Intel 06E) — V2 notes, round 1
 
 Status: round 1 for the coordinator. Docs only. Nothing here is decided. Every V2 item is PROPOSED, in product voice, and sits on top of V1.
+
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §3 P1 standby floor of under 50 mW → Sentinel at about 22 µW typical and about 60 µW hot (`SENTINEL.md`).
+- §3 P5 four 22-TOPS micro-cores → one Sentinel core plus four gated 22-TOPS main cores (`ROUND2.md` §3).
+- §3 P4 SONAR: the front-end power is still open; compute is about 5 µW (`ROUND2.md` §5).
+- Area estimate → 4.0 mm² floorplan model with 8 MB SRAM (`ROUND2.md` §0).
 Scope: the Low-power NPU tile, the always-on intelligence layer on the 06E LP island. V1 page: `Intel/Eventide/Tile/LPNPU/index.html`.
 Sibling notes: `../hnpu/README.md`, `../gna/README.md`.
 
@@ -37,16 +43,16 @@ Use cases (V1): Wake-on-Voice, SONAR presence, predictive app dispatch, backgrou
 
 ### P1. Efficiency at the stated peak
 - 88 TOPS at <1.4 W peak gives about 63 TOPS/W peak. This is a V1-consistent number; keep it.
-- Idle below 0.3 W (V1). Proposed: a standby floor target of under 50 mW for the always-on keyword and presence path only (the rest of the NPU power-gated). Keeps the 0.3 W figure as the whole-tile idle.
+- Idle below 0.3 W (V1). Proposed: a standby floor of under 50 mW for the always-on keyword and presence path only (the rest of the NPU power-gated). Keeps the 0.3 W figure as the whole-tile idle.
 
 ### P2. Always-on keyword path, sized
 - Keyword model budget proposed at 1 M parameters, INT8. Ops per 10 ms frame about 2 MOP. At 88 TOPS the ideal compute time is about 23 ns per frame, so the tile spends almost all its idle time power-gated. Real time is set by weight fetch and the mic front end, not MACs.
-- Latency from mic sample to wake signal: target under 100 ms (V1 SONAR and wake figures are both under 100 ms; keep consistent).
+- Latency from mic sample to wake signal: under 100 ms (V1 SONAR and wake figures are both under 100 ms; keep consistent).
 
 ### P3. HWTD co-pilot model, sized
 - Co-pilot model proposed at 2 M parameters, INT8, about 4 MOP per prediction.
 - Ideal compute time at 88 TOPS: about 45 ns. With weight fetch from on-tile SRAM, a prediction is proposed to land within the V1 "sub-100ns" window only if the weights are on-tile. Coordinator to confirm the on-tile SRAM size (not stated in V1).
-- Benefit to HWTD: predictions are advisory; HWTD still decides and gates (memory rule: nothing is envelope gated).
+- Benefit to HWTD: predictions are advisory; HWTD still decides and gates (HWTD gates everything).
 
 ### P4. Presence (SONAR) at low power
 - V1: about 3 m range, under 100 ms wake, Doppler analysis.
@@ -56,9 +62,8 @@ Use cases (V1): Wake-on-Voice, SONAR presence, predictive app dispatch, backgrou
 - Eventide core principle: "scalability through cores". The LPNPU is one core; proposed as 4 identical always-on micro-cores of 22 TOPS each, sharing the 88 TOPS total. A single micro-core runs keyword detection while others stay gated. This lets HWTD add more always-on work by waking another micro-core, not by widening one block.
 - Figures are the split, not new TOPS.
 
-### P6. Hero line (keep V1 identity wording, add V2 numbers only)
-- Keep: "88 TOPS. Under One and a Half Watts."
-- Proposed sub-line: "Listens all day for under 50 milliwatts of standby, and wakes the system in under 100 milliseconds." (Depends on P1 and P4 figures; PROPOSED.)
+### P6. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in section 1 stay as the reference.
 
 ## 4. Boundary with GNA and HNPU
 - LPNPU owns: SONAR presence, the HWTD co-pilot, system intelligence, and wake-on-voice unless the coordinator gives it to GNA.
@@ -67,7 +72,7 @@ Use cases (V1): Wake-on-Voice, SONAR presence, predictive app dispatch, backgrou
 
 ## 5. Open items and questions for the coordinator
 1. Who owns wake-on-voice and noise suppression: LPNPU or GNA? V1 lists both.
-2. Typical LPNPU power figure for the hero: idle, continuous, or peak?
+2. Typical LPNPU power figure for the page: idle, continuous, or peak?
 3. On-tile SRAM size for the co-pilot model (P3). Not in V1.
 4. WiFi front-end power for SONAR (P4). Not in V1.
 5. Confirm the 4 × 22 TOPS micro-core split (P5) as a design choice, or keep one block.
@@ -80,3 +85,5 @@ Rulings:
 - Idle vs continuous power (section 2, item 3): logged for Francis as a V1-vs-V1 wording question.
 
 Area estimate (ESTIMATE, not precedent): at the same assumed density as the HNPU (about 4 TOPS/mm² INT2-equivalent for the array, with local SRAM), 88 TOPS gives about 20 to 30 mm² including its on-tile SRAM. Coordinator to replace with a precedent.
+
+Withdrawn in round 2: the X9 floorplan model gives 4.0 mm² on 06E. See ROUND2.md §0.

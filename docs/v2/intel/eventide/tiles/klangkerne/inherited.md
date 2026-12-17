@@ -4,9 +4,9 @@ These bind Klangkerne. They are listed so no round re-proposes or contradicts th
 
 ## Standing rules (Francis)
 - **HWTD per-unit independence is V1 (Francis, Dec 17 20:47 UTC, relayed):** HWTD schedules each unit independently; any unit (each E1080, Druid, Klangkerne, SoRT…) can run its own work whenever the OS needs it. Day-1 V1 behaviour; never presented as new.
-- **Read V1 first (Francis, Dec 17 20:46 UTC, relayed):** "Make sure V2 threads first thing to ever does is read V1 and surrounding V1." The pages read are listed in v1-framing.md §0.
-- **V2 follows V1 (Francis, Dec 17 20:37 UTC, relayed):** "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile." Every proposal is checked against Klangkerne's V1 purpose (round-1-proposals.md, purpose check).
-- HWTD gates everything. Nothing is "envelope gated"; AFFINITY is only an instruction to HWTD.
+- **Read V1 first (Francis, Dec 17 20:46 UTC, relayed):** per Francis (relayed), V2 threads must first read V1 and the surrounding V1 pages. The pages read are listed in v1-framing.md §0.
+- **V2 follows V1 (Francis, Dec 17 20:37 UTC, relayed):** per Francis (relayed), V2 follows V1: its job is to be more detailed and, where possible, to improve, and never to change the entire point of a tile. Every proposal is checked against Klangkerne's V1 purpose (round-1-proposals.md, purpose check).
+- HWTD gates everything; AFFINITY (the envelope) is only an instruction to HWTD.
 - Scalability through cores: every block is designed as scalable cores, and HWTD makes scheduling more cores a non-problem.
 - Security: zero-cost items only. Cost items are listed as awaiting Francis, never added.
 - Reliability: 30-year life, ≤0.1% cumulative (≈3.8 FIT chip; 14A-E share 0.8 FIT). No runtime derating, no spare cores, no meaningful area cost.

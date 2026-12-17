@@ -86,6 +86,9 @@ Proposed, awaiting Francis (from the coordinator):
 - Hot tier at V1 speed (V1 ~8 ns access). IGZO tiers at about 10–14 ns, that is V1 plus about 2–5 ns. Coordinator estimate; V1 gives no ns per tier.
 - Near-zero idle leakage for the capacity tiers. Standby leakage stays a separate static term (Francis: every chip idles below 1 W).
 
+- Idle retention for the hot tier: retention voltage with back gate, and a 64 MB retained set with the rest moved to IGZO or ZAM. Sizes, break-even times and per-family idle mW in `RETENTION.md`.
+- Active-mode figures: hit latency per tier, pJ/bit and fabric bandwidth against demand, in `ACTIVE.md`.
+
 Research ideas, not decided:
 - LLM context engine on the Kache gain-cell tiers (overnight missing-tiles research, `/mnt/project-files/research-overnight/missing-tiles/`). KV-cache in Kache would need at least about 24 TB/s, and Kache's bandwidth is not stated in V1.
 

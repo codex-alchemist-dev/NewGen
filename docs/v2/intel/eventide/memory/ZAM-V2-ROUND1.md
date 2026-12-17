@@ -1,5 +1,9 @@
 # ZAM memory tile V2: round 1 (PROPOSED)
 
+> **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
+> - P7 link energy: 27 W at V1's 0.08 pJ/bit is superseded by the decided 10 fJ/bit (~3.4 W). See round 2 §1.
+> - P2 encryption sizing (1,312 lanes) is superseded by round 6 §3: 6 engines per stack, 48 on X9, ~0.08 pJ/bit.
+
 Status: PROPOSED. Docs only. Nothing here is decided. Francis decides when the memory topic opens. Facts already recorded in `NOTES.md` (sections 1 and 2) are not re-proposed here, and each item below says what it adds.
 
 Sources read (V1 on `main`): `Intel/Eventide/Tile/ZAM/index.html` (full), `Intel/Eventide/index.html` (memory and Kache sections), `Intel/Eventide/Technology/ThreadDirector/index.html`, the five CPU pages, `Family/*` (Atom 500, Atom Ultra 500, Core 500, Core i500, Core Ultra 500, Core Xeon 500), `GPU/Elementalist/index.html`, and all 107 `SKU/*` pages (memory rows only). V2 sources: `NOTES.md`, `FRANCIS-DECISIONS.md`, `gpu/architecture/elementalist/targets.md`, `caches/kache-kore/SIZES-PROPOSAL.md`.
@@ -12,14 +16,14 @@ Tile point, kept: ZAM is one unified, bandwidth-first pool on package. HWTD sche
 
 ### ZAM tile page
 - Hero: "Eventide breaks from convention — the base configuration uses no DDR memory at all."
-- Name: "Intel Z-Angle Memory is a proprietary vertical-stack memory architecture purpose-built for bandwidth and density."
+- Name: "Intel Z-Angle Memory is a proprietary vertical-stack memory architecture purpose-built for bandwidth and density …"
 - Positioning: "ZAM is bandwidth-optimised, not latency-optimised — raw access latency is approximately 40% higher than GDDR7."
 - Trade-off line: "for AI inference, GPU texture streaming, and large working-set workloads, bandwidth is the bottleneck, not latency."
-- Mounting: "This photonic-proximity mounting eliminates the electrical signalling losses of socketed memory."
-- Controller: "Each controller implements hardware-level memory scheduling that prioritises requests based on source tile and workload class."
-- HWTD link: "The Hardware Thread Director's workload classification feeds directly into the memory scheduler."
+- Mounting: "This photonic-proximity mounting eliminates the electrical signalling losses of socketed memory …"
+- Controller: "Each controller implements hardware-level memory scheduling that prioritises requests based on source tile and workload class …"
+- HWTD link: "The Hardware Thread Director's workload classification feeds directly into the memory scheduler …"
 - Power: "The controller manages power states per channel, allowing unused channels to enter deep sleep independently while active channels run at full bandwidth."
-- Stacks: "Each ZAM stack contains multiple DRAM dies connected via wide I/O interfaces, delivering 2–3 TB/s per controller." and "2× dual-ch ZAM controllers (base)", "each managing one ZAM memory stack".
+- Stacks: "Each ZAM stack contains multiple DRAM dies connected via wide I/O interfaces, delivering 2–3 TB/s per controller …" and "2× dual-ch ZAM controllers (base)", "each managing one ZAM memory stack".
 - Power figure: "ZAM draws approximately 75% less power than an equivalent-bandwidth GDDR7 configuration".
 - Higher SKUs: "Higher-SKU Eventide processors — Core Ultra 500 and Xeon 500 — add a third dual-channel memory controller supporting standard DDR6-9600+ or LPDDR6X-10400 memory, providing up to an additional 1 TB".
 - Unified: "every byte of ZAM and DDR6 is accessible by every tile".
@@ -29,7 +33,7 @@ Tile point, kept: ZAM is one unified, bandwidth-first pool on package. HWTD sche
 - Memory section name: "Zettascale Attached Memory Controllers" and "ZAM (Zettascale Attached Memory) architecture". (The tile page says Z-Angle. See section 3.)
 - "Base configurations ship with 2× dual-channel ZAM controllers for 5–6 TB/s effective bandwidth."
 - Kache: "a dedicated 4 GB beyond-Last-Level Cache tile built on Intel 04A", "cache-latency DRAM for the entire APU".
-- Photonic fabric: "448 Tbps aggregate bandwidth at 0.08 pJ/bit".
+- Photonic fabric: "448 Tbps of aggregate bandwidth at 0.08 pJ/bit".
 
 ### Thread Director page
 - Decision table: "Full tile power-gate (FOveros 2.0)" latency "<1 µs", mechanism "Hardware rail cut; dark photonic links leak nothing." Frequency and voltage scale "10–100 ns". Core wake and sleep "1–10 ns".
@@ -106,6 +110,7 @@ Adds: a single arithmetic table so the 323 W floorplan figure and the 1.2 pJ/bit
 
 ### P7. Photonic links on FOveros for the stack I/O
 Adds: the stack-to-controller link energy, priced from the V1 fabric figure.
+- **Correction (round 2):** the decided V2 FOveros 2.0 figure is 10 fJ/bit (0.01 pJ/bit, `foveros-2/DECISIONS.md` D4), so the link costs about 3.4 W at 42 TB/s, not 27 W. See `ZAM-V2-ROUND2.md` section 1.
 - V1 hub: photonic fabric at 0.08 pJ/bit (448 Tbps aggregate). V1 ZAM page: controllers reach the stacks over the photonic substrate.
 - Link share at 42 TB/s: 42e12 × 8 × 0.08e-12 ≈ 27 W. Compare the 403 W total at 1.2 pJ/bit.
 - Implication: the link is about 7% of the ZAM energy. The array and peripheral energy is the bulk, so the link alone cannot reach the goal.

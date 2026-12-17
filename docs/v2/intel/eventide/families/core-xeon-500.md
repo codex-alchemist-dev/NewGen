@@ -1,4 +1,4 @@
-# Core Xeon 500: V2 content (round 1, PROPOSED)
+# Core Xeon 500: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Product voice. Content only.
 
@@ -38,3 +38,15 @@ V1 hub text: "Up to 2 TB" unified memory (ZAM + DDR6); "Intel vPro® Yes — Xeo
 - X7 director core count.
 - Whether the four-tile X9 (2,000 W dock) carries a different director layout.
 - Kache link label in the V1 family chips points to the Thread Director page; check the link target.
+
+## Round 2: figures from the tile V2 rounds (PROPOSED)
+
+Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
+- Graphics: E1080 ×1 / ×2 / ×4. FP4 dense / sparse ×1 76 / 148 PF, ×2 153 / 297 PF, ×4 306 / 593 PF. X9 four tiles: about 30× RTX 5090 raster typical, about 45× compute-bound, about 40× ray tracing (Elementalist hero line approved Dec 17: "One GPU, from the thinnest laptop to the most powerful workstation Intel has ever built."). The four-tile GPU at base is 1,200–1,500 W, inside the V1 2,000 W dock.
+- Druid D390 is present and off whenever there is no 3D work (Francis, Dec 17).
+- Desktop: 2D Kanvas with 16 cores on X9 (about 66 mm², 4 vector engines), 16K60 / 8K240 / 4K 1,000 Hz composition. Display: 16K@1200 Hz on X9-597HX and X9-599HKX (V1 SKU pages).
+- AI: HNPU 256 TOPS, LPNPU 88 TOPS (V1 344 combined) on top of the GPU's FP4 figures.
+- Media: 8 BionzXR cores. Encode costs 2.3 nJ/px. IPU 201 MP.
+- Audio: four SoRT dies, 2.09 M ray paths per block (about 85× V1), 1,450 mW combined peak.
+- Memory: ZAM 1 TB (X7) and 2 TB (X9, 8 stacks × 256 GB) at about 42 TB/s. At 1.2 pJ/bit that is about 403 W at full bandwidth. Inline encryption at that rate needs about 1,312 AES-XTS lanes (ZAM P2, open).
+- Director cores: 8 or 9 on X9. Both hold the V8 burst under 50% load (Thread Director V2 §3b). Francis picks.

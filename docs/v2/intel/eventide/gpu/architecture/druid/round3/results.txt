@@ -1,0 +1,54 @@
+Operating point: 1.68 GHz at 262 mV; Vmin floor 0.20 V -> 1.05 GHz
+
+1. STATIC SHARE (bottom-up)
+  85 C: low-Vt Ioff 1.68 nA/um, logic leak 0.205 W, SRAM 1.01 mW, total 0.206 W = 0.9% of 22 W
+  25 C: low-Vt Ioff 0.59 nA/um, logic leak 0.062 W, SRAM 0.01 mW, total 0.062 W = 0.3% of 22 W
+  Planning share: 10% (about 5x the hot bottom-up figure, for gate leakage, analog, always-on and model error).
+
+  D10 20 cores at 5% leakage share: x1.77
+  D10 20 cores at 10% leakage share: x1.70
+  D10 20 cores at 20% leakage share: x1.56
+  D10 20 cores at 30% leakage share: x1.45
+
+2. REGULATOR EFFICIENCY AT LOW VOLTAGE
+  single-stage buck at 750 mV: eta ~ 90%  (I = 29 A for 22 W)
+  single-stage buck at 450 mV: eta ~ 83%  (I = 49 A for 22 W)
+  single-stage buck at 300 mV: eta ~ 75%  (I = 73 A for 22 W)
+  single-stage buck at 262 mV: eta ~ 71%  (I = 84 A for 22 W)
+  single-stage buck at 200 mV: eta ~ 63%  (I = 110 A for 22 W)
+  Round 2 counted x1.06 (90% vs 85%). At 262 mV a plain per-island buck gives x0.84 instead.
+  D14 Stacked Islands: 4 layers x 262 mV = 1.05 V rail, current 21 A instead of 84 A; eta 92.3% -> x1.09 vs board.
+
+3. PPW CHAIN (worst title, round 3)
+  V1 D390 (+58%)                                          x1.58   cum 1.58  42.5 fps @22 W
+  D1 16 MB L2                                             x1.08   cum 1.71  45.9 fps @22 W
+  D4 floor                                                x1.03   cum 1.76  47.3 fps @22 W
+  D2 lane-group gating                                    x1.01   cum 1.78  47.8 fps @22 W
+  Micro-voltage steps                                     x1.12   cum 1.99  53.5 fps @22 W
+  D14 Stacked Islands (replaces plain per-island buck)    x1.086  cum 2.16  58.1 fps @22 W
+  D10 20 cores, 10% leakage share                         x1.695  cum 3.66  98.5 fps @22 W
+  RT compression into Kache                               x1.03   cum 3.77  101.4 fps @22 W
+  => 3.77x B390, +31% vs 5060 Laptop-class target (2.88x)
+  Same chain with a plain low-V buck instead of D14: 2.91x (+1%)
+
+4. DRUID ZAM BANDWIDTH
+  RTX 5060 Laptop: 16.6 TFLOPS, 384 GB/s -> 23.1 B per kFLOP
+  Arc B390: 7.7 TFLOPS, 154 GB/s -> 20.0 B per kFLOP
+  D390 V2 17.2 TFLOPS -> raw-equivalent 371 GB/s; after D4 (-35%) and D1: 222 GB/s sustained
+  Proposed allocation: 256 GB/s sustained, 400 GB/s burst (HWTD sets ZAM DVFS)
+  ZAM energy at 222 GB/s: 2.13 W (V1 1.2 pJ/bit)
+  Same traffic on LPDDR5X-class memory (~4.5 pJ/bit): 7.98 W
+  D360 17 cores: ~188 GB/s at full clock
+  D330 14 cores: ~155 GB/s at full clock
+  D310 10 cores: ~111 GB/s at full clock
+
+5. WAKE UNDER HWTD POWER-CUT
+  Switched C 172 nF, total rail C 3.7 uF
+  Rail charge 0.28 uJ, state save 0.20 uJ, restore 20 nJ -> 0.50 uJ per cut+wake
+  Warm-cut wake (PLL kept locked): rail 49 ns + restore 5 ns + sequencing 50 ns = 104 ns (V1 TD path swap: 100-500 ns)
+  Deep-cut wake (PLL off): ~1.6 us
+  85 C: L2 retention 0.68 mW; warm-cut residual 3.7 mW; deep-cut residual 1.7 mW; L2 refill 0.16 mJ, retain-vs-drop break-even 0.24 s
+  25 C: L2 retention 0.01 mW; warm-cut residual 3.0 mW; deep-cut residual 1.0 mW; L2 refill 0.16 mJ, retain-vs-drop break-even 17.78 s
+  Cut beats clock-gated idle (~0.2 W hot) for gaps over 2.5 us; beats V1 standby (<50 mW) for gaps over 11 us
+  2D-only frame at 60 Hz (Druid cut, 2DKR running): Druid energy per frame warm 50 uJ + L2, one wake if a 3D frame arrives: 0.50 uJ
+  Floor-then-cut: below 1.05 GHz-equivalent demand per core, voltage can't fall further, so HWTD races at the 0.20 V floor and cuts the rest of the frame.

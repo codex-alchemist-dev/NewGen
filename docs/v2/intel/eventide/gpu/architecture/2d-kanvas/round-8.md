@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 8: V1 framing beside V2 claims, input-to-photon latency
 
+> **File status (round 18 audit, Dec 17):** The latency table still holds. Typing at 1,000 Hz is now 0.14 ms with speculative echo and Event Scan (rounds 13–14). Druid is power-cut whenever no 3D work is queued; its wake (under 1 µs) is in the 'Druid dark' note.
+
 Status: everything here is **Proposed**. Nothing is Kept until Francis decides. Script: `round-8-calc.py`.
 
 ## 1. V1 framing, quoted verbatim, beside each V2 claim
@@ -13,12 +15,12 @@ Rule for this table: V2 keeps every V1 identity line as written. Each V2 claim e
 | "<0.3ms Frame Latency — Desktop composition" (hero stat) | Composition runs inline with scan-out, 7–31 µs ahead of the beam (round 2). Chip-side input-to-photon added in §2. | Raises |
 | "Modernised Blitter Engine" · "direct descendant of the blitter hardware" (badge, pipeline section) | Blitter kept as the core. Lineage line corrected to the 8514/A (1987) and Amiga (1985), since the IBM PC/AT had no blitter (v1-conflicts R1). | Keeps, fixes a fact |
 | "Scanline-based 2D pipeline" · six stages CMD FETCH → DISPLAY OUT (pipeline section) | Same six stages. K1 skips unchanged tiles, K4 carries six channels end to end, K7 adds motion playback before RECT DISPATCH. | Adds detail |
-| "8 alpha-blend units" · "16 hardware layers" (spec table) | Per Kanvas Core: 8 blend units kept. 16 layer pipes kept; 4 of them (desktop, cursor, taskbar, notifications) can sit on the 06E LP Island under Q5. | Keeps, scales with cores |
+| "Alpha blend units: 8 parallel" · "16 hardware layers" (spec table) | Per Kanvas Core: 8 blend units kept. 16 layer pipes kept; 4 of them (desktop, cursor, taskbar, notifications) can sit on the 06E LP Island under Q5. | Keeps, scales with cores |
 | "Max resolution 8K60 per output" (spec table) | K6: 16K60, 8K240, 4K 1,000 Hz on X9-class parts; 8K120 / 4K 480 Hz on one-core parts. Matches the V1 Display tile's "16K@1200Hz" iDP. | Raises |
 | "Active power <1W (full desktop load)" · "Idle power <0.1W (static desktop)" (spec table) | Kept as the ceiling and floor. Desktop day: 0.68 Wh at 4K, 1.39 Wh at 16K; 0.28 / 0.87 Wh with the Q5 split (round 7). | Keeps, adds a day budget |
 | "Peak (all 16 layers, 8K, HDR) ~0.8W" (power table) | Strict worst at 16K and 96-bit: 0.85 W (1 GB Kache), 0.63 W (2 GB). | Extends to V1's 16K |
 | "Die area ~4 mm² (Intel 14A-E)" (spec table) | V1-equivalent at V2 detail: 10.8 mm²; 1 / 2 / 8 / 16 Kanvas Cores ≈ 16 / 19 / 39 / 66 mm² (round 2–3). Conflict with V1 drawing size logged (A4). | Open, for Francis |
-| "the desktop is completely invisible to the 3D GPU" · "No context switches. No shader preemption. No stolen cycles." (philosophy) | Kept. Round 7 splits the cost: 2DKR dynamic 0.06 W vs Druid 0.57 W vs Elementalist 0.65 W at 4K120 × 4 layers; awake floor < 0.1 W vs 3 W vs ≥ 5 W. | Keeps, adds proof |
+| "the desktop is completely invisible to the 3D GPU" · "No context switches. No shader preemption. No stolen cycles." (philosophy) | Kept. Dynamic 2DKR 0.06 W vs Druid 0.57 W vs Elementalist 0.65 W at 4K120 × 4 layers (round 7); whole-day comparison with every unit gated per frame in round 12. | Keeps, adds proof |
 | "Desktop idle W −85% · UI frame latency −92% · GPU freed for 3D 100% · Overlay GPU cost 0W" (comparison strip) | Kept. −92% is the composition step: V2's 31 µs lead against a ~0.5 ms GPU compose is −94%. Full-chain numbers in §2. | Keeps |
 | "2D Kanvas keeps scrolling silky while GPUs sleep" (hub AFFINITY) · "120Hz scroll smoothing <0.5W" (power table) | K7 Kanvas Motion: scroll and drag read input over the direct path and move the layer offset in hardware, CPU and GPUs asleep. | Adds detail |
 | "input latency is a budget line the Thread Director refuses to cut — at 0.5W or 2,000W" (TD page) | §2 gives that budget line in numbers. K8 sends cadence telemetry to HWTD. | Adds detail |
@@ -32,7 +34,7 @@ Rule for this table: V2 keeps every V1 identity line as written. Each V2 claim e
 **What is counted.** Chip side only: from the HID report reaching the chip to the changed row lighting on the panel. The keyboard's own scan and debounce (often 15–60 ms on real keyboards, per Dan Luu's measurements) and the panel's pixel response are the same for every path and left out.
 
 **Paths.**
-- **Druid composition.** V1 SKU pages list Druid as "desktop composition fallback". Modelled as a normal compositor: wait for the compositor tick, compose, present at the next vblank, scan out. Composed (non-independent-flip) presentation adds a frame; that is Microsoft's own reason to recommend flip model. Druid is assumed **awake**, which is its best case; that costs its 3 W floor (round 7).
+- **Druid composition.** V1 SKU pages list Druid as "desktop composition fallback". Modelled as a normal compositor: wait for the compositor tick, compose, present at the next vblank, scan out. Composed (non-independent-flip) presentation adds a frame; that is Microsoft's own reason to recommend flip model. Latency assumes Druid is already powered when the frame starts, its best case; HWTD cuts it between frames (energy in round 12).
 - **V1 2DKR.** Same app path. Composition within V1's "<0.3ms", then the next vblank and scan-out.
 - **V2 2DKR.** Typing: the app still decides the text, then the glyph comes from the cache (< 10 µs) and is composed one lead (≤ 31 µs) ahead of the beam. The panel idles at 0 Hz (V1 Refresh On Demand), so a scan starts on demand. Scroll and drag: K7 reads the delta over the direct input path (budgeted at 0.1 ms, the same bound V1's I/O tile gives its display tunnels: "guaranteed latency <100 μs"), moves the layer offset, and latches it at the next scan start so the frame never tears.
 

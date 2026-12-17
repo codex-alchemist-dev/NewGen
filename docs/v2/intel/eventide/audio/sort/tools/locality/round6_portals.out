@@ -1,0 +1,4 @@
+SAH=0 PORT=0 P=198000 BO=3 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 42.6 leaves/path 11.7 | R4 L0 96.6 S5 2.8 bLLC 0.54 | Atom L0 96.7 store 2.5 DRAM 0.78
+SAH=0 PORT=1 PORT portal crossings/path 0.261 | P=198000 BO=3 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 46.9 leaves/path 13.1 | R4 L0 96.9 S5 2.6 bLLC 0.50 | Atom L0 96.9 store 2.4 DRAM 0.72
+SAH=1 PORT=0 P=198000 BO=3 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 30.4 leaves/path 3.3 | R4 L0 96.5 S5 3.3 bLLC 0.18 | Atom L0 96.6 store 2.4 DRAM 0.99
+SAH=1 PORT=1 PORT portal crossings/path 0.259 | P=198000 BO=3 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 30.7 leaves/path 3.5 | R4 L0 96.5 S5 3.3 bLLC 0.18 | Atom L0 96.6 store 2.4 DRAM 0.97

@@ -1,0 +1,14 @@
+P=198000 BO=3 sort=1 wf=0 lodb=-1 leaf=4 L0=32KB aL0=32KB | nodes/path 45.4 leaves/path 10.2 | R4 L0 80.6 S5 18.9 bLLC 0.45 | Atom L0 80.6 store 18.3 DRAM 1.05
+P=198000 BO=3 sort=2 wf=0 lodb=-1 leaf=4 L0=32KB aL0=32KB | nodes/path 45.4 leaves/path 10.2 | R4 L0 86.7 S5 12.9 bLLC 0.43 | Atom L0 86.7 store 12.2 DRAM 1.08
+P=198000 BO=3 sort=1 wf=1 lodb=-1 leaf=4 L0=32KB aL0=32KB | nodes/path 45.4 leaves/path 10.2 | R4 L0 89.0 S5 10.7 bLLC 0.34 | Atom L0 89.0 store 9.4 DRAM 1.54
+P=198000 BO=3 sort=2 wf=1 lodb=-1 leaf=4 L0=32KB aL0=32KB | nodes/path 45.4 leaves/path 10.2 | R4 L0 91.0 S5 8.6 bLLC 0.33 | Atom L0 91.1 store 7.3 DRAM 1.60
+P=198000 BO=3 sort=2 wf=1 lodb=1 leaf=4 L0=32KB aL0=32KB | nodes/path 42.9 leaves/path 11.8 | R4 L0 94.8 S5 4.6 bLLC 0.54 | Atom L0 94.9 store 4.3 DRAM 0.79
+P=198000 BO=3 sort=2 wf=1 lodb=0 leaf=4 L0=32KB aL0=32KB | nodes/path 41.8 leaves/path 12.1 | R4 L0 95.5 S5 4.5 bLLC 0.03 | Atom L0 95.5 store 4.1 DRAM 0.46
+P=198000 BO=3 sort=2 wf=1 lodb=-1 leaf=8 L0=32KB aL0=32KB | nodes/path 42.3 leaves/path 11.3 | R4 L0 93.1 S5 6.9 bLLC 0.06 | Atom L0 93.1 store 5.8 DRAM 1.08
+P=198000 BO=3 sort=2 wf=1 lodb=-1 leaf=4 L0=64KB aL0=64KB | nodes/path 45.4 leaves/path 10.2 | R4 L0 93.4 S5 6.3 bLLC 0.33 | Atom L0 93.4 store 5.0 DRAM 1.60
+P=198000 BO=3 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 42.9 leaves/path 11.8 | R4 L0 96.6 S5 2.9 bLLC 0.54 | Atom L0 96.7 store 2.5 DRAM 0.79
+P=198000 BO=3 sort=2 wf=1 lodb=0 leaf=4 L0=64KB aL0=64KB | nodes/path 41.8 leaves/path 12.1 | R4 L0 97.2 S5 2.8 bLLC 0.03 | Atom L0 97.2 store 2.3 DRAM 0.46
+P=198000 BO=3 sort=0 wf=0 lodb=-1 leaf=4 L0=32KB aL0=32KB | nodes/path 45.4 leaves/path 10.2 | R4 L0 66.3 S5 33.5 bLLC 0.27 | Atom L0 59.6 store 33.8 DRAM 6.57
+P=198000 BO=3 sort=2 wf=0 lodb=1 leaf=4 L0=32KB aL0=32KB | nodes/path 42.9 leaves/path 11.8 | R4 L0 90.0 S5 9.6 bLLC 0.45 | Atom L0 89.9 store 9.1 DRAM 0.92
+P=198000 BO=3 sort=2 wf=0 lodb=0 leaf=4 L0=32KB aL0=32KB | nodes/path 41.7 leaves/path 12.1 | R4 L0 93.1 S5 6.8 bLLC 0.03 | Atom L0 93.1 store 6.6 DRAM 0.24
+P=198000 BO=3 sort=2 wf=0 lodb=1 leaf=4 L0=32KB aL0=64KB | nodes/path 42.9 leaves/path 11.8 | R4 L0 90.0 S5 9.6 bLLC 0.45 | Atom L0 94.0 store 5.0 DRAM 0.92

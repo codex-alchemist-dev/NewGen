@@ -40,7 +40,7 @@ Hub, IPU and MFX placement: BionzXR on 06E. IPU 8.2 moved to 06E by Francis (Dec
 
 - BionzXR is the encode and computational-media engine. Streaming decode is an MFX job (V1 "Offloads BionzXR from routine decode work"). V2 keeps that split.
 - Already V1, not presented as new: AV2/AV1/VVC/H.265/H.264/VP9/ProRes/VRV1/VRV2 encode, 8-core scaling, Sony USB-C and Thunderbolt 5 plug-and-play, tone-mapping for HDR10+ and Dolby Vision, HWTD-driven tile sleep and wake, per-SKU core counts.
-- HWTD gates every BionzXR feature. No "envelope gated" wording (Francis rule, Dec 17).
+- HWTD gates every BionzXR feature (Francis rule, Dec 17).
 - Scalability through cores: the 8 cores are identical, and SKU variants change only the count (V1 already does this).
 
 ## 3. V1 conflicts found (for coordinator ruling; V1 pages not edited)
@@ -100,3 +100,13 @@ Each item gives the figure, its basis, the V1 link, and cost. Items marked **[V1
 - V1: `Intel/Eventide/Tile/BionzXR/index.html`, `Intel/Eventide/index.html`, `Intel/Eventide/Family/*`, `Intel/Eventide/SKU/*` (media blocks), `Intel/Eventide/Tile/MFX`, `Intel/Eventide/Tile/IPU`.
 - Decisions: `docs/v2/intel/nodes/06E/DECISIONS.md`, `docs/v2/intel/nodes/06E/TECH-STACK.md`, `docs/v2/intel/nodes/14A-E/README.md`.
 - Web (this round): AOMedia AV2 1.0 specification release (Phoronix, "AV2 v1.0 Specification Released For Next-Gen Video Coding"; 3DNews, dated 30 July 2026); first AV2 1.0.0 encoder (TweakTown, "The first AV2 1.0.0 encoder is here…"). Intel ProRes search returned no shipping Arc or Core ProRes encoder.
+
+## Round 3 (Dec 17)
+
+See the round 3 files in this folder. All items PROPOSED.
+
+## Round 5
+Cutting the 1080p30 call encode line: `ROUND5-CALL-ENCODE-CUT.md`.
+
+## Round 8
+Call path (IPU + BionzXR) under 30 mW, and the camera-module finding: `../ipu/ROUND8-CALL-PATH-30MW.md`.

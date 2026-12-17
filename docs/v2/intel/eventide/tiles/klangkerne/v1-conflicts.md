@@ -59,3 +59,8 @@ Found while reading V1 (Dec 17 2026). Each item quotes both sides. These are not
 16. **Transistor count.** "2.1B transistors" in 18 mm² ≈ 117 MTr/mm². No source; plausible for a node one step behind the leading edge (14A-E notes ledger row 11).
 
 17. **Real-world "first" check (tile lede).** "The world's first fully vertically integrated audio stack on a consumer APU." Shipping APUs integrate audio DSPs (Intel ACE / Smart Sound, Apple, Qualcomm ADSP; PS5's Tempest Engine is a modified GPU compute unit for 3D audio) but pair them with an external codec or amplifier. The claim holds only while "no external codec" holds, which depends on item 13.
+
+19. **Tiefton's 48 modes against the 140–220 Hz blend.**
+    - Page: "up to 48 modes … 48 biquad resonators"; "crossover to geometric ray tracing sits at 180 Hz, blended at 24 dB/oct across the 140–220 Hz region".
+    - In a 100 m³ rigid rectangular room the 48th mode is at about 140 Hz; 159 modes lie below 220 Hz (exact count, round 8 §3). Sonoral V2's coarse solve found about 128 Hz (PR 555, B1).
+    - 48 matches the distinct modes below the Schroeder frequency of a typical 100 m³ room (T60 0.5 s). Above that, modes overlap. V1's count holds if the band from the Schroeder frequency to 220 Hz is covered by cluster resonators (round 8 K19, proposed).

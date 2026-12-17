@@ -1,6 +1,13 @@
 # GNA 5.0 (Intel 14A-E) — V2 notes, round 1
 
 Status: round 1 for the coordinator. Docs only. Nothing here is decided. Every V2 item is PROPOSED, in product voice, and sits on top of V1.
+
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §3 P1 0.5 TOPS at about 11 TOPS/W → about 2 TOPS at about 44 TOPS/W with charge-domain compute-in-memory (`ROUND2.md` §1).
+- §3 P2 model sizes → resident set in 2 MB SRAM (`ROUND3.md` §1).
+- §3 P3 wake path under 100 µW → idle of 0.6–0.8 mW for the whole block with one mic (`ROUND2.md` §4).
+- §3 P4 two 0.25-TOPS cores: the split stands; the per-core TOPS scale with `ROUND2.md` §1.
+- Area estimate → 8.7 mm² floorplan model; recommended cut to about 2.6 mm² (`../hnpu/ROUND7-70B-TTFT.md` §3).
 Scope: the GNA 5.0 audio co-processor, serving the Klangkerne audio stack. V1 page: `Intel/Eventide/Tile/GNA/index.html`.
 Sibling notes: `../hnpu/README.md`, `../lpnpu/README.md`. The Klangkerne audio die has its own thread; the placement question below should go there too.
 
@@ -44,14 +51,13 @@ No TOPS figure is given in V1 for GNA 5.0. Note: the V1 hub and LPNPU pages give
 
 ### P3. Sub-mW standby with domain gating
 - V1: idle under 1 mW. Proposed: the always-on wake path runs on a retention-only domain; the DNN engine is power-gated between frames and wakes on a wake-word hit.
-- Figure to report: whole-block idle under 1 mW (V1). Wake-word path average power is a proposed target (under 100 µW at a 1-in-100 duty cycle) and is not yet derived from a power model.
+- Figure to report: whole-block idle under 1 mW (V1). Wake-word path average power is a proposed figure (under 100 µW at a 1-in-100 duty cycle) and is not yet derived from a power model.
 
 ### P4. Scalable cores principle
 - Eventide core principle: "scalability through cores". GNA proposed as 2 identical audio cores of 0.25 TOPS INT8 each, so the audio stack can run one wake-word core and one noise core in parallel, or both on one core with the other gated. Same reasoning as the LPNPU micro-core split.
 
-### P5. Hero line (keep V1 identity wording, add V2 numbers only)
-- Keep: "The Engine That Never Sleeps".
-- Proposed sub-line: "Listens for your wake phrase in under one milliwatt, with no CPU in the loop." (Uses V1 figures only; PROPOSED wording.)
+### P5. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in section 1 stay as the reference.
 
 ### P6. Speaker ID and acoustic context (no new figures)
 - These stay as V1 uses. Proposed addition: acoustic context class feeds HWTD as an advisory input (not an envelope rule).
@@ -77,3 +83,5 @@ Rulings:
 - Wake-on-voice and noise suppression: logged as an ownership question for Francis; both tiles can run it under HWTD.
 
 Area estimate (ESTIMATE, not precedent): 0.5 TOPS INT8 at the same assumed density is about 0.1 mm² of array. Adding its local SRAM and audio interfaces, about 1 to 3 mm². Coordinator to replace with a precedent.
+
+Withdrawn in round 2: the X9 floorplan model gives 8.7 mm² on 14A-E. See ROUND2.md §0.

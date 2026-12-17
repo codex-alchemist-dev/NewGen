@@ -10,7 +10,7 @@ Round 2 changes are listed in [README.md](README.md).
 
 ## 1. Xe-sync
 
-**What it is.** Xe-sync is Intel's next step past variable refresh rate (VRR). VRR lets the panel wait for the frame. Xe-sync lets the whole chain wait for the frame and then hurry. The GPU, the display tile and the panel share one clock, and each frame is scanned as fast as the link allows, at any rate from 0 Hz to the panel's maximum, without flicker. The name is Francis's.
+**What it is.** Xe-sync is Intel's next step past variable refresh rate (VRR). With VRR, the panel waits for each frame. With Xe-sync, the GPU, the display tile and the panel share one timing: each frame is sent at the link's full speed, at any frame rate from 0 Hz to the panel's maximum, with a flicker correction for every frame time. The name is Francis's.
 
 **Why it earns its own page.** V1 gives VRR one line on the Display tile ("Full VRR + Adaptive Sync", "no upper refresh cap", an independent VRR curve per display). VRR as shipped today has four known limits. Xe-sync answers each one in silicon. Gamers feel this feature directly (smoothness, input delay, motion clarity), and it needs its own certification story.
 
@@ -150,7 +150,7 @@ Round 2 changes are listed in [README.md](README.md).
 - Both-Edge Clocking on the resonant mesh: −8 to −12% core dynamic power. DECIDED.
 - 06E Vmin Ladder (0.20 / 0.25 / 0.30 V), Inversa assist cells at 0.2 V. KEPT.
 - Kache Kore IGZO gain-cell tiers on 06E. KEPT.
-- Refresh on Demand (pitch 2) and 2D Kanvas: desktop day 0.68 Wh over 8 h at 4K, or 0.085 W average (2D Kanvas V2, PROPOSED). Druid's 3 W floor alone would be 24 Wh over the same day.
+- Refresh on Demand (pitch 2) and 2D Kanvas: desktop day 0.68 Wh over 8 h at 4K, or 0.085 W average (2D Kanvas V2, PROPOSED). HWTD shuts Druid off whenever there is no 3D work.
 
 **New technologies, with figures (PROPOSED)**
 - *E1. Whole-platform energy ledger.* One ledger per activity (reading, browsing, video, calls), with every block's share: cores, display, memory, fabric, radios. The page shows the chain, not one core's number.
@@ -230,7 +230,7 @@ Round 2 changes are listed in [README.md](README.md).
 - *Alternative, separate carve-out:* 3.125% of memory, 62.5 GB at 2,000 GB (64 GiB at 2 TiB). (computed)
 - Performance: Eventide aims for Apple-M5-class strict-mode cost (about 2%) by checking tags in parallel with the L0 and L1 data path. To size.
 
-**Trade-off up front.** This is a cost item: memory capacity in both options, and a small performance cost in strict mode. Under the zero-cost security rule (Francis, Dec 16), cost items are parked for Francis's decision.
+**Trade-off up front.** This is a cost item: memory capacity in both options, and a small performance cost in strict mode. Francis parked memory tagging on Dec 17 (core cards). This pitch stays parked with it and is here only so the figures are ready if he reopens it.
 
 **Sources.** V1: CET, TME-MK (SKU pages), ZAM controller (ECC). Precedent: [Intel, ChkTag](https://www.intel.com/content/www/us/en/newsroom/news/client-computing/chktag-x86-memory-safety.html), [ARM MTE Performance in Practice (arXiv 2601.11786)](https://arxiv.org/html/2601.11786v1), [Apple Platform Security, MIE](https://support.apple.com/guide/security/sec8b776536b). Research: B1, Q17.
 

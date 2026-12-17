@@ -15,6 +15,7 @@ Every item was checked against the V1 source on main (paths in v1-framing.md) or
 | A7 | Clock control cadence | "sub-millisecond", "32-step frequency ladder" (Druid page); "every 100μs" (hub) | Approved 06E/04A micro steps (FRANCIS-DECISIONS, Dec 17): ~1 MHz clock, ~1–2 mV, ~10 mA per island | Not a contradiction in V1 itself, but V1's 32-step ladder is now far coarser than the approved node feature. |
 | A8 | Druid page names RTU5 traversal | "RTU5's multi-level BVH4 traversal" | Elementalist V2 (locked): BVH8 + oriented boxes | Already listed in elementalist/v1-reconcile.md. |
 | A9 | ISA | "ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5" | Elementalist V2 (shader-compile.md item 4, kept): "Xe5 is Xe4E backward compatible, so one binary serves both GPUs" | Backward compatibility runs one way: Xe5 runs Xe4E code. One binary for both only works if Druid also runs Xe5 code. Resolved by Francis (Dec 17): Druid keeps its own Xe4E instruction set. |
+| A10 | Druid power states | Hub D390: "Standby · low-activity · full (no shutdown)" | ThreadDirector: Supersaver "Compute tile, E1080s, and Druid all power-cut" | **Resolved (Francis, Dec 17):** HWTD may power-cut Druid whenever no 3D work is queued; "no shutdown" means never forced off while it has work. |
 
 ## B. V1 against the real world (web-checked Dec 17 2026)
 
@@ -39,4 +40,3 @@ Sources:
 - https://www.notebookcheck.net/Adreno-X2-Snapdragon-X2-Elite-GPU-shines-in-first-party-benchmarks.1166512.0.html
 - https://www.microarch.org/micro46/files/paper2a4.html
 
-| A10 | Druid power states | Hub D390: "Standby · low-activity · full (no shutdown)" | ThreadDirector: Supersaver "Compute tile, E1080s, and Druid all power-cut" | **Resolved (Francis, Dec 17):** HWTD may power-cut Druid whenever no 3D work is queued; "no shutdown" means never forced off while it has work. |

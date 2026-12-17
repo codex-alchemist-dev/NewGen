@@ -123,6 +123,8 @@ Per Kanvas Core at the assumed 1.25 GHz; all figures are my estimates.
 
 ## 7. Why no 3D axis
 
+> Corrected in round 7 §1: dynamic energy and the cost of being awake are now shown separately (0.06 / 0.57 / 0.65 W dynamic; < 0.1 / 3 / ≥ 5 W awake).
+
 Energy per composited layer-pixel (6-channel FP16 blend, one layer). Estimates:
 
 | Unit | Dynamic pJ per layer-px | Breakdown | Floor while compositing |

@@ -2,6 +2,10 @@
 
 Status: PROPOSED, docs only. Coordinator (round 4 accepted): grounded line INT4 at 782 tok/s; stretch INT2 + 2:4 at about 2,000 tok/s. This round looks for measured acceptance on quantised targets, sets a τ-degradation band, and restates tok/s and tok/J at τ = 4, 5 and 6.23.
 
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- Stretch "up to about 1,700 tok/s" → about 2,000 tok/s (`ROUND6-MATCHED-DRAFT.md`).
+- INT4 rows are valid as W4A8; W4A16 runs at the FP16 rate (`ROUND7-70B-TTFT.md` §0).
+
 ## 1. What was found
 
 **"Speculative Decoding Meets Quantization: Compatibility Evaluation and Hierarchical Framework Design"** ([arXiv 2505.22179](https://arxiv.org/abs/2505.22179)):

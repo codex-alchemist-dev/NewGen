@@ -1,6 +1,12 @@
 # HNPU — V2 round 2: more technology, harder numbers
 
 Status: PROPOSED, docs only, nothing decided. Follows V1: the HNPU stays "the primary AI compute engine" on Intel 04A, 256 TOPS headline, 32 MB scratchpad, HWTD escalation. Every item below adds to that; none changes it.
+
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §1 INT4/INT2 tok/s assume the INT4/INT2 rates. They hold only when those rates are read as W4A8/W2A8 (`ROUND7-70B-TTFT.md` §0).
+- §5 self-speculation figures → `ROUND4`–`ROUND6` (EAGLE-3 τ 6.23, matched heads, adaptive tree).
+- §8 → ZAM In-Stack Decode: 70B at about 2,100 tok/s rated and about 3,540 stretch with TME-MK on (`ROUND8-Z4-RECONCILE.md` §1).
+- 4k prefill of 0.71 s → 0.57 s / 0.24 s (`ROUND7-70B-TTFT.md` §2).
 Read before writing: round 1 (`README.md`), kept Elementalist XMX5 items (`gpu/architecture/elementalist/xmx5.md`, `targets.md`), memory notes (`memory/NOTES.md`), X9 floorplan model (`packaging/floorplan-x9/tiles_x9.json`, `out/tile-node-table.md`).
 
 ## 0. Correction to round 1 (area)
@@ -85,7 +91,7 @@ Eventide principle: "scalability through cores". Proposed: **32 NPU cores of 8 T
 GEMV lanes in each ZAM stack's base die do the decode matrix-vector products where the data lives. The HNPU owns the model and hands each stack its slice; nothing leaves the stack but activations.
 - 8B INT4 across 2 stacks (about 10.5 TB/s inside the stacks): **about 2,600 tok/s**.
 - Llama 3.1 70B INT4 across X9's 8 stacks (about 42 TB/s): **about 1,190 tok/s**.
-- This is the boldest item here and the most dependent on others. The base-die logic was kept for the GPU as speculative.
+- This is the boldest item here and the most dependent on others. The base-die logic was kept for the GPU as a proposal.
 
 ## 9. Questions for the coordinator
 1. HNPU ZAM port: 1 TB/s (0.25 TB/s on battery)?

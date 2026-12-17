@@ -2,6 +2,9 @@
 
 Status: PROPOSED, docs only. Accepted from round 6: stretch "about 2,000 tok/s" on Llama 3.1 8B with matched heads and the adaptive tree.
 
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §1 Z4 at about 2,500 tok/s → about 2,100 rated and about 3,540 stretch with TME-MK on (`ROUND8-Z4-RECONCILE.md` §1).
+
 ## 0. Correction: the INT4 and INT2 rates need low-bit activations
 
 Rounds 4–6 used the HNPU's INT4 (180 TOPS) and INT2 (256 TOPS) rates for the verify pass. Those rates only apply if the activations are also low-bit. With 16-bit activations (W4A16, the format 2505.22179 measured as "nearly no degradation"), the MACs run on the FP16 path, which V1 lists at 48 TOPS (table) or 64 TOPS (headline).

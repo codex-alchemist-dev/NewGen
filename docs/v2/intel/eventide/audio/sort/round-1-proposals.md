@@ -58,7 +58,7 @@ Flagged items stay in this file for the record but are **not proposed**.
 - **Cost.** Area: 32 cores at an estimated 20–50 M transistors each is 0.6–1.6 B transistors, well inside the die. Power: same ballpark as V1's peak when fully awake; most blocks wake a fraction.
 - **Must come true.** ~20 pJ per step including the node fetch, which needs S5 (node fetch from local SRAM, not bLLC). This is the number to check first.
 
-## S5. On-die treelet cache (changes V1's "One cache. One exception.")
+## S5. On-die treelet cache (changes V1's "One cache. One exception.") — favoured by Francis Dec 17 ("Go to ~85×"), still proposed
 - **What.** A shared node cache of about 4 MB per die holds the top treelets and the acoustic proxy of the listener's neighbourhood. The rest of the acoustic BLAS stays in bLLC (or ZAM/DRAM), streamed in by treelet prefetch.
 - **Why.** At S4 rates, fetching every 64-byte node from bLLC is ~615 GB/s of audio traffic (calc: 9.6 G × 64 B). V1's design "duplicates nothing"; at 100× the rays that no longer works. It also gives the BLAS a home on **Atom, which has no Kache Kore** (v1-conflicts #10).
 - **V1 check.** Directly changes a V1 principle ("One cache. One exception."). Flagged as a Francis call (Q3).

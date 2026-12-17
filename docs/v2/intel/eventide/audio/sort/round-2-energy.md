@@ -140,6 +140,15 @@ The Atom store is also a local cache, so it breaks "One cache. One exception." o
 
 Must come true for Atom: a 1,000:1 acoustic proxy sounds acceptable (V1 already uses 250:1), and the 95/98% hit rates hold. Both need the same locality trace as case E.
 
+## 9a. Francis's pick (Dec 17, 20:55 UTC card): "Go to ~85×"
+
+Francis chose "Go to ~85×" on the card asking whether to allow SoRT a second local cache. Recorded as **favoured by Francis, still proposed** (nothing is locked):
+- **R4:** S5 4 MB treelet cache + 32 KB L0 per lane + 32 slow lanes (S4) + ray coherence sorting, ~85× V1 rays per die at V1's 210 mW TE share, ~0.6–1.0 mm² per die.
+- **Atom A:** 1 MB node store on Atom (no Kache Kore), ~14×, ~0.10 mm² per die. Atom B (1,000:1 proxy) is not covered by the pick; it stays a separate Francis call.
+- **Still owed:** the locality trace that confirms the 80 / 19 / 1% (R4) and 95% (Atom) hit rates.
+
+**V2 rewording of V1's "One cache. One exception." (proposed):** "The world stays in Kache Kore. The neighbourhood stays on the die." Plain meaning: the full acoustic BLAS lives in Kache Kore (or memory on Atom); each SoRT die keeps the listener's surrounding treelets in its own node caches, next to V1's material LUT.
+
 ## 9. Route summary for Francis's slide (one row per route; per die; × V1's stated 6,144 ray-paths per block)
 
 | Route | Gain | Added area per die (estimate) | V1 rule it breaks |

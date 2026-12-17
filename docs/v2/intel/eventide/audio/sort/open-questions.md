@@ -6,7 +6,7 @@ Each has a recommendation. None is decided.
 
 **Q2. Atom tier.** V1 gives phones ×2 (twice Core 500) and they have no Kache Kore. *Recommendation:* keep ×2 for Atom Ultra; ask whether Atom 500 should match Core 500 (×1). S5's on-die cache gives Atom's BLAS a home either way.
 
-**Q3. Break V1's "One cache. One exception."?** S4 needs S5 (a ~4 MB treelet cache per die). This changes a stated V1 principle. *Recommendation:* yes; the new line can be "Each die keeps the neighbourhood; the world stays in bLLC." Francis's call.
+**Q3. Break V1's "One cache. One exception."?** *Answered Dec 17: Francis chose "Go to ~85×" (R4 + Atom 1 MB store favoured, still proposed; see round-2-energy.md §9a).* S4 needs S5 (a ~4 MB treelet cache per die). This changes a stated V1 principle. *Recommendation:* yes; the new line can be "Each die keeps the neighbourhood; the world stays in bLLC." Francis's call.
 
 **Q4. Headline numbers.** S4 gives about 100× V1's ray budget at V1's TE power (estimate). *Recommendation:* hold any headline until the ~20 pJ/step figure is checked (a CACTI-style SRAM read plus box-test energy estimate scaled to 04A).
 

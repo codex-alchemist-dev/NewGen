@@ -140,3 +140,7 @@ Still open:
 - V1: `Intel/Eventide/Tile/MFX/index.html`, `Intel/Eventide/index.html`, `Intel/Eventide/Tile/BionzXR/index.html`, `Intel/Eventide/Tile/IPU/index.html`, `Intel/Eventide/Family/*`, `Intel/Eventide/SKU/*` (MFX blocks).
 - Decisions: `docs/v2/intel/nodes/14A-E/README.md` (MFX 35% wording, MFX on 14A-E, ruling Dec 16 02:31), `docs/v2/intel/nodes/06E/TECH-STACK.md` (streaming decode on the efficiency MFX cores).
 - Arithmetic is inline in each item. No new measurement; every figure is derived from V1 values.
+
+## Round 3 (Dec 17)
+
+See the round 3 files in this folder. All items PROPOSED.

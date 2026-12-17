@@ -83,7 +83,7 @@ The Klangkerne thread's short-block waterfall is 3.7 ms full-RT motion-to-ear an
 | V1 benchmark (6,144 paths × 42 steps) | 258 k | 2.69 ms (does not fit) | 0.40 ms | **0.03 ms** |
 | Largest budget that fits in 1.05 ms | — | — | 16,000 paths (2.6× V1) | **206,000 paths (33× V1)** |
 
-**Confirmed: traversal fits in ≤1.05 ms in both V2 cases.** In short-block mode, HWTD caps each die's ray budget at the 1.05 ms figure (206 k paths with S5, 16 k without). The full 2.67 ms budgets in section 3 apply to normal blocks only. V1's own rate could not run short blocks at all.
+**Confirmed: traversal fits in ≤1.05 ms in both V2 cases.** In short-block mode (opt-in through listener.h; 2.67 ms stays the default), HWTD caps each die's ray budget at the 1.05 ms figure (206 k paths with S5, 16 k without). The full 2.67 ms budgets in section 3 apply to normal blocks only. V1's own rate could not run short blocks at all.
 
 ## 7. Logic cap: lanes needed for the ~85× (case E)
 

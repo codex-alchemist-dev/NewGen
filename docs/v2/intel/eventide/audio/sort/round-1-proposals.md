@@ -18,9 +18,9 @@ SoRT's V1 point: fixed-function acoustic ray tracing for audio, on its own deadl
 | S5 treelet cache | Yes, but changes a V1 principle | "One cache. One exception." would change (Q3). V1-faithful alternative: KPA + PHR (see S5) |
 | S6 source clustering | Yes | More sources |
 | S7 late reverb | Yes | Deeper paths; FDN stays Klangkerne's |
-| S8 short blocks | Yes | Option on V1's deadline |
+| S8 short blocks | Yes, after fix | 2.67 ms stays default; 64-sample is opt-in via listener.h |
 | S9 proxy builder | **Contradicts V1 as written** | V1 builds and refits trees on CPU cores via the Symbiotic BVH Pipeline / MESH/BVH class, never on RT silicon. Revised: see S9 |
-| S10 multi-listener | Yes. Hearing queries for game AI: **flagged**, output goes to gameplay, not to ears | Keep multi-listener; hearing queries only if Francis wants them |
+| S10 multi-listener | Yes, after fix (queries inside the block, no second scheduling domain). Hearing queries for game AI: **flagged**, output goes to gameplay, not to ears | Keep multi-listener; hearing queries only if Francis wants them |
 | S11 wave solver | **Flagged: shifts the point.** V1: "SoRT does not pretend to trace where rays are not physics"; low frequencies are Tiefton's. | Parked here; offer to the Klangkerne thread as a Tiefton item |
 | S12 room capture | **Flagged: shifts the point** (inverse use, measures the real room) | Parked |
 | S13 radio for Killer S1 | **Flagged: shifts the point** (non-audio) | Parked |
@@ -82,7 +82,7 @@ Flagged items stay in this file for the record but are **not proposed**.
 - **Must come true.** Klangkerne accepts decay envelopes per band per block.
 
 ## S8. Short-block mode (64 samples, 1.33 ms)
-- **What.** HWTD can run SoRT at 64-sample blocks (1.33 ms at 48 kHz) for VR and competitive titles, halving the block term in V1's 6.5 ms motion-to-ear.
+- **What.** **Fixed (Dec 17, V1 check):** 2.67 ms stays the default, as V1 requires ("an impulse-response update is due every 2.67 ms"). A 64-sample block (1.33 ms at 48 kHz) is an **opt-in listener.h mode** that a title requests, for VR and competitive titles. It halves the block term in V1's 6.5 ms motion-to-ear.
 - **V1 check.** V1 fixes 128 samples / 2.67 ms. Block size as an option is new.
 - **Precedent.** 64-sample buffers are routine in pro audio interfaces.
 - **Cost.** More IR updates per second, so more power when used. No new hardware with S4.
@@ -101,7 +101,7 @@ Flagged items stay in this file for the record but are **not proposed**.
 - **V1 check.** V1 has one listener per scene in its code samples and occlusion query callbacks to the title. Multiple listeners and audibility queries are new. Needs AcoustX additions (who owns AcoustX V2 is Q5).
 - **Precedent.** Game AI hearing today uses raycasts in software; Wwise and Steam Audio spatial queries. No hardware version known.
 - **Cost.** API and IRA bookkeeping; cores from S4.
-- **Must come true.** Queries are scheduled as a lower class than the audio block so they never threaten the deadline (HWTD).
+- **Must come true.** **Fixed (Dec 17, V1 check):** a separate query class beside live audio would break "SoRT never arbitrates". Hearing queries are instead traced inside the audio block, as extra listeners within that block's fixed, deterministic ray budget. They are not a second scheduling domain.
 
 ## S11. [PARKED: shifts the tile's point, see purpose check] On-die low-frequency wave solver (runtime feed for Tiefton)
 - **What.** A small finite-difference wave engine on SoRT recomputes a room's low-frequency modes when its geometry changes, and hands the modal table to Tiefton. V1 bakes this offline (~4 s per zone on a dev machine).

@@ -57,18 +57,30 @@ Area (estimate): 4 MB S5 + 32 × 32 KB L0 = 5 MB ≈ 42 Mbit × 0.0075 µm² ≈
 
 X9 SoRT power at full use: 4 × 381 mW = 1.52 W (section 5). The heat is spread across two 2-high stacks of 7.2 mm² each: about 0.76 W per stack, ≈0.11 W/mm². That is trivial next to the compute tiles.
 
-## 5. Joint SoRT + Klangkerne power table (fixes conflict #3; to agree with the Klangkerne thread)
+## 5. Joint SoRT + Klangkerne power table (fixes conflict #3). Proposed; numbers agreed with the Klangkerne thread via the coordinator, Dec 17
 
-V1 numbers used: "412 mW Peak combined", "31 mW Raw mode" (SoRT never invoked), "1.8 mW Idle", TE "210 mW peak". With one cluster per die, V1 itself implies **SoRT die peak = 412 − 31 = 381 mW**: TE 210 mW, plus DU, BDU and IRA together 171 mW.
+Klangkerne thread's figures: idle ≤1.8 mW; raw mode 31 mW (25 mW digital + 6 mW analog); full RT at 64 sources about 40–60 mW digital on the base die. Headphone output drive (V1: "200mW @ 32Ω") is stated **separately**, so the amplifier never eats SoRT's budget. A gated second SoRT die adds leakage only.
 
-Proposal: each SoRT die keeps V1's 381 mW peak, and V2 spends its efficiency on rays, not on a higher peak. Klangkerne base numbers are V1's until the Klangkerne thread changes them.
+Keeping V1's "412 mW Peak combined" for Core 500, with the Klangkerne base at its full-RT upper bound (60 digital + 6 analog = 66 mW), the **SoRT die peak is 412 − 66 = 346 mW**: TE 210 mW, plus DU, BDU and IRA together 136 mW. Proposal: each die keeps 346 mW and V2 spends its efficiency on rays, not on a higher peak.
 
-| Tier | Klangkerne base (raw mode) | SoRT dies × 381 mW | Peak combined | Idle (tile) |
+| Tier | Klangkerne base, full RT | SoRT dies × 346 mW | Peak combined (excl. headphone drive) | Idle (tile) |
 |---|---|---|---|---|
-| Core 500 | 31 mW | 1 × 381 | **412 mW** (= V1) | 1.8 mW |
-| A / P / I / U | 31 mW | 2 × 381 | **793 mW** | 1.8 mW (if the second die adds only gated leakage; Klangkerne to confirm) |
-| Xeon / X9 | 31 mW | 4 × 381 | **1,555 mW** | to confirm |
+| Core 500 | 66 mW | 1 × 346 | **412 mW** (= V1) | ≤1.8 mW |
+| A / P / I / U | 66 mW | 2 × 346 | **758 mW** | ≤1.8 mW + second-die leakage |
+| Xeon / X9 | 66 mW | 4 × 346 | **1,450 mW** | ≤1.8 mW + three dies' leakage |
 
-HWTD wakes dies and cores only as the scene needs (S2), so most titles never reach these peaks.
+Headphone drive: up to 200 mW at 32 Ω, on top of the table.
+HWTD wakes dies and cores only as needed (S2), so most titles never reach these peaks.
 
-V1's benchmark scene (6,144 paths, 64 sources) in V2, case E: TE ≈ 96.6 M steps/s × 26 pJ ≈ **2.5 mW**. If DU, BDU and IRA stay at V1's share of the benchmark (118 × 171/381 ≈ 53 mW), the whole V1 benchmark costs about **56 mW instead of 118 mW**. That is conservative, because only the traversal energy was improved.
+V1's benchmark scene (6,144 paths, 64 sources) in V2, case E: TE ≈ 96.6 M steps/s × 26 pJ ≈ **2.5 mW**. If DU, BDU and IRA keep V1's share (118 × 136/346 ≈ 46 mW), the SoRT side of the benchmark costs about **49 mW instead of 118 mW** (conservative, because only the traversal energy was improved).
+
+## 6. Short-block mode (S8): traversal time inside the 1.33 ms block
+
+The Klangkerne thread's short-block waterfall is 3.7 ms full-RT motion-to-ear and gives traversal ≤1.05 ms.
+
+| Workload per die | Steps | V1 rate (96 M/s) | V2 case B (0.64 G/s) | V2 case E (8.23 G/s) |
+|---|---|---|---|---|
+| V1 benchmark (6,144 paths × 42 steps) | 258 k | 2.69 ms (does not fit) | 0.40 ms | **0.03 ms** |
+| Largest budget that fits in 1.05 ms | — | — | 16,000 paths (2.6× V1) | **206,000 paths (33× V1)** |
+
+**Confirmed: traversal fits in ≤1.05 ms in both V2 cases.** In short-block mode, HWTD caps each die's ray budget at the 1.05 ms figure (206 k paths with S5, 16 k without). The full 2.67 ms budgets in section 3 apply to normal blocks only. V1's own rate could not run short blocks at all.

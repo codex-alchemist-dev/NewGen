@@ -109,7 +109,7 @@ Flagged items stay in this file for the record but are **not proposed**.
 - **Cost.** A stencil engine and grid SRAM (shares S5 for small rooms).
 - **Must come true.** Klangkerne thread wants runtime modal updates; modal extraction from the time-domain result is fast enough.
 
-## S12. [PARKED: shifts the tile's point, see purpose check] Room capture by echo
+## S12. [PARKED: shifts the tile's point, see purpose check] Room capture by echo (superseded: moved to Klangkerne as Room Fit; SoRT only traces candidate rooms, see open-questions K8)
 - **What.** The device plays a short inaudible sweep (or uses the audio already playing), the microphones record it, and SoRT runs its forward model in a fitting loop to estimate the real room's shape and surface absorption. Result: a real-room acoustic proxy, used to correct laptop and desktop speakers for the room they sit in, and as input to S13.
 - **V1 check.** V1 renders virtual rooms only. New.
 - **Precedent.** Dokmanić et al., "Acoustic echoes reveal room shape" (PNAS 2013) ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC3725052)); speaker room calibration in shipping products (e.g. Sonos Trueplay).

@@ -224,6 +224,20 @@ Supplied by three layers:
 
 **Open.** Load-response time of the per-island stage (about 1 ns) is not measured. The predictive stretch depends on HWTD predicting instruction-mix changes ahead of time, which is not yet shown. The on-package capacitor value per island is not sized.
 
+### Proposed: di/dt limiter per core (coordinator, pending Francis)
+
+Status: **proposed, not decided.** Pending Francis's go-ahead.
+
+- **Mechanism.** Each core has a hardware di/dt limiter that caps current rise at about 10 A per 20 ns (0.5 A/ns, computed).
+- **Release.** HWTD can lift the cap when it has pre-announced the step and the regulator ramp has already started.
+- **Intended result.** An unplanned core cannot reach 60 A, so the 60 A peak is always a planned ramp.
+- **Cost.** A few ns of ramp on the first wide burst (coordinator estimate).
+- **Precedent.** IBM POWER and Intel cores throttle issue during di/dt events, and Intel stages wide-vector wake-ups (coordinator-cited, not read here).
+
+**Gap found on checking (computed).** The limiter as written caps the rate of rise, not the level. At 0.5 A/ns, a 60 A burst still completes, in 120 ns (60 A ÷ 0.5 A/ns), with no HWTD release. So "cannot reach 60 A unplanned" holds only if a second, level-based limit is also present. The cost is also larger than "a few ns": a full 60 A burst under this cap takes 120 ns, not a few.
+
+**Needed to close the case.** A level cap on unplanned current, for example an unplanned per-burst budget of about 10 A that HWTD must release, enforced alongside the slope limit. This is not in the proposal above and is an open item.
+
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 
 The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.

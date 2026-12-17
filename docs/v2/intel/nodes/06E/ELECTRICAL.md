@@ -242,6 +242,8 @@ A core's current at a given voltage and clock is set by its logic. HWTD therefor
 
 ## 7h. Proposed, pending Francis: transitions, V/f slope, droop, telemetry budgets
 
+- *Mirror of 04A di/dt limiter (proposed, pending Francis):* each core caps current rise at about 10 A per 20 ns, released by HWTD only after a pre-announced step. Slope cap only: a level cap on unplanned current is still open, and a full 60 A burst under this cap takes about 120 ns.
+
 Status: **proposed, not decided.** Pending Francis's go-ahead. Parallels the 04A proposal (04A ELECTRICAL.md, PR 473).
 
 **Threshold voltage.** The slope uses the alpha-power fit threshold from the §4 drive-current fit, **Vt = 0.12 V** [A]. The 0.20 V value in §3 and §7d is a constant-current threshold used for leakage, a different definition. Both are correct for their use and neither is changed. The 04A proposal's 0.15 V is a 04A figure and is not used here.

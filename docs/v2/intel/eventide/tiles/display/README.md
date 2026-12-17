@@ -128,7 +128,7 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 
 | Side | Hot standby | Deep standby | Mechanism |
 |---|---|---|---|
-| Display tile (SoC) | ≤ 1 µs | ≤ 50 µs | Hot: PLL locked, counter clock-gated. Deep: PLL off, relock. |
+| Display tile (SoC) | ≤ 1 µs | ≤ 50 µs | Hot: PLL locked, counter clock-gated. Deep: tile fully power-cut by HWTD (V1 True Tile Power-Cut, 0 W); power-up in microseconds (V1), then PLL relock. |
 | iDP link | ≤ 40 µs | ≤ 65 µs | Hot: CDR state held, ALPM-class fast wake. Deep: AUX-less-class wake. |
 | Panel TCON (D14) | ≤ 10 µs | ≤ 50 µs after link | Hot: TCON PLL locked to a held reference, clocks gated. Deep: TCON PLL relocks to the link clock. |
 | First line | 86.8 ns | 86.8 ns | One line at 1200 Hz, 9600 lines. |
@@ -136,8 +136,15 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 | Third-party PSR-class panel | ~1 frame | ~1 frame | Fallback only. X2 at sub-ms needs a NewGen panel with D14. |
 
 - So X2 holds at ≤ 0.12 ms worst case on a NewGen panel (Deep), and ≈ 0.04 ms Hot. The old 0.15 ms stays as the published ceiling.
-- HWTD picks Hot or Deep (V1 HWTD power-gating; not new). Proposed policy: Hot while there was input or a 2DKR beam-race in the last 2 s; Deep after that. The PLL relock energy is tiny (about 1 mW × 50 µs = 50 nJ), so the choice is about latency, not energy.
-- Standby power (PROPOSED estimates, to check in the 14A-E clock sheets and with the panel maker): panel TCON Hot ≈ 1.2 mW, Deep ≈ 40 µW. Display tile timing core Hot ≈ 0.5 mW, Deep ≈ 10 µW.
+- Coordinator ruling (follows V1): a static screen means Deep, with the display tile fully power-cut by HWTD (0 W). Hot is never a standing state. It is only an HWTD-held window after input (see "Hot window" below). The PLL relock energy is tiny (about 1 mW × 50 µs = 50 nJ), so the choice is about latency, not energy.
+- Standby power (PROPOSED estimates, to check in the 14A-E clock sheets and with the panel maker): panel TCON Hot ≈ 1.2 mW, Deep ≈ 40 µW. Display tile timing core Hot ≈ 0.5 mW; Deep = power-cut, 0 W (V1: "A static page costs the display engine nothing at all").
+
+#### Hot window (length, energy, and the cost of not holding it)
+- Hot power while the window is held (PROPOSED estimates): display tile timing 0.5 mW + panel TCON 1.2 mW + iDP link held ready at ×4 (about 2 mW per lane with clock-data recovery held, estimate) 8 mW ≈ 9.7 mW.
+- Window length: 0.5 s after the last input by default. Typing gaps are usually shorter, so a typing burst stays Hot from the first key to the last. HWTD may stretch it to 2 s or cut it to 0.25 s from LPNPU predictions (V1: "proactive wake from LPNPU predictions").
+- Energy per window: 0.25 s = 2.4 mJ; 0.5 s = 4.9 mJ; 2 s = 19.4 mJ. While typing, Hot is held continuously: about 9.7 mW, which is 1.9% of a 0.5 W browsing envelope.
+- Cost of letting it lapse: the next key wakes from Deep, about +70 µs (115 µs wake against the 45 µs of input and render it can hide inside). Keypress then goes from ≈ 74 µs to ≈ 144 µs at the display boundary, still well under 1 ms.
+- When the window closes, HWTD power-cuts the tile and the panel drops to Deep (TCON ≈ 40 µW + 0.94 µW hold).
 
 ### D12. Panel Replay on late band (X4, requested by 2D Kanvas PR 520)
 - A band is 64 rows. Scan time per band at 1200 Hz = 5.56 µs.
@@ -185,11 +192,11 @@ Arithmetic for every number below is in `figures.py` (section "ROUND 2"). "Real"
 - What must come true: a hinge-rated fibre pair and panel-side photonic receiver from the panel maker, and a 0.5 pJ/bit system figure. This replaces V1's "PCIe 6.0 ×16×3" transport for the panel link, so it needs Francis.
 
 #### Power by scenario, 16K-class panel (16384 × 9600; 15360 is 6.25% lower)
-Assumptions: 1 pJ per subpixel drive, 6 drives per pixel; compose 0.5 pJ per op over 16 planes (worst case; a 2-plane game is 8× lower); electrical link 4 pJ/bit with VRV2 6:1 (so the 12.1 W full-screen figure is 3.02 Tbps × 4 pJ/bit; see D27 for the sensitivity); iDP-Light 0.5 pJ/bit. Static row: the display tile timing core adds Hot ≈ 0.5 mW or Deep ≈ 10 µW, so the whole static display path is about 1.7 mW Hot or 51 µW Deep.
+Assumptions: 1 pJ per subpixel drive, 6 drives per pixel; compose 0.5 pJ per op over 16 planes (worst case; a 2-plane game is 8× lower); electrical link 4 pJ/bit with VRV2 6:1 (so the 12.1 W full-screen figure is 3.02 Tbps × 4 pJ/bit; see D27 for the sensitivity); iDP-Light 0.5 pJ/bit. Static row: a static screen is Deep (coordinator ruling, follows V1). The display tile is power-cut (0 W), so the whole static display path is the panel's ≈ 41 µW (TCON Deep 40 µW + 0.94 µW hold). The Hot window (≈ 9.7 mW) applies only for a short time after input.
 
 | Scenario | Equivalent full-frame rate | Panel drive | Compose | Link, electrical | Link, iDP-Light (raw / VRV2) |
 |---|---|---|---|---|---|
-| Static desktop | 0 Hz | Hot ≈ 1.2 mW, Deep ≈ 40 µW, plus 0.94 µW hold keep-alive (panel standby, D14/D13) | 0 W | 0 W (parked) | 0 W / 0 W |
+| Static desktop (Deep) | 0 Hz | Panel ≈ 40 µW TCON + 0.94 µW hold; display tile power-cut, 0 W | 0 W | 0 W (off) | 0 W / 0 W |
 | Typing, cursor (0.5% at 120 Hz) | 0.6 Hz | 0.6 mW | 0.8 mW | 6 mW (×1) | 5 mW / 1 mW |
 | 24 Hz video in a 25% window | 6 Hz | 5.7 mW | 7.5 mW | 60 mW (×1) | 45 mW / 8 mW |
 | Scrolling page (60% at 240 Hz) | 144 Hz | 0.14 W | 0.18 W | 1.45 W (×16) | 1.09 W / 0.18 W |

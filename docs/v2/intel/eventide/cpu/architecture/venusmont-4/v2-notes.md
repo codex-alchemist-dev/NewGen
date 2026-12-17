@@ -656,3 +656,33 @@ E_abort ≈ (W_wasted cycles × ops per cycle × E_op) + (rollback log entries �
 2. E_op and E_log_write for the 04A SPE node. These are not in the node docs.
 3. The hub summary design (one entry per tile).
 4. The L3 change is consequential: it needs Francis's card before it is Kept.
+
+## PROPOSED: Swarm design point, final numbers (coordinator order, Dec 17 20:41 UTC)
+
+**Design point:** n = 32 addresses per task (the small fine-grained tasks the Swarm papers target; coordinator's choice). 4096-bit per-task filters. Target: false-positive rate ≤ 10⁻⁷ per check.
+
+### Filter form (hardware)
+- Optimal single-array Bloom at m = 4096, n = 32 needs k ≈ 89 hashes. That is not a hardware option.
+- Use the 8-way partitioned form, as in Swarm: 8 ways × 512 bits, one hash per way, n = 32 per way.
+- p = (1 − e^(−32/512))⁸ = **1.8 × 10⁻¹⁰** per filter.
+- Per check, over the in-flight filters in scope: tile (N = 256) **4.7 × 10⁻⁸**; chip-flat (N = 18,432) **3.4 × 10⁻⁶**. Both are at or under 10⁻⁷ for the tile scope, which is the hierarchical design.
+- Minimum for 10⁻⁷ per check (single-array formula, for reference): 1,443 bits tile-scope, 1,728 bits chip-scope. 4096 bits clears both.
+
+### Signature SRAM
+- Coordinator figure: about **4.6 MB** chip-wide. This matches 4,608 commit-queue entries (288 cores × 16) × two 4096-bit filters.
+- Mismatch to flag: at 64 tasks per core (18,432 tasks), two 4096-bit filters per task is about **18.9 MB**. The 4.6 MB figure holds only if signatures sit on the commit-queue entries, not on every in-flight task.
+- Both are stated. Which one applies is a coordinator call on where the filters live.
+
+### Abort energy (coordinator estimate, not sourced)
+- Wasted work: 1,000 instructions × 20 pJ = 20 nJ.
+- Rollback: 16 write lines × 64 B = 8,192 bits × 1 pJ/bit = 8.2 nJ.
+- **Total ≈ 28 nJ per abort** (the coordinator's "about 30 nJ").
+- The 1,000-instruction wasted-work count, 20 pJ/op and 1 pJ/bit are coordinator estimates, not sourced.
+
+### Hierarchy
+- Per-tile filters (256 tasks per tile, 4096-bit) first.
+- Hub summary: one entry per tile, checked only on a tile hit. Its size is still not sized.
+
+### Status
+- PROPOSED (signature, favoured by Francis, polish in progress).
+- The L3 directory change is consequential and stays flagged for Francis's card.

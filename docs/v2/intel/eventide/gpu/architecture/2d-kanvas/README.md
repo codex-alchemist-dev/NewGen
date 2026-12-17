@@ -17,6 +17,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-3-residency.md](round-3-residency.md) | Round 3: V1 Kache vs 16K residency, fallback route, ZAM-backed watts with damage tracking (script: round-3-calc.py) |
 | [round-4-full-redraw.md](round-4-full-redraw.md) | Round 4: full redraw at V1 16384×9600 and 96-bit (Puretone-sparse compression, tile skip, Kache) (script: round-4-calc.py) |
 | [round-5-colour-heavy.md](round-5-colour-heavy.md) | Round 5: colour-heavy case, levers L1–L3 priced, measurement plan for the compression ratio (script: round-5-calc.py) |
+| [round-6-2dkr-native.md](round-6-2dkr-native.md) | Round 6: measured Chromium frames, L5, strict worst without L4, 06E in V1, lineage, native primitives, why no 3D axis (scripts round-6-*.py, data in measure/) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

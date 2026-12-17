@@ -20,6 +20,8 @@ Every item was checked against the V1 source on main (paths in v1-framing.md), a
 | A11 | Channels | — | Display page: RGB + C + Y, "5-channel"; XCD-LED page: 6-primary RGBMCY | Affects K4 channel count. The Display page's "32-bit precision" per R, G and B also does not add up to its own 96-bit total. Recorded Dec 17. |
 | A12 | UI animation | Routing: Windows.UI.Composition → 2DKR | Druid page: "Windows animation effects", "UI compositing in light games" on Druid; Display page VR case: "Integrated powers desktop UI" | Not a conflict (HWTD rule): each unit runs this work whenever HWTD places it there. |
 
+| A13 | Which node | Every page: 2DKR on 14A-E | LPNPU page: "Running on the same LP Island as the LPE cores and 2DKR tile" (LP Island = 06E) | Q5 reopened (round 6 §4). |
+
 ## B. V1 against V2 decisions already made
 
 | # | V1 | V2 decision | Source |

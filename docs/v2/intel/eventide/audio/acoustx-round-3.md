@@ -20,7 +20,7 @@ The bridge (V1: "Atmos / DTS:X objects from the parametric domain", plus MPEG-H 
 | Dolby Atmos, home spatial coding | 16 elements | Wikipedia |
 | DTS:X | 32 | V1 Klangkerne |
 | MPEG-H 3D Audio, Main profile Level 5 | 128 core channels | Wikipedia |
-| Sony 360 Reality Audio | 10 / 16 / 24 by level | secondary source, to verify |
+| Sony 360 Reality Audio | 10 / 16 / 24 by level | Sony 360RA content creation guideline (verified round 4) |
 
 `acxCodecBridgeDesc.maxObjects` defaults to the target's limit; a title can ask for fewer. V1 check: same bridge; the count is stated.
 
@@ -40,8 +40,8 @@ Cost on Core 500: +23 µW on the reference scene, no added latency (Sonoral roun
 
 ## Open questions (round 3)
 
-- **Q8.** X17: should SOFA import be open to every title, or only to the first-party tier, as V1's photogrammetry is?
-- **Q9.** X18: is 128 objects per stream the right cap, given home Atmos codes to 16 elements?
+- **Q8. With Francis.** X17: should SOFA import be open to every title, or only to the first-party tier, as V1's photogrammetry is?
+- **Q9. With Francis.** X18: is 128 objects per stream the right cap, given home Atmos codes to 16 elements? Round 4 adds Sony's own precedent for it.
 
 ## Sources
 

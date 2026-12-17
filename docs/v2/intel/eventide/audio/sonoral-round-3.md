@@ -93,7 +93,7 @@ Other cases (Klangkerne round 6): Wi-Fi headset about **4–6 ms** physical, ≈
 | Dolby Atmos, Klangkerne V1 | "up to 7.1.4" | V1 Klangkerne |
 | DTS:X | 32 objects | V1 Klangkerne: "Object audio passthrough (up to 32 discrete audio objects)" |
 | MPEG-H 3D Audio, Main profile | Level 1–5: 8 / 16 / 32 / 64 / 128 core channels (24–64 loudspeakers) | Wikipedia, MPEG-H 3D Audio |
-| Sony 360 Reality Audio (MPEG-H) | Level 1 / 2 / 3: up to 10 / 16 / 24 objects | secondary source; verify against Sony's creation guideline |
+| Sony 360 Reality Audio (MPEG-H) | Level 1 / 2 / 3: up to 10 / 16 / 24 objects (640 / 1,024 / 1,536 kbps) | **verified** against Sony's 360 Reality Audio content creation guideline (round 4) |
 | **AcoustX codec bridge (proposed)** | **up to 128 objects per stream**, clustered (SoRT S6) down to each target's limit | — |
 | Sources upstream (SoRT S6) | 1,024 / 2,048 / 4,096 by tier | SoRT round 2 |
 
@@ -122,9 +122,9 @@ Reading: the proxy build, not the modal solve, is the longest bake stage on a si
 
 ## Open questions (round 3)
 
-- **Q8.** Fork paths: stay binaural (recommended) or Fork-to-Field in Timewarp mode?
-- **Q9.** Ask Klangkerne for a per-sample Hallraum low-latency profile to reach ≈0.6 ms wired?
-- **Q10.** C8 (118 mW vs a full-rate TE): which V1 figure gives way?
+- **Q8. Ruled (coordinator, Dec 17).** Fork paths stay binaural; Fork-to-Field is recorded as an option.
+- **Q9. Sent (coordinator, Dec 17).** Hallraum per-sample ask and the two bit-exact asks are with the Klangkerne thread.
+- **Q10. With Francis.** C8 (118 mW vs a full-rate TE): which V1 figure gives way?
 
 ## Sources
 

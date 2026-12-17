@@ -4,7 +4,7 @@ Working notes from the "Design Sonoral and AcoustX V2" thread (Dec 17 2026). Doc
 
 **Status: Proposed, round 1.** Nothing here is Kept. Francis decides. Hardware numbers come from the SoRT thread (`audio/sort/`, PR 476) and are cited, not re-derived. The SoRT thread owns the silicon; this file owns the pipeline that runs on it.
 
-Companion file: [acoustx.md](acoustx.md) (the open API Sonoral implements). Round 2: [sonoral-round-2.md](sonoral-round-2.md) (whole pipeline priced: 5.6 mW reference scene). Round 3: [sonoral-round-3.md](sonoral-round-3.md) (itemised power, Timewarp waterfall ≈1.3 ms wired, bake measured).
+Companion file: [acoustx.md](acoustx.md) (the open API Sonoral implements). Round 2: [sonoral-round-2.md](sonoral-round-2.md) (whole pipeline priced: 5.6 mW reference scene). Round 3: [sonoral-round-3.md](sonoral-round-3.md) (itemised power, Timewarp waterfall ≈1.3 ms wired, bake measured). Round 4: [sonoral-round-4.md](sonoral-round-4.md) (dispatch, X9 merge, compat path).
 
 ## 1. V1 framing (read Dec 17, full text of `Technology/Sonoral`)
 

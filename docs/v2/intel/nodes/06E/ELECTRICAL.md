@@ -174,7 +174,7 @@ Francis's card: "Add micro-voltage and micro-current steps to 06E's per-island r
 2. **Current budgets, about 10 mA per island,** allotted by HWTD.
 3. **Clock steps, about 1 MHz,** from a fractional-N digital PLL. Switching is glitch-free and takes zero stall cycles.
 
-**Purpose.** Each core sits just above its real Vmin, and HWTD gets a near-continuous power and performance dial. Lunar Lake's clock steps are the reference Francis gave; the coordinator's note gives its step as 16.67 MHz. That figure is not verified in this pass. [unverified]
+**Purpose.** Each core sits just above its real Vmin, and HWTD gets a near-continuous power and performance dial. Lunar Lake's clock steps are the reference Francis gave. Its P-core clock step is 16.67 MHz, Intel's published figure from the Lunar Lake launch (2024).
 
 **Cost.** Regulator control logic and the PLL's fractional divider. Nothing on the compute path. Area and power of the added control logic are not sized. [open]
 
@@ -189,9 +189,8 @@ Francis's card: "Add micro-voltage and micro-current steps to 06E's per-island r
 **Interaction with the Vmin Ladder and back-bias re-tune (§7c, RELIABILITY.md).** The Vmin Ladder steps are coarse (0.20, 0.25, 0.30 V). The micro-voltage steps trim inside each coarse step, so the island can sit just above its measured Vmin. Back-bias re-tune sets the long-term threshold. The micro steps are the fast trim on top of both. [design]
 
 **Open.**
-- The Lunar Lake 16.67 MHz figure is unverified.
 - The micro-voltage steps need a regulator that holds 1 to 2 mV resolution at 10 A/mm² (C2VR basis, §7b). Not checked against the C2VR paper.
-- Whether a voltage step of 1.5 mV stays above the regulator's own ripple is not computed.
+- Ripple: the step only pays off if worst-case droop and ripple shrink with it. Island ripple is held to about 2 mV peak or less by multiphase interleaving plus on-die decap. The fine DAC sets the mean, and the HWTD sensors close the loop on the real Vmin. The ripple budget is a design target, not yet measured. [design target]
 
 ## 8. Open items and what would close each
 

@@ -2,6 +2,9 @@
 
 Status: PROPOSED, docs only. Closes the round-2 open inputs that the merged V2 docs can answer. Sources: `memory/ZAM-V2-ROUND2.md` (PR 531), `FRANCIS-DECISIONS.md`, `nodes/04A/ELECTRICAL.md`, `caches/kache-kore/README.md`.
 
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §2 70B at about 2,500 / 4,900 tok/s is the TME-MK-off figure. The headline is now about 2,100 rated and about 3,540 stretch with memory encryption on (`ROUND8-Z4-RECONCILE.md` §1).
+
 ## 1. Energy per token, recomputed (coordinator check)
 
 Round 2 said 58 mJ per token. That was wrong: it added a 0.6 pJ/bit controller term on top of ZAM's per-bit figure, which already includes the base die and controller (ZAM round 2 §3). Corrected in ROUND2.md §1.

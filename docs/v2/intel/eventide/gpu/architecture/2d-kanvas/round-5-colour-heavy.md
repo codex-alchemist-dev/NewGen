@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 5: the colour-heavy case
 
+> **Headline (coordinator, Dec 17): "under 1 W in every desktop case".** Strict worst kept in the notes. Round 6 update: on measured frames the strict worst is 0.85 W with 1 GB of Kache (L2 + L5, no L4), replacing the 2.85 GB condition; the synthetic noise stress still needs ~2 GB (see round-6-2dkr-native.md §3).
+
 Status: **Proposed, awaiting Francis.** Script: `round-5-calc.py`.
 
 Case: V1's 16384×9600 at 60 Hz with 96-bit layers, colour-heavy (MCY 50% zero, 2.65:1), 2DKR holding 2.5 GB of Kache. Round 4 put this at **1.27 W**.

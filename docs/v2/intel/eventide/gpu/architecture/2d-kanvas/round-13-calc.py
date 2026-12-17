@@ -3,14 +3,14 @@ import math
 print("== 1. Shader warm, bottom-up (replaces the 3 uJ guess)")
 ISA_KB, STATE_KB, PJ_BIT = 8, 4, 1.0      # compositor/raster shader code + constants/descriptors per Xe core; L2->L1 refill incl. wires
 warm_core = (ISA_KB+STATE_KB)*1024*8*PJ_BIT*1e-12
-print(f"  per Xe core woken: {warm_core*1e9:.0f} nJ ; all 14 cores (D390): {14*warm_core*1e6:.2f} uJ  (range 0.5-3 uJ with 0.5-2 pJ/bit and 4-16 KB)")
+print(f"  per Xe core woken: {warm_core*1e9:.0f} nJ ; all 20 cores (V2 Druid, D10 Go wide): {20*warm_core*1e6:.2f} uJ  (range 0.5-3 uJ with 0.5-2 pJ/bit and 4-16 KB)")
 
 print("\n== 2. Vector burst vs power-cut Druid, with finer 2DKR gating during the burst")
 D_WAKE=0.5e-6; D_PJ=100e-12
 LEAK_PER_MM2=0.08/16          # 2DKR awake leakage 0.08 W over ~16 mm2 (1-core part)
 ACTIVE_MM2=1.2+2.45+0.9+0.35  # 1 vector engine + 1 Kanvas Core + front end + 1 layer pipe
 K_WAKE=20e-9
-shapes=[("icon 48 px",1810,5.3e-12,0.12e-6,1),("button 400x96",38400,4.4e-12,3.44e-6,1),("card 1200x800",960000,4.1e-12,94.4e-6,14),("full-screen 4K SVG",3840*2160,4.0e-12,821e-6,14)]
+shapes=[("icon 48 px",1810,5.3e-12,0.12e-6,1),("button 400x96",38400,4.4e-12,3.44e-6,1),("card 1200x800",960000,4.1e-12,94.4e-6,20),("full-screen 4K SVG",3840*2160,4.0e-12,821e-6,20)]
 print(f"  {'shape':20}{'Druid total uJ':>15}{'2DKR whole-tile leak':>22}{'ratio':>7}{'2DKR fine-gated':>17}{'leak part':>10}{'ratio':>7}")
 for n,px,pj,t,cores in shapes:
     d=D_WAKE+cores*warm_core+D_WAKE+px*D_PJ          # wake + warm + hold(~one wake) + dynamic
@@ -43,7 +43,7 @@ for ret,nm in [(5e-3,"old 5 mW"),(tot4*1e-3,"new")]:
 
 print("\n== 4. Page load > 10x")
 SCR=3840*2160; P=8
-druid={"fills+paths":3.3,"images":0.25,"text":0.1,"composition (4 layers)":18.8,"wake+warm 8x":8*(D_WAKE*2+14*warm_core)*1e3,"residual 3.7 mW x 1.5 s":5.55}
+druid={"fills+paths":3.3,"images":0.25,"text":0.1,"composition (4 layers)":18.8,"wake+warm 8x":8*(D_WAKE*2+20*warm_core)*1e3,"residual 3.7 mW x 1.5 s":5.55}
 k_now={"fills+paths":0.14,"images":0.015,"text":0.01,"composition (4 layers, 15 pJ)":1.99,"leakage while composing":1.06,"retained 5 mW x 1.5 s":7.5}
 k_new={"fills+paths":0.14,"images":0.015,"text":0.01,"composition (L5 5.6 pJ, L3 pre-flatten -> 2 layers)":0.74/2,"leakage, fine-gated (1 core active)":8*(SCR*0.5*2/10e9)*LEAK_PER_MM2*(2.45+0.9+2*0.35)*1e3,"retained 0.4 mW x 1.5 s":tot4*1.5}
 d_l3=dict(druid); d_l3["composition (4 layers)"]=18.8/2

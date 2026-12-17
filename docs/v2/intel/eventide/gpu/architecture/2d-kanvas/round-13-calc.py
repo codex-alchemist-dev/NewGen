@@ -1,4 +1,4 @@
-"""Round 13: speculative echo latency, Event Scan, retained power <= 1 mW, page load > 10x, vector burst leakage."""
+"""Round 13: predictive echo latency, Event Scan, retained power <= 1 mW, page load > 10x, vector burst leakage."""
 import math
 print("== 1. Shader warm, bottom-up (replaces the 3 uJ guess)")
 ISA_KB, STATE_KB, PJ_BIT = 8, 4, 1.0      # compositor/raster shader code + constants/descriptors per Xe core; L2->L1 refill incl. wires
@@ -59,7 +59,7 @@ print("\n== 5. Typing waterfalls at 1,000 Hz (us), with Display Event Scan (on-d
 EV=30   # Event Scan block update, 10-50 us
 wf={"app path, beam racing (round 12)":[("8 kHz poll",62.5),("input -> LPE",35),("app",150),("glyph",1),("commit",2),("lead",7.4),("beam to row",500)],
     "app path + Event Scan":[("8 kHz poll",62.5),("input -> LPE",35),("app",150),("glyph",1),("commit",2),("lead",7.4),("Event Scan block",EV)],
-    "speculative echo + Event Scan":[("8 kHz poll",62.5),("input -> 2DKR direct",35),("keymap + glyph from cache",1),("commit",2),("lead",7.4),("Event Scan block",EV)]}
+    "predictive echo + Event Scan":[("8 kHz poll",62.5),("input -> 2DKR direct",35),("keymap + glyph from cache",1),("commit",2),("lead",7.4),("Event Scan block",EV)]}
 for n,steps in wf.items():
     print(f"  {n:34} total {sum(v for _,v in steps):6.1f} us : "+" + ".join(f"{k} {v}" for k,v in steps))
 print("  Event Scan range 10-50 us -> echo total 118-158 us; app path 268-308 us")

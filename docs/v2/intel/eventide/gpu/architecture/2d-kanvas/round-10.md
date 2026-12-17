@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 10: vector rasteriser, glyph cache, multi-monitor, accessibility
 
+> **File status (round 18 audit, Dec 17):** Glyph-cache and vector-engine results still hold. Page-load energy is superseded: rounds 12–13 give 2DKR 1.06 mJ vs Druid 28.0 mJ, compositor only.
+
 Status: everything here is **Proposed**. Script: `round-10-calc.py`. Measurements: `measure/glyphs.js` (Playwright), `measure/glyphs.json.gz` (data), `measure/shape.py` (shaping timing).
 
 **V1 check.** V1 lists "gamma-correct sub-pixel anti-aliasing" and a blitter that does "blend, scale and composite". The Display tile has "6 Simultaneous Displays", and "Any GPU handles any display". V1 says nothing about how vector paths are rasterised, how the glyph cache works, how scheduling runs across several outputs, or accessibility. So (a)–(d) add detail to V1 lines and change no V1 purpose. (a) refines K2. (b) refines the round-7 glyph cache.

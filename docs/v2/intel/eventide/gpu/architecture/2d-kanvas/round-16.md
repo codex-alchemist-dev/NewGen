@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 16: the panel scrolls its own rows
 
+> **File status (round 18 audit, Dec 17):** §0 and §2 cover link and compositor only. §5 is the whole display path on Display's agreed drive basis (PR 643), and it is the current figure.
+
 All items are PROPOSED. Arithmetic: `round-16-calc.py` (run with `python3 -I`). Display inputs are taken from the Display tile README on v2-docs (plane blend at 5.6 pJ per pixel-plane: Display PR 624 confirmed D3's 0.5 pJ is blend-only, so 2DKR's 5.6 pJ is like-for-like):
 - panel drive: 1 pJ per subpixel drive, 6 per pixel (D1);
 - electrical panel link: 4 pJ/bit after coding (D27);

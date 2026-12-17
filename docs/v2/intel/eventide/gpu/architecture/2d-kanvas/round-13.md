@@ -1,8 +1,10 @@
-# 2D Kanvas V2 round 13: speculative echo, Event Scan, ≤ 1 mW retained, page load > 10×, burst leakage
+# 2D Kanvas V2 round 13: predictive echo, Event Scan, ≤ 1 mW retained, page load > 10×, burst leakage
+
+> **File status (round 18 audit, Dec 17):** Predictive echo misses are now 0 measured once context-sensitive pairs are flagged (round 14 §4). Office at 4K is 11× in round 17's model (13× here). Ratios in this file are compositor only.
 
 Status: everything here is **Proposed**. Scripts: `round-13-calc.py`, `round-13-echo.py` (HarfBuzz measurement).
 
-## 1. Speculative keystroke echo (app-side fast path)
+## 1. Predictive keystroke echo (app-side fast path)
 
 **How it works.**
 1. The OS text-input service (TSF on Windows, text-input on Wayland) registers the focused text field with 2DKR. It passes the caret position, the font run (font, size, colour), the line box, the clip rect, the field type and the active keyboard layout table.
@@ -58,7 +60,7 @@ Waterfalls (µs), with Event Scan block update taken as 30 (range 10–50):
 | **Total** | **758** | **288** (268–308) | **138** (118–158) |
 
 - **App path with Event Scan: about 0.29 ms**, which matches Display's 0.25 ms.
-- **Speculative echo with Event Scan: about 0.14 ms.** What's left is mostly the USB poll (62.5 µs) and the input path (35 µs).
+- **Predictive echo with Event Scan: about 0.14 ms.** What's left is mostly the USB poll (62.5 µs) and the input path (35 µs).
 
 **Panel requirements** (Display / XCD-LED):
 - **Event Scan:** a single band updated within 10–50 µs of request.

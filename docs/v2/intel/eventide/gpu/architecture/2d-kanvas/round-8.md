@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 8: V1 framing beside V2 claims, input-to-photon latency
 
+> **File status (round 18 audit, Dec 17):** The latency table still holds. Typing at 1,000 Hz is now 0.14 ms with predictive echo and Event Scan (rounds 13–14). Druid is power-cut whenever no 3D work is queued; its wake (under 1 µs) is in the 'Druid dark' note.
+
 Status: everything here is **Proposed**. Nothing is Kept until Francis decides. Script: `round-8-calc.py`.
 
 ## 1. V1 framing, quoted verbatim, beside each V2 claim
@@ -13,7 +15,7 @@ Rule for this table: V2 keeps every V1 identity line as written. Each V2 claim e
 | "<0.3ms Frame Latency — Desktop composition" (hero stat) | Composition runs inline with scan-out, 7–31 µs ahead of the beam (round 2). Chip-side input-to-photon added in §2. | Raises |
 | "Modernised Blitter Engine" · "direct descendant of the blitter hardware" (badge, pipeline section) | Blitter kept as the core. Lineage line corrected to the 8514/A (1987) and Amiga (1985), since the IBM PC/AT had no blitter (v1-conflicts R1). | Keeps, fixes a fact |
 | "Scanline-based 2D pipeline" · six stages CMD FETCH → DISPLAY OUT (pipeline section) | Same six stages. K1 skips unchanged tiles, K4 carries six channels end to end, K7 adds motion playback before RECT DISPATCH. | Adds detail |
-| "8 alpha-blend units" · "16 hardware layers" (spec table) | Per Kanvas Core: 8 blend units kept. 16 layer pipes kept; 4 of them (desktop, cursor, taskbar, notifications) can sit on the 06E LP Island under Q5. | Keeps, scales with cores |
+| "Alpha blend units: 8 parallel" · "16 hardware layers" (spec table) | Per Kanvas Core: 8 blend units kept. 16 layer pipes kept; 4 of them (desktop, cursor, taskbar, notifications) can sit on the 06E LP Island under Q5. | Keeps, scales with cores |
 | "Max resolution 8K60 per output" (spec table) | K6: 16K60, 8K240, 4K 1,000 Hz on X9-class parts; 8K120 / 4K 480 Hz on one-core parts. Matches the V1 Display tile's "16K@1200Hz" iDP. | Raises |
 | "Active power <1W (full desktop load)" · "Idle power <0.1W (static desktop)" (spec table) | Kept as the ceiling and floor. Desktop day: 0.68 Wh at 4K, 1.39 Wh at 16K; 0.28 / 0.87 Wh with the Q5 split (round 7). | Keeps, adds a day budget |
 | "Peak (all 16 layers, 8K, HDR) ~0.8W" (power table) | Strict worst at 16K and 96-bit: 0.85 W (1 GB Kache), 0.63 W (2 GB). | Extends to V1's 16K |

@@ -1,4 +1,4 @@
-"""Round 13: speculative keystroke echo, correctness measured with HarfBuzz.
+"""Round 13: predictive keystroke echo, correctness measured with HarfBuzz.
 For each typed character, 2DKR echoes a glyph at the caret before the app commits. We compare the echo with what
 the app would actually draw (full shaping of the line so far + the new character).
 Echo A (naive): glyph = cmap(char), pen = previous pen + previous advance (no kerning, no ligatures).

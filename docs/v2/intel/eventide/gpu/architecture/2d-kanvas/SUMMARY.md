@@ -1,12 +1,14 @@
-# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–17
+# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–18
 
-Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–17 (figures current as of round 17); details and scripts are in the round files.
+Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–18 (figures current as of the round 18 audit, Dec 17). Details and scripts are in the round files. Each round file now opens with a file-status line that says which of its figures still hold.
 
 **How to read the ratios.** Two kinds are given, and they are labelled.
 - **Compositor only:** the work the composing unit does (2DKR or Druid), plus its memory traffic and its wakes.
-- **System:** the same, plus the panel link and panel drive. These are identical whichever unit composes, so they shrink every ratio.
+- **System:** the same, plus the panel link and panel drive. These are identical whichever unit composes, so they shrink every ratio. Panel drive uses the basis agreed with Display (PR 643): 15 pJ per subpixel write × damaged pixels × 3 writes for SDR (6 for wide-gamut or HDR), so a 4K SDR frame costs 373 µJ.
 
 Rounds 1–15 quoted compositor-only ratios without saying so. Round 16 found this.
+
+**Name change (round 18).** "Speculative echo" from rounds 13–14 is now **predictive echo**, the same mechanism.
 
 ## 1. Identity (V1, unchanged)
 > "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt."
@@ -28,7 +30,7 @@ V2 keeps every V1 identity line and adds no shader, 3D ALU or Z-buffer. V2 makes
 | Desktop day (8 h), every unit gated per frame by HWTD | — | **0.046 Wh** at 4K, **0.83 Wh** at 16K. Druid cut and woken per frame (its own D15 figures): 0.43 / 7.69 Wh, **9.5× / 9.2× compositor only; 4.8× / 4.7× system** (electrical panel link + SDR drive on Display's PR 643 basis: 0.055 / 1.04 Wh, the same for every compositor). V1 2DKR: 0.95 / 17.3 Wh (20.7× compositor, 10.0× system at 4K) | round 17 (was 0.10 / 1.12 in round 12, before round 13's 0.26 mW retention and per-core gating) |
 | Scroll, per 4K screen at 1,000 Hz, whole display path (electrical link, SDR drive 373 µJ per frame) | — | **223 mJ** with the Panel Scroll Store, vs 423 mJ with Display planes, 433 mJ for 2DKR composing and 1,460 mJ for Druid composing (**6.5×**). Panel drive is most of it. The store gains 1.55× on Display's display-path basis (747 → 483 mW), 1.9× with the compositor counted, and 6.4× on link and compositor alone. At 120 Hz: 27 mJ. 2DKR's own share 0.35 mW | rounds 14–16, reconciled with Display PR 643 |
 | One hour of 4K video in a window | — | **17 mWh** vs Druid compose 81 mWh (4.9×, compositor only); 6.1 mWh with an MFX-to-Kache decode ring | round 14 |
-| Typing at 1,000 Hz, chip side | — | **0.14 ms** with speculative echo + Display Event Scan; 0.29 ms app path + Event Scan (Display's 0.25 ms is this path); 0.76 ms with beam racing alone. 2DKR's own share ~10 µs. See §7 | rounds 12–14 |
+| Typing at 1,000 Hz, chip side | — | **0.14 ms** with predictive echo + Display Event Scan; 0.29 ms app path + Event Scan (Display's 0.25 ms is this path); 0.76 ms with beam racing alone. 2DKR's own share ~10 µs. See §7 | rounds 12–14 |
 | Retained (always-on) power | — | **0.26 mW** (was ~5 mW): 06E 0.2 V retention + micro-core; office 4K 0.5 mW vs Druid 5.6 mW (**11×** compositor only, round 17; 13× in round 13) | rounds 13, 17 |
 | Area | ~4 mm² | 10.8 mm² V1-equivalent; ≈ 16 / 19 / 39 / 66 mm² for 1 / 2 / 8 / 16 Kanvas Cores | rounds 2–3 |
 
@@ -77,7 +79,7 @@ Compositor only. The panel link and drive add 0.055 / 1.04 Wh (electrical) or 0.
 |---|---|---|---|
 | Cached glyph blit (subpixel, up to 6 coverage samples) | 10 Gpx/s per core | < 10 µs per typed character | ~1.5 nJ per glyph |
 | New glyph raster | ~20 M glyphs/s per core | ~50 ns | ~2.3 nJ |
-| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px. Per burst against a power-cut Druid (wake, shader warm, hold, dynamic), with fine gating and Druid's measured shader warm (39 nJ/core, at least 4 cores): **29× icon, 17× button, 16× large** (round 13) |
+| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px. Per burst against a power-cut Druid (wake, shader warm, hold, dynamic), with fine gating and Druid's measured shader warm (39 nJ/core, at least 4 cores): **29× icon, 17× button, 16× large**, compositor only (round 13) |
 | Backdrop blur (K3) | 20 G quarter-px/s | 4K full screen 0.10 ms | ~6 pJ/px |
 | Scroll as offset (K7) | Strip only (round 15) | Next band | 2DKR's own 0.35 µJ per 4K frame. System per screen at 1,000 Hz: 37 mJ with the Panel Scroll Store, 236 mJ with Display planes only (rounds 15–16) |
 | Video-plane overlay | 16K60 video = 1 layer pipe | Flip-metered | ~3 pJ/px |
@@ -90,10 +92,10 @@ Compositor only. The panel link and drive add 0.055 / 1.04 Wh (electrical) or 0.
 - **Multi-monitor.** 4K240 + 8K120 + 4K60 on independent scan clocks, EDF with cores partitioned per output. Full-redraw worst = 4 cores; typical = 1 core. Lead FIFOs (2.95 MB) fit the 16K budget.
 - **Accessibility.** Zoom 0.5 mW typical (text re-rasterised sharp). Lens magnifier 1.7 mW. Colour filters, invert, greyscale, high contrast, large cursor and reduced motion add 0.
 - **Vector engines (round 11).** 1.2 mm² each. One engine runs a 4K240 full-screen vector redraw at 20% of the frame, but 16K60 at 94%. So: 1 engine on 1–2-core parts, 2 on 16K parts, 4 on X9 (4.8 mm², 7% of the tile).
-- **Page load, first byte to final pixel (rounds 11–12).** Display work only, 13 measured pages, every unit gated per paint: **2DKR 1.06 mJ vs Druid 28.0 mJ (26×; 18× if Druid also gets L3)** after round 13's retention, per-core gating and L5 + L3; round 12 had 10.7 mJ (2.6×). Dynamic work alone: 2.15 vs 22.5 mJ (10×). The 2DKR retained part (0.26 mW) over the 1.5 s load is 0.39 mJ of its total.
-- **Video in a window (round 14).** One hour of 4K60 YouTube in a 2560 × 1440 window, zero-copy video plane: **17 mWh vs Druid compose 81 mWh (4.9×)**, and 1.8× against Druid plus Display-plane overlay (MPO). With MFX decoding into a Kache ring: **6.1 mWh, 11.5× vs Druid, 3.2× vs MPO**.
+- **Page load, first byte to final pixel (rounds 11–12).** Display work only, 13 measured pages, every unit gated per paint: **2DKR 1.06 mJ vs Druid 28.0 mJ (26× compositor only; 18× if Druid also gets L3)** after round 13's retention, per-core gating and L5 + L3; round 12 had 10.7 mJ (2.6×). Dynamic work alone: 2.15 vs 22.5 mJ (10×). The 2DKR retained part (0.26 mW) over the 1.5 s load is 0.39 mJ of its total.
+- **Video in a window (round 14).** One hour of 4K60 YouTube in a 2560 × 1440 window, zero-copy video plane: **17 mWh vs Druid compose 81 mWh (4.9× compositor only)**, and 1.8× against Druid plus Display-plane overlay (MPO). With MFX decoding into a Kache ring: **6.1 mWh, 11.5× vs Druid, 3.2× vs MPO**.
 - **Scrolling (round 14).** Per 4K screen scrolled: **80 mJ at 1,000 Hz, 9.6 mJ at 120 Hz**, 14× under Druid (compositor only; 3.4× on the whole display path with SDR drive, round 16 §5). Every pixel moves, so the whole screen is recomposed each frame; this corrects round 6's 0.9 mW strip-only figure. A 4K 1,000 Hz scroll fills one Kanvas Core.
-- **Window animations (round 14).** Exposé with 8 windows: 71 mJ at 1,000 Hz, 9.0 mJ at 120 Hz (10–11×). Window snap: 40 / 4.9 mJ (12×). Animation curves run in hardware (K7).
+- **Window animations (round 14).** Exposé with 8 windows: 71 mJ at 1,000 Hz, 9.0 mJ at 120 Hz (10–11× compositor only). Window snap: 40 / 4.9 mJ (12× compositor only). Animation curves run in hardware (K7).
 - **Scroll and window animation as Display planes (round 15).** 2DKR keeps the scrolled layer as a tall Kache surface; Display reads it at a moving origin per band, so 2DKR only rasterises the revealed strip: **0.35 mW of its own at 1,000 Hz** (round 6's strip figure is right for 2DKR's share). The system still reads and sends every pixel: per 4K screen scrolled at 1,000 Hz **44.8 mJ** (5:1) or **10.1 mJ** at the measured 52.7:1, vs round 14's 80. Exposé 37.9 / 8.3 mJ, Snap 27.1 / 5.5 mJ. On the like-for-like 5.6 pJ blend (X7 settled, Display PR 624) the plane path alone gains 1.0–1.9×; the 0.5 pJ figures above are blend-only. With planes, Druid + plane is within 1.0–1.8× of 2DKR + plane on scroll. Block Max sideband for Display accepted (X8): 64 KB per 16K plane from codec metadata.
 - **Panel Scroll Store (round 16).** First a correction: the panel link and panel drive were never in 2DKR's figures. They are the same in every path, so ratios quoted without them are compositor-only. The fix: the TCON keeps a coded scroll store and drives rows from a moving origin (VGA/Amiga hardware-scroll lineage), so only the strip and override blocks for overlays cross the link (12× less traffic). Link and compositor per 4K screen at 1,000 Hz: 37 vs 236 mJ (6.4×). Whole display path on Display's agreed drive basis (PR 643, 15 pJ × 3 writes SDR): **223 vs 423 mJ (1.9×; Display's own display-path figure 1.55×)**. Scrolling is drive-bound, so the remaining lever is the rate HWTD picks (K8; 27 mJ per screen at 120 Hz). Shifting rows inside the IGZO pixels is rejected (analog copies drift; readback costs as much as the link). SRAM-in-pixel phones can shift in-pixel (7.8 µJ per frame).
 
@@ -111,7 +113,7 @@ Compositor only. The panel link and drive add 0.055 / 1.04 Wh (electrical) or 0.
 
 | Path | What happens | Mean | Where |
 |---|---|---|---|
-| **Speculative echo + Display Event Scan** | 2DKR draws the predicted glyph; Event Scan sends that one band at once | **0.14** | round 13 |
+| **Predictive echo + Display Event Scan** | 2DKR draws the predicted glyph; Event Scan sends that one band at once | **0.14** | round 13 |
 | Echo, Inter-style fonts (26% of keys flagged, wait for the app) | Mix of the two rows | 0.18 | round 14 |
 | **App path + Display Event Scan** | App commits the glyph (fast path); Event Scan sends the band | **0.29** | rounds 13–14, Display D25 |
 | Beam racing only, no Event Scan | Wait for the beam to reach the row (T/2) | 0.76 | round 12 |

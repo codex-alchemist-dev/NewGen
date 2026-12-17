@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 15: scrolling and window animation as Display planes, and the Block Max sideband
 
+> **File status (round 18 audit, Dec 17):** Use the 5.6 pJ rows: Display confirmed its 0.5 pJ is blend-only (round 16 §4). Whole display path: round 16 §5.
+
 All items are PROPOSED. Arithmetic: `round-15-calc.py` (run with `python3 -I`). Unit models are round 14's. New inputs are Display's plane cores (Display D3, D23: 0.5 pJ per pixel-plane blend, 1.0 T blends/s, about 0.8 mm²) and its plane fences (D40: 16 planes per output × 6 outputs = 96 fence slots).
 
 **V1 framing kept.** V1 gives 2DKR "independently scrollable" layers. In this round 2DKR still owns each scrolled layer: it rasterises it, keeps it in Kache, and owns its motion curve (K7). What changes is where the layer is read out. The Display tile reads it as a plane at scan-out, at a moving origin, so 2DKR does not recompose the screen each frame. The point of the tile does not change.
@@ -27,7 +29,7 @@ Setup: 4K, 4,320 px/s, page layer plus ~20% chrome, per screen scrolled (2,160 p
 
 **What this shows.**
 - **Round 6's strip-only figure is now right for 2DKR's own power.** 2DKR spends 0.35 mW scrolling at 1,000 Hz, against round 6's 0.9 mW. The rasterising load is 16.6 Mpx/s, 0.17% of one Kanvas Core; even a hard 50,000 px/s fling is 1.9%. The surface never runs out (no checkerboarding).
-- **The system still moves every pixel.** Every panel pixel changes value, so the plane read from Kache, the link and the panel drive still cover the whole screen each frame. The panel drive (Display D1, 6 pJ/px) is 50 µJ per 4K frame in every path and is not in the table.
+- **The system still moves every pixel.** Every panel pixel changes value, so the plane read from Kache, the link and the panel drive still cover the whole screen each frame. The panel drive is the same in every path and is not in the table (373 µJ per 4K SDR frame on Display's agreed basis, PR 643; this line first used the retired 1 pJ figure).
 - **The biggest lever is compression, not planes.** The plane read is most of what remains. At the measured 52.7:1, the plane path is 4.5× under round 14 at 1,000 Hz.
 - **Honest consequence: on scroll, 2DKR and Druid end up close.** Once Display reads the plane, the compositor's work mostly disappears, whichever unit it is. Druid + plane is 1.0–1.8× above 2DKR + plane (most at 120 Hz with good compression, where Druid's strip rasterising and wakes show). Round 14's 14× holds only against Druid composing the screen. The plane path is better for the whole chip. 2DKR's advantage on scroll is its rasterising and its cheap wake.
 

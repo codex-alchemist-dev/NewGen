@@ -106,3 +106,5 @@ Case E needs 210 mW ÷ 26 pJ ≈ **8.1–8.2 G steps/s** per die. V1's "22 steps
 1. **The 80 / 19 / 1% hit rates (L0 / S5 / bLLC) are assumptions.** They need a locality trace of acoustic BLAS traversal on real scenes, with and without coherence sorting. Every × figure with S5 depends on them.
 2. A lane's step costs ~6 pJ of logic at ~0.25–0.30 V (estimate, not synthesized).
 3. Box testers on 8-bit quantized boxes stay conservative (no missed hits); the HPG 2016 method shows this is possible.
+
+**Node check (Dec 17).** V1 puts the SoRT die on **Intel 04A** in every place it names a node: the Klangkerne page ("7.2 mm² SoRT die · Intel 04A"), the Sonoral badge ("Intel 04A · 7.2 mm²"), `tile-catalog.js` (`node: "Intel 04A"`) and the SKU generator ("Process Node: Intel 04A"). The Klangkerne base die is 14A-E. So §7's 04A voltage floor (0.25 V, Vmin Ladder 0.25/0.30/0.35 V) and density (85× logic, 12.3× SRAM vs Intel 22 nm) are the right ones. No change.

@@ -178,28 +178,32 @@ V1 change: none. It extends the approved sensing mesh.
 
 ## 3a. Derived inputs for P2 and P3 (follow-up, Dec 17)
 
-Labelled DERIVED: built from numbers already in v2-docs or from the coordinator's relay. Nothing here is measured.
+Labelled DERIVED or COORDINATOR ESTIMATE. Nothing here is measured.
 
-Inputs found:
-- Cluster leakage at 04A (`cpu/architecture/sunset-cove/v2-notes.md`, decode-cluster table, coordinator estimate): arrays about 1.4 mW, cluster total about 4 mW.
-- Chip idle budget: "every chip idles below 1 W" (Francis, Dec 16).
-- Druid PPW leakage share 20–30% (coordinator relay). Not in v2-docs; Druid's notes are on its own thread branch.
-- 04A full wake step 30 A (`nodes/04A/ELECTRICAL.md`). 06E Ioff 0.88 pA/µm at 0.25 V, 25 °C (`nodes/06E/ELECTRICAL.md` §3).
-- Missing from every doc: tile rail capacitance, refill energy per bit, and active dynamic energy per frame.
+### P3: E_cycle and break-even
 
-**P3 derived leakage saving per compute tile.** Upper bound: the 1 W idle budget over roughly 20 power domains on X9 gives about 50 mW per domain (DERIVED, loose). Leakage share 20–30% gives P_saved = 10–15 mW per compute tile (DERIVED).
+Coordinator estimate (relayed Dec 17, 21:03Z): rail charge C·V², with about 5 µF per core of deep-trench capacitance plus about 10 µF uncore per tile, at about 0.4 V, which gives about 4.8 µJ for a 4-core tile. Refill 1–5 µJ, so E_cycle 6–10 µJ.
 
-**P3 break-even, table.** t_be = E_cycle / P_saved:
+Two corrections from checking v2-docs:
+- The 5 µF per core is not in the repo. `nodes/04A/ELECTRICAL.md` (line 214) computes 2 µF per core, for a 10 A burst at 1 ns response. That is a burst-decoupling figure, not a whole-rail figure. This section uses 2 µF.
+- A compute tile is not 4 cores. `tiles_x9.json` lists 8 UHP cores, 6 DP cores and 72 SPE cores (8 clusters of 9). The power-gate domains are 8 UHP + 6 DP + 8 SPE clusters = 22 per tile.
+
+Corrected DERIVED figure: 22 domains × 2 µF = 44 µF, plus 10 µF uncore = 54 µF at 0.4 V. C·V² = 54 µF × 0.16 V² = 8.6 µJ. Refill 1–5 µJ. E_cycle = 9.6–13.6 µJ.
+
+Break-even t_be = E_cycle / P_saved, with P_saved 10–15 mW (DERIVED earlier, loose):
 
 | E_cycle (µJ) | t_be at 10 mW (ms) | t_be at 15 mW (ms) |
 |---|---|---|
-| 10 | 1.0 | 0.7 |
-| 50 | 5.0 | 3.3 |
-| 100 | 10.0 | 6.7 |
+| 9.6 | 1.0 | 0.6 |
+| 13.6 | 1.4 | 0.9 |
 
-E_cycle is the one input still missing. It needs the tile rail capacitance from the node team, plus the cache-refill energy. Until then the gate's threshold is a table, not a number. The earlier example (50 µJ, 20 mW, 2.5 ms) is superseded by this table.
+Coordinator's own figures (4-core tile, 5 µF per core) give 0.4–1.0 ms. Both sets fall under 1.5 ms. The gate's threshold is about 1 ms. Still open: the rail capacitance per domain from the node team, since the 2 µF is a burst figure.
 
-**P2 derived leakage cost of stretching.** A paced frame runs 4.5 ms longer (7.5 ms against 3.0 ms). Extra leakage per cluster is 4 mW × 4.5 ms = 18 µJ per frame. Pacing saves energy only if the dynamic saving per frame is larger than 18 µJ per cluster. The active dynamic energy per frame is missing from the docs, so the break-even is not closed.
+### P2: per-frame energy
+
+Coordinator estimate: a core at about 5 W for a 3 ms frame uses about 15 mJ of dynamic energy. Pacing saves 60–84% of that, which is 9–12.6 mJ. The 5 W figure is not in v2-docs.
+
+Leakage cost of stretching: a 04A decode cluster leaks about 4 mW (Sunset Cove table). Over the extra 4.5 ms that is about 18 µJ per cluster. The saving is about 500× that. The conclusion holds for any core drawing more than about 10 mW of dynamic power, so it does not hinge on the 5 W figure. The limit in section 3 still applies: UI, video and capped non-interactive content only.
 
 ## 4. Overlaps and what this thread does not re-propose
 
@@ -215,5 +219,5 @@ E_cycle is the one input still missing. It needs the tile rail capacitance from 
 
 - Wait for rulings on C1–C4 and Q1–Q4.
 - Atom is sized (section 3, P1).
-- P2 and P3 now use DERIVED leakage (section 3a). E_cycle (tile rail capacitance and refill energy) and the active dynamic energy per frame are still missing. Ask the node team for the first; measure or model the second.
+- P2 and P3 now use DERIVED and coordinator-estimate inputs (section 3a). The per-domain rail capacitance still needs the node team. The 5 W per core for P2 is unsourced.
 - P4's island count is now sized at 108 CPU islands. Add GPU, memory and I/O islands once their gating granularity is fixed.

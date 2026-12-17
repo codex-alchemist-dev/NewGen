@@ -110,10 +110,28 @@ Result, inside the budget: option A ≤30 µs covers all HID. Option B ≤40 µs
 
 Options (PROPOSED, for round 2):
 - A. Interrupt-driven input: a device raises a doorbell and the IO tile reads the packet at once. Removes the 125 µs wait. EST total ≤30 µs.
-- B. Direct pen and touch input over SPI or I2C into the IO tile GPIO. EST total ≤40 µs.
+- B. Direct keyboard, touchpad, pen and touch input over SPI or I3C into the IO tile. EST total ≤40 µs. Correction (round 3): plain I2C does not fit. A 16-byte report at 1 MHz Fast-mode Plus takes about 165 µs on the bus (CALC: 18 bytes × 9 bits). SPI at 20 MHz takes 6.4 µs and I3C SDR at 12.5 MHz about 13 µs (CALC). If the bus transfer counts inside the budget, only SPI and I3C fit.
 - C. Keep polled USB HID inside the tile. Not feasible: the host poll-to-tile step would sit inside the budget. Superseded by the ruling.
+
+#### X3b. Key events to an LPE core within 30–40 µs (PROPOSED; 2D Kanvas round 12 need)
+The same report fans out to two places at once: 2DKR (budget above) and the LPE core running the app, on the 06E LP Island. Budget runs from IO tile receipt to the app's handler on the LPE core.
+
+| Stage | Budget | Basis |
+|---|---|---|
+| Tile arbitration (Need Technologies v2) | ≤0.1 µs | IO-2 (CALC) |
+| Report decode and fan-out (one copy to 2DKR, one to the LP Island) | ≤1 µs | EST |
+| On-package hop to the LP Island | ≤1 µs | as the 2DKR row above |
+| HWTD picks the target LPE core | ≤0.1 µs | V1 HWTD "sub-100ns" decisions |
+| Interrupt delivery straight to the app (user-level interrupt; Intel UINTR is the precedent, not re-read here) | ≤2 µs | EST |
+| LPE core wake, if gated: the LP Island stays powered (V1: "the last domain to power down"); the core leaves its clock and power gate (V1 06E: "Clockgate + power gate in <1ns") and restores state | ≤10 µs | EST |
+| Event written to the app's ring buffer and handler runs | ≤5 µs | EST |
+| **Total, core gated** | **≈19 µs** | CALC sum |
+| **Total, core awake** | **≈9 µs** | CALC sum |
+
+Result: both cases fit 30–40 µs with at least 11 µs of margin. The fan-out adds nothing to the 2DKR path, since both copies leave the tile in the same cycle.
+Must come true: HWTD keeps at least one LPE core able to take the interrupt while a 2DKR-input app runs (it may be gated, as costed above). Bus transfer for option B follows the SPI/I3C note above.
 
 Open: which devices carry the 0.1 ms requirement, and whether 2DKR needs it for keyboard as well as pen. Needs Francis (the 2DKR requirement and any new input path).
 
 ## 4. Francis morning list (coordinator ruling, Dec 17)
-Conflicts 1, 2, 3, 5, 6, 10, 11, 12 and questions a, b, c, e, f, g go on Francis's morning list. IO-7 (2DKR input) is added for round 2. Not settled in this thread.
+Conflicts 1, 2, 3, 5, 6, 10, 11, 12 and questions a, b, c, e, f, g go on Francis's morning list. IO-7 (2DKR input) is added for round 2, with X3b (LPE core path) and the I2C correction. Not settled in this thread.

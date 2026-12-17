@@ -85,7 +85,7 @@ Approved on Francis's card (Dec 17, "Yes, approve all"; the card read: "All ~70 
 
 **X3. Store-set memory dependence prediction.** Loads wait only on the stores they are known to depend on. Precedent: Chrysos and Emer, ISCA 1998. **Cost:** two predictor tables, and lookup timing at 10 GHz (check needed).
 
-**X4. TAGE-family direction predictor, replacing the hybrid.** V1 reads "indirect + cond. hybrid", so this replaces that predictor. Precedent: the TAGE family, which won the branch prediction championship track. **Cost:** tagged table storage and lookup energy. Lookup must fit the fetch loop in cycles at 10 GHz.
+**X4. TAGE-family direction predictor, replacing the hybrid. HELD as PROPOSED (Francis, Dec 17: consequential, so a card is raised before approval).** V1 reads "indirect + cond. hybrid", so this replaces that predictor. Precedent: the TAGE family, which won the branch prediction championship track. **Cost:** tagged table storage and lookup energy. Lookup must fit the fetch loop in cycles at 10 GHz.
 
 **X5. Perceptron predictor on penumbra only.** Hard branches, which HWTD classifies, go to a perceptron predictor. Precedent: Jimenez and Lin, HPCA 2001. **Cost:** adder-tree power, paid only on penumbra.
 

@@ -216,3 +216,7 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 ## Dec 17 2026 18:53 UTC: Arctic Wolf proposed items moved to KEPT (Francis chat message, relayed by coordinator)
 
 - **Francis: "🤔 idk what you're talking about. As far as I can tell, I already approved everything there."** Read as approval of every proposed Arctic Wolf item: P1–P4, B1, B2, P7, P8, X1–X7. Recorded as KEPT in cpu/architecture/darkmont/v2-notes.md. The message does not name the items; the coordinator has the record. X8 (SMT) stays DECLINED. Nothing here is locked (Dec 16 21:08 UTC).
+
+## Dec 17 2026 18:54 UTC: card "Mark every listed core technology as approved in the notes?" answered "Yes, approve all" (Francis, relayed by coordinator)
+
+- **Card: "You'd like every Eventide core's technology roster settled. All ~70 items move to Kept. Declined ones stay out."** Francis chose "Yes, approve all", with the note "Unless ofc you deem any of them consequential or massive, which then, yeah send cards." Applied to Arctic Wolf (LPE): every still-proposed item is KEPT (see the Dec 17 18:53 UTC entry). DECLINED stays out (X8, no SMT). Nothing in this batch was judged consequential or massive: all items are docs and estimates, so no extra card was sent. Nothing is locked.

@@ -34,6 +34,6 @@ Figures marked **to size** have no sourced number yet. Figures marked **preceden
 2. Resolved (coordinator): memory tagging shows both figures, with the ECC-shared option as the default.
 3. LLM context engine: the earlier figure of 289 to 1,240 tok/s (research C1) is superseded by round 18: 2.05× against the kept XMX5 paged FP4 KV path (732 to 1,500 tok/s, 8B at 128k). Full-KV-in-Kache only wins if Kache reaches about 24 TB/s, and no V1 page gives a Kache bandwidth. Pitch 8 is written on the corrected figure.
 4. Resolved (coordinator): state both. The 5 W all-office-work figure is Francis's target; the 2.8 to 4.3× ledger is the current figure, and the low end is still short.
-5. Xe-sync: the name is proposed here. It is not in V1 or in any V2 note. Francis to confirm the name before any page copy.
+5. Resolved (coordinator): Xe-sync is Francis's own name. Kept.
 
 Pitch documents: [PITCHES.md](PITCHES.md)

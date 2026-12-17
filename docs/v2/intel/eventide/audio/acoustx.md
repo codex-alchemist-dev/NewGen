@@ -4,7 +4,7 @@ Working notes from the "Design Sonoral and AcoustX V2" thread (Dec 17 2026). Doc
 
 **Status: Proposed, round 1.** Nothing here is Kept. Francis decides. V1 is spec v1.2; everything below is a draft for v1.3, and every V1 call and header name stays valid.
 
-Companion file: [sonoral.md](sonoral.md) (the pipeline that implements this API). Round 2: [acoustx-round-2.md](acoustx-round-2.md) (X9–X16). Round 3: [acoustx-round-3.md](acoustx-round-3.md) (X17–X20). Round 4: [acoustx-round-4.md](acoustx-round-4.md) (X21–X24). Round 5: [acoustx-round-5.md](acoustx-round-5.md) (X25–X27).
+**Figure sheet:** [FIGURES.md](FIGURES.md). Companion file: [sonoral.md](sonoral.md) (the pipeline that implements this API). Round 2: [acoustx-round-2.md](acoustx-round-2.md) (X9–X16). Round 3: [acoustx-round-3.md](acoustx-round-3.md) (X17–X20). Round 4: [acoustx-round-4.md](acoustx-round-4.md) (X21–X24). Round 5: [acoustx-round-5.md](acoustx-round-5.md) (X25–X27).
 
 ## 1. V1 framing (read Dec 17, full text of `Technology/AcoustX`)
 

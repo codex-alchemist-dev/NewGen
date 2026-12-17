@@ -148,7 +148,7 @@ The first three columns are V1's and stay as V1 measured them.
 
 - **Q5. Answered (coordinator, Dec 17).** Relayed; Klangkerne answered with K16 (HOA rotation ~0.3 mW).
 - **Q6. Answered (coordinator, Dec 17).** Race stays opt-in, matching V1's opt-in short block.
-- **Q7.** Listener slots 4 per die: enough for split-screen and multi-user, or push to 8 (another 640 KB per die)?
+- **Q7.** Listener slots 4 per die: enough for split-screen and multi-user, or push to 8 (another 640 KB per die, ~0.05 mm²)? Klangkerne (Dec 17): it does not limit this; each extra listener costs it about 2.6 mW (≈10 mW at 4, ≈21 mW at 8). With Francis.
 
 ## Sources
 

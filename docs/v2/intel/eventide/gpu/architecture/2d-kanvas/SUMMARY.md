@@ -8,7 +8,7 @@ Status: **everything here is Proposed.** Nothing is Kept until Francis decides. 
 
 Rounds 1–15 quoted compositor-only ratios without saying so. Round 16 found this.
 
-**Name change (round 18).** "Speculative echo" from rounds 13–14 is now **predictive echo**, the same mechanism.
+**Name options.** "Speculative echo" is the technique name in these docs. Display-facing name options for Francis: "instant echo" (already on his list) and "predictive echo".
 
 ## 1. Identity (V1, unchanged)
 > "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt."
@@ -30,7 +30,7 @@ V2 keeps every V1 identity line and adds no shader, 3D ALU or Z-buffer. V2 makes
 | Desktop day (8 h), every unit gated per frame by HWTD | — | **0.046 Wh** at 4K, **0.83 Wh** at 16K. Druid cut and woken per frame (its own D15 figures): 0.43 / 7.69 Wh, **9.5× / 9.2× compositor only; 4.8× / 4.7× system** (electrical panel link + SDR drive on Display's PR 643 basis: 0.055 / 1.04 Wh, the same for every compositor). V1 2DKR: 0.95 / 17.3 Wh (20.7× compositor, 10.0× system at 4K) | round 17 (was 0.10 / 1.12 in round 12, before round 13's 0.26 mW retention and per-core gating) |
 | Scroll, per 4K screen at 1,000 Hz, whole display path (electrical link, SDR drive 373 µJ per frame) | — | **223 mJ** with the Panel Scroll Store, vs 423 mJ with Display planes, 433 mJ for 2DKR composing and 1,460 mJ for Druid composing (**6.5×**). Panel drive is most of it. The store gains 1.55× on Display's display-path basis (747 → 483 mW), 1.9× with the compositor counted, and 6.4× on link and compositor alone. At 120 Hz: 27 mJ. 2DKR's own share 0.35 mW | rounds 14–16, reconciled with Display PR 643 |
 | One hour of 4K video in a window | — | **17 mWh** vs Druid compose 81 mWh (4.9×, compositor only); 6.1 mWh with an MFX-to-Kache decode ring | round 14 |
-| Typing at 1,000 Hz, chip side | — | **0.14 ms** with predictive echo + Display Event Scan; 0.29 ms app path + Event Scan (Display's 0.25 ms is this path); 0.76 ms with beam racing alone. 2DKR's own share ~10 µs. See §7 | rounds 12–14 |
+| Typing at 1,000 Hz, chip side | — | **0.14 ms** with speculative echo + Display Event Scan; 0.29 ms app path + Event Scan (Display's 0.25 ms is this path); 0.76 ms with beam racing alone. 2DKR's own share ~10 µs. See §7 | rounds 12–14 |
 | Retained (always-on) power | — | **0.26 mW** (was ~5 mW): 06E 0.2 V retention + micro-core; office 4K 0.5 mW vs Druid 5.6 mW (**11×** compositor only, round 17; 13× in round 13) | rounds 13, 17 |
 | Area | ~4 mm² | 10.8 mm² V1-equivalent; ≈ 16 / 19 / 39 / 66 mm² for 1 / 2 / 8 / 16 Kanvas Cores | rounds 2–3 |
 
@@ -113,7 +113,7 @@ Compositor only. The panel link and drive add 0.055 / 1.04 Wh (electrical) or 0.
 
 | Path | What happens | Mean | Where |
 |---|---|---|---|
-| **Predictive echo + Display Event Scan** | 2DKR draws the predicted glyph; Event Scan sends that one band at once | **0.14** | round 13 |
+| **Speculative echo + Display Event Scan** | 2DKR draws the predicted glyph; Event Scan sends that one band at once | **0.14** | round 13 |
 | Echo, Inter-style fonts (26% of keys flagged, wait for the app) | Mix of the two rows | 0.18 | round 14 |
 | **App path + Display Event Scan** | App commits the glyph (fast path); Event Scan sends the band | **0.29** | rounds 13–14, Display D25 |
 | Beam racing only, no Event Scan | Wait for the beam to reach the row (T/2) | 0.76 | round 12 |

@@ -1,6 +1,6 @@
 # 2D Kanvas V2 round 8: V1 framing beside V2 claims, input-to-photon latency
 
-> **File status (round 18 audit, Dec 17):** The latency table still holds. Typing at 1,000 Hz is now 0.14 ms with predictive echo and Event Scan (rounds 13–14). Druid is power-cut whenever no 3D work is queued; its wake (under 1 µs) is in the 'Druid dark' note.
+> **File status (round 18 audit, Dec 17):** The latency table still holds. Typing at 1,000 Hz is now 0.14 ms with speculative echo and Event Scan (rounds 13–14). Druid is power-cut whenever no 3D work is queued; its wake (under 1 µs) is in the 'Druid dark' note.
 
 Status: everything here is **Proposed**. Nothing is Kept until Francis decides. Script: `round-8-calc.py`.
 

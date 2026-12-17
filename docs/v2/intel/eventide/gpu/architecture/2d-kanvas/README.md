@@ -28,12 +28,12 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-10.md](round-10.md) | Round 10: sparse-strip vector rasteriser, measured glyph-cache hit rates + shaping cost, 3-panel scheduling, accessibility as scaler/LUT ops (script: round-10-calc.py, data measure/glyphs.json.gz) |
 | [round-11.md](round-11.md) | Round 11: vector engines 1/2/4 vs area; browser page-load display energy, first byte to final pixel, vs Druid (script: round-11-calc.py) |
 | [round-12.md](round-12.md) | Round 12: fair baselines (Druid cut per frame, V1 2DKR, every unit gated by HWTD); desktop day and page load redone; sub-1 ms typing waterfall at 1,000 Hz (script: round-12-calc.py) |
-| [round-13.md](round-13.md) | Round 13: predictive echo (measured 98–99.8% right), Event Scan/D25 typing 0.14 ms, retained 0.26 mW, page load 26×, burst gating 16× (scripts round-13-*.py) |
+| [round-13.md](round-13.md) | Round 13: speculative echo (measured 98–99.8% right), Event Scan/D25 typing 0.14 ms, retained 0.26 mW, page load 26×, burst gating 16× (scripts round-13-*.py) |
 | [round-14.md](round-14.md) | Round 14: hour of 4K YouTube in a window (zero-copy video plane, vs Druid and MPO, Kache decode ring), scroll energy per screen at 1,000 Hz (corrects round 6), Exposé and snap animations, echo correctness at 240 Hz (flagged pairs: 0 errors measured), glyph-miss service vs frame budget, 0.26 mW retention derivation (scripts: round-14-calc.py, round-14-echo-flags.py) |
 | [round-15.md](round-15.md) | Round 15: scroll, Exposé and Snap as Display planes (tall Kache surface, per-band origin, MIP scaler), sticky/fixed planes (11 of 16), blend-cost reconciliation, Block Max sideband (script: round-15-calc.py) |
 | [round-16.md](round-16.md) | Round 16: panel link correction (never in 2DKR figures), Panel Scroll Store in the TCON (strip-only link, 6.4×), in-pixel IGZO shift rejected, round 15 restated on the 5.6 pJ blend (script: round-16-calc.py) |
 | round-17-calc.py | Round 17: desktop day restated with round 13–15 unit models; compositor-only and system ratios (SUMMARY updated) |
-| (round 18) | Self-audit: file-status line at the top of every round file, V1 quote fixed in round 8 ("Alpha blend units: 8 parallel"), "speculative echo" renamed predictive echo, retired 1 pJ drive figures replaced, ratios labelled compositor only or system |
+| (round 18) | Self-audit: file-status line at the top of every round file, V1 quote fixed in round 8 ("Alpha blend units: 8 parallel"), "predictive echo" added as a name option in SUMMARY (technique name stays "speculative echo"), retired 1 pJ drive figures replaced, ratios labelled compositor only or system |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

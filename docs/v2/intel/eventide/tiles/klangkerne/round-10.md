@@ -4,13 +4,13 @@ Status: everything here is **Proposed**. Nothing is kept until Francis decides. 
 
 ## 1. Sonoral D4 "Deterministic Race" against the fixed-partition condition (round 8 §2c)
 
-**Sonoral's answer (PR 579, D4):** in Tier-Invariant mode the IR swap lands exactly K partitions of 64 samples after the block-aligned commit. K is fixed when the scene is created, from Core 500's worst-case trace: K = 1 up to about 200k paths (4.4 ms), K = 2 at 400k paths (5.7 ms). Free Race applies everywhere else.
+**Sonoral's answer (PR 579, D4):** in Tier-Invariant mode the IR swap lands exactly K partitions of 64 samples after the block-aligned commit. K is fixed when the scene is created, from the lowest tier's worst-case trace. **Updated (SoRT round 4, Sonoral audit):** the lowest tier is now Atom. K = 1 up to about 221k paths, K = 2 up to the Tier-Invariant maximum of 340k paths. (The first version quoted Core 500 at about 200k / 400k; that figure is superseded.) Free Race applies everywhere else.
 
 **Confirmed: this meets the condition.** The swap index depends only on K and the block count, both identical on every tier, so the convolution switches IRs on the same sample everywhere.
 
 Three details are needed on Klangkerne's side so the bits really match:
 1. **K belongs to the scene record.** Klangkerne reads K from the same scene description that fixes the seed and budget. It never derives K from its own timing.
-2. **Overrun must be deterministic too.** Sizing K from Core 500's worst case should make a late IR impossible. If one is ever late, the result must still be the same on every tier: Klangkerne keeps the previous IR and swaps at the next K boundary, and the event is logged to the CTS as a failure. It never swaps "when ready".
+2. **Overrun must be deterministic too.** Sizing K from the lowest tier's (Atom's) worst case should make a late IR impossible. If one is ever late, the result must still be the same on every tier: Klangkerne keeps the previous IR and swaps at the next K boundary, and the event is logged to the CTS as a failure. It never swaps "when ready".
 3. **The crossfade is fixed point.** The IR change is cross-faded over one 64-sample partition with fixed-point gains (a 64-step ramp, exact in Q1.15), so the fade itself is bit-exact.
 
 **Same rule for K13 Tiefton Live:** a re-solved mode set swaps exactly K_T blocks after the geometry event, with K_T fixed at scene creation.

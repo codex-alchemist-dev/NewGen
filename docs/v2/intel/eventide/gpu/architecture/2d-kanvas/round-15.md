@@ -12,7 +12,7 @@ All items are PROPOSED. Arithmetic: `round-15-calc.py` (run with `python3 -I`). 
 - 2DKR only rasterises the strip that scrolls into the margin. It wakes about 10 times a second for a batch, and is power-cut the rest of the time.
 - **Latching.** By default, the offset is latched once per frame. As an option, it is latched per band. Per band is the correct timing for a rolling-scan panel, because each row shows where the content is when that row lights. The shear across the screen is speed ÷ rate: 4.3 px at 1,000 Hz and 36 px at 120 Hz.
 
-**The open number: blend cost.** Display's plane core blends a pixel-plane for 0.5 pJ (D3). 2DKR's own figure is 5.6 pJ per layer-px. The plane path's gain depends mostly on which is right, so both are shown. The two tiles should settle on one number.
+**Settled in round 16:** Display PR 624 confirms that D3's 0.5 pJ is blend-only, so the 5.6 pJ rows are the like-for-like ones (gains 1.0–1.9×; round 16 §4). **The open number: blend cost.** Display's plane core blends a pixel-plane for 0.5 pJ (D3). 2DKR's own figure is 5.6 pJ per layer-px. The plane path's gain depends mostly on which is right, so both are shown. The two tiles should settle on one number.
 
 Setup: 4K, 4,320 px/s, page layer plus ~20% chrome, per screen scrolled (2,160 px). Druid + plane means Druid rasterises the strip and Display does the plane work.
 

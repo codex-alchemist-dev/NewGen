@@ -2,7 +2,7 @@
 2DKR: 5.6 pJ/layer-px (L5), video plane scale+convert ~3 pJ/px of window, leakage 5 mW/mm2 of powered blocks only,
 retained 0.26 mW, wake ~20 nJ. Druid: ~142 pJ/layer-px, awake at 3 W while composing at ~20 G layer-px/s, wake 0.5 uJ,
 shader warm 39 nJ/core x >=4 cores (Druid PR 565), hold ~0.1 uJ, warm-cut residual 3.7 mW (D15).
-Memory: Kache 0.4 pJ/bit, ZAM 1.8 pJ/bit; link to panel 9.7 fJ/bit at 12 B/px. Same reads for both units where the work is the same."""
+Memory: Kache 0.4 pJ/bit, ZAM 1.8 pJ/bit; 2DKR -> Display tile hop over FOveros 2.0, 9.7 fJ/bit at 12 B/px (round 16: this is the on-package hop, not the panel link; the panel link and drive are outside these figures). Same reads for both units where the work is the same."""
 KACHE, ZAM, LINK = 0.4e-12, 1.8e-12, 0.0097e-12
 K_PJ, K_VID, K_LEAK_MM2, K_RET, K_WAKE, K_RATE = 5.6e-12, 3e-12, 0.005, 0.26e-3, 20e-9, 10e9
 CORE, FRONT, PIPE = 2.45, 0.9, 0.35

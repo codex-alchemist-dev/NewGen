@@ -15,6 +15,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 
 | File | Topic |
 |---|---|
+| [v2-summary.md](v2-summary.md) | One-page summary for review: spec sheet V1 vs V2, every proposal in one line, questions for Francis |
 | [v1-framing.md](v1-framing.md) | V1 Druid page, hub, family and SKU text, quoted verbatim |
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1 and V1-vs-real-world conflicts, web-checked |
 | [inherited.md](inherited.md) | What Druid inherits from the locked nodes, Elementalist V2, CPU rounds and standing rules |

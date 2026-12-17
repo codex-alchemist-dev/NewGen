@@ -1,0 +1,73 @@
+# Druid V2 · Summary for review (rounds 1–10, Dec 17 2026)
+
+Status: **every item here is Proposed.** Nothing is kept until Francis decides. D10 is **favoured by Francis** (card, Dec 17), and it is still proposed. This file only gathers what the rounds already contain, with figures and where to find them. It is not a page plan. Each figure's basis, cost and "must come true" are in the file named.
+
+Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 06E with its **own Xe4E instruction set** (Francis), Lunar Eclipse to Elementalist's Solar Eclipse. Judged on performance per watt and low-power snappiness, with nothing that adds latency.
+
+## 1. Spec sheet: V1 against V2 proposed (D390)
+
+| Spec | V1 (quoted) | V2 proposed | File |
+|---|---|---|---|
+| Xe4E cores / shaders | 14 / 3,584 | 20 / 5,120 (D10, wide and slow) | round-2-figures §1 |
+| Clock | 2.4 GHz | 1.68 GHz at ~262 mV for the same throughput; 0.20 V floor = 1.05 GHz | round-2-figures §1 |
+| FP32 / XMX4E INT4 | 17.2 TFLOPS / ~553 TOPS | same peaks, at ~0.73× the voltage | round-2-figures §1 |
+| XMX4E / RTU4 units | 112 / 56 | 160 / 80 | round-2-figures §1 |
+| BVH | BVH2 | BVH8 (D5) | round-1 |
+| L2 | not stated | 16 MB on the 06E signature cell (D1), retained across power-cut | round-1, round-3 §5 |
+| Power range | 3–22 W | 3–22 W (V1 kept) | — |
+| Perf per watt vs Arc B390 | "+58%" | **~4.0× lead (worst title, +40% over RTX 5060 Laptop-class)**; ~3.4× conservative | round-4, round-5 §F |
+| Raster at 22 W | "RTX 5060M-class" | 5060 Laptop-class +40% (worst title) | round-5 §F |
+| Cyberpunk 2077 Ultra 1080p | — | 58 / 91 / 108 fps at 8 / 15 / 22 W (median band) | round-5 §A |
+| Power delivery | — | D14 Stacked Islands: 4 electrical layers, 1.05 V rail, 92.3% delivery (Zou et al.) | round-3 §3, §8–9 |
+| Static (leakage) share | "<50 mW standby" | ~0.9% of 22 W bottom-up at 85 °C; 10% for planning | round-3 §1 |
+| ZAM bandwidth | — | 256 GB/s sustained, 400 GB/s burst, ~2.1 W | round-3 §4 |
+| Wake from HWTD power-cut | "sleep 1 clock, wake 2" (per EU) | tile: ~104 ns warm, ~1.6 µs deep, ~0.5 µJ; shader warm ~39 nJ per core (GPGPU-Sim/AccelWattch) | round-3 §5, §5b |
+| Residual when cut | — | 3.7 mW warm, 1.7 mW deep (85 °C) | round-3 §5 |
+| XeSS SR cost | — | ~0.80 ms at 1080p; Quality +49–57% fps | round-5 §B, §G |
+| Frame generation | — | ~1.3 ms per generated frame; slots within one scan line (86.8 ns) | round-5 §C |
+| Input-to-photon (Cyberpunk, 22 W) | — | 10.7 ms with XeSS Quality; ×4 extrapolation 12.4 ms band-raced (8.5 ms with XeLL just-in-time) | round-5 §D, §J, §M |
+| Esports input-to-photon | — | ~2.75–3.6 ms (CPU-bound titles) | round-5 §M |
+| Ray rate | "+500% rays/s at 10 W" vs software RT | 33.6 G nodes/s; ~0.93 G incoherent rays/s (36 nodes/ray), 1.2–1.9 G with D20 | round-5 §N–O |
+| Path tracing (Cyberpunk Overdrive 1080p, 22 W) | — | **~36–69 fps** with XeSS Quality + D20 + D21 (RTX 4060-anchored) | round-5 §O |
+| Gaming battery life (75 Wh) | — | 4.7–5.2 h at 8 W GPU; 3.1–3.5 h at 15 W | round-5 §I, §L |
+
+## 2. Proposals, one line each
+
+| ID | Name | One line | File |
+|---|---|---|---|
+| D1 | Deep 06E L2 | 16 MB L2 on the signature cell (~2.0 mm²); cuts memory traffic ~30% | round-1 |
+| D2 | Lane-group gating | gating at 4-lane groups on top of V1 per-EU gating (+4–11 pts gateable lane cycles in traces) | round-1, lane-trace/ |
+| D3 | Frame-deadline clocking | latency-tolerant content only; off for input-driven frames | round-1, open-questions |
+| D4 | Binning + tile elimination | Kachelraster-style binning (Elementalist V1) on Druid | round-1 |
+| D5 | BVH8 | RTU4 reads the RTU5 BVH8 format | round-1 |
+| D6 | Reservoir sampling | many-light ReSTIR-style sampling in RTU4 | round-1 |
+| D9 | Hush Frames | skip repeated 3D frames (2D goes to 2DKR, V1) | round-1 |
+| D10 | Wide and slow | 20 cores at 1.68 GHz / 262 mV; **favoured by Francis** | round-1, ppw/ |
+| — | GPU Blink | NV-flop state retention across power-cut | round-1 |
+| D11 | VRS | Tier 2 VRS (from Elementalist V1), ×1.05–1.08 on supported titles | round-2 |
+| D12 | Cross-draw wave packing | fills wave tails across draws; overlaps D2 | round-2 |
+| D13 | Neural texture decode | capacity mode for LPDDR-only parts; off on input-critical paths | round-2 |
+| D14 | Stacked Islands | voltage-stacked shader array; whole-stack cut and DVFS only; gating in sets of 4 cores | round-3 |
+| D15 | Warm-cut / deep-cut | tile power-cut sequence; L2 kept in retention | round-3 |
+| D16 | Floor-then-cut | at the 0.20 V floor, race and then cut | round-3 |
+| D17 | Register-file cache | hardware-managed, no encodings; ×1.045 | round-4, round-5 §E |
+| D18 | Uniform detection | runtime uniform-value detection, no encodings; ×1.07 with D17 | round-4, round-5 §E |
+| D19 | Band-raced rendering | present each Display band as it finishes; nearly free on D4 bins | round-5 §M |
+| D20 | Ray sorting before traversal | SoRT-style binning in RTU4; 1.3–2.0× trace (Meister et al.) | round-5 §N |
+| D21 | Trace-quality BVH builds | SBVH + restructure on the V1 Symbiotic BVH Pipeline; ~36 nodes/ray | round-5 §O |
+| — | Block Max sideband | Display PR 602 cross-tile item; ~10 nJ per 1080p frame | round-5 §M |
+| — | Clock-mesh reserve | 06E resonant mesh: ×1.05 fps if new, ×1.01–1.04 if V1 covers it (uncounted) | round-4 |
+
+Withdrawn or not proposals: D7 (FP4 on XMX4E: V1 gives FP4 to XMX5), D8 (V1 HWTD behaviour).
+
+## 3. For Francis (gathered from the rounds and the coordinator's notes)
+- **Q2 lineup:** page D390/D380/D310 (14/10/6) against generator D390/D360/D330/D310 (14/12/10/7). On the morning list. Under D10 the cores scale to 20/17/14/10.
+- **Q3 clock:** V1 2.4 GHz against generator 1.69–1.87 GHz. Under D10 the D390 runs 1.68 GHz at the same throughput. Which number the page shows is his call.
+- **Q4–Q6:** power range, API row (DX13 vs DX12U on SKU pages), and where Druid lives (own tile vs LP Island). Recommendations are in open-questions.md.
+- **Q9:** RTU4 "first" claims are false in the real world (Lunar/Panther Lake, Adreno X2 and RDNA 3.5 have RT). Recommend reframing them.
+- **Clock-mesh reading:** whether V1's overview resonant mesh already covers the GPU tile.
+- **Block Max sideband:** cross-tile agreement with Display (Druid agrees, subject to him).
+- **Headline:** lead ~4.0× B390 perf per watt, conservative ~3.4×.
+
+## 4. Files
+README.md (index), v1-framing.md, v1-conflicts.md, inherited.md, round-1-proposals.md, open-questions.md, round-2-figures.md, round-3-figures.md, round-4-technologies.md, round-5-figures.md (rounds 5–10), ppw/, lane-trace/, round3/, round5/, shader-warm/.

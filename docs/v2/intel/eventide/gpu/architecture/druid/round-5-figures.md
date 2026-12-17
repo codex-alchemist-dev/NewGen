@@ -294,4 +294,48 @@ A per-ray model (`round5/round9.py`) gives 40–194 fps at XeSS Performance acro
 
 **Hybrid RT** (V1's AO, soft shadows and reflections), 1080p native, Cyberpunk Ultra at 22 W (108 fps raster): 0.5 / 1.0 / 1.5 rays per pixel give ~94 / 83 / 74 fps. That assumes 40 nodes/ray, D20 ×1.3, and RT shading at 1.5× trace time.
 
-Sources (round 9 adds The FPS Review, Cyberpunk 2077 2.0 DLSS 3.5 tested across RTX 40; Meister et al., arXiv 2506.11273; Microsoft DirectX SER blog, May 2025; Intel Arc real-time ray tracing developer guide): Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.
+## O. Round 10: BVH quality on the Symbiotic BVH Pipeline (borrowing SoRT's T7)
+
+**V1 base.** The Elementalist V1 page already puts BVH construction, refit, pruning and residency on the Symbiotic BVH Pipeline. Stage 1 (top-tree rebuild and resort) runs on Sunset Cove, or UHE/Lunar Eclipse when those are gated. Stage 2 (bulk leaf refit) runs on other core classes. "RT silicon never builds trees." That holds for Druid too, so this item changes only **which builder the pipeline runs**. No Druid silicon changes.
+
+### D21. Trace-quality builds on the pipeline (proposed)
+- **Static BLAS** (requested as fast-trace in DXR): build at load time with spatial splits (SBVH) plus SAH, then collapse to BVH8 for D5. This is the graphics form of SoRT's T7.
+- **Dynamic BLAS** (fast-build plus refit): keep the per-frame refit on the frame path, unchanged. Treelet-restructure each tree in the background every few frames on Lunar Eclipse cores, so quality never decays with refits.
+- **Precedent.**
+  - Karras and Aila, HPG 2013: fast GPU builders reach only ~50% of SBVH's ray-tracing performance. Treelet restructuring recovers over 90%, averaged over 20 scenes.
+  - SoRT T7 (round-4.md): an SAH tree took its worst scene from ~59× to ~125×, about 2× fewer node visits.
+- **V1 check.** V1 names no build heuristic, and builds already run off the RT silicon on the pipeline. This item adds no hardware.
+
+### Node visits per ray (estimates)
+
+| | Static share | Dynamic share | Nodes per ray |
+|---|---|---|---|
+| Round 9 baseline (driver-style mix) | 30 | 20 | **50** |
+| Static at SBVH quality (×1.18: typical fast-trace SAH ≈ 85% of SBVH, assumed) | 25.4 | — | |
+| Dynamic restructured (×1.8: ~50% → >90% of SBVH, Karras and Aila) | — | 11.1 | |
+| **With D21** | | | **~36** (range 25–42) |
+
+So yes: about **36 nodes per ray, −27%**. That reaches SoRT's ~2× (25 nodes) only on scenes that today use fast-build heavily.
+
+**Costs.**
+- Tree size grows +10–30% with spatial splits (assumed from SBVH reports).
+- Load-time build is seconds of CPU on the pipeline, once per level.
+- Background restructure takes a slice of Lunar Eclipse time.
+- No frame-path latency: refit stays as V1 has it, and the restructured tree swaps in at a frame boundary.
+
+### Path tracing restated (Cyberpunk 2077 RT Overdrive, 1080p, D390 V2 at 22 W)
+
+**Per-ray model.** 36 nodes/ray: 0.93 G rays/s unsorted, 1.21–1.87 G with D20. That is a ×1.39 trace gain over 50 nodes/ray.
+
+**Anchored range.** The RTX 4060 anchor already reflects NVIDIA's own driver builder, which is good. So I credit D21 only ×1.1–1.3 on the ~35% traversal share, which is ×1.03–1.08 per frame.
+
+| | fps |
+|---|---|
+| Native | ~17–29 |
+| XeSS Quality + D20 (round 9) | ~35–64 |
+| **XeSS Quality + D20 + D21** | **~36–69** |
+| + Xe-MFG ×2 | roughly ~62–118 |
+
+Quote the 4060-anchored range, as the coordinator asked.
+
+Sources (round 10 adds Karras and Aila, HPG 2013, and SoRT round-4.md T7; round 9 adds The FPS Review, Cyberpunk 2077 2.0 DLSS 3.5 tested across RTX 40; Meister et al., arXiv 2506.11273; Microsoft DirectX SER blog, May 2025; Intel Arc real-time ray tracing developer guide): Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.

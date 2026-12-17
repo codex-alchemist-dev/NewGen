@@ -11,3 +11,7 @@ Status: PROPOSED, docs only.
 ## 3. Sent to Francis by the coordinator (not decided here)
 - GNA as Level 0 of the escalation ladder.
 - Wake-on-voice owner (the 14A-E roster already maps it to GNA).
+
+## 4. Area check (coordinator review)
+
+The floorplan's 8.7 mm² is not swapped with the HNPU. It is 8 mm² of N3B-equivalent accelerator logic plus 2 MB SRAM on 14A-E, which barely shrinks (14× vs 22 nm, against 04A's 85×). It does not include the proposed CIM. Detail and options in `../hnpu/ROUND3-REVIEW.md` §3.

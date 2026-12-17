@@ -19,7 +19,7 @@ V2 keeps every V1 identity line and adds no shader, 3D ALU or Z-buffer. V2 makes
 | Typing input-to-photon, 120 Hz (chip side) | — | **6.0 ms**, vs 18.5 ms on Druid composition (3.1× faster) | rounds 8–9 |
 | Scroll / drag, 1,000 Hz | — | **1.63 ms** (1.19 ms with an 8 kHz poll) | round 8 |
 | Output targets | 8K60 | **16K60 · 8K240 · 4K 1,000 Hz** (8K120 / 4K 480 Hz on one-core parts) | round 1 K6 |
-| Desktop day (8 h), every unit gated per frame by HWTD | — | **0.10 Wh** at 4K, **1.12 Wh** at 16K (0.07 / 0.97 with the Q5 split). Druid cut and woken per frame: 0.43 / 7.68 Wh (**4.4× / 6.9×**). V1 2DKR: 0.95 / 17.3 Wh | round 12 |
+| Desktop day (8 h), every unit gated per frame by HWTD | — | **0.10 Wh** at 4K, **1.12 Wh** at 16K (0.07 / 0.97 with the Q5 split). Druid cut and woken per frame (its own D15 wake/residual figures): 0.43 / 7.69 Wh (**4.5× / 6.9×**). V1 2DKR: 0.95 / 17.3 Wh | round 12 |
 | Typing at 1,000 Hz, chip side, beam racing | — | **0.76 ms** mean (0.26 best, 1.27 worst); 2DKR's own share 10 µs | round 12 |
 | Area | ~4 mm² | 10.8 mm² V1-equivalent; ≈ 16 / 19 / 39 / 66 mm² for 1 / 2 / 8 / 16 Kanvas Cores | rounds 2–3 |
 
@@ -31,9 +31,9 @@ HWTD power-cuts every unit that has no work (Francis, Dec 17). Druid is off when
 |---|---|---|---|---|
 | **V2 2DKR** | 15 (5.6 with L5) | ~20 nJ rail recharge; state kept in a ~5 mW retained part | **0.10 Wh** | **1.12 Wh** |
 | V1 2DKR | ~25 (from V1 "~0.8W" peak), full-frame recompose | same | 0.95 Wh | 17.3 Wh |
-| Druid (Xe4E), cut and woken per frame | ~142 | ~45 µJ (context restore + hold at its 3 W active level) | 0.43 Wh | 7.68 Wh |
+| Druid (Xe4E), cut and woken per frame | ~142 | ~0.5 µJ (Druid D15) + 3.7 mW warm-cut residual | 0.43 Wh | 7.69 Wh |
 
-V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes only the changed tiles. Druid's restore per wake adds to that at high frame rates. Elementalist (~162 pJ) is higher than Druid on the same basis. Details: round 12.
+V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes only the changed tiles. Druid's wake is cheap (0.5 µJ); its per-pixel work is what costs. Elementalist (~162 pJ) is higher than Druid on the same basis. Details: round 12.
 
 ## 4. Proposals K1–K10
 
@@ -68,7 +68,7 @@ V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes 
 |---|---|---|---|
 | Cached glyph blit (subpixel, up to 6 coverage samples) | 10 Gpx/s per core | < 10 µs per typed character | ~1.5 nJ per glyph |
 | New glyph raster | ~20 M glyphs/s per core | ~50 ns | ~2.3 nJ |
-| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px average (vs ~100 pJ/px GPU compute model, 19–25×) |
+| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px. Per burst against a power-cut Druid (wake, shader warm, hold, dynamic): **106× icon, 17× button, 8–9× large** (round 12) |
 | Backdrop blur (K3) | 20 G quarter-px/s | 4K full screen 0.10 ms | ~6 pJ/px |
 | Scroll as offset (K7) | Revealed strip only | Next band | 0.9 mW (4K1000) |
 | Video-plane overlay | 16K60 video = 1 layer pipe | Flip-metered | ~3 pJ/px |
@@ -77,11 +77,11 @@ V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes 
 
 ## 6b. Round 10 additions
 - **Vector rasteriser (K2 detail).** Sparse strips in fixed function: flattener → 4 × 4 tiler → analytic coverage on boundary tiles only → interior spans to the blend units. A GPU has more raw raster throughput (~340 G px/s on Druid). 2DKR wins on energy per pixel (19–25×).
-- **Glyph cache, measured** on 13 real pages (157,782 glyphs): **86.4% hit** on first load, 87.9% warm. Worst first screen: 660 new glyphs = **33 µs, 1.5 µJ**. Shaping stays on the CPU (HarfBuzz measured 5.9–9.0 M glyphs/s; largest first screen 0.29 ms). Analytic up to 48 px, MSDF above.
+- **Glyph cache, measured** on 13 real pages (157,782 glyphs): **86.4% hit** on first load, 87.9% warm. Stress (round 12): 4 CJK sites (cold 30–53%) and a code editor with JetBrains Mono ligatures (cold 98–99%). **A 16 MB Kache glyph tier gives ≥ 95% steady hits on every page**, the worst included. Worst first screen: 660 new glyphs = **33 µs, 1.5 µJ**. Shaping stays on the CPU (HarfBuzz measured 5.9–9.0 M glyphs/s; largest first screen 0.29 ms). Analytic up to 48 px, MSDF above.
 - **Multi-monitor.** 4K240 + 8K120 + 4K60 on independent scan clocks, EDF with cores partitioned per output. Full-redraw worst = 4 cores; typical = 1 core. Lead FIFOs (2.95 MB) fit the 16K budget.
 - **Accessibility.** Zoom 0.5 mW typical (text re-rasterised sharp). Lens magnifier 1.7 mW. Colour filters, invert, greyscale, high contrast, large cursor and reduced motion add 0.
 - **Vector engines (round 11).** 1.2 mm² each. One engine runs a 4K240 full-screen vector redraw at 20% of the frame, but 16K60 at 94%. So: 1 engine on 1–2-core parts, 2 on 16K parts, 4 on X9 (4.8 mm², 7% of the tile).
-- **Page load, first byte to final pixel (rounds 11–12).** Display work only, 13 measured pages, every unit gated per paint: **2DKR 10.7 mJ (4.4 mJ with the Q5 split) vs Druid 23.9 mJ (2.2×; 5.5× split)**; V1 2DKR 16.4 mJ. Dynamic work alone: 2.15 vs 22.5 mJ (10×). The 2DKR retained part (≈ 5 mW) over the 1.5 s load is most of its total.
+- **Page load, first byte to final pixel (rounds 11–12).** Display work only, 13 measured pages, every unit gated per paint: **2DKR 10.7 mJ (4.4 mJ with the Q5 split) vs Druid 29.1 mJ (2.7×; 6.6× split)**; V1 2DKR 16.4 mJ. Dynamic work alone: 2.15 vs 22.5 mJ (10×). The 2DKR retained part (≈ 5 mW) over the 1.5 s load is most of its total.
 
 ## 7. Latency (chip side, ms; 1 kHz poll, OS 0.3, app 1.0)
 

@@ -16,6 +16,7 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [round-3.md](round-3.md) | 130 dB on-tile headline, K4 frequency-domain mixing, K14 native DSD, K15 hardware ASRC, open-item status |
 | [round-4.md](round-4.md) | 140 dB moonshot rung, headphone sensing and impedance-adaptive drive, review fixes (feedback power, DR basis, correlated noise) |
 | [round-5.md](round-5.md) | THD+N and L/R crosstalk budgets, updated output-spec set, K16 late HOA rotation (Sonoral Acoustic Timewarp) |
+| [round-6.md](round-6.md) | Pose-to-ear 1.3 ms physical with 8 kHz IMU + prediction to ear time; minimum-phase Hallraum quality cost and profiles |
 | [open-questions.md](open-questions.md) | Q1–Q12 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → Klangkerne as a whole (power, latency, output specs).

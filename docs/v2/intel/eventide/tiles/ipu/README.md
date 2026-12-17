@@ -143,3 +143,7 @@ Sanity check against sourced per-bit anchors at 96.5 Gbps: Intel OCI 5 pJ/bit gi
 - V1: `Intel/Eventide/Tile/IPU/index.html`, `Intel/Eventide/index.html`, `Intel/Eventide/Tile/BionzXR/index.html`, `Intel/Eventide/Tile/MFX/index.html`, `Intel/Eventide/Tile/Display/index.html`, `Intel/Eventide/Tile/IO/index.html`, `Intel/Eventide/Family/*`, `Intel/Eventide/SKU/*` (IPU blocks).
 - Decisions and nodes: `docs/v2/intel/nodes/06E/README.md` (SRAM model), `docs/v2/intel/nodes/06E/DECISIONS.md`, `docs/v2/intel/nodes/14A-E/README.md` (IPU 30 mm², move to 06E).
 - Arithmetic is shown inline in each item so it can be checked without a tool run.
+
+## Round 3 (Dec 17)
+
+See the round 3 files in this folder. All items PROPOSED.

@@ -244,6 +244,21 @@ Every Lunar Eclipse wake and every input-driven path is pre-announced by HWTD, s
 
 **Dependency (open, unmeasured).** The result assumes the per-island regulator responds in about 1 ns. That is not measured here, and the 0.25 mV figure falls apart if its response is much slower.
 
+### Proposed: whole-rail decoupling capacitance per power domain (Thread Director query, Dec 17, pending Francis)
+
+Status: **proposed, not decided.** Pending Francis's go-ahead.
+
+| Item | Value | Tag | Basis |
+|---|---|---|---|
+| Requirement, 10 A unplanned burst, 1 ns response, 5 mV | 2 µF per core | C | 10 A × 1 ns / 5 mV (the figure at line 214; it is a requirement, not a supplied value) |
+| Backside deep-trench (DTC) pool under the core footprint | 0.5–1 µF/mm² over 3–4 mm² = about 1.5–4 µF per core | C, A (density) | IBM and TSMC DTC/SHDMIM precedent, coordinator-cited, not read here |
+| On-package silicon capacitors per island | not sized | not in docs | Covers the 10–100 ns window; no value yet |
+| Total on-rail capacitance per core | at least 1.5–4 µF from DTC; on-package adds an unsized amount | C (lower bound) | Sum of the two rows above |
+
+**Answer to the query.** Total on-rail capacitance is larger than the deep-trench pool alone, because on-package capacitors add to it. But the on-package value has not been sized, so no total figure is supported by the docs. The defensible number is the DTC lower bound of about 1.5–4 µF per core. The 2 µF requirement falls within that range.
+
+**Discrepancy to resolve.** A coordinator note of Dec 17 (about 20:40 UTC) said to size the DTC at about 5 µF per core. The DTC density and footprint above give 1.5–4 µF, so 5 µF needs either a larger footprint (about 5–10 mm² at 0.5–1 µF/mm²) or a higher-density DTC. Neither is in the docs.
+
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 
 The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.

@@ -96,3 +96,33 @@ for c, t in allc.items():
         sysW = (t/1e3 + pnl*scale + REST + (CAM if "call" in c else 0)) / EFF
         out.append(f"{BATT/sysW:5.1f} h ({sysW:.2f} W)")
     print(f"   {c:38s} panel {pnl:.2f} W: " + " / ".join(out))
+
+# Round 4e: itemised system lines (non-chip, non-panel). All ASSUMPTIONS unless noted.
+SYS = {
+ "SSD, NVMe low-power state with occasional reads (A)": 10,
+ "Embedded controller, touchpad, keyboard scan (A)": 15,
+ "Sensors: lid, accelerometer, ambient light (A)": 2,
+ "USB-PD controller, board leakage, clocks (A)": 10,
+ "Keyboard backlight (off; +150 mW if on) (A)": 0,
+ "Fan (off: fanless at these powers) (A)": 0,
+}
+CAM_MW = 300          # camera module in calls (A; IPU r3 sensor anchors 3-8 nJ/px)
+SPK_EXTRA = 16 - 3.2  # speakers instead of headphones (Klangkerne r10: ~16 mW total vs 3.2 headphones)
+EFF2 = 0.90           # PMIC + battery path efficiency (A); loss shown as a line
+rest = sum(SYS.values())
+print(f"\nSystem lines sum {rest} mW; camera in calls {CAM_MW} mW; speakers add {SPK_EXTRA:.1f} mW")
+print("\nRuntime (h), Display panels, itemised system lines:")
+print(f"   {'use':38s} {'16in70':>7s} {'14in70':>7s} {'16in99':>7s} {'14in99':>7s}   load16/14 W   PMIC loss16 mW")
+for c, t in allc.items():
+    pnl = PANEL16.get(c, 0.43); extra = CAM_MW if "call" in c else 0
+    res = []
+    for B in (70, 99):
+        for sc in (1.0, 0.8):
+            load = t + pnl*sc*1e3 + rest + extra
+            res.append(B/((load/1e3)/EFF2))
+    l16 = t + pnl*1e3 + rest + extra; l14 = t + pnl*0.8e3 + rest + extra
+    print(f"   {c:38s} {res[0]:7.0f} {res[1]:7.0f} {res[2]:7.0f} {res[3]:7.0f}   {l16/1e3:.2f}/{l14/1e3:.2f}      {l16*(1/EFF2-1):.0f}")
+bl = {c: round(70/(((t + PANEL16.get(c,0.43)*1e3 + rest + (CAM_MW if 'call' in c else 0) + 150)/1e3)/EFF2)) for c, t in allc.items()}
+sp = {c: round(70/(((t + PANEL16.get(c,0.43)*1e3 + rest + (CAM_MW if 'call' in c else 0) + SPK_EXTRA)/1e3)/EFF2)) for c, t in allc.items() if 'Browse' not in c}
+print("16in 70 Wh, keyboard backlight on:", bl)
+print("16in 70 Wh, speakers instead of headphones:", sp)

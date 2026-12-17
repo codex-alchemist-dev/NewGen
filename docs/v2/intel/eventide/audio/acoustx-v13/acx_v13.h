@@ -1,0 +1,180 @@
+/*
+ * acx_v13.h  -  AcoustX v1.3 DRAFT additions, consolidated (Sonoral/AcoustX V2 round 10)
+ * Status: PROPOSED. Francis decides. Not a shipping header.
+ *
+ * Rules kept from V1:
+ *  - One binary, one header pair (listener.h native, compat.h shim). This file is the
+ *    v1.3 delta that listener.h would absorb; every V1 call stays valid and unchanged.
+ *  - "Feature-uniform · quantity-scaled": every tier exposes the same features. Titles
+ *    read QUANTITIES per device. Capability bits below describe the IMPLEMENTATION
+ *    (v1.2 vs v1.3 via the X21 loader), never the tier: a conformant v1.3
+ *    implementation sets all of ACX_CAP_V13_ALL on every tier.
+ *  - No "AcoustX off" (X7): no call here disables tracing; HWTD gates power.
+ *  - SoRT never arbitrates the audio block: all deadline behaviour is reported, not chosen.
+ *
+ * Item map: X1-X8 round 1 (acoustx.md), X9-X16 round 2, X17-X20 round 3,
+ *           X21-X24 round 4, X25-X27 round 5, X28 round 9.
+ */
+#ifndef ACX_V13_H
+#define ACX_V13_H
+#include <stddef.h>
+#include <stdint.h>
+#include <stdbool.h>
+
+#define ACX_VERSION_1_3  0x00010003u
+
+/* ---------- opaque handles (V1 types, repeated so this draft compiles alone) ---------- */
+typedef struct acxScene_T      acxScene;
+typedef struct acxListener_T   acxListener;
+typedef struct acxHrtfProfile_T *acxHrtfProfile;           /* X17 opaque */
+typedef struct acxImpl_T       acxImpl;                     /* X21 */
+typedef int32_t acxResult;                                  /* 0 = ACX_OK */
+#define ACX_OK 0
+
+/* ---------- X14 / X21: implementation capability bits (constant across tiers) ---------- */
+enum {
+    ACX_CAP_LATENCY_MODE    = 1u << 0,  /* X9  */
+    ACX_CAP_LATE_POSE       = 1u << 1,  /* X10, X20 */
+    ACX_CAP_TIER_INVARIANT  = 1u << 2,  /* X11, X19, X27 */
+    ACX_CAP_CUSTOM_MATERIAL = 1u << 3,  /* X12 */
+    ACX_CAP_CODEC_MPEGH     = 1u << 4,  /* X13, X18 */
+    ACX_CAP_ENERGY_STATS    = 1u << 5,  /* X16 */
+    ACX_CAP_HRTF_SOFA       = 1u << 6,  /* X17 (openness: Francis) */
+    ACX_CAP_IR_READBACK     = 1u << 7,  /* X19 CTS */
+    ACX_CAP_ZONE_HINTS      = 1u << 8,  /* X25 */
+    ACX_CAP_OCCLUSION_BATCH = 1u << 9,  /* X26 */
+    ACX_CAP_ZONE_STREAMING  = 1u << 10, /* X28 */
+    ACX_CAP_TRANSMISSION    = 1u << 11, /* X4 */
+    ACX_CAP_V13_ALL         = (1u << 12) - 1
+};
+
+/* ---------- X1 / X14: device quantities (scale by tier) + fixed feature values ---------- */
+typedef struct acxDeviceCaps {
+    uint32_t version;                 /* ACX_VERSION_1_3 */
+    uint32_t implCaps;                /* ACX_CAP_* ; all set on any v1.3 conformant impl */
+    /* features: identical on every tier */
+    uint32_t hoaOrder;                /* 7 */
+    uint32_t diffractionOrderMax;     /* 3 */
+    uint32_t tapsPerListener;         /* 8192 */
+    uint32_t tapFractionBits;         /* 6 -> 1/64 sample */
+    /* quantities: scale by tier */
+    uint32_t dies;                    /* 1 / 2 / 4 */
+    uint32_t pathsPerBlock;           /* e.g. 768,000 Core 500 (SoRT r4, T7) */
+    uint32_t sourcesMax;              /* 1,024 / 2,048 / 4,096 */
+    uint32_t listenerSlots;           /* 4 / 8 / 16 (4 vs 8 on 1-die: Francis) */
+    uint64_t diffractionEvalsPerSec;  /* ~256M per die, 3rd order */
+    uint32_t residentStoreBytes;      /* X28: 4 MB S5, 1 MB Atom store */
+    uint32_t pathsPerBlockLowestTier; /* X27: what ACX_BUDGET_TIER_LOWEST resolves to */
+} acxDeviceCaps;
+acxResult acxDeviceGetCaps(acxDeviceCaps *out);                              /* X1 */
+
+/* ---------- X21: loader enumeration ---------- */
+typedef struct acxImplInfo { char vendor[32]; char name[32]; uint32_t version; uint32_t implCaps; bool conformant; } acxImplInfo;
+acxResult acxDeviceEnumerate(uint32_t *count, acxImplInfo *infos);          /* X21 */
+acxResult acxDeviceSelect(uint32_t index);                                   /* X21 */
+
+/* ---------- X9 latency mode, X2 block ---------- */
+typedef enum acxLatencyMode { ACX_LATENCY_DEADLINE = 0, ACX_LATENCY_RACE = 1 } acxLatencyMode;
+
+/* ---------- listener (V1 fields + v1.3 fields) ---------- */
+typedef struct acxListenerDesc {
+    float          headRadiusM;       /* V1 */
+    acxHrtfProfile hrtfProfile;       /* V1 device default, or X17 import */
+    uint32_t       blockSamples;      /* X2: 128 default, 64 opt-in */
+    acxLatencyMode latencyMode;       /* X9: DEADLINE default */
+} acxListenerDesc;
+#define ACX_HRTF_DEVICE_DEFAULT ((acxHrtfProfile)0)
+acxListener *acxListenerCreate(acxScene *s, const acxListenerDesc *d);      /* V1, X6 */
+
+/* X10 / X20: late pose; implementation applies the pose PREDICTED for ear time */
+acxResult acxListenerSetPoseEx(acxListener *l, const float pos[3], const float quat[4],
+                               uint64_t timestampNs, const float angVelRadS[3]);
+
+/* X17: SOFA (AES69) personal HRTF -> opaque handle */
+acxResult acxHrtfProfileImport(const void *sofa, size_t bytes, acxHrtfProfile *out);
+
+/* ---------- scene ---------- */
+typedef enum acxInvariantBudget {
+    ACX_BUDGET_NONE = 0,              /* default: use the whole tier */
+    ACX_BUDGET_TIER_LOWEST = 1        /* X27 (replaces round-2 ACX_BUDGET_TIER_C) */
+} acxInvariantBudget;
+typedef struct acxSceneDesc {
+    uint32_t           flags;           /* V1 ACX_SCENE_FROM_TLAS etc. */
+    acxInvariantBudget invariantBudget; /* X11: bit-exact IR on every tier */
+    uint64_t           seed;            /* X11: ray generator seed in invariant mode */
+} acxSceneDesc;
+
+/* X3: commit status (reported, never arbitrated) */
+typedef enum acxCommitStatus { ACX_COMMIT_ON_TIME = 0, ACX_COMMIT_LATE_HOLD = 1 } acxCommitStatus;
+acxCommitStatus acxSceneCommit(acxScene *s);                                 /* V1 + X3 */
+acxResult acxSceneRefit(acxScene *s);                                        /* X5 */
+bool      acxSceneNeedsBake(const acxScene *s);                              /* X5 */
+
+/* X19: IR readback for CTS (determinism point 1) */
+acxResult acxSceneReadbackIR(acxScene *s, acxListener *l, void *dst, size_t bytes, size_t *written);
+
+/* ---------- materials: X4 transmission, X12 custom slots ---------- */
+#define ACX_BANDS 8                        /* octave bands, 63 Hz - 8 kHz */
+typedef struct acxMaterialDesc {
+    float absorption[ACX_BANDS];
+    float scattering[ACX_BANDS];
+    float transmissionDb[ACX_BANDS];       /* X4 */
+} acxMaterialDesc;
+#define ACX_MATERIAL_CUSTOM_FIRST 48       /* 48 .ablx presets; slots 48..63 are the title's */
+#define ACX_MATERIAL_CUSTOM_COUNT 16
+acxResult acxMaterialRegisterCustom(acxScene *s, uint32_t slot, const acxMaterialDesc *d); /* X12 */
+
+/* ---------- X13 / X18: codec bridge ---------- */
+typedef enum acxCodec { ACX_CODEC_ATMOS = 0, ACX_CODEC_DTSX = 1, ACX_CODEC_MPEGH = 2 } acxCodec;
+typedef struct acxCodecBridgeDesc {
+    acxCodec codec;
+    uint32_t maxObjects;      /* 0 = codec's own limit; bridge emits up to 128 and clusters (SoRT S6) */
+    uint32_t mpeghLevel;      /* MPEG-H / 360RA level when codec == MPEGH */
+} acxCodecBridgeDesc;
+acxResult acxCodecBridgeOpen(acxScene *s, const acxCodecBridgeDesc *d);
+
+/* ---------- X25 zones + X28 streaming ---------- */
+typedef struct acxZoneDesc {
+    float    bounds[6];               /* AABB min xyz, max xyz (m) */
+    float    volumeM3;
+    float    rt60PriorS[ACX_BANDS];   /* title's prior, blended with traced RT60 */
+    float    levelPriorDb[ACX_BANDS];
+} acxZoneDesc;
+acxResult acxZoneCreate(acxScene *s, const acxZoneDesc *d, uint32_t *zoneId);   /* X25 */
+acxResult acxZonePortal(acxScene *s, uint32_t zoneA, uint32_t zoneB, float areaM2, const float centre[3]); /* X25 */
+
+typedef struct acxZoneHint {          /* X25: 32 B per zone per block */
+    uint16_t rt60Ms[ACX_BANDS];
+    int16_t  levelCentiDb[ACX_BANDS];
+} acxZoneHint;
+
+typedef struct acxZoneStreamDesc {    /* X28 */
+    uint32_t residentBudgetBytes;     /* 0 = whole store */
+    float    horizonMs;               /* ranking look-ahead, default 250 */
+    uint32_t pinnedZoneCount;
+    const uint32_t *pinnedZones;
+} acxZoneStreamDesc;
+acxResult acxSceneSetZoneStreaming(acxScene *s, const acxZoneStreamDesc *d);   /* X28 */
+acxResult acxZonePin(acxScene *s, uint32_t zoneId, bool pinned);               /* X28 */
+
+/* ---------- X26: occlusion, batched per block (20 B per source) ---------- */
+typedef struct acxOcclusionRecord {
+    uint16_t gainQ15[ACX_BANDS];      /* per-band occlusion/transmission gain */
+    uint16_t diffractedPaths;
+    uint16_t audibleFractionQ16;
+} acxOcclusionRecord;
+typedef void (*acxOcclusionFn)(void *user, uint64_t blockIndex,
+                               const acxOcclusionRecord *records, uint32_t sourceCount);
+acxResult acxSceneSetOcclusionCallback(acxScene *s, acxOcclusionFn fn, void *user);
+
+/* ---------- X3 / X16: stats (HWTD telemetry, zero hardware cost) ---------- */
+typedef struct acxDeviceStats {
+    uint64_t blocksMet, blocksMissed;   /* X3 */
+    float    energyPerBlockUJ;          /* X16 */
+    float    avgPowerMw;                /* X16 */
+    uint64_t zoneSwaps;                 /* X28 */
+    float    horizonTailEnergyShare;    /* X28: share of IR energy from Horizon Tail */
+} acxDeviceStats;
+acxResult acxDeviceGetStats(acxDeviceStats *out);
+
+#endif /* ACX_V13_H */

@@ -6,9 +6,10 @@ Status: Francis go-ahead, Dec 16 20:07 PH. Docs only. Covers only items with zer
 
 Three device-level protections come with 06E at no added cost. The gain-cell storage has no shared capacitor plate, which makes disturb attacks weak. The fault detectors that already watch timing and voltage for health also catch glitch and fault injection. The per-island regulators keep each island's current off the package pins.
 
-## 1. Disturb (IGZO and ZAM gain cells)
+## 1. Disturb (IGZO gain cells)
 
-- **Why it is weak.** DRAM stores charge on a capacitor whose plate is shared along a row. Repeated access to one row couples charge into neighbouring cells, which is the basis of hammer-style disturb. The IGZO 2T0C cell (Kache capacity tiers, and the ZAM 06E-M cells) stores charge on an isolated gate node with no shared capacitor plate [S, DEC16.md §3; Kache dossier]. There is no common plate to pump, so the row-coupling path is much smaller. [design reasoning]
+- **Why it is weak.** DRAM stores charge on a capacitor whose plate is shared along a row. Repeated access to one row couples charge into neighbouring cells, which is the basis of hammer-style disturb. The IGZO 2T0C cell (Kache capacity tiers) stores charge on an isolated gate node with no shared capacitor plate [S, DEC16.md §3; Kache dossier]. There is no common plate to pump, so the row-coupling path is much smaller. [design reasoning]
+- **ZAM is not covered by this argument (correction, Dec 17).** ZAM's 06E-M cell is a 1T1C DRAM cell: V1 calls ZAM "DRAM dies", and DEC16.md §5 decides "cell access transistors" with a 10× JEDEC retention target. Listing ZAM 06E-M as a 2T0C gain cell above was a cross-reference slip; §3 of DEC16.md covers Kache only. ZAM's disturb defence is Hammer Shield (eventide/memory/ZAM-V2-ROUND7.md §1–2, proposed, awaiting Francis).
 - **Not quantified.** The repo has no measured disturb figure for IGZO 2T0C. The claim that disturb is "weak" is a design argument, not a number. [open]
 - **Mitigation.** The correcting scrub and ECC already planned for the cold tiers cover residual upsets. No new hardware. [planned, per overnight research; not re-specified here]
 

@@ -73,6 +73,8 @@ Partitioned cost, by tier, binaural (2 ears per source), at 2 pJ per MAC (the ov
 
 For comparison, the direct form at 64 sources would be 12.6 GMAC/s, about 25 mW.
 
+*Superseded by round 3: with frequency-domain mixing and HRTF folded into the IR, K4 at 64 sources is ≈1.8 mW.*
+
 Other filters:
 - **HRTF stage (256 taps, direct).** 64 sources × 2 ears × 256 taps × 48 kHz ≈ 1.6 GMAC/s, about 3 mW. It could be partitioned too.
 - **Real-room 2 s IR for K8.** 96,000 taps per channel. Non-uniform partitioning costs about 600 MAC per sample, about 29 MMAC/s, about 0.06 mW per channel.

@@ -76,7 +76,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 ## K6. Speaker Guard in Hallraum
 - **What.** Hallraum protects the built-in speakers: current and voltage sensing on each speaker, a live excursion and voice-coil temperature model, and a limiter driven by that model instead of a fixed safe level. Small laptop and phone speakers play louder and lower without damage. Per-model speaker calibration is signed through the PSM so software cannot override it.
 - **V1 check.** V1 Hallraum covers headphones and earbuds ("whatever transducer is actually on your head"). The wH105 page credits Klangkerne with "Driver-Aware DSP … thermal state and excursion of each driver" inside the headphone. Built-in speaker protection on the APU tile is new. Credit: overnight AUD2.
-- **Precedent.** TI smart amplifiers with I/V sense (e.g. TAS2764); Apple's host-side speaker protection; TI states protection "doubles SPL from small speakers" (about +3–6 dB).
+- **Precedent.** TI smart amplifiers with I/V sense (e.g. TAS2764); Apple's host-side speaker protection; TI technical articles on smart amplifiers (e.g. SSZT700, SSZT848) describe roughly doubling loudness from small speakers with protection (about +3–6 dB; paraphrase).
 - **Cost.** Sense inputs from the amplifier and a model per speaker on a Klang Core (estimate under 1 mW). Signed models fit the zero-cost security rule.
 - **Must come true.** The amplifier stage reports current and voltage (on-die per K10, or via a smart amp).
 
@@ -128,6 +128,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 - **What.** When geometry changes (a door opens, a wall breaks), Klangkerne re-solves the affected zone's low modes on the Klang Cores and swaps the new frequencies, Q and gains into Tiefton's resonator bank, cross-faded over a block. Cheaper tier: bake a few discrete states per zone (door open / closed) and interpolate. SoRT parked its live wave solver; this keeps Tiefton's modal form and answers V1's own debt ("Fully dynamic geometry … inherits stale acoustic proxies until the next bake").
 - **V1 check.** V1 Tiefton is a bake ("About four seconds of bake per zone"). Runtime updates are new. Purpose check: improves Tiefton, does not change it.
 - **Sizing (estimate, for coordinator check).** 100 m³ room, 200 Hz top, mesh spacing λ/6 ≈ 0.29 m → about 4,200 nodes. A Lanczos solve for 48 modes: about 100 iterations of a sparse mat-vec (~0.1 MFLOP each) plus re-orthogonalisation (~40 MFLOP) ≈ 50 MFLOP, a few ms on one DSP core. Run on events, not per block. Compare SoRT's live wave solver at about 38 M cell updates per simulated second, continuously.
+- **Correction (round 8):** 48 modes reach only about 140 Hz in 100 m³; the round 8 K19 bank (discrete modes below the Schroeder frequency + cluster resonators) replaces this sizing.
 - **Precedent.** Lanczos eigen-solvers in FEM modal analysis; Microsoft Project Acoustics (baked wave simulation); modal room models in game audio.
 - **Cost.** Klang Core time on geometry events; mesh data streamed from ZAM or Kache.
 - **Must come true.** SoRT or the game reports geometry-change events (shared with SoRT's dynamic-proxy work); a coarse mesh gives modes close enough to the full bake.

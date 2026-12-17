@@ -257,6 +257,12 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Goal (Francis): at 5 W total platform power, all office work at last-generation P-core speed.
 - Current figure: the Lunar ledger reaches 2.8 to 4.3× perf/W over the V1 parity point. The low end is still short of the goal; levers F, G, H, I and K are not yet sized.
 
+**Runtimes by use, itemised (Eventide families round 4e, PR 637, open at the time of writing, PROPOSED).** Every system line is itemised, with the Display tile's own panel figures:
+- 16-inch laptop, 70 Wh: browse about 109 h, 4K video about 93 h, video call about 56 h.
+- 14-inch laptop, 99 Wh: browse up to about 183 h, 4K video about 151 h, video call about 87 h.
+- Against a flagship phone at about 38 h of video: 1.5–2.9× on 16 in / 70 Wh, up to 4.8× on 14 in / 99 Wh.
+- With speakers instead of headphones: video 91 h, call 56 h.
+
 **Battery hours on a 70 Wh laptop battery (computed: capacity ÷ platform power)**
 - 0.8 W (V1 Supersaver, reading): 87.5 h.
 - 1 W: 70 h.
@@ -305,7 +311,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - The Q5 always-on 06E part of 2D Kanvas is decided. Round 13's 0.26 mW retained figure needs its smallest form, the always-on micro-core on the 06E rail.
 - The root director's idle figure holds once the clock source is chosen (E3). The 32 kHz option trades a microsecond of wake for about 0.04 mW.
 
-**Sources.** V1: Thread Director (AFFINITY contexts, Day in the life), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d. Research (not V2): `research-overnight/` day-energy and tile-tech studies.
+**Sources.** V1: Thread Director (AFFINITY contexts, Day in the life), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d, families `ACTIVE-LEDGER.md` (PR 637). Research (not V2): `research-overnight/` day-energy and tile-tech studies.
 
 ---
 
@@ -425,7 +431,8 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
   - Decode, grounded: about 665–745 tok/s at W4A8. That is speculative decoding at an acceptance length of 5.3–5.9, with an assumed 5–15% loss for W4A8.
   - Decode, stretch: about 2,000 tok/s at W2A8 with 2:4 sparsity, EAGLE heads matched to the shipped model and an HWTD-adaptive draft tree. HNPU calls this its least certain figure.
   - Time to first token, 4,096-token prompt: about 0.57 s at W4A8, down to about 0.24 s at W2A8 with 2:4.
-  - 70B on X9: decode through ZAM's Z4 In-Stack Decode (about 2,500 tok/s rated, ZAM round 3), with the HNPU doing prefill. The HNPU alone is compute-bound on 70B, at about 390–445 tok/s with a 4 TB/s port.
+  - 70B on X9: decode runs through ZAM's Z4 In-Stack Decode, with the HNPU doing prefill. At W4A8 with TME-MK memory encryption on (V1 runs it on every family): about 2,100 tok/s rated, about 3,540 tok/s stretch (HNPU round 8, PR 633). These replace the earlier 2,500 / 4,890, which now read as figures with encryption off. The HNPU alone is compute-bound on 70B, at about 390–445 tok/s with a 4 TB/s port.
+  - Always-on assistant (LPNPU round 8, PR 633, PROPOSED): a 1B model on the LPNPU averages about 0.45 mW over a busy hour (about 1.1 mW for 3B), with the first word in under 100 ms (about 130 ms for 3B). This would be a fifth LPNPU role. V1 gives the LPNPU three, and the HNPU draft model is the proposed fourth. The role is pending Francis. V1's identity line stays: "Eventide's intelligence layer that never sleeps."
 - Trade-off: keeping all of the KV cache in Kache only wins if Kache bandwidth reaches about 24 TB/s. V1 gives no Kache bandwidth, so that number is open.
 - Area: the LLM engine additions on the HNPU are about 0.35–0.6 mm² on 04A, 5–8% of a 7.1 mm² tile (HNPU round 7). They are 2:4 sparsity decode, ZAM and Kache read ports, and draft-tree control. The W4A8/W2A8 MACs replace the INT4/INT2 datapath in place. This replaces the round 1 research estimate of 1–3 mm².
 

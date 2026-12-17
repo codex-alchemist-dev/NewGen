@@ -740,6 +740,52 @@ Ambient-matched brightness is common practice. The light term here comes from th
 - Typing, video and scrolling never approach these figures, because they are damage-only (P1).
 - The panel's maximum rate is unchanged (V1 1200 Hz). This is a flag for Francis (C15), not a change.
 
+### D45. Panel Scroll Store (2D Kanvas X9, its round 16, PR 631): accepted as PROPOSED
+- 2D Kanvas proposes that the TCON keep a coded scroll store, with a new iDP Scroll Region command. It carries a rectangle, an origin and the new strip, and several regions can be in flight at once. The tile composes override blocks on top, such as a sticky header, fixed elements and the cursor. The idea descends from the VGA start-address register and the Amiga scroll registers.
+- The tile side fits existing parts. Scroll Region rides D15 Event Scan. Override blocks are ordinary damaged blocks, committed band-atomically (D26). D41 origin curves give the origin for each band.
+- **Display-side figures at 4K and a 1 kHz scroll** (`figures.py` D45):
+
+  | Cost | Without the store | With the store |
+  |---|---|---|
+  | Link | 332 mW | 27 mW |
+  | Scroll-store reads | none | 41 mW |
+  | Panel drive (15 pJ per write) | 829 mW | 829 mW |
+  | Display path total | 1.16 W | 0.90 W |
+
+- The store cuts link traffic 12×, but the whole display path gains only 1.29×. The panel still rewrites every pixel each frame, and that drive cost stays as it is. The 6.4× figure covers the link alone.
+- The store is power-gated whenever nothing is scrolling. Held in retention instead, it would cost 0.16–0.88 mW for 2–11 MB.
+- 2D Kanvas's rejection of row shifts inside the IGZO hold is agreed: analog copies drift.
+- Needs the panel maker, like D13 and D14.
+
+## 3j. Round 10: one panel drive figure, agreed basis with 2D Kanvas (PROPOSED)
+
+**Where the two figures came from.**
+- 2D Kanvas's "about 50 µJ per 4K frame" is round 2's 1 pJ per subpixel write × 6 writes per pixel at 3840 × 2160.
+- Round 8's 829 µJ is 15 pJ × 6 writes at 3840 × 2400.
+- Round 8 retired the 1 pJ figure, so the gap is the write energy: about 15×.
+
+**Agreed basis (proposed to 2D Kanvas through the coordinator).**
+- **Writes = damaged pixels × subpixels actually driven.** Only blocks in the damage set are written (D1/D15). Undamaged pixels cost nothing.
+- **Subpixels per pixel:**
+  - SDR content: 3. White comes from the RGB layer (P8), and the MCY shutters stay parked.
+  - Wide-gamut or HDR content that uses both layers: 6.
+- **Energy per write:** 15 pJ on the route (P5) and 50 pJ as the baseline. The 1 pJ figure is retired everywhere.
+- A scroll damages every pixel, so a scrolled frame is a full frame on this basis.
+
+| Panel | Writes per pixel | Full frame at 15 pJ | Full frame at 50 pJ | Scroll at 1 kHz, 15 pJ |
+|---|---|---|---|---|
+| 4K 3840 × 2160 | 3 (SDR) | 373 µJ | 1,244 µJ | 0.37 W |
+| 4K 3840 × 2160 | 6 | 747 µJ | 2,488 µJ | 0.75 W |
+| 4K laptop 3840 × 2400 | 3 (SDR) | 415 µJ | 1,382 µJ | 0.41 W |
+| 16K 15360 × 9600 | 3 (SDR) | 6.64 mJ | 22.1 mJ | 6.6 W |
+| 16K 15360 × 9600 | 6 | 13.3 mJ | 44.2 mJ | 13.3 W |
+
+**Recommended single figure for cross-tile use:** a 4K SDR full frame costs 373 µJ (15 pJ × 3 writes × 3840 × 2160), scaled by the damaged fraction.
+
+**What this changes:**
+- Round 8 section L used 6 writes per pixel for SDR office work and video. On the SDR basis, its refresh terms halve, so the section L totals are conservative.
+- D45 Panel Scroll Store, at 4K and a 1 kHz scroll on the SDR basis: the display path falls from 747 mW to 483 mW, a 1.55× gain. That replaces the 1.29× figure, which used 6 writes.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.
@@ -759,5 +805,6 @@ Ambient-matched brightness is common practice. The light term here comes from th
 16. C16: V1 FRC at 250 kHz cannot run continuously (≈ 330 W at 10% toggling); proposed FRC off for SDR (P4). For Francis.
 
 ## 5. Files
+- `docs/v2/intel/eventide/tiles/display/SUMMARY.md` (start here)
 - `docs/v2/intel/eventide/tiles/display/README.md` (this file)
 - `docs/v2/intel/eventide/tiles/display/figures.py` (arithmetic; run with `python3 -I figures.py`)

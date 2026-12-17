@@ -1,4 +1,4 @@
-# Eventide hub: V2 content (round 1, PROPOSED)
+# Eventide hub: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Round 1, Dec 17 2026. Docs only, product voice. This file holds content, not a page plan. Page planning belongs to Francis.
 Scope (Francis, relayed Dec 17): hub and the six family pages. The SKU tree is out of scope until all tiles lock.
@@ -28,7 +28,7 @@ Quotes are from `Intel/Eventide/index.html` unless marked otherwise. Every V2 li
 4. **Atom ZAM.** Hub and family text say "no ZAM". The V1 Atom SKU pages say "on-package Z-Angle Memory loses its usual advantage", and the SKU model sets ZAM on every A- and P-line tier. The hub says "no ZAM" and the SKU pages say ZAM is present. Needs a Francis ruling before any Atom memory line is written.
 5. **Atom Ultra P7 core count.** Hub and family text say "P7: 7-core (2 UHE + 5 LPE)". The SKU model builds P7 as 2 UHE + 8 LPE = 10 cores.
 6. **Core 500 stat.** The family page says "2 Cores present (UHE + LPE)". The tier table has 4 to 9 cores per SKU (2–4 UHE, 2–5 LPE).
-7. **Core Ultra E1080 claim.** Hub: "Up to ×1 Arc E1080 (X-suffix only)". The SKU model puts E1080 only on U9 X-suffix (U9-595HX). U3, U5 and U7 X-suffix parts carry E580, E770 and E980.
+7. **Core Ultra E1080 claim.** Hub: "Up to ×1 Arc E1080 (X-suffix only)". The SKU model puts E1080 only on U9 X-suffix (U9-595HX). U3, U5 and U7 X-suffix parts carry E580, E770 and E980. **Superseded in round 2:** Francis directed an Elementalist on every Core Ultra part (Dec 17). E980 is retired, and U7-575HX carries E1070 (`elementalist/sku-pass.md` §6).
 8. **LPNPU TOPS.** Hub and V1 text say "LPNPU 88 TOPS" for the always-on NPU. The SKU model's U-line LPNPU column reads 20–32. Needs a check against the SKU generator before any Core Ultra NPU figure is used.
 9. **Name.** V1 "Darkmont" is now Arctic Wolf in V2 (Francis, Dec 16). V1 quotes keep the V1 name.
 
@@ -74,3 +74,19 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
 - [Core Xeon 500](families/core-xeon-500.md)
 - [Atom 500](families/atom-500.md)
 - [Atom Ultra 500](families/atom-ultra-500.md)
+- [Round 2 roll-up across families](families/ROUND-2-ROLLUP.md)
+
+## Round 2: hub-level figures from the tile V2 rounds (PROPOSED)
+
+- **Druid can shut off (Francis, Dec 17, verbatim):** "druid does NOT have to stay awake… It can shut off when no 3d acceleration is needed." The hub's V1 D390 line "Always-on in Eventide" no longer holds for V2. HWTD cuts Druid's rail whenever there is no 3D work, and 2D Kanvas carries the desktop.
+- **"Every function. Its own silicon." in numbers:**
+  - 2D Kanvas: desktop under 1 W in every measured case, under 0.16 W at 4K120 with 4 layers, 0.68 Wh for an 8-hour 4K desktop day.
+  - Display: 0 W of panel drive on a static desktop (refresh on demand).
+  - MFX: AV1 8K120 decode at 1.0 W.
+  - LPNPU: listening and presence for under 50 mW.
+  - SoRT: about 85× V1's acoustic rays at V1's power.
+- **Idle:** the always-on tiles' merged figures sum to about 0.23 W, before ZAM and Kache retention. That is inside Francis's 1 W rule with room.
+- **AI on the package:** HNPU 256 TOPS INT2 (about 512 with 2:4 sparsity), LPNPU 88, GNA 0.5. Elementalist E1080 ×4 adds 306 PF FP4 dense / 593 PF sparse.
+- **Graphics (Elementalist hero line, approved Dec 17):** "One GPU, from the thinnest laptop to the most powerful workstation Intel has ever built." X9: about 30× RTX 5090 raster typical, about 45× compute-bound, about 40× ray tracing.
+- **Memory:** X9 ZAM 2 TB in 8 stacks at about 42 TB/s, against V1's "5–6 TB/s" and "Up to 2 TB" (2 TB unchanged).
+- **Photonic fabric:** about 1 Pbps aggregate, about 16 TB/s tile bisection (Elementalist V2), against V1's 448 Tbps.

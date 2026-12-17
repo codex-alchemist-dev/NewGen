@@ -15,7 +15,7 @@ Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined it
 
 ## Kept
 
-- **8-wide decode as 4×2 clusters.** Shortest timing paths for the 10 GHz burst and four taken-branch steers per clock.
+- **8-wide decode as 4×2 clusters (coordinator ruling, pending Francis's review).** Shortest timing paths for the 10 GHz burst and four taken-branch steers per clock.
 - **10 GHz V8 HyperBOOST is V1 content** (Solar Eclipse page, "10 GHz. All 8."). Not a V2 item. V2 work below (P1/P2, droop and wire items) is what makes the V1 10 GHz hold. 04A gives headroom (Dirac-source cells, Frame-Time Lanes, clock mesh, heat channels).
 - **Cache sizes at V1 values (Francis, Dec 16).** L0 96 KB, L1 256 KB, L2 4 MB unchanged.
 - **L0 read path gets Frame-Time Lanes (Francis, Dec 17).** About 6% area on those paths. The L0 read is on the V8 burst path. Source: caches/l0/ROUND3.md, H2.
@@ -33,7 +33,7 @@ Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined it
 - **ISA baseline on every Eventide core: APX and AVX10.2 with full 512-bit vectors (Francis, Dec 16).** Matches the Nova Lake baseline. Intel publicly confirmed AVX10.2 and APX for Nova Lake in November 2025 (Phoronix; TechPowerUp, 13 Nov 2025). 512-bit on every core follows Francis's decision. Intel's November 2025 confirmation is cited as precedent only: a Linux patch and HotHardware report 512-bit across cores, and a later compiler leak questioned it.
   - **Against V1.** V1 Solar Eclipse has neither APX nor AVX10. Its page lists AVX-512, AMX, VNNI2, TSX-NI, CET, ENQCMD and CLDEMOTE. Its SKU pages list AVX2, AVX-512 (UHP and DP only), AMX-Tile, AMX-INT8, AMX-BF16, AES-NI and SHA-NI.
   - **Change from V1.** V1 has AVX-512 on UHP and DP only. This baseline extends 512-bit vectors to every core, so the Venusmont and Darkmont pages are affected too.
-  - **Where 512-bit lives.** Full-width 512-bit datapaths sit on the penumbra lanes. Steering sends vector ops there, since they are rarely on the critical path. Umbra stays scalar and integer, with its small hot register file.
+  - **Where 512-bit lives (coordinator ruling, pending Francis's review).** Full-width 512-bit datapaths sit on the penumbra lanes. Steering sends vector ops there, since they are rarely on the critical path. Umbra stays scalar and integer, with its small hot register file.
 - **Highlight: fine-grain steps for turbo headroom (decided at node level for 04A and 06E, Francis, Dec 16 and Dec 17).** The core's turbo comes from three finer grains on the 04A per-island regulators and PLL:
   - **Voltage steps of about 1–2 mV.** At the 0.25 V floor, that is about 0.4–0.8% of supply. Island ripple is held to 2 mV peak by interleaved phases and on-die decap, so the steps are not masked.
   - **Current budgets of about 10 mA per island,** allotted by HWTD. This is a power-budget grain, separate from the voltage grain.
@@ -43,7 +43,7 @@ Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined it
   - **Cost.** Regulator and PLL control logic only; nothing is added to the compute path. Area and power are not sized.
 - **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
-## Kept: thermal buffer, Sprint Reservoir (Francis, Dec 17: approved; polish in progress)
+## PROPOSED: thermal buffer, Sprint Reservoir (signature, favoured by Francis; polish in progress)
 
 A phase-change heat buffer under each core absorbs burst heat during V8 10 GHz bursts, so the core can run longer at the burst clock before its junction reaches the cap.
 

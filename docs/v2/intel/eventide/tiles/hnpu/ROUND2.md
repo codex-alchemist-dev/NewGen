@@ -27,7 +27,7 @@ Decode is bandwidth-bound, so tokens/s = port bandwidth ÷ active weight bytes:
 
 Compute never limits decode: 8B at 250 tok/s needs about 4 TOPS, under 2% of the array.
 
-Energy per token from ZAM, at the V2 1.2 pJ/bit DRAM plus 0.6 pJ/bit controller: **about 58 mJ per token** for 8B INT4. At a 25 tok/s chat pace that is about 1.4 W of memory traffic.
+Energy per token from ZAM (corrected in round 3): 8B INT4 is 32 Gbit per token. At the decided 1.2 pJ/bit that is **about 38 mJ**; at the ZAM round 2 rated 0.57 pJ/bit, **about 18 mJ**. (Round 2 first said 58 mJ; that added a separate 0.6 pJ/bit controller term, but the base die and controller are already inside the ZAM per-bit figure.) At a 25 tok/s chat pace, about 0.46 W at the rated figure.
 
 ## 2. Long context: FP4 paged KV
 
@@ -80,7 +80,7 @@ Eventide principle: "scalability through cores". Proposed: **32 NPU cores of 8 T
 - HWTD gates core by core. At the floorplan's 0.5 W CPU-scenario budget, about 4 cores run at the 0.30 V point.
 - More cores means more throughput with no scheduler change.
 
-## 8. Near-memory decode in the ZAM base die (extends the kept "logic in the ZAM base die" item; depends on the ZAM V2 thread)
+## 8. Near-memory decode in the ZAM base die (superseded in round 3: aligned with ZAM Z4 In-Stack Decode; see ROUND3.md §2)
 
 GEMV lanes in each ZAM stack's base die do the decode matrix-vector products where the data lives. The HNPU owns the model and hands each stack its slice; nothing leaves the stack but activations.
 - 8B INT4 across 2 stacks (about 10.5 TB/s inside the stacks): **about 2,600 tok/s**.

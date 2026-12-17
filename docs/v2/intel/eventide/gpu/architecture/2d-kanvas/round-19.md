@@ -44,6 +44,8 @@ On a monitor **without** Panel Replay it cannot reach 5×. The DP/HDMI link runs
 | **2DKR + Panel Replay + inline DSC vs Druid + Panel Replay** | **6.4×** | **6.9×** |
 | 2DKR + Panel Replay + inline DSC vs Druid as today | 19.6× | 18.4× |
 
+**Display's note on X10 (accepted).** With Compressed Hold on, each damaged slice is still written once, compressed, into the hold copy. That is about 4× fewer bits than raw, and nothing is read back. The write adds 0.026 Wh per day at 4K and 0.084 Wh at 8K from memory, or 0.002 / 0.007 Wh with the hold in Kache, to every Hold row (both compositors). The fair ratios barely move: with Hold, 1.65× (4K) and 1.9× (8K); with the hold in Kache, still 2.0× and 2.7×. The Panel Replay rows keep no hold copy, so they don't change, and 6.4× / 6.9× stands.
+
 ## 3. The levers
 
 - **Compressed Hold in Kache (shared).** Keep the held DSC frame in Kache: 8.3 MB at 4K, 33 MB at 8K. Re-reads then cost 0.4 instead of 5 pJ/bit. The static re-read at 48 Hz falls from 16 to 1.3 mW at 4K and from 64 to 5 mW at 8K. It helps every compositor; it is a Display/Kache item.

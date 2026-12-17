@@ -14,6 +14,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals S1–S13 with precedent, cost and what must come true |
 | [open-questions.md](open-questions.md) | Q1–Q7 for the coordinator, each with a recommendation |
 | [round-2-energy.md](round-2-energy.md) | Round 2: energy per step, with and without S5, X9 tier, joint SoRT + Klangkerne power table |
+| [locality-trace.md](locality-trace.md) | Measured cache hit rates (192-room scene) and re-run gains: R4 ~76×, Atom A ~33× |
 | [tools/energy_model.py](tools/energy_model.py) | Energy-per-step model behind round 2 |
 
 ## V1 pages read (Dec 17, re-read after Francis's "read V1 and surrounding V1" rule)

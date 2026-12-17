@@ -75,6 +75,13 @@ Node decisions already read into V2 (not V1): Francis, Dec 16: "Power and clocks
 
 ## 2. V1 conflicts and questions (for the coordinator)
 
+Coordinator rulings on round 1 (relayed Dec 17, 21:00Z). Nothing below is decided by this thread:
+- C1, C2/Q3, C6/Q2, C4, C5 and C7 go on Francis's morning list. Not settled here. On C6, the reliability rule allows twins only at choke points (comb laser, regulator phase, PLL, fibre port), so HWTD spares may fit as a control choke point. Francis decides.
+- C3/Q4 mapping, recorded as the coordinator asked: HWTD decides in under 100 ns (V1's "500× faster"). The 10–50 µs figure is the OS context switch. The 1 ms figure is the OS scheduler tick. An OS figure is never used for HWTD.
+- P2 scope and leakage caveat: applied in section 3.
+- Open figures: Atom sized (P1) and island count sized (P4).
+
+
 These are V1 facts that disagree with each other or with V2 docs. Each needs a ruling. None changes a V1 spec until ruled.
 
 - **C1. HWTD node.** The hub's Thread Director row says "Process node Intel 14A-E (scheduler logic)". The TD page data sheet says "Process Node Intel 04A". Which node carries the HWTD logic?
@@ -110,11 +117,13 @@ Worked numbers, X9 (376 physical cores):
 - Burst: 376 × 100,000 = 37.6 M events/s × 100 ns = 3.76 cores busy. Across 8 director cores that is 47%, which is under the 50% target.
 - Result: 8 director cores hold the X9 burst at 47% of capacity. Fewer than 8 fails the 50% target during V8 windows.
 
-Atom: not sized here. The Atom core count is needed from the Atom family page before a figure is given. Francis's decision says "Atom 1".
+Atom (sized, from the Atom SKU pages: A3 6 cores, A5 7, A7 and A9 8 physical cores): at 8 cores the steady load is 8 × 10,000 = 80,000 events/s × 100 ns = 0.008 director-core seconds per second; the burst is 0.08 cores. One director core runs the Atom at about 8% of its time in a burst, which matches Francis's decision of "Atom = 1".
+
+Counting conflict (for Francis): the decision wording "X9 = 8 (one per compute tile, one per E1080, one root)" sums to 4 + 4 + 1 = 9. The tile catalog (tiles_x9.json) says 8 director cores. The sizing above uses 8. The reading to confirm is whether the root is one of the eight or a ninth.
 
 Gain: the scheduler stops being a fixed box; a new core type or a bigger package just adds director cores by the formula. Consistent with the principle "scalability through cores". No change to V1 latency.
 
-Cost and risk: 8 director cores' area is not sized. Coordinator to size. The formula assumes events are independent; a shared-cluster wake could bunch them (tail risk, not modeled).
+Cost and risk: the tile catalog sizes the director block at 24 mm² on N3B (8 cores, 4× the assumed V1-era tile, which is itself assumed). That area figure is a floorplan assumption, not a measurement. The formula assumes events are independent; a shared-cluster wake could bunch them (tail risk, not modeled).
 
 ### P2. CPU-side frame pacing under HWTD (overlaps Druid's frame-deadline clocking on the GPU side)
 
@@ -125,6 +134,8 @@ Worked example (*assumptions*): 120 Hz frame = 8.33 ms. A frame's CPU work is 3.
 Dynamic energy per frame: E ∝ C·V²·cycles, with V ∝ f^β. Paced/race dynamic energy ratio = 0.40^(2β).
 - β = 0.5: 0.40 (60% less dynamic energy).
 - β = 1.0: 0.16 (84% less).
+
+Scope (coordinator ruling, relayed Dec 17): limited the way Druid's round-1 D3 is limited. It applies to UI, video and capped non-interactive content only. It never applies to input-driven frames or low-latency mode, because nothing here may add latency. Under those rules the pacing deadline is the content's own frame interval, and any frame that is input-driven runs at race-to-idle.
 
 Trade-off (raise first): leakage. Race-to-idle runs 3.0 ms active and then 5.33 ms idle. Paced runs 7.5 ms active. Pacing wins only when the saved dynamic energy is larger than the extra leakage over the stretched window. Leakage for an active core is not in V2 docs (the node electrical sheets give per-island droop, not per-core leakage). Open: needs per-island active leakage from the 04A/06E electrical sheets.
 
@@ -152,9 +163,11 @@ V1 change: none. It is a policy on top of "Tile Sleep / Wake Orchestration".
 
 What: the Island Sense Mesh (kept for 04A and 06E, shared with HWTD telemetry) reports on threshold crossing, not on a fixed poll. HWTD polls only the fast droop and PLL channels.
 
-Worked numbers (*assumptions*): 400 sensed islands on X9 (count to be checked against `packaging/floorplan-x9/tiles_x9.json`). 16-bit sample per island.
-- Polled at 10 kHz: 400 × 10,000 × 16 bits = 64 Mb/s of telemetry traffic.
-- Event-driven, with 1% of samples crossing a threshold: 0.64 Mb/s, a 100× reduction.
+Island count (sized now, from the V1 counts in the X9 SKU and tile data): CPU power-gate sensing islands = 32 UHP cores + 24 DP cores + 32 SPE clusters (8 per compute tile × 4) + 16 UHE cores + 4 LPE clusters = 108. This counts CPU islands only. GPU, memory and I/O islands are not yet counted and would add to this figure.
+
+Worked numbers: 16-bit sample per island.
+- Polled at 10 kHz: 108 × 10,000 × 16 bits = 17.3 Mb/s of telemetry traffic.
+- Event-driven, with 1% of samples crossing a threshold: 0.17 Mb/s, a 100× reduction.
 - Latency from threshold crossing to HWTD: ≤1 µs (*assumption*, one fabric hop plus decode).
 
 Why: Francis asked for sensors all over the chip so HWTD has more information (Dec 16). Polling every island at full rate costs fabric bandwidth that the telemetry needs for other things. Threshold reporting keeps the information and drops the traffic.
@@ -176,6 +189,6 @@ V1 change: none. It extends the approved sensing mesh.
 ## 5. Next round
 
 - Wait for rulings on C1–C4 and Q1–Q4.
-- Pull the Atom core count (Atom family page) so P1 can size the Atom director core.
-- Get per-tile leakage and E_cycle from the node sheets so P2 and P3 drop their assumptions.
-- Get the island count from `tiles_x9.json` so P4's 400 becomes a number.
+- Atom is sized (section 3, P1).
+- Get per-tile leakage and E_cycle from the node sheets so P2 and P3 drop their assumptions. Still open.
+- P4's island count is now sized at 108 CPU islands. Add GPU, memory and I/O islands once their gating granularity is fixed.

@@ -1,6 +1,6 @@
-# Kache Kore idle retention (round 2, PROPOSED)
+# Kache Kore idle retention (round 3, PROPOSED)
 
-Status: PROPOSED, Dec 17 2026. The coordinator accepted the HWTD ladder in round 1. Every figure here is still proposed. Kache Kore V2 owns Kache retention (idle ledger open item 7). Docs only, product voice, no page plan. `kache_retention.py` prints every number here.
+Status: PROPOSED, Dec 17 2026. The coordinator accepted the HWTD ladder in round 1. Round 3 (`kache_round3.py`) adds the variation sigma the 0.30 V hold needs (§2a) and lays the ladder out at 40 °C and 85 °C (§5). Every figure here is still proposed. Kache Kore V2 owns Kache retention (idle ledger open item 7). Docs only, product voice, no page plan. `kache_retention.py` and `kache_round3.py` print every number here.
 
 Round 2 makes two changes:
 1. The Druid-L2 per-MB rate is replaced by a 04A hot-tier cell figure, derived from `nodes/04A/ELECTRICAL.md`.
@@ -55,6 +55,38 @@ Method `A`: DRV = DRV₀ + 2.5 × Nσ × σVt.
 - Fallbacks already in place: ECC and scrub on the memories (decided Dec 16) cover rare tail bits. The 0.35 V rung of the 04A Vmin Ladder adds 50 mV of margin.
 - Open: no measured σVt for a three-sheet 2D device exists in the docs. A measurement replaces this derivation.
 
+### 2a. Round 3: the sigma the hold needs, and what sources say
+
+The tail now counts ECC. The memories carry SECDED (72,64) with scrub (decided Dec 16). The X9 hot tier fails only if some word holds two bad bits, and allowing that once per 1,000 arrays sets a bit-failure target of 2.5 × 10⁻⁸. That is a 5.45σ tail, against 7.0σ without ECC.
+
+Round 2's mismatch sensitivity k (2.5 V/V) is an assumption. Qin et al. (Berkeley, 0.13 µm, 2004) measured DRV from 80 to 250 mV, with a mean of 170 mV, and found it rises about 92 mV at 3σ of Vt and L variation. If that cell's σVt was about 25 mV (assumption), k ≈ 1.2. Both values are shown.
+
+σVt needed across the X9 hot tier at 85 °C:
+
+| Hold rail | k 2.5, no ECC | k 2.5, SECDED | k 1.2, no ECC | k 1.2, SECDED |
+|---|---|---|---|---|
+| 0.30 V | 12.4 mV | 15.9 mV | 25.3 mV | 32.4 mV |
+| 0.35 V | 15.3 mV | 19.6 mV | 31.1 mV | 39.9 mV |
+| 0.45 V | 21.0 mV | 26.9 mV | 42.8 mV | 54.8 mV |
+
+What the sources give, scaled by Pelgrom (σ = AVt/√(W·L)) to the 04A cell device. W·L is 0.05 µm × 0.010 µm = 0.0005 µm², using the 3-sheet width (assumption) and Lg 5–10 nm from CFET-2D:
+
+| Anchor | σVt at the 04A cell device | Tag |
+|---|---|---|
+| Silicon FinFET and GAA class, AVt about 1.0–1.5 mV·µm | 45–67 mV (22–34 mV at 4× device area) | `A`: a commonly reported range. No paper with a stated AVt was read this round |
+| AVt 0.5 mV·µm (2× better than Si) | 22 mV (11 mV at 4× area) | `A` |
+| 2D MoS₂: Smithe et al., ACS Nano 11, 8456 (2017), 200 monolayer devices | σVT ≈ 1.1 V on thick oxide; the paper projects about 33 mV at 0.9 nm EOT on about 10 µm² devices. That is device-to-device spread, not pure Pelgrom, and far above the need at 04A size | sourced |
+| V1: "sub-threshold Vt control ±2mV" | 2 mV | V1 |
+
+The AVt the 0.30 V hold needs with SECDED is 0.36–0.72 mV·µm at today's cell device, or 0.71–1.45 mV·µm if the hot-tier cell uses 4× device area.
+
+**Read:**
+- At V1's ±2 mV, the hold passes with wide margin.
+- On a grounded footing it does not pass at 0.30 V on a Si-class AVt at minimum device size. It passes when the hot-tier cell's devices have 4× the area and AVt is near the Si best (k 1.2), or when the rail rises to 0.35–0.45 V.
+- 2D variability today is far worse than either. Matching V1's ±2 mV is the bet the 04A node already makes.
+
+**Proposed fix: per-bank retention rung (zero runtime cost).** At test, and again during idle self-healing, HWTD lowers each bank's hold rail until scrub sees errors, then records the bank's floor. Each bank parks at its own rung: 0.30, 0.35 or 0.45 V, plus the back gate. This uses the decided Vmin Ladder rungs, the regulators, and ECC/scrub. The energy cost of a higher rung is the rail ratio only, 1.17× at 0.35 V. At 85 °C, a whole X9 hot tier at 0.35 V would idle at 21.0 mW instead of 18.0 mW.
+
 ## 3. Break-even per MB (round 2 rate)
 
 | Move | Energy | vs 0.45 V retention, 25 / 40 / 85 °C | vs option A, 40 / 85 °C |
@@ -88,15 +120,33 @@ Family totals: ledger "now" with the Kache line replaced. Values in mW, shown as
 
 Read: on the 04A cell, a 16 GB X9 left at the 0.45 V park rail would idle at 699 mW at 85 °C, which is close to the 1 W rule. The accepted ladder brings that to 223 mW. Option A alone does most of it.
 
-## 5. HWTD ladder (accepted by the coordinator in round 1)
+## 5. HWTD ladder at 40 °C and 85 °C (X9, 16 GB; accepted in round 1)
 
-1. When idle starts, the hot tier goes to option A: the 0.30 V rail plus back gate. Exit takes under 1 µs.
-2. Once idle passes the break-even for the measured temperature (about 108 s at 40 °C, about 1.8 s at 85 °C for the IGZO round trip), HWTD keeps 64 MB at option A and moves the rest to IGZO. Clean lines that ZAM holds are dropped.
-3. HWTD takes temperature from Island Sense Mesh and the idle-time prediction from the LPNPU.
+| Step | Trigger | Exit | X9 Kache at 40 °C | X9 Kache at 85 °C |
+|---|---|---|---|---|
+| 0. Park rail 0.45 V | Active work ends | a few cycles | 11.7 mW | 476 mW |
+| 1. Option A: 0.30 V rail and back gate (per-bank rung) | Idle starts | under 1 µs | 0.29 mW (0.34 at the 0.35 V rung) | 18.0 mW (21.0 at 0.35 V) |
+| 2. 64 MB kept at A, rest to IGZO | Idle past the break-even | IGZO hit 8.6–13.0 ns on first touch | 0.008 mW, after 109 s | 0.38 mW, after 1.8 s |
+
+The step 2 move costs 31 mJ: an IGZO round trip for 4,617 MB.
+
+Energy over an idle stretch, X9 Kache only:
+
+| Idle length | 40 °C: step 1 only | 40 °C: full ladder | 85 °C: step 1 only | 85 °C: full ladder |
+|---|---|---|---|---|
+| 10 s | 2.9 mJ | 2.9 mJ (no move) | 180 mJ | 35 mJ |
+| 60 s | 18 mJ | 18 mJ (no move) | 1,079 mJ | 54 mJ |
+| 10 min | 176 mJ | 36 mJ | 10.8 J | 0.26 J |
+| 1 h | 1.06 J | 0.06 J | 64.7 J | 1.38 J |
+
+**Read:**
+- At 40 °C, step 1 already puts Kache at 0.3 mW, which is 0.1% of a 210 mW X9 idle. Step 2 pays only on idles longer than about 2 minutes.
+- At 85 °C, step 2 pays after 1.8 s and is worth tens of joules per hour.
+- HWTD sets the step 2 timer from Island Sense Mesh temperature, so a laptop on a desk rarely moves lines, and a hot one moves them fast.
 
 ## 6. Open
 
-1. No measured σVt for the three-sheet 2D device. The gate holds up to 12.4 mV.
+1. No measured σVt for the three-sheet 2D device. The 0.30 V hold needs 12.4–32.4 mV (§2a). The per-bank rung covers misses at 0.35–0.45 V.
 2. The leaking width per bit (0.15 µm) is an assumption. Leakage scales linearly with it.
 3. Gate leakage is not in the model.
 4. Ledger X7 is counted at 16 GB. The decided cap is 12 GB.

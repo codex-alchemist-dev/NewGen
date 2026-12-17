@@ -24,6 +24,7 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [round-11.md](round-11.md) | K23 core-grain power-cut inside Klangkerne: Trickle leakage 1.8 → ≈0.5 mW, Trickle on headphones ≈1.2–1.3 mW; wake to raw ≈2–5 µs (retention), spatial <0.2 ms |
 | [round-12.md](round-12.md) | Round 11 memory wording fixed; K24 capture path (8 digital mics, headset ADC, 120 dB line-in, one clock with output, ≈0.25 ms monitoring round trip) |
 | [round-13.md](round-13.md) | Decided reliability/temperature rules applied: 130 dB held −55…125 °C (≥134.3 dB design point), twin audio PLL, N+1 class-G pump, ECC/scrub on coefficients, DICE at pump/PLL control, output EM sizing, DAC→ADC idle ageing monitor, ≤0.1 FIT planning share |
+| [round-14.md](round-14.md) | Horizon Tail, Klangkerne side (Sonoral round 12): t₀ taps on shared per-zone delay lines in ZAM, G_b shaping, RT60-clustered Horizon FDN banks (≈3.5 mW at 64×4), 40 B record accepted |
 | [v2-summary.md](v2-summary.md) | One-file summary for review: V1 vs V2 spec sheet, K1–K24 + H1–H5 one-liners, items for Francis, corrections |
 | [joint-power-table.md](joint-power-table.md) | Joint Klangkerne + SoRT power by state and V1 domain (draft; SoRT rows owned by Sonoral/SoRT) |
 | [control-surface.md](control-surface.md) | Who sets what: user / title / HWTD-only controls for K1–K24 and H1–H5, mapped onto V1 Sonica groups |

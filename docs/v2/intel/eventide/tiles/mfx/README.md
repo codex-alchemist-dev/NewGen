@@ -41,9 +41,9 @@ SKU blocks (V1, all 107 SKUs): "Function: Low-power decode". Core i500 family te
 
 ## 3. V1 conflicts found (for coordinator ruling; V1 pages not edited)
 
-1. **"LP Island" label on a 14A-E tile.** The hub defines the LP Island as the 06E tiles ("Tiles built on 06E Low Power Island (UHE+LPE)"). The MFX page header says "Intel 14A-E · LP Island", and the hub's MFX card says "Low-Power Decode Engine · Intel 14A-E · LP Island". Two different things share the name. Ruling needed; this doc calls the tile "MFX" and does not use "LP Island" for it.
+1. **"LP Island" label on a 14A-E tile.** The hub defines the LP Island as the 06E tiles ("Tiles built on 06E Low Power Island (UHE+LPE)"). The MFX page header says "Intel 14A-E · LP Island", and the hub's MFX card says "Low-Power Decode Engine · Intel 14A-E · LP Island". Two different things share the name. Ruled (coordinator, Dec 17): keep V1's "LP Island" wording on the MFX page. Not changed. The overlap with the hub's 06E definition is noted for the record.
 2. **Maximum resolution.** The header table says "Max Resolution: 8K @ 60fps". The decode codec table says AV1 8K 120 fps and AV2 8K 120 fps. The two cannot both hold.
-3. **Decode list.** The hub says MFX decodes "H.266/VVC" and "VP8". The MFX page decode table has neither (it has H.264, H.265, AV1, AV2, VP9).
+3. **Decode list.** The hub says MFX decodes "H.266/VVC" and "VP8". The MFX page decode table has neither (it has H.264, H.265, AV1, AV2, VP9). Ruled (coordinator, Dec 17): extend the list with figures. See MX-8.
 4. **Encode list.** The hub says "Encode (limited) H.265, AV1, H.264". The MFX page says "H.264, H.265 (Limited)". AV1 encode is in the hub only.
 5. **Battery life claim.** "Battery life +15–20%" has no method, no baseline and no test condition on the page. It is the one claim that would need a source before a page line.
 6. **"Up to 35%".** Intel's 35% is 14A vs 18A at matched performance (14A-E README). The NewGen figure is 1.85 W → 1.2 W on the chart, which is −35.1%. The two are kept apart by wording. V2 keeps the NewGen figure and its method (14A-E ruling, Dec 16).
@@ -83,22 +83,57 @@ Items marked **[V1 CHANGE]** change a V1 spec and need Francis's explicit approv
 - HWTD uses the counter to decide frame-rate and lane-wake decisions. The features are HWTD-gated, not envelope-gated.
 - Cost: counter logic only; no performance cost. Area not sized.
 
-**MX-6. Honest battery line: replace "+15–20%" with the measured-method line. [V1 CHANGE: wording]**
-- Replace "Battery life +15–20%" with the energy-per-pixel framing (MX-1) and the MX-3 load figure. Both are computed from V1 values, so the page does not carry an unsourced battery percentage.
-- Coordinator to decide whether the page keeps a battery figure at all, and if so, which method backs it.
+**MX-6. Battery line, computed from V1 figures. [V1 CHANGE: wording, figure replaces "+15–20%"]**
+- V1 comparison: PTL QuickSync 1.85 W vs MFX 1.2 W during decode. Saving ΔP = 0.65 W.
+- Battery-life gain from a fixed saving: G = P ÷ (P − ΔP) − 1, where P is the platform draw during streaming.
+- What V1's "+15–20%" implies: for +15%, P = 0.65 × 1.15 ÷ 0.15 = **5.0 W**; for +20%, P = 0.65 × 1.2 ÷ 0.2 = **3.9 W**. So the V1 line holds for a platform drawing 3.9–5.0 W during streaming.
+- Table of the same saving at other platform draws:
+
+| Platform draw while streaming | Battery-life gain from 0.65 W saving |
+|---|---|
+| 2 W | +48% |
+| 3 W | +28% |
+| 5 W | +15% |
+| 8 W | +9% |
+
+- Caveat (V1 itself): the 1.2 W MFX figure sits against BionzXR decode at 1.15 W, so the saving is against PTL QuickSync, not against BionzXR. The page should name the comparison.
+- Proposal: state the saving and the platform draw together, for example "0.65 W less decode power; +15% battery life at a 5 W streaming platform". Both numbers are computed; none is measured here.
+
+**MX-8. Decode list extended: H.266/VVC and VP8. [V2 ADDITION; figures are assumptions beside V1 rows]**
+- Ruled by coordinator (Dec 17). The hub already lists both; the MFX page does not.
+- H.266/VVC 8K60: no V1 figure. Proposed design point: 0.8 W, the same as the V1 HEVC 8K60 row (0.40 nJ/px at 1.99 Gpx/s). Assumption: VVC decode costs what HEVC costs per pixel. To validate in the decoder design.
+- VP8 4K60: no V1 figure. Proposed design point: 0.7 W, the same as the V1 VP9 4K60 row (1.41 nJ/px). Assumption, as above.
+- Cost: no extra block if both run on the MX-4 lanes. Basis: the lane rate (0.5 Gpx/s) covers VVC 8K60 (1.99 Gpx/s) with four lanes, and VP8 4K60 (0.50 Gpx/s) with one.
+
+**MX-9. Raise the top decode tier: options for Francis. [V1 CHANGE; options only; on Francis's morning list]**
+- Coordinator ruling: 8K120 may be raised as an improvement proposal if priced. Priced here as three options. None is applied.
+
+| Option | Top tier | Pixel rate | Lanes at 0.5 Gpx/s | Decode power, AV1 (0.25 nJ/px) | Decode power, AV2 (0.30 nJ/px) |
+|---|---|---|---|---|---|
+| A (V1) | 8K120 | 3.98 Gpx/s | 8 | 1.0 W | 1.2 W |
+| B | 8K240 | 7.96 Gpx/s | 16 (or 8 at 1.0 Gpx/s) | 2.0 W | 2.4 W |
+| C | 16K60 (15,360 × 8,640) | 7.96 Gpx/s | 16 (or 8 at 1.0 Gpx/s) | 2.0 W | 2.4 W |
+
+- Option B and C have the same pixel rate, so the same lane count and power. B overlaps BionzXR's V1 AV1 8K240 decode; C does not.
+- Cost of B or C: the lane count doubles (area not sized), and peak decode power roughly doubles. The V1 "Typical Power 0.8–1.2W (streaming)" range is the streaming case, so it stays as it is.
+- Recommendation: keep A for the page, and put B and C to Francis as options.
 
 **MX-7. Decode latency bound.**
 - Proposed design point: single-frame decode latency ≤ one frame interval at the stream's rate. At 120 fps that is 8.3 ms; at 60 fps 16.7 ms.
 - V1 has no latency figure for MFX. This is a bound, not a measured number, and it is stated so the video-call line has something behind it.
 
-## 5. Open questions for the coordinator (round 1)
+## 5. Open questions (round 2)
 
-1. "LP Island" name on MFX (§3.1). Drop the label on the MFX tile? Recommendation: drop it.
-2. 8K resolution conflict (§3.2). Is the maximum 8K60 (header) or 8K120 (codec table)? Recommendation: 8K120, since the codec table is the detailed figure.
-3. Hub codec lists (§3.3, §3.4). Add VVC and VP8 to the MFX page, or remove them from the hub? Confirm one list.
-4. AV2 at AV1's energy (MX-2, §3.7). Approve as **[V1 CHANGE]**, or keep 1.2 W and state the 0.30 nJ/px cost?
-5. Battery line (MX-6). Drop, or keep with a method?
-6. Lane count (MX-4). Approve the eight-lane design point for the floorplan run.
+Rulings applied (coordinator, Dec 17):
+1. "LP Island" on MFX: kept as V1 wording.
+2. Top tier: option A kept for the page; options B and C (MX-9) go to Francis's morning list.
+3. Decode list: extended with VVC and VP8 (MX-8, assumptions flagged).
+4. Battery line: replaced with a computed line (MX-6).
+
+Still open:
+1. 8K max header ("8K @ 60fps") vs codec table ("8K 120 fps"): V1 inconsistency. A keeps 8K120 in the codec table; the header 8K60 needs a ruling.
+2. MX-2 (AV2 at 1.0 W, V1 CHANGE) and MX-9 (B or C): on Francis's morning list.
+3. VVC and VP8 figures (MX-8) rest on neighbouring V1 rows, not on measurement.
 
 ## 6. Sources used this round
 

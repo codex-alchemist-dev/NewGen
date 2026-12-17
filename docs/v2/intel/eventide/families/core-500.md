@@ -38,7 +38,7 @@ V1 conflict: the stat "2 Cores present" disagrees with the tier table (C3 has 4 
 ## Round 2: figures from the tile V2 rounds (PROPOSED)
 
 Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
-- Graphics: Arc Druid D310–D390 only, and off whenever there is no 3D work (Francis, Dec 17). The desktop runs on 2D Kanvas, 1-core class: under 1 W in every measured case, 0.68 Wh for an 8-hour 4K desktop day, 6.0 ms typing input-to-photon at 120 Hz.
+- Graphics: Arc Druid D310–D390 only, and off whenever there is no 3D work (Francis, Dec 17). The desktop runs on 2D Kanvas, 1-core class: under 1 W in every measured case (desktop-day energy pending 2DKR round 12 (power-cut Druid baseline)), 6.0 ms typing input-to-photon at 120 Hz.
 - Fanless point, with numbers: the always-on idle ledger is about 0.23 W before ZAM and Kache retention, inside the 1 W rule.
 - AI: LPNPU 88 TOPS at about 63 TOPS/W, standby under 50 mW. HNPU low configuration (24–48 in the SKU model). GNA 0.5 TOPS at 45 mW.
 - Media: MFX AV1 8K120 decode at 1.0 W (0.25 nJ/px). No BionzXR and no IPU (V1).

@@ -265,19 +265,39 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 
 **New technologies, with figures (PROPOSED)**
 - *E1. Whole-platform energy ledger.* One ledger per activity (reading, browsing, video, calls), with every block's share: cores, display, memory, fabric, radios. The page shows the chain, not one core's number.
-- *E2. Memory as the lever.* Overnight day-energy studies found memory is the largest lever on every SKU and the display the biggest battery item. ZAM idle was estimated at 6.4 W without active power-down states. The page leans on the kept 06E-M ZAM long-retention work (≥10× JEDEC retention) and power-down states. To size per SKU.
-- *E3. Event-driven root director.* Research estimate: HWTD root director from V1's 2–3 W class to about 50–100 mW when event-driven, about 33 µW in deep sleep. To size.
+- *E2. Memory as the lever.* Overnight day-energy studies found memory is the largest lever on every SKU and the display the biggest battery item. The earliest ZAM idle estimate was 6.4 W, and the decided flat self-refresh is about 1.3 W on X9. The ZAM V2 thread (rounds 2–4, PROPOSED) brings idle down per family with three items. Refresh retention bins (Z6) cut refresh about 14×. Refreshing only the pages in use (Z7) cuts it further. A small periphery floor per stack is what remains. All 2 TB stays addressable, and no stack is gated.
+
+| SKU | ZAM stacks | Idle, base floor (5 mW/stack) | Idle, stretch floor (0.81 mW/stack) |
+|---|---|---|---|
+| C3 / C9 | 2 | 10.6 mW | 2.2 mW |
+| U7 | 4 | 21.3 mW | 4.5 mW |
+| X9 (2 TB) | 8 | 45.0 mW | 11.5 mW |
+
+- *E3. Event-driven root director.* The Thread Director V2 thread (round 4, PROPOSED) puts the HWTD root at about 0.1–0.3 mW idle, or about 0.04 mW when it runs from the 32 kHz always-on clock between events and accepts a microsecond wake. This replaces the round 1 research estimate of 50–100 mW. V1 HWTD latency is unchanged: a leaf decision stays under 100 ns.
+- *E4. Static-screen ledger (new, round 4).* This adds up what the chip draws while a page sits still on screen, for example while reading. Every figure comes from a merged V2 round and is PROPOSED. (computed)
+
+| Block | Figure | Source |
+|---|---|---|
+| Display path, panel link parked | 51 µW Deep to 1.7 mW Hot | Display power table (D11, D13, D14) |
+| 2D Kanvas retained state | 0.26 mW | 2D Kanvas round 13 |
+| ZAM, whole pool | 2.2–45 mW by SKU and floor (table above) | ZAM rounds 2–4 |
+| HWTD root director | 0.04–0.3 mW | Thread Director round 4 |
+| **Chip side, static page** | **C3/C9 about 2.6–13 mW, U7 about 4.9–24 mW, X9 about 12–47 mW** | sum |
+
+  - What this says: with the picture still, the chip side draws milliwatts, against V1's 0.8 W Supersaver reading figure. Nearly all of the remaining platform power is panel light, radios and the sensors. Panel watts per SKU are the open input that decides the hours.
+  - For activity, Francis's target for the LPE cores is 0.15 W for browsing, video and meetings (LPE ledger, PR 399: fits, about 1.5–2 GHz estimated).
 
 **Honest gaps.** Panel watts per SKU are the missing V1 input. The 5 W goal is not met at the low end. ZAM power-down states are needed for the figures above.
 
 **What has to come true**
-- ZAM gets active power-down states, so idle memory falls well below the estimated 6.4 W. This is the largest single item.
+- The ZAM periphery floor per stack gets a real figure. It now sets the idle total on every family (ZAM round 3 open question 3), and the range is 5 mW base down to 0.81 mW stretch.
+- Francis confirms that page-exact refresh (Z7) fits "stacks never gated" (ZAM open question 4).
 - Panel emission watts per SKU are set, because the lit screen is the biggest battery item and refresh on demand does not cut it.
 - Lunar levers F, G, H, I and K are sized, to close the low end of the 5 W office-work goal.
 - The Q5 always-on 06E part of 2D Kanvas is decided. Round 13's 0.26 mW retained figure needs its smallest form, the always-on micro-core on the 06E rail.
-- The root director runs event-driven (E3), so HWTD itself costs tens of milliwatts, not watts.
+- The root director's idle figure holds once the clock source is chosen (E3). The 32 kHz option trades a microsecond of wake for about 0.04 mW.
 
-**Sources.** V1: Thread Director (AFFINITY contexts, Day in the life), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table. Research (not V2): `research-overnight/` day-energy and tile-tech studies.
+**Sources.** V1: Thread Director (AFFINITY contexts, Day in the life), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table, ZAM `ZAM-V2-ROUND2.md` to `ZAM-V2-ROUND4.md`, Thread Director `v2-notes.md` §3d. Research (not V2): `research-overnight/` day-energy and tile-tech studies.
 
 ---
 

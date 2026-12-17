@@ -1,0 +1,10 @@
+scene=0 BO=16 HZ N=4: steps out 46.25% energy out 33.44% | N=15: steps out 4.28% energy out 2.56% 
+scene=0 BO=3 HZ N=4: steps out 12.69% energy out 10.46% | N=15: steps out 0.93% energy out 0.60% 
+scene=1 BO=16 HZ N=4: steps out 74.96% energy out 57.15% | N=15: steps out 4.13% energy out 2.12% 
+scene=1 BO=3 HZ N=4: steps out 24.07% energy out 18.09% | N=15: steps out 0.08% energy out 0.04% 
+scene=2 BO=16 HZ N=4: steps out 43.82% energy out 29.97% | N=15: steps out 13.83% energy out 8.42% 
+scene=2 BO=3 HZ N=4: steps out 15.39% energy out 11.92% | N=15: steps out 3.61% energy out 2.70% 
+scene=3 BO=16 HZ N=4: steps out 46.23% energy out 34.64% | N=15: steps out 12.76% energy out 9.02% 
+scene=3 BO=3 HZ N=4: steps out 19.33% energy out 14.10% | N=15: steps out 4.89% energy out 3.35% 
+scene=4 BO=16 HZ N=4: steps out 26.86% energy out 20.65% | N=15: steps out 12.85% energy out 9.01% 
+scene=4 BO=3 HZ N=4: steps out 21.56% energy out 16.32% | N=15: steps out 10.13% energy out 6.89% 

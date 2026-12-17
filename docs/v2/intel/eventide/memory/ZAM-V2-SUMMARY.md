@@ -1,6 +1,6 @@
 # ZAM memory tile V2: summary of rounds 1–8 (for the morning)
 
-Refreshed after the round 10 audit (Dec 17). Status: everything here is PROPOSED unless it is marked decided. Francis decides. Detail and sources are in `ZAM-V2-ROUND1.md` to `ROUND8.md`, in this folder.
+Refreshed after round 11 (Dec 17); the thread is holding here until Francis rules. Status: everything here is PROPOSED unless it is marked decided. Francis decides. Detail and sources are in `ZAM-V2-ROUND1.md` to `ROUND11.md`, in this folder.
 
 ## 1. What stays from V1 (verbatim anchors)
 - "Intel Z-Angle Memory". "Each ZAM stack contains multiple DRAM dies connected via wide I/O interfaces".
@@ -13,10 +13,10 @@ Refreshed after the round 10 audit (Dec 17). Status: everything here is PROPOSED
 |---|---|---|---|---|
 | Energy per moved bit | ~1.1 pJ/bit | 1.2 pJ/bit | **0.57** | **0.32** (0.21 with sub-row activation) |
 | + TME-MK at line rate (R6) | — | — | +0.08 pJ/bit | +0.08 |
-| All-in with TME-MK, over-engineered route (R11) | — | — | — | **~0.158 pJ/bit** blended (0.135 streams); ~0.12 per user bit |
+| All-in with TME-MK, over-engineered route (R11) | — | — | — | **~0.158 pJ/bit** blended (0.135 streams); ~0.12 per user bit. X9 ≈ 53 W at 42 TB/s. Coordinator checked the arithmetic. |
 | X9 bandwidth | 5–6 TB/s | ~42 TB/s (8 stacks) | 64 TB/s option (R2 Z9, changes a decided figure) | — |
 | X9 ZAM power at 42 TB/s | — | ~403 W | ~192 W | ~108 W |
-| In-Stack Decode, 70B INT4, X9, TME-MK on (R3, R8 reply to HNPU) | — | — | **~2,100 tok/s** (74 TB/s at 290 W) | **~3,540 tok/s** |
+| In-Stack Decode, 70B INT4, X9, TME-MK on (R3, R8 reply to HNPU) | — | — | **~2,100 tok/s** (74 TB/s at 290 W) | **~3,540 tok/s**; ceiling with every round 11 lever: **~11,400 tok/s** (0.09 pJ/bit in-stack, ~400 TB/s at 290 W; sent to the NPU thread) |
 | Latency (R5): row hit / closed / conflict | "raw access latency is approximately 40% higher than GDDR7" | — | 31 / 45 / 59 ns | 24 / 31 / 38 ns on near rows |
 | Idle per stack, refresh basis (R5) | — | 161 mW (commodity basis, no temperature) | 28 mW all-in at ≤45 °C, flat 640 ms | — |
 | ZAM idle per family, ≤45 °C (R5–R6) | — | — | C 1.7 · U3 1.8 · U7 3.4 · U9 5.0 · X7 5.6 · X9 7.3 mW (stretch floor + Z6/Z7 + scrub) | — |

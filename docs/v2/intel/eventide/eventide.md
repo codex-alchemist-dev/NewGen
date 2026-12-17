@@ -30,7 +30,7 @@ Quotes are from `Intel/Eventide/index.html` unless marked otherwise. Every V2 li
 6. **Core 500 stat.** The family page says "2 Cores present (UHE + LPE)". The tier table has 4 to 9 cores per SKU (2–4 UHE, 2–5 LPE).
 7. **Core Ultra E1080 claim.** Hub: "Up to ×1 Arc E1080 (X-suffix only)". The SKU model puts E1080 only on U9 X-suffix (U9-595HX). U3, U5 and U7 X-suffix parts carry E580, E770 and E980.
 8. **LPNPU TOPS.** Hub and V1 text say "LPNPU 88 TOPS" for the always-on NPU. The SKU model's U-line LPNPU column reads 20–32. Needs a check against the SKU generator before any Core Ultra NPU figure is used.
-9. **Name.** V1 "Darkmont" is now Arctic Wolf (V1: Darkmont) in V2 (Francis, Dec 16). V1 quotes keep the V1 name.
+9. **Name.** V1 "Darkmont" is now Arctic Wolf in V2 (Francis, Dec 16). V1 quotes keep the V1 name.
 
 ## V2 technologies that roll up to the hub (PROPOSED unless marked Francis)
 

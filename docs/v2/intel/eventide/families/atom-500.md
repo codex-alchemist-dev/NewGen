@@ -18,7 +18,7 @@ V1 conflicts:
 
 ## V2 technologies that apply
 
-- LP Island on 06E: Lunar Eclipse (UHE) and Arctic Wolf (V1: Darkmont) (LPE). Micro steps and the Vmin ladder (Francis, Dec 16–17).
+- LP Island on 06E: Lunar Eclipse (UHE) and Arctic Wolf (LPE, V1: Darkmont). Micro steps and the Vmin ladder (Francis, Dec 16–17).
 - Arctic Wolf cache hierarchy at V1 size: L1 128 KB per 4-core cluster, L2 1 MB (Francis, Dec 16).
 - Shader-compile job class steered to LPE cores, present on every SKU including Atom (Elementalist V2 decisions, kept).
 - Director core: one on Atom (Francis).

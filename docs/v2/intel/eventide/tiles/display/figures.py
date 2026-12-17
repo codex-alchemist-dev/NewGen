@@ -42,3 +42,19 @@ print("compose alpha ops/s (16 planes, 5%% damage, 1200 Hz) = %.2e ; at 0.5 pJ/o
 print("one frame at 1200 Hz = %.3f ms"%(1000/1200))
 # band scan of one 64-row block band
 print("64-row band scan at 1200Hz = %.2f us"%(64/H/1200*1e6))
+
+# ---- Round 1 addendum (coordinator): hold past 60 s; power at static, 1 Hz, 60 Hz
+# Panel classes are PROPOSED assumptions, not V1 figures.
+PANELS = {
+    "phone-class (1080x2400, 6.1in)": (1080, 2400),
+    "laptop-class (3840x2400, 16in)": (3840, 2400),
+    "16K-class (16384x9600)":          (16384, 9600),
+}
+print("--- power by panel class (1 pJ/drive, 6 drives/px, PROPOSED)")
+for name,(w,h) in PANELS.items():
+    e_frame = w*h*6*1e-12
+    row = ", ".join("%g Hz=%.3g W" % (hz, e_frame*hz) for hz in (1, 60))
+    print("%s: static=0 W; %s" % (name, row))
+print("--- hold stretch (leakage budget 1 LSB of 10-bit)")
+for T in (60, 300, 600, 1200):
+    print("hold %5d s -> keep-alive %.5f Hz, leakage <= %.2e /s" % (T, 1/T, (1/1024)/T))

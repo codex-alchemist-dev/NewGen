@@ -64,7 +64,17 @@ Figures use the V1 frame: 16384 × 9600 (or 15360 × 9600 when the X9 width is c
 - Precedent in V1: XCD-LED "Sub-µW idle per shutter cluster" (held shutters). The storage node is a new panel-side element. Flag as a V1 addition, not a conflict. Needs panel-side confirmation (Sony/ASUS).
 - Power at keep-alive: under 1 mW for a full panel (drive energy 0.944 mJ per full frame × 0.0167 Hz = 0.016 mW, before leakage of the storage node).
 
-So the effective floor is "effectively 0 Hz": one keep-alive every 60 seconds on a static screen, or one every 5 minutes if the storage node meets the 300 s figure.
+Longer holds (coordinator ask, pushed past 60 s): 600 s = 0.00167 Hz (leakage ≤ 1.6 × 10⁻⁶/s); 1200 s = 0.00083 Hz (leakage ≤ 8.1 × 10⁻⁷/s). Each step needs a storage node that is roughly 2–5× tighter on leakage than the step before.
+
+Power by panel class (PROPOSED assumptions: 1 pJ per subpixel drive, 6 drives per pixel; these are not V1 figures):
+
+| Panel class | Static | 1 Hz | 60 Hz | 1200 Hz (full) |
+|---|---|---|---|---|
+| Phone-class, 1080×2400 | 0 W | 16 µW | 0.93 mW | 0.019 W |
+| Laptop-class, 3840×2400 | 0 W | 55 µW | 3.3 mW | 0.068 W |
+| 16K-class, 16384×9600 | 0 W | 0.94 mW | 0.057 W | 1.13 W |
+
+Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static figure assumes the hold storage holds the frame; the 1 Hz and 60 Hz rows assume the whole panel refreshes at that rate.
 
 ### D3. Plane Cores (compose on scan-out)
 - Compose-on-scan-out per the 2D Kanvas V2 proposal (PR 474). The display tile takes full-screen layers as planes. Up to 16 planes per output (the 2DKR has 16 layers).

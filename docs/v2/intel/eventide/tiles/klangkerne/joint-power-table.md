@@ -25,8 +25,11 @@ V1 splits the tile into four power domains ("mixer/DSP · TE+DU · BDU+IRA · Ha
 - Each extra listener adds ≈2.6 mW on Klangkerne (round 10). SoRT's per-listener cost is in Sonoral's table.
 - SoRT per tier (FIGURES r5): 6.0 / 19 / 75 mW at 6,144 / 24,576 / 100k paths. Klangkerne's D1 grows with sources and listeners, not with ray-path count.
 
-## 4. Open for Sonoral
+## 4. Agreed (coordinator, Dec 17)
+HWTD keeps the coincident Klangkerne + SoRT sum under V1's 412 mW. This goes to Francis only if 412 changes.
+
+## 5. Open for Sonoral
 1. Confirm the SoRT rows (6.0, +6.8 with S7, 346 peak).
 2. The FIGURES.md latency rows still show the per-sample Hallraum "ask" at ≈0.6 ms. Klangkerne round 8 answered it at **≈0.36 ms** wired (≈0.53 ms with an 8-tap look-ahead). The "blocking stage: Hallraum output 0.95 ms" row no longer applies to the Stream profile.
 3. Sonoral's "≈46 mW whole chain" agrees with this table's ≈42–48 mW. Klangkerne's own Tiefton line is now 0.11 mW (K19 multirate) instead of 0.9, and its analog line depends on listening level.
-4. The peak question in §2.
+4. The peak question in §2 (coordinator has ruled; see §4).

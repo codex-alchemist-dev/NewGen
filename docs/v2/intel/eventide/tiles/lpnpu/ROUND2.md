@@ -10,11 +10,11 @@ Read before writing: round 1 (`README.md`), 06E node docs (`nodes/06E/TECH-STACK
 - Floorplan watts: 0.26 W in the 176 W and battery scenarios, 0.73 W in the 2 kW scenario. Both sit inside V1's "<0.3W" idle and "<1.4W" peak.
 - Already in V2 and not re-proposed: the 06E body-bias Vt ladder for the LP island and LPNPU (06E ROUND2 item 14), and the island sensor fabric that samples into the LPNPU (06E TECH-PROPOSALS).
 
-## 1. Forecast Table: how "sub-100ns" holds (adds to V1 role 2)
+## 1. Prediction table: how "sub-100ns" holds (adds to V1 role 2)
 
 V1: the LPNPU forecasts "task runqueue states before threads become schedulable" and gives a "sub-100ns arbitration advantage".
 Issue found: even a 2M-parameter model needs about 0.5 µs just to read its 2 MB of weights (at an assumed 4 TB/s on-tile SRAM bandwidth). So a full inference cannot fit in 100 ns.
-Proposal: the LPNPU runs its forecaster ahead of time and writes the results into a **Forecast Table** that HWTD reads in 1–2 cycles. HWTD's decision still lands under 100 ns, as V1 says, because the forecast is already waiting.
+Proposal: the LPNPU runs its forecaster ahead of time and writes the results into a **prediction table** that HWTD reads in 1–2 cycles. HWTD's decision still lands under 100 ns, as V1 says, because the forecast is already waiting.
 - Two model tiers:
   - **Reflex model**: up to about 40k parameters, held weight-stationary in the MAC array (88 TOPS is about 44k MACs per cycle at 1 GHz). One pass in **under 50 ns**. Used for urgent re-routes.
   - **Forecaster**: about 2M parameters, INT8, from the 8 MB SRAM. **About 0.5 µs** per update. Refreshes the table every **10 µs**, which is 2% duty for one core.
@@ -50,13 +50,11 @@ V1: about 3 m range, under 100 ms wake, "Power Draw Negligible".
 - Doppler processing of channel-state data at 1 kHz is under 1 GOP/s. At 200 TOPS/W that is about **5 µW** of compute. V1's "Negligible" holds; the radio is the real cost.
 - Proposed scan rate: 1 Hz idle, 10 Hz within 1 s of motion (round 1). Wake latency: one 100 ms scan at 10 Hz, matching V1's under 100 ms.
 
-## 6. Hero line (V1 identity wording kept)
-
-- Keep: "88 TOPS. Under One and a Half Watts."
-- Proposed sub-line: "Up to 200 TOPS per watt in always-on mode, and an always-on path under 5 milliwatts." (Depends on §2 and §3.)
+## 6. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in README.md section 1 stay as the reference.
 
 ## 7. Questions for the coordinator
-1. Forecast Table: approve the two-tier reflex and forecaster split as the way V1's sub-100ns holds?
+1. Prediction table: approve the two-tier reflex and forecaster split as the way V1's sub-100ns holds?
 2. 06E leakage and SRAM retention figures for the 200 TOPS/W and 5 mW targets.
 3. Darkmont LPE cluster wake time, for the wake-on-voice chain.
 4. Sentinel core plus four main cores: approve as the core split?

@@ -49,9 +49,8 @@ No TOPS figure is given in V1 for GNA 5.0. Note: the V1 hub and LPNPU pages give
 ### P4. Scalable cores principle
 - Eventide core principle: "scalability through cores". GNA proposed as 2 identical audio cores of 0.25 TOPS INT8 each, so the audio stack can run one wake-word core and one noise core in parallel, or both on one core with the other gated. Same reasoning as the LPNPU micro-core split.
 
-### P5. Hero line (keep V1 identity wording, add V2 numbers only)
-- Keep: "The Engine That Never Sleeps".
-- Proposed sub-line: "Listens for your wake phrase in under one milliwatt, with no CPU in the loop." (Uses V1 figures only; PROPOSED wording.)
+### P5. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in section 1 stay as the reference.
 
 ### P6. Speaker ID and acoustic context (no new figures)
 - These stay as V1 uses. Proposed addition: acoustic context class feeds HWTD as an advisory input (not an envelope rule).

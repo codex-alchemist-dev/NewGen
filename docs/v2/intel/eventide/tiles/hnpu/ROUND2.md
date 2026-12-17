@@ -5,7 +5,7 @@ Read before writing: round 1 (`README.md`), kept Elementalist XMX5 items (`gpu/a
 
 ## 0. Correction to round 1 (area)
 
-Round 1 gave an HNPU area "estimate" of about 70–90 mm². That was wrong and is withdrawn. The locked X9 floorplan model already sizes the HNPU at **7.1 mm² on 04A** (22 mm² of MAC and vector logic at an N3B anchor, scaled by the 04A 85× logic factor, plus 32 MB of SRAM at the 12.3× SRAM factor, ×1.15 overhead). That gives **36 TOPS/mm²** (INT2). All area figures below use the floorplan model.
+Round 1 gave an HNPU area "estimate" of about 70–90 mm². That was wrong and is withdrawn. The X9 floorplan model (currently on hold for re-runs) already sizes the HNPU at **7.1 mm² on 04A** (22 mm² of MAC and vector logic at an N3B anchor, scaled by the 04A 85× logic factor, plus 32 MB of SRAM at the 12.3× SRAM factor, ×1.15 overhead). That gives **36 TOPS/mm²** (INT2). All area figures below use the floorplan model.
 
 New V1-vs-V2 flag: the floorplan's 2 kW "unleashed" scenario books the HNPU at **20 W**. V1 says "~12–14 W turbo". One of the two needs to move. Logged for Francis.
 

@@ -6,7 +6,7 @@ Read before writing: round 1 (`README.md`), 14A-E tech roster (`nodes/14A-E/tech
 ## 0. Correction to round 1 (area) and a new flag
 
 - Round 1's 1–3 mm² estimate is withdrawn. The X9 floorplan model sizes GNA at **8.7 mm² on 14A-E** (8 mm² of accelerator logic at an N3B anchor plus 2 MB of SRAM, ×1.1).
-- Flag: that is **larger than the HNPU's 7.1 mm²**, for a 45 mW audio engine. Either the floorplan input is oversized, or GNA has room for far more capability than V1 claims. This round takes the second reading and uses the area (§1). The coordinator may prefer to shrink the model input instead; that only frees space on a locked layout.
+- Flag: that is **larger than the HNPU's 7.1 mm²**, for a 45 mW audio engine. Either the floorplan input is oversized, or GNA has room for far more capability than V1 claims. This round takes the second reading and uses the area (§1). The coordinator may prefer to shrink the model input instead; that only frees space in the layout.
 - Already in V2 on 14A-E for GNA (not re-proposed): MIM capacitors and varactors, electrostatic isolation for analog, SoundWire I3S, and the microphone ADCs (14A-E roster). The roster also maps V1 "Wake-on-Voice" to GNA 5.0.
 
 ## 1. Charge-domain compute-in-memory macros
@@ -57,10 +57,8 @@ V1 lists three levels (LPNPU, HNPU, GPU XMX5). Proposed: GNA as **Level 0** for 
 
 This is an addition to V1's escalation model, so it is flagged for Francis.
 
-## 6. Hero line (V1 identity wording kept)
-
-- Keep: "The Engine That Never Sleeps".
-- Proposed sub-line: "Listens all day in under a milliwatt, and cleans your voice in under five milliseconds." (Depends on §3 and §4.)
+## 6. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in README.md section 1 stay as the reference.
 
 ## 7. Questions for the coordinator
 1. GNA area: keep the 8.7 mm² floorplan figure and use it (§1), or shrink the input?

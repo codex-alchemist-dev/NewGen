@@ -56,9 +56,8 @@ Use cases (V1): Wake-on-Voice, SONAR presence, predictive app dispatch, backgrou
 - Eventide core principle: "scalability through cores". The LPNPU is one core; proposed as 4 identical always-on micro-cores of 22 TOPS each, sharing the 88 TOPS total. A single micro-core runs keyword detection while others stay gated. This lets HWTD add more always-on work by waking another micro-core, not by widening one block.
 - Figures are the split, not new TOPS.
 
-### P6. Hero line (keep V1 identity wording, add V2 numbers only)
-- Keep: "88 TOPS. Under One and a Half Watts."
-- Proposed sub-line: "Listens all day for under 50 milliwatts of standby, and wakes the system in under 100 milliseconds." (Depends on P1 and P4 figures; PROPOSED.)
+### P6. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in section 1 stay as the reference.
 
 ## 4. Boundary with GNA and HNPU
 - LPNPU owns: SONAR presence, the HWTD co-pilot, system intelligence, and wake-on-voice unless the coordinator gives it to GNA.
@@ -67,7 +66,7 @@ Use cases (V1): Wake-on-Voice, SONAR presence, predictive app dispatch, backgrou
 
 ## 5. Open items and questions for the coordinator
 1. Who owns wake-on-voice and noise suppression: LPNPU or GNA? V1 lists both.
-2. Typical LPNPU power figure for the hero: idle, continuous, or peak?
+2. Typical LPNPU power figure for the page: idle, continuous, or peak?
 3. On-tile SRAM size for the co-pilot model (P3). Not in V1.
 4. WiFi front-end power for SONAR (P4). Not in V1.
 5. Confirm the 4 × 22 TOPS micro-core split (P5) as a design choice, or keep one block.

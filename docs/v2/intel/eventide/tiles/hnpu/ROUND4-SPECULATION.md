@@ -44,7 +44,7 @@ Cross-check from the paper's own GPU speed-up alone: 250 tok/s × 4.44 = **1,110
 INT2 + 2:4 at 2,057 tok/s:
 - HNPU at about 88% busy, about 6.2 W.
 - ZAM: 2 GB per 3.0 ms is 0.66 TB/s, about 3.0 W at the rated 0.57 pJ/bit.
-- Total about 9.2 W, so **about 220 tokens per joule**, against about 43 tok/J without speculation (ROUND3-REVIEW §6). Speculation spends cheap compute to avoid expensive weight reads.
+- Total about 9.2 W, so **about 220 tokens per joule** (revised to about 186 tok/J in ROUND5-QUANT-ACCEPTANCE.md, which adds the Kache reads for drafting and HNPU power during the draft), against about 43 tok/J without speculation (ROUND3-REVIEW §6). Speculation spends cheap compute to avoid expensive weight reads.
 
 ## 5. Larger separate draft from Kache: not recommended
 

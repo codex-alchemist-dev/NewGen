@@ -202,3 +202,10 @@ Coordinator ruling (Dec 16 20:54 UTC): Eventide's ISA is Francis's decision, not
 - Basis: +4.4% IPC geomean and about 1.5× energy per prediction (ISCA 2025, as cited in the LNEC notes). The DP-specific gain is not measured.
 - V1 check: V1 DP has per-thread predictors only ("BRANCH PRED per-thread predictor"). Nothing in V1 conflicts with this.
 - Still open from the question set sent to the coordinator: the micro-BTB (F2) and the second L0 read port for the 4T build.
+
+## Francis's decision: second L0 read port on the 4-thread build only (card, Dec 17 2026 12:17 UTC, relayed by coordinator)
+
+- Question on the card: "Write your second-L0-read-port pick into the Sunset Cove docs?" Francis answered: "Yes, write it in."
+- Decision: **a second L0 read port on Sunset Cove-4T only.** Sunset Cove-2T keeps the single-port L0.
+- Status: Francis's decision, not locked. Source: the card tap "4-thread build only" (Dec 16 21:37 UTC) and this confirmation (Dec 17 12:17 UTC).
+- The micro-BTB (F2) stays open.

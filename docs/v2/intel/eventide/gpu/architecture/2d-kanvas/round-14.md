@@ -35,7 +35,7 @@ Status: everything here is **Proposed**. Script: `round-14-calc.py`. Unit models
 
 **Setup:** 4K, one screen is 2,160 px, scrolled at 4,320 px/s (a firm flick).
 
-**Correction to round 6.** Round 6 gave "4K1000 at 4 px/frame 0.9 mW". That counted only the newly revealed strip. While a page scrolls, **every pixel on screen moves**, so the whole screen has to be recomposed and sent to the panel every frame. K7's offset move saves re-rasterising the content (text, paths). It does not save the recomposition or the link. The figures below include both.
+**Correction to round 6.** Round 6 gave "4K1000 at 4 px/frame 0.9 mW". That counted only the newly revealed strip. While a page scrolls, **every pixel on screen moves**, so the whole screen has to be recomposed and sent to the panel every frame. K7's offset move saves re-rasterising the content (text, paths). It does not save the recomposition or the link. The figures below include both. (Round 16 note: "the link" here is the 2DKR-to-Display hop over FOveros 2.0. The panel link and panel drive are outside these figures, as in every round; round 16 adds them.)
 
 | Rate | Frames per screen | 2DKR per frame | **2DKR per screen** | Druid per frame | **Druid per screen** | Ratio |
 |---|---|---|---|---|---|---|

@@ -46,8 +46,8 @@ V1 conflicts:
 
 Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Graphics: Arc Druid D330–D390, off whenever there is no 3D work (Francis, Dec 17). One always-on 2D Kanvas core runs the UI.
-- Radio, the family's signature: DX parts carry two Killer S1 chips (8 bands, V1). Idle is 20 mW radio plus 5 mW Bluetooth or less per chip (S1-2), so about 50 mW for two chips, inside the 1 W rule.
-- AI: LPNPU 88 TOPS, standby under 50 mW. GNA 0.5 TOPS.
+- Radio, the family's signature: DX parts carry two Killer S1 chips (8 bands, V1). Idle is 20 mW radio plus 5 mW Bluetooth or less per chip (S1-2), so about 50 mW for two chips, inside the 1 W rule. With Target Wake Time on the ≤0.1 W stretch, each chip idles at 8 mW or less ([IDLE-LEDGER.md](IDLE-LEDGER.md)).
+- AI: LPNPU 88 TOPS; always-on Sentinel about 22 µW (V2; V1 "<0.3W Idle" for the tile). GNA 0.5 TOPS.
 - Camera and media: one BionzXR core (V1). Encode costs 2.3 nJ/px, so 4K60 AV2 is about 1.1 W. IPU 64–160 MP. MFX with 2 cores.
 - Audio: two SoRT dies, same as Atom 500 (S5 gives about 33× V1 without Kache).
 - Area: 12 × 10 mm package (V1), same open question as Atom 500.

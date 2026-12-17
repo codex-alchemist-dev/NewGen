@@ -50,8 +50,8 @@ BionzXR, IPU and SoRT counts are the V1 SKU-page counts that the tile docs verif
 - **Panel drive with refresh on demand:** a static desktop is 0 W of panel drive. A laptop-class 3840×2400 panel costs 3.3 mW at 60 Hz. A phone-class 1080×2400 panel costs 0.93 mW at 60 Hz. A 16K panel costs 1.13 W at 1,200 Hz full-screen and 0.057 W at 5% damage. `[Display D1 · U]`
 
 ### AI
-- **HNPU (Core Ultra, Xeon; low config on Core 500).** 256 TOPS INT2 at 6–8 W, 32–43 TOPS/W. With 2:4 sparsity: about 512 TOPS INT2 on pruned models. 8B model decode 25–50 tok/s at INT4 and 50–100 tok/s at INT2, at 100–200 GB/s effective. The bandwidth values are placeholders until the ZAM figure lands. `[HNPU r1 · C]` (area and bandwidth still estimates)
-- **LPNPU (every family except Core i500).** 88 TOPS under 1.4 W, about 63 TOPS/W. Standby under 50 mW for the keyword and presence path. Four 22-TOPS micro-cores. 88 TOPS `[V1]`; standby `[LPNPU r1 · C]`, now <5 mW Sentinel `[LPNPU r2 · U]`
+- **HNPU (Core Ultra, Xeon; low config on Core 500).** 256 TOPS INT2 at 6–8 W, 32–43 TOPS/W. With 2:4 sparsity: about 512 TOPS INT2 on pruned models. 8B model decode 25–50 tok/s at INT4 and 50–100 tok/s at INT2, at 100–200 GB/s effective. The bandwidth values are placeholders until the ZAM figure lands. `[HNPU r1 · C]` (area and bandwidth still estimates). Later rounds: about 665–780 tok/s with W4A8 and speculation, stretch about 2,000 tok/s (NPU-V2-SUMMARY) `[HNPU r4 · U]`
+- **LPNPU (every family except Core i500).** 88 TOPS under 1.4 W, about 63 TOPS/W. Standby under 50 mW for the keyword and presence path. Four 22-TOPS micro-cores. 88 TOPS `[V1]`; standby `[LPNPU r1 · C]`, now a Sentinel at about 22 µW typical, 60 µW hot (NPU-V2-SUMMARY) `[LPNPU · U]`
 - **GNA (every family).** 0.5 TOPS INT8 at 45 mW, about 11 TOPS/W. Idle under 1 mW. 45 mW and <1 mW `[V1]`; TOPS `[GNA P1 · U]`
 
 ### Media and camera
@@ -62,7 +62,7 @@ BionzXR, IPU and SoRT counts are the V1 SKU-page counts that the tile docs verif
 ### Audio (SoRT and Klangkerne)
 - **Ray paths per 2.67 ms block, with S5 + L0 + sorting + compressed nodes:** Core 500 522,000; two-die families 1.04 M; Xeon 2.09 M. That is about 85× V1 at V1's power. `[SoRT r2 §5 · C]` (SoRT round 3 has since raised this to about 94×, Atom about 43×)
 - **Peak audio power, combined:** Core 500 412 mW (same as V1); two-die families 758 mW; Xeon 1,450 mW. Headphone drive is extra. Idle 1.8 mW or less. `[SoRT r2 §5 · C]`
-- **Atom:** without the S5 cache, Atom's BLAS sits in DRAM and gets 0.8× V1. With S5, the measured locality trace gives about 33×. This answers the V1 conflict "Atom has no Kache yet its BLAS lives in Kache". `[SoRT r2 · C]`
+- **Atom:** without the S5 cache, Atom's BLAS sits in DRAM and gets 0.8× V1. With S5, the measured locality trace gives about 33×. This answers the V1 conflict in which Atom has no Kache yet its BLAS is described as living in Kache. `[SoRT r2 · C]`
 
 ### Memory
 - **ZAM capacity (V1 SKU pages):** Core 500 32–72 GB, Core Ultra 64–512 GB, X7 1 TB, X9 2 TB (Francis: 256 GB per stack × 8). `[V1; X9 · F]`
@@ -111,7 +111,7 @@ Package outlines (V1): Atom 12 × 10 mm; Core 500, Core i500 and Core Ultra 35 �
 
 ## 5. Changes to round 1 caused by these figures
 
-- **Core Ultra GPU (hub conflict 7) is superseded.** Francis directed Elementalist on every Core Ultra part (Dec 17). E980 is retired. U7-575HX carries E1070. The V1 lines "Up to ×1 Arc E1080 (X-suffix only)" and "Arc® Druid LP iGPU always present" no longer match V2. The family point ("Everything, at once") stays.
+- **Core Ultra GPU (hub conflict 7) is superseded.** Francis directed Elementalist on every Core Ultra part (Dec 17). E980 is retired. U7-575HX carries E1070. The V1 lines "Up to ×1 Arc® Elementalist E1080 (X-suffix only)" and "Arc® Druid LP iGPU always present" no longer match V2. The family point ("Everything, at once") stays.
 - **Atom BLAS in Kache (coordinator brief).** Answered by SoRT S5, as above.
 
 ## 6. Open for Francis (new in round 2)

@@ -544,7 +544,7 @@ Cost note on every item: Francis's rule is no serious performance cost (contenti
 
 ### E. ISA (V1 check needed)
 - **E1. VAES and GFNI on the full-width AVX-512 units.** Crypto and bit-matrix throughput at no extra datapath, if the units are full width. V1 lists only "AVX-512 + VNNI2 Full Width", so this is an addition to V1. No perf cost.
-- **E2. AMX. Question only.** V1 marks AMX absent on the SPE page. Re-proposing it would change a V1 decision, so it is not proposed here.
+- **E2. AMX. CLOSED (Francis card, "Keep AMX out of the Venusmont SPE cores?", Dec 17 12:27 PH).** No AMX on SPE. V1 stands: the SPE page marks AMX absent.
 
 ### Coordinator checks
 1. Confirm no item re-proposes a V1 or decided item (see the not-re-proposed list above).

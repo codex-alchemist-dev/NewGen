@@ -244,25 +244,14 @@ A core's current at a given voltage and clock is set by its logic. HWTD therefor
 
 Status: **proposed, not decided.** Pending Francis's go-ahead. Parallels the 04A proposal (04A ELECTRICAL.md, PR 473).
 
-**Threshold voltage, stated from this doc's own figures.** The 06E docs do not carry one threshold value. Two appear, for different purposes:
-- **0.12 V**: the threshold in the §4 drive-current fit, Ion ∝ (V − Vt)^1.3 [A].
-- **0.20 V**: the threshold at 25 °C used in the §3 Ioff estimate and the §7d cold analysis [A].
-The 04A proposal uses 0.15 V, which is a 04A-style value and not a 06E figure. The slope below is therefore given at all three. The choice of Vt is open and should be fixed before any figure is quoted.
+**Threshold voltage.** The slope uses the alpha-power fit threshold from the §4 drive-current fit, **Vt = 0.12 V** [A]. The 0.20 V value in §3 and §7d is a constant-current threshold used for leakage, a different definition. Both are correct for their use and neither is changed. The 04A proposal's 0.15 V is a 04A figure and is not used here.
 
 **1. Transition ordering.**
 - Going up, voltage leads frequency by the regulator settling time plus a guard band.
 - Going down, frequency drops first, then voltage follows.
 - Settling time is not measured. [open]
 
-**2. V/f slope.** Alpha-power model, df/dV = f·(α/(V − Vt) − 1/V), with α = 1.3 [A] and f = 2 GHz at V = 0.30 V, the 06E floor point:
-
-| Vt | Slope (MHz per mV) | Which figure uses it |
-|---|---|---|
-| 0.12 V | 7.8 | §4 Ion fit |
-| 0.15 V | 10.7 | 04A-style, for comparison |
-| 0.20 V | 19.3 | §3 Ioff and §7d cold |
-
-[C, from A]. At the 0.20 V threshold the slope is 19 MHz per mV, so a 1 to 2 mV voltage step moves frequency by 19 to 39 MHz. That is near the 1 MHz clock-step size in §7e, which means the clock steps are finer than the voltage steps by about 20 to 40 times, not 10 times as the 04A proposal says. The 04A-style 10.7 MHz per mV gives about 10 to 20 times.
+**2. V/f slope.** Alpha-power model, df/dV = f·(α/(V − Vt) − 1/V), with α = 1.3 [A], Vt = 0.12 V, and f = 2 GHz at V = 0.30 V, the 06E floor point. The slope is **about 7.8 MHz per mV** [C, from A]. A 1 to 2 mV voltage step therefore moves frequency by 7.8 to 15.6 MHz, which makes the 1 MHz clock steps about 8 to 16 times finer than the voltage steps. [C]
 
 **3. Droop detectors with clock stretch.** On a transient droop, a detector stretches the clock rather than letting a timing path fail. It reuses the critical-path monitors already proposed on the Solar and Lunar cores. The 2 mV ripple budget (§7e) covers steady-state ripple only, not these transients. [design; proposed]
 
@@ -270,7 +259,7 @@ The 04A proposal uses 0.15 V, which is a 04A-style value and not a 06E figure. T
 
 **Open (proposed items).**
 - Regulator slew rate (dV/dt), settling time, V-lead time and droop-detector response. None is measured.
-- The Vt value that the slope in item 2 uses.
+- The Vt is the §4 fit value (0.12 V). Re-fit the alpha-power model at the 06E corners before quoting the slope. [open]
 
 ## 8. Open items and what would close each
 

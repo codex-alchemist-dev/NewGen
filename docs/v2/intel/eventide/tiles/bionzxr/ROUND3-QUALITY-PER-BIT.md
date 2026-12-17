@@ -47,3 +47,24 @@ Example at fixed quality (illustrative bitrate, not a V1 figure): an 8K60 stream
 
 - arXiv 2605.15800, "Video Quality Evaluation Methodology and Result of AV2 Compression Performance": https://arxiv.org/abs/2605.15800
 - heise: https://heise.de/-11314822
+
+## Round 4: sources for the hardware gap in BX-7
+
+| Source | Finding | Bearing |
+|---|---|---|
+| arXiv 2511.18686, hardware encoders for UHD live streaming | At real-time presets, Intel QSV AV1 reaches equal quality with "about 5% of data" less than the best real-time software preset (SVT-AV1 preset 8). NVENC needs "about 10% more bits" than Intel. At 8K, NVIDIA "trails behind" software by 0.29 VMAF. | Hardware AV1 sits within about ±5% of the real-time software preset. |
+| giannirosato.com, NVENC vs QSV | SVT-AV1 preset 8 beats the hardware encoders "by a not insignificant margin"; preset 6 does better (gaming clips; no numbers on the page). | Slower software presets pull ahead. |
+
+Neither source compares hardware to the slow reference encoder (libaom or AVM). So:
+
+- **Sourced:** hardware AV1 matches the real-time software preset to within about ±5% (Intel −5%, NVENC about +5%).
+- **Not sourced:** the gap to the AVM reference at slow settings. The 10% in BX-7 stays a design figure.
+
+**Proposed restatement of BX-7 (two references):**
+1. Against the real-time AV2 software preset: match or beat it (Intel's AV1 precedent is −5%).
+2. Against the AVM reference: within 10%, flagged as a design figure until a measurement exists.
+
+The −22.8% / −27.2% figures vs AV1 rest on reference 2.
+
+- arXiv 2511.18686: https://arxiv.org/html/2511.18686v1
+- giannirosato.com: https://giannirosato.com/blog/post/nvenc-v-qsv/

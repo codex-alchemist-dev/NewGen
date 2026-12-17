@@ -257,3 +257,32 @@ t8 = inv8 * 42 / (2 * pd_a8 * 42 / BLOCK)
 print(f"  Tier-Invariant ceiling: lowest {low8:,} -> {inv8:,} paths (23% guard); Race trace {t8*1e3:.2f} ms -> K = {math.ceil(t8/SHORT)}")
 print(f"  K = 1 holds up to ~{int(SHORT / BLOCK * 2 * pd_a8):,} paths on Atom")
 print("  Without T7 (round-3 tree), worst scene ~59x: per die ~362k. 36 lanes cap rooms scene at ~134x.")
+
+# ---------------- Round 9 additions ----------------
+print("\n== R9: per-tier SoRT power at SoRT round 4 locality (Core 125x, Atom 36x, T7) ==")
+tiers9 = [("Core 500", 1, pd_c8, STEP_R8, LOC_C), ("Atom / Atom Ultra", 2, pd_a8, atom_step8, LOC_A),
+          ("Core i500 / Core Ultra", 2, pd_c8, STEP_R8, LOC_C), ("Xeon / X9", 4, pd_c8, STEP_R8, LOC_C)]
+loads9 = loads + [("400,000", 400000), ("1,000,000", 1000000)]
+for name, dies, cap, step, loc in tiers9:
+    row = []
+    for lname, p in loads9:
+        if p > dies * cap: row.append("   n/a"); continue
+        steps_s = p * 42 / BLOCK
+        cores = max(1, math.ceil(steps_s / (GSTEPS_PER_DIE / 32 * loc / 85)))
+        row.append(f"{scene_power(p, step, cores):6.1f}")
+    print(f"  {name:24s} " + " ".join(f"{lname[:9]:>9s}:{v}" for (lname, _), v in zip(loads9, row)) + f" mW  (cap {dies*cap:,})")
+
+print("\n== R9: X28 zone streaming (.ablx, S5 / Atom store) ==")
+ROOM_TRIS, B_PER_TRI, ZAM_GBS = 8400, 33, 5.5
+room_b = ROOM_TRIS * B_PER_TRI
+print(f"  one room: {room_b/1024:.0f} KB; refill one room at {ZAM_GBS} GB/s: {room_b/ZAM_GBS/1e3:.0f} us")
+for store, mb in (("S5 4 MB", 4), ("Atom 1 MB", 1)):
+    rooms = mb * 1024 * 1024 / room_b
+    print(f"  {store}: {rooms:.1f} rooms resident")
+for v in (1.5, 6, 30, 80):   # walk, sprint, car, fast vehicle (m/s)
+    t_cross = 5.0 / v
+    print(f"  listener {v:4.1f} m/s crosses a 5 m room in {t_cross*1e3:6.0f} ms = {t_cross/BLOCK:6.1f} blocks; refill fits {t_cross/(room_b/ZAM_GBS/1e9):,.0f}x over")
+PJ_BIT_ZAM = 1.0   # off-die read, estimate
+for rate in (1, 10):
+    print(f"  {rate} room swaps/s: {rate*room_b*8*PJ_BIT_ZAM*1e-12*1e6:.1f} uW")
+print(f"  Horizon Tail record per non-resident zone: 64 B (X25 prior); 1,000 zones = {1000*64/1024:.0f} KB always resident")

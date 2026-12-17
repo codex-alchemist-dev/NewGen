@@ -31,7 +31,7 @@ Source: `Intel/Eventide/Tile/PSM/index.html`, plus the hub (`Intel/Eventide/inde
 ### V1 conflicts (flagged for the coordinator, not resolved here)
 
 1. **Where Pluton sits.** PSM page: Pluton is "integrated into the CPU die". Hub: "Pluton 2.1 is also included" in the PSM tile. Tile list: "vPro/Pluton" is a 14A-E tile. Public record: Microsoft describes Pluton as a security processor integrated into the CPU die ([Microsoft Pluton overview](https://learn.microsoft.com/windows/security/hardware-security/pluton/microsoft-pluton-security-processor)). V1 must say one place.
-2. **TDT NPU on every SKU.** TDT's NPU sits on the PSM tile. The PSM tile appears on all 107 SKUs, including the Core i500 family, which family facts say has its HNPU and LPNPU disabled. Ask which NPU TDT runs on.
+2. **TDT NPU on every SKU (coordinator ruling: keep on PSM tile as V1 says; i500 question logged).** TDT's NPU sits on the PSM tile. The PSM tile appears on all 107 SKUs, including the Core i500 family, which family facts say has its HNPU and LPNPU disabled. Ask which NPU TDT runs on.
 3. **SGX-NG scope.** PSM page lists "Intel SGX-NG (Next-Gen)" in the all-family feature list. Family facts say SGX is Xeon 500 only. Check.
 4. **vPro scope.** Hub: vPro "Yes — Xeon 500 class". PSM page says the same. SKU pages list AMT on every family. Clarify what vPro means on non-Xeon parts.
 5. **Certification claims.** FIPS 140-3 Level 2, EAL 3+, NIST SP800-193 are listed. No certificate numbers appear in V1, so these are unverified claims. Do not carry them into V2 copy without certificate IDs.
@@ -54,7 +54,7 @@ EGP attestation tokens are signed with ML-DSA (FIPS 204) and key exchange uses M
 - Measurement cache: the cache size grows by EST ≤16 KB to hold the larger keys.
 - Area: EST ≤0.5 mm² for the PQC engine. Not synthesised.
 - The PQC engine is also a top-five item in the V1 missing-tiles research (non-V2 overnight work). Not a V1 spec.
-- Needs Francis: a new engine on a locked node.
+- Extends the approved 14A-E TPM PQC (coordinator ruling Dec 17). Round 2 item.
 
 ### PSM-2. Always-on floor under the chip idle rule (PROPOSED)
 The CSME, EGP key vault and anti-rollback counters stay powered in standby (GIVEN). Their budget under the Francis rule:
@@ -95,3 +95,6 @@ Each security core gets its own one-way counter bank, so one bank can fail witho
 5. Confirm the always-on floor figure (PSM-2) for the idle budget.
 
 No cards go to Francis from this thread.
+
+## 4. Francis morning list (coordinator ruling, Dec 17)
+Conflicts 1, 2, 3, 5, 6, 10, 11, 12 and questions a, b, c, e, f, g go on Francis's morning list. PSM throttling is a request only; HWTD decides (PROPOSED).

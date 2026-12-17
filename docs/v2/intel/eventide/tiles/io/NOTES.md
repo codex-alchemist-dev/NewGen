@@ -33,7 +33,8 @@ Source: `Intel/Eventide/Tile/IO/index.html`, plus the hub (`Intel/Eventide/index
 1. **Display path.** The IO page says iDP runs on a reserved PCIe 6.0 slice inside the I/O tile, and the interface table says "iDP over TB6 tunnel". The Display page says iDP is three PCIe 6.0 ×16 lanes from the Unified Display Engine. The A3-533U SKU says TB6 "supports Intel×Sony eDP 2.0 tunnel". Three different paths, and the name differs (eDP 2.0 vs iDP 1.0).
 2. **USB4 generation.** IO page: "USB4 Gen 5 · 80 Gbps". SKU pages: "USB4 Gen 4×2 (80 Gbps)".
 3. **PCIe tunnelling figures.** IO page: TB6 "PCIe Gen 5 tunnelling (64 Gbps per ×4)". The same page gives PCIe 6.0 ×4 as "~24 GB/s" (about 192 Gbps). The Gen 5 ×4 figure should be about 128 Gbps raw, so the 64 Gbps figure looks one generation low. TB5 "32 Gbps per ×4" has the same offset.
-4. **Throttling owner.** IO page gives throttling to PSM ("dynamically throttling lower-priority I/O"). HWTD page gives thermal budget allocation to the scheduling tile. Owner needs one answer.
+4. **Throttling owner (coordinator ruling Dec 17: PROPOSED).** HWTD gates everything (Francis's rule). PSM can request throttling; HWTD decides.
+   Original V1 text: IO page gives throttling to PSM ("dynamically throttling lower-priority I/O"). HWTD page gives thermal budget allocation to the scheduling tile. Owner needs one answer.
 5. **Port count.** IO page: TB6 4 ports, USB4 "2 (shared with TB6)". Hub: "Up to 4× TB6 / USB4 Gen 5 ports". SKU: "Up to 4". Clarify whether the four ports are shared.
 6. **NVMe lanes.** Interface table: PCIe 6.0 "×4 (NVMe) / variable, 2 (independent)". Two independent ×4 NVMe slots need 8 lanes. Check the root complex lane count against SKU "Max # of PCI Express Lanes 16".
 7. **TB6 standard status.** Public reporting (March 2026) describes a next-generation Thunderbolt built on USB4 v2 with DisplayPort 2.1 (for example, [iClarified, Mar 22 2026](https://www.iclarified.com/87806/intel-announces-next-generation-thunderbolt-based-on-usb4-v2-displayport-21)). The 160 Gbps figure is not confirmed by the sources I reached. Check against Intel's own newsroom before any V2 page quotes TB6 numbers.
@@ -92,3 +93,6 @@ Francis's repairability route (Dec 16) names service-replaceable edge tiles. The
 6. Is IO-4 (inline encryption) wanted for round 2?
 
 No cards go to Francis from this thread.
+
+## 4. Francis morning list (coordinator ruling, Dec 17)
+Conflicts 1, 2, 3, 5, 6, 10, 11, 12 and questions a, b, c, e, f, g go on Francis's morning list. Not settled in this thread.

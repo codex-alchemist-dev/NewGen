@@ -86,3 +86,6 @@ When the gaming band fails, traffic moves to a second band within one frame of t
 5. Confirm which SKUs carry SONAR.
 
 No cards go to Francis from this thread.
+
+## 4. Francis morning list (coordinator ruling, Dec 17)
+Conflicts 1, 2, 3, 5, 6, 10, 11, 12 and questions a, b, c, e, f, g go on Francis's morning list.

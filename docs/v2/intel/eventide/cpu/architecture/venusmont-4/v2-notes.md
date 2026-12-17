@@ -552,3 +552,18 @@ Cost note on every item: Francis's rule is no serious performance cost (contenti
 1. Confirm no item re-proposes a V1 or decided item (see the not-re-proposed list above).
 2. Francis picks: items with a cost (A3, A4, B3, B4, B5, C2, C3, D1) need his call under the performance rule.
 3. Sizing: none sized. Start with the zero-cost items (A2, B1, B2, E1) if he wants a first list.
+
+## PROPOSED: Swarm, speculative task execution across the cores (Francis, Dec 17 20:00 UTC; coordinator working spec)
+
+Francis's words (Dec 17 20:00 UTC): Swarm "seems good as well with enough polish and battle hardening." Conditional, so this is recorded as **PROPOSED**, not Kept. Francis also said that Blink "sounds good if polished", and that Sprint Reservoir and Hush Loops are worth adding. Those are not recorded here.
+
+Working spec (coordinator's draft, not Francis's words; polish in progress):
+- Ordered tasks run speculatively across all 288 cores (precedent: MIT Swarm, Jeffrey et al. 2015).
+- Extends the kept cluster-local transactional memory (C3) and the kept cluster task queue (C1).
+- Cross-cluster conflicts are tracked with address signatures at the L3 directory. This is a change to the L3 directory, which is not sized.
+- The oldest task never aborts, which guarantees forward progress.
+- Speculative cache fills stay invisible until commit, an InvisiSpec-style side-channel guard.
+
+Cost, not sized: directory signature storage, abort and re-execution energy, and the effect of speculation on shared bandwidth. Under Francis's rule for consequential items (he wants cards on those), this needs his card before it is Kept.
+
+Note on V8 HyperBOOST: Francis wrote that "forecast threads are ass" and that V8 HyperBOOST is an inferior version of the same idea, which flickers threads to 10 GHz. Recorded as his comparison, not as a proposal.

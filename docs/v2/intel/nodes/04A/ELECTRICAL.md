@@ -205,6 +205,25 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Flagged after the ruling (computed).** The 60 A peak is covered only because it is planned. If the same 60 A arrived unplanned inside a running core, 60 A over 20 ns into 5 µF gives about 240 mV, far beyond the 25–50 mV stretch budget. The planned-ramp argument therefore depends on every peak being a scheduled wake. This needs confirming before the 60 A peak is treated as closed.
 
+### Proposed: unplanned droop at or below 5 mV (coordinator, pending Francis)
+
+Status: **proposed, not decided.** Pending Francis's go-ahead. This supersedes the 25–50 mV unplanned-droop goal above as the target. Clock stretch stays as the backstop.
+
+**Two different slews.** The setpoint slew (5 mV/ns) is how fast the target voltage moves. Load-current response is how fast the per-island regulator, a digital or hybrid LDO-class stage fed from the 1.4 V rail, can supply extra current at a fixed setpoint. The second can be about 1 ns (coordinator-cited precedent: on-die LDOs with sub-ns transient response; not read here).
+
+**Capacitance for a 10 A unplanned burst with 1 ns response (computed).** C = I·t / ΔV = 10 A × 1 ns / 5 mV = 2 µF per core.
+
+Supplied by three layers:
+1. **Backside deep-trench capacitance** under the whole core footprint, at about 0.5–1 µF/mm² (IBM and TSMC DTC/SHDMIM precedent, coordinator-cited). Over 3–4 mm² that is about 1.5–4 µF, which covers the 2 µF requirement.
+2. **On-package silicon capacitors** under each island, covering the next 10–100 ns.
+3. **Predictive clock stretch.** HWTD flags instruction-mix changes and wakes ahead of time, so stretch fires before the dip. Reactive stretch stays as the backstop.
+
+**Result (proposed).** Unplanned droop ≤5 mV, with the capacitance figures above. The 25–50 mV stretch figure from the earlier ruling is now the backstop budget, not the target.
+
+**Scale check (computed).** The planned staggered wake of 10 ns is 10⁻⁸ s. Against a 10 ms perception threshold it is six orders of magnitude below, so it has no effect on perceived responsiveness.
+
+**Open.** Load-response time of the per-island stage (about 1 ns) is not measured. The predictive stretch depends on HWTD predicting instruction-mix changes ahead of time, which is not yet shown. The on-package capacitor value per island is not sized.
+
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 
 The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.

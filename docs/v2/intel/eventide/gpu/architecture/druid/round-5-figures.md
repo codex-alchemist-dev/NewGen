@@ -257,4 +257,41 @@ Display asks every source to send one 16-bit maximum level per 64 × 75 px block
 
 Only damaged blocks are sent, as Display specifies. Status: proposed; Druid agrees to the cross-tile item, subject to Francis.
 
-Sources: Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.
+## N. Round 9: ray tracing and path tracing on Druid
+
+### What V1 already has (not new)
+- RTU4 with hardware BVH traversal, area-light importance sampling, and a 10–15 W RT budget (V1 page).
+- DXR 1.2. Its Shader Execution Reordering (standardised by Microsoft in 2025) sorts **hits** before shading. Intel GPUs have had a Thread Sorting Unit for this since Arc Alchemist (Intel's ray tracing developer guide).
+- So hit sorting is V1 and Intel heritage, not a V2 item. V2 already proposes D5 (BVH8), D6 (reservoir sampling) and D1 (16 MB L2 for node traffic).
+
+### D20. Ray sorting before traversal, SoRT-style (proposed)
+- **What.** Each RTU4 bins incoming rays by origin cell and direction octant in a small on-chip queue, then traverses each bin together. Rays in a bin share BVH nodes, so a small per-RTU L0 node store (treelet) serves most fetches. This is the same idea that the SoRT V2 thread found **mandatory** for its small caches (locality trace: ~33× on Atom only with ray sorting).
+- **Precedent.** Meister et al. (arXiv 2506.11273, 2025): ray reordering gives **1.3–2.0× trace speed** on recent GPUs. In software, the sorting overhead is hard to recover. That is the case for doing it in the RTU's own queue, where the overhead is the bin logic (estimate: a few kB of queue per RTU). The approved RTU5 items in Elementalist V2 (ray and hit sorting, treelet prefetch) are the Xe5 counterpart.
+- **V1 check.** Not in V1. RTU4 microarchitecture only; no ISA or API change.
+- **Lunar rule.** Binning waits for a bin to fill. To keep that from adding latency, a bin flushes after a fixed short window (~1 µs, assumed) or when it is full, whichever comes first.
+
+### Figures (estimates)
+
+| Figure | Value |
+|---|---|
+| RTU4 node rate (80 units, one BVH8 node per 4 clocks, 1.68 GHz) | 33.6 G nodes/s |
+| Incoherent rays/s at 30 / 50 / 80 nodes per ray | 1.12 / 0.67 / 0.42 G unsorted; with D20 1.46–2.24 / 0.87–1.34 / 0.55–0.84 G |
+| Rays per joule at 12 W RT active (50 nodes/ray, sorted ×1.3) | ~73 M rays/J |
+| Frame gain from D20 if traversal is ~35% of path-tracing work | ×1.09–1.21 |
+
+**Path tracing, anchored to a real card.** Cyberpunk 2077 RT Overdrive at 1080p on a desktop RTX 4060: 19.5 fps native, ~38 fps with DLSS Quality and ray reconstruction (The FPS Review).
+- I put D390 V2 at 22 W at ~1.4× an RTX 4060 in raster (round 4, 5060 Laptop-class +40%).
+- RTU4 may not match Ada per raster unit, so I give its RT a 0.6–1.0 factor.
+
+| Cyberpunk 2077 RT Overdrive, 1080p, D390 V2 at 22 W | fps |
+|---|---|
+| Native | ~16–27 |
+| XeSS Quality (scaled like DLSS Quality's 1.95×) | ~32–53 |
+| XeSS Quality + D20 ray sorting | **~35–64** |
+| + Xe-MFG ×2 (round 5 costs) | roughly ~60–110 |
+
+A per-ray model (`round5/round9.py`) gives 40–194 fps at XeSS Performance across optimistic and pessimistic inputs. That spread is too wide to quote. **The 4060-anchored range is the figure to use**, and a measured Overdrive-class anchor on an Intel iGPU stays open.
+
+**Hybrid RT** (V1's AO, soft shadows and reflections), 1080p native, Cyberpunk Ultra at 22 W (108 fps raster): 0.5 / 1.0 / 1.5 rays per pixel give ~94 / 83 / 74 fps. That assumes 40 nodes/ray, D20 ×1.3, and RT shading at 1.5× trace time.
+
+Sources (round 9 adds The FPS Review, Cyberpunk 2077 2.0 DLSS 3.5 tested across RTX 40; Meister et al., arXiv 2506.11273; Microsoft DirectX SER blog, May 2025; Intel Arc real-time ray tracing developer guide): Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.

@@ -232,6 +232,10 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
   - Reference: a B390 laptop today, native 47.7 fps with one queued frame on a 60 Hz LCD: about 60 ms.
 - **What Quick Scan adds.** Every frame crosses the link in 0.833 ms at any frame rate, so the bottom of the screen is never a full frame period behind the top. At the native 108 fps, the scan takes 0.83 ms where classic pacing would take 9.26 ms, so the bottom row arrives 8.4 ms sooner. (computed) A laptop panel runs Quick Scan on PCIe 6.0 ×16 with iDP-Pack (XS3 link table).
 - **Headline claim the figures support.** A thin laptop at 22 W plays Cyberpunk 2077 Ultra at 1080p at 163 fps with upscaling, with about 11 ms input to photon. Today's B390 laptop takes about 60 ms.
+- **Low end (Druid round 13, PROPOSED).** Below about 9 W, Druid runs all cores at the 0.20 V floor for part of each frame and then cuts the whole stack (D16). That gives a straight line of about 7.6 fps per watt from 0.5 W to about 9 W, against 4.9 fps/W at 22 W.
+  - Cyberpunk 2077 Ultra 1080p (median band): about 23 fps at 3 W and 38 fps at 5 W (about 39–62 fps with XeSS Quality). One frame renders in 14.8 ms at 3 W.
+  - Against V1 at the same power: about 1.7–1.8× at 1–5 W, 2.2× at 8 W, 2.55× at 22 W.
+  - The smallest Atom (A3, 3 W SoC base) runs real AAA games, not only casual 3D. Casual 3D titles fit under about 2.4 W even at 120 fps.
 - **Frame generation claim the figures support.** 399 fps at ×4 with 12.4 ms input to photon by extrapolation with band-raced rendering, or 14.6 ms conservative. That is about a quarter of today's B390 laptop at native 47.7 fps (about 60 ms).
 
 **Trade-off.** Splat and shading-cache support costs about +0.5 to 0.7% of the Elementalist tile, still under the High-NA field (kept, Dec 15). The shading cache and splat primitive need engine and API support (driver V2 notes).
@@ -245,7 +249,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Druid's round 5 figures hold up when measured. They are model estimates calibrated on B390 benchmarks, and the 1440p column rests on an assumed pixels^−0.8 scaling.
 - The game's own CPU time (4 ms assumed) stays small. It is the largest single step in the input-to-photon chain after the GPU frame.
 
-**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`, `api-feature-audit.md`, `README.md`; Display D22; Klangkerne `round-6.md`; Druid `round-5-figures.md` (PRs 576, 588 §J). Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
+**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`, `api-feature-audit.md`, `README.md`; Display D22; Klangkerne `round-6.md`; Druid `round-5-figures.md` (PRs 576, 588 §J, §M), `round-13-low-end.md`. Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
 
 ---
 

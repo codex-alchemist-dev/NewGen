@@ -116,7 +116,7 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 ### D11. Scan start from a 0 Hz idle panel (X2, requested by 2D Kanvas PR 520)
 - A static panel is at 0 Hz (D1/D2). A new scan starts top to bottom on demand.
 - Scan-start latency from idle (PROPOSED, computed): link wake ≤100 µs (D6, V1 I/O latency budget) + timing-generator start ≤50 µs (PLL relock, proposed) + first line 86.8 ns. Worst case 0.15 ms.
-- Requires the timing generator to be parked, not running at a low tick. A warm 1 Hz tick would make the first scan wait up to 1 s, which fails X2.
+- Ruling (coordinator): at 0 Hz the timing generator is parked. It is never left ticking slowly. A warm 1 Hz tick would make the first scan wait up to 1 s, which fails X2.
 - Figures are proposals. The 50 µs PLL relock is an estimate to check in the 04A/14A-E clock sheets.
 
 ### D12. Panel Replay on late band (X4, requested by 2D Kanvas PR 520)

@@ -69,6 +69,17 @@ Items marked **[V1 CHANGE]** change a V1 spec and need Francis's explicit approv
 - At 201 MP, 16-bit: 402 MB per frame. At 10 GB/s raw link rate, that is 24.9 fps; at 80% protocol efficiency, 19.9 fps. V1's USB tunnel caps the same stream at 6.2 fps.
 - The 80% efficiency is an assumption to measure. Keep the USB tunnel as the fallback for cameras that do not carry TB5.
 
+**IP-8. Fibre-dock raw ingest for 201 MP at 30 fps or more. [V2 ADDITION; coordinator request, Dec 17]**
+- Raw stream at 201 MP, 30 fps:
+  - 16-bit packed: 402 MB × 30 = 12.1 GB/s = 96.5 Gbps. Above the 80 Gbps TB5 rate, so TB5 cannot carry it.
+  - 12-bit packed: 301.5 MB × 30 = 9.0 GB/s = 72.4 Gbps. Fits TB5 at 90% of its rate, with no room for protocol overhead.
+- Fibre-dock path (proposed): four fibre lanes at 32 Gbps each = 128 Gbps raw.
+  - 16-bit at 30 fps: 96.5 Gbps on 128 Gbps = 75% utilisation, with 25% headroom for protocol and framing.
+  - 12-bit at 30 fps: 72.4 Gbps = 57%.
+- The 32 Gbps per lane is an assumption to check against the dock fibre port design. The electrical side (SerDes, drivers, receiver) is not priced here.
+- Optical energy only, for scale: the approved FOveros modulator demo is 0.55 fJ/bit. At 96.5 Gbps that is 53 µW of modulator energy. It excludes the electrical side, so it is not a link power figure.
+- Cost: a fibre-dock port on the IPU tile edge, and the 16-bit or 12-bit choice is a product decision (12-bit packed is common for camera RAW output; 16-bit keeps V1's "16-bit RAW" line).
+
 **IP-4. Preview lane separate from the full-quality lane.**
 - A 1/4-scale ISP path feeds the live tethered preview. At 4K60 a frame is 16.7 ms; a two-frame pipeline gives about 33 ms. Proposed preview latency ≤ 40 ms.
 - The full-quality path keeps V1's "<85 ms for 24 MP".

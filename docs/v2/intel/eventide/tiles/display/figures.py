@@ -472,3 +472,21 @@ print("4K 1 kHz scroll: link %.0f -> %.0f mW (4 pJ/bit), store read %.0f mW, pan
 print("  total %.2f W -> %.2f W (%.2fx)" % (link_full+drive, link_ss+store+drive, (link_full+drive)/(link_ss+store+drive)))
 for mb in (2, 11):
     print("  store %d MB retention at 10 pW/bit: %.2f mW (power-gated when not scrolling)" % (mb, mb*8e6*10e-12*1e3))
+
+# =====================================================================
+# Round 10: panel drive energy per frame, agreed basis with 2D Kanvas.
+# Basis: writes = damaged pixels x subpixels actually driven.
+#   SDR (Puretone white from RGB layer, MCY shutters parked, P8): 3 writes/px
+#   wide-gamut / HDR using both layers: 6 writes/px
+# Energy per write: 15 pJ route (P5), 50 pJ baseline. Round 2's 1 pJ retired.
+# =====================================================================
+print("\n=== ROUND 10 ===")
+for name, w, h in (("4K 3840x2160", 3840, 2160), ("4K laptop 3840x2400", 3840, 2400), ("16K 15360x9600", 15360, 9600)):
+    for wp in (3, 6):
+        for e in (15e-12, 50e-12):
+            print("  %-20s %d writes/px %2.0f pJ: full frame %7.1f uJ ; at 1 kHz %.2f W"
+                  % (name, wp, e*1e12, w*h*wp*e*1e6, w*h*wp*e*1e3))
+print("2DKR's ~50 uJ per 4K frame = %.2f pJ per subpixel at 6 writes (round 2's 1 pJ basis)" % (50e-6/(3840*2160*6)*1e12))
+d = 3840*2400*3*1000*15e-12
+print("D45 at SDR basis: link 332 + drive %.0f mW = %.0f mW -> 27 + 41 + %.0f = %.0f mW (%.2fx)"
+      % (d*1e3, 332+d*1e3, d*1e3, 68+d*1e3, (332+d*1e3)/(68+d*1e3)))

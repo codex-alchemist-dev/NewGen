@@ -45,7 +45,8 @@ This page summarises `README.md` (rounds 1–9) and `figures.py`. Every V2 item 
   - D7/D20 telemetry; D43 Panel Power Ledger to HWTD; D44 ambient-matched luminance.
   - D33 Cadence Lock; D36 writeback.
   - E3 Compressed Hold; E4 Panel Replay first.
-  - D45 Panel Scroll Store (asked for by 2D Kanvas). It cuts scroll link traffic 12×, but the whole display path only 1.29×, because panel drive is unchanged.
+  - D45 Panel Scroll Store (asked for by 2D Kanvas). It cuts scroll link traffic 12×, but the whole display path only 1.55× on the SDR basis, because panel drive is unchanged.
+  - Panel drive basis, agreed in round 10: damaged pixels × driven subpixels (3 for SDR, 6 for both layers) × 15 pJ. A 4K SDR full frame costs 373 µJ.
 
 ## Decisions waiting for Francis
 1. **C1 width.** 16384 (Display page) or 15360 (X9 SKU, XCD-LED)? Recommendation: 15360 × 9600.

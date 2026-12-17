@@ -107,3 +107,6 @@ See the round 3 files in this folder. All items PROPOSED.
 
 ## Round 5
 Cutting the 1080p30 call encode line: `ROUND5-CALL-ENCODE-CUT.md`.
+
+## Round 8
+Call path (IPU + BionzXR) under 30 mW, and the camera-module finding: `../ipu/ROUND8-CALL-PATH-30MW.md`.

@@ -4,7 +4,7 @@ Working notes from the "Design Sonoral and AcoustX V2" thread (Dec 17 2026). Doc
 
 **Status: Proposed, round 1.** Nothing here is Kept. Francis decides. Hardware numbers come from the SoRT thread (`audio/sort/`, PR 476) and are cited, not re-derived. The SoRT thread owns the silicon; this file owns the pipeline that runs on it.
 
-Companion file: [acoustx.md](acoustx.md) (the open API Sonoral implements).
+Companion file: [acoustx.md](acoustx.md) (the open API Sonoral implements). Round 2: [sonoral-round-2.md](sonoral-round-2.md) (whole pipeline priced: 5.6 mW reference scene, 3.0 ms head turns).
 
 ## 1. V1 framing (read Dec 17, full text of `Technology/Sonoral`)
 
@@ -107,7 +107,7 @@ Peak power excludes headphone drive, which is stated on the Klangkerne page (V1:
 
 **Must come true:** the 85× figure assumes the hit rates above and 0.5 pJ/bit bLLC energy. Sensitivity from SoRT round 2: 76× at 1.0 pJ/bit, 95× at 0.1 pJ/bit.
 
-## 5. Benchmark block (SoRT column filled, proposed)
+## 5. Benchmark block (SoRT column filled, proposed; superseded by round 2 R11, 5.6 mW)
 
 Reference scene: 64 sources × 32 rays × 3 bounces, 48 kHz, 128-sample blocks (V1). That is 6,144 ray-paths per block, about 42 steps per path (V1-derived), so about 258,000 ray-steps per 2.67 ms block.
 

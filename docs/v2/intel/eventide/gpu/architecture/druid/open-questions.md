@@ -129,10 +129,18 @@ Lumen's point holds: shaders ship as DXIL or SPIR-V, and D8 migrates only at com
 - **Boost to the needed clock, not to peak (policy change).** At a checkpoint the remaining work and time are both known, so HWTD sets f = remaining work ÷ remaining time × (1 + g). Boosting to peak is only the last resort.
   - With e = 20% at the 50% checkpoint, the needed clock is about 1.4× the target clock, not peak.
   - Since energy per op scales roughly with V², a proportional boost costs much less than a jump to peak.
-- **Spike size (mine):** worst case is about +10 W for the rest of one frame (≤ 8 ms at 60 fps), about 40–80 mJ. That fits inside the V1 adaptive envelope (D390 3–22 W). Die and package thermal time constants are far longer than one frame, so heat is not the limit. The limits are regulator current, which HWTD already budgets per island in ~10 mA steps, and battery peak current.
+- **Spike size (corrected, Lumen + coordinator, Dec 17):** dynamic power scales with f·V², about f³, so a 1.4× clock boost costs about 2.74× power. "+10 W" holds only from a starting draw of about 6 W (5.7 W × 1.74 ≈ 10 W). From higher starting points, the reach is set by headroom (below), for the rest of one frame (≤ 8 ms at 60 fps). That fits inside the V1 adaptive envelope (D390 3–22 W). Die and package thermal time constants are far longer than one frame, so heat is not the limit. The limits are regulator current, which HWTD already budgets per island in ~10 mA steps, and battery peak current.
 - **Boost cap (coordinator correction, Dec 17).** The boost is capped at the envelope's remaining headroom: the part's current power limit (HWTD/AFFINITY) minus present draw. "+10 W stays inside 3–22 W" holds only if Druid starts below about 12 W. If there is no headroom, the frame is taken as late (flip metering presents it on the next slot or VRR stretches it), and the guard band adapts upward (e₉₉ +5 points).
 - **Sprint Reservoir style buffering:** not needed for one-frame spikes, since the package's own heat capacity absorbs them. It would matter only for repeated misses over seconds, which the adaptive guard band prevents. No PCM for Druid (agreed by the coordinator, Dec 17; still proposed to Francis).
 - **CPU-bound frames:** if the CPU submits late, the GPU's window shrinks. HWTD schedules the CPU cores too, so it sees which side is late and raises the clock of the late side. A late submit raises the CPU core's clock rather than over-clocking Druid to recover. Only HWTD can do this, because it owns both.
+
+
+## D3 default policy, corrected (Lumen, checked and accepted by the coordinator, Dec 17)
+- **Boost reach comes from envelope headroom, not peak clock.** Because P ∝ f³, r = (P_cap / P_now)^(1/3), computed live by HWTD from the current power cap and present draw.
+- **Example:** from 12 W under the D390's 22 W cap, r = (22/12)^(1/3) ≈ 1.22. At e = 20%, g ≥ 1 − 1/(0.5 + 0.7/1.22) ≈ 6.9%.
+- **Default:** g = max(3%, 1 − 1/(0.5 + (e₉₉ + 0.5)/r)), with r computed live from headroom and also capped by the part's V1 peak clock. e₉₉ starts at 20% and adapts as above. The second checkpoint at 25% applies when r < 1.25.
+- **No headroom (r ≈ 1):** the frame is taken as late and the guard band adapts.
+- This supersedes the r column in the first guard-band table, which assumed r was set by peak clock.
 
 ## D5 revisited: refit cost and node traffic without the 16 MB L2
 **Refit of ~1M dynamic triangles per frame at D390 (mine):**

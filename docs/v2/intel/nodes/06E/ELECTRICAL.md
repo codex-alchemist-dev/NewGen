@@ -219,6 +219,27 @@ The clamps sit upstream of the regulators, and the per-island clamp sits at the 
 - **Clamp response time.** Whether the clamp acts before a fast overshoot stresses the core's transistors is not characterised. [open]
 - **Emergency ceiling.** The 0.65 V HWTD ceiling and the 0.9 V fused maximum are not characterised. The gap between them is a design margin, not a measured one. [open]
 
+## 7g. Current rating ladder (Francis-approved card, Dec 17 18:08 UTC; 04A and 06E)
+
+Francis approved this ladder, next to the voltage ladder in §7f. Docs only; no new area or cost is claimed.
+
+| Level | Value | Where it applies |
+|---|---|---|
+| Minimum current step | 1 µA | Precision Power current slices scale with the island, about 1% of its draw [coordinator] |
+| Operating peak, per core | about 60 A ceiling | Package-wide figure for the burst cores. 06E cores draw far less, so this is a ceiling, not a target |
+| Fault survival, per core rail | 220 A | Short is clamped and the island disconnects |
+
+**Two HWTD levers.**
+- **Delivery side.** HWTD slides the intermediate rail between about 1.0 V and 1.4 V to minimise delivery loss.
+- **Core side.** HWTD picks wide-and-slow or narrow-and-fast for the same watts.
+
+A core's current at a given voltage and clock is set by its logic. HWTD therefore does not set current independently; it chooses among the operating points the logic allows. [design]
+
+**Open.**
+- The 1.0 to 1.4 V delivery sweep needs a loss curve for the stage-1 converter, which is not yet chosen (§7f). [open]
+- The 220 A fault figure is a rating, not a measured clamp response time. Clamp response is open (§7f). [open]
+- The 60 A burst ceiling is package-wide. Whether any 06E core is designed to it is not stated. [open]
+
 ## 8. Open items and what would close each
 
 1. Ioff at 85 °C: needs a measured or modelled value. Closes the 75 pA/µm estimate.

@@ -4,7 +4,7 @@ Status: everything here is **Proposed**. Nothing is kept until Francis decides. 
 
 **Coordinator ask:** can V1's 1.8 mW leakage line shrink under HWTD power-cut of the unused Klang Cores (V1 True Tile Power-Cut), so that K22 Trickle on headphones lands near 1–1.5 mW? And what is the wake time from Trickle to full raw mode?
 
-**V1 basis (quoted).** Thread Director page: "True Tile Power-Cut: FOveros 2.0 doesn't clock-gate idle tiles — it cuts their power entirely … Off means off." "Full power-cut of idle tiles in microseconds, proactive wake from LPNPU predictions." Klangkerne page: "Unaddressed silicon draws nothing but leakage: 1.8 mW."
+**V1 basis (quoted).** Thread Director page: "True Tile Power-Cut FOveros 2.0 doesn't clock-gate idle tiles — it cuts their power entirely … Off means off." "Full power-cut of idle tiles in microseconds, proactive wake from LPNPU predictions." Klangkerne page: "Unaddressed silicon draws nothing but leakage: 1.8 mW."
 
 V1 cuts whole tiles. Klangkerne must stay on while audio plays, so V1's 1.8 mW is the leakage of a tile that is on but unaddressed. **K23 (below) applies V1's power-cut inside the tile, per Klang Core and per memory block.** That is the same mechanism at a finer grain, so the tile's point is unchanged.
 
@@ -80,6 +80,6 @@ Speakers do not change much (≈16 mW in round 10), because the transducer's own
 - Per-core power switches and retention-capable instruction memory on 14A-E (standard practice: power gating with retention SRAM).
 - The leakage split in §1 holds roughly. If the Hallraum domain leaks more than 15%, Trickle rises proportionally (at 25%: ≈1.4 mW, still in target).
 - A ±0.6 V class-G step (K10 detail).
-- HWTD's Trickle selection follows what is addressed, as in V1 ("nothing wakes unless it is addressed"). Nothing is envelope gated.
+- HWTD's Trickle selection follows what is addressed, as in V1 ("nothing wakes unless it is addressed"). HWTD gates everything.
 
 **Precedent.** Power gating with state-retention SRAM in phone SoCs and microcontrollers; low-power audio islands that play audio while the main SoC sleeps; class-G headphone amplifiers with multiple rail steps (common in phone audio codecs).

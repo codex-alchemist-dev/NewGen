@@ -49,7 +49,7 @@ Status: **Proposed.** This lists which settings the V2 features expose, who may 
 | Twin-PLL or pump-phase fence on real failure | round 13 | fault and ageing telemetry |
 | Ageing self-calibration during idle | round 13 | last calibration results |
 
-Nothing in §3 is "envelope gated". AFFINITY is only an instruction to HWTD (rule from Francis).
+HWTD gates everything in §3. AFFINITY is only an instruction to HWTD (rule from Francis).
 
 ## 4. Readback for developers and the CTS (`acxDeviceGetStats` and Sonica stats)
 - Pose-to-ear latency in use and pose source.

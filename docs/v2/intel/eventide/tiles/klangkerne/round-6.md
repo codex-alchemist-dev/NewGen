@@ -20,6 +20,8 @@ Round 5 allowed 1.0 ms for the pose stage: IMU at 1 kHz, about 0.5 ms average sa
 | Hallraum, low-latency profile | 0.95 ms | 0.95 ms |
 | **Head turn to ear, physical** | **2.3 ms** | **≈1.3 ms** |
 
+*Superseded for wired head tracking by round 8's Stream profile: ≈0.36 ms (≈0.53 ms with look-ahead).*
+
 The 8-sample micro-block raises Klang Core scheduling overhead. HWTD uses it only while the sound field is being rotated, not for plain playback.
 
 ### 1b. Pose prediction: aim the rotation at the moment the sound reaches the ear

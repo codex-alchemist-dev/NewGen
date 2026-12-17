@@ -167,7 +167,7 @@ Idle stays V1's 1.8 mW in every case.
 | −20 dB (typical listening, ~2 mW) | ≈0.16 mW | ≈1.4 mW |
 
 - **This keeps V1's "31 mW raw mode" intact at normal listening.**
-- **Restated 140 dB rung: 140 dB at every volume step from −10 dB down; 130 dB at full volume.** The 140 dB bias above −10 dB volume is enabled by HWTD only when the user selects a studio setting and HWTD's power and thermal telemetry allows it. That is an HWTD decision, not an envelope gate.
+- **Restated 140 dB rung: 140 dB at every volume step from −10 dB down; 130 dB at full volume.** The 140 dB bias above −10 dB volume is enabled by HWTD only when the user selects a studio setting and HWTD's power and thermal telemetry allows it. That is an HWTD decision.
 
 ### 4d. Correlated and uncorrelated noise, split
 **Uncorrelated between loops, so averaging by √N applies:**

@@ -1,4 +1,4 @@
-# Klangkerne V2 · Summary for review (rounds 1–13, Dec 17 2026)
+# Klangkerne V2 · Summary for review (rounds 1–13, joint power table, control surface; self-audited Dec 17 2026)
 
 Status: **every item here is Proposed.** Nothing is kept until Francis decides. This file only gathers what rounds 1–13 already contain, with figures and where to find them. It is not a page plan. Each figure's basis, cost and "must come true" are in the round named.
 
@@ -8,7 +8,7 @@ Status: **every item here is Proposed.** Nothing is kept until Francis decides. 
 |---|---|---|---|
 | Dynamic range | "125 dB" A-weighted | ≥130 dB unweighted (≈132 dB(A)) at every volume step; design point ≈135.6 dB; 140 dB moonshot from −10 dB volume down | 3, 4 |
 | …across temperature | — | ≥134.3 dB design point at 125 °C, ≈137 dB at −55 °C; 130 dB held everywhere | 13 |
-| THD+N, 1 kHz | "<0.005% @ 1 kHz, −3 dBFS" | ≤−120 dB (0.0001%) | 5 |
+| THD+N, 1 kHz | "<0.005% THD+N @ 1kHz, −3dBFS" | ≤−120 dB (0.0001%) | 5 |
 | THD+N, 20 kHz | — | ≤−105 dB | 5 |
 | Crosstalk | — | balanced ≤−130 dB; single-ended at the jack ≤−110 dB | 5 |
 | Headphone drive | "200mW @ 32Ω" | 200 mW @ 32 Ω balanced (S-Master Drive, class-G); adaptive 8–600 Ω | 2, 4 |
@@ -20,7 +20,8 @@ Status: **every item here is Proposed.** Nothing is kept until Francis decides. 
 | Sample-rate conversion | — | ≤−150 dB hardware ASRC, fixed point (Tier-Invariant) | 3, 8 |
 | Native formats | "44.1kHz–384kHz/8–32-bit" | + native DSD, bit-perfect 384 kHz path | 3 |
 | Tiefton | "up to 48 modes", "48 biquad resonators", 0.9 mW | 48 discrete modes kept + cluster resonators; bank 128 (256 live rooms); ≈0.11 mW at 3 kHz multirate | 8 |
-| Power: full acoustic / raw / idle | 412 / 31 / 1.8 mW | unchanged as V1 states; adds Trickle playback ≈1.2–1.3 mW on headphones (≈16 mW on speakers, transducer-dominated) | 10, 11 |
+| Power: full acoustic / raw / idle | 412 / 31 / 1.8 mW | peak held at 412 mW by an HWTD cap on the coincident Klangkerne + SoRT sum; raw ≈7–14 mW; idle ≈0.2 mW (K23 cut); new Trickle state ≈1.2–1.3 mW on headphones (≈16 mW on speakers, transducer-dominated) | 10, 11, joint table |
+| Power: V1 reference scene, whole tile | (SoRT "118 mW") | ≈41–47 mW with T7 (SoRT 4.6 mW, Sonoral-confirmed); ≈48–54 with S7 late paths | joint table |
 | Wake, Trickle → raw | — | ≈2–5 µs; full spatial <0.2 ms | 11 |
 | Reliability | — | twin audio PLL, N+1 pump, ECC on coefficients; ≤0.1 FIT planning share | 13 |
 
@@ -54,7 +55,8 @@ Status: **every item here is Proposed.** Nothing is kept until Francis decides. 
 | K24 | Capture path | mics, headset ADC, 120 dB line-in, ≈0.25 ms monitoring | 12 |
 | H1–H5 | Headphone side | load sensing, impedance fingerprint, adaptive drive, output impedance, load-aware Hallraum | 4 |
 | — | Stream profile / Stream Lane | per-sample head-tracked path inside V1's Hallraum domain (**item on Francis's morning list**) | 8 |
-| — | Tier-Invariant support | K15 fixed point, source-ID-order sum, Sonoral D4 fixed swap point | 8, 10 |
+| — | Tier-Invariant support | K15 fixed point, source-ID-order sum, Sonoral D4 fixed swap point (lowest tier Atom: K = 1 to ≈221k paths, K = 2 to 340k) | 8, 10 |
+| — | Control surface | user / title / HWTD-only controls mapped onto V1's Sonica groups | control-surface.md |
 
 ## 3. For Francis (gathered from the rounds and the coordinator's notes)
 - Q1: bond naming ("Foveros 2.0 hybrid bond · ASSI 2.0" in V1 tile text against "FOveros 2.0" in the hub). His naming call. Not a typo claim.
@@ -65,7 +67,17 @@ Status: **every item here is Proposed.** Nothing is kept until Francis decides. 
 - Q12: hardware mic-mute and indicator (costs area; zero-cost security rule).
 - V1 conflicts #1–19 (v1-conflicts.md), especially #13 (analog on 14A-E) and #19 (Tiefton 48 modes against the 140–220 Hz blend).
 
-## 4. Corrections made along the way (so nobody reads an old figure)
+## 4. Corrections made along the way (so nobody reads an old figure; superseded tables carry a note in their round)
 - Round 3 feedback power was wrong (it ignored V²/R). Round 4 §4b fixed it with capacitive feedback.
 - Round 1 K13 said 48 modes reach 200 Hz. They reach about 140 Hz in 100 m³ (round 8).
 - The round 11 memory-retention wording is now cited from Druid round-3-figures.md D15. The deep cut is HWTD's choice.
+- Round 2 K4 power (~2.8 mW at 64 sources) is superseded by round 3 (≈1.8 mW).
+- Round 6 head turn to ear (≈1.3 ms) is superseded for wired by round 8 (≈0.36 ms).
+- Round 10 Trickle (≈2.9–3.4 mW) is superseded by round 11 (≈1.2–1.3 mW).
+- Round 10 D4 figures now cite Atom as the lowest tier (≈221k / 340k paths), replacing Core 500's ≈200k / 400k.
+- Joint power table: the SoRT reference scene is 4.6 mW with T7 / 7.1 without (Sonoral), replacing 6.0.
+
+## 5. Self-audit (Dec 17, coordinator ask)
+- Every quoted string was checked against the V1 corpus by script. The V1 quotes match. Some match only with table-cell separators joined, such as the Hallraum tier rows and "Mixer / DSP path 1.0 ms" from the waterfall chart. One unverified third-party quote was turned into a paraphrase (TI, round 1 K6). One quote had a colon inserted, now removed (round 11). One V1 spec quote is now verbatim (this file).
+- The phrase "envelope gated" is gone from every file, even in negations. The wording is now "HWTD gates everything".
+- "FOveros 2.0" is used for the package. "Foveros 2.0 hybrid bond" appears only where V1 itself writes it (Q1).

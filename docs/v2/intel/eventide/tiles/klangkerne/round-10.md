@@ -23,7 +23,7 @@ Three details are needed on Klangkerne's side so the bits really match:
 
 **V1 basis.** V1 gives three states: full acoustic 412 mW, raw mode 31 mW, idle 1.8 mW ("Nothing addressed, nothing awake. 1.8 mW of leakage is the entire bill"). Raw mode is the full mixer/DSP path with SoRT never addressed. V1's state model stays as it is.
 
-**What K22 adds.** A further state below raw mode, chosen by HWTD from what is actually addressed. Nothing is "envelope gated". When the only work is one or two stereo streams with no effects that need the mixer grid:
+**What K22 adds.** A further state below raw mode, chosen by HWTD from what is actually addressed (HWTD gates everything; AFFINITY is only an instruction to it). When the only work is one or two stereo streams with no effects that need the mixer grid:
 - one Klang Core runs, at a low clock (K1 per-core gating inside V1's mixer/DSP domain);
 - the stream goes through K15 ASRC, Beosonic EQ, K18 and the Hallraum profile for the attached device;
 - the other Klang Cores, K4, Tiefton and the FDN stay gated;
@@ -38,6 +38,8 @@ Three details are needed on Klangkerne's side so the bits really match:
 | One Klang Core, control and clocking (estimate) | ≈0.3 mW |
 | Analog: front-end bias at −20 dB volume (round 4: 0.16 mW) + S-Master modulator switching (estimate 0.5–1 mW) + drive into the headphone (µW at this level) | ≈0.7–1.2 mW |
 | **Total** | **≈2.9–3.4 mW** |
+
+*Superseded by round 11 (K23): Trickle on headphones ≈1.2–1.3 mW.*
 
 That is about **0.6–0.7% of a 0.5 W platform budget**.
 

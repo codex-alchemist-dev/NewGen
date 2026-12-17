@@ -113,6 +113,21 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 - Interface (PROPOSED): read port returns (panel_id, line, frame_id) in one 64-bit word; arm port takes (panel_id, target_line, swap_token). No new power budget beyond the telemetry path (D7).
 - Scalable as cores: one counter and hook per display core (D9).
 
+### D11. Scan start from a 0 Hz idle panel (X2, requested by 2D Kanvas PR 520)
+- A static panel is at 0 Hz (D1/D2). A new scan starts top to bottom on demand.
+- Scan-start latency from idle (PROPOSED, computed): link wake ≤100 µs (D6, V1 I/O latency budget) + timing-generator start ≤50 µs (PLL relock, proposed) + first line 86.8 ns. Worst case 0.15 ms.
+- Ruling (coordinator): at 0 Hz the timing generator is parked. It is never left ticking slowly. A warm 1 Hz tick would make the first scan wait up to 1 s, which fails X2.
+- Figures are proposals. The 50 µs PLL relock is an estimate to check in the 04A/14A-E clock sheets.
+
+### D12. Panel Replay on late band (X4, requested by 2D Kanvas PR 520)
+- A band is 64 rows. Scan time per band at 1200 Hz = 5.56 µs.
+- Band deadline = band's first-line time minus 1 µs of slack (PROPOSED). If the band has not arrived, the display tile repeats the previous band instead of tearing.
+- Buffer for the previous band: 12.6 MB uncompressed at 96-bit (64 × 16384 × 12 bytes), or 2.1 MB at 6:1 VRV2. This is the one new SRAM cost. Area not sized here (estimate pending CACTI 7).
+- Visible error of one repeat: 5.6 µs of motion, below visibility.
+- Target (PROPOSED): late bands ≤0.1% of bands. At 150 bands per 1200 Hz frame that is 0.15 late bands per frame, or about 1 every 7 frames. The 2DKR load and link budget (D5) must hold this; it is the number to test.
+
+Note for X3 (input to 2DKR within 0.1 ms): not claimed here. IO owns the input path; this tile has no figure for it.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.

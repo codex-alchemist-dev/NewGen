@@ -205,36 +205,91 @@ Coordinator estimate: a core at about 5 W for a 3 ms frame uses about 15 mJ of d
 
 Leakage cost of stretching: a 04A decode cluster leaks about 4 mW (Sunset Cove table). Over the extra 4.5 ms that is about 18 µJ per cluster. The saving is about 500× that. The conclusion holds for any core drawing more than about 10 mW of dynamic power, so it does not hinge on the 5 W figure. The limit in section 3 still applies: UI, video and capped non-interactive content only.
 
-## 3b. X9 director-core count and sensor-to-cut latency budget (follow-up, Dec 17)
+## 3b. X9 director cores and sensor-to-cut latency budget (round 3, Dec 17)
 
-### Director cores on X9: 8 or 9
+### Director cores on X9: 9, PROPOSED
 
-Same model as P1: 376 physical cores, 10,000 events/s per core steady, 100,000 events/s per core in a V8 burst (assumptions), 100 ns per decision (V1 bound).
+Working assumption from round 3 (coordinator): **9 director cores** on X9, one per compute tile, one per E1080 and one root. This is PROPOSED. Francis still picks between 8 and 9.
 
-| Director cores | Steady load | Burst load | Burst utilization |
-|---|---|---|---|
-| 8 (tile catalog) | 0.38 core | 3.76 cores | 47% |
-| 9 (decision wording: 4 compute + 4 E1080 + root) | 0.38 core | 3.76 cores | 42% |
+Two ways to count the scheduling load. Both use 10,000 events/s per unit steady, 100,000 events/s per unit in a V8 burst (assumptions), and 100 ns per decision (V1 bound).
 
-Both counts hold the burst under the 50% target. The count does not change the sizing; it only changes headroom. Francis decides which is meant. If the root is a ninth core, the tile catalog (24 mm² for 8 cores) needs updating to match.
+| Count basis | Units | Burst load | On 9 directors | On 8 directors |
+|---|---|---|---|---|
+| Per physical core (upper bound, rounds 1–2) | 376 | 3.76 cores | 42% | 47% |
+| Per V1 scheduling unit (SPE cluster counts as one) | 120 | 1.20 cores | 13% | 15% |
 
-### Sensor-to-power-cut latency budget
+The second row follows V1: Venusmont's cluster presents "as a single scheduling unit to the Hardware Thread Director". The units are 32 UHP + 24 DP + 32 SPE clusters + 16 UHE + 16 LPE = 120. The round-1 figure therefore overstated the load by about 3×, and 42% is the upper bound.
 
-Each stage below is a V1 figure, a P4 figure, or a node-sheet figure, as marked.
+Area: the V2 floorplan gives 6.8 mm² for 8 director cores on 06E (`packaging/floorplan-x9.md`), so a ninth core adds about 0.85 mm² (DERIVED, linear).
+
+### Sensor-to-power-cut latency budget (sourced detect step)
 
 | Stage | Budget | Source |
 |---|---|---|
-| Threshold detect plus report to HWTD | ≤1 µs | P4 (assumption: one fabric hop plus decode) |
-| HWTD decision | <100 ns | V1 TD page ("<100 nanoseconds") |
+| Detect: comparator plus latch on the island sensor | 10–50 ns | Coordinator figure. Precedent: on-die droop detectors respond within one or two clock cycles ([arXiv 2501.18843](https://arxiv.org/html/2501.18843v1)), and StrongARM latch comparators resolve in tens of picoseconds ([Razavi, IEEE SSCM](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_4_2020.pdf)). 10–50 ns leaves room for filtering and synchronising. |
+| Fabric hop to the director | ≤10 ns | Shipping co-packaged-optics precedent, "under 10 ns per hop" (`foveros-2/ARCHITECTURE.md`). The FOveros 2.0 target is sub-100 ps plus router time. |
+| HWTD decision | <100 ns | V1 TD page |
 | Full tile power-cut | <1 µs | V1 TD page latency table |
-| **Total, sensor to power cut** | **≤2.1 µs** | sum of the rows above |
+| **Total, sensor to power cut** | **about 1.12–1.16 µs, so about 1.2 µs** | sum of the rows above |
 
-Per-island regulator response is about 1 ns (`nodes/04A/ELECTRICAL.md`, marked open, not measured). It sits below the cut and does not add to the total.
+Round 2's 2.1 µs is superseded. The power-cut itself is now about 86–89% of the budget. The per-island regulator (about 1 ns, `nodes/04A/ELECTRICAL.md`, open) handles anything faster.
 
-Notes:
-- The total assumes one decision per event. A burst of events queues behind the 8 or 9 director cores; at 47% load a queued decision adds one decision time (100 ns), not a whole queue.
-- Power-cut is the slowest stage. Any event that needs a faster response than 2.1 µs must be handled by the regulator, not by HWTD.
-- Wake is not in this budget. V1 gives wake at 1–10 ns for cores and microseconds for tiles.
+Scope: this path is for electrical events (droop, overcurrent, fault). Thermal sensors are slower, but Tj moves on millisecond time constants, so thermal events do not need this path. V1's thermal foresight covers them.
+
+### C1 update: HWTD node
+
+The V2 floorplan already places the Thread Director on **06E**, under a Francis node card (`packaging/floorplan-x9.md`, "always-on / mid-load logic 06E (… Thread Director = 8 director cores 6.8 mm²…)"). V1 says 04A (TD page) and 14A-E (hub). C1 for Francis is therefore: confirm 06E, which differs from both V1 values.
+
+## 3c. Round 3 proposals (PROPOSED, with figures)
+
+None of P5–P8 changes a V1 spec. P8 is a Francis call under his reliability rule.
+
+### P5. Two-level director hierarchy: tile leaves plus a root
+
+What: each director owns its tile's units and decides alone. The root owns the LP Island and every decision that spans tiles: tile power-cuts, cross-tile migrations, AFFINITY changes and the package power budget.
+
+Load per director, V8 burst (unit basis above, assumptions as in 3b):
+- Compute-tile leaf: 8 UHP + 6 DP + 8 SPE clusters = 22 units × 100,000/s × 100 ns = **22%**.
+- E1080 leaf: GPU dispatch only. Its load is not sized in this thread; it is the Elementalist thread's to size.
+- Root: LP Island 32 units → 32%, plus cross-tile decisions at 5% of all 12 M events/s (assumption) → 6%. Total **about 38%**.
+
+Every director stays under the 50% target. Without the hierarchy, the root would see all 12 M events/s and run at 120%.
+
+Latency: a leaf decision stays at <100 ns. A cross-tile decision adds one fabric hop each way (≤10 ns each) plus a root decision: about 220 ns worst case. That is still under V1's 100–500 ns GPU path-swap row and far under the 1 µs tile cut.
+
+### P6. Fixed-latency policy tables
+
+What: each director decides by table lookup, not by running code, so every decision takes the same time. The LPNPU co-pilot learns and writes new entries in the background. This is how V1's "the prediction model updates from every observed run" lands in silicon without ever stalling a decision.
+
+Table size (DERIVED): 6 dispatch classes (V1's 5 core classes plus MESH/BVH) × 6 AFFINITY profiles (V1: Supersaver, Casual, Balanced, Performance, Performance+, Unleashed) × 16 thermal bins × 16 load bins × 3 thread kinds (V1: latency-, throughput-, memory-bound) = 27,648 entries. At 8 bytes per entry that is about 221 KB per director, or about 2.0 MB across 9 directors. The tile catalog already budgets SRAM "state tables" for HWTD.
+
+Latency: one SRAM read of about 1 ns (assumption, 06E SRAM) plus a few cycles of compare. Worst case equals typical, so V1's "<100 ns" holds at the far tail as well as on average.
+
+Gain: no long-tail decisions. Learning never stalls a decision.
+
+### P7. Per-thread energy metering
+
+What: HWTD already knows which thread runs on which island, and the per-island regulators already report current. HWTD multiplies them and accumulates energy per hardware thread. The OS reads measured battery use per app, not an estimate.
+
+Figures:
+- Current resolution: 16-bit sense across the 60 A operating peak, about 0.92 mA per step (`nodes/06E/ELECTRICAL.md`). That is about 0.23 mW at 0.25 V. Gated and retention islands use a 1 µA step.
+- Storage: 400 logical threads (X9) × 64-bit counters = 3.2 KB per package.
+- Shared blocks (Kache Kore, fabric, ZAM): energy split by access counts. That part is an estimate, not a measurement.
+- Cost: one multiply-accumulate per decision on data HWTD already has. Negligible area and power, so it fits the zero-cost rule.
+
+Product line: battery use per app is metered in silicon, down to fractions of a milliwatt.
+
+V1 check: V1 telemetry covers "instruction profiling, branch accuracy, and bandwidth monitoring". It has no energy metering. This is new.
+
+### P8. Lockstep root director (Francis call)
+
+What: the root runs as a lockstep pair. Both copies make every decision and a comparator checks them. A mismatch holds the decision and retries it.
+
+Why: the root is a control choke point. Francis's reliability rule allows twins only at choke points, and the coordinator notes HWTD may count as one (C6). The approved DICE latches at HWTD control protect state. Lockstep also catches logic upsets in the decision itself.
+
+Figures: about 0.85 mm² on 06E for the second copy (DERIVED from 6.8 mm² / 8). The compare adds about one cycle to root decisions only, under 1 ns. Leaf directors stay single.
+
+Trade-off: a tenth director core of area. If Francis rules no twin here, the DICE latches alone remain.
 
 ## 4. Overlaps and what this thread does not re-propose
 
@@ -249,6 +304,6 @@ Notes:
 ## 5. Next round
 
 - Wait for rulings on C1–C4 and Q1–Q4.
-- Atom is sized (section 3, P1). X9 director count: 8 and 9 both hold the burst under 50% (section 3b). Francis picks which.
+- Atom is sized (section 3, P1). X9 director count: working on 9 (PROPOSED, section 3b); Francis picks. Per-unit load is 13% (V1 scheduling units), 42% upper bound.
 - P2 and P3 now use DERIVED and coordinator-estimate inputs (section 3a). The per-domain rail capacitance still needs the node team. The 5 W per core for P2 is unsourced.
 - P4's island count is now sized at 108 CPU islands. Add GPU, memory and I/O islands once their gating granularity is fixed.

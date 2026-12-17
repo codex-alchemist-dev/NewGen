@@ -15,7 +15,7 @@ V1 against V1 (page vs page, page vs SKU pages and generator), and V1 against th
 ## C. Arithmetic inside V1
 
 5. **Material LUT size.** "64 × 8 bands × 16-bit = 8 KB". 64 × 8 × 16 bit = 8,192 bit = **1 KB** (8 Kbit). Appears on Sonoral (twice) and in the SKU generator.
-6. **Traversal rate vs the LUT argument.** Sonoral: a 9 ns bLLC round-trip "would cost ~22 potential ray-steps per fetch at TE rates". At the stated 96M ray-steps/s, 9 ns is 0.86 of a step. 22 steps per 9 ns means ~2.4 G steps/s, which matches one step per clock at the 0.4 ns (2.5 GHz) LUT cycle. So either the TE takes ~26 clocks per step, or "96M ray-steps/s" counts something larger than one node visit.
+6. **Traversal rate vs the LUT argument (two V1 denominators: 2,187 pJ/step from 96M/s, 86 pJ/step from 2.44 G/s; reconciled in round-2-energy.md §1).** Sonoral: a 9 ns bLLC round-trip "would cost ~22 potential ray-steps per fetch at TE rates". At the stated 96M ray-steps/s, 9 ns is 0.86 of a step. 22 steps per 9 ns means ~2.4 G steps/s, which matches one step per clock at the 0.4 ns (2.5 GHz) LUT cycle. So either the TE takes ~26 clocks per step, or "96M ray-steps/s" counts something larger than one node visit.
 7. **Block count.** Sonoral: "Five blocks." Klangkerne page and catalog list four (TE, DU, BDU, IRA); Sonoral counts the Material LUT as the fifth.
 8. **Motion-to-ear latency.** Klangkerne page 6.5 ms; Sonoral benchmark table 6.4 ms.
 
@@ -35,7 +35,7 @@ V1 against V1 (page vs page, page vs SKU pages and generator), and V1 against th
 
 15. **"World's first shipping consumer sound-ray-tracing silicon" holds.** Checked Dec 17: Xbox Series X has a dedicated audio block (convolution / Project Acoustics, wave-baked, not ray traced); AMD TrueAudio Next and NVIDIA VRWorks Audio run on GPU compute; Meta's Audio SDK acoustic ray tracing is software. The only dedicated sound-ray-tracing hardware found is a research design (Sejong University, "Sound Tracing" poster, Hot Chips 29, 2017), never shipped. Sources: [Hot Chips 29 poster](https://old.hotchips.org/wp-content/uploads/hc_archives/hc29/HC29.23-Posters-Pub/HC29.23.p20-Sound-Tracing-Hong-SejongUniv-v01.pdf), [Meta Audio SDK](https://developers.meta.com/horizon/blog/acoustic-ray-tracing-audio-sdk-meta-quest-developer-social-presence/), [AMD TrueAudio](https://www.wikipedia.org/wiki/AMD_TrueAudio).
 16. **"0.0% frame cost" is true for compute, not for memory.** The acoustic BLAS sits in the same bLLC as the graphics BVH and pulls bLLC/ZAM bandwidth. The cost is tiny but not zero. V1's claim is about the render path ("never touches the render path"), so it stands as written; V2 should not stretch it to memory.
-17. **Energy per ray-step in V1 is high for 04A.** 210 mW / 96M steps/s ≈ 2.2 nJ per step. A fixed-function node test plus a 64-byte node fetch from local SRAM is in the tens of pJ on a 7 nm-class node (my estimate, no measured figure). V1's figure is roughly 100× above that. Not an error a reader would catch, but it is the main V2 headroom (round 1, S2).
+17. **Energy per ray-step in V1 is high for 04A.** 210 mW / 96M steps/s ≈ 2.2 nJ per step (but 86 pJ from the 2.44 G/s line, see #6). A fixed-function node test plus a 64-byte node fetch from local SRAM is in the tens of pJ on a 7 nm-class node (my estimate, no measured figure). V1's figure is roughly 100× above that. Not an error a reader would catch, but it is the main V2 headroom (round 1, S2).
 
 ## Not conflicts (checked)
 

@@ -13,3 +13,5 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [inherited.md](inherited.md) | What SoRT inherits from the locked nodes, FOveros 2.0 N2/N3, RTU5, Kache and standing rules |
 | [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals S1–S13 with precedent, cost and what must come true |
 | [open-questions.md](open-questions.md) | Q1–Q7 for the coordinator, each with a recommendation |
+| [round-2-energy.md](round-2-energy.md) | Round 2: energy per step, with and without S5, X9 tier, joint SoRT + Klangkerne power table |
+| [tools/energy_model.py](tools/energy_model.py) | Energy-per-step model behind round 2 |

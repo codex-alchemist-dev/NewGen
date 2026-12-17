@@ -87,7 +87,7 @@ BionzXR, IPU and SoRT counts are the V1 SKU-page counts that the tile docs verif
 | Druid | 0 W, rail cut with no 3D work | Francis ruling | all with Druid |
 | **Sum** | **about 0.23 W** | | before ZAM self-refresh and Kache retention |
 
-Read: the listed always-on tiles take about a quarter of the 1 W budget. **Superseded in round 3** by [IDLE-LEDGER.md](IDLE-LEDGER.md): the tile rounds since then cut 2D Kanvas to 0.26 mW retained (2DKR r13) and the LPNPU to a <5 mW Sentinel (LPNPU r2), add ZAM (10.6–45.0 mW at the base floor, 2.2–11.5 mW at the ZAM r4 stretch floor), the Kache hot tier and cut-tile residuals, and itemise wake latencies. Druid is not 0 W: its deep-cut residual is about 1.0–1.7 mW (Druid r3). Source and check tags for this table: PSM-2 `U`, S1-2 `U`, IO-1 `U`, LPNPU P1 `C`, GNA `V1`, SoRT §5 `C`, 2D Kanvas `V1`, Display D1/D2 `U`, Druid `F` (ruling).
+Read: the listed always-on tiles take about a quarter of the 1 W budget. **Superseded in round 3** by [IDLE-LEDGER.md](IDLE-LEDGER.md): the tile rounds since then cut 2D Kanvas to 0.26 mW retained (2DKR r13) and the LPNPU to an about 22 µW event-driven Sentinel (LPNPU SENTINEL), add ZAM (10.6–45.0 mW at the base floor, 2.2–11.5 mW at the ZAM r4 stretch floor), the Kache hot tier and cut-tile residuals, and itemise wake latencies. Druid is not 0 W: its deep-cut residual is about 1.0–1.7 mW (Druid r3). Source and check tags for this table: PSM-2 `U`, S1-2 `U`, IO-1 `U`, LPNPU P1 `C`, GNA `V1`, SoRT §5 `C`, 2D Kanvas `V1`, Display D1/D2 `U`, Druid `F` (ruling).
 
 ### Active envelopes that the tile docs add
 - **Core Ultra HX (Francis, Dec 16):** PBP about 55 W. MTP U3 125 / U5 160 / U7 200 / U9 250 W. Peaks 165 / 210 / 265 / 330 W. `[F]`

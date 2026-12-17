@@ -10,6 +10,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 
 | File | Topic |
 |---|---|
+| [SUMMARY.md](SUMMARY.md) | **Start here.** Rounds 1–9 consolidated, with figure tables |
+| [cross-tile-dependencies.md](cross-tile-dependencies.md) | What 2DKR needs from the Display tile, I/O, panel and Kache |
 | [v1-framing.md](v1-framing.md) | V1 2DKanvas page, hub, Thread Director, family, SKU, generator and catalogue text, quoted verbatim |
 | [v1-reread.md](v1-reread.md) | Dec 17 re-read: V1 pages read, new V1 lines, V1 check of every proposal |
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1, V1-vs-V2-decisions and V1-vs-real-world conflicts, with sources |

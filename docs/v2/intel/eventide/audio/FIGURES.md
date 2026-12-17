@@ -1,6 +1,6 @@
 # Sonoral™ and AcoustX V2: figure sheet (latest value per item)
 
-**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
+**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
 
 R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 

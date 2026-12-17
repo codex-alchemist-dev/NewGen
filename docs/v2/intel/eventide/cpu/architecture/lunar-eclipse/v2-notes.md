@@ -340,3 +340,28 @@ Each item gives: what it does, gain, cost, precedent, and a V1 check. Items mark
 - **T12. Compressed instruction lines in the front end. DECLINED (Francis, Dec 17, rule: last-gen P-core snappiness, nothing that slows work).** Expansion at fetch adds latency. Original proposal kept below for the record. Instruction lines held in L1I are compressed and expanded at fetch. This overlaps X1, which stores decoded µops in the IGZO tier, so it is kept only as the fallback if X1 is cut. Cost: expansion logic on the fetch path. Precedent: IBM CodePack for code compression. V1 check: absent.
 
 **Open for the coordinator's physics pass:** gains for T1, T2, T4, T6 and T7 are unsimulated. The gem5 run on P8–P10 is the nearest check. T9 and T10 are declined. T11 stays parked under the zero-cost rule. T1, T4, T5, T6 and T12 are declined under Francis's Dec 17 snappiness rule. Still proposed: T2, T3, T8. T7 is declined as a latency-bearing cache; it stays open only as a pure energy filter off the critical read path.
+
+## Highlight: fine-grain micro-steps (decided on 04A and 06E, Dec 16–17; highlight for Lunar, Dec 17)
+
+Francis's card: "Add micro-voltage and micro-current steps to 06E's per-island regulators?", answered "Add to 06E and 04A". The 04A version is in `docs/v2/intel/nodes/04A/ELECTRICAL.md` (fine-grain steps section) and the 06E version is §7e of `docs/v2/intel/nodes/06E/ELECTRICAL.md`. Both are decided and nothing here changes them. Francis confirmed the 1 MHz clock steps on Dec 17.
+
+**What the node gives** (decided, both nodes):
+- Voltage steps of about 1–2 mV on the per-island on-package regulators.
+- Current budgets of about 10 mA per island, allotted by HWTD.
+- Clock steps of about 1 MHz from a fractional-N digital PLL, with glitch-free switching that takes zero stall cycles.
+
+**V1 check.** V1 Lunar gives per-cluster granular DVFS and multi-Vt ABB, but no step size for voltage, current or clock. The micro-steps add the missing grain and do not repeat anything in V1.
+
+**Why this is a Lunar highlight.** The Lunar niche is sitting at the lowest energy that still runs office work at last-gen P-core snappiness. The micro-steps let each UHE island sit just above its real Vmin at every moment, rather than at the next coarse Vmin Ladder step (0.20, 0.25 or 0.30 V). The zero-stall clock steps mean a speed change costs no stall cycles, so the snappiness rule holds while the core steps its speed up or down. HWTD gets a near-continuous dial for power and performance, which fits the way Lunar is scheduled as the first-assignment tier.
+
+**Gain.** Not sized on the Lunar side. The 04A notes say the saving shows up as turbo under power limits, and the 06E notes list the step sizes as computed inputs, not gains. Any gain figure for Lunar needs the coordinator's physics pass.
+
+**Cost.** Regulator control logic and the PLL's fractional divider. Nothing is added to the compute path. Not sized in area or power.
+
+**Open (carried from the node notes, not measured):**
+- Regulator resolution at 1–2 mV steps at 10 A/mm² is not checked against the C2VR paper.
+- Island ripple of 2 mV peak is a budget, not yet measured. Ripple larger than the step would hide it.
+- Settling time at 1–2 mV steps, and retune settling for 1 MHz fractional-N steps, are not measured.
+- The 10 mA budget's accuracy under the ageing monitors is not measured.
+
+**Solar Eclipse.** Francis's note "and solar eclipse ig" (Dec 17) suggests the same grain for Solar. That belongs in the Solar notes, not here, and is not written here.

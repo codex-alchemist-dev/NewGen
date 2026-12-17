@@ -1,6 +1,6 @@
 # Sonoral™ and AcoustX V2: figure sheet (latest value per item)
 
-**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); round 11 = CTS 1.3 test-vector plan ([acoustx-round-11.md](acoustx-round-11.md)); round 12 = Horizon Tail on SoRT ([sonoral-round-12.md](sonoral-round-12.md)) + figures moved to SoRT round 5 (five scenes, [sort/round-5.md](sort/round-5.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
+**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); round 11 = CTS 1.3 test-vector plan ([acoustx-round-11.md](acoustx-round-11.md)); summary: [sonoral-v2-summary.md](sonoral-v2-summary.md); round 13 = Horizon Tail end to end + X29 ([sonoral-round-13.md](sonoral-round-13.md)); round 12 = Horizon Tail on SoRT ([sonoral-round-12.md](sonoral-round-12.md)) + figures moved to SoRT round 5 (five scenes, [sort/round-5.md](sort/round-5.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
 
 R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 
@@ -89,6 +89,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Zone hints | parametric hints | **traced RT60 per band, 32 B per zone per block** | 5 |
 | Zone Streaming (X28) | whole scene in bLLC | **neighbourhood resident (15 rooms S5 / 3.8 Atom), 50 µs per room refill, Horizon Tail for rays leaving the set; ≤22 µW** | 9 |
 | Horizon Tail (round 12) | — | **portal proxy + per-portal accumulator (36 B); ~17 pJ per hit; 0.05–1.24 mW at 1–25% leak, frees 1–27 mW of traversal; 40 B record per zone to Klangkerne** | 12 |
+| Horizon Tail end to end (round 13, with Klangkerne round 14) | — | **~1–2 mW typical (8–16 far zones), ≤3.5 mW Klangkerne + ≤1.2 mW SoRT worst case; 300 ms far-zone lines in ZAM (1.8 MB for 64); X29 source→zone id** | 13 |
 
 ## Open for Francis
 

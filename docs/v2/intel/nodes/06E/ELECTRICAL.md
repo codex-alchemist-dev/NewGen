@@ -266,6 +266,12 @@ Status: **proposed, not decided.** Pending Francis's go-ahead. Parallels the 04A
   - On-die deep-trench capacitance plus backside rails carry the first nanosecond.
   - A 15 to 20 mV droop budget, absorbed by clock stretch.
   Two target-impedance figures are in use and both are correct for what they label. **67 µΩ** is the 2 mV steady-state ripple target. **0.67 mΩ** is the 20 mV load-step droop budget: 20 mV / 30 A [C]. Holding that step with decoupling alone over a 10 ns ramp needs ΔQ = I·t = 300 nC, so C = 300 nC / 20 mV = **15 µF** [C, from A]. That matches the note.
+- **(d) Unplanned droop, layered response.** Setpoint slew and load-current response are separate problems. The per-island regulator responds to a load step within about 1 ns, so a 10 A burst needs only C = 10 A × 1 ns / 5 mV = **2 µF per core**. Three layers [proposed]:
+  - Backside deep-trench capacitance under the whole core, about 0.5 to 1 µF/mm² [proposed].
+  - On-package silicon capacitors under each island [proposed].
+  - Predictive clock stretch triggered by HWTD, with reactive stretch as the backstop [proposed].
+  Target: unplanned droop of **5 mV or less** [proposed]. Unplanned steps are 10 A or less within a running core (see (a2)). The 15 to 20 mV budget in (b) is the backstop budget for the reactive path, not the target.
+  Lunar Eclipse snappiness is unaffected: the ≥10 ns staggered wake is below what a user can perceive [C].
 - **(c) Timing.** Slew about 5 mV/ns, so 100 mV takes 20 ns. Settling about 20 ns. V-lead about 40 ns per 100 mV, which is the 20 ns slew plus the 20 ns settling [C]. Droop detector response within one cycle [proposed]. None is measured.
 
 **Open (proposed items).**

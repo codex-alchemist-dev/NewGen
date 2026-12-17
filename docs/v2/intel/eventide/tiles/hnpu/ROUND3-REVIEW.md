@@ -69,7 +69,7 @@ The first version of this section anchored both tiles at "0.6 GHz at 0.2 V". Tha
 | 0.7 | 5 | 2.94 | 613 tok/s | **735 tok/s** |
 | 0.8 | 6 | 3.95 | 797 tok/s | 988 tok/s |
 
-- Baseline 250 tok/s, so about **2.4–4×**. The acceptance rate for a 160M draft against Llama 3.1 8B is not measured here; 0.6–0.8 is the usual published range for small drafts.
+- Baseline 250 tok/s, so about **2.4–4×**. Source for a = 0.6–0.8 (added in round 4): Leviathan et al., "Fast Inference from Transformers via Speculative Decoding" (ICML 2023, [arXiv 2211.17192](https://arxiv.org/abs/2211.17192)), Table 2, measured on T5-XXL (11B) English-to-German: T5-small (60M) draft a = 0.75 at temperature 0 and 0.62 at temperature 1; T5-base a = 0.80; T5-large a = 0.82. These are T5 translation pairs, not Llama 3.1 8B. No measured a for a 160M draft against Llama 3.1 8B was found, so this table stays an estimate. The Llama-measured path is in ROUND4-SPECULATION.md.
 - **Flag:** this gives the LPNPU a fourth job beside V1's three. It does not remove the always-on role (HWTD only lends LPNPU cores while the system is awake and a model is running), but it is a role addition for Francis to judge. Round 2's self-speculative option (HNPU alone, about 750 tok/s) needs no LPNPU and gives a similar result.
 
 ## 6. Is ZAM power inside the HNPU energy figure? (coordinator, 21:37 UTC)

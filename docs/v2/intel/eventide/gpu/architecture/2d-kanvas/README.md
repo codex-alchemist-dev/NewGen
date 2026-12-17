@@ -9,6 +9,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | File | Topic |
 |---|---|
 | [v1-framing.md](v1-framing.md) | V1 2DKanvas page, hub, Thread Director, family, SKU, generator and catalogue text, quoted verbatim |
+| [v1-reread.md](v1-reread.md) | Dec 17 re-read: V1 pages read, new V1 lines, V1 check of every proposal |
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1, V1-vs-V2-decisions and V1-vs-real-world conflicts, with sources |
 | [inherited.md](inherited.md) | What 2DKR inherits from the locked nodes, Elementalist V2, floorplan, overnight research and standing rules |
 | [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals K1–K10 with V1 check, precedent, cost and what must come true |
@@ -17,6 +18,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).
+
+Standing rule (Francis, Dec 17): "Make sure V2 threads first thing to ever does is read V1 and surrounding V1." See v1-reread.md for the pages read and the V1 check of every proposal.
 
 Standing rule (Francis, Dec 17, relayed): "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile." Every proposal carries a purpose check in round-1-proposals.md.
 

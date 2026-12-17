@@ -58,7 +58,7 @@ None of K1–K10 changes the point of the tile.
 - **Why.** On an XCD-LED panel, a 3-channel compositor would throw MCY away for every window that is not a full-screen game or video.
 - **Precedent.** Windows FP16 scRGB composition for HDR/wide gamut; ClearType layout tuning (RGB/BGR); Display tile's own MCY transport.
 - **Cost.** Blend units and line buffers about 1.5× wider: est. +0.8–1.0 mm². MCY channels are gated off by HWTD when the panel is RGB-only.
-- **Must come true.** Puretone mapping (closest pure tone) stays on the Display tile; 2DKR only carries the six channels untouched.
+- **Must come true.** Puretone mapping (nearest pure primaries) stays where V1 XCD-LED puts it: the panel's Meridian controller with its 6-primary gamut LUT. 2DKR carries the six channels untouched. Layers with full V1-depth MCY (16-bit) are stored at 12 B/px (see v1-reread.md).
 
 ## K5. Kanvas Cores (scalable 2D cores under HWTD)
 - **What.** The V1 pipeline (rect dispatch + scanline raster + 8 blend units + glyph unit) becomes one **Kanvas Core**. Each 2DKR tile holds several; output tiles from K1 are spread across cores. HWTD powers cores on and off with load, like CPU cores. Starting point (revised round 2): Atom and small parts 1 core, 8K-capable parts 2, 16K-capable SKUs 8, X9 16. See round-2-k6-budget.md. The 16 layer pipes and the command front end stay shared.

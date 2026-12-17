@@ -51,6 +51,17 @@ Two panel cases:
   - The 3:1 static figure holds for UI content.
   - The last-scan-out copy needs no more than 0.6 GB of ZAM.
 
+## 3b. At V1's other 16K size and colour depth (re-read, Dec 17)
+
+| Case | Full redraw from Kache at 2:1 | 10% damage, all-ZAM |
+|---|---|---|
+| 16384×9600, 8 B/px | 1.06 W | 0.84 W |
+| 16384×9600, 12 B/px (V1 96-bit) | 1.30 W | 0.95 W |
+| 15360×9600, 12 B/px | 1.22 W | 0.89 W |
+| 4K1000, 12 B/px | 1.14 W | 0.84 W |
+
+Under 1 W holds at realistic damage for every V1 size and depth. A full redraw at V1 depth goes over 1 W.
+
 ## 4. Area
 
 Unchanged from round 2:

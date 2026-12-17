@@ -1,0 +1,47 @@
+A. GAME FIGURE SHEET, D390 V2 (fps). worst / median / best
+   bands vs B390 PPW: worst 3.40x, median 4.03x, best 4.72x; 1440p factor 0.631
+  Cyberpunk 2077 Ultra 1080p 8W 49/58/68| 1080p 15W 77/91/107| 1080p 22W 91/108/127| 1440p 8W 31/37/43| 1440p 15W 48/57/67| 1440p 22W 58/68/80
+  Cyberpunk 2077 Medium 1080p 8W 66/78/91| 1080p 15W 103/122/143| 1080p 22W 123/145/171| 1440p 8W 42/49/58| 1440p 15W 65/77/90| 1440p 22W 77/92/108
+  Baldur's Gate 3 Ultra 1080p 8W 46/54/64| 1080p 15W 72/85/100| 1080p 22W 86/101/119| 1440p 8W 29/34/40| 1440p 15W 45/54/63| 1440p 22W 54/64/75
+  Final Fantasy XV High 1080p 8W 56/66/77| 1080p 15W 87/103/121| 1080p 22W 104/123/144| 1440p 8W 35/42/49| 1440p 15W 55/65/76| 1440p 22W 65/78/91
+  Strange Brigade Ultra 1080p 8W 102/121/142| 1080p 15W 160/189/222| 1080p 22W 191/226/265| 1440p 8W 64/76/90| 1440p 15W 101/120/140| 1440p 22W 120/143/167
+  F1 25 Ultra 1080p 8W 31/37/43| 1080p 15W 48/57/67| 1080p 22W 58/68/80| 1440p 8W 19/23/27| 1440p 15W 30/36/42| 1440p 22W 36/43/50
+  F1 25 High 1080p 8W 95/112/131| 1080p 15W 148/175/205| 1080p 22W 176/209/245| 1440p 8W 60/71/83| 1440p 15W 93/111/130| 1440p 22W 111/132/155
+  F1 24 Medium 1080p 8W 116/138/161| 1080p 15W 182/215/252| 1080p 22W 217/257/301| 1440p 8W 73/87/102| 1440p 15W 115/136/159| 1440p 22W 137/162/190
+  Black Myth: Wukong Medium 1080p 8W 40/48/56| 1080p 15W 63/74/87| 1080p 22W 75/89/104| 1440p 8W 25/30/35| 1440p 15W 40/47/55| 1440p 22W 47/56/66
+  Horizon Zero Dawn Original 1080p 8W 84/100/117| 1080p 15W 132/156/183| 1080p 22W 157/186/219| 1440p 8W 53/63/74| 1440p 15W 83/99/116| 1440p 22W 99/118/138
+  Metro Exodus EE High 1080p 8W 50/60/70| 1080p 15W 79/93/109| 1080p 22W 94/111/131| 1440p 8W 32/38/44| 1440p 15W 50/59/69| 1440p 22W 59/70/82
+
+  Across the 11 GPU-bound runs, median band (fps):
+   1080p  8 W: lowest 37, median 66, highest 138
+   1080p 15 W: lowest 57, median 103, highest 215
+   1080p 22 W: lowest 68, median 123, highest 257
+   1440p  8 W: lowest 23, median 42, highest 87
+   1440p 15 W: lowest 36, median 65, highest 136
+   1440p 22 W: lowest 43, median 78, highest 162
+  CPU-bound (no GPU estimate): GTA V (45.1 fps on B390), Dota 2 Reborn (111.8 fps on B390), X-Plane 11.11 (41.2 fps on B390)
+
+B. XeSS SUPER RESOLUTION ON DRUID (XMX4E)
+  XeSS SR cost at 1080p output: ~0.80 ms; 1440p ~1.42 ms; 4K ~3.18 ms (scales with output pixels) [C]
+  Calibration (B390 Cyberpunk Medium 64 -> 92 fps, XeSS cost ~1.83 ms): render time at Quality = 0.578 x native
+  Cyberpunk 2077 Ultra 1080p, D390 V2 median band:
+    8 W: native 58 fps -> Quality (1.5x) 93 fps (+60%), Balanced (1.7x) 109 fps (+88%), Performance (2.0x) 134 fps (+130%)
+   15 W: native 91 fps -> Quality (1.5x) 140 fps (+54%), Balanced (1.7x) 163 fps (+79%), Performance (2.0x) 197 fps (+117%)
+   22 W: native 108 fps -> Quality (1.5x) 163 fps (+50%), Balanced (1.7x) 189 fps (+75%), Performance (2.0x) 228 fps (+110%)
+
+C. FRAME GENERATION (Xe-MFG 2.0, V1) PACED BY THE DISPLAY TILE (Xe-sync XS6)
+  B390 measured cost per generated frame: 2.99 / 2.99 ms (x2 / x3); x4 at 121.5 fps looks capped
+  Druid V2 cost per generated frame: ~1.30 ms
+   22 W, XeSS Quality base 163 fps, x2: 269 fps out, slot every 3.71 ms
+   22 W, XeSS Quality base 163 fps, x3: 344 fps out, slot every 2.91 ms
+   22 W, XeSS Quality base 163 fps, x4: 399 fps out, slot every 2.51 ms
+  Slot error with hardware flip metering: <= one scan line, 86.8 ns (XS6). Software pacing today: ~0.5-2 ms jitter [A].
+  On a 240 Hz panel: x2 is the fit (paced to 4.167 ms slots); on 480 Hz: x4.
+
+D. INPUT-TO-PHOTON, Cyberpunk 2077 Ultra 1080p, D390 V2 at 22 W, median band
+  Native, XeLL (no queue), Quick Scan: 13.8 ms
+  XeSS Quality, XeLL, Quick Scan: 10.7 ms
+  XeSS Q + MFG x2 interpolation (holds one base frame): 18.2 ms
+  XeSS Q + MFG x2 extrapolation (no held frame): 12.0 ms
+  Camera turn via late-warp engine (display tile, KEPT): 0.7 ms
+  Reference, B390 laptop today (native 47.7 fps, one queued frame, 60 Hz LCD): ~60 ms

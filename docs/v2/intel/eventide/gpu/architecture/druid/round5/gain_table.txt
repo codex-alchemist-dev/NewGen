@@ -1,0 +1,11 @@
+target 2.88x B390; +10% bar 3.17x
+| V1 D390 baseline (+58%, V1 claim) | x1.580 | 1.58x | 42.5 | -45% | no |
+| D1 16 MB L2 (memory traffic -30%) | x1.080 | 1.71x | 45.9 | -41% | no |
+| D4 binning, worst-title floor | x1.030 | 1.76x | 47.3 | -39% | no |
+| D2 lane-group gating (beyond V1 per-EU gating) | x1.010 | 1.78x | 47.8 | -38% | no |
+| 06E micro-voltage steps (voltage margin only) | x1.120 | 1.99x | 53.5 | -31% | no |
+| D14 Stacked Islands (conversion loss only) | x1.086 | 2.16x | 58.1 | -25% | no |
+| D10 20 cores wide-and-slow, dynamic energy only | x1.855 | 4.01x | 107.8 | +39% | yes |
+| Leakage on +43% area (10% share, own term) | x0.914 | 3.66x | 98.5 | +27% | yes |
+| RT compression into Kache (not on Atom) | x1.030 | 3.77x | 101.4 | +31% | yes |
+| D17 + D18 RF cache + uniform detection (overlap removed) | x1.070 | 4.03x | 108.5 | +40% | yes |

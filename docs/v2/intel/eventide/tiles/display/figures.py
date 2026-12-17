@@ -140,3 +140,81 @@ def mm2(MB): return MB*8/38.1
 rb16 = 16384*64*12/6/1e6; rb4k = 3840*64*12/6/1e6
 print("replay buffer 16K %.2f MB = %.2f mm2 ; 4K %.2f MB = %.3f mm2 ; 1x16K+5x4K = %.2f mm2"
       % (rb16, mm2(rb16), rb4k, mm2(rb4k), mm2(rb16)+5*mm2(rb4k)))
+
+# =====================================================================
+# Round 3: in-pixel hold leakage/area, link pJ/bit + PCIe fallback,
+# static row, keypress budget, Event Scan vs band deadline, arbiter.
+# =====================================================================
+import math
+print("\n=== ROUND 3 ===")
+for W in (16384, 15360):
+    print("16K check %d x 9600 x 1200 x 96 = %.2f Tbps ; D17 28.67 Tbps margin %.2fx"
+          % (W, W*9600*1200*96/1e12, 28.672e12/(W*9600*1200*96)))
+
+# --- D13 leakage budget -------------------------------------------------
+cells = 16384*9600*6
+C, VFS = 5e-15, 5.0                      # storage node (est.) and drive swing (est.)
+lsb = VFS/1024
+Q = C*lsb
+for T in (60, 1000):
+    I = Q/T
+    print("hold %4d s: per-cell leak <= %.1e A (%.0f zA) ; x %.3g cells = %.2e A total ; %.2e W at %.0f V"
+          % (T, I, I*1e21, cells, I*cells, I*cells*VFS, VFS))
+k = 8.617e-5
+I25 = 1e-24                              # real: CAAC-IGZO ~1 yA/um (JSAP 2019), 1 um width
+for Ea in (0.5, 0.8, 1.0):
+    f = math.exp(Ea/k*(1/298.15-1/333.15))
+    I60 = I25*f
+    print("Ea %.1f eV: 25->60 C x%.0f ; I60 = %.1e A ; margin vs 1000 s budget %.0fx ; hold at 1 LSB = %.1e s"
+          % (Ea, f, I60, (Q/1000)/I60, Q/I60))
+# area / aperture at 16K on an 18-inch laptop panel (V1 XCD-LED: 15360x9600, ~1026 PPI)
+pitch = 25.4e3/1026                      # um
+pix = pitch**2; sub = pix/6
+print("pixel pitch %.2f um ; pixel %.0f um2 ; per subpixel %.0f um2" % (pitch, pix, sub))
+for name, a in (("planar 2T (2 x 12 um2)", 24), ("vertical-channel 2T (2 x 4 um2)", 8)):
+    print("%s: %.1f%% of subpixel" % (name, a/sub*100))
+side = math.sqrt(sub); bm = 1.5
+print("black-matrix border %.1f um on %.1f um subpixel = %.1f um2 available under BM"
+      % (bm, side, side**2-(side-bm)**2))
+
+# --- link pJ/bit, codec ratios, PCIe fallback --------------------------
+PX16 = 16384*9600
+raw96 = PX16*1200*96; raw60 = PX16*1200*60
+p6, p7 = 3.072e12, 6.144e12
+for pj in (2, 4, 6):
+    print("electrical %d pJ/b x 3.02 Tbps (VRV2 6:1) = %.1f W" % (pj, raw96/6*pj*1e-12))
+print("panel-native 60-bit (6 x 10-bit, V1 XCD-LED) 16K@1200 = %.2f Tbps" % (raw60/1e12))
+print("ratio needed on PCIe6 x48: 96b %.1f:1 ; 60b %.2f:1 ; PCIe7: 96b %.2f:1 ; 60b %.2f:1"
+      % (raw96/p6, raw60/p6, raw96/p7, raw60/p7))
+print("real anchors: DSC 3:1 (3.75:1 HDR) visually lossless ; VDC-M up to 5:1")
+print("60b + VRV2 6:1 = %.2f Tbps -> %.1f W at 4 pJ/b" % (raw60/6/1e12, raw60/6*4e-12))
+
+# --- static row --------------------------------------------------------
+print("static: panel Hot 1.2 mW / Deep 40 uW + hold 0.94 uW ; tile timing Hot 0.5 mW / Deep 10 uW")
+print("static totals: Hot %.2f mW ; Deep %.1f uW" % (1.2+0.5, 40+0.94+10))
+
+# --- keypress budget at 1000 Hz scan -----------------------------------
+L1000 = 1/1000/9600
+band = 75*L1000
+steps = [("input to 2DKR (X3, IO tile figure)", 100), ("2DKR glyph render + compose of 1-4 blocks (Kanvas to confirm)", 100),
+         ("display tile encode + arbiter grant", 10), ("link wake Hot (overlapped with the two steps above)", 0),
+         ("transfer 4 blocks 64x75 @ 96b over x1 lane 64 Gb/s", 4*64*75*96/64e9*1e6),
+         ("Priority Band Insert: one band slot at 1000 Hz", band*1e6), ("pixel write + shutter (V1 250 kHz panel step)", 4)]
+tot = sum(s for _, s in steps)
+for n, s in steps: print("  %-62s %7.1f us" % (n, s))
+print("  total (Hot, band insert) = %.0f us" % tot)
+print("  if instead waiting for a top-to-bottom scan: worst +%.0f us -> %.0f us ; average +%.0f us"
+      % (1000, tot-band*1e6+1000, 500))
+print("  if Deep standby: link wake 65 + panel relock 50 not overlapped beyond 200 us render -> +%d us" % (max(0, 115-200)))
+
+# --- D23 arbiter (V1 FOveros 2.0: 448 Tbps aggregate, 0.08 pJ/bit) ----
+outs = [("internal 16K@1200", 16384*9600*1200), ("ext 8K@240 #1", 7680*4320*240), ("ext 8K@240 #2", 7680*4320*240),
+        ("ext 4K@240 #1", 3840*2160*240), ("ext 4K@240 #2", 3840*2160*240), ("ext 4K@240 #3", 3840*2160*240)]
+tot_px = sum(p for _, p in outs)
+for n, p in outs: print("  %-18s %7.1f Gpx/s" % (n, p/1e9))
+print("  all six full motion = %.1f Gpx/s" % (tot_px/1e9))
+blend = 1.0e12
+print("  plane cores 1.0 Tblend/s -> %.2f planes avg at all-six full motion ; %.2f W at 0.5 pJ/op" % (blend/tot_px, blend*0.5e-12))
+rd = tot_px*4*32
+print("  fabric read, 4 planes x 32-bit source = %.1f Tbps = %.1f%% of 448 Tbps ; %.2f W at 0.08 pJ/b" % (rd/1e12, rd/448e12*100, rd*0.08e-12))
+print("  arbiter window = band %.2f us at 1200 Hz ; grant <= 100 ns ; 6 outputs x 128 bands = %d slots per frame" % (75/1200/9600*1e6, 6*128))

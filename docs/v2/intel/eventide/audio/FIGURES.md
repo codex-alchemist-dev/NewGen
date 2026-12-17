@@ -20,6 +20,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Per-tier SoRT power, 6,144 / 24,576 / 100k paths | — | **6.0 / 19 / 75 mW** (Kache tiers); Atom ×1.8 | 5 |
 | X9 inter-die IR merge, 16 listeners | — | **2.95 GB/s, 1.2 mW** | 4 |
 | Dispatch imbalance (static hash) | — | **0.8–3.1%** (2σ) | 4 |
+| Ray coherence sorting | — | **always on for Atom; HWTD's choice elsewhere** | 5 |
 
 ## Sonoral: latency
 
@@ -79,4 +80,4 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 
 ## Open for Francis
 
-C8 (118 mW vs a full-rate TE), SOFA import open to all titles or first-party only, the 128-object cap, Atom-only mandatory ray sorting (Q11), listener slots 4 or 8 (Q7: Klangkerne says it doesn't limit this; about 2.6 mW per extra listener on Klangkerne), plus the V1 conflicts in sonoral.md §6b.
+C8 (118 mW vs a full-rate TE), SOFA import open to all titles or first-party only, the 128-object cap, listener slots 4 or 8 (Q7: Klangkerne says it doesn't limit this; about 2.6 mW per extra listener on Klangkerne), plus the V1 conflicts in sonoral.md §6b.

@@ -49,7 +49,7 @@ Round 3 took Core 500 as the lowest tier. With measured locality, **Atom is lowe
 
 ## Open questions (round 5)
 
-- **Q11.** Atom always-on ray sorting: it costs a sorting pass per block but is worth ~4–5× on Atom. Make it mandatory on Atom only, as proposed?
+- **Q11. Settled (coordinator, Dec 17).** Not a new Francis question: the SoRT thread already proposes it. Ray sorting is **always on for Atom, HWTD's choice elsewhere**.
 
 ## Sources
 

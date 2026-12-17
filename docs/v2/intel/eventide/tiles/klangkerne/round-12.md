@@ -3,7 +3,7 @@
 Status: everything here is **Proposed**. Nothing is kept until Francis decides.
 
 ## 0. Round 11 fix (coordinator, Dec 17)
-Round 11 said "Francis's rule … power-cutting memory is bad". That is now reworded. Retaining instruction memory is a **design choice**: it costs about 0.03 mW and keeps the 2–5 µs wake. The quote is cited from where it was recorded: Druid V2 round-3-figures.md D15 gives "power cutting stuff like memory is bad". Francis's standing rule is that HWTD can power-cut anything, so the deep cut is **HWTD's choice**. The retain-or-drop break-even is about 0.08 s, the same rule Druid applies to its L2. PR 599 merged with the fix (3f84886).
+Round 11 first called power-cutting memory being bad a Francis rule. That is now reworded. Retaining instruction memory is a **design choice**: it costs about 0.03 mW and keeps the 2–5 µs wake. The quote is cited from where it was recorded: Druid V2 round-3-figures.md D15 records it, per Francis (relayed). Francis's standing rule is that HWTD can power-cut anything, so the deep cut is **HWTD's choice**. The retain-or-drop break-even is about 0.08 s, the same rule Druid applies to its L2. PR 599 merged with the fix (3f84886).
 
 ---
 

@@ -19,7 +19,7 @@ Three details are needed on Klangkerne's side so the bits really match:
 
 ## 2. K22. Trickle Playback: audio for video and meetings at a few milliwatts
 
-**Why.** Francis's headline for the platform: "even the strongest laptops get phone battery life when browsing, watching video or in meetings". The standard envelope is a dynamic 0.5–15 W curve heavily biased to 0.5 W (HWTD rule). Plain stereo playback is the audio load in exactly those cases.
+**Why.** Francis's headline for the platform, per Francis (relayed): even the strongest laptops get phone battery life when browsing, watching video or in meetings. The standard envelope is a dynamic 0.5–15 W curve heavily biased to 0.5 W (HWTD rule). Plain stereo playback is the audio load in exactly those cases.
 
 **V1 basis.** V1 gives three states: full acoustic 412 mW, raw mode 31 mW, idle 1.8 mW ("Nothing addressed, nothing awake. 1.8 mW of leakage is the entire bill"). Raw mode is the full mixer/DSP path with SoRT never addressed. V1's state model stays as it is.
 

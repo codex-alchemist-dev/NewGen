@@ -65,12 +65,21 @@ Status: **every item here is Proposed.** Nothing is kept until Francis decides. 
 - K21 hearing-aid mode (medical device).
 - Stream Lane (item, not a decision).
 - Q12: hardware mic-mute and indicator (costs area; zero-cost security rule).
+- Open questions as they stand (open-questions.md, each with a recommendation):
+  - Q2: boundary with SoRT. Keep V1's split; Wave Lane and Room Fit are joint items.
+  - Q3: GNA as its own tile (generator) or on Klangkerne (GNA page line). Recommendation: own tile, with K5's direct reference path.
+  - Q4: Tiefton wording, page (modal correction) against catalog/SKU (resonance synthesis). Recommendation: the page's definition.
+  - Q5: the "Smart Sound: Yes" and "HDA: Yes" rows. Recommendation: compatibility interfaces Klangkerne presents to the OS.
+  - Q6: Sonica against "Intel × B&O Sound API", and Alloy OS against "Eventide OS". Recommendation: the tile page names (Sonica, Alloy OS).
+  - Q8: analog output route (K10 needs 1.8 V-tolerant devices on 14A-E, unpublished). Recommendation: propose K10 with the external-amplifier fallback stated.
+  - Q10: node for the DSP array. Recommendation: stay on 14A-E (approved assignment).
+  - Q11: latency figures, 6.5 ms (tile) against 6.4 ms (Sonoral), and the raw path's block size. Recommendation: keep 6.5 ms and state the block size.
 - V1 conflicts #1–19 (v1-conflicts.md), especially #13 (analog on 14A-E) and #19 (Tiefton 48 modes against the 140–220 Hz blend).
 
 ## 4. Corrections made along the way (so nobody reads an old figure; superseded tables carry a note in their round)
 - Round 3 feedback power was wrong (it ignored V²/R). Round 4 §4b fixed it with capacitive feedback.
 - Round 1 K13 said 48 modes reach 200 Hz. They reach about 140 Hz in 100 m³ (round 8).
-- The round 11 memory-retention wording is now cited from Druid round-3-figures.md D15. The deep cut is HWTD's choice.
+- The round 11 memory-retention wording now points to Druid round-3-figures.md D15 (per Francis, relayed). Retention is a design choice, and the deep cut is HWTD's choice.
 - Round 2 K4 power (~2.8 mW at 64 sources) is superseded by round 3 (≈1.8 mW).
 - Round 6 head turn to ear (≈1.3 ms) is superseded for wired by round 8 (≈0.36 ms).
 - Round 10 Trickle (≈2.9–3.4 mW) is superseded by round 11 (≈1.2–1.3 mW).

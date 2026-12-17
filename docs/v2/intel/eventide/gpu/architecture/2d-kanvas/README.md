@@ -12,6 +12,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1, V1-vs-V2-decisions and V1-vs-real-world conflicts, with sources |
 | [inherited.md](inherited.md) | What 2DKR inherits from the locked nodes, Elementalist V2, floorplan, overnight research and standing rules |
 | [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals K1–K10 with V1 check, precedent, cost and what must come true |
+| [round-2-k6-budget.md](round-2-k6-budget.md) | Round 2: time, bandwidth, power and area at K6's targets (script: round-2-calc.py) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

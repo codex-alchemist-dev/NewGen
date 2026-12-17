@@ -17,7 +17,7 @@ V1's point for 2DKR: dedicated shader-free 2D silicon that renders and composite
 | K4 RGB+MCY | Fits. Same composition, carried in full colour. |
 | K5 Kanvas Cores | Fits. Same pipeline, scaled by cores (Francis's "scalability through cores"). |
 | K6 output targets | Fits. V1's targets raised to the Display tile's. |
-| K7 Kanvas Motion | Fits, with a note: taking pointer/wheel input is a new duty for 2DKR. It serves V1's own line "keeps scrolling silky while GPUs sleep", but if Francis wants 2DKR to stay render-only, the input half can drop and the animation half stays. |
+| K7 Kanvas Motion | **Duty expansion (the only one; flag in Francis's report).** Fits, with a note: taking pointer/wheel input is a new duty for 2DKR. It serves V1's own line "keeps scrolling silky while GPUs sleep", but if Francis wants 2DKR to stay render-only, the input half can drop and the animation half stays. |
 | K8 cadence telemetry | Fits. Reports what 2DKR already knows; HWTD decides. |
 | K9 Secure Top Layer | Fits, with a note: adds a security use for one existing layer. Still composition; no new function on the tile. |
 | K10 API routing | Fits. Extends V1's routing table. |
@@ -61,7 +61,7 @@ None of K1–K10 changes the point of the tile.
 - **Must come true.** Puretone mapping (closest pure tone) stays on the Display tile; 2DKR only carries the six channels untouched.
 
 ## K5. Kanvas Cores (scalable 2D cores under HWTD)
-- **What.** The V1 pipeline (rect dispatch + scanline raster + 8 blend units + glyph unit) becomes one **Kanvas Core**. Each 2DKR tile holds several; output tiles from K1 are spread across cores. HWTD powers cores on and off with load, like CPU cores. Starting point: Atom 1 core, Core/Core Ultra 2, HK/HX/X9 4. The 16 layer pipes and the command front end stay shared.
+- **What.** The V1 pipeline (rect dispatch + scanline raster + 8 blend units + glyph unit) becomes one **Kanvas Core**. Each 2DKR tile holds several; output tiles from K1 are spread across cores. HWTD powers cores on and off with load, like CPU cores. Starting point (revised round 2): Atom and small parts 1 core, 8K-capable parts 2, 16K-capable SKUs 8, X9 16. See round-2-k6-budget.md. The 16 layer pipes and the command front end stay shared.
 - **V1 check.** V1 has one fixed pipeline. New, and it follows Francis's "scalability through cores".
 - **Arithmetic.** One core at 8 px/clk and an assumed 1.25 GHz (V1 gives no clock) = 10 Gpix/s. 8K60 = 2.0 Gpix/s per full-screen layer, so one core covers 8K60 at up to 5 layers of overdraw. 16K60 = 8.0 Gpix/s per layer: 4 cores cover it at overdraw 5.
 - **Precedent.** Multi-core CPU and GPU scaling; Thread Director core parking.
@@ -73,6 +73,7 @@ None of K1–K10 changes the point of the tile.
 - **V1 check.** V1 "Max resolution 8K60 per output", "smooth 120Hz scrolling". Display tile: "16K at 1200Hz", "No upper refresh cap" (conflict A2). Numbers change; concept is V1's.
 - **Precedent.** Shipping 4K 240 Hz and 1440p 500+ Hz desktop panels.
 - **Cost.** Covered by K5.
+- **Bandwidth (round 2).** Worst full redraw, 4 layers: 127 GB/s at 16K60 and 133 GB/s at 4K 1,000 Hz, read from Kache, no write-back. About 100 GB/s of composed stream goes to the Display tile over FOveros 2.0 at under 10 mW. Worst-case power is 0.89 W and 0.93 W. Detail in round-2-k6-budget.md.
 - **Must come true.** Francis picks the figures (Q7).
 
 ## K7. Kanvas Motion (scroll and animation run in hardware)

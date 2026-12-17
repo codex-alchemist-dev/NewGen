@@ -48,7 +48,8 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
     - Product voice: one "target" was changed to "goal". "Speculative" appears only as a technique name (speculative echo, speculative decoding), per the coordinator ruling. There is no "envelope gated", no "Foveros 2.0" spelling, and no TRL, concept or fictional labels.
     - Page plans: none. There are no section layouts, acts or page structure. "Layout" appears only as the 96-bit data layout (C7).
 13. **Runtimes round 4f (families thread, PR 656):** row 4 and the efficiency pitch now show 109 / 105 / 63 h (16 in, 70 Wh) and 183 / 172 / 98 h (14 in, 99 Wh), with chip power 73 / 162 / 199 mW and 1.7–4.8× a flagship phone. The MFX M2 option (Francis, V1 change) takes video to 114 h and 189 h. PR 637 has merged, so that condition is dropped.
-14. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
+14. **NPU round 11 (coordinator):** row 8 and pitch 8 now lead with 8B at about 1,000–1,150 tok/s at W4A8 on the HNPU alone (PR 676, still open). Floor 665–745, stretch W4A8 2:4 at about 1,400–1,700, moonshot INT2 2:4 at about 2,000. The 70B In-Stack Decode stretch is about 11,400 tok/s (ZAM round 11). The rated line stays at 2,100.
+15. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 
 ## Round 3 changes
 

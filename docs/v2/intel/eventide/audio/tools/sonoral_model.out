@@ -93,3 +93,25 @@
   1e+08 paths per golden scene:      43 s single precision, ~     87 s double precision
   1e+09 paths per golden scene:     434 s single precision, ~    868 s double precision
   200 scenes at 1e8 paths, double precision: 4.8 h
+
+== R5: measured locality (SoRT locality-trace.md): R4 ~76x, Atom A ~33x sorted ==
+  effective pJ/step with leaf fetches: 29.1
+  Core 500 die: 466,944 paths/block; Atom die: 202,752
+  reference scene, Core 500, measured locality: 6.01 mW
+  Atom effective pJ/step at 33x: 66; reference scene on Atom: 10.63 mW
+
+== R5: per-tier SoRT power by workload (mid, measured locality) ==
+  Core 500                 V1 referen:   6.0 mW  256 src x :  19.2 mW     100,000:  74.6 mW   peak 346 mW
+  Atom / Atom Ultra        V1 referen:  10.6 mW  256 src x :  37.7 mW     100,000: 149.7 mW   peak 692 mW
+  Core i500 / Core Ultra   V1 referen:   6.0 mW  256 src x :  19.2 mW     100,000:  74.6 mW   peak 692 mW
+  Xeon / X9                V1 referen:   6.0 mW  256 src x :  19.2 mW     100,000:  74.6 mW   peak 1384 mW
+
+== R5: Tier-Invariant ceiling with Atom as the lowest tier ==
+  Atom package 405,504 vs Core 500 466,944 -> lowest 405,504; with 23% guard band: 312,238 paths
+  worst Race trace at that budget on Atom: 2.05 ms -> K = 2 partitions
+
+== R5: occlusion callback and zone data ==
+     64 sources x 20 B occlusion record per block:    1.2 KB/block,   0.48 MB/s
+   1024 sources x 20 B occlusion record per block:   20.0 KB/block,   7.68 MB/s
+   4096 sources x 20 B occlusion record per block:   80.0 KB/block,  30.72 MB/s
+  64 zones x 32 B (8-band RT60 + level, 16-bit) per block: 2.0 KB/block

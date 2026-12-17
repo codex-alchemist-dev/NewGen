@@ -54,7 +54,7 @@
 
 Latency cost against free Race: the mean rises from 3.7 to 4.4 ms (+0.7 ms), because the worst case becomes the fixed case. The worst case itself does not change. Against the coordinator's rule it saves 0.7 ms (short block) to 2.0 ms (default block) for budgets up to about 200,000 paths (K = 1). The trace time includes no guard band beyond case E; the deadline guarantee at Core 500's worst corner should add one, which can push K from 1 to 2 near 200,000 paths.
 
-**Recommendation.** Deterministic Race in Tier-Invariant mode; free Race everywhere else. Both keep V1's default untouched and nothing arbitrates.
+**Accepted by the coordinator (Dec 17)** and sent to Klangkerne as the fixed IR-swap answer; still proposed for Francis. Deterministic Race in Tier-Invariant mode; free Race everywhere else. Round 5 M4 moves the K computation to the Atom package, the lowest tier with measured locality. Both keep V1's default untouched and nothing arbitrates.
 
 ## Sources (D1–D4)
 

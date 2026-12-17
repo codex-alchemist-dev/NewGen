@@ -99,3 +99,5 @@ Rulings:
 - Conflict 6 (Lunar Lake): V1 error. Lunar Lake NPU 4 is up to 48 TOPS; 120 TOPS is the whole platform (CPU + GPU + NPU). Sources: AnandTech Lunar Lake deep dive, "New NPU: Intel NPU 4, Up to 48 Peak TOPS" (https://at-web1.www.anandtech.com/show/21425/intel-lunar-lake-architecture-deep-dive-lion-cove-xe2-and-npu4/4); The Register, June 2024 (https://www.theregister.com/on-prem/2024/06/04/intel-details-how-lunar-lake-pc-chips-deliver-120-tops/340601). No comparison on any page may use 120 TOPS for Lunar Lake.
 
 Area estimate (ESTIMATE, not precedent): the search did not return a published NPU die-area figure to derive TOPS/mm² from, so this uses an assumed INT2 array density of about 4 TOPS/mm² including local routing, plus about 8 to 12 mm² for 32 MB of scratchpad SRAM. Result: about 70 to 90 mm² for the HNPU at 256 TOPS. Replace with a real precedent when the coordinator has one.
+
+Withdrawn in round 2: the X9 floorplan model gives 7.1 mm² on 04A. See ROUND2.md §0.

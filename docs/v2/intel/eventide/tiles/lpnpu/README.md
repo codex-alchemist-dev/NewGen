@@ -80,3 +80,5 @@ Rulings:
 - Idle vs continuous power (section 2, item 3): logged for Francis as a V1-vs-V1 wording question.
 
 Area estimate (ESTIMATE, not precedent): at the same assumed density as the HNPU (about 4 TOPS/mm² INT2-equivalent for the array, with local SRAM), 88 TOPS gives about 20 to 30 mm² including its on-tile SRAM. Coordinator to replace with a precedent.
+
+Withdrawn in round 2: the X9 floorplan model gives 4.0 mm² on 06E. See ROUND2.md §0.

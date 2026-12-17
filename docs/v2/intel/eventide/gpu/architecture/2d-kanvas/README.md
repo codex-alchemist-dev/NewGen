@@ -1,0 +1,41 @@
+# 2D Kanvas V2 (2DKR · Intel 14A-E) — design notes
+
+Working notes from the "Design 2D Kanvas V2" thread (started Dec 17 2026, at Francis's request through Lumen, alongside Druid, Klangkerne and SoRT V2). Document only: technologies, research, decisions, sources. No page plans.
+
+Folder name follows `EVENTIDE-V2-DOC-TREE.md` (`gpu/architecture/2d-kanvas/`).
+
+**Headline (proposed):** under 1 W in every desktop case. Strict worst on measured frames (4 full-screen layers, every tile changing, V1 16384×9600, 96-bit): **0.85 W** with 1 GB of Kache (round 6). Lossless noise floor: **3.3:1** (stress median over 14 real pages).
+
+Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
+
+| File | Topic |
+|---|---|
+| [SUMMARY.md](SUMMARY.md) | **Start here.** Rounds 1–9 consolidated, with figure tables |
+| [cross-tile-dependencies.md](cross-tile-dependencies.md) | What 2DKR needs from the Display tile, I/O, panel and Kache |
+| [v1-framing.md](v1-framing.md) | V1 2DKanvas page, hub, Thread Director, family, SKU, generator and catalogue text, quoted verbatim |
+| [v1-reread.md](v1-reread.md) | Dec 17 re-read: V1 pages read, new V1 lines, V1 check of every proposal |
+| [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1, V1-vs-V2-decisions and V1-vs-real-world conflicts, with sources |
+| [inherited.md](inherited.md) | What 2DKR inherits from the locked nodes, Elementalist V2, floorplan, overnight research and standing rules |
+| [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals K1–K10 with V1 check, precedent, cost and what must come true |
+| [round-2-k6-budget.md](round-2-k6-budget.md) | Round 2: time, bandwidth, power and area at K6's targets (script: round-2-calc.py) |
+| [round-3-residency.md](round-3-residency.md) | Round 3: V1 Kache vs 16K residency, fallback route, ZAM-backed watts with damage tracking (script: round-3-calc.py) |
+| [round-4-full-redraw.md](round-4-full-redraw.md) | Round 4: full redraw at V1 16384×9600 and 96-bit (Puretone-sparse compression, tile skip, Kache) (script: round-4-calc.py) |
+| [round-5-colour-heavy.md](round-5-colour-heavy.md) | Round 5: colour-heavy case, levers L1–L3 priced, measurement plan for the compression ratio (script: round-5-calc.py) |
+| [round-6-2dkr-native.md](round-6-2dkr-native.md) | Round 6: measured Chromium frames, L5, strict worst without L4, 06E in V1, lineage, native primitives, why no 3D axis (scripts round-6-*.py, data in measure/) |
+| [round-7.md](round-7.md) | Round 7: dynamic cost, noise lever L6 (measured), Q5 split in full, text/video/cursor/HDR primitives, desktop-day budget (script: round-7-calc.py) |
+| [round-8.md](round-8.md) | Round 8: V1 framing verbatim beside every V2 claim; chip-side input-to-photon for typing, scroll, drag vs Druid composition (script: round-8-calc.py) |
+| [round-9.md](round-9.md) | Round 9: tear-free per-tile beam racing; typing 6.0 ms at 120 Hz and 2.34 ms at 1,000 Hz on a scanning panel; race-window price (script: round-9-calc.py) |
+| [round-10.md](round-10.md) | Round 10: sparse-strip vector rasteriser, measured glyph-cache hit rates + shaping cost, 3-panel scheduling, accessibility as scaler/LUT ops (script: round-10-calc.py, data measure/glyphs.json.gz) |
+| [round-11.md](round-11.md) | Round 11: vector engines 1/2/4 vs area; browser page-load display energy, first byte to final pixel, vs Druid (script: round-11-calc.py) |
+| [round-12.md](round-12.md) | Round 12: fair baselines (Druid cut per frame, V1 2DKR, every unit gated by HWTD); desktop day and page load redone; sub-1 ms typing waterfall at 1,000 Hz (script: round-12-calc.py) |
+| [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
+
+Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).
+
+Standing rule: HWTD rule (Francis, Dec 17): HWTD schedules every unit independently; any unit can run its own work whenever the OS needs it (e.g. 4 separate E1080s plus a separate Druid on different jobs). V1 behaviour from day 1, never a new item or a role change.
+
+Standing rule (Francis, Dec 17): "Make sure V2 threads first thing to ever does is read V1 and surrounding V1." See v1-reread.md for the pages read and the V1 check of every proposal.
+
+Standing rule (Francis, Dec 17, relayed): "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile." Every proposal carries a purpose check in round-1-proposals.md.
+
+Identity that every V2 item must keep (V1): "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers." No proposal here adds a shader, a 3D ALU or a Z-buffer.

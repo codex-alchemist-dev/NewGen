@@ -1,0 +1,52 @@
+== Reference scene (64 x 32 x 3, 48 kHz, 128-sample block), whole SoRT ==
+  low : dynamic   2.87 mW + leakage  1.38 mW =   4.25 mW   (V1: 118 mW,  27.8x lower)
+  mid : dynamic   3.58 mW + leakage  2.05 mW =   5.63 mW   (V1: 118 mW,  21.0x lower)
+  high: dynamic   5.02 mW + leakage  3.40 mW =   8.42 mW   (V1: 118 mW,  14.0x lower)
+
+== Energy per ray-path, reference scene ==
+  CPU software   :    798.6 nJ/path
+  GPU compute    :    486.1 nJ/path
+  GPU RTU-shared :    277.8 nJ/path
+  SoRT V1        :     51.2 nJ/path
+  SoRT V2 low   :     1.84 nJ/path
+  SoRT V2 mid   :     2.44 nJ/path
+  SoRT V2 high  :     3.66 nJ/path
+
+== Per ray-path breakdown (mid, pJ) ==
+  traversal 1092 + resolvers 52.4 + IRA 10.4 = 1155
+  HOA 7th order adds 38.4 pJ/path (3.3% of path energy)
+
+== Cross-check: ray-paths per block per die at 346 mW (SoRT case E says 522,466) ==
+  low :   700,905 paths/block (leakage 24.6 mW)
+  mid :   532,538 paths/block (leakage 46.2 mW)
+  high:   335,573 paths/block (leakage 89.4 mW)
+
+== Reference scene timing ==
+  steps/block 258,048; one core (case E /32) 1.00 ms of 2.67 ms; all 32 cores 31 us
+
+== Effective ray-paths in every IR (V1 IRA 8-frame history) ==
+  Core 500 : V1    49,152   V2    4,179,728
+  A/P/I/U  : V1    98,304   V2    8,359,456
+  Xeon/X9  : V1   196,608   V2   16,718,912
+
+== Motion-to-ear latency (V1 raw 2.9 ms, V1 full RT 6.4 ms) ==
+  V1 RT increment: block 2.67 + other 0.83 ms
+  V2 default (deadline clocking):        6.40 ms (unchanged)
+  V2 short block (64 smp):               5.07 ms
+  V2 Race + 64-smp pickup, worst / mean: 4.36 / 3.70 ms
+  V2 head rotation via Acoustic Timewarp: 3.00 ms (re-evaluate ITD/ILD + HOA rotation at handoff)
+
+== Delay-tap and Doppler resolution ==
+  1/64 sample = 0.326 us = 0.112 mm of path
+  smallest velocity resolved per block: 4.19 cm/s; Doppler ratio 1.2e-04 = 0.21 cents (approx)
+
+== IRA reach and memory ==
+  8192 taps = 171 ms at 48 kHz; mixing-time rule t_mix ~ sqrt(V) ms covers V <= 29,127 m^3
+  sparse tap record 20 B -> 160 KB per listener; 4 listener slots 640 KB per die
+
+== Woodworth ITD at 90 deg, a = 0.0875 m ==
+  656 us
+
+== Diffraction need vs spec ==
+  1,024 sources x 64 diffracted paths x 3 edges per block = 73.7 M evals/s; spec 32 DU x 8 M/s = 256 M/s (3.5x margin)
+  power at full DU rate (mid): 9.4 mW

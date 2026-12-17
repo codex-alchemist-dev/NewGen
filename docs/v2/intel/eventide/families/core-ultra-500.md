@@ -1,0 +1,53 @@
+# Core Ultra 500: V2 content (rounds 1–2, PROPOSED)
+
+Status: PROPOSED. Product voice. Content only.
+
+## V1 framing (verbatim)
+
+From `scripts/generate-eventide-family-pages.js` (CoreUltra500).
+- Eyebrow: "Product Family · High to Enthusiast"
+- Headline: "The everyday / Eventide flagship."
+- Sub: "Everything, at once — Compute Tile, full LP Island, Elementalist GPU, BionzXR, and the complete AFFINITY™ system."
+- Stats: "1 Compute Tile + full LP Island", "1× Arc E1080 (X-suffix)", "256T HNPU AI"
+- Features: "Single Compute Tile with limited SPE cores"; "Up to ×1 Arc® Elementalist E1080 (X-suffix only)"; "BionzXR media cores (up to 4)"; "Full AFFINITY™ power system, Supersaver → Unleashed"
+- Use: "The everyday Eventide experience. Flagship laptop tier."
+
+V1 conflict (round 1): the stat "1× Arc E1080 (X-suffix)" applies to the whole family, but the SKU model puts E1080 on U9-595HX only. **Superseded in round 2:** Francis directed an Elementalist on every Core Ultra part (Dec 17), E980 is retired, and U7-575HX carries E1070. See Round 2 below.
+
+## V2 technologies that apply
+
+- Solar Eclipse (UHP, 04A) and Sunset Cove (DP, 04A), with the L0 and L1 changes above (Francis, Dec 16).
+- Venusmont (SPE, 04A) clusters of 9 cores, 9–36 per tile (V1 tier table). No V2 change decided yet.
+- Compute Tile L3 24 MB (Francis, Dec 16).
+- Kache Kore 8–12 GB, SRAM hot tier on 04A (Francis card, Dec 17).
+- Diamond CVD carrier under the 04A backside power network (Francis card, Dec 16).
+- Lunar Eclipse and Arctic Wolf (V1: Darkmont) on 06E with micro steps and the Vmin ladder (Francis, Dec 16–17).
+- ZAM on 06E with 06E-M long-retention cells (Francis, Dec 16).
+- HNPU 96–256 TOPS (model) and LPNPU (V1 88; model 20–32, see hub conflict 8).
+- Power: fully dynamic, idles below 1 W (Francis, Dec 16).
+
+## Figures that roll up
+
+- Kache: V1 2–4 GB → V2 8–12 GB.
+- L3: 24 MB per SKU.
+- Director cores: open.
+
+## Open for Francis
+
+- Director core count for this family.
+- LPNPU TOPS per tier.
+
+## Round 2: figures from the tile V2 rounds (PROPOSED)
+
+Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
+- **Graphics: Elementalist on every part (Francis direction, Dec 17).** Druid stays only on HK and HX parts (U3 D310, U5 D330, U7 D360, U9 D390) and is off whenever there is no 3D work. Per tier, suffix order V / U / H / HK / HX:
+  - U3: E310 / E310 / E380 / E390 / E580
+  - U5: E380 / E390 / E560 / E580 / E770
+  - U7: E390 / E560 / E750 / E770 / E1070
+  - U9: E580 / E750 / E770 / E1060 / E1080
+- Laptop GPU compute runs from about 16 TFLOPS FP32 (U3-537V) to about 491 TFLOPS (U9-595HX).
+- HX power (Francis, Dec 16): PBP about 55 W; MTP U3 125 / U5 160 / U7 200 / U9 250 W; peaks 165 / 210 / 265 / 330 W.
+- AI: HNPU up to 256 TOPS INT2 (about 512 with 2:4 sparsity) at 6–8 W. 8B model decode 25–100 tok/s, depending on precision and bandwidth. LPNPU 88 TOPS.
+- Media: BionzXR 2 / 3 / 4 / 4 cores. Sustained AV2 8K60 about 4.5 W. VRV2 2 ms or less. IPU 64–160 MP.
+- Audio: two SoRT dies, 1.04 M ray paths per block, 758 mW combined peak.
+- Memory: ZAM 64–512 GB (V1 SKU pages) plus optional external RAM. Kache latency 9 ns (V1).

@@ -1,0 +1,49 @@
+# Atom 500: V2 content (rounds 1–2, PROPOSED)
+
+Status: PROPOSED. Product voice. Content only.
+
+## V1 framing (verbatim)
+
+From `scripts/generate-eventide-family-pages.js` (Atom500).
+- Eyebrow: "Product Family · Phone · Mainstream"
+- Headline: "Eventide, / rescaled for your pocket."
+- Sub: "The Eventide architecture in a phone SoC — LP Island, Arc Druid, 2DKanvas, Thread Director — with no Compute Tile, no Elementalist, and no Kache Kore."
+- Stats: "2.6-4.0 GHz clock ladder (A3→A9)", "0.05W Idle floor", "88T LPNPU AI"
+- Features: "0-2× Lunar Eclipse (UHE) + 6-8× Darkmont (LPE)"; "A3 is LPE-only — no UHE cores at all"; "LPDDR6X primary memory — no ZAM, no DDR6"; "Single Killer S1 tile — quad-band WiFi 7"
+- Use: "Everyday mainstream phones — extreme battery life, from the LPE-only budget floor up to A9."
+
+V1 conflicts:
+- "no ZAM": the V1 Atom SKU pages say "on-package Z-Angle Memory loses its usual advantage", and the SKU model sets ZAM on A-line tiers (8–16 GB).
+- "6-8× Darkmont": the SKU model has 6, 6, 6 and 5 LPE cores across A3 to A9. "0-2× UHE": A9 has 3 UHE in the model.
+
+## V2 technologies that apply
+
+- LP Island on 06E: Lunar Eclipse (UHE) and Arctic Wolf (LPE, V1: Darkmont). Micro steps and the Vmin ladder (Francis, Dec 16–17).
+- Arctic Wolf cache hierarchy at V1 size: L1 128 KB per 4-core cluster, L2 1 MB (Francis, Dec 16).
+- Shader-compile job class steered to LPE cores, present on every SKU including Atom (Elementalist V2 decisions, kept).
+- Director core: one on Atom (Francis).
+- Power: fully dynamic; idles below 1 W (Francis, Dec 16). The V1 0.05 W idle floor is a V1 figure and stays.
+- Reliability and temperature: 30-year life, Tj ≤ 105 °C self-heating, −55 to 125 °C external.
+- ZAM: depends on the conflict above. If ZAM is present, 06E-M long-retention cells apply.
+
+## Figures that roll up
+
+- Kache: none.
+- L3: LP Island L3 at V1 8 MB (not decided).
+- Director cores: 1.
+
+## Open for Francis
+
+- ZAM present or absent on Atom (blocks every Atom memory line).
+- Family core counts (6–8 LPE, 0–2 UHE in V1 text vs model).
+- LP Island L3 in V2.
+
+## Round 2: figures from the tile V2 rounds (PROPOSED)
+
+Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
+- Graphics: Arc Druid D310–D390, off whenever there is no 3D work (Francis, Dec 17). The desktop and UI run on one always-on 2D Kanvas core ("2DKR-first", V1). Phone-class panel drive is 0.93 mW at 60 Hz and 0 W static with refresh on demand.
+- Director: one director core (Francis). Sized at about 8% load in a burst (Thread Director V2 P1).
+- AI: LPNPU 88 TOPS, standby under 50 mW, the sole NPU (V1). GNA 0.5 TOPS at 45 mW.
+- Camera and media: IPU 48–128 MP. MFX with 2 cores. No BionzXR (V1 SKU pages; the family text conflicts, see BionzXR §3.2).
+- Audio: two SoRT dies. With no Kache, the S5 treelet cache takes Atom from 0.8× to about 33× V1 rays on the measured trace. This answers the V1 conflict of Atom's BLAS living in Kache.
+- Area: 12 × 10 mm package (V1). Earlier research puts the tile set above the usable area. Open for Francis.

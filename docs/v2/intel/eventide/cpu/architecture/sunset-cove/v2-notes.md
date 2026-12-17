@@ -298,3 +298,93 @@ Card question: "Mark every listed core technology as approved in the notes?" Car
 **Not kept (stay out):** Z3 memory tagging (parked, card "Keep it parked"). Thread-tagged predictor entries (closed as parked, Dec 16 19:05 UTC). Decode-cluster power gating (closed with coordinator estimates, Dec 16 19:05 UTC). 40-port option (rejected, Dec 16).
 
 **Note for the L0 thread:** the L0 items (H1 to H7, Q1 to Q11, S1 to S9) live in docs/v2/intel/eventide/caches/l0/ and are not part of this card. Their own "kept" labels need checking there.
+
+## Gaming signature round: Branch Runahead on the idle SMT slot (PROPOSED, Dec 17 2026 20:39 UTC, relayed by coordinator)
+
+Brief: Scout (data runahead) gives 0 to 5% on games. Look at Branch Runahead, which pre-computes the outcomes of hard-to-predict branches on a spare context. Everything here is PROPOSED. No page plans.
+
+**Source numbers (Pruett and Patt, MICRO 2021; paper PDF at utw10235.utweb.utexas.edu/pub/PruettPatt_BranchRunahead.pdf)**
+- Headline (Big configuration, unlimited storage): branch MPKI down **47.5%**, average IPC up **16.9%**.
+- Mini (17 KB): MPKI down 43.6%, IPC up 13.7%. Core-Only (9 KB): MPKI down 37.5%, IPC up 8.2%.
+- Targeted branches: misprediction rate down an average **55%** over TAGE-SC-L; an 80 KB TAGE-SC-L has a negligible effect on the same branches.
+- Suites: SPEC CPU2017 Integer Speed, SPEC CPU2006 Integer, GAP. Only benchmarks with average MPKI above 2 were used. The paper does not report a games number.
+- Chain cache: 32 chains (2 KB) for Core-Only and Mini; 1024 entries for Big. Runs on a dedicated Dependence Chain Engine.
+- Baseline core in the paper: 4-wide issue, 256-entry ROB, 92-entry reservation station, 3.2 GHz, 64 KB TAGE-SC-L. Sunset Cove's window is 720 entries, wider than the paper's core, so the paper's gains are an upper reference for DP, not a direct prediction.
+
+**Estimate for games on Sunset Cove (coordinator estimate, not measured)**
+- Assumption: games are branch-heavy in AI, physics broadphase and script dispatch, but their hard branches are fewer and less pointer-chained than SPEC int and GAP. The MPKI>2 filter in the paper already picks the hard cases.
+- Sunset Cove starts with a stronger predictor than the paper's baseline: TAGE-class (A1), perceptron beside it (X6), ahead prediction (F1). That leaves fewer hard branches to target.
+- Range: **2 to 8% IPC on games**, with the Big-configuration figure of 16.9% as the ceiling on SPEC-like code and the Core-Only figure of 8.2% as the low end. Games do not reach double digits on this estimate.
+
+**Scout and Branch Runahead as one engine**
+- Proposal: one runahead engine on the idle SMT slot (X7 scope, parked or idle sibling only) runs both data runahead (Scout) and branch runahead (dependence chains of hard branches).
+- Shared cost: one chain engine and one small chain cache. Branch Runahead's 2 KB Core-Only chain cache is the reference size.
+- Gate: the engine runs only when the sibling is parked or idle, so E1 and E3 reservations hold on the active thread.
+
+**If games stay under 10%: next-best gaming idea on the idle slot**
+- Slipstream-style redundant execution (Purser, Sundaramoorthy and Rotenberg, ASPLOS 2000): the idle context runs a reduced copy of the stream, and the active thread verifies it. Gain: fewer stalls on predictable paths; gaming gain unmeasured. Cost: the second context's energy and the verify path. Citation to confirm before the page.
+- Flag: not verified against the paper in this round. Treat as a lead, not a number.
+
+**Open for the coordinator**
+- The 2 to 8% games range is an estimate. A games trace would settle it: branch MPKI on a representative frame, split by hard-branch share.
+- The Scout 0 to 5% figure is the coordinator's. I did not find Scout's basis in docs/v2, so I have not checked it.
+
+## Gaming round, follow-up: next-best idea, combined Scout plus Branch Runahead (PROPOSED, Dec 17 2026 20:41 UTC, relayed by coordinator)
+
+All PROPOSED. Estimates are coordinator-style estimates, not measured. No games trace exists yet.
+
+**1. Combined Scout plus Branch Runahead.**
+- Mechanism overlap: both fix the same stall class, a long-latency load that a hard branch or a dependent miss waits on. Branch Runahead pre-computes the branch outcome. Scout pre-fetches the data. A mispredict behind a missing load is fixed by both, so the gains do not add.
+- Estimate: Scout 0 to 5% and Branch Runahead 2 to 8% on games. Their sum is 2 to 13%. Removing the overlap (30 to 50% of the smaller share, by assumption) gives **about 3 to 10% combined on games**, midpoint near 6%.
+- Conclusion: not double digits on current estimates. The combined engine is a cost saving (one engine, one chain cache), not a large new gain.
+
+**2. Candidate ideas for the idle SMT context (games).**
+- **(a) Helper-thread prefetch of pointer-chasing entity and ECS data.** An idle sibling runs the entity-index walk ahead and prefetches component arrays. Mechanism precedent: helper threads (Zilles and Sohi, 2001, already the X7 item). Games-specific benefit: ECS data is laid out in arrays, so the miss pattern is more regular than linked objects, which limits gain. Estimate: **2 to 6% on games**, unmeasured. Overlap with X7 and Scout; it would be a use of the same engine, not a new one.
+- **(b) Precomputing the physics broadphase on the helper context.** The broadphase for frame N+1 is computed from frame N positions on the idle sibling. Gain: shorter critical path on the main thread. Cost: a stale-data risk, because a fast object can move between frames. It needs a correction pass, which removes part of the gain. Estimate: **1 to 4% on games**, large uncertainty. It also changes the game's timing model, so it belongs with the engine owner and not in the core spec.
+- **(c) Slipstream-style redundant execution (Purser, Sundaramoorthy and Rotenberg, ASPLOS 2000).** The idle context runs a reduced stream, and the active thread verifies it. Estimate on games: 2 to 5%. Citation and numbers not yet checked against the paper; treat as a lead.
+
+**Recommendation to the coordinator (not a decision):** the best games candidate is (a), because it reuses the helper engine already proposed as X7 and adds no new hardware. (b) carries a timing-model risk and should be carded before it is kept. (c) needs its paper checked.
+
+**Sources checked this round**
+- Branch Runahead numbers: Pruett and Patt, MICRO 2021 (PDF cited in the Gaming round section above).
+- Scout: "hardware scout" is a Sun-era data-prefetch mode with its own patents. I did not find a published games number for it, so the 0 to 5% figure is the coordinator's and is unverified here.
+- Entity-component-system cache behaviour: general game-engine data-layout sources only (Unity DOTS guidance on cache misses). No peer-reviewed games-specific number was found.
+
+**Open for the coordinator:** a games trace (branch MPKI and miss stalls per frame, split by hard-branch share and by ECS versus linked data) would settle all of the games figures in this section.
+
+## Triple-mode Scout on the idle context: front-end mode added (PROPOSED, Dec 17 2026 20:42 UTC, relayed by coordinator)
+
+All PROPOSED. Docs only. Estimates are marked; sourced figures are marked with their source.
+
+**Modes (HWTD picks the mode per phase from top-down counters):**
+- **Data mode:** DVR, as already proposed (Scout).
+- **Branch mode:** Branch Runahead chains (Pruett and Patt, MICRO 2021; see the gaming round above).
+- **Front-end mode (new):** the idle context walks ahead along the main thread's predicted control flow and prefetches i-cache lines and BTB entries. Precedent: FDIP, Boomerang, Shotgun, EIP. Difference: a whole spare context can run much further ahead than a fetch-directed prefetcher on the main thread.
+
+**(a) Front-end-bound share of a game main thread**
+
+Sourced, from Chips and Cheese (Zen 4 gaming characterisation, and the Zen 5 gaming run):
+- Games are described as "overwhelmingly frontend bound" and "overwhelmingly latency bound", with the back end "primarily memory bound". No exact top-down percentage is in the text (the charts are images).
+- L1i misses: 17 to 20 MPKI on ESO and CoD Cold War; 20 to 30 MPKI in the second article.
+- Op-cache delivery averages about 6 micro-ops per cycle against 8 needed. Decoders average just under 4.
+- Front-end latency stalls the renamer 11 to 12 cycles on average.
+- Branches: one every 4 to 5 instructions; accuracy over 97%; 4 to 5 mispredicts per 1000 instructions, which wastes 13 to 15% of core throughput on the wrong path.
+- Demand-load L3 hit rate 55 to 68% (second article, Palworld, CoD Cold War, Cyberpunk 2077 by order).
+
+Estimate (coordinator-style, not sourced): front-end latency is about **30 to 50%** of game cycles on a 32 KB-L1i core. The exact top-down share is not published in text, so this is the weakest number in this section.
+
+**Caveat for Sunset Cove specifically:** Sunset Cove has a 128 KB L0 instruction buffer, a µOP cache and a 512 KB L1. Those cover more of a game's instruction footprint than the Zen 4 numbers above assume. The i-miss MPKI on DP is likely lower, which shrinks the front-end gain. Not measured.
+
+**(b) Gain per mode on games (estimates)**
+- **Front-end mode:** if front-end latency is 30 to 50% of cycles and the engine covers 20 to 40% of it after the L0 and µOP cache, gain is about **3 to 8%**.
+- **Data mode (DVR, Scout):** coordinator figure 0 to 5%, unverified here. The L3 hit rate suggests some memory stall, but not enough to raise it.
+- **Branch mode:** 2 to 8% (as in the gaming round). Upper bound check: the 13 to 15% wrong-path waste sets a ceiling; reaching 8% would mean covering more than half of it.
+
+**(c) Combined on games, triple mode vs Scout alone**
+- Sum of the three ranges: 5 to 21%. Scout alone: 0 to 5%.
+- Overlap: the front-end, branch and data modes all target stalls behind the same long-latency work, so overlap is 30 to 50% of the smaller shares (assumption, as in the earlier round).
+- Triple-mode combined on games: **about 5 to 18%**, midpoint about 10%. The upper half reaches double digits, but only if the front-end share holds at 40% or more, and that share is not sourced.
+
+**What would settle it:** a top-down trace of one game frame on a Sunset Cove-class model (or Zen 4 as a proxy) split by front-end latency, bad speculation and memory-bound share. Chips and Cheese publishes the data as charts; the underlying counters would be needed.
+
+**Sources:** Chips and Cheese, "Hot Chips 2023: characterizing gaming workloads on Zen 4" and "Running gaming workloads through..." (both fetched Dec 17 2026). Branch Runahead: Pruett and Patt, MICRO 2021. FDIP, Boomerang and Shotgun: citations found in search, numbers not yet checked against the papers, so no speedup figures from them are used here.

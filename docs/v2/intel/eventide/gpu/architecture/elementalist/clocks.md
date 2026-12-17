@@ -76,3 +76,24 @@ Tags: Base column is V1. Battery base at ~80% follows real GPUs (RTX 5090 base 2
 - Peak clocks keep their figures: E1080 V8 burst 6.2 GHz (6.0 GHz small SKUs), front-end domain 5-6 GHz.
 - Route: 04A roster item 33 Dirac-source cells (steep-slope, ~40 mV/dec), placed **only** on the Xe5 front end (command processor, geometry front end, raster setup) and the V8 burst critical paths. Same approach the CPU uses for its 6.5 GHz peak (Frame-Time Lanes plus the Solar Eclipse route).
 - Cost: about 6% area on those paths only; lane-cell leakage is about 5-15% of the leakage of the logic they sit in (roster 33). The rest of the Xe5 core stays on standard cells.
+
+## HWTD leaf-director load per E1080 (PROPOSED, Dec 17; for Thread Director PR 525)
+Asked by the Thread Director thread (two-level director hierarchy: one leaf director per E1080 under a root). Elementalist V2 is locked; this is a sizing note only and changes no Elementalist decision.
+
+Method (same as Thread Director v2-notes P1): count the units HWTD schedules, multiply by the per-unit event rate (steady 10,000/s, burst 100,000/s = 0.1 per µs), and multiply by 100 ns per decision (V1 "<100 ns") to get director-core occupancy. Target ≤50% per director core.
+
+What HWTD schedules on an E1080:
+- **V1:** the tile is the unit. V1 lists DVFS pre-scale from predicted load (10–100 ns), full tile power-gate (<1 µs), GPU escalation, frame-end detection, and MESH/BVH dispatch (CPU-side routing). The GPU's own front end dispatches waves, not HWTD.
+- **V2 (clocks.md):** HWTD hands each tile and each Xe5 core slice its own clock, plus V8 burst windows. Slice = the 16-core cluster (V1: L0i per 16-core cluster), so 14 slices per tile (13.75 rounded up).
+
+| Granularity | Units | Burst decisions per µs | Director-core occupancy at 100 ns | Note |
+|---|---|---|---|---|
+| V1 (whole tile) | 1 | ~0.1 | ~1% | |
+| **V2 per slice (proposed)** | 14 slices + 1 tile (queues, gating, frame-end) | **~1.5** | **~15%** | fits one leaf director with room for its share of root traffic |
+| Per Xe5 core (not proposed) | 220 | ~22 | ~220% (2.2 cores) | would need 5 directors per E1080 at the 50% target |
+
+- MESH/BVH dispatch and frame events add little: even at 1,000 fps with a few BVH refit jobs per frame, that is ~0.01 per µs.
+- Steady state (10,000/s per unit): ~0.15 per µs, ~1.5% occupancy.
+- X9 (4 tiles): ~6 per µs at burst across the four leaves; the root sees only tile-level escalations (~0.4 per µs).
+- Result: **one leaf director per E1080 holds at ~15% burst occupancy** if HWTD clocks per 16-core slice. Per-core HWTD control is the case that breaks the one-leaf rule; per-core fine control stays inside the GPU (Frame-Time Lanes and the front end), not HWTD.
+- Assumptions: the 100,000/s burst rate per unit is the TD thread's CPU figure applied to GPU slices; V8 windows on low-occupancy phases are well under one per µs per slice.

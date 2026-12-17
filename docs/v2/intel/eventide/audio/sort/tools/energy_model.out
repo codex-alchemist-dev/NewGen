@@ -1,0 +1,14 @@
+case                                                                pJ/step   fetch  Gsteps/s  paths/blk   x V1
+A  V1 memory model (every node from bLLC), raw nodes, FP32             1044    1024      0.20     12,771    2.1
+B  no S5: bLLC every step, compressed nodes, quantized boxes            326     320      0.64     40,900    6.7
+C  S5 + per-core L0, raw nodes, unsorted (L0 50/S5 45/bLLC 5)           138     118      1.52     96,787   15.8
+D  S5 + L0 + coherence sorting, raw nodes (70/28/2)                      84      78      2.51    159,063   25.9
+E  S5 + L0 + sorting + compressed nodes (80/19/1)                        26      20      8.23    522,466   85.0
+A' Atom without S5 (nodes from DRAM), compressed                       2566    2560      0.08      5,196    0.8
+
+V1 denominators: 210 mW / 96e6 = 2187 pJ/step ; 210 mW / 2.44e9 = 86 pJ/step
+
+Sensitivity to bLLC energy (0.1 / 0.5 / 1.0 pJ/bit):
+  0.1 pJ/bit: A=  9.7x  B= 31.0x  C= 22.4x  D= 32.2x  E= 94.5x
+  0.5 pJ/bit: A=  2.1x  B=  6.7x  C= 15.8x  D= 25.9x  E= 85.0x
+  1.0 pJ/bit: A=  1.0x  B=  3.4x  C= 11.5x  D= 20.8x  E= 75.6x

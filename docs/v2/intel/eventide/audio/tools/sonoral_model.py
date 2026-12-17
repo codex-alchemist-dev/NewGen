@@ -1,0 +1,131 @@
+"""Sonoral V2 round 2 model: whole-SoRT power, energy per ray-path, latency, memory.
+
+Every constant is an estimate for Intel 04A unless marked V1 or SoRT. Ranges are
+(low, mid, high). Traversal energy per step comes from the SoRT thread's
+energy_model.py case E (PR 476): 26 pJ mid, 23.4 / 29.2 pJ at 0.1 / 1.0 pJ/bit bLLC.
+Run: python3 sonoral_model.py
+"""
+
+BLOCK = 128 / 48000            # s, V1 default audio block (2.67 ms)
+SHORT = 64 / 48000             # s, opt-in short block (SoRT S8)
+C_SOUND = 343.0                # m/s
+
+# V1 reference scene (Sonoral "Deep Benchmarks")
+SOURCES, RAYS, BOUNCES = 64, 32, 3
+PATHS_REF = SOURCES * RAYS * BOUNCES          # 6,144
+STEPS_PER_PATH = 42                            # V1-derived: 96M x 2.67 ms / 6,144
+V1_POWER = {"CPU software": 1840, "GPU compute": 1120, "GPU RTU-shared": 640, "SoRT V1": 118}  # mW, V1
+
+# Per-op energies, 04A (estimate): (low, mid, high)
+STEP_PJ = (23.4, 26.0, 29.2)                   # SoRT case E, traversal + node fetch
+MAC_PJ = (0.05, 0.10, 0.25)                    # FP16-class multiply-add
+SRAM_PJ_BIT = (0.02, 0.03, 0.05)               # local SRAM
+OVERHEAD = (0.20, 0.30, 0.50)                  # clock tree, control, pipeline regs, share of dynamic
+LEAK_MW_MM2 = (5.0, 10.0, 20.0)                # awake logic at 0.25-0.35 V, dual-Vt
+CORES_PER_DIE = 32                             # SoRT S4
+CORE_MM2 = 7.2 * 0.6 / CORES_PER_DIE           # ~60% of die is core logic (estimate)
+DIE_PEAK_MW = 346                              # SoRT round 2 section 5
+GSTEPS_PER_DIE = 8.23e9                        # SoRT case E
+
+def per_path_pj(i, hoa_order=3):
+    mac, sram = MAC_PJ[i], SRAM_PJ_BIT[i]
+    segs = BOUNCES + 1
+    distance = segs * (64 * sram + 8 * mac)               # 2 ROM reads + 8-band multiply
+    material = BOUNCES * (128 * sram + 8 * mac)           # 16 B LUT read + 8 multiplies
+    doppler = 20 * mac                                    # one divide, ~20 MAC-equivalents
+    sh = (hoa_order + 1) ** 2
+    directivity = 16 * 8 * mac                            # 3rd-order SH directivity, 8 bands
+    hoa = sh * 8 * mac                                    # HOA encode, 8 bands
+    ira = 2 * 160 * sram + 8 * mac                        # 20 B tap read-modify-write + decay
+    resolvers = distance + material + doppler + directivity + hoa
+    trav = STEPS_PER_PATH * STEP_PJ[i]
+    return trav, resolvers, ira
+
+def du_pj(i):           # one UTD evaluation, 8 bands x ~40 FLOP + edge fetch
+    return 320 * MAC_PJ[i] + 160 * SRAM_PJ_BIT[i]
+
+def bdu_pj(i):          # one ear fork: Woodworth ITD + head-shadow ILD, ~100 ops
+    return 100 * MAC_PJ[i]
+
+def reference_scene(i):
+    trav, res, ira = per_path_pj(i)
+    dyn = PATHS_REF * (trav + res + ira)
+    du_evals = 2.4e6 * BLOCK                               # V1 DU rate per block
+    dyn += du_evals * du_pj(i)
+    forks = SOURCES * 7                                    # direct + 6 first-order, <= V1's 512
+    dyn += forks * bdu_pj(i)
+    dyn_mw = dyn * 1e-12 / BLOCK * 1e3
+    dyn_mw *= 1 + OVERHEAD[i]
+    cores = 1                                              # 258k steps fit one core's 257M steps/s
+    leak = cores * CORE_MM2 * LEAK_MW_MM2[i] + 0.2 + 0.5   # + S5 banks for one room + shared IRA/control
+    return dyn_mw, leak, dyn_mw + leak
+
+def max_paths_per_die(i):
+    trav, res, ira = per_path_pj(i)
+    leak = CORES_PER_DIE * CORE_MM2 * LEAK_MW_MM2[i] + 2.5 + 0.5
+    budget = DIE_PEAK_MW - leak
+    per_path = (trav + res + ira) * (1 + OVERHEAD[i])
+    return budget * 1e-3 * BLOCK / (per_path * 1e-12), leak
+
+print("== Reference scene (64 x 32 x 3, 48 kHz, 128-sample block), whole SoRT ==")
+for i, name in enumerate(["low", "mid", "high"]):
+    d, l, t = reference_scene(i)
+    print(f"  {name:4s}: dynamic {d:6.2f} mW + leakage {l:5.2f} mW = {t:6.2f} mW   (V1: 118 mW, {118/t:5.1f}x lower)")
+
+print("\n== Energy per ray-path, reference scene ==")
+for k, p in V1_POWER.items():
+    print(f"  {k:15s}: {p*1e-3*BLOCK/PATHS_REF*1e9:8.1f} nJ/path")
+for i, name in enumerate(["low", "mid", "high"]):
+    t = reference_scene(i)[2]
+    print(f"  SoRT V2 {name:4s}  : {t*1e-3*BLOCK/PATHS_REF*1e9:8.2f} nJ/path")
+
+print("\n== Per ray-path breakdown (mid, pJ) ==")
+trav, res, ira = per_path_pj(1)
+print(f"  traversal {trav:.0f} + resolvers {res:.1f} + IRA {ira:.1f} = {trav+res+ira:.0f}")
+trav7, res7, _ = per_path_pj(1, hoa_order=7)
+print(f"  HOA 7th order adds {res7-res:.1f} pJ/path ({(res7-res)/(trav+res+ira)*100:.1f}% of path energy)")
+
+print("\n== Cross-check: ray-paths per block per die at 346 mW (SoRT case E says 522,466) ==")
+for i, name in enumerate(["low", "mid", "high"]):
+    n, l = max_paths_per_die(i)
+    print(f"  {name:4s}: {n:9,.0f} paths/block (leakage {l:.1f} mW)")
+
+print("\n== Reference scene timing ==")
+steps = PATHS_REF * STEPS_PER_PATH
+print(f"  steps/block {steps:,}; one core (case E /32) {steps/(GSTEPS_PER_DIE/32)*1e3:.2f} ms of {BLOCK*1e3:.2f} ms; all 32 cores {steps/GSTEPS_PER_DIE*1e6:.0f} us")
+
+print("\n== Effective ray-paths in every IR (V1 IRA 8-frame history) ==")
+for tier, dies in [("Core 500", 1), ("A/P/I/U", 2), ("Xeon/X9", 4)]:
+    print(f"  {tier:9s}: V1 {6144*dies*8:>9,}   V2 {522466*dies*8:>12,}")
+
+print("\n== Motion-to-ear latency (V1 raw 2.9 ms, V1 full RT 6.4 ms) ==")
+raw, v1 = 2.9, 6.4
+extra = v1 - raw - BLOCK * 1e3                       # V1 commit + handoff share (inferred)
+print(f"  V1 RT increment: block {BLOCK*1e3:.2f} + other {extra:.2f} ms")
+print(f"  V2 default (deadline clocking):        {raw + BLOCK*1e3 + extra:.2f} ms (unchanged)")
+print(f"  V2 short block (64 smp):               {raw + SHORT*1e3 + extra:.2f} ms")
+race = steps / GSTEPS_PER_DIE * 1e3
+print(f"  V2 Race + 64-smp pickup, worst / mean: {raw + race + SHORT*1e3 + 0.1:.2f} / {raw + race + SHORT*1e3/2 + 0.1:.2f} ms")
+print(f"  V2 head rotation via Acoustic Timewarp: {raw + 0.1:.2f} ms (re-evaluate ITD/ILD + HOA rotation at handoff)")
+
+print("\n== Delay-tap and Doppler resolution ==")
+frac = 64
+dt = 1 / 48000 / frac
+print(f"  1/{frac} sample = {dt*1e6:.3f} us = {dt*C_SOUND*1e3:.3f} mm of path")
+v = dt * C_SOUND / BLOCK
+print(f"  smallest velocity resolved per block: {v*100:.2f} cm/s; Doppler ratio {v/C_SOUND:.1e} = {1200*v/C_SOUND/0.6931*0.6931/0.6931:.2f} cents (approx)")
+
+print("\n== IRA reach and memory ==")
+taps = 8192
+print(f"  {taps} taps = {taps/48:.0f} ms at 48 kHz; mixing-time rule t_mix ~ sqrt(V) ms covers V <= {(taps/48)**2:,.0f} m^3")
+rec = 4 + 8 * 2
+print(f"  sparse tap record {rec} B -> {taps*rec/1024:.0f} KB per listener; 4 listener slots {4*taps*rec/1024:.0f} KB per die")
+
+print("\n== Woodworth ITD at 90 deg, a = 0.0875 m ==")
+import math
+print(f"  {0.0875/C_SOUND*(math.pi/2+1)*1e6:.0f} us")
+
+print("\n== Diffraction need vs spec ==")
+need = 1024 * 64 * 3 / BLOCK
+print(f"  1,024 sources x 64 diffracted paths x 3 edges per block = {need/1e6:.1f} M evals/s; spec 32 DU x 8 M/s = 256 M/s ({256e6/need:.1f}x margin)")
+print(f"  power at full DU rate (mid): {256e6*du_pj(1)*1e-12*1e3:.1f} mW")

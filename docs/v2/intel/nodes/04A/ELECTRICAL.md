@@ -182,6 +182,23 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Open (proposed items).** Regulator slew rate (dV/dt), settling time, V-lead time, and droop detector response. None is measured.
 
+### Proposed: current resolution, droop budget, slew and settling (coordinator, pending Francis)
+
+Status: **proposed, not decided.** Pending Francis's go-ahead.
+
+1. **Current resolution.** The 1 µA step applies to gated and retention islands that draw milliamps or less, which get a separate low-range current sense. On active rails, regulator telemetry resolves about 1/1000 of full scale, roughly 10–60 mA. That matches the 10 mA slices.
+2. **Target impedance.** For a 30 A load step against the 2 mV steady-state ripple: Z = 2 mV ÷ 30 A ≈ 67 µΩ (computed).
+3. **Capacitance needed.** Holding that from on-die capacitance alone over a 1 ns regulator reaction needs C = I·t/ΔV ≈ 15 µF (computed). Deep-trench capacitance at roughly 1 µF/mm² on a few mm² gives a few µF, so on-die capacitance alone does not meet it.
+4. **How the droop is shared.**
+   - HWTD staggers planned wakes into ramps of 10 ns or more, so the per-island regulator tracks the ramp.
+   - On-die deep-trench capacitance and the backside rails cover the first nanosecond.
+   - Droop detectors with clock stretch absorb a separate unplanned-transient budget of about 15–20 mV.
+5. **Slew, settling and V-lead.** Regulator slew about 5 mV/ns. Settling to ±2 mV about 20 ns. V-lead time is slew plus settling, about 40 ns for a 100 mV step. Droop detector response within 1 cycle; clock stretch acts within 1–2 cycles.
+
+**Consistency check (computed, flagged).** Items 3 and 5 do not agree. A 5 mV/ns regulator delivers almost no correction in its first nanosecond, so the 1 ns reaction assumed in item 3 is not what the slew figure allows. Taking the regulator as silent for 20 ns to settling, a 30 A step on 5 µF of on-die capacitance droops about 120 mV, and on 15 µF about 40 mV. Neither meets the 2 mV steady-state figure unaided. Planned HWTD ramps avoid the step. The unplanned case relies on the 15–20 mV detector budget, which the figures above do not yet support. This needs resolving before the droop budget is treated as closed.
+
+**Resolved as proposed (pending Francis):** current resolution, the 67 µΩ target impedance, the 15 µF requirement, and the shared-droop approach. **Open:** the 1 ns versus slew inconsistency above; a 60 A operating peak would need about 30 µF for the same 1 ns budget and is not sized here.
+
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 
 The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.

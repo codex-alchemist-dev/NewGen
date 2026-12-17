@@ -147,3 +147,6 @@ Sanity check against sourced per-bit anchors at 96.5 Gbps: Intel OCI 5 pJ/bit gi
 ## Round 3 (Dec 17)
 
 See the round 3 files in this folder. All items PROPOSED.
+
+## Round 5
+XR passthrough on the locked path: `ROUND5-XR-PASSTHROUGH.md`.

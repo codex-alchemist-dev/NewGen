@@ -11,7 +11,7 @@ Scope: the Intel/Eventide hub and the six families (Atom 500, Atom Ultra 500, Co
 | Kache Kore | "4 GB bLLC" (hub); SKU model 0.5–4 GB | Core 500 2–12, Core i500 4–12, Core Ultra 8–12, Xeon X7 12, X9 16 GB; Atom none (**Francis, decided**) | families.md, eventide.md |
 | L3 | "12 MB / tile · 48 MB total" vs hub "96MB" | 24 MB per Compute Tile, X9 96 MB (**Francis**) | eventide.md |
 | Director cores | — | Atom 1, X9 about 8 (**Francis**); others open | families.md |
-| Core Ultra GPU | "Up to ×1 Arc E1080 (X-suffix only)" | an Elementalist on every part (E310 to E1080), Druid on HK/HX only (**Francis direction**) | core-ultra-500.md |
+| Core Ultra GPU | "Up to ×1 Arc® Elementalist E1080 (X-suffix only)" | an Elementalist on every part (E310 to E1080), Druid on HK/HX only (**Francis direction**) | core-ultra-500.md |
 | Chip idle | "<1 W" rule (Francis) | today 63–184 mW at 40 °C (Atom 500 to X9) | IDLE-LEDGER.md |
 | Chip idle, ≤0.1 W stretch | — | **19–43 mW at 40 °C** on every family; X9 59 mW at 85 °C (76 mW in the first ~1.8 s) | IDLE-LEDGER.md |
 | Desktop, 2D Kanvas vs Druid cut per frame | — | 8 h day 4K 0.10 vs 0.43 Wh (4.5×), 16K 1.12 vs 7.69 Wh (6.9×); page load 10.7 vs 29.1 mJ | ROUND-2-ROLLUP.md |
@@ -81,7 +81,7 @@ These use Media round 5 (PR 639) with no V1 change. Before it, video was 209 mW 
 8. Atom package area: a stacked build or a smaller tile set.
 9. Core i500 HX suffix: V1 says HX means "higher end GPU", but i500 has no Elementalist.
 10. Core i500 and SONAR: V1 runs SONAR on the LPNPU, but i500's LPNPU is disabled.
-11. IPU's V1 "0.3 W standby": the ledger counts the IPU as cut whenever the camera is closed.
+11. IPU's V1 "0.3 W (standby)": the ledger counts the IPU as cut whenever the camera is closed.
 12. Family names: Core Ultra 500 / Core Xeon 500, or Core U500 / Core X500 (V1 names kept for now).
 13. Which ZAM floor the hub uses: stretch 0.81 mW/stack or rated 2.5 mW/stack.
 14. MFX M2 (Media round 5): decode lanes built to the 2021 precedent. 4K60 decode drops from 93 to 45 mW and video battery life rises about 9 h (16", 70 Wh), but V1's AV1 8K120 peak changes from 1.0 W to about 0.48 W, so it is a page spec change.
@@ -94,6 +94,17 @@ These use Media round 5 (PR 639) with no V1 change. Before it, video was 209 mW 
 - Panel power at higher brightness (Display D44: 0.74 W at 350 nits, 16" office documents).
 - Battery sizes per family.
 
+## 7. Self-audit (Dec 17, after round 4f)
+
+Every quoted V1 string in the hub and family files was checked against the V1 page text on main. Stale figures were brought up to the latest merged tile docs.
+- V1 quote fixed: the Core Ultra GPU line is "Up to ×1 Arc® Elementalist E1080 (X-suffix only)". A paraphrase of the Atom BLAS conflict is no longer shown as a quote. IPU's V1 wording is "0.3 W (standby)" (IPU tile page, checked).
+- LPNPU: the old "standby under 50 mW" is replaced by the Sentinel core at about 22 µW (NPU summary). V1's "<0.3W Idle" is quoted for the tile. Hub, Atom, Atom Ultra and Core 500 files.
+- HNPU: Core Ultra's 8B decode is now about 665–745 tok/s (stretch about 2,000), replacing round 1's 25–100 tok/s.
+- Hub: MFX 4K60 at about 93 mW (M1) and Display's 0.40 / 0.47 W panel figures are added beside V1's 1.0 W 8K120 line.
+- Atom Ultra radio: the TWT stretch figure (≤8 mW per chip) is added.
+- ACTIVE-LEDGER: the section 1 headings and the round 4e table now point to section 2a. The "Read" notes carry the round 4f hours, and the old "no panel figure yet" line is gone.
+- No speculative or target labels, no "envelope gated" wording, and no always-on Druid were found.
+
 ## PRs (all merged into v2-docs)
 
-504, 528, 532 (rounds 1–2); 556, 561, 572, 582, 589, 595, 629 (idle rounds 3–3g); 608, 616, 623, 629, 637 (active rounds 4–4e); round 4f in this PR.
+504, 528, 532 (rounds 1–2); 556, 561, 572, 582, 589, 595, 629 (idle rounds 3–3g); 608, 616, 623, 629, 637 (active rounds 4–4e); 656 (round 4f); self-audit in this PR.

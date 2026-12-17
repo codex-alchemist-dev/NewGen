@@ -43,7 +43,7 @@ V1 conflicts:
 Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Graphics: Arc Druid D310–D390, off whenever there is no 3D work (Francis, Dec 17). The desktop and UI run on one always-on 2D Kanvas core ("2DKR-first", V1). Phone-class panel drive is 0.93 mW at 60 Hz and 0 W static with refresh on demand.
 - Director: one director core (Francis). Sized at about 8% load in a burst (Thread Director V2 P1).
-- AI: LPNPU 88 TOPS, standby under 50 mW, the sole NPU (V1). GNA 0.5 TOPS at 45 mW.
+- AI: LPNPU 88 TOPS, the sole NPU (V1); always-on Sentinel about 22 µW (V2; V1 "<0.3W Idle" for the tile). GNA 0.5 TOPS at 45 mW.
 - Camera and media: IPU 48–128 MP. MFX with 2 cores. No BionzXR (V1 SKU pages; the family text conflicts, see BionzXR §3.2).
 - Audio: two SoRT dies. With no Kache, the S5 treelet cache takes Atom from 0.8× to about 33× V1 rays on the measured trace. This answers the V1 conflict of Atom's BLAS living in Kache.
 - Area: 12 × 10 mm package (V1). Earlier research puts the tile set above the usable area. Open for Francis.

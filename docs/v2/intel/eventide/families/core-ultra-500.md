@@ -21,7 +21,7 @@ V1 conflict: the stat "1× Arc E1080 (X-suffix)" applies to the whole family. Th
 - Compute Tile L3 24 MB (Francis, Dec 16).
 - Kache Kore 8–12 GB, SRAM hot tier on 04A (Francis card, Dec 17).
 - Diamond CVD carrier under the 04A backside power network (Francis card, Dec 16).
-- Lunar Eclipse and Arctic Wolf on 06E with micro steps and the Vmin ladder (Francis, Dec 16–17).
+- Lunar Eclipse and Arctic Wolf (V1: Darkmont) on 06E with micro steps and the Vmin ladder (Francis, Dec 16–17).
 - ZAM on 06E with 06E-M long-retention cells (Francis, Dec 16).
 - HNPU 96–256 TOPS (model) and LPNPU (V1 88; model 20–32, see hub conflict 8).
 - Power: fully dynamic, idles below 1 W (Francis, Dec 16).

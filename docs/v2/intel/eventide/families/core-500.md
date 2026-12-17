@@ -16,7 +16,7 @@ V1 conflict: the stat "2 Cores present" disagrees with the tier table (C3 has 4 
 
 ## V2 technologies that apply
 
-- LP Island (06E): Lunar Eclipse (UHE) and Arctic Wolf (LPE, the V2 name for Darkmont). Micro voltage, current and clock steps (Francis, Dec 16–17). Arctic Wolf cache hierarchy at V1 size (Francis, Dec 16).
+- LP Island (06E): Lunar Eclipse (UHE) and Arctic Wolf (V1: Darkmont) (LPE, the V2 name for Darkmont). Micro voltage, current and clock steps (Francis, Dec 16–17). Arctic Wolf cache hierarchy at V1 size (Francis, Dec 16).
 - ZAM on 06E with long-retention 06E-M cells, at least 10× JEDEC (Francis, Dec 16).
 - Kache Kore: 2–12 GB, IGZO capacity tiers on 06E (Francis card, Dec 17).
 - Power: fully dynamic; idles below 1 W (Francis, Dec 16).

@@ -21,7 +21,7 @@ V1 conflicts:
 
 ## V2 technologies that apply
 
-- LP Island on 06E: Lunar Eclipse (UHE, up to 5.0 GHz) and Arctic Wolf (LPE). Micro steps and the Vmin ladder (Francis, Dec 16–17).
+- LP Island on 06E: Lunar Eclipse (UHE, up to 5.0 GHz) and Arctic Wolf (V1: Darkmont) (LPE). Micro steps and the Vmin ladder (Francis, Dec 16–17).
 - Arctic Wolf cache hierarchy at V1 size (Francis, Dec 16).
 - Shader-compile job class on LPE cores (Elementalist V2, kept).
 - Director core: open for this family.

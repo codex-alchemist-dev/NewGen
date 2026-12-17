@@ -15,3 +15,11 @@ Each has a recommendation. None is decided.
 **Q6. Cross-thread with Klangkerne V2.** S7 (decay envelopes into the FDN), S8 (64-sample convolution), S11 (runtime Tiefton feed) and S12 (mics) need the Klangkerne thread to agree. *Recommendation:* coordinator relays S7, S8, S11, S12 to that thread.
 
 **Q7. V1 arithmetic fixes.** LUT is 1 KB, not 8 KB; 412 mW peak and "~118 mW" only fit one cluster; "22 ray-steps per 9 ns" vs 96M steps/s; 6.5 vs 6.4 ms. *Recommendation:* log in the page-fix list; V2 numbers replace them anyway.
+
+## Coordinator rulings (Dec 17, coordinator, not Francis)
+- **Q1:** agreed, one cluster per die. Recorded as proposed, for Francis's report.
+- **Q3:** Francis's call; S5 stays proposed.
+- **Q4:** ~20 pJ per step (plausible range 10–30 pJ on 04A/06E-class logic) and ~100× rays at V1 power both hold. Both are labelled estimates.
+- **Q5:** no. This thread stays on SoRT; Sonoral and AcoustX are not assigned. S10's API side (multi-listener, hearing queries in AcoustX) is out of scope here; only the SoRT hardware side stays.
+- **Q6:** exact questions for the Klangkerne thread were sent to the coordinator.
+- **Parking S11–S13:** confirmed.

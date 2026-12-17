@@ -232,4 +232,29 @@ On the second basis, XeLL starts the CPU frame only when the GPU will be free, s
 
 A camera turn through the late-warp engine takes ~0.7 ms in every mode. Steps: HID 62.5 µs, direct input 35 µs, CPU 2 ms, render to mid-screen, one band 6.5 µs, panel 0.1 ms. Script: `round5/round8.py`.
 
+### Block Max sideband on Druid (cross-tile ask from Display, PR 602)
+
+Display asks every source to send one 16-bit maximum level per 64 × 75 px block with each plane fence (D40), so it can set HDR zone hints and give HWTD a light-power prediction.
+
+**Where Druid computes it.**
+- In the render-target write path of the final output pass: the pass that writes the swap-chain plane, after tone-map or XeSS output.
+- Each pixel written is reduced to its level as max(R, G, B) in the plane's encoding (scRGB FP16 or PQ). That level is compared into a per-block accumulator.
+- A D4 bin is 64 × 64 and a Display block is 64 × 75, so a bin overlaps at most 2 blocks. Each bin therefore keeps 2 accumulators, chosen by the row.
+- Accumulators fold into the block table when the bin flushes.
+- This is fixed-function: 3 × 16-bit comparators per output pixel lane. No shader code, no ISA change.
+
+**Cost (estimates).**
+
+| Item | Figure |
+|---|---|
+| Compare energy | ~0.01 pJ per 16-bit compare at 262 mV (Horowitz 45 nm, 0.9 V ≈ 0.05 pJ per 16-bit add, scaled by V² and node; rounded up) → ~0.03 pJ per pixel |
+| Per frame, 1080p (2.07 Mpx, 450 blocks) | ~62 pJ compute + 900 B sideband (~9 nJ at ZAM's 1.2 pJ/bit) ≈ **~10 nJ** |
+| Per frame, 4K (8.3 Mpx, 1,740 blocks) | ~0.25 nJ + 3.5 KB (~33 nJ) ≈ **~35 nJ** |
+| Full 16K plane (32,768 blocks, 64 KB) | ~0.63 µJ for the sideband write |
+| Power at 1080p 240 fps | **~2.4 µW** |
+| Area | ~0.01 mm² of comparators across the output lanes |
+| Latency | **None.** Values are ready when the plane, or under D19 each band, is fenced. Per-band maxima arrive with each band present, ahead of the zone-hint deadline (2 bands, 13 µs). |
+
+Only damaged blocks are sent, as Display specifies. Status: proposed; Druid agrees to the cross-tile item, subject to Francis.
+
 Sources: Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.

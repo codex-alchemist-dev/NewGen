@@ -176,6 +176,31 @@ Gain: more sensors at lower traffic, with no loss of droop or thermal reaction t
 
 V1 change: none. It extends the approved sensing mesh.
 
+## 3a. Derived inputs for P2 and P3 (follow-up, Dec 17)
+
+Labelled DERIVED: built from numbers already in v2-docs or from the coordinator's relay. Nothing here is measured.
+
+Inputs found:
+- Cluster leakage at 04A (`cpu/architecture/sunset-cove/v2-notes.md`, decode-cluster table, coordinator estimate): arrays about 1.4 mW, cluster total about 4 mW.
+- Chip idle budget: "every chip idles below 1 W" (Francis, Dec 16).
+- Druid PPW leakage share 20–30% (coordinator relay). Not in v2-docs; Druid's notes are on its own thread branch.
+- 04A full wake step 30 A (`nodes/04A/ELECTRICAL.md`). 06E Ioff 0.88 pA/µm at 0.25 V, 25 °C (`nodes/06E/ELECTRICAL.md` §3).
+- Missing from every doc: tile rail capacitance, refill energy per bit, and active dynamic energy per frame.
+
+**P3 derived leakage saving per compute tile.** Upper bound: the 1 W idle budget over roughly 20 power domains on X9 gives about 50 mW per domain (DERIVED, loose). Leakage share 20–30% gives P_saved = 10–15 mW per compute tile (DERIVED).
+
+**P3 break-even, table.** t_be = E_cycle / P_saved:
+
+| E_cycle (µJ) | t_be at 10 mW (ms) | t_be at 15 mW (ms) |
+|---|---|---|
+| 10 | 1.0 | 0.7 |
+| 50 | 5.0 | 3.3 |
+| 100 | 10.0 | 6.7 |
+
+E_cycle is the one input still missing. It needs the tile rail capacitance from the node team, plus the cache-refill energy. Until then the gate's threshold is a table, not a number. The earlier example (50 µJ, 20 mW, 2.5 ms) is superseded by this table.
+
+**P2 derived leakage cost of stretching.** A paced frame runs 4.5 ms longer (7.5 ms against 3.0 ms). Extra leakage per cluster is 4 mW × 4.5 ms = 18 µJ per frame. Pacing saves energy only if the dynamic saving per frame is larger than 18 µJ per cluster. The active dynamic energy per frame is missing from the docs, so the break-even is not closed.
+
 ## 4. Overlaps and what this thread does not re-propose
 
 - Memory-bound stall counter: proposed in `cpu/architecture/lunar-eclipse/v2-notes.md` (memory-bound detector, V2 addition to HWTD telemetry). This thread consumes it. Not re-proposed.
@@ -190,5 +215,5 @@ V1 change: none. It extends the approved sensing mesh.
 
 - Wait for rulings on C1–C4 and Q1–Q4.
 - Atom is sized (section 3, P1).
-- Get per-tile leakage and E_cycle from the node sheets so P2 and P3 drop their assumptions. Still open.
+- P2 and P3 now use DERIVED leakage (section 3a). E_cycle (tile rail capacitance and refill energy) and the active dynamic energy per frame are still missing. Ask the node team for the first; measure or model the second.
 - P4's island count is now sized at 108 CPU islands. Add GPU, memory and I/O islands once their gating granularity is fixed.

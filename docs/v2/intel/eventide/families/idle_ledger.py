@@ -26,15 +26,16 @@ def kache_mW(GB, T, keep_MB=None):
     MB = GB*1024*SRAM_FRAC if keep_MB is None else keep_MB
     return MB*sram_uW_per_MB(T)/1e3
 
+# ZAM round 6 (PR 584): <=45 C base floor and stretch incl. 24 h patrol scrub; 85 C kept from r3/r4 (conservative) + hot scrub 0.35 mW on X9, pro rata by stack
 # family: ZAM mW at <=45 C / 85 C (ZAM round 3 s1.6); zs = stretch floor 0.81 mW/stack (ZAM round 4 s4; 85 C = r3 refresh + floor)
 # 2DKR retained part 0.26 mW (2DKR round 13), Kache GB max, cut tiles, Killer count, I/O ports
 fam = {
- "Core 500 (C9)":        dict(zam=(10.6, 11.3), zs=(2.2, 1.3+1.62), kache=12, cut=4, killer=1, ports=4, lpnpu=True),
+ "Core 500 (C9)":        dict(zam=(9.9, 11.3), zs=(1.7, 1.3+1.62+0.09), kache=12, cut=4, killer=1, ports=4, lpnpu=True),
  "Core i500 (I9)":       dict(zam=(0, 0), zs=(0, 0),  kache=12, cut=4, killer=1, ports=4, lpnpu=False),
- "Core Ultra 500 (U7)":  dict(zam=(21.3, 22.5), zs=(4.5, 2.5+3.24), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
- "Core Ultra 500 (U9)":  dict(zam=(31.3, 32.5), zs=(6.1, 2.5+4.86), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
- "Core Xeon 500 (X7)":   dict(zam=(35.0, 40.1), zs=(9.9, 10.1+4.86), kache=12, cut=9, killer=1, ports=4, lpnpu=True),
- "Core Xeon 500 (X9)":   dict(zam=(45.0, 50.1), zs=(11.5, 10.1+6.48), kache=16, cut=13, killer=2, ports=4, lpnpu=True),
+ "Core Ultra 500 (U7)":  dict(zam=(19.8, 22.5), zs=(3.4, 2.5+3.24+0.18), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
+ "Core Ultra 500 (U9)":  dict(zam=(29.6, 32.5), zs=(5.0, 2.5+4.86+0.26), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
+ "Core Xeon 500 (X7)":   dict(zam=(30.1, 40.1), zs=(5.6, 10.1+4.86+0.26), kache=12, cut=9, killer=1, ports=4, lpnpu=True),
+ "Core Xeon 500 (X9)":   dict(zam=(39.9, 50.1), zs=(7.3, 10.1+6.48+0.35), kache=16, cut=13, killer=2, ports=4, lpnpu=True),
  "Atom 500 (A9)":        dict(zam=(0, 0), zs=(0, 0),  kache=0,  cut=4, killer=1, ports=1, lpnpu=True),
  "Atom Ultra 500 (P9 DX)": dict(zam=(0, 0), zs=(0, 0), kache=0, cut=5, killer=2, ports=1, lpnpu=True),
 }

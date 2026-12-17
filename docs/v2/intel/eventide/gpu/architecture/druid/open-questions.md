@@ -125,11 +125,31 @@ Lumen's point holds: shaders ship as DXIL or SPIR-V, and D8 migrates only at com
 - **Expectation:** most of the saving is in V1's whole-XVE gating. Lane-group gating likely adds little in raster.
 - **Measurement:** the lane-mask trace in progress will log both side by side, as idle runs per whole XVE and per 4/8-lane group, on the same proxies. If lane groups add under ~2% static energy over whole-XVE gating, I'll recommend dropping the lane-group part and keeping only the gating-aware issue.
 
+## D2 result: lane-mask trace (proxies, Dec 17)
+Setup, caveats and raw output are in `lane-trace/`. Each traced unit is a 32-lane GPGPU-Sim sub-core, not an XVE. Gating model: a 5-cycle detect window and a 14-cycle break-even (Warped Gates). The table gives the share of lane-cycles that can be gated.
+
+| Proxy | Whole unit (V1-style) | 4-lane groups | 8-lane groups | 4-lane gain over V1 |
+|---|---|---|---|---|
+| pixel (small-draw tails, 1/8 divergent material) | 55.6% | 66.7% | 61.8% | +11.1 pts |
+| bvh (8–47 visits per ray) | 42.9% | 47.0% | 44.6% | +4.2 pts |
+| post (full-screen, packed) | 19.6% | 19.6% | 19.6% | 0 |
+| reduce (shrinking set) | 33.4% | 34.6% | 34.5% | +1.2 pts |
+
+**Reading.**
+- Whole-unit gating, which is V1's, captures most of the opportunity everywhere.
+- Lane groups add nothing on packed full-screen work, and stay under the 2-point bar on reductions.
+- They clear it on divergent traversal (+4.2) and on small-draw tails (+11.1). The pixel figure depends on my assumed draw-size mix (60% of draws under 128 px).
+- 4-lane groups beat 8-lane groups in every case.
+
+**Recommendation (still proposed).**
+- Keep lane-group gating at 4-lane grain, but only for RTU4-heavy and small-draw-heavy work.
+- Have HWTD turn it on per queue from the active-mask counters, so packed work pays no overhead.
+- The real-game draw-size distribution decides the final call. It needs Emerald or Vulkan-Sim, or a capture from real titles; unsized.
+- Gateable lane-cycles scale static energy only.
+
 ## D3 revisited: the boost spike, Sprint Reservoir, CPU-bound frames
-- **Boost to the needed clock, not to peak (policy change).** At a checkpoint the remaining work and time are both known, so HWTD sets f = remaining work ÷ remaining time × (1 + g). Boosting to peak is only the last resort.
-  - With e = 20% at the 50% checkpoint, the needed clock is about 1.4× the target clock, not peak.
-  - Since energy per op scales roughly with V², a proportional boost costs much less than a jump to peak.
-- **Spike size (corrected, Lumen + coordinator, Dec 17):** dynamic power scales with f·V², about f³, so a 1.4× clock boost costs about 2.74× power. "+10 W" holds only from a starting draw of about 6 W (5.7 W × 1.74 ≈ 10 W). From higher starting points, the reach is set by headroom (below), for the rest of one frame (≤ 8 ms at 60 fps). That fits inside the V1 adaptive envelope (D390 3–22 W). Die and package thermal time constants are far longer than one frame, so heat is not the limit. The limits are regulator current, which HWTD already budgets per island in ~10 mA steps, and battery peak current.
+- **Boost to the needed clock, not to peak (policy change).** At a checkpoint the remaining work and time are both known, so HWTD sets the needed clock f = remaining work ÷ remaining time × (1 + g), and boosts to min(needed, headroom reach). A proportional boost costs much less energy than a jump to peak.
+- **Spike size (corrected, Lumen + coordinator, Dec 17):** the spike is bounded by the envelope's remaining headroom for the rest of one frame (≤ 8 ms at 60 fps); see the corrected policy below. That fits inside the V1 adaptive envelope (D390 3–22 W). Die and package thermal time constants are far longer than one frame, so heat is not the limit. The limits are regulator current, which HWTD already budgets per island in ~10 mA steps, and battery peak current.
 - **Boost cap (coordinator correction, Dec 17).** The boost is capped at the envelope's remaining headroom: the part's current power limit (HWTD/AFFINITY) minus present draw. "+10 W stays inside 3–22 W" holds only if Druid starts below about 12 W. If there is no headroom, the frame is taken as late (flip metering presents it on the next slot or VRR stretches it), and the guard band adapts upward (e₉₉ +5 points).
 - **Sprint Reservoir style buffering:** not needed for one-frame spikes, since the package's own heat capacity absorbs them. It would matter only for repeated misses over seconds, which the adaptive guard band prevents. No PCM for Druid (agreed by the coordinator, Dec 17; still proposed to Francis).
 - **CPU-bound frames:** if the CPU submits late, the GPU's window shrinks. HWTD schedules the CPU cores too, so it sees which side is late and raises the clock of the late side. A late submit raises the CPU core's clock rather than over-clocking Druid to recover. Only HWTD can do this, because it owns both.
@@ -137,10 +157,19 @@ Lumen's point holds: shaders ship as DXIL or SPIR-V, and D8 migrates only at com
 
 ## D3 default policy, corrected (Lumen, checked and accepted by the coordinator, Dec 17)
 - **Boost reach comes from envelope headroom, not peak clock.** Because P ∝ f³, r = (P_cap / P_now)^(1/3), computed live by HWTD from the current power cap and present draw.
-- **Example:** from 12 W under the D390's 22 W cap, r = (22/12)^(1/3) ≈ 1.22. At e = 20%, g ≥ 1 − 1/(0.5 + 0.7/1.22) ≈ 6.9%.
-- **Default:** g = max(3%, 1 − 1/(0.5 + (e₉₉ + 0.5)/r)), with r computed live from headroom and also capped by the part's V1 peak clock. e₉₉ starts at 20% and adapts as above. The second checkpoint at 25% applies when r < 1.25.
+- **Example (superseded by the next section's static-power correction):** from 12 W under the D390's 22 W cap, r = (22/12)^(1/3) ≈ 1.22. At e = 20%, g ≥ 1 − 1/(0.5 + 0.7/1.22) ≈ 6.9%.
+- **Default:** g = max(3%, 1 − 1/(0.5 + (e₉₉ + 0.5)/r)), with r computed live from headroom (V/f-curve model, next section) and also capped by the part's V1 peak clock. e₉₉ starts at 20% and adapts as above. The second checkpoint at 25% applies when r < 1.25.
 - **No headroom (r ≈ 1):** the frame is taken as late and the guard band adapts.
 - This supersedes the r column in the first guard-band table, which assumed r was set by peak clock.
+
+
+## D3 policy, second correction (Lumen, checked and accepted by the coordinator, Dec 17)
+- **Boost = min(needed clock, headroom reach).** Any shortfall goes to the late-frame path, and the guard band adapts.
+- **r is modelled from the part's real V/f curve, not a fixed cube.** Only dynamic power scales with clock; leakage does not.
+  - Example: at 12 W with ~25% static (3 W), the dynamic part is ~9 W, so on the cube law r ≈ ((22 − 3)/9)^(1/3) ≈ 1.28.
+  - Near Vmin, V is flat and P ∝ f. There r can reach ~1.8 (coordinator's working figure). The bound with V fully flat is (22 − 3)/9 ≈ 2.1.
+- HWTD reads the V/f point and the static share live from the Island Sense Mesh and regulator telemetry.
+- The guard-band formula is unchanged; only r's source changes. The static share and V/f curve for Druid on 06E are unsized.
 
 ## D5 revisited: refit cost and node traffic without the 16 MB L2
 **Refit of ~1M dynamic triangles per frame at D390 (mine):**

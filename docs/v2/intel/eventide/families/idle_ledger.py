@@ -33,25 +33,27 @@ fam = {
  "Core i500 (I9)":       dict(zam=(0, 0), zs=(0, 0),  kache=12, cut=4, killer=1, ports=4, lpnpu=False),
  "Core Ultra 500 (U7)":  dict(zam=(21.3, 22.5), zs=(4.5, 2.5+3.24), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
  "Core Ultra 500 (U9)":  dict(zam=(31.3, 32.5), zs=(6.1, 2.5+4.86), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
- "Core Xeon 500 (X7)":   dict(zam=(35.0, 40.1), zs=(9.9, 10.1+4.86), kache=16, cut=9, killer=1, ports=4, lpnpu=True),
+ "Core Xeon 500 (X7)":   dict(zam=(35.0, 40.1), zs=(9.9, 10.1+4.86), kache=12, cut=9, killer=1, ports=4, lpnpu=True),
  "Core Xeon 500 (X9)":   dict(zam=(45.0, 50.1), zs=(11.5, 10.1+6.48), kache=16, cut=13, killer=2, ports=4, lpnpu=True),
  "Atom 500 (A9)":        dict(zam=(0, 0), zs=(0, 0),  kache=0,  cut=4, killer=1, ports=1, lpnpu=True),
  "Atom Ultra 500 (P9 DX)": dict(zam=(0, 0), zs=(0, 0), kache=0, cut=5, killer=2, ports=1, lpnpu=True),
 }
+RET_A = 19       # Kache RETENTION.md option A: 0.30 V rail + reverse back gate, about 19x lower
+# LPNPU Sentinel 22 uW typical / 60 uW hot; SONAR compute 0.3 uW, the S1 front end (<=5 mW) is the real cost (lpnpu/SENTINEL.md)
 HWTD_ROOT = 3.0   # ASSUMPTION mid of 1-10 mW range
 def now(f, T):
     d = dict(PSM=15, Killer=25*f["killer"], IO=10*f["ports"],
-             LPNPU=5 if f["lpnpu"] else 0, SONAR=(10+5)*f["killer"] if f["lpnpu"] else 5,
+             LPNPU=(0.022 if T < 85 else 0.06) if f["lpnpu"] else 0, SONAR=5.0003*f["killer"] if f["lpnpu"] else 5,
              GNA=1, Audio=1.8, KR2D=0.26, Display=0.5, HWTD=HWTD_ROOT,
              CutTiles=(1.7 if T >= 85 else 1.0)*f["cut"],
              Kache=kache_mW(f["kache"], T), ZAM=f["zam"][0 if T < 85 else 1])
     return d
 def stretch(f, T):
     d = dict(PSM=6, Killer=8*f["killer"], IO=1,
-             LPNPU=5 if f["lpnpu"] else 0, SONAR=4*f["killer"] if f["lpnpu"] else 1,
+             LPNPU=(0.022 if T < 85 else 0.06) if f["lpnpu"] else 0, SONAR=4*f["killer"] if f["lpnpu"] else 1,
              GNA=0.1, Audio=1.8, KR2D=0.26, Display=0.01, HWTD=HWTD_ROOT,
              CutTiles=0.2*f["cut"],
-             Kache=kache_mW(f["kache"], T, keep_MB=64 if f["kache"] else 0), ZAM=f["zs"][0 if T < 85 else 1])
+             Kache=kache_mW(f["kache"], T, keep_MB=64 if f["kache"] else 0)/RET_A, ZAM=f["zs"][0 if T < 85 else 1])
     return d
 print()
 print(f"{'family':26s} {'now40':>7s} {'now85':>7s} {'str40':>7s} {'str85':>7s}  (mW)")

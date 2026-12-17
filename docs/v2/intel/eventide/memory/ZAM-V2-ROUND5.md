@@ -1,5 +1,9 @@
 # ZAM memory tile V2: round 5, the refresh figure traced, and active-mode figures (PROPOSED)
 
+> **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
+> - §1.4 per-family idle excludes patrol scrub. With scrub (round 6 §4) X9 is 7.3 mW. The 85 °C figures are in round 7 §3, conditional per round 8.
+> - §4's 70% In-Stack Decode bank-time cap does not bind: decode is power-bound (~a quarter of internal bank time).
+
 Status: PROPOSED. Docs only. Nothing here is decided. Francis decides.
 The coordinator accepted round 4's 0.81 mW per stack stretch floor. This round (1) traces the decided 0.161 W per stack and proposes a corrected figure beside it, for Francis, and (2) adds active-mode figures beyond pJ/bit: latency per access class, row-hit behaviour under Z1 and Z5, and QoS between GPU, NPU and 2DKR.
 

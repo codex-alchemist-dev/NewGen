@@ -1,5 +1,10 @@
 # ZAM memory tile V2: round 6, reliability and security at the stack level (PROPOSED)
 
+> **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
+> - §1.2 cell-type flag is resolved: ZAM is 1T1C (round 7 §1, round 8).
+> - §1.3 H1 Hammer Counters are superseded by the Hammer Shield (round 7 §2, 0% performance).
+> - §3's 'stretch ~0.25 pJ/bit with TME-MK' assumes compression first. For In-Stack Decode (INT4 weights barely compress), the stretch is 0.21 + 0.08 = 0.29 pJ/bit.
+
 Status: PROPOSED. Docs only. Nothing here is decided. Francis decides.
 Covers row-hammer with Z5 near rows, ECC beyond SEC-DED for the decided 30-year life, and TME-MK at line rate. Section 0 is the hand-off of the per-family idle figures to the hub roll-up.
 

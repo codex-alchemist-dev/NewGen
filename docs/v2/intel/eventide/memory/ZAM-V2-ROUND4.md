@@ -1,5 +1,8 @@
 # ZAM memory tile V2: round 4, taking the idle floor apart (PROPOSED)
 
+> **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
+> - §4 idle totals use the decided 0.161 W refresh basis. They are superseded by round 5 §1.4 (corrected basis) and round 6 §4 (scrub added). The floor figures in §2–§3 stand.
+
 Status: PROPOSED. Docs only. Nothing here is decided. Francis decides.
 Builds on `ZAM-V2-ROUND3.md` (accepted by the coordinator: sourced retention bins and the 640 ms baseline). The ≤5 mW per stack periphery floor now sets the idle total on every family. This round breaks it into parts, sources the starting point, and gives a stretch of ≤1 mW per stack with what must come true.
 

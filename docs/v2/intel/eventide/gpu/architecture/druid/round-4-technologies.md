@@ -23,7 +23,7 @@ Round 3 showed leakage is under 1% at the operating point (round-3-figures.md §
 The 06E node carries a resonant clock mesh, with a 9–16% recovery figure estimated at 0.30 V (LOW-VOLTAGE-0.2V.md says it needs a re-run at 0.2 V). It is not in any Druid PPW chain so far. I keep it as a **reserve, not counted**, until the node thread re-runs it at Druid's 262 mV.
 
 ## PPW chain with D17 and D18 (worst title)
-Round 3: 3.77×. With D17 and D18 at ×1.07: **~4.0× B390, ~108 fps in Cyberpunk 2077 1080p Ultra at 22 W, +40% over the 5060 Laptop-class target.** The proposed headline stays where the coordinator set it (lead ~3.8×, conservative 3.4×). Moving it to ~4.0× is the coordinator's call, once D17/D18 are reviewed.
+Round 3: 3.77×. With D17 and D18 at ×1.07: **~4.0× B390, ~108 fps in Cyberpunk 2077 1080p Ultra at 22 W, +40% over the 5060 Laptop-class target.** **Headline (coordinator, Dec 17, per Francis's "best and most over-engineered"):** lead with **about 4.0× B390 performance per watt (worst title, +40% over the 5060 Laptop-class target)**, and keep **about 3.4×** as the conservative line. This supersedes round 3's ~3.8× lead.
 
 ## Figures for the pages (D390 V2, all estimates)
 
@@ -42,5 +42,5 @@ Round 3: 3.77×. With D17 and D18 at ×1.07: **~4.0× B390, ~108 fps in Cyberpun
 | Wake from power-cut | ~104 ns warm, ~1.6 µs deep, ~0.5 µJ | round 3 §5 |
 | Power-cut residual | 3.7 mW warm, 1.7 mW deep (85 °C) | round 3 §5 |
 | Cyberpunk 2077 1080p Ultra | 19.6 fps at 3 W, 52 at 8 W, 82 at 15 W, 98 at 22 W | round 3 §8, before D17/D18 |
-| PPW vs B390 | ~3.8× lead, ~3.4× conservative (~4.0× with D17/D18) | rounds 3 and 4 |
+| PPW vs B390 | ~4.0× lead (worst title), ~3.4× conservative | round 4 headline |
 | Power range | 3–22 W | V1 |

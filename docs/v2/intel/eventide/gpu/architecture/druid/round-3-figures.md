@@ -107,7 +107,7 @@ Default per HWTD: warm-cut for 2D-only stretches. Deep-cut only after the 2D Kan
 
 **Result: ~3.77× B390 on the worst title, +31% over the 5060 Laptop-class target** (round 2: 3.40×, +18%). With a plain low-voltage buck instead of D14 it would be 2.91×, +1%.
 
-**Headline (coordinator, per Francis's "best and most over-engineered"):** lead with **about 3.8× B390 performance per watt, 5060 Laptop-class at 22 W with 31% to spare on the hardest title**. Keep **about 3.4×** as the conservative line. The lead figure depends on §8 holding, and it does under the policy there.
+**Headline (coordinator, per Francis's "best and most over-engineered"):** lead with **about 3.8× B390 performance per watt, 5060 Laptop-class at 22 W with 31% to spare on the hardest title**. Keep **about 3.4×** as the conservative line. *(Superseded in round 4: the lead is now ~4.0×, see round-4-technologies.md.)* The lead figure depends on §8 holding, and it does under the policy there.
 
 ## 8. D14 against HWTD power-cut and DVFS
 

@@ -23,6 +23,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 | K10 S-Master Drive | Detail that makes V1's "No External Codec" and analog specs true | No |
 | K11 Full object counts | Improvement on V1's Atmos/DTS:X numbers | No |
 | K12 Audio clock master | Improvement on V1's "shortest distance" and jitter protection | No |
+| K13 Tiefton Live | Improvement: answers V1's stale-bake debt in Tiefton's own form | No |
 
 ---
 
@@ -40,6 +41,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 - **Precedent.** Linux SCHED_DEADLINE (EDF); PipeWire's graph scheduling by quantum; deadline-driven DVFS in phone audio DSPs.
 - **Cost.** HWTD logic only. Fine clock and voltage steps need Q7 (micro-steps on 14A-E).
 - **Must come true.** Per-job cycle estimates good enough that the guard band stays small.
+- **Coordinator ruling (Dec 17).** Nodes are locked: K2 does not propose any 14A-E electrical change. It uses whatever clock and voltage steps 14A-E already has; extending the 04A/06E micro-steps is a Francis question (Q7, in his report).
 
 ## K3. Micro-block raw path
 - **What.** The raw path (mixer → Hallraum) runs in small blocks (8–32 samples) or per sample, separate from the 128-sample SoRT block. Monitoring, music production and system sounds get sub-millisecond mixer latency; the ray-traced path keeps its 2.67 ms contract.
@@ -47,9 +49,10 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 - **Precedent.** RME TotalMix FX hardware mixer; Universal Audio Apollo console DSP (low single-digit ms round trip with plug-ins); Cirrus/TI codecs with per-sample DSP sidetone paths.
 - **Cost.** Scheduling overhead per small block on the Klang Cores; no new hardware.
 - **Must come true.** Hallraum's 1.9 ms stage also supports a low-latency profile, or the raw total stays near 2.9 ms (Q11).
+- **Coordinator ruling (Dec 17).** v1-conflicts #12 is only consistent if this micro-block path exists. K3 and conflict #12 stand or fall together.
 
 ## K4. Zero-delay partitioned convolution units
-- **What.** V1's "convolution engines" are built as fixed-function partitioned-convolution units: a short direct-form head for the first samples and FFT-based partitions of growing size for the tail. Long impulse responses (seconds of real-room reverb, full-length measured IRs, SoRT's assembled IRs) run with no added input-to-output delay.
+- **What.** V1's "convolution engines" are built as fixed-function partitioned-convolution units: a direct FIR head of 64–128 taps per channel, then uniform partitions, then non-uniform partitions of growing size for the tail (Gardner 1995; coordinator-checked Dec 17). Long impulse responses (seconds of real-room reverb, full-length measured IRs, SoRT's assembled IRs) run with no added input-to-output delay.
 - **V1 check.** V1 names "FDN and convolution engines" and a "2,048-tap staging buffer" (SoRT IRA) but not the method or maximum IR length. New detail.
 - **Precedent.** Gardner, "Efficient convolution without input-output delay" (JAES 1995); non-uniform partitioned convolution used in convolution reverbs (Altiverb, Waves IR) and game engines.
 - **Cost.** A 2-second IR at 48 kHz is 96,000 taps: about 4.6 GMAC/s per channel direct, versus tens of MFLOP/s partitioned (estimate). FFT datapath plus partition memory streamed from ZAM. Estimate 0.5–1 mm² for a unit.
@@ -91,11 +94,11 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 - **Must come true.** Haptic actuators on the platform; an AcoustX or Sonica call for haptic content.
 
 ## K10. S-Master Drive: a quiet, fully digital analog stage
-- **What.** The output stage that makes "No External Codec" true. Klangkerne generates a closed-loop, noise-shaped PWM stream and drives the headphone and line outputs through a full-digital amplifier, in the Sony S-Master lineage. The stage sits in an isolated corner of the base die: its own regulator, its own low-jitter audio clock, guard rings and deep-trench isolation, backside power for a quiet rail. The 200 mW at 32 Ω figure is met on the balanced output (bridge-tied load, so a 1.8 V-class rail gives about 3.6 V peak across the load); single-ended outputs deliver less. A 4.4 mm balanced connector (Sony Pentaconn) fits the lineage.
+- **What.** The output stage that makes "No External Codec" true. Klangkerne generates a closed-loop, noise-shaped PWM stream and drives the headphone and line outputs through a full-digital amplifier, in the Sony S-Master lineage. The stage sits in an isolated corner of the base die: its own regulator, its own low-jitter audio clock, guard rings and deep-trench isolation, backside power for a quiet rail. The output stage runs from a charge pump or boost rail of about 4 V; 200 mW into 32 Ω needs about 3.58 V peak (coordinator check: a bridge-tied load from a 1.8 V rail gives only 1.8² ÷ (2 × 32) ≈ 50 mW). A balanced 4.4 mm output (Sony Pentaconn) fits the lineage. The >125 dB figure from a logic tile is a stretch, stated as an estimate.
 - **V1 check.** V1 states "analog output on one tile", "No External Codec", ">125 dB", "200mW @ 32Ω", "<100Ω". It does not say how. v1-conflicts #13 and #14 explain why this needs a stated route.
 - **Precedent.** Sony S-Master HX full-digital amplifier in Walkman players; ESS and Cirrus DACs with class-G/H headphone stages; bridge-tied loads in balanced portable players; 14A-E accepted items G2 (Omni MIM), G3 (quiet rail via backside power), G4 (high-Vt analog set).
-- **Cost.** Estimate 1–2 mm² for modulator, output devices and isolation. Needs 1.8 V-capable devices on 14A-E, which Intel has not published (tech roster: proposal space).
-- **Must come true.** 14A-E offers 1.8 V-tolerant output devices, or a stacked-device output stage; measured dynamic range beside active digital logic reaches 125 dB. If not, the fallback is an external amplifier, which would weaken "No External Codec" (Q8).
+- **Cost.** Estimate 1–2 mm² for modulator, charge pump, output devices and isolation (estimate).
+- **Must come true.** Output devices that tolerate the ~4 V rail (stacked devices or a high-voltage option). No 14A-E electrical change is proposed here, since the nodes are locked; whether 14A-E has such devices is for Francis's report. Fallback: an external amplifier (Q8), which would weaken "No External Codec".
 
 ## K11. Atmos to the full object count
 - **What.** The hardware Atmos and DTS:X renderers take the full object counts of the cinema formats (Dolby Atmos cinema: up to 128 audio tracks), not V1's "up to 32 discrete audio objects" for DTS:X and "up to 7.1.4" for Atmos. Rendering targets any speaker layout, headphones (through Hallraum) and the K7 speaker path.
@@ -112,6 +115,14 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 - **Must come true.** The client tiles accept the time stamps; the Wi-Fi link meets its latency (overnight XB6 keeps sub-2 ms as uncertain: shipping Wi-Fi audio is about 42 ms).
 
 ---
+
+## K13. Tiefton Live: event-driven modal re-solve
+- **What.** When geometry changes (a door opens, a wall breaks), Klangkerne re-solves the affected zone's low modes on the Klang Cores and swaps the new frequencies, Q and gains into Tiefton's resonator bank, cross-faded over a block. Cheaper tier: bake a few discrete states per zone (door open / closed) and interpolate. SoRT parked its live wave solver; this keeps Tiefton's modal form and answers V1's own debt ("Fully dynamic geometry … inherits stale acoustic proxies until the next bake").
+- **V1 check.** V1 Tiefton is a bake ("About four seconds of bake per zone"). Runtime updates are new. Purpose check: improves Tiefton, does not change it.
+- **Sizing (estimate, for coordinator check).** 100 m³ room, 200 Hz top, mesh spacing λ/6 ≈ 0.29 m → about 4,200 nodes. A Lanczos solve for 48 modes: about 100 iterations of a sparse mat-vec (~0.1 MFLOP each) plus re-orthogonalisation (~40 MFLOP) ≈ 50 MFLOP, a few ms on one DSP core. Run on events, not per block. Compare SoRT's live wave solver at about 38 M cell updates per simulated second, continuously.
+- **Precedent.** Lanczos eigen-solvers in FEM modal analysis; Microsoft Project Acoustics (baked wave simulation); modal room models in game audio.
+- **Cost.** Klang Core time on geometry events; mesh data streamed from ZAM or Kache.
+- **Must come true.** SoRT or the game reports geometry-change events (shared with SoRT's dynamic-proxy work); a coarse mesh gives modes close enough to the full bake.
 
 ## Considered, not proposed
 - **Moving the Klang Cores to 06E.** 06E is the efficiency node and the DSP is always-on, but Klangkerne's 14A-E assignment is part of the approved node assignments; raised as Q10 instead of proposed.

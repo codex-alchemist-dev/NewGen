@@ -16,7 +16,7 @@ Found while reading V1 (Dec 17 2026). Each item quotes both sides. These are not
 
 3. **API and OS names.**
    - Tile page: "Sonica™ Hardware-Direct API", "Alloy OS".
-   - Hub: "Intel × B&O Sound API", "the Eventide OS".
+   - Hub: "Intel × B&O Sound API", "the Eventide OS". (Also raised by the SoRT thread.)
 
 4. **Where GNA sits.**
    - Generator and lithography row: GNA is its own 14A-E tile.
@@ -38,6 +38,8 @@ Found while reading V1 (Dec 17 2026). Each item quotes both sides. These are not
 10. **Headphone product nodes.** wH105: "Klangkerne™ Perf DSP node Intel 04A Efficiency node Intel 06E". The tile is "Intel 14A-E". This reads as a separate in-headphone Klangkerne variant; V1 does not say so.
 
 11. **Hallraum profile handshake.** "handshaken over the OPPO networking tile's BT/USB negotiiation" (spelling as on the page). USB negotiation runs on the I/O tile, BT on Killer S1 (Intel × OPPO).
+
+18. **Profiles "from ZAM" on parts without ZAM** (raised by the SoRT thread). Hallraum: "loaded from ZAM in under 0.2 ms". SKU model: Core i500 has no ZAM ("Core i500 uses classic DDR, no ZAM"). On i500 the profile comes from DDR, and the 0.2 ms figure is unchecked there.
 
 ## B. V1 against arithmetic or real-world facts
 

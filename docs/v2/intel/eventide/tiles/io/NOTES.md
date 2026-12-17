@@ -94,5 +94,26 @@ Francis's repairability route (Dec 16) names service-replaceable edge tiles. The
 
 No cards go to Francis from this thread.
 
+### IO-7. Direct input path to 2D Kanvas (PROPOSED, V2 detail, not a V1 point change)
+Requested by the 2DKR thread: keyboard, mouse and pen input reach 2DKR within 0.1 ms. V1 states "<100 μs" only for display tunnels (Tier 1). This extends the same budget to input, as a V2 detail.
+
+Latency breakdown (EST unless marked):
+| Stage | Budget | Basis |
+|---|---|---|
+| Device to IO tile ingress | ≤125 µs | USB 2.0 high-speed microframe is 125 µs (CALC from USB spec). A full-speed HID poll is 1 ms, so it cannot meet 0.1 ms. |
+| Tile arbitration (Need Technologies v2) | ≤0.1 µs | IO-2 decision figure (CALC) |
+| Tunnel framing and PHY | ≤5 µs | EST for a TB6/USB4 tunnel hop |
+| On-package hop to 2DKR | ≤1 µs | UCIe D2D is under 2 ns (public UCIe bound), so the optical path adds fixed overhead only (see FOveros 2.0 notes) |
+| 2DKR ingest and composition | ≤20 µs | EST |
+
+Result: the sum is about 150 µs when the device arrives on a 125 µs microframe. The 0.1 ms budget is therefore NOT met by a polled USB path.
+
+Options (PROPOSED, for round 2):
+- A. Interrupt-driven input: a device raises a doorbell and the IO tile reads the packet at once. Removes the 125 µs wait. EST total ≤30 µs.
+- B. Direct pen and touch input over SPI or I2C into the IO tile GPIO. EST total ≤40 µs.
+- C. Keep polled USB HID. Meets 0.1 ms only if the host polls every 125 µs AND the tunnel framing is within 0 µs. Not feasible as stated.
+
+Open: which devices carry the 0.1 ms requirement, and whether 2DKR needs it for keyboard as well as pen. Needs Francis (the 2DKR requirement and any new input path).
+
 ## 4. Francis morning list (coordinator ruling, Dec 17)
-Conflicts 1, 2, 3, 5, 6, 10, 11, 12 and questions a, b, c, e, f, g go on Francis's morning list. Not settled in this thread.
+Conflicts 1, 2, 3, 5, 6, 10, 11, 12 and questions a, b, c, e, f, g go on Francis's morning list. IO-7 (2DKR input) is added for round 2. Not settled in this thread.

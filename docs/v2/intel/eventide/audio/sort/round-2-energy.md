@@ -108,3 +108,34 @@ Case E needs 210 mW ÷ 26 pJ ≈ **8.1–8.2 G steps/s** per die. V1's "22 steps
 3. Box testers on 8-bit quantized boxes stay conservative (no missed hits); the HPG 2016 method shows this is possible.
 
 **Node check (Dec 17).** V1 puts the SoRT die on **Intel 04A** in every place it names a node: the Klangkerne page ("7.2 mm² SoRT die · Intel 04A"), the Sonoral badge ("Intel 04A · 7.2 mm²"), `tile-catalog.js` (`node: "Intel 04A"`) and the SKU generator ("Process Node: Intel 04A"). The Klangkerne base die is 14A-E. So §7's 04A voltage floor (0.25 V, Vmin Ladder 0.25/0.30/0.35 V) and density (85× logic, 12.3× SRAM vs Intel 22 nm) are the right ones. No change.
+
+## 8. Exact figures for the Kache route and for Atom (`tools/kache_route.py`, output in `tools/kache_route.out`)
+
+Inputs: Kache Kore at 0.4 pJ/bit (coordinator figure), 80 B compressed BVH8 node, 6 pJ quantized-box logic, per-core L0 at 0.02 pJ/bit, 210 mW TE per die, 42 steps per ray-path. All estimates.
+
+**Does a 32 KB per-core L0 count against "One cache. One exception."?** Yes. V1: "SoRT owns almost no memory ... The design duplicates nothing — except one 8 KB table, on purpose" and "The Material Coefficient LUT is the single deliberately local structure ... nothing else made that case." An L0 holds copies of BLAS nodes that also live in bLLC, so it duplicates data. It is a cache, not traversal-register state. (Ray stacks and the IRA's 2,048-tap staging buffer are working state, which V1 does not count.) So the L0, like S5, is a Francis call.
+
+| Route | pJ/step | Steps/s per die | Ray-paths per block per die | × V1 |
+|---|---|---|---|---|
+| **1. Kache only, no L0** (keeps "One cache. One exception.") | **262** (256 fetch + 6 logic) | 0.80 G | 50,900 | **8.3×** (confirmed) |
+| 2a. L0 32 KB at 80% hit + Kache, one V1-rate pipeline | 67 | 2.44 G (logic cap) | 155,000 | **25×** |
+| 2b. Same, 32 slow lanes (S4) | 67 | 3.11 G | 198,000 | **32×** |
+| (Round 2 case E: S5 4 MB + L0 + sorting, 32 lanes) | 26 | 8.2 G | 522,000 | ~85× |
+
+**Logic cap:** every figure above ~25× relies on S4's 32 slow lanes. One V1-rate pipeline stops at 2.44 G steps/s, which is ~25×.
+
+### Atom (no Kache Kore; BLAS in LPDDR at ~4 pJ/bit)
+
+| Atom option | pJ/step | Ray-paths per block per die | × V1 | Added area per die |
+|---|---|---|---|---|
+| 3a. As V1 (nothing local) | 2,566 | 5,200 | **0.8×** (worse than V1's stated rate) | — |
+| Proxy simplification alone (1,000:1 instead of 250:1) | ~2,566 | ~5,200–6,500 | ~0.8–1.0× (still memory-bound; fewer steps per path, estimate) | — |
+| **3b. 1 MB node store, Atom only, 95% hit** | 152 | 87,600 | **14×** | ~0.10 mm² |
+| **3c. 1 MB store + 1,000:1 proxy (4× smaller, 98% hit), 1 pipeline** | 76 | 155,000 | **25×** (logic cap) | ~0.10 mm² |
+| 3c′. Same with 2 lanes | 76 | 175,000 | 28× | ~0.10 mm² + one lane |
+
+Sizing: one room's 8,400-triangle proxy is about 1,200 compressed nodes (~96 KB) plus about 300 KB of quantized triangles, so 1 MB holds the listener's room and its neighbours (3b). With a 4× coarser proxy, it holds about 4× more (3c). 1 MB of 04A SRAM is ≈0.063 mm² of cells, ~0.10 mm² with periphery.
+
+The Atom store is also a local cache, so it breaks "One cache. One exception." on Atom too. It belongs in Francis's report with the others.
+
+Must come true for Atom: a 1,000:1 acoustic proxy sounds acceptable (V1 already uses 250:1), and the 95/98% hit rates hold. Both need the same locality trace as case E.

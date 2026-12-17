@@ -302,3 +302,66 @@ for Tc in (25, 60, 85):
     for Ea in (0.8, 1.0):
         t = 0.5*Qlsb/I_at(Tc, Ea, 1e-22)
         print("  trigger %d C Ea %.1f: 0.5 LSB on 100x tail at %.2e s -> refresh every %.0f s" % (Tc, Ea, t, min(1000, t)))
+
+# =====================================================================
+# Round 7: D40 fences x Quick Scan link modes (new-pages PR 578),
+# D38 map storage + yearly update energy, HDR small-window peak path.
+# PROPOSED.
+# =====================================================================
+print("\n=== ROUND 7 ===")
+LANE = 64e9                                   # PCIe 6.0 lane rate (V1 x16x3)
+BANDS = 9600//75                              # zone-locked bands per frame (D18)
+PANEL_BAND = 1/1200/BANDS                     # panel row-band time at 1200 Hz
+print("bands per frame %d ; panel band time %.2f us" % (BANDS, PANEL_BAND*1e6))
+for W in (16384, 15360):
+    print("16K width %d, PCIe 6.0:" % W)
+    for mode, bits, ratio in (("96-bit raw", 96, 1.0), ("iDP-Pack 60-bit lossless", 60, 1.0),
+                              ("iDP-Pack + coding 3.7:1", 60, 3.7)):
+        fb = W*9600*bits/ratio
+        for lanes in (48, 16):
+            t = max(fb/(lanes*LANE), 1/1200)
+            slot = t/BANDS
+            print("  %-26s x%-2d frame %.2f Gbit scan %.3f ms band slot %.2f us max full-frame %4.0f fps"
+                  % (mode, lanes, fb/1e9, t*1e3, slot*1e6, 1/t))
+blk = 64*75*96
+print("D25 insert during Quick Scan: block link time %.2f us + panel band %.2f us = %.2f us added to the scan"
+      % (blk/(48*LANE)*1e6, PANEL_BAND*1e6, (blk/(48*LANE)+PANEL_BAND)*1e6))
+print("fence compares per scan: %d bands x 16 planes = %d" % (BANDS, BANDS*16))
+
+# --- D38 storage and update energy per year (estimates marked) ------
+gain = 32768*6*2; cnt = 8192*2*4
+print("D38 gain map %.0f KB, counters %.0f KB" % (gain/1024, cnt/1024))
+DRAM = 5e-12; SRAM = 0.1e-12                 # J/bit, estimates
+NOR = 0.7e-6                                  # J/byte program+erase, typical SPI NOR datasheet class (estimate)
+blk_px = 64*75*12
+print("lazy fetch: 12 B gains per block vs %.1f KB pixels = %.3f%% ; one block %.2f nJ ; full map %.1f uJ"
+      % (blk_px/1024, 12/blk_px*100, 12*8*DRAM*1e9, gain*8*DRAM*1e6))
+on_s = 8*3600*365
+upd = cnt*8*2*SRAM*1200
+print("counters worst case (all zones, every frame at 1200 Hz): %.0f uW -> %.2f J/yr at 8 h/day" % (upd*1e6, upd*on_s))
+ck = cnt*NOR
+for per_day in (8+10,):
+    print("counter checkpoint to panel NOR: %.0f mJ each ; %d/day -> %.0f J/yr = %.0f mWh/yr"
+          % (ck*1e3, per_day, ck*per_day*365, ck*per_day*365/3.6))
+    w30 = per_day*365*30
+    print("  30-yr writes %d ; over 8 rotating slots %d per slot (NOR 100k endurance)" % (w30, w30//8))
+rec = gain*8*3*DRAM
+print("gain recompute daily in DRAM: %.0f uJ -> %.1f mJ/yr" % (rec*1e6, rec*365*1e3))
+retain = (gain+cnt)*8*10e-12
+print("for contrast, keeping both maps in retention SRAM at 10 pW/bit: %.0f uW (vs panel Deep 41 uW)" % (retain*1e6))
+
+# --- HDR small-window peak (XCD-LED V1: 18 in, 16:10, 10K sustain, 21K peak) --
+d = 18*0.0254; w = d*16/math.hypot(16,10); h = d*10/math.hypot(16,10); A = w*h
+print("XCD-LED 18in 16:10: %.1f x %.1f cm, %.4f m2 ; zone %.1f mm2" % (w*100, h*100, A, A/8192*1e6))
+for frac in (0.01, 0.02, 0.10):
+    lm = math.pi*4000*A*frac
+    print("  4,000 nit %2.0f%% window: %4.0f zones, %.0f lm -> %.2f-%.2f W panel light at 80-30 lm/W (estimate)"
+          % (frac*100, 8192*frac, lm, lm/80, lm/30))
+bg = math.pi*200*A*0.9
+print("  rest at 200 nit (90%%): %.0f lm -> %.2f-%.2f W" % (bg, bg/80, bg/30))
+print("hint traffic worst 32 KB x 1200 Hz = %.0f Mbps -> %.2f mW at 4 pJ/bit" % (32768*8*1200/1e6, 32768*8*1200*4e-12*1e3))
+print("hint lead: zone row 150 lines = 2 bands = %.2f us at 1200 Hz" % (2*PANEL_BAND*1e6))
+print("block-max sideband: 32,768 x 16b = %.0f KB per full plane" % (32768*2/1024))
+print("pulse 25%% at 4,000 nit average needs %d nit instantaneous (tandem above 10K, V1)" % (4000*4))
+upd10 = cnt*8*2*SRAM*10
+print("counters at 10 Hz accumulation (hint engine averages each zone over 100 ms): %.2f uW -> %.1f J/yr" % (upd10*1e6, upd10*on_s))

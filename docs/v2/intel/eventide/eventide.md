@@ -76,6 +76,7 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
 - [Atom Ultra 500](families/atom-ultra-500.md)
 - [Round 2 roll-up across families](families/ROUND-2-ROLLUP.md)
 - [Round 3 idle ledger and ≤0.1 W stretch](families/IDLE-LEDGER.md)
+- [Round 4 active-use ledger: browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md)
 
 ## Round 2: hub-level figures from the tile V2 rounds (PROPOSED)
 
@@ -86,7 +87,7 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
   - MFX: AV1 8K120 decode at 1.0 W.
   - LPNPU: listening and presence for under 50 mW.
   - SoRT: about 85× V1's acoustic rays at V1's power.
-- **Idle (round 3, [IDLE-LEDGER.md](families/IDLE-LEDGER.md)):** with Display at 0 Hz, today's tile figures give 63–189 mW at 40 °C (Atom 500 to X9). At 85 °C X9 is about 210 mW with Kache on the accepted retention ladder (667 mW if Kache were left at its park rail), all well inside Francis's 1 W rule. The proposed ≤0.1 W stretch reaches 19–48 mW at 40 °C on every family (X9 53 mW at 85 °C, about 71 mW in the first ~1.8 s of an idle before Kache's ladder reaches step 2), with every V1 always-on feature kept. `[this doc · A, built from tagged tile figures]`
+- **Idle (round 3, [IDLE-LEDGER.md](families/IDLE-LEDGER.md)):** with Display at 0 Hz, today's tile figures give 63–184 mW at 40 °C (Atom 500 to X9). At 85 °C X9 is about 210 mW with Kache on the accepted retention ladder (667 mW if Kache were left at its park rail), all well inside Francis's 1 W rule. The proposed ≤0.1 W stretch reaches 19–43 mW at 40 °C on every family (X9 53 mW at 85 °C, about 71 mW in the first ~1.8 s of an idle before Kache's ladder reaches step 2), with every V1 always-on feature kept. `[this doc · A, built from tagged tile figures]`
 - **AI on the package:** HNPU 256 TOPS INT2 (about 512 with 2:4 sparsity), LPNPU 88, GNA 0.5. Elementalist E1080 ×4 adds 306 PF FP4 dense / 593 PF sparse.
 - **Graphics (Elementalist hero line, approved Dec 17):** "One GPU, from the thinnest laptop to the most powerful workstation Intel has ever built." X9: about 30× RTX 5090 raster typical, about 45× compute-bound, about 40× ray tracing.
 - **Memory:** X9 ZAM 2 TB in 8 stacks at about 42 TB/s, against V1's "5–6 TB/s" and "Up to 2 TB" (2 TB unchanged).

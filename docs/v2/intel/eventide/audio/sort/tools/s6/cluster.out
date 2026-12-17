@@ -1,0 +1,19 @@
+scene   sources  theta  ratio clusters merge x
+museum      256     2d   1.12      217    1.2x
+museum      256     5d   1.26      128    2.0x
+museum      256    10d   1.41       68    3.8x
+museum     1024     2d   1.12      605    1.7x
+museum     1024     5d   1.26      253    4.0x
+museum     1024    10d   1.41      122    8.4x
+museum     4096     2d   1.12     1485    2.8x
+museum     4096     5d   1.26      483    8.5x
+museum     4096    10d   1.41      191   21.4x
+urban       256     2d   1.12      218    1.2x
+urban       256     5d   1.26      144    1.8x
+urban       256    10d   1.41       84    3.0x
+urban      1024     2d   1.12      622    1.6x
+urban      1024     5d   1.26      283    3.6x
+urban      1024    10d   1.41      132    7.8x
+urban      4096     2d   1.12     1490    2.7x
+urban      4096     5d   1.26      530    7.7x
+urban      4096    10d   1.41      221   18.5x

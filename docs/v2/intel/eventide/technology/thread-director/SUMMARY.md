@@ -20,6 +20,7 @@ V1's identity stands unchanged: a hardware Thread Director that decides in **<10
 | P8 | Lockstep root director | +0.85 mm² on 06E, <1 ns on root decisions | Francis call (reliability rule) |
 | P9 | Faster tile cut | Sensor-to-cut **0.31 µs** grounded; **0.12–0.16 µs** stretch | Inside V1's <1 µs |
 | P10 | 1 ms forecast-horizon placement (receding-horizon plan, every 100 µs) | Within 0.2–2.6% of a perfect scheduler (below) | None |
+| P11 | Island Reflex: local freeze-then-confirm trip between the 60 A peak and the 220 A fault | Freeze 2–4 ns (state kept), cut 4–11 ns; director confirms in about 0.11 µs; island droop held to about 61 mV | None (extends the decided clamp and disconnect ladder) |
 | — | Hybrid rhythm + Markov predictor (round 6) | Gaming: 2 ms-ahead calls right 60% vs 31% reactive | None (how V1's prediction lands in silicon) |
 
 ## Key figures
@@ -62,6 +63,7 @@ Power and area: 8 director cores = 6.8 mm² on 06E (V2 floorplan); a 9th adds ~0
 - **C7** 10 GHz is V8 HyperBOOST *effective*; Solar's peak clock is 6.0 GHz.
 - **C8** LPNPU: 87 SKU pages say it "never powers down"; the TD page says prediction continues "even when the LPNPU does" sleep.
 - Director count on X9: 8 or 9 (root separate or one of the eight).
+- **P11:** the Island Reflex freezes an island in 2–4 ns without HWTD, then HWTD decides. Does that fit "HWTD gates everything"? The decided clamps and clock stretch already act below HWTD in the same way.
 
 ## Still needed from other threads
 

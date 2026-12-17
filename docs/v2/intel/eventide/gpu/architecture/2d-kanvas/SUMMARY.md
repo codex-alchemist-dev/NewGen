@@ -69,7 +69,7 @@ V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes 
 |---|---|---|---|
 | Cached glyph blit (subpixel, up to 6 coverage samples) | 10 Gpx/s per core | < 10 µs per typed character | ~1.5 nJ per glyph |
 | New glyph raster | ~20 M glyphs/s per core | ~50 ns | ~2.3 nJ |
-| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px. Per burst against a power-cut Druid (wake, shader warm, hold, dynamic), with fine gating: **39× icon, 18× button, 16× large** (round 13) |
+| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px. Per burst against a power-cut Druid (wake, shader warm, hold, dynamic), with fine gating and Druid's measured shader warm (39 nJ/core, at least 4 cores): **29× icon, 17× button, 16× large** (round 13) |
 | Backdrop blur (K3) | 20 G quarter-px/s | 4K full screen 0.10 ms | ~6 pJ/px |
 | Scroll as offset (K7) | Revealed strip only | Next band | 0.9 mW (4K1000) |
 | Video-plane overlay | 16K60 video = 1 layer pipe | Flip-metered | ~3 pJ/px |

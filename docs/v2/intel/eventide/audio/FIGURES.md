@@ -49,6 +49,16 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Band centres | 8 octave bands | **125 Hz – 16 kHz (ISO)** | 3 |
 | Listener slots per die | 1 (V1 samples) | **4** (8 open, Q7) | 2 |
 
+## .ablx V2 (round 7, [ablx-v2.md](ablx-v2.md))
+
+| Item | V1 | V2 | Round |
+|---|---|---|---|
+| Bytes per proxy triangle | ~76 B (implied) | **~33 B** | 7 |
+| V1's 14–60 MB scene | 14–60 MB | **6.1–26 MB** (2.3× smaller) | 7 |
+| Rooms held in S5 (4 MB) / Atom store (1 MB) | — | **15 / 3.8** rooms of 8,400 triangles | 7 |
+| Refill all of S5 from ZAM | — | **≤0.76 ms** (under one block) | 7 |
+| New fields | — | transmission (8 × 8-bit), thin-partition bit, zones and portals, surface palette | 7 |
+
 ## Bake (measured on this container, one 2.1 GHz Xeon core)
 
 | Stage | Measured |

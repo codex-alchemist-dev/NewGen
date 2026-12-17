@@ -1,0 +1,9 @@
+V1 implied: 75.8 B/tri  verts 36.0, surface 10.0, nodes 21.3, edges 8.4
+V2:         33.2 B/tri  nodes 3.8, leaves 18.0, surface 3.0, edges 8.4
+ratio 2.28x smaller
+V1 scene 14 MB -> ~194k proxy triangles (~48 M graphics triangles at 250:1) -> V2 6.1 MB
+V1 scene 60 MB -> ~830k proxy triangles (~208 M graphics triangles at 250:1) -> V2 26.3 MB
+palette entry: 6+64+8+64 bits material/absorption/scattering/transmission = 18 B; 65,536 entries max = 1.1 MB worst case
+S5 4 MB holds 126k V2 triangles = 15 rooms of 8,400 triangles
+Atom 1 MB store: 3.8 rooms
+ZAM rate implied by V1 HRTF load: >= 5.5 GB/s; refill full S5: <= 0.76 ms (block 2.67 ms)

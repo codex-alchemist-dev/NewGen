@@ -27,11 +27,11 @@ Found while reading V1 (Dec 17 2026). Each item quotes both sides. These are not
 6. **Peak power versus SoRT cluster count.**
    - Page: "412 mW Peak combined power" for the whole tile, and "Traversal Engine … 210 mW peak".
    - SKU model: 1 SoRT cluster on Core 500, 2 on laptop class, 4 on Xeon 500, with the TE figure given "per cluster".
-   - On a 2-cluster part the two TEs alone reach 420 mW, above the 412 mW combined peak. The 412 mW figure only closes for the 1-cluster Core 500 case.
+   - On a 2-cluster part the two TEs alone reach 420 mW, above the 412 mW combined peak (840 mW for four on Xeon 500). The 412 mW figure only closes for the 1-cluster Core 500 case. Same wording as SoRT V2's list.
 
 7. **Bond name casing.** The Klangkerne page, Sonoral page, SKU generator and glossary all write "Foveros 2.0" for the SoRT-to-Klangkerne bond, next to "ASSI 2.0 … 0.4µm-pitch hybrid bond". The hub and SKU lithography rows write "FOveros 2.0 (FiberOptic-VEROS) — photonic". The 14A-E node README quotes the Klangkerne page as "FOveros 2.0 hybrid bond", which is not the page's casing. Whether this face-to-face bond is the photonic FOveros 2.0 or a copper hybrid bond (ASSI 2.0) inside the FOveros 2.0 package is a question, not a typo (open-questions Q1).
 
-8. **Material LUT size (SoRT).** Sonoral: "one 8 KB table". SKU generator: "64 × 8 bands × 16-bit SRAM", which is 1 KB. Klangkerne page: absorption stored as "eight 8-bit values".
+8. **Material LUT size (SoRT).** Sonoral: "one 8 KB table". SKU generator: "64 × 8 bands × 16-bit SRAM": 64 × 8 × 16 bit = 8,192 bit = 1 KB, not 8 KB. Same wording as SoRT V2's list. Klangkerne page: absorption stored as "eight 8-bit values".
 
 9. **Tiefton LUT bytes.** "up to 48 modes, each stored as frequency, Q, and per-band coupling gain. 288 bytes per zone." 288 / 48 = 6 bytes per mode, which fits frequency + Q + one gain at 16 bits each, not a gain per band.
 

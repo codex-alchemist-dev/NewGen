@@ -12,6 +12,7 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1 and V1-vs-real-world conflicts, with sources |
 | [inherited.md](inherited.md) | What Klangkerne inherits from the locked nodes, standing rules and other V2 threads |
 | [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals K1–K13 with precedent, cost and what must come true |
+| [round-2-numbers.md](round-2-numbers.md) | K10 output stage and noise budget, K4 load, K3 tie, power table, latency waterfall |
 | [open-questions.md](open-questions.md) | Q1–Q12 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → Klangkerne as a whole (power, latency, output specs).

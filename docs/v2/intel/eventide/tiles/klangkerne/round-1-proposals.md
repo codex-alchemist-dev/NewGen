@@ -46,6 +46,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 ## K3. Micro-block raw path
 - **What.** The raw path (mixer → Hallraum) runs in small blocks (8–32 samples) or per sample, separate from the 128-sample SoRT block. Monitoring, music production and system sounds get sub-millisecond mixer latency; the ray-traced path keeps its 2.67 ms contract.
 - **V1 check.** V1 gives raw mode as "Mixer / DSP path 1.0 ms", which is shorter than one 128-sample block (v1-conflicts #12). This item states how the 1.0 ms is reached. It makes V1's number concrete; it does not change it.
+- **V1 line it makes true.** "Raw mode — for titles that never invoke SoRT — closes the same distance in 2.9 ms" with "Mixer / DSP path 1.0 ms" (round-2-numbers.md §4).
 - **Precedent.** RME TotalMix FX hardware mixer; Universal Audio Apollo console DSP (low single-digit ms round trip with plug-ins); Cirrus/TI codecs with per-sample DSP sidetone paths.
 - **Cost.** Scheduling overhead per small block on the Klang Cores; no new hardware.
 - **Must come true.** Hallraum's 1.9 ms stage also supports a low-latency profile, or the raw total stays near 2.9 ms (Q11).
@@ -57,6 +58,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 - **Precedent.** Gardner, "Efficient convolution without input-output delay" (JAES 1995); non-uniform partitioned convolution used in convolution reverbs (Altiverb, Waves IR) and game engines.
 - **Cost.** A 2-second IR at 48 kHz is 96,000 taps: about 4.6 GMAC/s per channel direct, versus tens of MFLOP/s partitioned (estimate). FFT datapath plus partition memory streamed from ZAM. Estimate 0.5–1 mm² for a unit.
 - **Must come true.** ZAM bandwidth for long-IR partitions stays small next to other clients (it is a few MB/s per channel).
+- **SoRT handoff (agreed with SoRT V2, Dec 17).** One parametric IR per block (delay taps + per-band gains) staged in V1's 2,048-tap IR Assembler, every 2.67 ms or 1.33 ms in short-block mode. SoRT flags which tap range changed (early, late or both); Klangkerne re-transforms only the changed partitions and owns the crossfade. Load numbers: round-2-numbers.md §3.
 
 ## K5. Echo reference tap for every capture
 - **What.** Klangkerne hands GNA the exact final signal sent to each speaker, sample-aligned, as an echo-cancellation reference. Every microphone capture (calls, dictation, wake word) is echo-free while music or a game plays. When speaker feeds are strongly correlated, a small decorrelation stage keeps the canceller converging.
@@ -81,7 +83,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 
 ## K8. Room Fit: Tiefton for the real room
 - **What.** The machine plays a short sweep, records it on its microphones, extracts the room's impulse response and fits the room's low modes and per-band absorption. Hallraum uses the fit for room-correct speaker EQ, and Tiefton's resonator bank uses the fitted modes for the real listening room, not only for game rooms baked offline.
-- **V1 check.** V1 Tiefton modes come from "an offline FEM solve … per reverb zone" for content. Measuring the actual room is new. Credit: overnight dossier 19, S4. The fitted room model can also be handed to SoRT (boundary item, Q2).
+- **V1 check.** V1 Tiefton modes come from "an offline FEM solve … per reverb zone" for content. Measuring the actual room is new. Credit: overnight dossier 19, S4. **Ownership (agreed with SoRT V2, Dec 17):** Klangkerne owns the measurement and the fit; it reads SoRT's .ablx proxy directly from bLLC, and SoRT traces candidate rooms Klangkerne hands it as a lower HWTD class.
 - **Precedent.** Sonos Trueplay; Apple Room-Aware EQ; Dirac Live room correction.
 - **Cost.** About 1 s of measurement; a small least-squares fit on a Klang Core or the LPNPU.
 - **Must come true.** Mic and speaker responses are known per chassis (same factory calibration as K6).

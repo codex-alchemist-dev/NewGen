@@ -29,7 +29,7 @@ Same peak FLOPs, TOPS and RT rate as V1, but at about 0.73× the voltage. The V2
 So 20 cores at 1.68 GHz match V1's 14 cores at 2.4 GHz in throughput (20 × 1.68 = 33.6 = 14 × 2.4) at 262 instead of 357 mV.
 
 **What 3.40× already includes.** The PPW figure in ppw/ is net of three separate costs, with no double count:
-1. **Leakage on +43% area.** D10's gain is computed with an explicit leakage term on all 20 cores: leak = share × (20/14) × (V2/V1), at a 30% leakage share (Lumen used 20%). That is where 20 cores fall from ~1.56× to 1.45×. The Inversa library line then lowers the share to 20%.
+1. **Leakage on +43% area.** D10's gain is computed with an explicit leakage term on all 20 cores: leak = share × (20/14) × (V2/V1), at a 30% leakage share (Lumen used 20%). With that term, 20 cores give 1.45× at a 30% share and 1.56× at 20%. The Inversa library line then lowers the share to 20%.
 2. **Voltage margin.** Counted only in the micro-voltage line (×1.12: the setpoint sits 1–2 mV over each island's measured Vmin instead of a ~6% fixed guard band).
 3. **Conversion loss.** Counted only in the per-island regulator line (×1.06: >90% vs ~85% board regulation). That line carries no voltage margin.
 

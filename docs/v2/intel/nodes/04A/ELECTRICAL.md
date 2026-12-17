@@ -274,6 +274,18 @@ Asked by the Thread Director design (staged gate fingers): a fault cut keeps the
 
 Open: rail pitch, pillar pitch and height are assumptions; the regulator ~1 ns response (open item above) still governs anything slower than the local capacitance can hold.
 
+### Proposed: island power-switch open time (Thread Director query, pending Francis)
+
+Open time means the time from the gate command until rail-side island current is near zero. **Estimate: about 0.1 to 0.3 ns.** The switch is not the limit. The limit is the 5 mV bound on L·di/dt, which sets the minimum staged-finger ramp: L·I / 5 mV = 2.4 ns at 0.4 pH, or 0.18 ns at 0.03 pH, for a 30 A island.
+
+Basis:
+1. **Header size.** For a 30 A island at 0.35 V with a 1% drop budget across the header, R ≈ 0.12 mΩ. Ron at 0.7 V gate drive is about 0.6 kΩ·µm (assumed: linear region, from 582 µA/µm at 0.7 V and Sb contacts at 42–209 Ω·µm). That gives a total header width of about 5 m, or about 9 m at a 0.5 V gate.
+2. **Gate load.** At about 1.2 fF/µm for the 3-sheet stack (assumed), the total is about 6–10 nF, about 4–5 nC, and about 3 nJ per cut, which is negligible.
+3. **Timing.** The header is split into staged fingers with local drivers, and each finger turns off in tens of ps. The command tree across a ~2 mm island adds about 50–100 ps.
+4. **Load side.** The island's own trench capacitance keeps feeding its load after the cut. Only the rail-side current has to fall.
+
+Header area at ~5 m width is a few percent of a 3–4 mm² core. This is judgement and is not computed. Open: Ron in the linear region and the gate capacitance per µm for the 3-sheet 2D stack are not sourced.
+
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 
 The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.

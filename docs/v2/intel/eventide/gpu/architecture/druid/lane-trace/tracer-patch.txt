@@ -1,0 +1,39 @@
+// Inserted into gpgpu-sim src/gpgpu-sim/shader.cc before shader_core_ctx::issue_warp:
+// ---- Druid V2 lane-idle tracer (D2) ----
+#include <map>
+struct LaneIdleTracer {
+  static const int DET=5, BET=14;
+  struct Unit { unsigned long long lastCyc=0; unsigned mask=0; bool seen=false;
+    unsigned long long run[1+8+4]={0}; };  // [0]=whole unit, [1..8]=4-lane groups, [9..12]=8-lane groups
+  std::map<unsigned, Unit> units;
+  unsigned long long cycles=0, gate[3]={0}, idle[3]={0}, longRuns[3]={0}, shortRuns[3]={0}, midRuns[3]={0};
+  void close_run(int cls, unsigned long long r){ if(!r) return; idle[cls]+=r;
+    if (r < DET) shortRuns[cls]++; else if (r < DET+BET) midRuns[cls]++; else { longRuns[cls]++; gate[cls]+= r-DET; } }
+  void tick(Unit& u, unsigned m){
+    // whole unit
+    if (m==0) u.run[0]++; else { close_run(0,u.run[0]); u.run[0]=0; }
+    for(int g=0; g<8; ++g){ bool busy=(m>>(g*4))&0xF; if(!busy) u.run[1+g]++; else {close_run(1,u.run[1+g]); u.run[1+g]=0;} }
+    for(int g=0; g<4; ++g){ bool busy=(m>>(g*8))&0xFF; if(!busy) u.run[9+g]++; else {close_run(2,u.run[9+g]); u.run[9+g]=0;} }
+    cycles++;
+  }
+  void advance(unsigned key, unsigned long long cyc){
+    Unit& u=units[key];
+    if(!u.seen){u.seen=true;u.lastCyc=cyc;u.mask=0;return;}
+    while(u.lastCyc<cyc){ tick(u,u.mask); u.mask=0; u.lastCyc++; }
+  }
+  void issue(unsigned key, unsigned long long cyc, unsigned m){ advance(key,cyc); units[key].mask|=m; }
+  ~LaneIdleTracer(){
+    for(auto& kv:units){ Unit& u=kv.second; close_run(0,u.run[0]); for(int g=1;g<9;++g) close_run(1,u.run[g]); for(int g=9;g<13;++g) close_run(2,u.run[g]); }
+    const char* nm[3]={"whole32","grp4","grp8"}; double lanes[3]={1,8,4};
+    fprintf(stderr,"LANEIDLE units=%zu unit_cycles=%llu\n",units.size(),cycles);
+    for(int c=0;c<3;++c){ double tot=cycles*lanes[c];
+      fprintf(stderr,"LANEIDLE %s idle_frac=%.4f gateable_frac=%.4f runs_short=%llu runs_mid=%llu runs_long=%llu\n",
+        nm[c], idle[c]/tot, gate[c]/tot, shortRuns[c], midRuns[c], longRuns[c]); }
+  }
+};
+static LaneIdleTracer g_laneidle;
+
+// Inserted in issue_warp after m_stats->shader_cycle_distro[...]++:
+  if (!(*pipe_reg)->is_load() && !(*pipe_reg)->is_store())
+    g_laneidle.issue(m_sid*16 + sch_id, m_gpu->gpu_tot_sim_cycle + m_gpu->gpu_sim_cycle,
+                     (unsigned)(*pipe_reg)->get_active_mask().to_ulong());

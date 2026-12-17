@@ -1,0 +1,111 @@
+# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–9
+
+Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–9; details and scripts are in the round files.
+
+## 1. Identity (V1, unchanged)
+> "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt."
+
+V2 keeps every V1 identity line and adds no shader, 3D ALU or Z-buffer. V2 makes V1 more detailed, raises its numbers, and proves the "under a watt" and "sub-millisecond" claims with measured frames. Side-by-side table: round-8.md §1.
+
+**Why it matters (lineage).** The dedicated 2D engine ran from the Amiga blitter (1985) and IBM 8514/A (1987) through the 1990s Windows accelerators. It was then absorbed into 3D GPUs, and today desktop 2D runs on the 3D axis. 2DKR brings it back as dedicated silicon at 16K, 96-bit and under 1 W.
+
+## 2. Headline figures
+
+| Claim | V1 | V2 (proposed) | Source |
+|---|---|---|---|
+| Power, every desktop case | <1 W active, <0.1 W idle | **Under 1 W**. Strict worst on measured frames **0.85 W** (1 GB Kache); 0.63 W (2 GB) | round 6 |
+| Lossless compression of real desktop frames, 96-bit Puretone | — | Worst **5.67:1**, median **52.7:1** (14 real pages); noise floor **3.3:1** | round 6 |
+| Composition latency | <0.3 ms | **7–31 µs** lead ahead of the beam (inline with scan-out) | round 2 |
+| Typing input-to-photon, 120 Hz (chip side) | — | **6.0 ms**, vs 18.5 ms on Druid composition (3.1× faster) | rounds 8–9 |
+| Scroll / drag, 1,000 Hz | — | **1.63 ms** (1.19 ms with an 8 kHz poll) | round 8 |
+| Output targets | 8K60 | **16K60 · 8K240 · 4K 1,000 Hz** (8K120 / 4K 480 Hz on one-core parts) | round 1 K6 |
+| Desktop day (8 h) | — | **0.68 Wh** at 4K, **1.39 Wh** at 16K; 0.28 / 0.87 Wh with the Q5 split. Druid's floor alone: 24 Wh | round 7 |
+| Area | ~4 mm² | 10.8 mm² V1-equivalent; ≈ 16 / 19 / 39 / 66 mm² for 1 / 2 / 8 / 16 Kanvas Cores | rounds 2–3 |
+
+## 3. Why no 3D axis: cost at 4K120, 4 layers
+
+| Unit | Dynamic pJ per layer-px | Dynamic W | Awake floor | Total |
+|---|---|---|---|---|
+| **2DKR** | 15 (5.6 with L5) | **0.06** | **< 0.1 W** | **< 0.16 W** |
+| Druid (Xe4E) | ~142 | 0.57 | 3 W | 3.6 W |
+| Elementalist (Xe5) | ~162 | 0.65 | ≥ 5 W | ≥ 5.6 W |
+
+Most of the win is the awake floor, not the per-pixel energy. Druid and Elementalist must keep a 3D pipeline awake just to draw the desktop. 2DKR doesn't (round 7).
+
+## 4. Proposals K1–K10
+
+| # | Proposal | One line | Purpose check |
+|---|---|---|---|
+| K1 | Damage / tile elimination | Recompose only changed 64 × 64 tiles; CRC skips identical ones; changed list feeds Panel Replay | Same job, less work |
+| K2 | Vector engine | Fixed-function analytic paths and rounded rects, 5 Gpx/s per engine | 2D only |
+| K3 | Backdrop blur | Dual Kawase at quarter res; 4K full-screen 0.10 ms | 2D only |
+| K4 | Six-channel composition | RGBMCY end to end at source precision; Puretone mapping stays in the panel's Meridian controller | Matches V1 96-bit iDP |
+| K5 | Kanvas Cores | V1 pipeline becomes a core (10 G layer-px/s); 1 / 2 / 8 / 16 per SKU, HWTD-gated | Scalability through cores |
+| K6 | Output targets | 16K60 · 8K240 · 4K 1,000 Hz | Raises V1 8K60 to the Display tile's 16K |
+| K7 | Kanvas Motion | Scroll and drag from direct input as a layer-offset move; 0.9–2.4 mW | V1 "keeps scrolling silky while GPUs sleep" |
+| K8 | Cadence telemetry | Refresh and damage cadence to HWTD | HWTD gates everything |
+| K9 | Secure top layer | One layer reserved for the PSM security tile (in-use indicators, secure prompts); the OS cannot cover, move or read it | Zero-cost security |
+| K10 | API routing | Adds Direct2D/DirectWrite, GDI, legacy 2D, Skia/Viz, Wayland to V1's table | Extends V1 table |
+
+## 5. Levers (how the worst case stays under 1 W)
+
+| Lever | What | Status |
+|---|---|---|
+| L1 | Per-tile input hash | Proposed |
+| L2 | Exact narrow datapath | Proposed, in the strict-worst figure |
+| L3 | Pre-flatten static layers | Proposed |
+| L4 | — | Dropped (2DKR owns its worst case) |
+| L5 | Compressed-domain blending (constant planes blended per tile, all-zero planes skipped) | Proposed, in the strict-worst figure |
+| L6b | Bit-plane split for noisy content: stress worst 2.84 → 3.27:1, 1.01 W at 2 GB | Proposed |
+| L6a | Raw path | Rejected (1.69:1, 2.86 W) |
+
+## 6. Native primitives
+
+| Primitive | Throughput | Latency | Energy |
+|---|---|---|---|
+| Cached glyph blit (subpixel, up to 6 coverage samples) | 10 Gpx/s per core | < 10 µs per typed character | ~1.5 nJ per glyph |
+| New glyph raster | ~20 M glyphs/s per core | ~50 ns | ~2.3 nJ |
+| Vector paths (K2) | 5 Gpx/s per engine | 2560 × 1600 window 0.82 ms | ~8 pJ/px |
+| Backdrop blur (K3) | 20 G quarter-px/s | 4K full screen 0.10 ms | ~6 pJ/px |
+| Scroll as offset (K7) | Revealed strip only | Next band | 0.9 mW (4K1000) |
+| Video-plane overlay | 16K60 video = 1 layer pipe | Flip-metered | ~3 pJ/px |
+| Cursor plane | 256 × 256 layer | 4.8 ms at 120 Hz chip side | ≈ 0.1 mW |
+| HDR tone-map (PQ/HLG/scRGB) | Full pipe rate | Inline, 0 added | ~2 pJ/px |
+
+## 7. Latency (chip side, ms; 1 kHz poll, OS 0.3, app 1.0)
+
+| Task | Path | 60 Hz | 120 Hz | 240 Hz | 1,000 Hz |
+|---|---|---|---|---|---|
+| Typing | Druid composition | 35.1 | 18.5 | 10.1 | 3.80 |
+| | V1 2DKR | 18.8 | 10.4 | 6.27 | 3.10 |
+| | **V2 2DKR** (beam racing, any panel state) | **10.2** | **6.01** | **3.92** | **2.34** |
+| Scroll / drag | Druid composition | 35.1 | 18.5 | 10.1 | 3.80 |
+| | **V2 2DKR** | **17.3** | **8.96** | **4.80** | **1.63** |
+
+**Per-tile beam racing (round 9).** A damage group joins the current scan if its top is more than one lead below the beam; otherwise the whole group waits, so nothing tears. Mean wait is T/2 + t_lead. It misses 0.37% of the time at 120 Hz and 3.1% at 1,000 Hz. It costs a 64-entry swap table and about 3 MB of Kache spares, under 0.01 mm².
+
+## 8. Questions for Francis
+- **Q5 node** (reopened: V1's LPNPU page puts 2DKR on the 06E LP Island). The options:
+  - (a) keep 14A-E;
+  - (b) move it to 06E;
+  - (c) split it: 1 always-on Kanvas Core plus 4 layer pipes on 06E (≈ 2.5 mm², ≈ 0.03 W static, 6.8 pJ/layer-px), with the scalable cores on 14A-E rail-cut and woken in under 1 µs. The split cuts the desktop day from 0.68 to 0.28 Wh at 4K.
+
+  14A-E is locked, so any move needs his go-ahead.
+- **Q1 area**: V1's ~4 mm² against the parts-based 10.8 mm² and up.
+- **Q7 output targets** (K6).
+- **K1–K10**: keep or drop each one.
+
+V1 wording items, logged in v1-conflicts.md:
+- Stage 6 "Direct scanout to panel" (the Display tile owns scan-out).
+- F-suffix "no GPU at all" (2DKR is still present).
+- The IBM PC/AT lineage line (the first IBM blitter was the 8514/A).
+- 16384 vs 15360 × 9600.
+
+## 9. Cross-tile dependencies
+See cross-tile-dependencies.md:
+- Display tile scan counter with jitter ≤ 3 µs.
+- Scan start on demand.
+- 0.1 ms direct input path.
+- Late-band repeat.
+- Meridian mapping.
+- Kache residency.

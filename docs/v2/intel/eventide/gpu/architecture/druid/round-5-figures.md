@@ -194,4 +194,67 @@ Per review, pages quote **1440p = 1080p × 0.562** as the floor. The §A 1440p c
 | 8 W | 3.8 / 4.7 / 6.2 h | **4.2 / 5.2 / 6.9 h** | +4% → **+10%** |
 | 15 W | 2.5 / 3.1 / 4.1 h | **2.8 / 3.5 / 4.6 h** | +6% → **+13%** |
 
+## M. Round 8: D19 Band-raced rendering, and a latency-optimal esports mode
+
+### D19. Band-raced rendering (proposed)
+- **What.** Druid finishes each frame top to bottom in Display bands and presents every band as soon as it is done. The display tile scans that band straight away: Event Scan D15 (block arrival to photon 5.6–6.5 µs), D34's present-at-band rule applied per band, with D26 atomic band commit so a band never shows half old and half new. The top of the screen is lit while the bottom is still rendering.
+- **Why it is cheap on Druid.** D4 already bins the frame into 64 × 64 tiles. Geometry is processed once, then each tile is shaded on its own. Racing the beam only fixes the tile order: tile rows in scan order instead of a free order. The cost is some load balance between cores near the end of each band, about 2–5% of frame time (assumed). There is no geometry re-run, unlike slice rendering on an immediate-mode GPU.
+- **V1 check.** Not in V1. Elementalist V2 has "scan-order sliced rendering" as a proposed item. D19 is Druid's version, built on D4 binning, with no ISA change.
+- **Limit.** Only band-local work races: shading, XeSS (small halo) and per-pixel post. Passes that need the whole frame, such as bloom pyramids, auto-exposure and large blurs, must finish first. The share of band-local work, b, is assumed per title: ~0.6 for Cyberpunk-class, ~0.9 for esports. The middle of the screen then lights at about t × (1 − b/2) instead of t + 0.42 ms.
+- **Lunar rule.** It cuts latency. Its efficiency cost is the load-balance loss above, so HWTD enables it in latency modes and with Xe-sync, and leaves it off in battery modes.
+
+### Cyberpunk 2077 Ultra 1080p at 22 W, XeSS Quality, Xe-MFG ×4 extrapolation
+
+| Basis | Before (round 7) | With D19 |
+|---|---|---|
+| Generation time counted before the real frame (round 7 basis) | 14.6 ms | **12.4 ms** |
+| XeLL just-in-time start: the 3 × 1.30 ms of generation runs before the input is sampled | 10.7 ms | **8.5 ms** |
+
+On the second basis, XeLL starts the CPU frame only when the GPU will be free, so frame generation sits outside the input-to-photon path. Round 7's 14.6 ms is the conservative figure.
+
+### Latency-optimal esports mode (Valorant / CS2 class, 1080p)
+
+**Settings.**
+- No frame generation.
+- No XeSS. At ~1–2.5 ms renders its 0.8 ms cost is larger than what it saves.
+- XeLL just-in-time.
+- D19 band racing.
+- D3 frame-deadline clocking off: these frames are input-driven, as D3 already rules.
+- Late-warp engine for camera turns.
+
+**CPU-bound.** These titles are CPU-bound, so fps is set by the CPU: ~2 ms per frame assumed, a ~500 fps ceiling. Druid renders each frame in a short burst, then floor-then-cuts (D16) until the next one.
+
+| Druid render time (assumed) | Quick Scan, whole-frame present | D19 band-raced | fps ceiling |
+|---|---|---|---|
+| 1.00 ms | 3.61 ms | **2.75 ms** | 500 |
+| 1.75 ms | 4.36 ms | **3.17 ms** | 500 |
+| 2.50 ms | 5.11 ms | **3.58 ms** | 400 |
+
+A camera turn through the late-warp engine takes ~0.7 ms in every mode. Steps: HID 62.5 µs, direct input 35 µs, CPU 2 ms, render to mid-screen, one band 6.5 µs, panel 0.1 ms. Script: `round5/round8.py`.
+
+### Block Max sideband on Druid (cross-tile ask from Display, PR 602)
+
+Display asks every source to send one 16-bit maximum level per 64 × 75 px block with each plane fence (D40), so it can set HDR zone hints and give HWTD a light-power prediction.
+
+**Where Druid computes it.**
+- In the render-target write path of the final output pass: the pass that writes the swap-chain plane, after tone-map or XeSS output.
+- Each pixel written is reduced to its level as max(R, G, B) in the plane's encoding (scRGB FP16 or PQ). That level is compared into a per-block accumulator.
+- A D4 bin is 64 × 64 and a Display block is 64 × 75, so a bin overlaps at most 2 blocks. Each bin therefore keeps 2 accumulators, chosen by the row.
+- Accumulators fold into the block table when the bin flushes.
+- This is fixed-function: 3 × 16-bit comparators per output pixel lane. No shader code, no ISA change.
+
+**Cost (estimates).**
+
+| Item | Figure |
+|---|---|
+| Compare energy | ~0.01 pJ per 16-bit compare at 262 mV (Horowitz 45 nm, 0.9 V ≈ 0.05 pJ per 16-bit add, scaled by V² and node; rounded up) → ~0.03 pJ per pixel |
+| Per frame, 1080p (2.07 Mpx, 450 blocks) | ~62 pJ compute + 900 B sideband (~9 nJ at ZAM's 1.2 pJ/bit) ≈ **~10 nJ** |
+| Per frame, 4K (8.3 Mpx, 1,740 blocks) | ~0.25 nJ + 3.5 KB (~33 nJ) ≈ **~35 nJ** |
+| Full 16K plane (32,768 blocks, 64 KB) | ~0.63 µJ for the sideband write |
+| Power at 1080p 240 fps | **~2.4 µW** |
+| Area | ~0.01 mm² of comparators across the output lanes |
+| Latency | **None.** Values are ready when the plane, or under D19 each band, is fenced. Per-band maxima arrive with each band present, ahead of the zone-hint deadline (2 bands, 13 µs). |
+
+Only damaged blocks are sent, as Display specifies. Status: proposed; Druid agrees to the cross-tile item, subject to Francis.
+
 Sources: Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.

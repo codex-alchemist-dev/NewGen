@@ -156,3 +156,7 @@
   portal  2.0 m2 into   100 m3, T60 1.0 s: A =   16.1 m2, return fraction 0.110
   portal  2.0 m2 into  2000 m3, T60 2.5 s: A =  128.8 m2, return fraction 0.015
   portal 10.0 m2 into   500 m3, T60 1.5 s: A =   53.7 m2, return fraction 0.157
+
+== R12b: worst of five scenes: Core 121x, Atom 32x (T7+T8); 80x / 11x without T8 ==
+  121x/32x: die 743,424, X9 2,973,696, Atom pkg 393,216; ref 4.65 mW, Atom 10.89 mW; invariant 302,776, K=1 to 196,608
+  80x/11x: die 491,520, X9 1,966,080, Atom pkg 135,168; ref 5.83 mW, Atom 27.17 mW; invariant 104,079, K=1 to 67,584

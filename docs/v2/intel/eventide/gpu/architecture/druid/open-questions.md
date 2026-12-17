@@ -52,7 +52,7 @@ Answers below give numbers where they could be derived and say **unsized** where
   - The Xe-family upscaler and frame-gen models, if their next versions quantize to FP4.
   - The main gain is portability: one quantized file runs on XMX4E and XMX5.
 
-## D8. Coherence and migration latency
+## D8. Coherence and migration latency (D8 is existing V1 HWTD behaviour per Francis, Dec 17; kept for reference only)
 - **Memory view (corrected to V1, Dec 17):** V1 ZAM page: "every byte of ZAM and DDR6 is accessible by every tile — CPU compute tile, GPU Xe5 tiles, GPU Xe4E tile … through a single coherent address space." So memory between Druid and Elementalist is coherent, per V1. My earlier "release/acquire, not snooping" answer contradicted V1 and is withdrawn. A queue that moves still drains its in-flight work first.
 - **Migrate only at frame or command-buffer boundaries.** Then no in-flight wave state moves; only the queue pointer and pipeline state (kilobytes) move.
 - **Latency (mine):** HWTD dispatch is under 100 ns (V1). The worst-case dirty flush of a full 16 MB Druid L2 at an assumed ~200 GB/s is about 80 µs; typical dirty data is far smaller. Against a 4–16 ms frame that is under 2% worst case. Druid's ZAM bandwidth is unsized; 200 GB/s is a placeholder.

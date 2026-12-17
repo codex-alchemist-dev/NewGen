@@ -234,9 +234,13 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 - **Cost.** A few ns of ramp on the first wide burst (coordinator estimate).
 - **Precedent.** IBM POWER and Intel cores throttle issue during di/dt events, and Intel stages wide-vector wake-ups (coordinator-cited, not read here).
 
-**Gap found on checking (computed).** The limiter as written caps the rate of rise, not the level. At 0.5 A/ns, a 60 A burst still completes, in 120 ns (60 A ÷ 0.5 A/ns), with no HWTD release. So "cannot reach 60 A unplanned" holds only if a second, level-based limit is also present. The cost is also larger than "a few ns": a full 60 A burst under this cap takes 120 ns, not a few.
+**Closed as proposed (coordinator ruling, Dec 17).** The slope limit alone closes the electrical case, so no level cap is needed.
 
-**Needed to close the case.** A level cap on unplanned current, for example an unplanned per-burst budget of about 10 A that HWTD must release, enforced alongside the slope limit. This is not in the proposal above and is an open item.
+- At a 0.5 A/ns ramp, the per-island regulator, which responds in about 1 ns, tracks the load continuously. Droop is then set by the slope, not the level: ΔI·t / C = 0.5 A × 1 ns / 2 µF ≈ 0.25 mV (computed), inside the 5 mV target.
+- An unplanned 60 A is reachable only as a ramp of at least 120 ns (60 A ÷ 0.5 A/ns, computed), which the regulator tracks.
+- The cost is about 120 ns on a cold wide burst. This is imperceptible and occurs only when HWTD did not pre-release the step.
+
+**Dependency (open, unmeasured).** The result assumes the per-island regulator responds in about 1 ns. That is not measured here, and the 0.25 mV figure falls apart if its response is much slower.
 
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 

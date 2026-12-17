@@ -22,6 +22,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-6-2dkr-native.md](round-6-2dkr-native.md) | Round 6: measured Chromium frames, L5, strict worst without L4, 06E in V1, lineage, native primitives, why no 3D axis (scripts round-6-*.py, data in measure/) |
 | [round-7.md](round-7.md) | Round 7: dynamic vs awake cost, noise lever L6 (measured), Q5 split in full, text/video/cursor/HDR primitives, desktop-day budget (script: round-7-calc.py) |
 | [round-8.md](round-8.md) | Round 8: V1 framing verbatim beside every V2 claim; chip-side input-to-photon for typing, scroll, drag vs Druid composition (script: round-8-calc.py) |
+| [round-9.md](round-9.md) | Round 9: tear-free per-tile beam racing; typing 6.0 ms at 120 Hz and 2.34 ms at 1,000 Hz on a scanning panel; race-window price (script: round-9-calc.py) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

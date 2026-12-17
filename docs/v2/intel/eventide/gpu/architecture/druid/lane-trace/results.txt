@@ -1,0 +1,20 @@
+== pixel
+LANEIDLE units=32 unit_cycles=3042683
+LANEIDLE whole32 idle_frac=0.8966 gateable_frac=0.5563 runs_short=85352 runs_mid=104203 runs_long=26622
+LANEIDLE grp4 idle_frac=0.9306 gateable_frac=0.6674 runs_short=385689 runs_mid=609102 runs_long=235763
+LANEIDLE grp8 idle_frac=0.9184 gateable_frac=0.6175 runs_short=244338 runs_mid=360482 runs_long=113072
+== bvh
+LANEIDLE units=32 unit_cycles=8676074
+LANEIDLE whole32 idle_frac=0.8083 gateable_frac=0.4288 runs_short=775830 runs_mid=239762 runs_long=57020
+LANEIDLE grp4 idle_frac=0.8354 gateable_frac=0.4704 runs_short=5113252 runs_mid=2049974 runs_long=496241
+LANEIDLE grp8 idle_frac=0.8209 gateable_frac=0.4456 runs_short=2856389 runs_mid=998741 runs_long=237508
+== post
+LANEIDLE units=32 unit_cycles=399463
+LANEIDLE whole32 idle_frac=0.6720 gateable_frac=0.1956 runs_short=66754 runs_mid=11052 runs_long=1107
+LANEIDLE grp4 idle_frac=0.6720 gateable_frac=0.1956 runs_short=534032 runs_mid=88416 runs_long=8856
+LANEIDLE grp8 idle_frac=0.6720 gateable_frac=0.1956 runs_short=267016 runs_mid=44208 runs_long=4428
+== reduce
+LANEIDLE units=32 unit_cycles=651526
+LANEIDLE whole32 idle_frac=0.7305 gateable_frac=0.3336 runs_short=55277 runs_mid=13357 runs_long=5674
+LANEIDLE grp4 idle_frac=0.7356 gateable_frac=0.3459 runs_short=435581 runs_mid=100635 runs_long=47548
+LANEIDLE grp8 idle_frac=0.7350 gateable_frac=0.3445 runs_short=218163 runs_mid=50646 runs_long=23657

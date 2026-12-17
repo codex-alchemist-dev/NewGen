@@ -1,0 +1,6 @@
+runA launch 1: 6096 cycles, L1D read misses 5120, L2 read hits 0, L2 read misses 5120, L1D+L2+NoC energy 4.64 uJ
+runA launch 2: 5882 cycles, L1D read misses 5120, L2 read hits 5120, L2 read misses 0, L1D+L2+NoC energy 5.19 uJ
+runA launch 3: 5884 cycles, L1D read misses 5120, L2 read hits 5120, L2 read misses 0, L1D+L2+NoC energy 5.82 uJ
+runB launch 1: 6096 cycles, L1D read misses 5120, L2 read hits 0, L2 read misses 5120, L1D+L2+NoC energy 4.64 uJ
+runB launch 2: 5631 cycles, L1D read misses 0, L2 read hits 0, L2 read misses 0, L1D+L2+NoC energy 3.35 uJ
+runB launch 3: 5634 cycles, L1D read misses 0, L2 read hits 0, L2 read misses 0, L1D+L2+NoC energy 3.37 uJ

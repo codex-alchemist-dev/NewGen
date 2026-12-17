@@ -106,6 +106,7 @@ Adds: a single arithmetic table so the 323 W floorplan figure and the 1.2 pJ/bit
 
 ### P7. Photonic links on FOveros for the stack I/O
 Adds: the stack-to-controller link energy, priced from the V1 fabric figure.
+- **Correction (round 2):** the decided V2 FOveros 2.0 figure is 10 fJ/bit (0.01 pJ/bit, `foveros-2/DECISIONS.md` D4), so the link costs about 3.4 W at 42 TB/s, not 27 W. See `ZAM-V2-ROUND2.md` section 1.
 - V1 hub: photonic fabric at 0.08 pJ/bit (448 Tbps aggregate). V1 ZAM page: controllers reach the stacks over the photonic substrate.
 - Link share at 42 TB/s: 42e12 × 8 × 0.08e-12 ≈ 27 W. Compare the 403 W total at 1.2 pJ/bit.
 - Implication: the link is about 7% of the ZAM energy. The array and peripheral energy is the bulk, so the link alone cannot reach the goal.

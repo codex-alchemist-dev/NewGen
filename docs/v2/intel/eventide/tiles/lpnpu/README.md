@@ -56,9 +56,8 @@ Use cases (V1): Wake-on-Voice, SONAR presence, predictive app dispatch, backgrou
 - Eventide core principle: "scalability through cores". The LPNPU is one core; proposed as 4 identical always-on micro-cores of 22 TOPS each, sharing the 88 TOPS total. A single micro-core runs keyword detection while others stay gated. This lets HWTD add more always-on work by waking another micro-core, not by widening one block.
 - Figures are the split, not new TOPS.
 
-### P6. Hero line (keep V1 identity wording, add V2 numbers only)
-- Keep: "88 TOPS. Under One and a Half Watts."
-- Proposed sub-line: "Listens all day for under 50 milliwatts of standby, and wakes the system in under 100 milliseconds." (Depends on P1 and P4 figures; PROPOSED.)
+### P6. Hero line (withdrawn)
+- Hero line withdrawn: by the project's order rule, a hero line is written only after the tile's specs are locked by Francis. The V1 identity lines in section 1 stay as the reference.
 
 ## 4. Boundary with GNA and HNPU
 - LPNPU owns: SONAR presence, the HWTD co-pilot, system intelligence, and wake-on-voice unless the coordinator gives it to GNA.
@@ -67,7 +66,7 @@ Use cases (V1): Wake-on-Voice, SONAR presence, predictive app dispatch, backgrou
 
 ## 5. Open items and questions for the coordinator
 1. Who owns wake-on-voice and noise suppression: LPNPU or GNA? V1 lists both.
-2. Typical LPNPU power figure for the hero: idle, continuous, or peak?
+2. Typical LPNPU power figure for the page: idle, continuous, or peak?
 3. On-tile SRAM size for the co-pilot model (P3). Not in V1.
 4. WiFi front-end power for SONAR (P4). Not in V1.
 5. Confirm the 4 × 22 TOPS micro-core split (P5) as a design choice, or keep one block.
@@ -80,3 +79,5 @@ Rulings:
 - Idle vs continuous power (section 2, item 3): logged for Francis as a V1-vs-V1 wording question.
 
 Area estimate (ESTIMATE, not precedent): at the same assumed density as the HNPU (about 4 TOPS/mm² INT2-equivalent for the array, with local SRAM), 88 TOPS gives about 20 to 30 mm² including its on-tile SRAM. Coordinator to replace with a precedent.
+
+Withdrawn in round 2: the X9 floorplan model gives 4.0 mm² on 06E. See ROUND2.md §0.

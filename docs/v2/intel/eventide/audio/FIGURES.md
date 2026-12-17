@@ -1,0 +1,83 @@
+# Sonoral™ and AcoustX V2: figure sheet (latest value per item)
+
+**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
+
+R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
+
+## Sonoral: throughput and power
+
+| Item | V1 | V2 (latest) | Round |
+|---|---|---|---|
+| Ray-paths per block per die, Core 500 | 6,144 | **467,000** (~76×, measured locality) | 5 |
+| Atom package (2 dies) | 12,288 | **405,500** (~33× per die) | 5 |
+| Xeon / X9 (4 dies) | 24,576 | **1.87 M** | 5 |
+| Ray-paths behind every IR (8-frame history), Core 500 / X9 | 49,152 / 196,608 | **3.7 M / 14.9 M** | 5 |
+| Sources (SoRT S6), Core 500 / 2-die / X9 | 64 / 128 / 256 | **1,024 / 2,048 / 4,096** | 2 |
+| Whole-SoRT power, V1 reference scene | 118 mW | **6.0 mW** (Core 500); 10.6 mW (Atom) | 5 |
+| Energy per ray-path | 51 nJ | **~2.6 nJ** | 5 |
+| SoRT peak per die | 210 mW TE | **346 mW** (TE + DU + BDU + IRA) | SoRT r2 |
+| Whole audio chain, reference scene | — | **≈46 mW** (SoRT + Klangkerne) | 3 |
+| Per-tier SoRT power, 6,144 / 24,576 / 100k paths | — | **6.0 / 19 / 75 mW** (Kache tiers); Atom ×1.8 | 5 |
+| X9 inter-die IR merge, 16 listeners | — | **2.95 GB/s, 1.2 mW** | 4 |
+| Dispatch imbalance (static hash) | — | **0.8–3.1%** (2σ) | 4 |
+| Ray coherence sorting | — | **always on for Atom; HWTD's choice elsewhere** | 5 |
+
+## Sonoral: latency
+
+| Item | V1 | V2 (latest) | Round |
+|---|---|---|---|
+| Full-RT motion-to-ear, default block | 6.4 ms (Klangkerne 6.5) | **6.4 ms** (unchanged default) | 2 |
+| Short block (64 samples, opt-in) | — | **5.1 ms** | 2 |
+| Race + 64-sample pickup | — | **4.4 ms worst / 3.7 ms mean** | 2 |
+| Deterministic Race (Tier-Invariant) | — | **4.4 ms** to ~200k paths (K = 1); 5.7 ms at 312k (K = 2) | 4–5 |
+| Head turn to ear, wired, 8 kHz IMU (Klangkerne R6) | 6.4 ms | **≈1.3 ms physical, ≈0 perceived** | 3 |
+| Head turn, Wi-Fi headset | — | **4–6 ms** physical | 3 |
+| Head turn with per-sample Hallraum (ask) | — | **≈0.6 ms** | 3 |
+| Blocking stage | — | **Hallraum output, 0.95 ms** | 3 |
+
+## Sonoral: precision and reach
+
+| Item | V1 | V2 (latest) | Round |
+|---|---|---|---|
+| Delay-tap resolution | "high-precision path length" | **1/64 sample = 0.11 mm** | 2 |
+| Doppler resolution | — | **4.2 cm/s per block (0.2 cents)** | 2 |
+| Early-IR reach | 2,048 taps (43 ms) | **8,192 taps (171 ms)**, halls to ~29,000 m³ | 2 |
+| UTD evaluations per die | 2.4 M/s | **256 M/s**, up to 3rd order | 2 |
+| HOA order | not stated | **7th (64 channels)**, +3.3% path energy | 2 |
+| Material LUT | "8 KB" (V1 arithmetic) | **1 KB** (2 KB with transmission) | 1 |
+| Resolvers | 7 | **7** (transmission folded into material fetch) | 1 |
+| Band centres | 8 octave bands | **125 Hz – 16 kHz (ISO)** | 3 |
+| Listener slots per die | 1 (V1 samples) | **4** (8 open, Q7) | 2 |
+
+## Bake (measured on this container, one 2.1 GHz Xeon core)
+
+| Stage | Measured |
+|---|---|
+| QEM decimation 2.1 M → 8,400 triangles (250:1) | **5.1 s** |
+| Diffraction-edge flagging | **7.7 ms** |
+| 48-mode low-frequency solve, 100 m³ room | **0.37 s** (V1 Tiefton FEM: ~4 s per zone) |
+| 50k-triangle re-bake region on 8 CPU cores (estimate) | **~15 ms ≈ 6 blocks** |
+
+## AcoustX v1.3 draft
+
+| Item | V1 (v1.2) | v1.3 draft | Round |
+|---|---|---|---|
+| compat.h power vs software | −94% | **−99.7%** | 2, 4 |
+| listener.h over compat | +9% | **≈+4%** | 2 |
+| compat features | traversal, distance, air, Doppler, materials | **+ wall transmission** | 4 |
+| Material slots | 48 presets | **48 + 16 title slots = 64** | 2 |
+| Codec bridge | Atmos, DTS:X | **+ MPEG-H (Sony 360 Reality Audio)**, up to 128 objects per stream clustered to each target | 2–4 |
+| Target limits | — | Atmos 128 (PC) / 16 elements (home); DTS:X 32; MPEG-H L5 128 core ch.; 360RA 10/16/24 (verified) | 3–4 |
+| Tier-Invariant mode | "behaves identically" | **bit-exact IR on every tier**; +23 µW; max 312k paths (Atom lowest) | 2–5 |
+| Determinism boundary | — | IR readback + Klangkerne mix on the on-tile clock; not across async clocks | 3 |
+| IR swap in invariant mode | — | **K partitions after commit**, K from the scene record only; overrun keeps old IR to next K boundary and logs a CTS failure; Q1.15 crossfade (Klangkerne PR 591) | 4–6 |
+| Conformance (CTS 1.3) | badge only | **7 families**, 10 M-block zero-miss soak (7.4 h) | 2 |
+| CTS golden data (acx-ref) | — | **87 s per 10⁸-path scene; 4.8 h for 200 scenes** | 4 |
+| Loader | acx.dll | **Working Group loader + vendor drivers** | 4 |
+| HRTF profiles | device default | **SOFA (AES69) import, opaque handle**; 98 KB HOA decoder per profile | 3 |
+| Occlusion records | callbacks | **20 B per source per block** | 5 |
+| Zone hints | parametric hints | **traced RT60 per band, 32 B per zone per block** | 5 |
+
+## Open for Francis
+
+C8 (118 mW vs a full-rate TE), SOFA import open to all titles or first-party only, the 128-object cap, listener slots 4 or 8 (Q7: Klangkerne says it doesn't limit this; about 2.6 mW per extra listener on Klangkerne), plus the V1 conflicts in sonoral.md §6b.

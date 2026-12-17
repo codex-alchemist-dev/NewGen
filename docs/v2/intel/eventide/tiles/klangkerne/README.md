@@ -1,0 +1,27 @@
+# Klangkerne V2 (audio DSP base die · Intel 14A-E) — design notes
+
+Working notes from the "Design Klangkerne V2" thread (started Dec 17 2026, at Francis's request through Lumen, alongside Druid, 2DKR and SoRT V2). Document only: technologies, research, decisions, sources. No page plans.
+
+Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
+
+Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and convolution engines, Tiefton, Hallraum output stage, codec bridge, Atmos/DTS:X renderers, analog output, Sonica. The SoRT die stacked on top has its own V2 thread; items that touch the boundary are marked and listed in open-questions.md.
+
+| File | Topic |
+|---|---|
+| [v1-framing.md](v1-framing.md) | V1 Klangkerne page, hub, catalog, SKU and partner-page text, quoted verbatim |
+| [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1 and V1-vs-real-world conflicts, with sources |
+| [inherited.md](inherited.md) | What Klangkerne inherits from the locked nodes, standing rules and other V2 threads |
+| [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals K1–K13 with precedent, cost and what must come true |
+| [round-2-numbers.md](round-2-numbers.md) | K10 output stage and noise budget, K4 load, K3 tie, power table, latency waterfall |
+| [round-3.md](round-3.md) | 130 dB on-tile headline, K4 frequency-domain mixing, K14 native DSD, K15 hardware ASRC, open-item status |
+| [round-4.md](round-4.md) | 140 dB moonshot rung, headphone sensing and impedance-adaptive drive, review fixes (feedback power, DR basis, correlated noise) |
+| [round-5.md](round-5.md) | THD+N and L/R crosstalk budgets, updated output-spec set, K16 late HOA rotation (Sonoral Acoustic Timewarp) |
+| [round-6.md](round-6.md) | Pose-to-ear 1.3 ms physical with 8 kHz IMU + prediction to ear time; minimum-phase Hallraum quality cost and profiles |
+| [round-7.md](round-7.md) | Predictor model (constant acceleration, error < 0.001°); K17 Ear Fit acoustic HRTF refinement; K18 Level-True Listening (loudness compensation + sound-dose meter) |
+| [round-8.md](round-8.md) | Sonoral asks: per-sample Stream profile (wired head turn ≈0.36 ms); Tier-Invariant K15 fixed point + source-ID-order sum (+3 more conditions); Tiefton mode count and K19 Deep Bank |
+| [round-9.md](round-9.md) | Round 8 housekeeping (hop ≤10 ns per PR 525); K20 Phantom Bass (modal harmonic resonators, no IMD); K21 Hearing Fit (calibrated hearing test + Media Assist; hearing-aid mode flagged) |
+| [round-10.md](round-10.md) | Confirms Sonoral D4 Deterministic Race (+3 details); K22 Trickle Playback (≈3 mW headphone playback state below V1 raw mode); per-listener cost for Sonoral Q7 |
+| [round-11.md](round-11.md) | K23 core-grain power-cut inside Klangkerne: Trickle leakage 1.8 → ≈0.5 mW, Trickle on headphones ≈1.2–1.3 mW; wake to raw ≈2–5 µs (retention), spatial <0.2 ms |
+| [open-questions.md](open-questions.md) | Q1–Q12 for the coordinator, each with a recommendation |
+
+Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → Klangkerne as a whole (power, latency, output specs).

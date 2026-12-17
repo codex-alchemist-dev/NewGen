@@ -1,0 +1,5 @@
+input: 2,101,250 triangles
+QEM decimation to 8,400 triangles (250:1): 5.10 s on one core (0.41 M tris/s)
+edge flagging: 10,550 shared edges, 3,705 flagged (>20 deg): 7.7 ms
+modal solve: 4,536 nodes, 48 modes up to 128 Hz: 373 ms (V1 bake: ~4 s per zone on Core 500)
+first modes (Hz): 32.4, 32.4, 39.7, 45.8, 51.2, 51.2  (analytic 5 m axial: 34.3 Hz)

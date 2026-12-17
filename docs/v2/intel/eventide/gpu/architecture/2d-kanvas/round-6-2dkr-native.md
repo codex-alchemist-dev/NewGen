@@ -118,30 +118,30 @@ Per Kanvas Core at the assumed 1.25 GHz; all figures are my estimates.
 | Glyph / text: new glyph rasterised | ~20 M glyphs/s per core (16 px/clk coverage) | ~50 ns per glyph | ~2.3 nJ per glyph | Glyph unit shared per 4 cores |
 | **Vector paths, rounded rects** (K2) | 5 Gpx/s per engine (4 px/clk analytic coverage); 1 engine per 4 cores | Full 2560 × 1600 window 0.82 ms on one engine; damaged region only in practice | ~8 pJ/px plus blend | Fixed-function, no shaders |
 | **Blur and backdrop** (K3, dual Kawase at quarter res) | 20 G quarter-px/s | Full-screen 4K 0.10 ms; 16K 1.97 ms ahead-of-time, inline at 2.4 G/s at 60 Hz with a 124 µs lead | ~6 pJ per full-res px | |
-| **Scroll as a tile-offset move** (K7) | No recompose; only the revealed strip | Next band: 7–28 µs | 4K1000 at 4 px/frame **0.9 mW**; 16K60 at 40 px/frame **2.4 mW** | V1 "independently scrollable" layers |
+| **Scroll as a tile-offset move** (K7) | No recompose; only the revealed strip | Next band: 7–28 µs | 4K1000 at 4 px/frame **0.9 mW**; 16K60 at 40 px/frame **2.4 mW** (**superseded by round 14:** these count only the revealed strip; every on-screen pixel moves, so the whole screen is recomposed and sent each frame: 160 mW at 4K1000, 80 mJ per screen scrolled) | V1 "independently scrollable" layers |
 | **Front-buffer racing** | Inline composition ahead of the beam | Input → composed: I/O tunnel (V1 "<100 μs") plus lead (7 µs at 4K1000, 28 µs at 16K60). Then the scan reaches that line: on average half a refresh (0.5 ms at 1,000 Hz) | No extra energy | Same timing as the Display tile's Kept beam-raced slice warp |
 
 ## 7. Why no 3D axis
 
-> Corrected in round 7 §1: dynamic energy and the cost of being awake are now shown separately (0.06 / 0.57 / 0.65 W dynamic; < 0.1 / 3 / ≥ 5 W awake).
+> **Superseded in round 12.** Francis (Dec 17): HWTD power-cuts Druid whenever no 3D work is queued, so Druid is never kept awake for 2D. Every "awake floor" baseline is removed. Fair comparisons (Druid cut and woken per frame, 2DKR gated the same way, and V1 2DKR) are in round-12.md.
 
 Energy per composited layer-pixel (6-channel FP16 blend, one layer). Estimates:
 
-| Unit | Dynamic pJ per layer-px | Breakdown | Floor while compositing |
-|---|---|---|---|
-| **2DKR** | **15** (5.6–9.6 with L5; 4 for opaque copy) | Fixed-function fetch, decompress, blend; no write-back | ~0 (HWTD-gated cores) |
-| Druid (Xe4E, 06E) | ~142 | ~24 shader ops × 1.28 pJ (V1: 22 W at 17.2 TFLOPS) = 31; texture path 15; render-target read-modify-write 24 B in L2 ≈ 96 | **3 W** (V1: "3W sustained active floor", which lists "Windows animation effects") |
-| Elementalist (Xe5, 04A) | ~162 | Performance-node ops ~1.5× Druid's = 46; texture 20; RMW 96 | ≥5 W (V1 2DKR page: GPUs in "desktop idle" draw "5–12 watts") |
+| Unit | Dynamic pJ per layer-px | Breakdown |
+|---|---|---|
+| **2DKR** | **15** (5.6–9.6 with L5; 4 for opaque copy) | Fixed-function fetch, decompress, blend; no write-back |
+| Druid (Xe4E, 06E) | ~142 | ~24 shader ops × 1.28 pJ (V1: 22 W at 17.2 TFLOPS) = 31; texture path 15; render-target read-modify-write 24 B in L2 ≈ 96 |
+| Elementalist (Xe5, 04A) | ~162 | Performance-node ops ~1.5× Druid's = 46; texture 20; RMW 96 |
 
 **4K120 desktop, 4 layers** (4.0 G layer-px/s):
 
 | Unit | Watts |
 |---|---|
 | **2DKR** | **0.06 W** |
-| Druid | 0.56 W + 3 W floor = **3.6 W** |
-| Elementalist | 0.65 W + ≥5 W floor = **≥5.6 W** |
+| Druid | **0.56 W** (dynamic; HWTD cuts it between frames, wake cost in round 12) |
+| Elementalist | **0.65 W** (dynamic) |
 
-- Per pixel, 2DKR is about **9–11× cheaper in dynamic energy** and **60–90× cheaper at the wall**.
-- The gap comes from what a 3D pipeline must carry for every 2D pixel: shader issue, texture filtering, and a render target it reads and writes back, plus a 3D unit that cannot sleep while it composites.
+- Per pixel, 2DKR is about **9–11× cheaper in dynamic energy**. With both units gated per frame, round 12 gives the whole-day figure.
+- The gap comes from what a 3D pipeline must carry for every 2D pixel: shader issue, texture filtering, and a render target it reads and writes back, plus a context restore every time HWTD wakes it to composite.
 - V1's "−85% desktop idle W" is conservative against these figures.
 - **Must come true.** These are my estimates, not measurements. They should be checked with GPGPU-Sim/AccelWattch (in the V2 toolbox) on a composition kernel.

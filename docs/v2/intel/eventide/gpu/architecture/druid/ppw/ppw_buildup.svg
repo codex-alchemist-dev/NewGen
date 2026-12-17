@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="356" font-family="sans-serif" font-size="13">
+<text x="10" y="24" font-size="15" font-weight="bold">Druid D390 V2: game perf/W vs Arc B390 (Cyberpunk 2077 1080p Ultra)</text>
+<text x="372" y="67" text-anchor="end">Arc B390</text>
+<rect x="380" y="50" width="115.0" height="24" fill="#6FE3A6"/>
+<text x="501.0" y="67">1.00x · 27 fps @ 22 W</text>
+<text x="372" y="105" text-anchor="end">V1 D390 (+58%)</text>
+<rect x="380" y="88" width="181.7" height="24" fill="#6FE3A6"/>
+<text x="567.7" y="105">1.58x · 43 fps @ 22 W</text>
+<text x="372" y="143" text-anchor="end">Typical title</text>
+<rect x="380" y="126" width="392.4" height="24" fill="#6FE3A6"/>
+<text x="778.4" y="143">3.41x · 92 fps @ 22 W</text>
+<text x="372" y="181" text-anchor="end">Worst title (D4 floor)</text>
+<rect x="380" y="164" width="351.4" height="24" fill="#6FE3A6"/>
+<text x="737.4" y="181">3.06x · 82 fps @ 22 W</text>
+<text x="372" y="219" text-anchor="end">Worst title + RT compression into Kache</text>
+<rect x="380" y="202" width="362.0" height="24" fill="#6FE3A6"/>
+<text x="748.0" y="219">3.15x · 85 fps @ 22 W</text>
+<text x="372" y="257" text-anchor="end">Worst title + Kache RT compression + Inversa library</text>
+<rect x="380" y="240" width="390.9" height="24" fill="#6FE3A6"/>
+<text x="776.9" y="257">3.40x · 91 fps @ 22 W</text>
+<text x="372" y="295" text-anchor="end">Typical title + Kache RT compression + Inversa library</text>
+<rect x="380" y="278" width="436.5" height="24" fill="#6FE3A6"/>
+<text x="822.5" y="295">3.80x · 102 fps @ 22 W</text>
+<line x1="711.2" y1="42" x2="711.2" y2="316" stroke="#d33" stroke-dasharray="4 3"/>
+<text x="715.2" y="332" fill="#d33">5060 Laptop-class @ 22 W (2.88x)</text>
+<line x1="744.3" y1="42" x2="744.3" y2="316" stroke="#d93" stroke-dasharray="4 3"/>
+<text x="748.3" y="332" fill="#d93">+10% margin (3.17x)</text>
+</svg>

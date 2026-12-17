@@ -205,36 +205,233 @@ Coordinator estimate: a core at about 5 W for a 3 ms frame uses about 15 mJ of d
 
 Leakage cost of stretching: a 04A decode cluster leaks about 4 mW (Sunset Cove table). Over the extra 4.5 ms that is about 18 µJ per cluster. The saving is about 500× that. The conclusion holds for any core drawing more than about 10 mW of dynamic power, so it does not hinge on the 5 W figure. The limit in section 3 still applies: UI, video and capped non-interactive content only.
 
-## 3b. X9 director-core count and sensor-to-cut latency budget (follow-up, Dec 17)
+## 3b. X9 director cores and sensor-to-cut latency budget (round 3, Dec 17)
 
-### Director cores on X9: 8 or 9
+### Director cores on X9: 9, PROPOSED
 
-Same model as P1: 376 physical cores, 10,000 events/s per core steady, 100,000 events/s per core in a V8 burst (assumptions), 100 ns per decision (V1 bound).
+Working assumption from round 3 (coordinator): **9 director cores** on X9, one per compute tile, one per E1080 and one root. This is PROPOSED. Francis still picks between 8 and 9.
 
-| Director cores | Steady load | Burst load | Burst utilization |
-|---|---|---|---|
-| 8 (tile catalog) | 0.38 core | 3.76 cores | 47% |
-| 9 (decision wording: 4 compute + 4 E1080 + root) | 0.38 core | 3.76 cores | 42% |
+Two ways to count the scheduling load. Both use 10,000 events/s per unit steady, 100,000 events/s per unit in a V8 burst (assumptions), and 100 ns per decision (V1 bound).
 
-Both counts hold the burst under the 50% target. The count does not change the sizing; it only changes headroom. Francis decides which is meant. If the root is a ninth core, the tile catalog (24 mm² for 8 cores) needs updating to match.
+| Count basis | Units | Burst load | On 9 directors | On 8 directors |
+|---|---|---|---|---|
+| Per physical core (upper bound, rounds 1–2) | 376 | 3.76 cores | 42% | 47% |
+| Per V1 scheduling unit (SPE cluster counts as one) | 120 | 1.20 cores | 13% | 15% |
 
-### Sensor-to-power-cut latency budget
+The second row follows V1: Venusmont's cluster presents "as a single scheduling unit to the Hardware Thread Director". The units are 32 UHP + 24 DP + 32 SPE clusters + 16 UHE + 16 LPE = 120. The round-1 figure therefore overstated the load by about 3×, and 42% is the upper bound.
 
-Each stage below is a V1 figure, a P4 figure, or a node-sheet figure, as marked.
+Area: the V2 floorplan gives 6.8 mm² for 8 director cores on 06E (`packaging/floorplan-x9.md`), so a ninth core adds about 0.85 mm² (DERIVED, linear).
+
+### Sensor-to-power-cut latency budget (sourced detect step)
 
 | Stage | Budget | Source |
 |---|---|---|
-| Threshold detect plus report to HWTD | ≤1 µs | P4 (assumption: one fabric hop plus decode) |
-| HWTD decision | <100 ns | V1 TD page ("<100 nanoseconds") |
+| Detect: comparator plus latch on the island sensor | 10–50 ns | Coordinator figure. Precedent: on-die droop detectors respond within one or two clock cycles ([arXiv 2501.18843](https://arxiv.org/html/2501.18843v1)), and StrongARM latch comparators resolve in tens of picoseconds ([Razavi, IEEE SSCM](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_4_2020.pdf)). 10–50 ns leaves room for filtering and synchronising. |
+| Fabric hop to the director | ≤10 ns | Shipping co-packaged-optics precedent, "under 10 ns per hop" (`foveros-2/ARCHITECTURE.md`). The FOveros 2.0 target is sub-100 ps plus router time. |
+| HWTD decision | <100 ns | V1 TD page |
 | Full tile power-cut | <1 µs | V1 TD page latency table |
-| **Total, sensor to power cut** | **≤2.1 µs** | sum of the rows above |
+| **Total, sensor to power cut** | **about 1.12–1.16 µs, so about 1.2 µs** | sum of the rows above |
 
-Per-island regulator response is about 1 ns (`nodes/04A/ELECTRICAL.md`, marked open, not measured). It sits below the cut and does not add to the total.
+Round 2's 2.1 µs is superseded. The power-cut itself is now about 86–89% of the budget. The per-island regulator (about 1 ns, `nodes/04A/ELECTRICAL.md`, open) handles anything faster.
 
-Notes:
-- The total assumes one decision per event. A burst of events queues behind the 8 or 9 director cores; at 47% load a queued decision adds one decision time (100 ns), not a whole queue.
-- Power-cut is the slowest stage. Any event that needs a faster response than 2.1 µs must be handled by the regulator, not by HWTD.
-- Wake is not in this budget. V1 gives wake at 1–10 ns for cores and microseconds for tiles.
+Scope: this path is for electrical events (droop, overcurrent, fault). Thermal sensors are slower, but Tj moves on millisecond time constants, so thermal events do not need this path. V1's thermal foresight covers them.
+
+### C1 update: HWTD node
+
+The V2 floorplan already places the Thread Director on **06E**, under a Francis node card (`packaging/floorplan-x9.md`, "always-on / mid-load logic 06E (… Thread Director = 8 director cores 6.8 mm²…)"). V1 says 04A (TD page) and 14A-E (hub). C1 for Francis is therefore: confirm 06E, which differs from both V1 values.
+
+## 3c. Round 3 proposals (PROPOSED, with figures)
+
+None of P5–P8 changes a V1 spec. P8 is a Francis call under his reliability rule.
+
+### P5. Two-level director hierarchy: tile leaves plus a root
+
+What: each director owns its tile's units and decides alone. The root owns the LP Island and every decision that spans tiles: tile power-cuts, cross-tile migrations, AFFINITY changes and the package power budget.
+
+Load per director, V8 burst (unit basis above, assumptions as in 3b):
+- Compute-tile leaf: 8 UHP + 6 DP + 8 SPE clusters = 22 units × 100,000/s × 100 ns = **22%**.
+- E1080 leaf: GPU dispatch only. Its load is not sized in this thread; it is the Elementalist thread's to size.
+- Root: LP Island 32 units → 32%, plus cross-tile decisions at 5% of all 12 M events/s (assumption) → 6%. Total **about 38%**.
+
+Every director stays under the 50% target. Without the hierarchy, the root would see all 12 M events/s and run at 120%.
+
+Latency: a leaf decision stays at <100 ns. A cross-tile decision adds one fabric hop each way (≤10 ns each) plus a root decision: about 220 ns worst case. That is still under V1's 100–500 ns GPU path-swap row and far under the 1 µs tile cut.
+
+### P6. Fixed-latency policy tables
+
+What: each director decides by table lookup, not by running code, so every decision takes the same time. The LPNPU co-pilot learns and writes new entries in the background. This is how V1's "the prediction model updates from every observed run" lands in silicon without ever stalling a decision.
+
+Table size (DERIVED): 6 dispatch classes (V1's 5 core classes plus MESH/BVH) × 6 AFFINITY profiles (V1: Supersaver, Casual, Balanced, Performance, Performance+, Unleashed) × 16 thermal bins × 16 load bins × 3 thread kinds (V1: latency-, throughput-, memory-bound) = 27,648 entries. At 8 bytes per entry that is about 221 KB per director, or about 2.0 MB across 9 directors. The tile catalog already budgets SRAM "state tables" for HWTD.
+
+Latency: one SRAM read of about 1 ns (assumption, 06E SRAM) plus a few cycles of compare. Worst case equals typical, so V1's "<100 ns" holds at the far tail as well as on average.
+
+Gain: no long-tail decisions. Learning never stalls a decision.
+
+### P7. Per-thread energy metering
+
+What: HWTD already knows which thread runs on which island, and the per-island regulators already report current. HWTD multiplies them and accumulates energy per hardware thread. The OS reads measured battery use per app, not an estimate.
+
+Figures:
+- Current resolution: 16-bit sense across the 60 A operating peak, about 0.92 mA per step (`nodes/06E/ELECTRICAL.md`). That is about 0.23 mW at 0.25 V. Gated and retention islands use a 1 µA step.
+- Storage: 400 logical threads (X9) × 64-bit counters = 3.2 KB per package.
+- Shared blocks (Kache Kore, fabric, ZAM): energy split by access counts. That part is an estimate, not a measurement.
+- Cost: one multiply-accumulate per decision on data HWTD already has. Negligible area and power, so it fits the zero-cost rule.
+
+Product line: battery use per app is metered in silicon, down to fractions of a milliwatt.
+
+V1 check: V1 telemetry covers "instruction profiling, branch accuracy, and bandwidth monitoring". It has no energy metering. This is new.
+
+### P8. Lockstep root director (Francis call)
+
+What: the root runs as a lockstep pair. Both copies make every decision and a comparator checks them. A mismatch holds the decision and retries it.
+
+Why: the root is a control choke point. Francis's reliability rule allows twins only at choke points, and the coordinator notes HWTD may count as one (C6). The approved DICE latches at HWTD control protect state. Lockstep also catches logic upsets in the decision itself.
+
+Figures: about 0.85 mm² on 06E for the second copy (DERIVED from 6.8 mm² / 8). The compare adds about one cycle to root decisions only, under 1 ns. Leaf directors stay single.
+
+Trade-off: a tenth director core of area. If Francis rules no twin here, the DICE latches alone remain.
+
+## 3d. Round 4 (Dec 17): decision quality, metering accuracy, faster cut, root idle power
+
+Scripts: `sim/placement_oracle.py` and `sim/energy_metering.py` (this folder). Both are models on synthetic inputs. Every class parameter in them is an assumption and is listed at the top of each script.
+
+### Burst load, both counts kept (clarifies 3b)
+
+| Counting basis | Units on X9 | Burst load | On 9 directors |
+|---|---|---|---|
+| Per physical core | 376 | 3.76 cores | 42% |
+| Per V1 scheduling unit (an SPE cluster is one unit, per V1 Venusmont) | 120 | 1.20 cores | 13% |
+
+These are the same load counted two ways, not a 3× gain. The per-core figure is the upper bound. The per-unit figure is what HWTD sees if, as V1 says, a cluster presents as one unit.
+
+E1080 leaf load (closes the open item, from the Elementalist thread, PR 527 `clocks.md`): about 1.5 decisions/µs at burst, which is about **15%** of a leaf. The root gets about 0.4 decisions/µs from the GPUs (4%). With P5's 38%, the root is at about **42%** in a burst, still under the 50% target.
+
+### Decision quality against an offline oracle
+
+Method:
+- Oracle: an offline ILP over the whole trace (scipy `milp` with HiGHS), minimising the sum of per-epoch EDP plus migration cost, under per-class capacity on X9.
+- Where capacity is slack, the ILP separates per thread. A Viterbi DP solves it exactly in that case. The script checks ILP = DP on a slice: relative difference 1.7e-16.
+- Where capacity binds (game + stream + compile, where LPE demand peaks at 20 against 16 cores), the joint ILP runs in 100-epoch windows.
+- Epoch = 100 µs. Latency-kind work must finish within half an epoch, and a miss costs 10× EDP (assumption).
+- HWTD: predicts the next epoch's thread kind at 90% accuracy (assumption; Padmanabha et al. report 70% at a 300-instruction grain, so a 100 µs grain is easier). It migrates only when the predicted gain beats the migration cost, and it respects capacity.
+- OS-tick baseline: the same rule, but it sees the thread kind only once per 1 ms tick.
+- Misplacement: a decision that costs more than 1% above the oracle's choice for that epoch.
+
+Results (synthetic traces, model):
+
+| Workload | Threads | Decisions | EDP gap, HWTD | EDP gap, OS tick | Misplacements per 1,000, HWTD | Misplacements per 1,000, OS tick |
+|---|---|---|---|---|---|---|
+| Game + stream + compile | 42 | 39,092 | **2.0%** | 53.3% | **15** | 236 |
+| Video call + office | 6 | 3,037 | **6.3%** | 65.8% | 281 | 355 |
+| Battery idle + notifications | 4 | 195 | **2.7%** | 2.7% | 103 | 103 |
+
+Reading the results:
+- Under heavy mixed load, HWTD lands within about 2% of the oracle's EDP. A 1 ms reaction time costs about 53%.
+- Video call + office has the highest HWTD gap, 6.3%. Its threads change kind often, and a 10% kind misprediction plus migration hysteresis costs more there. Better LPNPU prediction is the lever.
+- Battery idle shows no difference between HWTD and the OS tick, because the threads barely change kind. Its gap is the oracle's foreknowledge of when to move during sleep.
+- These are synthetic traces. Captured traces (gem5, or a hardware capture of the three workloads) are the next step. The script takes any trace in the same form.
+
+### P7: energy metering accuracy
+
+Model (`sim/energy_metering.py`):
+- The rail current is the ground truth. Gain error is ±3%, fixed per part; the precedent is a smart power stage stating "±3% accuracy current monitor" ([Renesas ISL99227](https://www.renesas.com/en/products/isl99227)). Voltage setpoint error is ±0.4–0.8% (1–2 mV at 0.25 V). Quantization is 0.92 mA per step.
+- On a shared core, each thread's share is the rail energy times its event-weighted share. The weights are re-fitted every 1 ms by non-negative least squares against the rail.
+- Hidden effects the model must absorb: per-event energy drifts ±15% with phase, and each thread differs by a hidden ±20% factor per 50 ms phase. Static leakage is split by time share.
+
+Per-thread energy error over 1 s, against the true energy, 60 trials each:
+
+| Core type | Mean error | 95th percentile | Max |
+|---|---|---|---|
+| Single-thread core (UHP, SPE, UHE, LPE) | ±1.6% | ±3.3% | ±3.5% |
+| SMT-shared core (DP Sunset Cove, P-SMT) | ±2.0% | ±4.6% | ±6.8% |
+
+The single-thread figure is set almost entirely by the sensor gain error. Trimming gain at test to ±0.5% would bring it near ±1% (estimate, not run). For context, RAPL against measured DRAM power matched within 5–20% in Weaver et al. ([MEMSYS 2016](https://web.eece.maine.edu/~vweaver/projects/rapl/2016_memsys_rapl.pdf)).
+
+Product line: per-app battery use metered within about ±3% on single-thread cores and ±5% on shared cores (95th percentile).
+
+### P9. Staged gate fingers: a 200 ns tile cut
+
+What: the tile's power switch is split into 8 fingers that open in turn, 25 ns apart, so the cut takes about 200 ns instead of V1's "<1 µs". It is an improvement inside V1's figure, not a change to it.
+
+Neighbour disturbance: cutting a load makes the shared upstream rail overshoot by about L·di/dt. Worst case is a fault cut of a full 30 A island step (`nodes/04A/ELECTRICAL.md`):
+
+| Upstream loop inductance (assumption) | Overshoot, 200 ns staged | Overshoot, unstaged (about 1 ns) | Shortest cut for ≤5 mV |
+|---|---|---|---|
+| 10 pH | 1.5 mV | 300 mV | 60 ns |
+| 20 pH | 3.0 mV | 600 mV | 120 ns |
+| 50 pH | 7.5 mV | 1.5 V | 300 ns |
+
+A 200 ns cut stays under 5 mV on neighbouring domains if the loop inductance is 33 pH or less. The per-island regulators (about 1 ns response) and the 2 µF/core decap absorb what is left. An idle-tile cut (the normal case) interrupts only leakage, about 25–38 mA at 0.4 V, so it is far below this.
+
+Wake is the other direction. Each domain charges 2 µF to 0.4 V, which is 0.8 µC. Over a 200 ns finger ramp that is about 4 A per domain. That fits the 04A rule that HWTD ramps wakes over 10 ns or more.
+
+Open: the upstream loop inductance. The 04A thread should supply it.
+
+**Sensor-to-cut budget with P9:**
+
+| Stage | Budget |
+|---|---|
+| Detect (comparator plus latch) | 10–50 ns |
+| Fabric hop | ≤10 ns |
+| HWTD decision | <100 ns |
+| Staged tile cut (P9) | about 200 ns |
+| **Total** | **about 0.31–0.36 µs, so about 0.4 µs** |
+
+V1's "<1 µs" cut stays the V1 figure. P9 is PROPOSED.
+
+### Root director idle power (for the hub's family idle ledger)
+
+Case: display at 0 Hz and only the root director awake on 06E. Every figure is DERIVED from the assumptions stated.
+
+| Term | 40 °C | 85 °C | Basis |
+|---|---|---|---|
+| Leakage, logic and 221 KB tables | about 0.001 mW | about 0.03 mW | About 30 M transistors, about 0.1 µm width each, half off (assumption). 06E Ioff is 0.88 pA/µm at 0.25 V and 25 °C, about 2.6 pA/µm at 40 °C, and about 66 pA/µm at 85 °C (from the 06E sheet's 75 pA/µm at 0.30 V, scaled to 0.25 V). |
+| Event decisions | about 0.002 mW | about 0.002 mW | 1,000 events/s × about 2 nJ per decision (20 mW active for 100 ns, assumption) |
+| Fast-wake clock source | 0.05–0.2 mW | 0.05–0.2 mW | Low-power oscillator kept running so the root wakes in nanoseconds; PLL off (assumption) |
+| Sensor comparators it watches | about 0.03 mW | about 0.03 mW | 32 comparators × about 1 µW (assumption) |
+| **Total** | **about 0.08–0.23 mW** | **about 0.11–0.26 mW** | |
+
+The root idles at about 0.1–0.3 mW, well under the hub's current 1–10 mW estimate. The clock source dominates. Leakage only matters at 85 °C, and even there it is about a tenth of the total.
+
+Ways to beat it: run the root from the 32 kHz always-on clock between events and accept a microsecond wake, which brings it to about 0.04 mW.
+
+## 3e. Round 5 (Dec 17): LPNPU phase forecasting for the video-call case
+
+Script: `sim/forecast_sweep.py`. It is a model on synthetic traces, run on a fresh draw of the video call + office scenario, with the same statistics as round 4.
+
+Targets set by the coordinator: under 50 misplacements per 1,000 decisions, and under 3% EDP gap.
+
+### P10. Forecast-horizon placement (receding horizon)
+
+What: the LPNPU forecasts each thread's kind for the next h epochs. Each epoch, HWTD runs a Viterbi over that forecast window from the thread's current class and takes only the first step. With a perfect forecast over the whole trace, this equals the oracle.
+
+Sweep results: EDP gap and misplacements per 1,000, by forecast accuracy (rows) and horizon h in 100 µs epochs (columns).
+
+| Accuracy | h = 1 | h = 4 | h = 10 (1 ms) | h = 20 | h = 40 |
+|---|---|---|---|---|---|
+| 88% | 8.2% / 409 | 2.3% / 77 | **2.1% / 25** | 0.9% / 17 | 2.7% / 13 |
+| 90% | 8.2% / 409 | 2.3% / 76 | **2.0% / 23** | 0.8% / 15 | 2.6% / 11 |
+| 95% | 6.7% / 409 | 0.8% / 74 | 0.4% / 17 | 0.7% / 10 | 0.2% / 5 |
+| 99% | 6.7% / 409 | 0.6% / 71 | 0.1% / 8 | 0.1% / 3 | 0.1% / 2 |
+| 100% | 6.7% / 409 | 0.6% / 71 | 0.1% / 8 | 0.1% / 3 | 0.1% / 2 |
+
+What the sweep shows:
+- **The horizon matters more than the accuracy.** A one-epoch forecast cannot get under 400 misplacements per 1,000, even when it is perfect, because it cannot see that a move will pay back later.
+- **Answer to the coordinator's question:** 88% accuracy with a 1 ms (10-epoch) horizon meets both targets, at 25 per 1,000 and a 2.1% gap. 88% is what a plain online Markov predictor already reaches on this trace (88.4%, measured in the script).
+- Pushing accuracy to 95% with a 1 ms horizon gives 17 per 1,000 and a 0.4% gap.
+- Very long horizons at low accuracy pay for compounding forecast errors (2.7% at h = 40, 88%).
+
+Caveat: the model uses the same accuracy at every depth. A real predictor loses accuracy further ahead, so the 1 ms point is the safe one to quote.
+
+### Predictor choice
+
+Real video calls have a rhythm, such as 10 ms audio packets and 33 ms video frames. On a synthetic trace with a 10 ms rhythm (3% jitter), a period detector reaches **95.6%** and a first-order Markov predictor only 45.9% (script, `periodic_trace`). The LPNPU should run both and use whichever is scoring better per thread. Both are tiny: 16 counters per thread for Markov, and one period register plus a short history for the period detector.
+
+### Cost
+
+- Plan compute: 400 threads × 10 epochs × 25 operations per 100 µs is about 0.01 TOPS. That is about 0.01% of the LPNPU's 88 TOPS (V1).
+- Where it runs: the LPNPU computes each thread's 1 ms plan in the background and writes it into the P6 policy tables. The director follows the plan in its usual <100 ns. A sensor event (P4) overrides the plan at once.
+- V1 change: none. It is how V1's "Prediction, Not Reaction" and the LPNPU co-pilot are carried out in silicon.
 
 ## 4. Overlaps and what this thread does not re-propose
 
@@ -249,6 +446,6 @@ Notes:
 ## 5. Next round
 
 - Wait for rulings on C1–C4 and Q1–Q4.
-- Atom is sized (section 3, P1). X9 director count: 8 and 9 both hold the burst under 50% (section 3b). Francis picks which.
+- Atom is sized (section 3, P1). X9 director count: working on 9 (PROPOSED, section 3b); Francis picks. Per-unit load is 13% (V1 scheduling units), 42% upper bound.
 - P2 and P3 now use DERIVED and coordinator-estimate inputs (section 3a). The per-domain rail capacitance still needs the node team. The 5 W per core for P2 is unsourced.
 - P4's island count is now sized at 108 CPU islands. Add GPU, memory and I/O islands once their gating granularity is fixed.

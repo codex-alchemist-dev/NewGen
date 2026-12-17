@@ -1,6 +1,6 @@
 # Display Tile V2: start here (summary for Francis)
 
-This page summarises `README.md` (rounds 1–12) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
+This page summarises `README.md` (rounds 1–13) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
 
 ## What V1 says (kept as is)
 - **Unified Display Engine on Intel 14A-E.** "One Controller. Six Displays. No Limits." No-MUX, so any GPU tile can drive any display.
@@ -44,7 +44,7 @@ This page summarises `README.md` (rounds 1–12) and `figures.py`. It was last r
 - **System:**
   - D7/D20 telemetry; D43 Panel Power Ledger to HWTD; D44 ambient-matched luminance.
   - D33 Cadence Lock; D36 writeback.
-  - E3 Compressed Hold; E4 Panel Replay first.
+  - E3 Compressed Hold (in Kache while an external monitor is attached); E4 Panel Replay first; E5 inline DSC from 2DKR.
   - D45 Panel Scroll Store (asked for by 2D Kanvas). It cuts scroll link traffic 12×, but the whole display path only 1.55× on the SDR basis, because panel drive is unchanged.
   - Panel drive basis, agreed in round 10: damaged pixels × driven subpixels (3 for SDR, 6 for both layers) × 15 pJ. A 4K SDR full frame costs 373 µJ.
 
@@ -63,7 +63,8 @@ This page summarises `README.md` (rounds 1–12) and `figures.py`. It was last r
 12. **C17 16K@1200 line time.** 86.8 ns per row; full-height IGZO columns cannot settle in it. Needs route E (dual-ended split columns, 174 ns) or E′ (8 in-panel segments, 694 ns).
 13. **D17 iDP-Light.** Replaces V1's electrical PCIe panel transport with 2 fibres through the hinge. It is the only way to carry 16K@1200 96-bit uncompressed.
 14. **D32 Gamut Fold.** Changes V1's "MCY channels are discarded" on RGB outputs.
-15. **Smaller items:**
+15. **Panel Replay as an Xe-sync tier bar.** External monitors without Panel Replay leave a 0.32 Wh/day PHY floor at 4K144 whatever the compositor; with it plus inline DSC (E5) and Compressed Hold in Kache, the SoC side is 0.077 Wh/day. Recommendation: require Panel Replay for a Certified tier (tier names are Francis's).
+16. **Smaller items:**
     - C11–C14: SKU tiers, the 2D Kanvas 8K60 limit, tile area, and display logic placement.
     - D28: the 0.10 FIT allocation.
     - D31: link encryption stays parked.

@@ -41,7 +41,7 @@ Druid's V1 identity stays the frame: "Efficiency, redefined." and "the maximum u
 - **V1 check.** V1 RTU4 is "BVH2 (binary traversal)". Area-light importance sampling stays as RTU4's signature, untouched.
 - **Precedent.** Compressed wide BVHs (Ylitie, Karras, Laine, HPG 2017): fewer node fetches and lower memory traffic for incoherent rays. Xe2/Xe3 already use wide BVH nodes.
 - **Cost.** Wider node decode in RTU4.
-- **Must come true.** D-series RT throughput holds at its power budget with multi-clock node tests. Depends on Q1 (shared ISA and formats).
+- **Must come true.** D-series RT throughput holds at its power budget with multi-clock node tests. (The BVH format is a data format read by fixed-function RTU hardware, independent of the shader ISA.)
 
 ## D6. Many-light reservoir sampling in RTU4
 - **What.** Extend V1's hardware area-light importance sampling to scenes with many lights: a small reservoir-resampling unit picks the lights worth a shadow ray per pixel and reuses picks across neighbours and frames.
@@ -62,7 +62,7 @@ Druid's V1 identity stays the frame: "Efficiency, redefined." and "the maximum u
 - **V1 check.** V1 has Druid "handling sub-threshold GPU tasks without waking Elementalist tiles" and XMX4E running alongside XMX5. Splitting one application's work across both GPUs under one scheduler, and moving a live queue, is new.
 - **Precedent.** Intel Thread Director on hybrid CPUs; DirectX 12 explicit multi-adapter (integrated GPU doing post-processing for a discrete GPU).
 - **Cost.** GPU job classes in HWTD (director cores already decided); context save and restore over FOveros 2.0 into the unified ZAM pool.
-- **Must come true.** Q1 (one ISA) is answered yes, or migration is limited to queues compiled for both.
+- **Must come true.** Each GPU compiles the application's shaders for its own ISA (Xe4E or Xe5), so a queue can move only if its shaders are compiled for both. Moves happen only at command-buffer edges.
 
 ## D9. Hush Frames
 - **What.** The GPU counterpart of Arctic Wolf's Hush Loop. When an application resubmits the same command stream (UI animation loops, static HUD passes, menu screens), Druid replays it from a recorded front-end trace while the command processor and geometry front end are power-gated. Combined with D4's tile elimination, unchanged regions are neither re-shaded nor re-written.
@@ -114,6 +114,23 @@ Druid's V1 point is an always-on, efficiency-first LP iGPU: "Efficiency, redefin
 | D6 Reservoir sampling | Extends V1's area-light sampling | None |
 | D7 XMX4E formats | Adds formats; burst GPU-coupled AI role unchanged | None |
 | D8 Hybrid GPU | **Extends the role.** V1 Druid keeps work off Elementalist at low load. D8 also has Druid take side queues while Elementalist is busy, which raises Druid's activity during heavy gaming. Its point is unchanged only if HWTD gives Druid that work when it lowers package energy | **Flag: role extension, needs Francis's yes** |
-| Q1 option B (full Xe5 decode) | **Blurs V1's identity line** "Xe4E is not a cut-down Xe5" by making Druid an Xe5-ISA machine | **Flag.** Option A (own ISA plus shared IR) keeps V1's identity, which strengthens the recommendation for A |
+| Q1 | Closed by Francis: Druid keeps its own Xe4E instruction set | None |
 | Q8 no V8 on Druid | Keeps V1's efficiency point | None |
 | Q9 reframe RTU4 "firsts" | Changes V1 wording only because it is factually false; RTU4's role is kept | Wording only |
+
+
+---
+
+## V1 re-read flags (Dec 17, after Francis: "Make sure V2 threads first thing to ever does is read V1 and surrounding V1")
+Surrounding V1 pages read: see v1-framing.md §9. Proposals that contradict or overlap V1:
+
+| Item | V1 line | Flag | Action |
+|---|---|---|---|
+| D7 XMX4E FP4/FP6/ternary | Elementalist V1: XMX5 "delivers 2× the per-clock throughput of XMX4E at equal precision, and adds native INT2 and FP4" | **Contradicts V1.** Sub-byte FP4 is a V1 XMX5 differentiator over XMX4E | **Withdrawn.** XMX4E keeps V1's INT4/INT8/FP8/BF16 |
+| D8 Hybrid GPU | ThreadDirector V1: "GPU/NPU Escalation: Detects workloads better served by an accelerator and escalates to Arc E1080, Druid, 2D Kanvas … without a driver round-trip"; low-power AFFINITY: "Gaming workload uses LPiGPU only (E1080s gated)" | **Overlaps V1.** Routing work between the GPUs is V1 | Narrowed to the only new part: splitting one application's queues across both GPUs at the same time. Still flagged as a role extension |
+| D8 coherence answer | ZAM V1: "single coherent address space" | **Contradicted V1** | Corrected to V1 (open-questions.md D8) |
+| D3 Deadline clocking | ThreadDirector V1: "Complex shaders detected last frame? Druid DVFS is pre-scaled before the next command buffer arrives." | **Overlaps V1.** Predictive pre-scaling of Druid is V1 | Narrowed to the new parts: the deadline target from the display tile, mid-frame checkpoints and the headroom-capped boost |
+| D9 Hush Frames | ThreadDirector V1: "Five 2D-only frames in a row? 2D Kanvas is pre-warmed and Druid stays dark"; "GPU path swap (Druid ↔ 2D Kanvas) 100–500 ns" | **Overlaps V1** for 2D and static frames, which V1 already hands to 2DKR | Narrowed to repeated 3D command streams only |
+| D4 Binned mode | Elementalist V1: Kachelraster Engine (64×64 bins, 2 MB bin buffer, ~40% less overdraw, ~35% less bandwidth) | Not a contradiction. Borrows V1 Elementalist tech | Reworded as "Kachelraster for Druid" plus tile elimination |
+| D5 RTU4 reads BVH8 | Druid V1: "BVH2 (binary traversal)"; RTU4 "not intended to compete with RTU5" | Changes a V1 spec line; the role is kept | Kept as an improvement, flagged |
+| D1, D2, D6 | — | No conflict found | — |

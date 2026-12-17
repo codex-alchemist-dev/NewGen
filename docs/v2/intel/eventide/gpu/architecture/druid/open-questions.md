@@ -2,7 +2,7 @@
 
 Each has a recommendation. None is decided.
 
-- **Q1. Which way does "one ISA" run?** Elementalist V2 kept "Xe5 is Xe4E backward compatible, so one binary serves both GPUs". Backward compatibility only lets Xe5 run Xe4E code. For one binary to serve both, either (a) every binary targets the Xe4E baseline and gives up Xe5-only features, or (b) Druid decodes the full Xe5 ISA, running wide features (XeAVX-2048, 32-wide waves, inline XMX) over several clocks on its narrower datapaths. **Recommend (b):** Druid implements the Xe5 ISA functionally at Druid widths. It keeps one compile path, enables D5 and D8, and costs decode area, not throughput. Whether the architecture name stays "Xe4E" after this is Francis's call.
+- **Q1. Closed.** **Q1 is closed by Francis (Dec 17): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
 - **Q2. Lineup.** Page: D390 / D380 / D310 (14 / 10 / 6 cores). Generator and SKU pages: D390 / D360 / D330 / D310 (14 / 12 / 10 / 7). Elementalist V2 already uses the four generator names on HK/HX. **Recommend** the generator's four as canon, with D380 retired, since D380 has no host.
 - **Q3. Clock.** Page 2.4 GHz vs generator 1.69–1.87 GHz. **Recommend** keeping the page's 2.4 GHz for D390 (it is the page's identity number and the ladder text uses it) and deriving smaller parts from it, pending the coordinator's power check.
 - **Q4. Power.** Page 3–22 W (D390) vs SKU pages "max ~3W active". **Recommend** the page's ranges; the SKU rows look like a generator default.
@@ -38,7 +38,7 @@ Answers below give numbers where they could be derived and say **unsized** where
 - **Unsized:** miss rate per title and the energy cost of the guard band. Precedent for the structure: Radeon Chill and per-frame DVFS research. Measured accuracy for this predictor does not exist yet.
 
 ## D5. Who builds the shared BVH8, and the bandwidth
-- **Builder:** compute shaders, as on every shipping GPU, with no dedicated build unit. On packages with both GPUs, the GPU that owns the scene builds and refits, normally Elementalist. On Druid-only parts, Druid runs the same build kernel. That depends on Q1, since a shared ISA lets one kernel run on both. Refit is a compute pass every frame for animated geometry.
+- **Builder:** compute shaders, as on every shipping GPU, with no dedicated build unit. On packages with both GPUs, the GPU that owns the scene builds and refits, normally Elementalist. On Druid-only parts, Druid runs its own build kernel, compiled for Xe4E like any other shader. Refit is a compute pass every frame for animated geometry.
 - **Compressed node size:** the CWBVH 8-wide node is 80 B (Ylitie et al. 2017). RTU5's oriented boxes add per-child rotation data; my planning figure is ~128 B per node (unsized until RTU5's node layout is written).
 - **BVH2 vs BVH8 traffic (mine):** one BVH8 level replaces about 3 BVH2 levels (log₂8 = 3). Three BVH2 node fetches at ~64 B = 192 B, against one 80–128 B BVH8 fetch, is about 1.5–2.4× fewer bytes per descent.
 - **RTU4 cache bandwidth at D390 (mine):** 56 RTU4 × 2.4 GHz, one 8-wide node per 4 clocks (multi-clock testing with 2 box testers) ≈ 33.6 G nodes/s × 128 B ≈ 4.3 TB/s from the RT/L1 caches. That is on-tile cache bandwidth, not DRAM; DRAM traffic depends on hit rate (unsized). The tile is on 06E; it is not part of the LP Island cores (see Q6).
@@ -53,14 +53,12 @@ Answers below give numbers where they could be derived and say **unsized** where
   - The main gain is portability: one quantized file runs on XMX4E and XMX5.
 
 ## D8. Coherence and migration latency
-- **Memory view:** both GPUs reach the same unified ZAM pool over FOveros 2.0, with one address space. Proposed coherence is GPU-style, not snooping: release/acquire at queue and fence boundaries. A queue that moves flushes its dirty L2 lines to ZAM first. That matches how GPUs already handle queues.
+- **Memory view (corrected to V1, Dec 17):** V1 ZAM page: "every byte of ZAM and DDR6 is accessible by every tile — CPU compute tile, GPU Xe5 tiles, GPU Xe4E tile … through a single coherent address space." So memory between Druid and Elementalist is coherent, per V1. My earlier "release/acquire, not snooping" answer contradicted V1 and is withdrawn. A queue that moves still drains its in-flight work first.
 - **Migrate only at frame or command-buffer boundaries.** Then no in-flight wave state moves; only the queue pointer and pipeline state (kilobytes) move.
 - **Latency (mine):** HWTD dispatch is under 100 ns (V1). The worst-case dirty flush of a full 16 MB Druid L2 at an assumed ~200 GB/s is about 80 µs; typical dirty data is far smaller. Against a 4–16 ms frame that is under 2% worst case. Druid's ZAM bandwidth is unsized; 200 GB/s is a placeholder.
 
-## Q1. Cost of a full Xe5 decoder at Druid scale, and the fallback
-- **Area/power: unsized.** Xe instructions are fixed width (128-bit, with 64-bit compacted forms), so decode is a small share of an XVE. The real cost is the sequencer that runs wide Xe5 operations (XeAVX-2048, 32-wide waves, inline XMX calls) over several clocks on Druid's narrower lanes. My estimate is a low single-digit percent of an Xe4E core; it needs an RTL-level estimate.
-- **Fallback: binary translation at load time.** The compile tiers already run on Arctic Wolf (kept in Elementalist V2). Add a tier that translates an Xe5 binary to Xe4E once, caches the result keyed on ISA version, and reuses it. Precedent: NVIDIA PTX-to-SASS JIT, Apple Rosetta 2. Cost: zero silicon on Druid. Cons: translated code loses Xe5-only speedups, and D8 queue migration needs both binaries cached.
-- **Recommendation:** decode in hardware if the estimate stays in low single digits; otherwise use translation.
+## Q1. Closed by Francis
+**Q1 is closed by Francis (Dec 17): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
 
 ## PPW: is V1's 2.2× real performance?
 - **No, 2.2× is peak FP32** (3,584 × 2 × 2.4 GHz ≈ 17.2 TFLOPS vs B390's 1,536 × 2 × 2.5 GHz ≈ 7.7). Games scale less than peak FLOPs.
@@ -114,10 +112,8 @@ Sources added: Warped Gates paper (MICRO 2013, PDF at courses.e-ce.uth.gr); Note
 
 # Loop 2 (Lumen, Dec 17). All items stay proposed.
 
-## Q1 revisited: two ISAs plus one IR, or full Xe5 decode
-Lumen's point holds: shaders ship as DXIL or SPIR-V, and D8 migrates only at command-buffer edges, so no wave ever moves mid-dispatch. Full Xe5 decode in Druid only pays if waves must move mid-dispatch, which D8 does not need. Both options are written up for Francis below (see "Questions for Francis' report", item 2).
-
-**Note on the locked item.** Elementalist V2 (locked Dec 17) kept "one ISA for Druid and Elementalist" (shader-compile.md item 4). Option A changes that wording, so it needs Francis's explicit go-ahead. Option B keeps it.
+## Q1 revisited: closed
+**Q1 is closed by Francis (Dec 17): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
 
 ## D2 revisited: lane-group gating vs V1's whole-XVE gating
 - **Lumen is right that Warped Gates measured unit types, not lane groups.** My D2 cited it for the gating-aware issue, not for lane-group run lengths.
@@ -192,14 +188,4 @@ Setup, caveats and raw output are in `lane-trace/`. Each traced unit is a 32-lan
 ## D7, D8
 Accepted by Lumen; unchanged.
 
-2. **One ISA, or two ISAs plus one IR (Q1).** Shaders ship as DXIL or SPIR-V, and Druid and Elementalist would swap work only at command-buffer edges (D8), never mid-wave.
-   - **Option A, two ISAs plus one shared IR.**
-     - How: Druid keeps its own ISA, and the compile tiers on Arctic Wolf compile each shader once per GPU from the same IR.
-     - Gain: zero extra silicon on Druid, and each GPU gets code tuned to its own widths.
-     - Costs: on packages with both GPUs every shader is compiled twice, with two cache entries and a precompiled-shader database twice the size. Waves can never move mid-dispatch.
-     - Changes the locked Elementalist V2 item "one ISA for Druid and Elementalist", so it needs Francis's go-ahead.
-   - **Option B, full Xe5 decode in Druid.**
-     - How: Druid runs every Xe5 instruction, with wide operations sequenced over several clocks.
-     - Gain: one binary and one cache, and the locked Elementalist wording stands. Waves could someday move mid-dispatch.
-     - Cost: decode and sequencer area and power, unsized (estimated low single-digit percent of an Xe4E core). Druid runs Xe5-only features slower than Elementalist does.
-   - **Recommendation:** Option A, unless Francis wants mid-dispatch migration later. D8 works with either. Option A also keeps V1's identity line "Xe4E is not a cut-down Xe5"; option B blurs it (Francis rule: never change the point of a tile).
+2. ~~Q1 (one ISA)~~ Removed: Francis ruled Druid keeps its own Xe4E instruction set (Dec 17).

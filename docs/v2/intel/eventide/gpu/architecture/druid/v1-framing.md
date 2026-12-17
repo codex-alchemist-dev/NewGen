@@ -76,3 +76,14 @@ Read in full: `Intel/Eventide/GPU/Druid/index.html` (main). Scanned for Druid/Xe
 - Spec rows: "Function Always-on low-power 3D + desktop composition fallback" · "DirectX Support DirectX 12 Ultimate (FL 12_1)" · "Power Envelope Min 0.3W standby, max ~3W active".
 - Generator (`scripts/eventide-sku-model.js`): lineup D310 / D330 / D360 / D390 (X7/X9 label "D390 LP"); cores = round(4 + 1.1 × tier) → 7 / 10 / 12 / 14; 256 shaders per core; boost = 1.6 + 0.03 × tier → 1.69 / 1.75 / 1.81 / 1.87 GHz. Atom Ultra: "a bigger Arc Druid class".
 - Families: Core 500 "LPiGPU (Arc Druid) only"; Core i500 "Arc Druid iGPU only — no Elementalist" with "No Low Power Island"; Core Ultra 500 "Arc® Druid LP iGPU always present"; Core Xeon 500 "Arc® Druid LP iGPU always present"; Atom 500 "Arc® Druid LP iGPU + 2DKanvas".
+
+## 9. Surrounding V1 pages read (Dec 17 re-read)
+Read in full: `Intel/Eventide/GPU/Druid` (the Druid page links only to the hub), `Intel/Eventide/GPU/Elementalist`, `Intel/Eventide/GPU/2DKanvas`, `Intel/Eventide/index.html` (hub), `Intel/Eventide/Technology/ThreadDirector`. Scanned for Druid, Xe4E, XMX4E, RTU4, LPiGPU and ISA: every `Intel/Eventide/Tile/*` page (BionzXR, Display, GNA, HNPU, IO, IPU, KillerS1, Klangkerne, LPNPU, MFX, PSM, ZAM), every `Intel/Eventide/CPU/*` page, all six family pages and every SKU page, plus `skus.json` and the SKU generator.
+
+Druid-relevant V1 lines from the surrounding pages:
+- Elementalist: "512 shaders/core vs 256 in Xe2/Xe4E"; "ISA compat Xe4E backwards"; XMX5 "delivers 2× the per-clock throughput of XMX4E at equal precision, and adds native INT2 and FP4"; Kachelraster tile-based binning rasterizer (64×64 px bins, 2 MB bin buffer).
+- Thread Director: "GPU path swap (Druid ↔ 2D Kanvas) 100–500 ns · Frame-end detection, display tile redirect"; "Five 2D-only frames in a row? 2D Kanvas is pre-warmed and Druid stays dark. Complex shaders detected last frame? Druid DVFS is pre-scaled before the next command buffer arrives."; "GPU/NPU Escalation … escalates to Arc E1080, Druid, 2D Kanvas, HNPU, or LPNPU — without a driver round-trip"; low-power AFFINITY "Gaming workload uses LPiGPU only (E1080s gated)"; Supersaver "Compute tile, E1080s, and Druid all power-cut".
+- ZAM: "every byte of ZAM and DDR6 is accessible by every tile — … GPU Xe4E tile … — through a single coherent address space."
+- Display: "Both the LPiGPU (Low-Power Integrated GPU) and HPiGPU … connect to a unified display fabric".
+- Klangkerne: compares time-slicing "the GPU's RTU4 units" for acoustic rays against SoRT (RTU4 is the worst of four for audio).
+- Supersaver note: the Thread Director page says Druid is "power-cut" in Supersaver, while the hub D390 card says "Power states Standby · low-activity · full (no shutdown)". This is a V1-vs-V1 conflict, logged here for the coordinator.

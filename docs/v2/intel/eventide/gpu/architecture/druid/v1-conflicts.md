@@ -14,7 +14,7 @@ Every item was checked against the V1 source on main (paths in v1-framing.md) or
 | A6 | Core Ultra hosts | Family page: "Arc® Druid LP iGPU always present" | V2 (sku-pass.md §6, Francis direction Dec 17): U / H / V carry Elementalist only; HK / HX keep Druid | V2 direction supersedes; Druid page and family page text need the matching edit later. |
 | A7 | Clock control cadence | "sub-millisecond", "32-step frequency ladder" (Druid page); "every 100μs" (hub) | Approved 06E/04A micro steps (FRANCIS-DECISIONS, Dec 17): ~1 MHz clock, ~1–2 mV, ~10 mA per island | Not a contradiction in V1 itself, but V1's 32-step ladder is now far coarser than the approved node feature. |
 | A8 | Druid page names RTU5 traversal | "RTU5's multi-level BVH4 traversal" | Elementalist V2 (locked): BVH8 + oriented boxes | Already listed in elementalist/v1-reconcile.md. |
-| A9 | ISA | "ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5" | Elementalist V2 (shader-compile.md item 4, kept): "Xe5 is Xe4E backward compatible, so one binary serves both GPUs" | Backward compatibility runs one way: Xe5 runs Xe4E code. One binary for both only works if Druid also runs Xe5 code. See open-questions.md Q1. |
+| A9 | ISA | "ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5" | Elementalist V2 (shader-compile.md item 4, kept): "Xe5 is Xe4E backward compatible, so one binary serves both GPUs" | Backward compatibility runs one way: Xe5 runs Xe4E code. One binary for both only works if Druid also runs Xe5 code. Resolved by Francis (Dec 17): Druid keeps its own Xe4E instruction set. |
 
 ## B. V1 against the real world (web-checked Dec 17 2026)
 

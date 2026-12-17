@@ -21,7 +21,7 @@ These bind Druid. They are listed so no Druid round re-proposes them or contradi
 
 ## From Elementalist V2 (locked Dec 17)
 - Shader compiles are an HWTD job class on Arctic Wolf (LPE) cores on every SKU, Atom included; three-tier compile (uber-shader, fast, optimized).
-- "One ISA for Druid and Elementalist", caches keyed on ISA version (see open-questions.md Q1 for what this demands of Druid).
+- ~~"One ISA for Druid and Elementalist"~~ Does NOT bind Druid: Francis ruled (Dec 17) that Druid keeps its own Xe4E instruction set, per V1. The Elementalist V2 line in shader-compile.md item 4 conflicts with this ruling (coordinator to handle; Elementalist is locked).
 - Xe5 adopted Druid-style per-shader gating (sleep in 1 clock, wake in 2). That stays a Druid-born technology.
 - Display-tile latency features (late warp, flip metering, HW XeLL) serve every GPU, Druid included.
 - ZAM is one unified pool reached by every client; external DRAM on a third controller on every SKU.

@@ -105,6 +105,14 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 ### D9. Display cores
 - Each output is a display core. Six outputs = six cores. HWTD assigns outputs to GPU tiles. More outputs = more cores, same as V1 "scalability through cores".
 
+### D10. Scan-line counter and pending-swap hook (cross-tile interface, requested by 2D Kanvas PR 518)
+- Per-panel scan-line counter, readable by the 2DKR (and any plane/GPU tile) without a driver round-trip. Latched on the panel timing tick, so the read is a snapshot of one line.
+- Line period at 1200 Hz, 9600 lines: 86.8 ns. Frame 0.833 ms.
+- Achievable read jitter (PROPOSED, computed): quantisation ±0.5 line = ±43 ns if latched on the timing tick. Read via the HWTD path (≤100 ns V1 decision latency) adds ≤100 ns. Total ≤ 0.15 µs, i.e. 0.5% of the 31 µs budget (one-line lead at 1,000 Hz is 1 ms; 31 µs = 357 lines at 1200 Hz).
+- Pending-swap hook at tile granularity: a tile-level flag ("swap pending on panel N at line L") that the 2DKR can arm; the display tile takes the swap at the arm line, with one-frame worst-case latency (0.833 ms at 1200 Hz).
+- Interface (PROPOSED): read port returns (panel_id, line, frame_id) in one 64-bit word; arm port takes (panel_id, target_line, swap_token). No new power budget beyond the telemetry path (D7).
+- Scalable as cores: one counter and hook per display core (D9).
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.

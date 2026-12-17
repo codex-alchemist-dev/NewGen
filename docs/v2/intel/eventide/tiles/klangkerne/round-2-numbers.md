@@ -133,3 +133,10 @@ Assumptions:
 Caveats:
 - V1 does not split Hallraum's 1.9 ms into buffering and filter delay. The halving assumes it is block-bound.
 - If the 1,024-tap inversion is linear-phase, its group delay alone is about 10.7 ms, so it must be minimum-phase to fit 1.9 ms. The Hallraum tier table's "phase correction" therefore needs care: it can only correct the phase response, not use a linear-phase filter.
+
+## 7. Coordinator rulings (Dec 17, 20:43 UTC) — still Proposed for Francis
+- On-tile amplifier rated **≥120 dB**; the line/balanced output into an external amplifier carries the **>125 dB** claim.
+- Headphone drive power is stated **separately** from the 412 mW tile figure.
+- The Hallraum 1,024-tap inversion is **minimum-phase**.
+- Output-device voltage (~2.1 V per device, stacked or thick oxide on 14A-E) goes to **Francis's report**; no node change proposed.
+- SoRT V2 agreed to build the joint power table with this thread through the coordinator.

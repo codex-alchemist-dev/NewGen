@@ -2,7 +2,10 @@
 import math
 print("== 1. Shader warm, bottom-up (replaces the 3 uJ guess)")
 ISA_KB, STATE_KB, PJ_BIT = 8, 4, 1.0      # compositor/raster shader code + constants/descriptors per Xe core; L2->L1 refill incl. wires
-warm_core = (ISA_KB+STATE_KB)*1024*8*PJ_BIT*1e-12
+warm_core_derived = (ISA_KB+STATE_KB)*1024*8*PJ_BIT*1e-12
+warm_core = 39e-9      # MEASURED by the Druid thread (PR 565, GPGPU-Sim + AccelWattch): ~39 nJ per core (28-59)
+MIN_CORES = 4          # Druid D14: a cut Druid wakes at least 4 cores (one per layer)
+print(f"  derived {warm_core_derived*1e9:.0f} nJ/core (round 13) -> measured {warm_core*1e9:.0f} nJ/core (Druid PR 565)")
 print(f"  per Xe core woken: {warm_core*1e9:.0f} nJ ; all 20 cores (V2 Druid, D10 Go wide): {20*warm_core*1e6:.2f} uJ  (range 0.5-3 uJ with 0.5-2 pJ/bit and 4-16 KB)")
 
 print("\n== 2. Vector burst vs power-cut Druid, with finer 2DKR gating during the burst")
@@ -10,10 +13,10 @@ D_WAKE=0.5e-6; D_PJ=100e-12
 LEAK_PER_MM2=0.08/16          # 2DKR awake leakage 0.08 W over ~16 mm2 (1-core part)
 ACTIVE_MM2=1.2+2.45+0.9+0.35  # 1 vector engine + 1 Kanvas Core + front end + 1 layer pipe
 K_WAKE=20e-9
-shapes=[("icon 48 px",1810,5.3e-12,0.12e-6,1),("button 400x96",38400,4.4e-12,3.44e-6,1),("card 1200x800",960000,4.1e-12,94.4e-6,20),("full-screen 4K SVG",3840*2160,4.0e-12,821e-6,20)]
+shapes=[("icon 48 px",1810,5.3e-12,0.12e-6,MIN_CORES),("button 400x96",38400,4.4e-12,3.44e-6,MIN_CORES),("card 1200x800",960000,4.1e-12,94.4e-6,20),("full-screen 4K SVG",3840*2160,4.0e-12,821e-6,20)]
 print(f"  {'shape':20}{'Druid total uJ':>15}{'2DKR whole-tile leak':>22}{'ratio':>7}{'2DKR fine-gated':>17}{'leak part':>10}{'ratio':>7}")
 for n,px,pj,t,cores in shapes:
-    d=D_WAKE+cores*warm_core+D_WAKE+px*D_PJ          # wake + warm + hold(~one wake) + dynamic
+    d=D_WAKE+cores*warm_core+D_WAKE*cores/20+px*D_PJ  # wake + warm + hold (break-even, scaled to woken cores) + dynamic
     k_old=K_WAKE+0.08*t+px*pj
     leak=LEAK_PER_MM2*ACTIVE_MM2*t; k_new=K_WAKE+leak+px*pj
     print(f"  {n:20}{d*1e6:>15.2f}{k_old*1e6:>22.3f}{d/k_old:>6.0f}x{k_new*1e6:>17.3f}{leak*1e6:>10.2f}{d/k_new:>6.0f}x")

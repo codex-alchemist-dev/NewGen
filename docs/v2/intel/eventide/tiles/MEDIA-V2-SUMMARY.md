@@ -42,7 +42,7 @@ HWTD scheduling and True Tile Power-Cut are V1 givens and are not counted as V2 
 - BX-2 frame-sliced VRV pipeline. BX-3 nJ/px replaces mW/MHz.
 - BX-4 ProRes 4444 XQ 12-bit 8K60 (needs licence basis). BX-5 same-die IPU table store (4 MB, about 0.5 mm²), which resolves the copper line.
 - BX-6 sustained 8K60 at 4.5 W. BX-7 AV2 quality per bit. BX-8 preset ladder. BX-9 VRV2 over VRV1.
-- Round 5: call-encode cut (one core at 0.25 V, call preset): 31 mW. XP-2 VRV2 Transport profile: 142 mW with the link, against 8.1 W for a full encode.
+- Round 5: call-encode cut (one core at 0.25 V, call preset): 31 mW. Round 8: ROI encode from an LPNPU person mask (C4): 12.4 mW at 0.25 V, 7.9 mW at 0.20 V. XP-2 VRV2 Transport profile: 142 mW with the link, against 8.1 W for a full encode.
 
 **IPU 8.2**
 - IP-1 ISP lanes at 0.6 Gpx/s, count by SKU tier (1–4 lanes). IP-2 scene-AI cadence (two contexts, or every second frame).
@@ -50,6 +50,7 @@ HWTD scheduling and True Tile Power-Cut are V1 givens and are not counted as V2 
 - IP-8 fibre-dock ingest: one 200 G wavelength. Option A dock comb, camera draw 0.23 W. Warm standby 0.67 W + TEC, warm wake 1 ms, cold start minutes.
 - IP-10 ISP stage budget. IP-11 AI RAW denoise on the LPNPU, 32 pJ/px. IP-12 HDR merge, 18 stops.
 - Rounds 4–5: row streaming plus Quick Scan latency. XR passthrough XP-1 and XP-3.
+- Round 8: call path under 30 mW (C1–C6). The ISP runs on the Vmin with a call-mode stage set (3.5 / 2.2 mW). LPNPU segmentation is 0.05 mW. The camera link receiver (3.9 mW) is now booked. Same-die handoff to BionzXR cuts ZAM frame traffic from 5 to 1 mW. Total 19.8 mW at 0.25 V, 14.1 mW at 0.20 V.
 
 **MFX**
 - MX-1 nJ/px per codec. MX-2 AV2 at AV1 energy (sized in round 4: needs −16.7%; wide-slow lanes only, +25% lane area).
@@ -98,7 +99,13 @@ HWTD scheduling and True Tile Power-Cut are V1 givens and are not counted as V2 
 - **New V1 conflicts found:** MFX 8 and 9 (above).
 - **Rounding:** BX-3 is 2.26 nJ/px, shown as 2.3 in ledgers. BX-6's 4.5 W uses 2.26.
 
-## 8. Records
-- PRs into v2-docs: 506, 509, 512, 514, 515, 516, 593, 609, 639, 648 (summary), 659 (round 7 audit), and round 8.
+## 8. Round 8 finding for the families ledger
+
+- The ledger books the camera module at 300 mW (assumption). A shipping 1080p laptop sensor, the OmniVision OV02C, is 82.2 mW active (product brief; mode unstated).
+- With 300 mW, even a zero-watt media path caps a 16"/70 Wh call at about 67 h. With 82.2 mW and the round 8 call path, the call reaches 85 h on 70 Wh and 120 h on 99 Wh.
+- This is the families thread's line. It was passed on through the coordinator, not edited here.
+
+## 9. Records
+- PRs into v2-docs: 506, 509, 512, 514, 515, 516, 593, 609, 639, 648 (summary), 659 (round 7 audit), 673 (round 8), and this refresh.
 - IP-4 to IP-7 were lost from `ipu/README.md` in the round 2 merge. They were restored unchanged from round 1 with this summary.
 - Withdrawn by coordinator ruling: BionzXR "World-First" AV2 and ProRes "First Non-Apple" as conflicts (product claims for concept hardware).

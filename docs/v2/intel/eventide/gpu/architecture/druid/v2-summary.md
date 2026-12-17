@@ -30,6 +30,7 @@ Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 0
 | Ray rate | "RT rays/s at 10W +500%" (vs software RT on prior LP iGPUs) | 33.6 G nodes/s; ~0.93 G incoherent rays/s (36 nodes/ray), 1.2–1.9 G with D20 | round-5 §N–O |
 | Path tracing (Cyberpunk Overdrive 1080p, 22 W) | — | **~36–69 fps** with XeSS Quality + D20 + D21 (RTX 4060-anchored) | round-5 §O |
 | Low end (8 W and below) | "3W sustained active floor" | ~7.6 fps/W flat from 0.5 to ~9 W via D16 floor-then-cut (1.5× its 22 W efficiency); ~1.7–1.8× V1 at 1–5 W; casual 3D 0.08–1.2 W at 60 fps | round-13 |
+| Cold wake (fully cut → first frame) | "wake within two cycles" (per EU, never cut) | ~1.5–17 µs with D23–D25 (0.02–0.5% of a 120 Hz frame), ~0.05 mW cut; hidden by V1 TD prediction | round-15 |
 | WebGL canvas in a 2DKR desktop | — | Druid 12.6 / 38.9 / 82.8 mW at 60 Hz (640×360 / 720p / 1080p canvas); static page: Druid fully cut, ~0.05 mW | round-14 |
 | Gaming battery life (75 Wh, HWTD cuts Druid in menus) | — | 4.7 h (15% menus) to 5.2 h (30% menus) at 8 W GPU; 3.1–3.5 h at 15 W | round-5 §I, §L |
 
@@ -58,6 +59,10 @@ Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 0
 | D20 | Ray sorting before traversal | SoRT-style binning in RTU4; 1.3–2.0× trace (Meister et al.) | round-5 §N |
 | D21 | Trace-quality BVH builds | SBVH + restructure on the V1 Symbiotic BVH Pipeline; ~36 nodes/ray | round-5 §O |
 | D22 | Vsync pre-wake | deep-cut between vsync-tied canvas frames, PLL relocked ~2 µs before vsync; −2 mW, 0 added latency | round-14 |
+| D23 | Hot-set snapshot | NV-flop table of last frame's hot L2 lines + TLB; bulk refill on wake (AAA 109 → 42 µs) | round-15 |
+| D24 | Instant-on clock | ADPLL restart from stored DCO code, ~0.1 µs; deep-cut wake 1.8 → 0.4 µs | round-15 |
+| D25 | Kache parking | dropped L2 hot lines parked in Kache Kore; cold wake 1.5–17 µs, 6–44 µJ (not on Atom) | round-15 |
+| — | HNPU speculative-verify assist (cross-tile, NPU thread, hnpu/ROUND11 §6) | no 3D only; XMX4E W4A8 at INT8 rate, at the 0.20 V floor ~172 TOPS, ~1.0–1.7 W; same 1,190–1,330 tok/s (weight-read bound); hands back within one ~15–25 µs GEMM when 3D arrives. Must come true: ≥1 TB/s fabric receive, L2 streaming ring | NPU thread |
 | — | Block Max sideband | Display PR 602 cross-tile item; ~10 nJ per 1080p frame | round-5 §M |
 | — | Clock-mesh reserve | 06E resonant mesh: ×1.05 fps if new, ×1.01–1.04 if V1 covers it (uncounted) | round-4 |
 
@@ -79,4 +84,4 @@ Withdrawn or not proposals: D7 (FP4 on XMX4E: V1 gives FP4 to XMX5), D8 (V1 HWTD
 - round-1: V1's "always-on" read as available, not always awake (Francis, Dec 17; v1-conflicts A10).
 
 ## 5. Files
-README.md (index), v1-framing.md, v1-conflicts.md, inherited.md, round-1-proposals.md, open-questions.md, round-2-figures.md, round-3-figures.md, round-4-technologies.md, round-5-figures.md (rounds 5–10), round-13-low-end.md, round-14-canvas.md, ppw/, lane-trace/, round3/, round5/, round13/, round14/, shader-warm/.
+README.md (index), v1-framing.md, v1-conflicts.md, inherited.md, round-1-proposals.md, open-questions.md, round-2-figures.md, round-3-figures.md, round-4-technologies.md, round-5-figures.md (rounds 5–10), round-13-low-end.md, round-14-canvas.md, round-15-cold-wake.md, ppw/, lane-trace/, round3/, round5/, round13/, round14/, round15/, shader-warm/.

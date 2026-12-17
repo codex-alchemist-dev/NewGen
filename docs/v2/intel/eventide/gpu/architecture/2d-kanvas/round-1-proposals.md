@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 1: proposals (awaiting coordinator check, then Francis)
 
+> **File status (round 18 audit, Dec 17):** K1–K10 are still the proposal list. Their figures were refined in later rounds; current figures are in SUMMARY.md. K7's scroll power is now 0.35 mW of 2DKR's own at 4K 1,000 Hz (round 15).
+
 Status of every item: **Proposed, awaiting Francis.** Nothing here is decided.
 Each item names the V1 line it builds on (v1-framing.md), its precedent, its cost, and what must come true. Area figures are my estimates for 14A-E unless a source is named; the coordinator should check them.
 

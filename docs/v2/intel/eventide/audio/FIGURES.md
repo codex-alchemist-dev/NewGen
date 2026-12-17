@@ -1,6 +1,6 @@
 # Sonoral™ and AcoustX V2: figure sheet (latest value per item)
 
-**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); round 11 = CTS 1.3 test-vector plan ([acoustx-round-11.md](acoustx-round-11.md)); round 12 = Horizon Tail on SoRT ([sonoral-round-12.md](sonoral-round-12.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
+**Status: every figure is Proposed.** Francis decides. One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); round 11 = CTS 1.3 test-vector plan ([acoustx-round-11.md](acoustx-round-11.md)); round 12 = Horizon Tail on SoRT ([sonoral-round-12.md](sonoral-round-12.md)) + figures moved to SoRT round 5 (five scenes, [sort/round-5.md](sort/round-5.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
 
 R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 
@@ -8,16 +8,16 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 
 | Item | V1 | V2 (latest) | Round |
 |---|---|---|---|
-| Ray-paths per block per die, Core 500 | 6,144 | **768,000** (~125×, worst of three scenes, SoRT round 4 with T7 SAH tree, bake-time only); 362k without T7 (~59×); ~134× lane cap | 8 |
-| Atom package (2 dies) | 12,288 | **442,000** (~36× per die, worst scene, T7 + wavefront) | 8 |
-| Xeon / X9 (4 dies) | 24,576 | **3.07 M** | 8 |
-| Ray-paths behind every IR (8-frame history), Core 500 / X9 | 49,152 / 196,608 | **6.1 M / 24.6 M** | 8 |
-| Sources (SoRT S6), Core 500 / 2-die / X9 | 64 / 128 / 256 | **1,024 / 2,048 / 4,096**; ~1,024 sources clustered to ~256 voices cost ~25% more ray energy (rooms scene ~115×, SoRT estimate) | 2, 8 |
-| Whole-SoRT power, V1 reference scene | 118 mW | **4.6 mW** (Core 500); 9.9 mW (Atom) | 8 |
-| Energy per ray-path | 51 nJ | **~1.6 nJ** (scaled 76× → 125×) | 8 |
+| Ray-paths per block per die, Core 500 | 6,144 | **743,000** (~121×, worst of five scenes, SoRT round 5 with T7 SAH tree + T8 foliage volumes, both bake-time only); 80× (492k) without T8, 59× without T7; ~134× lane cap | 12 |
+| Atom package (2 dies) | 12,288 | **393,000** (~32× per die, worst of five, T7 + T8 + wavefront); 11× without T8 | 12 |
+| Xeon / X9 (4 dies) | 24,576 | **2.97 M** | 12 |
+| Ray-paths behind every IR (8-frame history), Core 500 / X9 | 49,152 / 196,608 | **5.9 M / 23.8 M** | 12 |
+| Sources (SoRT S6), Core 500 / 2-die / X9 | 64 / 128 / 256 | **1,024 / 2,048 / 4,096**; clustering to 256 voices adds 18–34% ray energy (SoRT round 5, measured) | 2, 12 |
+| Whole-SoRT power, V1 reference scene | 118 mW | **4.7 mW** (Core 500); 10.9 mW (Atom); 5.8 / 27 mW without T8 | 12 |
+| Energy per ray-path | 51 nJ | **~1.6 nJ** (scaled to 121×) | 12 |
 | SoRT peak per die | 210 mW TE | **346 mW** (TE + DU + BDU + IRA) | SoRT r2 |
 | Whole audio chain, reference scene | — | **≈46 mW** (SoRT + Klangkerne); Klangkerne joint table 42–48 mW, 49–55 with S7 late paths (+6.8) | 3, 8 |
-| Per-tier SoRT power, 6,144 / 24,576 / 100k paths | — | **4.6 / 13.5 / 48.6 mW** (Kache tiers, 125×); Atom 9.9 / 37.6 / 149 mW | 9 |
+| Per-tier SoRT power, 6,144 / 24,576 / 100k paths | — | **4.7 / 13.8 / 49.8 mW** (Kache tiers, 121×); Atom 10.9 / 41.4 / 167 mW | 12 |
 | X9 inter-die IR merge, 16 listeners | — | **2.95 GB/s, 1.2 mW** | 4 |
 | Dispatch imbalance (static hash) | — | **0.8–3.1%** (2σ) | 4 |
 | Ray coherence sorting | — | **always on for Atom; HWTD's choice elsewhere** | 5 |
@@ -29,7 +29,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Full-RT motion-to-ear, default block | 6.4 ms (Klangkerne 6.5) | **6.4 ms** (unchanged default) | 2 |
 | Short block (64 samples, opt-in) | — | **5.1 ms** | 2 |
 | Race + 64-sample pickup | — | **4.4 ms worst / 3.7 ms mean** | 2 |
-| Deterministic Race (Tier-Invariant) | — | **4.4 ms** to ~221k paths (K = 1); 5.7 ms at 340k (K = 2) | 4–8 |
+| Deterministic Race (Tier-Invariant) | — | **4.4 ms** to ~197k paths (K = 1); 5.7 ms at 303k (K = 2) | 4–12 |
 | Head turn to ear, wired, 8 kHz IMU (Klangkerne R6) | 6.4 ms | **≈1.3 ms physical, ≈0 perceived** | 3 |
 | Head turn, Wi-Fi headset | — | **4–6 ms** physical | 3 |
 | Head turn, wired, Stream profile (per-sample Hallraum, Klangkerne R8) | — | **≈0.36 ms** physical (≈0.53 ms with 8-tap look-ahead); Klangkerne analog out only | 8 |
@@ -78,7 +78,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Material slots | 48 presets | **48 + 16 title slots = 64** | 2 |
 | Codec bridge | Atmos, DTS:X | **+ MPEG-H (Sony 360 Reality Audio)**, up to 128 objects per stream clustered to each target | 2–4 |
 | Target limits | — | Atmos 128 (PC) / 16 elements (home); DTS:X 32; MPEG-H L5 128 core ch.; 360RA 10/16/24 (verified) | 3–4 |
-| Tier-Invariant mode | "behaves identically" | **bit-exact IR on every tier**; +23 µW; max 340k paths (Atom lowest) | 2–8 |
+| Tier-Invariant mode | "behaves identically" | **bit-exact IR on every tier**; +23 µW; max 303k paths (Atom lowest) | 2–12 |
 | Determinism boundary | — | IR readback + Klangkerne mix on the on-tile clock; not across async clocks | 3 |
 | IR swap in invariant mode | — | **K partitions after commit**, K from the scene record only; overrun keeps old IR to next K boundary and logs a CTS failure; Q1.15 crossfade (Klangkerne PR 591) | 4–6 |
 | Conformance (CTS 1.3) | badge only | **12 families** (7 + late pose, Zone Streaming/Horizon Tail, occlusion, codec bridge, zone hints); 10 M-block zero-miss soak (7.4 h); ~34 device-hours per implementation | 2, 11 |

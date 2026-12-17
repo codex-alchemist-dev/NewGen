@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 12: fair baselines (Druid cut per frame, V1 2DKR), sub-1 ms typing at 1,000 Hz
 
+> **File status (round 18 audit, Dec 17):** Superseded figures: desktop day is now 0.046 / 0.83 Wh at 4K / 16K (round 17; 9.5× / 9.2× vs Druid compositor only, 4.8× / 4.7× system). The retained part is now 0.26 mW, not 5 mW (round 13). Page load is now 1.06 mJ (round 13). The fair-baseline method (Druid cut and woken per frame) still holds.
+
 Status: everything here is **Proposed**. Script: `round-12-calc.py`.
 
 **Rule (Francis, Dec 17, verbatim):** "Also druid does NOT have to stay awake. Again. It can shut off when no 3d acceleration is needed." HWTD power-cuts Druid whenever no 3D work is queued. So every earlier "Druid awake floor" baseline is removed: the 24 Wh desktop day (round 7), the 4.5 J page load (round 11), and the 3 W / ≥ 5 W floors (rounds 6–7). The same rule applies to 2DKR, which HWTD also gates between frames. Its old fixed 0.08 W static is replaced by a small retained part.

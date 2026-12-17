@@ -19,7 +19,7 @@ Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with t
 | 2D Kanvas compose | 8.3 | `2DKR r12 · C` browse figure, with the retained part cut to 0.26 mW (`2DKR r13 · U`) |
 | Display tile + link, partial updates at 120 Hz | 5 | `A` (Display Hot window: timing core 0.5 mW, link wake ≤100 µs, `Display D11 · U`) |
 
-### 4K60 video in a window, one hour: about 209 mW (188 mW with the Kache ring)
+### 4K60 video in a window, one hour: about 209 mW (188 mW with the Kache ring), round 4e. Current: 162 mW, see section 2a
 
 | Part | mW | Source · check |
 |---|---|---|
@@ -34,7 +34,7 @@ Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with t
 
 At 1080p the MFX line falls to about 31 mW, and the whole case comes to about 116 mW.
 
-### Video call, 1080p30 sent and received: about 315 mW
+### Video call, 1080p30 sent and received: about 315 mW, round 4e. Current: 199 mW, see section 2a
 
 | Part | mW | Source · check |
 |---|---|---|
@@ -98,6 +98,8 @@ System power = chip + panel + the lines below, divided by the PMIC and battery-p
 
 The round 4 lump of 0.1 W for "rest of platform" is replaced by these lines, which sum to 37 mW before conversion loss.
 
+Round 4e table. Section 2a supersedes its video and call rows (Media round 5 cuts, reference reads, 0.40 W 4K video panel).
+
 | Use | Chip | System load 16" / 14" | **16", 70 Wh** | **14", 70 Wh** | **16", 99 Wh** | **14", 99 Wh** | vs phone (~38 h) |
 |---|---|---|---|---|---|---|---|
 | Browse | 73 mW | 0.58 / 0.49 W | **109 h** | **130 h** | **154 h** | **183 h** | 2.9–4.8× |
@@ -123,8 +125,8 @@ The table below keeps the round 4 panel sensitivity. It still uses the old 0.1 W
 | Video call | 315 mW | 52 h | 37 h | 23 h |
 
 **Read:**
-- **The headline holds, with room.** With the Display tile's own panel figures and every system line itemised, a 16" laptop on 70 Wh gets about 109 h of browsing, 93 h of 4K video and 56 h of video calls, against about 38 h of video on a flagship phone. That is 1.5–2.9× the phone on 16"/70 Wh, and up to 4.8× on 14"/99 Wh. Narrow mode (0.27–0.41 W, Display PR 624) adds more.
-- **The panel is still the largest item**, at 0.43–0.47 W, against a chip of 0.07–0.32 W. The camera module is next in calls. The panel now comes in under half the 1 W the round 4 check assumed, so the earlier 1 W rows were pessimistic. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. No V2 doc gives a laptop panel power figure yet. That is the number the headline now depends on.
+- **The headline holds, with room.** With the Display tile's own panel figures and every system line itemised, a 16" laptop on 70 Wh gets about 109 h of browsing, 105 h of 4K video and 63 h of video calls (section 2a, no V1 change), against about 38 h of video on a flagship phone. That is 1.7–2.9× the phone on 16"/70 Wh, and up to 4.8× on 14"/99 Wh. Narrow mode (0.27–0.41 W, Display PR 624) adds more.
+- **The panel is still the largest item**, at 0.40–0.47 W (Display rounds 8–10), against a chip of 0.07–0.20 W (section 2a). The camera module is next in calls. The panel comes in under half the 1 W the round 4 check assumed, so the earlier 1 W rows were pessimistic. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. The headline now depends on the shipped panels matching Display's figures, and on brightness: Display D44 gives 0.74 W at 350 nits for 16" office documents.
 - The camera module (sensor, about 3–8 nJ/px per the IPU round 3 anchors) sits outside the chip and costs about as much as the whole chip in a call.
 
 ## 2a. Media round 5 cuts and the 4K video panel (round 4f)

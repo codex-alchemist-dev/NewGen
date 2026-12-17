@@ -304,3 +304,11 @@ print(f"  Horizon record per zone per listener: 40 B; 64 zones x 4 listeners: {6
 for S, V, T in ((2.0, 100, 1.0), (2.0, 2000, 2.5), (10.0, 500, 1.5)):
     A = 0.161 * V / T
     print(f"  portal {S:4.1f} m2 into {V:5.0f} m3, T60 {T} s: A = {A:6.1f} m2, return fraction {S/(S+A):.3f}")
+
+# ---------------- Round 12b: SoRT round 5 (five scenes; T7 + T8 foliage volumes) ----------------
+print("\n== R12b: worst of five scenes: Core 121x, Atom 32x (T7+T8); 80x / 11x without T8 ==")
+for lc, la in ((121.0, 32.0), (80.0, 11.0)):
+    st = 26.0 * 85.0 / lc
+    ast = 210e-3 / (6144 * la * 42 / BLOCK) * 1e12
+    pdc, pa = int(6144 * lc), int(2 * 6144 * la)
+    print(f"  {lc:.0f}x/{la:.0f}x: die {pdc:,}, X9 {4*pdc:,}, Atom pkg {pa:,}; ref {scene_power(PATHS_REF, st, 1):.2f} mW, Atom {scene_power(PATHS_REF, ast, 1):.2f} mW; invariant {int(0.77*min(pa, pdc)):,}, K=1 to {pa//2:,}")

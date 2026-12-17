@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 5: the colour-heavy case
 
+> **File status (round 18 audit, Dec 17):** Superseded by round 6, which measured 14 real pages (lossless 5.67:1 worst, 52.7:1 median).
+
 > **Headline (coordinator, Dec 17): "under 1 W in every desktop case".** Strict worst kept in the notes. Round 6 update: on measured frames the strict worst is 0.85 W with 1 GB of Kache (L2 + L5, no L4), replacing the 2.85 GB condition; the synthetic noise stress still needs ~2 GB (see round-6-2dkr-native.md §3).
 
 Status: **Proposed, awaiting Francis.** Script: `round-5-calc.py`.

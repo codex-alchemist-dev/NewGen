@@ -173,3 +173,5 @@ See the round 3 files in this folder. All items PROPOSED.
 
 ## Round 5
 XR passthrough on the locked path: `ROUND5-XR-PASSTHROUGH.md`.
+
+Round 8: call path under 30 mW: `ROUND8-CALL-PATH-30MW.md`.

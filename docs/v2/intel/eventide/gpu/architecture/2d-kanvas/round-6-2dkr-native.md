@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 6: measured frames, L5, 06E, lineage, native primitives, why no 3D axis
 
+> **File status (round 18 audit, Dec 17):** Strict worst 0.85 W, the measured compression and the lineage still hold. The scroll row and the awake-Druid figures are superseded (notes inline; rounds 12, 14–16).
+
 **Up front:** strict worst on measured frames = **0.85 W** with 1 GB of Kache (worst real page, L2 + L5, no L4). Noise floor for the lossless ratio: **3.3:1**.
 
 Status: **Proposed, awaiting Francis.** Scripts: `round-6-calc.py`, `round-6-primitives.py`; measurement in `measure/`.

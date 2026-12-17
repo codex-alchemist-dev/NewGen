@@ -22,6 +22,17 @@ Second-order coupling: sources in the listener's zone also feed the remote zone 
 
 This is the familiar double-slope decay of coupled rooms, so a small reverberant room behind a door is clearly heard. Precedent: Cremer and Müller, and Kuttruff's *Room Acoustics* (coupled spaces); Summers, JASA 2004 (statistical energy models of coupled rooms); Wwise Rooms and Portals in games.
 
+## 1b. How much energy goes through the horizon (SoRT round 5, measured)
+
+SoRT measured listener-out paths across five scenes (rooms, museum, urban, office, forest). Path energy is not weighted by source or by 1/r, so these are upper bounds.
+
+| Resident set | 3 bounces | 16 bounces |
+|---|---|---|
+| N = 15 zones (S5 tiers) | 0.04–6.9% of path energy | 2.1–9.0% |
+| N = 4 zones (Atom) | 10.5–18% | 21–57% |
+
+On the S5 tiers, Horizon Tail is a minor term for early paths and a single-digit share for deep late paths. On Atom it carries real IR energy, so there the accuracy of the zone RT60 (the X25 traced value blended with the prior) is what counts. CTS family 9 ([acoustx-round-11.md](acoustx-round-11.md)) is therefore mainly a test of the Atom tier. 13–24% of steps fall outside N = 4, so in section 2 read the 10–25% rows for Atom and the 1% row for S5 tiers.
+
 ## 2. Hardware path on SoRT (proposed; SoRT owns it)
 
 1. **Portal proxies.** The bake writes each portal from the .ablx zones and portals section as one flagged quad in the resident BLAS. That adds one primitive per portal. T7's SAH build handles it like any leaf.

@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 13: speculative echo, Event Scan, ≤ 1 mW retained, page load > 10×, burst leakage
 
+> **File status (round 18 audit, Dec 17):** Speculative echo misses are now 0 measured once context-sensitive pairs are flagged (round 14 §4). Office at 4K is 11× in round 17's model (13× here). Ratios in this file are compositor only.
+
 Status: everything here is **Proposed**. Scripts: `round-13-calc.py`, `round-13-echo.py` (HarfBuzz measurement).
 
 ## 1. Speculative keystroke echo (app-side fast path)

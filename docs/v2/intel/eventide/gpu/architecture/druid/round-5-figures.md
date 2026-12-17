@@ -117,4 +117,48 @@ Overlap is removed (D17+D18 counted once at ×1.07). Leakage on D10's +43% area 
 
 The bar is crossed at D10. After leakage it still holds at +27%, and every later step adds to it. On Atom (no Kache) the end figure is 3.91×, +36%.
 
+## G. Round 6: XeSS with XMX power netted out (review)
+
+XMX4E active power at the V2 point is **1.6–2.7 W**: V1's "3–5 W during inference" × (262/357 mV)² = 0.54. I use the high end. XeSS keeps it busy ~0.8 ms per frame, and that average draw now comes out of the shader budget. Script: `round5/round6.py`.
+
+Cyberpunk Ultra 1080p, median band:
+
+| Power | Native | Quality | Balanced | Performance | XMX average draw |
+|---|---|---|---|---|---|
+| 8 W | 58 | **91** (+57%; gross was 93) | 106 (+83%) | 129 (+123%) | 0.20–0.28 W |
+| 15 W | 91 | **138** (+52%) | 161 (+77%) | 194 (+114%) | 0.30–0.42 W |
+| 22 W | 108 | **162** (+49%) | 188 (+73%) | 226 (+108%) | 0.35–0.49 W |
+
+Netting XMX power out costs 1–4% at 8 W and ~1% at 22 W. The round 5 table in §B should be read with these values.
+
+## H. Round 6: 1440p scaling sensitivity
+
+fps at 1440p = fps at 1080p × 1.778^−e. Round 5 used e = 0.8. Titles that scale sub-linearly (CPU or geometry limits) sit near e = 0.6; fully fill-bound titles sit near e = 1.0.
+
+| e | Factor | Cyberpunk Ultra, 22 W median | Lowest run (F1 25 Ultra), 22 W median |
+|---|---|---|---|
+| 0.6 | 0.708 | 77 | 48 |
+| 0.7 | 0.668 | 72 | 46 |
+| **0.8 (used)** | **0.631** | **68** | **43** |
+| 0.9 | 0.596 | 65 | 41 |
+| 1.0 | 0.562 | 61 | 38 |
+
+The 1440p column in §A is therefore good to about **−11% / +12%**. Pages should quote 1440p as "about" figures, or give the e = 1.0 value as the floor.
+
+## I. Round 6: battery life in gaming, Druid power-cut in 2D menus and loading screens
+
+**Assumptions:**
+- Platform power besides the GPU: CPU 4 / 6 W, display 3 W, ZAM 1.0 / 1.6 W and other 1.5 W, at 8 / 15 W GPU.
+- 15% of a session is spent in 2D menus and loading screens. There, CPU drops to half and ZAM to 20%.
+- With power-cut, Druid sits at 3.7 mW (D15) and 2D Kanvas draws the menu for ~0.1 W.
+- Without it, Druid stays clock-gated at ~60% of its play power.
+- Both cases use the same CPU and ZAM, so the difference is Druid alone.
+
+| GPU power | Play / menu power (cut vs awake) | 60 Wh | 75 Wh | 99 Wh | Gain from power-cut |
+|---|---|---|---|---|---|
+| 8 W (Cyberpunk Ultra 1080p ~58 fps) | 17.5 W / 6.8 vs 11.5 W | **3.8 h** (3.6) | **4.7 h** (4.5) | **6.2 h** (6.0) | +4% |
+| 15 W (~91 fps) | 27.1 W / 7.9 vs 16.8 W | **2.5 h** (2.3) | **3.1 h** (2.9) | **4.1 h** (3.9) | +6% |
+
+Bracketed figures are without power-cut. The gain grows with menu share: at 30% menus it roughly doubles.
+
 Sources: Notebookcheck Arc B390 performance and efficiency analysis; PC Gamer Panther Lake review; hwbusters FSR 4.1.2 vs XeSS on Arc A770 (XeSS SR 0.84 ms at 1080p Quality); Xe-sync pitch (docs/v2/intel/eventide/new-pages/PITCHES.md: XS3, XS6, D10); 2D Kanvas round 12.

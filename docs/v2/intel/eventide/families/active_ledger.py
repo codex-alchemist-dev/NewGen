@@ -17,6 +17,13 @@ CPU_BROWSE = lpe(0.10, loads_per_min=1)        # 10% background JS/scroll handle
 CPU_BROWSE_HEAVY = lpe(0.20, loads_per_min=2)  # ad-heavy pages (A)
 CPU_VIDEO = lpe(0.08)                          # player, DRM, chunk fetch every few s (A)
 CPU_CALL = lpe(0.40)                           # WebRTC: jitter buffer, packetisation, congestion control (A)
+
+# Wi-Fi model (round 4c), against the Killer S1 docs: idle TWT 8 mW is in BASE as KILLER_IDLE and is added back here.
+E_BIT = 0.11e-9   # J/bit: Killer ROUND-3 "5 Gbps upload ~0.55 W" (decided T2 simulation); RX assumed <= TX (A)
+E_WAKE = 20e-6    # J per TWT service-period wake (A; 2013-15 phone chips measured 40-220 uJ per frame, wowmom16)
+def wifi(mbps, sp_per_s, e_wake=E_WAKE):
+    return KILLER_IDLE + mbps*1e6*E_BIT*1e3 + sp_per_s*e_wake*1e3
+WIFI = dict(browse=(2, 50), video=(25, 10), call=(8, 100))   # Mb/s average, TWT service periods per second (A)
 mW = lambda j_per_px, pxs: j_per_px*pxs*1e3
 
 cases = {
@@ -24,7 +31,7 @@ cases = {
    "2D Kanvas compose (r12 browse 13 mW, retained part cut to 0.26 by r13)": 13 - 5 + 0.26,
    "Display tile + link, partial 120 Hz (A)": 5,
    "Arctic Wolf LPE, 10% duty at 0.15 W + one page load/min (A)": CPU_BROWSE,
-   "Wi-Fi, light page traffic (A)": 20,
+   "Wi-Fi: TWT idle + 2 Mb/s at 0.11 nJ/bit + 50 wakes/s (Killer r3; A)": wifi(*WIFI["browse"]),
    "ZAM traffic for page data, ~1 GB/s at 1.2 pJ/bit (A)": 9.6,
  },
  "4K60 video in a window, 1 h": {
@@ -33,7 +40,7 @@ cases = {
    "MFX frame writes to ZAM (A, same as the read, 13.4 mW)": 13.4,
    "Display tile + link, 60 Hz window (A)": 10,
    "Arctic Wolf LPE, 8% duty at 0.15 W (A)": CPU_VIDEO,
-   "Wi-Fi, ~25 Mb/s stream (A)": 33,
+   "Wi-Fi: TWT idle + 25 Mb/s at 0.11 nJ/bit + 10 wakes/s (Killer r3; A)": wifi(*WIFI["video"]),
    "Klangkerne K22 Trickle, headphones (Klangkerne r10)": 3.2,
  },
  "Video call, 1080p30 both ways": {
@@ -45,7 +52,7 @@ cases = {
    "GNA echo and noise suppression, <0.1% duty (GNA P2; A)": 2,
    "Klangkerne Trickle + meeting mics (Klangkerne r10)": 3.2 + 1.5,
    "Arctic Wolf LPE, 40% duty at 0.15 W, WebRTC (A)": CPU_CALL,
-   "Wi-Fi, ~4 Mb/s both ways, restricted TWT (A)": 30,
+   "Wi-Fi: TWT idle + 8 Mb/s at 0.11 nJ/bit + 100 wakes/s, restricted TWT (Killer r3; A)": wifi(*WIFI["call"]),
    "ZAM frame traffic (A)": 5,
  },
 }
@@ -73,3 +80,6 @@ for c, t in list(tot.items()) + [("4K video, Kache ring", kr)]:
 # Phone reference (real-world, to verify): ~20 Wh battery, ~37-39 h claimed video => ~0.5 W system
 print("\nPhone reference: 20 Wh / 38 h = %.2f W average system power (video)" % (20/38))
 print("Laptop system power for 38 h on 70 Wh: %.2f W" % (70/38))
+
+print("\nWi-Fi lines (mW) at 20 uJ / 100 uJ per wake:")
+for k,(m,sp) in WIFI.items(): print(f"   {k:6s} {wifi(m,sp):5.1f} / {wifi(m,sp,100e-6):5.1f}")

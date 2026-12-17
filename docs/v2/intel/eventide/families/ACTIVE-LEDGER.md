@@ -1,6 +1,6 @@
 # Eventide families: active-use ledger, browse / video / call (round 4, PROPOSED)
 
-Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
+Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source. Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
 
 **Headline under test (Francis):** "even the strongest laptops get phone battery life when browsing, watching video or in meetings." HWTD runs the dynamic 0.5–15 W curve, heavily biased to 0.5 W. Nothing here is "envelope gated": HWTD picks every state.
 
@@ -8,40 +8,40 @@ Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with t
 
 ## 1. Chip power per use
 
-### Browse (4K, 120 Hz, 8% screen damage): about 84 mW (106 mW on ad-heavy pages)
+### Browse (4K, 120 Hz, 8% screen damage): about 73 mW (95 mW on ad-heavy pages)
 
 | Part | mW | Source · check |
 |---|---|---|
 | Arctic Wolf (LPE, V1: Darkmont), page JS and UI | 22.5 | 0.15 W per running core `Arctic Wolf v2-notes (PR 399) · C`; duty `A`: 10% background JS and scroll handlers, plus one 1.5 s page load a minute with one core near turbo (0.3 W, `A`). Ad-heavy pages (20%, two loads a minute): 45 mW. |
-| Wi-Fi, light page traffic | 20 | `A` |
+| Wi-Fi: TWT idle 8 + 2 Mb/s + 50 wakes/s | 9.2 | model in section 1a |
 | Always-on base (stretch, minus Wi-Fi idle) | 18.2 | `IDLE-LEDGER r3f · A` |
 | ZAM traffic for page data, about 1 GB/s at 1.2 pJ/bit | 9.6 | 1.2 pJ/bit `F`; rate `A` |
 | 2D Kanvas compose | 8.3 | `2DKR r12 · C` browse figure, with the retained part cut to 0.26 mW (`2DKR r13 · U`) |
 | Display tile + link, partial updates at 120 Hz | 5 | `A` (Display Hot window: timing core 0.5 mW, link wake ≤100 µs, `Display D11 · U`) |
 
-### 4K60 video in a window, one hour: about 231 mW (210 mW with the Kache ring)
+### 4K60 video in a window, one hour: about 209 mW (188 mW with the Kache ring)
 
 | Part | mW | Source · check |
 |---|---|---|
 | MFX AV1 decode, 4K60 at 0.25 nJ/px | 124 | `MFX r1 · U` |
 | Arctic Wolf, player, DRM and chunk fetch | 12 | 0.15 W `C`; 8% duty `A` |
-| Wi-Fi, about 25 Mb/s stream | 33 | `A` |
+| Wi-Fi: TWT idle 8 + 25 Mb/s + 10 wakes/s | 10.9 | model in section 1a |
 | Always-on base | 18.2 | `IDLE-LEDGER r3f · A` |
 | 2D Kanvas compose + source read from ZAM | 17 | `2DKR r14 · U`, 17 mWh per hour. With MFX decoding into a Kache ring this falls to 6.1 mWh/h. |
 | MFX frame writes to ZAM | 13.4 | `A` (equal to r14's read; about 3 mW with the Kache ring) |
 | Display tile + link, 60 Hz window | 10 | `A` |
 | Klangkerne K22 Trickle Playback, headphones | 3.2 | `Klangkerne r10 · U` (speakers: about 16 mW) |
 
-At 1080p the MFX line falls to about 31 mW, and the whole case comes to about 138 mW.
+At 1080p the MFX line falls to about 31 mW, and the whole case comes to about 116 mW.
 
-### Video call, 1080p30 sent and received: about 334 mW
+### Video call, 1080p30 sent and received: about 315 mW
 
 | Part | mW | Source · check |
 |---|---|---|
 | BionzXR encode, 1080p30 at 2.3 nJ/px | 143 | `BionzXR r1 · U` |
 | Arctic Wolf, WebRTC (jitter buffer, packetisation, congestion control) | 60 | 0.15 W `C`; 40% duty `A` |
 | IPU ISP, 1080p30 at 0.6 nJ/px | 37 | `IPU r3 · U` |
-| Wi-Fi, about 4 Mb/s each way, restricted TWT | 30 | `A` |
+| Wi-Fi: TWT idle 8 + 8 Mb/s + 100 wakes/s, restricted TWT | 10.9 | model in section 1a |
 | Always-on base | 18.2 | `IDLE-LEDGER r3f · A` |
 | MFX decode, one 1080p30 stream | 16 | `MFX r1 · U` |
 | 2D Kanvas compose, call window | 10 | `A` |
@@ -51,10 +51,29 @@ At 1080p the MFX line falls to about 31 mW, and the whole case comes to about 13
 | GNA echo and noise suppression, under 0.1% duty | 2 | `GNA P2 · U`; duty `A` |
 
 **Read:**
-- All three uses sit under HWTD's 0.5 W bias point: browse about 0.08 W, video about 0.23 W, call about 0.33 W.
+- All three uses sit under HWTD's 0.5 W bias point: browse about 0.07 W, video about 0.21 W, call about 0.32 W.
 - No GPU runs in any of them. 2D Kanvas, MFX, BionzXR, IPU, Klangkerne and GNA carry the work that the V1 overview gives to the LPE's "sustained operational envelope" ("Video playback, Zoom calls, web browsing, and background tasks").
 - The largest single items are fixed-function codecs: MFX for 4K decode and BionzXR for call encode. A call's BionzXR encode is the biggest lever left.
 - **CPU reconciliation (round 4b).** Round 4 booked the browse CPU at 100 mW, as if one Arctic Wolf core ran most of the time. But 0.15 W is the per-core figure *while running*. HWTD gates the cluster between bursts, and Arctic Wolf idles at sub-µW per cluster with a <1 ns gate (V1). So the CPU line is duty × 0.15 W plus page-load bursts: 22.5 mW for browsing, against 100 mW before. Video falls 50 → 12 mW, and the call 130 → 60 mW. The duty figures are estimates and need a measured trace. The 0.15 W running point itself sits inside the coordinator's ruling.
+
+## 1a. Radio and CPU sources (round 4c)
+
+**Wi-Fi line, rebuilt from the Killer S1 docs.** Wi-Fi = TWT idle (8 mW, the idle stretch line) + traffic × energy per bit + service-period wakes × energy per wake.
+
+| Input | Value | Source · check |
+|---|---|---|
+| Energy per bit | 0.11 nJ/bit, from "5 Gbps upload ~0.55 W". RX is assumed to cost no more than TX. | `Killer r3 §6` (decided T2 simulation) · `C`; RX `A` |
+| Energy per TWT wake | 20 µJ. Older phone chips (2013–15) were measured at 40–220 µJ per frame ([WoWMoM 2016](https://cse.buffalo.edu/faculty/dimitrio/publications/wowmom16.pdf)). | `A` |
+| Traffic and wakes | Browse 2 Mb/s, 50 wakes/s (20 ms for responsiveness). Video 25 Mb/s, 10 wakes/s (buffered). Call 8 Mb/s, 100 wakes/s (10 ms, restricted TWT). | `A` |
+| V1 anchor | Full dual-chip Wi-Fi 7 "~800–1200 mW". It applies only at multi-Gb/s rates. These uses run at under 0.5% airtime. | `V1` |
+
+Result: browse 9.2, video 10.9 and call 10.9 mW, against 20 / 33 / 30 mW in round 4. At 100 µJ per wake: 13.2 / 11.8 / 18.9 mW. Wake energy matters most for the call, because of its 100 wakes a second.
+
+The phone-era measurements show why TWT matters. Those chips held a 200 ms power-save tail after each burst, at hundreds of milliwatts (same WoWMoM 2016 paper). TWT schedules the wake instead of idling through a tail. Wi-Fi TWT is real Wi-Fi 6 and later; Killer r3 already uses restricted TWT for latency traffic.
+
+**CPU duty: no public measured trace found.** I searched twice for a per-workload measured CPU duty or power trace (browse, video, call) and found nothing usable. The closest source is Intel telemetry over 1 million PCs ([arXiv 2602.22339](https://arxiv.org/html/2602.22339v1)), which gives only daily average package power (6.4 W, US mean), not per-workload duty. The duty figures here (10% browse, 8% video, 40% call) therefore stay `A`. Two ways to get a real source:
+- Ask the Arctic Wolf thread to run its workload model against V1's workload map. V1's overview lists these uses as the LPE envelope.
+- Take a published Windows ETW or Chrome trace, if Francis wants a real-world anchor.
 
 ## 2. Check against "phone battery life"
 
@@ -64,20 +83,20 @@ At 1080p the MFX line falls to about 31 mW, and the whole case comes to about 13
 
 | Use | Chip | 0.5 W panel | 1.0 W panel | 2.0 W panel |
 |---|---|---|---|---|
-| Browse | 84 mW | 92 h | 53 h | 29 h |
-| 4K video | 231 mW | 76 h | 47 h | 27 h |
-| 4K video, Kache ring | 210 mW | 78 h | 48 h | 27 h |
-| Video call | 334 mW | 51 h | 36 h | 23 h |
+| Browse | 73 mW | 94 h | 54 h | 29 h |
+| 4K video | 209 mW | 78 h | 48 h | 27 h |
+| 4K video, Kache ring | 188 mW | 80 h | 49 h | 28 h |
+| Video call | 315 mW | 52 h | 37 h | 23 h |
 
 **Read:**
-- With a panel at about 1 W or less, the headline holds for browsing and video: 47–53 h against the phone's about 38 h. Calls come to about 36 h, just under it.
-- **The panel decides the headline, not the chip.** After the CPU reconciliation the chip is about 6–17% of system power. The coordinator has asked Display to own the panel figure. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. No V2 doc gives a laptop panel power figure yet. That is the number the headline now depends on.
+- With a panel at about 1 W or less, the headline holds for browsing and video: 48–54 h against the phone's about 38 h. Calls come to about 37 h, level with it.
+- **The panel decides the headline, not the chip.** After the CPU and radio reconciliations the chip is about 5–16% of system power. The coordinator has asked Display to own the panel figure. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. No V2 doc gives a laptop panel power figure yet. That is the number the headline now depends on.
 - The camera module (sensor, about 3–8 nJ/px per the IPU round 3 anchors) sits outside the chip and costs about as much as the whole chip in a call.
 
 ## 3. Open
 
 1. Laptop panel power at typical brightness: the deciding figure. The coordinator has asked the Display tile to own it.
 2. Arctic Wolf duty per use (10% browse, 8% video, 40% call here). These are estimates. The 0.15 W per running core is the PR 399 target.
-3. Wi-Fi active power at stream and call rates (Killer S1).
+3. Wi-Fi: E_wake per TWT service period (20 µJ assumed) and RX energy per bit. These need Killer S1 figures. The model is in section 1a.
 4. Whether calls should encode on MFX (QuickSync Low-Power) instead of BionzXR. V1 gives encode to BionzXR, so this is only a question.
 5. Laptop battery capacity per family. 70 Wh is an assumption.

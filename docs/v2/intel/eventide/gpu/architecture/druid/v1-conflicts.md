@@ -38,3 +38,5 @@ Sources:
 - https://www.cpu-monkey.com/en/igpu-intel_arc_b390
 - https://www.notebookcheck.net/Adreno-X2-Snapdragon-X2-Elite-GPU-shines-in-first-party-benchmarks.1166512.0.html
 - https://www.microarch.org/micro46/files/paper2a4.html
+
+| A10 | Druid power states | Hub D390: "Standby · low-activity · full (no shutdown)" | ThreadDirector: Supersaver "Compute tile, E1080s, and Druid all power-cut" | **Resolved (Francis, Dec 17):** HWTD may power-cut Druid whenever no 3D work is queued; "no shutdown" means never forced off while it has work. |

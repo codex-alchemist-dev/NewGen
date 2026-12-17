@@ -1,0 +1,12 @@
+B390 baseline 1.223 fps/W; target 3.523 fps/W = 2.88x
+step                                                        x   cum  fps/W  fps@22W
+V1 D390 (Xe4E on 06E, per-EU gating)                     1.58  1.58  1.932     42.5
+D1 16 MB L2 (06E signature cell)                         1.08  1.71  2.087     45.9
+D4 Kachelraster binning + tile elimination               1.15  1.96  2.400     52.8
+D2 lane-group gating (4-lane, per queue)                 1.01  1.98  2.424     53.3
+Micro-voltage steps (approved 06E node feature)          1.12  2.22  2.715     59.7
+Per-island on-package regulators (approved)              1.06  2.35  2.878     63.3
+D10 wide-and-slow: 20 Xe4E cores instead of 14 (new)     1.25  2.94  3.597     79.1
+  not in headline: D3 deadline clocking: Capped, latency-tolerant content only (UI, video, menus). 0 on uncapped game benchmarks.
+  not in headline: D5 BVH8 / D6 reservoir sampling: Ray-traced titles only (Cyberpunk Ultra preset is raster).
+  not in headline: D9 Hush Frames, GPU Blink: Idle and low-activity energy, not full-load fps.

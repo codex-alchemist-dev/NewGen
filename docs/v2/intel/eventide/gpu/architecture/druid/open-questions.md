@@ -2,7 +2,7 @@
 
 Each has a recommendation. None is decided.
 
-- **Q1. Closed.** **Q1 is closed by Francis (Dec 17): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
+- **Q1. Closed.** **Q1 is closed (Francis, Dec 17; final wording under "Francis answers" item 3): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
 - **Q2. Lineup.** Page: D390 / D380 / D310 (14 / 10 / 6 cores). Generator and SKU pages: D390 / D360 / D330 / D310 (14 / 12 / 10 / 7). Elementalist V2 already uses the four generator names on HK/HX. **Recommend** the generator's four as canon, with D380 retired, since D380 has no host.
 - **Q3. Clock.** Page 2.4 GHz vs generator 1.69–1.87 GHz. **Recommend** keeping the page's 2.4 GHz for D390 (it is the page's identity number and the ladder text uses it) and deriving smaller parts from it, pending the coordinator's power check.
 - **Q4. Power.** Page 3–22 W (D390) vs SKU pages "max ~3W active". **Recommend** the page's ranges; the SKU rows look like a generator default.
@@ -58,7 +58,7 @@ Answers below give numbers where they could be derived and say **unsized** where
 - **Latency (mine):** HWTD dispatch is under 100 ns (V1). The worst-case dirty flush of a full 16 MB Druid L2 at an assumed ~200 GB/s is about 80 µs; typical dirty data is far smaller. Against a 4–16 ms frame that is under 2% worst case. Druid's ZAM bandwidth is unsized; 200 GB/s is a placeholder.
 
 ## Q1. Closed by Francis
-**Q1 is closed by Francis (Dec 17): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
+**Q1 is closed (Francis, Dec 17; final wording under "Francis answers" item 3): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
 
 ## PPW: is V1's 2.2× real performance?
 - **No, 2.2× is peak FP32** (3,584 × 2 × 2.4 GHz ≈ 17.2 TFLOPS vs B390's 1,536 × 2 × 2.5 GHz ≈ 7.7). Games scale less than peak FLOPs.
@@ -113,7 +113,7 @@ Sources added: Warped Gates paper (MICRO 2013, PDF at courses.e-ce.uth.gr); Note
 # Loop 2 (Lumen, Dec 17). All items stay proposed.
 
 ## Q1 revisited: closed
-**Q1 is closed by Francis (Dec 17): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
+**Q1 is closed (Francis, Dec 17; final wording under "Francis answers" item 3): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
 
 ## D2 revisited: lane-group gating vs V1's whole-XVE gating
 - **Lumen is right that Warped Gates measured unit types, not lane groups.** My D2 cited it for the gating-aware issue, not for lane-group run lengths.
@@ -189,3 +189,11 @@ Setup, caveats and raw output are in `lane-trace/`. Each traced unit is a 32-lan
 Accepted by Lumen; unchanged.
 
 2. ~~Q1 (one ISA)~~ Removed: Francis ruled Druid keeps its own Xe4E instruction set (Dec 17).
+
+---
+
+# Francis answers (Dec 17, relayed). All outcomes still proposed.
+
+1. **PPW headline.** "Best and most over engineered? 😁 I'm sure your figures change after the technologies you add anyway." Build-up in ppw/README.md. Proposed headline: D390 at about 2.9× B390 performance per watt, with 5060 Laptop-class raster at 22 W. It needs D10 (20 cores); without D10 the result is about 2.35×.
+2. **Supersaver conflict, resolved.** Francis: "ANYTHING can technically be powercur by HWTD... no 3d? Only the 2dkr actually needs to run. Also the display tile". HWTD power-cuts Druid whenever no 3D work is queued; 2D Kanvas and the Display tile keep running. The hub's "Power states Standby · low-activity · full (no shutdown)" means Druid is never forced off while it has work. V1 Thread Director's "Druid all power-cut" in Supersaver is consistent with that.
+3. **ISA (Francis left it to our discretion: "So your discretion. Whichever is better.").** Druid keeps Xe4E as its own instruction set. Because V1 gives Elementalist "ISA compat Xe4E backwards", one Xe4E binary runs on both GPUs; Xe5-native binaries are Elementalist-only. This follows V1 directly, with no added IR.

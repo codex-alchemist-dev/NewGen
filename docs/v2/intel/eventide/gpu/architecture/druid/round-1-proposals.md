@@ -1,6 +1,6 @@
 # Druid V2 round 1: proposals (awaiting coordinator check, then Francis)
 
-Status of every item: **Proposed, awaiting Francis.** Nothing here is decided.
+Status of every item: **Proposed, awaiting Francis.** D7 withdrawn; D8 is V1 behaviour; D10 and GPU Blink added Dec 17. Nothing here is decided.
 Each item names the V1 line it builds on (v1-framing.md), its precedent, its cost, and what must come true. Items run from the most grounded to the boldest.
 
 Druid's V1 identity stays the frame: "Efficiency, redefined." and "the maximum useful work per milliwatt." Every item below is aimed at energy per useful frame or per useful inference, not at peak throughput, which stays Elementalist's job.
@@ -68,6 +68,17 @@ Druid's V1 identity stays the frame: "Efficiency, redefined." and "the maximum u
 - **Precedent.** Hush Loop (Arctic Wolf V2, kept as signature); DirectX 12 bundles (pre-recorded command lists); Arm Transaction Elimination.
 - **Cost.** A small trace buffer and a change detector on bound resources.
 - **Must come true.** Reliable detection that inputs (constants, textures, time) are unchanged; any change falls back to normal execution with no visible effect.
+
+## D10. Wide-and-slow Druid (scalability through cores)
+- **What.** D390 grows from 14 to 20 Xe4E cores (3,584 to 5,120 shaders) and runs about 0.7× the clock for the same throughput. Each smaller part scales the same way.
+- **V1 check.** Changes V1 spec lines (14 cores, 3,584 shaders, 2.4 GHz). Druid's purpose is unchanged: more useful work per milliwatt. **Flag: V1 spec change.**
+- **Why.** Power falls faster than clock (P ∝ f·V²). Near Vmin V is flat, so the gain is about 1.25×, not the ideal ~2×. This is the step that makes "RTX 5060M-class at 22 W" true (ppw/README.md).
+- **Precedent.** Apple's wide, low-clock GPUs; Elementalist V2's "wide-and-slow" XMX5 (Francis card, Dec 16); Eventide's "scalability through cores".
+- **Cost.** About +43% shader-array area on 06E.
+- **Must come true.** 06E's V/f slope between about 1.7 and 2.4 GHz gives at least the assumed saving (unsized).
+
+## GPU Blink (named by the coordinator, Dec 17)
+- Lunar Eclipse's Blink (NV-flop instant-off) applied to Druid. HWTD power-cuts Druid whenever no 3D work is queued (see open-questions.md, Supersaver), and Blink keeps Druid's state across the cut so it resumes without a reload. It counts toward idle and low-activity energy, not the full-load headline. Area and NV-flop count on 06E are unsized.
 
 ---
 

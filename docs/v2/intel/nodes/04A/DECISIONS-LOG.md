@@ -120,3 +120,5 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 - (Dec 17 2026) Proposed (Thread Director query, pending Francis): power-gate loop inductance per domain ~0.03-0.4 pH from backside-rail + regulator-pillar geometry, vs 33 pH bound for a 5 mV fault cut (and 10 pH at the 0.5 A/ns limiter). ELECTRICAL.md + electrical-loopL.py.
 
 - (Dec 17 2026) Proposed (Thread Director query, pending Francis): island power-switch open time ~0.1-0.3 ns (header ~5 m width, ~6-10 nF gate, staged fingers); the 5 mV L·di/dt bound sets the ramp (2.4 ns at 0.4 pH). ELECTRICAL.md.
+
+- (Dec 17 2026) Added MORNING-SUMMARY.md (decided / proposed-pending-Francis / open-data), coordinator suggestion.

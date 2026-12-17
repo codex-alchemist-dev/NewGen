@@ -759,5 +759,6 @@ Ambient-matched brightness is common practice. The light term here comes from th
 16. C16: V1 FRC at 250 kHz cannot run continuously (≈ 330 W at 10% toggling); proposed FRC off for SDR (P4). For Francis.
 
 ## 5. Files
+- `docs/v2/intel/eventide/tiles/display/SUMMARY.md` (start here)
 - `docs/v2/intel/eventide/tiles/display/README.md` (this file)
 - `docs/v2/intel/eventide/tiles/display/figures.py` (arithmetic; run with `python3 -I figures.py`)

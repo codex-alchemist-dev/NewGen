@@ -4,7 +4,7 @@
    sort keys: none / room+octant+azimuth (round 2) / Morton(origin) + fine direction bins,
    leaf size option, L0 size option. Caches: 32 lanes x L0 -> S5 4 MB -> bLLC ; Atom: 2 lanes x L0 -> 1 MB -> DRAM.
    Build: cc -O2 -o trace3 trace3.c -lm
-   Usage: trace3 P blocks bounces sortmode(0/1/2) wavefront(0/1) lod_from_bounce(-1 none, 0 all coarse, k) leafmax L0KB atomL0KB seed [scene 0 rooms/1 museum/2 urban/3 office/4 forest] [HLOD m] [SAH 0 median/1 binned SAH] [NSRC: >0 = listener-out paths + source-sphere tests, -1 = listener-out, no tests] [SLEAF spheres per source leaf] [FOLV 1 = foliage as volumes (T8)] [HZ 1 = Horizon Tail shares, path-at-a-time mode only]
+   Usage: trace3 P blocks bounces sortmode(0/1/2) wavefront(0/1) lod_from_bounce(-1 none, 0 all coarse, k) leafmax L0KB atomL0KB seed [scene 0 rooms/1 museum/2 urban/3 office/4 forest] [HLOD m] [SAH 0 median/1 binned SAH] [NSRC: >0 = listener-out paths + source-sphere tests, -1 = listener-out, no tests] [SLEAF spheres per source leaf] [FOLV 1 = foliage as volumes (T8)] [HZ 1 = Horizon Tail shares, path-at-a-time mode only] [PORT 1 = portal quads in scene 0 doorways]
    Round 4 adds scenes 1-2 and the LOD skin (HLOD; default 1e-3 keeps round-3 results identical). */
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,7 +23,8 @@ static double rnd(){rs^=rs<<13;rs^=rs>>7;rs^=rs<<17;return (rs>>11)*(1.0/9007199
 typedef struct{V a,b,c;}T;
 typedef struct{V lo,hi;int l,r,first,cnt;}BN;
 typedef struct{V lo[8],hi[8];int child[8];int nc;int leaf[8];}N8;
-typedef struct{T*tri;int ntri,cap;int*ti;V*cen;BN*bn;int nbn;N8*n8;int nn8;int keybase;}S;
+typedef struct{T*tri;int ntri,cap;int*ti;V*cen;BN*bn;int nbn;N8*n8;int nn8;int keybase;int pstart;}S;
+static int PORT=0; static long long ptests; /* round 6: portal quads (Sonoral Horizon Tail), treated as see-through: tested, never taken as the hit */
 static S SC[2]; static S*cur; static int LEAFMAX=4;
 #define RXN 16
 #define RZN 12
@@ -40,7 +41,9 @@ static void scene0(unsigned long long seed){unsigned long long keep=rs;rs=seed;
   float dx=x0+RW/2-0.5f;quad(v(x0,0,z0),v(dx-x0,0,0),v(0,RH,0),20,12);quad(v(dx+1,0,z0),v(x0+RW-dx-1,0,0),v(0,RH,0),20,12);quad(v(dx,2.1f,z0),v(1,0,0),v(0,RH-2.1f,0),4,4);
   float dz=z0+RD/2-0.5f;quad(v(x0,0,z0),v(0,0,dz-z0),v(0,RH,0),18,12);quad(v(x0,0,dz+1),v(0,0,z0+RD-dz-1),v(0,RH,0),18,12);quad(v(x0,2.1f,dz),v(0,0,1),v(0,RH-2.1f,0),4,4);
   for(int f=0;f<10;f++){float fx=x0+0.5f+rnd()*(RW-2),fz=z0+0.5f+rnd()*(RD-2),w=0.4f+rnd()*1.0f,h=0.4f+rnd()*1.4f,d=0.4f+rnd()*1.0f;box(v(fx,0,fz),v(fx+w,h,fz+d),8);}}
- quad(v(RXN*RW,0,0),v(0,0,RZN*RD),v(0,RH,0),RZN*18,12);quad(v(0,0,RZN*RD),v(RXN*RW,0,0),v(0,RH,0),RXN*20,12);rs=keep;}
+ quad(v(RXN*RW,0,0),v(0,0,RZN*RD),v(0,RH,0),RZN*18,12);quad(v(0,0,RZN*RD),v(RXN*RW,0,0),v(0,RH,0),RXN*20,12);
+ if(PORT){cur->pstart=cur->ntri;int keepdiv=DIV;DIV=1;for(int i=0;i<RXN;i++)for(int k=0;k<RZN;k++){float x0=i*RW,z0=k*RD,dx=x0+RW/2-0.5f,dz=z0+RD/2-0.5f;quad(v(dx,0,z0),v(1,0,0),v(0,2.1f,0),1,1);quad(v(x0,0,dz),v(0,0,1),v(0,2.1f,0),1,1);}DIV=keepdiv;}
+ rs=keep;}
 /* ---- round 4 scenes (Dec 17 2026) ---- */
 static int SCN=0; static float BX=RXN*RW,BZ=RZN*RD; /* scene bounds */
 static int sdiv(int n){int k=n/(DIV*DIV);return k<4?4:k;}
@@ -143,7 +146,7 @@ static int slab(V o,V id,V lo,V hi,float tmax,float*tn){float t1=(lo.x-o.x)*id.x
 static int trace1(S*s,V o,V d,int lane,float*th,int*hitt){V id=v(1/d.x,1/d.y,1/d.z);int st[256],sp=0;st[sp++]=0;float best=1e30;int bt=-1;
  while(sp){int n=st[--sp];steps++;fetch(s->keybase+n,lane);N8*x=&s->n8[n];int hs[8];float hd[8];int nh=0;
   for(int i=0;i<x->nc;i++){float tn;if(slab(o,id,x->lo[i],x->hi[i],best,&tn)){
-   if(x->leaf[i]){leaves++;fetch(s->keybase+s->nn8+x->child[i],lane);BN*b=&s->bn[x->child[i]];for(int k=b->first;k<b->first+b->cnt;k++)if(isect(o,d,&s->tri[s->ti[k]],&best))bt=s->ti[k];}
+   if(x->leaf[i]){leaves++;fetch(s->keybase+s->nn8+x->child[i],lane);BN*b=&s->bn[x->child[i]];for(int k=b->first;k<b->first+b->cnt;k++){int ti=s->ti[k];if(PORT&&ti>=s->pstart){float tt=best;if(isect(o,d,&s->tri[ti],&tt))ptests++;continue;}if(isect(o,d,&s->tri[ti],&best))bt=ti;}}
    else{hs[nh]=x->child[i];hd[nh]=tn;nh++;}}}
   for(int a=0;a<nh;a++)for(int b=a+1;b<nh;b++)if(hd[b]>hd[a]){float t=hd[a];hd[a]=hd[b];hd[b]=t;int q=hs[a];hs[a]=hs[b];hs[b]=q;}
   for(int a=0;a<nh&&sp<256;a++)st[sp++]=hs[a];}
@@ -191,7 +194,7 @@ static unsigned long long keyof(V o,V d){
  float s=fabsf(d.x)+fabsf(d.y)+fabsf(d.z);float px=d.x/s,pz=d.z/s;if(d.y<0){float tx=(1-fabsf(pz))*(px>=0?1:-1),tz=(1-fabsf(px))*(pz>=0?1:-1);px=tx;pz=tz;}
  int bx=(int)((px+1)*4);if(bx>7)bx=7;int bz=(int)((pz+1)*4);if(bz>7)bz=7;return (m<<6)|(bx*8+bz);}
 static int cmpr(const void*a,const void*b){unsigned long long x=((R*)a)->key,y=((R*)b)->key;return x<y?-1:x>y;}
-int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3]);SORT=atoi(argv[4]);int WF=atoi(argv[5]),LODB=atoi(argv[6]);LEAFMAX=atoi(argv[7]);int L0KB=atoi(argv[8]),AL0KB=atoi(argv[9]);rs+=atoi(argv[10]);SCN=argc>11?atoi(argv[11]):0;float HLOD=argc>12?atof(argv[12]):1e-3f;SAH=argc>13?atoi(argv[13]):0;NSRC=argc>14?atoi(argv[14]):0;SLEAF=argc>15?atoi(argv[15]):4;FOLV=argc>16?atoi(argv[16]):0;HZ=argc>17?atoi(argv[17]):0;zgrid();
+int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3]);SORT=atoi(argv[4]);int WF=atoi(argv[5]),LODB=atoi(argv[6]);LEAFMAX=atoi(argv[7]);int L0KB=atoi(argv[8]),AL0KB=atoi(argv[9]);rs+=atoi(argv[10]);SCN=argc>11?atoi(argv[11]):0;float HLOD=argc>12?atof(argv[12]):1e-3f;SAH=argc>13?atoi(argv[13]):0;NSRC=argc>14?atoi(argv[14]):0;SLEAF=argc>15?atoi(argv[15]):4;FOLV=argc>16?atoi(argv[16]):0;HZ=argc>17?atoi(argv[17]):0;PORT=argc>18?atoi(argv[18]):0;SC[0].pstart=SC[1].pstart=1<<30;zgrid();
  make(0,1);make(1,2);SC[0].keybase=0;SC[1].keybase=SC[0].nn8+SC[0].nbn;int NK=SC[1].keybase+SC[1].nn8+SC[1].nbn;SKB=NK;SKB0=NK;if(NSRC>0){NK+=4*NSRC+8;SP=malloc(NSRC*sizeof(V));sidx=malloc(NSRC*sizeof(int));sbn=malloc(2*NSRC*sizeof(BN));sn8=malloc(2*NSRC*sizeof(N8));}
  for(int l=0;l<LANES;l++)L0[l]=mk(L0KB*1024/80,NK);S5=mk(4*1048576/80,NK);ATOM=mk(1048576/80,NK);for(int l=0;l<2;l++)AL0[l]=mk(AL0KB*1024/80,NK);
  fprintf(stderr,"fine: %d tris %d nodes (%.1f MB) | coarse: %d tris %d nodes (%.1f MB)\n",SC[0].ntri,SC[0].nn8,SC[0].nn8*80/1048576.,SC[1].ntri,SC[1].nn8,SC[1].nn8*80/1048576.);
@@ -203,7 +206,7 @@ int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3
   if(SCN==4){L=v(BX/2+1.5f*blk*(128/48000.f),1.6f,BZ/2);SPX=15;SPZ=15;}
   V src[64];for(int s=0;s<64;s++){src[s]=v(fminf(fmaxf(L.x+(rnd()*2-1)*SPX,0.3f),BX-0.3f),0.3f+rnd()*2.4f,fminf(fmaxf(L.z+(rnd()*2-1)*SPZ,0.3f),BZ-0.3f));
    if(SCN==2){if(rnd()<0.5f)src[s].x=floorf(src[s].x/42)*42-6+(rnd()*8-4);else src[s].z=floorf(src[s].z/42)*42-6+(rnd()*8-4);} /* on a street */}
-  if(blk==1){for(int l=0;l<LANES;l++)L0[l].hit=L0[l].miss=0;S5.hit=S5.miss=0;ATOM.hit=ATOM.miss=0;AL0[0].hit=AL0[0].miss=AL0[1].hit=AL0[1].miss=0;steps=leaves=s5m=atm=paths=0;ssteps=sleaves=shits=0;memset(cx,0,sizeof cx);}
+  if(blk==1){for(int l=0;l<LANES;l++)L0[l].hit=L0[l].miss=0;S5.hit=S5.miss=0;ATOM.hit=ATOM.miss=0;AL0[0].hit=AL0[0].miss=AL0[1].hit=AL0[1].miss=0;steps=leaves=s5m=atm=paths=0;ptests=0;ssteps=sleaves=shits=0;memset(cx,0,sizeof cx);}
   if(HZ)resset(L);
   if(NSRC>0){for(int k=0;k<NSRC;k++){V q=v(fminf(fmaxf(L.x+(rnd()*2-1)*SPX*2,0.3f),BX-0.3f),0.3f+rnd()*2.4f,fminf(fmaxf(L.z+(rnd()*2-1)*SPZ*2,0.3f),BZ-0.3f));
     if(SCN==2){if(rnd()<0.5f)q.x=floorf(q.x/42)*42-6+(rnd()*8-4);else q.z=floorf(q.z/42)*42-6+(rnd()*8-4);}SP[k]=q;}srcbuild();}
@@ -222,6 +225,7 @@ int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3
      if(!trace1(s,r[i].o,r[i].d,lane,&th,&ht)){if(NSRC>0)srctest(r[i].o,r[i].d,1e4f,lane);r[i].alive=0;continue;}if(NSRC>0)srctest(r[i].o,r[i].d,th,lane);T*t=&s->tri[ht];V d=r[i].d;V n=nrm(cross(sub(t->b,t->a),sub(t->c,t->a)));if(dot(n,d)>0)n=mul(n,-1);r[i].o=add(add(r[i].o,mul(d,th)),mul(n,(LODB>0&&b+1==LODB)?HLOD:1e-3f));V rr=sub(d,mul(n,2*dot(d,n)));V q=rdir();if(dot(q,n)<0)q=mul(q,-1);r[i].d=nrm(add(mul(rr,0.7f),mul(q,0.3f)));}}
    paths+=P;}}
  long long h=0,m=0;for(int l=0;l<LANES;l++){h+=L0[l].hit;m+=L0[l].miss;}double tot=h+m;long long ah=AL0[0].hit+AL0[1].hit;
+ if(PORT)printf("PORT portal crossings/path %.3f | ",ptests/(double)paths);
  if(HZ)printf("HZ N=4: steps out %.2f%% energy out %.2f%% | N=15: steps out %.2f%% energy out %.2f%% | ",100*hz_st[0][1]/(hz_st[0][0]+hz_st[0][1]),100*hz_en[0][1]/(hz_en[0][0]+hz_en[0][1]),100*hz_st[1][1]/(hz_st[1][0]+hz_st[1][1]),100*hz_en[1][1]/(hz_en[1][0]+hz_en[1][1]));
  if(NSRC!=0){double a=cx[0][0]?cx[0][0]:1,b=cx[1][0]?cx[1][0]:1;printf("NSRC=%d srcnodes/path %.2f srcleaves/path %.2f srchits/path %.3f | scene R4 %.2f/%.2f/%.3f Atom %.2f/%.2f/%.3f | src R4 %.2f/%.2f/%.3f Atom %.2f/%.2f/%.3f | ",NSRC,ssteps/(double)paths,sleaves/(double)paths,shits/(double)paths,
   100*cx[0][1]/a,100*cx[0][2]/a,100*cx[0][3]/a,100*cx[0][4]/a,100*cx[0][5]/a,100*cx[0][6]/a,100*cx[1][1]/b,100*cx[1][2]/b,100*cx[1][3]/b,100*cx[1][4]/b,100*cx[1][5]/b,100*cx[1][6]/b);}

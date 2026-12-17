@@ -31,6 +31,10 @@ V1 against V1 (page vs page, page vs SKU pages and generator), and V1 against th
 13. **Bond pitch 0.4 µm** is already logged by the FOveros 2.0 thread (V2-SCIENCE row 8; real hybrid bonding is 9 µm Foveros Direct, 6 µm TSMC SoIC, 3 µm next). Not re-litigated here.
 14. **Audio API name (cross-ref only).** Hub says "Intel × B&O Sound API"; Klangkerne page says "Sonica™". Klangkerne thread owns it.
 
+## E2. Surrounding V1 pages (re-read Dec 17)
+
+18. **"SoRT walks the same BVH the GPU uses for light"** (Klangkerne page) vs the separate 250:1-decimated `.ablx` acoustic BLAS on the same page, and vs V1 GPU formats: Elementalist RTU5 is BVH4, Druid RTU4 is BVH2. SoRT walks its own acoustic BLAS, in a format V1 never names. V2 assumes the RTU5 V2 format (BVH8 + quantized boxes).
+
 ## F. Real-world checks
 
 15. **"World's first shipping consumer sound-ray-tracing silicon" holds.** Checked Dec 17: Xbox Series X has a dedicated audio block (convolution / Project Acoustics, wave-baked, not ray traced); AMD TrueAudio Next and NVIDIA VRWorks Audio run on GPU compute; Meta's Audio SDK acoustic ray tracing is software. The only dedicated sound-ray-tracing hardware found is a research design (Sejong University, "Sound Tracing" poster, Hot Chips 29, 2017), never shipped. Sources: [Hot Chips 29 poster](https://old.hotchips.org/wp-content/uploads/hc_archives/hc29/HC29.23-Posters-Pub/HC29.23.p20-Sound-Tracing-Hong-SejongUniv-v01.pdf), [Meta Audio SDK](https://developers.meta.com/horizon/blog/acoustic-ray-tracing-audio-sdk-meta-quest-developer-social-presence/), [AMD TrueAudio](https://www.wikipedia.org/wiki/AMD_TrueAudio).

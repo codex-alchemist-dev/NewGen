@@ -15,11 +15,11 @@ SoRT's V1 point: fixed-function acoustic ray tracing for audio, on its own deadl
 | S2 HWTD gating | Yes | Same result as V1's "power by absence" |
 | S3 transmission | Yes | More acoustic physics |
 | S4 sound cores | Yes | More rays, same pipeline, same tier rule |
-| S5 treelet cache | Yes, but changes a V1 principle | "One cache. One exception." would change (Q3) |
+| S5 treelet cache | Yes, but changes a V1 principle | "One cache. One exception." would change (Q3). V1-faithful alternative: KPA + PHR (see S5) |
 | S6 source clustering | Yes | More sources |
 | S7 late reverb | Yes | Deeper paths; FDN stays Klangkerne's |
 | S8 short blocks | Yes | Option on V1's deadline |
-| S9 proxy builder | Yes | Answers V1 Debt 02 |
+| S9 proxy builder | **Contradicts V1 as written** | V1 builds and refits trees on CPU cores via the Symbiotic BVH Pipeline / MESH/BVH class, never on RT silicon. Revised: see S9 |
 | S10 multi-listener | Yes. Hearing queries for game AI: **flagged**, output goes to gameplay, not to ears | Keep multi-listener; hearing queries only if Francis wants them |
 | S11 wave solver | **Flagged: shifts the point.** V1: "SoRT does not pretend to trace where rays are not physics"; low frequencies are Tiefton's. | Parked here; offer to the Klangkerne thread as a Tiefton item |
 | S12 room capture | **Flagged: shifts the point** (inverse use, measures the real room) | Parked |
@@ -65,6 +65,7 @@ Flagged items stay in this file for the record but are **not proposed**.
 - **Precedent.** Treelet prefetching (MICRO 2023; kept for RTU5); GPU RT units' private node caches.
 - **Cost.** 04A SRAM ~0.0075 µm²/bit (12.3× a 0.092 µm² 22 nm cell): 4 MB ≈ 0.25 mm² of cells, ~0.4–0.5 mm² with periphery (estimate), about 6% of the die.
 - **Must come true.** Hit rate high enough that bLLC traffic falls back to V1-like levels. Needs a trace of acoustic BLAS locality.
+- **V1-faithful alternative (found re-reading Elementalist V1).** Keep "One cache. One exception." and use the platform's existing Kache Kore tools for acoustic rays: PHR pins the acoustic BLAS in Kache across frames, and the KPA's in-bitline ray–AABB pruning drops missing acoustic rays before nodes ever cross to SoRT. Fewer nodes cross, but each one that does still pays the bLLC cost, so this sits between round 2's cases B and E. It does nothing for Atom, which has no Kache Kore.
 
 ## S6. Source clustering and thousands of sources
 - **What.** A Source Cluster Unit merges distant sources that the listener cannot tell apart (by angle and distance error) before tracing, and the tracer runs listener-rooted paths shared by every source. Starting targets per die: 1,024 concurrent sources (V1: 64 per cluster).
@@ -87,8 +88,9 @@ Flagged items stay in this file for the record but are **not proposed**.
 - **Cost.** More IR updates per second, so more power when used. No new hardware with S4.
 - **Must come true.** Klangkerne's convolution handles 64-sample partitions (cross-thread).
 
-## S9. Runtime acoustic proxy builder (answers V1 Design Debt 02)
-- **What.** One or more builder cores on SoRT re-decimate and rebuild the acoustic BLAS for a changed region (destruction, procedural geometry) within a few blocks, instead of waiting for "the next bake". Materials carry over from the graphics materials through a map.
+## S9. Runtime acoustic proxy rebuild (answers V1 Design Debt 02) — REVISED after re-reading V1
+- **Revision (Dec 17).** The first version put builder cores on SoRT. That contradicts V1: across Eventide, RT silicon "never builds trees"; building and refit run on CPU cores through the Symbiotic BVH Pipeline (Thread Director MESH/BVH class). Revised proposal: acoustic proxy re-decimation and BLAS rebuild become a job in that same pipeline, and SoRT keeps consuming refits as V1 says. No builder cores on SoRT.
+- **Original text (superseded):** One or more builder cores on SoRT re-decimate and rebuild the acoustic BLAS for a changed region (destruction, procedural geometry) within a few blocks, instead of waiting for "the next bake". Materials carry over from the graphics materials through a map.
 - **V1 check.** V1 states the debt: "Fully dynamic geometry ... inherits stale acoustic proxies until the next bake." Runtime rebuild is new.
 - **Precedent.** GPU BVH builders (PLOC family); GPU mesh simplification (quadric error); RTU5's cluster-geometry engines (kept) for cluster-level rebuild.
 - **Cost.** Builder cores plus scratch SRAM (shares S5).

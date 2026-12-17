@@ -2,6 +2,12 @@
 
 Working notes from the "Design Druid V2" thread (started Dec 17 2026). Document only: technologies, research, decisions, sources. No page plans.
 
+## Brief (Francis, Dec 17, relayed via Lumen and the coordinator)
+- Druid is Eventide's power-efficient GPU, with a different purpose from Elementalist.
+- "Elementalist to druid is solar eclipse to lunar eclipse basically."
+- Every Druid proposal is judged on performance per watt and on snappiness at low power, not on peak performance.
+- By the Lunar Eclipse rule (Francis, Dec 17), nothing may slow work or snappiness: no efficiency trick that adds latency.
+
 Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
 
 | File | Topic |

@@ -77,3 +77,23 @@ Druid's V1 identity stays the frame: "Efficiency, redefined." and "the maximum u
 - **Resonant clock mesh.** AMD Piledriver shipped resonant clocking, but resonance is tuned to a narrow frequency band and falls back to conventional mode off-band. That works against D3's continuous micro-step clocking.
 - **SRAM compute-in-memory XMX4E.** Strong research precedent (digital CIM macros at ISSCC), but always-on AI belongs to the LPNPU in V1's four-engine split, and burst AI on XMX4E gains little from CIM.
 - **Forecast-style threads or GPU V8 bursts on Druid.** Francis rejected forecast threads as an inferior V8. Whether Druid gets any V8 burst at all is Q8.
+
+
+---
+
+## Re-score against Francis's brief (Dec 17)
+Criteria: performance per watt, and snappiness at low power (the Lunar Eclipse rule: no latency-adding efficiency tricks). Peak performance is not scored.
+
+| Item | Perf/W | Low-power snappiness | Verdict |
+|---|---|---|---|
+| D1 Deep 06E L2 | Strong gain: less DRAM energy per frame | Gain: fewer misses, lower latency | Keep, top priority. Tied to D5. |
+| D2 Lane-group gating | Small gain: +0–11 pts gateable lane-cycles over V1 (trace) | Neutral: 2-cycle wake; gating-aware issue cost <1% (Warped Gates) | Keep at 4-lane grain, switched on per queue by HWTD. |
+| D3 Frame-deadline clocking | Strong gain | **Adds latency.** Finishing a frame just before its deadline instead of racing adds up to one frame of input-to-photon latency. This conflicts with the Lunar rule. | Keep only where latency does not matter: UI, video and capped non-interactive content. Off when a game runs in low-latency mode (HW XeLL on the display tile) or on any input-driven frame. Racing stays the default for interactive frames. |
+| D4 Binned mode + tile elimination | Strong gain on UI and light 3D | Risk: the binning pass delays first pixels inside the frame | Keep with per-pass mode selection: immediate mode for latency-critical passes. |
+| D5 One BVH (RTU4 reads BVH8) | Gain: 1.5–2.4× fewer bytes per descent | Gain: fewer fetches per ray | Keep (with D1). |
+| D6 Reservoir light sampling | Gain: fewer shadow rays per quality level | Neutral | Keep. |
+| D7 XMX4E FP4/FP6/ternary | Gain: about half the weight bytes per token vs 8-bit | Gain: faster local AI at the same power | Keep. |
+| D8 Druid as GPU efficiency cores | Gain: Elementalist tiles stay gated on light loads | Neutral if HWTD places latency-critical queues on the faster GPU | Keep. HWTD places by latency class as well as load. |
+| D9 Hush Frames | Gain: front end off on repeated streams | Neutral: replay is no slower | Keep. |
+
+The only item the brief changes is D3: it now runs only where latency doesn't matter. All items remain proposed, awaiting Francis.

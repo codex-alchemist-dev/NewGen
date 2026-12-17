@@ -108,6 +108,7 @@ Sources added: Warped Gates paper (MICRO 2013, PDF at courses.e-ce.uth.gr); Note
 # Questions for Francis' report
 
 1. **D390 efficiency claim (V1 conflicts with itself).** V1 says "+58% PPW vs B390" and "RTX 5060M-class raster at 22W peak". Using Notebookcheck's B390 review: B390 gives ~47.7 fps in Cyberpunk 2077 at 1080p Ultra with the GPU near 39 W, and an RTX 5060 Laptop gives ~77.5 fps. 5060-class at 22 W is about 2.9× B390's game PPW; +58% gives only ~42.5 fps at 22 W, below B390. One of the two must change: raise the PPW claim to match the 5060 target, or lower the raster target to fit +58%.
+   - **Why it matters more for Druid (Francis's brief, Dec 17):** Druid is Eventide's power-efficient GPU, so performance per watt is its headline metric. This conflict sits on the number that defines the product.
 
 ---
 

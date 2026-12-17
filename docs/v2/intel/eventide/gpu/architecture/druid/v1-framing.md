@@ -3,6 +3,10 @@
 Source of truth for what V1 already says. Nothing below may be re-proposed as new in V2.
 Read in full: `Intel/Eventide/GPU/Druid/index.html` (main). Scanned for Druid/Xe4E/D3x0: Eventide hub (`Intel/Eventide/index.html`), all six family pages, every SKU page, `Intel/Eventide/SKU/skus.json`, `scripts/eventide-sku-model.js`.
 
+## 0. Role (Francis, Dec 17)
+
+- Druid is Eventide's power-efficient GPU, with a different purpose from Elementalist. "Elementalist to druid is solar eclipse to lunar eclipse basically." This matches V1's own framing below: "Where Xe5 pursues peak throughput without regard for power, Xe4E pursues the maximum useful work per milliwatt."
+
 ## 1. Druid page: identity lines
 
 - Eyebrow: "Arc Druid · Xe4E Technology Showcase"

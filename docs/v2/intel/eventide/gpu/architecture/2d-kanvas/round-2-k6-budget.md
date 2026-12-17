@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 2: making V1's point hold at K6's targets
 
+> Round 3 update: V1's 16K is 15360 × 9600 (+11% pixels), which puts the full redraw from Kache at 0.99 W. Full 16K residency (2.36 GB) is too large a share of a 3–4 GB Kache, so 16K uses the fallback route in round-3-residency.md.
+
 Status: **Proposed, awaiting Francis.** Nothing here is decided. The K6 targets are not trimmed.
 V1's point: the whole desktop composited in under 1 ms and under 1 W, with no shaders ("rendering the desktop at sub-millisecond latency while consuming less than a watt"; "<0.3ms Frame Latency").
 Script for every number: `round-2-calc.py` in this folder.
@@ -119,7 +121,7 @@ Per SKU class:
 
 | Configuration | Total |
 |---|---|
-| V1 content only (3-ch, 1 pipeline) | **10.8** (floorplan) |
+| V1 content only (3-ch, 1 pipeline) | **10.8** (floorplan), recorded as the V1-equivalent size |
 | 1 core, 8K-capable (Atom, small parts) | ~16 |
 | 2 cores, 8K-capable | ~19 |
 | 8 cores, 16K-capable | **~39** |

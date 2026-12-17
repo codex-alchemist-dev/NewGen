@@ -18,7 +18,7 @@
 | Clock tree and control (30%) | 0.83 | none |
 | Leakage: one awake sound core, the S5 banks for one room, shared IRA | 2.05 | "Absence of a caller is the power switch" as the only gate: HWTD per-core gating (round 1 P3) |
 | **SoRT total** | **5.63** | |
-| Source clustering (SoRT S6) | 0 at 64 sources | "Max concurrent sources 64" per cluster: clustering pays off only above 64 |
+| Source clustering (SoRT S6) | 0 at 64 sources | V1 tier-table column "Max concurrent sources" (64 on Core 500) per cluster: clustering pays off only above 64 |
 
 **Counted once.** SoRT's "~85×" is 2,187 pJ/step (V1's stated 96M steps/s at 210 mW) ÷ 26 pJ/step (case E). It splits into **2.1×** (V1's stated step energy sits above SoRT's own model of V1's memory design, case A at 1,044 pJ/step) and **40×** (case A ÷ case E: treelet cache, L0, sorting, compression). The "94×" is the same ratio at 0.1 pJ/bit bLLC energy, a sensitivity, not an extra factor. In the 5.6 mW figure the saving appears **only** as lower energy per step at V1's ray count. In the 522,000-paths figure it appears **only** as more rays at V1's power. The two are never multiplied. Same scene at case A: 101 mW of traversal alone.
 

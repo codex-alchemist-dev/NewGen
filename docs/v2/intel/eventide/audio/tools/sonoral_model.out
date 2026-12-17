@@ -115,3 +115,13 @@
    1024 sources x 20 B occlusion record per block:   20.0 KB/block,   7.68 MB/s
    4096 sources x 20 B occlusion record per block:   80.0 KB/block,  30.72 MB/s
   64 zones x 32 B (8-band RT60 + level, 16-bit) per block: 2.0 KB/block
+
+== R8: SoRT round 4 locality (T7 SAH acoustic BLAS, bake-time): ~125x worst scene, Atom ~36x worst ==
+  effective pJ/step: Core 17.7, Atom 60
+  Core 500 die: 768,000 paths/block; Atom package (2 dies): 442,368; X9: 3,072,000
+  behind the IR (8-frame history): Core 500 6.1 M, X9 24.6 M
+  reference scene: Core 500 4.58 mW, Atom 9.94 mW
+  with 1,024 sources clustered to ~256 voices (+25% ray energy, SoRT S6): rooms scene ~116x
+  Tier-Invariant ceiling: lowest 442,368 -> 340,623 paths (23% guard); Race trace 2.05 ms -> K = 2
+  K = 1 holds up to ~221,184 paths on Atom
+  Without T7 (round-3 tree), worst scene ~59x: per die ~362k. 36 lanes cap rooms scene at ~134x.

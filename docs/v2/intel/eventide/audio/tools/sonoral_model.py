@@ -239,3 +239,21 @@ print("\n== R5: occlusion callback and zone data ==")
 for n in (64, 1024, 4096):
     print(f"  {n:5d} sources x 20 B occlusion record per block: {n*20/1024:6.1f} KB/block, {n*20/BLOCK/1e6:6.2f} MB/s")
 print(f"  64 zones x 32 B (8-band RT60 + level, 16-bit) per block: {64*32/1024:.1f} KB/block")
+
+# ---------------- Round 8 additions ----------------
+print("\n== R8: SoRT round 4 locality (T7 SAH acoustic BLAS, bake-time): ~125x worst scene, Atom ~36x worst ==")
+LOC_C, LOC_A = 125.0, 36.0
+STEP_R8 = 26.0 * 85.0 / LOC_C           # same TE power basis, more steps per joule
+atom_step8 = 210e-3 / (6144 * LOC_A * 42 / BLOCK) * 1e12
+pd_c8, pd_a8 = int(6144 * LOC_C), int(6144 * LOC_A)
+print(f"  effective pJ/step: Core {STEP_R8:.1f}, Atom {atom_step8:.0f}")
+print(f"  Core 500 die: {pd_c8:,} paths/block; Atom package (2 dies): {2*pd_a8:,}; X9: {4*pd_c8:,}")
+print(f"  behind the IR (8-frame history): Core 500 {8*pd_c8/1e6:.1f} M, X9 {32*pd_c8/1e6:.1f} M")
+print(f"  reference scene: Core 500 {scene_power(PATHS_REF, STEP_R8, 1):.2f} mW, Atom {scene_power(PATHS_REF, atom_step8, 1):.2f} mW")
+print(f"  with 1,024 sources clustered to ~256 voices (+25% ray energy, SoRT S6): rooms scene ~{145/1.25:.0f}x")
+low8 = min(2 * pd_a8, pd_c8)
+inv8 = int(0.77 * low8)
+t8 = inv8 * 42 / (2 * pd_a8 * 42 / BLOCK)
+print(f"  Tier-Invariant ceiling: lowest {low8:,} -> {inv8:,} paths (23% guard); Race trace {t8*1e3:.2f} ms -> K = {math.ceil(t8/SHORT)}")
+print(f"  K = 1 holds up to ~{int(SHORT / BLOCK * 2 * pd_a8):,} paths on Atom")
+print("  Without T7 (round-3 tree), worst scene ~59x: per die ~362k. 36 lanes cap rooms scene at ~134x.")

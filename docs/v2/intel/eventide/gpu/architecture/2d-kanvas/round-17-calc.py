@@ -3,7 +3,7 @@ Same day mix and Druid model as round 12 (Druid D15: 0.5 uJ wake, 3.7 mW residua
 2DKR updated to rounds 13-15: retained 0.26 mW (round 13 derivation), leakage only while busy at 5 mW/mm2 of the powered
 blocks (1 core + front end + 2 pipes, round 13 per-core gating) instead of round 12's 80 mW, wake 20 nJ, 5.6 pJ/layer-px (L5).
 Panel side (Display tile figures): damage-only link at 10 bit/px on the wire (iDP-Pack 6:1), 4 pJ/bit electrical or
-0.5 pJ/bit iDP-Light; panel drive 6 pJ/px of damage (D1). The panel side is the same for every compositor."""
+0.5 pJ/bit iDP-Light; panel drive 15 pJ per subpixel write x 3 writes (SDR) = 45 pJ/px of damage (Display PR 643 agreed basis; 6 writes for HDR; D1's 1 pJ is retired). The panel side is the same for every compositor."""
 KACHE, HOP, B = 0.4e-12, 0.0097e-12, 12
 PJ_V2, PJ_V1, PJ_D = 5.6e-12, 25e-12, 142e-12
 K_RET, K_LEAK_W, K_RATE, K_WAKE = 0.26e-3, 0.005*(2.45+0.9+2*0.35), 10e9, 20e-9
@@ -19,7 +19,7 @@ def v1(px, l, hz, d, r, ex):
 def druid(px, l, hz, d, r, ex):
     lp = px*l*d
     return hz*(max(lp*PJ_D, D_AWAKE*lp/D_RATE) + D_WAKE) + mem(px, l, hz, d, r) + px*d*B*2*8*KACHE*hz + ex + D_RES
-def panel(px, hz, d, lpj): return px*d*hz*(10*lpj + 6e-12)
+def panel(px, hz, d, lpj): return px*d*hz*(10*lpj + 45e-12)
 day = {'browse': (4, 120, 0.08, 3.3, 3), 'office': (3, 40, 0.01, 3.3, 3), 'video': (3, 48, 0.5, 3.3, 2)}
 for rn, px in (('4K', 3840*2160), ('16K', 16384*9600)):
     t = {'V2 2DKR': 0, 'V1 2DKR': 0, 'Druid': 0, 'panel, electrical': 0, 'panel, iDP-Light': 0}

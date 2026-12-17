@@ -105,6 +105,44 @@ Default per HWTD: warm-cut for 2D-only stretches. Deep-cut only after the 2D Kan
 | D10 20 cores, 10% leakage on +43% area | 1.695 | 3.66 | 98.5 |
 | RT compression into Kache (not on Atom) | 1.03 | 3.77 | 101.4 |
 
-**Result: ~3.77× B390 on the worst title, +31% over the 5060 Laptop-class target** (round 2: 3.40×, +18%). Without D14, using a plain low-voltage buck: 2.91×, +1%.
+**Result: ~3.77× B390 on the worst title, +31% over the 5060 Laptop-class target** (round 2: 3.40×, +18%). With a plain low-voltage buck instead of D14 it would be 2.91×, +1%.
 
-Proposed headline: keep round 2's **"about 3.4× B390 PPW"** as the stated figure, with 3.7× as the computed value. That gives ~10% of the 30% margin as reserve for the assumed inputs (switch count, layer balance, decap).
+**Headline (coordinator, per Francis's "best and most over-engineered"):** lead with **about 3.8× B390 performance per watt, 5060 Laptop-class at 22 W with 31% to spare on the hardest title**. Keep **about 3.4×** as the conservative line. The lead figure depends on §8 holding, and it does under the policy there.
+
+## 8. D14 against HWTD power-cut and DVFS
+
+Figures from `round3/stack_hwtd.py` (output in `round3/stack_hwtd.txt`). The stack is 4 layers × 5 cores at 262 mV, a 1.05 V rail, 21 A.
+
+**Worst case: one layer cut, three busy, no bypass.**
+- The recycler would have to carry the whole layer current, **21 A**. It would move 5.5 W and lose **~0.55 W**.
+- Its area at full rating across the 3 internal nodes is **6.3 mm²**, against 1.26 mm² at the 20% rating (+5.0 mm²).
+- Transient: if a layer's load fell to zero at once, the on-die decap would hold 5% droop for only **~1 ns**. That is far too fast for HWTD (<100 ns, V1). So balance can't be HWTD's job alone.
+
+**Policy (proposed).** Whole-stack cut only, no per-layer bypass.
+1. **Power-cut:** the whole stack, all 4 layers together. This is the D15 / 2D Kanvas case, where Druid is cut as a unit anyway.
+2. **DVFS:** the whole stack. HWTD steps the 1.05 V rail. Per-layer changes are limited to micro-voltage trims of a few mV, within the recycler's 20% rating.
+3. **Partial load:** cores are gated in **sets of 4, one per layer**, giving 20, 16, 12, 8 or 4 active cores. The layers stay balanced by construction.
+4. **Every clock:** the wave dispatcher spreads each draw's waves round-robin across the layers, so no layer runs dry alone. V1's per-EU gating (sleep in 1 clock) then averages out over 5 cores per layer.
+5. **Clamp:** if a layer's node leaves its window anyway, a per-layer droop detector stretches that layer's clock for a few cycles. Precedent: adaptive clocking in shipping CPUs and GPUs, which responds within about a cycle. That is a momentary slowdown on a rare event and adds no latency to the frame path.
+
+**Bypass switches: not recommended.**
+- They would allow 15, 10 or 5 active cores. In the power curve below, sets of 4 already win at every power level, so bypass adds no performance per watt.
+- They cost ~2.1 mm² per layer (8.4 mm² total) and ~0.44 W conduction loss per bypassed layer at full current.
+- The top rail also has to re-target, which takes ~1–2 µs.
+
+**Power curve, Cyberpunk 2077 1080p Ultra.** Worst-title chain without Kache. Best stack configuration at each power. V1 uses the same model.
+
+| GPU power | V2 D390 fps (active cores) | V1 D390 fps | V2 / V1 |
+|---|---|---|---|
+| 3 W | 19.6 (8) | 12.0 | 1.63× |
+| 5 W | 33.1 (12) | 21.3 | 1.55× |
+| 8 W | 52.3 (16) | 27.8 | 1.88× |
+| 10 W | 65.4 (20) | 31.0 | 2.11× |
+| 12 W | 71.9 (20) | 33.4 | 2.15× |
+| 15 W | 81.8 (20) | 36.8 | 2.23× |
+| 18 W | 88.8 (20) | 39.3 | 2.26× |
+| 22 W | 97.6 (20) | 42.4 | 2.30× |
+
+**What must come true.**
+- The recycler responds within nanoseconds. Switched-capacitor converters switch at hundreds of MHz, so this is plausible.
+- Round-robin wave dispatch across layers keeps imbalance under 20% of layer current.

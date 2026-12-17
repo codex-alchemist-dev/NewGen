@@ -1,0 +1,26 @@
+Stack: 4 layers x 5 cores, 262 mV per layer, 1.05 V rail, 21.0 A stack current
+
+1. WORST CASE: one layer cut, three busy, no bypass
+  Recycler must carry the full layer current 21.0 A, moving 5.5 W, loss 0.55 W
+  Recycler area, 3 internal nodes: 6.3 mm2 at full rating vs 1.26 mm2 at 20% rating (+5.0 mm2)
+  Transient: if one layer drops to zero load, decap holds 5% droop for 1 ns -> too fast for HWTD (<100 ns, V1): balance must be held by the wave dispatcher every clock, with a per-layer clock-stretch clamp
+
+2. POLICY (proposed)
+  a) Whole-stack power-cut only (D15 cuts all 4 layers together; 2D Kanvas case).
+  b) Whole-stack DVFS: HWTD steps the 1.05 V rail; per-layer only mV trims (within the 20% rating).
+  c) Partial load: gate cores in sets of 4 (one per layer): 20/16/12/8/4 active.
+  d) Per-layer bypass switch: shorts a cut layer; rail re-targets to (layers-1) x V. Allows 15/10/5 active.
+  Bypass conduction loss at full stack current: 442 mW per bypassed layer
+  Bypass area at 10.0 A/mm2-class switch density: ~2.1 mm2 per layer, 8.4 mm2 total
+  Re-target time of the top rail: ~1-2 us [A]; bypass used only for long low-load stretches, not per frame.
+
+3. POWER CURVE, Cyberpunk 2077 1080p Ultra (worst-title chain, no Kache), best stack configuration per watt
+   W   V2 sets-of-4   V2 +bypass   V1 D390   V2/V1
+    3    19.6 ( 8c)    19.6 ( 8c)    12.0   1.63x
+    5    33.1 (12c)    33.1 (12c)    21.3   1.55x
+    8    52.3 (16c)    52.3 (16c)    27.8   1.88x
+   10    65.4 (20c)    65.4 (20c)    31.0   2.11x
+   12    71.9 (20c)    71.9 (20c)    33.4   2.15x
+   15    81.8 (20c)    81.8 (20c)    36.8   2.23x
+   18    88.8 (20c)    88.8 (20c)    39.3   2.26x
+   22    97.6 (20c)    97.6 (20c)    42.4   2.30x

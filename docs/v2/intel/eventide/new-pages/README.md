@@ -33,7 +33,8 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 4. **Name option:** "speculative echo" stays as the technique name in these docs. "Instant echo" is listed as a page-facing name option for Francis.
 5. **Quick Scan link modes (coordinator review):** XS3 now names the link mode for each resolution (PCIe 6.0/7.0 lane widths, iDP-Pack from D27, iDP-Light from D17, compression ratio) and lists where Quick Scan takes a longer scan (lossless-only 16K on PCIe, narrow Lane Ladder on battery, third-party panel maximum).
 6. **Gaming key claims (coordinator ask):** pitch 3 now carries laptop key claims from Druid round 5 (PR 576), set next to Quick Scan: 163 fps XeSS Quality, 399 fps at MFG ×4, 10.7–13.8 ms input-to-photon, 12.0 ms with MFG ×2 extrapolation, about 60 ms on B390 today.
-7. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
+7. **Efficiency deepened (own pick):** E2 now uses ZAM V2 rounds 2–4 (idle 2.2–45 mW by SKU, replacing the 6.4 W early estimate). E3 now uses Thread Director round 4 (root 0.04–0.3 mW idle, replacing 50–100 mW). New E4 static-screen ledger: the chip side draws about 2.6–47 mW with a still page, so panel watts decide the hours.
+8. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 
 ## Round 3 changes
 

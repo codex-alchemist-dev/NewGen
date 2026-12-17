@@ -28,6 +28,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-10.md](round-10.md) | Round 10: sparse-strip vector rasteriser, measured glyph-cache hit rates + shaping cost, 3-panel scheduling, accessibility as scaler/LUT ops (script: round-10-calc.py, data measure/glyphs.json.gz) |
 | [round-11.md](round-11.md) | Round 11: vector engines 1/2/4 vs area; browser page-load display energy, first byte to final pixel, vs Druid (script: round-11-calc.py) |
 | [round-12.md](round-12.md) | Round 12: fair baselines (Druid cut per frame, V1 2DKR, every unit gated by HWTD); desktop day and page load redone; sub-1 ms typing waterfall at 1,000 Hz (script: round-12-calc.py) |
+| [round-13.md](round-13.md) | Round 13: speculative echo (measured 98–99.8% right), Event Scan/D25 typing 0.14 ms, retained 0.26 mW, page load 26×, burst gating 16× (scripts round-13-*.py) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

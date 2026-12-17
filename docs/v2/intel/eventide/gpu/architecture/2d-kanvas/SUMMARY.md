@@ -1,6 +1,6 @@
-# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–12
+# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–13
 
-Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–12; details and scripts are in the round files.
+Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–13; details and scripts are in the round files.
 
 ## 1. Identity (V1, unchanged)
 > "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt."
@@ -20,7 +20,8 @@ V2 keeps every V1 identity line and adds no shader, 3D ALU or Z-buffer. V2 makes
 | Scroll / drag, 1,000 Hz | — | **1.63 ms** (1.19 ms with an 8 kHz poll) | round 8 |
 | Output targets | 8K60 | **16K60 · 8K240 · 4K 1,000 Hz** (8K120 / 4K 480 Hz on one-core parts) | round 1 K6 |
 | Desktop day (8 h), every unit gated per frame by HWTD | — | **0.10 Wh** at 4K, **1.12 Wh** at 16K (0.07 / 0.97 with the Q5 split). Druid cut and woken per frame (its own D15 wake/residual figures): 0.43 / 7.69 Wh (**4.5× / 6.9×**). V1 2DKR: 0.95 / 17.3 Wh | round 12 |
-| Typing at 1,000 Hz, chip side, beam racing | — | **0.76 ms** mean (0.26 best, 1.27 worst); 2DKR's own share 10 µs | round 12 |
+| Typing at 1,000 Hz, chip side | — | **0.14 ms** with speculative echo + Display Event Scan; 0.29 ms app path + Event Scan; 0.76 ms with beam racing alone. 2DKR's own share ~10 µs | rounds 12–13 |
+| Retained (always-on) power | — | **0.26 mW** (was ~5 mW): 06E 0.2 V retention + micro-core; office 4K 0.46 mW vs Druid 6 mW (**13×**) | round 13 |
 | Area | ~4 mm² | 10.8 mm² V1-equivalent; ≈ 16 / 19 / 39 / 66 mm² for 1 / 2 / 8 / 16 Kanvas Cores | rounds 2–3 |
 
 ## 3. Why no 3D axis: same rule for every unit
@@ -68,7 +69,7 @@ V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes 
 |---|---|---|---|
 | Cached glyph blit (subpixel, up to 6 coverage samples) | 10 Gpx/s per core | < 10 µs per typed character | ~1.5 nJ per glyph |
 | New glyph raster | ~20 M glyphs/s per core | ~50 ns | ~2.3 nJ |
-| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px. Per burst against a power-cut Druid (wake, shader warm, hold, dynamic): **106× icon, 17× button, 8–9× large** (round 12) |
+| Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px. Per burst against a power-cut Druid (wake, shader warm, hold, dynamic), with fine gating: **39× icon, 18× button, 16× large** (round 13) |
 | Backdrop blur (K3) | 20 G quarter-px/s | 4K full screen 0.10 ms | ~6 pJ/px |
 | Scroll as offset (K7) | Revealed strip only | Next band | 0.9 mW (4K1000) |
 | Video-plane overlay | 16K60 video = 1 layer pipe | Flip-metered | ~3 pJ/px |
@@ -81,7 +82,7 @@ V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes 
 - **Multi-monitor.** 4K240 + 8K120 + 4K60 on independent scan clocks, EDF with cores partitioned per output. Full-redraw worst = 4 cores; typical = 1 core. Lead FIFOs (2.95 MB) fit the 16K budget.
 - **Accessibility.** Zoom 0.5 mW typical (text re-rasterised sharp). Lens magnifier 1.7 mW. Colour filters, invert, greyscale, high contrast, large cursor and reduced motion add 0.
 - **Vector engines (round 11).** 1.2 mm² each. One engine runs a 4K240 full-screen vector redraw at 20% of the frame, but 16K60 at 94%. So: 1 engine on 1–2-core parts, 2 on 16K parts, 4 on X9 (4.8 mm², 7% of the tile).
-- **Page load, first byte to final pixel (rounds 11–12).** Display work only, 13 measured pages, every unit gated per paint: **2DKR 10.7 mJ (4.4 mJ with the Q5 split) vs Druid 29.1 mJ (2.7×; 6.6× split)**; V1 2DKR 16.4 mJ. Dynamic work alone: 2.15 vs 22.5 mJ (10×). The 2DKR retained part (≈ 5 mW) over the 1.5 s load is most of its total.
+- **Page load, first byte to final pixel (rounds 11–12).** Display work only, 13 measured pages, every unit gated per paint: **2DKR 1.06 mJ vs Druid 28.0 mJ (26×; 18× if Druid also gets L3)** after round 13's retention, per-core gating and L5 + L3; round 12 had 10.7 mJ (2.6×). Dynamic work alone: 2.15 vs 22.5 mJ (10×). The 2DKR retained part (≈ 5 mW) over the 1.5 s load is most of its total.
 
 ## 7. Latency (chip side, ms; 1 kHz poll, OS 0.3, app 1.0)
 

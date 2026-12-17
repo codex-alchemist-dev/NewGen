@@ -1,223 +1,318 @@
-# Eventide V2 new-page pitches (PROPOSED, round 1)
+# Eventide V2 new-page pitches (PROPOSED, round 2)
 
-Each entry is content only. Status tags: **KEPT** = Francis decision or kept V2 item. **PROPOSED** = awaiting Francis. **V1** = already in V1 Eventide, cited, not new.
+Each entry is content only, not a page plan. Status tags: **KEPT** = Francis decision or kept V2 item. **PROPOSED** = awaiting Francis. **V1** = already in V1 Eventide, cited, not new.
+
+Figure tags: **computed** = arithmetic shown in the line. **precedent** = a real product or paper, with its source in the list at the bottom of the entry. **to size** = no number yet.
+
+Round 2 changes are listed in [README.md](README.md).
 
 ---
 
-## 1. Xe-sync: advanced variable refresh (Intel gaming)
+## 1. Xe-sync
 
-**What it is.** The next step past VRR. V1 has full VRR with no upper refresh cap on every display (Display tile). Xe-sync is the frame-to-scanout timing that makes VRR honest in games: the display tile paces each frame to the panel's next refresh slot, measures the result, and feeds the timing back to the game.
+**What it is.** Xe-sync is Intel's next step past variable refresh rate (VRR). With VRR, the panel waits for each frame. With Xe-sync, the GPU, the display tile and the panel share one timing: each frame is sent at the link's full speed, at any frame rate from 0 Hz to the panel's maximum, with a flicker correction for every frame time. The name is Francis's.
 
-**Why its own page.** VRR is a V1 display feature. The game-side timing that uses it has no V1 home, and it is the part gamers feel (frame pacing, input-to-photon delay).
+**Why it earns its own page.** V1 gives VRR one line on the Display tile ("Full VRR + Adaptive Sync", "no upper refresh cap", an independent VRR curve per display). VRR as shipped today has four known limits. Xe-sync answers each one in silicon. Gamers feel this feature directly (smoothness, input delay, motion clarity), and it needs its own certification story.
+
+**The four limits of VRR today (precedent)**
+1. **The floor.** Below the panel's minimum rate, frames are shown more than once (AMD Low Framerate Compensation: frames "automatically display multiple times"). On OLED, crossing that boundary causes a visible jump in shade.
+2. **Flicker.** OLED gamma is tuned for one refresh rate. When VRR moves away from it, gamma shifts. On a 480 Hz WOLED, near-black RGB 5 rose to about RGB 16 between 480 Hz and 10 Hz. Makers hide this by narrowing the VRR range (480–210 Hz in the "high" anti-flicker mode).
+3. **Slow transport.** A 60 fps frame still crosses the cable at the 60 Hz pace. HDMI 2.1 Quick Frame Transport exists to send each frame faster.
+4. **Blur.** A held frame smears on the eye. NVIDIA G-SYNC Pulsar (monitors from January 7, 2026) pairs VRR with a rolling backlight pulse of 25% of the frame time and claims over 1,000 Hz effective motion clarity at 250 fps. Pulsar runs from 90 fps up.
 
 **V2 technologies featured**
-- KEPT: hardware flip metering on the display tile (Elementalist V2 `api-feature-audit.md` §7). Precedent: NVIDIA Blackwell, EXT_present_timing.
-- KEPT: hardware XeLL frame scheduling (sleep and VSync alignment moved into hardware on the display tile).
-- KEPT: direct-scanout overlay planes, so games skip the compositor (Grounded: MPO).
-- PROPOSED: end-to-end latency timestamps, stamped by hardware from input to scan-out.
+- KEPT: hardware flip metering on the display tile (Elementalist V2 `api-feature-audit.md` §7). Precedent: Blackwell moved frame pacing from the CPU to the display engine.
+- KEPT: hardware XeLL frame scheduling, late-warp engine, beam-raced slice warp and direct input path, all on the display tile (§7b).
+- KEPT: frame generation with extrapolation or interpolation, paced on the display tile (§7b).
+- PROPOSED (Display tile V2 thread): D1 damage-tracked refresh, D2 panel hold storage, D3 plane cores, D4 per-block rate ladder, D10 scan-line counter (86.8 ns line period at 1200 Hz, ±43 ns read quantisation).
+- PROPOSED (Elementalist): end-to-end hardware latency timestamps.
 
-**New technologies, with figures**
-- Refresh slot timing: a 1200 Hz iDP panel has a refresh period of 0.833 ms. The V1 I/O tile guarantees refresh-cycle latency under 100 µs. Xe-sync must hit the slot inside that budget.
-- Frame timing error: to size.
-- Name: Xe-sync is proposed here, not in V1 or any V2 note. Francis to confirm.
+**New technologies, with figures (all PROPOSED)**
 
-**Sources.** Elementalist V2 `api-feature-audit.md` §7 and §7b; Display tile V1 (VRR, iDP 1200 Hz); I/O tile V1 (<100 µs refresh latency). Precedent: Nvidia Reflex, Intel XeLL (both named in the audit).
+*XS1. Zero-floor VRR.* The VRR range starts at 0 Hz. On a panel with hold storage (Display D2), a slow frame is held, not repeated, so frame doubling and its shade jump disappear.
+- Range: 0 Hz to the panel's maximum (1200 Hz on iDP, V1).
+- Frame repeats below the old floor: 0. Example: a game at 30 fps on a 48–240 Hz LFC panel shows each frame twice at 60 Hz. With XS1 it shows each frame once at 30 Hz. (computed)
+- Needs a hold-capable panel. On panels without hold storage, Xe-sync falls back to the panel's own floor.
 
-**Trade-off up front.** Pacing to a slot can add delay on fast frames. The page must show the input-to-photon numbers, not only the smoothness.
+*XS2. Flat-Gamma VRR.* The display tile knows when the next frame will land (from the GPU's frame timestamps), so it knows how long the current frame will be held. It applies a gamma and luminance correction for that hold time before scan-out, per refresh interval.
+- Goal: shade shift held to 1 code value or less across the full range on near-black. (Reference: RGB 5 moved 11 codes, 480 Hz to 10 Hz, on the PG27AQDP.) To measure on XCD-LED and OLED.
+- No need to narrow the VRR range for flicker.
+- Interval smoothing is optional and capped: Xe-sync may delay a frame by at most one scan line (86.8 ns) to keep intervals even. (computed from D10)
+
+*XS3. Quick Scan.* Every frame is scanned at the panel's maximum rate, whatever the game's frame rate. The frame then holds until the next one.
+- Time to send the full frame on a 1200 Hz-capable chain: 0.833 ms. (computed)
+- Bottom-of-screen latency saved against classic pacing: 15.8 ms at 60 fps, 7.5 ms at 120 fps, 3.3 ms at 240 fps. (computed: frame period minus 0.833 ms)
+- Precedent: HDMI 2.1 QFT ("transports each frame at a higher rate").
+
+*XS4. Pulse-Sync (strobed VRR).* For emissive panels (XCD-LED, and the CRT-VR lineage, which is impulse-native), each row is lit for a short pulse right before the next scan, at any frame rate. Pulse width follows the predicted frame time, so brightness stays constant as the rate changes.
+- Motion blur at 2,000 px/s: 33.3 px on a 60 Hz held frame, 8.3 px on a 240 Hz held frame, 2.1 px with a 25% pulse at 240 fps, 0.4 px with a 25% pulse at 1200 fps. (computed: speed × lit time)
+- Brightness cost: a 25% pulse needs 4× peak luminance for the same average. (computed) XCD-LED peak headroom decides the pulse width per panel.
+- Range: from the first frame, not from 90 fps (Pulsar's default floor).
+
+*XS5. Frame-ETA overdrive.* Panel response tuning (overdrive) depends on how long the pixel has before the next frame. The display tile sends the panel the predicted hold time with each frame, so overdrive is right at every rate.
+- VESA AdaptiveSync Display certification tests grey-to-grey (under 5 ms) and overshoot only at the maximum refresh rate. Xe-sync tests them at every rate (see XS9).
+
+*XS6. Even-cadence frame generation.* Generated frames from XeFG 3.0 and Xe-MFG 2.0 (V1) are placed by hardware flip metering (KEPT) at exact, even slots.
+- Example: 60 fps rendered × 4 (Xe-MFG 2.0, V1) = 240 fps, one slot every 4.167 ms. (computed)
+- Slot error: one scan line or less, 86.8 ns at 1200 Hz. (computed from D10)
+
+*XS7. Per-plane rates.* The game plane runs its own VRR cadence. Overlays, chat and the desktop composited by 2D Kanvas run at their own rates, down to 0 Hz (Display D3, D4). A HUD timer that ticks once a second does not force the game plane to a fixed rate.
+
+*XS8. Locked outputs.* Up to six displays (V1) and both eyes of a headset share one Xe-sync timing.
+- Lock error between outputs: one scan line or less (86.8 ns at 1200 Hz). (computed) Precedent: workstation frame lock (NVIDIA Quadro Sync).
+
+*XS9. Xe-sync Certified panels.* A panel certification that goes past VESA AdaptiveSync Display, which requires at least 144 Hz maximum, flicker at −50 dB or better, and grey-to-grey under 5 ms measured at the maximum rate only.
+- Proposed Xe-sync bar: flicker −50 dB or better at every rate in the range, grey-to-grey under 5 ms at every rate, shade shift 1 code value or less (XS2), Quick Scan support (XS3), and a measured input-to-photon figure from the hardware timestamps.
+- Proposed tiers: hold-capable (XS1) and pulse-capable (XS4) panels as higher tiers. Tier names to Francis.
+
+*XS10. Built-in latency meter.* The hardware timestamps (input, submit, each GPU stage, scan-out) are shown to the player as a live input-to-photon readout. Precedent: NVIDIA Reflex Latency Analyzer, which needs a monitor with a mouse port. Xe-sync needs none.
+
+**Sources.** V1: Display tile (VRR, iDP 1200 Hz, six displays); I/O tile (<100 µs refresh latency); hub (XeFG 3.0, Xe-MFG 2.0, XeLL Pro+). V2: Elementalist `api-feature-audit.md` §7 and §7b; Display tile V2 `tiles/display/README.md` (D1–D4, D10). Precedent: [AMD FreeSync tiers (LFC)](https://tomshardware.com/reviews/amd-freesync-monitor-glossary-definition-explained), [TFTCentral, OLED VRR flicker](https://tftcentral.co.uk/articles/exploring-and-testing-oled-vrr-flicker), [HDMI QFT](https://www.hdmi.org/spec2sub/QuickFrameTransport), [NVIDIA G-SYNC Pulsar](https://www.nvidia.com/en-us/geforce/news/g-sync-pulsar-gaming-monitors-available-january-7-2026/), [NVIDIA DLSS 4 (flip metering)](https://www.nvidia.com/en-us/geforce/news/dlss4-multi-frame-generation-ai-innovations/), [TFTCentral, VESA AdaptiveSync certification](https://tftcentral.co.uk/articles/updated-vesa-adaptivesync-certification-scheme-and-logos-our-take-and-analysis).
+
+**Trade-offs up front.** XS1 needs hold-capable panels (Display D2, panel-side, Sony/ASUS). XS4 trades peak brightness for clarity. XS2 needs per-panel calibration data at the factory.
 
 ---
 
-## 2. Intel gaming features: V2 additions
+## 2. Refresh on Demand
 
-**What it is.** A page on what the Elementalist and display tiles add for games beyond V1. V1 already features XeSS 5.0, XeFG 3.0, Xe-MFG 2.0 and XeLL Pro+ on the Elementalist page. This pitch covers only what V2 adds on top of them.
+**What it is.** The display stops when the picture stops. A static page refreshes 0 times per second, and only the part of the screen that changes is redrawn. V1 introduced this on the Thread Director page ("The display pipeline drops below the industry's 1Hz floor — to zero"; "A static page costs the display engine nothing at all"). V1 has no page for it.
 
-**Why its own page.** Each addition needs a driver and API story, and most are features games can use directly.
+**Why it earns its own page.** It is the most visible battery feature on the platform, and Intel has a decade of lineage to build on. The V2 mechanics (Display tile V2 thread) make it real end to end, from 2D Kanvas through the display tile to the panel.
 
-**V2 technologies featured (KEPT unless marked)**
-- Gaussian splat engine: Gaussian mode in the raster processing elements, reusing the triangle datapath. Mixes captured splat scenes with meshes at full rate. Kept (Dec 15).
-- Hardware shading cache in the GPU-side cache (V1 Elementalist page: the E1080 uses the Kache Kore 4 GB bLLC as its cache): shaded results reused across frames until lighting or view terms change. Kept (Dec 15).
-- Late-warp engine and beam-raced slice warp on the display tile. Kept (Dec 15).
-- Direct input path to the display tile's warp unit. Kept (Dec 15).
-- Instant clock ramp and scan-order sliced rendering. PROPOSED.
-
-**New technologies, with figures**
-- Splat rasteriser: about 23× faster splat raster and about 24× energy efficiency, precedent GauRast (2025), for about 0.2% of SoC area. The Elementalist tile cost of the splat engine plus the shading cache is about +0.5 to 0.7% of tile area.
-- Shading cache: about 1.5 to 3× shading throughput on temporally coherent scenes. Scene-dependent, to size on real content. Capacity: V1 gives the GPU-side cache as Kache Kore's 4 GB. The 512 MB figure in `gaming-extras.md` is not in V1 and is to reconcile before any copy.
-- Reprojection precedent: Reflex 2 frame warp, 56 ms to 14 ms in THE FINALS (precedent, from the Elementalist audit).
-
-**Sources.** Elementalist V2 `gaming-extras.md` (decided Dec 15: both kept); `api-feature-audit.md` §2, §7, §7b. Driver needs: splat primitive type and shading-cache invalidation hints (driver V2 notes).
-
-**Open question.** GPU cache capacity: V1 says 4 GB (Kache Kore). `gaming-extras.md` says 512 MB. See README, question 1.
-
----
-
-## 3. Efficiency: phone battery life in a laptop
-
-**What it is.** The story page for Eventide's efficiency. Headline direction (Francis): even the strongest laptops get phone-class battery life when browsing, watching video, or in meetings. Standard laptop envelope is a dynamic 0.5 to 15 W curve, heavily weighted toward 0.5 W. Power and clocks adapt to the environment through AFFINITY and HWTD; every chip idles below 1 W (Francis, Dec 16).
-
-**Why its own page.** V1 says the battery story in pieces: Lunar's 1.2 to 8 W TDP range (V1), Darkmont's 1 to 5 W system draw (V1), Supersaver at 0.5 to 5 W (V1 Thread Director). It never puts the whole chain on one page, and V2 adds the energy items that make it possible.
+**Lineage (precedent).** Intel ships Panel Self Refresh 2 and Panel Replay, Intel Low Refresh Rate, Seamless DRRS and Intel Smart 2D Display Technology (Core Series 3 datasheet). Apple Watch Series 5 drops from 60 Hz to 1 Hz with LTPO. BOE and Intel showed a 1–120 Hz laptop panel in 2024, with BOE claiming up to 65% lower screen power. Every one of these stops at 1 Hz or at a full-frame refresh. Eventide goes to 0 Hz, per block.
 
 **V2 technologies featured**
-- 06E node: 2.96× perf/W against the 14A baseline, the recomputed figure (V1 said +54%). −35% power against 04A. Node factor 1.92× over V1's 1.54×. KEPT (Dec 16).
-- Umbra/Penumbra execution in the Lunar cores: −25 to −35% energy per instruction at equal performance. KEPT (Francis, Dec 17).
-- Both-Edge Clocking on top of the resonant mesh: −8 to −12% core dynamic power. DECIDED.
-- Ahead branch prediction: +4.4% IPC at about 1.5× energy per prediction (ISCA 2025). KEPT (V1-era decision).
-- Memory renaming, way prediction, and Eclipse Syzygy state migration. KEPT or DECIDED per the Lunar ledger.
-- Refresh on demand (pitch 4) and the dynamic envelope.
+- V1: System Quiescence (refresh on demand plus the tickless OS, coordinated by the Thread Director); True Tile Power-Cut.
+- PROPOSED (Display tile V2): D1 damage-tracked refresh in 64 × 64 blocks; D2 panel hold storage (60 s hold needs leakage ≤ 1.6 × 10⁻⁵ per second; 0.016 mW keep-alive on a 16K panel); D4 per-block rate ladder; D5 damage-only link transport; D6 link park (wake ≤ 100 µs); D11 scan start from idle (worst case 0.15 ms); D12 panel replay on a late band.
+- PROPOSED (2D Kanvas V2): K1 damage and tile elimination feeding Panel Replay; K7 scroll as a layer offset (0.9–2.4 mW); K8 cadence telemetry to HWTD; measured desktop day 0.68 Wh over 8 h at 4K.
 
-**New technologies, with figures**
-- Lunar ledger, V1 parity point to the 5 W platform goal: 2.8 to 4.3× perf/W on the ledger (PPW ledger PR 398). The low end is still short; levers F, G, H, I and K are unsized.
-- Platform goal (design): at 5 W total platform power, all office work at last-generation P-core speed. Display, memory and the rest take about 2 to 2.5 W (coordinator estimate).
-- Standby: every chip idles below 1 W; standby leakage is a separate static term.
+**New technologies, with figures (all PROPOSED, page-level additions not in the Display or 2D Kanvas lists)**
 
-**Sources.** Lunar Eclipse `ppw-ledger.md`; 06E node notes; Thread Director V1 (AFFINITY, 0.5 to 2,000 W contexts); Darkmont V1 (1 to 5 W, sub-µW idle per cluster); Lunar V1 (1.2 to 8 W TDP).
+*R1. Panel-side blink.* The text caret, a blinking cursor and the clock colon blink inside the panel from a stored sprite. Nothing on the chip wakes for them.
+- A blinking caret otherwise forces about 2 updates per second on an idle page (Windows default caret blink time 500 ms, per [The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20240916-00/?p=110272); precedent). With R1: 0 chip wakes, 0 link traffic.
 
-**Trade-off up front.** The 5 W platform goal is not yet met at the low end. The page needs the ledger gap stated, not only the best case.
+*R2. Content-rate video.* A video region refreshes at the video's own rate, and the rest of the screen stays at 0 Hz.
+- Example: a 1280 × 720 video window on a 3840 × 2400 laptop panel at 23.976 fps is 10% of the panel. Drive work is 4.0% of a full 60 Hz refresh. (computed: 0.10 × 23.976 / 60)
+- Precedent: VESA MediaSync matches the 10 most common video rates, 23.976 to 60 Hz, with no 3:2 pull-down. R2 does the same per region.
+
+*R3. Framebuffer reads avoided.* At 0 Hz the display tile stops reading the frame from memory. A 3840 × 2400 panel at 60 Hz reads 2.2 GB/s at 32-bit colour and 6.6 GB/s at Eventide's 96-bit colour. At 0 Hz: 0 GB/s. (computed) This lets the memory side drop to its lowest power state with the screen on.
+
+*R4. Quiescence count.* The page counts wakes, not only watts. A classic 60 Hz desktop wakes the display pipeline 60 times a second. On a static page, Eventide wakes it 0 times, and the next input starts a scan within 0.15 ms (Display D11).
+
+*R5. Refresh on Demand Certified panels.* Panel requirements, proposed: hold 60 s or longer within 1 LSB (D2), block-addressable update (D1), panel-side blink (R1), wake to first line within 0.15 ms (D11). Tier names to Francis.
+
+**Honest scope.** Refresh on demand saves drive, link, display-engine and memory power, and keeps the system asleep. It does not cut emission: light still costs power on an OLED or micro-LED panel and a backlight still costs power on an LCD. The page must not imply that a lit screen costs nothing.
+
+**Sources.** V1: Thread Director (Refresh On Demand, System Quiescence, Supersaver "Screen at 0Hz between page turns"). V2: Display tile V2 `tiles/display/README.md` (D1–D12); 2D Kanvas V2 `SUMMARY.md` (K1, K7, K8). Precedent: [Intel Core Series 3 display power technologies](https://edc.intel.com/content/www/us/en/design/platforms/core-processor-series-3-datasheet-volume-1-of-2/display-power-savings-technologies/), [iFixit, Apple Watch LTPO](https://www.ifixit.com/News/apple-watch-ltpo-always-on-display), [BOE and Intel Winning Display](https://forums.tomshardware.com/threads/boe-and-intels-winning-display-reduces-power-consumption-by-65-using-ai-driven-1-to-120-hz-dynamic-refresh.3855003), [TFTCentral on VESA MediaSync](https://tftcentral.co.uk/articles/updated-vesa-adaptivesync-certification-scheme-and-logos-our-take-and-analysis).
+
+**Note for the coordinator.** The Display tile V2 doc says "Refresh-on-demand is not in V1". V1 does have it, on the Thread Director page (quoted above). Flagged, not edited.
 
 ---
 
-## 4. Display: refresh on demand
+## 3. Intel gaming features: V2 additions
 
-**What it is.** The page for the display pipeline that drops to 0 Hz when nothing changes. V1 mentions this as one feature on the Thread Director page ("the panel simply does not refresh until content changes"). It has no page of its own.
+**What it is.** A page on what Eventide V2 adds for games. V1 already names XeSS 5.0, XeFG 3.0, Xe-MFG 2.0 and XeLL Pro+ (hub). They appear here only as the base the V2 additions build on. Xe-sync (pitch 1) is the display half of this story.
 
-**Why its own page.** It is the most direct battery story on the platform, and V2 adds the mechanism that makes it safe to use everywhere: the refresh governor and the display-tile scheduler.
+**V2 technologies featured, with figures (KEPT unless marked)**
+- **Gaussian splat engine.** Gaussian mode added to the raster processing elements: each element gains 2 adders, 1 multiplier and 1 exponent unit, and reuses 9 adders and 9 multipliers from the triangle path. Precedent (GauRast, 2025, against a Jetson Orin NX at 10 W): splat raster about 23× faster with about 24× better energy efficiency, about 6× end to end; +21% rasterizer area, about 0.2% of the SoC. Games can mix captured splat scenes and meshes at full rate.
+- **Hardware shading cache in the 512 MB GPU L3.** Shaded surface patches are reused across frames until lighting, material or view changes: about 1.5 to 3× shading throughput where shading is coherent over time. The 512 MB stacked L3 per tile is the kept V2 cache (Elementalist `targets.md`, replacing V1's 24 MB tile L3). Kache Kore's 4 GB (V1 L4) sits behind it.
+- **Stochastic texture filtering** in hardware: 1 texel instead of 8 for trilinear (NVIDIA 2024 reported 2.9×). Enables on-sample neural textures, about 85% less texture memory.
+- **Lossless compression on every memory path**, about 1.3× effective bandwidth (RDNA 4 reported about 25% less fabric traffic).
+- **Hardware streaming loop and GDeflate/Zstd decompressor:** sampler feedback to decompressor to tiled pages, with no shader or CPU round trip.
+- **Hardware order-independent transparency** in the bin buffer; full-rate 16× anisotropic filtering.
+- **Late warp, beam-raced slice warp, direct input path, hardware XeLL** (display tile). Precedent for late warp: Reflex 2 Frame Warp, 56 ms to 14 ms in THE FINALS.
+- PROPOSED: instant clock ramp and scan-order sliced rendering.
+
+**Trade-off.** Splat and shading-cache support costs about +0.5 to 0.7% of the Elementalist tile, still under the High-NA field (kept, Dec 15). The shading cache and splat primitive need engine and API support (driver V2 notes).
+
+**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `api-feature-audit.md`. Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
+
+---
+
+## 4. Efficiency: phone battery life in a laptop
+
+**What it is.** The story page for Eventide's efficiency. Headline direction (Francis): even the strongest laptops get phone battery life when browsing, watching video or in meetings. The standard laptop envelope is a dynamic 0.5 to 15 W curve, heavily weighted toward 0.5 W. Power and clocks adapt to the environment through AFFINITY and HWTD. Every chip idles below 1 W.
+
+**Why it earns its own page.** V1 tells this story in pieces: Darkmont's 1 to 5 W system draw, Lunar's 1.2 to 8 W range, Supersaver at 0.5 to 5 W, and a "Day in the life" at 0.8 W reading on a train. No V1 page puts the chain together, and V2 adds the energy work that closes it.
+
+**Design goal and current figure (both stated, per coordinator)**
+- Goal (Francis): at 5 W total platform power, all office work at last-generation P-core speed.
+- Current figure: the Lunar ledger reaches 2.8 to 4.3× perf/W over the V1 parity point. The low end is still short of the goal; levers F, G, H, I and K are not yet sized.
+
+**Battery hours on a 70 Wh laptop battery (computed: capacity ÷ platform power)**
+- 0.8 W (V1 Supersaver, reading): 87.5 h.
+- 1 W: 70 h.
+- 5 W (office-work goal): 14 h.
 
 **V2 technologies featured**
-- Display-tile XeLL scheduler and frame pacing. KEPT (Elementalist V2 §7b).
-- Power-side refresh governor per region and plane. PROPOSED (research item D1, reconciled list rank 14).
-- Tickless idle with the GNA standing watch (V1). Cited.
+- 06E node: 2.96× perf/W against 14A (V1 said +54%), −35% power against 04A, node factor 1.92× over V1. KEPT.
+- Umbra/Penumbra execution in Lunar: −25 to −35% energy per instruction at equal performance. KEPT.
+- Both-Edge Clocking on the resonant mesh: −8 to −12% core dynamic power. DECIDED.
+- 06E Vmin Ladder (0.20 / 0.25 / 0.30 V), Inversa assist cells at 0.2 V. KEPT.
+- Kache Kore IGZO gain-cell tiers on 06E. KEPT.
+- Refresh on Demand (pitch 2) and 2D Kanvas: desktop day 0.68 Wh over 8 h at 4K, or 0.085 W average (2D Kanvas V2, PROPOSED). HWTD shuts Druid off whenever there is no 3D work.
 
-**New technologies, with figures**
-- Refresh rate: 0 Hz on static content. V1 says the pipeline drops below the 1 Hz floor to zero.
-- Wake latency on input: to size. V1 gives <100 µs for any refresh cycle on the iDP path.
-- Display power at idle: to size on the panel model (panel watts per SKU are the missing V1 input).
+**New technologies, with figures (PROPOSED)**
+- *E1. Whole-platform energy ledger.* One ledger per activity (reading, browsing, video, calls), with every block's share: cores, display, memory, fabric, radios. The page shows the chain, not one core's number.
+- *E2. Memory as the lever.* Overnight day-energy studies found memory is the largest lever on every SKU and the display the biggest battery item. ZAM idle was estimated at 6.4 W without active power-down states. The page leans on the kept 06E-M ZAM long-retention work (≥10× JEDEC retention) and power-down states. To size per SKU.
+- *E3. Event-driven root director.* Research estimate: HWTD root director from V1's 2–3 W class to about 50–100 mW when event-driven, about 33 µW in deep sleep. To size.
 
-**Sources.** Thread Director V1 (Refresh On Demand, System Quiescence); Display tile V1 (VRR, iDP 1200 Hz); I/O tile V1 (<100 µs). Coordinates with the Display tile V2 thread.
+**Honest gaps.** Panel watts per SKU are the missing V1 input. The 5 W goal is not met at the low end. ZAM power-down states are needed for the figures above.
+
+**Sources.** V1: Thread Director (AFFINITY contexts, Day in the life), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`. Research (not V2): `research-overnight/` day-energy and tile-tech studies.
 
 ---
 
 ## 5. Accelerator tile: QAT, DSA, IAA, DLB
 
-**What it is.** A tile page for the accelerators V1 already names on the SKU pages: QAT, DSA, IAA and DLB. These are V1 technologies, not new ones. V1 lists them on Xeon SKUs, and no tile page holds them. ENQCMD ships on every UHP and DP core with no device to talk to on non-Xeon SKUs.
+**What it is.** A tile page for accelerators that V1 already has. QAT, DSA, IAA and DLB are named on the V1 Xeon 500 SKU pages, but no V1 tile page holds them. These are V1 technologies, not new ones. The pitch gives them a tile and a story.
 
-**Why its own page.** It gives V1's accelerators a tile page. DSA was decided for every SKU (Francis, PR 396, Dec 17), so the tile serves all families, not only Xeon.
+**Why it earns its own page.** DSA is decided for every SKU (Francis, PR 396, Dec 17), so the accelerators now matter on laptops and phones, not only on Xeon. ENQCMD already ships on every UHP and DP core (V1), and the tile gives it a device to talk to.
+
+**What each engine does (precedent, Intel Xeon 4th gen)**
+- **DSA (Data Streaming Accelerator):** copy, dualcast, CRC, DIF, fill, compare, delta create/apply, cache flush. About 30 GB/s per device, fabric-limited; 4 devices reach about 90 GB/s. Asynchronous offload beats a CPU copy from about 256 B; synchronous from about 4 KB.
+- **QAT (QuickAssist):** compression and crypto. Intel claims up to 95% fewer cores and up to 2× throughput for level-1 compression.
+- **IAA (In-Memory Analytics Accelerator):** decompression, filter and scan. Intel claims up to 3× RocksDB performance.
+- **DLB (Dynamic Load Balancer):** hardware queue scheduling. Figures to size.
 
 **V2 technologies featured**
-- DSA on every SKU. KEPT (Francis, PR 396, Dec 17; Venusmont V2 P6).
-- DLB placed in the Thread Director tile (research item A5). PROPOSED.
+- DSA on every SKU. KEPT (PR 396).
 - Shares GDeflate, Zstd and LZ4 with the Elementalist V2 decompressor. KEPT.
+- PROPOSED: DLB placed inside the Thread Director, so queue scheduling and core scheduling share one brain.
 
-**New technologies, with figures**
-- Tile size: 6 to 12 mm² per complex (research estimate, to size). Core Ultra gets a cut-down complex.
-- Placement: next to the ZAM controller and I/O tile, on 14A-E (proposed).
+**New technologies, with figures (PROPOSED)**
+- *A1. Engines as cores.* Following "scalability through cores", each accelerator is built from engines that scale per SKU (the Xeon DSA has 4 engines and 8 work queues per device). HWTD powers engines on and off one at a time. Engine counts per family: to size.
+- *A2. Copy offload on battery.* On laptops and phones, DSA takes bulk copies and fills, so the UHE and LPE cores can sleep during them. Above about 256 B per asynchronous copy, the offload wins (precedent figure above).
+- Tile size: 6 to 12 mm² per full complex (research estimate), with a cut-down complex for client families. To size.
 
-**Sources.** V1 Xeon 500 SKU pages (QAT, DSA, IAA, DLB, RDT, TDX); V1 Thread Director; research `04-RANKED-SHORTLIST.md` item 6.
+**Sources.** V1 Xeon 500 SKU pages; V1 Thread Director. V2: Venusmont 4 V2 notes (P6), FUTURE-V2-PAGES.md (DSA on every SKU). Precedent: [DSA analysis on Sapphire Rapids (arXiv 2305.02480)](https://arxiv.org/html/2305.02480v5), [Intel 4th gen Xeon storage engines brief](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2022-12/storage-engines-4th-gen-xeon-brief.pdf).
 
 ---
 
-## 6. Platform sensor hub (LP Island)
+## 6. Platform sensor hub
 
-**What it is.** An always-on sensor hub in the LP Island: hinge, accelerometer, ambient light and the other platform sensors, with its own micro-NPU and SRAM, so the LPE cores and LPNPU can sleep while sensing continues.
+**What it is.** An always-on sensor hub in the LP Island for the hinge, accelerometer, gyro, ambient light, lid and skin-temperature sensors. It has its own small processor and SRAM, so the LPE cores and LPNPU can sleep while sensing continues.
 
-**Why its own page.** V1 has no sensor hub. V1's LPNPU runs wake-on-voice and SONAR but has no platform-sensor path, and sensor work currently wakes the LPE cores.
+**Why it earns its own page.** It is Intel lineage that V1 Eventide left out. The Intel Integrated Sensor Hub (ISH) has been part of Intel SoCs since Cherry Trail: "a dedicated low power co-processor" that offloads sensor polling so the main processor can stay in low-power states longer. V1 Eventide has the LPNPU (SONAR presence, wake-on-voice, V1) and the GNA, but no platform sensor path.
 
 **V2 technologies featured**
-- Island Sense Mesh (die sensors). KEPT.
+- Island Sense Mesh (on-die sensors, shared with HWTD telemetry). KEPT.
 - Ageing monitors and idle self-healing (30-year rule). KEPT.
-- GNA batching for sensor data. PROPOSED.
+- PROPOSED: GNA batching for sensor data.
 
-**New technologies, with figures**
-- Area: 0.5 to 1.5 mm² on 06E (research estimate, to size).
-- Power: always-on, to size. The LPNPU's always-on figure is under 1.4 W at peak (V1); the sensor hub's share is to size.
-- Priority: the main gap for Atom phones and foldables (research ranking).
+**New technologies, with figures (PROPOSED)**
+- *S1. Batched sensing.* Sensors fill a FIFO in the hub, and the cores wake only when a batch is ready. A 100 Hz IMU read by a core means 100 wakes a second. Batched to one second, it means 1 wake a second, 100× fewer. (computed)
+- *S2. Ambient light to the display tile.* The light sensor feeds the display tile directly, for brightness and colour temperature, with no core wake. Precedent: G-SYNC Pulsar monitors ship an ambient light sensor for the same job.
+- *S3. Skin temperature to HWTD.* Chassis skin sensors feed HWTD's thermal model, so fan and clock policy follow what the user's hands feel.
+- Size: 0.5 to 1.5 mm² on 06E (research estimate). Power: to size.
 
-**Sources.** V1 LPNPU, GNA 5.0 and PSM tile pages; research `04-RANKED-SHORTLIST.md` item 5; reconciled list ranks 9 and 12.
+**Sources.** V1 LPNPU, GNA 5.0 and PSM pages. V2: FRANCIS-DECISIONS.md (Island Sense Mesh). Precedent: [Linux kernel, Intel ISH](https://docs.kernel.org/6.9/hid/intel-ish-hid.html). Research: missing-tiles items A2, PH3 and TH3.
 
 ---
 
 ## 7. Hardware memory tagging
 
-**What it is.** Data-memory safety in hardware: each allocation carries a tag, and every load and store is checked against it. V1 has CET for control-flow integrity and TME-MK for memory encryption, but nothing for data-memory safety.
+**What it is.** Data-memory safety in hardware. Each allocation carries a small tag, and every load and store is checked against it, which catches buffer overflows and use-after-free bugs. V1 has CET for control-flow integrity and TME-MK for memory encryption, and nothing for data-memory safety.
 
-**Why its own page.** It is a feature of all five core classes, on every SKU. Eventide's security story is otherwise V1 (TME-MK, CET, Boot Guard).
+**Why it earns its own page.** It covers all five core classes on every SKU. It also puts Eventide in line with the x86 standard: Intel and AMD announced ChkTag on October 13, 2025, through the x86 Ecosystem Advisory Group. ChkTag is still being specified, and its tag and granule sizes are not published.
+
+**Precedent figures**
+- Arm MTE: a 4-bit tag per 16-byte granule, so tags take 4/128 = 3.125% of memory.
+- Measured cost in synchronous (strict) mode, SPEC CPU geomean: Apple M5 1.02× (CPU2017), AmpereOne 1.03× (CPU2017), Pixel 8 performance core 1.56× (CPU2006). Good designs make strict mode almost free; early ones did not.
+- Apple Memory Integrity Enforcement (A19 and M5 onward): always-on, synchronous only, covering the kernel.
 
 **V2 technologies featured**
-- Kept ECC and scrub on memories: tags share the ECC budget. KEPT (soft-error decision).
-- Memory-controller tag check for every engine. PROPOSED.
+- ECC and scrub on memories. KEPT. Tags share the ECC budget (round 1 ruling).
+- PROPOSED: a tag check at the memory controller for every engine, so DMA, GPU and NPU accesses are checked too.
 
-**New technologies, with figures**
-- Tag storage, shown both ways (round 1 ruling: ECC-shared tag option):
-  - Separate carve-out: about 62.5 GB of tags at 2 TB unified memory (3.1%), research item B1.
-  - Tags sharing the kept ECC bits: about 10% of capacity, research item Q17.
-  - The page states the shared figure as the default, with the carve-out as the alternative.
-- Precedent: x86 ChkTag announced October 2025 (Intel and AMD); Apple MIE ships on M5 (precedent, from research, not re-checked here).
-- Both figures are kept in the doc. Reconcile on the ECC-shared layout before any copy.
+**New technologies, with figures (PROPOSED, both storage options shown)**
+- *Default, ECC-shared tags:* tags ride in ECC spare bits, so there is no separate carve-out. Research estimate: about 10% of capacity once ECC strength is held.
+- *Alternative, separate carve-out:* 3.125% of memory, 62.5 GB at 2,000 GB (64 GiB at 2 TiB). (computed)
+- Performance: Eventide aims for Apple-M5-class strict-mode cost (about 2%) by checking tags in parallel with the L0 and L1 data path. To size.
 
-**Sources.** V1 CET, TME-MK, Boot Guard; V1 ZAM controller (ECC, inline on Xeon 500); research B1 and Q17.
+**Trade-off up front.** This is a cost item: memory capacity in both options, and a small performance cost in strict mode. Francis parked memory tagging on Dec 17 (core cards). This pitch stays parked with it and is here only so the figures are ready if he reopens it.
+
+**Sources.** V1: CET, TME-MK (SKU pages), ZAM controller (ECC). Precedent: [Intel, ChkTag](https://www.intel.com/content/www/us/en/newsroom/news/client-computing/chktag-x86-memory-safety.html), [ARM MTE Performance in Practice (arXiv 2601.11786)](https://arxiv.org/html/2601.11786v1), [Apple Platform Security, MIE](https://support.apple.com/guide/security/sec8b776536b). Research: B1, Q17.
 
 ---
 
 ## 8. LLM context engine (Kache Kore peripheral)
 
-**What it is.** A peripheral on the Kache Kore tile that holds the KV cache for LLM inference in the IGZO gain-cell tiers, so long contexts stop evicting to ZAM. V1 names the Kache Kore as a 4 GB bLLC and does not say what runs in it for AI.
+**What it is.** A peripheral on the Kache Kore tile that keeps an LLM's key-value (KV) cache in the IGZO gain-cell tiers, so long conversations stop spilling to ZAM. V1 describes Kache Kore as a 4 GB bLLC that caches model weights, but not what it does for long contexts.
 
-**Why its own page.** It puts AI memory on the central cache, which V1 does not describe.
+**Why it earns its own page.** Context length is now the main memory cost of local AI. A page on it shows Kache Kore doing a job no other cache does.
+
+**Figures (computed, Llama-3.1-8B shape: 32 layers, 8 KV heads, head size 128)**
+- KV cache per token: 128 KiB at FP16.
+- At 128k tokens: 16 GiB at FP16, 8 GiB at FP8, 4 GiB at FP4 (4.5 GiB with block scales).
+- The 4.5 GiB FP4 KV cache of an 8B model at 128k is about the size of Kache Kore (4 GB, V1).
+- Decode reads the whole KV cache for every token: at 1,500 tok/s that is about 7.2 TB/s of KV reads, plus about 6.8 TB/s of FP4 weight reads (8B parameters). (computed)
 
 **V2 technologies featured**
-- Kache Kore tiers: SRAM hot tier on 04A, IGZO gain-cell capacity tiers on 06E. KEPT (Francis, Dec 16).
-- Kache stays central. KEPT (Dec 15).
-- XMX5 paged FP4 KV path on Elementalist. KEPT (api and XMX5 audits).
+- Kache Kore tiers: SRAM hot tier on 04A, IGZO gain-cell capacity tiers on 06E. KEPT.
+- Kache stays central. KEPT.
+- XMX5 paged FP4 KV path. KEPT.
 
-**New technologies, with figures (corrected in round 1)**
-- Against the kept XMX5 paged FP4 KV path: 2.05× (8B model at 128k context, 732 to 1,500 tok/s). This replaces the earlier 289 to 1,240 tok/s figure, which compared against an unpaged baseline.
-- Trade-off: putting all KV in Kache loses to the paged path unless Kache bandwidth reaches about 24 TB/s. V1 gives no Kache bandwidth. Kache bandwidth is an open figure.
-- Area: 1 to 3 mm² (research estimate, to size).
+**New technologies, with figures (PROPOSED)**
+- Against the kept XMX5 paged FP4 path: 2.05×, from 732 to 1,500 tok/s for an 8B model at 128k context (round 18, accepted as proposed).
+- Trade-off: keeping all of the KV cache in Kache only wins if Kache bandwidth reaches about 24 TB/s. V1 gives no Kache bandwidth, so that number is open.
+- Area: 1 to 3 mm² (research estimate). To size.
 
-**Sources.** V1 Kache Kore (hub); V1 Elementalist XMX5; research C1 and round 18 (41a47de).
+**Sources.** V1 Kache Kore (hub), Elementalist XMX5. V2: FRANCIS-DECISIONS.md (Kache tiers). Research: C1, round 18 (41a47de).
 
 ---
 
 ## 9. Vision and XR processing tile
 
-**What it is.** A tile for head tracking, dense optical flow and XR pose. It feeds head pose to the late-warp engine on the display tile, so a headset or XR window reprojects with the newest pose.
+**What it is.** A tile for head tracking, hand tracking, dense optical flow and pose. It feeds the newest head pose straight to the display tile's late-warp engine, so a headset or XR window reprojects with a fresh pose on every band of the scan.
 
-**Why its own page.** V1's IPU handles camera ISP and the display tile handles VR video, but no V1 tile handles pose or optical flow. Eventide's VR story (stereo BVH caching, VRV1/VRV2) needs a pose source.
+**Why it earns its own page.** V1's IPU handles camera ISP and the display tile drives VR panels (VRV1/VRV2, stereo BVH caching), but no V1 tile produces pose. Apple built a separate chip for this job.
+
+**Precedent.** Apple R1 (Vision Pro): 12 ms photon-to-photon latency and 256 GB/s of memory bandwidth, for 2 main cameras, 6 world-facing tracking cameras, 4 eye-tracking cameras, LiDAR, TrueDepth and 4 IMUs.
 
 **V2 technologies featured**
-- Late-warp engine on the display tile (Elementalist §7b). KEPT.
-- Beam-raced slice warp. KEPT.
-- Direct input path to the warp unit. KEPT.
+- Late-warp engine, beam-raced slice warp and direct input path on the display tile. KEPT.
+- PROPOSED (Display V2): D12 band timing, 64 rows per band, 5.56 µs per band at 1200 Hz.
 
-**New technologies, with figures**
-- Area: 4 to 8 mm² on 06E, next to the IPU and LPNPU (research estimate, to size).
-- Precedent: Apple R1 and Movidius (from research, not re-checked here).
-- Synergy: the CRT-VR page (Sony lineage) uses the same pose path.
+**New technologies, with figures (PROPOSED)**
+- *V1. Pose to the warp, per band.* With beam-raced warp, the pose used for any band is at most one band old when it is scanned: 5.56 µs at 1200 Hz. (computed from D12)
+- *V2. Optical-flow engine.* Dense optical flow in fixed function, shared with frame generation and video. Precedent: NVIDIA's Optical Flow Accelerator. To size.
+- Area: 4 to 8 mm² on 06E, next to the IPU and LPNPU (research estimate). To size.
+- Synergy: the CRT-VR page (Sony lineage) uses the same pose path. Eye-tracking hardware stays off this page (it gets its own future page).
 
-**Sources.** V1 IPU, Display tile (VR), Elementalist V2 §7b; research A7.
+**Sources.** V1 IPU, Display tile (VR). V2: Elementalist `api-feature-audit.md` §7b; Display tile V2 D12. Precedent: [Apple Vision Pro specifications](https://www.apple.com/apple-vision-pro/specs). Research: A7.
 
 ---
 
-## 10. Post-quantum crypto engine
+## 10. Post-quantum security engine
 
-**What it is.** A hardware engine for post-quantum signatures and key exchange, in the PSM block, with a bulk lane for the data path.
+**What it is.** A hardware engine in the PSM tile for post-quantum signatures (ML-DSA-87) and key exchange (ML-KEM-1024). It runs the decided post-quantum standards at hardware speed.
 
-**Why its own page.** V1's PSM tile uses P-256 ECC master keys in non-volatile memory. V1 sells Xeon 500 as "government deployable", so a post-quantum path is part of the same claim.
+**Why it earns its own page.** The standards are already decided for Eventide: TPM 2.0 library v1.85 (ML-KEM for the Endorsement Key, ML-DSA for Attestation Keys) and CNSA 2.0, both hosted on PSM (14A-E tech roster S2 and S3, Francis card, Dec 16). V1's PSM keeps AES-256 master keys, which already stand against quantum attack. The gap is signatures and key exchange: secure boot, firmware signing and attestation.
 
-**V2 technologies featured**
-- TPM 2.0 v1.85 with PQC on 14A-E. KEPT (approved).
-- Boot Guard and Secure Boot (V1). Cited.
+**Figures (precedent, FIPS 203 and 204)**
+- ML-DSA-87 signature: 4,627 bytes. Public key: 2,592 bytes.
+- ML-KEM-1024 encapsulation key and ciphertext: 1,568 bytes each.
+- Against ECDSA P-256 (64-byte signature, 65-byte key): signatures 72× larger, public keys 40× larger. (computed) The EGP key store and boot chain must budget for this.
 
-**New technologies, with figures**
-- Area: 0.3 to 0.8 mm² in PSM (research estimate, to size).
-- Signature size: ML-DSA-87 signatures are about 40× larger than ECDSA. Flag for the EGP storage budget.
-- Deadline: CNSA 2.0 requires post-quantum firmware signing from 2030 (research, not re-checked here).
+**CNSA 2.0 dates (NSA FAQ, primary text read this round)**
+- Algorithms: AES-256, ML-KEM-1024, ML-DSA-87, SHA-384 or SHA-512, and LMS or XMSS for firmware and software signing.
+- January 1, 2027: new acquisitions must be CNSA 2.0 compliant. December 31, 2030: equipment that cannot support it is phased out. December 31, 2031: CNSA 2.0 algorithms mandated.
+- Firmware and software signing is the most urgent category.
 
-**Sources.** V1 PSM tile (ECC P-256 master keys); V1 Xeon 500 ("government deployable"); research C2; approved 14A-E TPM 2.0 v1.85 PQC decision.
+**New technologies, with figures (PROPOSED)**
+- *Q1. PQC engine.* Precedent: Adams Bridge, the open ML-DSA-87 and ML-KEM-1024 accelerator in Caliptra 2.x. With masking against side channels it is about 1.40 million gate equivalents, or about 0.046 mm² at 5 nm. This replaces the round 1 estimate of 0.3 to 0.8 mm². Area on 14A-E: to size, expected well under 0.5 mm².
+- *Q2. Hash-based boot signatures.* LMS verification in the boot ROM path for firmware signing (CNSA 2.0 recommends LMS SHA-256/192).
+- *Q3. Masking and zeroize* on every secret operation, following the Adams Bridge countermeasures.
+
+**Trade-off up front.** The engine is a small area cost. The standards are decided, so the hardware that runs them may fall under the existing decision. Whether it counts as a cost item under the zero-cost security rule is Francis's call.
+
+**Sources.** V1 PSM tile (AES-256 key vault, Pluton 2.1, EGP, "Government deployable"). V2: 14A-E `tech-roster.md` S2 and S3. Precedent: [NSA CNSA 2.0 FAQ](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF), [PQC key and signature sizes (FIPS 203/204 tables)](https://guptadeepak.com/post-quantum-key-and-signature-sizes/), [Caliptra Adams Bridge spec](https://chipsalliance.github.io/caliptra-web/docs/2.1/hardware/adams_bridge_spec.html).
 
 ---
 
 ## Not pitched here
 
-- Integrated power delivery (research A4): the 06E on-package regulators are KEPT. A wider on-package VR network would extend that decision and is left to the power workstream.
-- Gaming items that V1 already names (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+).
-- Druid, 2D Kanvas, Klangkerne and SoRT pages: see open PRs 469, 474, 475, 476.
+- Integrated power delivery (research A4): the per-island on-package regulators are KEPT. A wider on-package power network would extend that decision and belongs to the power workstream.
+- Gaming items V1 already names (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+).
+- Druid, 2D Kanvas, Klangkerne, SoRT and Display tile pages: their own V2 threads.

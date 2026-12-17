@@ -20,7 +20,14 @@ Core point of the tile in V1, kept unchanged in V2:
 - Thread Director (V1 given, not new here): the latency table lists "Frame-end detection, display tile redirect" at 100–500 ns and "Full tile power-gate (FOveros 2.0)". HWTD power-cutting is a V1 given. V2 uses it and does not pitch it as new.
 - I/O tile (V1): "Display Tunnels (iDP / DP 2.1). Frame-locked and preemptive. Any display refresh cycle gets guaranteed latency <100 μs."
 - Panel precedent (XCD-LED V1): "Sub-µW idle per shutter cluster" and "Native Refresh Rate 250 kHz. No interpolation."
-- Refresh-on-demand is not in V1. V1 has VRR (adaptive sync), which is a rate, not a stop.
+- Refresh on demand IS in V1, on the Thread Director page (correction; round 1 wrongly said it was not). V1 wording, verbatim:
+  - "Refresh On Demand: The display pipeline drops below the industry's 1Hz floor — to zero. The panel simply does not refresh until content changes. A static page costs the display engine nothing at all."
+  - Thread Director feature table: "Display Refresh-On-Demand Coordination".
+  - "System Quiescence: Coordinates refresh-on-demand (0Hz display) and the tickless OS idle state — the whole machine goes still between events, and wakes before you notice it was gone."
+  - Day in the life (X9 599HKX, "Reading on the train", 0.8W): "Screen at 0Hz between page turns."
+  - Related V1 givens on the same page: "True Tile Power-Cut: FOveros 2.0 doesn't clock-gate idle tiles — it cuts their power entirely." and "a dark link leaks nothing."
+  - So 0 Hz, HWTD coordination and the tile power-cut are V1 givens. V2 (D1, D2, D11–D15, D25, D26) adds the mechanism, the panel-side hold, wake timing and figures. It does not pitch refresh on demand as new.
+  - Tension to note: V1 says a static page "costs the display engine nothing at all". D11/D14's Hot standby keeps the tile's timing PLL locked (about 0.5 mW). Proposed reconciliation: Deep = the display tile is fully power-cut by HWTD (V1 True Tile Power-Cut, 0 W on the tile), and Hot is used only for a short window after input. The panel's own standby (D14) is outside the display engine.
 
 Tone for pages stays product voice. Do not use "speculative", "S", "target" or "PROPOSED" in page copy (Francis, Dec 15). Labels stay in this doc only.
 
@@ -121,7 +128,7 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 
 | Side | Hot standby | Deep standby | Mechanism |
 |---|---|---|---|
-| Display tile (SoC) | ≤ 1 µs | ≤ 50 µs | Hot: PLL locked, counter clock-gated. Deep: PLL off, relock. |
+| Display tile (SoC) | ≤ 1 µs | ≤ 50 µs | Hot: PLL locked, counter clock-gated. Deep: tile fully power-cut by HWTD (V1 True Tile Power-Cut, 0 W); power-up in microseconds (V1), then PLL relock. |
 | iDP link | ≤ 40 µs | ≤ 65 µs | Hot: CDR state held, ALPM-class fast wake. Deep: AUX-less-class wake. |
 | Panel TCON (D14) | ≤ 10 µs | ≤ 50 µs after link | Hot: TCON PLL locked to a held reference, clocks gated. Deep: TCON PLL relocks to the link clock. |
 | First line | 86.8 ns | 86.8 ns | One line at 1200 Hz, 9600 lines. |
@@ -129,8 +136,15 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 | Third-party PSR-class panel | ~1 frame | ~1 frame | Fallback only. X2 at sub-ms needs a NewGen panel with D14. |
 
 - So X2 holds at ≤ 0.12 ms worst case on a NewGen panel (Deep), and ≈ 0.04 ms Hot. The old 0.15 ms stays as the published ceiling.
-- HWTD picks Hot or Deep (V1 HWTD power-gating; not new). Proposed policy: Hot while there was input or a 2DKR beam-race in the last 2 s; Deep after that. The PLL relock energy is tiny (about 1 mW × 50 µs = 50 nJ), so the choice is about latency, not energy.
-- Standby power (PROPOSED estimates, to check in the 14A-E clock sheets and with the panel maker): panel TCON Hot ≈ 1.2 mW, Deep ≈ 40 µW. Display tile timing core Hot ≈ 0.5 mW, Deep ≈ 10 µW.
+- Coordinator ruling (follows V1): a static screen means Deep, with the display tile fully power-cut by HWTD (0 W). Hot is never a standing state. It is only an HWTD-held window after input (see "Hot window" below). The PLL relock energy is tiny (about 1 mW × 50 µs = 50 nJ), so the choice is about latency, not energy.
+- Standby power (PROPOSED estimates, to check in the 14A-E clock sheets and with the panel maker): panel TCON Hot ≈ 1.2 mW, Deep ≈ 40 µW. Display tile timing core Hot ≈ 0.5 mW; Deep = power-cut, 0 W (V1: "A static page costs the display engine nothing at all").
+
+#### Hot window (length, energy, and the cost of not holding it)
+- Hot power while the window is held (PROPOSED estimates): display tile timing 0.5 mW + panel TCON 1.2 mW + iDP link held ready at ×4 (about 2 mW per lane with clock-data recovery held, estimate) 8 mW ≈ 9.7 mW.
+- Window length: 0.5 s after the last input by default. Typing gaps are usually shorter, so a typing burst stays Hot from the first key to the last. HWTD may stretch it to 2 s or cut it to 0.25 s from LPNPU predictions (V1: "proactive wake from LPNPU predictions").
+- Energy per window: 0.25 s = 2.4 mJ; 0.5 s = 4.9 mJ; 2 s = 19.4 mJ. While typing, Hot is held continuously: about 9.7 mW, which is 1.9% of a 0.5 W browsing envelope.
+- Cost of letting it lapse: the next key wakes from Deep, about +70 µs (115 µs wake against the 45 µs of input and render it can hide inside). Keypress then goes from ≈ 74 µs to ≈ 144 µs at the display boundary, still well under 1 ms.
+- When the window closes, HWTD power-cuts the tile and the panel drops to Deep (TCON ≈ 40 µW + 0.94 µW hold).
 
 ### D12. Panel Replay on late band (X4, requested by 2D Kanvas PR 520)
 - A band is 64 rows. Scan time per band at 1200 Hz = 5.56 µs.
@@ -178,11 +192,11 @@ Arithmetic for every number below is in `figures.py` (section "ROUND 2"). "Real"
 - What must come true: a hinge-rated fibre pair and panel-side photonic receiver from the panel maker, and a 0.5 pJ/bit system figure. This replaces V1's "PCIe 6.0 ×16×3" transport for the panel link, so it needs Francis.
 
 #### Power by scenario, 16K-class panel (16384 × 9600; 15360 is 6.25% lower)
-Assumptions: 1 pJ per subpixel drive, 6 drives per pixel; compose 0.5 pJ per op over 16 planes (worst case; a 2-plane game is 8× lower); electrical link 4 pJ/bit with VRV2 6:1; iDP-Light 0.5 pJ/bit.
+Assumptions: 1 pJ per subpixel drive, 6 drives per pixel; compose 0.5 pJ per op over 16 planes (worst case; a 2-plane game is 8× lower); electrical link 4 pJ/bit with VRV2 6:1 (so the 12.1 W full-screen figure is 3.02 Tbps × 4 pJ/bit; see D27 for the sensitivity); iDP-Light 0.5 pJ/bit. Static row: a static screen is Deep (coordinator ruling, follows V1). The display tile is power-cut (0 W), so the whole static display path is the panel's ≈ 41 µW (TCON Deep 40 µW + 0.94 µW hold). The Hot window (≈ 9.7 mW) applies only for a short time after input.
 
 | Scenario | Equivalent full-frame rate | Panel drive | Compose | Link, electrical | Link, iDP-Light (raw / VRV2) |
 |---|---|---|---|---|---|
-| Static desktop | 0 Hz | 0 W | 0 W | 0 W (parked) | 0 W / 0 W |
+| Static desktop (Deep) | 0 Hz | Panel ≈ 40 µW TCON + 0.94 µW hold; display tile power-cut, 0 W | 0 W | 0 W (off) | 0 W / 0 W |
 | Typing, cursor (0.5% at 120 Hz) | 0.6 Hz | 0.6 mW | 0.8 mW | 6 mW (×1) | 5 mW / 1 mW |
 | 24 Hz video in a 25% window | 6 Hz | 5.7 mW | 7.5 mW | 60 mW (×1) | 45 mW / 8 mW |
 | Scrolling page (60% at 240 Hz) | 144 Hz | 0.14 W | 0.18 W | 1.45 W (×16) | 1.09 W / 0.18 W |
@@ -234,6 +248,147 @@ SRAM sized at the real Intel 18A macro density of 38.1 Mbit/mm² (HD bitcell 0.0
 
 iDP-Light optics (D17) sit on the photonic edge, not on the display tile.
 
+## 3c. Round 3 (all PROPOSED)
+
+Arithmetic in `figures.py`, section "ROUND 3".
+
+Bandwidth check: 16384 × 9600 × 1200 × 96 = 18.12 Tbps (15360 wide: 16.99 Tbps). The review note's 15.3 Tbps does not match either width at 96-bit. With 18.12 Tbps, D17's 28.7 Tbps leaves 1.58× margin (1.69× at 15360), not 1.9×.
+
+### D13 follow-up: In-Pixel Hold leakage, temperature and area at 16K
+
+**Leakage budget (cells × leakage).** Assumptions: a 5 fF storage node per subpixel and a 5 V drive swing, both estimates. So 1 LSB of 10-bit is 4.9 mV, or 2.4 × 10⁻¹⁷ C.
+
+| Hold | Per-cell leakage allowed | Cells (16384 × 9600 × 6) | Whole-panel leakage | Power |
+|---|---|---|---|---|
+| 60 s | ≤ 407 zA | 944 million | 0.38 nA | 1.9 nW |
+| 1,000 s | ≤ 24 zA | 944 million | 23 pA | 0.12 nW |
+
+Leakage power is negligible. The real limit is whether each cell holds its own charge.
+
+**At 60 °C panel temperature.** Real anchor: CAAC-IGZO FETs show off-state current of about 1 yA (10⁻²⁴ A) per µm of width at room temperature (JSAP 2019). Off-current is thermally activated. With an activation energy of 0.5–1.0 eV, going from 25 °C to 60 °C multiplies it by 8× to 60×.
+
+| Activation energy | Leakage at 60 °C (1 µm cell) | Margin against the 1,000 s budget | Hold time to 1 LSB |
+|---|---|---|---|
+| 0.5 eV | 7.7 × 10⁻²⁴ A | 3,160× | 3.2 × 10⁶ s (about 37 days) |
+| 0.8 eV | 2.6 × 10⁻²³ A | 930× | 9.3 × 10⁵ s (about 11 days) |
+| 1.0 eV | 6.0 × 10⁻²³ A | 410× | 4.1 × 10⁵ s (about 5 days) |
+
+So 1,000 s at 60 °C has at least about 400× margin on channel leakage. The limit will come from other paths: gate leakage, and light-induced leakage. IGZO is light-sensitive, and the XCD-LED stack has a UV-pumped MCY layer (V1). The cells must sit under a metal light shield.
+
+**Area and aperture at 16K on an 18-inch laptop panel** (V1 XCD-LED: about 1,026 PPI, pitch 24.76 µm, so 613 µm² per pixel and about 102 µm² per subpixel, assuming six equal subpixels):
+
+| Gain-cell layout | Area per subpixel | Share of subpixel | Aperture cost |
+|---|---|---|---|
+| Planar 2T oxide (2 × 12 µm², estimate) | 24 µm² | 23.5% | Too high if it sits in the light path |
+| Vertical-channel 2T oxide (2 × 4 µm², estimate) | 8 µm² | 7.8% | About 0% when placed under the black matrix |
+
+A 1.5 µm black-matrix border on a 10.1 µm subpixel hides about 28 µm², which is enough for the vertical-channel cell and its light shield. Real precedent for stacking oxide TFTs over an existing backplane: LTPO panels in phones. What must come true: vertical-channel oxide TFTs at display-fab rules, and the panel maker's pixel layout.
+
+### D25. Priority Band Insert (sub-1 ms keypress)
+- With In-Pixel Hold every row keeps its value, so a single damaged band can be written out of order. It is slotted between the bands of the running scan, or written alone from idle, without waiting for the beam to come round. It costs one band slot: 7.8 µs at 1,000 Hz (75 rows × 104 ns).
+- The D10 counter keeps reporting the main beam. An inserted band is flagged with its own token, so 2DKR beam racing is unaffected.
+- This changes X2 ("top to bottom" from idle) for single-band updates only. It needs the 2D Kanvas thread to agree.
+
+**Keypress wake-to-photon at a 1,000 Hz scan, from Hot standby:**
+
+| Step | Time |
+|---|---|
+| Input reaches 2DKR (X3; IO tile's figure, not this tile's) | 100 µs |
+| 2DKR glyph render and compose of 1–4 blocks (2D Kanvas to confirm) | 100 µs |
+| Display tile encode and arbiter grant | 10 µs |
+| iDP link wake, Hot (runs in parallel with the two steps above) | 0 µs on the critical path |
+| Transfer of 4 blocks (64 × 75, 96-bit) on one 64 Gb/s lane | 28.8 µs (7.2 µs on ×4) |
+| Priority Band Insert, one band slot | 7.8 µs |
+| Pixel write and shutter (V1 250 kHz panel step) | 4 µs |
+| **Total** | **≈ 0.25 ms** |
+
+- Without D25 the band waits for a top-to-bottom scan: up to +1.0 ms at 1,000 Hz, so about 1.24 ms worst case and 0.75 ms on average. Sub-1 ms worst case needs D25.
+- From Deep standby: the wake takes 115 µs (link 65 µs, then panel relock 50 µs). It starts when the key reaches the IO tile and finishes inside the 200 µs of input and render, so the total does not change.
+
+#### D25 update: X2b agreed with 2D Kanvas (its PR 554, cross-tile-dependencies.md)
+- 2D Kanvas agrees to relax X2's top-to-bottom rule for single-band damage groups. Multi-band groups keep beam racing. Its X2b asks for one band updated out of order within 10–50 µs from D14 Hot standby.
+- 2DKR's keypress render is about 10 µs (D25 assumed ≤ 100 µs). Key-down reaches 2DKR in 35 µs (Kanvas X3c, via the IO tile).
+- Display-side share, from 2DKR handoff to photon, at a 1,000 Hz scan:
+
+| Case | Encode + grant | Transfer (64 × 75 blocks, 96-bit) | Band insert slot | Pixel write | Display share |
+|---|---|---|---|---|---|
+| 1 block, ×1 lane | 10 µs | 7.2 µs | 7.8 µs | 4 µs | **29.0 µs** |
+| 4 blocks, ×1 lane | 10 µs | 28.8 µs | 7.8 µs | 4 µs | 50.6 µs (just over X2b) |
+| 4 blocks, ×4 lanes | 10 µs | 7.2 µs | 7.8 µs | 4 µs | **29.0 µs** |
+
+- So X2b holds with ≤ 29 µs, provided Hot standby keeps the iDP link ready at ×4 (D16) rather than ×1. Proposed: Hot = ×4 lanes ready.
+- Keypress total with Kanvas's figures: 35 µs (input) + 10 µs (render) + 29 µs (display) ≈ 74 µs at the display boundary. The link's 40 µs Hot wake starts when the key reaches the IO tile and is hidden inside the 45 µs of input and render.
+- From Deep standby the wake (115 µs) is not hidden: about +70 µs. HWTD keeps Hot for a short window after input, so typing stays on the Hot path.
+- Related Kanvas item X5: 2DKR reads the panel's subpixel layout from the display tile for glyph coverage, and Puretone mapping stays in Meridian. Proposed: the display tile exposes a subpixel layout descriptor per panel (primary positions, per-primary order, read once at attach) through the same read port as D10.
+
+### D26. Event Scan and the 2DKR band deadline (does D15 conflict with D12?)
+- No conflict, provided bands commit atomically. The D12 deadline rule stays exactly as the 2DKR expects: band first-line time minus 1 µs. Under Event Scan a band commits only if all of its blocks for that token are present by the deadline. Otherwise the whole band keeps its old content and retries on the next pass or insert slot (D25). A band is never half old and half new, so there is never a tear at a block edge.
+- On a NewGen panel with In-Pixel Hold, "repeat the previous band" costs nothing: the pixels already hold it. The D12 replay buffer is then needed only for outputs to third-party panels. The internal 16K buffer (2.10 MB, 0.44 mm²) can be dropped, which cuts D24's new area from about 2.0 to about 1.6 mm².
+- Bookkeeping: a 128-band ready bitmap per output (16 bytes), checked once per band.
+- At 0 Hz the D10 counter reads back "parked" (line = PARKED, plus the frame id), so the 2DKR knows the panel is not scanning.
+
+### D27. Link energy, codec assumptions, and a fallback that stays on V1's PCIe
+**pJ/bit behind the 12.1 W.** 3.02 Tbps (VRV2 6:1 on 16K@1200 96-bit) × 4 pJ/bit = 12.1 W. 4 pJ/bit is an estimate. Synopsys only says PCIe 6.0 L0p saves "several picojoules per bit". Sensitivity: 2 pJ/bit gives 6.0 W; 6 pJ/bit gives 18.1 W.
+
+**What VRV2 6:1 assumes.** Real anchors: VESA DSC is visually lossless at 3:1 (3.75:1 for HDR), and VESA VDC-M at up to 5:1 (30-bit down to 6 bits per pixel). These display codecs run at a fixed bit rate, so the link load stays fixed on any content. On worst-case content (noise, film grain, full-change frames) the rate holds and quality is what gives. A 6:1 VRV2 is above today's best published visually lossless ratio (5:1). It is a NewGen claim that has to pass the ISO/IEC 29170-2 flicker test on noise and full-change frames. Until then, treat 6:1 as the ceiling, not the floor.
+
+**iDP-Pack: the non-fibre fallback on V1's PCIe transport.**
+1. Panel-native packing. XCD-LED's V1 native depth is 10-bit per layer, so the six primaries need 60 bits, not the 96-bit container. Packing to 60 bits is lossless with respect to the panel: 16K@1200 drops from 18.12 to 11.32 Tbps. Flag: this touches the unresolved 96-bit layout (C7).
+2. Lossless-first coding. Each band is entropy-coded losslessly whenever that reaches the needed ratio. UI and desktop content usually does; noise never does.
+3. Visually lossless fallback per band, only when lossless falls short.
+
+| Transport | Ratio needed at 96-bit | Ratio needed at 60-bit (iDP-Pack) | Codec class needed |
+|---|---|---|---|
+| PCIe 6.0 ×16×3 (3.07 Tbps) | 5.9:1 | 3.7:1 | VDC-M-class (5:1) is enough at 60-bit |
+| PCIe 7.0 ×16×3 (6.14 Tbps) | 2.95:1 | 1.84:1 | DSC-class (3:1), and often truly lossless |
+
+- Link power at full-screen 1200 Hz with iDP-Pack plus VRV2 6:1: 1.89 Tbps × 4 pJ/bit = 7.5 W (against 12.1 W).
+- This keeps V1's transport and leaves C4 (PCIe 6.0 vs 7.0) open. D17 (fibre) stays the higher-ceiling option for Francis.
+
+### D23 follow-up: Output Budget Arbiter figures
+Example X9 mix, all six outputs in full motion:
+
+| Output | Pixel rate |
+|---|---|
+| Internal 16K@1200 | 188.7 Gpx/s |
+| 2 × external 8K@240 | 8.0 Gpx/s each |
+| 3 × external 4K@240 | 2.0 Gpx/s each |
+| **Total** | **210.6 Gpx/s** |
+
+- Arbitrated resources: plane-core blend throughput, FOveros 2.0 read bandwidth, and replay buffers. Egress lanes are per port and are not shared (TB6 Bandwidth Boost stays with the IO tile, V1).
+- Plane cores sized at 1.0 T blends/s (PROPOSED). That is 4.75 planes on average with all six outputs in full motion, and 0.50 W at 0.5 pJ per blend.
+- Fabric read, at 4 planes × 32-bit source: 27.0 Tbps. That is 6.0% of V1's 448 Tbps FOveros 2.0 aggregate, and 2.16 W at V1's 0.08 pJ/bit.
+- Grants: one window per band (6.51 µs at 1200 Hz). Grant decision ≤ 100 ns. 6 outputs × 128 bands = 768 slots per frame.
+- Each output has a guaranteed floor: its mode's compressed full-motion need. Damage-driven demand is granted on top. Priority order: internal beam-raced planes, then stereo VR pairs, then external outputs.
+- Overload behaviour: a lower-priority output misses its band deadline and keeps its old band (D26). It never stalls or tears. V1's I/O guarantee of a display refresh cycle within 100 µs still holds for the floor.
+
+## 3d. Round 4: project-wide rules applied to the display tile (all PROPOSED)
+
+These apply Francis's standing rules for every Eventide tile (30-year life, soft errors, temperature range, zero-cost security) to the display tile. Arithmetic in `figures.py`, section "ROUND 4".
+
+### D28. 30-year life
+- Chip budget (Francis): 0.1% cumulative failure over 30 years is about 3.8 FIT, and 14A-E's share is 0.8 FIT. Proposed display tile allocation: 0.10 FIT, 12.5% of the 14A-E share. That is about 0.0026% cumulative over 30 years.
+- Route, per Francis's rule (no derating, no spare cores): design margin, idle self-healing, and ageing monitors reporting to HWTD.
+- Twins only at choke points. The scan timing PLL is one: if it dies, all six displays go dark. Proposed: a twin timing PLL (2 × about 0.02 mm², estimate), with switchover within one frame (0.83 ms at 1200 Hz).
+- The iDP PHY needs no spare. A dead lane is mapped out by the D16 Lane Ladder (the link runs one width step lower), which follows Francis's "no spare cores" rule.
+
+### D29. Soft errors
+- Per Francis's soft-error rule: ECC and scrub on memories, upset counters to HWTD, and DICE latches only at HWTD, regulator and PLL control.
+- Display tile memories: SECDED (72,64) ECC on replay buffers, damage and band-ready bitmaps, and plane-core line buffers. Cost +12.5% of those bits. Replay buffers go from 0.96 to 1.08 mm² (or 0.52 to 0.58 mm² if the internal 16K buffer is dropped per D26). Buffers rewritten every band need no scrub. Held buffers (static desktop) are scrubbed at the panel keep-alive cadence.
+- DICE latches: only on the timing PLL control and the D10 counter's control state (PLL control is on Francis's list).
+- Panel side, optional: Band CRC readback. At each keep-alive the panel reports a 32-bit CRC per band (128 bands, 512 bytes per panel). A mismatch rewrites that band. This catches a particle strike on a held pixel within one keep-alive interval (at most 1,000 s) instead of leaving it until the next change. It needs a panel readback path, so it is a panel-maker item.
+
+### D30. Temperature range
+- The tile: per the 14A-E sheet, it must work across −55 °C to 125 °C junction from outside, with HWTD holding self-heating to Tj ≤ 105 °C. Open: PLL relock time (D11's 50 µs Deep figure) and PHY wake at −55 °C and 125 °C are not yet sized; the 14A-E sheet has no hot or cold device data.
+- The panel's In-Pixel Hold at 85 °C (a hot laptop panel), same assumptions as D13: channel leakage rises 26× to 680× from 25 °C (activation energy 0.5–1.0 eV). The 1,000 s hold keeps 36× to 940× margin. Above that, HWTD can shorten the keep-alive interval with panel temperature. It is a telemetry input (D7), not a derating of the tile.
+
+### D31. Security (zero-cost items first)
+- Zero cost:
+  - Trusted top plane. One of the 16 planes (D3) is writable only by the security tile on PSM (Pluton). The OS uses it for trust indicators such as a sign-in or payment prompt. App overlays cannot draw above it, so phishing overlays cannot fake it. No new silicon: it reuses a plane core and the D8 secure layer.
+  - The glitch sensors on the tile are the HWTD telemetry sensors already approved for 14A-E (14A-E SECURITY.md), so they add no silicon.
+  - Plane data at rest is already covered by V1 TME-MK in memory. The display tile reads it through the memory controller and adds nothing.
+- Cost items, parked as proposed (following the 14A-E rule): iDP panel-link encryption. Line-rate AES at up to 3 Tbps on the internal link is a real power and area cost. It is parked unless Francis wants it. Dock and fibre link encryption is already deferred to the IO tile (V1 record).
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.
@@ -242,6 +397,10 @@ iDP-Light optics (D17) sit on the photonic edge, not on the display tile.
 5. D2 needs a panel-side storage node. Ask Sony/ASUS through the coordinator.
 6. D17 (iDP-Light) replaces V1's electrical "PCIe 6.0 ×16×3" panel transport with two fibres. It needs Francis's go-ahead. The iDP protocol itself is unchanged.
 7. D13 and D14 need the panel maker: an IGZO gain cell per subpixel and a Hot-Standby TCON. Without them, third-party panels fall back to about one frame of resync.
+8. D25 Priority Band Insert changes X2's "top to bottom" rule for single-band updates. It needs 2D Kanvas to agree. Without it, keypress worst case is about 1.24 ms at 1,000 Hz.
+9. (Closed: coordinator confirmed 18.12 Tbps at 16384 wide; D17 margin 1.58×.)
+10. D28: confirm the 0.10 FIT display tile allocation out of 14A-E's 0.8 FIT, and the twin timing PLL as a choke-point twin.
+11. D31: iDP panel-link encryption stays parked unless Francis asks for it.
 
 ## 5. Files
 - `docs/v2/intel/eventide/tiles/display/README.md` (this file)

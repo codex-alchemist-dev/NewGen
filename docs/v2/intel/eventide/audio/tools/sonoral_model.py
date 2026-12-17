@@ -129,3 +129,42 @@ print("\n== Diffraction need vs spec ==")
 need = 1024 * 64 * 3 / BLOCK
 print(f"  1,024 sources x 64 diffracted paths x 3 edges per block = {need/1e6:.1f} M evals/s; spec 32 DU x 8 M/s = 256 M/s ({256e6/need:.1f}x margin)")
 print(f"  power at full DU rate (mid): {256e6*du_pj(1)*1e-12*1e3:.1f} mW")
+
+# ---------------- Round 3 additions ----------------
+print("\n== R3: itemised reference-scene power, SoRT (mid) ==")
+i = 1
+trav, res, ira = per_path_pj(i)
+blk = lambda pj: pj * 1e-12 / BLOCK * 1e3            # pJ per block -> mW
+items = {
+    "traversal + node fetch (case E, S5/L0 hits inside)": PATHS_REF * trav,
+    "resolvers (distance, material, Doppler, directivity, HOA3)": PATHS_REF * res,
+    "IRA tap accumulate": PATHS_REF * ira,
+    "DU (V1 rate, 6,400 evals)": 2.4e6 * BLOCK * du_pj(i),
+    "BDU forks (448)": SOURCES * 7 * bdu_pj(i),
+}
+dyn = sum(items.values())
+for k, v in items.items():
+    print(f"  {k:58s} {blk(v):6.3f} mW")
+print(f"  {'clock tree + control (30%)':58s} {blk(dyn)*OVERHEAD[i]:6.3f} mW")
+print(f"  {'leakage (1 core, S5 banks for one room, shared)':58s} {reference_scene(i)[1]:6.3f} mW")
+print(f"  {'TOTAL':58s} {reference_scene(i)[2]:6.3f} mW")
+v1_case_a = PATHS_REF * STEPS_PER_PATH * 1044          # SoRT case A pJ/step, V1 memory model
+print(f"  same scene, traversal at SoRT case A (V1 memory model, 1,044 pJ/step): {blk(v1_case_a):.1f} mW")
+print(f"  -> cache/compression saving on traversal: {1044/STEP_PJ[1]:.1f}x, counted once (energy per step only)")
+
+print("\n== R3: MAC-energy sensitivity (Klangkerne uses 2 pJ/MAC on 14A-E) ==")
+for mac in (0.1, 0.5, 2.0):
+    old = MAC_PJ
+    MAC_PJ = (mac, mac, mac)
+    t, r, a = per_path_pj(1)
+    MAC_PJ = old
+    print(f"  {mac:.1f} pJ/MAC: resolvers {r:6.1f} pJ/path, path total {t+r+a:7.0f} pJ, scene approx {blk(PATHS_REF*(t+r+a))*1.3 + reference_scene(1)[1]:5.2f} mW")
+
+print("\n== R3: Tier-Invariant mode cost on Core 500 ==")
+ira_fixed = 2 * (4 + 8 * 4) * 8 * SRAM_PJ_BIT[1] + 8 * MAC_PJ[1]   # 36 B records, 32-bit fixed-point bands
+extra = PATHS_REF * (ira_fixed - ira)
+print(f"  IRA record 20 B -> 36 B (32-bit fixed-point per band): +{ira_fixed-ira:.1f} pJ/path, +{blk(extra)*1.3*1000:.0f} uW on the reference scene")
+inv_budget = 400_000
+p = inv_budget * (trav + res + ira_fixed) * 1.3 * 1e-12 / BLOCK * 1e3 + 46.2
+print(f"  largest invariant budget {inv_budget:,} paths (77% of case E, 23% guard band): {p:.0f} mW on Core 500, under the 346 mW die peak")
+print(f"  latency: 0 added (same block, same handoff); Race allowed")

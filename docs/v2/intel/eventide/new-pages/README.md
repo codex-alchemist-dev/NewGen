@@ -1,39 +1,47 @@
-# Eventide V2: new-page pitches (round 1)
+# Eventide V2: new-page pitches (round 2)
 
-Status: **PROPOSED** for Francis. Nothing here is decided. Docs only: no page plans, no section layouts. Page planning is Francis's job. Each pitch gives content: what the page is, why it earns its own page, the V2 technologies it features, the new technologies it introduces, and the sources it draws on.
+Status: **PROPOSED** for Francis. Nothing here is decided. Docs only: no page plans, no section layouts. Page planning is Francis's job. Each pitch gives content: what the page is, why it earns its own page, the V2 technologies it features, the new technologies it introduces with figures, and the sources it draws on.
 
 Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and is not pitched as new. Pitches that touch kept V2 decisions say so.
 
 ## Method
 
 - Read: V1 Eventide hub, all tile pages, the three GPU pages, the Technology pages (Thread Director, Sonoral, AcoustX), the five CPU pages, the six family pages, and the SKU pages (grep for every term before calling it missing).
-- Read on `v2-docs`: FUTURE-V2-PAGES.md, FRANCIS-DECISIONS.md, EVENTIDE-INVENTORY.md, the Elementalist `api-feature-audit.md` and `gaming-extras.md`, the Lunar Eclipse `ppw-ledger.md`, and the 14A-E and 06E node notes.
-- Checked against V1 text (no hits in V1 for memory tagging, post-quantum, sensor hub, splat, shading cache, flip metering, KV-cache engine, or a Display-tile warp).
-- Open PRs 469, 474, 475, 476 are Druid, 2D Kanvas, Klangkerne and SoRT threads. Their content is not repeated here. Where a pitch touches their tile, it is linked.
+- Read on `v2-docs`: FUTURE-V2-PAGES.md, FRANCIS-DECISIONS.md, EVENTIDE-INVENTORY.md, the Elementalist docs (`api-feature-audit.md`, `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`), the Display tile V2 doc (`tiles/display/README.md`), the 2D Kanvas V2 summary, the Lunar Eclipse `ppw-ledger.md`, and the 14A-E and 06E node notes.
+- Round 2: every external figure was looked up and is linked in its pitch. Every computed figure shows its arithmetic.
 
-## Pitch index
+## Pitch index (round 2 order)
 
 | # | Pitch | Kind | Overlaps a kept decision? |
 |---|---|---|---|
-| 1 | Xe-sync (advanced variable refresh, Intel gaming) | New feature page | Extends the Elementalist display-tile items (flip metering, XeLL) |
-| 2 | Intel gaming features, V2 additions | New feature page | Builds on kept Elementalist V2 items; V1 XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 / XeLL Pro+ are V1 and are not re-pitched |
-| 3 | Efficiency: phone battery life in a laptop | New story page | Built from the Lunar ledger and kept 06E node figures |
-| 4 | Display refresh on demand | New feature page | Coordinates with the Display tile V2 thread; uses the kept display-tile XeLL scheduler |
-| 5 | Accelerator tile page (QAT, DSA, IAA, DLB; V1 technologies) | Tile page for V1 technologies | DSA is decided for every SKU (Francis, PR 396) |
-| 6 | Platform sensor hub (LP Island) | New tile | Extends kept Island Sense Mesh and kept ageing monitors |
-| 7 | Hardware memory tagging | New ISA feature | Shares ECC bits with kept ECC and scrub on memories (open question) |
-| 8 | LLM context engine | New Kache Kore peripheral | Uses kept IGZO gain-cell Kache tiers; figures corrected (see 8) |
-| 9 | Vision and XR processing tile | New tile | Feeds the kept late-warp engine on the display tile |
-| 10 | Post-quantum crypto engine | New PSM block | Extends the approved 14A-E TPM 2.0 v1.85 PQC decision |
+| 1 | Xe-sync (Francis's name for the advanced VRR) | New feature page | Uses kept display-tile items (flip metering, hardware XeLL, late warp) and Display V2 D1–D4, D10 |
+| 2 | Refresh on Demand | New feature page for a V1 feature | V1 names it on the Thread Director page; uses Display V2 D1–D12 and 2D Kanvas K1, K7, K8 |
+| 3 | Intel gaming features, V2 additions | New feature page | Built from kept Elementalist V2 items; V1 XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+ are not re-pitched |
+| 4 | Efficiency: phone battery life in a laptop | New story page | Lunar ledger, kept 06E figures |
+| 5 | Accelerator tile (QAT, DSA, IAA, DLB) | Tile page for V1 technologies | DSA on every SKU (Francis, PR 396) |
+| 6 | Platform sensor hub | New tile | Extends kept Island Sense Mesh |
+| 7 | Hardware memory tagging | New ISA feature | Tags share kept ECC; cost item |
+| 8 | LLM context engine | New Kache Kore peripheral | Kept IGZO Kache tiers |
+| 9 | Vision and XR processing tile | New tile | Feeds kept late warp |
+| 10 | Post-quantum security engine | New PSM block | Runs the decided TPM 2.0 v1.85 and CNSA 2.0 (14A-E roster S2, S3) |
 
-Figures marked **to size** have no sourced number yet. Figures marked **precedent** are taken from a cited external product or paper, from the research files, and have not been re-checked in this round.
+## Round 2 changes
 
-## Open questions for the coordinator (round 1)
+1. **512 MB GPU cache: corrected my round 1 error, not the Elementalist doc.** There is no conflict with V1. V1 Elementalist's hierarchy is L2 12 MB per tile, L3 24 MB per tile, and Kache Kore 4 GB as the L4. The kept V2 decision replaces the 24 MB tile L3 with a 512 MB stacked L3 per tile (`targets.md`, `tile-area.md`, `die-plan.md`, `v1-reconcile.md`). Kache Kore's 4 GB stays as the L4 behind it. Round 1 wrongly called these one cache. `gaming-extras.md` is correct and was not changed.
+2. **Xe-sync and Refresh on Demand rewritten in depth** (XS1–XS10, R1–R5), with linked precedent and computed figures.
+3. **Every other pitch deepened** with sourced figures.
+4. **Corrections of round 1 facts:**
+   - V1's PSM key vault holds **AES-256** master keys, not P-256 ECC keys. "Government deployable" is on the V1 PSM page, not a Xeon 500 claim.
+   - ML-DSA-87 against ECDSA P-256: signatures are **72×** larger; the round 1 "40×" is the public-key ratio.
+   - PQC engine area: Adams Bridge (Caliptra) is about 0.046 mm² at 5 nm, so the round 1 range of 0.3 to 0.8 mm² was high.
+   - CNSA 2.0 dates are now from the NSA FAQ (primary text), as the 14A-E roster S3 required.
+   - Sensor hub: Intel already had one (ISH, since Cherry Trail), so the pitch is a return of Intel lineage.
+5. **Refresh on Demand is a V1 feature.** The pitch is a page for it, not a claim that it is new.
 
-1. Resolved (coordinator): V1 Elementalist gives the GPU-side cache as Kache Kore's 4 GB. `gaming-extras.md` says 512 MB, which V1 does not state. Pitch 2 cites the V1 figure and flags the 512 MB for reconciliation.
-2. Resolved (coordinator): memory tagging shows both figures, with the ECC-shared option as the default.
-3. LLM context engine: the earlier figure of 289 to 1,240 tok/s (research C1) is superseded by round 18: 2.05× against the kept XMX5 paged FP4 KV path (732 to 1,500 tok/s, 8B at 128k). Full-KV-in-Kache only wins if Kache reaches about 24 TB/s, and no V1 page gives a Kache bandwidth. Pitch 8 is written on the corrected figure.
-4. Resolved (coordinator): state both. The 5 W all-office-work figure is Francis's target; the 2.8 to 4.3× ledger is the current figure, and the low end is still short.
-5. Resolved (coordinator): Xe-sync is Francis's own name. Kept.
+## Flags for the coordinator
+
+1. The Display tile V2 doc (`tiles/display/README.md` §1) says "Refresh-on-demand is not in V1". V1 has it on the Thread Director page ("The display pipeline drops below the industry's 1Hz floor — to zero"). Not edited here; the Display thread owns that file.
+2. Memory tagging and the PQC engine are cost items under the zero-cost security rule. They are Francis's call.
+3. Xe-sync XS1 and Refresh on Demand both rest on Display V2 D2 (panel hold storage), which needs Sony/ASUS panel-side confirmation.
 
 Pitch documents: [PITCHES.md](PITCHES.md)

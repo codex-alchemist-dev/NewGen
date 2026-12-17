@@ -29,21 +29,33 @@ They are not swapped. `tiles_x9.json` gives:
 - **The model does not include my proposed CIM.** It is a plain accelerator plus SRAM.
 - The real question is the input: 8 mm² of N3B-equivalent logic is over a third of the HNPU's logic budget, for a 45 mW engine. Proposed to the coordinator: cut the GNA input to about 1–2 mm² N3B-equivalent (GNA tile about 1.5–2.7 mm² on 14A-E), or keep 8.7 mm² and fill it with the CIM macros. The floorplan is on hold, so this is noted, not re-run.
 
-## 4. Clocks from the alpha-power model (Vt 0.12 V, α 1.3)
+## 4. Clocks and TOPS on each node's own V/f curve (corrected)
 
-Model: f ∝ (V − Vt)^α ÷ V, anchored at 0.6 GHz at 0.2 V (coordinator's ceiling). Energy per op ∝ V². The coordinator's Vt (the 06E fit) is used for both nodes, as asked.
+The first version of this section anchored both tiles at "0.6 GHz at 0.2 V". That was a rough review challenge, not a model output, and it put the HNPU on 06E's curve. Both are fixed here. Model: f ∝ (V − Vt)^α ÷ V, α = 1.3; energy per op ∝ V².
 
-| Rail | Clock | HNPU TOPS (INT2) | HNPU power | HNPU TOPS/W | LPNPU TOPS | LPNPU power | LPNPU TOPS/W |
-|---|---|---|---|---|---|---|---|
-| 0.50 V | 1.82 GHz | 277 | 9.3 W | 30 | — | — | — |
-| 0.45 V | 1.68 GHz | **256 (V1)** | 7.0 W | 37 | **88 (V1)** | 1.4 W | 63 |
-| 0.30 V | 1.15 GHz | 175 | 2.1 W | 82 | 60 | 0.42 W | 141 |
-| 0.25 V | **0.90 GHz** | **137** | 1.16 W | **118** | 47 | 0.23 W | 204 |
-| 0.20 V | **0.60 GHz** | below the 04A floor | — | — | **31** | **0.10 W** | **318** |
+**HNPU on 04A** (04A ELECTRICAL.md: Vt 0.15 V, α 1.3, anchored at 6 GHz at 0.5 V). The GHz column is the 04A node's logic clock at that rail. The HNPU array clock is set by its own pipeline and is not stated in V1, so only the ratio is used. TOPS are anchored at V1's 256 at 0.45 V and about 7 W.
 
-- Changes from round 2: TOPS at low voltage are higher (round 2's linear model gave 85 TOPS at 0.25 V; this gives 137). TOPS/W is unchanged, because energy per op depends only on V².
-- 256 TOPS at 1.68 GHz implies about 152,000 ops per cycle, about 76,000 INT2 MACs.
-- The 0.50 V row (277 TOPS) is above V1's "256 TOPS Peak". It stays flagged for Francis.
+| Rail | 04A node clock | HNPU TOPS (INT2) | HNPU power | TOPS/W |
+|---|---|---|---|---|
+| 0.50 V (04A top of normal range) | 6.00 GHz | **282** | 9.5 W | 30 |
+| 0.45 V | 5.46 GHz | **256 (V1)** | 7.0 W | 37 |
+| 0.35 V | 4.14 GHz | 194 | 3.2 W | 60 |
+| 0.30 V | 3.32 GHz | 156 | 1.9 W | 82 |
+| 0.25 V (04A floor) | 2.35 GHz | **110** | 0.93 W | **118** |
+
+- 282 TOPS at 0.5 V and about 9.5 W sits inside V1's "~12–14 W turbo". The coordinator accepts it as an improvement over V1's 256 peak if it holds.
+
+**LPNPU on 06E** (coordinator's 06E model: Vt 0.12 V, α 1.3, anchored at 2 GHz at 0.30 V). TOPS anchored at V1's 88 at 0.45 V and 1.4 W.
+
+| Rail | 06E node clock | LPNPU TOPS | LPNPU power | TOPS/W |
+|---|---|---|---|---|
+| 0.45 V | 2.93 GHz | **88 (V1)** | 1.4 W | 63 |
+| 0.30 V | 2.00 GHz | 60 | 0.42 W | 141 |
+| 0.25 V | **1.57 GHz** | 47 | 0.23 W | 204 |
+| 0.20 V (06E floor) | **1.05 GHz** | **31** | **0.10 W** | **318** |
+
+- The 06E ratios are the same as in the first version (same Vt and α); only the absolute clocks change. The HNPU ratios change because 04A's Vt is 0.15 V: at 0.25 V the HNPU gives 110 TOPS, not 137.
+- TOPS/W at each rail is unchanged, since energy per op depends only on V².
 
 ## 5. Speculative decode: LPNPU drafts, HNPU verifies (over-engineered, PROPOSED)
 

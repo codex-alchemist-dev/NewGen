@@ -13,7 +13,7 @@ V1 purpose kept on every item: fixed-function acoustic ray tracing, one 2.67 ms 
 | Versus CPU software (799 nJ/path) | 16× less | **~330× less** | R1 |
 | Ray-paths per block per die | 6,144 | 522,000 (SoRT case E); this model: 533,000 | R2 |
 | Ray-paths behind every impulse response (8-frame history) | 49,152 | **4.2 M** (Core 500) · **16.7 M** (X9) | R3 |
-| Head-turn motion-to-ear | 6.4 ms | **3.0 ms** (Acoustic Timewarp) | R4 |
+| Head-turn motion-to-ear | 6.4 ms | **2.3 ms** with Klangkerne's low-latency Hallraum profile, 3.2 ms default (corrected in round 3) | R4 |
 | Movement motion-to-ear, lowest | 6.4 ms | **4.4 ms worst, 3.7 ms mean** (Race + short block) | R5 |
 | Delay-tap resolution | "high-precision path length" | **1/64 sample = 0.11 mm** | R6 |
 | Doppler resolution | not stated | **4.2 cm/s per block** (0.2 cents) | R6 |
@@ -67,7 +67,7 @@ V1 check: no new mechanism. This is V1's own history depth applied to V2's ray c
 ## R4. Acoustic Timewarp™ (head turns at raw-mode latency)
 
 - **What.** The IRA stores the direction of arrival with every forked tap. At the hybrid-bond handoff, the latest head pose is latched and the BDU's per-ear terms (Woodworth ITD, head-shadow ILD) are re-evaluated for that pose. The rotation reaches the ear without waiting for a new trace. Translation still goes through the full trace.
-- **Figure.** Head-turn motion-to-ear = V1 raw path 2.9 ms + about 0.1 ms re-evaluation = **3.0 ms**, against V1's 6.4 ms full-RT figure. Full ray tracing, raw-mode latency for head turns.
+- **Figure (corrected in round 3).** Klangkerne K16 (PR 540) prices the downstream path: pose-to-ear **3.2 ms** with the default Hallraum, **2.3 ms** with the low-latency minimum-phase Hallraum profile. Timewarp therefore runs with that profile. The earlier 3.0 ms (V1 raw path + 0.1 ms) left out pose sensing and transport. See [sonoral-round-3.md](sonoral-round-3.md) T1.
 - **Cost.** Re-evaluating up to 512 forks (V1's fork count) at ~10 pJ each: about 5 nJ per block. A direction field per forked tap in IRA SRAM.
 - **V1 check.** Runs inside the block at the handoff. No second scheduling domain. "SoRT never arbitrates" holds. BDU math is V1's own.
 - **Precedent.** VR asynchronous timewarp (late re-projection of a rendered frame to the latest head pose); predictive head-tracked binaural rendering (US patent 11,202,164); head-tracked Ambisonics, where the soundfield is rotated after rendering.
@@ -84,7 +84,7 @@ V1 check: no new mechanism. This is V1's own history depth applied to V2's ray c
 | V1 / V2 default (deadline clocking, 128-sample block) | 6.4 ms |
 | V2 short block (64 samples, round 1 P6) | 5.1 ms |
 | **V2 Race + 64-sample pickup** | **4.4 ms worst, 3.7 ms mean** |
-| **V2 head turn (R4)** | **3.0 ms** |
+| **V2 head turn (R4, low-latency Hallraum)** | **2.3 ms** |
 
 - **V1 check.** The deadline and the default are V1's. Race is an opt-in inside the same block; nothing arbitrates.
 - **Cost.** The same work at higher voltage; about 2× the dynamic energy of the reference scene (estimate), so about 9 mW instead of 5.6 mW.
@@ -130,14 +130,14 @@ V1 check: no new mechanism. This is V1's own history depth applied to V2's ray c
 | HOA order | 7 | 7 | 7 |
 | Early-IR reach | 171 ms | 171 ms | 171 ms |
 | Delay-tap resolution | 1/64 sample | 1/64 sample | 1/64 sample |
-| Head-turn latency | 3.0 ms | 3.0 ms | 3.0 ms |
+| Head-turn latency | 2.3 ms | 2.3 ms | 2.3 ms |
 
 ## R11. Benchmark column, round 2 (proposed)
 
 | Row | CPU software | GPU compute | GPU RTU-shared | SoRT V1 | **SoRT V2** |
 |---|---|---|---|---|---|
 | Power (audio workload) | 1,840 mW | 1,120 mW | 640 mW | 118 mW | **5.6 mW** |
-| Motion-to-ear | 62 ms | 41 ms | 18 ms | 6.4 ms | **6.4 ms default · 4.4 ms Race · 3.0 ms head turn** |
+| Motion-to-ear | 62 ms | 41 ms | 18 ms | 6.4 ms | **6.4 ms default · 4.4 ms Race · 2.3 ms head turn** |
 | Frame impact | −4.1% | −7.8% | −11.2% | 0.0% | **0.0%** |
 | Diffraction fidelity | none / faked | none | none | full UTD | **full UTD, 3rd order, plus transmission** |
 | Max sources at deadline | 24 | 48 | 96 | 64 / 128 / 256 | **1,024 / 2,048 / 4,096** |
@@ -146,8 +146,8 @@ The first three columns are V1's and stay as V1 measured them.
 
 ## Open questions (round 2)
 
-- **Q5.** Acoustic Timewarp needs Klangkerne to rotate the HOA bed with the latched pose. Relay to the Klangkerne thread?
-- **Q6.** Race mode roughly doubles reference-scene power (about 9 mW). Keep it opt-in only, as proposed?
+- **Q5. Answered (coordinator, Dec 17).** Relayed; Klangkerne answered with K16 (HOA rotation ~0.3 mW).
+- **Q6. Answered (coordinator, Dec 17).** Race stays opt-in, matching V1's opt-in short block.
 - **Q7.** Listener slots 4 per die: enough for split-screen and multi-user, or push to 8 (another 640 KB per die)?
 
 ## Sources

@@ -96,7 +96,7 @@ Every item below is PROPOSED. V1 was checked first: none of these appear on the 
 
 **X13. Temporal streaming prefetch into the L2.** Repeated miss sequences are replayed from a history buffer. Precedent: Wenisch et al., ISCA 2005 (citation to verify). **Cost:** history-buffer storage and bandwidth to the bLLC.
 
-**X14. Comb-referenced clock for the umbra PLL.** The approved FOveros 2.0 comb is used as a low-jitter reference for the umbra PLL. **Cost:** a photonic-to-electrical reference path with a jitter budget that is not yet set. Touches the locked FOveros 2.0 interface, so it needs Francis's go-ahead.
+**X14. Comb-referenced clock for the umbra PLL. DECLINED (Francis, Dec 17, card: "Leave FOveros alone").** The FOveros 2.0 comb stays out of the Solar Eclipse clock tree. Kept here only as a record of the declined option.
 
 **X15. Adiabatic charge recovery on the penumbra clock tree only.** Precedent: adiabatic logic (Athas et al., 1994). **Cost:** large complexity, not shown at this scale. Inventive, unverified; included for completeness.
 

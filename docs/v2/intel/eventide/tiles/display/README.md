@@ -298,6 +298,22 @@ A 1.5 µm black-matrix border on a 10.1 µm subpixel hides about 28 µm², which
 - Without D25 the band waits for a top-to-bottom scan: up to +1.0 ms at 1,000 Hz, so about 1.24 ms worst case and 0.75 ms on average. Sub-1 ms worst case needs D25.
 - From Deep standby: the wake takes 115 µs (link 65 µs, then panel relock 50 µs). It starts when the key reaches the IO tile and finishes inside the 200 µs of input and render, so the total does not change.
 
+#### D25 update: X2b agreed with 2D Kanvas (its PR 554, cross-tile-dependencies.md)
+- 2D Kanvas agrees to relax X2's top-to-bottom rule for single-band damage groups. Multi-band groups keep beam racing. Its X2b asks for one band updated out of order within 10–50 µs from D14 Hot standby.
+- 2DKR's keypress render is about 10 µs (D25 assumed ≤ 100 µs). Key-down reaches 2DKR in 35 µs (Kanvas X3c, via the IO tile).
+- Display-side share, from 2DKR handoff to photon, at a 1,000 Hz scan:
+
+| Case | Encode + grant | Transfer (64 × 75 blocks, 96-bit) | Band insert slot | Pixel write | Display share |
+|---|---|---|---|---|---|
+| 1 block, ×1 lane | 10 µs | 7.2 µs | 7.8 µs | 4 µs | **29.0 µs** |
+| 4 blocks, ×1 lane | 10 µs | 28.8 µs | 7.8 µs | 4 µs | 50.6 µs (just over X2b) |
+| 4 blocks, ×4 lanes | 10 µs | 7.2 µs | 7.8 µs | 4 µs | **29.0 µs** |
+
+- So X2b holds with ≤ 29 µs, provided Hot standby keeps the iDP link ready at ×4 (D16) rather than ×1. Proposed: Hot = ×4 lanes ready.
+- Keypress total with Kanvas's figures: 35 µs (input) + 10 µs (render) + 29 µs (display) ≈ 74 µs at the display boundary. The link's 40 µs Hot wake starts when the key reaches the IO tile and is hidden inside the 45 µs of input and render.
+- From Deep standby the wake (115 µs) is not hidden: about +70 µs. HWTD keeps Hot for a short window after input, so typing stays on the Hot path.
+- Related Kanvas item X5: 2DKR reads the panel's subpixel layout from the display tile for glyph coverage, and Puretone mapping stays in Meridian. Proposed: the display tile exposes a subpixel layout descriptor per panel (primary positions, per-primary order, read once at attach) through the same read port as D10.
+
 ### D26. Event Scan and the 2DKR band deadline (does D15 conflict with D12?)
 - No conflict, provided bands commit atomically. The D12 deadline rule stays exactly as the 2DKR expects: band first-line time minus 1 µs. Under Event Scan a band commits only if all of its blocks for that token are present by the deadline. Otherwise the whole band keeps its old content and retries on the next pass or insert slot (D25). A band is never half old and half new, so there is never a tear at a block edge.
 - On a NewGen panel with In-Pixel Hold, "repeat the previous band" costs nothing: the pixels already hold it. The D12 replay buffer is then needed only for outputs to third-party panels. The internal 16K buffer (2.10 MB, 0.44 mm²) can be dropped, which cuts D24's new area from about 2.0 to about 1.6 mm².

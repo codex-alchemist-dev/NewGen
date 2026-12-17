@@ -567,3 +567,47 @@ Working spec (coordinator's draft, not Francis's words; polish in progress):
 Cost, not sized: directory signature storage, abort and re-execution energy, and the effect of speculation on shared bandwidth. Under Francis's rule for consequential items (he wants cards on those), this needs his card before it is Kept.
 
 Note on V8 HyperBOOST: Francis wrote that "forecast threads are ass" and that V8 HyperBOOST is an inferior version of the same idea, which flickers threads to 10 GHz. Recorded as his comparison, not as a proposal.
+
+## PROPOSED: Swarm polish loop, sizing at 288 cores (coordinator order, Dec 17 20:39 UTC)
+
+Status: PROPOSED (signature, favoured by Francis, polish in progress). Docs only. Nothing here is decided.
+
+### Sourced anchors
+- Swarm (Jeffrey et al., MICRO 2015), Table 3 as read by the reviewer tool: 2048-bit 8-way Bloom filters with H3 hashes; 64 cores in 16 tiles (4 cores per tile); 64 task-queue entries and 16 commit-queue entries per core. The paper gives no false-positive rate, and says only that the default filters are within 10% of perfect conflict detection. Source: https://www.eecg.utoronto.ca/~mcj/papers/2015.swarm.micro.pdf
+- Fractal (Subramanian et al., ISCA 2017): 2 Kbit 8-way Bloom filters, H3, 256 cores. Abort rule: an abort removes only the task's descendants and data-dependent tasks, recursively within the domain. Source: https://www.eecg.utoronto.ca/~mcj/papers/2017.fractal.isca.pdf
+- Spatial hints (Jeffrey et al., MICRO 2016): cited for the hint mechanism; the signature sizes were not read in this pass.
+- Bloom false-positive formula: the partitioned 8-way form (1 − e^(−n/(m/k)))^k equals the coordinator's (1 − e^(−kn/m))^k when m = 2048 and k = 8. They are the same number.
+
+### Signature bits per task
+- Read and write signature per task: 2048 bits each, 8 ways of 256 bits, one bit per way. That is 4096 bits per task, or 512 bytes.
+- In flight: 288 cores × 16 commit-queue entries = 4,608 entries chip-wide (about 64 per 4-core tile; 72 tiles at 4 cores per tile). Each entry holds two filters, so 9,216 filters at 2 Kbit: about 2.3 MB of signature SRAM chip-wide (estimate).
+
+### False-positive rate at real in-flight counts
+n = addresses inserted per filter (not sourced; swept). Per-filter p, and per-check probability that a check hits at least one of the 64 entries of a tile:
+
+| n | per-filter p (2048-bit) | per-check over 64 entries |
+|---|---|---|
+| 16 | 1.8 × 10⁻¹⁰ | 1.2 × 10⁻⁸ |
+| 32 | 3.6 × 10⁻⁸ | 2.3 × 10⁻⁶ |
+| 64 | 5.7 × 10⁻⁶ | 3.7 × 10⁻⁴ |
+
+Spurious conflicts chip-wide, assuming one memory access per 10 cycles at 1.8 GHz base per core (assumption, not sourced): about 600 per second at n = 16, and about 120,000 per second at n = 32.
+
+### What fits, and the fallback
+- At n ≤ 16, 2048-bit filters hold. At n = 32 they do not: each spurious conflict is an abort and cascade.
+- At n = 32, the per-check target of 10⁻⁷ needs m ≈ 3,328 bits, so 4096-bit filters with the same 8 ways (per-check 1.2 × 10⁻⁸). That doubles signature SRAM to about 4.6 MB chip-wide.
+- At n = 64, 8192-bit filters are needed for 2 × 10⁻⁸. That is a large SRAM cost, so the hierarchy below is the preferred route.
+- Hierarchical fallback (as the coordinator asked): per-tile signatures with a hub summary at the L3 directory. A check goes to the tile first and to the hub only on a tile hit, so the hub filter sees one summary per tile, not per task.
+
+### Abort energy
+Not sized. No sourced per-abort energy figure was found in this pass. Form for the estimate: abort energy per event ≈ (wasted task cycles + cascaded descendant cycles) × per-cycle SPE energy + the L3 signature check. The cascade is bounded by Fractal's domains. Fractal's nested domains (ISCA 2017) limit an abort to the domain, not the chip. This is a fold-in, not yet a number.
+
+### Follow-ups folded in (PROPOSED)
+- Spatial hints (MICRO 2016): route each task to the tile that holds its data. This reduces cross-tile signature checks.
+- Fractal nested domains (ISCA 2017): an abort stays inside its domain.
+- Hierarchical commit/GVT tree across the hub: tile-level commit, one hub summary.
+
+### Open for the coordinator
+1. n (addresses per task) is the number that decides 2048 vs 4096 vs hierarchical. Please provide a value or a measured range.
+2. Abort energy needs a per-abort energy source.
+3. Consequential items go to Francis on a card (his 19:26 UTC rule), including the L3 change.

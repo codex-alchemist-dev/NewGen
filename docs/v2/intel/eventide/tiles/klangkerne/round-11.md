@@ -24,7 +24,7 @@ V1 cuts whole tiles. Klangkerne must stay on while audio plays, so V1's 1.8 mW i
 In Trickle, HWTD does the following.
 - **Cuts** every Klang Core, the K4 units, the FDN and Tiefton logic, using power switches (V1's power-cut at core grain). The residual leakage through the switches is estimated at about 2% of the block.
 - **Cuts** memory that only holds disposable state: FDN and IR delay memory (a reverb tail starts again from silence) and the HRTF set when no spatial render is addressed (V1: HRTF sets load "from ZAM in under 0.2 ms").
-- **Keeps in retention** the Klang Cores' instruction memory and the active Hallraum profile. Francis's rule from the Druid thread is that power-cutting memory is bad. Retention keeps the wake short (§4) for about +0.03 mW (estimate).
+- **Keeps in retention, by default,** the Klang Cores' instruction memory and the active Hallraum profile. This is a design choice. It costs about +0.03 mW (estimate) and keeps the wake at 2–5 µs (§4). It follows the Druid V2 practice (round-3-figures.md, D15), which cites Francis: "power cutting stuff like memory is bad". HWTD can still power-cut this memory too (Francis: HWTD can power-cut anything). When it does so is HWTD's choice, by break-even (§4).
 - **Moves Trickle's processing off the Klang Core onto the Stream Lane** (round 8), which already runs the Hallraum filter, EQ biquads and K18 per sample. K15 ASRC is fixed-function. No Klang Core needs to run, so K22's ≈0.3 mW core line goes away.
 
 **Leakage in Trickle**
@@ -61,7 +61,7 @@ Speakers do not change much (≈16 mW in round 10), because the transducer's own
 | Step | Time (estimate) | Basis |
 |---|---|---|
 | Power switches on, Klang Core domain stable | ≈1–2 µs | Inrush-limited ramp. V1: tile power-cut wake "in microseconds". The Druid V2 thread estimates 1.6 µs for a deep wake of a much larger block |
-| Instruction memory | 0 | kept in retention |
+| Instruction memory | 0 | in retention (default); ≈5–30 µs if HWTD chose the deep cut |
 | Core state | 0 | Klang Cores run stateless jobs (K1); HWTD places the job |
 | FDN and IR delay memory | 0 | start from silence; no load needed |
 | **Raw mode ready (no spatial)** | **≈2–5 µs** | |
@@ -70,7 +70,11 @@ Speakers do not change much (≈16 mW in round 10), because the transducer's own
 
 - **No gap in the sound.** The Trickle stream keeps playing on the Stream Lane while the cores wake. Hand-over happens at a block boundary, cross-faded over one 64-sample partition when the processing differs.
 - **Proactive wake:** HWTD can wake the cores ahead of time on an LPNPU prediction (V1), for example when a game is launched. The wake is then invisible.
-- **Deep option, if Francis prefers to cut instruction memory too:** save about 0.03 mW, and the wake becomes ≈30–50 µs (reloading about 256 KB of core code from ZAM at ≥10 GB/s). This is still far under one block. Not recommended, because of the memory rule.
+- **Deep option, chosen by HWTD:** HWTD also cuts the instruction memory, saving about 0.03 mW. On wake it reloads about 256 KB of core code from ZAM.
+  - Wake time: ≈5–10 µs at Druid's ZAM allocation (256 GB/s), or ≈30 µs if Klangkerne only gets about 10 GB/s. Either way it is far under one 2.67 ms block.
+  - Refill energy: about 2.1 Mbit × 1.2 pJ/bit (Druid round 3's ZAM refill figure, 0.16 mJ for 16 MB) ≈ 2.5 µJ.
+  - Break-even: 2.5 µJ ÷ 0.03 mW ≈ **0.08 s**. This is the same retain-or-drop rule Druid uses for its L2. Retention wins for short pauses between sounds. Deep cut wins for a Trickle state lasting longer than about 0.1 s, such as a film or a call.
+  - HWTD picks per case. The default is retention on entry, then a drop to deep after break-even when no LPNPU prediction says a wake is coming.
 
 ## 5. Must come true
 - Per-core power switches and retention-capable instruction memory on 14A-E (standard practice: power gating with retention SRAM).

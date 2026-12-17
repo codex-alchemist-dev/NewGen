@@ -83,3 +83,16 @@ print("Laptop system power for 38 h on 70 Wh: %.2f W" % (70/38))
 
 print("\nWi-Fi lines (mW) at 20 uJ / 100 uJ per wake:")
 for k,(m,sp) in WIFI.items(): print(f"   {k:6s} {wifi(m,sp):5.1f} / {wifi(m,sp,100e-6):5.1f}")
+
+# Display-owned panel figures (Display PR 624, 16" panel, W): office 200 nits 4K 0.47; video 24 fps 300 nits 8K 0.43
+# (no 4K video figure given; 8K used as stand-in); 14" about 20% lower.
+PANEL16 = {"Browse (4K, 120 Hz, 8% damage)": 0.47, "4K60 video in a window, 1 h": 0.43, "Video call, 1080p30 both ways": 0.47}
+print("\nHeadline hours per use, Display panel figures, 70 Wh (16\" / 14\"):")
+allc = dict(tot); allc["4K video, Kache ring"] = kr
+for c, t in allc.items():
+    pnl = PANEL16.get(c, 0.43)
+    out = []
+    for scale in (1.0, 0.8):
+        sysW = (t/1e3 + pnl*scale + REST + (CAM if "call" in c else 0)) / EFF
+        out.append(f"{BATT/sysW:5.1f} h ({sysW:.2f} W)")
+    print(f"   {c:38s} panel {pnl:.2f} W: " + " / ".join(out))

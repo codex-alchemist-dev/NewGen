@@ -1,6 +1,6 @@
 # Eventide families: active-use ledger, browse / video / call (round 4, PROPOSED)
 
-Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source. Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
+Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
 
 **Headline under test (Francis):** "even the strongest laptops get phone battery life when browsing, watching video or in meetings." HWTD runs the dynamic 0.5–15 W curve, heavily biased to 0.5 W. Nothing here is "envelope gated": HWTD picks every state.
 
@@ -79,6 +79,17 @@ The phone-era measurements show why TWT matters. Those chips held a 200 ms power
 
 **Phone reference (real-world, to verify before any page use).** A current flagship phone has a battery of about 20 Wh and claims about 37–39 h of video playback (Apple iPhone 17 Pro Max class, per [MacRumors](https://www.macrumors.com/2025/09/09/iphone-17-battery-life-comparison/) and [Tom's Guide](https://www.tomsguide.com/phones/iphones/iphone-17-vs-iphone-air-vs-iphone-17-pro-battery-life-heres-how-they-compare)). That is about **0.53 W** average system power. A laptop with a 70 Wh battery matches 38 h at about **1.84 W** of system power.
 
+**Headline hours per use (round 4d), with the Display tile's own panel figures** (Display PR 624, 16" panel: office at 200 nits, 4K 0.47 W; video at 24 fps and 300 nits, 8K 0.43 W, used for the 4K panel since no 4K video figure is given; 14" about 20% lower). Same 70 Wh battery, 90% conversion, 0.1 W rest of platform and 0.3 W camera in calls (all `A`):
+
+| Use | Chip | Panel (16") | System power, 16" / 14" | **Runtime, 16" / 14"** | vs phone (~38 h) |
+|---|---|---|---|---|---|
+| Browse | 73 mW | 0.47 W | 0.71 / 0.61 W | **98 h / 115 h** | 2.6× / 3.0× |
+| 4K video | 209 mW | 0.43 W | 0.82 / 0.73 W | **85 h / 97 h** | 2.2× / 2.5× |
+| 4K video, Kache ring | 188 mW | 0.43 W | 0.80 / 0.70 W | **88 h / 100 h** | 2.3× / 2.6× |
+| Video call | 315 mW | 0.47 W | 1.32 / 1.21 W | **53 h / 58 h** | 1.4× / 1.5× |
+
+Panel figures `Display PR 624 · C` (the coordinator assigned Display as owner). The table below keeps the round 4 panel sensitivity.
+
 **Laptop runtime, 70 Wh battery (A), 90% conversion (A), 0.1 W for the rest of the platform (A), and 0.3 W for the camera module in calls (A).** Hours at panel power of 0.5 / 1.0 / 2.0 W:
 
 | Use | Chip | 0.5 W panel | 1.0 W panel | 2.0 W panel |
@@ -89,13 +100,13 @@ The phone-era measurements show why TWT matters. Those chips held a 200 ms power
 | Video call | 315 mW | 52 h | 37 h | 23 h |
 
 **Read:**
-- With a panel at about 1 W or less, the headline holds for browsing and video: 48–54 h against the phone's about 38 h. Calls come to about 37 h, level with it.
-- **The panel decides the headline, not the chip.** After the CPU and radio reconciliations the chip is about 5–16% of system power. The coordinator has asked Display to own the panel figure. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. No V2 doc gives a laptop panel power figure yet. That is the number the headline now depends on.
+- **The headline holds, with room.** On the Display tile's own panel figures, a 16" laptop gets about 98 h of browsing, 85 h of 4K video and 53 h of video calls, against about 38 h of video on a flagship phone. That is 1.4–2.6× the phone, and 1.5–3.0× on 14". Narrow mode (0.27–0.41 W, Display PR 624) adds more.
+- **The panel is still the largest item**, at 0.43–0.47 W, against a chip of 0.07–0.32 W. The camera module is next in calls. The panel now comes in under half the 1 W the round 4 check assumed, so the earlier 1 W rows were pessimistic. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. No V2 doc gives a laptop panel power figure yet. That is the number the headline now depends on.
 - The camera module (sensor, about 3–8 nJ/px per the IPU round 3 anchors) sits outside the chip and costs about as much as the whole chip in a call.
 
 ## 3. Open
 
-1. Laptop panel power at typical brightness: the deciding figure. The coordinator has asked the Display tile to own it.
+1. Panel power: Display now owns it (PR 624). Still open: a 4K-panel video figure (8K is used as a stand-in) and panel power at higher brightness.
 2. Arctic Wolf duty per use (10% browse, 8% video, 40% call here). These are estimates. The 0.15 W per running core is the PR 399 target.
 3. Wi-Fi: E_wake per TWT service period (20 µJ assumed) and RX energy per bit. These need Killer S1 figures. The model is in section 1a.
 4. Whether calls should encode on MFX (QuickSync Low-Power) instead of BionzXR. V1 gives encode to BionzXR, so this is only a question.

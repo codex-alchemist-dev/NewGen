@@ -1,6 +1,6 @@
 # Eventide families: idle ledger and the ≤0.1 W stretch (round 3, PROPOSED)
 
-Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here.
+Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here.
 
 ## How to read the tags
 
@@ -42,25 +42,25 @@ Idle means a static desktop with the Display at 0 Hz, no 3D work, no camera, and
 | **IPU** (camera closed) | V1 lists 0.3 W standby. Here it is counted as a cut tile (about 1 mW). | Camera start is sensor-bound (ms-class) | `V1` + `this doc · A`. Note: V1's 0.3 W alone would use 30% of the 1 W budget |
 | **Kache hot tier** (SRAM on 04A) | Left at the 0.45 V park rail: 8.8 mW (12 GB) and 12 mW (16 GB) at 40 °C; 357 / 476 mW at 85 °C. HWTD ladder step 1 (option A, 0.30 V + back gate): 0.22 / 0.29 mW at 40 °C, 13 / 18 mW at 85 °C. Step 2 (A + B, 64 MB kept): 0.01 mW at 40 °C, 0.34 / 0.38 mW at 85 °C | Step 1 exit under 1 µs; a moved line costs IGZO latency (about 10–14 ns) once | `Kache RETENTION r2 · C` (ladder accepted by the coordinator; figures proposed, 04A-cell rate, replaces the Druid-rate line) |
 | **Kache IGZO tiers** (06E 2T0C gain cell) | Refresh hold about 0.08 nW/MB at 25 °C and about 8 nW/MB at 85 °C. Microwatts even at 16 GB | Tier access about 10–14 ns | retention >10³ s `Kache README · F` (node decision); refresh energy 10 fJ/bit and 10 s at 85 °C `this doc · A` (retention above 85 °C is an open gate) |
-| **ZAM** (Z6 retention bins + Z7 used-page refresh + periphery floor) | Base floor (5 mW/stack): Core 500 C3 / C9 10.6 mW; Core Ultra U3 11.3, U7 21.3, U9 31.3 mW; Xeon X7 35.0, X9 45.0 mW at ≤45 °C. At 85 °C: 11.3 / 12.5 / 22.5 / 32.5 / 40.1 / 50.1 mW. Rated floor (2.5 mW/stack): 5.6 / 6.3 / 11.3 / 16.3 / 20.0 / 25.0 mW. Stretch floor (0.81 mW/stack): 2.2 / 2.9 / 4.5 / 6.1 / 9.9 / 11.5 mW | External path wake ≤1.5 µs | `ZAM r3 §1.6 · C` (round 3 accepted by the coordinator); floors `ZAM r4 §4 · U`. **Round 6 (≤45 °C, corrected refresh basis, 24 h patrol scrub):** base floor C 9.9, U3 10.0, U7 19.8, U9 29.6, X7 30.1, X9 39.9 mW; stretch C 1.7, U3 1.8, U7 3.4, U9 5.0, X7 5.6, X9 7.3 mW `ZAM r6 · U`. The 85 °C figures stay at round 3/4 values plus hot scrub (X9 +0.35 mW), which is conservative |
+| **ZAM** (Z6 retention bins + Z7 used-page refresh + periphery floor) | Base floor (5 mW/stack): Core 500 C3 / C9 10.6 mW; Core Ultra U3 11.3, U7 21.3, U9 31.3 mW; Xeon X7 35.0, X9 45.0 mW at ≤45 °C. At 85 °C: 11.3 / 12.5 / 22.5 / 32.5 / 40.1 / 50.1 mW. Rated floor (2.5 mW/stack): 5.6 / 6.3 / 11.3 / 16.3 / 20.0 / 25.0 mW. Stretch floor (0.81 mW/stack): 2.2 / 2.9 / 4.5 / 6.1 / 9.9 / 11.5 mW | External path wake ≤1.5 µs | `ZAM r3 §1.6 · C` (round 3 accepted by the coordinator); floors `ZAM r4 §4 · U`. **Round 6 (≤45 °C, corrected refresh basis, 24 h patrol scrub):** base floor C 9.9, U3 10.0, U7 19.8, U9 29.6, X7 30.1, X9 39.9 mW; stretch C 1.7, U3 1.8, U7 3.4, U9 5.0, X7 5.6, X9 7.3 mW `ZAM r6 · U`. **Round 7 (85 °C, hot scrub included):** base C 11.8, U3 13.7, U7 23.5, U9 33.4, X7 45.1, X9 55.1 mW; rated 7.0 / 8.9 / 13.9 / 19.0 / 30.7 / 35.9 mW; stretch 3.6 / 5.5 / 7.2 / 8.8 / 20.5 / 22.3 mW `ZAM r7 §3.2 · U`. These assume 06E-M keeps its 10× retention margin at 85 °C (DEC16 §5, pending). Without it, stretch is 21–162 mW. 85 °C is the worst-case line; ≤45 °C is typical. |
 | Core i500 DDR6, Atom and Atom Ultra LPDDR6X | Self-refresh is device-side, on the board. It is not chip idle. | Controller wake ≤1.5 µs (ZAM P1 external path) | `ZAM r2 P1 · U` |
 
 ### Ledger totals with today's tile figures
 
 | Family (top part) | Idle at 40 °C | Idle at 85 °C | Biggest items |
 |---|---|---|---|
-| Core 500 (C9) | 112 mW | 464 mW | Kache 357 at 85 °C (park rail), I/O 40, Killer 25, PSM 15 |
+| Core 500 (C9) | 112 mW | 465 mW | Kache 357 at 85 °C (park rail), I/O 40, Killer 25, PSM 15 |
 | Core i500 (I9) | 102 mW | 453 mW | Kache 357 at 85 °C, I/O 40, Killer 25 |
-| Core Ultra 500 (U7) | 124 mW | 480 mW | Kache 357 at 85 °C, I/O 40, Killer 25 |
-| Core Ultra 500 (U9) | 134 mW | 490 mW | Kache 357 at 85 °C, I/O 40, ZAM 29.6 |
-| Core Xeon 500 (X7) | 137 mW | 501 mW | Kache 357 at 85 °C, I/O 40, ZAM 30.1 |
-| Core Xeon 500 (X9) | 184 mW | 667 mW | Kache 476 at 85 °C, Killer 50, ZAM 39.9, I/O 40 |
+| Core Ultra 500 (U7) | 124 mW | 481 mW | Kache 357 at 85 °C, I/O 40, Killer 25 |
+| Core Ultra 500 (U9) | 134 mW | 491 mW | Kache 357 at 85 °C, I/O 40, ZAM 29.6 |
+| Core Xeon 500 (X7) | 137 mW | 506 mW | Kache 357 at 85 °C, I/O 40, ZAM 30.1 |
+| Core Xeon 500 (X9) | 184 mW | 672 mW | Kache 476 at 85 °C, Killer 50, ZAM 39.9, I/O 40 |
 | Atom 500 (A9) | 63 mW | 66 mW | Killer 25, PSM 15 |
 | Atom Ultra 500 (P9 DX) | 94 mW | 97 mW | Killer 50, PSM 15 |
 
 `[this doc · A]`, built from the tagged rows above, with ZAM at the 5 mW/stack base floor. Assumptions: four TB6 ports on every laptop and Xeon part, and one port on Atom parts (the I/O notes give no Atom port count). SONAR is counted once per Killer chip.
 
-**Read:** every family is below the 1 W rule even with Kache left at the 0.45 V park rail, which no HWTD ladder step uses. X9 at 85 °C is the closest at 667 mW, and 476 mW of that is Kache. The accepted ladder (step 1) takes X9 to about 210 mW at 85 °C on these unshrunk lines.
+**Read:** every family is below the 1 W rule even with Kache left at the 0.45 V park rail, which no HWTD ladder step uses. X9 at 85 °C is the closest at 672 mW, and 476 mW of that is Kache. The accepted ladder (step 1) takes X9 to about 210 mW at 85 °C on these unshrunk lines.
 
 ## 2. Stretch target: ≤0.1 W at Display 0 Hz (PROPOSED)
 
@@ -86,30 +86,30 @@ Blocks that stay as they are: LPNPU Sentinel (about 22 µW, already shrunk in th
 
 | Family (top part) | Stretch at 40 °C | Stretch at 85 °C | At 85 °C on the rated ZAM floor (2.5 mW/stack) | Meets ≤0.1 W? |
 |---|---|---|---|---|
-| Core 500 (C9) | 24 mW | 26 mW | 29 mW | yes |
+| Core 500 (C9) | 24 mW | 26 mW | 30 mW | yes |
 | Core i500 (I9) | 19 mW | 20 mW | 20 mW (no ZAM) | yes |
-| Core Ultra 500 (U7) | 26 mW | 29 mW | 36 mW | yes |
-| Core Ultra 500 (U9) | 28 mW | 31 mW | 41 mW | yes |
-| Core Xeon 500 (X7) | 29 mW | 39 mW | 49 mW | yes |
-| Core Xeon 500 (X9) | 43 mW | 53 mW | 67 mW | yes, with 47 mW to spare |
+| Core Ultra 500 (U7) | 26 mW | 30 mW | 37 mW | yes |
+| Core Ultra 500 (U9) | 28 mW | 32 mW | 42 mW | yes |
+| Core Xeon 500 (X7) | 29 mW | 44 mW | 54 mW | yes |
+| Core Xeon 500 (X9) | 43 mW | 59 mW | 72 mW | yes, with 41 mW to spare |
 | Atom 500 (A9) | 22 mW | 22 mW | 22 mW (no ZAM) | yes |
 | Atom Ultra 500 (P9 DX) | 34 mW | 35 mW | 35 mW (no ZAM) | yes |
 
 `[this doc · A]`
 
 **Read:**
-- With ZAM's stretch floor (0.81 mW/stack, ZAM r4) and the 0.26 mW 2D Kanvas retained part (2DKR r13), every family clears ≤0.1 W with room, even at 85 °C. X9 is the tightest at 53 mW (round 3d: Kache retention A + B, the LPNPU Sentinel at about 22–60 µW, and the HWTD root at 0.11–0.26 mW from TD r4).
-- On the rated ZAM floor (2.5 mW/stack), X9 is about 66 mW at 85 °C and still clears.
+- With ZAM's stretch floor (0.81 mW/stack, ZAM r4) and the 0.26 mW 2D Kanvas retained part (2DKR r13), every family clears ≤0.1 W with room, even at 85 °C. X9 is the tightest at 59 mW at 85 °C with ZAM round 7 (round 3d: Kache retention A + B, the LPNPU Sentinel at about 22–60 µW, and the HWTD root at 0.11–0.26 mW from TD r4).
+- On the rated ZAM floor (2.5 mW/stack), X9 is about 72 mW at 85 °C and still clears.
 - The largest items left are the Killer S1 radios (8 mW per chip), PSM (6 mW) and the SONAR front end (4 mW per chip), all radio or security domains. Two Killer chips make X9 and Atom Ultra DX the heaviest on radios. The LPNPU is now a rounding error: about 22 µW.
-- Round 3's first version had X9 at 91–98 mW. Five tile rounds since then (2D Kanvas r13, ZAM r4, Kache retention, LPNPU Sentinel, Thread Director r4) bring it to about 53 mW, roughly 45 mW lower.
+- Round 3's first version had X9 at 91–98 mW. Five tile rounds since then (2D Kanvas r13, ZAM r4, Kache retention, LPNPU Sentinel, Thread Director r4) bring it to about 59 mW at 85 °C with ZAM round 7's hot figures, roughly 40 mW lower.
 
 ### X9 at 85 °C, itemised (round 3e)
 
-The stretch totals above assume Kache at ladder step 2 (A + B). At ≤45 °C the same X9 stretch is 43.3 mW, with ZAM at round 6's 7.3 mW. During the first ~1.8 s of an idle at 85 °C, Kache sits at step 1 (A).
+The stretch totals above assume Kache at ladder step 2 (A + B). At ≤45 °C the same X9 stretch is 43.3 mW, with ZAM at round 6's 7.3 mW. If 06E-M lost its 10× margin at 85 °C, ZAM would be 162 mW and X9 would come to about 198 mW at step 2. That would miss the ≤0.1 W stretch, but it stays far inside the 1 W rule. During the first ~1.8 s of an idle at 85 °C, Kache sits at step 1 (A).
 
 | Part | Stretch, Kache step 2 | Stretch, Kache step 1 (first ~1.8 s) | Source · check |
 |---|---|---|---|
-| ZAM, 8 stacks (stretch floor 0.81 mW/stack + 85 °C refresh + hot scrub 0.35) | 16.9 | 16.9 | `ZAM r3/r4 · C/U` |
+| ZAM, 8 stacks (stretch floor + 85 °C refresh + hot scrub, ZAM round 7 §3.2) | 22.3 | 22.3 | `ZAM r7 · U` (assumes 06E-M keeps its 10× margin at 85 °C; without it, 162 mW) |
 | Killer S1 ×2 (Wi-Fi TWT + BLE) | 16.0 | 16.0 | `this doc · A` |
 | SONAR front end ×2 | 8.0 | 8.0 | `this doc · A` |
 | PSM (CSME at the 0.2 V floor) | 6.0 | 6.0 | `this doc · A` |
@@ -122,12 +122,12 @@ The stretch totals above assume Kache at ladder step 2 (A + B). At ≤45 °C the
 | GNA wake-word path | 0.10 | 0.10 | `GNA P3 · U` |
 | LPNPU Sentinel | 0.06 | 0.06 | `LPNPU SENTINEL · U` |
 | Display timing core (Deep) | 0.01 | 0.01 | `Display D11 · U` |
-| **Total** | **53.4 mW** | **71.0 mW** | |
+| **Total** | **58.8 mW** | **76.4 mW** | |
 
-**Reconciling the ~220 mW figure.** The 223 mW in Kache RETENTION §4 is a different sum, not a different Kache state. It puts Kache at step 2 (0.38 mW, the same as the 53 mW column), but keeps every other block at the *unshrunk* round 3 "now" values: I/O 40, Killer 50, SONAR 30, PSM 15, LPNPU 5, ZAM 50.1 at the base floor, and HWTD at the old 3 mW estimate. The ~170 mW gap is all non-Kache. In order: I/O 39, Killer 34, SONAR 22, ZAM 33.2 (floor 5 → 0.81, plus hot scrub), PSM 9, plus cut-tile residuals, LPNPU and HWTD.
+**Reconciling the ~220 mW figure.** The 223 mW in Kache RETENTION §4 is a different sum, not a different Kache state. It puts Kache at step 2 (0.38 mW, the same as the 53 mW column), but keeps every other block at the *unshrunk* round 3 "now" values: I/O 40, Killer 50, SONAR 30, PSM 15, LPNPU 5, ZAM 50.1 at the base floor, and HWTD at the old 3 mW estimate. The ~170 mW gap is all non-Kache. In order: I/O 39, Killer 34, SONAR 22, ZAM 32.8 (base → stretch floor at 85 °C, ZAM r7), PSM 9, plus cut-tile residuals, LPNPU and HWTD.
 
-- Ledger "now" at 85 °C, with Kache at each state: park rail 667 mW, step 1 about 210 mW, step 2 about 192 mW.
-- Stretch at 85 °C: step 1 about 71 mW, step 2 about 53 mW. Both clear ≤0.1 W. Kache never needs a full power-cut: the data stays in Kache SRAM or IGZO at every step.
+- Ledger "now" at 85 °C, with Kache at each state: park rail 672 mW, step 1 about 214 mW, step 2 about 197 mW.
+- Stretch at 85 °C: step 1 about 76 mW, step 2 about 59 mW. Both clear ≤0.1 W. Kache never needs a full power-cut: the data stays in Kache SRAM or IGZO at every step.
 
 ## 3. Retention options (µW and µs), per MB
 

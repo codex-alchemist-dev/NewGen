@@ -40,7 +40,7 @@ Borrowed from the kept XMX5 "paged FP4 KV" item, so the HNPU and GPU share one K
 
 V1: Kache Kore is "over 4,000 MB ... shared across CPU, GPU, and NPU simultaneously". An 8B INT2 model (2.0 GB) fits in half of it; 8B INT4 (4.0 GB) fills it.
 - Proposed HNPU-to-Kache port: **4 TB/s**. Kache V2 bandwidth is still unset (aim 60–100 TB/s in memory notes), so 4 TB/s is a small slice.
-- Result: **8B INT2 at about 2,000 tok/s**, 8B INT4 at about 1,000 tok/s (table above).
+- Result: **8B INT2 at about 2,000 tok/s**, 8B INT4 at about 1,000 tok/s (table above). Bandwidth cost and pinning rules: ROUND3-REVIEW.md §1.
 - Energy: assuming about 0.2 pJ/bit for the SRAM hot tier plus the FOveros 2.0 link, about **6 mJ per token**, roughly 9× less than from ZAM. The 0.2 pJ/bit is an assumption for the coordinator to set.
 - HWTD decides what lives in Kache. The HNPU only asks.
 
@@ -52,7 +52,7 @@ V1: Kache Kore is "over 4,000 MB ... shared across CPU, GPU, and NPU simultaneou
 | Activations | Zero-skip on activations | about 1.67× at 40% zeros | Imported from V1 XMX5 activation-sparsity skipping |
 | Decode | Training-free activation sparsity (skips weight columns, so fewer bytes are read) | about 1.5× decode speed at 40–50% sparsity | TEAL (2024) reports 1.53–1.8× decode |
 
-Headline proposal: **256 TOPS dense, up to about 850 effective TOPS** (256 × 2 × 1.67) on pruned, sparse-activation models. Llama 3.1 8B INT4 decode with decode-time sparsity: **about 375 tok/s** at the 1 TB/s port.
+Headline proposal (revised in ROUND3-REVIEW.md §2): **256 TOPS dense, 512 effective TOPS** with 2:4 sparsity. The earlier "about 850" is withdrawn: activation sparsity speeds decode by reading fewer weights, not by adding compute TOPS. Llama 3.1 8B INT4 decode with decode-time sparsity: **about 375 tok/s** at the 1 TB/s port.
 
 ## 5. Self-speculative decoding
 
@@ -61,7 +61,7 @@ Draft heads on the HNPU itself (EAGLE- and Medusa-style), verified in one weight
 - Speculation and decode sparsity do not fully stack. The combined figure is not claimed.
 - Uses spare compute (decode uses under 2% of the array), so it costs no new silicon.
 
-## 6. Efficiency curve on the 04A Vmin ladder
+## 6. Efficiency curve on the 04A Vmin ladder (clock model replaced in ROUND3-REVIEW.md §4; TOPS/W unchanged)
 
 Model: dynamic energy scales with V², clock with (V − Vt), LVT Vt about 0.15 V (04A ELECTRICAL.md), anchored at V1's 256 TOPS at about 7 W. The nominal 0.45 V is an assumption; V1 gives no HNPU voltage. Leakage is not included.
 

@@ -365,3 +365,78 @@ print("block-max sideband: 32,768 x 16b = %.0f KB per full plane" % (32768*2/102
 print("pulse 25%% at 4,000 nit average needs %d nit instantaneous (tandem above 10K, V1)" % (4000*4))
 upd10 = cnt*8*2*SRAM*10
 print("counters at 10 Hz accumulation (hint engine averages each zone over 100 ms): %.2f uW -> %.1f J/yr" % (upd10*1e6, upd10*on_s))
+
+# =====================================================================
+# Round 8: external panels (third-party DP/HDMI monitors), HWTD power
+# curve, Quick Scan degradation. PROPOSED. PHY and DRAM pJ/bit are estimates.
+# =====================================================================
+print("\n=== ROUND 8 ===")
+for hz in (144, 240, 360, 480, 540):
+    s = 1/hz
+    print("monitor max %3d Hz: Quick Scan %.2f ms ; saved vs classic at 60 fps %.1f ms, at 120 fps %.1f ms"
+          % (hz, s*1e3, (1/60-s)*1e3, max(0, (1/120-s))*1e3))
+# DP link configs: payload Gbps per lane (HBR3 8b/10b, UHBR 128b/132b)
+DP = [("HBR3", 6.48), ("UHBR10", 9.67), ("UHBR13.5", 13.06), ("UHBR20", 19.34)]
+LINE = {"HBR3": 8.1, "UHBR10": 10, "UHBR13.5": 13.5, "UHBR20": 20}
+PHY = 3e-12
+def fit(gbps):
+    best = None
+    for name, p in DP:
+        for lanes in (1, 2, 4):
+            if p*lanes >= gbps:
+                line = LINE[name]*lanes
+                if best is None or line < best[2]:
+                    best = (name, lanes, line)
+    return best
+for name, w, h, hz in (("4K60", 3840, 2160, 60), ("4K144", 3840, 2160, 144), ("4K240", 3840, 2160, 240),
+                       ("5K120", 5120, 2880, 120), ("8K60", 7680, 4320, 60), ("8K240", 7680, 4320, 240)):
+    raw = w*h*hz*30*1.03/1e9          # ~3% blanking with reduced-blanking timing (estimate)
+    dsc = w*h*hz*8*1.03/1e9
+    fr, fd = fit(raw), fit(dsc)
+    def s(f): return "none" if f is None else "%s x%d (%.0f Gbps line, PHY %.0f mW)" % (f[0], f[1], f[2], f[2]*1e9*PHY*1e3)
+    print("%-6s raw %.1f Gbps -> %s ; DSC 8bpp %.1f Gbps -> %s" % (name, raw, s(fr), dsc, s(fd)))
+DRAM = 5e-12
+for name, w, h in (("4K", 3840, 2160), ("8K", 7680, 4320)):
+    for hz in (48, 60):
+        r30 = w*h*30*hz*DRAM; r8 = w*h*8*hz*DRAM
+        print("static %s re-scan at %d Hz: memory read 30-bit %.0f mW, DSC-stored 8 bpp %.0f mW" % (name, hz, r30*1e3, r8*1e3))
+print("DSC-stored last frame: 4K %.1f MB, 8K %.1f MB" % (3840*2160*8/8/1e6, 7680*4320*8/8/1e6))
+
+# --- Laptop XCD-LED panel power (coordinator priority ask, round 8) ---
+# Model: P = light + refresh + electronics. All efficiency figures are estimates.
+print("\n--- laptop panel power ---")
+chain = {"blue GaN WPE": 0.55, "QD conversion (QY x Stokes)": 0.80, "backlight to QD apertures": 0.70,
+         "MEMS shutter open aperture": 0.60, "cover glass": 0.96, "LED driver": 0.90}
+eta_opt = 1.0
+for k, v in chain.items(): eta_opt *= v
+LER = 300.0                      # lm per optical W, narrow RGB primaries at D65 (estimate)
+eta = eta_opt*LER
+print("chain %.3f -> %.0f lm/W ; LCD reference ~20 lm/W (polariser + colour filter)" % (eta_opt, eta))
+GAIN = 1.5                       # MLA forward gain vs Lambertian, wide mode (estimate)
+def area(diag_in):
+    d = diag_in*0.0254; return (d*16/math.hypot(16,10))*(d*10/math.hypot(16,10))
+def light(diag, nits, apl, z, r=0.0, gain=GAIN, e=eta):
+    f = apl + (z-apl)*(1-r)
+    return math.pi*nits*area(diag)*f/gain/e
+RES = {"16K 15360x9600": 15360*9600, "8K 7680x4800": 7680*4800, "4K 3840x2400": 3840*2400}
+def refresh(px, hz_eq, ew): return px*6*hz_eq*ew
+cases = [("office, light docs", 200, 0.40, 0.90, 3.0, 1),
+         ("office, dark mode", 200, 0.20, 0.70, 3.0, 1),
+         ("video full screen 24 fps", 300, 0.25, 0.45, 24.0, 4),
+         ("static (0 Hz)", 200, 0.40, 0.90, 0.0, 1)]
+for diag in (16, 14):
+    print("%d in: area %.4f m2 ; full white 300 nit light %.2f W" % (diag, area(diag), light(diag, 300, 1, 1)))
+    for res, px in RES.items():
+        for name, nits, apl, z, hz, nrw in cases:
+            base = light(diag, nits, apl, z) + refresh(px, hz, 50e-12) + 0.10
+            # routes: recycling r=0.5, 15 pJ low-swing + charge share, native-res write (4K source), AM zone drive 30 mW + Meridian 20 mW
+            nrw_f = 1 if px <= RES["4K 3840x2400"] else (nrw if res.startswith("16K") else min(nrw, 2))
+            rt = light(diag, nits, apl, z, r=0.5) + refresh(px, hz, 15e-12)/nrw_f + 0.05
+            print("  %-15s %-26s base %.2f W (light %.2f, refresh %.3f) ; routes %.2f W ; + narrow mode gain 2: %.2f W"
+                  % (res, name, base, light(diag, nits, apl, z), refresh(px, hz, 50e-12), rt,
+                     rt - light(diag, nits, apl, z, r=0.5) + light(diag, nits, apl, z, r=0.5, gain=2.0)))
+px16 = RES["16K 15360x9600"]
+print("16K full-screen refresh at 1200 Hz: %.1f W at 50 pJ, %.1f W at 15 pJ, %.2f W at round-2's 1 pJ"
+      % (refresh(px16, 1200, 50e-12), refresh(px16, 1200, 15e-12), refresh(px16, 1200, 1e-12)))
+print("FRC at 250 kHz, 10%% of subpixels toggling, 15 pJ: %.0f W (so FRC stays off for SDR)" % (px16*6*0.1*250e3*15e-12))
+print("discrete LED driver quiescent 16,384 channels x 20 uW = %.0f mW" % (16384*20e-6*1e3))

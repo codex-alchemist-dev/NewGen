@@ -16,7 +16,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Whole-SoRT power, V1 reference scene | 118 mW | **4.6 mW** (Core 500); 9.9 mW (Atom) | 8 |
 | Energy per ray-path | 51 nJ | **~1.6 nJ** (scaled 76× → 125×) | 8 |
 | SoRT peak per die | 210 mW TE | **346 mW** (TE + DU + BDU + IRA) | SoRT r2 |
-| Whole audio chain, reference scene | — | **≈46 mW** (SoRT + Klangkerne) | 3 |
+| Whole audio chain, reference scene | — | **≈46 mW** (SoRT + Klangkerne); Klangkerne joint table 42–48 mW, 49–55 with S7 late paths (+6.8) | 3, 8 |
 | Per-tier SoRT power, 6,144 / 24,576 / 100k paths | — | **6.0 / 19 / 75 mW** (Kache tiers, round 5 76× basis; lower at 125×); Atom ×1.8 | 5 |
 | X9 inter-die IR merge, 16 listeners | — | **2.95 GB/s, 1.2 mW** | 4 |
 | Dispatch imbalance (static hash) | — | **0.8–3.1%** (2σ) | 4 |
@@ -32,8 +32,8 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 | Deterministic Race (Tier-Invariant) | — | **4.4 ms** to ~221k paths (K = 1); 5.7 ms at 340k (K = 2) | 4–8 |
 | Head turn to ear, wired, 8 kHz IMU (Klangkerne R6) | 6.4 ms | **≈1.3 ms physical, ≈0 perceived** | 3 |
 | Head turn, Wi-Fi headset | — | **4–6 ms** physical | 3 |
-| Head turn with per-sample Hallraum (ask) | — | **≈0.6 ms** | 3 |
-| Blocking stage | — | **Hallraum output, 0.95 ms** | 3 |
+| Head turn, wired, Stream profile (per-sample Hallraum, Klangkerne R8) | — | **≈0.36 ms** physical (≈0.53 ms with 8-tap look-ahead); Klangkerne analog out only | 8 |
+| Blocking stage | — | **Hallraum output, 0.95 ms** in the default and low-latency profiles; removed in the Stream profile | 3, 8 |
 
 ## Sonoral: precision and reach
 

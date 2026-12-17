@@ -153,6 +153,20 @@ Only the ideal coupling case reaches the 0.3 V cap, and only just. With realisti
 - The back gate alone cannot cover the full cold swing at realistic quantum capacitance (see the table above). The higher ladder rung carries the rest of the cold-start margin. C_q stays open.
 
 
+## Fine-grain steps: micro-voltage, micro-current, fine clock (decided, post-lock)
+
+Francis's card pick (Dec 16 2026, 21:06 PH, post-lock addition), applied to 04A and 06E. The motivation: finer steps give the scheduler more operating points to snap to at any moment. Three parts:
+
+1. **Voltage steps, about 1–2 mV**, on the per-island on-package regulators (roster item 41). At the 0.25 V floor, 1–2 mV is about 0.4–0.8% of the supply (computed).
+2. **Current budgets, about 10 mA per island**, allotted by Hardware Thread Director. This is a power-budget grain, separate from the voltage grain.
+3. **Clock steps, about 1 MHz**, from a fractional-N digital PLL, with glitch-free, zero-stall switching. The coordinator's reference point is Lunar Lake's 16.67 MHz step; that comparison is taken from the coordinator's note and was not read here. At a 3 GHz-class clock, 1 MHz is about 0.03% (computed).
+
+**Where the win lands on 04A.** Turbo. Watts saved at finer steps become clock under power limits, so the gain shows up as sustained or burst frequency inside the same envelope. The gain is not quantified here.
+
+**Cost.** Regulator control logic and the PLL control. Nothing is added to the compute path, so the cost is on the control side only. The cost has not been sized in area or power.
+
+**Open.** Settling time of the regulator at 1–2 mV steps, PLL lock time for 1 MHz steps, and the 10 mA budget's accuracy under the ageing monitors: none are measured.
+
 ## Open items
 
 - Measured Vt and α for a 3-sheet 2D stack: not in docs.

@@ -35,7 +35,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 
 ## K1. Klang Cores: the DSP grid as scalable audio cores
 - **What.** V1's "mixer/DSP grid" becomes an array of identical audio DSP cores (wide-SIMD, VLIW, 24/32-bit fixed point plus FP32), each with its own small local memory, power gate and clock. HWTD places every audio stream, effect chain, Atmos/DTS:X render and Tiefton bank on cores as jobs, gates idle cores, and adds cores to a job when a mix grows. The fixed-function engines (K4 convolution, Tiefton biquads, FIR inversion) are also built as repeatable units that HWTD schedules the same way.
-- **V1 check.** V1 names a "mixer/DSP grid" and "FDN and convolution engines" but gives no core count, no structure and no tier scaling; the Klangkerne SKU section is identical on every SKU. New.
+- **V1 check.** V1 names a "mixer/DSP grid" and "FDN and convolution engines" but gives no core count, no structure and no tier scaling; the Klangkerne SKU section is identical on every SKU. HWTD scheduling each unit independently, with any unit running its own work whenever the OS needs it, is V1 behaviour since day 1 (Francis, Dec 17); K1 does not claim that as new. New here is only the grid's inner structure as identical cores.
 - **Why.** "Scalability through cores": audio load ranges from one notification sound to hundreds of objects, studio chains and several zones. A core array lets HWTD wake exactly as much DSP as the moment needs.
 - **Precedent.** Intel's own audio DSP block (Smart Sound / ACE, Xtensa-based DSP cores running the open SOF firmware); Cadence HiFi 5 audio DSP; Qualcomm Hexagon ADSP; Sony PS5 Tempest Engine (a modified GPU compute unit dedicated to 3D audio).
 - **Cost.** Estimate 0.3–0.5 mm² per core on 14A-E including local memory; 8 cores ≈ 3–4 mm² of the 18 mm² die. One die design for all SKUs; tier differences come from how many cores HWTD wakes, not from fused-off silicon (count is Q9).
@@ -43,7 +43,7 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 
 ## K2. Deadline scheduling for audio in HWTD
 - **What.** Every audio stream carries its own deadline (its block period). HWTD runs earliest-deadline-first across the Klang Cores and sets each core's clock and voltage so its job finishes just before the deadline, then gates it until the next block. A miss is treated as a fault (V1: "a miss is an audible glitch").
-- **V1 check.** V1 states the 2.67 ms SoRT block deadline and "nothing wakes unless it is addressed", but not how the base die schedules many streams with different block sizes. New.
+- **V1 check.** V1 states the 2.67 ms SoRT block deadline and "nothing wakes unless it is addressed". HWTD scheduling every unit independently is V1 behaviour since day 1 (Francis, Dec 17), not new. K2 adds only detail: the deadline-first policy HWTD uses for audio jobs with different block sizes.
 - **Precedent.** Linux SCHED_DEADLINE (EDF); PipeWire's graph scheduling by quantum; deadline-driven DVFS in phone audio DSPs.
 - **Cost.** HWTD logic only. Fine clock and voltage steps need Q7 (micro-steps on 14A-E).
 - **Must come true.** Per-job cycle estimates good enough that the guard band stays small.

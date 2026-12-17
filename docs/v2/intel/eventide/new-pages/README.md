@@ -19,7 +19,7 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 | 2 | Intel gaming features, V2 additions | New feature page | Builds on kept Elementalist V2 items; V1 XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 / XeLL Pro+ are V1 and are not re-pitched |
 | 3 | Efficiency: phone battery life in a laptop | New story page | Built from the Lunar ledger and kept 06E node figures |
 | 4 | Display refresh on demand | New feature page | Coordinates with the Display tile V2 thread; uses the kept display-tile XeLL scheduler |
-| 5 | Accelerator tile (QAT, DSA, IAA, DLB home) | New tile | DSA is decided for every SKU (Francis, Dec 16) |
+| 5 | Accelerator tile page (QAT, DSA, IAA, DLB; V1 technologies) | Tile page for V1 technologies | DSA is decided for every SKU (Francis, PR 396) |
 | 6 | Platform sensor hub (LP Island) | New tile | Extends kept Island Sense Mesh and kept ageing monitors |
 | 7 | Hardware memory tagging | New ISA feature | Shares ECC bits with kept ECC and scrub on memories (open question) |
 | 8 | LLM context engine | New Kache Kore peripheral | Uses kept IGZO gain-cell Kache tiers; figures corrected (see 8) |
@@ -30,10 +30,10 @@ Figures marked **to size** have no sourced number yet. Figures marked **preceden
 
 ## Open questions for the coordinator (round 1)
 
-1. Gaming pages: `gaming-extras.md` puts the GPU L3 at 512 MB. Kept decisions put the CPU L3 at 24 MB per compute tile (96 MB on X9). These are different caches, but the GPU capacity should be stated once. Which number is the GPU L3?
-2. Memory tagging: research gives both a 3.1% carve-out (62.5 GB of tags at 2 TB) and "~10% capacity" when tags share ECC bits (research item Q17). Which one holds once kept chipkill ECC is counted?
+1. Resolved (coordinator): V1 Elementalist gives the GPU-side cache as Kache Kore's 4 GB. `gaming-extras.md` says 512 MB, which V1 does not state. Pitch 2 cites the V1 figure and flags the 512 MB for reconciliation.
+2. Resolved (coordinator): memory tagging shows both figures, with the ECC-shared option as the default.
 3. LLM context engine: the earlier figure of 289 to 1,240 tok/s (research C1) is superseded by round 18: 2.05× against the kept XMX5 paged FP4 KV path (732 to 1,500 tok/s, 8B at 128k). Full-KV-in-Kache only wins if Kache reaches about 24 TB/s, and no V1 page gives a Kache bandwidth. Pitch 8 is written on the corrected figure.
-4. Efficiency page: the 5 W platform figure comes from the Lunar ledger. Should the page state it as a platform goal, or stay with the ledger ratio (2.8 to 4.3×)?
+4. Resolved (coordinator): state both. The 5 W all-office-work figure is Francis's target; the 2.8 to 4.3× ledger is the current figure, and the low end is still short.
 5. Xe-sync: the name is proposed here. It is not in V1 or in any V2 note. Francis to confirm the name before any page copy.
 
 Pitch documents: [PITCHES.md](PITCHES.md)

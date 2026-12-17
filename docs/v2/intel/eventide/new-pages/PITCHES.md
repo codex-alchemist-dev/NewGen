@@ -35,19 +35,19 @@ Each entry is content only. Status tags: **KEPT** = Francis decision or kept V2 
 
 **V2 technologies featured (KEPT unless marked)**
 - Gaussian splat engine: Gaussian mode in the raster processing elements, reusing the triangle datapath. Mixes captured splat scenes with meshes at full rate. Kept (Dec 15).
-- Hardware shading cache in the GPU cache: shaded results reused across frames until lighting or view terms change. Kept (Dec 15).
+- Hardware shading cache in the GPU-side cache (V1 Elementalist page: the E1080 uses the Kache Kore 4 GB bLLC as its cache): shaded results reused across frames until lighting or view terms change. Kept (Dec 15).
 - Late-warp engine and beam-raced slice warp on the display tile. Kept (Dec 15).
 - Direct input path to the display tile's warp unit. Kept (Dec 15).
 - Instant clock ramp and scan-order sliced rendering. PROPOSED.
 
 **New technologies, with figures**
 - Splat rasteriser: about 23× faster splat raster and about 24× energy efficiency, precedent GauRast (2025), for about 0.2% of SoC area. The Elementalist tile cost of the splat engine plus the shading cache is about +0.5 to 0.7% of tile area.
-- Shading cache: about 1.5 to 3× shading throughput on temporally coherent scenes. Scene-dependent, to size on real content.
+- Shading cache: about 1.5 to 3× shading throughput on temporally coherent scenes. Scene-dependent, to size on real content. Capacity: V1 gives the GPU-side cache as Kache Kore's 4 GB. The 512 MB figure in `gaming-extras.md` is not in V1 and is to reconcile before any copy.
 - Reprojection precedent: Reflex 2 frame warp, 56 ms to 14 ms in THE FINALS (precedent, from the Elementalist audit).
 
 **Sources.** Elementalist V2 `gaming-extras.md` (decided Dec 15: both kept); `api-feature-audit.md` §2, §7, §7b. Driver needs: splat primitive type and shading-cache invalidation hints (driver V2 notes).
 
-**Open question.** Cache capacity: see README, question 1.
+**Open question.** GPU cache capacity: V1 says 4 GB (Kache Kore). `gaming-extras.md` says 512 MB. See README, question 1.
 
 ---
 
@@ -98,12 +98,12 @@ Each entry is content only. Status tags: **KEPT** = Francis decision or kept V2 
 
 ## 5. Accelerator tile: QAT, DSA, IAA, DLB
 
-**What it is.** A tile for the data accelerators that V1 names on the Xeon 500 SKU pages but no tile page holds. V1 lists QAT, DSA, IAA and DLB on Xeon SKUs; ENQCMD ships on every UHP and DP core with no device to talk to on non-Xeon SKUs.
+**What it is.** A tile page for the accelerators V1 already names on the SKU pages: QAT, DSA, IAA and DLB. These are V1 technologies, not new ones. V1 lists them on Xeon SKUs, and no tile page holds them. ENQCMD ships on every UHP and DP core with no device to talk to on non-Xeon SKUs.
 
-**Why its own page.** It gives the named accelerators a physical home. Francis decided DSA is on every SKU (Dec 16), so the tile must serve all families, not only Xeon.
+**Why its own page.** It gives V1's accelerators a tile page. DSA was decided for every SKU (Francis, PR 396, Dec 17), so the tile serves all families, not only Xeon.
 
 **V2 technologies featured**
-- DSA on every SKU. KEPT (Francis, Dec 16; Venusmont V2 P6).
+- DSA on every SKU. KEPT (Francis, PR 396, Dec 17; Venusmont V2 P6).
 - DLB placed in the Thread Director tile (research item A5). PROPOSED.
 - Shares GDeflate, Zstd and LZ4 with the Elementalist V2 decompressor. KEPT.
 
@@ -146,9 +146,12 @@ Each entry is content only. Status tags: **KEPT** = Francis decision or kept V2 
 - Memory-controller tag check for every engine. PROPOSED.
 
 **New technologies, with figures**
-- Tag storage: about 62.5 GB of tags at 2 TB unified memory (3.1% carve-out), from research item B1.
+- Tag storage, shown both ways (round 1 ruling: ECC-shared tag option):
+  - Separate carve-out: about 62.5 GB of tags at 2 TB unified memory (3.1%), research item B1.
+  - Tags sharing the kept ECC bits: about 10% of capacity, research item Q17.
+  - The page states the shared figure as the default, with the carve-out as the alternative.
 - Precedent: x86 ChkTag announced October 2025 (Intel and AMD); Apple MIE ships on M5 (precedent, from research, not re-checked here).
-- Open: the 3.1% and ~10% figures conflict. See README, question 2.
+- Both figures are kept in the doc. Reconcile on the ECC-shared layout before any copy.
 
 **Sources.** V1 CET, TME-MK, Boot Guard; V1 ZAM controller (ECC, inline on Xeon 500); research B1 and Q17.
 

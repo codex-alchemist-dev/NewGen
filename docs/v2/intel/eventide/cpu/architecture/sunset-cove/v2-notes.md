@@ -209,3 +209,38 @@ Coordinator ruling (Dec 16 20:54 UTC): Eventide's ISA is Francis's decision, not
 - Decision: **a second L0 read port on Sunset Cove-4T only.** Sunset Cove-2T keeps the single-port L0.
 - Status: Francis's decision, not locked. Source: the card tap "4-thread build only" (Dec 16 21:37 UTC) and this confirmation (Dec 17 12:17 UTC).
 - The micro-BTB (F2) stays open.
+
+## Extremes pass: every niche technology for Sunset Cove (PROPOSED, Dec 17 2026, relayed by coordinator)
+
+Brief (Francis, Dec 17 12:20 UTC): push Sunset Cove to the extreme of its niche (IPC and multi-thread throughput per core). Re-read V1 first and do not re-propose what is there. Everything below is PROPOSED. No page plans.
+
+**V1 check, done first.** The V1 page has none of these: move or zero-idiom elimination, fill buffers or MSHRs, runahead, value prediction, helper threads, criticality, FP16 or FP8, GFNI or VAES, perceptron, operand gating, fine-grained clock gating, ICOUNT, macro-fusion, TAGE, memory tagging, Load Slice Core. V1 has AMX, VNNI2, CET and the µOP cache, which are already there and not re-proposed.
+
+**Not re-proposed here (already in other docs):** A1 to A7 (TAGE-class predictor, address and value prediction, memory renaming, third load port, 16-wide retire, prefetch, back-gate trim), P1 and P2, E1 to E5, R1 to R6, F2 and F3, the L0 items (H1 to H7, Q1 to Q11, S1 to S9), ahead branch prediction, the SMT4 ROB, the two builds, and the ISA baseline.
+
+### Performance and IPC (proposed)
+- **X1. Move and zero-idiom elimination at rename.** Register moves and zeroing take no ALU slot. Cost: a rename-side table, small. Precedent: move elimination, Intel Ivy Bridge (public).
+- **X2. Criticality-aware issue.** Predicted critical µOPs issue first from the 720-entry window. Cost: a criticality predictor table, small. Precedent: Fields et al., ISCA 2001.
+- **X3. Runahead on long misses.** When the ROB fills behind a miss, the core runs ahead to prefetch. Gain: memory-bound code. Cost: energy while running ahead and a restart cost. Precedent: Mutlu et al., HPCA 2003. Gated to the active thread's reserved ports (E1 scope).
+- **X4. Load Slice Core path.** Address-generating slices go to a second, small in-order queue. Gain: memory-level parallelism at low area. Cost: a second issue queue. Precedent: Carlson et al., ISCA 2015. Overlaps A4 (third load port); pick one or both.
+- **X5. Larger fill buffers and MSHRs with per-thread reservation.** More misses in flight, reserved per thread under E1. Cost: area, est. small to moderate. Precedent: standard in shipping cores; a specific citation still needed.
+- **X6. Perceptron component in the branch predictor, beside TAGE (A1).** Better accuracy on hard branches. Cost: a multiply-accumulate per prediction, energy. Precedent: Jiménez and Lin, HPCA 2001; AMD Zen (public).
+- **X7. Helper threads from the idle sibling.** When the sibling is parked or idle, it runs an address-only slice that prefetches for the active thread. Gain: pointer-chasing and irregular code. Cost: sibling ports (E3) and energy. Precedent: Zilles and Sohi, 2001. Only in parked or idle states, to limit erratum exposure.
+
+### Multi-thread throughput (proposed)
+- **M1. ICOUNT-style fetch with HWTD override.** Fetch from the thread with the fewest in-flight µOPs, unless HWTD overrides. Gain: MT throughput at no extra area. Cost: one counter per thread, already in P1. Precedent: Tullsen et al., ISCA 1996.
+
+### Efficiency (proposed)
+- **F-1. Operand (narrow-width) gating on integer ALUs.** Narrow operands switch fewer bits. Gain: ALU energy on common integer code. Cost: width detection per ALU, small. Precedent: Brooks and Martonosi, HPCA 1999.
+- **F-2. Fine-grained clock gating per port, by occupancy.** Idle ports stop their clock on a per-cycle basis. Cost: gate cells, small. Precedent: standard in shipping cores.
+- **F-3. Early physical-register release.** A register is freed when its last reader issues, which shrinks the live register set. Cost: tracking logic. Precedent: research literature; citation to be confirmed.
+
+### Special-purpose throughput (proposed)
+- **Z1. AMX-FP16 and FP8 for local inference.** Matrix throughput for low-precision inference on DP. Cost: matrix datapath area. Precedent: AMX-FP16, Granite Rapids (public).
+- **Z2. GFNI and VAES.** Crypto throughput on the SIMD units. Cost: small. Precedent: Intel client parts from Ice Lake (public).
+- **Z3. Hardware memory tagging, in the ARM MTE style.** Heap-safety tags checked on load and store. Gain: security. Cost: tag storage and a check on every access, which is a performance cost. Needs coordinator weighing. Precedent: ARM MTE (public).
+
+### Open for the coordinator
+- X4 and A4 both target memory-level parallelism. Pick one, or define how they combine.
+- Z3 has a per-access cost, so it cannot be treated as zero-cost.
+- X3 and X7 both use idle or spare capacity. Their interaction with E1 and E3 needs a check.

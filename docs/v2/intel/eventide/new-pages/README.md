@@ -1,4 +1,4 @@
-# Eventide V2: new-page pitches (round 2)
+# Eventide V2: new-page pitches (round 3)
 
 Status: **PROPOSED** for Francis. Nothing here is decided. Docs only: no page plans, no section layouts. Page planning is Francis's job. Each pitch gives content: what the page is, why it earns its own page, the V2 technologies it features, the new technologies it introduces with figures, and the sources it draws on.
 
@@ -10,20 +10,31 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 - Read on `v2-docs`: FUTURE-V2-PAGES.md, FRANCIS-DECISIONS.md, EVENTIDE-INVENTORY.md, the Elementalist docs (`api-feature-audit.md`, `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`), the Display tile V2 doc (`tiles/display/README.md`), the 2D Kanvas V2 summary, the Lunar Eclipse `ppw-ledger.md`, and the 14A-E and 06E node notes.
 - Round 2: every external figure was looked up and is linked in its pitch. Every computed figure shows its arithmetic.
 
-## Pitch index (round 2 order)
+## Pitch index
 
 | # | Pitch | Kind | Overlaps a kept decision? |
 |---|---|---|---|
-| 1 | Xe-sync (Francis's name for the advanced VRR) | New feature page | Uses kept display-tile items (flip metering, hardware XeLL, late warp) and Display V2 D1–D4, D10 |
-| 2 | Refresh on Demand | New feature page for a V1 feature | V1 names it on the Thread Director page; uses Display V2 D1–D12 and 2D Kanvas K1, K7, K8 |
+| 1 | Xe-sync (Francis's name for the advanced VRR) | New feature page | Uses kept display-tile items (flip metering, hardware XeLL, late warp) and Display V2 D1–D4, D10, D13, D15, D21–D23, D25, D26; 2D Kanvas round 12 |
+| 2 | Refresh on Demand | New feature page for a V1 feature | V1 names it on the Thread Director page; uses Display V2 D1–D16, D19 and 2D Kanvas K1, K7, K8, round 12 |
 | 3 | Intel gaming features, V2 additions | New feature page | Built from kept Elementalist V2 items; V1 XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+ are not re-pitched |
 | 4 | Efficiency: phone battery life in a laptop | New story page | Lunar ledger, kept 06E figures |
 | 5 | Accelerator tile (QAT, DSA, IAA, DLB) | Tile page for V1 technologies | DSA on every SKU (Francis, PR 396) |
 | 6 | Platform sensor hub | New tile | Extends kept Island Sense Mesh |
 | 7 | Hardware memory tagging | New ISA feature | Tags share kept ECC; cost item |
 | 8 | LLM context engine | New Kache Kore peripheral | Kept IGZO Kache tiers |
-| 9 | Vision and XR processing tile | New tile | Feeds kept late warp |
+| 9 | Vision and XR processing tile | New tile | Feeds kept late warp; one predicted pose for Display D12/D22 and Klangkerne round 6 |
 | 10 | Post-quantum security engine | New PSM block | Runs the decided TPM 2.0 v1.85 and CNSA 2.0 (14A-E roster S2, S3) |
+
+## Round 3 changes
+
+1. **Where the 512 MB GPU L3 is decided.** Elementalist `targets.md`, section "Feed-gap fixes (all kept by Francis, Dec 15 2026)": "512 MB stacked SRAM L3 per GPU tile". The Elementalist `README.md` records that every ruling in those notes counts as Kept (Francis, Dec 16 02:31 PH) and that Elementalist is locked (Dec 17 02:27 PH). `tile-area.md` carries it in the canon E1080 stack B6c as the 06E L3 die. The decision covers the E1080-class die (GX1). The L3 sizes of the smaller dies in `die-plan.md` are in a column headed "L3 (proposal)", so the pitch marks those as proposed.
+2. **Cross-links to the merged tile rounds:**
+   - Display D11–D27: wake ≈ 40 µs Hot / ≈ 115 µs Deep (0.15 ms stays the ceiling), 1,000 s In-Pixel Hold, Hot-Standby TCON, Event Scan, Lane Ladder, Zone Hints, power table, Genlock and Stereo Pair, Output Budget Arbiter, Priority Band Insert (≈ 0.25 ms keypress), atomic band commit.
+   - 2D Kanvas round 12: desktop day 0.10 Wh at 4K and 1.12 Wh at 16K, replacing the 0.68 Wh used in round 2 (that figure predates the rule that Druid never stays awake). The keystroke waterfall is 0.76 ms mean.
+   - Klangkerne round 6: pose-to-ear 1.3 ms wired with prediction to ear time. Linked from gaming, the sensor hub and the Vision/XR tile.
+3. **XS8 (locked outputs) is no longer a new item.** The lock is Display D21/D22. Xe-sync keeps only the shared VRR cadence on top of it.
+4. **Vision/XR items renamed P1–P4** (the old "V1"/"V2" labels clashed with the V1/V2 status words). P3 (one predicted pose for picture and sound) and P4 (camera pose for speakers) are new.
+5. **"What has to come true"** added to all ten pitches.
 
 ## Round 2 changes
 
@@ -42,6 +53,8 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 
 1. The Display tile V2 doc (`tiles/display/README.md` §1) says "Refresh-on-demand is not in V1". V1 has it on the Thread Director page ("The display pipeline drops below the industry's 1Hz floor — to zero"). Not edited here; the Display thread owns that file.
 2. Memory tagging and the PQC engine are cost items under the zero-cost security rule. They are Francis's call.
-3. Xe-sync XS1 and Refresh on Demand both rest on Display V2 D2 (panel hold storage), which needs Sony/ASUS panel-side confirmation.
+3. Xe-sync XS1 and Refresh on Demand both rest on Display V2 D2/D13 (In-Pixel Hold) and D14 (Hot-Standby TCON), which need the panel maker. Without them, third-party panels fall back to about one frame of wake.
+4. P3 in the Vision/XR pitch asks Klangkerne to take its pose from the new tile. That needs the Klangkerne thread to agree.
+5. Display D25 still needs the 2D Kanvas thread to agree. Xe-sync's and Refresh on Demand's keypress figures use it.
 
 Pitch documents: [PITCHES.md](PITCHES.md)

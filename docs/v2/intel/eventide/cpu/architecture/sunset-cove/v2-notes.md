@@ -351,3 +351,40 @@ All PROPOSED. Estimates are coordinator-style estimates, not measured. No games 
 - Entity-component-system cache behaviour: general game-engine data-layout sources only (Unity DOTS guidance on cache misses). No peer-reviewed games-specific number was found.
 
 **Open for the coordinator:** a games trace (branch MPKI and miss stalls per frame, split by hard-branch share and by ECS versus linked data) would settle all of the games figures in this section.
+
+## Triple-mode Scout on the idle context: front-end mode added (PROPOSED, Dec 17 2026 20:42 UTC, relayed by coordinator)
+
+All PROPOSED. Docs only. Estimates are marked; sourced figures are marked with their source.
+
+**Modes (HWTD picks the mode per phase from top-down counters):**
+- **Data mode:** DVR, as already proposed (Scout).
+- **Branch mode:** Branch Runahead chains (Pruett and Patt, MICRO 2021; see the gaming round above).
+- **Front-end mode (new):** the idle context walks ahead along the main thread's predicted control flow and prefetches i-cache lines and BTB entries. Precedent: FDIP, Boomerang, Shotgun, EIP. Difference: a whole spare context can run much further ahead than a fetch-directed prefetcher on the main thread.
+
+**(a) Front-end-bound share of a game main thread**
+
+Sourced, from Chips and Cheese (Zen 4 gaming characterisation, and the Zen 5 gaming run):
+- Games are described as "overwhelmingly frontend bound" and "overwhelmingly latency bound", with the back end "primarily memory bound". No exact top-down percentage is in the text (the charts are images).
+- L1i misses: 17 to 20 MPKI on ESO and CoD Cold War; 20 to 30 MPKI in the second article.
+- Op-cache delivery averages about 6 micro-ops per cycle against 8 needed. Decoders average just under 4.
+- Front-end latency stalls the renamer 11 to 12 cycles on average.
+- Branches: one every 4 to 5 instructions; accuracy over 97%; 4 to 5 mispredicts per 1000 instructions, which wastes 13 to 15% of core throughput on the wrong path.
+- Demand-load L3 hit rate 55 to 68% (second article, Palworld, CoD Cold War, Cyberpunk 2077 by order).
+
+Estimate (coordinator-style, not sourced): front-end latency is about **30 to 50%** of game cycles on a 32 KB-L1i core. The exact top-down share is not published in text, so this is the weakest number in this section.
+
+**Caveat for Sunset Cove specifically:** Sunset Cove has a 128 KB L0 instruction buffer, a µOP cache and a 512 KB L1. Those cover more of a game's instruction footprint than the Zen 4 numbers above assume. The i-miss MPKI on DP is likely lower, which shrinks the front-end gain. Not measured.
+
+**(b) Gain per mode on games (estimates)**
+- **Front-end mode:** if front-end latency is 30 to 50% of cycles and the engine covers 20 to 40% of it after the L0 and µOP cache, gain is about **3 to 8%**.
+- **Data mode (DVR, Scout):** coordinator figure 0 to 5%, unverified here. The L3 hit rate suggests some memory stall, but not enough to raise it.
+- **Branch mode:** 2 to 8% (as in the gaming round). Upper bound check: the 13 to 15% wrong-path waste sets a ceiling; reaching 8% would mean covering more than half of it.
+
+**(c) Combined on games, triple mode vs Scout alone**
+- Sum of the three ranges: 5 to 21%. Scout alone: 0 to 5%.
+- Overlap: the front-end, branch and data modes all target stalls behind the same long-latency work, so overlap is 30 to 50% of the smaller shares (assumption, as in the earlier round).
+- Triple-mode combined on games: **about 5 to 18%**, midpoint about 10%. The upper half reaches double digits, but only if the front-end share holds at 40% or more, and that share is not sourced.
+
+**What would settle it:** a top-down trace of one game frame on a Sunset Cove-class model (or Zen 4 as a proxy) split by front-end latency, bad speculation and memory-bound share. Chips and Cheese publishes the data as charts; the underlying counters would be needed.
+
+**Sources:** Chips and Cheese, "Hot Chips 2023: characterizing gaming workloads on Zen 4" and "Running gaming workloads through..." (both fetched Dec 17 2026). Branch Runahead: Pruett and Patt, MICRO 2021. FDIP, Boomerang and Shotgun: citations found in search, numbers not yet checked against the papers, so no speedup figures from them are used here.

@@ -1,0 +1,9 @@
+scene=0 BO=16 P=50000 BO=16 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 159.5 leaves/path 18.2 | R4 L0 93.3 S5 6.4 bLLC 0.25 | Atom L0 93.2 store 4.6 DRAM 2.16
+scene=0 BO=32 P=50000 BO=32 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 316.5 leaves/path 36.4 | R4 L0 92.4 S5 7.2 bLLC 0.38 | Atom L0 92.1 store 4.8 DRAM 3.06
+scene=0 BO=8 P=50000 BO=8 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 80.1 leaves/path 9.0 | R4 L0 93.7 S5 6.1 bLLC 0.23 | Atom L0 93.7 store 4.7 DRAM 1.63
+scene=1 BO=16 P=50000 BO=16 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 168.2 leaves/path 28.6 | R4 L0 86.5 S5 12.8 bLLC 0.71 | Atom L0 86.5 store 9.9 DRAM 3.58
+scene=1 BO=32 P=50000 BO=32 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 333.8 leaves/path 57.1 | R4 L0 85.4 S5 14.2 bLLC 0.42 | Atom L0 85.3 store 10.1 DRAM 4.52
+scene=1 BO=8 P=50000 BO=8 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 83.2 leaves/path 14.0 | R4 L0 88.0 S5 10.9 bLLC 1.09 | Atom L0 88.1 store 8.8 DRAM 3.05
+scene=2 BO=16 P=50000 BO=16 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 77.3 leaves/path 6.7 | R4 L0 86.6 S5 10.2 bLLC 3.19 | Atom L0 85.8 store 5.5 DRAM 8.72
+scene=2 BO=32 P=50000 BO=32 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 86.7 leaves/path 7.4 | R4 L0 86.0 S5 10.6 bLLC 3.43 | Atom L0 83.9 store 6.5 DRAM 9.58
+scene=2 BO=8 P=50000 BO=8 sort=2 wf=1 lodb=1 leaf=4 L0=64KB aL0=64KB | nodes/path 56.1 leaves/path 4.8 | R4 L0 87.9 S5 9.2 bLLC 2.86 | Atom L0 87.9 store 5.4 DRAM 6.74

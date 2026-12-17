@@ -1,0 +1,19 @@
+# Klangkerne V2 (audio DSP base die · Intel 14A-E) — design notes
+
+Working notes from the "Design Klangkerne V2" thread (started Dec 17 2026, at Francis's request through Lumen, alongside Druid, 2DKR and SoRT V2). Document only: technologies, research, decisions, sources. No page plans.
+
+Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
+
+Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and convolution engines, Tiefton, Hallraum output stage, codec bridge, Atmos/DTS:X renderers, analog output, Sonica. The SoRT die stacked on top has its own V2 thread; items that touch the boundary are marked and listed in open-questions.md.
+
+| File | Topic |
+|---|---|
+| [v1-framing.md](v1-framing.md) | V1 Klangkerne page, hub, catalog, SKU and partner-page text, quoted verbatim |
+| [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1 and V1-vs-real-world conflicts, with sources |
+| [inherited.md](inherited.md) | What Klangkerne inherits from the locked nodes, standing rules and other V2 threads |
+| [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals K1–K13 with precedent, cost and what must come true |
+| [round-2-numbers.md](round-2-numbers.md) | K10 output stage and noise budget, K4 load, K3 tie, power table, latency waterfall |
+| [round-3.md](round-3.md) | 130 dB on-tile headline, K4 frequency-domain mixing, K14 native DSD, K15 hardware ASRC, open-item status |
+| [open-questions.md](open-questions.md) | Q1–Q12 for the coordinator, each with a recommendation |
+
+Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → Klangkerne as a whole (power, latency, output specs).

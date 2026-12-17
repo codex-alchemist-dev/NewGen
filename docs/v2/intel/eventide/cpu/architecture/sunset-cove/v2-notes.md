@@ -279,7 +279,7 @@ Card question: "Mark every listed core technology as approved in the notes?" Car
 - F-3: early physical-register release (citation still to confirm).
 
 **Special-purpose throughput**
-- Z1: AMX-FP16 and FP8 for local inference. **HELD, not kept:** Francis asked that consequential items get a card. Z1 is held as PROPOSED; the coordinator is carding it (Dec 17 18:54 UTC amendment).
+- Z1: AMX-FP16 and FP8 for local inference. **DECLINED** (Francis, card, Dec 17 2026 19:25 UTC: "Add FP16 and FP8 matrix math to Sunset Cove's AMX?" → "Skip it"). Stays out of Kept.
 - Z2: GFNI and VAES.
 
 **Reliability, security and erratum (P-SMT)**

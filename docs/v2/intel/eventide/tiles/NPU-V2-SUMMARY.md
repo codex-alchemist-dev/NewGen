@@ -110,10 +110,10 @@ GNA 5.0
 - **HNPU:**
   - 256 TOPS INT2 dense (V1), 512 effective with 2:4.
   - 118 TOPS/W at 0.25 V.
-  - 8B at ~665–745 tok/s grounded, ~2,000 tok/s stretch.
+  - 8B: ~665–745 tok/s grounded. With the HWTD-matched tree (round 11) it is ~1,000–1,150 tok/s at W4A8 without INT2 (proposed, pending the τ(30) check). Stretch: ~2,000 tok/s (INT2 + 2:4), or ~1,375–1,725 tok/s with W4A8 2:4.
   - 3B from Kache at ~2,500 tok/s.
   - 4k-prompt first token in 0.24–0.57 s.
-- **70B on X9** (ZAM In-Stack Decode, HNPU sharding): ~2,100 tok/s rated, ~3,540 stretch, ~1,770 during a 10 TB/s game.
+- **70B on X9** (ZAM In-Stack Decode, HNPU sharding): ~2,100 tok/s rated, ~3,540 stretch, ~1,770 during a 10 TB/s game; ZAM round 11 ceiling ~11,400 (the stretch of the stretch, proposed).
 - **LPNPU:**
   - 88 TOPS under 1.4 W (V1).
   - 318 TOPS/W at 0.2 V.

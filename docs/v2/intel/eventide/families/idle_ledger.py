@@ -26,31 +26,32 @@ def kache_mW(GB, T, keep_MB=None):
     MB = GB*1024*SRAM_FRAC if keep_MB is None else keep_MB
     return MB*sram_uW_per_MB(T)/1e3
 
-# family: ZAM mW at <=45 C / 85 C (ZAM round 3 s1.6), Kache GB max, cut tiles, Killer count, I/O ports
+# family: ZAM mW at <=45 C / 85 C (ZAM round 3 s1.6); zs = stretch floor 0.81 mW/stack (ZAM round 4 s4; 85 C = r3 refresh + floor)
+# 2DKR retained part 0.26 mW (2DKR round 13), Kache GB max, cut tiles, Killer count, I/O ports
 fam = {
- "Core 500 (C9)":        dict(zam=(10.6, 11.3), kache=12, cut=4, killer=1, ports=4, lpnpu=True),
- "Core i500 (I9)":       dict(zam=(0, 0),  kache=12, cut=4, killer=1, ports=4, lpnpu=False),
- "Core Ultra 500 (U7)":  dict(zam=(21.3, 22.5), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
- "Core Ultra 500 (U9)":  dict(zam=(31.3, 32.5), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
- "Core Xeon 500 (X7)":   dict(zam=(35.0, 40.1), kache=16, cut=9, killer=1, ports=4, lpnpu=True),
- "Core Xeon 500 (X9)":   dict(zam=(45.0, 50.1), kache=16, cut=13, killer=2, ports=4, lpnpu=True),
- "Atom 500 (A9)":        dict(zam=(0, 0),  kache=0,  cut=4, killer=1, ports=1, lpnpu=True),
- "Atom Ultra 500 (P9 DX)": dict(zam=(0, 0), kache=0, cut=5, killer=2, ports=1, lpnpu=True),
+ "Core 500 (C9)":        dict(zam=(10.6, 11.3), zs=(2.2, 1.3+1.62), kache=12, cut=4, killer=1, ports=4, lpnpu=True),
+ "Core i500 (I9)":       dict(zam=(0, 0), zs=(0, 0),  kache=12, cut=4, killer=1, ports=4, lpnpu=False),
+ "Core Ultra 500 (U7)":  dict(zam=(21.3, 22.5), zs=(4.5, 2.5+3.24), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
+ "Core Ultra 500 (U9)":  dict(zam=(31.3, 32.5), zs=(6.1, 2.5+4.86), kache=12, cut=7, killer=1, ports=4, lpnpu=True),
+ "Core Xeon 500 (X7)":   dict(zam=(35.0, 40.1), zs=(9.9, 10.1+4.86), kache=16, cut=9, killer=1, ports=4, lpnpu=True),
+ "Core Xeon 500 (X9)":   dict(zam=(45.0, 50.1), zs=(11.5, 10.1+6.48), kache=16, cut=13, killer=2, ports=4, lpnpu=True),
+ "Atom 500 (A9)":        dict(zam=(0, 0), zs=(0, 0),  kache=0,  cut=4, killer=1, ports=1, lpnpu=True),
+ "Atom Ultra 500 (P9 DX)": dict(zam=(0, 0), zs=(0, 0), kache=0, cut=5, killer=2, ports=1, lpnpu=True),
 }
 HWTD_ROOT = 3.0   # ASSUMPTION mid of 1-10 mW range
 def now(f, T):
     d = dict(PSM=15, Killer=25*f["killer"], IO=10*f["ports"],
              LPNPU=5 if f["lpnpu"] else 0, SONAR=(10+5)*f["killer"] if f["lpnpu"] else 5,
-             GNA=1, Audio=1.8, KR2D=5, Display=0.5, HWTD=HWTD_ROOT,
+             GNA=1, Audio=1.8, KR2D=0.26, Display=0.5, HWTD=HWTD_ROOT,
              CutTiles=(1.7 if T >= 85 else 1.0)*f["cut"],
              Kache=kache_mW(f["kache"], T), ZAM=f["zam"][0 if T < 85 else 1])
     return d
 def stretch(f, T):
     d = dict(PSM=6, Killer=8*f["killer"], IO=1,
              LPNPU=5 if f["lpnpu"] else 0, SONAR=4*f["killer"] if f["lpnpu"] else 1,
-             GNA=0.1, Audio=1.8, KR2D=2, Display=0.01, HWTD=HWTD_ROOT,
+             GNA=0.1, Audio=1.8, KR2D=0.26, Display=0.01, HWTD=HWTD_ROOT,
              CutTiles=0.2*f["cut"],
-             Kache=kache_mW(f["kache"], T, keep_MB=64 if f["kache"] else 0), ZAM=f["zam"][0 if T < 85 else 1])
+             Kache=kache_mW(f["kache"], T, keep_MB=64 if f["kache"] else 0), ZAM=f["zs"][0 if T < 85 else 1])
     return d
 print()
 print(f"{'family':26s} {'now40':>7s} {'now85':>7s} {'str40':>7s} {'str85':>7s}  (mW)")
@@ -65,6 +66,7 @@ print("U7 str40 breakdown:", {k: round(v, 2) for k, v in stretch(fam['Core Ultra
 print("X9 str40 breakdown:", {k: round(v, 2) for k, v in stretch(fam['Core Xeon 500 (X9)'], 40).items()})
 
 print()
+HR = (1, 10)
 for n, f in fam.items():
-    st = stretch(f, 40); fl = 5*round(f["zam"][0]/5) if f["zam"][0] else 0
-    print(f"{n:26s} stretch40 {sum(st.values()):6.1f} mW; with ZAM floor 2 mW/stack: {sum(st.values()) - fl + fl*2/5:6.1f} mW")
+    lo = sum(stretch(f, 85).values()) - HWTD_ROOT + HR[0]; hi = lo - HR[0] + HR[1]
+    print(f"{n:26s} stretch85 with HWTD root 1-10 mW: {lo:6.1f}-{hi:6.1f} mW")

@@ -1,0 +1,8 @@
+scene=1 dyn=1 n=1024 pol=0 | dyn tris 12288 dyn nodes 1356 build 0.0 us refit 558.0 us 
+scene=1 dyn=1 n=1024 pol=1 | dyn tris 12288 dyn nodes 1362 build 29471.7 us refit 0.0 us 
+scene=1 dyn=1 n=256 pol=0 | dyn tris 3072 dyn nodes 327 build 0.0 us refit 133.3 us 
+scene=1 dyn=1 n=256 pol=1 | dyn tris 3072 dyn nodes 321 build 5719.6 us refit 0.0 us 
+scene=0 dyn=2 n=384 pol=0 | dyn tris 768 dyn nodes 73 build 0.0 us refit 32.2 us 
+scene=0 dyn=2 n=384 pol=1 | dyn tris 768 dyn nodes 73 build 1106.7 us refit 0.0 us 
+scene=2 dyn=1 n=1024 pol=0 | dyn tris 12288 dyn nodes 1379 build 0.0 us refit 525.3 us 
+scene=2 dyn=1 n=1024 pol=1 | dyn tris 12288 dyn nodes 1391 build 27258.9 us refit 0.0 us 

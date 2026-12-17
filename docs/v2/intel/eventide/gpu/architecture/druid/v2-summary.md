@@ -58,6 +58,7 @@ Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 0
 | D20 | Ray sorting before traversal | SoRT-style binning in RTU4; 1.3–2.0× trace (Meister et al.) | round-5 §N |
 | D21 | Trace-quality BVH builds | SBVH + restructure on the V1 Symbiotic BVH Pipeline; ~36 nodes/ray | round-5 §O |
 | D22 | Vsync pre-wake | deep-cut between vsync-tied canvas frames, PLL relocked ~2 µs before vsync; −2 mW, 0 added latency | round-14 |
+| — | HNPU speculative-verify assist (cross-tile, NPU thread, hnpu/ROUND11 §6) | no 3D only; XMX4E W4A8 at INT8 rate, at the 0.20 V floor ~172 TOPS, ~1.0–1.7 W; same 1,190–1,330 tok/s (weight-read bound); hands back within one ~15–25 µs GEMM when 3D arrives. Must come true: ≥1 TB/s fabric receive, L2 streaming ring | NPU thread |
 | — | Block Max sideband | Display PR 602 cross-tile item; ~10 nJ per 1080p frame | round-5 §M |
 | — | Clock-mesh reserve | 06E resonant mesh: ×1.05 fps if new, ×1.01–1.04 if V1 covers it (uncounted) | round-4 |
 

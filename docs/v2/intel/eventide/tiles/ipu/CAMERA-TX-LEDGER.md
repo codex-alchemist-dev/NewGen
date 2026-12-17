@@ -159,3 +159,48 @@ Dock comb pair at the sourced 1 W per module: **2.0 W active**, against the roun
 - Laser Focus World, https://www.laserfocusworld.com/test-measurement/test-measurement/article/16556365/optical-frequency-combs-smallest-chip-based-microcomb-consumes-just-1-w-in-a-1-cm3-package
 - Effect Photonics pITLA-14, https://effectphotonics.com/products/pitla14/
 - Lumentum µITLA, https://www.lumentum.com/en/products/ultra-narrow-linewidth-micro-integrable-tunable-laser-assembly-mitla
+
+## Round 5: dock warm-standby mode (coordinator ruling, Dec 17). PROPOSED
+
+Goal: close the wake gap. On mains, the dock keeps the resonator warm with the pump off or low. A camera link then uses the 1 ms auxiliary-laser re-lock (Round 4). A cold 2–3 min start happens only at the first plug-in.
+
+### Inputs (sourced in Round 4, plus one assumed ratio)
+
+- Full module: 1 W electrical per comb module (Laser Focus). Two modules: 2.0 W active.
+- Lab pump: about 100 mW optical; auxiliary laser about 380 mW optical (Nat Commun 2022, s41467-022-35728-x).
+- Wall-plug efficiency: 0.3, the ledger's WPE (LEDGER.md, "0.3 WPE"). Assumed for these lasers; the 1 W module figure is the sourced one.
+- Thermal hold (TEC to keep the resonator at temperature): **not sourced**. Left as a labelled gap.
+
+### Standby watts (dock, per module and for the pair)
+
+| Standby mode | Per module | Pair (2 modules) | Basis |
+|---|---|---|---|
+| Full on (no standby saving) | 1.0 W | 2.0 W | Sourced module figure. Upper bound. |
+| Pump low, lab level (100 mW optical) | 0.33 W electrical + TEC | 0.67 W + TEC | 100 mW ÷ 0.3 WPE. TEC not sourced. |
+| Pump off, TEC hold only | TEC only | TEC only | Not sourced. Gap. |
+
+- The pump-low row is the planning bracket: about 0.67 W for the pair plus the TEC hold, which is unsourced.
+- Annual energy at the pump-low bracket: 0.67 W × 8,760 h = 5.9 kWh per dock per year, excluding the TEC. Full-on: 2.0 W × 8,760 h = 17.5 kWh per year.
+
+### Auxiliary laser (wake only, not standing)
+
+- Electrical draw: 380 mW ÷ 0.3 WPE = 1.27 W, while it runs.
+- Duration: the 1 ms re-lock (Nat Commun 2022 lab figure). Energy per warm wake: 1.27 W × 1 ms = **1.3 mJ**.
+- Standing draw of the aux laser: zero, if it is switched off between links. This is the design assumption for the standby mode.
+
+### Wake energy and time, both modes
+
+| Wake | Time | Energy | Basis |
+|---|---|---|---|
+| Warm (standby held, aux re-lock) | 1 ms | 1.3 mJ aux + pump ramp (not sourced) | Nat Commun 2022, lab |
+| Cold (first plug-in after power off) | 2–3 min | 2.0 W × 120–180 s = 240–360 J | arXiv 2610.15519 (50% at 2 min, 60% at 3 min); 2.0 W dock pair |
+
+The cold start is a one-off per power-off. Warm wake is the normal link path.
+
+### Open items (round 5)
+
+1. TEC hold power for the resonator is not sourced. It decides whether pump-off standby is near zero or near the pump-low bracket.
+2. Whether a packaged module can hold lock at the lab pump level (100 mW optical) is not sourced. The 0.33 W pump-low figure assumes it can.
+3. The aux laser WPE is assumed at 0.3. Not sourced for that laser.
+4. The 1 ms warm re-lock is a lab figure (Nat Commun 2022). A packaged warm re-lock is not sourced.
+5. Standby power is mains, outside the camera and IPU budgets. Only the standby draw matters for dock energy, not for the link.

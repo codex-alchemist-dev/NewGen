@@ -34,7 +34,7 @@ Output: "10-bit, 12-bit, or 16-bit per component (user selectable)". "201 MP (Ba
 
 - The IPU is the ISP and the ingest front end. Encode is a BionzXR job (V1 BionzXR: "Sony Camera Integration … the IPU 8.2 and BionzXR tile establish a direct RAW pipeline").
 - The LPNPU does the scene AI. The IPU does not run a separate AI block (see §3, item 9).
-- HWTD gates every IPU feature. No "envelope gated" wording (Francis rule, Dec 17).
+- HWTD gates every IPU feature (Francis rule, Dec 17).
 - Scalability through cores: the ISP is built from identical lanes, and the SKU max-MP tier sets the lane count (IP-1).
 
 ## 3. V1 conflicts found (for coordinator ruling; V1 pages not edited)
@@ -91,6 +91,8 @@ Items marked **[V1 CHANGE]** change a V1 spec and need Francis's explicit approv
 - Cost: ZAM read traffic on each scene-model load. Basis not yet computed.
 
 **IP-8. Fibre-dock raw ingest, priced (round 2). [V2 ADDITION; PROPOSED]**
+
+> Status after rounds 3–5: the comb figures below (2 × 0.4 W from the FOveros 2.0 ledger, 2.6 W upper bracket) are superseded. The sourced packaged comb is about 1 W wall-plug; option A (dock comb) is picked; warm standby is 0.67 W + TEC. Current figures: `CAMERA-TX-LEDGER.md`, rounds 4 and 5. The serialiser is read as pJ (coordinator ruling).
 
 Requirement: 201 MP, 16-bit or 12-bit packed RAW, 30 fps or more.
 - 16-bit: 402 MB × 30 = 12.06 GB/s = **96.5 Gbps**.

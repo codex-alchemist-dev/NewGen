@@ -1,4 +1,4 @@
-# Media tiles V2 summary: BionzXR, IPU 8.2, MFX (rounds 1–5)
+# Media tiles V2 summary: BionzXR, IPU 8.2, MFX (rounds 1–7)
 
 Status: every V2 item here is **PROPOSED**. Nothing is decided until Francis rules. This is a one-sheet for the morning. Detail lives in each tile's folder (`bionzxr/`, `ipu/`, `mfx/`).
 
@@ -30,6 +30,7 @@ HWTD scheduling and True Tile Power-Cut are V1 givens and are not counted as V2 
 | MFX AV2 8K120 decode | 1.2 W | 1.0 W (MX-2); coordinator kept option A (1.2 W) | Option for Francis |
 | MFX top tier | 8K60 (header) vs 8K120 (codec table) | A keep; B 8K240; C 16K60 (MX-9) | Options for Francis |
 | MFX 4K60 AV1 decode | none (0.25 nJ/px implied) | 124 → **45 mW** (M1+M2); 23 mW on 06E (M3) | V1 CHANGE (8K120 peak 1.0 → 0.48 W) / node |
+| MFX typical streaming power | "Typical Power 0.8–1.2W (streaming)" | Label it the 8K case; 4K60 AV1 is 0.12 W at V1's own rate (MFX conflict 9) | V1 CHANGE, wording |
 | MFX battery line | "+15–20%" | "0.65 W less decode power; +15% at a 5 W streaming platform" (MX-6) | V1 CHANGE, wording |
 | MFX decode list | page lacks VVC, VP8 (hub has them) | VVC 8K60 0.8 W, VP8 4K60 0.7 W (MX-8) | Ruled: added |
 
@@ -68,18 +69,34 @@ HWTD scheduling and True Tile Power-Cut are V1 givens and are not counted as V2 
 9. **ProRes 4444 XQ (BX-4).** Needs the licence basis.
 10. **MFX AV2 8K120 (MX-2).** The coordinator recommends A (keep 1.2 W + HWTD DVFS). B is 1.0 W with +25% lane area.
 11. **MFX top tier (MX-9)** and the header 8K60 vs codec table 8K120.
-12. **MFX battery wording (MX-6).**
+12. **MFX battery wording (MX-6), and the hub's "~35% lower power than BionzXR"** against the page's "efficiency parity with BionzXR decode" (MFX conflict 8). Recommend comparing with PTL QuickSync, as the page does.
 13. **MFX 4K60 cut.** M1+M2 lowers the 8K120 AV1 peak to about 0.48 W (a better figure, but a spec change). M3 moves the decode lanes to 06E (node change, IPU precedent).
 14. **Fibre-dock ingest (IP-8),** with dock-comb option A and warm standby (5.9 kWh/yr).
+15. **MFX "Typical Power 0.8–1.2W (streaming)"** (MFX conflict 9). Recommend labelling it the 8K case and adding the 4K60 figure.
 
-## 5. Open figures (not sourced; design figures or assumptions)
+## 5. V1 conflicts still open (V1 pages not edited)
+
+- **BionzXR:** copper vs photonic IPU link (1); 0-core SKUs that list AV2 encode (2); Core 500 family text vs SKU block (3); mW/MHz without a clock (5); 3.2% die share (6); decode overlap with MFX, compatible as burst vs sustained (8).
+- **IPU:** SRAM does not fit the tile (1); latency headline vs table (2); USB tunnel caps 201 MP at 6.2 fps (3); second encoder (4); retired "Lunar Lake / Meteor Lake era" wording (5); "L3 cache" named on the BionzXR page (6); scene-AI cadence (7); camera class by SKU tier (8); where the AI models run (9).
+- **MFX:** header 8K60 vs codec table 8K120 (2); hub encode list vs page (4); battery claim (5); "Up to 35%" kept apart from Intel's 35% (6); AV2 decode costs more per pixel than AV1 (7); hub "~35% lower than BionzXR" vs page parity (8, new); typical streaming power (9, new).
+- Settled by coordinator ruling: "LP Island" kept (MFX 1); decode list extended (MFX 3); "World-First" AV2 and ProRes "First Non-Apple" withdrawn as product claims (BionzXR 4, 7).
+
+## 6. Open figures (not sourced; design figures or assumptions)
 - A stacked sensor readout faster than 8.33 ms; the 10% warp look-ahead; the 4 ms XR exposure.
 - The 10% hardware gap to AVM (BX-7); the call-preset −30% (B2); the 20 pJ/px Transport codec (XP-2).
 - 0.45 V at BionzXR's peak; equal capacitance on 06E and 14A-E (M3); reference reads at 2× frame (M4); Kache 0.4 pJ/bit.
 - The FOveros 2.0 ledger serialiser unit (read as pJ per coordinator ruling; ledger author to confirm).
 - Warm-standby TEC power.
 
-## 6. Records
-- PRs into v2-docs: 506, 509, 512, 514, 515, 516, 593, 609, 639, and this summary.
+## 7. Round 7 self-audit (Dec 17)
+
+- **Wording:** no "speculative" or "target" wording in any media file. "FOveros 2.0" is spelled correctly everywhere. Three READMEs and MX-5 named the banned "envelope gated" phrase while negating it; now they just say HWTD gates the features.
+- **V1 quotes:** every quoted string was checked against the extracted text of all 137 V1 Eventide pages, including the `skus.json` blocks. One misquote fixed: the MFX page says "on 14A-E", not "on Intel 14A-E". Table quotes are label and value cells, and match.
+- **Stale figures:** IP-8 now points to the sourced comb figures in rounds 4–5 (its 2 × 0.4 W and 2.6 W ledger figures are superseded). Round 3b's 0.1–0.3 W DFB bracket is marked closed (1.8 W sourced, round 4). MX-2 carries the coordinator's option A status.
+- **New V1 conflicts found:** MFX 8 and 9 (above).
+- **Rounding:** BX-3 is 2.26 nJ/px, shown as 2.3 in ledgers. BX-6's 4.5 W uses 2.26.
+
+## 8. Records
+- PRs into v2-docs: 506, 509, 512, 514, 515, 516, 593, 609, 639, 648 (summary), and the round 7 audit.
 - IP-4 to IP-7 were lost from `ipu/README.md` in the round 2 merge. They were restored unchanged from round 1 with this summary.
 - Withdrawn by coordinator ruling: BionzXR "World-First" AV2 and ProRes "First Non-Apple" as conflicts (product claims for concept hardware).

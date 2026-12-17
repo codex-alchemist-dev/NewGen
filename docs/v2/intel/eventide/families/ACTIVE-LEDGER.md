@@ -1,6 +1,6 @@
 # Eventide families: active-use ledger, browse / video / call (round 4, PROPOSED)
 
-Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases. Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
+Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases; round 4f folds in Media round 5 (PR 639: MFX M1/M2/M4, BionzXR B1+B2), adds the missing reference-read line, and uses Display round 10's 4K video panel figure (PR 650). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
 
 **Headline under test (Francis):** "even the strongest laptops get phone battery life when browsing, watching video or in meetings." HWTD runs the dynamic 0.5–15 W curve, heavily biased to 0.5 W. Nothing here is "envelope gated": HWTD picks every state.
 
@@ -111,7 +111,7 @@ Variants, 16" with 70 Wh:
 
 The 99 Wh case is the common airline-carry ceiling for laptop batteries (under 100 Wh). The battery sizes themselves are `A`, because no V2 doc sets a per-family battery.
 
-The table below keeps the round 4 panel sensitivity.
+The table below keeps the round 4 panel sensitivity. It still uses the old 0.1 W "rest of platform" lump and is kept only to show how runtime moves with panel power. The headline tables above and in section 2a do not contain the lump, and the PMIC loss line is shown for information only: it is already inside the 90% division, not added on top.
 
 **Laptop runtime, 70 Wh battery (A), 90% conversion (A), 0.1 W for the rest of the platform (A), and 0.3 W for the camera module in calls (A).** Hours at panel power of 0.5 / 1.0 / 2.0 W:
 
@@ -127,9 +127,46 @@ The table below keeps the round 4 panel sensitivity.
 - **The panel is still the largest item**, at 0.43–0.47 W, against a chip of 0.07–0.32 W. The camera module is next in calls. The panel now comes in under half the 1 W the round 4 check assumed, so the earlier 1 W rows were pessimistic. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. No V2 doc gives a laptop panel power figure yet. That is the number the headline now depends on.
 - The camera module (sensor, about 3–8 nJ/px per the IPU round 3 anchors) sits outside the chip and costs about as much as the whole chip in a call.
 
+## 2a. Media round 5 cuts and the 4K video panel (round 4f)
+
+Two columns. **A is the default: no V1 change.** B adds the options that change a V1 figure, which are Francis's to rule on.
+
+| Line | A: no V1 change (default) | B: Francis options | Source |
+|---|---|---|---|
+| MFX 4K60 AV1 decode | **93 mW** (M1: decode lanes at 0.65 V) | **45 mW** (M2: lanes built to the 2021 precedent, 0.12 nJ/px, plus M1) | MFX ROUND5-4K60-CUT `[U]`. M2 is a V1 change: the AV1 8K120 peak becomes about 0.48 W in place of 1.0 W. |
+| MFX reference-frame reads (new line; it was missing) | **29 mW** from ZAM (3.0 GB/s at 1.2 pJ/bit) | same | MFX ROUND5-4K60-CUT `[U]` |
+| Reference reads with the Kache ring | **5.7 mW** (M4: references held in Kache, lossless compression −40% `A`) | same | M4 is not a V1 change. It is data placement. |
+| MFX 1080p30 decode in a call | 11.7 mW (M1 ratio applied, `A`) | 5.6 mW (M2 ratio, `A`) | scaled from the 4K60 cut |
+| BionzXR 1080p30 call encode | **31 mW** (B1: one core at 0.25 V, plus B2: call preset) | same | BionzXR ROUND5-CALL-ENCODE-CUT `[U]`. B2's quality loss per bit is still to be measured (BX-8). |
+| Panel, 4K video, 16" | 0.40 W (Display round 10, routes) | same | Display README round 10 (PR 650) `[U]`. Replaces the 8K 0.43 W stand-in. |
+
+**Chip power:**
+
+| Use | Round 4e | **A: no V1 change** | B: Francis options |
+|---|---|---|---|
+| Browse | 73 mW | 73 mW | 73 mW |
+| 4K video, frames in ZAM | 209 mW (no reference reads counted) | **207 mW** | 159 mW |
+| 4K video, Kache ring + M4 references | 188 mW (no reference reads counted) | **162 mW** | 114 mW |
+| Video call | 315 mW | **199 mW** | 193 mW |
+
+The video line barely moves in column A because the cut (124 to 93 mW) is offset by the 29 mW of reference reads that the ledger had left out. The Kache ring now carries both the frame writes and the references, so it is the better default: 162 mW.
+
+How these match Media's own figures: Media quotes about 231 mW falling to about 152 mW (158 mW with reference reads), and the call falling from about 334 to about 222 mW. Those start from older totals. The cuts are the same size here: video B with frames in ZAM is 159 mW, and the call drops by 116 mW (112 from the encode, 4 from the decode).
+
+**Runtime, itemised system lines, 90% conversion (`A`), batteries `A`:**
+
+| Use | 16", 70 Wh (A / B) | 14", 70 Wh | 16", 99 Wh | 14", 99 Wh |
+|---|---|---|---|---|
+| Browse | **109 h** | **130 h** | **154 h** | **183 h** |
+| 4K video, frames in ZAM | **98** / 106 h | **112** / 122 h | **138** / 150 h | **158** / 173 h |
+| 4K video, Kache ring + M4 | **105** / 114 h | **121** / 134 h | **149** / 162 h | **172** / 189 h |
+| Video call | **63** / 63 h | **69** / 70 h | **89** / 89 h | **98** / 98 h |
+
+In a call, the chip (about 0.2 W) is now smaller than the camera module (0.3 W `A`) and the panel (0.47 W). The phone check now reads 1.7–2.9× a flagship phone's ~38 h on 16"/70 Wh (call to browse) and up to 4.8× on 14"/99 Wh, all in column A.
+
 ## 3. Open
 
-1. Panel power: Display now owns it (PR 624). Still open: a 4K-panel video figure (8K is used as a stand-in) and panel power at higher brightness.
+1. Panel power: Display owns it (PRs 624, 650). The 4K video figure (0.40 W) is in from round 10. Still open: panel power at higher brightness (Display D44 gives 0.74 W at 350 nits for 16" office documents).
 2. Arctic Wolf duty per use (10% browse, 8% video, 40% call here). These are estimates. The 0.15 W per running core is the PR 399 target.
 3. Wi-Fi: E_wake per TWT service period (20 µJ assumed) and RX energy per bit. These need Killer S1 figures. The model is in section 1a.
 4. Whether calls should encode on MFX (QuickSync Low-Power) instead of BionzXR. V1 gives encode to BionzXR, so this is only a question.

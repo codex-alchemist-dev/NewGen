@@ -20,7 +20,14 @@ Round 3 showed leakage is under 1% at the operating point (round-3-figures.md §
 - **Latency.** None. A wave that stops being uniform simply runs full width.
 
 ## Uncounted reserve: 06E resonant clock mesh (inherited, approved node item)
-The 06E node carries a resonant clock mesh, with a 9–16% recovery figure estimated at 0.30 V (LOW-VOLTAGE-0.2V.md says it needs a re-run at 0.2 V). It is not in any Druid PPW chain so far. I keep it as a **reserve, not counted**, until the node thread re-runs it at Druid's 262 mV.
+The 06E node carries a resonant clock mesh, with a 9–16% recovery figure estimated at 0.30 V (LOW-VOLTAGE-0.2V.md says it needs a re-run at 0.2 V). It is not in any Druid PPW chain.
+
+**06E re-run at 262 mV** (docs/v2/intel/nodes/06E/CLOCK-MESH-DRUID.md, PR 557):
+- ×1.10 PPW at equal throughput (range 1.07–1.17), but only **×1.05 fps at the 22 W cap** (1.03–1.07).
+- D3's swings to 1.05 GHz and 2.15 GHz fall outside the tank band and get no saving.
+- If V1's overview resonant mesh already covers the GPU tile, only ×1.01–1.04 of this is new. That reading is Francis's call.
+
+It stays an **uncounted reserve with both readings**: ×1.05 fps if it is new, ×1.01–1.04 if V1 covers it.
 
 ## PPW chain with D17 and D18 (worst title)
 Round 3: 3.77×. With D17 and D18 at ×1.07: **~4.0× B390, ~108 fps in Cyberpunk 2077 1080p Ultra at 22 W, +40% over the 5060 Laptop-class target.** **Headline (coordinator, Dec 17, per Francis's "best and most over-engineered"):** lead with **about 4.0× B390 performance per watt (worst title, +40% over the 5060 Laptop-class target)**, and keep **about 3.4×** as the conservative line. This supersedes round 3's ~3.8× lead.

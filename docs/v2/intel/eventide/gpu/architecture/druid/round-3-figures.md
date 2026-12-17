@@ -73,6 +73,28 @@ State is saved through GPU Blink (NV flops, proposed in round 1): ~2 Mbit of con
 
 Default per HWTD: warm-cut for 2D-only stretches. Deep-cut only after the 2D Kanvas "five 2D-only frames in a row" rule (V1 TD) has held for ~1 s, because deep-cut's 1.6 µs wake is still far inside one frame.
 
+### 5b. Shader warm after a cut (checked in GPGPU-Sim / AccelWattch, Dec 17)
+
+2D Kanvas (round 13, PR 554) derived ~98 nJ per Xe core from about 12 KB of shader code, constants and descriptors refilled from the retained L2 at an assumed 1 pJ/bit. My check is in `shader-warm/`. The setup and its results:
+
+- **Test.** A composition-style kernel blends two RGBA8 layers with a constant colour matrix. It is launched three times on the QV100 config with AccelWattch on.
+  - In run A, L1 is flushed between launches and L2 is kept: the warm-cut case, where cores are cold and L2 is retained.
+  - In run B, nothing is flushed, so cores stay warm.
+- **Measured.** Refilling 160 KB (1.31 Mbit) from L2 into L1 cost **1.84–2.45 µJ** more in L1D + L2 + NoC energy. That is **1.4–1.9 pJ/bit**, plus ~250 cycles of stall.
+- **Limit of the tool.** PTX mode does not model instruction-cache misses (IC_M = 0 in every launch). So shader code is costed at the measured data-refill rate, which uses the same L2 → L1 path.
+- **Scaled to Druid V2.** Volta runs at ~0.8–1.0 V. Druid's L2 and fabric sit on the 0.45 V SRAM rail, so I scale by V², about ×0.20–0.32, giving **~0.3–0.6 pJ/bit**. No node-capacitance credit is taken.
+
+| Figure | 2DKR estimate (14 cores, 1 pJ/bit) | Druid V2 (20 cores, ~0.4 pJ/bit) |
+|---|---|---|
+| Shader warm per core (12 KB) | ~98 nJ | **~39 nJ** (28–59 nJ) |
+| Smallest wake: one set of 4 cores (D14 gates one core per layer) | — | **~160 nJ** |
+| All cores | 1.4 µJ | **~0.79 µJ** |
+| Time to the first instruction after the rail is up | — | +~90–150 ns (one L2 round trip at 1.68 GHz) |
+
+So the D15 wake becomes: rail up at ~104 ns, then shader code at **~200–250 ns**. That is still inside V1's 100–500 ns path swap. Per small 2D burst against a cut Druid: ~0.5 µJ wake plus ~0.16 µJ warm.
+
+**Note for 2D Kanvas.** Under D14, a cut Druid wakes at least **4 cores, one per layer**, not 1. Its smallest burst is therefore 4 cores' warm and hold, which helps 2DKR's ratios slightly.
+
 ## 6. New technologies (round 3)
 
 ### D14. Stacked Islands (voltage-stacked shader array)

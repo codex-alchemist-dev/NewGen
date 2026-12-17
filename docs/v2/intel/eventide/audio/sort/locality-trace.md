@@ -46,3 +46,22 @@ Walking speed 1.5 vs 300 m/s changed nothing measurable (matrix.out).
 - No real decimated `.ablx` proxy; the scene is tessellated more finely per room than V1's 8,400 triangles.
 - Clock replacement, not true LRU; leaf blocks are counted as 80 B.
 - Energy per bit and 6 pJ logic are still estimates (round-2 model).
+
+## Pushing back toward 85× (priced Dec 17)
+
+Base is R4 measured: 76×, 1,195 pJ per path (44.6 node fetches + 9.7 leaf fetches, 6 pJ logic per node visit). Energy per bit is weighted by the measured hit mix.
+
+| Option | pJ per path | × V1 | Steps/s needed | Added area per die (04A cell, est.) |
+|---|---|---|---|---|
+| R4 measured (32 KB L0) | 1,195 | 76× | 7.8 G | — |
+| + leaf triangle blocks compressed 2× (40 B: vertices quantized to the leaf box, shared vertices) | 1,112 | 82× | 8.4 G | decode logic only |
+| + leaf blocks compressed 4× (20 B) | 1,071 | **85×** | 8.7 G | decode logic only |
+| + leaves co-fetched in the parent node's line (40 B leaves) | 1,112 | 82× | 8.4 G | none |
+| **L0 64 KB per lane (measured: L0 87.4 / S5 12.2%) + 2× leaf compression** | 1,044 | **87×** | 9.0 G | +0.14 mm² (32 × 32 KB more) |
+
+Notes:
+- **Measured:** doubling L0 to 64 KB per lane raised L0 hits from 80.2% to 87.4% (198k paths, sorted; `trace.c` arg 10).
+- **Co-fetch vs compression:** both move the same bits, so the energy is the same. Co-fetch also fixes the leaf miss rate: leaves miss S5 ~10× more often than nodes (0.9–1.8% vs 0.09–0.18%), because they are fetched as separate lines. With co-fetch, leaves inherit the node's hit rate and the separate access disappears.
+- **Lanes:** anything above ~83× needs more than 32 lanes × 0.26 G steps/s (8.3 G). The 64 KB + compression row needs **36 lanes** (+4 lanes, ~0.01–0.06 mm²).
+- **Precedent:** compressed-leaf BVHs (Benthin, Wald, Woop, Áfra, "Compressed-Leaf Bounding Volume Hierarchies", HPG 2018); quantized wide-BVH nodes (Ylitie et al., HPG 2017). Acoustic proxies are already decimated 250:1, so vertex quantization to the leaf box costs no audible accuracy (estimate). The intersection test must stay watertight.
+- **Recommended for the slide:** R4 + leaf co-fetch with 2× compressed leaves + 64 KB L0 + 36 lanes ≈ **87×**, about +0.2 mm² over R4. Proposed, not decided.

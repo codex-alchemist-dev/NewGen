@@ -26,7 +26,7 @@ static void box(V lo,V hi,int s){V d=sub(hi,lo);
  quad(lo,v(d.x,0,0),v(0,d.y,0),s,s);quad(v(lo.x,lo.y,hi.z),v(d.x,0,0),v(0,d.y,0),s,s);
  quad(lo,v(d.x,0,0),v(0,0,d.z),s,s);quad(v(lo.x,hi.y,lo.z),v(d.x,0,0),v(0,0,d.z),s,s);
  quad(lo,v(0,d.y,0),v(0,0,d.z),s,s);quad(v(hi.x,lo.y,lo.z),v(0,d.y,0),v(0,0,d.z),s,s);}
-static int RX=6,RZ=5;
+static int RX=6,RZ=5,L0KB=32;
 #define RW 6.f
 #define RD 5.f
 #define RH 3.f
@@ -84,10 +84,10 @@ static V rdir(){for(;;){V d=v(rnd()*2-1,rnd()*2-1,rnd()*2-1);float l=dot(d,d);if
 typedef struct{V o,d;int key;}R;
 static int cmpr(const void*a,const void*b){int x=((R*)a)->key,y=((R*)b)->key;return x<y?-1:x>y;}
 int main(int argc,char**argv){int P=argc>1?atoi(argv[1]):6144,B=argc>2?atoi(argv[2]):12,BO=argc>3?atoi(argv[3]):3,sorted=argc>5?atoi(argv[5]):0;rs+=argc>4?atoi(argv[4]):1;
- RX=argc>6?atoi(argv[6]):6;RZ=argc>7?atoi(argv[7]):5;float speed=argc>8?atof(argv[8]):1.5f;int warm=argc>9?atoi(argv[9]):1;
+ RX=argc>6?atoi(argv[6]):6;L0KB=argc>10?atoi(argv[10]):32;RZ=argc>7?atoi(argv[7]):5;float speed=argc>8?atof(argv[8]):1.5f;int warm=argc>9?atoi(argv[9]):1;
  scene();ti=malloc(ntri*sizeof(int));cen=malloc(ntri*sizeof(V));for(int i=0;i<ntri;i++){ti[i]=i;cen[i]=mul(add(add(tri[i].a,tri[i].b),tri[i].c),1/3.f);}
  bn=malloc(2*ntri*sizeof(BN));build(0,ntri);n8=malloc(nbn*sizeof(N8));collapse(0);
- for(int l=0;l<LANES;l++)L0[l]=mk(32768/80,nn8+nbn);S5=mk(4*1048576/80,nn8+nbn);ATOM=mk(1048576/80,nn8+nbn);for(int l=0;l<2;l++)ATOML0[l]=mk(32768/80,nn8+nbn);
+ for(int l=0;l<LANES;l++)L0[l]=mk(L0KB*1024/80,nn8+nbn);S5=mk(4*1048576/80,nn8+nbn);ATOM=mk(1048576/80,nn8+nbn);for(int l=0;l<2;l++)ATOML0[l]=mk(32768/80,nn8+nbn);
  fprintf(stderr,"tris %d (%.0f per room)  BVH8 nodes %d (%.1f MB at 80 B)\n",ntri,(double)ntri/(RX*RZ),nn8,nn8*80/1048576.0);
  R*rays=malloc(sizeof(R)*P);long long paths=0;
  /* listener walks along x through the middle row; 64 sources within +-1 room */

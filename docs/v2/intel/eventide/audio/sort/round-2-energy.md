@@ -157,8 +157,9 @@ Francis chose "Go to ~85×" on the card asking whether to allow SoRT a second lo
 | **R1. Kache only:** compressed BVH8 nodes + quantized box tests, nodes fetched from Kache Kore | **8.3×** | ~0 (node decode in existing logic) | **None** |
 | R2. R1 + one 32 KB node L0, one V1-rate pipeline | 25× | ~0.005 mm² | "One cache. One exception." |
 | R3. R1 + 32 KB L0 per lane, 32 slow lanes (S4) | 32× | 0.21–0.61 mm² | "One cache. One exception." |
-| R4. R3 + 4 MB treelet cache (S5) + ray sorting | ~85× | 0.6–1.0 mm² | "One cache. One exception." |
-| Atom A. 1 MB node store (Atom only) | 14× | ~0.10 mm² | "One cache. One exception." |
+| R4. R3 + 4 MB treelet cache (S5) + ray sorting | **~76× (measured locality, locality-trace.md)**; round-2 estimate was ~85× | 0.6–1.0 mm² | "One cache. One exception." |
+| R4+. R4 + compressed leaves co-fetched with nodes + 64 KB L0 + 36 lanes | ~87× | ~0.8–1.2 mm² | "One cache. One exception." |
+| Atom A. 1 MB node store + 2 × 32 KB L0 (Atom only); **ray sorting mandatory** | **~33× sorted (measured)**; ~8.5× unsorted | ~0.10 mm² | "One cache. One exception." |
 | Atom B. 1 MB store + 1,000:1 acoustic proxy | 25× (28× with 2 lanes) | ~0.10 mm² (+1 lane) | "One cache. One exception." **and** V1's "decimates the graphics mesh 250:1" |
 
 Every gain above ~25× relies on S4's 32 slow lanes. Every route with local node storage needs the locality trace to confirm its hit rate.

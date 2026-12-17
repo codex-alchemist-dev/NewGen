@@ -3,6 +3,7 @@
 These bind Klangkerne. They are listed so no round re-proposes or contradicts them.
 
 ## Standing rules (Francis)
+- **V2 follows V1 (Francis, Dec 17 20:37 UTC, relayed):** "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile." Every proposal is checked against Klangkerne's V1 purpose (round-1-proposals.md, purpose check).
 - HWTD gates everything. Nothing is "envelope gated"; AFFINITY is only an instruction to HWTD.
 - Scalability through cores: every block is designed as scalable cores, and HWTD makes scheduling more cores a non-problem.
 - Security: zero-cost items only. Cost items are listed as awaiting Francis, never added.

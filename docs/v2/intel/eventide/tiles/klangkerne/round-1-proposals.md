@@ -5,6 +5,25 @@ Each item names the V1 line it builds on (v1-framing.md), its precedent, its cos
 
 Klangkerne's V1 identity stays the frame: "The base of Eventide's audio stack â€” DSP first, ray tracing bonded on top.", "the codec that ended codecs", "The shortest distance between app and ear.", and "nothing wakes unless it is addressed."
 
+## Purpose check (Francis rule: follow V1, add detail, improve, never change the point of the tile)
+
+Klangkerne's V1 point: the in-package audio DSP base die that ended the external codec, with the shortest path from app to ear, B&O tuning, and Hallraum output fidelity; SoRT ray tracing bonded on top.
+
+| Item | Kind | Shifts the point? |
+|---|---|---|
+| K1 Klang Cores | Detail of V1's "mixer/DSP grid" | No |
+| K2 Deadline scheduling | Detail of "nothing wakes unless it is addressed" | No |
+| K3 Micro-block raw path | Detail that explains V1's 1.0 ms mixer path | No |
+| K4 Partitioned convolution | Detail of V1's "convolution engines" | No |
+| K5 Echo reference tap | Improvement on V1's GNA coupling | No |
+| K6 Speaker Guard | Improvement to Hallraum output fidelity (speakers) | No |
+| K7 Speaker crosstalk cancellation | Improvement to V1's crosstalk correction, extended to speakers | No |
+| K8 Room Fit | Improvement: Tiefton's modal correction applied to the real room | No, minor extension of Tiefton's input |
+| K9 Haptics | Adds a non-audio output | **Flagged: borders on a new job for the tile. Recommend parking unless Francis wants it.** |
+| K10 S-Master Drive | Detail that makes V1's "No External Codec" and analog specs true | No |
+| K11 Full object counts | Improvement on V1's Atmos/DTS:X numbers | No |
+| K12 Audio clock master | Improvement on V1's "shortest distance" and jitter protection | No |
+
 ---
 
 ## K1. Klang Cores: the DSP grid as scalable audio cores
@@ -64,7 +83,7 @@ Klangkerne's V1 identity stays the frame: "The base of Eventide's audio stack â€
 - **Cost.** About 1 s of measurement; a small least-squares fit on a Klang Core or the LPNPU.
 - **Must come true.** Mic and speaker responses are known per chassis (same factory calibration as K6).
 
-## K9. Haptics on the audio path
+## K9. Haptics on the audio path (flagged: may change the point of the tile, recommend parking)
 - **What.** Klangkerne drives haptic actuators (trackpad, controller, phone body) as audio-rate waveforms, mixed and timed with sound. Low-frequency parts of SoRT's impulse responses can drive spatial haptics, so a hit from the left is felt from the left. B&O tunes the mapping.
 - **V1 check.** Not in V1. Credit: overnight B6/AUD3.
 - **Precedent.** Sony DualSense audio-driven haptics; Apple Taptic Engine; Cirrus Logic CS40L-series haptic drivers.

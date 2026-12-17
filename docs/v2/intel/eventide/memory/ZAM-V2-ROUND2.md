@@ -1,5 +1,10 @@
 # ZAM memory tile V2: round 2, every number pushed (PROPOSED)
 
+> **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
+> - Z6's 14× is withdrawn; the sourced figure is 8× at ≤45 °C and 4× at 85–105 °C (round 3 §1).
+> - §2 'X9 idle refresh power' and §6 per-family idle (10–43 mW) use the decided 0.161 W basis. They are superseded by round 5 §1.4 and round 7 §3 (≤45 °C 1.7–7.3 mW; 85 °C conditional).
+> - Z4 tok/s figures are without TME-MK. With V1's always-on TME-MK: ~2,100 rated, ~3,540 stretch (round 6 §3; summary §2).
+
 Status: PROPOSED. Docs only. Nothing here is decided. Francis decides.
 Builds on `ZAM-V2-ROUND1.md` and the decided facts in `NOTES.md`. Nothing decided is re-proposed. Items that would change a decided V2 figure are marked **CHANGES DECIDED** and are offered as options.
 
@@ -24,7 +29,7 @@ Builds on `ZAM-V2-ROUND1.md` and the decided facts in `NOTES.md`. Nothing decide
 ## 2. Headline figures (all PROPOSED)
 | Metric | V1 | V2 decided | Round 2 rated | Round 2 stretch |
 |---|---|---|---|---|
-| Energy per moved bit | ~1.1 pJ/bit (from "−75% vs GDDR7") | 1.2 pJ/bit | **0.57 pJ/bit** | **0.32 pJ/bit** |
+| Energy per moved bit | ~1.1 pJ/bit (from V1's ZAM-vs-GDDR7 table, "Memory power draw −75%") | 1.2 pJ/bit | **0.57 pJ/bit** | **0.32 pJ/bit** |
 | Energy per user bit (kept 1.3× compression) | — | 0.92 | **0.44** | **0.25** |
 | Watts per TB/s | — | 9.6 W | **4.6 W** | **2.6 W** |
 | Bandwidth per stack, external | 2–3 TB/s per controller | 5.25 TB/s | **8 TB/s** (CHANGES DECIDED) | 8 TB/s |
@@ -84,7 +89,7 @@ Each stack's base die carries a GEMV engine for LLM decode. Weights never cross 
 ### Z5. Near Rows
 Each bank keeps a short-bitline segment of fast rows. HWTD pins latency-critical CPU pages (pointer chasing, small working sets that miss Kache) there.
 - Figures: array time −50% for pinned rows. Based on Tiered-Latency DRAM (HPCA 2013, recalled), which cut near-segment access time by about half.
-- Scope: fast rows are a small share of each bank. ZAM stays bandwidth-first as V1 says. This only narrows the "+~40% raw latency vs GDDR7" for the pages HWTD chooses.
+- Scope: fast rows are a small share of each bank. ZAM stays bandwidth-first as V1 says. This only narrows V1's "raw access latency is approximately 40% higher than GDDR7" for the pages HWTD chooses.
 
 ### Z6. Deep Retention Bins
 _Round 3: the 14× below is withdrawn. Sourced bins give 8× at ≤45 °C and 4× from 85 °C up. See `ZAM-V2-ROUND3.md` section 1._

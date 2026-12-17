@@ -2,6 +2,11 @@
 
 Status: PROPOSED, docs only. Asked for by the coordinator: push 8B decode past 1,000 tok/s with tree speculation and draft heads, and source the acceptance rates.
 
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- 220 tok/J → 186 tok/J once draft energy is counted (`ROUND5-QUANT-ACCEPTANCE.md`).
+- INT4 782 tok/s → about 665–745 tok/s with the INT4 rate read as W4A8 (`ROUND7-70B-TTFT.md` §0).
+- Stretch → about 2,000 tok/s with matched heads and the adaptive tree (`ROUND6-MATCHED-DRAFT.md`).
+
 ## 1. Sources for acceptance
 
 | Source | Target | Draft | Measured | Setting |

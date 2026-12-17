@@ -1,6 +1,6 @@
 # Display Tile V2: start here (summary for Francis)
 
-This page summarises `README.md` (rounds 1–9) and `figures.py`. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
+This page summarises `README.md` (rounds 1–11) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
 
 ## What V1 says (kept as is)
 - **Unified Display Engine on Intel 14A-E.** "One Controller. Six Displays. No Limits." No-MUX, so any GPU tile can drive any display.
@@ -9,11 +9,11 @@ This page summarises `README.md` (rounds 1–9) and `figures.py`. Every V2 item 
 
 ## The V2 headline, in figures
 - **Static screen.** The display tile is power-cut (0 W). The panel holds the image in-pixel for up to 1,000 s, and its refresh side costs about 41 µW. Light is separate and is the dominant cost (next point).
-- **Laptop panel (16-inch XCD-LED).** With routes P1–P8:
-  - Office: 0.38–0.51 W.
-  - Full-screen video: 0.47 W.
+- **Laptop panel (16-inch XCD-LED), SDR basis (round 10).** With routes P1–P8:
+  - Office: 0.36–0.49 W.
+  - Full-screen video: 0.43 W (16K).
   - Static: 0.47 W.
-  - An 8-hour day: 3.9 Wh, against 8.0 Wh baseline.
+  - An 8-hour day: 3.7 Wh at 16K, against 6.5 Wh baseline (14-inch: 3.0 Wh).
   - The hub's phone-battery headline needs under 1.3 W. Every case is under 1 W with the routes.
 - **Wake from 0 Hz to first line.** About 40 µs Hot, about 115 µs Deep, published ceiling 0.15 ms. Third-party panels take about one frame.
 - **Keystroke to photon at a 1,000 Hz scan.** About 0.14 ms with 2D Kanvas speculative echo, 0.25–0.29 ms through the app. The display tile's own share is 29 µs or less.
@@ -58,7 +58,7 @@ This page summarises `README.md` (rounds 1–9) and `figures.py`. Every V2 item 
 7. **C8 refresh units.** 1200 Hz frame rate or 250 kHz per-pixel?
 8. **C9 per-eye 8K@1200 VR.** It needs 7.64 Tbps, which exceeds even PCIe 7.0. It fits on D17 iDP-Light.
 9. **C10 HDMI version.** 2.2 or 2.1 FRL?
-10. **C15 16K@1200 full-motion panel drive.** 16–53 W at realistic write energy (round 2's 1 pJ per write was optimistic). It is a docked load; the battery headline is unaffected.
+10. **C15 16K@1200 full-motion panel drive.** On the round 10 basis at 15360 wide it is 8.0 W for SDR (3 writes) and 15.9 W with both layers (6 writes) at 15 pJ, or 27–53 W at 50 pJ. Round 2's 1 pJ per write was optimistic. It is a docked load; the battery headline is unaffected.
 11. **C16 250 kHz FRC.** It cannot run continuously (about 330 W). Proposal: FRC off for SDR.
 12. **D17 iDP-Light.** Replaces V1's electrical PCIe panel transport with 2 fibres through the hinge. It is the only way to carry 16K@1200 96-bit uncompressed.
 13. **D32 Gamut Fold.** Changes V1's "MCY channels are discarded" on RGB outputs.

@@ -360,12 +360,13 @@ Neighbour disturbance: cutting a load makes the shared upstream rail overshoot b
 | 10 pH | 1.5 mV | 300 mV | 60 ns |
 | 20 pH | 3.0 mV | 600 mV | 120 ns |
 | 50 pH | 7.5 mV | 1.5 V | 300 ns |
+| **0.03–0.4 pH (04A domain loop, PR 586)** | **0.005–0.06 mV** | **0.9–12 mV** | **0.2–2.4 ns** |
 
 A 200 ns cut stays under 5 mV on neighbouring domains if the loop inductance is 33 pH or less. The per-island regulators (about 1 ns response) and the 2 µF/core decap absorb what is left. An idle-tile cut (the normal case) interrupts only leakage, about 25–38 mA at 0.4 V, so it is far below this.
 
 Wake is the other direction. Each domain charges 2 µF to 0.4 V, which is 0.8 µC. Over a 200 ns finger ramp that is about 4 A per domain. That fits the 04A rule that HWTD ramps wakes over 10 ns or more.
 
-Open: the upstream loop inductance. The 04A thread should supply it.
+Note (round 6): the 04A sheet now gives the domain loop inductance as 0.03–0.4 pH (PR 586), two orders below the table's assumptions. Neighbour disturbance is no longer a constraint on the cut: a 200 ns staged cut moves a neighbour by at most 0.06 mV. The fingers stay as a wake-inrush and switch-stress measure only. At 0.4 pH even a 2.4 ns cut stays within 5 mV (30 A / 2.4 ns × 0.4 pH = 5 mV, coordinator-checked), which gives the stretch figure below.
 
 **Sensor-to-cut budget with P9:**
 
@@ -375,9 +376,9 @@ Open: the upstream loop inductance. The 04A thread should supply it.
 | Fabric hop | ≤10 ns |
 | HWTD decision | <100 ns |
 | Staged tile cut (P9) | about 200 ns |
-| **Total** | **about 0.31–0.36 µs, so about 0.4 µs** |
+| **Total** | **0.31 µs** (up to 0.36 µs with the slowest detector) |
 
-V1's "<1 µs" cut stays the V1 figure. P9 is PROPOSED.
+Sensor-to-cut: **0.31 µs** (grounded). Stretch: **about 0.12–0.16 µs** (detect 10–50 ns + hop ≤10 ns + decision <100 ns + cut about 2.4 ns). What has to come true for the stretch: the power switch opens in about 2.4 ns (open time to come from the 04A thread). V1's "<1 µs" cut stays the V1 figure; both sit inside it. P9 is PROPOSED.
 
 ### Root director idle power (for the hub's family idle ledger)
 
@@ -433,6 +434,86 @@ Real video calls have a rhythm, such as 10 ms audio packets and 33 ms video fram
 - Where it runs: the LPNPU computes each thread's 1 ms plan in the background and writes it into the P6 policy tables. The director follows the plan in its usual <100 ns. A sensor event (P4) overrides the plan at once.
 - V1 change: none. It is how V1's "Prediction, Not Reaction" and the LPNPU co-pilot are carried out in silicon.
 
+## 3f. Round 6 (Dec 17): real predictors on gaming, compile and video traces
+
+Script: `sim/predictor_depth.py`. A model on synthetic traces, not a measurement. 2,000 epochs of 100 µs (200 ms) per trace. Oracle: exact per-thread DP from `placement_oracle.py`.
+
+Traces:
+- **Gaming** (60 fps on battery with Druid): a CPU render thread with a 16.7 ms frame (167 epochs): game logic (latency), draw submission (throughput), memory-bound culling, then waiting on Druid. Plus a 10 ms audio thread and 4 job-system workers locked to the frame with 10% per-epoch noise. Frames wobble by ±2 epochs.
+- **Compile / build**: 24 compiler processes with long throughput and memory-bound phases and no rhythm, plus a link-like latency thread and a build driver.
+- **Video call**: 30 fps video (333 epochs), 10 ms audio, a frame-locked UI thread and 3 office threads.
+
+### Predictor (runs per thread, history only)
+
+- Markov: 16 transition counters; a d-step forecast follows the likeliest chain.
+- Period: a 5-epoch majority filter removes one-epoch flips. Every lag from 10 to 250 epochs is scored on active epochs only, with ±2 epochs of tolerance for frame wobble; the shortest lag within 0.03 of the best wins, so 2P never beats P. Forecasts re-anchor the phase every epoch (the shift in −3…+3 that best fits the last 40 epochs).
+- Arbitration: the period forecast is used only while its own tracked hit rate over the 1 ms horizon beats Markov's. Without this, short false periods on the compile trace cut its depth-1 accuracy from 98% to 90%.
+- Detected periods on gaming: 163–168 epochs on the frame-locked threads (true 167) and 98 on audio (true 100).
+
+### Accuracy versus forecast depth (active epochs)
+
+Depth d is how many 100 µs epochs ahead the forecast lands. "Persistence" repeats the last kind and is the reference.
+
+| Trace | Predictor | d = 1 | d = 2 | d = 5 | d = 10 (1 ms) | d = 20 (2 ms) |
+|---|---|---|---|---|---|---|
+| Gaming | Hybrid | 81.9% | 79.8% | 76.0% | **70.0%** | **59.5%** |
+| Gaming | Persistence | 78.9% | 76.1% | 68.0% | 54.2% | 30.8% |
+| Compile | Hybrid | 98.0% | 96.4% | 92.0% | **85.9%** | 75.9% |
+| Compile | Persistence | 98.4% | 96.8% | 92.5% | 86.2% | 76.2% |
+| Video call | Hybrid | 85.2% | 76.9% | 57.9% | **39.6%** | 27.0% |
+| Video call | Persistence | 85.3% | 77.0% | 56.6% | 35.6% | 21.8% |
+
+This replaces round 5's "same accuracy at every depth" assumption. Accuracy decays with depth on every trace. The frame rhythm is where the predictor earns its keep: on gaming at 2 ms it is right twice as often as persistence (59.5% against 30.8%). On compile there is no rhythm, the hybrid falls back to Markov and matches persistence. On the video trace, the office threads are random at 1 ms and dominate the active epochs, so depth-10 accuracy stays near 40% whatever the predictor.
+
+Per thread on gaming at d = 10: render thread 82%, audio 51%, workers 67–70% (their 10% noise is not predictable by anything).
+
+### P10 placement with these forecasts (h = 10, 1 ms)
+
+Two cases. **Classified on the fly**: HWTD knows this epoch's kind (V1 classifies in <100 ns of a 100 µs epoch) and the forecast plans the next 9 epochs. This is the normal case and matches round 5's set-up. **Forecast only**: classification arrives a whole epoch late, as a stress case.
+
+| Trace | Hybrid, on the fly | Persistence, on the fly | Perfect forecast | Hybrid, forecast only | Persistence, forecast only |
+|---|---|---|---|---|---|
+| Gaming | **0.4%, 16/1,000** | 0.5%, 22/1,000 | 0.1%, 2/1,000 | 53.7%, 103/1,000 | 61.7%, 130/1,000 |
+| Compile | **0.2%, 4/1,000** | 0.2%, 4/1,000 | 0.1%, 1/1,000 | 4.3%, 18/1,000 | 3.7%, 15/1,000 |
+| Video call | **2.6%, 35/1,000** | 2.5%, 32/1,000 | 0.6%, 23/1,000 | 33.5%, 48/1,000 | 35.4%, 46/1,000 |
+
+(EDP gap above the oracle, misplacements per 1,000 decisions.)
+
+What this says:
+- **With on-the-fly classification, placement is within 0.2–2.6% of the oracle on all three traces.** Most of the gain over round 4's OS tick (53–66%) comes from deciding every 100 µs with a 1 ms plan, not from deep forecast accuracy. The hybrid's edge over plain persistence is small for placement: gaming 16 against 22 misplacements per 1,000.
+- **Placement is not where forecast depth matters most.** Where it matters is in preparing ahead: V1's "frequency scaling, voltage adjustment, and cache pre-warming before threads become runnable". Those steps need to know 1–2 ms ahead, and that is where the hybrid is 1.3–1.9× more often right than persistence on gaming.
+- **Classification must never fall a full epoch behind.** Forecast-only placement costs 34–54% on the rhythmic traces. This backs V1's <100 ns decision as a hard requirement, and P4's event-driven sensors.
+- Round 5's grounded line (88% at 1 ms: 2.1%, 25/1,000) stays a fair middle figure. Gaming reaches 0.4% at a measured 70% because the current epoch is always known.
+
+Product line, gaming at 60 fps: **HWTD places threads within 0.4% of a perfect-foresight scheduler, and calls the render thread's next frame 2 ms ahead twice as often as a reactive scheduler.**
+
+### When the LPNPU is power-cut: the fallback predictor
+
+V1 already answers who predicts. The TD page says the GNA "handles continuous, microwatt-class signal classification … so prediction never sleeps even when the LPNPU does." So the V1 fallback is the **GNA**, not the director cores, and this thread does not propose a new home for it.
+
+**Conflict C8 (for Francis's list):** 87 SKU pages say the LPNPU "never powers down". The TD page says it can sleep ("even when the LPNPU does"). These agree only if "never powers down" means it keeps its state while sleeping. HWTD gates everything in V2, so the TD page's wording fits better. Needs a ruling. No change proposed here.
+
+What the fallback must run is the round-6 hybrid predictor above, and it is small enough for the GNA or the root director. Cost, in hardware form (2-bit kinds packed into 64-bit words; the period scan kept as running per-lag counters instead of the script's batch rescan):
+
+| Part | Work per active thread per epoch | State per thread |
+|---|---|---|
+| Markov update and 10-step chain | about 40 ops | 16 counters, 16 B |
+| Period scan (240 lags, ±2 tolerance) | about 150 ops: one packed compare of the new kind against the last 252, shift-OR for tolerance, bit-sliced counter add | 252-epoch history 63 B + 240 counters 240 B |
+| Phase re-anchor (7 shifts × 40 epochs) | about 30 ops | — |
+| Arbitration scoring | about 20 ops | 2 registers |
+| **Total** | **about 250 ops** | **about 0.35 KB** |
+
+| Case | Active threads | Compute | Power at 1–3 pJ/op (assumption, 06E logic at 0.25–0.30 V) | State |
+|---|---|---|---|---|
+| Idle with the LPNPU cut (browsing, video, meeting on battery) | 20 | 50 MOPS | **0.05–0.15 mW** | 7 KB |
+| Busy (LPNPU is awake in practice) | 400 | 1 GOPS | 1–3 mW | 140 KB |
+
+At 20 threads, this is microwatt-to-tenth-of-a-milliwatt class, so it fits the GNA's V1 "microwatt-class" role and needs no director core. The 400-thread row is the bound if it ever had to run with the LPNPU off under full load; it is still under 0.3% of a 1.4 W LPNPU budget. Round 5's 0.01 TOPS estimate (plan compute on the LPNPU) is unchanged; this adds the per-thread period scan it left out.
+
+What is lost with the LPNPU off: only the learned model's long-range patterns (app launches, user habits). The frame and packet rhythms that drive placement are caught by this predictor alone, at the accuracies in the table above.
+
+V1 change: none (GNA fallback is V1). New: the C8 wording conflict, and the predictor's size.
+
 ## 4. Overlaps and what this thread does not re-propose
 
 - Memory-bound stall counter: proposed in `cpu/architecture/lunar-eclipse/v2-notes.md` (memory-bound detector, V2 addition to HWTD telemetry). This thread consumes it. Not re-proposed.
@@ -444,6 +525,8 @@ Real video calls have a rhythm, such as 10 ms audio packets and 33 ms video fram
 - Vmin ladder and per-island back-gate steering by HWTD: in the 04A and 06E electrical sheets. Not re-proposed.
 
 ## 5. Next round
+
+- Round 6 open: C8 (LPNPU "never powers down" vs "even when the LPNPU does") is on Francis's list. Stretch sensor-to-cut 0.12–0.16 µs needs the 04A power-switch open time (about 2.4 ns).
 
 - Wait for rulings on C1–C4 and Q1–Q4.
 - Atom is sized (section 3, P1). X9 director count: working on 9 (PROPOSED, section 3b); Francis picks. Per-unit load is 13% (V1 scheduling units), 42% upper bound.

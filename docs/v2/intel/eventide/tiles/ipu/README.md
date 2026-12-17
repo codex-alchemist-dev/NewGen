@@ -34,7 +34,7 @@ Output: "10-bit, 12-bit, or 16-bit per component (user selectable)". "201 MP (Ba
 
 - The IPU is the ISP and the ingest front end. Encode is a BionzXR job (V1 BionzXR: "Sony Camera Integration … the IPU 8.2 and BionzXR tile establish a direct RAW pipeline").
 - The LPNPU does the scene AI. The IPU does not run a separate AI block (see §3, item 9).
-- HWTD gates every IPU feature. No "envelope gated" wording (Francis rule, Dec 17).
+- HWTD gates every IPU feature (Francis rule, Dec 17).
 - Scalability through cores: the ISP is built from identical lanes, and the SKU max-MP tier sets the lane count (IP-1).
 
 ## 3. V1 conflicts found (for coordinator ruling; V1 pages not edited)
@@ -69,7 +69,30 @@ Items marked **[V1 CHANGE]** change a V1 spec and need Francis's explicit approv
 - At 201 MP, 16-bit: 402 MB per frame. At 10 GB/s raw link rate, that is 24.9 fps; at 80% protocol efficiency, 19.9 fps. V1's USB tunnel caps the same stream at 6.2 fps.
 - The 80% efficiency is an assumption to measure. Keep the USB tunnel as the fallback for cameras that do not carry TB5.
 
+**IP-4. Preview lane separate from the full-quality lane.**
+- A 1/4-scale ISP path feeds the live tethered preview. At 4K60 a frame is 16.7 ms; a two-frame pipeline gives about 33 ms. Proposed preview latency ≤ 40 ms.
+- The full-quality path keeps V1's "<85 ms for 24 MP".
+- Cost: one extra scaler path per lane group; no extra stage.
+
+**IP-5. Re-plan the on-die memory so the tile fits. [V1 CHANGE; needs Francis, since it moves area]**
+- Frame buffers become stripe-based. A stripe is 256 rows. For a 3:2 sensor at 201 MP (about 17,366 × 11,577 px), one stripe at 16 bits is 8.9 MB. Three stripes in flight (one per pipeline stage group) are about 27 MB.
+- Basis: 27 MB = 216 Mb. At 68 Mb/mm² that is 3.2 mm²; at the 3.5× fallback (about 26 Mb/mm²) it is 8.3 mm². The 256 MB figure becomes a 27 MB working set.
+- Models and LUTs (V1: "1 GB eSRAM") move to ZAM with a local cache. The local cache is a sizing item (suggested 64 MB) for the floorplan run. Not computed yet.
+- The 3:2 aspect is an assumption. The stripe figure changes with the sensor shape.
+
+**IP-6. IPU hands off; BionzXR encodes. [V1 CHANGE: removes the second encoder]**
+- IPU stage 8 outputs ISP frames (RAW or processed) to BionzXR over the on-die 06E link. BionzXR does all H.265, VP9, AV1, AV2 and ProRes encode (its V1 job).
+- Removes the duplicate encoder in §3.4. Gains: one encoder owner; IPU stays ISP-only.
+- Cost: the IPU's own H.265/VP9 path (V1 "Hardware video encode") is retired. BionzXR must be awake for any IPU output that is encoded.
+
+**IP-7. AI weights in ZAM, not on the IPU. [V1 CHANGE: moves the "burned into the on-die fabric" line]**
+- Per-camera lens and scene models are loaded from ZAM under the V1 ZAM/TME-MK protection. The IPU holds only the working set (IP-5).
+- Basis: the V1 page says models are updated "annually". Annual updates fit a store that can be replaced; they do not need on-die fabric.
+- Cost: ZAM read traffic on each scene-model load. Basis not yet computed.
+
 **IP-8. Fibre-dock raw ingest, priced (round 2). [V2 ADDITION; PROPOSED]**
+
+> Status after rounds 3–5: the comb figures below (2 × 0.4 W from the FOveros 2.0 ledger, 2.6 W upper bracket) are superseded. The sourced packaged comb is about 1 W wall-plug; option A (dock comb) is picked; warm standby is 0.67 W + TEC. Current figures: `CAMERA-TX-LEDGER.md`, rounds 4 and 5. The serialiser is read as pJ (coordinator ruling).
 
 Requirement: 201 MP, 16-bit or 12-bit packed RAW, 30 fps or more.
 - 16-bit: 402 MB × 30 = 12.06 GB/s = **96.5 Gbps**.

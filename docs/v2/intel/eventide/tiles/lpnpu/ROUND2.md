@@ -1,6 +1,11 @@
 # LPNPU — V2 round 2: more technology, harder numbers
 
 Status: PROPOSED, docs only, nothing decided. Follows V1: the LPNPU stays "Eventide's intelligence layer that never sleeps", 88 TOPS, under 1.4 W peak, on the 06E LP island, with its three V1 roles (always-on inference, HWTD co-pilot, system intelligence). Every item adds to that.
+
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §2 200 TOPS/W leakage-inclusive → 318 TOPS/W at 0.2 V (31 TOPS, 0.10 W) on the 06E V/f model (`ROUND3.md` §4).
+- §3 Sentinel under 5 mW → about 22 µW typical (`SENTINEL.md`).
+- §4 LPE resume under 50 µs and wake total under 25 ms → V1's "<1 ns power gating", about 20 ms total (`ROUND3.md` §2).
 Read before writing: round 1 (`README.md`), 06E node docs (`nodes/06E/TECH-STACK.md`, `TECH-PROPOSALS.md`, `ROUND2.md`), X9 floorplan model.
 
 ## 0. Correction to round 1 (area) and new facts from the floorplan
@@ -25,7 +30,7 @@ Proposal: the LPNPU runs its forecaster ahead of time and writes the results int
 06E's Inversa floor is 0.2 V (Francis, Dec 16). Dynamic energy per op scales with V².
 - At 0.45 V the LPNPU reaches V1's 88 TOPS at 1.4 W, about **63 TOPS/W**.
 - At 0.2 V the energy per op falls to about 0.2× (0.2² ÷ 0.45²), giving about **320 TOPS/W** dynamic-only.
-- Leakage-inclusive target proposed: **200 TOPS/W** in always-on mode. Needs a 06E leakage figure to close.
+- Leakage-inclusive figure proposed: **200 TOPS/W** in always-on mode. Needs a 06E leakage figure to close.
 - Throughput at 0.2 V is lower; the clock at 0.2 V on Inversa is not yet stated in the 06E docs.
 
 ## 3. Sentinel core and four main cores (refines round-1 P5)
@@ -40,7 +45,7 @@ Note for the ownership question: the 14A-E tech roster already maps "Wake-on-Voi
 Proposed latency chain from the end of the keyword to an awake LPE cluster:
 - Keyword decision: **under 20 ms** after the keyword ends (two 10 ms frames).
 - LPNPU to HWTD wake signal: **under 1 µs**.
-- LPE cluster resume: **under 50 µs** (target; depends on the Darkmont C-state exit, not stated in V1).
+- LPE cluster resume: **under 50 µs** (proposed; depends on the Darkmont C-state exit, not stated in V1).
 - Total: **under 25 ms**, which meets V1's "system responsive before user finishes speaking".
 
 ## 5. SONAR compute, sized

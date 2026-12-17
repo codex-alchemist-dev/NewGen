@@ -1,5 +1,9 @@
 # ZAM memory tile V2: round 3, reconcile and source (PROPOSED)
 
+> **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
+> - §2 In-Stack Decode figures (1,190 / 2,500 / 4,890 tok/s) are without TME-MK. With it: ~2,100 rated and ~3,540 stretch (round 6 §3; summary §2). Lanes are native W4A8.
+> - §1 idle totals use the decided 0.161 W basis. They are superseded by round 5 §1.4.
+
 Status: PROPOSED. Docs only. Nothing here is decided. Francis decides.
 Answers the coordinator's round 3 review of `ZAM-V2-ROUND2.md`. Where a round 2 figure changes, this doc supersedes it, and round 2 points here.
 

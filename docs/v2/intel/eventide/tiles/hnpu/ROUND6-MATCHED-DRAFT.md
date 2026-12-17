@@ -2,6 +2,9 @@
 
 Status: PROPOSED, docs only. Accepted lines from round 5: grounded INT4 at about 780 tok/s; stretch "up to about 1,700 tok/s" (INT2 + 2:4). This round tries to make the stretch hold by (1) training the EAGLE heads on the INT2 + 2:4 model itself and (2) letting HWTD pick the tree size per prompt type.
 
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- Grounded INT4 of about 780 tok/s → about 665–745 tok/s as W4A8 (`ROUND7-70B-TTFT.md` §0).
+
 ## 1. Target-matched draft training (PROPOSED)
 
 The EAGLE head reads the target's own hidden features and predicts its next tokens. Round 5's τ loss for INT2 + 2:4 assumed heads trained on the FP16 model and then run against a quantised, pruned one. Proposal: **train the heads on the shipped INT2 + 2:4 model**, on its own features and its own output distribution, with EAGLE-3's training-time test (the head is trained on its own multi-step rollouts, as it runs at inference).

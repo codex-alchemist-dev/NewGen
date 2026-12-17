@@ -2,6 +2,9 @@
 
 Status: PROPOSED, docs only. Sources: `nodes/06E/ELECTRICAL.md`, `nodes/06E/LOW-VOLTAGE-0.2V.md`, `cpu/architecture/darkmont/v2-notes.md`.
 
+**Superseded figures (round 10 audit).** Later rounds replace these; use the newer figure:
+- §1 5 mW Sentinel figure → about 22 µW typical (`SENTINEL.md`).
+
 ## 1. Leakage, from 06E Ioff
 
 06E Ioff (ELECTRICAL.md §3, model): **0.77 pA/µm at 0.2 V, 25 °C**; about 75 pA/µm at 0.30 V, 85 °C (estimate).
@@ -12,7 +15,7 @@ The LPNPU's 8 MB SRAM is 67 Mbit. Assuming about 0.3 µm of leaking width per bi
 | 0.2 V, 25 °C | about 16 µA | **about 3 µW** |
 | 85 °C (using the 0.30 V estimate) | about 1.5 mA | **about 0.3 mW** at 0.2 V |
 
-- The **5 mW sentinel target holds**, even hot. Round 2's "200 TOPS/W leakage-inclusive" also holds at 25 °C, since leakage is microwatts against milliwatts of dynamic power at full rate.
+- The **5 mW Sentinel budget holds**, even hot. Round 2's "200 TOPS/W leakage-inclusive" also holds at 25 °C, since leakage is microwatts against milliwatts of dynamic power at full rate.
 - Hot retention above 85 °C needs the measurement the 06E docs already list as a gate.
 
 ## 2. Wake-on-voice chain, with V1's LPE figure

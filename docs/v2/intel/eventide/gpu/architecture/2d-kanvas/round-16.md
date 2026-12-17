@@ -12,8 +12,8 @@ All items are PROPOSED. Arithmetic: `round-16-calc.py` (run with `python3 -I`). 
 Rounds 12–15 used 9.7 fJ/bit for "the link". That is the on-package hop from 2DKR to the Display tile over FOveros 2.0, and it is right for that hop. The **panel link** (Display tile to panel) and the **panel drive** were never in 2DKR's figures. They are the same in every path, so the ratios between paths in those rounds were for the compositor's own energy, not the whole display path.
 
 At system level they matter.
-- A full 4K frame costs 332 µJ on the electrical panel link and 41 µJ on iDP-Light. The panel drive adds 50 µJ.
-- Round 14's scroll at 1,000 Hz, with the electrical link and the drive added, is 2DKR 542 µJ vs Druid 2,597 µJ per frame. That is **4.8×, not 14×**.
+- A full 4K frame costs 332 µJ on the electrical panel link and 41 µJ on iDP-Light. The panel drive adds 373 µJ for SDR on Display's agreed basis (§5; this section first used a retired 50 µJ figure).
+- Round 14's scroll at 1,000 Hz, with the electrical link and SDR drive added, is 2DKR 865 µJ vs Druid 2,920 µJ per frame. That is **3.4×, not 14×**.
 - 14× remains the right figure for the compositor alone.
 - Round 14's wording is corrected to say this.
 
@@ -39,7 +39,7 @@ The IGZO pixel memory is a good place to *hold* an image and a poor place to *mo
 - **Overlays.** The sticky header, fixed elements and cursor are composed by the Display tile, which has the content underneath them in Kache. They are sent as **override blocks** that replace the stored content for those blocks. Translucent overlays work because Display has already composed them.
 - **Timing and wake.** The origin latches per frame, or per band, as in round 15. 2DKR still rasterises only the strip (round 15). Between strips the link parks (D6).
 
-**Per frame and per screen scrolled (4K, 4,320 px/s, overlays cover 8% of the screen).** The panel drive (50 µJ per frame) is the same in every option and is left out.
+**Per frame and per screen scrolled (4K, 4,320 px/s, overlays cover 8% of the screen).** The panel drive is the same in every option and is left out here; §5 adds it.
 
 | Rate | Panel link | Store read cost | Round 15 + panel link | **Panel Scroll** | Gain |
 |---|---|---|---|---|---|
@@ -77,7 +77,7 @@ The IGZO pixel memory is a good place to *hold* an image and a poor place to *mo
 | 2DKR + Display plane (round 15 + panel link) | 236 |
 | **2DKR + Panel Scroll Store** (this round) | **37** |
 
-Panel drive (25 mJ per screen) is in none of these rows. The plane path (round 15) helps the SoC. The Panel Scroll Store is what removes the full-screen link cost.
+Panel drive is in none of these rows; §5 adds it (187 mJ per screen for SDR). The plane path (round 15) helps the SoC. The Panel Scroll Store is what removes the full-screen link cost.
 
 ## 4. Round 15 restated on one blend figure (X7 settled)
 
@@ -94,6 +94,25 @@ Display PR 624 confirms that D3's 0.5 pJ is blend-only. 2DKR's 5.6 pJ per layer-
 
 On its own, the plane path is a small gain: 1.0–1.9×, most of it from 2DKR staying power-cut rather than from cheaper blending. 2DKR's own scroll power stays 0.35 mW at 1,000 Hz. The large gain comes from the Panel Scroll Store (§2), which removes the full-screen panel link.
 
-## 5. Open
+## 5. Reconciled with Display (PR 635 D45, PR 643): the whole display path
+
+**The agreed basis (Display PR 643).** Panel drive is 15 pJ per subpixel write × damaged pixels × 3 writes for SDR, or 6 for wide-gamut and HDR. A scroll counts as a full frame. A 4K SDR frame therefore costs **373 µJ**. This round's §0 used round 2's retired 1 pJ per write (50 µJ per frame), which is replaced here.
+
+The store does not change the drive, because every pixel is still rewritten each frame.
+
+| Whole display path, per 4K screen at 1,000 Hz, electrical link | SDR (3 writes) | Wide-gamut/HDR (6 writes) |
+|---|---|---|
+| Druid composes (round 14) | 1,460 mJ | 1,647 mJ |
+| 2DKR composes (round 14) | 433 | 619 |
+| 2DKR + Display plane (round 15) | 423 | 609 |
+| **2DKR + Panel Scroll Store** (round 16) | **223 (1.9× vs plane)** | **410 (1.5×)** |
+
+- **Display's figure on its own basis** (3840 × 2400, compositor not counted, store reads at 0.5 pJ/bit): 747 → 483 mW, **1.55×** for the display path. This table uses 3840 × 2160 and counts the compositor, whose plane reads also go away, so SDR comes out at 1.9×. Both say the same thing.
+- **The 6.4× in §2 covers the link and compositor only.** On the whole path the store gains 1.5–1.9×. Scrolling is bound by panel drive.
+- **Against Druid composing, whole path, SDR:** 2DKR composing is 3.4× lower and 2DKR + store is 6.5× lower.
+- **The remaining lever is the refresh rate.** Drive is paid per frame, so a screen scrolled at 120 Hz costs 27 mJ against 223 mJ at 1,000 Hz. K8 lets HWTD pick the rate as cadence telemetry: the full rate while the eye tracks a slow scroll, fewer frames during a fast fling.
+- **Desktop day on this basis** (round-17-calc.py, updated): the panel side is 0.055 Wh at 4K and 1.04 Wh at 16K on the electrical link. **System ratios vs Druid: 4.8× at 4K and 4.7× at 16K.** Compositor only: 9.5× and 9.2×.
+
+## 6. Open
 
 - **X9 for the Display tile and the panel maker:** the TCON Panel Scroll Store, the iDP Scroll Region command and override blocks.

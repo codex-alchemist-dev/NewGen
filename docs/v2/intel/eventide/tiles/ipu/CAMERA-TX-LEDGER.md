@@ -90,13 +90,13 @@ The dock is mains-powered, so its comb does not count against the laptop or the 
 - Coordinator bracket: a single DFB coherent laser at about 0.1 to 0.3 W, class figure. This is the coordinator's bracket (Dec 17). No paper was read for it in this round, so it is labelled as a bracket, not a sourced figure.
 - Camera-side link with option B (camera laser, one DFB, 2.4 pJ serialiser): camera Tx 0.23 W + laser 0.1 to 0.3 W = 0.33 to 0.53 W (16-bit). Dock comb not needed for option B.
 - Option B moves the light into the camera. Its power then sits on the camera budget, and no dock comb wakes.
-- Option A (dock comb, 0.8 W dock standing-zero, wake energy) vs option B (camera laser, 0.1–0.3 W always-on while the camera is active): the choice turns on whether the camera's budget can carry a laser. Not decided here.
+- Option A (dock comb, 0.8 W dock standing-zero, wake energy) vs option B (camera laser, 0.1–0.3 W always-on while the camera is active; superseded in round 4 by the sourced 1.8 W typical): the choice turns on whether the camera's budget can carry a laser. Not decided here.
 
 ### Open items (updated)
 
 1. Comb lock or warm-up time: unsourced. Needed to replace the 1–60 s bracket.
 2. Dock comb per-comb power (0.4 W): assumed, not sourced for a dock.
-3. DFB laser figure (0.1–0.3 W): coordinator bracket, not a read source.
+3. DFB laser figure (0.1–0.3 W): coordinator bracket, not a read source. Closed in round 4: 1.8 W typical (pITLA-14), which picked option A.
 4. The 10 fJ/bit modulator figure is a measured silicon result, not a camera-side part.
 
 ## Round 4: sourced figures, and option A vs B (PROPOSED)

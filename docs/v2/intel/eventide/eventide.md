@@ -76,7 +76,7 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
 - [Atom Ultra 500](families/atom-ultra-500.md)
 - [Round 2 roll-up across families](families/ROUND-2-ROLLUP.md)
 - [Round 3 idle ledger and ≤0.1 W stretch](families/IDLE-LEDGER.md)
-- [Round 4 active-use ledger: browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md). On Display's own panel figures, a 16" U7 laptop on 70 Wh gets about 109 h browsing, 93 h 4K video and 56 h of video calls (14"/99 Wh: 183 / 151 / 87 h; batteries assumed), against about 38 h of video on a flagship phone.
+- [Round 4 active-use ledger: browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md). On Display's own panel figures, a 16" U7 laptop on 70 Wh gets about 109 h browsing, 105 h 4K video and 63 h of video calls with Media's round 5 cuts and no V1 change (14"/99 Wh: 183 / 172 / 98 h; batteries assumed), against about 38 h of video on a flagship phone.
 
 ## Round 2: hub-level figures from the tile V2 rounds (PROPOSED)
 

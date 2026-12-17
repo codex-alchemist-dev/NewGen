@@ -1,5 +1,8 @@
 # ZAM memory tile V2: round 7, zero-cost row-hammer defence, the cell-type question, idle at 85 °C (PROPOSED)
 
+> **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
+> - §3's 85 °C idle depends on 06E-M keeping its 10× margin at 85 °C. The 06E docs leave this open (round 8 §1). With M1 (round 8 §4) the 85 °C line is 1.6–6.9 mW.
+
 Status: PROPOSED. This is a docs-only round and nothing in it is decided. Francis decides.
 
 This round covers three things:

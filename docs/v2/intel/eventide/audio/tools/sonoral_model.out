@@ -143,3 +143,16 @@
   1 room swaps/s: 2.2 uW
   10 room swaps/s: 22.2 uW
   Horizon Tail record per non-resident zone: 64 B (X25 prior); 1,000 zones = 62 KB always resident
+
+== R12: Horizon Tail on SoRT (portal proxies, per-portal accumulators) ==
+  energy per portal hit: ~17 pJ
+     1% of 768k paths leave the resident set:  0.05 mW for accumulation, ~  1.1 mW of traversal not spent
+     5% of 768k paths leave the resident set:  0.25 mW for accumulation, ~  5.3 mW of traversal not spent
+    10% of 768k paths leave the resident set:  0.50 mW for accumulation, ~ 10.7 mW of traversal not spent
+    25% of 768k paths leave the resident set:  1.24 mW for accumulation, ~ 26.7 mW of traversal not spent
+  64 portals x 36 B accumulators: 2.2 KB SRAM
+  256 portals x 36 B accumulators: 9.0 KB SRAM
+  Horizon record per zone per listener: 40 B; 64 zones x 4 listeners: 10 KB/block, 3.8 MB/s
+  portal  2.0 m2 into   100 m3, T60 1.0 s: A =   16.1 m2, return fraction 0.110
+  portal  2.0 m2 into  2000 m3, T60 2.5 s: A =  128.8 m2, return fraction 0.015
+  portal 10.0 m2 into   500 m3, T60 1.5 s: A =   53.7 m2, return fraction 0.157

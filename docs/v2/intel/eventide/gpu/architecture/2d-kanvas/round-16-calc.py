@@ -45,3 +45,19 @@ for cr, tag in ((6, "6:1"), (52.7, "52.7:1 measured median")):
 print(f"  16K: one screen at 6:1 = {16384*9600*60/6/8/2**20:.0f} MB")
 print(f"\n  link traffic while scrolling at 1 kHz: full screen {SCR*WIRE_BITS*1000/1e9:.1f} Gbit/s -> strip + 8% overlays {(SCR*F_OV+W*4.32)*WIRE_BITS*1000/1e9:.2f} Gbit/s"
       f" ({1/(F_OV+W*4.32/SCR):.0f}x less); the link can park (D6) between bursts.")
+
+# ---- Reconciled with Display (PR 635 D45, PR 643): panel drive = 15 pJ per subpixel write x damaged pixels x 3 writes (SDR),
+# 6 writes for wide-gamut/HDR. A scroll counts as a full frame. Display's own D45 basis: 3840x2400, compositor excluded,
+# store reads 0.5 pJ/bit -> 747 -> 483 mW (1.55x). Here 3840x2160 with the compositor included.
+print("\n== Reconciled with Display (PR 643 basis): whole display path, 4K 1 kHz, electrical link")
+paths = {"Druid composes (round 14)": 2214.9e-6 + SCR*WIRE_BITS*4e-12,
+         "2DKR composes (round 14)": 160.1e-6 + SCR*WIRE_BITS*4e-12,
+         "2DKR + Display plane (round 15)": 140.3e-6 + SCR*WIRE_BITS*4e-12,
+         "2DKR + Panel Scroll Store (round 16)": 73.4e-6}
+for writes, tag in ((3, "SDR"), (6, "wide-gamut/HDR")):
+    drv = SCR*writes*15e-12
+    print(f"  {tag}: panel drive {drv*1e6:.0f} uJ per frame")
+    base = paths["2DKR + Display plane (round 15)"] + drv
+    for k, v in paths.items():
+        print(f"    {k:38} {(v+drv)*1e6:7.0f} uJ/frame  {(v+drv)*500*1e3:7.0f} mJ/screen  vs plane {base/(v+drv):.2f}x")
+print(f"  120 Hz SDR (60 frames per screen): store {(73.4e-6+SCR*3*15e-12)*60*1e3:.0f} mJ/screen vs 1 kHz {(73.4e-6+SCR*3*15e-12)*500*1e3:.0f}")

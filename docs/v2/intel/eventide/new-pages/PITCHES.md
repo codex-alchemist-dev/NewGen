@@ -1,10 +1,10 @@
-# Eventide V2 new-page pitches (PROPOSED, round 3)
+# Eventide V2 new-page pitches (PROPOSED, round 4)
 
 Each entry is content only, not a page plan. Status tags: **KEPT** = Francis decision or kept V2 item. **PROPOSED** = awaiting Francis. **V1** = already in V1 Eventide, cited, not new.
 
 Figure tags: **computed** = arithmetic shown in the line. **precedent** = a real product or paper, with its source in the list at the bottom of the entry. **to size** = no number yet.
 
-Round 2 and round 3 changes are listed in [README.md](README.md). Round 3 adds cross-links to the merged tile rounds (Display D11–D27, 2D Kanvas round 12, Klangkerne round 6) and a "What has to come true" list for every pitch.
+Round 2 to round 4 changes are listed in [README.md](README.md). Round 3 adds cross-links to the merged tile rounds (Display D11–D27, 2D Kanvas round 12, Klangkerne round 6) and a "What has to come true" list for every pitch.
 
 ---
 
@@ -30,9 +30,15 @@ Round 2 and round 3 changes are listed in [README.md](README.md). Round 3 adds c
   - D15 Event Scan: damaged blocks stamped with the scan line they belong to, no whole frames. Block arrival to photon is one band, 5.6–6.5 µs at 1200 Hz, plus any wait for the scan (≤ 0.83 ms). This is the transport Quick Scan (XS3) rides on.
   - D21 Six-Core Genlock and D22 Stereo Pair: up to six panels, or both eyes, within one line (≤ 86.8 ns). XS8 uses these.
   - D23 Output Budget Arbiter: each display core has a guaranteed slot (V1 I/O tile: display tunnels "frame-locked and preemptive", < 100 µs), with damage-driven demand granted on top. A game plane at full rate never starves a second panel.
-  - D25 Priority Band Insert: one damaged band is written out of scan order in one band slot (7.8 µs at 1,000 Hz). Keypress wake-to-photon is about 0.25 ms; without D25 it is about 1.24 ms worst case.
+  - D25 Priority Band Insert: one damaged band is written out of scan order in one band slot (7.8 µs at 1,000 Hz). Keypress wake-to-photon is about 0.25 ms; without D25 it is about 1.24 ms worst case. 2D Kanvas agreed to D25 in its round 13, for damage groups that fit in one band (a glyph, the caret, a small widget). Groups that span several bands keep the beam-racing rule, so nothing tears.
   - D26 atomic band commit: a band is never half old and half new, so Event Scan never tears at a block edge.
-- PROPOSED (2D Kanvas V2, round 12): chip-side keystroke to photon at a 1,000 Hz scan, 0.76 ms mean, 0.26 ms best, 1.27 ms worst without D25. 2DKR's own share is about 10 µs.
+- PROPOSED (2D Kanvas V2, round 13): chip-side keystroke to photon at a 1,000 Hz scan.
+  - With speculative echo and Event Scan: about 0.14 ms (118–158 µs). 2DKR draws the typed glyph at the caret as soon as the key arrives, while the app handles the key in parallel. When the app commits its real glyph run, 2DKR reconciles. The echo is right 98–99.8% of the time with the font's pair adjustments (measured against HarfBuzz on 4,000 keystrokes per case). A miss is replaced about 0.15 ms later, inside one 1,000 Hz frame.
+  - App path with Event Scan: about 0.29 ms, which matches Display's 0.25 ms.
+  - Round 12's 0.76 ms mean (beam racing without Event Scan) is superseded.
+  - What is left is mostly the USB poll (62.5 µs) and the input path (35 µs). 2DKR's own share is about 10 µs.
+  - Echo is off for IME composition, complex scripts, non-text fields and fields where the app transforms input. Password fields echo only the mask glyph.
+  - Name: "speculative echo" is 2D Kanvas's technique name, as in speculative execution. Page-facing name option for Francis: "instant echo".
 - PROPOSED (Elementalist): end-to-end hardware latency timestamps.
 
 **New technologies, with figures (all PROPOSED)**
@@ -52,6 +58,26 @@ Round 2 and round 3 changes are listed in [README.md](README.md). Round 3 adds c
 - Bottom-of-screen latency saved against classic pacing: 15.8 ms at 60 fps, 7.5 ms at 120 fps, 3.3 ms at 240 fps. (computed: frame period minus 0.833 ms)
 - Precedent: HDMI 2.1 QFT ("transports each frame at a higher rate").
 - On a NewGen panel the frame travels as D15 Event Scan blocks, and the link powers only the lanes the frame needs (D16 Lane Ladder: ×1, ×4, ×16 or ×48). Full-screen 16K at 1200 Hz uses all 48 lanes, about 12.1 W on the electrical link (Display power table). That is a docked load. Partial-screen motion costs far less.
+- **Link mode per resolution (round 4, coordinator review).** A full frame in 0.833 ms is a 1200 Hz full-frame rate on the link, whatever the game's frame rate. Lane rate is taken as 64 Gb/s, so ×16 = 1.02 Tbps and ×48 = 3.07 Tbps on PCIe 6.0 (V1 "PCIe 6.0 ×16×3"); PCIe 7.0 doubles each step (conflict C4, open). iDP-Pack = lossless packing to XCD-LED's native 60 bits (6 primaries × 10-bit), Display D27; it touches the open 96-bit layout (C7). (computed: width × height × bits × 1200)
+
+| Panel | Full frame at 1200 Hz, 96-bit / 60-bit | Link mode for a 0.833 ms Quick Scan | Compression |
+|---|---|---|---|
+| 4K (3840 × 2160) | 0.96 / 0.60 Tbps | PCIe 6.0 ×16, 96-bit raw | none |
+| Laptop 3840 × 2400 | 1.06 / 0.66 Tbps | PCIe 6.0 ×16 with iDP-Pack, or ×48 at 96-bit | none (packing is lossless) |
+| 8K (7680 × 4320) | 3.82 / 2.39 Tbps | PCIe 6.0 ×48 with iDP-Pack; PCIe 7.0 ×48 at 96-bit | none |
+| Stereo 2 × 8K (D22) | 7.64 / 4.78 Tbps | iDP-Light (D17), 96-bit raw; PCIe 7.0 ×48 with iDP-Pack | none on either; 1.56:1 on PCIe 6.0 |
+| 16K (16384 × 9600) | 18.12 / 11.32 Tbps | iDP-Light (D17), 96-bit raw, 58% headroom | none |
+| 16K | same | PCIe 7.0 ×48 with iDP-Pack | 1.84:1, lossless-first per band (DSC-class worst case) |
+| 16K | same | PCIe 6.0 ×48 with iDP-Pack | 3.7:1, lossless-first, VDC-M-class (5:1 published) fallback per band |
+
+- **Where Quick Scan takes a longer scan.** Scan time = frame bits ÷ link rate, never under 0.833 ms (the panel's 1200 Hz limit). (computed)
+  - 16K on PCIe 6.0, lossless only (visually lossless coding off, or a noise-heavy frame that lossless coding cannot shrink and the user has lossless-only set): 3.07 ms with iDP-Pack, 4.92 ms at 96-bit.
+  - 16K on PCIe 7.0, lossless only: 1.54 ms with iDP-Pack, 2.46 ms at 96-bit.
+  - 8K at 96-bit on PCIe 6.0 without iDP-Pack: 1.04 ms.
+  - Battery: HWTD may hold the Lane Ladder (D16) below the full width to save link power. At ×4 (256 Gb/s) a 4K 96-bit frame takes 3.11 ms; at ×1 (64 Gb/s) it takes 12.4 ms, close to classic 60 Hz pacing (16.7 ms).
+  - Third-party panels: the scan can be no faster than the panel's own maximum, for example 4.17 ms on a 240 Hz panel.
+  - A longer scan still helps while it is shorter than the frame period: a 3.07 ms scan saves 13.6 ms at 60 fps and stops helping above about 326 fps.
+- **Link energy for Quick Scan at low frame rates.** The link is busy only for the scan, then parks. Example: 16K at 60 fps, iDP-Pack plus VRV2 6:1 on PCIe 6.0 at 4 pJ/bit (D27): 1.58 Gbit per frame, about 0.38 W. (computed: 1.89 Tbps ÷ 1200 × 4 pJ/bit × 60)
 
 *XS4. Pulse-Sync (strobed VRR).* For emissive panels (XCD-LED, and the CRT-VR lineage, which is impulse-native), each row is lit for a short pulse right before the next scan, at any frame rate. Pulse width follows the predicted frame time, so brightness stays constant as the rate changes.
 - Motion blur at 2,000 px/s: 33.3 px on a 60 Hz held frame, 8.3 px on a 240 Hz held frame, 2.1 px with a 25% pulse at 240 fps, 0.4 px with a 25% pulse at 1200 fps. (computed: speed × lit time)
@@ -76,11 +102,11 @@ Round 2 and round 3 changes are listed in [README.md](README.md). Round 3 adds c
 - Proposed tiers: hold-capable (XS1) and pulse-capable (XS4) panels as higher tiers. Tier names to Francis.
 
 *XS10. Built-in latency meter.* The hardware timestamps (input, submit, each GPU stage, scan-out) are shown to the player as a live input-to-photon readout. Precedent: NVIDIA Reflex Latency Analyzer, which needs a monitor with a mouse port. Xe-sync needs none.
-- The meter can show the same step-by-step breakdown that 2D Kanvas round 12 uses for a keystroke: HID poll 62.5 µs, direct input path 35 µs, app time, compose, then the wait for the scan to reach the row. The app's own time is the one step the chip does not control, so the meter shows it on its own line.
+- The meter can show the same step-by-step breakdown that 2D Kanvas rounds 12–13 use for a keystroke: HID poll 62.5 µs, direct input path 35 µs, glyph and compose about 10 µs, Event Scan block about 30 µs. With speculative echo the app is off the critical path. When echo is off, the app's own time is the one step the chip does not control, so the meter shows it on its own line.
 
 **Sources.** V1: Display tile (VRR, iDP 1200 Hz, six displays); I/O tile (<100 µs refresh latency); hub (XeFG 3.0, Xe-MFG 2.0, XeLL Pro+). V2: Elementalist `api-feature-audit.md` §7 and §7b; Display tile V2 `tiles/display/README.md` (D1–D4, D10). Precedent: [AMD FreeSync tiers (LFC)](https://tomshardware.com/reviews/amd-freesync-monitor-glossary-definition-explained), [TFTCentral, OLED VRR flicker](https://tftcentral.co.uk/articles/exploring-and-testing-oled-vrr-flicker), [HDMI QFT](https://www.hdmi.org/spec2sub/QuickFrameTransport), [NVIDIA G-SYNC Pulsar](https://www.nvidia.com/en-us/geforce/news/g-sync-pulsar-gaming-monitors-available-january-7-2026/), [NVIDIA DLSS 4 (flip metering)](https://www.nvidia.com/en-us/geforce/news/dlss4-multi-frame-generation-ai-innovations/), [TFTCentral, VESA AdaptiveSync certification](https://tftcentral.co.uk/articles/updated-vesa-adaptivesync-certification-scheme-and-logos-our-take-and-analysis).
 
-Round 3 sources: Display `tiles/display/README.md` D13, D15, D16, D21–D23, D25, D26 and the power table; 2D Kanvas `round-12.md` §4.
+Round 3 sources: Display `tiles/display/README.md` D13, D15, D16, D21–D23, D25, D26 and the power table; 2D Kanvas `round-12.md` §4. Round 4: 2D Kanvas `round-13.md` §1–2.
 
 **Trade-offs up front.** XS1 needs hold-capable panels (Display D2, panel-side, Sony/ASUS). XS4 trades peak brightness for clarity. XS2 needs per-panel calibration data at the factory.
 
@@ -88,8 +114,10 @@ Round 3 sources: Display `tiles/display/README.md` D13, D15, D16, D21–D23, D25
 - Panel makers build D13 In-Pixel Hold (one gain cell, 2 TFTs, per subpixel) and the D14 Hot-Standby TCON. Without them, XS1 falls back to the panel's own floor and wake falls back to about one frame.
 - Each panel ships factory gamma and luminance data per hold time, so XS2 can hold shade shift to 1 code value or less.
 - XCD-LED has the peak headroom for a 25% pulse (4× peak for the same average) before XS4 is offered at full brightness.
-- The 2D Kanvas thread agrees to D25 Priority Band Insert. Without it, keypress worst case is about 1.24 ms instead of about 0.25 ms.
+- The OS text-input service (TSF on Windows, text-input on Wayland) registers the focused field with 2DKR, so speculative echo can run. Without it, keypress falls back to the app path, about 0.29 ms.
+- The panel updates a single band within 10–50 µs of request (Event Scan with D25).
 - The I/O tile meets X3b (key events to an LPE core in 30–40 µs, no OS input stack) for the latency figures above.
+- Francis rules on C4 (PCIe 6.0 or 7.0), C7 (96-bit layout, which iDP-Pack touches) and D17 (iDP-Light). Full-rate 16K Quick Scan without compression needs D17; on PCIe it needs iDP-Pack plus coding, and VRV2 above 5:1 still has to pass the ISO/IEC 29170-2 flicker test.
 - Francis names the certification tiers (XS9).
 
 ---
@@ -119,6 +147,11 @@ Round 3 sources: Display `tiles/display/README.md` D13, D15, D16, D21–D23, D25
     - Scrolling: about 1.45 W of link power.
 - PROPOSED (2D Kanvas V2): K1 damage and tile elimination feeding Panel Replay; K7 scroll as a layer offset (0.9–2.4 mW); K8 cadence telemetry to HWTD.
 - PROPOSED (2D Kanvas V2, round 12): composition for an 8-hour desktop day costs 0.10 Wh at 4K and 1.12 Wh at 16K. With the Q5 always-on 06E part, it falls to 0.07 and 0.97 Wh. A Druid that HWTD cuts and wakes every frame would use 4.5× (4K) to 6.9× (16K) more. These figures replace the earlier 0.68 Wh, which predates the rule that Druid never stays awake.
+- PROPOSED (2D Kanvas V2, round 13):
+  - Retained power falls from about 5 mW to 0.26 mW at 4K (0.28 mW at 16K). State sits in 06E 0.2 V retention cells, and a small always-on micro-core handles wake.
+  - Office work at 4K: 2DKR 0.46 mW, against 6 mW for a Druid cut per frame, so 13×.
+  - Page load, first byte to final pixel: 1.06 mJ, against 28.0 mJ for a Druid cut per paint, so 26×.
+  - Round 13 does not restate the 8-hour day, so the 0.10 Wh figure above is from round 12. It is now an upper bound, since the retained part it assumed has fallen about 19×.
 
 **New technologies, with figures (all PROPOSED, page-level additions not in the Display or 2D Kanvas lists)**
 
@@ -131,7 +164,7 @@ Round 3 sources: Display `tiles/display/README.md` D13, D15, D16, D21–D23, D25
 
 *R3. Framebuffer reads avoided.* At 0 Hz the display tile stops reading the frame from memory. A 3840 × 2400 panel at 60 Hz reads 2.2 GB/s at 32-bit colour and 6.6 GB/s at Eventide's 96-bit colour. At 0 Hz: 0 GB/s. (computed) This lets the memory side drop to its lowest power state with the screen on.
 
-*R4. Quiescence count.* The page counts wakes, not only watts. A classic 60 Hz desktop wakes the display pipeline 60 times a second. On a static page, Eventide wakes it 0 times. The next input reaches the first line in about 40 µs from Hot standby, or about 115 µs from Deep (Display D11). A keypress reaches the photon in about 0.25 ms with D25 Priority Band Insert.
+*R4. Quiescence count.* The page counts wakes, not only watts. A classic 60 Hz desktop wakes the display pipeline 60 times a second. On a static page, Eventide wakes it 0 times. The next input reaches the first line in about 40 µs from Hot standby, or about 115 µs from Deep (Display D11). A keypress reaches the photon in about 0.14 ms with 2DKR speculative echo, or about 0.29 ms through the app (2D Kanvas round 13, with D25 Priority Band Insert).
 
 *R5. Refresh on Demand Certified panels.* Panel requirements, proposed:
 - hold 1,000 s within 1 LSB (D13), or indefinitely on SRAM-in-pixel panels
@@ -177,6 +210,20 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
   - Display D22 Stereo Pair: both eyes of a VR headset scan within one line of each other, and each eye refreshes on its own schedule. The bandwidth is 7.64 Tbps uncompressed (2 × 8K at 1200 Hz, 96-bit), or 1.27 Tbps with VRV2 6:1. Conflict C9 is still open for Francis.
   - Klangkerne round 6 is the audio half of low-latency play. A head turn reaches the ear in about 1.3 ms on a wired headset with an 8 kHz IMU. The sound field is rotated to the head pose predicted for the moment the sound reaches the ear, which leaves an error of about 0.005°. The minimum audible angle is about 1°. A Wi-Fi headset takes about 4–6 ms, with about 0.1° of error.
 
+**Key claims for the page, laptop gaming on Druid with Quick Scan (round 5, PROPOSED).** Model estimates from the Druid V2 thread (`druid/round-5-figures.md`, PR 576), for a D390 V2 laptop at 22 W, Cyberpunk 2077 Ultra 1080p, median band. Druid's own numbers are its thread's; this list only puts them next to Xe-sync. All are model estimates calibrated on today's Arc B390, not measurements.
+- **Frame rate.** Native 108 fps. XeSS 5.0 Quality 163 fps. Xe-MFG 2.0 from that base: 269 fps at ×2, 344 at ×3, 399 at ×4.
+- **Even frames.** Display-tile flip metering (KEPT) puts each generated frame in its slot within one scan line, 86.8 ns (Xe-sync XS6). At ×4 the slot is every 2.51 ms. Software pacing today jitters by an assumed 0.5–2 ms.
+- **Fit to the panel.** ×2 on a 240 Hz panel (4.167 ms slots), ×4 on a 480 Hz panel.
+- **Input to photon** (HID poll 62.5 µs, direct input path 35 µs, game CPU 4 ms assumed, Druid frame, Quick Scan to mid-screen 0.42 ms, panel 0.1 ms; XeLL keeps no frame queued):
+  - Native: 13.8 ms.
+  - XeSS Quality: 10.7 ms.
+  - XeSS Quality + MFG ×2 by extrapolation: 12.0 ms. By interpolation, which holds one base frame: 18.2 ms. The player chooses, and the page shows both.
+  - Camera turn through the late-warp engine (display tile, KEPT): about 0.7 ms.
+  - Reference: a B390 laptop today, native 47.7 fps with one queued frame on a 60 Hz LCD: about 60 ms.
+- **What Quick Scan adds.** Every frame crosses the link in 0.833 ms at any frame rate, so the bottom of the screen is never a full frame period behind the top. At the native 108 fps, the scan takes 0.83 ms where classic pacing would take 9.26 ms, so the bottom row arrives 8.4 ms sooner. (computed) A laptop panel runs Quick Scan on PCIe 6.0 ×16 with iDP-Pack (XS3 link table).
+- **Headline claim the figures support.** A thin laptop at 22 W plays Cyberpunk 2077 Ultra at 1080p at 163 fps with upscaling, with about 11 ms input to photon. Today's B390 laptop takes about 60 ms.
+- **Not yet computed.** Druid round 5 gives no input-to-photon figure for ×3 or ×4. Extrapolation holds no base frame, so ×4 is expected near the ×2 figure, but that needs Druid's model before the page quotes it.
+
 **Trade-off.** Splat and shading-cache support costs about +0.5 to 0.7% of the Elementalist tile, still under the High-NA field (kept, Dec 15). The shading cache and splat primitive need engine and API support (driver V2 notes).
 
 **What has to come true**
@@ -185,8 +232,10 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Stochastic filtering and neural textures need content authored for them. Older games keep full trilinear and anisotropic filtering at full rate.
 - Klangkerne's figures need headsets with an 8 kHz gyro stream on an isochronous link (shipping MEMS parts reach about 6.4 kHz).
 - Francis rules on C9 (stereo 8K at 1200 Hz) before the page quotes VR bandwidth.
+- Druid's round 5 figures hold up when measured. They are model estimates calibrated on B390 benchmarks, and the 1440p column rests on an assumed pixels^−0.8 scaling.
+- The game's own CPU time (4 ms assumed) stays small. It is the largest single step in the input-to-photon chain after the GPU frame.
 
-**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`, `api-feature-audit.md`, `README.md`; Display D22; Klangkerne `round-6.md`. Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
+**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`, `api-feature-audit.md`, `README.md`; Display D22; Klangkerne `round-6.md`; Druid `round-5-figures.md` (PR 576). Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
 
 ---
 
@@ -211,7 +260,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Both-Edge Clocking on the resonant mesh: −8 to −12% core dynamic power. DECIDED.
 - 06E Vmin Ladder (0.20 / 0.25 / 0.30 V), Inversa assist cells at 0.2 V. KEPT.
 - Kache Kore IGZO gain-cell tiers on 06E. KEPT.
-- Refresh on Demand (pitch 2) and 2D Kanvas: desktop composition over an 8-hour day is 0.10 Wh at 4K, an average of about 12.5 mW (computed), and 0.07 Wh with the Q5 split (2D Kanvas V2 round 12, PROPOSED). HWTD shuts Druid off whenever there is no 3D work.
+- Refresh on Demand (pitch 2) and 2D Kanvas: desktop composition over an 8-hour day is 0.10 Wh at 4K, an average of about 12.5 mW (computed), and 0.07 Wh with the Q5 split (2D Kanvas V2 round 12, PROPOSED). Round 13 cuts 2DKR's retained power to 0.26 mW, so office work at 4K costs 0.46 mW and a full page load 1.06 mJ. HWTD shuts Druid off whenever there is no 3D work.
 - Static display path on a 16K-class panel: about 1.7 mW Hot or 51 µW Deep, with the link parked (Display power table, PROPOSED).
 
 **New technologies, with figures (PROPOSED)**
@@ -225,10 +274,10 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - ZAM gets active power-down states, so idle memory falls well below the estimated 6.4 W. This is the largest single item.
 - Panel emission watts per SKU are set, because the lit screen is the biggest battery item and refresh on demand does not cut it.
 - Lunar levers F, G, H, I and K are sized, to close the low end of the 5 W office-work goal.
-- The Q5 always-on 06E part of 2D Kanvas is decided. It is the difference between 0.10 and 0.07 Wh a day.
+- The Q5 always-on 06E part of 2D Kanvas is decided. Round 13's 0.26 mW retained figure needs its smallest form, the always-on micro-core on the 06E rail.
 - The root director runs event-driven (E3), so HWTD itself costs tens of milliwatts, not watts.
 
-**Sources.** V1: Thread Director (AFFINITY contexts, Day in the life), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md` and `round-12.md`, Display power table. Research (not V2): `research-overnight/` day-energy and tile-tech studies.
+**Sources.** V1: Thread Director (AFFINITY contexts, Day in the life), Darkmont, Lunar Eclipse. V2: Lunar `ppw-ledger.md`, 06E node notes, FRANCIS-DECISIONS.md, 2D Kanvas `SUMMARY.md`, `round-12.md` and `round-13.md`, Display power table. Research (not V2): `research-overnight/` day-energy and tile-tech studies.
 
 ---
 

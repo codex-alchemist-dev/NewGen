@@ -242,3 +242,63 @@ for Ea in (0.5, 0.8, 1.0):
 print("band CRC readback: 128 bands x 32 bit = %d B per panel per check" % (128*4))
 # twin timing PLL
 print("twin timing PLL: 2 x 0.02 mm2 (estimate) ; switchover <= 1 frame at 1200 Hz = %.3f ms" % (1000/1200))
+
+# =====================================================================
+# Round 5: more display technology (gamut fold, cadence, present-at-band,
+# cursor plane, writeback, LUT stage). PROPOSED.
+# =====================================================================
+print("\n=== ROUND 5 ===")
+def mm2_of_bytes(B): return B*8/38.1e6        # Intel 18A macro density (real)
+lut3 = 33**3*3*2                               # 33^3 entries, 3 outputs, 16-bit
+print("gamut fold 3D LUT 33^3 x 3 x 16b = %.0f KB per RGB output ; 5 outputs = %.2f MB = %.3f mm2"
+      % (lut3/1024, 5*lut3/1e6, mm2_of_bytes(5*lut3)))
+mac = 18 + 24
+for name, pr in (("8K@240", 7680*4320*240), ("4K@240", 3840*2160*240), ("16K@1200", 16384*9600*1200)):
+    print("  fold on %-8s %5.1f Gpx/s x %d MAC = %.0f GMAC/s -> %.0f mW at 0.2 pJ/MAC" % (name, pr/1e9, mac, pr*mac/1e9, pr*mac*0.2e-12*1e3))
+band = 75/1200/9600
+for fps in (23.976, 24, 25, 29.97, 50, 59.94):
+    print("  cadence %.3f fps: frame %.3f ms ; 1200/fps = %.2f scans ; on-demand error <= 1 band = %.4f%%"
+          % (fps, 1000/fps, 1200/fps, band/(1/fps)*100))
+print("present-at-band: wait avg %.2f us, worst %.2f us (vs fixed 1200 Hz scan avg %.0f us, worst %.0f us)"
+      % (band/2*1e6, band*1e6, 1/1200/2*1e6, 1/1200*1e6))
+for px in (128, 256):
+    print("cursor %dx%d at 32-bit = %.0f KB ; spans <= %d bands of 75 rows" % (px, px, px*px*4/1024, math.ceil(px/75)+1))
+print("8 kHz mouse report every %.0f us ; cursor display share = 29.0 us (D25)" % (1e6/8000))
+for name, bps in (("4K60 30-bit", 3840*2160*60*30), ("8K60 30-bit", 7680*4320*60*30), ("16K@120 30-bit", 16384*9600*120*30)):
+    print("writeback %-15s %.1f Gbps raw ; at 5%% damage %.2f Gbps" % (name, bps/1e9, bps*0.05/1e9))
+lut1 = 4096*6*2
+print("1D LUT 4096 x 6 ch x 16b = %d KB per output ; 6 outputs = %.0f KB = %.3f mm2" % (lut1/1024, 6*lut1/1024, mm2_of_bytes(6*lut1)))
+
+# =====================================================================
+# Round 6: uniformity/aging maps, external-output compression, plane
+# fences across GPU tiles. PROPOSED.
+# =====================================================================
+print("\n=== ROUND 6 ===")
+blkmap = 32768*6*2
+print("block gain map 32,768 blocks x 6 primaries x 16b = %.0f KB = %.3f mm2" % (blkmap/1024, mm2_of_bytes(blkmap)))
+perpix = 16384*9600*6
+print("per-subpixel 8-bit map would be %.2f GB (not on tile)" % (perpix/1e9))
+age = 128*64*2*4
+print("aging counters 8,192 zones x 2 layers x 32b = %.0f KB" % (age/1024))
+dp_payload = 77.37e9
+for name, w, h, hz in (("8K@240", 7680, 4320, 240), ("4K@240", 3840, 2160, 240), ("5K@240", 5120, 2880, 240)):
+    raw = w*h*hz*30
+    dsc8 = w*h*hz*8
+    print("%s 30-bit %.1f Gbps ; DSC 8 bpp (3.75:1, real HDR figure) %.1f Gbps ; fits UHBR20 77.37: %s ; HDMI 2.2 96: %s"
+          % (name, raw/1e9, dsc8/1e9, dsc8 <= dp_payload, dsc8 <= 96e9))
+print("plane fences: 16 planes x 6 outputs = %d slots ; signal via HWTD path <= 100 ns ; band window %.2f us"
+      % (16*6, 75/1200/9600*1e6))
+# --- D13 decay curve and HWTD refresh trigger -------------------------
+Qlsb = 5e-15*5/1024
+def I_at(Tc, Ea, base=1e-24):
+    return base*math.exp(Ea/k*(1/298.15-1/(Tc+273.15)))
+print("decay (LSB drift, linear: I*t/Q_LSB), Ea 0.8 eV; nominal 1 yA cell and 100x tail cell")
+for Tc in (25, 60, 85):
+    row = []
+    for t in (1, 10, 100, 1000, 10000):
+        row.append("%g s: %.1e/%.1e" % (t, I_at(Tc,0.8)*t/Qlsb, I_at(Tc,0.8,1e-22)*t/Qlsb))
+    print("  %d C  " % Tc + " | ".join(row))
+for Tc in (25, 60, 85):
+    for Ea in (0.8, 1.0):
+        t = 0.5*Qlsb/I_at(Tc, Ea, 1e-22)
+        print("  trigger %d C Ea %.1f: 0.5 LSB on 100x tail at %.2e s -> refresh every %.0f s" % (Tc, Ea, t, min(1000, t)))

@@ -1,4 +1,4 @@
-# Eventide V2: new-page pitches (round 3)
+# Eventide V2: new-page pitches (round 4)
 
 Status: **PROPOSED** for Francis. Nothing here is decided. Docs only: no page plans, no section layouts. Page planning is Francis's job. Each pitch gives content: what the page is, why it earns its own page, the V2 technologies it features, the new technologies it introduces with figures, and the sources it draws on.
 
@@ -14,8 +14,8 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 
 | # | Pitch | Kind | Overlaps a kept decision? |
 |---|---|---|---|
-| 1 | Xe-sync (Francis's name for the advanced VRR) | New feature page | Uses kept display-tile items (flip metering, hardware XeLL, late warp) and Display V2 D1–D4, D10, D13, D15, D21–D23, D25, D26; 2D Kanvas round 12 |
-| 2 | Refresh on Demand | New feature page for a V1 feature | V1 names it on the Thread Director page; uses Display V2 D1–D16, D19 and 2D Kanvas K1, K7, K8, round 12 |
+| 1 | Xe-sync (Francis's name for the advanced VRR) | New feature page | Uses kept display-tile items (flip metering, hardware XeLL, late warp) and Display V2 D1–D4, D10, D13, D15, D21–D23, D25, D26; 2D Kanvas rounds 12–13 |
+| 2 | Refresh on Demand | New feature page for a V1 feature | V1 names it on the Thread Director page; uses Display V2 D1–D16, D19 and 2D Kanvas K1, K7, K8, rounds 12–13 |
 | 3 | Intel gaming features, V2 additions | New feature page | Built from kept Elementalist V2 items; V1 XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+ are not re-pitched |
 | 4 | Efficiency: phone battery life in a laptop | New story page | Lunar ledger, kept 06E figures |
 | 5 | Accelerator tile (QAT, DSA, IAA, DLB) | Tile page for V1 technologies | DSA on every SKU (Francis, PR 396) |
@@ -24,6 +24,16 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 | 8 | LLM context engine | New Kache Kore peripheral | Kept IGZO Kache tiers |
 | 9 | Vision and XR processing tile | New tile | Feeds kept late warp; one predicted pose for Display D12/D22 and Klangkerne round 6 |
 | 10 | Post-quantum security engine | New PSM block | Runs the decided TPM 2.0 v1.85 and CNSA 2.0 (14A-E roster S2, S3) |
+
+## Round 4 changes
+
+1. **D25 is agreed.** 2D Kanvas round 13 (PR 554) accepts Priority Band Insert for damage groups that fit in one band. The flag is dropped.
+2. **Keypress at a 1,000 Hz scan is now about 0.14 ms**, with 2DKR speculative echo and Event Scan, or about 0.29 ms through the app. Used in Xe-sync (D25 line, XS10) and Refresh on Demand (R4). Round 12's 0.76 ms is superseded.
+3. **Efficiency:** round 13 brings 2DKR retained power to 0.26 mW, office work at 4K to 0.46 mW (13× under a Druid cut per frame) and a page load to 1.06 mJ (26×). The 0.10 Wh day from round 12 is kept and marked an upper bound.
+4. **Name option:** "speculative echo" stays as the technique name in these docs. "Instant echo" is listed as a page-facing name option for Francis.
+5. **Quick Scan link modes (coordinator review):** XS3 now names the link mode for each resolution (PCIe 6.0/7.0 lane widths, iDP-Pack from D27, iDP-Light from D17, compression ratio) and lists where Quick Scan takes a longer scan (lossless-only 16K on PCIe, narrow Lane Ladder on battery, third-party panel maximum).
+6. **Gaming key claims (coordinator ask):** pitch 3 now carries laptop key claims from Druid round 5 (PR 576), set next to Quick Scan: 163 fps XeSS Quality, 399 fps at MFG ×4, 10.7–13.8 ms input-to-photon, 12.0 ms with MFG ×2 extrapolation, about 60 ms on B390 today.
+7. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 
 ## Round 3 changes
 
@@ -54,7 +64,7 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 1. The Display tile V2 doc (`tiles/display/README.md` §1) says "Refresh-on-demand is not in V1". V1 has it on the Thread Director page ("The display pipeline drops below the industry's 1Hz floor — to zero"). Not edited here; the Display thread owns that file.
 2. Memory tagging and the PQC engine are cost items under the zero-cost security rule. They are Francis's call.
 3. Xe-sync XS1 and Refresh on Demand both rest on Display V2 D2/D13 (In-Pixel Hold) and D14 (Hot-Standby TCON), which need the panel maker. Without them, third-party panels fall back to about one frame of wake.
-4. P3 in the Vision/XR pitch asks Klangkerne to take its pose from the new tile. That needs the Klangkerne thread to agree.
-5. Display D25 still needs the 2D Kanvas thread to agree. Xe-sync's and Refresh on Demand's keypress figures use it.
+4. P3 in the Vision/XR pitch asks Klangkerne to take its pose from the new tile. The coordinator is asking the Klangkerne thread.
+5. C9 (stereo 8K at 1200 Hz) is with Francis. The gaming and Vision/XR pitches quote no VR link bandwidth as settled until he rules.
 
 Pitch documents: [PITCHES.md](PITCHES.md)

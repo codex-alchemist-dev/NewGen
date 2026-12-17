@@ -196,3 +196,46 @@ for paths_ref in (1e8, 1e9):
     t = paths_ref * STEPS_PER_PATH / rate
     print(f"  {paths_ref:.0e} paths per golden scene: {t:7.0f} s single precision, ~{2*t:7.0f} s double precision")
 print(f"  200 scenes at 1e8 paths, double precision: {200*2*1e8*STEPS_PER_PATH/rate/3600:.1f} h")
+
+# ---------------- Round 5 additions ----------------
+print("\n== R5: measured locality (SoRT locality-trace.md): R4 ~76x, Atom A ~33x sorted ==")
+STEP_MEAS = 26.0 * 85.0 / 76.0          # same TE power, 76x instead of 85x -> higher pJ/step (leaf fetches)
+print(f"  effective pJ/step with leaf fetches: {STEP_MEAS:.1f}")
+def scene_power(paths, step_pj, cores_awake):
+    trav = STEPS_PER_PATH * step_pj
+    _, res, ira = per_path_pj(1)
+    dyn = paths * (trav + res + ira) + 2.4e6 * BLOCK * du_pj(1) * max(1, paths / PATHS_REF) + SOURCES * 7 * bdu_pj(1)
+    dyn_mw = dyn * 1e-12 / BLOCK * 1e3 * 1.3
+    leak = cores_awake * CORE_MM2 * LEAK_MW_MM2[1] + 0.2 + 0.5
+    return dyn_mw + leak
+per_die_c = 6144 * 76
+per_die_a = 6144 * 33
+print(f"  Core 500 die: {per_die_c:,} paths/block; Atom die: {per_die_a:,}")
+print(f"  reference scene, Core 500, measured locality: {scene_power(PATHS_REF, STEP_MEAS, 1):.2f} mW")
+atom_step = 210e-3 / (per_die_a * 42 / BLOCK) * 1e12
+print(f"  Atom effective pJ/step at 33x: {atom_step:.0f}; reference scene on Atom: {scene_power(PATHS_REF, atom_step, 1):.2f} mW")
+
+print("\n== R5: per-tier SoRT power by workload (mid, measured locality) ==")
+tiers = [("Core 500", 1, per_die_c, STEP_MEAS), ("Atom / Atom Ultra", 2, per_die_a, atom_step), ("Core i500 / Core Ultra", 2, per_die_c, STEP_MEAS), ("Xeon / X9", 4, per_die_c, STEP_MEAS)]
+loads = [("V1 reference 6,144", 6144), ("256 src x 32 x 3 = 24,576", 24576), ("100,000", 100000)]
+for name, dies, cap, step in tiers:
+    row = []
+    for lname, p in loads:
+        if p > dies * cap: row.append("  n/a"); continue
+        steps_s = p * 42 / BLOCK
+        cores = max(1, math.ceil(steps_s / (GSTEPS_PER_DIE / 32 * 76 / 85)))
+        row.append(f"{scene_power(p, step, cores):6.1f}")
+    print(f"  {name:24s} " + "  ".join(f"{lname[:10]:>10s}:{v} mW" for (lname, _), v in zip(loads, row)) + f"   peak {dies*346} mW")
+
+print("\n== R5: Tier-Invariant ceiling with Atom as the lowest tier ==")
+atom_pkg, core_pkg = 2 * per_die_a, per_die_c
+low = min(atom_pkg, core_pkg)
+print(f"  Atom package {atom_pkg:,} vs Core 500 {core_pkg:,} -> lowest {low:,}; with 23% guard band: {int(0.77*low):,} paths")
+atom_rate = atom_pkg * 42 / BLOCK
+t = int(0.77 * low) * 42 / atom_rate
+print(f"  worst Race trace at that budget on Atom: {t*1e3:.2f} ms -> K = {math.ceil(t/SHORT)} partitions")
+
+print("\n== R5: occlusion callback and zone data ==")
+for n in (64, 1024, 4096):
+    print(f"  {n:5d} sources x 20 B occlusion record per block: {n*20/1024:6.1f} KB/block, {n*20/BLOCK/1e6:6.2f} MB/s")
+print(f"  64 zones x 32 B (8-band RT60 + level, 16-bit) per block: {64*32/1024:.1f} KB/block")

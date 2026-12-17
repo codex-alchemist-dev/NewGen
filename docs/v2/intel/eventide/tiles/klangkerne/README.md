@@ -18,6 +18,9 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [round-5.md](round-5.md) | THD+N and L/R crosstalk budgets, updated output-spec set, K16 late HOA rotation (Sonoral Acoustic Timewarp) |
 | [round-6.md](round-6.md) | Pose-to-ear 1.3 ms physical with 8 kHz IMU + prediction to ear time; minimum-phase Hallraum quality cost and profiles |
 | [round-7.md](round-7.md) | Predictor model (constant acceleration, error < 0.001°); K17 Ear Fit acoustic HRTF refinement; K18 Level-True Listening (loudness compensation + sound-dose meter) |
+| [round-8.md](round-8.md) | Sonoral asks: per-sample Stream profile (wired head turn ≈0.36 ms); Tier-Invariant K15 fixed point + source-ID-order sum (+3 more conditions); Tiefton mode count and K19 Deep Bank |
+| [round-9.md](round-9.md) | Round 8 housekeeping (hop ≤10 ns per PR 525); K20 Phantom Bass (modal harmonic resonators, no IMD); K21 Hearing Fit (calibrated hearing test + Media Assist; hearing-aid mode flagged) |
+| [round-10.md](round-10.md) | Confirms Sonoral D4 Deterministic Race (+3 details); K22 Trickle Playback (≈3 mW headphone playback state below V1 raw mode); per-listener cost for Sonoral Q7 |
 | [open-questions.md](open-questions.md) | Q1–Q12 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → Klangkerne as a whole (power, latency, output specs).

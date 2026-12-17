@@ -100,3 +100,7 @@ Each item gives the figure, its basis, the V1 link, and cost. Items marked **[V1
 - V1: `Intel/Eventide/Tile/BionzXR/index.html`, `Intel/Eventide/index.html`, `Intel/Eventide/Family/*`, `Intel/Eventide/SKU/*` (media blocks), `Intel/Eventide/Tile/MFX`, `Intel/Eventide/Tile/IPU`.
 - Decisions: `docs/v2/intel/nodes/06E/DECISIONS.md`, `docs/v2/intel/nodes/06E/TECH-STACK.md`, `docs/v2/intel/nodes/14A-E/README.md`.
 - Web (this round): AOMedia AV2 1.0 specification release (Phoronix, "AV2 v1.0 Specification Released For Next-Gen Video Coding"; 3DNews, dated 30 July 2026); first AV2 1.0.0 encoder (TweakTown, "The first AV2 1.0.0 encoder is here…"). Intel ProRes search returned no shipping Arc or Core ProRes encoder.
+
+## Round 3 (Dec 17)
+
+See the round 3 files in this folder. All items PROPOSED.

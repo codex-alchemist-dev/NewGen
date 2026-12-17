@@ -107,20 +107,18 @@ Mean page in mJ, first byte to final pixel, display work only:
 
 ## 5. Vector bursts: the leakage term and finer gating
 
-**Shader warm, bottom-up** (replaces the 3 µJ guess):
-- Each woken Xe core refills about 8 KB of shader code and 4 KB of constants and descriptors from its retained L2, at about 1 pJ/bit: **≈ 98 nJ per core, 2.0 µJ for all 20** (V2 Druid has 20 Xe cores, D10 "Go wide"; range 0.7–4 µJ).
-- Small shapes wake one core.
-- This is a derivation, not a measurement. I'm asking the Druid thread to check it in GPGPU-Sim/AccelWattch (cold vs warm launch of a composition kernel).
+**Shader warm, now measured.** The Druid thread measured it with GPGPU-Sim and AccelWattch (Druid PR 565): **≈ 39 nJ per core (28–59)**, so **≈ 0.79 µJ for all 20 cores** (V2 Druid, D10 "Go wide"). That replaces my 98 nJ derivation.
+- Under Druid D14, a cut Druid wakes **at least 4 cores** (one per layer). So even the smallest burst pays 0.5 µJ wake + 0.16 µJ warm + 4 cores' hold. The hold is the D15 break-even, scaled to the cores woken: 0.1 µJ for 4.
 
 **Full-screen 4K leakage term:** 0.08 W × 0.82 ms = **65.7 µJ**, which was two-thirds of 2DKR's 98.9 µJ. With **finer gating during the burst**, only one vector engine, one Kanvas Core, the front end and one layer pipe are powered (4.9 mm² of ~16), so leakage drops to **20.1 µJ**.
 
 | Shape | Druid (wake + warm + hold + dynamic) | 2DKR, whole tile awake | Ratio | **2DKR, fine-gated** | **Ratio** |
 |---|---|---|---|---|---|
-| Icon 48 px | 1.28 µJ | 0.039 | 33× | 0.033 | **39×** |
-| Button 400 × 96 | 4.94 µJ | 0.464 | 11× | 0.273 | **18×** |
-| Card 1200 × 800 | 99.0 µJ | 11.5 | 9× | 6.27 | **16×** |
-| Full-screen 4K SVG | 832 µJ | 98.9 | 8× | 53.3 | **16×** |
+| Icon 48 px (Druid wakes 4 cores) | 0.94 µJ | 0.039 | 24× | 0.033 | **29×** |
+| Button 400 × 96 (4 cores) | 4.60 µJ | 0.464 | 10× | 0.273 | **17×** |
+| Card 1200 × 800 (20 cores) | 97.8 µJ | 11.5 | 8× | 6.27 | **16×** |
+| Full-screen 4K SVG (20 cores) | 831 µJ | 98.9 | 8× | 53.3 | **16×** |
 
-- Ratios are unchanged at 20 cores. The extra 6 cores add 0.6 µJ of warm, which is under 1% of Druid's total for large shapes, and small shapes wake one core.
-- **Finer gating lifts large shapes from 8× to 16×.** Icon ratios fall from round 12's 106× to 39×, because Druid's shader warm is now 0.1 µJ for one core instead of 3 µJ.
+- With the measured warm, Druid's fixed cost per burst is 0.76 µJ at 4 cores and 1.8 µJ at 20. That matters only for small shapes; large shapes are set by per-pixel energy.
+- **Finer gating lifts large shapes from 8× to 16×.** The icon ratio falls from round 12's 106× to 29×, because Druid's warm is now measured (0.16 µJ for 4 cores, not 3 µJ).
 - With 4 engines the time quarters but the active area quadruples, so leakage energy does not change.

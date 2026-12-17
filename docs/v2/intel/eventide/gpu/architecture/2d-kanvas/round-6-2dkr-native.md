@@ -118,7 +118,7 @@ Per Kanvas Core at the assumed 1.25 GHz; all figures are my estimates.
 | Glyph / text: new glyph rasterised | ~20 M glyphs/s per core (16 px/clk coverage) | ~50 ns per glyph | ~2.3 nJ per glyph | Glyph unit shared per 4 cores |
 | **Vector paths, rounded rects** (K2) | 5 Gpx/s per engine (4 px/clk analytic coverage); 1 engine per 4 cores | Full 2560 × 1600 window 0.82 ms on one engine; damaged region only in practice | ~8 pJ/px plus blend | Fixed-function, no shaders |
 | **Blur and backdrop** (K3, dual Kawase at quarter res) | 20 G quarter-px/s | Full-screen 4K 0.10 ms; 16K 1.97 ms ahead-of-time, inline at 2.4 G/s at 60 Hz with a 124 µs lead | ~6 pJ per full-res px | |
-| **Scroll as a tile-offset move** (K7) | No recompose; only the revealed strip | Next band: 7–28 µs | 4K1000 at 4 px/frame **0.9 mW**; 16K60 at 40 px/frame **2.4 mW** | V1 "independently scrollable" layers |
+| **Scroll as a tile-offset move** (K7) | No recompose; only the revealed strip | Next band: 7–28 µs | 4K1000 at 4 px/frame **0.9 mW**; 16K60 at 40 px/frame **2.4 mW** (**superseded by round 14:** these count only the revealed strip; every on-screen pixel moves, so the whole screen is recomposed and sent each frame: 160 mW at 4K1000, 80 mJ per screen scrolled) | V1 "independently scrollable" layers |
 | **Front-buffer racing** | Inline composition ahead of the beam | Input → composed: I/O tunnel (V1 "<100 μs") plus lead (7 µs at 4K1000, 28 µs at 16K60). Then the scan reaches that line: on average half a refresh (0.5 ms at 1,000 Hz) | No extra energy | Same timing as the Display tile's Kept beam-raced slice warp |
 
 ## 7. Why no 3D axis

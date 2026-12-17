@@ -1,100 +1,104 @@
-# Kache Kore idle retention (round 1, PROPOSED)
+# Kache Kore idle retention (round 2, PROPOSED)
 
-Status: PROPOSED, Dec 17 2026. Nothing here is decided. Kache Kore V2 owns Kache retention; this doc takes over open item 7 of `../../families/IDLE-LEDGER.md`. Docs only, product voice, no page plan. `kache_retention.py` (same folder) prints every number here.
+Status: PROPOSED, Dec 17 2026. The coordinator accepted the HWTD ladder in round 1. Every figure here is still proposed. Kache Kore V2 owns Kache retention (idle ledger open item 7). Docs only, product voice, no page plan. `kache_retention.py` prints every number here.
+
+Round 2 makes two changes:
+1. The Druid-L2 per-MB rate is replaced by a 04A hot-tier cell figure, derived from `nodes/04A/ELECTRICAL.md`.
+2. The gate is closed: the hot-tier data retention voltage (DRV) at 0.30 V with +60 mV of back gate is derived.
 
 ## V1 framing kept
 
-- V1: "HW Thread Director dynamically routes hot data" (hub, Kache Kore row). Every option below is picked by HWTD at runtime, so this stays true.
-- V1: Kache "masks ZAM latency" (hub memory table). Retention options keep the hot set close so the first access after idle still avoids ZAM where it can.
-- Francis rule (ledger standing rules): memory holds its data by default. Every option keeps the data in Kache (SRAM or IGZO) or in ZAM. None throws data away.
+- V1: "HW Thread Director dynamically routes hot data" (hub, Kache Kore row). HWTD picks every option at runtime.
+- V1: Kache "masks ZAM latency" (hub memory table).
+- Francis rule (ledger): memory holds its data by default. Every option keeps data in Kache SRAM, Kache IGZO or ZAM.
 
-## Inputs
-
-Tags follow the ledger: `F` Francis, `C` coordinator, `U` tile doc not checked, `A` assumption made here.
+## 1. 04A hot-tier cell leakage (replaces the Druid-L2 rate)
 
 | Input | Value | Tag |
 |---|---|---|
-| SRAM retention at the 0.45 V park rail | 0.62 / 1.81 / 43.8 µW per MB at 25 / 40 / 85 °C, doubling about every 9.8 °C | Druid r3 rate via the ledger `U` |
-| Hot tier share of Kache | 1/3.5 of capacity | ledger `A` |
-| IGZO hold | 0.25 nW per MB at 40 °C, 8 nW per MB at 85 °C | ledger `A` |
-| Kache move energy | 0.4 pJ/bit (3.4 µJ per MB) | `C` |
-| ZAM energy | 1.2 pJ/bit decided (10.1 µJ per MB); 0.57 rated (4.8 µJ per MB) | `F` / `U` |
-| Kache sizes | Core 500 2–12 GB, Core i500 4–12, Core Ultra 500 8–12, Xeon X7 12, X9 16, Atom none | `SIZES-PROPOSAL.md` `F` |
+| HVT Vt | 0.24 V at 25 °C, for 1 pA/µm | 04A ELECTRICAL `C` |
+| Slope | 40 mV/dec at 25 °C, scaling with T/298 K: 42 at 40 °C, 48 at 85 °C | 04A ELECTRICAL `A` / computed |
+| Vt with temperature | about −1 mV/K | 04A ELECTRICAL |
+| HVT Ioff (same method as the 04A doc) | 1.0 / 4.4 / 179 pA/µm at 25 / 40 / 85 °C; 2.4 nA/µm at 125 °C matches the 04A doc | computed |
+| Leaking width per bit | 0.15 µm: three off devices per 6T cell, 0.05 µm each for the three-sheet device | `A` |
 
-## Option A: retention voltage on the hot tier
+Hot-tier retention per MB:
 
-The whole hot tier stays in SRAM. In idle, HWTD drops its rail and adds reverse back-gate bias. Both use hardware 04A already has: the Vmin Ladder step at 0.30 V and the dynamic back gate (decided Dec 16).
-
-| Step | Effect | Tag |
-|---|---|---|
-| Rail 0.45 → 0.30 V | Power falls 2.25× (0.67× rail, and leakage current 1.5× lower) | `A` |
-| Reverse back gate, +60 mV Vt | Subthreshold leakage falls 8.4× at 65 mV/dec | `A` |
-| Combined | About 19× lower: 0.096 µW per MB at 40 °C, 2.3 µW per MB at 85 °C | `A` |
-
-- Wake: rail and back-gate restore in under 1 µs `A`, then normal hot-tier access. No data moves.
-- Break-even: nearly immediate. Entry and exit cost only the rail and back-gate swing, in the nJ class (compare the 2D Kanvas rail recharge of about 20 nJ `U`).
-- Gate to check: the hot-tier cell must hold data at 0.30 V with the raised Vt (data retention voltage). Range if the assumptions move: about 10–30×.
-
-## Option B: 64 MB retained tier, the rest moved down
-
-HWTD keeps a 64 MB idle working set in SRAM retention. The rest of the hot tier leaves SRAM, and that SRAM is cut.
-
-- B1, to IGZO: hot lines move down into the IGZO tiers, so the data stays in Kache. Lines touched after wake cost IGZO latency (about 10–14 ns, coordinator estimate) once and are promoted back. Moving lines down displaces the coldest IGZO lines; clean ones are dropped (ZAM holds them) and dirty ones are written back.
-- B2, to ZAM: clean hot lines are dropped, because ZAM already holds them. Dirty lines are written back first. A line touched after wake costs the ZAM path (≤1.5 µs wake, then the fetch).
-- Combined with A: the 64 MB kept set also sits at retention voltage.
-- 64 MB is a starting size `A`. HWTD sizes it from the measured idle hit pattern. For scale, one 4K 8-bit frame is about 33 MB.
-
-### Break-even per MB
-
-`t_be = transfer energy / power saved`, with power saved against SRAM retention.
-
-| Move | Energy per MB | vs 0.45 V retention: 25 / 40 / 85 °C | vs option A: 40 / 85 °C |
+| Rail | 25 °C | 40 °C | 85 °C |
 |---|---|---|---|
-| To IGZO, one way (ledger figure) | 3.4 µJ | 5.4 s / 1.9 s / 77 ms | 35 s / 1.5 s |
-| To IGZO, round trip (down, then promoted back) | 6.7 µJ | 10.7 s / 3.7 s / 153 ms | 70 s / 2.9 s |
-| To ZAM, clean line, restore at 1.2 pJ/bit | 10.1 µJ | 16 s / 5.6 s / 230 ms | 105 s / 4.4 s |
-| To ZAM, clean line, restore at 0.57 pJ/bit | 4.8 µJ | 7.7 s / 2.6 s / 109 ms | 50 s / 2.1 s |
-| To ZAM, dirty line, write back and restore | 20.1 µJ | 32 s / 11 s / 460 ms | 210 s / 8.7 s |
+| 0.45 V park rail | 0.57 µW | 2.5 µW | 102 µW |
+| 0.30 V rail | 0.38 µW | 1.7 µW | 68 µW |
+| 0.30 V plus +60 mV back gate (option A) | 0.012 µW | 0.062 µW | 3.8 µW |
+| Round 1 (Druid-L2 rate, retired) | 0.62 µW | 1.81 µW | 43.8 µW |
 
-Read: the round trip is the honest figure, since promoted lines come back. Against option A, a move only pays on long idles at 40 °C (over a minute). At 85 °C it pays within about 3 s.
+Read: the 04A cell matches the Druid rate at room temperature and is 2.3× worse at 85 °C, because Vt falls with heat on a steep-slope device. That makes option A worth more than round 1 showed.
 
-## Per-family Kache idle (mW)
+Option A factor: 40× at 40 °C and 27× at 85 °C (round 1 assumed 19×). The back-gate coupling range from the 04A quantum-capacitance table gives 49–84 mV at the 0.3 V swing cap. That makes the factor 22–153× at 40 °C and 16–86× at 85 °C.
 
-Kache line only: hot tier plus IGZO hold. Ranges run from the smallest to the largest part in each family.
+## 2. Gate: data retention voltage at 0.30 V with the back gate (derived)
 
-| Family | Today (0.45 V retention) 40 / 85 °C | A: retention voltage 40 / 85 °C | B: 64 MB kept, rest in IGZO or ZAM 40 / 85 °C | A + B 40 / 85 °C |
+Method `A`: DRV = DRV₀ + 2.5 × Nσ × σVt.
+- DRV₀ ≈ 4 × SS/ln10 is the floor where the cross-coupled pair keeps loop gain above 1 in subthreshold. It is 70 mV at 25 °C and 83 mV at 85 °C.
+- Nσ is the tail for the bit count. The X9 hot tier is 3.9 × 10¹⁰ bits, which gives 7.0σ.
+- The 2.5 V/V mismatch sensitivity is an assumption.
+
+| σVt | DRV at 85 °C | Margin at 0.30 V |
+|---|---|---|
+| 2 mV (V1 "sub-threshold Vt control ±2mV") | 118 mV | 182 mV |
+| 5 mV | 171 mV | 129 mV |
+| 10 mV | 258 mV | 42 mV |
+| 12 mV | 293 mV | 7 mV |
+| 15 mV | 345 mV | fails |
+
+- **Result: the gate holds at 0.30 V for σVt up to 12.4 mV across the X9 hot tier at 85 °C.** At V1's ±2 mV, the margin is 182 mV.
+- The back gate raises Vt but not DRV₀, because DRV₀ is set by the slope. What the back gate adds is its own coupling spread, which counts toward σVt.
+- Fallbacks already in place: ECC and scrub on the memories (decided Dec 16) cover rare tail bits. The 0.35 V rung of the 04A Vmin Ladder adds 50 mV of margin.
+- Open: no measured σVt for a three-sheet 2D device exists in the docs. A measurement replaces this derivation.
+
+## 3. Break-even per MB (round 2 rate)
+
+| Move | Energy | vs 0.45 V retention, 25 / 40 / 85 °C | vs option A, 40 / 85 °C |
+|---|---|---|---|
+| To IGZO, round trip (0.4 pJ/bit each way) | 6.7 µJ | 12 s / 2.7 s / 66 ms | 108 s / 1.8 s |
+| To ZAM, clean line, 1.2 pJ/bit | 10.1 µJ | 18 s / 4.0 s / 99 ms | 163 s / 2.6 s |
+| To ZAM, clean line, 0.57 pJ/bit | 4.8 µJ | 8.4 s / 1.9 s / 47 ms | 77 s / 1.3 s |
+| To ZAM, dirty line, write back and restore | 20.1 µJ | 36 s / 8.1 s / 198 ms | 325 s / 5.3 s |
+
+## 4. Kache idle per family (mW, round 2 rate)
+
+| Family | Today, 40 / 85 °C | A, 40 / 85 °C | B (64 MB kept), 40 / 85 °C | A + B, 40 / 85 °C |
 |---|---|---|---|---|
-| Core 500 (2–12 GB) | 1.1–6.4 / 26–154 | 0.06–0.34 / 1.4–8.2 | 0.12 / 2.8–2.9 | 0.01 / 0.16–0.25 |
-| Core i500 (4–12 GB) | 2.1–6.4 / 51–154 | 0.11–0.34 / 2.7–8.2 | 0.12 / 2.8–2.9 | 0.01 / 0.18–0.25 |
-| Core Ultra 500 (8–12 GB) | 4.2–6.4 / 102–154 | 0.23–0.34 / 5.5–8.2 | 0.12 / 2.9 | 0.01 / 0.21–0.25 |
-| Core Xeon 500, X7 (12 GB) | 6.4 / 154 | 0.34 / 8.2 | 0.12 / 2.9 | 0.01 / 0.25 |
-| Core Xeon 500, X9 (16 GB) | 8.5 / 205 | 0.45 / 11.0 | 0.12 / 2.9 | 0.01 / 0.28 |
+| Core 500 (2–12 GB) | 1.5–8.8 / 59–357 | 0.04–0.22 / 2.3–13 | 0.16 / 6.5–6.6 | ≤0.01 / 0.26–0.34 |
+| Core i500 (4–12 GB) | 2.9–8.8 / 119–357 | 0.07–0.22 / 4.5–13 | 0.16 / 6.5–6.6 | ≤0.01 / 0.28–0.34 |
+| Core Ultra 500 (8–12 GB) | 5.9–8.8 / 238–357 | 0.15–0.22 / 9.0–13 | 0.16 / 6.6 | 0.01 / 0.31–0.34 |
+| Xeon X7 (12 GB) | 8.8 / 357 | 0.22 / 13 | 0.16 / 6.6 | 0.01 / 0.34 |
+| Xeon X9 (16 GB) | 12 / 476 | 0.29 / 18 | 0.16 / 6.6 | 0.01 / 0.38 |
 | Atom 500, Atom Ultra 500 | none | none | none | none |
 
-### Family idle totals (ledger "now" with the Kache line replaced, mW, 40 / 85 °C)
+Family totals: ledger "now" with the Kache line replaced. Values in mW, shown as 40 °C ; 85 °C.
 
 | Family (top part) | Today | A | B | A + B |
 |---|---|---|---|---|
-| Core 500 (C9, 12 GB) | 132 / 283 | 126 / 138 | 126 / 132 | 126 / 130 |
-| Core i500 (I9, 12 GB) | 107 / 257 | 101 / 112 | 101 / 106 | 101 / 104 |
-| Core Ultra 500 (U7, 12 GB) | 146 / 299 | 140 / 154 | 140 / 148 | 140 / 146 |
-| Core Ultra 500 (U9, 12 GB) | 156 / 309 | 150 / 164 | 150 / 158 | 150 / 156 |
-| Core Xeon 500 (X7, 12 GB) | 162 / 321 | 156 / 175 | 156 / 170 | 156 / 167 |
-| Core Xeon 500 (X9, 16 GB) | 218 / 428 | 210 / 234 | 210 / 226 | 210 / 223 |
+| Core 500 (C9) | 134 ; 486 | 126 ; 143 | 126 ; 136 | 126 ; 130 |
+| Core i500 (I9) | 109 ; 460 | 101 ; 117 | 101 ; 110 | 101 ; 104 |
+| Core Ultra 500 (U7) | 148 ; 502 | 140 ; 159 | 140 ; 152 | 140 ; 146 |
+| Core Ultra 500 (U9) | 158 ; 512 | 150 ; 169 | 150 ; 162 | 150 ; 156 |
+| Xeon (X7, 12 GB) | 164 ; 524 | 156 ; 180 | 156 ; 174 | 156 ; 167 |
+| Xeon (X9, 16 GB) | 221 ; 699 | 210 ; 241 | 210 ; 230 | 210 ; 223 |
 
-Read: option A alone removes about 95% of the Kache idle at 85 °C with no data movement. A + B brings Kache below 0.3 mW on every family at 85 °C. After either, Kache is no longer the largest idle item at 85 °C; ZAM, I/O and Killer are.
+Read: on the 04A cell, a 16 GB X9 left at the 0.45 V park rail would idle at 699 mW at 85 °C, which is close to the 1 W rule. The accepted ladder brings that to 223 mW. Option A alone does most of it.
 
-## Proposed HWTD ladder (awaiting the coordinator and Francis)
+## 5. HWTD ladder (accepted by the coordinator in round 1)
 
-1. Idle starts: hot tier to option A (retention voltage and back gate). Exit under 1 µs.
-2. Idle past the break-even for the measured temperature (about 70 s at 40 °C, about 3 s at 85 °C, round trip): keep 64 MB at retention voltage; move dirty hot lines to IGZO; drop clean hot lines that ZAM holds, or move them to IGZO where IGZO has clean victims.
-3. HWTD reads temperature from Island Sense Mesh and idle-time prediction from the LPNPU, as in the ledger's break-even rule.
+1. When idle starts, the hot tier goes to option A: the 0.30 V rail plus back gate. Exit takes under 1 µs.
+2. Once idle passes the break-even for the measured temperature (about 108 s at 40 °C, about 1.8 s at 85 °C for the IGZO round trip), HWTD keeps 64 MB at option A and moves the rest to IGZO. Clean lines that ZAM holds are dropped.
+3. HWTD takes temperature from Island Sense Mesh and the idle-time prediction from the LPNPU.
 
-## Conflicts and checks
+## 6. Open
 
-1. The ledger counts X7 at 16 GB. The decided cap puts X7 at 12 GB (`SIZES-PROPOSAL.md`). This doc uses 12 GB, so X7 today is 162 / 321 mW, not 164 / 372.
-2. The per-MB SRAM rate is the Druid L2 rate. A 04A hot-tier cell figure would replace it.
-3. Data retention voltage of the hot-tier cell at 0.30 V with +60 mV Vt is unchecked.
-4. Back-gate Vt shift and 65 mV/dec slope on 04A are assumptions.
-5. IGZO retention above 85 °C is still an open gate (README).
-6. Hot-tier share of 1/3.5 is the ledger's assumption.
+1. No measured σVt for the three-sheet 2D device. The gate holds up to 12.4 mV.
+2. The leaking width per bit (0.15 µm) is an assumption. Leakage scales linearly with it.
+3. Gate leakage is not in the model.
+4. Ledger X7 is counted at 16 GB. The decided cap is 12 GB.
+5. The ledger's Kache line still uses the Druid rate. These figures replace it for the ledger owner.
+6. IGZO retention above 85 °C is still an open gate.

@@ -1,6 +1,6 @@
 # Eventide families: idle ledger and the ≤0.1 W stretch (round 3, PROPOSED)
 
-Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here.
+Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here.
 
 ## How to read the tags
 
@@ -25,7 +25,7 @@ Idle means a static desktop with the Display at 0 Hz, no 3D work, no camera, and
 
 | Block (always-on part) | Idle now | Wake to useful | Source · check |
 |---|---|---|---|
-| **HWTD root director** (lockstep pair, about 0.85 mm² on 06E) | about 1–10 mW. Mid value of 3 mW used here. No tile doc states it. | Always on. Leaf decision <100 ns; core wake 1–10 ns; tile power-cut <1 µs; cross-tile about 220 ns (V1 TD) | power: `this doc · A` (range from the Druid sensor/isolation residual of 1 mW up to the 2DKR Q5 06E static density of about 12 mW/mm²); latency: `V1 TD · V1` |
+| **HWTD root director** (lockstep pair, about 0.85 mm² on 06E) | 0.08–0.23 mW at 40 °C, 0.11–0.26 mW at 85 °C. The fast-wake clock source dominates. About 0.04 mW if the root runs from the 32 kHz always-on clock between events (microsecond wake). | Always on. Leaf decision <100 ns; core wake 1–10 ns; tile power-cut <1 µs; cross-tile about 220 ns (V1 TD) | power: `TD r4 · U` (PR 575; replaces this doc's 1–10 mW estimate); latency: `V1 TD · V1` |
 | **HWTD sensors** (Island Sense Mesh, current sense) | Part of each tile's cut residual (below). Current sense: 0.92 mA step on live rails, 1 µA step on gated and retention islands | Sensor to cut about 1.2 µs | `TD v2-notes · U` |
 | **LP island** (Arctic Wolf (LPE, V1: Darkmont) and Lunar Eclipse clusters, all gated at idle) | Sub-µW per gated Arctic Wolf cluster | Power-gate <1 ns, then core wake 1–10 ns. Interrupts are coalesced by HWTD (Arctic Wolf X3) | `V1 · V1`; X3 `Arctic Wolf v2-notes · U` |
 | **2D Kanvas, retained part** (command ring, damage table, scan-counter link) | 0.26 mW at 4K, 0.28 mW at 16K (round 12 had ≈5 mW). Line buffers are not retained; the first band refills from Kache. | Scalable cores rail-cut, wake <1 µs; rail recharge about 20 nJ | `2DKR r13 · U`. Needs the always-on micro-core on the 06E rail, the smallest form of Q5's split (open for Francis) |
@@ -33,14 +33,14 @@ Idle means a static desktop with the Display at 0 Hz, no 3D work, no camera, and
 | **Panel, at 0 Hz** (outside the chip) | Static drive 0 W; keep-alive <1 mW full panel; TCON Hot ≈1.2 mW, Deep ≈40 µW | TCON Hot ≤10 µs, Deep ≤50 µs after link | `Display D1/D2/D14 · U` |
 | **PSM** (CSME 2.0, EGP key vault, anti-rollback counters; V1 says CSME stays active in standby) | ≤15 mW | Retention to first attestation ≤2 ms | `PSM-2 · U` (on the PSM morning list to confirm) |
 | **Killer S1** Wi-Fi radio + Bluetooth | ≤20 + ≤5 mW per chip (V1 tile idle <50 mW) | Wi-Fi: next beacon listen; not stated in the tile doc | `S1-2 · U` |
-| **SONAR** (Wake on Wi-Fi presence, V1: runs on the LPNPU) | <10 mW LPNPU inference + ≤5 mW S1 front end | Approach to wake ≤200 ms | `V1` + `S1-3 · U` |
-| **LPNPU Sentinel core** (presence, system heartbeat; 4 main cores gated) | <5 mW (round 1 had <50 mW) | Sentinel always on. Main cores: V1 wake <100 ms | `LPNPU r2 · U`; wake `V1` |
+| **SONAR** (Wake on Wi-Fi presence, V1: runs on the LPNPU) | ≤5 mW S1 front end per chip. The LPNPU Doppler compute is about 0.3 µW at a 1 Hz scan (V1 booked <10 mW for it) | Approach to wake ≤200 ms | front end `S1-3 · U`; compute `LPNPU SENTINEL · U` |
+| **LPNPU Sentinel** (event-driven: wake domain, 0.5 MB retention, 10 Hz heartbeat; 4 main cores gated) | About 22 µW typical, 60 µW hot (round 2 had <5 mW; round 1 <50 mW) | GNA, SONAR or HWTD event to a running Sentinel under 1 µs. Main cores: V1 wake <100 ms | `LPNPU SENTINEL · U` (its 20 µW wake domain is assumed); wake `V1` |
 | **GNA** (wake-word path) | Whole block <1 mW (V1); wake-word path <100 µW proposed | DNN engine wakes on a wake-word hit; about 1.2 µs compute per 10 ms frame | `V1`; `GNA P3 · U` |
 | **Klangkerne + SoRT** | ≤1.8 mW | Not stated in the SoRT docs | `SoRT r2 §5 · C` |
 | **I/O**, four idle TB6 ports | ≤10 mW per port, ≤40 mW for four | Link wake ≤100 µs (display link budget) | `IO-1 · U`; wake `Display D6 · U` |
 | **Cut tiles** (Druid, Elementalist, HNPU, BionzXR, MFX, IPU, compute tiles) | Residual about 1.0 mW per tile at 25–40 °C, 1.7 mW at 85 °C (Druid deep cut: sensors and isolation 1 mW, plus L2 retention) | Druid: warm cut 104 ns, deep cut 1.6 µs. Others are assumed to follow the Druid figures | Druid `Druid r3 · U`; other tiles `this doc · A` |
 | **IPU** (camera closed) | V1 lists 0.3 W standby. Here it is counted as a cut tile (about 1 mW). | Camera start is sensor-bound (ms-class) | `V1` + `this doc · A`. Note: V1's 0.3 W alone would use 30% of the 1 W budget |
-| **Kache hot tier** (SRAM on 04A, held in retention) | 1.1 / 2.1 / 4.2 / 6.3 / 8.5 mW for 2 / 4 / 8 / 12 / 16 GB Kache at 40 °C. At 85 °C: 26 / 51 / 102 / 154 / 205 mW | Retention exit: a few cycles | per-MB rate `Druid r3 · U`; hot tier = 1/3.5 of Kache `this doc · A` |
+| **Kache hot tier** (SRAM on 04A) | Left at the 0.45 V park rail: 8.8 mW (12 GB) and 12 mW (16 GB) at 40 °C; 357 / 476 mW at 85 °C. HWTD ladder step 1 (option A, 0.30 V + back gate): 0.22 / 0.29 mW at 40 °C, 13 / 18 mW at 85 °C. Step 2 (A + B, 64 MB kept): 0.01 mW at 40 °C, 0.34 / 0.38 mW at 85 °C | Step 1 exit under 1 µs; a moved line costs IGZO latency (about 10–14 ns) once | `Kache RETENTION r2 · C` (ladder accepted by the coordinator; figures proposed, 04A-cell rate, replaces the Druid-rate line) |
 | **Kache IGZO tiers** (06E 2T0C gain cell) | Refresh hold about 0.08 nW/MB at 25 °C and about 8 nW/MB at 85 °C. Microwatts even at 16 GB | Tier access about 10–14 ns | retention >10³ s `Kache README · F` (node decision); refresh energy 10 fJ/bit and 10 s at 85 °C `this doc · A` (retention above 85 °C is an open gate) |
 | **ZAM** (Z6 retention bins + Z7 used-page refresh + periphery floor) | Base floor (5 mW/stack): Core 500 C3 / C9 10.6 mW; Core Ultra U3 11.3, U7 21.3, U9 31.3 mW; Xeon X7 35.0, X9 45.0 mW at ≤45 °C. At 85 °C: 11.3 / 12.5 / 22.5 / 32.5 / 40.1 / 50.1 mW. Rated floor (2.5 mW/stack): 5.6 / 6.3 / 11.3 / 16.3 / 20.0 / 25.0 mW. Stretch floor (0.81 mW/stack): 2.2 / 2.9 / 4.5 / 6.1 / 9.9 / 11.5 mW | External path wake ≤1.5 µs | `ZAM r3 §1.6 · C` (round 3 accepted by the coordinator); floors `ZAM r4 §4 · U` (which floor the hub uses is open) |
 | Core i500 DDR6, Atom and Atom Ultra LPDDR6X | Self-refresh is device-side, on the board. It is not chip idle. | Controller wake ≤1.5 µs (ZAM P1 external path) | `ZAM r2 P1 · U` |
@@ -49,18 +49,18 @@ Idle means a static desktop with the Display at 0 Hz, no 3D work, no camera, and
 
 | Family (top part) | Idle at 40 °C | Idle at 85 °C | Biggest items |
 |---|---|---|---|
-| Core 500 (C9) | 128 mW | 278 mW | I/O 40, Killer 25, PSM 15, SONAR 15, ZAM 10.6 |
-| Core i500 (I9) | 102 mW | 252 mW | I/O 40, Killer 25, PSM 15 |
-| Core Ultra 500 (U7) | 141 mW | 295 mW | I/O 40, Killer 25, ZAM 21.3 |
-| Core Ultra 500 (U9) | 151 mW | 305 mW | ZAM 31.3, I/O 40, Killer 25 |
-| Core Xeon 500 (X7) | 159 mW | 367 mW | I/O 40, ZAM 35.0, Killer 25 |
-| Core Xeon 500 (X9) | 213 mW | 424 mW | Killer 50 (two chips), ZAM 45.0, I/O 40, SONAR 30 |
-| Atom 500 (A9) | 81 mW | 83 mW | Killer 25, PSM 15, SONAR 15 |
-| Atom Ultra 500 (P9 DX) | 122 mW | 125 mW | Killer 50, SONAR 30 |
+| Core 500 (C9) | 112 mW | 464 mW | Kache 357 at 85 °C (park rail), I/O 40, Killer 25, PSM 15 |
+| Core i500 (I9) | 102 mW | 453 mW | Kache 357 at 85 °C, I/O 40, Killer 25 |
+| Core Ultra 500 (U7) | 126 mW | 480 mW | Kache 357 at 85 °C, I/O 40, Killer 25 |
+| Core Ultra 500 (U9) | 136 mW | 490 mW | Kache 357 at 85 °C, I/O 40, ZAM 31.3 |
+| Core Xeon 500 (X7) | 142 mW | 501 mW | Kache 357 at 85 °C, I/O 40, ZAM 35.0 |
+| Core Xeon 500 (X9) | 189 mW | 667 mW | Kache 476 at 85 °C, Killer 50, ZAM 45.0, I/O 40 |
+| Atom 500 (A9) | 63 mW | 66 mW | Killer 25, PSM 15 |
+| Atom Ultra 500 (P9 DX) | 94 mW | 97 mW | Killer 50, PSM 15 |
 
 `[this doc · A]`, built from the tagged rows above, with ZAM at the 5 mW/stack base floor. Assumptions: four TB6 ports on every laptop and Xeon part, and one port on Atom parts (the I/O notes give no Atom port count). SONAR is counted once per Killer chip.
 
-**Read:** every family is already far below the 1 W rule. At 85 °C the Kache hot tier becomes the largest item on the 8–16 GB families: 154 mW on a 12 GB part.
+**Read:** every family is below the 1 W rule even with Kache left at the 0.45 V park rail, which no HWTD ladder step uses. X9 at 85 °C is the closest at 667 mW, and 476 mW of that is Kache. The accepted ladder (step 1) takes X9 to about 210 mW at 85 °C on these unshrunk lines.
 
 ## 2. Stretch target: ≤0.1 W at Display 0 Hz (PROPOSED)
 
@@ -72,42 +72,68 @@ The target is ≤0.1 W of chip idle on every family, with the panel at 0 Hz, whi
 |---|---|---|---|---|
 | I/O ports | 40 → ≤1 mW | Ports with nothing plugged in are fully cut, and plug detect stays on the PSM wake line. Ports with a device attached park at ≤10 mW each. | Plug-in to link-up is link-training class (ms), as on today's USB4. Attached ports keep ≤100 µs. | `this doc · A` |
 | Killer S1 | 25 → ≤8 mW per chip | Wi-Fi Target Wake Time (a real Wi-Fi 6/7 feature) with a long service interval that HWTD sets. BLE sniff for Bluetooth. | Wake on Wi-Fi waits for the next TWT slot. HWTD picks the interval (for example 100–500 ms) from the AFFINITY instruction. | `this doc · A` |
-| SONAR | 15 → ≤4 mW per chip | Extends the LPNPU round 1 duty-cycled presence scan (1 Hz, up to 10 Hz within 1 s of movement): HWTD holds the low rate while the presence state is stable. The approach-to-wake time stays ≤200 ms. | None at the ≤200 ms target. | scan rates `LPNPU r1 · U`; power `this doc · A` (needs a SONAR power model) |
+| SONAR (S1 front end) | 5 → ≤4 mW per chip | Extends the LPNPU round 1 duty-cycled presence scan (1 Hz, up to 10 Hz within 1 s of movement): HWTD holds the low rate while the presence state is stable. The compute side is already about 0.3 µW (Sentinel doc). The approach-to-wake time stays ≤200 ms. | None at the ≤200 ms target. | scan rates `LPNPU r1 · U`; front-end power `this doc · A` (needs a radio power model) |
 | PSM | 15 → ≤6 mW | CSME stays active, as V1 says, but runs from the 06E 0.2 V floor at a slow clock. Dynamic energy scales by about (0.2/0.45)² ≈ 0.2×. | Attestation stays ≤2 ms. | `this doc · A` |
-| Kache hot tier | up to 6.3 mW (40 °C) / 154 mW (85 °C) → 0.12 / 2.8 mW | HWTD keeps a 64 MB idle working set in SRAM retention. Every other hot line moves down into the IGZO tiers, so the data stays in Kache. Option 2 in section 3. | A hit on a moved line costs IGZO tier latency (about 10–14 ns) once. | `this doc · A` |
+| Kache hot tier | 357–476 mW (85 °C, park rail) → step 1: 13–18 mW → step 2: 0.34–0.38 mW | Kache RETENTION ladder: step 1 is option A (0.30 V rail + reverse back gate) at idle start; step 2 (A + B) keeps 64 MB and moves the rest to IGZO once idle passes the break-even (about 1.8 s at 85 °C, about 108 s at 40 °C). The data stays in Kache. | A moved line costs IGZO latency (about 10–14 ns) once. | `Kache RETENTION r2 · C` (ladder) |
 | Cut-tile residual | 1.0 → 0.2 mW per tile | Deep cut (PLL off). Sensors on cut tiles fall to a slow thermal and ageing poll. | Wake 1.6 µs (deep cut) instead of 104 ns. HWTD keeps warm cut where a wake is near. | `this doc · A` |
 | Display timing core | 0.5 → 0.01 mW | Deep after 2 s, per D11's policy. | First line ≈115 µs instead of ≈40 µs. | `Display D11 · C` (policy) / `U` (power) |
 | GNA | 1 → 0.1 mW | Wake-word path only (P3). | None. | `GNA P3 · U` |
 | ZAM periphery floor | 5 → 0.81 mW per stack | ZAM round 4's stretch floor (rated 2.5 mW). X9's 2 TB idles at about 11.5 mW. | None; wake stays ≤1.5 µs. | `ZAM r4 · U` |
 
-Blocks that stay as they are: LPNPU Sentinel (<5 mW), Klangkerne + SoRT (≤1.8 mW), HWTD root (about 3 mW, `A`), 2D Kanvas retained part (0.26 mW, already shrunk in round 13).
+Blocks that stay as they are: LPNPU Sentinel (about 22 µW, already shrunk in the Sentinel doc), Klangkerne + SoRT (≤1.8 mW), HWTD root (0.08–0.26 mW, TD r4), 2D Kanvas retained part (0.26 mW, already shrunk in round 13).
 
 ### Stretch totals
 
-| Family (top part) | Stretch at 40 °C | Stretch at 85 °C | At 85 °C with HWTD root 1–10 mW | Meets ≤0.1 W? |
+| Family (top part) | Stretch at 40 °C | Stretch at 85 °C | At 85 °C on the rated ZAM floor (2.5 mW/stack) | Meets ≤0.1 W? |
 |---|---|---|---|---|
-| Core 500 (C9) | 32 mW | 36 mW | 34–43 mW | yes |
-| Core i500 (I9) | 22 mW | 25 mW | 23–32 mW | yes |
-| Core Ultra 500 (U7) | 35 mW | 39 mW | 37–46 mW | yes |
-| Core Ultra 500 (U9) | 37 mW | 41 mW | 39–48 mW | yes |
-| Core Xeon 500 (X7) | 41 mW | 49 mW | 47–56 mW | yes |
-| Core Xeon 500 (X9) | 55 mW | 63 mW | 61–70 mW | yes, with 30 mW to spare |
-| Atom 500 (A9) | 30 mW | 30 mW | 28–37 mW | yes |
-| Atom Ultra 500 (P9 DX) | 42 mW | 42 mW | 40–49 mW | yes |
+| Core 500 (C9) | 24 mW | 26 mW | 29 mW | yes |
+| Core i500 (I9) | 19 mW | 20 mW | 20 mW (no ZAM) | yes |
+| Core Ultra 500 (U7) | 27 mW | 29 mW | 36 mW | yes |
+| Core Ultra 500 (U9) | 29 mW | 31 mW | 41 mW | yes |
+| Core Xeon 500 (X7) | 33 mW | 39 mW | 49 mW | yes |
+| Core Xeon 500 (X9) | 48 mW | 53 mW | 67 mW | yes, with 47 mW to spare |
+| Atom 500 (A9) | 22 mW | 22 mW | 22 mW (no ZAM) | yes |
+| Atom Ultra 500 (P9 DX) | 34 mW | 35 mW | 35 mW (no ZAM) | yes |
 
 `[this doc · A]`
 
 **Read:**
-- With ZAM's stretch floor (0.81 mW/stack, ZAM r4) and the 0.26 mW 2D Kanvas retained part (2DKR r13), every family clears ≤0.1 W with room, even at 85 °C with the HWTD root at the top of its 1–10 mW range. X9 is the tightest at 61–70 mW.
-- On the rated ZAM floor (2.5 mW/stack), X9 adds about 14 mW (about 77–84 mW at 85 °C) and still clears.
-- The largest items left are the Killer S1 radios (8 mW per chip), PSM (6 mW), the LPNPU Sentinel (5 mW) and SONAR (4 mW per chip). Two Killer chips make X9 and Atom Ultra DX the heaviest on radios.
-- Round 3's first version had X9 at 91–98 mW. The two new tile rounds bring it down by about 35 mW.
+- With ZAM's stretch floor (0.81 mW/stack, ZAM r4) and the 0.26 mW 2D Kanvas retained part (2DKR r13), every family clears ≤0.1 W with room, even at 85 °C. X9 is the tightest at 53 mW (round 3d: Kache retention A + B, the LPNPU Sentinel at about 22–60 µW, and the HWTD root at 0.11–0.26 mW from TD r4).
+- On the rated ZAM floor (2.5 mW/stack), X9 is about 66 mW at 85 °C and still clears.
+- The largest items left are the Killer S1 radios (8 mW per chip), PSM (6 mW) and the SONAR front end (4 mW per chip), all radio or security domains. Two Killer chips make X9 and Atom Ultra DX the heaviest on radios. The LPNPU is now a rounding error: about 22 µW.
+- Round 3's first version had X9 at 91–98 mW. Five tile rounds since then (2D Kanvas r13, ZAM r4, Kache retention, LPNPU Sentinel, Thread Director r4) bring it to about 53 mW, roughly 45 mW lower.
+
+### X9 at 85 °C, itemised (round 3e)
+
+The stretch totals above assume Kache at ladder step 2 (A + B). During the first ~1.8 s of an idle at 85 °C, Kache sits at step 1 (A).
+
+| Part | Stretch, Kache step 2 | Stretch, Kache step 1 (first ~1.8 s) | Source · check |
+|---|---|---|---|
+| ZAM, 8 stacks (stretch floor 0.81 mW/stack + 85 °C refresh) | 16.6 | 16.6 | `ZAM r3/r4 · C/U` |
+| Killer S1 ×2 (Wi-Fi TWT + BLE) | 16.0 | 16.0 | `this doc · A` |
+| SONAR front end ×2 | 8.0 | 8.0 | `this doc · A` |
+| PSM (CSME at the 0.2 V floor) | 6.0 | 6.0 | `this doc · A` |
+| Cut-tile residuals, 13 tiles × 0.2 | 2.6 | 2.6 | `this doc · A` (Druid r3 basis) |
+| Klangkerne + SoRT | 1.8 | 1.8 | `SoRT r2 · C` |
+| I/O, ports unplugged | 1.0 | 1.0 | `this doc · A` |
+| **Kache hot tier** | **0.38** | **18.0** | `Kache RETENTION r2 · C` |
+| 2D Kanvas retained part | 0.26 | 0.26 | `2DKR r13 · U` |
+| HWTD root | 0.26 | 0.26 | `TD r4 · U` |
+| GNA wake-word path | 0.10 | 0.10 | `GNA P3 · U` |
+| LPNPU Sentinel | 0.06 | 0.06 | `LPNPU SENTINEL · U` |
+| Display timing core (Deep) | 0.01 | 0.01 | `Display D11 · U` |
+| **Total** | **53.1 mW** | **70.7 mW** | |
+
+**Reconciling the ~220 mW figure.** The 223 mW in Kache RETENTION §4 is a different sum, not a different Kache state. It puts Kache at step 2 (0.38 mW, the same as the 53 mW column), but keeps every other block at the *unshrunk* round 3 "now" values: I/O 40, Killer 50, SONAR 30, PSM 15, LPNPU 5, ZAM 50.1 at the base floor, and HWTD at the old 3 mW estimate. The ~170 mW gap is all non-Kache. In order: I/O 39, Killer 34, SONAR 22, ZAM 33.5 (floor 5 → 0.81), PSM 9, plus cut-tile residuals, LPNPU and HWTD.
+
+- Ledger "now" at 85 °C, with Kache at each state: park rail 667 mW, step 1 about 210 mW, step 2 about 192 mW.
+- Stretch at 85 °C: step 1 about 71 mW, step 2 about 53 mW. Both clear ≤0.1 W. Kache never needs a full power-cut: the data stays in Kache SRAM or IGZO at every step.
 
 ## 3. Retention options (µW and µs), per MB
 
 | Option | Hold power per MB | Wake / restore per MB | Energy to restore per MB | Break-even vs option 1 | Check |
 |---|---|---|---|---|---|
-| **1. SRAM retention** (drowsy, 0.45 V park rail) | 0.62 µW at 25 °C, 1.81 µW at 40 °C, 43.8 µW at 85 °C (doubles every ~9.8 °C) | a few cycles | none | — | scaled from Druid r3 (16 MB L2: 0.01 mW at 25 °C, 0.7 mW at 85 °C) `U` |
+| **1. SRAM retention** (drowsy, 0.45 V park rail; Druid L2 rate. Kache uses its own 04A-cell rate from RETENTION r2, which is higher) | 0.62 µW at 25 °C, 1.81 µW at 40 °C, 43.8 µW at 85 °C (doubles every ~9.8 °C) | a few cycles | none | — | scaled from Druid r3 (16 MB L2: 0.01 mW at 25 °C, 0.7 mW at 85 °C) `U` |
 | **2. Move to the IGZO tier, then cut the SRAM** (Kache only; data stays on-chip) | about 0.08 nW at 25 °C, about 8 nW at 85 °C (IGZO refresh) | about 1 µs at 1 TB/s, or 10–14 ns per line on a demand hit | 3.4 µJ at 0.4 pJ/bit | 5.4 s at 25 °C, 1.9 s at 40 °C, 77 ms at 85 °C | 0.4 pJ/bit Kache access: coordinator figure used in SoRT `C`; refresh `A` |
 | **3. Power-cut, restore from ZAM** (clean lines only; ZAM already holds them) | 0 (isolation residual only) | ZAM wake ≤1.5 µs + about 1 µs at 1 TB/s | 10.1 µJ at 1.2 pJ/bit (decided); 4.8 µJ at 0.57 pJ/bit (rated) | decided: 16 s at 25 °C, 5.6 s at 40 °C, 230 ms at 85 °C. Rated: 7.7 s / 2.6 s / 109 ms | 1.2 pJ/bit `F`; 0.57 `ZAM r2 · U` |
 | **4. NV flops for state** (GPU Blink, Druid D-round 1) | 0 | about 5 ns restore for about 2 Mbit | 0.1 pJ/bit (0.20 µJ per 2 Mbit save) | state only, not bulk data | `Druid r3 · U` |
@@ -125,11 +151,11 @@ Blocks that stay as they are: LPNPU Sentinel (<5 mW), Klangkerne + SoRT (≤1.8 
 
 ## 5. Open items
 
-1. HWTD root director idle power. No doc states it; the coordinator has asked the Thread Director owner. After round 3b the 1–10 mW range no longer threatens any family's stretch.
+1. HWTD root director idle power: answered by Thread Director round 4 (0.08–0.26 mW). It no longer moves any family's total by more than a quarter of a milliwatt.
 2. Which ZAM floor the hub uses: stretch 0.81 mW/stack or rated 2.5 mW/stack (ZAM round 4, question 4).
 3. Kache hot-tier share of capacity (1/3.5 assumed) and 04A SRAM retention leakage. The per-MB rate here is the Druid L2 rate.
 4. IGZO retention above 85 °C (Kache README open gate).
 5. Q5: 2D Kanvas always-on core on 06E (Francis).
-6. A SONAR power model at a variable chirp rate.
-7. Kache retention figures: the coordinator has asked the Kache thread. Until it answers, the figures here are this doc's.
+6. A SONAR radio front-end power model at a variable chirp rate (the compute side is settled at about 0.3 µW).
+7. Kache retention: answered by `caches/kache-kore/RETENTION.md` (round 1, proposed). Its HWTD ladder awaits the coordinator and Francis.
 8. For Francis (via the coordinator): the family names (V1 names kept for now) and the two V1 conflicts in section 4.

@@ -38,7 +38,25 @@
 - **Figures.** Power on the reference scene ≈**5.4 mW** vs 1,840 mW software (**−99.7%**; V1 −94%). Per-source buffers to the title, mono FP32 at 48 kHz: 49 MB/s at 256 sources, **197 MB/s at 1,024**, 786 MB/s at 4,096. All well inside memory bandwidth.
 - **V1 check.** V1: "The split is principled, not promotional." Transmission joins compat only because it sits upstream of the IR, the same test V1 applies.
 
-## Sources
+## D4. Race inside Tier-Invariant mode (answers Klangkerne round 8, PR 571)
+
+**The conflict.** Klangkerne round 8: Tier-Invariant output is bit-exact only if IR swaps land on a fixed partition. Free Race picks the IR up at the next 64-sample partition after the trace ends. The trace ends sooner on a tier with more dies, so the swap partition, and the output, would differ by tier.
+
+**Coordinator's proposed rule:** in Tier-Invariant mode, Race pickup is off and swaps land on the fixed partition (the block boundary). Latency cost: Race's 4.4 ms worst / 3.7 ms mean becomes **5.1 ms** with the short block, or **6.4 ms** with the default block.
+
+**Alternative (proposed): Deterministic Race.** Race still traces at once, but the swap lands exactly **K partitions after the commit** on every tier. K is fixed when the scene is created, from the pinned budget's worst-case trace time on the lowest tier (Core 500), so it is the same number everywhere. The commit is already block-aligned, so commit + K partitions is deterministic.
+
+| Pinned budget (ray-paths) | Worst trace on Core 500 (32 cores, case E) | K (64-sample partitions) | Motion-to-ear, fixed on every tier |
+|---|---|---|---|
+| 6,144 (V1 reference scene) | 0.03 ms | 1 | **4.4 ms** |
+| 100,000 | 0.51 ms | 1 | **4.4 ms** |
+| 400,000 (largest invariant budget) | 2.04 ms | 2 | **5.7 ms** |
+
+Latency cost against free Race: the mean rises from 3.7 to 4.4 ms (+0.7 ms), because the worst case becomes the fixed case. The worst case itself does not change. Against the coordinator's rule it saves 0.7 ms (short block) to 2.0 ms (default block) for budgets up to about 200,000 paths (K = 1). The trace time includes no guard band beyond case E; the deadline guarantee at Core 500's worst corner should add one, which can push K from 1 to 2 near 200,000 paths.
+
+**Accepted by the coordinator (Dec 17)** and sent to Klangkerne as the fixed IR-swap answer; still proposed for Francis. Deterministic Race in Tier-Invariant mode; free Race everywhere else. Round 5 M4 moves the K computation to the Atom package, the lowest tier with measured locality. Both keep V1's default untouched and nothing arbitrates.
+
+## Sources (D1–D4)
 
 - SoRT V2 (PR 476): S4 cores, round 2 case E, N2 die stacks.
 - V1: `Technology/AcoustX` (compat split), `Technology/Sonoral` (clusters, IRA).

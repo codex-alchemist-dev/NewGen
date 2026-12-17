@@ -1,4 +1,4 @@
-# Display Tile V2 (Unified Display Engine), rounds 1–11
+# Display Tile V2 (Unified Display Engine), rounds 1–12
 
 Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.

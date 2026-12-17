@@ -56,6 +56,7 @@ Goal check: the coordinator's "1 TB/s per 10 W" needs ≤1.25 pJ/bit. Decided 1.
 ## 4. Technologies (PROPOSED, product voice)
 
 ### Z1. Mini-Row Activation
+_Round 3: activation model and a 0.21 pJ/bit stretch. See `ZAM-V2-ROUND3.md` section 3._
 Each activation opens a 128 B mini-row in place of a full 1 KB page. A 64 B request wakes 8× fewer cells.
 - Figures: activation term 0.45 → 0.20 pJ/bit (rated) or 0.10 (stretch). It is not a full 8× gain, because the wordline and decoder cost per activation stays fixed.
 - Streaming reads (texture, weights) still open full pages, so row-hit streams lose nothing.
@@ -73,6 +74,7 @@ Low-swing signalling on the stack's vertical links. The ~3 µm layer spacing of 
 - Needs the stack vendor's via capacitance before the figure is final.
 
 ### Z4. In-Stack Decode (develops overnight idea Z3 "ZAM decode engines"; extends the kept "logic in the ZAM base die")
+_Round 3: one figure set with the HNPU thread, and the Rubin wording corrected. See `ZAM-V2-ROUND3.md` section 2._
 Each stack's base die carries a GEMV engine for LLM decode. Weights never cross the FOveros link; only the small activation vectors do.
 - Internal bandwidth: 8× external (SK hynix AiM shows 8–16×), so 64 TB/s per stack and 512 TB/s across X9 at peak.
 - Power bounds the sustained rate. In-stack bits cost only Z1+Z2+Z3: 0.41 pJ/bit rated or 0.21 stretch. At ~290 W (the rated 64 TB/s external budget), in-stack decode sustains **~88 TB/s rated, ~173 TB/s stretch**.
@@ -85,6 +87,7 @@ Each bank keeps a short-bitline segment of fast rows. HWTD pins latency-critical
 - Scope: fast rows are a small share of each bank. ZAM stays bandwidth-first as V1 says. This only narrows the "+~40% raw latency vs GDDR7" for the pages HWTD chooses.
 
 ### Z6. Deep Retention Bins
+_Round 3: the 14× below is withdrawn. Sourced bins give 8× at ≤45 °C and 4× from 85 °C up. See `ZAM-V2-ROUND3.md` section 1._
 Rows are binned at test by measured retention into 0.64 s, 2.56 s and 10.24 s classes on the decided 06E-M cells. Each bin is refreshed at its own rate. HWTD moves bins with temperature from the P3 telemetry (DRAM leakage roughly doubles per +10 °C).
 - Figures: if 99% of rows bin at 10.24 s and 1% at 0.64 s, refreshes drop **14×** against a flat 640 ms. Self-refresh 0.161 → **0.012 W per stack**, X9 ~0.09 W. Refresh share of active bandwidth ~1% → **~0.07%** at ≤85 °C, ~0.3% at 105 °C.
 - Based on: retention-aware refresh (RAIDR, ISCA 2012, recalled about 75% fewer refreshes at 64 ms baseline). The 99/1 split is an assumption that the 06E-M retention measurement must confirm (NOTES open issue 3).
@@ -118,6 +121,7 @@ Wider lanes: each lane runs XTS on a whole 64 B line per clock (four AES blocks 
 4. Round 1 P7 link figure is corrected (section 1).
 
 ## 6. ZAM standby and retention power per family (for the hub roll-up)
+_Superseded by `ZAM-V2-ROUND3.md` section 1.6 (sourced bins, three-way split)._
 Basis: the decided self-refresh of 0.161 W per 256 GB stack at 640 ms works out to 0.63 mW per GB. Refresh scales with capacity held. Capacities are the V1 SKU-page figures; V2 per-SKU capacity is decided only for X9 (2 TB). Stack counts follow the decided ladder (C/low-U 2, mid 4, U9/X7 6, X9 8). Idle footprint assumed for Z7: 8 GB on Core 500, 16 GB on Core Ultra, 64 GB on Xeon. Periphery floor is a design point of ≤5 mW per stack on the 06E base die (not measured).
 
 | Family / SKU | ZAM | Stacks | Decided refresh (flat 640 ms) | Z6 bins | Z6 + Z7 (used pages only) | Periphery floor | **Idle total, Z6 + Z7 + floor** |

@@ -242,3 +242,29 @@ for Ea in (0.5, 0.8, 1.0):
 print("band CRC readback: 128 bands x 32 bit = %d B per panel per check" % (128*4))
 # twin timing PLL
 print("twin timing PLL: 2 x 0.02 mm2 (estimate) ; switchover <= 1 frame at 1200 Hz = %.3f ms" % (1000/1200))
+
+# =====================================================================
+# Round 5: more display technology (gamut fold, cadence, present-at-band,
+# cursor plane, writeback, LUT stage). PROPOSED.
+# =====================================================================
+print("\n=== ROUND 5 ===")
+def mm2_of_bytes(B): return B*8/38.1e6        # Intel 18A macro density (real)
+lut3 = 33**3*3*2                               # 33^3 entries, 3 outputs, 16-bit
+print("gamut fold 3D LUT 33^3 x 3 x 16b = %.0f KB per RGB output ; 5 outputs = %.2f MB = %.3f mm2"
+      % (lut3/1024, 5*lut3/1e6, mm2_of_bytes(5*lut3)))
+mac = 18 + 24
+for name, pr in (("8K@240", 7680*4320*240), ("4K@240", 3840*2160*240), ("16K@1200", 16384*9600*1200)):
+    print("  fold on %-8s %5.1f Gpx/s x %d MAC = %.0f GMAC/s -> %.0f mW at 0.2 pJ/MAC" % (name, pr/1e9, mac, pr*mac/1e9, pr*mac*0.2e-12*1e3))
+band = 75/1200/9600
+for fps in (23.976, 24, 25, 29.97, 50, 59.94):
+    print("  cadence %.3f fps: frame %.3f ms ; 1200/fps = %.2f scans ; on-demand error <= 1 band = %.4f%%"
+          % (fps, 1000/fps, 1200/fps, band/(1/fps)*100))
+print("present-at-band: wait avg %.2f us, worst %.2f us (vs fixed 1200 Hz scan avg %.0f us, worst %.0f us)"
+      % (band/2*1e6, band*1e6, 1/1200/2*1e6, 1/1200*1e6))
+for px in (128, 256):
+    print("cursor %dx%d at 32-bit = %.0f KB ; spans <= %d bands of 75 rows" % (px, px, px*px*4/1024, math.ceil(px/75)+1))
+print("8 kHz mouse report every %.0f us ; cursor display share = 29.0 us (D25)" % (1e6/8000))
+for name, bps in (("4K60 30-bit", 3840*2160*60*30), ("8K60 30-bit", 7680*4320*60*30), ("16K@120 30-bit", 16384*9600*120*30)):
+    print("writeback %-15s %.1f Gbps raw ; at 5%% damage %.2f Gbps" % (name, bps/1e9, bps*0.05/1e9))
+lut1 = 4096*6*2
+print("1D LUT 4096 x 6 ch x 16b = %d KB per output ; 6 outputs = %.0f KB = %.3f mm2" % (lut1/1024, 6*lut1/1024, mm2_of_bytes(6*lut1)))

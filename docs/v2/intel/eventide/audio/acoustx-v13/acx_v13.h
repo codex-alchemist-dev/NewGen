@@ -59,12 +59,12 @@ typedef struct acxDeviceCaps {
     uint32_t tapFractionBits;         /* 6 -> 1/64 sample */
     /* quantities: scale by tier */
     uint32_t dies;                    /* 1 / 2 / 4 */
-    uint32_t pathsPerBlock;           /* e.g. 768,000 Core 500 (SoRT r4, T7) */
+    uint32_t pathsPerBlock;           /* e.g. 743,000 Core 500 (SoRT r5, T7+T8) */
     uint32_t sourcesMax;              /* 1,024 / 2,048 / 4,096 */
     uint32_t listenerSlots;           /* 4 / 8 / 16 (4 vs 8 on 1-die: Francis) */
     uint64_t diffractionEvalsPerSec;  /* ~256M per die, 3rd order */
     uint32_t residentStoreBytes;      /* X28: 4 MB S5, 1 MB Atom store */
-    uint32_t pathsPerBlockLowestTier; /* X27: what ACX_BUDGET_TIER_LOWEST resolves to */
+    uint32_t pathsPerBlockLowestTier; /* X27: what ACX_BUDGET_TIER_LOWEST resolves to (~303k today) */
 } acxDeviceCaps;
 acxResult acxDeviceGetCaps(acxDeviceCaps *out);                              /* X1 */
 

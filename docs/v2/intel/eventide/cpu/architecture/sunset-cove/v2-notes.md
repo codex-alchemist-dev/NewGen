@@ -328,3 +328,26 @@ Brief: Scout (data runahead) gives 0 to 5% on games. Look at Branch Runahead, wh
 **Open for the coordinator**
 - The 2 to 8% games range is an estimate. A games trace would settle it: branch MPKI on a representative frame, split by hard-branch share.
 - The Scout 0 to 5% figure is the coordinator's. I did not find Scout's basis in docs/v2, so I have not checked it.
+
+## Gaming round, follow-up: next-best idea, combined Scout plus Branch Runahead (PROPOSED, Dec 17 2026 20:41 UTC, relayed by coordinator)
+
+All PROPOSED. Estimates are coordinator-style estimates, not measured. No games trace exists yet.
+
+**1. Combined Scout plus Branch Runahead.**
+- Mechanism overlap: both fix the same stall class, a long-latency load that a hard branch or a dependent miss waits on. Branch Runahead pre-computes the branch outcome. Scout pre-fetches the data. A mispredict behind a missing load is fixed by both, so the gains do not add.
+- Estimate: Scout 0 to 5% and Branch Runahead 2 to 8% on games. Their sum is 2 to 13%. Removing the overlap (30 to 50% of the smaller share, by assumption) gives **about 3 to 10% combined on games**, midpoint near 6%.
+- Conclusion: not double digits on current estimates. The combined engine is a cost saving (one engine, one chain cache), not a large new gain.
+
+**2. Candidate ideas for the idle SMT context (games).**
+- **(a) Helper-thread prefetch of pointer-chasing entity and ECS data.** An idle sibling runs the entity-index walk ahead and prefetches component arrays. Mechanism precedent: helper threads (Zilles and Sohi, 2001, already the X7 item). Games-specific benefit: ECS data is laid out in arrays, so the miss pattern is more regular than linked objects, which limits gain. Estimate: **2 to 6% on games**, unmeasured. Overlap with X7 and Scout; it would be a use of the same engine, not a new one.
+- **(b) Precomputing the physics broadphase on the helper context.** The broadphase for frame N+1 is computed from frame N positions on the idle sibling. Gain: shorter critical path on the main thread. Cost: a stale-data risk, because a fast object can move between frames. It needs a correction pass, which removes part of the gain. Estimate: **1 to 4% on games**, large uncertainty. It also changes the game's timing model, so it belongs with the engine owner and not in the core spec.
+- **(c) Slipstream-style redundant execution (Purser, Sundaramoorthy and Rotenberg, ASPLOS 2000).** The idle context runs a reduced stream, and the active thread verifies it. Estimate on games: 2 to 5%. Citation and numbers not yet checked against the paper; treat as a lead.
+
+**Recommendation to the coordinator (not a decision):** the best games candidate is (a), because it reuses the helper engine already proposed as X7 and adds no new hardware. (b) carries a timing-model risk and should be carded before it is kept. (c) needs its paper checked.
+
+**Sources checked this round**
+- Branch Runahead numbers: Pruett and Patt, MICRO 2021 (PDF cited in the Gaming round section above).
+- Scout: "hardware scout" is a Sun-era data-prefetch mode with its own patents. I did not find a published games number for it, so the 0 to 5% figure is the coordinator's and is unverified here.
+- Entity-component-system cache behaviour: general game-engine data-layout sources only (Unity DOTS guidance on cache misses). No peer-reviewed games-specific number was found.
+
+**Open for the coordinator:** a games trace (branch MPKI and miss stalls per frame, split by hard-branch share and by ECS versus linked data) would settle all of the games figures in this section.

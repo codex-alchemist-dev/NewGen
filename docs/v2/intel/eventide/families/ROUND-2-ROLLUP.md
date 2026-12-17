@@ -50,7 +50,7 @@ BionzXR, IPU and SoRT counts are the V1 SKU-page counts that the tile docs verif
 - **Panel drive with refresh on demand:** a static desktop is 0 W of panel drive. A laptop-class 3840×2400 panel costs 3.3 mW at 60 Hz. A phone-class 1080×2400 panel costs 0.93 mW at 60 Hz. A 16K panel costs 1.13 W at 1,200 Hz full-screen and 0.057 W at 5% damage. `[Display D1 · U]`
 
 ### AI
-- **HNPU (Core Ultra, Xeon; low config on Core 500).** 256 TOPS INT2 at 6–8 W, 32–43 TOPS/W. With 2:4 sparsity: about 512 TOPS INT2 on pruned models. 8B model decode 25–50 tok/s at INT4 and 50–100 tok/s at INT2, at 100–200 GB/s effective. The bandwidth values are placeholders until the ZAM figure lands. `[HNPU r1 · C]` (area and bandwidth still estimates). Later rounds: about 665–780 tok/s with W4A8 and speculation, stretch about 2,000 tok/s (NPU-V2-SUMMARY) `[HNPU r4 · U]`
+- **HNPU (Core Ultra, Xeon; low config on Core 500).** 256 TOPS INT2 at 6–8 W, 32–43 TOPS/W. With 2:4 sparsity: about 512 TOPS INT2 on pruned models. 8B model decode 25–50 tok/s at INT4 and 50–100 tok/s at INT2, at 100–200 GB/s effective. The bandwidth values are placeholders until the ZAM figure lands. `[HNPU r1 · C]` (area and bandwidth still estimates). Later rounds: about 665–745 tok/s with W4A8 and speculation, stretch about 2,000 tok/s (NPU-V2-SUMMARY) `[HNPU r4 · U]`
 - **LPNPU (every family except Core i500).** 88 TOPS under 1.4 W, about 63 TOPS/W. Standby under 50 mW for the keyword and presence path. Four 22-TOPS micro-cores. 88 TOPS `[V1]`; standby `[LPNPU r1 · C]`, now a Sentinel at about 22 µW typical, 60 µW hot (NPU-V2-SUMMARY) `[LPNPU · U]`
 - **GNA (every family).** 0.5 TOPS INT8 at 45 mW, about 11 TOPS/W. Idle under 1 mW. 45 mW and <1 mW `[V1]`; TOPS `[GNA P1 · U]`
 

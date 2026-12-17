@@ -99,7 +99,7 @@ These use Media round 5 (PR 639) with no V1 change. Before it, video was 209 mW 
 Every quoted V1 string in the hub and family files was checked against the V1 page text on main. Stale figures were brought up to the latest merged tile docs.
 - V1 quote fixed: the Core Ultra GPU line is "Up to ×1 Arc® Elementalist E1080 (X-suffix only)". A paraphrase of the Atom BLAS conflict is no longer shown as a quote. IPU's V1 wording is "0.3 W (standby)" (IPU tile page, checked).
 - LPNPU: the old "standby under 50 mW" is replaced by the Sentinel core at about 22 µW (NPU summary). V1's "<0.3W Idle" is quoted for the tile. Hub, Atom, Atom Ultra and Core 500 files.
-- HNPU: Core Ultra's 8B decode is now about 665–780 tok/s (stretch about 2,000), replacing round 1's 25–100 tok/s.
+- HNPU: Core Ultra's 8B decode is now about 665–745 tok/s (stretch about 2,000), replacing round 1's 25–100 tok/s.
 - Hub: MFX 4K60 at about 93 mW (M1) and Display's 0.40 / 0.47 W panel figures are added beside V1's 1.0 W 8K120 line.
 - Atom Ultra radio: the TWT stretch figure (≤8 mW per chip) is added.
 - ACTIVE-LEDGER: the section 1 headings and the round 4e table now point to section 2a. The "Read" notes carry the round 4f hours, and the old "no panel figure yet" line is gone.

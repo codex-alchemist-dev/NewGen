@@ -101,6 +101,28 @@ Adds: a single arithmetic table so the 323 W floorplan figure and the 1.2 pJ/bit
 - 1.2 pJ/bit at 2–4 TB/s battery tier: ≈ 19–38 W.
 - The 323 W floorplan number sits between the 20 TB/s and 42 TB/s rows. It is not explained by the pJ/bit model alone.
 - No change to the decided figures. This row exists only to show the basis.
+- Peak figures are full-bandwidth only. Typical use runs far below peak. No duty-cycle figure exists yet; a measured typical-use profile is part of the open questions.
+- Efficiency goal check: 1 TB/s per 10 W needs ≤1.25 pJ/bit. At 1.2 pJ/bit, X9 gives 1 TB/s per 9.6 W at peak, so the goal is met by a thin margin only. P7–P9 add margin.
+
+### P7. Photonic links on FOveros for the stack I/O
+Adds: the stack-to-controller link energy, priced from the V1 fabric figure.
+- V1 hub: photonic fabric at 0.08 pJ/bit (448 Tbps aggregate). V1 ZAM page: controllers reach the stacks over the photonic substrate.
+- Link share at 42 TB/s: 42e12 × 8 × 0.08e-12 ≈ 27 W. Compare the 403 W total at 1.2 pJ/bit.
+- Implication: the link is about 7% of the ZAM energy. The array and peripheral energy is the bulk, so the link alone cannot reach the goal.
+- Open: whether the 1.2 pJ/bit figure already includes the link.
+
+### P8. Low-swing TSVs
+Adds: a lower signal swing on the stack-internal TSVs.
+- Interface energy scales with the swing squared (CV²). Halving the swing from 0.8 V to 0.4 V gives 4× less interface energy.
+- Basis to fix: the interface share of today's energy is not in V2 notes. Assumed here as 0.3 pJ/bit for illustration only. At that share, the saving is 0.3 × (1 − 1/4) = 0.225 pJ/bit, which takes 1.2 to about 0.98 pJ/bit.
+- Cost: the reduced margin needs the ECC and scrub already decided. Needs the stack vendor's TSV data before any figure is final.
+- Result at 42 TB/s: 1 TB/s per 7.9 W.
+
+### P9. Near-stack compute keeps traffic in the stack
+Adds: moves reduction and filtering onto the stack's base die, so bytes that would cross the link never do. This extends the kept item "logic in the ZAM base die" (blend, BVH refit, ray cull).
+- Saving per GB kept in stack: 8e9 bits × (1.2 − 0.08) pJ ≈ 9.0 mJ per GB of link traffic avoided (using the link figure from P7).
+- Example: a BVH refit that reads and writes 2 GB per frame at 60 fps avoids 240 GB/s of link traffic (2 GB × 60 fps × 2 for read and write), about 2.2 W at the 9.0 mJ per GB saving above. Small on its own; the saving grows with the amount of traffic kept local.
+- Cost: base-die area and a power budget for the logic. Not sized here.
 
 ---
 

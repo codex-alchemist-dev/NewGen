@@ -210,6 +210,20 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
   - Display D22 Stereo Pair: both eyes of a VR headset scan within one line of each other, and each eye refreshes on its own schedule. The bandwidth is 7.64 Tbps uncompressed (2 × 8K at 1200 Hz, 96-bit), or 1.27 Tbps with VRV2 6:1. Conflict C9 is still open for Francis.
   - Klangkerne round 6 is the audio half of low-latency play. A head turn reaches the ear in about 1.3 ms on a wired headset with an 8 kHz IMU. The sound field is rotated to the head pose predicted for the moment the sound reaches the ear, which leaves an error of about 0.005°. The minimum audible angle is about 1°. A Wi-Fi headset takes about 4–6 ms, with about 0.1° of error.
 
+**Key claims for the page, laptop gaming on Druid with Quick Scan (round 5, PROPOSED).** Model estimates from the Druid V2 thread (`druid/round-5-figures.md`, PR 576), for a D390 V2 laptop at 22 W, Cyberpunk 2077 Ultra 1080p, median band. Druid's own numbers are its thread's; this list only puts them next to Xe-sync. All are model estimates calibrated on today's Arc B390, not measurements.
+- **Frame rate.** Native 108 fps. XeSS 5.0 Quality 163 fps. Xe-MFG 2.0 from that base: 269 fps at ×2, 344 at ×3, 399 at ×4.
+- **Even frames.** Display-tile flip metering (KEPT) puts each generated frame in its slot within one scan line, 86.8 ns (Xe-sync XS6). At ×4 the slot is every 2.51 ms. Software pacing today jitters by an assumed 0.5–2 ms.
+- **Fit to the panel.** ×2 on a 240 Hz panel (4.167 ms slots), ×4 on a 480 Hz panel.
+- **Input to photon** (HID poll 62.5 µs, direct input path 35 µs, game CPU 4 ms assumed, Druid frame, Quick Scan to mid-screen 0.42 ms, panel 0.1 ms; XeLL keeps no frame queued):
+  - Native: 13.8 ms.
+  - XeSS Quality: 10.7 ms.
+  - XeSS Quality + MFG ×2 by extrapolation: 12.0 ms. By interpolation, which holds one base frame: 18.2 ms. The player chooses, and the page shows both.
+  - Camera turn through the late-warp engine (display tile, KEPT): about 0.7 ms.
+  - Reference: a B390 laptop today, native 47.7 fps with one queued frame on a 60 Hz LCD: about 60 ms.
+- **What Quick Scan adds.** Every frame crosses the link in 0.833 ms at any frame rate, so the bottom of the screen is never a full frame period behind the top. At the native 108 fps, the scan takes 0.83 ms where classic pacing would take 9.26 ms, so the bottom row arrives 8.4 ms sooner. (computed) A laptop panel runs Quick Scan on PCIe 6.0 ×16 with iDP-Pack (XS3 link table).
+- **Headline claim the figures support.** A thin laptop at 22 W plays Cyberpunk 2077 Ultra at 1080p at 163 fps with upscaling, with about 11 ms input to photon. Today's B390 laptop takes about 60 ms.
+- **Not yet computed.** Druid round 5 gives no input-to-photon figure for ×3 or ×4. Extrapolation holds no base frame, so ×4 is expected near the ×2 figure, but that needs Druid's model before the page quotes it.
+
 **Trade-off.** Splat and shading-cache support costs about +0.5 to 0.7% of the Elementalist tile, still under the High-NA field (kept, Dec 15). The shading cache and splat primitive need engine and API support (driver V2 notes).
 
 **What has to come true**
@@ -218,8 +232,10 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Stochastic filtering and neural textures need content authored for them. Older games keep full trilinear and anisotropic filtering at full rate.
 - Klangkerne's figures need headsets with an 8 kHz gyro stream on an isochronous link (shipping MEMS parts reach about 6.4 kHz).
 - Francis rules on C9 (stereo 8K at 1200 Hz) before the page quotes VR bandwidth.
+- Druid's round 5 figures hold up when measured. They are model estimates calibrated on B390 benchmarks, and the 1440p column rests on an assumed pixels^−0.8 scaling.
+- The game's own CPU time (4 ms assumed) stays small. It is the largest single step in the input-to-photon chain after the GPU frame.
 
-**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`, `api-feature-audit.md`, `README.md`; Display D22; Klangkerne `round-6.md`. Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
+**Sources.** V1 hub (XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+); V1 Elementalist (cache hierarchy: L2 12 MB/tile, L3 24 MB/tile, Kache Kore 4 GB L4). V2 Elementalist: `gaming-extras.md`, `targets.md`, `tile-area.md`, `die-plan.md`, `api-feature-audit.md`, `README.md`; Display D22; Klangkerne `round-6.md`; Druid `round-5-figures.md` (PR 576). Precedent: [GauRast (arXiv 2503.16681)](https://arxiv.org/html/2503.16681v2).
 
 ---
 

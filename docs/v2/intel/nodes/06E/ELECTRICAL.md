@@ -240,6 +240,37 @@ A core's current at a given voltage and clock is set by its logic. HWTD therefor
 - The 220 A fault figure is a rating, not a measured clamp response time. Clamp response is open (§7f). [open]
 - The 60 A burst ceiling is package-wide. Whether any 06E core is designed to it is not stated. [open]
 
+## 7h. Proposed, pending Francis: transitions, V/f slope, droop, telemetry budgets
+
+Status: **proposed, not decided.** Pending Francis's go-ahead. Parallels the 04A proposal (04A ELECTRICAL.md, PR 473).
+
+**Threshold voltage.** The slope uses the alpha-power fit threshold from the §4 drive-current fit, **Vt = 0.12 V** [A]. The 0.20 V value in §3 and §7d is a constant-current threshold used for leakage, a different definition. Both are correct for their use and neither is changed. The 04A proposal's 0.15 V is a 04A figure and is not used here.
+
+**1. Transition ordering.**
+- Going up, voltage leads frequency by the regulator settling time plus a guard band.
+- Going down, frequency drops first, then voltage follows.
+- Settling time is not measured. [open]
+
+**2. V/f slope.** Alpha-power model, df/dV = f·(α/(V − Vt) − 1/V), with α = 1.3 [A], Vt = 0.12 V, and f = 2 GHz at V = 0.30 V, the 06E floor point. The slope is **about 7.8 MHz per mV** [C, from A]. A 1 to 2 mV voltage step therefore moves frequency by 7.8 to 15.6 MHz, which makes the 1 MHz clock steps about 8 to 16 times finer than the voltage steps. [C]
+
+**3. Droop detectors with clock stretch.** On a transient droop, a detector stretches the clock rather than letting a timing path fail. It reuses the critical-path monitors already proposed on the Solar and Lunar cores. The 2 mV ripple budget (§7e) covers steady-state ripple only, not these transients. [design; proposed]
+
+**4. Telemetry-based current budgets.** The 10 mA island budgets (§7e) and the §7g current ceiling are set from measured regulator current telemetry. Leakage drift with temperature is then tracked through the Island Sense Mesh, without a separate model. [design; proposed]
+
+**Proposed additions, pending Francis (coordinator note, Dec 17 20:40 UTC).**
+
+- **(a) Current steps by island type.** The 1 µA step applies only to gated and retention islands, which get a low-range current sense. Active rails resolve about 1/1000 of full scale. [proposed] The 10 mA island budget in §7e and the 1 µA floor in §7g should be reconciled against this: at 1/1000 of a 60 A ceiling, the active-rail resolution is about 60 mA, which is coarser than the 10 mA budget. [open]
+- **(b) Supply noise on load steps.** The 2 mV ripple figure in §7e is steady state only. For load steps the plan has three parts [proposed]:
+  - HWTD staggered ramps of 10 ns or more, so the regulator can track them.
+  - On-die deep-trench capacitance plus backside rails carry the first nanosecond.
+  - A 15 to 20 mV droop budget, absorbed by clock stretch.
+  Target impedance for a 30 A step at a 20 mV budget is 20 mV / 30 A = **0.67 mΩ**, not 67 µΩ as the coordinator note states; the 67 µΩ figure is off by a factor of 10 [C]. Holding that step with decoupling alone over a 10 ns ramp needs ΔQ = I·t = 300 nC, so C = 300 nC / 20 mV = **15 µF** [C, from A]. That matches the note.
+- **(c) Timing.** Slew about 5 mV/ns, so 100 mV takes 20 ns. Settling about 20 ns. V-lead about 40 ns per 100 mV, which is the 20 ns slew plus the 20 ns settling [C]. Droop detector response within one cycle [proposed]. None is measured.
+
+**Open (proposed items).**
+- Regulator slew rate (dV/dt), settling time, V-lead time and droop-detector response. None is measured.
+- The Vt is the §4 fit value (0.12 V). Re-fit the alpha-power model at the 06E corners before quoting the slope. [open]
+
 ## 8. Open items and what would close each
 
 1. Ioff at 85 °C: needs a measured or modelled value. Closes the 75 pA/µm estimate.

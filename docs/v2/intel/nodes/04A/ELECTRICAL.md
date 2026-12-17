@@ -171,6 +171,40 @@ Francis's card pick (Dec 16 2026, 21:06 PH, post-lock addition), applied to 04A 
 
 **Open.** Ripple of 2 mV peak is a budget, not yet measured. Settling time of the regulator at 1–2 mV steps, retune settling for 1 MHz steps (a fractional-N retune changes the divider without a full relock), and the 10 mA budget's accuracy under the ageing monitors: none are measured.
 
+### Proposed: transition ordering, V/f slope, droop handling (coordinator, pending Francis)
+
+Status: **proposed, not decided.** Pending Francis's go-ahead.
+
+1. **Transition ordering.** Going up, voltage leads frequency by the regulator settling time plus a guard band. Going down, frequency drops first, then voltage follows.
+2. **V/f slope.** About 10 MHz per mV at both the 04A top (6 GHz, 0.5 V) and near the 06E floor (2 GHz, 0.30 V). Computed from the alpha-power model, df/dV = f·(α/(V − Vt) − 1/V), with α = 1.3 and Vt = 0.15 V: 10.3 MHz/mV for 04A and 10.7 MHz/mV for 06E. The 06E figure depends on Vt. At Vt = 0.20 V it rises to 19 MHz/mV, so the 06E Vt needs checking. At this slope, 1 MHz clock steps interpolate about 10× finer than the 1–2 mV voltage steps.
+3. **Transient droop.** Handled by droop detectors with adaptive clock stretch, reusing the critical-path monitors with clock stretch already proposed or kept on the Solar and Lunar cores. The 2 mV ripple budget covers steady-state ripple only, not these transients.
+4. **Current budgets.** Set from measured regulator current telemetry. Leakage drift with temperature is then tracked through the Island Sense Mesh without a separate model.
+
+**Open (proposed items).** Regulator slew rate (dV/dt), settling time, V-lead time, and droop detector response. None is measured.
+
+### Proposed: current resolution, droop budget, slew and settling (coordinator, pending Francis)
+
+Status: **proposed, not decided.** Pending Francis's go-ahead.
+
+1. **Current resolution.** The 1 µA step applies to gated and retention islands that draw milliamps or less, which get a separate low-range current sense. On active rails, regulator telemetry resolves about 1/1000 of full scale, roughly 10–60 mA. That matches the 10 mA slices.
+2. **Target impedance.** For a 30 A load step against the 2 mV steady-state ripple: Z = 2 mV ÷ 30 A ≈ 67 µΩ (computed).
+3. **Capacitance needed.** Holding that from on-die capacitance alone over a 1 ns regulator reaction needs C = I·t/ΔV ≈ 15 µF (computed). Deep-trench capacitance at roughly 1 µF/mm² on a few mm² gives a few µF, so on-die capacitance alone does not meet it.
+4. **How the droop is shared.**
+   - HWTD staggers planned wakes into ramps of 10 ns or more, so the per-island regulator tracks the ramp.
+   - On-die deep-trench capacitance and the backside rails cover the first nanosecond.
+   - Droop detectors with clock stretch absorb a separate unplanned-transient budget of about 15–20 mV.
+5. **Slew, settling and V-lead.** Regulator slew about 5 mV/ns. Settling to ±2 mV about 20 ns. V-lead time is slew plus settling, about 40 ns for a 100 mV step. Droop detector response within 1 cycle; clock stretch acts within 1–2 cycles.
+
+**Consistency check (computed, flagged).** Items 3 and 5 do not agree. A 5 mV/ns regulator delivers almost no correction in its first nanosecond, so the 1 ns reaction assumed in item 3 is not what the slew figure allows. Taking the regulator as silent for 20 ns to settling, a 30 A step on 5 µF of on-die capacitance droops about 120 mV, and on 15 µF about 40 mV. Neither meets the 2 mV steady-state figure unaided. Planned HWTD ramps avoid the step. The unplanned case relies on the 15–20 mV detector budget, which the figures above do not yet support. This needs resolving before the droop budget is treated as closed.
+
+**Resolved as proposed (pending Francis), coordinator ruling (Dec 17):**
+
+1. **Unplanned steps.** HWTD issues every island wake, so a full 30 A step is always planned. Unplanned steps are bursts inside a running core, about 10 A or less within a few ns. On-die deep-trench capacitance is sized at about 5 µF per core. Adaptive clock stretch absorbs droop up to about 10% of V (roughly 25–50 mV at 0.25–0.5 V). Arithmetic (computed): 10 A over 20 ns into 5 µF gives about 40 mV, inside the stretch budget. The 2 mV figure stays as steady-state ripple only.
+2. **Two impedances, two budgets.** Ripple target 2 mV / 30 A ≈ 67 µΩ (steady state). Droop budget 20 mV / 30 A ≈ 0.67 mΩ (transient). Both are correct for different budgets.
+3. **Precedent (coordinator-cited, not read here).** Shipping adaptive-clocking designs from Intel, AMD and IBM are said to tolerate about 10% droop at reduced clock without errors. Unverified in this thread.
+
+**Flagged after the ruling (computed).** The 60 A peak is covered only because it is planned. If the same 60 A arrived unplanned inside a running core, 60 A over 20 ns into 5 µF gives about 240 mV, far beyond the 25–50 mV stretch budget. The planned-ramp argument therefore depends on every peak being a scheduled wake. This needs confirming before the 60 A peak is treated as closed.
+
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 
 The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.

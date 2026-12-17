@@ -1,6 +1,6 @@
 # Solar Eclipse (UHP, Intel 04A) V2 notes
 
-Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Decided items and V1 content are not re-proposed here. Dropped ideas are deleted, not kept. No page plans.
+Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined items kept as a record. Decided items and V1 content are not re-proposed here. Dropped ideas are deleted, not kept. No page plans.
 
 ## V1 framing (verbatim, from Intel/Eventide/CPU/SolarEclipse/index.html)
 
@@ -43,7 +43,9 @@ Running notes for the Solar Eclipse V2 thread. Kept and Proposed items only. Dec
   - **Cost.** Regulator and PLL control logic only; nothing is added to the compute path. Area and power are not sized.
 - **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
-## Proposed: timing and power (awaiting coordinator physics check)
+## Kept: timing and power (approved, Francis card Dec 17: "Yes, approve all")
+
+Open physics checks stay written in each item. Approval does not close them.
 
 These items are the V2 work that makes the V1 10 GHz burst hold on 04A (Francis, Dec 16: 10 GHz is V1).
 
@@ -57,7 +59,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 **P4. Hotspot-aware thread placement inside the V8 firing order.** HWTD chooses which of the eight cores takes a thread, based on per-core thermal telemetry, so the hottest core in the sequence is not the one that is already warm. Uses the existing TBM 5.0 telemetry. **Cost:** none in hardware; placement can lag a thermal change by one burst window.
 
-## Proposed: IPC (each with its costs)
+## Kept: IPC (approved, Francis card Dec 17: "Yes, approve all"; each with its costs)
 
 **I0. Long-latency load address and value prediction, UHP-specific.** Reuses the Lunar Eclipse design (domain-isolated predictor state, confidence gating, HWTD-gated). The UHP difference: the predictor covers only long-latency loads (L2 misses and beyond, roughly 40 cycles and up at 10 GHz). Those loads hide a multi-cycle lookup and verify, so neither sits on the 100 ps critical path. **Cost:** predictor table area; verify logic; and a flush on a wrong value, which costs more cycles at 10 GHz than at lower clocks. HWTD gating and power-gating rules are specified in the Lunar Eclipse notes.
 
@@ -73,9 +75,9 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 **I3. µOP cache burst prefetch ahead of V8 windows.** HWTD tells the L0 which µOP-cache lines the next burst window will need, so the µOP cache is warm when the window opens. **Cost:** L0 bandwidth shared with normal fetch, and prefetch energy that is wasted if HWTD predicts the wrong thread.
 
-## Proposed: extremes round (Dec 17, Francis: fill the niche)
+## Kept: extremes round (approved, Francis card Dec 17: "Yes, approve all")
 
-Every item below is PROPOSED. V1 was checked first: none of these appear on the Solar Eclipse page, except where marked. Kept and decided items are not repeated. Each item states its cost.
+Approved on Francis's card (Dec 17, "Yes, approve all"; the card read: "All ~70 items move to Kept. Declined ones stay out."). X14 is declined and stays out. V1 was checked first: none of these appear on the Solar Eclipse page. Each item states its cost.
 
 **X1. Razor-style speculative timing on umbra.** Shadow latches on critical endpoints catch late signals, and a late op replays. This removes most of the timing guard band on the V8 path. Precedent: Razor (Ernst et al., MICRO 2003). **Cost:** shadow latches, and a replay penalty on each timing miss. Not sized.
 

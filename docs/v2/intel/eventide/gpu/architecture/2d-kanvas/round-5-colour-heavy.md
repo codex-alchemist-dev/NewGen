@@ -39,4 +39,4 @@ No Puretone-encoded desktop frames exist yet (XCD-LED is a NewGen panel), so the
    - Then measured per 64 × 64 tile: the share of all-zero M, C and Y tile-planes, and the lossless ratio with a per-plane predictor and entropy coder (zstd as the stand-in codec).
    - Output: the measured zero share and ratio for each class of content (UI, web, photo-heavy, video stills), replacing my 80% and 50% planning figures.
 
-I can run part 2 on the Chromium captures in this thread. That needs the coordinator's go-ahead, because it takes a few hours of CPU.
+I can run part 2 on the Chromium captures in this thread. That needs the coordinator's go-ahead, because it runs for roughly an hour on this container.

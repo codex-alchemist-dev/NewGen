@@ -234,6 +234,8 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 - **Cost.** A few ns of ramp on the first wide burst (coordinator estimate).
 - **Precedent.** IBM POWER and Intel cores throttle issue during di/dt events, and Intel stages wide-vector wake-ups (coordinator-cited, not read here).
 
+Every Lunar Eclipse wake and every input-driven path is pre-announced by HWTD, so the limiter never fires on them. It only catches rogue bursts. (Design claim, coordinator, Dec 17; the word "every" depends on HWTD pre-announcing all such paths, which is not yet shown.)
+
 **Closed as proposed (coordinator ruling, Dec 17).** The slope limit alone closes the electrical case, so no level cap is needed.
 
 - At a 0.5 A/ns ramp, the per-island regulator, which responds in about 1 ns, tracks the load continuously. Droop is then set by the slope, not the level: ΔI·t / C = 0.5 A × 1 ns / 2 µF ≈ 0.25 mV (computed), inside the 5 mV target.

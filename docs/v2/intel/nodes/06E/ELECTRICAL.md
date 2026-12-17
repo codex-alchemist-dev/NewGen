@@ -242,7 +242,7 @@ A core's current at a given voltage and clock is set by its logic. HWTD therefor
 
 ## 7h. Proposed, pending Francis: transitions, V/f slope, droop, telemetry budgets
 
-- *Mirror of 04A di/dt limiter (proposed, pending Francis):* each core caps current rise at about 10 A per 20 ns, released by HWTD only after a pre-announced step. Slope cap only, closed as proposed (coordinator, Dec 17): the regulator tracks the ramp, so droop is set by slope (about 0.25 mV). A full 60 A burst under this cap takes about 120 ns. Dependency: regulator response of about 1 ns, unmeasured.
+- *Mirror of 04A di/dt limiter (proposed, pending Francis):* each core caps current rise at about 10 A per 20 ns, released by HWTD only after a pre-announced step. Slope cap only, closed as proposed (coordinator, Dec 17): the regulator tracks the ramp, so droop is set by slope (about 0.25 mV). A full 60 A burst under this cap takes about 120 ns. Dependency: regulator response of about 1 ns, unmeasured. Every Lunar Eclipse wake and every input-driven path is pre-announced by HWTD, so the limiter never fires on them. It only catches rogue bursts. (Design claim; relies on HWTD pre-announcing all such paths, not yet shown.)
 
 Status: **proposed, not decided.** Pending Francis's go-ahead. Parallels the 04A proposal (04A ELECTRICAL.md, PR 473).
 

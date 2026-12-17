@@ -72,3 +72,11 @@ Use cases (V1): Wake-on-Voice, SONAR presence, predictive app dispatch, backgrou
 4. WiFi front-end power for SONAR (P4). Not in V1.
 5. Confirm the 4 × 22 TOPS micro-core split (P5) as a design choice, or keep one block.
 6. Area: V1 gives no LPNPU area. Not proposed here.
+
+## 6. Round 1 rulings (coordinator, Dec 17) and area estimate
+
+Rulings:
+- Wake-on-voice and noise suppression: logged as an ownership question for Francis. Both tiles can run it under HWTD; the owner is not decided here.
+- Idle vs continuous power (section 2, item 3): logged for Francis as a V1-vs-V1 wording question.
+
+Area estimate (ESTIMATE, not precedent): at the same assumed density as the HNPU (about 4 TOPS/mm² INT2-equivalent for the array, with local SRAM), 88 TOPS gives about 20 to 30 mm² including its on-tile SRAM. Coordinator to replace with a precedent.

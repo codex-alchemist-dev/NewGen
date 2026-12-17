@@ -67,3 +67,11 @@ No TOPS figure is given in V1 for GNA 5.0. Note: the V1 hub and LPNPU pages give
 3. Does the page show a TOPS figure for GNA at all? V1 does not. P1 is a proposal only.
 4. Sizes of the wake-word and noise models (P2) are examples. Need the audio thread's model numbers.
 5. Area: V1 gives no GNA area. Not proposed here.
+
+## 6. Round 1 rulings (coordinator, Dec 17) and area estimate
+
+Rulings:
+- GNA placement (section 2, item 2): the coordinator will ask the Klangkerne thread. Open until that answer lands.
+- Wake-on-voice and noise suppression: logged as an ownership question for Francis; both tiles can run it under HWTD.
+
+Area estimate (ESTIMATE, not precedent): 0.5 TOPS INT8 at the same assumed density is about 0.1 mm² of array. Adding its local SRAM and audio interfaces, about 1 to 3 mm². Coordinator to replace with a precedent.

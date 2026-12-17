@@ -41,13 +41,14 @@ Use cases (V1): on-device LLM ("7B–13B parameter models with full context wind
 
 Throughput ceilings are peak. Tokens/s use the stated formulas so the coordinator can re-run them with V1 memory numbers.
 
-### P1. Weight streaming with a working-set scratchpad (fixes conflict 1)
+### P1. On-package ZAM as the weight store, with a working-set scratchpad (addresses conflict 1)
+- Wording for the page: 7B–13B models run from on-package ZAM, with hot layers and KV held in tile SRAM.
 - The 32 MB scratchpad stays the working set: activations, KV tiles, and the current weight block.
-- Weights stream from ZAM/DDR6 through a dedicated HNPU read port, double-buffered per tile.
+- Weights stream from on-package ZAM through a dedicated HNPU read port, double-buffered per tile.
 - Decode throughput is bandwidth-bound: tokens/s ≈ effective BW ÷ weight bytes per token.
   - 8B at INT4 (about 4.0 GB): at 100 GB/s effective, about 25 tok/s; at 200 GB/s, about 50 tok/s.
   - 8B at INT2 (about 2.0 GB): at 100 GB/s, about 50 tok/s; at 200 GB/s, about 100 tok/s.
-  - The 100 and 200 GB/s values are placeholders. V1 gives no HNPU-facing memory bandwidth. Set them from the ZAM/DDR6 V1 figure once confirmed.
+  - The 100 and 200 GB/s values are placeholders. Take the real figure from the ZAM V2 thread when it lands.
 - Prefill is compute-bound. 8B needs about 16 GOP per token. Ceiling at 180 TOPS (INT4) is about 11,000 tok/s; at 50% utilisation, about 5,600 tok/s.
 - Cost: one extra read port per tile plus a double-buffer. Area not sized (see open items).
 
@@ -88,3 +89,13 @@ Throughput ceilings are peak. Tokens/s use the stated formulas so the coordinato
 4. Does V1 accept 2:4 structured sparsity as a new HNPU precision option (P2)? It is an addition, so no V1 spec changes, but it adds a claim.
 5. Fix the V1 conflicts in section 2 (items 1–5) or leave them for Francis to rule.
 6. Verify the Lunar Lake baseline (section 2, item 6) before any comparison card.
+
+## 6. Round 1 rulings (coordinator, Dec 17) and area estimate
+
+Rulings:
+- Conflict 1: kept as P1, worded as on-package ZAM (section 3). V1 is not declared impossible.
+- Conflicts 2 and 3 (INT2 "4×" vs table 1.42×; FP16 64 vs 48): logged as V1-vs-V1 conflicts for Francis. Not fixed here.
+- Conflict 3 (XMX5 naming, HNPU units called XMX5): logged as a naming conflict for Francis. Not renamed.
+- Conflict 6 (Lunar Lake): V1 error. Lunar Lake NPU 4 is up to 48 TOPS; 120 TOPS is the whole platform (CPU + GPU + NPU). Sources: AnandTech Lunar Lake deep dive, "New NPU: Intel NPU 4, Up to 48 Peak TOPS" (https://at-web1.www.anandtech.com/show/21425/intel-lunar-lake-architecture-deep-dive-lion-cove-xe2-and-npu4/4); The Register, June 2024 (https://www.theregister.com/on-prem/2024/06/04/intel-details-how-lunar-lake-pc-chips-deliver-120-tops/340601). No comparison on any page may use 120 TOPS for Lunar Lake.
+
+Area estimate (ESTIMATE, not precedent): the search did not return a published NPU die-area figure to derive TOPS/mm² from, so this uses an assumed INT2 array density of about 4 TOPS/mm² including local routing, plus about 8 to 12 mm² for 32 MB of scratchpad SRAM. Result: about 70 to 90 mm² for the HNPU at 256 TOPS. Replace with a real precedent when the coordinator has one.

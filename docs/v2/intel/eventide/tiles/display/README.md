@@ -140,9 +140,15 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 - Standby power (PROPOSED estimates, to check in the 14A-E clock sheets and with the panel maker): panel TCON Hot ≈ 1.2 mW, Deep ≈ 40 µW. Display tile timing core Hot ≈ 0.5 mW; Deep = power-cut, 0 W (V1: "A static page costs the display engine nothing at all").
 
 #### Hot window (length, energy, and the cost of not holding it)
-- Hot power while the window is held (PROPOSED estimates): display tile timing 0.5 mW + panel TCON 1.2 mW + iDP link held ready at ×4 (about 2 mW per lane with clock-data recovery held, estimate) 8 mW ≈ 9.7 mW.
+- Hot power while the window is held, first version (PROPOSED estimates): display tile timing 0.5 mW + panel TCON 1.2 mW + iDP link held ready at ×4 (about 2 mW per lane with clock-data recovery held, estimate) 8 mW ≈ 9.7 mW. The link is most of it; see Hot ×1 below.
 - Window length: 0.5 s after the last input by default. Typing gaps are usually shorter, so a typing burst stays Hot from the first key to the last. HWTD may stretch it to 2 s or cut it to 0.25 s from LPNPU predictions (V1: "proactive wake from LPNPU predictions").
-- Energy per window: 0.25 s = 2.4 mJ; 0.5 s = 4.9 mJ; 2 s = 19.4 mJ. While typing, Hot is held continuously: about 9.7 mW, which is 1.9% of a 0.5 W browsing envelope.
+- Energy per window (×4-ready link, the first version): 0.25 s = 2.4 mJ; 0.5 s = 4.9 mJ; 2 s = 19.4 mJ. Held through typing: about 9.7 mW, which is 1.9% of 0.5 W, the low end of HWTD's power curve.
+- **Hot ×1 with L0p-style ramp (proposed default).** The link holds one lane ready (about 2 mW, estimate) and keeps the other three lanes warm but idle (about 0.2 mW each, estimate). Real precedent: PCIe 6.0 L0p changes link width without a full retrain. The ramp to ×4 is estimated at ≤ 5 µs. It starts on the wake signal and finishes inside the 10 µs encode step, so it stays off the critical path.
+  - Hot power: tile 0.5 mW + panel TCON 1.2 mW + link 2.6 mW ≈ 4.3 mW (was 9.7 mW).
+  - Energy per window: 0.25 s = 1.1 mJ; 0.5 s = 2.15 mJ; 2 s = 8.6 mJ. Held through typing: about 0.86% of 0.5 W.
+  - Single-band keypress (one 64 × 75 block) on ×1: transfer 7.2 µs, so the display share is still 29.0 µs (encode 10 + transfer 7.2 + insert slot 7.8 + pixel 4). No ramp needed.
+  - Four-block keypress: ramps to ×4 inside the encode step, transfer 7.2 µs, display share 29.0 µs. Without the ramp it would be 50.6 µs on ×1.
+  - What must come true: the iDP PHY supports lane warm-idle with a ≤ 5 µs ramp. Real PCIe L0p ramp times are not published in what was read, so 5 µs is an estimate.
 - Cost of letting it lapse: the next key wakes from Deep, about +70 µs (115 µs wake against the 45 µs of input and render it can hide inside). Keypress then goes from ≈ 74 µs to ≈ 144 µs at the display boundary, still well under 1 ms.
 - When the window closes, HWTD power-cuts the tile and the panel drops to Deep (TCON ≈ 40 µW + 0.94 µW hold).
 

@@ -238,7 +238,7 @@ Brief (Francis, Dec 17 12:20 UTC): push Sunset Cove to the extreme of its niche 
 ### Special-purpose throughput (proposed)
 - **Z1. AMX-FP16 and FP8 for local inference.** Matrix throughput for low-precision inference on DP. Cost: matrix datapath area. Precedent: AMX-FP16, Granite Rapids (public).
 - **Z2. GFNI and VAES.** Crypto throughput on the SIMD units. Cost: small. Precedent: Intel client parts from Ice Lake (public).
-- **Z3. Hardware memory tagging, in the ARM MTE style.** Heap-safety tags checked on load and store. Gain: security. Cost: tag storage and a check on every access, which is a performance cost. Needs coordinator weighing. Precedent: ARM MTE (public).
+- **Z3. Hardware memory tagging, in the ARM MTE style.** PARKED (Francis, card, Dec 17 2026: "Keep it parked"). Kept out under the zero-cost security rule, since tag storage and a check on every access are a performance cost. Precedent: ARM MTE (public).
 
 ### Open for the coordinator
 - X4 and A4 both target memory-level parallelism. Pick one, or define how they combine.

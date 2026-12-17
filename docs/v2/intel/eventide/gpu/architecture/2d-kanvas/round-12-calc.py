@@ -22,7 +22,10 @@ T_RESTORE=5e-6     # context/state restore after a rail cut (range 2-20 us); pow
 T_HOLD=10e-6       # HWTD hold before re-cut
 R_D=20e9           # Druid composition rate, layer-px/s (memory-bound estimate; range 10-40 G)
 E_RAIL=DRUID_MM2*C_PER_MM2*V06**2
-E_WAKE=E_RAIL+P_AWAKE*(T_RESTORE+T_HOLD)
+# Superseded by Druid's own figures (Druid V2 PR 469, round-3-figures.md D15): warm-cut wake ~104 ns, deep ~1.6 us,
+# ~0.5 uJ per wake, residual 3.7 mW warm / 1.7 mW deep (L2 retention 0.7 mW), cut pays off for gaps > 2.5 us.
+E_WAKE=0.5e-6
+P_DRUID_RES=0.0037     # warm-cut residual, always on while Druid is the compositor
 
 def mem_link(px,layers,hz,dmg,ratio):
     return (px*layers*B/ratio*hz*dmg)*8*KACHE*1e-12 + px*hz*dmg*B*8*LINK*1e-12
@@ -38,9 +41,9 @@ def druid(px,l,hz,d,r,extra=0):
     # Druid awake power covers its dynamic while composing (20 G/s x 142 pJ = 2.84 W ~ the 3 W floor), so energy/frame = max(dyn, P_AWAKE*t) + wake
     e_frame=max(dyn, P_AWAKE*lp/R_D) + E_WAKE
     out_rw=px*d*B*2*8*KACHE*1e-12*hz            # writes composed output, Display reads it back
-    return e_frame*hz + mem_link(px,l,hz,d,r) + out_rw + extra*8*KACHE*1e-12
+    return e_frame*hz + mem_link(px,l,hz,d,r) + out_rw + extra*8*KACHE*1e-12 + P_DRUID_RES
 
-print(f"Druid wake per frame: rail C*V^2 {E_RAIL*1e9:.0f} nJ + restore/hold {P_AWAKE*(T_RESTORE+T_HOLD)*1e6:.0f} uJ = {E_WAKE*1e6:.1f} uJ")
+print(f"Druid (D15): wake {E_WAKE*1e6:.1f} uJ, warm residual {P_DRUID_RES*1e3:.1f} mW")
 res={'4K':3840*2160,'16K':16384*9600}
 day={'browse':(4,120,0.08,3.3,3),'office':(3,40,0.01,3.3,3),'video':(3,48,0.5,3.3,2)}
 out={}
@@ -64,7 +67,7 @@ d_dyn=22.5e-3; lp=DMG*SCR*L
 d_tot=d_dyn + PAINTS*(E_WAKE + max(0,P_AWAKE*lp/R_D - lp*PJ_D*1e-12))
 k_aw=lambda lpf: PAINTS*(P_K_AWAKE*lpf/R_K + E_K_WAKE)
 rows=[("V2 2DKR",v2_dyn+k_aw(lp),P_RET_14),("V2 2DKR, Q5 split",v2_dyn*0.45+k_aw(lp)*0.39,P_RET_06),
-      ("V1 2DKR",v1_dyn+k_aw(SCR*L),P_RET_14),("Druid cut/frame",d_tot,0)]
+      ("V1 2DKR",v1_dyn+k_aw(SCR*L),P_RET_14),("Druid cut/frame",d_tot,P_DRUID_RES)]
 for name,e,ret in rows:
     print(f"  {name:20} work+wake {e*1e3:6.2f} mJ   + retained part over {LOAD}s {ret*LOAD*1e3:5.1f} mJ   = {(e+ret*LOAD)*1e3:6.2f} mJ")
 
@@ -80,3 +83,67 @@ W=[("HID report into the I/O tile (8 kHz poll, avg)",62.5),
 t=0
 for n,v in W: t+=v; print(f"  {n:72} {v:7.1f}  cum {t:7.1f}")
 print(f"  total mean {t:.0f} us = {t/1000:.2f} ms ; best (beam just above row) {t-500:.0f} us ; worst (lead miss) {t+500+7.4:.0f} us")
+
+print("\n== Vector raster vs a power-cut Druid, per burst (waterfall, uJ)")
+# Druid per burst (D15): wake 0.5 uJ (warm cut, 104 ns); shader warm (I-cache/constants refill, L2 retained) ~1 us at 3 W;
+# hold before re-cut ~ break-even, so ~ one wake's worth; dynamic ~100 pJ/px (round 10 GPU compute model).
+D_WAKE, D_WARM, D_HOLD, D_PJ = 0.5e-6, 3.0*1e-6, 0.5e-6, 100e-12
+K_WAKE = E_K_WAKE; K_LEAK = P_K_AWAKE
+shapes=[("icon 48 px",1810,5.3e-12,0.12e-6),("button 400x96",38400,4.4e-12,3.44e-6),("card 1200x800",960000,4.1e-12,94.4e-6),("full-screen 4K SVG",3840*2160,4.0e-12,821e-6)]
+print(f"{'shape':20}{'Druid: wake':>12}{'warm':>7}{'hold':>7}{'dyn':>9}{'total':>9}  |{'2DKR: wake':>11}{'leak':>8}{'dyn':>8}{'total':>8}{'ratio':>8}")
+for n,px,pj,t in shapes:
+    dd=px*D_PJ; dt=D_WAKE+D_WARM+D_HOLD+dd
+    kd=px*pj; kl=K_LEAK*t; kt=K_WAKE+kl+kd
+    print(f"{n:20}{D_WAKE*1e6:>12.2f}{D_WARM*1e6:>7.2f}{D_HOLD*1e6:>7.2f}{dd*1e6:>9.2f}{dt*1e6:>9.2f}  |{K_WAKE*1e6:>11.3f}{kl*1e6:>8.3f}{kd*1e6:>8.3f}{kt*1e6:>8.3f}{dt/kt:>7.0f}x")
+
+print("\n== Glyph cache stress + sizing for >=95% hit (LRU, bytes)")
+import gzip, json, collections
+G=json.load(gzip.open('measure/glyphs.json.gz')); G={k:v for k,v in G.items() if len(v)>=1000}
+G.update(json.load(gzip.open('measure/glyphs-cjk.json.gz')))
+size=lambda f: float(f.split('|')[-1].replace('px',''))
+kb=lambda s: 4.6*(s/18.67)**2*1024
+streams={n:[((a,c,p),kb(size(a))) for a,c,p,_ in g] for n,g in G.items()}
+# code editor: real source files shaped with JetBrains Mono (calt ligatures on), 14 px at 2x
+import uharfbuzz as hb
+font=hb.Font(hb.Face(hb.Blob.from_file_path('/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf')))
+upem=font.face.upem; px=28.0
+def code_stream(path):
+    st=[]; lig=0; chars=0
+    for line in open(path,errors='ignore').read().splitlines()[:3000]:
+        if not line.strip(): continue
+        b=hb.Buffer(); b.add_str(line); b.guess_segment_properties(); hb.shape(font,b,{"calt":True,"liga":True})
+        if not b.glyph_positions: continue
+        x=0.0
+        for gi,gp in zip(b.glyph_infos,b.glyph_positions):
+            ph=int((x*px/upem)%1*4); x+=gp.x_advance
+            if not line[gi.cluster].isspace(): st.append((("JBMono|14",gi.codepoint,ph),kb(14*1.333)))
+        chars+=len(line.strip())
+    return st
+import os
+R='/home/user/newgen/scripts/'
+for f in ['generate-eventide-skus.js','eventide-sku-model.js']:
+    if os.path.exists(R+f): streams['code_'+f.split('.')[0]]=code_stream(R+f)
+# ligature check
+b=hb.Buffer(); b.add_str("a => b != c === d <= e"); b.guess_segment_properties(); hb.shape(font,b,{"calt":True})
+print("  JetBrains Mono calt: 'a => b != c === d <= e' ->",len(b.glyph_infos),"glyph slots; ligatures replace pairs with contextual glyph ids")
+
+def lru(stream,cap):
+    od=collections.OrderedDict(); used=0; h1=m1=h2=m2=0
+    for pas in (1,2):
+        for k,sz in (stream if pas==1 else stream[::-1]):     # scroll down, then back up
+            if k in od: od.move_to_end(k); hit=1
+            else:
+                hit=0; od[k]=sz; used+=sz
+                while used>cap: _,s0=od.popitem(last=False); used-=s0
+            if pas==1: h1+=hit; m1+=1-hit
+            else: h2+=hit; m2+=1-hit
+    return h1/(h1+m1), h2/(h2+m2)
+caps=[0.25,0.5,0.7,1,2,4,8,16]
+print(f"  {'page':26}{'glyphs':>7}{'uniq':>6}{'cold':>7}{'WS MB':>7}" + "".join(f"{c:>6}MB" for c in caps))
+need={}
+for n,st in streams.items():
+    u={}; [u.__setitem__(k,s) for k,s in st]; ws=sum(u.values())/2**20
+    row=[lru(st,c*2**20)[1] for c in caps]
+    need[n]=next((c for c,r in zip(caps,row) if r>=0.95),None)
+    print(f"  {n:26}{len(st):>7}{len(u):>6}{1-len(u)/len(st):>7.1%}{ws:>7.1f}"+"".join(f"{r:>8.1%}" for r in row))
+print("  smallest LRU cache giving >=95% on the second pass, per page:",need)

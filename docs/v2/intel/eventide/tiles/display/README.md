@@ -1,8 +1,8 @@
-# Display Tile V2 (Unified Display Engine), round 1
+# Display Tile V2 (Unified Display Engine), rounds 1–11
 
 Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.
-Thread: "Design Display tile V2" (round 1 to coordinator).
+Thread: "Design Display tile V2". Start with `SUMMARY.md`. Round 11 self-audit: every V1 quote in section 1 was re-checked against the V1 pages and matches (a colon between a V1 heading and its text is ours). Figures superseded by later rounds are marked **[superseded]** where they first appear.
 
 ## 1. V1 framing (read in full, with the surrounding V1 pages)
 
@@ -59,7 +59,7 @@ Figures use the V1 frame: 16384 × 9600 (or 15360 × 9600 when the X9 width is c
 ### D1. Refresh on Demand (RoD)
 - Damage-tracked refresh. The frame is split into 64 × 64 px blocks: 38,400 blocks per frame. A damage bitmap of 38,400 bits = 4.7 KB in tile SRAM.
 - A static block is not scanned. A fully static desktop has 0 refreshes per second on the panel.
-- Power (drive, 6 subpixel drives per pixel at 1 pJ/drive, PROPOSED): full-screen 1200 Hz = 1.13 W. Full-screen 60 Hz = 0.057 W. Static = 0 W. 5% damage at 1200 Hz = 0.057 W. 1% damage = 0.011 W.
+- **[superseded by round 10: 15 pJ per write, 3 writes per SDR pixel; 4K SDR full frame 373 µJ]** Power (drive, 6 subpixel drives per pixel at 1 pJ/drive, PROPOSED): full-screen 1200 Hz = 1.13 W. Full-screen 60 Hz = 0.057 W. Static = 0 W. 5% damage at 1200 Hz = 0.057 W. 1% damage = 0.011 W.
 - Latency: damage-to-photon worst case is one frame, 0.83 ms at 1200 Hz. A 64-row band scan = 5.6 µs.
 - Area: estimate 0.12 mm² for the tracker and bitmap at 14A-E. Sizing to be checked with CACTI 7 (V2 toolbox). Not measured.
 - Dependency: needs D2 for the 0 Hz hold. Without D2 the floor is the panel's own minimum rate.
@@ -73,7 +73,7 @@ Figures use the V1 frame: 16384 × 9600 (or 15360 × 9600 when the X9 width is c
 
 Round 2: the panel-side mechanism is now named in D13 (In-Pixel Hold, 1,000 s on IGZO gain cells, unlimited on SRAM-in-pixel). Longer holds (coordinator ask, pushed past 60 s): 600 s = 0.00167 Hz (leakage ≤ 1.6 × 10⁻⁶/s); 1200 s = 0.00083 Hz (leakage ≤ 8.1 × 10⁻⁷/s). Each step needs a storage node that is roughly 2–5× tighter on leakage than the step before.
 
-Power by panel class (PROPOSED assumptions: 1 pJ per subpixel drive, 6 drives per pixel; these are not V1 figures):
+**[superseded by round 10; multiply by about 7.5× for the SDR route basis, 15× at 6 writes]** Power by panel class (PROPOSED assumptions: 1 pJ per subpixel drive, 6 drives per pixel; these are not V1 figures):
 
 | Panel class | Static | 1 Hz | 60 Hz | 1200 Hz (full) |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 #### Hot window (length, energy, and the cost of not holding it)
 - Hot power while the window is held, first version (PROPOSED estimates): display tile timing 0.5 mW + panel TCON 1.2 mW + iDP link held ready at ×4 (about 2 mW per lane with clock-data recovery held, estimate) 8 mW ≈ 9.7 mW. The link is most of it; see Hot ×1 below.
 - Window length: 0.5 s after the last input by default. Typing gaps are usually shorter, so a typing burst stays Hot from the first key to the last. HWTD may stretch it to 2 s or cut it to 0.25 s from LPNPU predictions (V1: "proactive wake from LPNPU predictions").
-- Energy per window (×4-ready link, the first version): 0.25 s = 2.4 mJ; 0.5 s = 4.9 mJ; 2 s = 19.4 mJ. Held through typing: about 9.7 mW, which is 1.9% of 0.5 W, the low end of HWTD's power curve.
+- **[superseded by Hot ×1, 4.3 mW, below]** Energy per window (×4-ready link, the first version): 0.25 s = 2.4 mJ; 0.5 s = 4.9 mJ; 2 s = 19.4 mJ. Held through typing: about 9.7 mW, which is 1.9% of 0.5 W, the low end of HWTD's power curve.
 - **Hot ×1 with L0p-style ramp (proposed default).** The link holds one lane ready (about 2 mW, estimate) and keeps the other three lanes warm but idle (about 0.2 mW each, estimate). Real precedent: PCIe 6.0 L0p changes link width without a full retrain. The ramp to ×4 is estimated at ≤ 5 µs. It starts on the wake signal and finishes inside the 10 µs encode step, so it stays off the critical path.
   - Hot power: tile 0.5 mW + panel TCON 1.2 mW + link 2.6 mW ≈ 4.3 mW (was 9.7 mW).
   - Energy per window: 0.25 s = 1.1 mJ; 0.5 s = 2.15 mJ; 2 s = 8.6 mJ. Held through typing: about 0.86% of 0.5 W.
@@ -206,7 +206,9 @@ Assumptions: 1 pJ per subpixel drive (optimistic; round 8 section L uses 50 pJ b
 | Typing, cursor (0.5% at 120 Hz) | 0.6 Hz | 0.6 mW | 0.8 mW | 6 mW (×1) | 5 mW / 1 mW |
 | 24 Hz video in a 25% window | 6 Hz | 5.7 mW | 7.5 mW | 60 mW (×1) | 45 mW / 8 mW |
 | Scrolling page (60% at 240 Hz) | 144 Hz | 0.14 W | 0.18 W | 1.45 W (×16) | 1.09 W / 0.18 W |
-| Full-screen game (100% at 1200 Hz) | 1200 Hz | 1.13 W | 1.51 W | 12.1 W (×48) | 9.06 W / 1.51 W |
+| Full-screen game (100% at 1200 Hz) | 1200 Hz | 1.13 W **[superseded: 8.5 W SDR / 17.0 W six-layer at 15 pJ and 16384 wide; 8.0 / 15.9 W at 15360, round 10]** | 1.51 W | 12.1 W (×48) | 9.06 W / 1.51 W |
+
+**[Panel drive column superseded by round 10.]** On the SDR route basis (15 pJ, 3 writes) multiply it by 7.5: typing 4.5 mW, 24 Hz quarter-window video 43 mW, scrolling 1.06 W, full-screen 1200 Hz 8.5 W at 16384 wide (8.0 W at 15360). Light power is separate (round 8 section L).
 
 Full-motion 16K@1200 is a multi-watt link on any transport. That is a dock-class load (V1 AFFINITY scales to the dock). Refresh on demand is what keeps the same panel in single-digit milliwatts on battery.
 
@@ -417,7 +419,7 @@ Arithmetic in `figures.py`, section "ROUND 5".
 | 50 fps | 20.000 ms | 24.00 | ≤ 0.033% |
 | 59.94 fps | 16.683 ms | 20.02 (drifts) | ≤ 0.039% |
 
-- No 3:2 pulldown, and no skipped or repeated frames on the 1000/1001 rates. Real precedent: eDP 1.5 added a protocol for small frame-rate adjustments during video playback to avoid skipped or repeated frames. Power: a 24 Hz video in a 25% window is 5.7 mW of panel drive (scenario table).
+- No 3:2 pulldown, and no skipped or repeated frames on the 1000/1001 rates. Real precedent: eDP 1.5 added a protocol for small frame-rate adjustments during video playback to avoid skipped or repeated frames. Power: a 24 Hz video in a 25% window is about 43 mW of panel drive on the round 10 basis (5.7 mW in the original scenario table, at 1 pJ).
 
 ### D34. Present-at-band for games (VRR detail)
 - V1 already has VRR with "No upper refresh cap". V2 adds the start rule. When a game presents a frame and the panel is idle (In-Pixel Hold, nothing scanning), the scan restarts at the top within one band: 3.26 µs on average, 6.51 µs worst. If a scan is in progress, the present waits for it to finish (≤ 0.83 ms). That avoids showing part of a frame, which would be a tear.
@@ -752,7 +754,7 @@ Ambient-matched brightness is common practice. The light term here comes from th
   | Panel drive (15 pJ per write) | 829 mW | 829 mW |
   | Display path total | 1.16 W | 0.90 W |
 
-- The store cuts link traffic 12×, but the whole display path gains only 1.29×. The panel still rewrites every pixel each frame, and that drive cost stays as it is. The 6.4× figure covers the link alone.
+- **[superseded by round 10: 1.55× on the SDR basis]** The store cuts link traffic 12×, but the whole display path gains only 1.29×. The panel still rewrites every pixel each frame, and that drive cost stays as it is. The 6.4× figure covers the link alone.
 - The store is power-gated whenever nothing is scrolling. Held in retention instead, it would cost 0.16–0.88 mW for 2–11 MB.
 - 2D Kanvas's rejection of row shifts inside the IGZO hold is agreed: analog copies drift.
 - Needs the panel maker, like D13 and D14.

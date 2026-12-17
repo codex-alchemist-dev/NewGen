@@ -13,7 +13,7 @@
  *  - SoRT never arbitrates the audio block: all deadline behaviour is reported, not chosen.
  *
  * Item map: X1-X8 round 1 (acoustx.md), X9-X16 round 2, X17-X20 round 3,
- *           X21-X24 round 4, X25-X27 round 5, X28 round 9, X29 round 13.
+ *           X21-X24 round 4, X25-X27 round 5, X28 round 9, X29 round 13, X30 round 16.
  */
 #ifndef ACX_V13_H
 #define ACX_V13_H
@@ -109,6 +109,18 @@ typedef enum acxCommitStatus { ACX_COMMIT_ON_TIME = 0, ACX_COMMIT_LATE_HOLD = 1 
 acxCommitStatus acxSceneCommit(acxScene *s);                                 /* V1 + X3 */
 acxResult acxSceneRefit(acxScene *s);                                        /* X5 */
 bool      acxSceneNeedsBake(const acxScene *s);                              /* X5 */
+
+/* X30: bake identity of the loaded .ablx (CTS logging; the tree is never rebuilt on load) */
+typedef enum acxBuilder { ACX_BUILDER_MEDIAN = 0, ACX_BUILDER_SAH_BINNED16 = 1 } acxBuilder;
+typedef struct acxBakeInfo {
+    acxBuilder builder;          /* T7 = SAH_BINNED16; runtime re-bake regions use MEDIAN */
+    uint32_t   leafMax;          /* 4 */
+    uint64_t   bakeSeed;
+    uint32_t   bakeToolVersion;
+    uint8_t    blasSha256[32];   /* hash of the BLAS chunk as loaded */
+    uint32_t   runtimeRebakedTris; /* triangles rebuilt since load (X5); 0 in a CTS run */
+} acxBakeInfo;
+acxResult acxSceneGetBakeInfo(const acxScene *s, acxBakeInfo *out);
 
 /* X19: IR readback for CTS (determinism point 1) */
 acxResult acxSceneReadbackIR(acxScene *s, acxListener *l, void *dst, size_t bytes, size_t *written);

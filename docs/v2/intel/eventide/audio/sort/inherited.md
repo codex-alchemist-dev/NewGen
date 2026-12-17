@@ -10,6 +10,7 @@ Listed so no SoRT round re-proposes or contradicts them.
 - Fully dynamic power and clocks; every chip idles below 1 W.
 - Nodes 04A, 06E, 14A-E and FOveros 2.0 are LOCKED. SoRT stays on 04A (V1); Klangkerne stays on 14A-E.
 - No page plans. Document only.
+- **Follow V1 (Francis, Dec 17):** "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile." Every proposal carries a V1 purpose check (round-1-proposals.md).
 
 ## Directly about SoRT
 - **N2 (Francis, Dec 16):** four SoRT dies as two 2-high stacks on the 18 mm² Klangkerne base (X9 floorplan). Height ~80 µm per stack is a coordinator estimate. See open-questions Q1 on how this maps to V1's clusters.

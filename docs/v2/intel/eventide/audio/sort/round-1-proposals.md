@@ -5,6 +5,28 @@ Each item names the V1 line it builds on (v1-framing.md), its precedent, its cos
 
 SoRT's V1 identity stays the frame: "Ray traced. In silicon." / "the world's first shipping consumer sound-ray-tracing silicon", fixed function ("Seven resolvers. Zero shaders."), a hard 2.67 ms block deadline that "is never allowed to be late", and "feature-uniform and quantity-scaled" tiers. Every item keeps all four.
 
+## V1 purpose check (Francis rule, Dec 17: "Just follow through with V1 basically. Remember that V2s job is to be more detailed, and if possible, improve. Never change the entire point of a tile.")
+
+SoRT's V1 point: fixed-function acoustic ray tracing for audio, on its own deadline, at 0.0% frame cost, the same features on every tier.
+
+| Item | Keeps the point? | Note |
+|---|---|---|
+| S1 deadline clocking | Yes | Detail on V1's deadline |
+| S2 HWTD gating | Yes | Same result as V1's "power by absence" |
+| S3 transmission | Yes | More acoustic physics |
+| S4 sound cores | Yes | More rays, same pipeline, same tier rule |
+| S5 treelet cache | Yes, but changes a V1 principle | "One cache. One exception." would change (Q3) |
+| S6 source clustering | Yes | More sources |
+| S7 late reverb | Yes | Deeper paths; FDN stays Klangkerne's |
+| S8 short blocks | Yes | Option on V1's deadline |
+| S9 proxy builder | Yes | Answers V1 Debt 02 |
+| S10 multi-listener | Yes. Hearing queries for game AI: **flagged**, output goes to gameplay, not to ears | Keep multi-listener; hearing queries only if Francis wants them |
+| S11 wave solver | **Flagged: shifts the point.** V1: "SoRT does not pretend to trace where rays are not physics"; low frequencies are Tiefton's. | Parked here; offer to the Klangkerne thread as a Tiefton item |
+| S12 room capture | **Flagged: shifts the point** (inverse use, measures the real room) | Parked |
+| S13 radio for Killer S1 | **Flagged: shifts the point** (non-audio) | Parked |
+
+Flagged items stay in this file for the record but are **not proposed**.
+
 ---
 
 ## S1. Deadline clocking under HWTD
@@ -79,7 +101,7 @@ SoRT's V1 identity stays the frame: "Ray traced. In silicon." / "the world's fir
 - **Cost.** API and IRA bookkeeping; cores from S4.
 - **Must come true.** Queries are scheduled as a lower class than the audio block so they never threaten the deadline (HWTD).
 
-## S11. On-die low-frequency wave solver (runtime feed for Tiefton)
+## S11. [PARKED: shifts the tile's point, see purpose check] On-die low-frequency wave solver (runtime feed for Tiefton)
 - **What.** A small finite-difference wave engine on SoRT recomputes a room's low-frequency modes when its geometry changes, and hands the modal table to Tiefton. V1 bakes this offline (~4 s per zone on a dev machine).
 - **Sizing (calc).** Below 200 Hz a ~0.2 m grid is enough. A 100 m³ room is ~12,500 cells; the time step is ≤0.2 / (343 × √3) ≈ 0.34 ms, so 1 s of simulated sound is ~3,000 steps ≈ 38 M cell updates. That is milliseconds of work for fixed-function hardware. Large halls (10,000 m³, ~1.25 M cells) need ~10 MB of state and stay a bake.
 - **V1 check.** V1: Tiefton is "an offline FEM solve ... per reverb zone". Runtime solve is new. **Cross-thread:** Tiefton is Klangkerne's.
@@ -87,7 +109,7 @@ SoRT's V1 identity stays the frame: "Ray traced. In silicon." / "the world's fir
 - **Cost.** A stencil engine and grid SRAM (shares S5 for small rooms).
 - **Must come true.** Klangkerne thread wants runtime modal updates; modal extraction from the time-domain result is fast enough.
 
-## S12. Room capture by echo
+## S12. [PARKED: shifts the tile's point, see purpose check] Room capture by echo
 - **What.** The device plays a short inaudible sweep (or uses the audio already playing), the microphones record it, and SoRT runs its forward model in a fitting loop to estimate the real room's shape and surface absorption. Result: a real-room acoustic proxy, used to correct laptop and desktop speakers for the room they sit in, and as input to S13.
 - **V1 check.** V1 renders virtual rooms only. New.
 - **Precedent.** Dokmanić et al., "Acoustic echoes reveal room shape" (PNAS 2013) ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC3725052)); speaker room calibration in shipping products (e.g. Sonos Trueplay).
@@ -95,7 +117,7 @@ SoRT's V1 identity stays the frame: "Ray traced. In silicon." / "the world's fir
 - **Security (zero-cost).** The room model stays on the device and is reached only through the same OS permission as the microphone. No added hardware.
 - **Must come true.** Fit quality from the device's own speakers and mics is good enough to beat a generic room correction.
 
-## S13. Radio ray tracing for Killer S1 (bold)
+## S13. [PARKED: shifts the tile's point, see purpose check] Radio ray tracing for Killer S1 (bold)
 - **What.** UTD was developed for radio waves, and SoRT's traversal plus UTD block is the core of radio-propagation ray tracing. HWTD can schedule idle sound cores to predict Wi-Fi 7 / mmWave paths in the room (from S12's room model), so Killer S1 picks beams and links before training them.
 - **V1 check.** New. **Cross-thread:** Killer S1 owns the radio side.
 - **Precedent.** NVIDIA Sionna RT: ray tracing for radio propagation with diffraction, used for 5G/6G digital twins ([arXiv 2303.11103](https://arxiv.org/abs/2303.11103v2), [technical report 2504.21719](https://arxiv.org/html/2504.21719v2)).

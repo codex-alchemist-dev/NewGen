@@ -1,0 +1,19 @@
+# 2D Kanvas V2 (2DKR · Intel 14A-E) — design notes
+
+Working notes from the "Design 2D Kanvas V2" thread (started Dec 17 2026, at Francis's request through Lumen, alongside Druid, Klangkerne and SoRT V2). Document only: technologies, research, decisions, sources. No page plans.
+
+Folder name follows `EVENTIDE-V2-DOC-TREE.md` (`gpu/architecture/2d-kanvas/`).
+
+Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
+
+| File | Topic |
+|---|---|
+| [v1-framing.md](v1-framing.md) | V1 2DKanvas page, hub, Thread Director, family, SKU, generator and catalogue text, quoted verbatim |
+| [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1, V1-vs-V2-decisions and V1-vs-real-world conflicts, with sources |
+| [inherited.md](inherited.md) | What 2DKR inherits from the locked nodes, Elementalist V2, floorplan, overnight research and standing rules |
+| [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals K1–K10 with V1 check, precedent, cost and what must come true |
+| [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
+
+Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).
+
+Identity that every V2 item must keep (V1): "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers." No proposal here adds a shader, a 3D ALU or a Z-buffer.

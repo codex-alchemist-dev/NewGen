@@ -171,6 +171,17 @@ Francis's card pick (Dec 16 2026, 21:06 PH, post-lock addition), applied to 04A 
 
 **Open.** Ripple of 2 mV peak is a budget, not yet measured. Settling time of the regulator at 1–2 mV steps, retune settling for 1 MHz steps (a fractional-N retune changes the divider without a full relock), and the 10 mA budget's accuracy under the ageing monitors: none are measured.
 
+### Proposed: transition ordering, V/f slope, droop handling (coordinator, pending Francis)
+
+Status: **proposed, not decided.** Pending Francis's go-ahead.
+
+1. **Transition ordering.** Going up, voltage leads frequency by the regulator settling time plus a guard band. Going down, frequency drops first, then voltage follows.
+2. **V/f slope.** About 10 MHz per mV at both the 04A top (6 GHz, 0.5 V) and near the 06E floor (2 GHz, 0.30 V). Computed from the alpha-power model, df/dV = f·(α/(V − Vt) − 1/V), with α = 1.3 and Vt = 0.15 V: 10.3 MHz/mV for 04A and 10.7 MHz/mV for 06E. The 06E figure depends on Vt. At Vt = 0.20 V it rises to 19 MHz/mV, so the 06E Vt needs checking. At this slope, 1 MHz clock steps interpolate about 10× finer than the 1–2 mV voltage steps.
+3. **Transient droop.** Handled by droop detectors with adaptive clock stretch, reusing the critical-path monitors with clock stretch already proposed or kept on the Solar and Lunar cores. The 2 mV ripple budget covers steady-state ripple only, not these transients.
+4. **Current budgets.** Set from measured regulator current telemetry. Leakage drift with temperature is then tracked through the Island Sense Mesh without a separate model.
+
+**Open (proposed items).** Regulator slew rate (dV/dt), settling time, V-lead time, and droop detector response. None is measured.
+
 ## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
 
 The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.

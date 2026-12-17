@@ -139,3 +139,19 @@ Sizing: one room's 8,400-triangle proxy is about 1,200 compressed nodes (~96 KB)
 The Atom store is also a local cache, so it breaks "One cache. One exception." on Atom too. It belongs in Francis's report with the others.
 
 Must come true for Atom: a 1,000:1 acoustic proxy sounds acceptable (V1 already uses 250:1), and the 95/98% hit rates hold. Both need the same locality trace as case E.
+
+## 9. Route summary for Francis's slide (one row per route; per die; × V1's stated 6,144 ray-paths per block)
+
+| Route | Gain | Added area per die (estimate) | V1 rule it breaks |
+|---|---|---|---|
+| V1 as stated | 1× | — | — |
+| **R1. Kache only:** compressed BVH8 nodes + quantized box tests, nodes fetched from Kache Kore | **8.3×** | ~0 (node decode in existing logic) | **None** |
+| R2. R1 + one 32 KB node L0, one V1-rate pipeline | 25× | ~0.003 mm² | "One cache. One exception." |
+| R3. R1 + 32 KB L0 per lane, 32 slow lanes (S4) | 32× | 0.15–0.55 mm² | "One cache. One exception." |
+| R4. R3 + 4 MB treelet cache (S5) + ray sorting | ~85× | 0.6–1.0 mm² | "One cache. One exception." |
+| Atom A. 1 MB node store (Atom only) | 14× | ~0.10 mm² | "One cache. One exception." |
+| Atom B. 1 MB store + 1,000:1 acoustic proxy | 25× (28× with 2 lanes) | ~0.10 mm² (+1 lane) | "One cache. One exception." **and** V1's "decimates the graphics mesh 250:1" |
+
+Every gain above ~25× relies on S4's 32 slow lanes. Every route with local node storage needs the locality trace to confirm its hit rate.
+
+**Atom's 0.8× is a V1 shortfall, not a V2 regression.** V1 states 6,144 ray-paths per cluster on every tier, Atom included (×2 clusters). But V1 also puts the BLAS in Kache Kore, which Atom does not have (v1-conflicts #10). Applying V1's own memory design to Atom's LPDDR gives about 0.8× of V1's stated budget. So V1's Atom figure is not supported by V1's own architecture. No V2 route makes Atom worse than V1. R1 cannot help Atom because it needs Kache; Atom A or B is needed to reach or beat V1's stated number on Atom.

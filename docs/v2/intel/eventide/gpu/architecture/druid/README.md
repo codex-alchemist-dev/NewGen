@@ -19,6 +19,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1 and V1-vs-real-world conflicts, web-checked |
 | [inherited.md](inherited.md) | What Druid inherits from the locked nodes, Elementalist V2, CPU rounds and standing rules |
 | [round-1-proposals.md](round-1-proposals.md) | Round 1 proposals D1–D9 with precedent, cost and what must come true |
+| [round-2-figures.md](round-2-figures.md) | V2 spec sheet, named-title estimates, figures per item, D11–D13 |
+| [ppw/](ppw/) | Perf-per-watt build-up (script, SVG, table) |
 | [open-questions.md](open-questions.md) | Q1–Q10 (Q1 closed by Francis), challenge answers, Francis report items |
 | [lane-trace/](lane-trace/) | D2 lane-idle trace: GPGPU-Sim patch, proxies, results |
 

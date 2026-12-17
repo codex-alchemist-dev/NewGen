@@ -395,6 +395,61 @@ These apply Francis's standing rules for every Eventide tile (30-year life, soft
   - Plane data at rest is already covered by V1 TME-MK in memory. The display tile reads it through the memory controller and adds nothing.
 - Cost items, parked as proposed (following the 14A-E rule): iDP panel-link encryption. Line-rate AES at up to 3 Tbps on the internal link is a real power and area cost. It is parked unless Francis wants it. Dock and fibre link encryption is already deferred to the IO tile (V1 record).
 
+## 3e. Round 5: more display technology (all PROPOSED)
+
+Arithmetic in `figures.py`, section "ROUND 5".
+
+### D32. Gamut Fold for RGB outputs — flag: changes a V1 statement
+- V1: "On conventional RGB displays (sRGB, DCI-P3), MCY channels are discarded." Discarding M, C and Y clips every colour that the six-primary content put outside the RGB triangle, and shifts hues near those primaries.
+- V2: for an RGB output, the tile folds the six-primary signal into the target's gamut instead. Steps: a 6 → XYZ matrix (18 MACs per pixel), then a gamut-mapping 3D LUT (33³ entries, tetrahedral interpolation, about 24 MACs) to the panel's RGB. Total about 42 MACs per pixel.
+- Figures at 0.2 pJ per MAC (estimate): 8K@240 = 334 GMAC/s, 67 mW; 4K@240 = 84 GMAC/s, 17 mW. LUT 211 KB per RGB output; five RGB outputs = 1.08 MB = 0.23 mm². The internal XCD-LED panel does not need it: Meridian keeps six primaries.
+- This changes V1's "discarded" behaviour on RGB displays, so it needs Francis's OK. It does not change the tile's point.
+
+### D33. Cadence Lock for video
+- With refresh on demand, a video region refreshes at the content's own timestamps instead of the nearest scan. Error ≤ one band (6.51 µs at 1200 Hz).
+
+| Content | Frame time | Scans per frame at a fixed 1200 Hz | On-demand error |
+|---|---|---|---|
+| 23.976 fps | 41.708 ms | 50.05 (drifts) | ≤ 0.016% |
+| 24 fps | 41.667 ms | 50.00 | ≤ 0.016% |
+| 25 fps | 40.000 ms | 48.00 | ≤ 0.016% |
+| 29.97 fps | 33.367 ms | 40.04 (drifts) | ≤ 0.020% |
+| 50 fps | 20.000 ms | 24.00 | ≤ 0.033% |
+| 59.94 fps | 16.683 ms | 20.02 (drifts) | ≤ 0.039% |
+
+- No 3:2 pulldown, and no skipped or repeated frames on the 1000/1001 rates. Real precedent: eDP 1.5 added a protocol for small frame-rate adjustments during video playback to avoid skipped or repeated frames. Power: a 24 Hz video in a 25% window is 5.7 mW of panel drive (scenario table).
+
+### D34. Present-at-band for games (VRR detail)
+- V1 already has VRR with "No upper refresh cap". V2 adds the start rule. When a game presents a frame and the panel is idle (In-Pixel Hold, nothing scanning), the scan restarts at the top within one band: 3.26 µs on average, 6.51 µs worst. If a scan is in progress, the present waits for it to finish (≤ 0.83 ms). That avoids showing part of a frame, which would be a tear.
+- Expected present-to-scan wait by frame rate (busy share = fps / 1200):
+
+| Game fps | Expected wait | Fixed 1200 Hz scan, average |
+|---|---|---|
+| 60 | 24 µs | 417 µs |
+| 144 | 53 µs | 417 µs |
+| 240 | 86 µs | 417 µs |
+| 500 | 176 µs | 417 µs |
+| 1000 | 348 µs | 417 µs |
+
+- No low-frame-rate compensation is needed: there is no minimum refresh, because pixels hold (D13).
+
+### D35. Cursor plane on band insert
+- One hardware cursor plane per output (a plane core, no new area). Up to 256 × 256 at 32-bit (256 KB); 128 × 128 is 64 KB.
+- A cursor move is a small damage group: 128 px tall spans ≤ 3 bands, 256 px spans ≤ 5. Single-band moves use D25 Priority Band Insert.
+- Display share per cursor update: 29.0 µs (same as D25). That is well inside one report of an 8 kHz gaming mouse (125 µs), so every report can reach the panel.
+
+### D36. Scan-out writeback (capture, recording, streaming)
+- With compose-on-scan-out (D3) no full composed frame sits in memory, so screenshots, screen recording, streaming and remote desktop need a writeback port. The tile writes the composed output back to memory at a chosen size and rate, damaged blocks only, ready for MFX encode. Real precedent: Linux DRM writeback connectors.
+- Bandwidth: 4K60 30-bit is 14.9 Gbps raw (0.75 Gbps at 5% damage); 8K60 is 59.7 Gbps (3.0 Gbps); 16K@120 is 566 Gbps (28 Gbps). All small next to V1's 448 Tbps FOveros 2.0 aggregate.
+- Screenshot latency: one scan, 0.83 ms at 1200 Hz. Area: a writeback DMA engine, about 0.05 mm² (estimate).
+- Protected planes (D8, D31 trusted top plane) are masked out of writeback.
+
+### D37. Scan-out LUT stage (calibration, night light, accessibility)
+- Per-output 1D LUT, 4,096 entries × 6 channels × 16-bit = 48 KB per output. Six outputs = 288 KB = 0.062 mm².
+- Uses: factory and user calibration, night light (warm shift), colour filters and high-contrast for accessibility. All applied at scan-out, so no app or GPU work is needed and a static screen stays at 0 W.
+
+Round 5 area total: about 0.23 (D32) + 0.05 (D36) + 0.06 (D37) ≈ 0.34 mm². D24 total moves from about 1.6 to about 1.9 mm² (with the internal replay buffer dropped per D26).
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.
@@ -407,6 +462,7 @@ These apply Francis's standing rules for every Eventide tile (30-year life, soft
 9. (Closed: coordinator confirmed 18.12 Tbps at 16384 wide; D17 margin 1.58×.)
 10. D28: confirm the 0.10 FIT display tile allocation out of 14A-E's 0.8 FIT, and the twin timing PLL as a choke-point twin.
 11. D31: iDP panel-link encryption stays parked unless Francis asks for it.
+12. D32 Gamut Fold changes V1's "MCY channels are discarded" on RGB displays. It needs Francis's OK.
 
 ## 5. Files
 - `docs/v2/intel/eventide/tiles/display/README.md` (this file)

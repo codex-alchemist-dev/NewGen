@@ -26,3 +26,11 @@ The Darkmont V2 notes quote V1's LPE page: "<1 ns power gating" and sub-µW clus
 ## 3. Still open
 - 06E clock at 0.2 V: the 06E docs say a frequency-voltage curve is still needed (LOW-VOLTAGE-0.2V.md). So always-on throughput at 0.2 V stays unstated.
 - Wake-on-voice owner: with Francis.
+
+## 4. Clock and TOPS at 0.2 V (coordinator review, alpha-power model)
+
+Using f ∝ (V − 0.12)^1.3 ÷ V, anchored at 0.6 GHz at 0.2 V: the LPNPU runs **about 31 TOPS at 0.2 V for about 0.10 W, about 318 TOPS/W** (dynamic). At 0.25 V: 47 TOPS, 0.23 W, 204 TOPS/W. Full table in `../hnpu/ROUND3-REVIEW.md` §4. This closes the round-2 open item on the 0.2 V clock, on the model.
+
+## 5. Drafting for HNPU speculative decode (PROPOSED, role addition flagged)
+
+See `../hnpu/ROUND3-REVIEW.md` §5. The LPNPU would draft with a 160M model while the system is awake, using about 2 of its 88 TOPS. This adds a fourth job to V1's three, so it goes to Francis.

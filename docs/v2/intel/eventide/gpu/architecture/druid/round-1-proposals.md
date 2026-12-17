@@ -69,7 +69,8 @@ Druid's V1 identity stays the frame: "Efficiency, redefined." and "the maximum u
 - **Cost.** A small trace buffer and a change detector on bound resources.
 - **Must come true.** Reliable detection that inputs (constants, textures, time) are unchanged; any change falls back to normal execution with no visible effect.
 
-## D10. Wide-and-slow Druid (scalability through cores)
+## D10. Wide-and-slow Druid (scalability through cores): FAVOURED BY FRANCIS, still proposed
+- **Francis (card, Dec 17 20:55 UTC):** chose "Go wide: 20 cores". Recorded as favoured, not locked. It is a spec change to V1's 14 cores, 3,584 shaders and 2.4 GHz. Sizing round 2: ppw/README.md (×1.45 at 30% leakage with the 06E V/f model; 1.68 GHz at about 262 mV).
 - **What.** D390 grows from 14 to 20 Xe4E cores (3,584 to 5,120 shaders) and runs about 0.7× the clock for the same throughput. Each smaller part scales the same way.
 - **V1 check.** Changes V1 spec lines (14 cores, 3,584 shaders, 2.4 GHz). Druid's purpose is unchanged: more useful work per milliwatt. **Flag: V1 spec change.**
 - **Why.** Power falls faster than clock (P ∝ f·V²). Near Vmin V is flat, so the gain is about 1.25×, not the ideal ~2×. This is the step that makes "RTX 5060M-class at 22 W" true (ppw/README.md).

@@ -1,31 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="366" font-family="sans-serif" font-size="13">
-<text x="10" y="22" font-size="15" font-weight="bold">Druid D390 V2: game perf/W vs Arc B390 (Cyberpunk 2077 1080p Ultra), cumulative</text>
-<text x="352" y="56" text-anchor="end">Arc B390 (baseline)</text>
-<rect x="360" y="40" width="156.2" height="22" fill="#6FE3A6"/>
-<text x="522.2" y="56">1.00x (27 fps @ 22 W)</text>
-<text x="352" y="90" text-anchor="end">V1 D390 (Xe4E on 06E, per-EU gating)</text>
-<rect x="360" y="74" width="246.9" height="22" fill="#6FE3A6"/>
-<text x="612.9" y="90">1.58x (43 fps @ 22 W)</text>
-<text x="352" y="124" text-anchor="end">D1 16 MB L2 (06E signature cell)</text>
-<rect x="360" y="108" width="266.6" height="22" fill="#6FE3A6"/>
-<text x="632.6" y="124">1.71x (46 fps @ 22 W)</text>
-<text x="352" y="158" text-anchor="end">D4 Kachelraster binning + tile elimination</text>
-<rect x="360" y="142" width="306.6" height="22" fill="#6FE3A6"/>
-<text x="672.6" y="158">1.96x (53 fps @ 22 W)</text>
-<text x="352" y="192" text-anchor="end">D2 lane-group gating (4-lane, per queue)</text>
-<rect x="360" y="176" width="309.7" height="22" fill="#6FE3A6"/>
-<text x="675.7" y="192">1.98x (53 fps @ 22 W)</text>
-<text x="352" y="226" text-anchor="end">Micro-voltage steps (approved 06E node feature)</text>
-<rect x="360" y="210" width="346.8" height="22" fill="#6FE3A6"/>
-<text x="712.8" y="226">2.22x (60 fps @ 22 W)</text>
-<text x="352" y="260" text-anchor="end">Per-island on-package regulators (approved)</text>
-<rect x="360" y="244" width="367.7" height="22" fill="#6FE3A6"/>
-<text x="733.7" y="260">2.35x (63 fps @ 22 W)</text>
-<text x="352" y="294" text-anchor="end">D10 wide-and-slow: 20 Xe4E cores instead of 14 (new)</text>
-<rect x="360" y="278" width="459.6" height="22" fill="#6FE3A6"/>
-<text x="825.6" y="294">2.94x (79 fps @ 22 W)</text>
-<line x1="606.9" y1="34" x2="606.9" y2="312" stroke="#888" stroke-dasharray="4 3"/>
-<text x="610.9" y="326" fill="#888">V1 +58% (1.58x)</text>
-<line x1="810.0" y1="34" x2="810.0" y2="312" stroke="#d33" stroke-dasharray="4 3"/>
-<text x="814.0" y="326" fill="#d33">RTX 5060 Laptop-class @ 22 W (2.88x)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="356" font-family="sans-serif" font-size="13">
+<text x="10" y="24" font-size="15" font-weight="bold">Druid D390 V2: game perf/W vs Arc B390 (Cyberpunk 2077 1080p Ultra)</text>
+<text x="372" y="67" text-anchor="end">Arc B390</text>
+<rect x="380" y="50" width="115.0" height="24" fill="#6FE3A6"/>
+<text x="501.0" y="67">1.00x · 27 fps @ 22 W</text>
+<text x="372" y="105" text-anchor="end">V1 D390 (+58%)</text>
+<rect x="380" y="88" width="181.7" height="24" fill="#6FE3A6"/>
+<text x="567.7" y="105">1.58x · 43 fps @ 22 W</text>
+<text x="372" y="143" text-anchor="end">Typical title</text>
+<rect x="380" y="126" width="392.4" height="24" fill="#6FE3A6"/>
+<text x="778.4" y="143">3.41x · 92 fps @ 22 W</text>
+<text x="372" y="181" text-anchor="end">Worst title (D4 floor)</text>
+<rect x="380" y="164" width="351.4" height="24" fill="#6FE3A6"/>
+<text x="737.4" y="181">3.06x · 82 fps @ 22 W</text>
+<text x="372" y="219" text-anchor="end">Worst title + RT compression into Kache</text>
+<rect x="380" y="202" width="362.0" height="24" fill="#6FE3A6"/>
+<text x="748.0" y="219">3.15x · 85 fps @ 22 W</text>
+<text x="372" y="257" text-anchor="end">Worst title + Kache RT compression + Inversa library</text>
+<rect x="380" y="240" width="390.9" height="24" fill="#6FE3A6"/>
+<text x="776.9" y="257">3.40x · 91 fps @ 22 W</text>
+<text x="372" y="295" text-anchor="end">Typical title + Kache RT compression + Inversa library</text>
+<rect x="380" y="278" width="436.5" height="24" fill="#6FE3A6"/>
+<text x="822.5" y="295">3.80x · 102 fps @ 22 W</text>
+<line x1="711.2" y1="42" x2="711.2" y2="316" stroke="#d33" stroke-dasharray="4 3"/>
+<text x="715.2" y="332" fill="#d33">5060 Laptop-class @ 22 W (2.88x)</text>
+<line x1="744.3" y1="42" x2="744.3" y2="316" stroke="#d93" stroke-dasharray="4 3"/>
+<text x="748.3" y="332" fill="#d93">+10% margin (3.17x)</text>
 </svg>

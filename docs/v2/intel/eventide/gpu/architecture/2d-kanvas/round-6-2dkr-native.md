@@ -1,5 +1,7 @@
 # 2D Kanvas V2 round 6: measured frames, L5, 06E, lineage, native primitives, why no 3D axis
 
+**Up front:** strict worst on measured frames = **0.85 W** with 1 GB of Kache (worst real page, L2 + L5, no L4). Noise floor for the lossless ratio: **3.3:1**.
+
 Status: **Proposed, awaiting Francis.** Scripts: `round-6-calc.py`, `round-6-primitives.py`; measurement in `measure/`.
 
 Francis (Dec 17, relayed): "Don't undersell 2DKR … one of my magnum opuses … The blitter. The 2D accelerator. Abandoned years ago. And I'm bringing it back … made from the ground up for modern use … Cutting away the 3D axis for full 2D efficiency and snappiness."

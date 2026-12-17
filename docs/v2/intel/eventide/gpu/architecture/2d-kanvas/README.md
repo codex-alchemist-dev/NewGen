@@ -4,6 +4,8 @@ Working notes from the "Design 2D Kanvas V2" thread (started Dec 17 2026, at Fra
 
 Folder name follows `EVENTIDE-V2-DOC-TREE.md` (`gpu/architecture/2d-kanvas/`).
 
+**Headline (proposed):** under 1 W in every desktop case. Strict worst on measured frames (4 full-screen layers, every tile changing, V1 16384×9600, 96-bit): **0.85 W** with 1 GB of Kache (round 6). Lossless noise floor: **3.3:1** (stress median over 14 real pages).
+
 Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
 
 | File | Topic |

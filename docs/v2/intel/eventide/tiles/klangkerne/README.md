@@ -23,6 +23,7 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [round-10.md](round-10.md) | Confirms Sonoral D4 Deterministic Race (+3 details); K22 Trickle Playback (≈3 mW headphone playback state below V1 raw mode); per-listener cost for Sonoral Q7 |
 | [round-11.md](round-11.md) | K23 core-grain power-cut inside Klangkerne: Trickle leakage 1.8 → ≈0.5 mW, Trickle on headphones ≈1.2–1.3 mW; wake to raw ≈2–5 µs (retention), spatial <0.2 ms |
 | [round-12.md](round-12.md) | Round 11 memory wording fixed; K24 capture path (8 digital mics, headset ADC, 120 dB line-in, one clock with output, ≈0.25 ms monitoring round trip) |
+| [round-13.md](round-13.md) | Decided reliability/temperature rules applied: 130 dB held −55…125 °C (≥134.3 dB design point), twin audio PLL, N+1 class-G pump, ECC/scrub on coefficients, DICE at pump/PLL control, output EM sizing, DAC→ADC idle ageing monitor, ≤0.1 FIT planning share |
 | [open-questions.md](open-questions.md) | Q1–Q12 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → Klangkerne as a whole (power, latency, output specs).

@@ -11,12 +11,8 @@
    e = 0.9: factor 0.596; Cyberpunk Ultra 22 W median 65 fps; lowest run (F1 25 Ultra, 30 on B390) 41 fps
    e = 1.0: factor 0.562; Cyberpunk Ultra 22 W median 61 fps; lowest run (F1 25 Ultra, 30 on B390) 38 fps
 
-3. BATTERY LIFE, gaming (hours). Druid power-cut in 2D menus and loading screens (residual 3.7 mW)
-   GPU 8 W (Cyberpunk Ultra 1080p ~58 fps): platform 17.5 W in play; menus 6.8 W cut vs 11.5 W awake
-      60 Wh: 3.8 h with power-cut, 3.6 h without (+4%)
-      75 Wh: 4.7 h with power-cut, 4.5 h without (+4%)
-      99 Wh: 6.2 h with power-cut, 6.0 h without (+4%)
-   GPU 15 W (Cyberpunk Ultra 1080p ~91 fps): platform 27.1 W in play; menus 7.9 W cut vs 16.8 W awake
-      60 Wh: 2.5 h with power-cut, 2.3 h without (+6%)
-      75 Wh: 3.1 h with power-cut, 2.9 h without (+6%)
-      99 Wh: 4.1 h with power-cut, 3.9 h without (+6%)
+3. BATTERY LIFE, gaming (hours), 15% of the session in 2D menus and loading screens; HWTD cuts Druid there (residual 3.7 mW)
+   GPU 8 W (Cyberpunk Ultra 1080p ~58 fps): platform 17.5 W in play; 6.8 W in menus (Druid cut by HWTD, 2D Kanvas draws)
+      60 Wh: 3.8 h; 75 Wh: 4.7 h; 99 Wh: 6.2 h
+   GPU 15 W (Cyberpunk Ultra 1080p ~91 fps): platform 27.1 W in play; 7.9 W in menus (Druid cut by HWTD, 2D Kanvas draws)
+      60 Wh: 2.5 h; 75 Wh: 3.1 h; 99 Wh: 4.1 h

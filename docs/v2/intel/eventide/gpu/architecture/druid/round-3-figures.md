@@ -116,6 +116,8 @@ So the D15 wake becomes: rail up at ~104 ns, then shader code at **~200–250 ns
 
 ## 7. PPW chain, round 3 (worst title)
 
+> **Superseded.** Round 4 added D17+D18 (×1.07): the current chain is round-5-figures.md §F, 4.03× worst title, headline ~4.0× lead / ~3.4× conservative.
+
 | Item | × | Cumulative | fps at 22 W |
 |---|---|---|---|
 | V1 D390 (+58%) | 1.58 | 1.58 | 42.5 |

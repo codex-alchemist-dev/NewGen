@@ -1,5 +1,7 @@
 # Druid V2 round 2: more technologies and hard figures (proposed, awaiting Francis)
 
+> **Superseded figures.** Round 2 PPW lines (×1.06 regulators, D10 ×1.45 at 30% leakage, 3.40× chain) are replaced by round 3 (D14, 10% leakage, ×1.70) and round-5-figures.md §F (4.03× worst title). 3.40× survives only as the worst-title band and the ~3.4× conservative line.
+
 Francis (Dec 17): "your progress is good. Just needs more tech and shit and figures. Lots of figures will be important when we make pages EVENTUALLY." Everything here is a pitch, built on Xe4E with Druid's own instruction set, and fitted to V1's efficiency purpose. "(mine)" marks arithmetic for the coordinator to check.
 
 ## 1. D390 V2 spec sheet (with D10 favoured by Francis)

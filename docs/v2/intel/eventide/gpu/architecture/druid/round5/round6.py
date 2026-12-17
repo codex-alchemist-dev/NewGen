@@ -29,19 +29,16 @@ for e in (0.6, 0.7, 0.8, 0.9, 1.0):
     print(f"   e = {e}: factor {1.778**-e:.3f}; Cyberpunk Ultra 22 W median {N22*1.778**-e:.0f} fps; "
           f"lowest run (F1 25 Ultra, 30 on B390) {30*4.03*22/39*1.778**-e:.0f} fps")
 
-print("\n3. BATTERY LIFE, gaming (hours). Druid power-cut in 2D menus and loading screens (residual 3.7 mW)")
-REST = {8: dict(cpu=4.0, display=3.0, zam=1.0, other=1.5), 15: dict(cpu=6.0, display=3.0, zam=1.6, other=1.5)}  # [A] W
 import sys
 MENU = float(sys.argv[1]) if len(sys.argv) > 1 else 0.15   # [A] share of session time in 2D menus and loading screens
+print(f"\n3. BATTERY LIFE, gaming (hours), {MENU:.0%} of the session in 2D menus and loading screens; HWTD cuts Druid there (residual 3.7 mW)")
+REST = {8: dict(cpu=4.0, display=3.0, zam=1.0, other=1.5), 15: dict(cpu=6.0, display=3.0, zam=1.6, other=1.5)}  # [A] W
 MENU_2DKR = 0.10       # [A] W, 2D Kanvas drawing the menu
 for W in (8, 15):
     rest = sum(REST[W].values())
     play = W + rest
     menu_cut = 0.0037 + MENU_2DKR + rest - REST[W]["zam"] * 0.8 - REST[W]["cpu"] * 0.5   # [A] CPU half, ZAM 20% in menus
-    menu_awake = W * 0.6 + rest - REST[W]["zam"] * 0.8 - REST[W]["cpu"] * 0.5                  # [A] same CPU/ZAM as the cut case; Druid clock-gated at 60% drawing the menu
-    avg_cut = (1 - MENU) * play + MENU * menu_cut
-    avg_awake = (1 - MENU) * play + MENU * menu_awake
+    avg = (1 - MENU) * play + MENU * menu_cut
     fps = N22 * rel(W)
-    print(f"   GPU {W} W (Cyberpunk Ultra 1080p ~{fps:.0f} fps): platform {play:.1f} W in play; menus {menu_cut:.1f} W cut vs {menu_awake:.1f} W awake")
-    for wh in (60, 75, 99):
-        print(f"      {wh} Wh: {wh/avg_cut:.1f} h with power-cut, {wh/avg_awake:.1f} h without (+{(avg_awake/avg_cut-1)*100:.0f}%)")
+    print(f"   GPU {W} W (Cyberpunk Ultra 1080p ~{fps:.0f} fps): platform {play:.1f} W in play; {menu_cut:.1f} W in menus (Druid cut by HWTD, 2D Kanvas draws)")
+    print("      " + "; ".join(f"{wh} Wh: {wh/avg:.1f} h" for wh in (60, 75, 99)))

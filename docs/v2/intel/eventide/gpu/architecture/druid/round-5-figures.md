@@ -145,21 +145,19 @@ fps at 1440p = fps at 1080p × 1.778^−e. Round 5 used e = 0.8. Titles that sca
 
 The 1440p column in §A is therefore good to about **−11% / +12%**. Pages should quote 1440p as "about" figures, or give the e = 1.0 value as the floor.
 
-## I. Round 6: battery life in gaming, Druid power-cut in 2D menus and loading screens
+## I. Round 6: battery life in gaming (HWTD cuts Druid in 2D menus and loading screens)
 
 **Assumptions:**
 - Platform power besides the GPU: CPU 4 / 6 W, display 3 W, ZAM 1.0 / 1.6 W and other 1.5 W, at 8 / 15 W GPU.
 - 15% of a session is spent in 2D menus and loading screens. There, CPU drops to half and ZAM to 20%.
-- With power-cut, Druid sits at 3.7 mW (D15) and 2D Kanvas draws the menu for ~0.1 W.
-- Without it, Druid stays clock-gated at ~60% of its play power.
-- Both cases use the same CPU and ZAM, so the difference is Druid alone.
+- In menus HWTD cuts Druid (Francis, Dec 17: "no 3d? Only the 2dkr actually needs to run"). Druid sits at 3.7 mW (D15) and 2D Kanvas draws the menu for ~0.1 W.
 
-| GPU power | Play / menu power (cut vs awake) | 60 Wh | 75 Wh | 99 Wh | Gain from power-cut |
-|---|---|---|---|---|---|
-| 8 W (Cyberpunk Ultra 1080p ~58 fps) | 17.5 W / 6.8 vs 11.5 W | **3.8 h** (3.6) | **4.7 h** (4.5) | **6.2 h** (6.0) | +4% |
-| 15 W (~91 fps) | 27.1 W / 7.9 vs 16.8 W | **2.5 h** (2.3) | **3.1 h** (2.9) | **4.1 h** (3.9) | +6% |
+| GPU power | Play / menu platform power | 60 Wh | 75 Wh | 99 Wh |
+|---|---|---|---|---|
+| 8 W (Cyberpunk Ultra 1080p ~58 fps) | 17.5 W / 6.8 W | **3.8 h** | **4.7 h** | **6.2 h** |
+| 15 W (~91 fps) | 27.1 W / 7.9 W | **2.5 h** | **3.1 h** | **4.1 h** |
 
-Bracketed figures are without power-cut. The gain grows with menu share: at 30% menus it roughly doubles.
+Script: `round5/round6.py` (output `round5/round6.txt`). Battery life grows with menu share (§L).
 
 ## J. Round 7: input-to-photon with Xe-MFG ×2, ×3 and ×4
 
@@ -189,10 +187,10 @@ Per review, pages quote **1440p = 1080p × 0.562** as the floor. The §A 1440p c
 
 `python3 round5/round6.py 0.30`, output in `round5/battery30.txt`. Same assumptions as §I.
 
-| GPU power | 15% menus: 60 / 75 / 99 Wh | 30% menus: 60 / 75 / 99 Wh | Gain from power-cut (15% → 30%) |
-|---|---|---|---|
-| 8 W | 3.8 / 4.7 / 6.2 h | **4.2 / 5.2 / 6.9 h** | +4% → **+10%** |
-| 15 W | 2.5 / 3.1 / 4.1 h | **2.8 / 3.5 / 4.6 h** | +6% → **+13%** |
+| GPU power | 15% menus: 60 / 75 / 99 Wh | 30% menus: 60 / 75 / 99 Wh |
+|---|---|---|
+| 8 W | 3.8 / 4.7 / 6.2 h | **4.2 / 5.2 / 6.9 h** |
+| 15 W | 2.5 / 3.1 / 4.1 h | **2.8 / 3.5 / 4.6 h** |
 
 ## M. Round 8: D19 Band-raced rendering, and a latency-optimal esports mode
 

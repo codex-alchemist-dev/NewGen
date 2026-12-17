@@ -64,7 +64,7 @@ Druid's V1 identity stays the frame: "Efficiency, redefined." and "the maximum u
 
 ## D9. Hush Frames
 - **What.** The GPU counterpart of Arctic Wolf's Hush Loop. When an application resubmits the same command stream (UI animation loops, static HUD passes, menu screens), Druid replays it from a recorded front-end trace while the command processor and geometry front end are power-gated. Combined with D4's tile elimination, unchanged regions are neither re-shaded nor re-written.
-- **V1 check.** Not in V1. V1 power states: "Standby · low-activity · full (no shutdown)"; Hush Frames sits inside the low-activity state and does not add a shutdown.
+- **V1 check.** Not in V1. V1 power states: "Standby · low-activity · full (no shutdown)"; Hush Frames sits inside the low-activity state. (Since resolved, Francis Dec 17: HWTD may power-cut Druid whenever there is no 3D; see v1-conflicts.md A10.)
 - **Precedent.** Hush Loop (Arctic Wolf V2, kept as signature); DirectX 12 bundles (pre-recorded command lists); Arm Transaction Elimination.
 - **Cost.** A small trace buffer and a change detector on bound resources.
 - **Must come true.** Reliable detection that inputs (constants, textures, time) are unchanged; any change falls back to normal execution with no visible effect.
@@ -112,7 +112,7 @@ The only item the brief changes is D3: it now runs only where latency doesn't ma
 ---
 
 ## V1 purpose check (Francis rule, Dec 17: "Never change the entire point of a tile.")
-Druid's V1 point is an always-on, efficiency-first LP iGPU: "Efficiency, redefined.", "the maximum useful work per milliwatt", "handling sub-threshold GPU tasks without waking Elementalist tiles", XMX4E as GPU-coupled burst AI, and RTU4 "quality-per-watt over raw throughput".
+Druid's V1 point is an always-on (available, not always awake: HWTD power-cuts it when there is no 3D, Francis Dec 17), efficiency-first LP iGPU: "Efficiency, redefined.", "the maximum useful work per milliwatt", "handling sub-threshold GPU tasks without waking Elementalist tiles", XMX4E as GPU-coupled burst AI, and RTU4 "quality-per-watt over raw throughput".
 
 | Item | Effect on V1's point | Flag |
 |---|---|---|

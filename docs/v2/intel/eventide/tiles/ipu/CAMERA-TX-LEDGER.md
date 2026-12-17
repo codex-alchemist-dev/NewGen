@@ -52,3 +52,49 @@ Status: PROPOSED. Companion to IP-8 in `README.md`. Covers the camera-side trans
 2. Dock comb per-comb power is assumed equal to the package comb (0.4 W). Not sourced for the dock.
 3. The 10 fJ/bit modulator figure includes a conventional driver but is a measured silicon 16-QAM result, not a camera-side part.
 4. The camera's own ISP and sensor power are outside the tile and not priced.
+
+## Round 3b (coordinator ruling, Dec 17): split package and dock watts, wake time, option B bracket
+
+### 1. Package watts and dock watts (split)
+
+The dock is mains-powered, so its comb does not count against the laptop or the IPU budget. The package carries only the IPU-side receiver and serialiser, and the camera-side Tx belongs to the camera.
+
+| Item | Where it draws | 16-bit, 96.5 Gbps | 12-bit, 72.4 Gbps |
+|---|---|---|---|
+| IPU receiver, serialiser, shared-comb share (IP-8, pJ reading) | Package (IPU) | 0.27 W | 0.20 W |
+| Camera Tx, 2.4 pJ serialiser | Camera (not package) | 0.23 W | 0.18 W |
+| Camera Tx, 0.3 pJ serialiser (bracket) | Camera (not package) | 0.03 W | 0.02 W |
+| Dock comb pair, active (2 × 0.4 W, assumed) | Dock (mains) | 0.80 W | 0.80 W |
+| Dock comb upper bracket (2 × 1.3 W) | Dock (mains) | 2.60 W | 2.60 W |
+
+- **Package watts added by the fibre-dock ingest: 0.27 W (16-bit), 0.20 W (12-bit).** Those are the only watts that count against the IPU's 8.5 W active budget. That is 3.2% and 2.4% of 8.5 W.
+- **Dock watts: 0.80 W when active** (2.60 W upper bracket). Mains-powered, outside the laptop budget.
+- Camera watts are the camera's own budget.
+
+### 2. HWTD keeps the comb dark until a camera links (wake time)
+
+- Standing power with no camera linked: about zero. HWTD gates the comb on link detection, the same way V1 gates tiles (power-cut is a V1 given; this is the dock comb's instance of it).
+- Cost is the wake time. Energy per wake = P_comb × t_wake. At 0.8 W for the active pair:
+
+| Wake time | Wake energy (dock, 0.8 W) | Note |
+|---|---|---|
+| 1 s | 0.8 J | bracket |
+| 10 s | 8 J | bracket |
+| 60 s | 48 J | bracket |
+
+- **The comb warm-up time is not sourced in the docs.** The table is a bracket to be filled by the comb's measured lock time. The 1 s to 60 s range is an assumption for the purpose of the ledger.
+- Per-connection cost is the wake energy once per camera session. Over a 2-hour session, standing cost is zero and wake is 0.8 J to 48 J, which is negligible against the session power (0.8 W × 7,200 s = 5,760 J).
+
+### 3. Option B: camera-side laser, single DFB coherent bracket
+
+- Coordinator bracket: a single DFB coherent laser at about 0.1 to 0.3 W, class figure. This is the coordinator's bracket (Dec 17). No paper was read for it in this round, so it is labelled as a bracket, not a sourced figure.
+- Camera-side link with option B (camera laser, one DFB, 2.4 pJ serialiser): camera Tx 0.23 W + laser 0.1 to 0.3 W = 0.33 to 0.53 W (16-bit). Dock comb not needed for option B.
+- Option B moves the light into the camera. Its power then sits on the camera budget, and no dock comb wakes.
+- Option A (dock comb, 0.8 W dock standing-zero, wake energy) vs option B (camera laser, 0.1–0.3 W always-on while the camera is active): the choice turns on whether the camera's budget can carry a laser. Not decided here.
+
+### Open items (updated)
+
+1. Comb lock or warm-up time: unsourced. Needed to replace the 1–60 s bracket.
+2. Dock comb per-comb power (0.4 W): assumed, not sourced for a dock.
+3. DFB laser figure (0.1–0.3 W): coordinator bracket, not a read source.
+4. The 10 fJ/bit modulator figure is a measured silicon result, not a camera-side part.

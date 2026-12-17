@@ -58,6 +58,26 @@ Round 2 to round 4 changes are listed in [README.md](README.md). Round 3 adds cr
 - Bottom-of-screen latency saved against classic pacing: 15.8 ms at 60 fps, 7.5 ms at 120 fps, 3.3 ms at 240 fps. (computed: frame period minus 0.833 ms)
 - Precedent: HDMI 2.1 QFT ("transports each frame at a higher rate").
 - On a NewGen panel the frame travels as D15 Event Scan blocks, and the link powers only the lanes the frame needs (D16 Lane Ladder: ×1, ×4, ×16 or ×48). Full-screen 16K at 1200 Hz uses all 48 lanes, about 12.1 W on the electrical link (Display power table). That is a docked load. Partial-screen motion costs far less.
+- **Link mode per resolution (round 4, coordinator review).** A full frame in 0.833 ms is a 1200 Hz full-frame rate on the link, whatever the game's frame rate. Lane rate is taken as 64 Gb/s, so ×16 = 1.02 Tbps and ×48 = 3.07 Tbps on PCIe 6.0 (V1 "PCIe 6.0 ×16×3"); PCIe 7.0 doubles each step (conflict C4, open). iDP-Pack = lossless packing to XCD-LED's native 60 bits (6 primaries × 10-bit), Display D27; it touches the open 96-bit layout (C7). (computed: width × height × bits × 1200)
+
+| Panel | Full frame at 1200 Hz, 96-bit / 60-bit | Link mode for a 0.833 ms Quick Scan | Compression |
+|---|---|---|---|
+| 4K (3840 × 2160) | 0.96 / 0.60 Tbps | PCIe 6.0 ×16, 96-bit raw | none |
+| Laptop 3840 × 2400 | 1.06 / 0.66 Tbps | PCIe 6.0 ×16 with iDP-Pack, or ×48 at 96-bit | none (packing is lossless) |
+| 8K (7680 × 4320) | 3.82 / 2.39 Tbps | PCIe 6.0 ×48 with iDP-Pack; PCIe 7.0 ×48 at 96-bit | none |
+| Stereo 2 × 8K (D22) | 7.64 / 4.78 Tbps | iDP-Light (D17), 96-bit raw; PCIe 7.0 ×48 with iDP-Pack | none on either; 1.56:1 on PCIe 6.0 |
+| 16K (16384 × 9600) | 18.12 / 11.32 Tbps | iDP-Light (D17), 96-bit raw, 58% headroom | none |
+| 16K | same | PCIe 7.0 ×48 with iDP-Pack | 1.84:1, lossless-first per band (DSC-class worst case) |
+| 16K | same | PCIe 6.0 ×48 with iDP-Pack | 3.7:1, lossless-first, VDC-M-class (5:1 published) fallback per band |
+
+- **Where Quick Scan takes a longer scan.** Scan time = frame bits ÷ link rate, never under 0.833 ms (the panel's 1200 Hz limit). (computed)
+  - 16K on PCIe 6.0, lossless only (visually lossless coding off, or a noise-heavy frame that lossless coding cannot shrink and the user has lossless-only set): 3.07 ms with iDP-Pack, 4.92 ms at 96-bit.
+  - 16K on PCIe 7.0, lossless only: 1.54 ms with iDP-Pack, 2.46 ms at 96-bit.
+  - 8K at 96-bit on PCIe 6.0 without iDP-Pack: 1.04 ms.
+  - Battery: HWTD may hold the Lane Ladder (D16) below the full width to save link power. At ×4 (256 Gb/s) a 4K 96-bit frame takes 3.11 ms; at ×1 (64 Gb/s) it takes 12.4 ms, close to classic 60 Hz pacing (16.7 ms).
+  - Third-party panels: the scan can be no faster than the panel's own maximum, for example 4.17 ms on a 240 Hz panel.
+  - A longer scan still helps while it is shorter than the frame period: a 3.07 ms scan saves 13.6 ms at 60 fps and stops helping above about 326 fps.
+- **Link energy for Quick Scan at low frame rates.** The link is busy only for the scan, then parks. Example: 16K at 60 fps, iDP-Pack plus VRV2 6:1 on PCIe 6.0 at 4 pJ/bit (D27): 1.58 Gbit per frame, about 0.38 W. (computed: 1.89 Tbps ÷ 1200 × 4 pJ/bit × 60)
 
 *XS4. Pulse-Sync (strobed VRR).* For emissive panels (XCD-LED, and the CRT-VR lineage, which is impulse-native), each row is lit for a short pulse right before the next scan, at any frame rate. Pulse width follows the predicted frame time, so brightness stays constant as the rate changes.
 - Motion blur at 2,000 px/s: 33.3 px on a 60 Hz held frame, 8.3 px on a 240 Hz held frame, 2.1 px with a 25% pulse at 240 fps, 0.4 px with a 25% pulse at 1200 fps. (computed: speed × lit time)
@@ -97,6 +117,7 @@ Round 3 sources: Display `tiles/display/README.md` D13, D15, D16, D21–D23, D25
 - The OS text-input service (TSF on Windows, text-input on Wayland) registers the focused field with 2DKR, so speculative echo can run. Without it, keypress falls back to the app path, about 0.29 ms.
 - The panel updates a single band within 10–50 µs of request (Event Scan with D25).
 - The I/O tile meets X3b (key events to an LPE core in 30–40 µs, no OS input stack) for the latency figures above.
+- Francis rules on C4 (PCIe 6.0 or 7.0), C7 (96-bit layout, which iDP-Pack touches) and D17 (iDP-Light). Full-rate 16K Quick Scan without compression needs D17; on PCIe it needs iDP-Pack plus coding, and VRV2 above 5:1 still has to pass the ISO/IEC 29170-2 flicker test.
 - Francis names the certification tiers (XS9).
 
 ---

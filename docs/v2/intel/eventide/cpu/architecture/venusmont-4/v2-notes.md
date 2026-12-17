@@ -512,3 +512,41 @@ Reference for embedded microfluidics: van Erp, R., Soleimanzadeh, R., Nela, L. e
 - Implied: 60 K ÷ 1.7 kW/cm² ≈ 0.035 K·cm²/W. The paper's rise is a maximum surface value, so it is a reference point, not a like-for-like match to the lid-to-coolant budget above.
 
 Read-out: at ≈0.035 K·cm²/W demonstrated (cited), the 1.0 W case (0.078 K·cm²/W required) closes with margin. The 0.3 W case closes easily. Microfluidic cooling inside the logic tiers is therefore a sufficient option, not only a fallback. Still not sized: the lid-to-coolant path itself, the bond thermal-boundary resistance, and the coolant temperature.
+
+## PROPOSED: extremes of the SPE niche (Francis, Dec 17 12:20 PH; coordinator relay)
+
+Francis: push each core architecture to fill its niche completely, "new and old, where appropriate". Nothing here is decided. Each item is PROPOSED, open to coordinator checks and Francis's picks. No page plans.
+
+Re-read first: V1 SPE page feature titles are "Fine Power Gating", "Full-Width AVX-512", "9-SPE Cluster L2", "TD Class 3 Dispatch". Badges include "AVX-512 + VNNI2 Full Width" and "4-Wide Decode · Area-Optimized". The ISA pills show CET present and AMX absent. Not re-proposed: APX, AVX10.2, DSA, HWTD, Kache, the 3-tier stack, the heat path, P5–P9, the 288-core count, and the no-L0 decision.
+
+Cost note on every item: Francis's rule is no serious performance cost (contention, bandwidth, IPC, predictor accuracy). Items marked **cost** need Francis's call. None is sized.
+
+### A. Efficiency (the niche is perf per watt at scale)
+- **A1. Drowsy L1 on the 06E base.** Low-voltage state-retaining SRAM for idle lines, woken on access. Old: Flautner et al., "Drowsy Caches", ISCA 2002. Cost: a wake penalty on drowsy hits.
+- **A2. Operand-width value gating in the integer ALUs.** Narrow-width operands gate the upper datapath. Old: Brooks & Martonosi, HPCA 1999. No performance cost.
+- **A3. Micro-op cache with decode power-gating.** Hot loops bypass the 4-wide decoder, which gates when hit. Lineage: Pentium 4 trace cache and later Intel uop caches. Cost: uop-cache area (not sized).
+- **A4. State-retention flops on the cluster power islands.** Retained context lets an island wake cheaply. Distinct from Solar P2 (wake ramp). Cost: retention flop area.
+
+### B. Performance and IPC (the niche is one thread fast enough, narrowly)
+- **B1. Macro-op fusion.** cmp/test + jcc and load-op pairs fuse at decode. Old: Core 2 lineage. No perf cost; decode logic only.
+- **B2. Zero-idiom and move elimination at rename.** Old. No perf cost; rename port logic.
+- **B3. Memory renaming with a store-to-load forwarding predictor.** Old: Moshovos et al., 1997; Tyson & Austin, 1997. Cost: predictor tables. Predictors were dropped from sharing for side-channel reasons, so these stay private per core.
+- **B4. Core fusion for single-thread bursts.** Two adjacent SPE cores act as one 2-wide core when HWTD asks for it. Lineage: Ipek et al., "Core Fusion", ASPLOS 2007. Cost: cross-core wiring, fused-mode latency, and merged predictors (a side-channel question).
+- **B5. Runahead on stalled SPE lanes.** Runs only during memory stalls, so hits are unaffected. Lineage: Mutlu et al., HPCA 2003. Cost: checkpoint state and energy during runahead.
+
+### C. Multithreading (the niche is scale across the 288 cores)
+- **C1. Cluster hardware task queue and work-stealing unit.** Scales the scheduling principle to the cluster without a software scheduler. Lineage: Carbon (Kumar et al., ISCA 2007). Cost: queue area; HWTD interaction to define.
+- **C2. Barrel-interleaved cluster mode.** A 9-core cluster can switch to interleaved threads per core for throughput-class work. Lineage: Tera MTA; Sun Niagara. Cost: single-thread IPC drops in this mode, so it is a mode, not a default.
+- **C3. Cluster-local transactional memory.** Limited to lines inside one cluster. Note: Intel removed TSX, so this needs Francis's explicit call. Cost: removed-feature risk.
+
+### D. Inventive (new)
+- **D1. Idle AVX lanes as scalar integer pipes.** When the full-width AVX-512 unit is power-gated, its lanes take scalar integer work. Uses silicon that the power-gating rule already sleeps. Cost: wiring and mux power when the lanes are borrowed.
+
+### E. ISA (V1 check needed)
+- **E1. VAES and GFNI on the full-width AVX-512 units.** Crypto and bit-matrix throughput at no extra datapath, if the units are full width. V1 lists only "AVX-512 + VNNI2 Full Width", so this is an addition to V1. No perf cost.
+- **E2. AMX. Question only.** V1 marks AMX absent on the SPE page. Re-proposing it would change a V1 decision, so it is not proposed here.
+
+### Coordinator checks
+1. Confirm no item re-proposes a V1 or decided item (see the not-re-proposed list above).
+2. Francis picks: items with a cost (A3, A4, B3, B4, B5, C2, C3, D1) need his call under the performance rule.
+3. Sizing: none sized. Start with the zero-cost items (A2, B1, B2, E1) if he wants a first list.

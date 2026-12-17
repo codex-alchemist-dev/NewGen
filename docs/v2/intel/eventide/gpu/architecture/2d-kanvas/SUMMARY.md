@@ -1,6 +1,12 @@
-# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–16
+# 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–17
 
-Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–14; details and scripts are in the round files.
+Status: **everything here is Proposed.** Nothing is Kept until Francis decides. This doc consolidates rounds 1–17 (figures current as of round 17); details and scripts are in the round files.
+
+**How to read the ratios.** Two kinds are given, and they are labelled.
+- **Compositor only:** the work the composing unit does (2DKR or Druid), plus its memory traffic and its wakes.
+- **System:** the same, plus the panel link and panel drive. These are identical whichever unit composes, so they shrink every ratio.
+
+Rounds 1–15 quoted compositor-only ratios without saying so. Round 16 found this.
 
 ## 1. Identity (V1, unchanged)
 > "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt."
@@ -19,9 +25,11 @@ V2 keeps every V1 identity line and adds no shader, 3D ALU or Z-buffer. V2 makes
 | Typing input-to-photon, 120 Hz (chip side) | — | **6.0 ms**, vs 18.5 ms on Druid composition (3.1× faster) | rounds 8–9 |
 | Scroll / drag, 1,000 Hz | — | **1.63 ms** (1.19 ms with an 8 kHz poll) | round 8 |
 | Output targets | 8K60 | **16K60 · 8K240 · 4K 1,000 Hz** (8K120 / 4K 480 Hz on one-core parts) | round 1 K6 |
-| Desktop day (8 h), every unit gated per frame by HWTD | — | **0.10 Wh** at 4K, **1.12 Wh** at 16K (0.07 / 0.97 with the Q5 split). Druid cut and woken per frame (its own D15 wake/residual figures): 0.43 / 7.69 Wh (**4.5× / 6.9×**). V1 2DKR: 0.95 / 17.3 Wh | round 12 |
+| Desktop day (8 h), every unit gated per frame by HWTD | — | **0.046 Wh** at 4K, **0.83 Wh** at 16K. Druid cut and woken per frame (its own D15 figures): 0.43 / 7.69 Wh, **9.5× / 9.2× compositor only; 6.1× / 5.9× system** (electrical panel link + drive: 0.030 / 0.56 Wh). V1 2DKR: 0.95 / 17.3 Wh (20.7× compositor, 12.9× system at 4K) | round 17 (was 0.10 / 1.12 in round 12, before round 13's 0.26 mW retention and per-core gating) |
+| Scroll, per 4K screen at 1,000 Hz, system (electrical link) | — | **37 mJ** with the Panel Scroll Store in the TCON, vs 246 mJ for 2DKR composing and 1,274 mJ for Druid composing. 2DKR's own share 0.35 mW | rounds 14–16 |
+| One hour of 4K video in a window | — | **17 mWh** vs Druid compose 81 mWh (4.9×, compositor only); 6.1 mWh with an MFX-to-Kache decode ring | round 14 |
 | Typing at 1,000 Hz, chip side | — | **0.14 ms** with speculative echo + Display Event Scan; 0.29 ms app path + Event Scan (Display's 0.25 ms is this path); 0.76 ms with beam racing alone. 2DKR's own share ~10 µs. See §7 | rounds 12–14 |
-| Retained (always-on) power | — | **0.26 mW** (was ~5 mW): 06E 0.2 V retention + micro-core; office 4K 0.46 mW vs Druid 6 mW (**13×**) | round 13 |
+| Retained (always-on) power | — | **0.26 mW** (was ~5 mW): 06E 0.2 V retention + micro-core; office 4K 0.5 mW vs Druid 5.6 mW (**11×** compositor only, round 17; 13× in round 13) | rounds 13, 17 |
 | Area | ~4 mm² | 10.8 mm² V1-equivalent; ≈ 16 / 19 / 39 / 66 mm² for 1 / 2 / 8 / 16 Kanvas Cores | rounds 2–3 |
 
 ## 3. Why no 3D axis: same rule for every unit
@@ -30,11 +38,11 @@ HWTD power-cuts every unit that has no work (Francis, Dec 17). Druid is off when
 
 | Unit | Dynamic pJ per layer-px | Wake per frame | 4K desktop day | 16K desktop day |
 |---|---|---|---|---|
-| **V2 2DKR** | 15 (5.6 with L5) | ~20 nJ rail recharge; state kept in a 0.26 mW retained part (round 13; the day figures are round 12's, with 5 mW, so they are conservative) | **0.10 Wh** | **1.12 Wh** |
+| **V2 2DKR** | 15 (5.6 with L5) | ~20 nJ rail recharge; state kept in a 0.26 mW retained part (round 13) | **0.046 Wh** | **0.83 Wh** |
 | V1 2DKR | ~25 (from V1 "~0.8W" peak), full-frame recompose | same | 0.95 Wh | 17.3 Wh |
 | Druid (Xe4E), cut and woken per frame | ~142 | ~0.5 µJ (Druid D15) + 3.7 mW warm-cut residual | 0.43 Wh | 7.69 Wh |
 
-V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes only the changed tiles. Druid's wake is cheap (0.5 µJ); its per-pixel work is what costs. Elementalist (~162 pJ) is higher than Druid on the same basis. Details: round 12.
+Compositor only. The panel link and drive add 0.030 / 0.56 Wh (electrical) or 0.007 / 0.14 Wh (iDP-Light) to every row (round 17). V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes only the changed tiles. Druid's wake is cheap (0.5 µJ); its per-pixel work is what costs. Elementalist (~162 pJ) is higher than Druid on the same basis. Details: round 12.
 
 ## 4. Proposals K1–K10
 
@@ -46,7 +54,7 @@ V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes 
 | K4 | Six-channel composition | RGBMCY end to end at source precision; Puretone mapping stays in the panel's Meridian controller | Matches V1 96-bit iDP |
 | K5 | Kanvas Cores | V1 pipeline becomes a core (10 G layer-px/s); 1 / 2 / 8 / 16 per SKU, HWTD-gated | Scalability through cores |
 | K6 | Output targets | 16K60 · 8K240 · 4K 1,000 Hz | Raises V1 8K60 to the Display tile's 16K |
-| K7 | Kanvas Motion | Scroll and drag from direct input as a layer-offset move; 0.9–2.4 mW | V1 "keeps scrolling silky while GPUs sleep" |
+| K7 | Kanvas Motion | Scroll and drag from direct input as a layer-offset move. 2DKR rasterises only the revealed strip, 0.35 mW of its own at 4K 1,000 Hz. The Display reads the plane at a moving origin (D41), and the panel can scroll its own store (X9, round 16) | V1 "keeps scrolling silky while GPUs sleep" |
 | K8 | Cadence telemetry | Refresh and damage cadence to HWTD | HWTD gates everything |
 | K9 | Secure top layer | One layer reserved for the PSM security tile (in-use indicators, secure prompts); the OS cannot cover, move or read it | Zero-cost security |
 | K10 | API routing | Adds Direct2D/DirectWrite, GDI, legacy 2D, Skia/Viz, Wayland to V1's table | Extends V1 table |
@@ -71,7 +79,7 @@ V2 2DKR wins because each pixel costs about 10× less and because K1 recomposes 
 | New glyph raster | ~20 M glyphs/s per core | ~50 ns | ~2.3 nJ |
 | Vector paths (K2, sparse strips) | 5 G boundary + 10 G span px/s per engine | 4K full screen 0.83 ms per engine | 4.0–5.3 pJ/px. Per burst against a power-cut Druid (wake, shader warm, hold, dynamic), with fine gating and Druid's measured shader warm (39 nJ/core, at least 4 cores): **29× icon, 17× button, 16× large** (round 13) |
 | Backdrop blur (K3) | 20 G quarter-px/s | 4K full screen 0.10 ms | ~6 pJ/px |
-| Scroll as offset (K7) | No re-raster; whole screen recomposed each frame | Next band | 160 µJ per 4K frame: 80 mJ per screen at 1,000 Hz (round 14) |
+| Scroll as offset (K7) | Strip only (round 15) | Next band | 2DKR's own 0.35 µJ per 4K frame. System per screen at 1,000 Hz: 37 mJ with the Panel Scroll Store, 236 mJ with Display planes only (rounds 15–16) |
 | Video-plane overlay | 16K60 video = 1 layer pipe | Flip-metered | ~3 pJ/px |
 | Cursor plane | 256 × 256 layer | 4.8 ms at 120 Hz chip side | ≈ 0.1 mW |
 | HDR tone-map (PQ/HLG/scRGB) | Full pipe rate | Inline, 0 added | ~2 pJ/px |
@@ -128,7 +136,7 @@ Total **758 µs mean**, 258 µs best, 1,265 µs worst. Sub-1 ms mean holds while
 - **Q5 node** (reopened: V1's LPNPU page puts 2DKR on the 06E LP Island). The options:
   - (a) keep 14A-E;
   - (b) move it to 06E;
-  - (c) split it: 1 always-on Kanvas Core plus 4 layer pipes on 06E (≈ 2.5 mm², ≈ 0.03 W static, 6.8 pJ/layer-px), with the scalable cores on 14A-E rail-cut and woken in under 1 µs. The split cuts the gated desktop day from 0.10 to 0.07 Wh at 4K and from 1.12 to 0.97 Wh at 16K (round 12).
+  - (c) split it: 1 always-on Kanvas Core plus 4 layer pipes on 06E (≈ 2.5 mm², ≈ 0.03 W static, 6.8 pJ/layer-px), with the scalable cores on 14A-E rail-cut and woken in under 1 µs. The split cut the gated desktop day from 0.10 to 0.07 Wh at 4K and from 1.12 to 0.97 Wh at 16K on round 12's basis. Round 13 already moved the retained part onto the 06E rail, so most of that gain is now inside the 0.046 / 0.83 Wh figures.
 
   14A-E is locked, so any move needs his go-ahead.
 - **Q1 area**: V1's ~4 mm² against the parts-based 10.8 mm² and up.

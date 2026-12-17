@@ -32,6 +32,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-14.md](round-14.md) | Round 14: hour of 4K YouTube in a window (zero-copy video plane, vs Druid and MPO, Kache decode ring), scroll energy per screen at 1,000 Hz (corrects round 6), Exposé and snap animations, echo correctness at 240 Hz (flagged pairs: 0 errors measured), glyph-miss service vs frame budget, 0.26 mW retention derivation (scripts: round-14-calc.py, round-14-echo-flags.py) |
 | [round-15.md](round-15.md) | Round 15: scroll, Exposé and Snap as Display planes (tall Kache surface, per-band origin, MIP scaler), sticky/fixed planes (11 of 16), blend-cost reconciliation, Block Max sideband (script: round-15-calc.py) |
 | [round-16.md](round-16.md) | Round 16: panel link correction (never in 2DKR figures), Panel Scroll Store in the TCON (strip-only link, 6.4×), in-pixel IGZO shift rejected, round 15 restated on the 5.6 pJ blend (script: round-16-calc.py) |
+| round-17-calc.py | Round 17: desktop day restated with round 13–15 unit models; compositor-only and system ratios (SUMMARY updated) |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

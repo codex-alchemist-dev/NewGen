@@ -192,6 +192,27 @@ Francis's card: "Add micro-voltage and micro-current steps to 06E's per-island r
 - The micro-voltage steps need a regulator that holds 1 to 2 mV resolution at 10 A/mm² (C2VR basis, §7b). Not checked against the C2VR paper.
 - Ripple: the step only pays off if worst-case droop and ripple shrink with it. Island ripple is held to about 2 mV peak or less by multiphase interleaving plus on-die decap. The fine DAC sets the mean, and the HWTD sensors close the loop on the real Vmin. The ripple budget is a design target, not yet measured. [design target]
 
+## 7f. Voltage rating ladder (Francis-approved card, Dec 17 17:56 UTC; 04A and 06E)
+
+Francis approved this ladder. Docs only; no new area or cost is claimed.
+
+| Level | Value | Where it applies |
+|---|---|---|
+| System input | up to 48 V | Board input to the power stage |
+| Intermediate rail, soft clamp | 1.4 V | Feeds the per-island on-package regulators |
+| Intermediate rail, hard clamp | 2.0 V | Upstream of the regulators |
+| Package survival | 5.0 V | Any internal rail survives this, rated for survival only |
+| Core rail, normal | 0.20 to 0.45 V | Operating range; 0.45 V is the SRAM rail (§7) |
+| Core rail, HWTD emergency ceiling | 0.65 V | Set by HWTD; a short-term limit |
+| Core rail, hardware-fused absolute max | about 0.9 V | Estimate, not characterised |
+
+The clamps sit upstream of the regulators, so a core is meant never to see more than its fused maximum. [design intent]
+
+**Open, found in this pass.**
+- **Conversion ratio.** 48 V to 1.4 V is a ratio of about 34 to 1. The C2VR paper cited in §7b accepts "up to 2.4 V input" [S, foundry white paper, p. 7]. The 48 V to 1.4 V stage is therefore not covered by the cited part. It needs a separate stage, which the docs do not name. [open]
+- **Regulator failure mode.** The claim that a core never sees more than 0.9 V relies on the regulator output being limited below the intermediate rail. If a regulator fails high, its output could reach 1.4 V, above the 0.9 V fused maximum, before the clamp acts. The docs do not state an output clamp on each regulator. [open]
+- **Emergency ceiling.** The 0.65 V HWTD ceiling and the 0.9 V fused maximum are not characterised. The gap between them is a design margin, not a measured one. [open]
+
 ## 8. Open items and what would close each
 
 1. Ioff at 85 °C: needs a measured or modelled value. Closes the 75 pA/µm estimate.

@@ -332,6 +332,33 @@ Example X9 mix, all six outputs in full motion:
 - Each output has a guaranteed floor: its mode's compressed full-motion need. Damage-driven demand is granted on top. Priority order: internal beam-raced planes, then stereo VR pairs, then external outputs.
 - Overload behaviour: a lower-priority output misses its band deadline and keeps its old band (D26). It never stalls or tears. V1's I/O guarantee of a display refresh cycle within 100 µs still holds for the floor.
 
+## 3d. Round 4: project-wide rules applied to the display tile (all PROPOSED)
+
+These apply Francis's standing rules for every Eventide tile (30-year life, soft errors, temperature range, zero-cost security) to the display tile. Arithmetic in `figures.py`, section "ROUND 4".
+
+### D28. 30-year life
+- Chip budget (Francis): 0.1% cumulative failure over 30 years is about 3.8 FIT, and 14A-E's share is 0.8 FIT. Proposed display tile allocation: 0.10 FIT, 12.5% of the 14A-E share. That is about 0.0026% cumulative over 30 years.
+- Route, per Francis's rule (no derating, no spare cores): design margin, idle self-healing, and ageing monitors reporting to HWTD.
+- Twins only at choke points. The scan timing PLL is one: if it dies, all six displays go dark. Proposed: a twin timing PLL (2 × about 0.02 mm², estimate), with switchover within one frame (0.83 ms at 1200 Hz).
+- The iDP PHY needs no spare. A dead lane is mapped out by the D16 Lane Ladder (the link runs one width step lower), which follows Francis's "no spare cores" rule.
+
+### D29. Soft errors
+- Per Francis's soft-error rule: ECC and scrub on memories, upset counters to HWTD, and DICE latches only at HWTD, regulator and PLL control.
+- Display tile memories: SECDED (72,64) ECC on replay buffers, damage and band-ready bitmaps, and plane-core line buffers. Cost +12.5% of those bits. Replay buffers go from 0.96 to 1.08 mm² (or 0.52 to 0.58 mm² if the internal 16K buffer is dropped per D26). Buffers rewritten every band need no scrub. Held buffers (static desktop) are scrubbed at the panel keep-alive cadence.
+- DICE latches: only on the timing PLL control and the D10 counter's control state (PLL control is on Francis's list).
+- Panel side, optional: Band CRC readback. At each keep-alive the panel reports a 32-bit CRC per band (128 bands, 512 bytes per panel). A mismatch rewrites that band. This catches a particle strike on a held pixel within one keep-alive interval (at most 1,000 s) instead of leaving it until the next change. It needs a panel readback path, so it is a panel-maker item.
+
+### D30. Temperature range
+- The tile: per the 14A-E sheet, it must work across −55 °C to 125 °C junction from outside, with HWTD holding self-heating to Tj ≤ 105 °C. Open: PLL relock time (D11's 50 µs Deep figure) and PHY wake at −55 °C and 125 °C are not yet sized; the 14A-E sheet has no hot or cold device data.
+- The panel's In-Pixel Hold at 85 °C (a hot laptop panel), same assumptions as D13: channel leakage rises 26× to 680× from 25 °C (activation energy 0.5–1.0 eV). The 1,000 s hold keeps 36× to 940× margin. Above that, HWTD can shorten the keep-alive interval with panel temperature. It is a telemetry input (D7), not a derating of the tile.
+
+### D31. Security (zero-cost items first)
+- Zero cost:
+  - Trusted top plane. One of the 16 planes (D3) is writable only by the security tile on PSM (Pluton). The OS uses it for trust indicators such as a sign-in or payment prompt. App overlays cannot draw above it, so phishing overlays cannot fake it. No new silicon: it reuses a plane core and the D8 secure layer.
+  - The glitch sensors on the tile are the HWTD telemetry sensors already approved for 14A-E (14A-E SECURITY.md), so they add no silicon.
+  - Plane data at rest is already covered by V1 TME-MK in memory. The display tile reads it through the memory controller and adds nothing.
+- Cost items, parked as proposed (following the 14A-E rule): iDP panel-link encryption. Line-rate AES at up to 3 Tbps on the internal link is a real power and area cost. It is parked unless Francis wants it. Dock and fibre link encryption is already deferred to the IO tile (V1 record).
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.
@@ -341,7 +368,9 @@ Example X9 mix, all six outputs in full motion:
 6. D17 (iDP-Light) replaces V1's electrical "PCIe 6.0 ×16×3" panel transport with two fibres. It needs Francis's go-ahead. The iDP protocol itself is unchanged.
 7. D13 and D14 need the panel maker: an IGZO gain cell per subpixel and a Hot-Standby TCON. Without them, third-party panels fall back to about one frame of resync.
 8. D25 Priority Band Insert changes X2's "top to bottom" rule for single-band updates. It needs 2D Kanvas to agree. Without it, keypress worst case is about 1.24 ms at 1,000 Hz.
-9. The review note's 15.3 Tbps does not match 18.12 Tbps (16384) or 16.99 Tbps (15360) at 96-bit. Please re-check.
+9. (Closed: coordinator confirmed 18.12 Tbps at 16384 wide; D17 margin 1.58×.)
+10. D28: confirm the 0.10 FIT display tile allocation out of 14A-E's 0.8 FIT, and the twin timing PLL as a choke-point twin.
+11. D31: iDP panel-link encryption stays parked unless Francis asks for it.
 
 ## 5. Files
 - `docs/v2/intel/eventide/tiles/display/README.md` (this file)

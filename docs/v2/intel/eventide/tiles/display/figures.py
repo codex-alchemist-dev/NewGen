@@ -218,3 +218,27 @@ print("  plane cores 1.0 Tblend/s -> %.2f planes avg at all-six full motion ; %.
 rd = tot_px*4*32
 print("  fabric read, 4 planes x 32-bit source = %.1f Tbps = %.1f%% of 448 Tbps ; %.2f W at 0.08 pJ/b" % (rd/1e12, rd/448e12*100, rd*0.08e-12))
 print("  arbiter window = band %.2f us at 1200 Hz ; grant <= 100 ns ; 6 outputs x 128 bands = %d slots per frame" % (75/1200/9600*1e6, 6*128))
+
+# =====================================================================
+# Round 4: project-wide rules applied to the display tile
+# (30-year life / FIT, soft errors, temperature, security). PROPOSED.
+# =====================================================================
+print("\n=== ROUND 4 ===")
+hours30 = 30*365.25*24
+print("30 years = %.0f h ; chip 0.1%% cumulative = %.2f FIT ; 14A-E share 0.8 FIT (Francis)" % (hours30, 0.001/hours30*1e9))
+disp_fit = 0.10
+print("display tile proposed %.2f FIT = %.1f%% of 14A-E share ; cumulative failure over 30 y = %.4f%%"
+      % (disp_fit, disp_fit/0.8*100, disp_fit*1e-9*hours30*100))
+# ECC on SRAM buffers
+for name, mm in (("replay buffers, all six outputs", 0.96), ("replay buffers, external only (D26)", 0.96-0.44)):
+    print("SECDED (72,64) +12.5%%: %s %.2f -> %.2f mm2" % (name, mm, mm*1.125))
+# IGZO hold at 85 C panel
+Q = 5e-15*5/1024
+for Ea in (0.5, 0.8, 1.0):
+    f = math.exp(Ea/k*(1/298.15-1/358.15))
+    I = 1e-24*f
+    print("85 C, Ea %.1f eV: x%.0f, I %.1e A, margin vs 1000 s %.0fx" % (Ea, f, I, (Q/1000)/I))
+# band CRC readback
+print("band CRC readback: 128 bands x 32 bit = %d B per panel per check" % (128*4))
+# twin timing PLL
+print("twin timing PLL: 2 x 0.02 mm2 (estimate) ; switchover <= 1 frame at 1200 Hz = %.3f ms" % (1000/1200))

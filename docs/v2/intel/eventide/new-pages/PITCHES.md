@@ -38,6 +38,7 @@ Round 2 to round 4 changes are listed in [README.md](README.md). Round 3 adds cr
   - Round 12's 0.76 ms mean (beam racing without Event Scan) is superseded.
   - What is left is mostly the USB poll (62.5 µs) and the input path (35 µs). 2DKR's own share is about 10 µs.
   - Echo is off for IME composition, complex scripts, non-text fields and fields where the app transforms input. Password fields echo only the mask glyph.
+  - Name: "speculative echo" is 2D Kanvas's technique name, as in speculative execution. Page-facing name option for Francis: "instant echo".
 - PROPOSED (Elementalist): end-to-end hardware latency timestamps.
 
 **New technologies, with figures (all PROPOSED)**

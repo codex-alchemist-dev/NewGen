@@ -450,6 +450,59 @@ Arithmetic in `figures.py`, section "ROUND 5".
 
 Round 5 area total: about 0.23 (D32) + 0.05 (D36) + 0.06 (D37) ≈ 0.34 mm². D24 total moves from about 1.6 to about 1.9 mm² (with the internal replay buffer dropped per D26).
 
+## 3f. Round 6 (all PROPOSED)
+
+Arithmetic in `figures.py`, section "ROUND 6".
+
+### Keypress, stated as two paths (with 2D Kanvas's figures)
+| Path | End-to-end keypress to photon | Display tile share |
+|---|---|---|
+| 2DKR speculative echo (Kanvas X3c: key-down goes straight to 2DKR, which draws the glyph into the focused field) | ≈ 0.14 ms | ≤ 29 µs (D25 band insert, Hot ×1) |
+| Through the app (the app handles the key, then 2DKR composes) | ≈ 0.25–0.29 ms | ≤ 29 µs |
+
+The display share is the same on both paths. The difference is upstream of the tile. From Deep standby, add about 70 µs to either path (D11, Hot window).
+
+### D13 decay curve and the HWTD refresh trigger
+- Model: a constant leakage current discharges the storage node, so code drift grows linearly with time: drift (LSB) = I × t / Q_LSB, with Q_LSB = 2.4 × 10⁻¹⁷ C (5 fF, 5 V swing, 10-bit; estimates). Leakage: a nominal cell at 1 yA (CAAC-IGZO, JSAP 2019) and a tail cell at 100× nominal (a process-spread allowance, estimate). Activation energy 0.8 eV.
+
+Code drift in LSB (nominal cell / 100× tail cell):
+
+| Temp | 1 s | 10 s | 100 s | 1,000 s | 10,000 s |
+|---|---|---|---|---|---|
+| 25 °C | 4×10⁻⁸ / 4×10⁻⁶ | 4×10⁻⁷ / 4×10⁻⁵ | 4×10⁻⁶ / 4×10⁻⁴ | 4×10⁻⁵ / 0.004 | 4×10⁻⁴ / 0.04 |
+| 60 °C | 1×10⁻⁶ / 1×10⁻⁴ | 1×10⁻⁵ / 0.001 | 1×10⁻⁴ / 0.011 | 0.001 / 0.11 | 0.011 / 1.1 |
+| 85 °C | 8×10⁻⁶ / 8×10⁻⁴ | 8×10⁻⁵ / 0.008 | 8×10⁻⁴ / 0.075 | 0.008 / 0.75 | 0.075 / 7.5 |
+
+- HWTD refresh rule: refresh interval = min(1,000 s, time for the worst predicted cell to drift 0.5 LSB at the current panel temperature). Panel temperature comes from D7/D20 telemetry.
+
+| Panel temp | Ea 0.8 eV | Ea 1.0 eV |
+|---|---|---|
+| 25 °C | 1,000 s (cap; the tail cell would take 1.2 × 10⁵ s) | 1,000 s (cap) |
+| 60 °C | 1,000 s (cap; 4,630 s) | 1,000 s (cap; 2,050 s) |
+| 85 °C | 662 s | 180 s |
+
+- Backstop: D29 Band CRC readback. Any band whose CRC changes (a particle strike, or light-induced leakage, which this model does not cover) is rewritten at once, whatever the timer says.
+
+### D38. Uniformity and aging maps
+- Block gain map: one gain per primary per zone-locked block (D18). 32,768 blocks × 6 primaries × 16-bit = 384 KB = 0.083 mm² at 18A-class SRAM density. It is applied at compose, so it costs nothing on a static screen. A per-subpixel map would be 0.94 GB, too big for the tile; fine-grain correction stays in the panel (Meridian).
+- Aging counters for the 30-year life rule: 8,192 zones × 2 emission layers × 32-bit on-time × drive = 64 KB. HWTD uses them to raise drive on worn zones within V1's headroom (21,000 cd/m² single-layer peak against typical use), so the panel stays uniform without derating.
+
+### D39. External-output compression
+- External outputs use VESA DSC at 8 bits per pixel from 30-bit (3.75:1, DSC's published visually lossless HDR figure).
+
+| Output | 30-bit raw | DSC at 8 bpp | Fits DP 2.1 UHBR20 (77.37 Gbps) | Fits HDMI 2.2 (96 Gbps) |
+|---|---|---|---|---|
+| 8K@240 | 238.9 Gbps | 63.7 Gbps | yes | yes |
+| 5K@240 | 106.2 Gbps | 28.3 Gbps | yes | yes |
+| 4K@240 | 59.7 Gbps | 15.9 Gbps | yes | yes |
+
+- This also settles D23's 8K@240 example: it fits UHBR20 at 3.75:1. The HDMI version (C10) stays open for Francis; the numbers fit either way.
+
+### D40. Plane fences across GPU tiles (V1 no-MUX detail)
+- V1: any GPU tile can drive any display. With compose-on-scan-out, one band may mix planes from several sources (an E1080 game plane, a Druid video plane, a 2DKR UI plane).
+- Each plane carries a ready fence from its source. A band commits only when every plane that touches it has signalled ready (same band-atomic rule as D26). Fence slots: 16 planes × 6 outputs = 96. Fence signals ride the HWTD path (V1 < 100 ns), so they fit easily inside a 6.51 µs band window.
+- A late source does not stall the others: its band keeps the previous content (D26) and the other planes' bands proceed.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.

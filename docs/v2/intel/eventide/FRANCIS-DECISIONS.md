@@ -40,6 +40,15 @@ Only decisions Francis gave the go-signal to. Entries are recorded as relayed by
 
 - **Ring NV trim material: Sb₂Se₃ replaces GST.** Francis approved this on a card. FOveros 2.0 stays LOCKED; this is an approved change, logged as DECISIONS N4. Reason: GST's loss at 1310 nm (about 2.7 dB per ring) would take about half of the 5.5 dB path budget. Trade-off: weaker index shift, so trim sections are slightly longer.
 
+## Dec 17: micro-voltage, micro-current and micro-clock steps for 04A and 06E (Francis card, Dec 17, plus 1 MHz confirm; relayed by coordinator 12:35 UTC)
+
+- **Add to 06E and 04A.** Micro-voltage and micro-current steps on the per-island on-package regulators, for 06E and 04A.
+- **Voltage steps, about 1 to 2 mV.** Island ripple is held to about 2 mV peak or less, by multiphase interleaving and on-die decap. The fine DAC sets the mean; HWTD sensors close the loop on the real Vmin.
+- **Current budgets, about 10 mA per island,** allotted by HWTD.
+- **Clock steps, about 1 MHz,** fractional-N digital PLL, glitch-free, zero stall cycles. Confirmed by Francis on Dec 17. Lunar Lake's 16.67 MHz P-core step is the reference.
+- **Purpose:** each core sits just above its real Vmin, and HWTD gets a near-continuous power and performance dial. Cost: regulator control logic and the PLL divider only.
+- Detail: nodes/06E/ELECTRICAL.md §7e.
+
 ## Dec 16 20:42 PH: operating range for all four nodes (Francis picked on a card, relayed by coordinator 12:42 UTC)
 
 - **External −55 to 125 °C, auto and space grade (refined 12:43 UTC).** The self-heating limit is Tj ≤ 105 °C, enforced by HWTD thermal control. The 30-year life is quoted on the mission profile.

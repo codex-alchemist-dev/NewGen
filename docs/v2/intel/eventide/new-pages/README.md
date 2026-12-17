@@ -33,9 +33,10 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 4. **Name option:** "speculative echo" stays as the technique name in these docs. "Instant echo" is listed as a page-facing name option for Francis.
 5. **Quick Scan link modes (coordinator review):** XS3 now names the link mode for each resolution (PCIe 6.0/7.0 lane widths, iDP-Pack from D27, iDP-Light from D17, compression ratio) and lists where Quick Scan takes a longer scan (lossless-only 16K on PCIe, narrow Lane Ladder on battery, third-party panel maximum).
 6. **Gaming key claims (coordinator ask):** pitch 3 now carries laptop key claims from Druid round 5 (PR 576), set next to Quick Scan: 163 fps XeSS Quality, 399 fps at MFG ×4, 10.7–13.8 ms input-to-photon, MFG input-to-photon 12.0 / 13.3 / 14.6 ms by extrapolation and 19.5 / 22.1 / 24.7 ms by interpolation at ×2 / ×3 / ×4 (Druid §J, PR 588; the old 18.2 ms is superseded), about 60 ms on B390 today.
-7. **Efficiency deepened (own pick):** E2 now uses ZAM V2 rounds 2–4 (idle 2.2–45 mW by SKU, replacing the 6.4 W early estimate). E3 now uses Thread Director round 4 (root 0.04–0.3 mW idle, replacing 50–100 mW). New E4 static-screen ledger: the chip side draws about 2.6–47 mW with a still page, so panel watts decide the hours.
+7. **Efficiency deepened (own pick):** E2 now uses ZAM V2 rounds 2–4 (idle 2.2–45 mW by SKU, replacing the 6.4 W early estimate). E3 now uses Thread Director round 4 (root 0.04–0.3 mW idle, replacing 50–100 mW). New E4 static-screen ledger: the chip side draws about 2.5–46 mW with a still page (static display path ≈ 41 µW after Display round 6–7), so panel watts decide the hours.
 8. **Sensor hub and DLB (own pick):** the sensor hub gets a ≤ 0.5 mW always-on budget against MediaTek TINY precedent (under 1 mW, halved in 2015). DLB gets the ISCA 2024 findings (host enqueue cost; AccDirect −10% host CPU power, +14–50% throughput) as the case for placing DLB in HWTD. Intel publishes no absolute DLB rate, so it stays to size.
-9. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
+9. **HEADLINES.md added (coordinator ask):** one sheet with the strongest claim per pitch, its latest merged figure, source PR and what has to come true. Display round 6–7 figures folded in: static display path ≈ 41 µW (tile power-cut) and D40 Quick Scan fences.
+10. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 
 ## Round 3 changes
 
@@ -69,4 +70,4 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 4. P3 in the Vision/XR pitch asks Klangkerne to take its pose from the new tile. The coordinator is asking the Klangkerne thread.
 5. C9 (stereo 8K at 1200 Hz) is with Francis. The gaming and Vision/XR pitches quote no VR link bandwidth as settled until he rules.
 
-Pitch documents: [PITCHES.md](PITCHES.md)
+Pitch documents: [PITCHES.md](PITCHES.md). One-sheet headlines for Francis's deck: [HEADLINES.md](HEADLINES.md).

@@ -58,6 +58,7 @@ Round 2 to round 4 changes are listed in [README.md](README.md). Round 3 adds cr
 - Bottom-of-screen latency saved against classic pacing: 15.8 ms at 60 fps, 7.5 ms at 120 fps, 3.3 ms at 240 fps. (computed: frame period minus 0.833 ms)
 - Precedent: HDMI 2.1 QFT ("transports each frame at a higher rate").
 - On a NewGen panel the frame travels as D15 Event Scan blocks, and the link powers only the lanes the frame needs (D16 Lane Ladder: ×1, ×4, ×16 or ×48). Full-screen 16K at 1200 Hz uses all 48 lanes, about 12.1 W on the electrical link (Display power table). That is a docked load. Partial-screen motion costs far less.
+- Display D40 (round 7, PR 602) takes Quick Scan into the tile. The game plane's fence starts the scan, and every other plane's newest ready frame is latched once at scan start, so one scan never shows two frames of the same plane. A keypress inserted mid-scan costs the game frame 6.66 µs. Above a link mode's highest full-frame rate (for example 326 fps for lossless iDP-Pack on PCIe 6.0 ×48), Event Scan carries the motion instead.
 - **Link mode per resolution (round 4, coordinator review).** A full frame in 0.833 ms is a 1200 Hz full-frame rate on the link, whatever the game's frame rate. Lane rate is taken as 64 Gb/s, so ×16 = 1.02 Tbps and ×48 = 3.07 Tbps on PCIe 6.0 (V1 "PCIe 6.0 ×16×3"); PCIe 7.0 doubles each step (conflict C4, open). iDP-Pack = lossless packing to XCD-LED's native 60 bits (6 primaries × 10-bit), Display D27; it touches the open 96-bit layout (C7). (computed: width × height × bits × 1200)
 
 | Panel | Full frame at 1200 Hz, 96-bit / 60-bit | Link mode for a 0.833 ms Quick Scan | Compression |
@@ -141,7 +142,7 @@ Round 3 sources: Display `tiles/display/README.md` D13, D15, D16, D21–D23, D25
   - D16 Lane Ladder: the link powers ×1, ×4, ×16 or ×48 lanes to match the damage. Static: 0 lanes. Typing: ×1.
   - D19 Zone Hints: the display tile hands XCD-LED's Meridian controller the peak level of each damaged zone. In an example with 2% of zones at peak, backlight power is about 93% lower than driving every zone at peak.
   - Power by scenario, 16K-class panel (Display power table):
-    - Static desktop: the whole display path is about 1.7 mW Hot or 51 µW Deep.
+    - Static desktop: a static screen is in Deep standby (coordinator ruling, follows V1). The display tile is power-cut, so the whole display path is the panel's ≈ 41 µW (TCON Deep 40 µW + 0.94 µW hold). The Hot window, ≈ 9.7 mW, applies only for a short time after input. (Display round 6–7; replaces the earlier 1.7 mW Hot / 51 µW Deep.)
     - Typing: about 6 mW of link power on one lane.
     - 24 Hz video in a quarter of the screen: about 60 mW of link power.
     - Scrolling: about 1.45 W of link power.
@@ -268,7 +269,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - 06E Vmin Ladder (0.20 / 0.25 / 0.30 V), Inversa assist cells at 0.2 V. KEPT.
 - Kache Kore IGZO gain-cell tiers on 06E. KEPT.
 - Refresh on Demand (pitch 2) and 2D Kanvas: desktop composition over an 8-hour day is 0.10 Wh at 4K, an average of about 12.5 mW (computed), and 0.07 Wh with the Q5 split (2D Kanvas V2 round 12, PROPOSED). Round 13 cuts 2DKR's retained power to 0.26 mW, so office work at 4K costs 0.46 mW and a full page load 1.06 mJ. HWTD shuts Druid off whenever there is no 3D work.
-- Static display path on a 16K-class panel: about 1.7 mW Hot or 51 µW Deep, with the link parked (Display power table, PROPOSED).
+- Static display path on a 16K-class panel: about 41 µW, with the display tile power-cut and the link off (Display power table, PROPOSED).
 
 **New technologies, with figures (PROPOSED)**
 - *E1. Whole-platform energy ledger.* One ledger per activity (reading, browsing, video, calls), with every block's share: cores, display, memory, fabric, radios. The page shows the chain, not one core's number.
@@ -285,11 +286,11 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 
 | Block | Figure | Source |
 |---|---|---|
-| Display path, panel link parked | 51 µW Deep to 1.7 mW Hot | Display power table (D11, D13, D14) |
+| Display path, tile power-cut, link off | ≈ 41 µW (panel TCON Deep + hold) | Display power table (D13, D14) |
 | 2D Kanvas retained state | 0.26 mW | 2D Kanvas round 13 |
 | ZAM, whole pool | 2.2–45 mW by SKU and floor (table above) | ZAM rounds 2–4 |
 | HWTD root director | 0.04–0.3 mW | Thread Director round 4 |
-| **Chip side, static page** | **C3/C9 about 2.6–13 mW, U7 about 4.9–24 mW, X9 about 12–47 mW** | sum |
+| **Chip side, static page** | **C3/C9 about 2.5–11 mW, U7 about 4.8–22 mW, X9 about 12–46 mW** | sum |
 
   - What this says: with the picture still, the chip side draws milliwatts, against V1's 0.8 W Supersaver reading figure. Nearly all of the remaining platform power is panel light, radios and the sensors. Panel watts per SKU are the open input that decides the hours.
   - For activity, Francis's target for the LPE cores is 0.15 W for browsing, video and meetings (LPE ledger, PR 399: fits, about 1.5–2 GHz estimated).
@@ -356,7 +357,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - *S2. Ambient light to the display tile.* The light sensor feeds the display tile directly, for brightness and colour temperature, with no core wake. Precedent: G-SYNC Pulsar monitors ship an ambient light sensor for the same job.
 - *S3. Skin temperature to HWTD.* Chassis skin sensors feed HWTD's thermal model, so fan and clock policy follow what the user's hands feel.
 - Size: 0.5 to 1.5 mm² on 06E (research estimate).
-- Power, precedent: MediaTek's TINY sensor hub adds under 1 mW for always-on sensing (about 0.26 mA at 3.8 V), and its 2015 version halved its 2014 motion-detection power of about 1 mW. Eventide's hub runs on the 06E LP Island at the Vmin Ladder rails (0.20–0.30 V, KEPT). Proposed hub budget: ≤ 0.5 mW always-on, which matches the newer TINY hub. That is about 0.1% of the 0.5 W bottom of the laptop envelope, and small next to the static-screen chip side of 2.6–47 mW (pitch 4, E4). Not yet sized for 06E.
+- Power, precedent: MediaTek's TINY sensor hub adds under 1 mW for always-on sensing (about 0.26 mA at 3.8 V), and its 2015 version halved its 2014 motion-detection power of about 1 mW. Eventide's hub runs on the 06E LP Island at the Vmin Ladder rails (0.20–0.30 V, KEPT). Proposed hub budget: ≤ 0.5 mW always-on, which matches the newer TINY hub. That is about 0.1% of the 0.5 W bottom of the laptop envelope, and small next to the static-screen chip side of 2.5–46 mW (pitch 4, E4). Not yet sized for 06E.
 - Cross-link (Klangkerne round 6, PROPOSED): head-tracking pose is not batched. A headset's 8 kHz gyro stream goes on an isochronous path straight to Klangkerne, where fixed-function fusion takes about 0.05 ms. The hub batches only slow sensors, so S1 never adds delay to head tracking. Pose for speakers comes from the IPU camera at 60–120 fps.
 
 **What has to come true**

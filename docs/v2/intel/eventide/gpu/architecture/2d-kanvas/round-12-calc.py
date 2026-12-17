@@ -13,7 +13,7 @@ P_K_AWAKE=0.08     # W, 2DKR leakage+clock while composing (V1 "<0.1W" used as i
 R_K=10e9           # layer-px/s per Kanvas Core (round 2)
 E_K_WAKE=16*3e-9*0.65**2   # 2DKR rail recharge, ~16 mm2 at 14A-E 0.65 V; state lives in the retained part, no restore
 STATIC_2DKR=P_RET_14
-# Druid wake per frame: rail recharge C*V^2 + context restore + hold before cut, at its awake floor
+# Druid wake per frame: rail recharge C*V^2 + context restore + hold before cut, at its V1 active level
 DRUID_MM2=23.0     # D390 render box 5.0 x 4.6 mm (tile-sizes.js)
 C_PER_MM2=3e-9     # gated capacitance incl. decap, F/mm^2 (range 1-5 nF)
 V06=0.45           # 06E rail

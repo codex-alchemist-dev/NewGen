@@ -46,7 +46,7 @@ Every unit is gated per paint (8 paints over 1.5 s).
 | Druid, cut per paint | 23.9 mJ | 0 | 23.9 mJ | **2.2×** (5.5× vs split) |
 
 - The work itself is **7× cheaper** on 2DKR (3.2 vs 23.9 mJ). Most of 2DKR's total is its retained part over the 1.5 s, which is why the Q5 split matters here too.
-- These replace round 11's 122 mJ vs 4,523 mJ (37×), which assumed Druid stayed awake.
+- These replace round 11's totals, which assumed Druid stayed awake.
 
 ## 4. Sub-1 ms chip-side typing at 1,000 Hz (beam racing)
 

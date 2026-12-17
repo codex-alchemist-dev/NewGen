@@ -17,9 +17,21 @@ Francis (Dec 17): "your progress is good. Just needs more tech and shit and figu
 | Raster at 22 W | "RTX 5060M-class" | RTX 5060 Laptop-class +18% | ppw/README.md |
 | TDP range | 3–22 W | 3–22 W (V1 kept) | V1 |
 
-Smaller parts, scaled by the same 20/14 core ratio (proposal; the lineup canon question Q2 is still open): D360 12 → 17 cores, D330 10 → 14, D310 7 → 10.
+Smaller parts, scaled by the same 20/14 core ratio (proposal only; which lineup is canon (Q2) is on Francis's morning list and not decided): D360 12 → 17 cores, D330 10 → 14, D310 7 → 10.
 
 Same peak FLOPs, TOPS and RT rate as V1, but at about 0.73× the voltage. The V2 gain is all efficiency, as Druid's purpose asks.
+
+**Clock derivation (06E alpha-power model; coordinator-checked Dec 17).** f(V) = k·(V − Vt)^α / V, anchored at 2 GHz at 0.30 V, with Vt = 0.12 V and α = 1.3.
+- 0.30 V: (0.18)^1.3 / 0.30 = 0.3587 → 2.00 GHz (the anchor)
+- 0.262 V: (0.142)^1.3 / 0.262 = 0.3019 → 2.00 × 0.3019 / 0.3587 = **1.68 GHz** (V2 D390, 20 cores)
+- 0.357 V: (0.237)^1.3 / 0.357 = 0.4311 → 2.00 × 0.4311 / 0.3587 = **2.40 GHz** (the V1 D390 clock, 14 cores)
+
+So 20 cores at 1.68 GHz match V1's 14 cores at 2.4 GHz in throughput (20 × 1.68 = 33.6 = 14 × 2.4) at 262 instead of 357 mV.
+
+**What 3.40× already includes.** The PPW figure in ppw/ is net of three separate costs, with no double count:
+1. **Leakage on +43% area.** D10's gain is computed with an explicit leakage term on all 20 cores: leak = share × (20/14) × (V2/V1), at a 30% leakage share (Lumen used 20%). That is where 20 cores fall from ~1.56× to 1.45×. The Inversa library line then lowers the share to 20%.
+2. **Voltage margin.** Counted only in the micro-voltage line (×1.12: the setpoint sits 1–2 mV over each island's measured Vmin instead of a ~6% fixed guard band).
+3. **Conversion loss.** Counted only in the per-island regulator line (×1.06: >90% vs ~85% board regulation). That line carries no voltage margin.
 
 ## 2. Named-title estimates, D390 V2 at 22 W (mine)
 Method: Notebookcheck's B390 fps at ~39 W GPU (1080p, same review as the PPW baseline) × the worst-title PPW gain 3.40 × 22/39. This assumes each title scales with GPU perf/W. That does **not** hold for CPU-bound titles, which are marked.
@@ -69,6 +81,7 @@ Method: Notebookcheck's B390 fps at ~39 W GPU (1080p, same review as the PPW bas
 - **What.** Textures stay neurally compressed in memory and XMX4E decodes them on sample. This is a capacity feature for LPDDR-only Atom phones (8–24 GB, V1), not a PPW feature.
 - **V1 check.** Not in V1. Uses XMX4E inside its V1 role (GPU-coupled burst AI).
 - **Figures.** NVIDIA RTX Neural Texture Compression, inference on sample: about 85% less texture memory than inference on load (BCn). Cost about 0.6–0.85 ms per frame at 1080p on RTX 5060 / 4060 Laptop-class GPUs (Tom's Hardware benchmark). On a 60 fps phone frame that is ~4–5% of the frame, so HWTD enables it only when memory is the limit.
+- **Latency rule.** Druid is Lunar-class, so nothing may add latency. D13 is **off** on Lunar-class and input-critical paths: input-driven frames, low-latency mode and anything on the late-latch/flip path. It runs only where a frame has no input deadline and memory is the limit.
 - **Cost.** Decode time per frame as above. No added silicon beyond XMX4E.
 
 ### Considered and not proposed

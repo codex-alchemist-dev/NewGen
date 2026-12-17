@@ -3,7 +3,7 @@
 Each has a recommendation. None is decided.
 
 - **Q1. Closed.** **Q1 is closed (Francis, Dec 17; final wording under "Francis answers" item 3): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.
-- **Q2. Lineup.** Page: D390 / D380 / D310 (14 / 10 / 6 cores). Generator and SKU pages: D390 / D360 / D330 / D310 (14 / 12 / 10 / 7). Elementalist V2 already uses the four generator names on HK/HX. **Recommend** the generator's four as canon, with D380 retired, since D380 has no host.
+- **Q2. Lineup.** *(On Francis's morning list, Dec 17; not decided.)* Page: D390 / D380 / D310 (14 / 10 / 6 cores). Generator and SKU pages: D390 / D360 / D330 / D310 (14 / 12 / 10 / 7). Elementalist V2 already uses the four generator names on HK/HX. **Recommend** the generator's four as canon, with D380 retired, since D380 has no host.
 - **Q3. Clock.** Page 2.4 GHz vs generator 1.69–1.87 GHz. **Recommend** keeping the page's 2.4 GHz for D390 (it is the page's identity number and the ladder text uses it) and deriving smaller parts from it, pending the coordinator's power check.
 - **Q4. Power.** Page 3–22 W (D390) vs SKU pages "max ~3W active". **Recommend** the page's ranges; the SKU rows look like a generator default.
 - **Q5. API row.** Page DirectX 13 vs SKU pages "DirectX 12 Ultimate (FL 12_1)". **Recommend** matching Elementalist's API row on every SKU page.

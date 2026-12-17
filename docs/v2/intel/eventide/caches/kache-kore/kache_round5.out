@@ -1,0 +1,36 @@
+
+=== KV FP4 (kept engine): 4.19 GB at 128k; weights 4.0 GB ===
+ZAM 42 TB/s | all-ZAM: 5,126 tok/s, 79.3 mJ (1.2) / 38.0 mJ (0.57)
+   break-even Kache BW for all-in-Kache: 21.5 TB/s
+   Kache 10 | all-Kache f=1.00 |   2,384 tok/s (0.47x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+   Kache 10 | balanced  f=0.38 |   6,346 tok/s (1.24x) | 66-69 mJ (14%-17% lower) @1.2 | 32-35 mJ (7%-15% lower) @0.57
+   Kache 24 | all-Kache f=1.00 |   5,722 tok/s (1.12x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+   Kache 24 | balanced  f=0.71 |   8,054 tok/s (1.57x) | 54-59 mJ (26%-32% lower) @1.2 | 27-33 mJ (14%-28% lower) @0.57
+   Kache 48 | all-Kache f=1.00 |  10,500 tok/s (2.05x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+   Kache 48 | balanced  f=1.00 |  10,500 tok/s (2.05x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+ZAM 6 TB/s | all-ZAM: 732 tok/s, 79.3 mJ (1.2) / 38.0 mJ (0.57)
+   break-even Kache BW for all-in-Kache: 3.1 TB/s
+   Kache 10 | all-Kache f=1.00 |   1,500 tok/s (2.05x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+   Kache 10 | balanced  f=1.00 |   1,500 tok/s (2.05x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+   Kache 24 | all-Kache f=1.00 |   1,500 tok/s (2.05x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+   Kache 24 | balanced  f=1.00 |   1,500 tok/s (2.05x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+   Kache 48 | all-Kache f=1.00 |   1,500 tok/s (2.05x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+   Kache 48 | balanced  f=1.00 |   1,500 tok/s (2.05x) | 43-51 mJ (36%-46% lower) @1.2 | 23-31 mJ (19%-40% lower) @0.57
+
+=== KV FP8 (round 4): 8.39 GB at 128k; weights 4.0 GB ===
+ZAM 42 TB/s | all-ZAM: 3,390 tok/s, 119.9 mJ (1.2) / 57.5 mJ (0.57)
+   break-even Kache BW for all-in-Kache: 28.4 TB/s
+   Kache 10 | all-Kache f=1.00 |   1,192 tok/s (0.35x) | 47-63 mJ (48%-60% lower) @1.2 | 27-43 mJ (26%-53% lower) @0.57
+   Kache 10 | balanced  f=0.28 |   4,197 tok/s (1.24x) | 99-104 mJ (14%-17% lower) @1.2 | 49-53 mJ (7%-15% lower) @0.57
+   Kache 24 | all-Kache f=1.00 |   2,861 tok/s (0.84x) | 47-63 mJ (48%-60% lower) @1.2 | 27-43 mJ (26%-53% lower) @0.57
+   Kache 24 | balanced  f=0.54 |   5,327 tok/s (1.57x) | 81-89 mJ (26%-32% lower) @1.2 | 41-50 mJ (14%-28% lower) @0.57
+   Kache 48 | all-Kache f=1.00 |   5,722 tok/s (1.69x) | 47-63 mJ (48%-60% lower) @1.2 | 27-43 mJ (26%-53% lower) @0.57
+   Kache 48 | balanced  f=0.79 |   7,265 tok/s (2.14x) | 63-75 mJ (37%-48% lower) @1.2 | 34-46 mJ (20%-41% lower) @0.57
+ZAM 6 TB/s | all-ZAM: 484 tok/s, 119.9 mJ (1.2) / 57.5 mJ (0.57)
+   break-even Kache BW for all-in-Kache: 4.1 TB/s
+   Kache 10 | all-Kache f=1.00 |   1,192 tok/s (2.46x) | 47-63 mJ (48%-60% lower) @1.2 | 27-43 mJ (26%-53% lower) @0.57
+   Kache 10 | balanced  f=0.92 |   1,292 tok/s (2.67x) | 53-67 mJ (44%-56% lower) @1.2 | 30-44 mJ (24%-48% lower) @0.57
+   Kache 24 | all-Kache f=1.00 |   1,500 tok/s (3.10x) | 47-63 mJ (48%-60% lower) @1.2 | 27-43 mJ (26%-53% lower) @0.57
+   Kache 24 | balanced  f=1.00 |   1,500 tok/s (3.10x) | 47-63 mJ (48%-60% lower) @1.2 | 27-43 mJ (26%-53% lower) @0.57
+   Kache 48 | all-Kache f=1.00 |   1,500 tok/s (3.10x) | 47-63 mJ (48%-60% lower) @1.2 | 27-43 mJ (26%-53% lower) @0.57
+   Kache 48 | balanced  f=1.00 |   1,500 tok/s (3.10x) | 47-63 mJ (48%-60% lower) @1.2 | 27-43 mJ (26%-53% lower) @0.57

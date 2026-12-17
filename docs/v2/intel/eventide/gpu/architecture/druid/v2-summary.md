@@ -30,7 +30,7 @@ Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 0
 | Ray rate | "RT rays/s at 10W +500%" (vs software RT on prior LP iGPUs) | 33.6 G nodes/s; ~0.93 G incoherent rays/s (36 nodes/ray), 1.2–1.9 G with D20 | round-5 §N–O |
 | Path tracing (Cyberpunk Overdrive 1080p, 22 W) | — | **~36–69 fps** with XeSS Quality + D20 + D21 (RTX 4060-anchored) | round-5 §O |
 | Low end (8 W and below) | "3W sustained active floor" | ~7.6 fps/W flat from 0.5 to ~9 W via D16 floor-then-cut (1.5× its 22 W efficiency); ~1.7–1.8× V1 at 1–5 W; casual 3D 0.08–1.2 W at 60 fps | round-13 |
-| WebGL canvas in a 2DKR desktop | — | Druid 12.6 / 38.9 / 82.8 mW at 60 Hz (640×360 / 720p / 1080p canvas); 1.7 mW static | round-14 |
+| WebGL canvas in a 2DKR desktop | — | Druid 12.6 / 38.9 / 82.8 mW at 60 Hz (640×360 / 720p / 1080p canvas); static page: Druid fully cut, ~0.05 mW | round-14 |
 | Gaming battery life (75 Wh, HWTD cuts Druid in menus) | — | 4.7 h (15% menus) to 5.2 h (30% menus) at 8 W GPU; 3.1–3.5 h at 15 W | round-5 §I, §L |
 
 ## 2. Proposals, one line each

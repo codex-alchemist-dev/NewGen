@@ -23,14 +23,18 @@ The 2D Kanvas page routes "DirectComposition / DWM → 2DKR (all desktop composi
 - **V1 check.** V1 TD pre-scales Druid DVFS from the last frame ("Druid DVFS is pre-scaled before the next command buffer arrives"). D22 extends the same predictive idea to the cut state's PLL, so it builds on V1 behaviour rather than replacing it.
 - **Precedent.** Vsync-aligned wake-up in mobile SoCs (display-driven GPU DVFS in phones). Fast-lock PLLs.
 
-## 3. Static or slow canvases
+## 3. Static or slow canvases (restated after coordinator review)
 For a 1280×720 canvas, by redraws per second:
 
 | Redraws per second | 60 | 10 | 1 | 0 |
 |---|---|---|---|---|
-| Druid power | 36.9 mW | 7.6 mW | 2.3 mW | 1.7 mW |
+| Druid power | 36.9 mW | 7.6 mW | **0.80 mW** | **~0.05 mW** |
+| State between redraws | deep-cut, L2 retained | deep-cut, L2 retained | full cut, L2 dropped | full cut, L2 dropped |
 
-Pages that redraw only on change cost almost nothing. 2DKR keeps the last canvas surface on its overlay layer, and Druid stays deep-cut. After about 0.24 s hot, HWTD's L2 rule (round 3 §5) may drop the L2 retention as well. That removes 0.7 mW, at a 0.16 mJ refill on the next redraw.
+- **With no 3D work, Druid is fully cut** (Francis: "no 3d? Only the 2dkr actually needs to run"). The finished canvas surface lives on 2DKR's overlay layer, so Druid holds nothing anyone needs. What is left is power-switch leakage, ~0.05 mW (assumed). HWTD's sensing is shared telemetry, not Druid's.
+- **What the old 1.7 mW was.** It was the deep-cut residual: sensors and isolation ~1 mW plus L2 retention 0.7 mW. That is the right state for short gaps. For a static page it is wrong, because the gap exceeds round 3's L2 break-even of ~0.24 s hot. Past that point HWTD drops the L2 and cuts fully.
+- **Cold-wake cost, paid on the next redraw:** rail recharge and state 0.5 µJ, shader warm, a 1.6 µs PLL lock, and an L2 refill from ZAM of 0.16 mJ and up to ~75 µs. At 1 redraw per second that gives the 0.80 mW above.
+- **Latency.** The first redraw after a long idle takes up to ~0.14 ms (66 µs render plus up to 75 µs refill), still inside 2DKR's "<0.3ms Frame Latency". This is round 3's existing L2 rule, not a new cost. Gaps under ~0.24 s keep the L2 and see no refill.
 
 ## 4. Not proposed
 Moving desktop composition onto Druid whenever a canvas is visible would contradict V1's DWM → 2DKR routing.

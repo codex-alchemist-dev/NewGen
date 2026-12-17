@@ -36,11 +36,17 @@ for name, px in CANVAS.items():
     a = frame(w, 60, RES_WARM)[0]; b = frame(w, 60, RES_DEEP, extra_wake=2e-3 * 2e-6)[0]   # [A] PLL 2 mW for a 2 us pre-wake
     print(f"   {name:30s} 60 Hz: warm {a*1000:6.1f} mW, deep + pre-wake {b*1000:6.1f} mW ({(1-b/a)*100:4.1f}% less), added latency 0 (PLL locked before the rAF callback)")
 print()
-print("3. STATIC OR SLOW CANVAS (page redraws only on change; Druid deep-cut between redraws, 2DKR keeps the last surface on its overlay layer)")
+print("3. STATIC OR SLOW CANVAS (page redraws only on change; 2DKR keeps the last surface on its overlay layer)")
+RES_OFF = 0.05e-3          # [A] full power-cut: power-switch leakage only; HWTD sensing is shared telemetry
+L2_REFILL_J, L2_REFILL_US = 0.16e-3, 75   # [C] round 3 section 5: L2 refill from ZAM
+L2_BREAKEVEN_S = 0.24                     # [C] retention 0.7 mW hot vs refill
+w = WEBGL_FULL * WORK_CP * 1280 * 720 / PIX1080
 for upd in (60, 10, 1, 0):
-    w = WEBGL_FULL * WORK_CP * 1280 * 720 / PIX1080
-    if upd:
-        P = frame(w, upd, RES_DEEP)[0]
+    if upd == 0:
+        print(f"   1280x720 canvas, no redraws: Druid fully cut (L2 dropped), {RES_OFF*1000:.2f} mW"); continue
+    gap = 1 / upd
+    if gap < L2_BREAKEVEN_S:
+        P = frame(w, upd, RES_DEEP)[0]; how = "deep-cut, L2 retained"
     else:
-        P = RES_DEEP
-    print(f"   1280x720 canvas redrawn {upd:>2}x per second: Druid {P*1000:6.2f} mW")
+        P = frame(w, upd, RES_OFF, extra_wake=L2_REFILL_J)[0]; how = f"full cut, L2 dropped; cold wake ~1.6 us + up to {L2_REFILL_US} us L2 refill on the redraw"
+    print(f"   1280x720 canvas redrawn {upd:>2}x per second: Druid {P*1000:6.2f} mW ({how})")

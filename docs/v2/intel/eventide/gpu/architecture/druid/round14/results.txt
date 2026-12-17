@@ -13,8 +13,8 @@ Floor: 20 cores 1.05 GHz at 200 mV = 8.85 W (+40 mW uncore)
    1280x720 map or browser game   60 Hz: warm   38.9 mW, deep + pre-wake   36.9 mW ( 5.1% less), added latency 0 (PLL locked before the rAF callback)
    1920x1080 full-window WebGL    60 Hz: warm   82.8 mW, deep + pre-wake   80.8 mW ( 2.4% less), added latency 0 (PLL locked before the rAF callback)
 
-3. STATIC OR SLOW CANVAS (page redraws only on change; Druid deep-cut between redraws, 2DKR keeps the last surface on its overlay layer)
-   1280x720 canvas redrawn 60x per second: Druid  36.89 mW
-   1280x720 canvas redrawn 10x per second: Druid   7.57 mW
-   1280x720 canvas redrawn  1x per second: Druid   2.29 mW
-   1280x720 canvas redrawn  0x per second: Druid   1.70 mW
+3. STATIC OR SLOW CANVAS (page redraws only on change; 2DKR keeps the last surface on its overlay layer)
+   1280x720 canvas redrawn 60x per second: Druid  36.89 mW (deep-cut, L2 retained)
+   1280x720 canvas redrawn 10x per second: Druid   7.57 mW (deep-cut, L2 retained)
+   1280x720 canvas redrawn  1x per second: Druid   0.80 mW (full cut, L2 dropped; cold wake ~1.6 us + up to 75 us L2 refill on the redraw)
+   1280x720 canvas, no redraws: Druid fully cut (L2 dropped), 0.05 mW

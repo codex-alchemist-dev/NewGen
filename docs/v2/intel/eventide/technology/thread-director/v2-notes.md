@@ -366,7 +366,7 @@ A 200 ns cut stays under 5 mV on neighbouring domains if the loop inductance is 
 
 Wake is the other direction. Each domain charges 2 µF to 0.4 V, which is 0.8 µC. Over a 200 ns finger ramp that is about 4 A per domain. That fits the 04A rule that HWTD ramps wakes over 10 ns or more.
 
-Note (round 6): the 04A sheet now gives the domain loop inductance as 0.03–0.4 pH (PR 586), two orders below the table's assumptions. Neighbour disturbance is no longer a constraint on the cut: a 200 ns staged cut moves a neighbour by at most 0.06 mV. The fingers stay as a wake-inrush and switch-stress measure only. Option for the coordinator, not quoted: at 0.4 pH even a ~2.4 ns cut stays within 5 mV, which would bring sensor-to-cut to about 0.12–0.16 µs if the switch can open that fast.
+Note (round 6): the 04A sheet now gives the domain loop inductance as 0.03–0.4 pH (PR 586), two orders below the table's assumptions. Neighbour disturbance is no longer a constraint on the cut: a 200 ns staged cut moves a neighbour by at most 0.06 mV. The fingers stay as a wake-inrush and switch-stress measure only. At 0.4 pH even a 2.4 ns cut stays within 5 mV (30 A / 2.4 ns × 0.4 pH = 5 mV, coordinator-checked), which gives the stretch figure below.
 
 **Sensor-to-cut budget with P9:**
 
@@ -378,7 +378,7 @@ Note (round 6): the 04A sheet now gives the domain loop inductance as 0.03–0.4
 | Staged tile cut (P9) | about 200 ns |
 | **Total** | **0.31 µs** (up to 0.36 µs with the slowest detector) |
 
-Sensor-to-cut: **0.31 µs**. V1's "<1 µs" cut stays the V1 figure; 0.31 µs sits inside it. P9 is PROPOSED.
+Sensor-to-cut: **0.31 µs** (grounded). Stretch: **about 0.12–0.16 µs** (detect 10–50 ns + hop ≤10 ns + decision <100 ns + cut about 2.4 ns). What has to come true for the stretch: the power switch opens in about 2.4 ns (open time to come from the 04A thread). V1's "<1 µs" cut stays the V1 figure; both sit inside it. P9 is PROPOSED.
 
 ### Root director idle power (for the hub's family idle ledger)
 
@@ -526,7 +526,7 @@ V1 change: none (GNA fallback is V1). New: the C8 wording conflict, and the pred
 
 ## 5. Next round
 
-- Round 6 open: C8 (LPNPU "never powers down" vs "even when the LPNPU does") for Francis's list. Option for the coordinator: a ~2.4 ns cut at 0.03–0.4 pH would bring sensor-to-cut to about 0.12–0.16 µs (P9 note).
+- Round 6 open: C8 (LPNPU "never powers down" vs "even when the LPNPU does") is on Francis's list. Stretch sensor-to-cut 0.12–0.16 µs needs the 04A power-switch open time (about 2.4 ns).
 
 - Wait for rulings on C1–C4 and Q1–Q4.
 - Atom is sized (section 3, P1). X9 director count: working on 9 (PROPOSED, section 3b); Francis picks. Per-unit load is 13% (V1 scheduling units), 42% upper bound.

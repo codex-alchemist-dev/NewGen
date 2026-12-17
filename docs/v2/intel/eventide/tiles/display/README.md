@@ -20,7 +20,14 @@ Core point of the tile in V1, kept unchanged in V2:
 - Thread Director (V1 given, not new here): the latency table lists "Frame-end detection, display tile redirect" at 100–500 ns and "Full tile power-gate (FOveros 2.0)". HWTD power-cutting is a V1 given. V2 uses it and does not pitch it as new.
 - I/O tile (V1): "Display Tunnels (iDP / DP 2.1). Frame-locked and preemptive. Any display refresh cycle gets guaranteed latency <100 μs."
 - Panel precedent (XCD-LED V1): "Sub-µW idle per shutter cluster" and "Native Refresh Rate 250 kHz. No interpolation."
-- Refresh-on-demand is not in V1. V1 has VRR (adaptive sync), which is a rate, not a stop.
+- Refresh on demand IS in V1, on the Thread Director page (correction; round 1 wrongly said it was not). V1 wording, verbatim:
+  - "Refresh On Demand: The display pipeline drops below the industry's 1Hz floor — to zero. The panel simply does not refresh until content changes. A static page costs the display engine nothing at all."
+  - Thread Director feature table: "Display Refresh-On-Demand Coordination".
+  - "System Quiescence: Coordinates refresh-on-demand (0Hz display) and the tickless OS idle state — the whole machine goes still between events, and wakes before you notice it was gone."
+  - Day in the life (X9 599HKX, "Reading on the train", 0.8W): "Screen at 0Hz between page turns."
+  - Related V1 givens on the same page: "True Tile Power-Cut: FOveros 2.0 doesn't clock-gate idle tiles — it cuts their power entirely." and "a dark link leaks nothing."
+  - So 0 Hz, HWTD coordination and the tile power-cut are V1 givens. V2 (D1, D2, D11–D15, D25, D26) adds the mechanism, the panel-side hold, wake timing and figures. It does not pitch refresh on demand as new.
+  - Tension to note: V1 says a static page "costs the display engine nothing at all". D11/D14's Hot standby keeps the tile's timing PLL locked (about 0.5 mW). Proposed reconciliation: Deep = the display tile is fully power-cut by HWTD (V1 True Tile Power-Cut, 0 W on the tile), and Hot is used only for a short window after input. The panel's own standby (D14) is outside the display engine.
 
 Tone for pages stays product voice. Do not use "speculative", "S", "target" or "PROPOSED" in page copy (Francis, Dec 15). Labels stay in this doc only.
 
@@ -121,7 +128,7 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 
 | Side | Hot standby | Deep standby | Mechanism |
 |---|---|---|---|
-| Display tile (SoC) | ≤ 1 µs | ≤ 50 µs | Hot: PLL locked, counter clock-gated. Deep: PLL off, relock. |
+| Display tile (SoC) | ≤ 1 µs | ≤ 50 µs | Hot: PLL locked, counter clock-gated. Deep: tile fully power-cut by HWTD (V1 True Tile Power-Cut, 0 W); power-up in microseconds (V1), then PLL relock. |
 | iDP link | ≤ 40 µs | ≤ 65 µs | Hot: CDR state held, ALPM-class fast wake. Deep: AUX-less-class wake. |
 | Panel TCON (D14) | ≤ 10 µs | ≤ 50 µs after link | Hot: TCON PLL locked to a held reference, clocks gated. Deep: TCON PLL relocks to the link clock. |
 | First line | 86.8 ns | 86.8 ns | One line at 1200 Hz, 9600 lines. |
@@ -129,8 +136,15 @@ Keep-alive at 1 per 1200 s on a phone-class panel is far below 1 µW. The static
 | Third-party PSR-class panel | ~1 frame | ~1 frame | Fallback only. X2 at sub-ms needs a NewGen panel with D14. |
 
 - So X2 holds at ≤ 0.12 ms worst case on a NewGen panel (Deep), and ≈ 0.04 ms Hot. The old 0.15 ms stays as the published ceiling.
-- HWTD picks Hot or Deep (V1 HWTD power-gating; not new). Proposed policy: Hot while there was input or a 2DKR beam-race in the last 2 s; Deep after that. The PLL relock energy is tiny (about 1 mW × 50 µs = 50 nJ), so the choice is about latency, not energy.
-- Standby power (PROPOSED estimates, to check in the 14A-E clock sheets and with the panel maker): panel TCON Hot ≈ 1.2 mW, Deep ≈ 40 µW. Display tile timing core Hot ≈ 0.5 mW, Deep ≈ 10 µW.
+- Coordinator ruling (follows V1): a static screen means Deep, with the display tile fully power-cut by HWTD (0 W). Hot is never a standing state. It is only an HWTD-held window after input (see "Hot window" below). The PLL relock energy is tiny (about 1 mW × 50 µs = 50 nJ), so the choice is about latency, not energy.
+- Standby power (PROPOSED estimates, to check in the 14A-E clock sheets and with the panel maker): panel TCON Hot ≈ 1.2 mW, Deep ≈ 40 µW. Display tile timing core Hot ≈ 0.5 mW; Deep = power-cut, 0 W (V1: "A static page costs the display engine nothing at all").
+
+#### Hot window (length, energy, and the cost of not holding it)
+- Hot power while the window is held (PROPOSED estimates): display tile timing 0.5 mW + panel TCON 1.2 mW + iDP link held ready at ×4 (about 2 mW per lane with clock-data recovery held, estimate) 8 mW ≈ 9.7 mW.
+- Window length: 0.5 s after the last input by default. Typing gaps are usually shorter, so a typing burst stays Hot from the first key to the last. HWTD may stretch it to 2 s or cut it to 0.25 s from LPNPU predictions (V1: "proactive wake from LPNPU predictions").
+- Energy per window: 0.25 s = 2.4 mJ; 0.5 s = 4.9 mJ; 2 s = 19.4 mJ. While typing, Hot is held continuously: about 9.7 mW, which is 1.9% of a 0.5 W browsing envelope.
+- Cost of letting it lapse: the next key wakes from Deep, about +70 µs (115 µs wake against the 45 µs of input and render it can hide inside). Keypress then goes from ≈ 74 µs to ≈ 144 µs at the display boundary, still well under 1 ms.
+- When the window closes, HWTD power-cuts the tile and the panel drops to Deep (TCON ≈ 40 µW + 0.94 µW hold).
 
 ### D12. Panel Replay on late band (X4, requested by 2D Kanvas PR 520)
 - A band is 64 rows. Scan time per band at 1200 Hz = 5.56 µs.
@@ -178,11 +192,11 @@ Arithmetic for every number below is in `figures.py` (section "ROUND 2"). "Real"
 - What must come true: a hinge-rated fibre pair and panel-side photonic receiver from the panel maker, and a 0.5 pJ/bit system figure. This replaces V1's "PCIe 6.0 ×16×3" transport for the panel link, so it needs Francis.
 
 #### Power by scenario, 16K-class panel (16384 × 9600; 15360 is 6.25% lower)
-Assumptions: 1 pJ per subpixel drive, 6 drives per pixel; compose 0.5 pJ per op over 16 planes (worst case; a 2-plane game is 8× lower); electrical link 4 pJ/bit with VRV2 6:1 (so the 12.1 W full-screen figure is 3.02 Tbps × 4 pJ/bit; see D27 for the sensitivity); iDP-Light 0.5 pJ/bit. Static row: the display tile timing core adds Hot ≈ 0.5 mW or Deep ≈ 10 µW, so the whole static display path is about 1.7 mW Hot or 51 µW Deep.
+Assumptions: 1 pJ per subpixel drive, 6 drives per pixel; compose 0.5 pJ per op over 16 planes (worst case; a 2-plane game is 8× lower); electrical link 4 pJ/bit with VRV2 6:1 (so the 12.1 W full-screen figure is 3.02 Tbps × 4 pJ/bit; see D27 for the sensitivity); iDP-Light 0.5 pJ/bit. Static row: a static screen is Deep (coordinator ruling, follows V1). The display tile is power-cut (0 W), so the whole static display path is the panel's ≈ 41 µW (TCON Deep 40 µW + 0.94 µW hold). The Hot window (≈ 9.7 mW) applies only for a short time after input.
 
 | Scenario | Equivalent full-frame rate | Panel drive | Compose | Link, electrical | Link, iDP-Light (raw / VRV2) |
 |---|---|---|---|---|---|
-| Static desktop | 0 Hz | Hot ≈ 1.2 mW, Deep ≈ 40 µW, plus 0.94 µW hold keep-alive (panel standby, D14/D13) | 0 W | 0 W (parked) | 0 W / 0 W |
+| Static desktop (Deep) | 0 Hz | Panel ≈ 40 µW TCON + 0.94 µW hold; display tile power-cut, 0 W | 0 W | 0 W (off) | 0 W / 0 W |
 | Typing, cursor (0.5% at 120 Hz) | 0.6 Hz | 0.6 mW | 0.8 mW | 6 mW (×1) | 5 mW / 1 mW |
 | 24 Hz video in a 25% window | 6 Hz | 5.7 mW | 7.5 mW | 60 mW (×1) | 45 mW / 8 mW |
 | Scrolling page (60% at 240 Hz) | 144 Hz | 0.14 W | 0.18 W | 1.45 W (×16) | 1.09 W / 0.18 W |
@@ -290,6 +304,22 @@ A 1.5 µm black-matrix border on a 10.1 µm subpixel hides about 28 µm², which
 
 - Without D25 the band waits for a top-to-bottom scan: up to +1.0 ms at 1,000 Hz, so about 1.24 ms worst case and 0.75 ms on average. Sub-1 ms worst case needs D25.
 - From Deep standby: the wake takes 115 µs (link 65 µs, then panel relock 50 µs). It starts when the key reaches the IO tile and finishes inside the 200 µs of input and render, so the total does not change.
+
+#### D25 update: X2b agreed with 2D Kanvas (its PR 554, cross-tile-dependencies.md)
+- 2D Kanvas agrees to relax X2's top-to-bottom rule for single-band damage groups. Multi-band groups keep beam racing. Its X2b asks for one band updated out of order within 10–50 µs from D14 Hot standby.
+- 2DKR's keypress render is about 10 µs (D25 assumed ≤ 100 µs). Key-down reaches 2DKR in 35 µs (Kanvas X3c, via the IO tile).
+- Display-side share, from 2DKR handoff to photon, at a 1,000 Hz scan:
+
+| Case | Encode + grant | Transfer (64 × 75 blocks, 96-bit) | Band insert slot | Pixel write | Display share |
+|---|---|---|---|---|---|
+| 1 block, ×1 lane | 10 µs | 7.2 µs | 7.8 µs | 4 µs | **29.0 µs** |
+| 4 blocks, ×1 lane | 10 µs | 28.8 µs | 7.8 µs | 4 µs | 50.6 µs (just over X2b) |
+| 4 blocks, ×4 lanes | 10 µs | 7.2 µs | 7.8 µs | 4 µs | **29.0 µs** |
+
+- So X2b holds with ≤ 29 µs, provided Hot standby keeps the iDP link ready at ×4 (D16) rather than ×1. Proposed: Hot = ×4 lanes ready.
+- Keypress total with Kanvas's figures: 35 µs (input) + 10 µs (render) + 29 µs (display) ≈ 74 µs at the display boundary. The link's 40 µs Hot wake starts when the key reaches the IO tile and is hidden inside the 45 µs of input and render.
+- From Deep standby the wake (115 µs) is not hidden: about +70 µs. HWTD keeps Hot for a short window after input, so typing stays on the Hot path.
+- Related Kanvas item X5: 2DKR reads the panel's subpixel layout from the display tile for glyph coverage, and Puretone mapping stays in Meridian. Proposed: the display tile exposes a subpixel layout descriptor per panel (primary positions, per-primary order, read once at attach) through the same read port as D10.
 
 ### D26. Event Scan and the 2DKR band deadline (does D15 conflict with D12?)
 - No conflict, provided bands commit atomically. The D12 deadline rule stays exactly as the 2DKR expects: band first-line time minus 1 µs. Under Event Scan a band commits only if all of its blocks for that token are present by the deadline. Otherwise the whole band keeps its old content and retries on the next pass or insert slot (D25). A band is never half old and half new, so there is never a tear at a block edge.

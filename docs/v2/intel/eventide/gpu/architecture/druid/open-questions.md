@@ -72,3 +72,39 @@ Answers below give numbers where they could be derived and say **unsized** where
 - **So V1's "+58% PPW" and "RTX 5060M-class at 22 W" cannot both hold for games.** One must change. The choice between them goes to Francis via the coordinator. Caveats: the wall and GPU power figures are not like for like, and Cyberpunk is one title.
 
 Sources added: Warped Gates paper (MICRO 2013, PDF at courses.e-ce.uth.gr); Notebookcheck, "Intel Panther Lake Arc B390 performance and efficiency analysis"; Ylitie, Karras, Laine, HPG 2017 (research.nvidia.com).
+
+---
+
+# Follow-ups (Lumen, Dec 17)
+
+## D3 default guard band (proposed)
+**Model (mine).** The target clock is chosen so the predicted work finishes at (1 − g)·T, where T is the frame budget. At the 50% checkpoint, if the frame turns out to be e larger than predicted, HWTD boosts to peak. With r = peak clock / target clock, the finish time is
+(1 − g)·T·[0.5 + (e + 0.5)/r]. It meets T when g ≥ 1 − 1/(0.5 + (e + 0.5)/r).
+
+**What the model shows.** The guard band only matters when the target clock is already near peak.
+
+| r (peak / target) | g needed for e = 20% |
+|---|---|
+| ≥ 1.4 | 0 (the boost alone absorbs it) |
+| 1.25 | 5.7% |
+| 1.1 | 12% |
+| 1.0 | cannot be absorbed: that frame was never going to make it at any clock |
+
+**Proposed default:**
+- g = max(3%, 1 − 1/(0.5 + (e₉₉ + 0.5)/r)), starting with e₉₉ = 20%.
+- The 3% floor covers regulator settle, the checkpoint read and present overhead.
+- e₉₉ adapts per title. After any miss, raise e₉₉ by 5 points. After 120 on-time frames in a row, lower it by 1 point, down to a 10% floor.
+- A second checkpoint at 25% of the frame applies only when r < 1.25, since that is where a late detection costs most.
+- e₉₉ = 20% (a p99 frame-to-frame cost jump) is an assumption; it is unsized until measured on game traces.
+
+## D2 lane-mask trace: can it run here?
+- **Yes, with proxies, starting now.** GPGPU-Sim builds in this container (toolbox README §4: CUDA 11.8 from conda, gcc-11). I'll add per-cycle active-mask logging per SIMD unit and record idle run lengths per 4-lane and 8-lane group, counting idle only when every resident warp leaves the group empty.
+- **Workloads:** GPGPU-Sim runs CUDA, not graphics. I'll write proxy kernels shaped like shading work: a pixel-shader-like kernel with partial quads at triangle edges, a divergent BVH-traversal kernel, a post-process kernel and a tail-wave reduction.
+- **Not covered:** real game traces. Emerald (OpenGL in GPGPU-Sim, ISCA 2019) and Vulkan-Sim would be needed for those; both are GitHub-only and may not be on Software Heritage. I'll try them after the proxies.
+- **Time:** about 2–3 hours for the build and proxy runs. Results go into this file.
+
+---
+
+# Questions for Francis' report
+
+1. **D390 efficiency claim (V1 conflicts with itself).** V1 says "+58% PPW vs B390" and "RTX 5060M-class raster at 22W peak". Using Notebookcheck's B390 review: B390 gives ~47.7 fps in Cyberpunk 2077 at 1080p Ultra with the GPU near 39 W, and an RTX 5060 Laptop gives ~77.5 fps. 5060-class at 22 W is about 2.9× B390's game PPW; +58% gives only ~42.5 fps at 22 W, below B390. One of the two must change: raise the PPW claim to match the 5060 target, or lower the raster target to fit +58%.

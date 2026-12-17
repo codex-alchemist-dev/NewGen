@@ -171,6 +171,27 @@ Francis's card pick (Dec 16 2026, 21:06 PH, post-lock addition), applied to 04A 
 
 **Open.** Ripple of 2 mV peak is a budget, not yet measured. Settling time of the regulator at 1–2 mV steps, retune settling for 1 MHz steps (a fractional-N retune changes the divider without a full relock), and the 10 mA budget's accuracy under the ageing monitors: none are measured.
 
+## Voltage rating ladder (Francis, Dec 17 2026, card; applies to 04A and 06E)
+
+The ratings are set by the clamps upstream of the cores, so a core never sees more than its fused maximum.
+
+| Rail | Rating | Value |
+|---|---|---|
+| System input | Total system rating | up to 48 V |
+| Package | Survival on any internal rail | 5.0 V |
+| Intermediate rail (feeds the per-island regulators) | Soft clamp | 1.4 V |
+| Intermediate rail | Hard clamp | 2.0 V |
+| 04A core rail | Normal operating range | 0.25–0.5 V |
+| 04A core rail | HWTD emergency ceiling | 0.7 V |
+| 04A core rail | Hardware-fused absolute maximum | 1.0 V |
+| 06E core rail | Normal operating range | 0.20–0.45 V |
+| 06E core rail | HWTD emergency ceiling | 0.65 V |
+| 06E core rail | Hardware-fused absolute maximum | about 0.9 V (estimate, not characterised) |
+
+**How the ladder fits together.** The 48 V input is brought down to the intermediate rail, which the clamps hold at 1.4 V soft and 2.0 V hard. The per-island regulators step that down to each core rail. The 04A normal range, 0.25–0.5 V, contains the Vmin ladder (0.25, 0.30, 0.35 V) and the back-gate-compensated range above it. The 0.7 V emergency ceiling is an HWTD action, and the 1.0 V fused maximum is hardware, not software.
+
+**Open.** The 06E fused maximum (about 0.9 V) is an estimate and not characterised. The 5.0 V package survival figure has not been checked against the regulator's switching stress.
+
 ## Open items
 
 - Measured Vt and α for a 3-sheet 2D stack: not in docs.

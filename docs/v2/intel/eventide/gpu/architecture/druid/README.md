@@ -15,6 +15,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 
 | File | Topic |
 |---|---|
+| [round-13-low-end.md](round-13-low-end.md) | Low end (8 W and below): D16 floor-then-cut curve, casual 3D at 0.1–2.4 W, Atom battery, D14 core counts for Q2 |
+| [round13/](round13/) | round13.py and results.txt |
 | [v2-summary.md](v2-summary.md) | One-page summary for review: spec sheet V1 vs V2, every proposal in one line, questions for Francis |
 | [v1-framing.md](v1-framing.md) | V1 Druid page, hub, family and SKU text, quoted verbatim |
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1 and V1-vs-real-world conflicts, web-checked |

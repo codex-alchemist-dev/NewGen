@@ -98,3 +98,64 @@ The dock is mains-powered, so its comb does not count against the laptop or the 
 2. Dock comb per-comb power (0.4 W): assumed, not sourced for a dock.
 3. DFB laser figure (0.1–0.3 W): coordinator bracket, not a read source.
 4. The 10 fJ/bit modulator figure is a measured silicon result, not a camera-side part.
+
+## Round 4: sourced figures, and option A vs B (PROPOSED)
+
+The three open figures, sourced from the literature. Four sources were read (abstract or summary only; full text not read). Where a figure is only a bracket, it is labelled.
+
+### 1. Soliton microcomb turn-on and lock time
+
+| Source | What it reports | Bearing |
+|---|---|---|
+| Nature Communications 2022, s41467-022-35728-x (auxiliary-laser scheme, lab) | Repetition-rate change: "the system responses quickly in 1 ms with maintaining the soliton state"; locking bandwidth "exceeds 1 kHz". Pump about 100 mW optical; auxiliary laser about 380 mW optical. | Warm re-lock is milliseconds. The aux laser is an optical cost (about 0.5 W optical), not priced here. |
+| arXiv 2610.15519 (packaged microcomb module, fibre-coupled) | Automated startup: "success rates of 50% within 2 min and 60% within 3 min"; manual 90% success; 18.8 days continuous soliton operation. | Cold start from off is minutes, not milliseconds. |
+| arXiv 1810.04983 (thermal control) | Switching time not given; "independent of the tuning speed". | No figure. |
+
+**Reading.** Coordinator hypothesis ("ms-scale deterministic access") holds for a warm, auxiliary-laser-assisted re-lock (1 ms). It does not hold for a cold packaged start, which is 2–3 min. So the wake bracket is: **1 ms (warm) to about 3 min (cold)**. The 1–60 s bracket from round 3b was too narrow at the top; the sourced cold start is longer.
+
+### 2. Per-comb wall-plug power
+
+| Source | Figure | Bearing |
+|---|---|---|
+| Laser Focus, "Smallest chip-based microcomb consumes just 1 W in a 1 cm³ package" | 1 W electrical, whole comb module, 1 cm³ | Sourced per-module figure. |
+| Ledger (LEDGER.md) | 0.4 W per comb ceiling (paper 1.31 W less light) | Lower than the sourced 1 W module figure. |
+
+Dock comb pair at the sourced 1 W per module: **2.0 W active**, against the round 3b assumption of 0.8 W. The dock is mains-powered, so this changes the dock budget, not the camera or IPU budget.
+
+### 3. Narrow-linewidth DFB/ECL coherent source power
+
+| Source | Figure | Bearing |
+|---|---|---|
+| Effect Photonics pITLA-14 (product page) | Power consumption **1.8 W typical** ("<1.8 W"); output +14 dBm typical; linewidth <500 kHz | Sourced commercial narrow-linewidth source. Far above the 0.1–0.3 W bracket. |
+| Lumentum µITLA (product page) | "25% less power consumption than a standard ITLA"; no absolute figure | Relative only. |
+
+**Correction to the round 4 bracket.** The coordinator's 0.1–0.3 W bracket is not supported by the sourced commercial figure. The sourced number is 1.8 W typical for a narrow-linewidth source (pITLA-14). A single DFB at lower linewidth may draw less; that figure is not sourced here.
+
+### 4. Option A vs option B, with sourced figures
+
+| | Option A: dock comb | Option B: camera laser |
+|---|---|---|
+| Light source | Dock comb pair, 2 × 1 W (sourced per module) | One pITLA-class laser, 1.8 W typical (sourced) |
+| Camera-side draw, 16-bit (2.4 pJ Tx) | 0.23 W (Tx only) | 0.23 W + 1.8 W = **2.03 W** |
+| Camera-side draw, 16-bit (0.3 pJ Tx) | 0.03 W | 0.03 W + 1.8 W = **1.83 W** |
+| Dock/mains draw | 2.0 W active (sourced) | 0 |
+| Wake | Warm 1 ms; cold 2–3 min | Laser turn-on not sourced |
+| Camera budget impact | +0.23 W (16-bit) | +2.03 W (16-bit) |
+
+**Pick: option A (dock comb).** Reasons: (1) the camera gets 0.23 W (or 0.03 W) instead of 2.0 W, and the camera is battery-limited; (2) the dock is mains-powered, so its 2.0 W does not count against any battery budget; (3) the wake penalty is the only cost: warm 1 ms, or 2–3 min cold. Recommendation: keep the dock comb warm while a camera is linked (2.0 W mains), and accept a 2–3 min cold start only at first connection after power-off.
+
+### Open items (round 4)
+
+1. Warm re-lock is lab data (aux-laser scheme). A packaged warm re-lock figure is not sourced.
+2. The 1 W comb figure is for one module, not a pair; the dock pair is assumed to be two modules.
+3. A lower-linewidth DFB figure below 1.8 W is not sourced; option B could improve if one is found.
+4. The aux laser (about 380 mW optical) in the warm-lock scheme is not priced in the dock budget.
+
+### Sources (read: abstract or product page)
+
+- Nature Communications 2022, https://www.nature.com/articles/s41467-022-35728-x
+- arXiv 2610.15519, https://arxiv.org/pdf/2610.15519
+- arXiv 1810.04983, https://arxiv.org/pdf/1810.04983
+- Laser Focus World, https://www.laserfocusworld.com/test-measurement/test-measurement/article/16556365/optical-frequency-combs-smallest-chip-based-microcomb-consumes-just-1-w-in-a-1-cm3-package
+- Effect Photonics pITLA-14, https://effectphotonics.com/products/pitla14/
+- Lumentum µITLA, https://www.lumentum.com/en/products/ultra-narrow-linewidth-micro-integrable-tunable-laser-assembly-mitla

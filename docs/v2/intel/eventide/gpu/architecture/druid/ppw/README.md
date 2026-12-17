@@ -1,5 +1,7 @@
 # D390 V2 performance-per-watt build-up, round 2 (proposed)
 
+> **Superseded figures.** This is the round 2 build-up (3.40×, with ×1.06 regulators, a 30% leakage share and an "Inversa library" factor). Round 3 replaced those three lines (D14 ×1.086, 10% leakage, no Inversa factor). The current chain is round-5-figures.md §F: worst title 4.03×, headline ~4.0× lead / ~3.4× conservative.
+
 Francis (Dec 17): "Best and most over engineered? 😁 I'm sure your figures change after the technologies you add anyway." He chose "Go wide: 20 cores" for D10 on a card (Dec 17, 20:55 UTC). D10 is favoured by Francis but still proposed, not locked.
 
 - **Baseline:** Arc B390, Cyberpunk 2077 1080p Ultra, 47.7 fps at about 39 W GPU, so 1.22 fps/W (Notebookcheck).

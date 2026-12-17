@@ -19,17 +19,17 @@ Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 0
 | Raster at 22 W | "RTX 5060M-class" | 5060 Laptop-class +40% (worst title) | round-5 §F |
 | Cyberpunk 2077 Ultra 1080p | — | 58 / 91 / 108 fps at 8 / 15 / 22 W (median band) | round-5 §A |
 | Power delivery | — | D14 Stacked Islands: 4 electrical layers, 1.05 V rail, 92.3% delivery (Zou et al.) | round-3 §3, §8–9 |
-| Static (leakage) share | "<50 mW standby" | ~0.9% of 22 W bottom-up at 85 °C; 10% for planning | round-3 §1 |
+| Static (leakage) share | "Standby draw <50mW (full Xe4E die)" | ~0.9% of 22 W bottom-up at 85 °C; 10% for planning | round-3 §1 |
 | ZAM bandwidth | — | 256 GB/s sustained, 400 GB/s burst, ~2.1 W | round-3 §4 |
-| Wake from HWTD power-cut | "sleep 1 clock, wake 2" (per EU) | tile: ~104 ns warm, ~1.6 µs deep, ~0.5 µJ; shader warm ~39 nJ per core (GPGPU-Sim/AccelWattch) | round-3 §5, §5b |
+| Wake from HWTD power-cut | "deep sleep state within a single clock cycle, and wake within two cycles" (per EU) | tile: ~104 ns warm, ~1.6 µs deep, ~0.5 µJ; shader warm ~39 nJ per core (GPGPU-Sim/AccelWattch) | round-3 §5, §5b |
 | Residual when cut | — | 3.7 mW warm, 1.7 mW deep (85 °C) | round-3 §5 |
 | XeSS SR cost | — | ~0.80 ms at 1080p; Quality +49–57% fps | round-5 §B, §G |
 | Frame generation | — | ~1.3 ms per generated frame; slots within one scan line (86.8 ns) | round-5 §C |
 | Input-to-photon (Cyberpunk, 22 W) | — | 10.7 ms with XeSS Quality; ×4 extrapolation 12.4 ms band-raced (8.5 ms with XeLL just-in-time) | round-5 §D, §J, §M |
 | Esports input-to-photon | — | ~2.75–3.6 ms (CPU-bound titles) | round-5 §M |
-| Ray rate | "+500% rays/s at 10 W" vs software RT | 33.6 G nodes/s; ~0.93 G incoherent rays/s (36 nodes/ray), 1.2–1.9 G with D20 | round-5 §N–O |
+| Ray rate | "RT rays/s at 10W +500%" (vs software RT on prior LP iGPUs) | 33.6 G nodes/s; ~0.93 G incoherent rays/s (36 nodes/ray), 1.2–1.9 G with D20 | round-5 §N–O |
 | Path tracing (Cyberpunk Overdrive 1080p, 22 W) | — | **~36–69 fps** with XeSS Quality + D20 + D21 (RTX 4060-anchored) | round-5 §O |
-| Gaming battery life (75 Wh) | — | 4.7–5.2 h at 8 W GPU; 3.1–3.5 h at 15 W | round-5 §I, §L |
+| Gaming battery life (75 Wh, HWTD cuts Druid in menus) | — | 4.7 h (15% menus) to 5.2 h (30% menus) at 8 W GPU; 3.1–3.5 h at 15 W | round-5 §I, §L |
 
 ## 2. Proposals, one line each
 
@@ -69,5 +69,11 @@ Withdrawn or not proposals: D7 (FP4 on XMX4E: V1 gives FP4 to XMX5), D8 (V1 HWTD
 - **Block Max sideband:** cross-tile agreement with Display (Druid agrees, subject to him).
 - **Headline:** lead ~4.0× B390 perf per watt, conservative ~3.4×.
 
-## 4. Files
+## 4. Self-audit (round 12, Dec 17)
+- V1 quotes re-checked against the V1 HTML on main; two summary quotes fixed to V1's exact words (standby draw, per-EU sleep/wake, RT rays/s row). Other quoted lines are Francis's own words or paper titles.
+- No awake-Druid baselines: battery §I/§L now give hours with HWTD cutting Druid in menus, with no "kept awake" comparison (script round5/round6.py updated, outputs re-run).
+- Superseded banners on ppw/README.md, round-2-figures.md and round-3 §7, pointing to round-5 §F (4.03× worst title).
+- round-1: V1's "always-on" read as available, not always awake (Francis, Dec 17; v1-conflicts A10).
+
+## 5. Files
 README.md (index), v1-framing.md, v1-conflicts.md, inherited.md, round-1-proposals.md, open-questions.md, round-2-figures.md, round-3-figures.md, round-4-technologies.md, round-5-figures.md (rounds 5–10), ppw/, lane-trace/, round3/, round5/, shader-warm/.

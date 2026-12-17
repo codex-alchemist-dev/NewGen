@@ -1,0 +1,43 @@
+# Atom Ultra 500: V2 content (round 1, PROPOSED)
+
+Status: PROPOSED. Product voice. Content only.
+
+## V1 framing (verbatim)
+
+From `scripts/generate-eventide-family-pages.js` (AtomUltra500).
+- Eyebrow: "Product Family · Phone · Flagship"
+- Headline: "Two radios. / One phone."
+- Sub: "Atom's flagship tier adds a bigger Arc Druid class, UHE clocks up to 5.0GHz, and the signature DX suffix: dual Killer S1 controllers running independent quad-band WiFi 7 MLO stacks — 8 bands total."
+- Stats: "5.0 GHz peak (P9 flagship)", "7 cores on P7 (foldable)", "8 WiFi 7 bands, DX suffix"
+- Features: "2× Lunar Eclipse (UHE, 4.3-5.0GHz) + 5-8× Darkmont (LPE)"; "P7 is a dedicated 7-core config (2 UHE + 5 LPE) tuned for foldables"; "DX suffix: 2× Killer S1 controllers, independent quad-band MLO — 8 bands total, phone appears as two devices"
+- Use: "The top phone tier — dual-ISP WiFi bonding is the signature, headline feature."
+
+V1 hub, verbatim: "P7: 7-core foldable config (2 UHE + 5 LPE)" and "HF Foldable — 9-core 3+6 (Atom Ultra 9 only)".
+
+V1 conflicts:
+- P7 is 7 cores in V1 text. The SKU model builds P7 as 2 UHE + 8 LPE = 10 cores.
+- The HF foldable is 9 cores in V1 text (3+6). The model's P9-599HF has 9 cores.
+- "2× UHE" in the family feature line; the model's P9 has 4 UHE.
+
+## V2 technologies that apply
+
+- LP Island on 06E: Lunar Eclipse (UHE, up to 5.0 GHz) and Arctic Wolf (LPE, V1: Darkmont). Micro steps and the Vmin ladder (Francis, Dec 16–17).
+- Arctic Wolf cache hierarchy at V1 size (Francis, Dec 16).
+- Shader-compile job class on LPE cores (Elementalist V2, kept).
+- Director core: open for this family.
+- Power: fully dynamic; idles below 1 W (Francis, Dec 16).
+- Reliability and temperature: 30-year life, Tj ≤ 105 °C self-heating, −55 to 125 °C external.
+- Dual Killer S1 (DX): V1 figure, 8 bands, unchanged in this round.
+- ZAM: depends on the Atom ZAM conflict (see Atom 500).
+
+## Figures that roll up
+
+- Kache: none.
+- L3: LP Island L3 at V1 8 MB (not decided).
+- Director cores: open.
+
+## Open for Francis
+
+- P7 and HF core counts: V1 text or the SKU model.
+- ZAM on Atom Ultra (same question as Atom 500).
+- Director core count for this family.

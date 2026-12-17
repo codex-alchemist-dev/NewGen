@@ -24,6 +24,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-3-figures.md](round-3-figures.md) | Open items closed (static share, Inversa area, low-V regulators, ZAM bandwidth), wake energy and time under HWTD power-cut, D14–D16, round 3 PPW chain |
 | [round3/](round3/) | Round 3 script and results |
 | [shader-warm/](shader-warm/) | GPGPU-Sim/AccelWattch cold-vs-warm launch test (kernel, config, parser, results) |
+| [round-5-figures.md](round-5-figures.md) | Page figures: 11-title fps sheet (1080p/1440p, 8/15/22 W), XeSS, frame-generation pacing, input-to-photon |
+| [round5/](round5/) | Round 5 script and results |
 | [round-4-technologies.md](round-4-technologies.md) | D17 register-file cache, D18 uniform detection, clock-mesh reserve, page figure sheet |
 | [open-questions.md](open-questions.md) | Q1–Q10 (Q1 closed by Francis), challenge answers, Francis report items |
 | [lane-trace/](lane-trace/) | D2 lane-idle trace: GPGPU-Sim patch, proxies, results |

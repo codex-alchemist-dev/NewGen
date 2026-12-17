@@ -198,7 +198,7 @@ Arithmetic for every number below is in `figures.py` (section "ROUND 2"). "Real"
 - What must come true: a hinge-rated fibre pair and panel-side photonic receiver from the panel maker, and a 0.5 pJ/bit system figure. This replaces V1's "PCIe 6.0 ×16×3" transport for the panel link, so it needs Francis.
 
 #### Power by scenario, 16K-class panel (16384 × 9600; 15360 is 6.25% lower)
-Assumptions: 1 pJ per subpixel drive, 6 drives per pixel; compose 0.5 pJ per op over 16 planes (worst case; a 2-plane game is 8× lower); electrical link 4 pJ/bit with VRV2 6:1 (so the 12.1 W full-screen figure is 3.02 Tbps × 4 pJ/bit; see D27 for the sensitivity); iDP-Light 0.5 pJ/bit. Static row: a static screen is Deep (coordinator ruling, follows V1). The display tile is power-cut (0 W), so the whole static display path is the panel's ≈ 41 µW (TCON Deep 40 µW + 0.94 µW hold). The Hot window (≈ 9.7 mW) applies only for a short time after input.
+Assumptions: 1 pJ per subpixel drive (optimistic; round 8 section L uses 50 pJ baseline / 15 pJ route and flags C15), 6 drives per pixel; compose 0.5 pJ per op over 16 planes (worst case; a 2-plane game is 8× lower); electrical link 4 pJ/bit with VRV2 6:1 (so the 12.1 W full-screen figure is 3.02 Tbps × 4 pJ/bit; see D27 for the sensitivity); iDP-Light 0.5 pJ/bit. Static row: a static screen is Deep (coordinator ruling, follows V1). The display tile is power-cut (0 W), so the whole static display path is the panel's ≈ 41 µW (TCON Deep 40 µW + 0.94 µW hold). The Hot window (default Hot ×1: tile 0.5 + TCON 1.2 + link 2.6 ≈ 4.3 mW) applies only for a short time after input. These rows are refresh-side power only; the panel's light power is in round 8 section L (≈ 0.4–0.7 W for a static 16-inch laptop panel at 200 nits).
 
 | Scenario | Equivalent full-frame rate | Panel drive | Compose | Link, electrical | Link, iDP-Light (raw / VRV2) |
 |---|---|---|---|---|---|
@@ -564,6 +564,137 @@ The V1 XCD-LED panel is 18 inches and 16:10 (38.8 × 24.2 cm). Each of its 8,192
 5. **Tile power.** The tile spends nothing extra at peak. The pixels have the same bit count, compose does the same work, and the link carries the same bits. Only the hints and the sideband are added, at about 1 mW worst case. The watts are in the panel.
 6. **Pulse-Sync (XS4).** A 25% pulse at a 4,000-nit average needs 16,000 nits instantaneous. That is above 10,000, so Meridian's tandem mode handles it (V1). The tile's budget counts it the same way.
 
+## 3h. Round 8: external panels (third-party DP and HDMI monitors) (all PROPOSED)
+
+Figures are from `figures.py` ROUND 8. Two of them are estimates: PHY at 3 pJ per line bit and memory reads at 5 pJ/bit. The display tile generates the timing on DP and HDMI, so the D10 scan-line counter and D34 present-at-band still work on these outputs. What an external monitor lacks is hold storage, Event Scan and the 0.833 ms scan.
+
+### E1. Quick Scan on external monitors
+- On an Adaptive-Sync (DP) or HDMI VRR monitor, each frame's active lines already go out at the timing of the monitor's highest refresh rate, and the blanking interval stretches until the next frame. Quick Scan therefore comes for free. The scan length is 1 ÷ the monitor's highest rate.
+- On a fixed-rate HDMI 2.1 monitor with Quick Frame Transport, QFT gives the same effect at the QFT rate.
+- On a fixed-rate monitor with neither, Quick Scan is off. The tile still does present-at-band (D34) beam racing, so changed lines go out as soon as the beam reaches them.
+
+| Monitor highest rate | Quick Scan length | Bottom-of-screen time saved at 60 fps | at 120 fps |
+|---|---|---|---|
+| 144 Hz | 6.94 ms | 9.7 ms | 1.4 ms |
+| 240 Hz | 4.17 ms | 12.5 ms | 4.2 ms |
+| 360 Hz | 2.78 ms | 13.9 ms | 5.6 ms |
+| 480 Hz | 2.08 ms | 14.6 ms | 6.2 ms |
+| 540 Hz | 1.85 ms | 14.8 ms | 6.5 ms |
+| NewGen iDP panel (V1 1200 Hz) | 0.833 ms | 15.8 ms | 7.5 ms |
+
+- On external monitors, Quick Scan costs no extra energy. A DP or HDMI link runs at its trained rate the whole time, so sending a frame early only reorders bits that would cross the link anyway, and the frame's memory read is the same size.
+
+### E2. Link Fit (HWTD picks the smallest link per mode)
+- When the display mode is set, the tile trains the smallest DP/HDMI configuration that carries the mode at the monitor's highest rate, with DSC at 8 bpp (D39).
+- It retrains only when the mode changes, never on the fly. A retrain blanks the monitor.
+
+| Mode | 30-bit raw | Smallest DP link | DSC 8 bpp | Smallest DP link with DSC |
+|---|---|---|---|---|
+| 4K60 | 15.4 Gbps | UHBR10 ×2, PHY ≈ 60 mW | 4.1 Gbps | HBR3 ×1, ≈ 24 mW |
+| 4K144 | 36.9 Gbps | UHBR10 ×4, ≈ 120 mW | 9.8 Gbps | UHBR13.5 ×1, ≈ 40 mW |
+| 4K240 | 61.5 Gbps | UHBR20 ×4, ≈ 240 mW | 16.4 Gbps | UHBR10 ×2, ≈ 60 mW |
+| 5K120 | 54.7 Gbps | UHBR20 ×4, ≈ 240 mW | 14.6 Gbps | UHBR10 ×2, ≈ 60 mW |
+| 8K60 | 61.5 Gbps | UHBR20 ×4, ≈ 240 mW | 16.4 Gbps | UHBR10 ×2, ≈ 60 mW |
+| 8K240 | 246 Gbps | does not fit | 65.6 Gbps | UHBR20 ×4, ≈ 240 mW |
+
+- DSC cuts link power by 2.5–4× in every mode that fits without it. HWTD's power curve therefore makes DSC the default on external outputs, with uncompressed output as a user choice where it fits.
+
+### E3. Compressed Hold (static screen on a monitor without Panel Replay)
+- A monitor without hold storage must be re-sent a frame at least at its lowest rate: its VRR floor (often 48 Hz), or its fixed rate.
+- The tile keeps the last composed frame DSC-encoded in memory (4K 8.3 MB, 8K 33.2 MB). On a static screen, compose and the plane cores are power-cut, and only the DSC stream is re-read.
+  - 4K at 48 / 60 Hz: memory read 16 / 20 mW instead of 60 / 75 mW at 30-bit.
+  - 8K at 48 / 60 Hz: 64 / 80 mW instead of 239 / 299 mW.
+- Static 4K desktop on a 240 Hz VRR monitor: about 60 mW PHY + 16 mW memory ≈ 76 mW. On a NewGen iDP panel, the tile is at 0 W (D11 power table).
+
+### E4. Panel Replay first
+- VESA added Panel Replay to DisplayPort 2.0 for external monitors. On a monitor that supports it, a static screen behaves like the NewGen panel: the monitor replays its own copy, the tile is power-cut at 0 W, and the link parks.
+- Where the monitor supports selective update, damaged regions map onto D1 blocks, so typing sends only the changed blocks.
+- The tile asks for Panel Replay first, and uses E3 only when the monitor does not offer it.
+
+### What each monitor class keeps
+
+| Monitor | Quick Scan | Static screen, tile power | Below the monitor's VRR floor |
+|---|---|---|---|
+| NewGen iDP panel (XCD-LED) | 0.833 ms, Event Scan | 0 W (hold, D13) | holds a frame up to 1,000 s, no repeats (XS1) |
+| VRR monitor with Panel Replay | at the monitor's highest rate | 0 W | the monitor replays its own copy |
+| VRR monitor without Panel Replay | at the monitor's highest rate | ≈ 76 mW at 4K240 (E2 + E3) | frame repeats (LFC), each read from Compressed Hold |
+| Fixed-rate monitor with HDMI QFT | at the QFT rate | as above | n/a |
+| Fixed-rate monitor, no QFT | off; present-at-band beam racing only | as above | n/a |
+
+- Under the "Xe-sync Certified" tiers (XS9 in the new-pages pitches), Panel Replay plus a 480 Hz or higher VRR range would be the natural bar for an external monitor. Francis names the tiers.
+
+### L. Laptop XCD-LED panel power (coordinator priority ask: the panel needs to stay under about 1.3 W)
+
+**Model.** Panel power = light + refresh + electronics. Figures are from `figures.py` "laptop panel power". Every efficiency figure is an estimate. The stack is V1's: GaN backlights with 128 × 64 zones, QD conversion, a collimating MLA and a MEMS shutter, with no polariser and no colour filter.
+
+- **Light-chain estimate:**
+
+  | Stage | Efficiency |
+  |---|---|
+  | Blue GaN LED wall-plug | 0.55 |
+  | QD conversion (quantum yield × Stokes loss) | 0.80 |
+  | Backlight reaching the QD apertures | 0.70 |
+  | MEMS shutter open aperture | 0.60 |
+  | Cover glass | 0.96 |
+  | LED driver | 0.90 |
+  | Whole chain | 0.16 |
+
+- At 300 lm per optical watt (narrow primaries at D65), the chain gives about 48 lm/W. A polariser-and-colour-filter LCD manages about 20 lm/W. The MLA's forward gain is taken as 1.5 in wide mode.
+- **Backlight follows the zone maximum.** The shutter dims each pixel, but the backlight must be at each zone's brightest pixel (D19). The light term therefore scales with APL + (zone-max mean − APL) × (1 − r), where r is the fraction of shuttered-off light that gets recycled.
+- **Refresh.** The cost is set by the energy per subpixel write.
+  - 50 pJ is the baseline: column-line charging in today's IGZO and LCD class, an estimate.
+  - 15 pJ is the route: low-swing columns plus charge sharing.
+  - Round 2's power table used 1 pJ. That figure was optimistic, and this section replaces it (see C15).
+- **Electronics.** 0.10 W baseline: discrete zone LED drivers (16,384 channels at about 20 µW quiescent ≈ 0.33 W at worst) plus Meridian. 0.05 W on the routes: active-matrix zone drive plus Meridian.
+
+**Results, 16-inch 16:10 (0.074 m²).** A 14-inch panel is about 20% lower across the board.
+
+| Panel | Content | Baseline | With routes P2–P6 | Plus narrow mode (P7) |
+|---|---|---|---|---|
+| 16K (V1 pitch) | Office, light documents (200 nits, APL 40%) | 0.82 W | 0.51 W | 0.41 W |
+| 16K | Office, dark mode (200 nits, APL 20%) | 0.69 W | 0.38 W | 0.31 W |
+| 16K | Full-screen video, 24 fps (300 nits, APL 25%) | 1.60 W (refresh 1.06 W) | 0.47 W | 0.39 W |
+| 16K | Static, 0 Hz | 0.68 W | 0.47 W | 0.37 W |
+| 8K | Office, light documents | 0.72 W | 0.48 W | 0.38 W |
+| 8K | Full-screen video, 24 fps | 0.80 W | 0.43 W | 0.35 W |
+| 4K | Office, light documents | 0.69 W | 0.47 W | 0.37 W |
+| 4K | Full-screen video, 24 fps | 0.60 W | 0.41 W | 0.33 W |
+
+- **0 Hz removes refresh, not light.** A static panel still has to make light, so at 200 nits a static 16-inch panel is about 0.47–0.68 W.
+  - The earlier "≈ 41 µW static" figure (D11 table) covers only the TCON plus hold. That is the refresh side.
+  - The light side is this section, and it dominates.
+- **Only one case breaks the 1.3 W line:** full-screen video on a 16K panel at today's write energy (1.60 W). The cause is refresh, not light. Routes P5 and P6 bring it to 0.47 W.
+
+**Routes to under 1 W (all PROPOSED):**
+- **P1. Refresh on demand (V1 + D1/D13/D15).** Office refresh averages a full frame about 3 times a second (estimate: typing plus occasional scrolling). At 16K that costs 0.13 W at 50 pJ and 0.04 W at 15 pJ.
+- **P2. Zone hints (D19) and zone gating (V1).** Each zone is driven only to its own maximum. This is already in the model.
+- **P3. Recycling shutter cavity.** The shutter's back face is a high-reflectance mirror under the Kurocoat front, so light blocked by a closed shutter bounces back into the zone cavity and leaves through an open one. Real precedent: Pixtronix MEMS-shutter displays recycled light the same way. At r = 0.5, video light falls 22% and dark-mode light falls 36%.
+- **P4. FRC off for SDR.** At 250 kHz, temporal dithering of the LSBs on 10% of 16K subpixels would cost about 330 W even at 15 pJ. SDR uses the 10-bit analog shutter level per layer with no FRC. FRC runs only on HDR content, only in damaged zones and at frame rate. This is a flag for Francis (C16).
+- **P5. Low-swing columns plus charge sharing.** 50 → 15 pJ per subpixel write. Charge-sharing source drivers are real practice; the 3× is an estimate.
+- **P6. Native-Res Write.** When the content is lower resolution than the panel (4K video on a 16K panel), each source row is written to 4 panel rows at once by opening 4 gate lines together. Column energy falls 4× on a 16K panel and 2× on an 8K panel.
+- **P7. Narrow mode for one viewer.** V1's dual-mode MLA already has narrow pixels. Using forward gain 2 instead of 1.5 cuts light by 25%. HWTD offers it, and the user turns it on.
+- **P8. SDR white from the RGB layer only.** Under Puretone, white can come from RGB or from MCY. The blue pump is more efficient than the UV pump, so SDR white uses RGB and the MCY backlight stays off unless a colour needs it. This is already assumed in the model.
+
+**Flags for Francis:**
+- **C15:** V1's 16K@1200 Hz full-screen refresh costs 53 W of panel drive at 50 pJ, or 16 W at 15 pJ. Round 2's 1.13 W used 1 pJ. Full-motion 16K@1200 is a dock and AC load on any realistic write energy. This does not affect the battery-life headline: office and video are far below it, through P1 and P5–P6.
+- **C16:** V1's FRC at 250 kHz cannot run continuously; see P4.
+
+**What has to come true:**
+- The light chain reaches about 48 lm/W. The weakest links are the blue LED efficiency at laptop drive levels and the shutter aperture.
+- The shutters hold an analog 10-bit level per layer, so SDR needs no FRC.
+- The recycling cavity recovers about half of the blocked light.
+- Column write energy reaches about 15 pJ.
+
+### Answers to 2D Kanvas round 15 (PR 617, X7/X8)
+- **Block Max sideband:** accepted as 2DKR specified it. For additive blend modes the tile sums the values, and for "over" it takes the maximum. Scrolled planes take the larger of the two overlapping blocks.
+- **D41. Per-plane scan-out origin with a cubic curve (ask 1):** accepted.
+  - The origin is read at each band start. The curve evaluator works in K7 format and is re-aimed over the HWTD path.
+  - Cost: 16 planes × 128 bands × 1,200 Hz = 2.5 M evaluations per second. That is negligible.
+  - Fallback: the 2DKR micro-core writes the origin registers.
+- **D42. Bilinear scaler on MIP planes (ask 2):** accepted. 8 planes with 2 line buffers each, 0.70 MB, ≈ 0.15 mm².
+- **Blend cost (ask 3):** D3's 0.5 pJ per pixel-plane covers only the blend arithmetic. It excludes fetch, decompression and format conversion. For like-for-like comparisons, use 2DKR's 5.6 pJ per layer-pixel. The D11 power table's compose column is therefore a lower bound.
+- **Plane counts (ask 4):** agreed. Scroll uses 11 planes and Exposé 12, both within 16, so the 96 fence slots are unchanged.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.
@@ -579,6 +710,8 @@ The V1 XCD-LED panel is 18 inches and 16:10 (38.8 × 24.2 cm). Each of its 8,192
 12. D32 Gamut Fold changes V1's "MCY channels are discarded" on RGB displays. It needs Francis's OK.
 13. Block Max sideband (round 7 HDR path): GPU tiles, Druid and 2DKR would each write one 16-bit maximum per block alongside their planes. This is a cross-tile request.
 14. D38 masters live in the panel's NOR. That needs the panel maker (Sony/ASUS) to provide about 1 MB of NOR with 100k-cycle endurance.
+15. C15: V1 16K@1200 Hz full-screen refresh is 16–53 W of panel drive at realistic write energy (round 8 L). Dock-class only; for Francis.
+16. C16: V1 FRC at 250 kHz cannot run continuously (≈ 330 W at 10% toggling); proposed FRC off for SDR (P4). For Francis.
 
 ## 5. Files
 - `docs/v2/intel/eventide/tiles/display/README.md` (this file)

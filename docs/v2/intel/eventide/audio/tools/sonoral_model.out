@@ -50,3 +50,25 @@
 == Diffraction need vs spec ==
   1,024 sources x 64 diffracted paths x 3 edges per block = 73.7 M evals/s; spec 32 DU x 8 M/s = 256 M/s (3.5x margin)
   power at full DU rate (mid): 9.4 mW
+
+== R3: itemised reference-scene power, SoRT (mid) ==
+  traversal + node fetch (case E, S5/L0 hits inside)          2.516 mW
+  resolvers (distance, material, Doppler, directivity, HOA3)  0.121 mW
+  IRA tap accumulate                                          0.024 mW
+  DU (V1 rate, 6,400 evals)                                   0.088 mW
+  BDU forks (448)                                             0.002 mW
+  clock tree + control (30%)                                  0.825 mW
+  leakage (1 core, S5 banks for one room, shared)             2.050 mW
+  TOTAL                                                       5.626 mW
+  same scene, traversal at SoRT case A (V1 memory model, 1,044 pJ/step): 101.0 mW
+  -> cache/compression saving on traversal: 40.2x, counted once (energy per step only)
+
+== R3: MAC-energy sensitivity (Klangkerne uses 2 pJ/MAC on 14A-E) ==
+  0.1 pJ/MAC: resolvers   52.4 pJ/path, path total    1155 pJ, scene approx  5.51 mW
+  0.5 pJ/MAC: resolvers  185.2 pJ/path, path total    1291 pJ, scene approx  5.92 mW
+  2.0 pJ/MAC: resolvers  683.2 pJ/path, path total    1801 pJ, scene approx  7.44 mW
+
+== R3: Tier-Invariant mode cost on Core 500 ==
+  IRA record 20 B -> 36 B (32-bit fixed-point per band): +7.7 pJ/path, +23 uW on the reference scene
+  largest invariant budget 400,000 paths (77% of case E, 23% guard band): 273 mW on Core 500, under the 346 mW die peak
+  latency: 0 added (same block, same handoff); Race allowed

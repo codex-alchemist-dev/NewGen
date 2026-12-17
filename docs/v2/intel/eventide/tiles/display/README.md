@@ -1,4 +1,4 @@
-# Display Tile V2 (Unified Display Engine), rounds 1–11
+# Display Tile V2 (Unified Display Engine), rounds 1–12
 
 Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.
@@ -809,6 +809,52 @@ These figures supersede the section L table and the round 9 day energy. Light an
 
 Every case is now under 1.3 W even at baseline, except 16K full-screen video on a 16-inch panel (1.07 W, which is still under). With the routes, every case is under 0.5 W.
 
+## 3k. Round 12: 16K@1200 full-motion SDR panel drive under 3 W (route for C15, all PROPOSED)
+
+**Starting point.** The panel is 15360 × 9600, 16:10, with SDR at 3 writes per pixel. At 15 pJ per write, full-motion drive at 1200 Hz is 7.96 W. The 15 pJ figure is the random-data average: column energy C × V × |ΔV|, and random data averages |ΔV| = 1/3 of full scale. A row's line time is only 86.8 ns. Figures are from `figures.py` ROUND 12.
+
+**Routes, applied in order to typical game content:**
+
+| Step | Factor | Drive after the step |
+|---|---|---|
+| Start (random data, 15 pJ) | — | 7.96 W |
+| B. Row-to-row coherence | × 0.20 | 1.59 W |
+| E. Dual-ended split columns | × 0.50 | 0.80 W |
+| A. Charge recycling on the remaining swing | × 0.70 | 0.56 W |
+| D. Skip unchanged blocks | × 0.70 | 0.39 W |
+| Plus gate lines (estimate) | — | **0.63 W total** |
+
+- **B. Row-to-row coherence.** Column energy follows the voltage step between one row and the next in the same column, not the value itself. Natural and rendered images change very little between neighbouring rows.
+  - Measured on two 1920 × 1080 Blender renders in the repo: the mean step is 0.042× and 0.122× the random average. The design figure is 0.20, which is 1.6× the worse of the two measurements.
+  - At 16K pitch, neighbouring rows sit closer together than at 1080p, so the real factor should be lower still.
+  - What has to come true: game frames at 16K are at least as row-coherent as these renders. Noise-like content (fine foliage, particles, film grain) falls toward 1.0; see the worst case below.
+- **E. Dual-ended split columns.** Each column is driven from both the top and the bottom edge, with the top half and bottom half written in parallel. That halves the column capacitance each driver sees and doubles the line time to 174 ns. Split or dual-scan drive is real practice in large panels.
+  - A further step, E′: eight column segments joined by in-panel IGZO repeaters, giving a 694 ns line time and 1/8 the column capacitance. Not counted in the table.
+  - What has to come true: a source driver on both long edges of the panel (or, for E′, IGZO column repeaters that settle within a band).
+- **A. Charge recycling.** Charge sharing between columns swinging in opposite directions, plus stepwise (adiabatic) charging from tank capacitors. Charge-sharing source drivers are real practice.
+  - Only 0.7× is counted, because step-wise charging gains least on the small steps that remain after B.
+  - What has to come true: the extra steps fit inside the 174 ns line time (E makes room for them).
+- **D. Skip unchanged blocks.** Gate lines are segmented per D18 block, so only damaged blocks are written. A static HUD, sky or UI is skipped. 0.7× is an estimate for typical games.
+  - What has to come true: segmented gate lines with local IGZO buffers.
+- **Gate lines.** Estimated at 92,160 subpixel crossings × 1 fF with a 15 V IGZO gate swing: 20.7 nJ per row, or 0.24 W at 1200 Hz.
+
+**Motion vectors (the D45 suggestion) do not cut drive.** When content moves, almost every subpixel takes a new value: a 2-pixel shift changes 24–81% of subpixels by more than 1 LSB in the two renders. An active-matrix panel must write each changed subpixel. D45's scroll store and motion vectors save link bits, not panel writes. Shifting rows inside the panel's analog IGZO hold was already rejected with 2D Kanvas (analog copies drift).
+
+**C. HWTD rate picking (D43).** The panel is written only when the GPU delivers a new frame, and holds it in between (XS1). So drive scales with the rendered frame rate, not with 1200 Hz:
+
+| Rendered frame rate | Typical content | Noise-like content |
+|---|---|---|
+| 240 fps | 0.13 W | 0.61 W |
+| 480 fps | 0.25 W | 1.21 W |
+| 720 fps | 0.38 W | 1.82 W |
+| 1200 fps | 0.63 W | 3.03 W |
+
+- Worst case is noise-like content at a true 1200 fps: no coherence (1.0) and no block skip, giving 3.03 W. HWTD holds the 3 W line by picking 1,189 Hz for that content, which is invisible.
+
+**Result.** Typical full-motion 16K@1200 SDR drive comes to about 0.6 W, and the worst case is held to 3.0 W. This answers C15's docked-only figure with a route. The panel's 1200 Hz maximum (V1) is unchanged.
+
+**One more flag (C17).** V1's 16K@1200 means an 86.8 ns line time. Driving a full-height column in that time is beyond today's IGZO, so route E or E′ is needed for 1200 Hz on this panel whatever its power. For Francis, with C15.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.
@@ -824,8 +870,9 @@ Every case is now under 1.3 W even at baseline, except 16K full-screen video on 
 12. D32 Gamut Fold changes V1's "MCY channels are discarded" on RGB displays. It needs Francis's OK.
 13. Block Max sideband (round 7 HDR path): GPU tiles, Druid and 2DKR would each write one 16-bit maximum per block alongside their planes. This is a cross-tile request.
 14. D38 masters live in the panel's NOR. That needs the panel maker (Sony/ASUS) to provide about 1 MB of NOR with 100k-cycle endurance.
-15. C15: V1 16K@1200 Hz full-screen refresh is 16–53 W of panel drive at realistic write energy (round 8 L). Dock-class only; for Francis.
+15. C15: V1 16K@1200 Hz full-screen drive (15360 × 9600, 16:10): 8.0 W SDR / 15.9 W both layers at 15 pJ (round 10). Round 12 route brings typical content to about 0.6 W and holds the worst case at 3.0 W. For Francis.
 16. C16: V1 FRC at 250 kHz cannot run continuously (≈ 330 W at 10% toggling); proposed FRC off for SDR (P4). For Francis.
+17. C17: 16K@1200 line time is 86.8 ns; full-height IGZO columns cannot settle in it. Route E (dual-ended split columns) or E′ (8 segments) needed. For Francis.
 
 ## 5. Files
 - `docs/v2/intel/eventide/tiles/display/SUMMARY.md` (start here)

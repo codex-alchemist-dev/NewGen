@@ -1,0 +1,9 @@
+3. BATTERY LIFE, gaming (hours). Druid power-cut in 2D menus and loading screens (residual 3.7 mW)
+   GPU 8 W (Cyberpunk Ultra 1080p ~58 fps): platform 17.5 W in play; menus 6.8 W cut vs 11.5 W awake
+      60 Wh: 4.2 h with power-cut, 3.8 h without (+10%)
+      75 Wh: 5.2 h with power-cut, 4.8 h without (+10%)
+      99 Wh: 6.9 h with power-cut, 6.3 h without (+10%)
+   GPU 15 W (Cyberpunk Ultra 1080p ~91 fps): platform 27.1 W in play; menus 7.9 W cut vs 16.8 W awake
+      60 Wh: 2.8 h with power-cut, 2.5 h without (+13%)
+      75 Wh: 3.5 h with power-cut, 3.1 h without (+13%)
+      99 Wh: 4.6 h with power-cut, 4.1 h without (+13%)

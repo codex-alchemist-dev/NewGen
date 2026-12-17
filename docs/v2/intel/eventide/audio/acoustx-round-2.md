@@ -21,7 +21,7 @@ V1 purpose kept: "AcoustX defines what acoustic propagation hardware must do —
 
 ## X10. Late pose (Acoustic Timewarp)
 
-`acxListenerSetPose` gains an optional timestamp and angular velocity: `acxListenerSetPoseEx(listener, pos, orient, timestampNs, angVel)`. The spec requires conformant implementations to apply the newest pose to the direct and first-order ear terms at the latest point before output. On Sonoral that brings head turns to 3.0 ms. V1 check: `acxListenerSetPose` from V1 keeps working; the Ex call adds fields.
+`acxListenerSetPose` gains an optional timestamp and angular velocity: `acxListenerSetPoseEx(listener, pos, orient, timestampNs, angVel)`. The spec requires conformant implementations to apply the newest pose to the direct and first-order ear terms at the latest point before output. On Sonoral, with Klangkerne's low-latency Hallraum profile, head turns reach the ear in 2.3 ms (3.2 ms default; round 3 corrects the earlier 3.0 ms). V1 check: `acxListenerSetPose` from V1 keeps working; the Ex call adds fields.
 
 ## X11. Tier-Invariant mode
 
@@ -77,8 +77,8 @@ Precedent: Khronos conformance test suites (Vulkan, OpenXR) define "conformant" 
 
 ## Open questions (round 2)
 
-- **Q5.** MPEG-H in the codec bridge: Francis's call, since it brings Sony's format onto an Intel × B&O tile.
-- **Q6.** The CTS tolerances above are proposed. Should the page quote them, or only say "AcoustX Conformant"?
+- **Q5. Answered (coordinator, Dec 17).** MPEG-H stays as a proposal citing the Sony 360 Reality Audio lineage; it is on Francis's list.
+- **Q6. Answered (coordinator, Dec 17).** Tolerances are documented here only; page placement is Francis's to plan.
 - **Q7.** Tier-Invariant mode pins rays to the Core 500 budget. Allow pinning to any tier's budget instead?
 
 ## Sources

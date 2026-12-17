@@ -31,7 +31,8 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 2. **Keypress at a 1,000 Hz scan is now about 0.14 ms**, with 2DKR speculative echo and Event Scan, or about 0.29 ms through the app. Used in Xe-sync (D25 line, XS10) and Refresh on Demand (R4). Round 12's 0.76 ms is superseded.
 3. **Efficiency:** round 13 brings 2DKR retained power to 0.26 mW, office work at 4K to 0.46 mW (13× under a Druid cut per frame) and a page load to 1.06 mJ (26×). The 0.10 Wh day from round 12 is kept and marked an upper bound.
 4. **Name option:** "speculative echo" stays as the technique name in these docs. "Instant echo" is listed as a page-facing name option for Francis.
-5. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
+5. **Quick Scan link modes (coordinator review):** XS3 now names the link mode for each resolution (PCIe 6.0/7.0 lane widths, iDP-Pack from D27, iDP-Light from D17, compression ratio) and lists where Quick Scan takes a longer scan (lossless-only 16K on PCIe, narrow Lane Ladder on battery, third-party panel maximum).
+6. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 
 ## Round 3 changes
 

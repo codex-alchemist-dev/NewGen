@@ -1,4 +1,4 @@
-# Media tiles V2 summary: BionzXR, IPU 8.2, MFX (rounds 1–7)
+# Media tiles V2 summary: BionzXR, IPU 8.2, MFX (rounds 1–8)
 
 Status: every V2 item here is **PROPOSED**. Nothing is decided until Francis rules. This is a one-sheet for the morning. Detail lives in each tile's folder (`bionzxr/`, `ipu/`, `mfx/`).
 
@@ -20,6 +20,7 @@ HWTD scheduling and True Tile Power-Cut are V1 givens and are not counted as V2 
 | BionzXR VRV latency, 1080p120 | VRV2 <6 ms, VRV1 <8 ms | ≤2 ms / ≤3 ms, frame-sliced (BX-2); one 64-row band, about 0.18 ms, in the Transport profile (XP-2) | V1 CHANGE, tighter |
 | BionzXR sustained | 18 W peak, >30 s burst | 4.5 W at 8K60 (BX-6) | Addition |
 | BionzXR 1080p30 call encode | none | 143 → **31 mW** (one core at 0.25 V, call preset) | Addition, no V1 change |
+| Call path, IPU + BionzXR, 1080p30 | none | 180 → **19.8 mW** at 0.25 V, 14.1 mW at 0.20 V (Vmin ISP, call-mode stages, LPNPU segmentation, ROI encode; round 8) | Addition, no V1 change |
 | BionzXR quality per bit | "World-First" AV2 | −22.8% PSNR / −27.2% VMAF BD-rate vs AV1 (BX-7) | Addition |
 | IPU on-die memory | 256 MB SRAM + 1 GB eSRAM (≈151 mm² at 06E density, tile is 30 mm²) | 27 MB stripe working set; models in ZAM (IP-5, IP-7) | V1 CHANGE, area |
 | IPU raw ingest | USB 3.2 tunnel, 20 Gbps (6.2 fps at 201 MP) | TB5 PCIe tunnel, 19.9 fps (IP-3); fibre dock 30 fps at 96.5 Gbps (IP-8) | V1 CHANGE + addition |
@@ -87,6 +88,7 @@ HWTD scheduling and True Tile Power-Cut are V1 givens and are not counted as V2 
 - 0.45 V at BionzXR's peak; equal capacitance on 06E and 14A-E (M3); reference reads at 2× frame (M4); Kache 0.4 pJ/bit.
 - The FOveros 2.0 ledger serialiser unit (read as pJ per coordinator ruling; ledger author to confirm).
 - Warm-standby TEC power.
+- Round 8: ROI share 25%, background block cost 20%, call-mode ISP 180 pJ/px, segmentation 50 MMAC per frame. Ledger camera module 300 mW vs the sourced OV02C 82.2 mW (mode unstated).
 
 ## 7. Round 7 self-audit (Dec 17)
 
@@ -97,6 +99,6 @@ HWTD scheduling and True Tile Power-Cut are V1 givens and are not counted as V2 
 - **Rounding:** BX-3 is 2.26 nJ/px, shown as 2.3 in ledgers. BX-6's 4.5 W uses 2.26.
 
 ## 8. Records
-- PRs into v2-docs: 506, 509, 512, 514, 515, 516, 593, 609, 639, 648 (summary), and the round 7 audit.
+- PRs into v2-docs: 506, 509, 512, 514, 515, 516, 593, 609, 639, 648 (summary), 659 (round 7 audit), and round 8.
 - IP-4 to IP-7 were lost from `ipu/README.md` in the round 2 merge. They were restored unchanged from round 1 with this summary.
 - Withdrawn by coordinator ruling: BionzXR "World-First" AV2 and ProRes "First Non-Apple" as conflicts (product claims for concept hardware).

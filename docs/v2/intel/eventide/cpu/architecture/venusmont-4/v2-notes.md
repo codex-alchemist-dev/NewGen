@@ -536,7 +536,7 @@ Cost note on every item: Francis's rule is no serious performance cost (contenti
 
 ### C. Multithreading (the niche is scale across the 288 cores)
 - **C1. Cluster hardware task queue and work-stealing unit.** Scales the scheduling principle to the cluster without a software scheduler. Lineage: Carbon (Kumar et al., ISCA 2007). Cost: queue area; HWTD interaction to define.
-- **C2. Barrel-interleaved cluster mode.** A 9-core cluster can switch to interleaved threads per core for throughput-class work. Lineage: Tera MTA; Sun Niagara. Cost: single-thread IPC drops in this mode, so it is a mode, not a default.
+- **C2. Barrel-interleaved cluster mode. DECLINED (Francis, Dec 17 12:24 PH).** Francis's SMT rule: only the DP core gets SMT, because DP has the specific technology that removes SMT's disadvantages. The other cores do not SMT, as in Arrow Lake and Nova Lake. A barrel-interleaved mode puts multiple threads on one core, so it falls under the same rule and is not proposed for SPE. A 9-core cluster can switch to interleaved threads per core for throughput-class work. Lineage: Tera MTA; Sun Niagara. Cost: single-thread IPC drops in this mode, so it is a mode, not a default.
 - **C3. Cluster-local transactional memory.** Limited to lines inside one cluster. Note: Intel removed TSX, so this needs Francis's explicit call. Cost: removed-feature risk.
 
 ### D. Inventive (new)

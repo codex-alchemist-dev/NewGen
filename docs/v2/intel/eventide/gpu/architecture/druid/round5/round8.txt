@@ -1,0 +1,8 @@
+Cyberpunk 2077 Ultra 1080p, 22 W, XeSS Quality, Xe-MFG x4 extrapolation
+  generation time counted before the real frame (round 7 basis): 14.6 ms -> 12.4 ms with band racing
+  XeLL just-in-time start: generation finishes before the input is sampled: 10.7 ms -> 8.5 ms with band racing
+
+Esports (Valorant / CS2 class), 1080p, latency-optimal mode, 22 W
+  GPU 1.00 ms: 3.61 ms (Quick Scan, whole-frame present) -> 2.75 ms band-raced; fps ceiling 500
+  GPU 1.75 ms: 4.36 ms (Quick Scan, whole-frame present) -> 3.17 ms band-raced; fps ceiling 500
+  GPU 2.50 ms: 5.11 ms (Quick Scan, whole-frame present) -> 3.58 ms band-raced; fps ceiling 400

@@ -190,6 +190,25 @@ The ratings are set by the clamps upstream of the cores, so a core never sees mo
 
 **How the ladder fits together.** The 48 V input is brought down to the intermediate rail, which the clamps hold at 1.4 V soft and 2.0 V hard. The per-island regulators step that down to each core rail. The 04A normal range, 0.25–0.5 V, contains the Vmin ladder (0.25, 0.30, 0.35 V) and the back-gate-compensated range above it. The 0.7 V emergency ceiling is an HWTD action, and the 1.0 V fused maximum is hardware, not software.
 
+## Current rating ladder (Francis, Dec 17 2026, card; 04A cores)
+
+| Quantity | Value | Basis |
+|---|---|---|
+| Minimum current step | 1 µA | Precision Power current slices, about 1% of an island's draw at the bottom of the range |
+| Operating peak per core | about 60 A | Solar Eclipse burst at 0.5 V plus spike headroom |
+| Fault survival per core rail | 220 A | Short clamped; the island disconnects |
+
+**Two HWTD levers.**
+
+1. *Delivery side.* HWTD slides the intermediate rail between about 1.0 V and 1.4 V to minimise delivery loss. A higher rail carries fewer amps; a lower rail gives better light-load conversion.
+2. *Core side.* HWTD chooses wide-and-slow (many cores at low voltage) or narrow-and-fast (few cores at higher voltage) for the same watts.
+
+A core's current at a given voltage and clock is set by its logic. HWTD does not set current independently of voltage and clock; it chooses among operating points that the logic already allows.
+
+**FOveros docked tiles.** A docked tile at 0 W means its power switch is open: no voltage, no current, nanoamp leakage only. No change to FOveros.
+
+**Open.** The 60 A operating peak and 220 A fault figure are derived from the Solar Eclipse burst and the clamp design, not measured. The 1 µA step is a current-slice figure; whether a regulator holds it at light load is not characterised.
+
 **Conversion and protection (coordinator follow-up, same approval).**
 
 1. **First conversion stage, 48 V to the 1.4 V intermediate rail.** Placed on the board or at the package edge, upstream of the per-island regulators. This follows the 48 V-to-point-of-load converter precedent. The per-island regulators are downstream of it.

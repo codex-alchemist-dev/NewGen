@@ -3,8 +3,8 @@
 <div class="row r2" style="margin-top:40px;gap:48px;align-items:flex-start;">
 <div class="col" style="width:380px;gap:8px;"><p class="mid">2.4<span class="unit"> Tbps</span></p><p style="font-size:28px;font-weight:600;">Light Dock, each way</p><p style="font-size:24px;">Sealed fibre to the dock, 12 wavelengths</p></div>
 <div class="col" style="width:380px;gap:8px;"><p class="mid">12.8×</p><p style="font-size:28px;font-weight:600;">External GPU bandwidth</p><p style="font-size:24px;">PCIe 6.0 ×16 over Light Dock vs V1’s “80+ Gbps”</p></div>
-<div class="col" style="width:380px;gap:8px;"><p class="mid">48<span class="unit"> GB/s</span></p><p style="font-size:28px;font-weight:600;">Striped NVMe</p><p style="font-size:24px;">Both V1 PCIe 6.0 ×4 slots, VMD RAID-0</p></div>
-<div class="col" style="width:380px;gap:8px;"><p class="mid">≈50<span class="unit"> mW</span></p><p style="font-size:28px;font-weight:600;">Tile idle</p><p style="font-size:24px;">Nothing plugged in, all Port Cores gated by HWTD</p></div>
+<div class="col" style="width:380px;gap:8px;"><p class="mid">48<span class="unit"> GB/s</span></p><p style="font-size:28px;font-weight:600;">NVMe reads</p><p style="font-size:24px;">Both PCIe 6.0 ×4 slots, Mirror-Read: survives a drive failure</p></div>
+<div class="col" style="width:380px;gap:8px;"><p class="mid">≈1.6<span class="unit"> mW</span></p><p style="font-size:28px;font-weight:600;">Tile idle</p><p style="font-size:24px;">Nothing plugged in, every Port Core power-cut</p></div>
 </div>
 <div class="r3" style="margin-top:80px;"><p style="font-size:32px;width:1500px;">Tile bandwidth per direction: <b>1.16 Tbps</b> on copper (4 TB6 + 2 PCIe 6.0 ×4 + 10GbE), <b>3.56 Tbps</b> with Light Dock. New area for all of V2: ≈2.75 mm², about 5% of the tile.</p></div>
 <p class="foot" style="color:#3D2A08;">Figures from io_v2_figures.py (CALC) and engineering estimates; all proposed.</p>

@@ -1,0 +1,14 @@
+<section id="dockstates" class="dark">
+<p class="eyebrow r1">IO-P · Light Dock states</p>
+<h2 class="r1">Connected but quiet costs 0.11 W, or 2 mW when dark</h2>
+<div class="row r2" style="margin-top:56px;gap:32px;">
+<div class="card" style="width:532px;"><p class="tag">L-Active</p><p class="mid">2.0–3.1<span class="unit"> W</span></p><p class="body-d">Full 2.4 Tbps each way. Wavelengths light up with demand.</p></div>
+<div class="card" style="width:532px;border-color:#3AA0FF;"><p class="tag">L-Idle · after ≈1 ms quiet</p><p class="mid">0.11<span class="unit"> W</span></p><p class="body-d">One wavelength up for control, time and keys. First byte in <b>≤0.1 µs</b> (80 ns burst preamble).</p></div>
+<div class="card" style="width:532px;"><p class="tag">L-Dark · after ≈100 ms</p><p class="mid">≈2<span class="unit"> mW</span></p><p class="body-d">Every wavelength parked; rings hold their tuning with no heater. First byte in <b>≤2 µs</b>.</p></div>
+</div>
+<div class="row r3" style="margin-top:48px;gap:40px;">
+<div class="card" style="width:800px;"><p class="tag">Based on</p><p class="body-d">Coherent burst-mode receivers lock on 52–80 ns preambles (Photonics 12:68, 2025). Decided FOveros 2.0 athermal rings with NV trim.</p></div>
+<div class="card" style="width:820px;"><p class="tag">Must come true</p><p class="body-d">Drivers and receivers power up in ≤2 µs; the pilot-tone receiver locks within the preamble.</p></div>
+</div>
+<aside>Timers are HWTD policy, proposed.</aside>
+</section>

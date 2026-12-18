@@ -27,3 +27,5 @@ Work did not stop on any of these. Each has a proposed default that the design a
 | Q7 | Service-replaceable I/O tile (your Dec 16 repairability route): how is it swapped? | Left open; no design yet. |
 | Q8 | Echo Lane: is "secure fields never echo + PSM lane-kill bit" enough, or should echo be opt-in per app? | Default on, secure fields excluded. |
 | Q9 | Light Dock fast-mode receive (release before tag check) as an option? | Strict mode only. |
+| Q10 | Default stripe: Mirror-Read (48 GB/s reads, 24 GB/s writes, survives a drive failure) or RAID-0 (48 GB/s both ways, no redundancy)? | Mirror-Read (ROUND-2 §4). |
+| Q11 | Core i500: gate the DP core per keypress (≈24 µs, ≈0.3 mW while typing) or hold it clock-gated (≈9 µs, ≈20 mW)? | Gate per key; Typing Hold as an HWTD choice (ROUND-2 §5). |

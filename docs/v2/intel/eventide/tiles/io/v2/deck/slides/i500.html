@@ -1,0 +1,15 @@
+<section id="i500" class="dark">
+<p class="eyebrow r1">IO-R · Core i500 keypress and the Input Core</p>
+<h2 class="r1">i500: 12× faster than the OS path, ≈20 µJ a key</h2>
+<div class="col r2" style="margin-top:48px;gap:26px;width:1664px;">
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:560px;">Conventional OS input stack</p><div class="bartrack" style="width:800px;"><div class="bar g" style="width:800px;background:#7F93B0;"></div></div><p class="lbl num">≈300 µs</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:560px;">DP core gated, woken per key</p><div class="bartrack" style="width:800px;"><div class="bar g" style="width:64px;background:#3AA0FF;"></div></div><p class="lbl num">≈24 µs · ≈20 µJ</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:560px;">DP core held (Typing Hold)</p><div class="bartrack" style="width:800px;"><div class="bar g" style="width:24px;background:#F2A93B;"></div></div><p class="lbl num">≈9 µs · +20 mW</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:560px;">LPE core, LP Island families</p><div class="bartrack" style="width:800px;"><div class="bar g" style="width:51px;background:#A9BCD6;"></div></div><p class="lbl num">9–19 µs · ≈2 µJ</p></div>
+</div>
+<div class="row r3" style="margin-top:48px;gap:40px;">
+<div class="card" style="width:800px;"><p class="tag">Input Core (new Port Core)</p><p class="body-d">Owns I3C/SPI input, debounce, repeat, the Echo Lane record and the ring write, and fires the CPU interrupt in the same step. I/O share ≤0.5 µs.</p></div>
+<div class="card" style="width:820px;"><p class="tag">Default</p><p class="body-d">Gate per key: ≈0.3 mW at 15 keys/s, against ≈20 mW to hold. HWTD may hold for games that need 9 µs.</p></div>
+</div>
+<aside>The OS-stack figure is the 0.3 ms that 2D Kanvas round 12 uses; V1 states no i500 keypress figure. Energies are estimates: 15 µs restore plus 5 µs handler at ≈1 W.</aside>
+</section>

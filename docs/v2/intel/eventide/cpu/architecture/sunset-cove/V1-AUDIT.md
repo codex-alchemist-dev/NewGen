@@ -200,7 +200,7 @@ Status key: **Carried** = V2 keeps it as V1 (now written into v2-notes.md if it 
 5. **i500 thread counts** (row 38): every I-series SKU changes under 4T.
 6. **No V2 gen-on-gen figures** (row 35).
 7. **V1 conflicts** in Section 7 (Data Path vs Dense Performance, "10W", node string, L0 label, 5.2 GHz vs SKU turbo, AMX ownership, Balanced AFFINITY row).
-8. **Status of the Dec 17 "Yes, approve all" list.** Francis's Dec 18 message rejects all proposals for now. That list was approved by his own card, so it is unclear whether it counts as his decision or as rejected proposals. The notes leave it in place, marked as held, until the coordinator rules.
+8. **Status of the Dec 17 "Yes, approve all" list.** Settled: it stands (Francis, Dec 18 12:35 UTC: "Anything I, Francis, decided on or locked, still stands.").
 
 ## Appendix A. Full rendered text of the V1 core page (verbatim, `Intel/Eventide/CPU/SunsetCove/index.html`)
 

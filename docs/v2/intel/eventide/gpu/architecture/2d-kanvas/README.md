@@ -38,7 +38,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-20.md](round-20.md) | Round 20: review challenges (fair video credit vs Druid on a Display plane, panel scroll owned by 2DKR with subpixel text and partial redraw, external ratio on one basis) |
 | [round-21.md](round-21.md) | Round 21: video system figure (2DKR floor 0.06 mW, shared-path split, damage-aware video; ~1.1× under HWTD policy, 6.6× whole path), scroll per frame at 120/240/1,000 Hz, typing while scrolling, one basis for 4.8×/4.9× |
 | [round-22.md](round-22.md) | Round 22: every figure redone per family (family facts re-checked in round 23) (Atom: LPDDR6X, no ZAM, no Kache; Core i500: DDR6, no LP Island) |
-| [round-23.md](round-23.md) | Round 23: family pages win over the generated SKU pages; Kache 4 GB except Atom, figures per panel class, Kanvas Cores per family |
+| [round-23.md](round-23.md) | Round 23: family pages win over the generated SKU pages; Kache per the canonical V2 table (2–16 GB, none on Atom), figures per panel class, Kanvas Cores per family |
 | [V2-REPORT-R2.md](V2-REPORT-R2.md) | **Current V2 report (revision 2, per family).** Replaces V2-REPORT.md, rejected by Francis Dec 18 |
 | [V2-REPORT.md](V2-REPORT.md) | **The complete V2 report** (Dec 18): architecture, power, latency, cross-tile status, proposed defaults, morning list |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |

@@ -14,12 +14,12 @@ V2 headlines, identity lines and taglines are Francis's to set; this report prop
 | Family | Main memory | Kache Kore | LP Island | Kanvas Cores (proposed) |
 |---|---|---|---|---|
 | **Atom 500 / Atom Ultra 500** (phones) | **LPDDR6X, no ZAM** | **None** | Yes (8 MB LP Island L3, 06E) | 1 |
-| **Core 500** (fanless) | ZAM | 4 GB (hub) | Yes (LP Island only) | 2 |
-| **Core i500** | **DDR6, no ZAM** | 4 GB (hub) | **No** (no NPU) | 2 |
-| **Core Ultra 500** | ZAM (+ optional DDR6) | 4 GB (hub) | Yes | 4 |
-| **Xeon 500** | ZAM (+ DDR6) | 4 GB | Yes | 16 |
+| **Core 500** (fanless) | ZAM | 2–12 GB | Yes (LP Island only) | 2 |
+| **Core i500** | **DDR6, no ZAM** | 4–12 GB | **No** (no NPU) | 2 |
+| **Core Ultra 500** | ZAM (+ optional DDR6) | 8–12 GB | Yes | 4 |
+| **Xeon 500** | ZAM (+ DDR6) | 12 GB (X7) / 16 GB (X9) | Yes | 16 |
 
-- Kache size is on no family page; the hub and CPU pages describe one 4 GB Kache Kore and name Atom as the family without it. 2DKR needs ≤ 1.25 GB, so the size doesn't move a figure.
+- Kache sizes are the canonical V2 table (Kache Kore README, Francis's Dec 17 card: min(4 × V1, 12 GB), X9 16 GB); Atom and Atom Ultra have none. 4 GB was V1's figure. 2DKR needs ≤ 1.25 GB and the smallest Kache is 2 GB, so no figure moves.
 - Display: no family page sets a per-family maximum; the Display tile gives iDP 1.0 up to 16K @ 1,200 Hz and six displays. Figures below are **per panel class** (phone 120 Hz, 5K240, 8K480, 16K1200). A family with fewer cores drives the big classes on damage, planes and scroll.
 - Memory energy: Kache 0.4, ZAM 1.8, LPDDR6X 3.5, DDR6 10 pJ/bit (assumptions; LPDDR ≈ ⅓ of DDR5 power per Micron).
 
@@ -101,7 +101,7 @@ V2 headlines, identity lines and taglines are Francis's to set; this report prop
 ### 4.12 Node, retention, memory, per family
 - **Node:** 14A-E as V1 places it. Q5 (move to 06E or split) applies only to families with an LP Island.
 - **Retention:** on LP-Island families the retained part sits on the 06E rail: 0.26 mW (round 13); round 21's 0.06 mW option (shared 06E always-on regulator) stays proposed. **Core i500 (no LP Island, new, proposed):** 2DKR parks its few KB of state in Kache at cut; a PSM-style HVT keeper on 14A-E holds the wake comparator (~0.03 mW); always-on ~0.05 mW; cold wake up to ~17 µs.
-- **Memory:** Kache residency (X6) for the worst read set: 125 MB at 5K, 281 MB at 8K, 1.25 GB at 16K, inside the 4 GB Kache. **Atom:** everything not in the LP-L3 partition is compressed in LPDDR6X.
+- **Memory:** Kache residency (X6) for the worst read set: 125 MB at 5K, 281 MB at 8K, 1.25 GB at 16K, inside every Kache size (2 GB smallest). **Atom:** everything not in the LP-L3 partition is compressed in LPDDR6X.
 
 ## 5. Power and energy
 
@@ -224,7 +224,7 @@ Event Scan (Display D25) needs a hot-standby panel (D14). Speculative echo: 0 wr
 - **Core i500 has no ZAM and no LP Island** (family page, settled by Francis); DDR6 plus Kache. Its retention moved to Kache parking.
 - **Generated SKU pages are not a source** (Francis): per-family Kache sizes and display maxima taken from them are withdrawn (round 23).
 - **Output targets** are panel classes (phone, 5K240, 8K480, 16K1200), not per-family maxima; the 4K 1,000 Hz figures apply only to 1,200 Hz panels.
-- **Worst case** is now quoted per panel class; the old 0.85 W (16,384 × 9,600, 1 GB Kache) is replaced by the 16K1200 panel's 0.59 W (15,360 × 9,600, 4 GB Kache).
+- **Worst case** is now quoted per panel class; the old 0.85 W (16,384 × 9,600, 1 GB Kache) is replaced by the 16K1200 panel's 0.59 W (15,360 × 9,600, 16 GB Kache on X9).
 - Earlier corrections stand: round 6's 0.9 mW scroll was strip-only; ratios are labelled; 9.7 fJ/bit is the FOveros 2.0 hop; panel drive per Display PR 643; awake-Druid baselines removed.
 
 ## 12. File index

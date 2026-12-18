@@ -158,7 +158,7 @@ sec('memory',f'''<p class="eyebrow">MX-24 · Where references live</p>
 <div class="col" style="width:700px"><table>
 <tr><th>Family</th><th>Memory (V1)</th><th>References</th></tr>
 <tr><td>Core 500, Ultra, Xeon</td><td>ZAM + Kache</td><td>Kache, compressed (M4)</td></tr>
-<tr><td>Core i500</td><td>DDR6, no ZAM; Kache in front</td><td>Kache, compressed (M4)</td></tr>
+<tr><td>Core i500</td><td>Conventional DDR6, no ZAM; Kache Kore</td><td>Kache, compressed (M4)</td></tr>
 <tr><td>Atom, Atom Ultra</td><td>LPDDR6X; no ZAM, no Kache</td><td>On the tile at 1080p (MX-24)</td></tr>
 </table></div>
 <div class="col" style="flex:1"><h3>Reference reads, 4K60 / 1080p30</h3>{bars([('ZAM, 4K60',28.8,'v1','28.8 mW'),('Kache + comp., 4K60',5.8,'','5.8 mW'),('LPDDR6X raw, 4K60',72,'v1','72 mW'),('LPDDR6X + comp., 4K60',43.2,'v1','43.2 mW'),('Atom on-tile, 1080p',0.4,'','0 mW')],75)}
@@ -218,7 +218,7 @@ sec('conflicts','''<p class="eyebrow">V1 conflicts · defaults taken (proposed)<
 <tr><th>Conflict</th><th>Default</th></tr>
 <tr><td>“Intel 14A-E · LP Island”</td><td>Resolved by the 06E move</td></tr>
 <tr><td>Header “8K @ 60fps” vs table 8K120</td><td>8K120 AV1/AV2, 8K60 H.265/VVC</td></tr>
-<tr><td>SKU “~35% lower power than BionzXR” vs page “parity”</td><td>On 06E MFX is −57% at the same row: the SKU line holds</td></tr>
+<tr><td>Generated SKU line “~35% lower than BionzXR” vs page “parity”</td><td>Page basis wins (35% vs PTL); 06E MFX is also −57% vs V1’s BionzXR decode figure</td></tr>
 <tr><td>“Typical Power 0.8–1.2W (streaming)”</td><td>Stated as 8K (0.10–0.50 W) and 4K (5–23 mW)</td></tr>
 <tr><td>“Integration: Lunar Lake, Panther Lake”</td><td>Read as lineage; “Eventide, every family”</td></tr>
 <tr><td>HDR “via BionzXR tone-mapping” wakes BionzXR</td><td>Flag only; V1 kept</td></tr>

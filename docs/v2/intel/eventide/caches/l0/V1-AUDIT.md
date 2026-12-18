@@ -124,7 +124,7 @@ Model (`scripts/eventide-sku-model.js`):
 
 | # | V1 item | V2 status before this audit | Action |
 |---|---|---|---|
-| G1 | **Data L0** on SKU pages: UHP "64 KB data", DP "80 KB data" | Missing. V2 treats L0 as instruction-only. Francis's Dec 16 sizes name the instruction side only. | **Open question for Francis via coordinator.** CPU pages never mention a data L0; family-page rule says CPU/family pages win over SKU pages, which points to instruction-only. Not decided here. |
+| G1 | **Data L0** on SKU pages: UHP "64 KB data", DP "80 KB data" | Missing. V2 treated L0 as instruction-only. | **Carried as V1** (coordinator, Dec 18): CPU and family pages are silent, so the family-wins rule does not apply. README sizes now read 96+64 KB (UHP) and 128+80 KB (DP). |
 | G2 | Name "L0 extra-LLC" (hub: "L0 extra-LL cache") | Used only in V1 quotes, not as the V2 product name | Written in README as the product name |
 | G3 | Sunset Cove "DUAL-THREAD AWARE", "128KB L0 feeds both threads simultaneously" | Missing | Written in README |
 | G4 | µOP cache / loop stream detector on all three L0 cores (thermal relief on UHP, power savings on UHE, dual-thread aware on DP) | Mentioned, not per core | Written per core in README |
@@ -142,3 +142,10 @@ Model (`scripts/eventide-sku-model.js`):
 | G16 | 6 LPE-only Atom SKUs (A3-533U to A3-538VXL) print "L0 (UHE, per core) 48 KB instruction buffer" while their own pages say "UHE Cores … Not present" and total L0 0 KB | Generator bug | Logged for the SKU rebuild |
 | G17 | README said L0 lines "also live in L1" | Conflicts with V1 placement (L0 is behind L1) | Corrected to L2 in README |
 | G18 | UHE ABB, <0.2 W gate-off, sub-ns clock gating, per-cluster DVFS | Not tied to L0 in V2 | Written in README as the circuit base of the UHE L0 |
+
+## For Francis
+
+Logged for him; nothing here is decided.
+
+- **V1 self-conflicts:** G8 ("unique to the UHP tier" vs DP and UHE L0s), G9 ("second-level instruction buffer" vs "First-level instruction buffer"), G10 ("four-tier cache hierarchy" vs bLLC "fourth tier").
+- **SKU generator bugs:** G15 (SKU L0 totals leave out the data L0 and count SPE as 24/9 KB per core), G16 (6 LPE-only Atom SKUs print a UHE 48 KB L0 although UHE is "Not present").

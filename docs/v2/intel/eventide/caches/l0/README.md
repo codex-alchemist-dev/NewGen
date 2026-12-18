@@ -39,7 +39,7 @@ Every V1 L0 and front-end technology is written in here. Where V2 supersedes one
 | "12 MB Compute Tile shared L3" (L0 miss path) | UHP, DP | **Superseded:** 24 MB per compute tile (CACHES.md D3) |
 | "0.35V minimum operating" (04A) | UHP, DP | **Superseded:** Vmin Ladder on the locked nodes |
 | "L0 cache 24 KB / core shared" | SPE Venusmont | **Superseded:** no L0 (decision D1) |
-| "96 KB instruction + 64 KB data", "128 KB instruction + 80 KB data" (SKU pages only) | UHP, DP | **Open:** data L0 not on any CPU or family page; question sent to the coordinator |
+| "96 KB instruction + 64 KB data", "128 KB instruction + 80 KB data" (SKU pages only) | UHP, DP | Kept as V1: 64 KB data L0 on UHP, 80 KB data L0 on DP. CPU and family pages are silent, so there is no conflict and the SKU figure carries (coordinator, Dec 18) |
 
 ## Where the L0 sits
 
@@ -49,9 +49,9 @@ The L0 is the instruction-side tier between L1 and the private L2 on the cores t
 
 | Core | Node | L0 | Notes |
 |---|---|---|---|
-| Solar Eclipse (UHP) | Intel 04A | 96 KB, private | Between L1 (256 KB) and L2 (4 MB) |
-| Sunset Cove (DP) | Intel 04A | 128 KB, private | Largest L0 in the lineup; serves two threads |
-| Lunar Eclipse (UHE) | Intel 06E | 48 KB, private | V1 size kept |
+| Solar Eclipse (UHP) | Intel 04A | 96 KB instruction + 64 KB data, private | Between L1 (256 KB) and L2 (4 MB) |
+| Sunset Cove (DP) | Intel 04A | 128 KB instruction + 80 KB data, private | Largest L0 in the lineup; serves two threads |
+| Lunar Eclipse (UHE) | Intel 06E | 48 KB instruction buffer, private | V1 size kept |
 | Venusmont (SPE) | Intel 04A | none | Decided: no L0 |
 | Darkmont (LPE) | Intel 06E | none | No L0 in V1 or V2 |
 

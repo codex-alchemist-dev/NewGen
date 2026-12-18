@@ -19,7 +19,7 @@ Deck (edition 2): https://claude.ai/artifact/3Nd4u2qrjux6kUZsWB5F5U
 
 Every ZAM SKU page says "2× dual-channel ZAM controllers, 2–3 TB/s each" and "+ inline ECC".
 
-V1 gives the reason Atom has no ZAM, word for word: "with no Kache Kore bLLC to mask ZAM's higher raw latency, on-package Z-Angle Memory loses its usual advantage at phone scale, so this line runs conventional LPDDR6X directly instead."
+V1 states the reason Atom has no ZAM: "with no Kache Kore bLLC to mask ZAM's higher raw latency, on-package Z-Angle Memory loses its usual advantage at phone scale, so this line runs conventional LPDDR6X directly instead."
 
 ### 0.2 Result of the audit
 - **Atom, Atom Ultra and Core i500:** no figure in this report, in rounds 1–11 or in the rejected edition assumed ZAM on these families. Every ZAM figure covers **Core 500, Core Ultra 500 and Xeon 500 only**. Nothing in this report applies to LPDDR6X or to DDR6-only parts.
@@ -31,7 +31,7 @@ V1 gives the reason Atom has no ZAM, word for word: "with no Kache Kore bLLC to 
 - **One ladder ambiguity, defaulted:** the decided ladder (targets.md) reads "X9 8, X7/U9/I9 6, mid 4, C/low-U 2, Atom LPDDR". Core i500 has no ZAM in V1, so **"I9" is read as the Core Ultra 9 rung (U9)**. Default (proposed).
 - **Resolved V1 conflict:** Kache latency per family is in the SKU pages: 12 ns on Core 500, 9 ns on Core i500, Core Ultra and Xeon. The ZAM tile page's "~8 ns" is the outlier.
 
-## 1. Identity (V1, kept word for word)
+## 1. V1 source wording (reference only; V2 headlines are Dom-tron's to set)
 - "Eventide breaks from convention — the base configuration uses no DDR memory at all."
 - "ZAM is bandwidth-optimised, not latency-optimised — raw access latency is approximately 40% higher than GDDR7."
 - "for AI inference, GPU texture streaming, and large working-set workloads, bandwidth is the bottleneck, not latency."
@@ -39,7 +39,6 @@ V1 gives the reason Atom has no ZAM, word for word: "with no Kache Kore bLLC to 
 - Atom SKU pages: "with no Kache Kore bLLC to mask ZAM's higher raw latency, on-package Z-Angle Memory loses its usual advantage at phone scale". ZAM depends on Kache; no Kache, no ZAM.
 - Badges: "5–6 TB/s Total Bandwidth", "Up to 2 TB Unified", "Intel 14A-E Controller", "−75% Power vs GDDR7".
 
-The tile's point is unchanged in V2: one unified, bandwidth-first pool on the package. HWTD schedules it and cuts its power.
 
 ## 2. Decided V2 baseline (not re-decided here)
 - **Stacks and bandwidth:** 8 stacks on X9 at ~42 TB/s (5.25 TB/s per stack); 256 GB per stack, 2 TB on X9. Ladder (targets.md): X9 8, X7/U9 6, mid 4, C/low-U 2; Atom stays LPDDR6X. Other SKUs keep their V1 capacities across their stacks.
@@ -227,7 +226,7 @@ V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, s
 ## 7. Defaults taken (proposed; Francis can overturn any)
 | Question | Default |
 |---|---|
-| Energy figure on the page | **0.16 pJ/bit all-in** as the headline pitch. 0.57 is the rated floor |
+| Energy figure | 0.16 pJ/bit all-in; 0.57 rated floor. Headline wording is Dom-tron's |
 | Idle basis | Split figure (refresh by temperature plus a floor). Stretch floor 0.81 mW per stack |
 | Row-hammer | Hammer Shield, T = 512 |
 | Two-Rung Base Die area (≈1.3% of the base die) | Adopt. It buys about 2× energy at 0% performance |

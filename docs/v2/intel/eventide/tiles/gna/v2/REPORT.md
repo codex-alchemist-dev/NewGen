@@ -4,7 +4,7 @@ Slide deck: https://claude.ai/artifact/WupkyxhiefYt9VvrS4miGo (source in deck/).
 
 Status: Dec 18 2026, own thread. Every V2 item is **PROPOSED**; nothing is Kept or locked until Francis decides. The combined-thread work (`../README.md`, `../ROUND2.md`, `../ROUND3.md`, `../REPORT.md`, rejected as a pitch) was used as material and is not regressed: every figure it reached is carried here or superseded with a reason. Figures come from `budget.py` (run it; it self-checks). Sources: `SOURCES.md`. V1 quotes: `V1-FRAMING.md`.
 
-## 1. What GNA is (V1, kept word for word)
+## 1. V1 reference (headlines and wording are Francis's to reorient for V2)
 
 "The Engine That Never Sleeps." "GNA 5.0 is the ultra-low-power Gaussian and neural inference co-processor dedicated to continuous audio and speech workloads." "The intelligence backbone of the Klangkerne audio stack—always-on, always-listening, always-aware." 45 mW max active, <1 mW idle, INT8 and BF16, GMM plus 1D and 2D convolution, OpenVINO 5.0 GNA plugin.
 
@@ -21,7 +21,7 @@ GNA 5.0 V2 listens for **under 30 µW** in a quiet room, more than 30× under V1
 
 | Item | V1 | V2 (proposed) |
 |---|---|---|
-| Identity | "The Engine That Never Sleeps" | Kept |
+| Headline | "The Engine That Never Sleeps" | Francis leads the V2 headline; no proposal here |
 | Node, placement | 14A-E; tile page says "Klangkerne tile (direct coupling on uncore)", hub says "Direct hardware path to Klangkerne" | Own 14A-E tile, direct path to Klangkerne (default, §7) |
 | Precision | INT8, BF16 | Kept; INT4 and INT2 added for resident models |
 | Operations | GMM, 1D conv, 2D conv | Kept; GMM gets a V2 job as the voice gate (T3) |

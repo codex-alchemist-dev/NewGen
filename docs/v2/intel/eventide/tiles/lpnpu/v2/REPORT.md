@@ -36,7 +36,7 @@ The LPNPU keeps 88 TOPS at under 1.4 W and its three roles. V2 makes "never slee
 | SONAR | ~3 m, <100 ms, Doppler, "Zero imaging" | Kept; adds approach and leave direction and a people count (N10) |
 | Combined | "344 TOPS Combined" | Kept |
 
-Family sizes (V1 SKU pages, unchanged): 88 TOPS on Atom, Atom Ultra, Pro, Core 500 and Xeon; 20/24/28/32 TOPS on Core Ultra U3/U5/U7/U9. Core i500 is a V1 conflict left to Francis (§7 item 8), so no LPNPU is assumed there. Atom and Atom Ultra have no HNPU and no Kache, so roles 4 and 5 change there (§7 item 9).
+Family sizes (V1 SKU pages, unchanged): 88 TOPS on Atom, Atom Ultra, Pro, Core 500 and Xeon; 20/24/28/32 TOPS on Core Ultra U3/U5/U7/U9. Core i500 is a V1 conflict left to Francis (§7 item 8), so no LPNPU is assumed there. Atom and Atom Ultra have no HNPU, no Kache and no ZAM (LPDDR6X only), so roles 4 and 5 change there (§7 item 9).
 
 ## 4. Carried technologies (from the rejected pitch, re-checked, PROPOSED)
 
@@ -150,7 +150,7 @@ On a laptop's 0.5 W browsing floor, 1.7 µW is about 0.0003%.
 5. **HNPU page "~0.3–0.5 W continuous":** this is the level-1 escalation load; the tile idle stays "<0.3W" (V1).
 6. **IPU "LPNPU real-time scene classification, <40 ms inference":** kept as LPNPU work for the IPU. No vision block is added.
 8. **Core i500 (family audit, PR 723):** the family page says "No NPU — HNPU and LPNPU both disabled", but i500 SKU pages list "5 TOPS AI (NPU)" and "Wake on Voice (LPNPU-powered)". This is Francis's call. Nothing in this report assumes an LPNPU on i500.
-9. **Atom and Atom Ultra have no HNPU and no Kache.** There, role 4 (drafting for the HNPU) does not exist, and the assistant (role 5, N9) reads its weights from ZAM, not Kache. At ZAM rated 0.57 pJ/bit, the 2B ternary option costs about 0.58 mJ/token (~1.9 mW while talking), and the 1B INT4 option about 1.2 mJ/token (scaled from 0.86 mJ by 0.57/0.4). N2 (IGZO Warm Shelf) matters most here, because without Kache every other wake path goes to ZAM.
+9. **Atom and Atom Ultra have no HNPU, no Kache and no ZAM.** V1 SKU pages: "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line". There, role 4 (drafting for the HNPU) does not exist, and the assistant (role 5, N9) reads its weights from LPDDR6X. At an assumed ~3 pJ/bit for LPDDR6X, the 2B ternary option costs about 2.8 mJ/token (~9 mW while talking), and the 1B INT4 option about 6.5 mJ/token (~21 mW). Ternary matters even more here. N2 (IGZO Warm Shelf) also matters most on Atom, because without it every LPNPU wake would refill from LPDDR6X.
 10. **Rule checks:** HWTD gates every wake, core, shelf refill and model (AFFINITY is only an input to HWTD). There is no runtime derating and there are no spare cores. Nodes are untouched: N2 and N3 use only the decided 06E IGZO and buried bias layer.
 
 ## 8. What has to come true

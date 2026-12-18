@@ -11,7 +11,6 @@
 <div class="hrow"><p class="lbl small" style="width:200px;">+ LPNPU</p><div class="bartrack"><div class="bar g" style="width:31.9%;background:#3AA0FF;"></div></div><p class="val">31.9%</p></div></div></div>
 <div class="col" style="flex:1;">
 <div class="card"><p class="tag">How</p><p class="body-d">Directors search rhythms of 1–25 ms. The LPNPU searches to 50 ms and writes the forecast into HWTD’s prediction table.</p></div>
-<div class="card"><p class="tag">Cost</p><p class="body-d">~4.9 GOP/s for 20 threads, 15–78 µW, only while awake: ~100× the director’s predictor, so it lives here</p></div>
-<div class="card"><p class="tag">Pays in</p><p class="body-d">V1’s pre-staging of frequency, voltage and cache</p></div></div></div>
-<aside>Model on HWTD round-6 synthetic traces, same seed (sim/long_rhythm.py, per_thread.py). Gaming and compile unchanged; random office threads cannot be forecast. 1 ms ahead on the video thread: 74.6% to 84.0%. Placement EDP gap 2.6% to 2.5%.</aside>
+<div class="card"><p class="tag">Cost</p><p class="body-d">~4.9 GOP/s for 20 threads, 15–78 µW, only while awake: ~100× the director’s predictor, so it lives here</p></div></div></div>
+<aside>Pays in V1’s pre-staging of frequency, voltage and cache. Model on HWTD round-6 synthetic traces, same seed (sim/long_rhythm.py, per_thread.py). Gaming and compile unchanged; random office threads cannot be forecast. 1 ms ahead on the video thread: 74.6% to 84.0%. Placement EDP gap 2.6% to 2.5%.</aside>
 </section>

@@ -64,8 +64,8 @@ sec('floor','light',f'''{head("Always-on floor · the headline","From V1’s idl
 # 5 N1
 sec('n1','dark',f'''{head("N1 · Nanowatt Wake Domain","The part that keeps watch has no clock running until an event arrives.")}
 <div class="row r3" style="margin-top:56px;gap:56px;">
-<div style="flex:1.2;">{bars([("Pitch: wake domain (assumed)",20,"20 µW","#5B6B85"),("V2: clockless latches + XO + timer",1,"~1 µW",BLUE)],20,lw=300,vw=140)}
-<p class="body-d" style="margin-top:36px;">Event edges from GNA, SONAR and HWTD wake it. Nothing switches in between.</p></div>
+<div style="flex:1.2;">{bars([("Pitch (assumed)",20,"20 µW","#5B6B85"),("V2 clockless",1,"~1 µW",BLUE)],20,lw=300,vw=140)}
+<p class="body-d" style="margin-top:36px;">Clockless latches, a pulse-injection crystal oscillator and a nW timer. Event edges from GNA, SONAR and HWTD wake it. Nothing switches in between.</p></div>
 <div class="col" style="flex:1;">
 <div class="card"><p class="tag">Based on</p><p class="body-d">510 pW 32 kHz crystal oscillator (U. Michigan, JSSC)</p><p class="body-d">5.8 nW CMOS wake-up timer (JSSC 2015)</p></div>
 <div class="card"><p class="tag">Has to come true</p><p class="body-d">HWTD event inputs and level shifters fit in the rest of ~1 µW</p></div></div></div>''','Wake domain was the biggest item in the pitch budget (20 of 22 µW).')
@@ -104,8 +104,7 @@ sec('n5','dark',f'''{head("N5 · Long-Rhythm Forecaster","The LPNPU hears rhythm
 <div class="col" style="flex:1.4;gap:30px;"><p class="tag">Called right, 2 ms ahead · video-call trace</p>{gb("Video thread, 30 fps",56.8,75.7)}{gb("UI thread, 30 fps",0.8,12.8)}{gb("Whole trace",27.0,31.9)}</div>
 <div class="col" style="flex:1;">
 <div class="card"><p class="tag">How</p><p class="body-d">Directors search rhythms of 1–25 ms. The LPNPU searches to 50 ms and writes the forecast into HWTD’s prediction table.</p></div>
-<div class="card"><p class="tag">Cost</p><p class="body-d">~4.9 GOP/s for 20 threads, 15–78 µW, only while awake: ~100× the director’s predictor, so it lives here</p></div>
-<div class="card"><p class="tag">Pays in</p><p class="body-d">V1’s pre-staging of frequency, voltage and cache</p></div></div></div>''','Model on HWTD round-6 synthetic traces, same seed (sim/long_rhythm.py, per_thread.py). Gaming and compile unchanged; random office threads cannot be forecast. 1 ms ahead on the video thread: 74.6% to 84.0%. Placement EDP gap 2.6% to 2.5%.')
+<div class="card"><p class="tag">Cost</p><p class="body-d">~4.9 GOP/s for 20 threads, 15–78 µW, only while awake: ~100× the director’s predictor, so it lives here</p></div></div></div>''','Pays in V1’s pre-staging of frequency, voltage and cache. Model on HWTD round-6 synthetic traces, same seed (sim/long_rhythm.py, per_thread.py). Gaming and compile unchanged; random office threads cannot be forecast. 1 ms ahead on the video thread: 74.6% to 84.0%. Placement EDP gap 2.6% to 2.5%.')
 
 # 10 N4 + N6 loop diagram
 sec('learn','light',f'''{head("N4 Delta Sentinel · N6 Learn-in-Place","Compute only on change. Learn only from what actually happened.")}
@@ -161,11 +160,11 @@ sec('wake','dark',f'''{head("Wake chain","Every step sits far inside V1’s prom
 
 # 14 assistant
 sec('n9','light',f'''{head("N9 · Ternary assistant option (role 5)","Twice the model at half the energy, if Francis keeps the assistant.")}
-<div class="r3" style="margin-top:56px;">{bars([("1B INT4, Kache (pitch default)",0.86,"0.86 mJ/token","#9AA7BD"),("2B ternary, Kache",0.43,"0.43 mJ/token",BLUE),("1B INT4, ZAM (Atom)",1.2,"~1.2 mJ/token","#9AA7BD"),("2B ternary, ZAM (Atom)",0.58,"0.58 mJ/token",DEEP)],1.2)}</div>
+<div class="r3" style="margin-top:56px;">{bars([("1B INT4, Kache (pitch default)",0.86,"0.86 mJ/token","#9AA7BD"),("2B ternary, Kache",0.43,"0.43 mJ/token",BLUE),("1B INT4, LPDDR6X (Atom)",6.45,"~6.5 mJ/token","#9AA7BD"),("2B ternary, LPDDR6X (Atom)",2.81,"~2.8 mJ/token",DEEP)],6.5)}</div>
 <div class="row r4" style="margin-top:48px;gap:40px;">
-<div class="card" style="flex:1;"><p class="tag">While talking</p><p class="body-l">2.8 mW → 1.4 mW (Kache); ~1.9 mW on Atom</p></div>
+<div class="card" style="flex:1;"><p class="tag">While talking</p><p class="body-l">2.8 mW → 1.4 mW (Kache); 21 → 9 mW on Atom</p></div>
 <div class="card" style="flex:1;"><p class="tag">Cost</p><p class="body-l">Adds a ternary/INT2 mode to V1’s “INT4, INT8, FP8, BF16”</p></div>
-<div class="card" style="flex:1;"><p class="tag">Based on</p><p class="body-l">Microsoft BitNet b1.58 2B4T (0.4 GB)</p></div></div>''','τ 3.5 assumed for both. Atom and Atom Ultra have no Kache, so weights come from ZAM.')
+<div class="card" style="flex:1;"><p class="tag">Based on</p><p class="body-l">Microsoft BitNet b1.58 2B4T (0.4 GB)</p></div></div>''','τ 3.5 assumed. Atom and Atom Ultra have no Kache and no ZAM (V1: LPDDR6X only); ~3 pJ/bit assumed for LPDDR6X.')
 
 # 15 SONAR approach sense
 sec('n10','dark',f'''{head("N10 · SONAR Approach Sense","Same Doppler presence. Now it knows which way you’re moving, and who else is there.")}
@@ -183,12 +182,12 @@ sec('n10','dark',f'''{head("N10 · SONAR Approach Sense","Same Doppler presence.
 </svg>
 <p class="pin small" style="left:300px;top:448px;color:{BLUE};">Laptop</p>
 <p class="pin small" style="left:300px;top:250px;color:#F4F1EA;">User</p>
-<p class="pin small" style="left:640px;top:128px;color:{AMB};">Onlooker</p>
+<p class="pin small" style="left:650px;top:150px;color:{AMB};">Onlooker</p>
 <p class="pin small" style="left:20px;top:20px;color:#7F93B0;">~3 m</p></div>
 <div class="col" style="flex:1;">
 <div class="card"><p class="tag">Adds</p><p class="body-d">Approach vs leave, bearing, one person vs several</p></div>
 <div class="card"><p class="tag">Onlooker alert</p><p class="body-d">Blur or lock when someone comes close behind</p></div>
-<div class="card"><p class="tag">Kept</p><p class="body-d">“Privacy Impact Zero imaging” · µW compute · IEEE 802.11bf-2025</p></div></div></div>''','Angle estimation on 4 antennas at 1 kHz is a few MOP/s.')
+<div class="card"><p class="tag">Privacy and cost</p><p class="body-d">No image, ever · a few MOP/s, µW class · based on IEEE 802.11bf-2025</p></div></div></div>''','Angle estimation on 4 antennas at 1 kHz is a few MOP/s.')
 
 # 16 sealed sentinel
 sec('n11','light',f'''{head("N11 · Sealed Sentinel","Raw sound and raw radio never leave the chip’s watch path. Only events do.")}
@@ -211,7 +210,7 @@ sec('carried','dark',f'''{head("Carried from the rejected pitch","Material, re-c
 <p class="body-d r4" style="margin-top:20px;">Replaced: retain-or-reload of 7.5 MB → the IGZO Warm Shelf (N2).</p>''','All proposed.')
 
 # 18 conflicts
-cf=[("06E SRAM rails (Francis)","Sentinel 64 KB fine at 0.2 V; quote 0.2 V mode as 31 TOPS, no TOPS/W yet"),("Wake-on-voice on LPNPU and GNA pages","Two-stage: GNA detects, Sentinel verifies; noise suppression to GNA"),("“Never powers down” vs “even when the LPNPU does”","Sentinel never sleeps; Neuron Cores power down"),("Killer S1 “<10 mW continuously”","Compute is µW; the mW are the radio’s"),("Core i500: “No NPU” vs SKU “LPNPU-powered”","No assumption made; Francis’s call"),("Atom, Atom Ultra: no HNPU, no Kache","No role 4; assistant reads ZAM")]
+cf=[("06E SRAM rails (Francis)","Sentinel 64 KB fine at 0.2 V; quote 0.2 V mode as 31 TOPS, no TOPS/W yet"),("Wake-on-voice on LPNPU and GNA pages","Two-stage: GNA detects, Sentinel verifies; noise suppression to GNA"),("“Never powers down” vs “even when the LPNPU does”","Sentinel never sleeps; Neuron Cores power down"),("Killer S1 “<10 mW continuously”","Compute is µW; the mW are the radio’s"),("Core i500: “No NPU” vs SKU “LPNPU-powered”","No assumption made; Francis’s call"),("Atom, Atom Ultra: no HNPU, Kache or ZAM (LPDDR6X)","No role 4; assistant reads LPDDR6X")]
 tr=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in cf)
 sec('conflicts','light',f'''{head("V1 conflicts and the defaults taken","Each default is proposed and none blocks work.")}
 <div class="r3" style="margin-top:40px;"><table><tr><th>Conflict</th><th>Default (proposed)</th></tr>{tr}</table></div>''','HNPU "~0.3–0.5 W continuous" = level-1 escalation load; IPU scene AI stays LPNPU work.')
@@ -235,10 +234,10 @@ li=''.join(f'<li>{s}</li>' for s in src)
 sec('sources','light',f'''{head("Sources","Links are in REPORT.md §10.")}
 <ul class="r3 body-l" style="margin-top:40px;font-size:26px;line-height:1.6;">{li}</ul>''','Report: docs/v2/intel/eventide/tiles/lpnpu/v2/REPORT.md on v2-docs.')
 
-order=['cover','identity','architecture','floor','n1','n2','n3','budget','n5','learn','n7','n8','wake','n9','n10','n11','carried','conflicts','come-true','francis','sources']
+order=['cover','architecture','floor','n1','n2','n3','budget','n5','learn','n7','n8','wake','n9','n10','n11','conflicts','come-true','francis']
 for k in order: open(f'{OUT}/{k}.html','w').write(S[k])
 deck={"v":5,"createdOnFiles":{"v":1,"at":"2026-12-18T04:37:50Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"LPNPU V2 report","cover":"cover","order":order,
-"sections":{"s1":{"description":"The answer: an always-on layer that costs almost nothing","start":"cover"},"s2":{"description":"The floor: wake domain, IGZO shelf, sleep bias","start":"n1"},"s3":{"description":"The co-pilot: forecasting, learning, heat","start":"n5"},"s4":{"description":"Scale, wake, assistant, SONAR, privacy","start":"n8"},"s5":{"description":"Carried work, conflicts, risks, questions","start":"carried"}},
+"sections":{"s1":{"description":"The answer: an always-on layer that costs almost nothing","start":"cover"},"s2":{"description":"The floor: wake domain, IGZO shelf, sleep bias","start":"n1"},"s3":{"description":"The co-pilot: forecasting, learning, heat","start":"n5"},"s4":{"description":"Scale, wake, assistant, SONAR, privacy","start":"n8"},"s5":{"description":"Conflicts, risks, questions","start":"conflicts"}},
 "faces":{"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"},"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"},"jetbrains-mono":{"family":"JetBrains Mono","href":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"}},"designSystems":[]}
 json.dump(deck,open('/tmp/lpdeck/project/deck.json','w'))
 print(len(order))

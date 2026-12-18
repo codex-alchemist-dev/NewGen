@@ -1,3 +1,5 @@
+REJECTED (Francis, Dec 18): every V2 proposal here is rejected, and V1 stands on every point. See `v2/V1-AUDIT.md`.
+
 # LPNPU — V2 round 3: open inputs closed from merged docs
 
 Status: PROPOSED, docs only. Sources: `nodes/06E/ELECTRICAL.md`, `nodes/06E/LOW-VOLTAGE-0.2V.md`, `cpu/architecture/darkmont/v2-notes.md`.

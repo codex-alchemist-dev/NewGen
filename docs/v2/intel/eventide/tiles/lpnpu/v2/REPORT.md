@@ -1,3 +1,5 @@
+REJECTED (Francis, Dec 18): every V2 proposal in this report is rejected. Decisions Francis picked himself still stand. The V1 record and V1 technology roster are in `V1-AUDIT.md`.
+
 # LPNPU V2 report (Intel 06E): per-tile thread
 
 Status: Dec 18 2026. Every V2 item here is PROPOSED. Nothing is Kept or locked until Francis decides. Non-node questions took a default (marked) and are listed in §9; none of them stopped work.

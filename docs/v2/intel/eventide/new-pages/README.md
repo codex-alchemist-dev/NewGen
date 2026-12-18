@@ -57,6 +57,7 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 18. **Hub round 4h (coordinator, PR 704):** row 4 and the efficiency pitch now show 112 / 109 / 88 h (16 in, 70 Wh) and 190 / 178 / 142 h (14 in, 99 Wh), chip power 57 / 143 / 131 mW, and 2.3–5.0× a flagship phone. E4 drops the 2.5–46 mW static-page sum for the families thread's single deep-idle figure, 4.6–13.7 mW at 40 °C. The MFX M2 hours are marked not yet re-run. Row 4's conditions now lead with the panel figures, the 90% conversion path and the board lines.
 19. **Hub rounds 4i–4j (coordinator, PR 714):** row 4 and the efficiency pitch now show 111 / 106 / 87 h (16 in, 70 Wh) and 191 / 174 / 143 h (14 in, 99 Wh), with the panel lines tied to Display round 10's own rows and a brightness range (178 / 112 / 71 h at 100 / 200 / 350 nits). Deep idle with ZAM M1 (Francis): 4.6–13.0 mW at 40 °C, 4.7–13.8 mW at 85 °C. Rows 4, 6 and 8 are flagged: their media or NPU figures are pending the new per-tile reports, because Francis rejected the combined media and NPU reports.
 20. **REJECTED (Francis, Dec 18):** all pitches are rejected because many figures assumed Atom SKUs use ZAM. The family audit is in [FAMILY-AUDIT.md](FAMILY-AUDIT.md): V1 family facts, V1 page conflicts, findings per pitch, and the rebuild order.
+21. **HEADLINES.md is a figure sheet:** its column now reads "What the figures show". It sets no headline or tagline and assumes no V1 wording carries over; it keeps corrected figures and new technology only.
 
 ## Round 3 changes
 
@@ -90,4 +91,4 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 4. P3 in the Vision/XR pitch asks Klangkerne to take its pose from the new tile. The coordinator is asking the Klangkerne thread.
 5. C9 (stereo 8K at 1200 Hz) is with Francis. The gaming and Vision/XR pitches quote no VR link bandwidth as settled until he rules.
 
-Pitch documents: [PITCHES.md](PITCHES.md). One-sheet headlines for Francis's deck: [HEADLINES.md](HEADLINES.md).
+Pitch documents: [PITCHES.md](PITCHES.md). Figure sheet, one row per pitch (no headlines or taglines): [HEADLINES.md](HEADLINES.md).

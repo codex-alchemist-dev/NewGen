@@ -233,7 +233,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
   - Camera turn through the late-warp engine (display tile, KEPT): about 0.7 ms.
   - Reference: a B390 laptop today, native 47.7 fps with one queued frame on a 60 Hz LCD: about 60 ms.
 - **What Quick Scan adds.** Every frame crosses the link in 0.833 ms at any frame rate, so the bottom of the screen is never a full frame period behind the top. At the native 108 fps, the scan takes 0.83 ms where classic pacing would take 9.26 ms, so the bottom row arrives 8.4 ms sooner. (computed) A laptop panel runs Quick Scan on PCIe 6.0 ×16 with iDP-Pack (XS3 link table).
-- **Headline claim the figures support.** A thin laptop at 22 W plays Cyberpunk 2077 Ultra at 1080p at 163 fps with upscaling, with about 11 ms input to photon. Today's B390 laptop takes about 60 ms.
+- **What the figures support (not a headline).** A thin laptop at 22 W plays Cyberpunk 2077 Ultra at 1080p at 163 fps with upscaling, with about 11 ms input to photon. Today's B390 laptop takes about 60 ms.
 - **Low end (Druid round 13, PROPOSED).** Below about 9 W, Druid runs all cores at the 0.20 V floor for part of each frame and then cuts the whole stack (D16). That gives a straight line of about 7.6 fps per watt from 0.5 W to about 9 W, against 4.9 fps/W at 22 W.
   - Cyberpunk 2077 Ultra 1080p (median band): about 23 fps at 3 W and 38 fps at 5 W (about 39–62 fps with XeSS Quality). One frame renders in 14.8 ms at 3 W.
   - Against V1 at the same power: about 1.7–1.8× at 1–5 W, 2.2× at 8 W, 2.55× at 22 W.
@@ -257,7 +257,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 
 ## 4. Efficiency: phone battery life in a laptop
 
-**What it is.** The story page for Eventide's efficiency. Headline direction (Francis): even the strongest laptops get phone battery life when browsing, watching video or in meetings. The standard laptop envelope is a dynamic 0.5 to 15 W curve, heavily weighted toward 0.5 W. Power and clocks adapt to the environment through AFFINITY and HWTD. Every chip idles below 1 W.
+**What it is.** The story page for Eventide's efficiency. Design goal (Francis): even the strongest laptops get phone battery life when browsing, watching video or in meetings. The standard laptop envelope is a dynamic 0.5 to 15 W curve, heavily weighted toward 0.5 W. Power and clocks adapt to the environment through AFFINITY and HWTD. Every chip idles below 1 W.
 
 **Why it earns its own page.** V1 tells this story in pieces: Darkmont's 1 to 5 W system draw, Lunar's 1.2 to 8 W range, Supersaver at 0.5 to 5 W, and "A Day In The Life" at 0.8 W reading on a train. No V1 page puts the chain together, and V2 adds the energy work that closes it.
 
@@ -451,7 +451,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 **New technologies, with figures (PROPOSED)**
 - Where the long-context figure comes from: 2.05×, from 732 to 1,500 tok/s for an 8B model at 128k context, against the kept XMX5 paged FP4 path (GPU side, X9). This is the overnight research run C1 (missing-tiles round 18, `c1_rerun.py`, commit 41a47de on a research branch). It is research, not a merged V2 thread figure. The coordinator accepted it as a pitch figure in round 1. The same run found that moving all of the KV cache into Kache is a loss on X9 at 10 TB/s (0.47×), so placement has to be bandwidth-balanced.
 - Merged V2 figures (HNPU V2 rounds 5–7, PRs 590, 598, 611, PROPOSED), Llama 3.1 8B on the HNPU:
-  - Decode, new headline (HNPU round 11, PR 676): about 1,000–1,150 tok/s at W4A8 from the HNPU alone at V1 power. The draft tree is matched to the weight read, using the tree size HWTD already picks. It needs no new hardware. The one condition is that the acceptance length at a 30-token tree is at least 4.4 (the fit gives 4.5–5.0). With LPNPU drafting: about 1,100–1,250 tok/s. The Kache KV spill holds the 1,000+ line out to 32k context.
+  - Decode, lead figure (HNPU round 11, PR 676): about 1,000–1,150 tok/s at W4A8 from the HNPU alone at V1 power. The draft tree is matched to the weight read, using the tree size HWTD already picks. It needs no new hardware. The one condition is that the acceptance length at a 30-token tree is at least 4.4 (the fit gives 4.5–5.0). With LPNPU drafting: about 1,100–1,250 tok/s. The Kache KV spill holds the 1,000+ line out to 32k context.
   - Stretch at W4A8 with 2:4 sparsity (no INT2): about 1,400–1,700 tok/s. Its precedent is Sparse-Llama-3.1-8B-2of4. The moonshot stays INT2 with 2:4 at about 2,000 tok/s.
   - Decode, conservative floor: about 665–745 tok/s at W4A8. That is speculative decoding at an acceptance length of 5.3–5.9, with an assumed 5–15% loss for W4A8.
   - Decode, stretch: about 2,000 tok/s at W2A8 with 2:4 sparsity, EAGLE heads matched to the shipped model and an HWTD-adaptive draft tree. HNPU calls this its least certain figure.

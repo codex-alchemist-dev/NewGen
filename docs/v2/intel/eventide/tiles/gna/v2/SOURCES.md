@@ -9,8 +9,9 @@
 | Digital CIM keyword spotting | [PSCNN, arXiv 2205.01569](https://arxiv.org/pdf/2205.01569) | 885.86 TOPS/W, 0.399 µJ/inference, TSMC 28 nm |
 | Charge-domain CIM | [IEEE Spectrum, EnCharge](https://spectrum.ieee.org/encharge-ai) | Charge summed on capacitors next to digital weight cells; EN100 200 TOPS at 8.25 W |
 | Analog CIM at scale | [IBM HERMES, arXiv 2212.02872](https://ar5iv.labs.arxiv.org/html/2212.02872) | 64 cores, 14 nm + PCM, 9.76 TOPS/W peak |
-| Embedded MRAM / RRAM on Intel FinFET | [WikiChip Fuse, Intel 22FFL RRAM and MRAM](https://fuse.wikichip.org/?p=2801) | MRAM 0.0486 µm² cell, 10.6 Mb/mm², 4 ns read at 0.9 V, 10-year retention |
-| MRAM in-memory compute | [Samsung, Nature 2022](https://news.samsung.com/global/samsung-demonstrates-the-worlds-first-mram-based-in-memory-computing) | First MRAM crossbar CIM |
+| (Superseded Dec 18: MRAM on 14A-E ruled out) Embedded MRAM / RRAM on Intel FinFET | [WikiChip Fuse, Intel 22FFL RRAM and MRAM](https://fuse.wikichip.org/?p=2801) | MRAM 0.0486 µm² cell, 10.6 Mb/mm², 4 ns read at 0.9 V, 10-year retention |
+| (Superseded) MRAM in-memory compute | [Samsung, Nature 2022](https://news.samsung.com/global/samsung-demonstrates-the-worlds-first-mram-based-in-memory-computing) | First MRAM crossbar CIM |
+| IGZO 2T0C gain cell (weight shelf) | [imec capacitor-less IGZO DRAM, eeJournal](https://www.eejournal.com/industry_news/imec-demonstrates-capacitor-less-igzo-based-dram-cell-with-400s-retention-time/) | >400 s retention (later >10³ s), BEOL-stackable; 06E cell decided for Kache (Dec 16) |
 | Neural noise suppression size | [RNNoise talk, W3C](https://w3.org/2020/06/machine-learning-workshop/talks/rnnoise_neural_speech_enhancement_and_the_browser.html) | ~88k weights, 10 ms frames |
 | Neural echo cancellation | [DTLN-aec, arXiv 2010.14337](https://arxiv.org/pdf/2010.14337) | 1.8M / 3.9M / 10.4M params, 8 ms shift |
 | Target-speaker filter | [Google VoiceFilter-Lite](https://research.google/blog/improving-on-device-speech-recognition-with-voicefilter-lite/) | 2.2 MB streaming model |

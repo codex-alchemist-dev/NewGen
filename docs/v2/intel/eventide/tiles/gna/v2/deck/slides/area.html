@@ -1,18 +1,12 @@
 <section id="area" class="light">
 <p class="eyebrow r1">Area · decision</p>
-<h2 class="r2" style="width:1600px;">Everything fits the floorplan’s existing 8.7 mm² slot</h2>
-<div style="position:absolute;left:128px;top:420px;width:1664px;height:96px;border:3px dashed #9A5B00;box-sizing:border-box;border-radius:8px;"></div>
+<h2 class="r2" style="width:1600px;">The stack fits the floorplan’s existing 8.7 mm² slot with room to spare</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:220px;border:3px dashed #9A5B00;box-sizing:border-box;border-radius:8px;"></div>
 <p class="pin small" style="left:128px;top:380px;color:#9A5B00;">X9 floorplan GNA slot, 8.7 mm²</p>
-<div class="g" style="position:absolute;left:128px;top:432px;width:383px;height:72px;background:#3AA0FF;"></div>
-<p class="pin small" style="left:128px;top:540px;font-weight:600;">Logic + CIM · 2.00</p>
-<div class="g" style="position:absolute;left:511px;top:432px;width:113px;height:72px;background:#A9BCD6;"></div>
-<p class="pin small" style="left:511px;top:600px;font-weight:600;">SRAM 2.5 MB · 0.59</p>
-<div class="g" style="position:absolute;left:623px;top:432px;width:214px;height:72px;background:#F2A93B;"></div>
-<p class="pin small" style="left:623px;top:540px;font-weight:600;">MRAM audio · 1.12</p>
-<div class="g" style="position:absolute;left:838px;top:432px;width:886px;height:72px;background:#C9821F;"></div>
-<p class="pin small" style="left:838px;top:600px;font-weight:600;">MRAM captions · 4.63</p>
-<div class="g" style="position:absolute;left:1723px;top:432px;width:29px;height:72px;background:#0E1726;"></div>
-<p class="pin small" style="left:1540px;top:540px;width:252px;text-align:right;font-weight:600;">Analog · 0.15</p>
-<p class="pin" style="left:1492px;top:380px;width:300px;text-align:right;font-size:24px;font-weight:600;">used: 8.5 mm²</p>
-<div class="row r4" style="position:absolute;left:128px;top:700px;width:1664px;gap:32px;"><div class="box" style="flex:1;"><p class="k">Decision (proposed)</p><p class="d">Use the slot as it is. The floorplan doesn’t change.</p></div><div class="box" style="flex:1;"><p class="k">Why</p><p class="d">Captions need 17 MB of MRAM; the combined thread’s cut to 2.6 mm² would have left no room.</p></div><div class="box" style="flex:1;"><p class="k">Fallback</p><p class="d">Without captions the tile is ~3.9 mm², and the cut stays open.</p></div></div>
-<aside>MRAM area assumes a 14A-E cell at half the 22FFL cell (0.0486 µm²). At 22FFL density the captions store alone is 9.3 mm².</aside></section>
+<div class="g" style="position:absolute;left:140px;top:436px;width:1358px;height:84px;background:#F2A93B;border-radius:6px;"></div>
+<p class="pin" style="left:160px;top:458px;font-size:28px;font-weight:600;color:#0E1726;">06E IGZO shelf · 7.10 mm² (top)</p>
+<div class="g" style="position:absolute;left:140px;top:536px;width:524px;height:84px;background:#3AA0FF;border-radius:6px;"></div>
+<p class="pin" style="left:160px;top:558px;font-size:28px;font-weight:600;color:#0E1726;">14A-E GNA die · 2.74 mm²</p>
+<p class="pin" style="left:1514px;top:458px;font-size:28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;">footprint 7.1</p>
+<div class="row r4" style="position:absolute;left:128px;top:700px;width:1664px;gap:32px;"><div class="box" style="flex:1;"><p class="k">Decision (proposed)</p><p class="d">Use the slot as it is. The floorplan doesn’t change.</p></div><div class="box" style="flex:1;"><p class="k">Why</p><p class="d">Captions need 17 MB on the shelf; the combined thread’s cut to 2.6 mm² would leave no room.</p></div><div class="box" style="flex:1;"><p class="k">Fallback</p><p class="d">Without captions the shelf is ~1.4 mm² and the footprint is the 2.74 mm² GNA die.</p></div></div>
+<aside>IGZO cell ~0.03 µm² stacked with 1.4× periphery, one layer (LPNPU thread’s assumption). GNA die: logic + CIM 2.00, SRAM 0.59, analog 0.15.</aside></section>

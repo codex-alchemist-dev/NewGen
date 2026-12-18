@@ -1,0 +1,57 @@
+X9 hot tier 4.57 GB, IGZO tiers 11.43 GB
+
+== 2. Step 2: where the hot tier's 4,571 MB goes, and the refill ==
+
+ dirty share of moved lines 10% (A)
+  R1 demote to IGZO: write 4.7-13.0 mJ + displaced dirty write-back 4.4 mJ (1.2)
+  R2 drop clean, demote dirty: write 0.5-1.3 mJ, displaced write-back 0.4 mJ
+
+ dirty share of moved lines 30% (A)
+  R1 demote to IGZO: write 4.7-13.0 mJ + displaced dirty write-back 13.1 mJ (1.2)
+  R2 drop clean, demote dirty: write 1.4-3.9 mJ, displaced write-back 3.9 mJ
+
+ refill on wake, 5% of moved lines touched again (0.23 GB):
+   from IGZO: 0.2-0.6 mJ, first touch 8.6-13.0 ns, bulk 5 us at 48 TB/s
+   from ZAM:  2.2 mJ decided / 1.0 mJ rated, first touch 31-59 ns (ZAM r5), bulk 5 us at 42 TB/s
+
+ refill on wake, 25% of moved lines touched again (1.13 GB):
+   from IGZO: 1.2-3.2 mJ, first touch 8.6-13.0 ns, bulk 23 us at 48 TB/s
+   from ZAM:  10.9 mJ decided / 5.2 mJ rated, first touch 31-59 ns (ZAM r5), bulk 27 us at 42 TB/s
+
+ refill on wake, 100% of moved lines touched again (4.51 GB):
+   from IGZO: 4.7-13.0 mJ, first touch 8.6-13.0 ns, bulk 94 us at 48 TB/s
+   from ZAM:  43.6 mJ decided / 20.9 mJ rated, first touch 31-59 ns (ZAM r5), bulk 107 us at 42 TB/s
+   step 2 saving after  10 s at 85 C: 176 mJ
+   step 2 saving after  60 s at 85 C: 1057 mJ
+   step 2 saving after 600 s at 85 C: 10572 mJ
+
+== 3. Hot-tier hit, CPU circuit path (ACTIVE.md budget) ==
+  4.10 ns  today (round 2)
+  3.20 ns  L1 Alloyed Tags: tag read with the data, compare overlaps the burst
+  2.38 ns  L2 Near-Port Banks: CPU-hot lines in banks <=2 mm from the port
+  2.12 ns  L3 Early Probe: Kache request issued on L3 miss-predict, beside the L3 tag
+  1.73 ns  L4 fast near-port macro (short bitlines, 04A)
+  GPU packet path: Alloyed only 4.58 ns, all levers 3.10 ns
+  GPU circuit path (L5): Alloyed only 3.58 ns, all levers 2.10 ns
+  near-port region: 9 banks per port within 2 mm (bank 0.72 mm^2), ~105 MB at 12 MB/bank (A)
+
+== 4. Max context and 70B at 48 TB/s (X9, ZAM 42 TB/s, FP4 paged KV, INT4 weights) ==
+
+ 8B (Llama-3-8B shape): KV 32 KB/token FP4, weights 4 GB INT4
+   max context in IGZO tiers 11.4 GB: 349k tokens
+   max context in whole X9 Kache 16 GB: 488k tokens
+   max context in 12 GB Kache (X7, Ultra, i500 top): 366k tokens
+   KV keeps pace with the weight stream up to 140k tokens
+   ctx  128k KV  4.19 GB: all-ZAM  5,126 tok/s   79 mJ | KV in Kache 10,500 tok/s (2.05x) 43-51 mJ (36%-46% lower)
+   ctx  256k KV  8.39 GB: all-ZAM  3,390 tok/s  120 mJ | KV in Kache  5,722 tok/s (1.69x) 47-63 mJ (48%-60% lower)
+   ctx  349k KV 11.43 GB: all-ZAM  2,722 tok/s  149 mJ | KV in Kache  4,200 tok/s (1.54x) 51-72 mJ (52%-66% lower)
+   ctx  488k KV 16.00 GB: all-ZAM  2,100 tok/s  194 mJ | KV in Kache  3,000 tok/s (1.43x) 55-85 mJ (56%-71% lower)
+
+ 70B (Llama-3-70B shape): KV 80 KB/token FP4, weights 35 GB INT4
+   max context in IGZO tiers 11.4 GB: 140k tokens
+   max context in whole X9 Kache 16 GB: 195k tokens
+   max context in 12 GB Kache (X7, Ultra, i500 top): 146k tokens
+   KV keeps pace with the weight stream up to 488k tokens
+   ctx  128k KV 10.49 GB: all-ZAM    923 tok/s  440 mJ | KV in Kache  1,200 tok/s (1.30x) 350-369 mJ (16%-21% lower)
+   ctx  140k KV 11.43 GB: all-ZAM    905 tok/s  449 mJ | KV in Kache  1,200 tok/s (1.33x) 351-372 mJ (17%-22% lower)
+   ctx  195k KV 16.00 GB: all-ZAM    824 tok/s  494 mJ | KV in Kache  1,200 tok/s (1.46x) 355-385 mJ (22%-28% lower)

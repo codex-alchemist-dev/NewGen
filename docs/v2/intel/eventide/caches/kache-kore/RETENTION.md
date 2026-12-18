@@ -118,6 +118,8 @@ Family totals: ledger "now" with the Kache line replaced. Values in mW, shown as
 | Xeon (X7, 12 GB) | 164 ; 524 | 156 ; 180 | 156 ; 174 | 156 ; 167 |
 | Xeon (X9, 16 GB) | 221 ; 699 | 210 ; 241 | 210 ; 230 | 210 ; 223 |
 
+Note (round 6): these family totals keep every non-Kache block at the ledger's older round-3 "now" values. Kache's own share at step 2 is 0.38 mW in both sums. The ledger's current X9 total is 58.8 mW at 85 °C (IDLE-LEDGER round 3e). The gap of about 165 mW is all non-Kache. See ROUND6.md §1.
+
 Read: on the 04A cell, a 16 GB X9 left at the 0.45 V park rail would idle at 699 mW at 85 °C, which is close to the 1 W rule. The accepted ladder brings that to 223 mW. Option A alone does most of it.
 
 ## 5. HWTD ladder at 40 °C and 85 °C (X9, 16 GB; accepted in round 1)

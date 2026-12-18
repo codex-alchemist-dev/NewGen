@@ -121,7 +121,7 @@ Correction made in this pass: in ROUND9 §2, the 0.5 ms conversion sensitivity l
   - Sony Pixel Shift Multi Shooting takes "four or 16 uncompressed RAW images while shifting the image sensor one pixel or 0.5 pixel at a time". It needs a tripod, and the 16-image file is "approximately 2 GB".
   - Wronski et al., "Handheld Multi-Frame Super-Resolution" (SIGGRAPH 2019, Pixel Super Res Zoom) shows hand tremor is enough to supply the shifts.
 - **Figures.**
-  - 50.1 MP α1-class sensor × 4 = **200.4 MP** out `[D]`. V1's 201 MP sits right at four times the α1 sensor.
+  - 16 sub-pixel-shifted frames resolve 2× linear resolution, which is 4 × 50.1 MP = **200.4 MP** out `[D]`. V1's 201 MP sits right at four times the α1 sensor.
   - Input: 801.6 Mpx, 1.60 GB at 16 bits. This matches Sony's "~2 GB" file `[D]`.
   - On 4 lanes: 0.42 s and 0.32 J (align and merge at 250 pJ/px `[A]`, plus the 600 pJ/px ISP on the output).
   - Capture takes 0.53 s at 30 fps.

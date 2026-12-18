@@ -1,3 +1,5 @@
+**REJECTED (Francis, Dec 18): every unapproved V2 proposal is rejected pending a verbatim V1 audit. See `V1-AUDIT.md`. Decisions Francis picked himself still stand.**
+
 # QuickSync BionzXR · V2 (per-tile report)
 
 Status: **PROPOSED throughout.** Nothing here is decided until Francis rules. Questions that are not node decisions take a default, marked "default (proposed)", and sit on the list in §9. This report covers the BionzXR tile alone. It starts from the earlier combined media report (`REPORT.md`, now marked as a rejected pitch) and keeps every BionzXR item from it, so nothing regresses, then redoes the research for this tile and adds new technology. IPU and MFX items from the combined report are left to their own threads.

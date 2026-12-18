@@ -74,3 +74,15 @@ C1 HWTD on 06E · C2 376 cores · C3 "<100 ns vs ~10–50 µs OS context switch 
 - The traces are real code but single-program user-space windows (callgrind). They are not full-system schedules, and the /proc and tracefs captures were not allowed here.
 - Class performance and power ratios are assumptions, kept the same across families.
 - Island counts beyond X9's 108 CPU islands are not yet sized.
+
+## 8. Round 12 (Dec 18): worst case, wake, heavy load, i500 predictor
+
+Full working: `v2-notes.md` section 3j; scripts `sim/worst_case.py`, `sim/gating_wake.py`, `sim/heavy_mix.py`.
+
+- **Worst case**: on real code the worst whole-trace thread is 0.05% from the offline oracle (i500, video encode). The worst trace overall is the synthetic video call: 6.3% on X9 and 4.4% on Atom. Worst 1 ms window on real code: 9.3%.
+- **Gating and wake** against an OS idle governor (Linux intel_idle Alder Lake-L C-states, 230 µs C10 exit):
+  - Core-island power is at parity.
+  - Every predictable event (frames, audio, timers) wakes in **0 µs with pre-wake**, against 230 µs on the OS path.
+  - Against an OS held shallow by device deadlines, **package power falls 5.3–7.6×** during playback and scrolling: Atom 39 → 5.4–7.4 mW; larger parts 392–395 → 52–62 mW.
+- **Heavy mixed load on X9** (314 threads): game latency phases are **2.4× faster at p99 (50 vs 122 µs)**, with **90× fewer over budget** (0.4% vs 36%). Game frame CPU p99 is 10% shorter. Encode fps and compile joules are equal within 1%.
+- **Core i500 GNA predictor**: plan refresh 0.2–0.5 µs per 100 µs epoch, the same order as the LPNPU path. Decisions stay <100 ns from the tables. The compute part is power-gated between epochs and pre-woken by the epoch timer, which brings it to 0.05–0.15 mW.

@@ -1,8 +1,8 @@
-# Display Tile V2 (Unified Display Engine), rounds 1–17
+# Display Tile V2 (Unified Display Engine), rounds 1–18
 
 > **REJECTED pitch (Francis, Dec 18) for rounds 1–15 and the first report deck.** Francis rejected all V2 pitches because many assumed the wrong family make-up. Round 16 (§3o) audited the figures against the V1 SKU pages; round 17 (§3p) re-bases them on the V1 family pages, which win where the two conflict. The new report deck is linked in SUMMARY.md.
 
-Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
+Status: PROPOSED, except the items Francis decided on Dec 18 (§3q). Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.
 Thread: "Design Display tile V2". Start with `SUMMARY.md`. Round 11 self-audit: every V1 quote in section 1 was re-checked against the V1 pages and matches (a colon between a V1 heading and its text is ours). Figures superseded by later rounds are marked **[superseded]** where they first appear.
 
@@ -403,7 +403,7 @@ These apply Francis's standing rules for every Eventide tile (30-year life, soft
 
 Arithmetic in `figures.py`, section "ROUND 5".
 
-### D32. Gamut Fold for RGB outputs — flag: changes a V1 statement
+### D32. Gamut Fold for RGB outputs — DROPPED (Francis, Dec 18): RGB outputs use a native RGB-only mode
 - V1: "On conventional RGB displays (sRGB, DCI-P3), MCY channels are discarded." Discarding M, C and Y clips every colour that the six-primary content put outside the RGB triangle, and shifts hues near those primaries.
 - V2: for an RGB output, the tile folds the six-primary signal into the target's gamut instead. Steps: a 6 → XYZ matrix (18 MACs per pixel), then a gamut-mapping 3D LUT (33³ entries, tetrahedral interpolation, about 24 MACs) to the panel's RGB. Total about 42 MACs per pixel.
 - Figures at 0.2 pJ per MAC (estimate): 8K@240 = 334 GMAC/s, 67 mW; 4K@240 = 84 GMAC/s, 17 mW. LUT 211 KB per RGB output; five RGB outputs = 1.08 MB = 0.23 mm². The internal XCD-LED panel does not need it: Meridian keeps six primaries.
@@ -987,6 +987,28 @@ The family pages say nothing about display count, resolution, refresh rate or li
 7. **Unchanged:** Core i500 has no NPU and no LP Island (fixed 0.5 s Hot window, from its family page); hub ledger comparison stays withdrawn; mechanism, drive basis, area, reliability and HDR are unaffected.
 
 Deck: [Eventide Display Tile V2 report, audited against V1 family pages](https://claude.ai/artifact/CvLLN1m6DXmcUiT8h43iz4), same 24 slides, tier wording replaced by panel class; sources in `report-deck/`.
+
+## 3q. Round 18: Francis's decisions (Dec 18)
+
+Decided by Francis on decision cards (Dec 18):
+| Item | Decision |
+|---|---|
+| C1 16K width | **15360 × 9600** (16:10), the XCD-LED panel |
+| C4 panel link | **PCIe 6.0 ×16×3 + iDP-Pack + coding**, as on the Display page; 16K@1200 in 0.833 ms at 3.46:1 |
+| D17 iDP-Light | **Added as the 16K option** (2 fibres, 28.7 Tbps; raw 96-bit 16K@1200 and raw stereo VR; panel needs an optical receiver) |
+| C15 / C17 16K@1200 drive | **Split columns** (dual-ended, 174 ns rows): 0.63 W typical, 3.0 W cap |
+| C11 16K scope | **Every family** can drive 16K@1200 (no tile cost) |
+| Xe-sync | **Panel Replay required** for certified monitors (0.077 vs 0.32 Wh per day at 4K144) |
+| D32 Gamut Fold | **Dropped.** RGB displays run a native RGB-only mode (Francis: "Ofc we still support a native rgb-only mode") |
+| V2 headline | **"Instant on Every Screen."** with a battery sub-line (wording below, for his confirmation) |
+
+Standing defaults (not carded): iDP 1.0 (C5); 6-primary RGBMCY, 96 bits = 6 × 16-bit, 60-bit panel-native (C6/C7); 1,200 Hz scan and 250 kHz subpixel step, FRC off for SDR (C8/C16); HDMI 2.2 (C10); C9 stereo coded on PCIe 6.0 (1.56:1 at 60 bits) and raw on iDP-Light; C2/C3 arithmetic corrections; D28 0.10 FIT; D31 link encryption parked.
+
+Area: without D32 the V2 additions are **2.12 mm², 10.5%** of the 20.2 mm² box (was 2.35 mm²).
+
+Headline sub-line, accurate to the figures (`figures.py` ROUND 18): "A still screen stops refreshing: the display engine powers off and the panel holds the image for about 50 microwatts. Touch a key and the first line lights 40 microseconds later." Basis: tile 0 W; panel refresh side 40 µW TCON + 13 µW keep-alive = 53 µW up to 60 °C (114 µW at 85 °C); Hot wake 40 µs. The panel's light is not included: refresh on demand removes refresh, not light, so the line must not say the screen itself drops to microwatts.
+
+The tile is not marked locked; Francis locks it.
 
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).

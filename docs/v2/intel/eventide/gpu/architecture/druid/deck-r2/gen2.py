@@ -19,7 +19,7 @@ def hbars(rows, maxv, width=1100, h=52, gap=18, color=T, unit='', label_w=460, t
 # 1 cover
 S('cover','dark',f'''<p class="eyebrow">Intel · Eventide · Arc Druid · V2 report, revision 2</p>
 <h1 class="hero">Arc Druid V2</h1>
-<p class="lede">Efficiency, redefined — again. Xe4E on Intel 06E, its own instruction set, cut whenever there is no 3D.</p>
+<p class="lede">20 cores at 262 mV on stacked power islands, latency-neutral frame generation, and a sub-3 µs cold wake.</p>
 <div class="bigstats">
 <div class="stat"><p class="num">~4.0×</p><p class="cap">perf per watt vs Arc B390 (worst title, ZAM and Kache families)</p></div>
 <div class="stat"><p class="num">108 fps</p><p class="cap">Cyberpunk 2077 Ultra 1080p at 22 W</p></div>
@@ -27,19 +27,6 @@ S('cover','dark',f'''<p class="eyebrow">Intel · Eventide · Arc Druid · V2 rep
 <div class="stat"><p class="num">0.4–3.2 µs</p><p class="cap">fully cut to first frame</p></div>
 </div>
 <p class="foot">Every family assumption checked against the V1 SKU pages. Every item is proposed. Francis decides. Dec 18 2026.</p>''','Status: every item proposed; defaults for open non-node questions marked proposed.')
-
-# 2 identity
-S('identity','light',f'''<h2>What Druid is, and what V2 keeps</h2>
-<div class="cols3">
-<div class="card"><h3>V1 identity</h3><p>“Efficiency, redefined.”<br>“the maximum useful work per milliwatt”</p><p class="small">Eventide’s power-efficient GPU: Xe4E on Intel 06E.</p></div>
-<div class="card"><h3>Francis’s rules</h3><p>Own Xe4E instruction set, not Xe5.<br>Druid : Elementalist = Lunar : Solar.<br>Nothing may add latency.</p></div>
-<div class="card accent"><h3>Never kept on</h3><p>“no 3d? Only the 2dkr actually needs to run.”</p><p class="small">HWTD power-cuts Druid whenever there is no 3D work. V1’s “always-on” means always available.</p></div>
-</div>
-<div class="flowrow">
-<p class="pill">Desktop / UI → 2D Kanvas</p><x-shape kind="arrow-right" style="background:{T};width:64px;height:32px"></x-shape>
-<p class="pill">3D appears → HWTD wakes Druid (~0.3 µs warm)</p><x-shape kind="arrow-right" style="background:{T};width:64px;height:32px"></x-shape>
-<p class="pill">3D ends → Druid cut (~0.05 mW)</p>
-</div>''','V1 routing: DWM to 2DKR; D3D/Vulkan to Druid.')
 
 # 3 specs
 rows=[('Xe4E cores / shaders','20 / 5,120','16 / 4,096','12 / 3,072','8 / 2,048'),
@@ -213,7 +200,7 @@ cards=[('D17 Register-file cache','hardware-managed, no encodings','×1.045'),('
 cc=''.join(f'<div class="card"><h3>{a}</h3><p class="small">{b}</p><p class="gain">{g}</p></div>' for a,b,g in cards)
 S('shader','light',f'''<h2>Shader core: faster per joule, same Xe4E instruction set</h2>
 <div class="grid3">{cc}</div>
-<p class="note">Francis: Druid keeps its own Xe4E ISA. Every item is microarchitecture only. Xe4E binaries stay exactly as V1 defines them.</p>''','')
+<p class="note">All six are microarchitecture only: no new encodings. Together D17 + D18 give ×1.07 of the 4.03× chain.</p>''','')
 
 # 12 RT
 r1,_=hbars([('Round 9 baseline',50,'#7C8B96','50 nodes/ray'),('With D21 (×1.18, conservative)',36,T,'36'),('With D21 (×1.30, Karras & Aila)',34,'#8FD9CF','34')],60,width=520,h=44,gap=14,label_w=520)
@@ -254,10 +241,10 @@ S('d26','light',f'''<h2>D26: frame generation that adds no latency</h2>
 r,_=hbars([('640×360 animated ad',12.6,T,'12.6 mW'),('720p map / browser game',38.9,T,'38.9 mW'),('1080p full-window WebGL',82.8,T,'82.8 mW'),('Static page, Druid fully cut',0.05,A,'~0.05 mW'),('V1 standby draw',50,'#7C8B96','<50 mW')],90,width=900,h=48,gap=16,label_w=560)
 S('canvas','dark',f'''<h2>A WebGL canvas inside a 2D Kanvas desktop</h2>
 <div style="position:relative;width:1664px;height:380px;margin-top:24px">{r}</div>
-<p class="lede2">V1 already routes DWM to 2D Kanvas and Direct3D to Druid. V2 cuts Druid between canvas frames; wake + warm is under 1% of a frame’s energy. D22 vsync pre-wake saves another 2 mW at zero latency.</p>''','')
+<p class="lede2">Druid is cut between canvas frames: wake + warm is under 1% of a frame’s energy. D22 vsync pre-wake saves another 2 mW at zero latency.</p>''','')
 
 # 15 decisions
-dec=[('Wide and slow, 20 cores','Dynamic energy falls with V²; Francis favoured it'),('Voltage stacking, not a low-V buck','92.3% vs ~71% delivery'),('Always cut when idle','Francis’s rule; cut beats clock-gated after ~6 µs'),('L2 retained, then parked in Kache','“power cutting stuff like memory is bad”'),('Floor-then-cut below ~9 W','Same energy per op on any core count, shorter frames'),('No V8 burst on Druid','Elementalist owns burst; 06E is built for moderate clocks'),('No ISA changes','Druid keeps its own Xe4E instruction set'),('Frame gen latency-neutral (D26), off for esports','Generation hides in the CPU frame; esports CPU frames are too short'),('Keep a 2 MB L2 slice for ~25 ms (D27)','+0.2 mW buys a 2.6 µs AAA wake (Kache families)'),('Atom keeps all of L2 for ~0.5 s (D29)','No Kache; LPDDR6X refill costs 0.46 mJ'),('Cap Druid on i500 by DDR6 traffic','22 W needs 222 GB/s, more than the 216 GB/s bus'),('No native-60 path-tracing claim','Native is ~17–29 fps')]
+dec=[('Wide and slow, 20 cores','Dynamic energy falls with V²; Francis favoured it'),('Voltage stacking, not a low-V buck','92.3% vs ~71% delivery'),('Always cut when idle','Francis’s rule; cut beats clock-gated after ~6 µs'),('L2 retained, then parked in Kache','“power cutting stuff like memory is bad”'),('Floor-then-cut below ~9 W','Same energy per op on any core count, shorter frames'),('Frame gen latency-neutral (D26), off for esports','Generation hides in the CPU frame; esports CPU frames are too short'),('Keep a 2 MB L2 slice for ~25 ms (D27)','+0.2 mW buys a 2.6 µs AAA wake (Kache families)'),('Atom keeps all of L2 for ~0.5 s (D29)','No Kache; LPDDR6X refill costs 0.46 mJ'),('Cap Druid on i500 by DDR6 traffic','22 W needs 222 GB/s, more than the 216 GB/s bus'),('No native-60 path-tracing claim','Native is ~17–29 fps')]
 tr=''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a,b in dec)
 S('decisions','light',f'''<h2>Decisions and why</h2>
 <table class="spec dec"><tr><th>Decision (proposed)</th><th>Why</th></tr>{tr}</table>''','')

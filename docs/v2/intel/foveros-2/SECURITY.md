@@ -23,7 +23,7 @@ Limits (not checked):
 - The size of a passive tap's loss, and whether it sits above the normal drift of the monitors, is not measured.
 - Thresholds are not set.
 
-## Proposed, awaiting Francis (not added)
+## REJECTED (Dec 18, not Francis's pick; not added)
 
 These would need area or cost, so they are not part of this change:
 - A dedicated tap-detect photodiode per waveguide, to get a sharper signal than the shared monitors give.

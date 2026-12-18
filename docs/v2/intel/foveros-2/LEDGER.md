@@ -1,6 +1,6 @@
 # FOveros 2.0: per-bit energy ledger (Dec 16, post-lock)
 
-Status: proposed working ledger for the comb-fed coherent receiver (DECISIONS N5). Modulator line updated Dec 16 to the demo value of 0.55 fJ/bit, drive chain included (see Modulator line and Correction). Numbers are fJ per bit. "Derived" means arithmetic on the stated inputs; "assumption" means not sourced. Nothing here is measured.
+Status: proposed working ledger for the comb-fed coherent receiver (DECISIONS N5). Modulator line updated Dec 16 to the demo value of 0.55 fJ/bit, drive chain included (see Modulator line and Correction). Dec 18: the modulator route behind the 0.55 demo line (PROPOSED items 12–14) is REJECTED, not Francis's pick; the 0.55 line and the totals built on it have no accepted route (on Francis's list, DECISIONS). Numbers are fJ per bit. "Derived" means arithmetic on the stated inputs; "assumption" means not sourced. Nothing here is measured.
 
 ## Columns
 

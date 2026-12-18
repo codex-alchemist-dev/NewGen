@@ -117,7 +117,7 @@ Precedent: QD comb at 30% peak ex-facet, 25 °C, 200 mA (Sci. Rep. 2024, PMC1087
 
 Status: decided by Francis (Dec 16, 19:14 PH card). Post-lock change, logged as DECISIONS N6. When undocked, the comb and modulators rely on normal cooling plus dynamic throttling by HWTD, with AFFINITY as its input. Floorplan placement is cross-referenced, not redesigned here.
 
-## 12. BTO-on-silicon Pockels microring (proposed, not decided)
+## 12. BTO-on-silicon Pockels microring (REJECTED Dec 18, not Francis's pick)
 
 Mechanism: a barium titanate film on the silicon ring gives a Pockels (field-driven) index change, with no carrier dynamics, so the ring needs sub-volt drive.
 
@@ -125,7 +125,7 @@ Numbers: r42 = 923 pm/V (Abel et al., Nature Materials 2019, read: abstract), ag
 
 Based on: Abel et al. 2019 (read: abstract). Curie temperature and r(T): unread.
 
-## 13. Driverless two-segment drive (proposed, not decided)
+## 13. Driverless two-segment drive (REJECTED Dec 18, not Francis's pick)
 
 Mechanism: each ring has two electrode segments, binary-weighted, driven straight from logic swing. No driver amplifier and no electrical DAC. Two segments give four levels per arm, which 16-QAM needs.
 
@@ -133,7 +133,7 @@ Numbers: LSB junction about 6.6 fF and MSB about 13.2 fF in the read Z-shape arr
 
 Based on: Z-shape segmented microring array (read: abstract and capacitance); segmented ring PAM-4 optical DAC (Berkeley EECS-2017-23, unread); dual-path driver co-design (doi 10.3390/mi17030370, unread).
 
-## 14. Sub-7 fF junction on the hybrid bond (proposed, not decided)
+## 14. Sub-7 fF junction on the hybrid bond (REJECTED Dec 18, not Francis's pick)
 
 Mechanism: a microdisk or microring junction of 5 to 7 fF, bonded directly over the 04A logic through the 0.4 µm hybrid bond, so wire capacitance is close to zero.
 

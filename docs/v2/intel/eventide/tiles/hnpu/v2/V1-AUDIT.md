@@ -124,6 +124,8 @@ Rule (Francis, Dec 18): V2 docs carry every V1 technology unless V2 supersedes i
 | C13 | XeSS "~0.5–1.2 ms per frame" | ~0.2 ms (replaced the V1 figure instead of adding to it) | V2-REPORT §2 |
 | C14 | Core i500 "HNPU and LPNPU both disabled" (present, fused off) | "those parts have no HNPU" | 01 §1.9 rule line |
 
+**Resolution (coordinator, Dec 18):** V1 is restored on all 14 (`V2-REPORT.md` §5). Clashes between V1 and Francis's own picks are listed for him in `V2-REPORT.md` §5a.
+
 C1–C6 were V1-vs-V1 or V1-vs-real-world conflicts that V2 settled on its own. They should have gone to Francis as questions with V1 kept until he answered.
 
 ## 4. What V2 missed (V1 technologies absent from the V2 docs)

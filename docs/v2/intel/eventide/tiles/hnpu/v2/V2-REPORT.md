@@ -21,48 +21,65 @@ The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clo
 | Item | V1 | V2 (proposed) |
 |---|---|---|
 | Node, area | Intel 04A | 04A; 7.1 mm² (X9 floorplan model). Core 500: ~1.9 mm² |
-| Cores | "distributed tile-array", "independent compute island" | 32 matrix cores × 8 TOPS INT2; Core 500: 6 cores (48 TOPS) |
+| Tiles | "distributed tile-array", "independent compute island" | V1 restored: tile-array of independent compute islands; Core 500 "HNPU present in a low-power configuration" (no size) |
 | Partitions | — | Core Partitions + Frame Lane (hard real-time) |
-| Peak | 256 INT2 / 180 INT4 / 120 INT8 / 96 FP8 / 48 BF16 / 48 FP16 / ~12 FP32 | Same table, plus MXFP4 (180) and MXFP6; ternary on the INT2 path; 512 effective INT2 on 2:4 models |
-| Precision modes | 7 | 9 (+ MXFP4, MXFP6), ternary as an INT2 sub-mode |
+| Peak | 256 INT2 / 180 INT4 / 120 INT8 / 96 FP8 / 48 BF16 / 48 FP16 (spec table "64 TOPS (FP16)") / ~12 FP32 | V1 restored, both FP16 figures as V1 states them; INT2 "4× the effective throughput of INT4" kept as V1 words it |
+| Precision modes | 7 | V1 restored: 7 (MXFP4/6 and ternary withdrawn) |
 | Power | ~6–8 W sustained, ~12–14 W turbo | Same. Vmin ladder: 110 TOPS at 0.93 W (0.25 V) to 282 TOPS at 9.5 W (0.50 V) |
 | Scratchpad | 32 MB | 32 MB working set; 8 MB of it Compute-in-Scratchpad |
 | Weight path | not stated | ZAM Direct 1 TB/s (HWTD can trim to 0.25 TB/s) |
 | 8B decode | "real-time token generation for 7B–13B" | **665–745 tok/s** (published τ); stretch ~1,000 (fitted 30-token tree, greedy) |
 | Agents | "local AI agents" | 16 agents ~2,400 tok/s aggregate (8B, 4k context) |
-| XeSS 5.0 | "~0.5–1.2 ms per frame" | Band-Raced: ~0.2 ms compute for 1080p → 4K, ~0.01 ms after the last band |
+| XeSS 5.0 | "~0.5–1.2 ms per frame" | V1 restored: ~0.5–1.2 ms per frame; model ~32–48 MB, "under 64 MB, fitting entirely in tile SRAM for zero-copy execution" |
 | XeLL Pro+ edge regen | "HNPU AI border inpainting" | ~0.08 ms on a 4-core Frame Lane, straight to the display tile |
 | Transcription | "enterprise-grade" | An hour of audio in under 10 s (Whisper large-v3-turbo class) |
 | Image | "Image generation" | 512² one-step ~0.06 s; 1024² four-step ~0.7 s |
-| Against Lunar Lake | "+112%" vs 120 TOPS | NPU 4 is 48 TOPS: 5.3× |
+| Against Lunar Lake | "+112%" vs 120 TOPS | V1 restored: "+112%" vs Lunar Lake 120 TOPS; 3× perf/W |
 
 ## 4. Decisions taken in this pass and why (all proposed)
 
 | Decision | Why |
 |---|---|
-| Keep 32 cores × 8 TOPS (from earlier work) | Matches V1's island wording and the "scalability through cores" principle; a family's TOPS is cores × clock |
-| Size Core 500 as 6 cores + 8 MB (new) | V1's family page says "low-power configuration" with no size, and the SKU-page figures are dropped (Francis). Six cores (48 TOPS, 1.3 W, ~1.9 mm²) is the smallest count that clears Copilot+'s 40 TOPS alone |
+| WITHDRAWN (V1 restored, see V1-AUDIT.md §3): Keep 32 cores × 8 TOPS (from earlier work) | Matches V1's island wording and the "scalability through cores" principle; a family's TOPS is cores × clock |
+| WITHDRAWN (V1 restored, see V1-AUDIT.md §3): Size Core 500 as 6 cores + 8 MB (new) | V1's family page says "low-power configuration" with no size, and the SKU-page figures are dropped (Francis). Six cores (48 TOPS, 1.3 W, ~1.9 mm²) is the smallest count that clears Copilot+'s 40 TOPS alone |
 | Add Core Partitions + Frame Lane (new) | V1 has gaming, Copilot+ and LLMs on one tile. XeLL edge regen has a per-frame deadline that a shared queue cannot promise |
 | Add Band-Raced Upscaling and Edge Regen Lane (new) | Turns V1's "zero render latency overhead" and "≤ native w/ 4× MFG" into a mechanism. Pairs with the GPU threads' band-raced and scan-order rendering |
 | Add Block Decode and Agent Batching (new) | Research shows the HNPU's limit is the weight read (§2.2). Speculation was the only lever before; diffusion LLMs and multi-agent use are two more |
-| Add MXFP4/6 and ternary (new) | Real open models ship in MXFP4 (gpt-oss) and ternary (BitNet). Fewer bytes per weight is the cheapest speed-up |
+| WITHDRAWN (V1 restored, see V1-AUDIT.md §3): Add MXFP4/6 and ternary (new) | Real open models ship in MXFP4 (gpt-oss) and ternary (BitNet). Fewer bytes per weight is the cheapest speed-up |
 | Add Compute-in-Scratchpad (new) | Resident models (XeSS, edge regen, Copilot+) never need their weights moved |
 | 8B figure carried as a range (changed from earlier work) | Published τ gives 665–745; "up to 1,000" rests on a fitted tree ratio and greedy decoding. Both are stated; 780-class figures stop being "retired" |
 | Moonshot Model Stack (new) | The Taalas lesson: put the weights next to the MACs. ~5,000 tok/s 8B inside V1 turbo, still any model |
 
-## 5. V1 conflicts and the defaults taken (proposed)
+## 5. V1 restored (coordinator, Dec 18, after the V1 audit)
 
-| V1 conflict | Default |
+The earlier defaults here overrode V1 and are withdrawn. V1 stands on each:
+
+| # | V1 restored | Source |
+|---|---|---|
+| C1 | "Eventide HNPU vs Lunar Lake 120 TOPS: +112% uplift"; "~35 TOPS/W vs Lunar Lake ~12 TOPS/W" | HNPU page |
+| C2 | "5th-gen AI upscaler powered by HNPU XMX5"; "Acceleration: HNPU XMX5 units" | Hub XeSS 5.0 card |
+| C3 | "the HNPU achieves 4× the effective throughput of INT4 at the same silicon area" | HNPU page |
+| C4 | "64 TOPS (FP16)" (spec table) and "FP16 48T" (precision table), both as V1 states them | HNPU page |
+| C5 | Xe-MFG 2.0 "AI engine: HNPU + Xe5 XMX5" (clashes with a Francis pick; see §5a) | Hub |
+| C6 | "Level 3: GPU XMX5 … Unrestricted power envelope; driven by OS scheduling." | HNPU page |
+| C7 | "Host Copilot+, private AI assistants, and local language models directly on silicon. 256 TOPS enables real-time token generation for 7B–13B parameter models with full context windows." | HNPU page |
+| C8 | "distributed tile-array architecture"; "Each tile operates as an independent compute island" | HNPU page |
+| C9 | Model Footprint "~32–48 MB (INT2 quantized, on-die SRAM resident)"; "model size stays under 64 MB, fitting entirely in tile SRAM for zero-copy execution" | HNPU page |
+| C10 | "7 Precision Modes" | HNPU page |
+| C11 | Core 500 "HNPU present in a low-power configuration" (no size given) | Core500 family page |
+| C12 | Balanced "Shared HNPU + LPNPU"; Performance "Full 256 TOPS"; Unleashed "Full 344 TOPS" | Hub AFFINITY table |
+| C13 | Frame Rate Impact "~0.5–1.2 ms per frame (independent of GPU load)" | HNPU page |
+| C14 | Core i500 "No NPU — HNPU and LPNPU both disabled" | CoreI500 family page |
+
+Kept from V1 as V1 states it: Escalation "~6–12 W sustained" (Level 2) alongside "~6–8 W sustained; ~12–14 W turbo" (spec table).
+
+### 5a. V1 clashes with Francis's own picks (for Francis; no recommendation)
+
+| Francis pick | V1 quote |
 |---|---|
-| XeSS model "~32–48 MB" vs a 32 MB scratchpad | Up to 32 MB INT2 and resident; anything larger streams from Kache |
-| "7B–13B ... full context" on silicon | "7B–13B models run from on-package ZAM, with hot layers and KV in tile SRAM" |
-| INT2 "4× INT4" vs 256/180 | Table wins: 1.42× |
-| FP16 64 vs 48 | 48 |
-| "HNPU XMX5 units" | XMX5 stays Elementalist's; the HNPU has "HNPU matrix cores" |
-| Lunar Lake "120 TOPS" | NPU 4 = 48 TOPS; 5.3× |
-| Escalation "~6–12 W" vs "~6–8 W" | 6–8 W sustained, 12–14 W turbo |
-| SKU pages "XeSS 3 (XMX5-accelerated)" vs hub "XeSS 5.0" on the HNPU (new) | XeSS 5.0 (family/hub pages win over generated SKU pages, Francis); the HNPU runs the upscaler, XMX5 runs frame generation (Elementalist V2 kept frame-gen inference on the rendering GPU) |
-| Level 3 "driven by OS scheduling" vs HWTD "without driver round-trip" (new) | HWTD routes all three levels; the OS sets intent through AFFINITY |
+| 04A Vmin ladder, 0.25 V headline floor (04A V2, Dec 16, `nodes/04A/DECISIONS-LOG.md`) | Hub 04A card: "Voltage scaling: 0.35V min operating; sub-threshold Vt control ±2mV" |
+| Elementalist V2 (locked Dec 17): "XMX5 inference runs on the rendering GPU" for frame generation (`gpu/architecture/elementalist/api-feature-audit.md`) | Hub Xe-MFG 2.0: "AI engine: HNPU + Xe5 XMX5"; hub AI Rendering: "Powered by HNPU + Xe5" |
+| Family pages win over SKU pages (Dec 18) | SKU pages: "XeSS 3 (XMX5-accelerated)" vs hub/HNPU page "XeSS 5.0" on the HNPU (family/hub wording used) |
 
 ## 6. What has to come true
 
@@ -77,10 +94,10 @@ The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clo
 ## 7. Questions for Francis (none blocks work; defaults are in place)
 
 1. 8B figure: the fitted "up to ~1,000 tok/s" (greedy) or the published-τ "~700 tok/s"?
-2. Core 500 HNPU = 6 cores, 8 MB, ~1.9 mm², 48 TOPS at 1.3 W, so it is a Copilot+ part on its own. Or smaller, with Copilot+ counted with the LPNPU?
-3. XeSS 5.0 split: upscaler on the HNPU (V1), frame generation on XMX5 (Elementalist V2)?
+2. WITHDRAWN (V1 restored, see V1-AUDIT.md §3): Core 500 stays V1's unsized "low-power configuration".
+3. WITHDRAWN (V1 restored, see V1-AUDIT.md §3); V1/Francis-pick clash listed in §5a.
 4. Model Stack moonshot: may one ZAM-class stack sit on the HNPU, inside ZAM's one pool?
-5. Carried V1-vs-V1 fixes in §5 (INT2 1.42×, FP16 48, XMX5 name, Lunar Lake 5.3×, XeSS model size).
+5. WITHDRAWN (V1 restored, see V1-AUDIT.md §3): V1 restored in §5.
 6. Druid borrow: allowed at its floor with no 3D work?
 
 ## 8. Not done here

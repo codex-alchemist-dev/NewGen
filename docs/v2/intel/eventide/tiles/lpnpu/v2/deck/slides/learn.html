@@ -1,0 +1,19 @@
+<section id="learn" class="light">
+<p class="eyebrow r1">N4 Delta Sentinel · N6 Learn-in-Place</p>
+<h2 class="r2">Compute only on change. Learn only from what actually happened.</h2>
+<div class="r3" style="position:absolute;left:128px;top:360px;width:1664px;height:520px;">
+<div class="node" style="left:0;top:40px;width:360px;"><p class="tag">Sensors + telemetry</p><p>Change-only deltas in</p></div>
+<div class="node" style="left:460px;top:40px;width:360px;border-color:#1F6FC0;"><p class="tag">Forecaster</p><p>Writes the prediction table</p></div>
+<div class="node" style="left:920px;top:40px;width:360px;"><p class="tag">HWTD</p><p>Decides in &lt;100 ns</p></div>
+<div class="node" style="left:920px;top:300px;width:360px;"><p class="tag">Outcome</p><p>Was the forecast right?</p></div>
+<div class="node" style="left:460px;top:300px;width:360px;border-color:#F2A93B;"><p class="tag">Learn-in-Place</p><p>Retrain last layers, ~6 nJ</p></div>
+<div style="position:absolute;left:362px;top:95px;width:96px;height:4px;background:#1F6FC0;"></div>
+<div style="position:absolute;left:822px;top:95px;width:96px;height:4px;background:#1F6FC0;"></div>
+<div style="position:absolute;left:1098px;top:180px;width:4px;height:118px;background:#1F6FC0;"></div>
+<div style="position:absolute;left:822px;top:355px;width:96px;height:4px;background:#F2A93B;"></div>
+<div style="position:absolute;left:638px;top:180px;width:4px;height:118px;background:#F2A93B;"></div>
+<div class="node" style="left:1340px;top:40px;width:324px;"><p class="tag">Delta Sentinel</p><p>5–20× fewer ops on idle telemetry (to measure)</p><p>Based on Intel Loihi 2</p></div>
+<div class="node" style="left:1340px;top:300px;width:324px;"><p class="tag">Learn-in-Place</p><p>~60 nW at 10 updates/s</p><p>Based on MIT 256 KB training</p></div>
+</div>
+<aside>V1: "learns user habits and system patterns"; TD page: "LPNPU for continuous learning and adaptation". No cloud, no OS.</aside>
+</section>

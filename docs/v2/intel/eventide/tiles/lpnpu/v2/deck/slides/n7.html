@@ -1,0 +1,21 @@
+<section id="n7" class="dark">
+<p class="eyebrow r1">N7 · Thermal Twin</p>
+<h2 class="r2">The LPNPU sees heat coming 1–10 ms before it lands.</h2>
+<div class="row r3" style="margin-top:56px;gap:56px;">
+<div style="flex:1.3;position:relative;height:460px;">
+<svg width="900" height="400" viewBox="0 0 900 400" aria-label="Illustration: island temperature rising toward the 105 °C cap; the twin's forecast leads the measurement by 5 ms, so HWTD acts before the cap.">
+<line x1="40" y1="40" x2="880" y2="40" stroke="#F2A93B" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M40 360 C 240 350, 360 300, 460 220 S 700 70, 880 60" fill="none" stroke="#3AA0FF" stroke-width="6"/>
+<path d="M40 380 C 340 370, 460 330, 560 250 S 800 100, 880 90" fill="none" stroke="#7F93B0" stroke-width="4" stroke-dasharray="6 8"/>
+<line x1="460" y1="60" x2="460" y2="380" stroke="#3AA0FF" stroke-width="2"/>
+</svg>
+<p class="pin small" style="left:620px;top:0px;color:#F2A93B;">105 °C cap</p>
+<p class="pin small" style="left:200px;top:250px;color:#3AA0FF;">Twin forecast</p>
+<p class="pin small" style="left:560px;top:330px;color:#7F93B0;">Measured, 5 ms later</p>
+<p class="pin small" style="left:470px;top:400px;color:#BFD0E6;">HWTD plans here</p></div>
+<div class="col" style="flex:1;">
+<div class="card"><p class="tag">Reads</p><p class="body-d">HWTD’s Island Sense Mesh, 108 CPU islands</p></div>
+<div class="card"><p class="tag">Cost</p><p class="body-d">~2.2 GOP/s, 7–34 µW, only with the Compute Tile awake</p></div>
+<div class="card"><p class="tag">Has to come true</p><p class="body-d">≤1 K error 5 ms ahead on a HotSpot run of X9</p></div></div></div>
+<aside>Illustration, not a simulation result. V1: "fewer thermal missteps". Feeds V8 HyperBOOST window planning.</aside>
+</section>

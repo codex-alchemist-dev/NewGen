@@ -1,0 +1,10 @@
+gaming     HWTD hybrid (lags <=250)         d1: 81.9%  d2: 79.8%  d5: 76.0%  d10: 70.0%  d20: 59.5%  | EDP gap 0.4%  mis 16/1000
+gaming     LPNPU long-rhythm (lags <=500)   d1: 81.9%  d2: 79.8%  d5: 76.0%  d10: 70.0%  d20: 59.4%  | EDP gap 0.4%  mis 16/1000
+compile    HWTD hybrid (lags <=250)         d1: 98.0%  d2: 96.4%  d5: 92.0%  d10: 85.9%  d20: 75.9%  | EDP gap 0.2%  mis 4/1000
+compile    LPNPU long-rhythm (lags <=500)   d1: 98.0%  d2: 96.4%  d5: 92.0%  d10: 85.9%  d20: 75.9%  | EDP gap 0.2%  mis 4/1000
+video call HWTD hybrid (lags <=250)         d1: 85.2%  d2: 76.9%  d5: 57.9%  d10: 39.6%  d20: 27.0%  | EDP gap 2.6%  mis 35/1000
+video call LPNPU long-rhythm (lags <=500)   d1: 85.5%  d2: 77.5%  d5: 59.2%  d10: 42.1%  d20: 31.9%  | EDP gap 2.5%  mis 34/1000
+
+real	0m55.151s
+user	0m55.430s
+sys	0m0.128s

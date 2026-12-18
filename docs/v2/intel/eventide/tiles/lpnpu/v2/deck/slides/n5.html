@@ -1,0 +1,16 @@
+<section id="n5" class="dark">
+<p class="eyebrow r1">N5 · Long-Rhythm Forecaster</p>
+<h2 class="r2">The LPNPU hears rhythms the director can’t: 30 fps video, 33 ms a frame.</h2>
+<div class="row r3" style="margin-top:48px;gap:56px;">
+<div class="col" style="flex:1.4;gap:30px;"><p class="tag">Called right, 2 ms ahead · video-call trace</p><div class="col" style="gap:10px;"><p class="lbl">Video thread, 30 fps</p>
+<div class="hrow"><p class="lbl small" style="width:200px;">HWTD</p><div class="bartrack"><div class="bar g" style="width:56.8%;background:#5B6B85;"></div></div><p class="val">56.8%</p></div>
+<div class="hrow"><p class="lbl small" style="width:200px;">+ LPNPU</p><div class="bartrack"><div class="bar g" style="width:75.7%;background:#3AA0FF;"></div></div><p class="val">75.7%</p></div></div><div class="col" style="gap:10px;"><p class="lbl">UI thread, 30 fps</p>
+<div class="hrow"><p class="lbl small" style="width:200px;">HWTD</p><div class="bartrack"><div class="bar g" style="width:0.8%;background:#5B6B85;"></div></div><p class="val">0.8%</p></div>
+<div class="hrow"><p class="lbl small" style="width:200px;">+ LPNPU</p><div class="bartrack"><div class="bar g" style="width:12.8%;background:#3AA0FF;"></div></div><p class="val">12.8%</p></div></div><div class="col" style="gap:10px;"><p class="lbl">Whole trace</p>
+<div class="hrow"><p class="lbl small" style="width:200px;">HWTD</p><div class="bartrack"><div class="bar g" style="width:27.0%;background:#5B6B85;"></div></div><p class="val">27.0%</p></div>
+<div class="hrow"><p class="lbl small" style="width:200px;">+ LPNPU</p><div class="bartrack"><div class="bar g" style="width:31.9%;background:#3AA0FF;"></div></div><p class="val">31.9%</p></div></div></div>
+<div class="col" style="flex:1;">
+<div class="card"><p class="tag">How</p><p class="body-d">Directors search rhythms of 1–25 ms. The LPNPU searches to 50 ms and writes the forecast into HWTD’s prediction table.</p></div>
+<div class="card"><p class="tag">Cost</p><p class="body-d">~4.9 GOP/s for 20 threads, 15–78 µW, only while awake: ~100× the director’s predictor, so it lives here</p></div></div></div>
+<aside>Pays in V1’s pre-staging of frequency, voltage and cache. Model on HWTD round-6 synthetic traces, same seed (sim/long_rhythm.py, per_thread.py). Gaming and compile unchanged; random office threads cannot be forecast. 1 ms ahead on the video thread: 74.6% to 84.0%. Placement EDP gap 2.6% to 2.5%.</aside>
+</section>

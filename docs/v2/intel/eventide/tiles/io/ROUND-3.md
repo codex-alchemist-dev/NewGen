@@ -64,7 +64,7 @@ The dock link leaves the package through a FOveros 2.0 off-package fibre attach.
 - Arbitration decision: **≤100 ns** (IO-2, HWTD class).
 - Display tier: added jitter from I/O arbitration ≤ 12.8 ns + 100 ns ≈ **0.11 µs**, against the GIVEN 100 µs guarantee: about 900× margin (CALC).
 - Audio tier: same 0.11 µs added jitter; V1's zero-dropout guarantee is kept.
-- Input (IO-7, merged): ≤30 µs doorbell path, ≤40 µs SPI/I2C path, inside the 0.1 ms ruling.
+- Input (IO-7, merged): ≤30 µs doorbell path, ≤40 µs SPI/I3C path, inside the 0.1 ms ruling.
 - Storage tier: preempted only by display, audio and input, so its worst-case blocking is their reserved share. EST ≤10% of link time under the V1 load case.
 - Throttling: PSM may request it; HWTD decides (ruling).
 

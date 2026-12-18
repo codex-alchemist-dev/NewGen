@@ -1,6 +1,6 @@
 # 2D Kanvas Renderer (2DKR) V2: report, revision 2 (per family)
 
-Status: **Dec 18 2026. Replaces V2-REPORT.md, which Francis rejected** because it (like many V2 pitches) assumed ZAM and Kache Kore on every family. Every figure here is built on each family's real memory, cache and display from the V1 SKU pages (round 22). Everything is **Proposed** until Francis decides; non-node questions carry a *proposed default* (§9).
+Status: **Dec 18 2026, updated by round 23 (family pages win over the generated SKU pages, Francis). Replaces V2-REPORT.md, which Francis rejected** because it (like many V2 pitches) assumed ZAM and Kache Kore on every family. Every figure here is built on each family's memory and cache from the V1 family, hub and tile pages (rounds 22–23). Everything is **Proposed** until Francis decides; non-node questions carry a *proposed default* (§9).
 
 **Ratios** are labelled **compositor only** (the composing unit, its memory traffic, its wakes) or **system** (plus panel link and panel drive, identical whichever unit composes; drive basis Display PR 643: 15 pJ per subpixel write × damaged px × 3 writes SDR). Baselines: HWTD power-cuts Druid whenever no 3D work is queued; Druid is compared cut and woken per frame, never awake.
 
@@ -9,22 +9,23 @@ Status: **Dec 18 2026. Replaces V2-REPORT.md, which Francis rejected** because i
 ## 1. Headlines
 V2 headlines, identity lines and taglines are Francis's to set; this report proposes none and claims no V1 wording carries over. V1's own text is quoted for reference in v1-framing.md.
 
-## 2. The families, as V1 defines them
+## 2. The families (V1 family pages; hub and tile pages where those are silent)
 
-| Family | Main memory | Kache Kore | LP Island | Native display max | Kanvas Cores (proposed) |
-|---|---|---|---|---|---|
-| **Atom 500 / Atom Ultra 500** (phones) | **LPDDR6X on-package, no ZAM** | **None**; ~8 MB SRAM, LP Island L3 8 MB | Yes | 5,120 × 2,880 @ 240 Hz × 2 | 1 |
-| **Core 500** (fanless) | ZAM | 0.5–3 GB | Yes (LP Island only) | 5K240 × 2 | 2 |
-| **Core i500** | **DDR6 off-package, no ZAM** | 1–4 GB | **No** (no NPU) | 5K240 × 2 | 2 |
-| **Core Ultra 500** | ZAM (+ optional DDR6) | 2–4 GB | Yes | 5K240 × 2 | 2 |
-| **Xeon 500 X7** | ZAM | 3 GB | Yes | 7,680 × 4,320 @ 480 Hz × 4 | 8 |
-| **Xeon 500 X9** | ZAM | 4 GB | Yes | 15,360 × 9,600 @ 1,200 Hz × 6 | 16 |
+| Family | Main memory | Kache Kore | LP Island | Kanvas Cores (proposed) |
+|---|---|---|---|---|
+| **Atom 500 / Atom Ultra 500** (phones) | **LPDDR6X, no ZAM** | **None** | Yes (8 MB LP Island L3, 06E) | 1 |
+| **Core 500** (fanless) | ZAM | 4 GB (hub) | Yes (LP Island only) | 2 |
+| **Core i500** | **DDR6, no ZAM** | 4 GB (hub) | **No** (no NPU) | 2 |
+| **Core Ultra 500** | ZAM (+ optional DDR6) | 4 GB (hub) | Yes | 4 |
+| **Xeon 500** | ZAM (+ DDR6) | 4 GB | Yes | 16 |
 
-2DKR and Druid are on every family (V1). Memory energy: Kache 0.4, ZAM 1.8, LPDDR6X 3.5, DDR6 10 pJ/bit (assumptions; LPDDR ≈ ⅓ of DDR5 power per Micron). V1 conflict, not settled: SKU pages say the LP Island is on every SKU; the Core i500 family page says it has none. This report follows the family page.
+- Kache size is on no family page; the hub and CPU pages describe one 4 GB Kache Kore and name Atom as the family without it. 2DKR needs ≤ 1.25 GB, so the size doesn't move a figure.
+- Display: no family page sets a per-family maximum; the Display tile gives iDP 1.0 up to 16K @ 1,200 Hz and six displays. Figures below are **per panel class** (phone 120 Hz, 5K240, 8K480, 16K1200). A family with fewer cores drives the big classes on damage, planes and scroll.
+- Memory energy: Kache 0.4, ZAM 1.8, LPDDR6X 3.5, DDR6 10 pJ/bit (assumptions; LPDDR ≈ ⅓ of DDR5 power per Micron).
 
 ## 3. V2 at a glance (per family)
 
-| Claim | Atom / Atom Ultra | Core / Core i500 / Core Ultra | Xeon X7 | Xeon X9 |
+| Claim | Atom / Atom Ultra | Core / Core i500 / Core Ultra | 8K480 panel | 16K1200 panel |
 |---|---|---|---|---|
 | Desktop day, 8 h | **0.140 Wh** on a 1,440 × 3,120 phone panel; Druid 0.569 (**4.1× compositor only, 3.5× system**) | **0.046 Wh** at 4K (i500 0.044); Druid 0.434 (**9.5× / 4.8×**; i500 9.8× / 4.9×) | as Core at 4K | **0.78 Wh** at 16K; Druid 7.21 (9.2× / 4.7×) |
 | Strict worst, 60 Hz content | 0.15 W on its phone panel; 0.24 W at 5K | 0.06 W at 5K | 0.13 W at 8K | **0.59 W** at 16K |
@@ -38,15 +39,15 @@ V2 headlines, identity lines and taglines are Francis's to set; this report prop
 
 ## 4. Architecture
 
-### 4.1 Kanvas Cores (K5), sized per family
+### 4.1 Kanvas Cores (K5), per family
 - V1's pipeline becomes a Kanvas Core at 10 G layer-px/s; HWTD gates each core on its own (V1 day-1 behaviour). Each core has V1's "Alpha blend units: 8 parallel"; 16 layer pipes per tile.
-- **Per family** (full 4-layer redraw at the V1 display max): 1 core on Atom/Atom Ultra; 2 on Core, Core i500, Core Ultra (5K240 = 14.2 G layer-px/s); 8 on X7 (8K480); 16 on X9 (full redraw at 16K up to 240 Hz; at 1,200 Hz only damage, planes and scroll).
+- **Per family** (proposed, round 23): 1 core on Atom/Atom Ultra; 2 on Core 500 and Core i500; 4 on Core Ultra 500; 16 on Xeon 500. **Per panel class** (full 4-layer redraw): 5K240 needs 2 cores (14.2 G layer-px/s), 8K480 needs 8, 16K needs 16 up to 240 Hz; at 1,200 Hz only damage, planes and scroll. A family with fewer cores than its panel class needs runs that panel on damage, planes and scroll.
 - Area, parts-based: ≈ 16 / 19 / 39 / 66 mm² for 1 / 2 / 8 / 16 cores. V1's ~4 mm² stays the V1 figure. **The 1-core figure is large for a phone package: flagged for Francis (§10).**
 
 ### 4.2 Inline composition on scan-out (K6)
 - 2DKR composes each band 7–31 µs ahead of the beam and hands it to the Display tile, which owns scan-out. Per-tile beam racing (round 9): mean wait T/2 + lead, no tearing.
 - **Racing spares:** in Kache on Kache families (~3 MB at 16K, ~0.3 MB at 5K); in the LP-L3 partition on Atom.
-- **Outputs = the V1 display maximum per family** (§2). The rejected report's "16K60 / 8K240 / 4K 1,000 Hz" targets are withdrawn.
+- **Outputs:** whatever the Display tile drives (iDP 1.0 up to 16K @ 1,200 Hz). The rejected report's separate 2DKR targets are withdrawn.
 
 ### 4.3 Damage and levers (K1, L1–L6b)
 - **K1:** only changed 64 × 64 tiles are recomposed; a CRC skips identical ones.
@@ -63,7 +64,7 @@ V2 headlines, identity lines and taglines are Francis's to set; this report prop
 
 ### 4.5 Vector engine (K2) and blur (K3)
 - **K2:** fixed-function sparse strips (flattener → 4 × 4 tiler → analytic coverage on boundary tiles only → interior spans). 5 G boundary + 10 G span px/s per engine, 4.0–5.3 pJ/px, 1.2 mm² per engine.
-  - Engines per part: 1 on 1–2-core parts, 2 on 16K parts, 4 on X9.
+  - Engines per part: 1 on 1–2-core parts, 2 on 4-core parts, 4 on 16-core parts.
   - Per burst against a power-cut Druid (wake, measured shader warm 39 nJ per core for at least 4 cores, hold, dynamic): **29× (icon), 17× (button), 16× (large)**, compositor only.
 - **K3:** dual Kawase blur at quarter resolution, ~6 pJ/px. A full 4K screen takes 0.10 ms.
 
@@ -86,7 +87,7 @@ V2 headlines, identity lines and taglines are Francis's to set; this report prop
 ### 4.9 Scrolling: a 2D Kanvas feature, per family
 - 2DKR owns scrolling (V1: layers "each independently scrollable"). It keeps the scroll surface, rasterises revealed strips with six-channel subpixel coverage, runs the origin curve (K7) and drives the panel commands; the origin moves in whole rows of the subpixel pattern, so text stays on its subpixel phase. Partial redraws land as damage blocks.
 - **Where the surface lives:** Kache on Kache families; compressed in LPDDR6X on Atom.
-- **Display planes** (Display D41/D42) on every family. **Panel Scroll Store** in the TCON (Display D45) is optional, worth most on X9-class 1,200 Hz panels. **Atom phones:** panels with SRAM in the pixel shift rows digitally (7.8 µJ a frame, round 16), doing the store's job.
+- **Display planes** (Display D41/D42) on every family. **Panel Scroll Store** in the TCON (Display D45) is optional, worth most on 1,200 Hz panels. **Atom phones:** panels with SRAM in the pixel shift rows digitally (7.8 µJ a frame, round 16), doing the store's job.
 - Typing while a scroll runs stays at 0.14 ms (caret in a fixed field or inside the surface). A key that itself scrolls needs a full rescan: T/2 + 0.95 T + 0.26 ms (1.5 ms at 1,200 Hz, 6.3 ms at 240 Hz; less with scan on demand).
 
 ### 4.10 Secure top layer (K9) and API routing (K10)
@@ -100,7 +101,7 @@ V2 headlines, identity lines and taglines are Francis's to set; this report prop
 ### 4.12 Node, retention, memory, per family
 - **Node:** 14A-E as V1 places it. Q5 (move to 06E or split) applies only to families with an LP Island.
 - **Retention:** on LP-Island families the retained part sits on the 06E rail: 0.26 mW (round 13); round 21's 0.06 mW option (shared 06E always-on regulator) stays proposed. **Core i500 (no LP Island, new, proposed):** 2DKR parks its few KB of state in Kache at cut; a PSM-style HVT keeper on 14A-E holds the wake comparator (~0.03 mW); always-on ~0.05 mW; cold wake up to ~17 µs.
-- **Memory:** Kache residency (X6) for the worst read set: 125 MB at 5K, 281 MB at 8K, 1.25 GB at 16K, all inside each family's smallest Kache (C3 0.5 GB). **Atom:** everything not in the LP-L3 partition is compressed in LPDDR6X.
+- **Memory:** Kache residency (X6) for the worst read set: 125 MB at 5K, 281 MB at 8K, 1.25 GB at 16K, inside the 4 GB Kache. **Atom:** everything not in the LP-L3 partition is compressed in LPDDR6X.
 
 ## 5. Power and energy
 
@@ -124,9 +125,9 @@ On Atom, read the memory term at LPDDR6X (3.5 pJ/bit) for both units; on Kache f
 | Family | Panel | 2DKR | Druid, cut and woken per frame | Panel link + drive | Compositor only | System |
 |---|---|---|---|---|---|---|
 | **Atom / Atom Ultra** | 1,440 × 3,120 | **0.140 Wh** | 0.569 Wh | 0.030 Wh | **4.1×** | **3.5×** |
-| Core 500, Core Ultra 500, Xeon X7 | 4K | **0.046** | 0.434 | 0.055 | 9.5× | 4.8× |
+| Core 500, Core Ultra 500, Xeon 500 (4K panel) | 4K | **0.046** | 0.434 | 0.055 | 9.5× | 4.8× |
 | Core i500 | 4K | **0.044** | 0.434 | 0.055 | 9.8× | 4.9× |
-| Xeon X9 | 15,360 × 9,600 | **0.78** | 7.21 | 0.98 | 9.2× | 4.7× |
+| 16K1200 panel (Xeon 500) | 15,360 × 9,600 | **0.78** | 7.21 | 0.98 | 9.2× | 4.7× |
 
 ### 5.3 Strict worst case (worst measured real frame 5.67:1, 4 full layers, every tile changing)
 | Family | 60 Hz content | Every frame new at max refresh |
@@ -134,8 +135,8 @@ On Atom, read the memory term at LPDDR6X (3.5 pJ/bit) for both units; on Kache f
 | Atom, own phone panel (120 Hz) | **0.15 W** | |
 | Atom at 5K240 | 0.24 W | 0.98 W (LPDDR6X-bound, 30 GB/s) |
 | Core / i500 / Ultra at 5K240 | 0.06 W | 0.23 W |
-| X7 at 8K480 | 0.13 W | 1.05 W |
-| X9 at 16K | **0.59 W** | 11.7 W at 1,200 Hz |
+| 8K480 panel | 0.13 W | 1.05 W |
+| 16K1200 panel | **0.59 W** | 11.7 W at 1,200 Hz |
 
 V1's "under a watt" holds on every family's own panel and for 60 Hz content at every family's maximum. Above that, HWTD caps full-redraw rate (K8); high refresh runs on damage, planes and scroll.
 
@@ -155,10 +156,10 @@ Video goes on a Display plane on every family. 2DKR's credit is small everywhere
 |---|---|---|---|---|
 | Atom, 5K240 | 2,565 µJ | 17,332 µJ | **6.8×** | 664 µJ |
 | Core / i500 / Ultra, 5K240 | 1,505 | 6,801 | 4.5× | 664 |
-| X7, 8K480 | 3,383 | 15,301 | 4.5× | 1,493 |
-| X9, 16K1200 | 15,026 | 68,001 | 4.5× | 6,636 |
+| 8K480 panel | 3,383 | 15,301 | 4.5× | 1,493 |
+| 16K1200 panel | 15,026 | 68,001 | 4.5× | 6,636 |
 
-With a Panel Scroll Store (X9-class panels) the link and compositor terms fall further (round 16/21: 447 µJ/frame at 4K, 6.5×).
+With a Panel Scroll Store (1,200 Hz panels) the link and compositor terms fall further (round 16/21: 447 µJ/frame at 4K, 6.5×).
 
 ### 5.8 External monitors
 Round 19's case (Panel Replay + 2DKR inline DSC) holds on Kache families: 4.9× system on the internal-panel basis. The **Compressed Hold** lives in Kache there; **on Atom it goes to LPDDR6X** (or Panel Replay alone). Atom phones drive an external display mainly when docked.
@@ -169,8 +170,8 @@ Round 19's case (Panel Replay + 2DKR inline DSC) holds on Kache families: 4.9× 
 |---|---|---|---|
 | Atom, Core, Core Ultra (240 Hz) | **0.14 ms** | 0.29 | 2.19 |
 | Core i500 (240 Hz; cold restore from Kache) | **0.16** | 0.31 | 2.21 |
-| Xeon X7 (480 Hz) | **0.14** | 0.29 | 1.15 |
-| Xeon X9 (1,200 Hz) | **0.14** | 0.29 | 0.52 |
+| 8K480 panel (480 Hz) | **0.14** | 0.29 | 1.15 |
+| 16K1200 panel (1,200 Hz) | **0.14** | 0.29 | 0.52 |
 
 Event Scan (Display D25) needs a hot-standby panel (D14). Speculative echo: 0 wrong in 10,644 echoed keys (HarfBuzz; context pairs flagged at font install). V1's "<100 μs" is the I/O tile's display-tunnel bound, not input-to-photon.
 
@@ -194,18 +195,18 @@ Event Scan (Display D25) needs a hot-standby panel (D14). Speculative echo: 0 wr
 - **Atom:** HWTD way-partitions 2 MB of LP Island L3 for 2DKR; glyph hit rate at 2 MB measured on phone text; phone panels with SRAM-in-pixel shifting or plane scrolling.
 - **Core i500:** state parking in Kache plus a 14A-E HVT keeper; X3c key-down straight to 2DKR (no LPE core).
 - **OS:** curves and scroll offsets handed to 2DKR, focused text field registered for echo, 2D APIs routed to 2DKR (K10). **Fonts:** echo flag table at install (~1 KB per font).
-- **Panel makers:** In-Pixel Hold / hot standby for Event Scan (D13/D14); TCON scroll store on X9-class panels (optional).
+- **Panel makers:** In-Pixel Hold / hot standby for Event Scan (D13/D14); TCON scroll store on 1,200 Hz panels (optional).
 - **Display tile:** D10, D25, D41, D42, D45 and inline DSC, as agreed.
 - **Re-measure on Atom:** page load, bursts and animation ratios on LPDDR6X.
 
 ## 9. Proposed defaults taken (not node decisions; Francis can change any)
 | Question | Proposed default |
 |---|---|
-| Q1 area | Parts-based per family: 1 core (Atom) ≈ 16 mm², 2 cores (Core, i500, Ultra) ≈ 19, 8 (X7) ≈ 39, 16 (X9) ≈ 66 mm². V1 ~4 mm² recorded. |
+| Q1 area | Parts-based per family: 1 core (Atom) ≈ 16 mm², 2 cores (Core 500, i500) ≈ 19, 4 (Core Ultra) ≈ 26, 16 (Xeon) ≈ 66 mm². V1 ~4 mm² recorded. |
 | Q2 layer stacks | 2DKR composes; the Display tile is the final stack and does scan-out. |
 | Q4 F-suffix | F parts keep 2DKR (wording is Francis's). |
 | Q6 lineage facts | The first dedicated 2D engines were the Amiga blitter (1985) and IBM 8514/A (1987); how a page uses this is Francis's. |
-| Q7 output targets | **The V1 display maximum per family** (5K240 / 8K480 / 16K1200); no separate 2DKR targets. |
+| Q7 output targets | No separate 2DKR targets: whatever the Display tile drives; cores per family as §4.1. |
 | Atom memory | LP-L3 2 MB partition + LPDDR6X (no Kache, no ZAM). |
 | Core i500 retention | Parked in Kache + 14A-E keeper (no LP Island). |
 | K1–K10, levers | Keep all ten; L1, L2, L3, L5, L6b; L4 dropped; L6a rejected. |
@@ -213,21 +214,22 @@ Event Scan (Display D25) needs a hot-standby panel (D14). Speculative echo: 0 wr
 ## 10. Morning list for Francis
 1. **Q5, node** (LP-Island families only): keep 14A-E (working assumption), move 2DKR to 06E, or split (one always-on core + 4 pipes on 06E).
 2. **Atom area:** is ~16 mm² of 14A-E acceptable on a phone package, or should Atom carry a cut-down core (no vector engine, fewer pipes)?
-3. **V1 wording:** stage 6 "Direct scanout to panel" (Display owns scan-out); F-suffix "no iGPU at all"; IBM PC/AT line; 16384 vs 15360 × 9600; **LP Island "on every SKU" (SKU pages) vs Core i500 "No Low Power Island" (family page).**
+3. **V1 wording:** stage 6 "Direct scanout to panel" (Display owns scan-out); F-suffix "no iGPU at all"; IBM PC/AT line; 16384 vs 15360 × 9600
 4. **Typing feature name:** his to choose; options so far "instant echo", "predictive echo" (technique name in docs: "speculative echo").
 6. **Headlines and wording** (Q8 "no competitor" line and all V2 headlines): his.
 5. Confirm the defaults in §9.
 
 ## 11. Corrections (so rejected figures aren't reused)
-- **Atom has no ZAM and no Kache Kore** (V1 SKU pages). Every Atom figure is now on LPDDR6X plus a 2 MB LP-L3 partition.
-- **Core i500 has no ZAM and no LP Island;** it has DDR6 and 1–4 GB Kache. Its retention moved to Kache parking.
-- **Output targets** are the V1 display maximum per family; the 4K 1,000 Hz figures apply only to X9-class 1,200 Hz panels.
-- **Worst case** is now quoted per family; the old 0.85 W (16,384 × 9,600, 1 GB Kache) is replaced by X9's 0.59 W (15,360 × 9,600, 4 GB Kache).
+- **Atom has no ZAM and no Kache Kore** (V1 family, hub and CPU pages). Every Atom figure is now on LPDDR6X plus a 2 MB LP-L3 partition.
+- **Core i500 has no ZAM and no LP Island** (family page, settled by Francis); DDR6 plus Kache. Its retention moved to Kache parking.
+- **Generated SKU pages are not a source** (Francis): per-family Kache sizes and display maxima taken from them are withdrawn (round 23).
+- **Output targets** are panel classes (phone, 5K240, 8K480, 16K1200), not per-family maxima; the 4K 1,000 Hz figures apply only to 1,200 Hz panels.
+- **Worst case** is now quoted per panel class; the old 0.85 W (16,384 × 9,600, 1 GB Kache) is replaced by the 16K1200 panel's 0.59 W (15,360 × 9,600, 4 GB Kache).
 - Earlier corrections stand: round 6's 0.9 mW scroll was strip-only; ratios are labelled; 9.7 fJ/bit is the FOveros 2.0 hop; panel drive per Display PR 643; awake-Druid baselines removed.
 
 ## 12. File index
 - **Deck (revision 2, 15 slides, no filler):** https://claude.ai/artifact/WXUWnq5ZJrtytQN1awbHNL. The rejected deck (https://claude.ai/artifact/5V4ra4W3GE2sDGcg5T32Yi) carries a REJECTED banner.
-- **round-22.md / round-22-calc.py:** the per-family audit and every figure above.
+- **round-22.md / round-22-calc.py:** the per-family figures. **round-23.md:** family pages over SKU pages.
 - V2-REPORT.md: the rejected report, kept for the record. SUMMARY.md: short version.
 - v1-framing.md, v1-reread.md, v1-conflicts.md, inherited.md: V1 sources and checks.
 - round-1-proposals.md to round-21.md and their scripts: the earlier work (Kache-based figures there apply to Kache families only).

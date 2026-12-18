@@ -1,0 +1,19 @@
+<section id="lightkey">
+<p class="eyebrow">LightPrint · from noisy light to a 256-bit key</p>
+<h2>From 22.5% raw errors to a key that holds for 30 years</h2>
+<div class="row" style="align-items:center;gap:20px;margin-top:8px">
+<div class="card rise" style="flex:1"><p class="big" style="font-size:56px;color:#F2A93B">22.5%</p><p>raw bit errors at room temperature (ρ = 0.76 in the precedent)</p></div>
+<x-shape kind="arrow-right" style="background:#3FD0C9;width:44px;height:34px;flex:none"></x-shape>
+<div class="card rise d1" style="flex:1.2"><h3>Heater-held, differential, masked</h3><p>Read at 135 °C against an on-island reference; keep the strongest 25% of bins</p></div>
+<x-shape kind="arrow-right" style="background:#3FD0C9;width:44px;height:34px;flex:none"></x-shape>
+<div class="card rise d2" style="flex:1"><p class="big" style="font-size:56px">≤2%</p><p>design target over 30 years (to be measured)</p></div>
+<x-shape kind="arrow-right" style="background:#3FD0C9;width:44px;height:34px;flex:none"></x-shape>
+<div class="card rise d3" style="flex:1"><h3>BCH(255, 91)</h3><p>corrects 25 per block; fails 2×10⁻¹¹ per block</p></div>
+</div>
+<table style="margin-top:20px">
+<tr><th>Entropy per kept bit</th><th>Blocks for 256 bits</th><th>Raw bits needed</th><th>Life failure, 10 reads a day</th></tr>
+<tr><td>0.9</td><td>4</td><td>4,080</td><td>≈1.5×10⁻⁵, ≈10⁻¹⁰ with one retry</td></tr>
+<tr><td>0.8</td><td>7</td><td>7,140 (two structures give ≈14,000)</td><td>same</td></tr>
+</table>
+<p class="foot">Laser drift cancels in the differential read · new light tile = signed re-wrap</p>
+</section>

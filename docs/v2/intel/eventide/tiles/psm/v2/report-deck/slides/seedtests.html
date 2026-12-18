@@ -1,0 +1,25 @@
+<section id="seedtests" class="light">
+<p class="eyebrow">QuantumSeed and the Mosaic Token, under load</p>
+<h2>Tested randomness, cheap tokens, fresh every boot</h2>
+<div class="row" style="gap:32px">
+<div class="col" style="flex:1">
+<h3>QuantumSeed</h3>
+<table>
+<tr><td>Raw rate</td><td class="mono">10 MS/s × 2 bits = 20 Mb/s</td></tr>
+<tr><td>Health tests</td><td>Repetition Count, Adaptive Proportion (SP 800-90B), vacuum-vs-electronic noise ≥10 dB</td></tr>
+<tr><td>Conditioning</td><td>SHA3-384, 768 → 384 bits</td></tr>
+<tr><td>Light tile cut</td><td>Ring TRNG + 4 KB reservoir = 85 reseeds</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1">
+<h3>Mosaic Token</h3>
+<table>
+<tr><td>Host verify</td><td class="mono">≈0.3 ms on a 2014 i3</td></tr>
+<tr><td>Tile wakes, same firmware</td><td>Nothing to re-sign: power state isn’t in the leaf</td></tr>
+<tr><td>Tile firmware changes</td><td>Mosaic Delta: ≈0.4 KB, ≈1 µs, HMAC in session</td></tr>
+<tr><td>Freshness</td><td>Nonce + 128-bit boot ID + boot-epoch counter</td></tr>
+</table>
+</div>
+</div>
+<p class="foot">Agility: NTT microcode in firmware, 4 revocable root-key slots in OTP (≈1,540 fuses) · ROUND-2.md §4–6</p>
+</section>

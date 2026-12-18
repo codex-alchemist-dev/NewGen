@@ -1,0 +1,15 @@
+<section id="lmsstate" class="light">
+<p class="eyebrow">Firmware signing · LMS state</p>
+<h2>The chip never holds signing state</h2>
+<div class="row" style="margin-top:8px">
+<div class="card rise"><h3>Signer: split trees</h3><p>A root HSM signs only subordinate tree roots; each signing HSM owns its own tree. No state is ever copied, so no index is ever reused.</p></div>
+<div class="card rise d1"><h3>Chip: Leaf Ratchet</h3><p>The PSM stores the highest LMS leaf index accepted per key (20 bits) and refuses any lower one. A forged old leaf fails.</p></div>
+<div class="card rise d2"><h3>Dual signature</h3><p>Each manifest carries LMS + ML-DSA-87; both must pass. +4.6 KB per image, +50 µs, hidden at boot.</p></div>
+</div>
+<div class="row" style="margin-top:32px">
+<div class="card"><p class="big" style="font-size:72px;color:#0E7C77">1.05 M</p><p>signatures in one height-20 tree</p></div>
+<div class="card"><p class="big" style="font-size:72px;color:#0E7C77">8,640</p><p>needed in 30 years: 24 images, monthly</p></div>
+<div class="card"><p class="big" style="font-size:72px;color:#0E7C77">20 B</p><p>on-chip ratchet state for 8 keys</p></div>
+</div>
+<p class="foot">SP 800-208 forbids exporting the private key from its module (per RFC 10033, Sep 2026) · ROUND-2.md §2</p>
+</section>

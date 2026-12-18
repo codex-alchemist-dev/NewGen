@@ -1,5 +1,7 @@
 # Eventide V2 new-page pitches: figure sheet (REJECTED)
 
+> **ALL PROPOSALS REJECTED (Francis, Dec 18 2026, second ruling).** Every unapproved proposal in this folder is REJECTED. Decisions Francis picked himself (marked KEPT or DECIDED) still stand. No new rounds. The verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md).
+
 > **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches because many figures assumed Atom SKUs use ZAM. V1 fact: Atom 500 and Atom Ultra 500 have no ZAM and no Kache Kore; they use LPDDR6X. Core i500 has no NPU and no ZAM; it uses DDR6. Every figure below stays for history only until the family audit (FAMILY-AUDIT.md) and the tile threads' corrected figures rebuild it.
 
 One line per pitch: what the figures show, the latest merged figure behind it, its source, and the main thing that has to come true. This sheet holds figures and technologies only. It sets no headline or tagline, and no V1 wording is assumed to carry over. Nothing is decided unless marked KEPT. Full detail, arithmetic and precedent links are in [PITCHES.md](PITCHES.md).

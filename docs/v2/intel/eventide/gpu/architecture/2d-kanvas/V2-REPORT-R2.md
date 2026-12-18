@@ -231,6 +231,7 @@ Event Scan (Display D25) needs a hot-standby panel (D14). Speculative echo: 0 wr
 - Earlier corrections stand: round 6's 0.9 mW scroll was strip-only; ratios are labelled; 9.7 fJ/bit is the FOveros 2.0 hop; panel drive per Display PR 643; awake-Druid baselines removed.
 
 ## 12. File index
+- **Deck (revision 2, 15 slides, no filler):** https://claude.ai/artifact/WXUWnq5ZJrtytQN1awbHNL. The rejected deck (https://claude.ai/artifact/5V4ra4W3GE2sDGcg5T32Yi) carries a REJECTED banner.
 - **round-22.md / round-22-calc.py:** the per-family audit and every figure above.
 - V2-REPORT.md: the rejected report, kept for the record. SUMMARY.md: short version.
 - v1-framing.md, v1-reread.md, v1-conflicts.md, inherited.md: V1 sources and checks.

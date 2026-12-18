@@ -1,0 +1,16 @@
+<section id="decisions" class="foot">
+<p class="eyebrow">Every default taken, and why</p>
+<h2>Proposed defaults</h2>
+<table class="rise">
+<tr><th>Item</th><th>Default (proposed)</th><th>Why</th></tr>
+<tr><td>IP-5 / IP-7 memory</td><td>27 MB stripes; models in each family’s main memory</td><td>V1 sizes are ≈151 mm² on a 30 mm² tile</td></tr>
+<tr><td>IP-3 / IP-8 ingest</td><td>TB5 tunnel, fibre dock on laptops and desktops; USB fallback</td><td>USB caps 201 MP at 6.2 fps</td></tr>
+<tr><td>IP-6 encoder</td><td>BionzXR where present, else MFX</td><td>V1 describes two encoders; i500 and Atom 500 have no BionzXR</td></tr>
+<tr><td>IP-13 Event Fusion</td><td>One Event Lane per event-capable camera</td><td>0.35 ms XR motion-to-photon, deblur, slow motion</td></tr>
+<tr><td>IP-14 Super-Res</td><td>Mode on the ISP lanes, no area</td><td>201 MP handheld from any α1-class body</td></tr>
+<tr><td>IP-15 Puretone Capture</td><td>RGBCMY on NewGen modules; Sony stays Bayer</td><td>+0.58 stop; native 6-primary path</td></tr>
+<tr><td>IP-16 Foveated ISP</td><td>CRT-VR stages, motion drop to stage 3</td><td>−65% XR ISP power; 240 Hz in head turns</td></tr>
+<tr><td>IP-17 Global shutter</td><td>Supported option; rolling stays the reference</td><td>Clears 5 ms if conversion ≤ 1.22 ms</td></tr>
+</table>
+<p class="source">Full working: docs/v2/intel/eventide/tiles/ipu/v2/IPU-V2.md and ipu_v2_calc.py on v2-docs.</p>
+</section>

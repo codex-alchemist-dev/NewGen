@@ -1,0 +1,205 @@
+# Intel IPU 8.2 · V2 (per-tile)
+
+Status: **PROPOSED throughout.** Nothing here is decided. This is the per-tile V2 for the IPU alone. The combined BionzXR/IPU/MFX pitch was rejected by Francis (Dec 18). Its IPU work is the starting point and is carried over in full (§4). The new V2 technologies are in §5. Questions that are not node decisions take a default marked "default (proposed)". Francis's list is in §8, and it never blocks work.
+
+Report deck: https://claude.ai/artifact/TwWXLzLQUNzVEHEaoyHUoj (source in `deck/`).
+
+Every new figure is printed by `ipu_v2_calc.py` (output: `calc-output.txt`). Basis tags: `[S]` sourced, `[D]` derived from sourced figures, `[A]` estimate made here.
+
+## 1. V1 framing (verbatim)
+
+Read in full: `Intel/Eventide/Tile/IPU/index.html`. Read in context: the hub (`Intel/Eventide/index.html`: Tile Mosaic, node table, FOveros fabric, "Vision & Imaging"), `Tile/BionzXR`, `Tile/LPNPU`, and the SKU IPU blocks.
+
+Identity (keep these words):
+- Eyebrow: "Image Processing Unit · IPU 8.2 · Intel × Sony · Intel 14A-E"
+- Hero: **"201 Megapixels. Zero Compromise."**
+- Sub: "Professional image acquisition, AI-assisted scene classification, and native Sony integration in a single tile."
+- Stat strip: "201 MP / Max Resolution", "Thunderbolt 5 / Native Sony TB5", "8 Stages / ISP Pipeline Depth", "AI-Assisted / LPNPU Scene AI", "Intel × Sony Semiconductor".
+- Hub card: "Intel IPU 8.2 · 201MP Camera Pipeline · Intel 14A-E · Sony Native Integration". "Eventide's Image Processing Unit supports up to 201 megapixel camera input, with Sony α-series and Cinema Line plug-and-play via USB-C and Thunderbolt 5." Badges: "INTEL × SONY SEMICONDUCTOR", "α-SERIES NATIVE". Section: "◆ Vision & Imaging".
+- Hub fabric: "MEDIA + I/O  BIONZXR + IPU". Node table: "Tiles built on 14A-E: MFX QuickSync, IPU 8.2, 2DKR, …".
+
+Pipeline: "RAW ISP Pipeline Architecture. Eight-stage photographic processing pipeline optimized for Sony α-series native workflows."
+1 RAW Sensor Input · 2 Demosaic & White Balance · 3 Multi-Frame HDR Tone Mapping · 4 Multi-Band Noise Reduction · 5 Lens Distortion Correction · 6 LPNPU Scene Classification · 7 Color Grading & Output Scaling · 8 Encode & Output.
+"The pipeline is fully configurable: photographers can lock specific stages (e.g., white balance) while letting others adapt to scene conditions in real time."
+
+Sony and Thunderbolt: "Sony Native Integration & Thunderbolt 5". "Plug-and-play tethering with α7 IV, α1 II, FX3/FX6 MK II, and all Sony TB5-enabled cameras." "Sub-100ms End-to-End." "Beyond USB3 Capture Cards … IPU 8.2 is an active processor." "The IPU learns lens correction profiles on first connection to a new lens."
+
+AI: "LPNPU Scene Classification & Adaptive ISP". "Within 40ms of sensor readout, the LPNPU classifies": Subject & Lighting Detection, Per-Scene Denoising, Blur Risk Assessment, Automatic Color Correction. "All LPNPU inference is local—no cloud connectivity."
+
+Spec table (V1): 201 MP (Bayer CFA, 16-bit RAW); output 10/12/16-bit; latency "<85 ms (24 MP) → <120 ms (201 MP full quality)"; "8.5 W (active processing) / 0.3 W (standby)"; "256 MB SRAM (frame buffers) + 1 GB eSRAM (LUT storage, AI models)"; codecs H.265, VP9, BionzXR, ProRes intermediate; "200+ factory profiles included".
+
+Use cases: "Professional Photography", "Video Production & Monitoring" ("Sub-40 ms video pipeline latency"), "Machine Vision & Scientific Imaging".
+
+Lineage (BionzXR V1): "14-stop dynamic range, advanced AF/AE, 4K240 & 8K60 native capture."
+
+**The tile's whole point, which V2 keeps:** a camera-grade, Sony-native RAW ISP that takes up to 201 MP, with the LPNPU's scene AI working beside it, in one tile. Every V2 item below either makes that true at higher numbers or widens what "camera input" can be.
+
+## 2. The V2 story in one line
+
+**201 Megapixels. Zero Compromise.** In V2 the 201 MP comes from any α1-class camera held in the hand, and V2 adds three things: motion the camera sees in tenths of a millisecond, colour captured in the same six primaries NewGen panels show, and XR passthrough that spends its pixels where the eye is looking.
+
+## 3. V2 spec sheet (V1 → V2)
+
+| Spec | V1 | V2 (proposed) | Basis |
+|---|---|---|---|
+| Node | 14A-E (V1 page) | **06E** | Francis, Dec 15 |
+| ISP lanes | not stated | 0.6 Gpx/s identical lanes, 1–4 by SKU tier | IP-1 |
+| On-die memory | 256 MB + 1 GB (≈151 mm² at 06E) | 27 MB stripe set (3.2 mm²); models in the family's main memory (ZAM, DDR6 or LPDDR6X, §4a) | IP-5, IP-7 |
+| ISP energy | 8.5 W (≈4.2 nJ/px) | 600 pJ/px full, 180 pJ/px call/XR | IP-10 |
+| Max resolution | 201 MP (native sensor) | 201 MP native **and** 200.4 MP handheld from a 50.1 MP camera | **IP-14** |
+| Raw ingest at 201 MP | 20 Gbps USB tunnel (6.2 fps) | TB5 19.9 fps; fibre dock 30 fps | IP-3, IP-8 |
+| Camera-to-display | "Sub-40 ms video" | 1.3 ms/row rolling; 3.45–4.28 ms global shutter | R4, **IP-17** |
+| Motion sensing | — | 10 kHz event frames (0.1 ms) fused with RGB | **IP-13** |
+| XR passthrough | — | 3.39 ms photon-to-photon; 0.35 ms motion-to-photon with event late warp | XP-1, **IP-13** |
+| XR ISP power | — | 389 → **136 mW** with foveated ISP | **IP-16** |
+| Colour | Rec. 2020 output | Rec. 2020 kept, plus a native 6-primary (RGBMCY) path; +0.58 stop from an RGBCMY mosaic | **IP-15** |
+| HDR | multi-frame | 18 stops (3 brackets) or single-shot split pixel | IP-12 |
+| Call path 1080p30 | — | 19.8 mW with BionzXR | C1–C6 |
+
+## 4. Carried over from the combined work (no regression)
+
+All of it stays PROPOSED, with the same figures. Full working: `../README.md`, `../CAMERA-TX-LEDGER.md`, `../ROUND3-ISP-AI-HDR.md`, `../LATENCY-CAMERA-TO-DISPLAY.md`, `../ROUND5-XR-PASSTHROUGH.md`, `../ROUND8-CALL-PATH-30MW.md`, `../ROUND9-GLOBAL-SHUTTER-DR.md`.
+
+| ID | Item | Figures |
+|---|---|---|
+| IP-1 | Identical ISP lanes, count set by SKU tier | 0.6 Gpx/s; 32–48 MP 1 lane, 64–96 MP 2, 128–160 MP 3, 201 MP 4 |
+| IP-2 | Scene-AI cadence | every second frame at 30 fps (V1 "<40 ms" kept) |
+| IP-3 | TB5 PCIe raw ingest [V1 CHANGE] | 19.9 fps at 201 MP 16-bit; USB stays as fallback |
+| IP-4 | Preview lane | now 1.3–1.8 ms per row with row streaming |
+| IP-5 | Stripe working set [V1 CHANGE] | 27 MB, 3.2 mm² |
+| IP-6 | One encoder [V1 CHANGE] | IPU stage 8 hands off to BionzXR where the family has it, otherwise to MFX QuickSync (§4a) |
+| IP-7 | Models in main memory under TME-MK [V1 CHANGE] | ZAM on Core Ultra / Xeon; DDR6 / LPDDR6X off-package on Core i500; LPDDR6X on Atom / Atom Ultra (§4a); annual updates from a replaceable store |
+| IP-8 | Fibre-dock raw ingest | 96.5 Gbps on one 200 G wavelength; package side 0.27 W |
+| IP-10 | Stage energy budget | 20/60/150/150/50/LPNPU/70/100 pJ/px = 600 |
+| IP-11 | AI RAW denoise on the LPNPU | 32 pJ/px |
+| IP-12 | HDR merge | 18 stops from a 14-stop sensor, 3 brackets at 2 EV |
+| R4 | Row streaming + Quick Scan | 1.3 / 1.8 ms per row |
+| XP-1/3 | XR passthrough | 3.39 ms, 433 mW |
+| C1–C6 | Call path | 19.8 mW with BionzXR (laptop families that carry it); 88 h on 16"/70 Wh, 142 h on 14"/99 Wh (hub ledger 4h). Atom 500 encodes on MFX, so its call figure needs its own pass (open) |
+
+### 4a. Family fit (V1 SKU pages, checked Dec 18)
+
+The combined work assumed ZAM everywhere. V1 says otherwise, and every IPU item now follows the V1 family facts:
+
+| Family | IPU | Main memory (V1) | Scene AI (LPNPU) | Encoder after IPU |
+|---|---|---|---|---|
+| Core 500 | not listed ("2DKR, MFX QuickSync") | — | — | — |
+| Core i500 | yes (e.g. I3-534HX: 32 MP) | "DDR6 / LPDDR6X (conventional, off-package) — no ZAM on this line" + 1 GB Kache Kore | **none** ("No NPU (AI disabled)", "No Low Power Island") | MFX ("No BionzXR") |
+| Core Ultra 500 | yes (e.g. U7-575HX: 128 MP) | ZAM + Kache Kore | LPNPU | BionzXR |
+| Core Xeon 500 | yes (e.g. X9-597HX: 201 MP) | ZAM + Kache Kore | LPNPU | BionzXR |
+| Atom 500 | yes | **LPDDR6X, "no ZAM, no Kache Kore on this line"** | LPNPU | MFX ("No HNPU, no Kache Kore, no BionzXR") |
+| Atom Ultra 500 | yes | **LPDDR6X, no ZAM, no Kache Kore** | LPNPU | "Single BionzXR core (tiny)" + MFX |
+
+What this changes:
+- **IP-7.** Models sit in the family's main memory: ZAM, DDR6 or LPDDR6X. On Atom the local model cache matters more, because there is no Kache Kore to hide LPDDR6X latency.
+- **IP-2, IP-11, scene AI.** These run only where the family has the LPNPU. On Core i500 the IPU runs its classical stages alone, which is still the full eight-stage ISP minus stage 6. This is V1's own "AI disabled" line, not a V2 cut.
+- **IP-6.** "One encoder" means BionzXR where the family carries it, and MFX QuickSync on Core i500 and Atom 500.
+- **IP-8 fibre dock.** This is a laptop and desktop path (Core i500 / Ultra / Xeon). Phones use the on-package camera links.
+
+Correction made in this pass: in ROUND9 §2, the 0.5 ms conversion sensitivity line repeated the 1.0 ms totals. It now reads 2.95 / 3.37 / 3.78 ms.
+
+## 5. New V2 technologies (all PROPOSED)
+
+### IP-13 · Event Fusion: the IPU sees motion in a tenth of a millisecond
+- **What it is.** An Event Lane is added beside the ISP lanes as a new kind of core. It takes the event stream from a hybrid RGB + event sensor and fuses it with the RGB frames. It is used for deblur, for slow motion synthesized from events, as the motion trigger for IP-16, and for XR late warp.
+- **Precedent `[S]`.**
+  - Sony, ISSCC 2023 (Kodama et al.): "1.22µm 35.6Mpixel RGB Hybrid Event-Based Vision Sensor with 4.88µm-Pitch Event Pixels and up to 10K Event Frame Rate". This puts the RGB and event pixels on one sensor.
+  - Sony/Prophesee IMX636: 1280×720 event pixels, "HDR beyond 120 dB", "50-70mW typical", and a 1 GEPS peak.
+  - Event-based frame interpolation is published work (TimeLens, CVPR 2021).
+- **Figures.**
+  - Event pixels: 2.23 MP, one per 16 RGB pixels `[D]`.
+  - Event frame period: 0.10 ms at 10 kHz `[S]`.
+  - Event Lane power at 50 pJ/event `[A]`: 0.5 mW at 10 Mev/s, 5 mW at 100 Mev/s, 50 mW at the 1 GEPS peak.
+  - Slow motion: 30 fps RGB to 960 fps synthesized (×32) `[A]`.
+- **Crazy height: XR motion-to-photon 0.35 ms.** Scene content still takes 3.39 ms (XP-1). Each displayed band is re-warped with motion from the latest 0.1 ms event frame. The chain is event frame 0.10 + late warp 0.05 `[A]` + display tunnel 0.10 (V1 "<100 μs") + panel 0.10, so motion error reaches the eye 0.35 ms after it happens.
+- **What must come true:** a hybrid sensor with this event pitch in a camera module (Sony's ISSCC part is the precedent), and an event-to-warp model that runs inside 0.05 ms on the Event Lane.
+- **Name:** "Event Fusion". The default (proposed) is to keep this plain name, since "Eventide" already carries the pun.
+
+### IP-14 · Handheld Super Resolution: 201 MP from a camera held in the hand
+- **What it is.** The IPU merges a burst of 16 RAW frames. The natural hand tremor between them gives sub-pixel shifts, so the merge doubles linear resolution with no tripod and no sensor-shift rig.
+- **Precedent `[S]`.**
+  - Sony Pixel Shift Multi Shooting takes "four or 16 uncompressed RAW images while shifting the image sensor one pixel or 0.5 pixel at a time". It needs a tripod, and the 16-image file is "approximately 2 GB".
+  - Wronski et al., "Handheld Multi-Frame Super-Resolution" (SIGGRAPH 2019, Pixel Super Res Zoom) shows hand tremor is enough to supply the shifts.
+- **Figures.**
+  - 16 sub-pixel-shifted frames resolve 2× linear resolution, which is 4 × 50.1 MP = **200.4 MP** out `[D]`. V1's 201 MP sits right at four times the α1 sensor.
+  - Input: 801.6 Mpx, 1.60 GB at 16 bits. This matches Sony's "~2 GB" file `[D]`.
+  - On 4 lanes: 0.42 s and 0.32 J (align and merge at 250 pJ/px `[A]`, plus the 600 pJ/px ISP on the output).
+  - Capture takes 0.53 s at 30 fps.
+  - Phone tiers: a 32 MP camera gives 128 MP, and 48 MP gives 192 MP.
+- **Why it matters:** "201 Megapixels" stops being a spec that only a 201 MP sensor can reach. Every α1-class Sony body tethered to Eventide gets it handheld.
+- **Must come true:** an alignment robust enough for subject motion. Wronski's robustness masks are the precedent, and Event Fusion (IP-13) marks the moving regions.
+
+### IP-15 · Puretone Capture: the camera sees the six primaries the panel shows
+- **What it is.** NewGen panels (XCD-LED, CRT-VR) are RGBMCY 6-primary and follow the Puretone principle. IPU V2 adds:
+  - a demosaic for an RGBCMY mosaic sensor (3 RGB + 3 CMY filters in each 2×3 tile);
+  - a colour stage that keeps six channels all the way to a 6-primary panel, so a pure cyan in the scene drives only the C subpixel. Rec. 2020 output stays for everything else (V1).
+- **Precedent `[S]`.** Complementary CYGM filters were shipped by Sony (ICX252AK CCD), Canon, Nikon and Panasonic. They pass a broader spectrum than Bayer RGB, which helps luminance. Multispectral mosaic sensors are commercial (imec snapshot mosaics).
+- **Figures `[D]`.** The mean filter transmission rises from 0.333 (Bayer) to 0.500, which is 1.5× the light, or **+0.58 stop**. The six measured bands also give a better spectral fit than three.
+- **Cost `[A]`.** The demosaic goes from 60 to about 90 pJ/px. That is +5% on the 600 pJ/px pipeline.
+- **Default (proposed):** RGBCMY applies to NewGen camera modules (laptop, phone, XR). Tethered Sony α bodies stay Bayer, so the Sony path is unchanged.
+
+### IP-16 · Gaze-Foveated and Motion-Adaptive ISP (borrowed from CRT-VR)
+- **What it is.** XR passthrough uses CRT-VR's three foveation stages. The headset's gaze, which the CRT-VR panel already takes, also steers the ISP:
+  - stage 1 is full ISP;
+  - stage 2 runs on alternate rows;
+  - stage 3 runs at 2×2.
+  - During fast head motion, the whole frame drops to stage 3 (CRT-VR's Motion-Adaptive Foveated Rendering). Event Fusion (IP-13) is the trigger.
+- **Figures.**
+  - XR at 2 × 9 MP × 120 Hz is 2.16 Gpx/s. At 180 pJ/px that is 389 mW.
+  - The area split is 5% / 25% / 70% `[A]`. That makes the processed fraction 0.35, so the ISP takes **136 mW (−65%)**.
+  - In motion mode, the same ISP power carries 4× the frame rate. A 2×2 binned readout halves the rows, giving **240 Hz** passthrough during head turns `[D]`.
+- **Must come true:** a gaze signal at frame rate from the headset (it already exists for the panel), and a sensor that switches its binning per frame.
+
+### IP-17 · Global-shutter path under 5 ms
+From the handoff ROUND9, checked and corrected.
+- Pixel-parallel ADC sensor `[S]`: Sony 25.2 MP, 120 fps, 2.66 e⁻.
+- Stripe streaming at 200 Gb/s.
+- Quick Scan panel.
+- Totals at 4K120 with 1.0 ms conversion: **3.45 / 3.87 / 4.28 ms** (phase-locked / average / worst), and 4.78 ms worst including half of a 1/1,000 s exposure.
+- Conversion must stay ≤ 1.22 ms.
+- Cost: 12.5 stops per frame against 14.
+- Default (proposed): the rolling shutter stays the reference, and global shutter is a supported option.
+
+## 6. Where each core sits (scalability through cores)
+- **ISP lanes** (IP-1): 1–4 by tier.
+- **Event Lane** (IP-13): 1 per event-capable camera.
+- **Super-Res merge** (IP-14): runs on the ISP lanes. It adds no area; it is a mode.
+- **6-band demosaic** (IP-15): a per-lane option.
+- **Foveation map** (IP-16): a per-lane rate control fed by HWTD.
+- HWTD gates every feature. No envelope tiers.
+
+## 7. V1 conflicts (unchanged from the combined work, defaults kept)
+1. 256 MB + 1 GB does not fit 30 mm² → IP-5 + IP-7.
+2. "Sub-100ms" vs "<85 / <120 / Sub-40 ms" → the headline keeps "Sub-100ms End-to-End" for full quality; live view gets its own line.
+3. The USB tunnel caps 201 MP at 6.2 fps → IP-3 + IP-8.
+4. Two encoders → IP-6.
+5. "Lunar Lake / Meteor Lake era" → retired with the 06E move.
+6. BionzXR cites an IPU "L3 cache" → shared table store.
+7. <40 ms inference at 30 fps → IP-2.
+8. Models "burned into" the IPU vs run on the LPNPU → LPNPU, stored in the family's main memory (no ZAM on Atom or Core i500).
+
+## 8. Francis list (work continues on the defaults)
+1. IP-5 + IP-7 memory re-plan (moves area; models go to each family's own main memory, with no ZAM on Atom or Core i500).
+2. IP-3: TB5 in place of the USB 3.2 tunnel.
+3. IP-6: one encoder.
+4. The latency headline wording.
+5. IP-8 fibre-dock ingest.
+6. **New:** IP-13 Event Fusion. Does an event-capable camera class enter the camera roster?
+7. **New:** IP-14. Should "201 MP" be shown as reachable handheld from 50 MP bodies?
+8. **New:** IP-15. Does an RGBCMY mosaic go in NewGen camera modules?
+9. **New:** IP-16 foveated ISP, which borrows gaze from the headset (CRT-VR rule: the headset sends gaze; no eye-tracking hardware is described here).
+
+## 9. Open figures
+- Event Lane 50 pJ/event and the late-warp 0.05 ms.
+- Super-Res align cost of 250 pJ/px.
+- RGBCMY demosaic at 90 pJ/px.
+- The foveation area split.
+- Plus the open figures carried from the combined report: stacked readout, warp look-ahead, the 0.45 V reference, TEC power, and the ledger serialiser unit.
+
+## Sources
+- [ISSCC 2023 programme, paper 5.2 (Sony hybrid EVS)](https://image-sensors-world.blogspot.com/2022/12/2023-international-solid-state-circuits.html?m=1)
+- [Prophesee IMX636 sensor page](https://docs.prophesee.ai/stable/hw/sensors/imx636.html)
+- [Sony Pixel Shift Multi Shooting, ILCE-1](https://support.d-imaging.sony.co.jp/support/ilc/psms/ilce1/en/index.html)
+- [Wronski et al., Handheld Multi-Frame Super-Resolution, arXiv 1905.03277](https://arxiv.org/abs/1905.03277v2)
+- [CYGM filter](https://en.wikipedia.org/wiki/CYGM_filter)
+- Earlier sources: `../REPORT.md` and `../ROUND9-GLOBAL-SHUTTER-DR.md`.

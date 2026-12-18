@@ -1,0 +1,14 @@
+<section id="latency" class="light foot">
+<p class="eyebrow">Camera to display, log scale</p>
+<h2>From tens of milliseconds to tenths</h2>
+<div class="bars">
+<div class="bar"><p class="name">V1 full quality, 24 MP</p><div class="track"><div class="fill dim grow" style="width:976px"></div><p class="val">85 ms</p></div></div>
+<div class="bar"><p class="name">V1 video pipeline</p><div class="track"><div class="fill dim grow" style="width:867px"></div><p class="val">40 ms</p></div></div>
+<div class="bar"><p class="name">Apple R1 passthrough (anchor)</p><div class="track"><div class="fill dim grow" style="width:693px"></div><p class="val">12 ms</p></div></div>
+<div class="bar"><p class="name">Global shutter, worst row (IP-17)</p><div class="track"><div class="fill grow" style="width:544px"></div><p class="val">4.28 ms</p></div></div>
+<div class="bar"><p class="name">XR photon-to-photon</p><div class="track"><div class="fill grow" style="width:510px"></div><p class="val">3.39 ms</p></div></div>
+<div class="bar"><p class="name">Rolling shutter, per row</p><div class="track"><div class="fill grow" style="width:371px"></div><p class="val">1.3 ms</p></div></div>
+<div class="bar"><p class="name">XR motion, event late warp (IP-13)</p><div class="track"><div class="fill alt grow" style="width:182px"></div><p class="val">0.35 ms</p></div></div>
+</div>
+<p class="source">Scale: log10, 0.1 to 100 ms. 4K120 / 120 Hz XR. Rolling-shutter stacked sensor is the reference; global shutter needs conversion ≤ 1.22 ms.</p>
+</section>

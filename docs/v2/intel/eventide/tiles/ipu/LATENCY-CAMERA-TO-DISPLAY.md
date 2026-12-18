@@ -1,5 +1,7 @@
 # Camera-to-display latency (IPU, BionzXR, MFX, Display) · round 3 · PROPOSED
 
+> **REJECTED (Francis, Dec 18 2026, 11:03Z): every unapproved proposal in this file is rejected.** Francis's own decisions still stand (the IPU's move from 14A-E to 06E, Dec 15). No new rounds. See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 Status: PROPOSED. Cross-tile budget. Uses V1 figures and earlier PROPOSED items; each line says which.
 
 ## Anchor

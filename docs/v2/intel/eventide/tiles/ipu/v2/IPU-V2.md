@@ -1,10 +1,44 @@
 # Intel IPU 8.2 · V2 (per-tile)
 
-Status: **PROPOSED throughout.** Nothing here is decided. This is the per-tile V2 for the IPU alone. The combined BionzXR/IPU/MFX pitch was rejected by Francis (Dec 18). Its IPU work is the starting point and is carried over in full (§4). The new V2 technologies are in §5. Questions that are not node decisions take a default marked "default (proposed)". Francis's list is in §8, and it never blocks work.
+> **REJECTED (Francis, Dec 18 2026, 11:03Z): every unapproved proposal in this file is rejected.** Francis's own decisions still stand (the IPU's move from 14A-E to 06E, Dec 15). No new rounds. See `../V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
+Status: **REJECTED (Dec 18). Was proposed throughout; nothing here is decided.** This is the per-tile V2 for the IPU alone. The combined BionzXR/IPU/MFX pitch was rejected by Francis (Dec 18). Its IPU work is the starting point and is carried over in full (§4). The new V2 technologies are in §5. Questions that are not node decisions take a default marked "default (proposed)". Francis's list is in §8, and it never blocks work.
 
 Report deck: https://claude.ai/artifact/TwWXLzLQUNzVEHEaoyHUoj (source in `deck/`).
 
 Every new figure is printed by `ipu_v2_calc.py` (output: `calc-output.txt`). Basis tags: `[S]` sourced, `[D]` derived from sourced figures, `[A]` estimate made here.
+
+## 0. V1 technologies, all written in (Francis, Dec 18 11:04Z: "all docs need to have their V1 technologies (unless superceded) written in")
+
+Every V1 IPU technology carries into V2 as V1 states it. Only one is superseded, by Francis's own decision. The V2 proposals that would have replaced others (IP-3, IP-5, IP-6, IP-7 and the rest) are REJECTED, so V1 stands in each case. Quotes and line references are in `../V1-AUDIT.md`.
+
+| # | V1 technology (IPU page, verbatim) | V2 status |
+|---|---|---|
+| T1 | "Intel IPU 8.2" · "Intel × Sony Semiconductor" | Written in |
+| T2 | "Intel 14A-E (Lunar Lake / Meteor Lake era)" | **Superseded by Intel 06E** (Francis's decision, Dec 15) |
+| T3 | "201 MP (Bayer CFA, 16-bit RAW)" | Written in. Conflicts with the Sony α0 (6-channel, no CFA): see audit A1 |
+| T4 | 8-stage ISP: "RAW Sensor Input", "Demosaic & White Balance", "Multi-Frame HDR Tone Mapping", "Multi-Band Noise Reduction", "Lens Distortion Correction", "LPNPU Scene Classification", "Color Grading & Output Scaling", "Encode & Output" | Written in, all 8 stages |
+| T5 | "Each stage operates in parallel where possible, with intermediate results cached for rapid scene re-analysis" | Written in |
+| T6 | Stage locking: "photographers can lock specific stages (e.g., white balance)" | Written in |
+| T7 | "Color Depth (Output) 10-bit, 12-bit, or 16-bit per component (user selectable)" | Written in |
+| T8 | "Rec. 2020 color space preparation" | Written in |
+| T9 | "Thunderbolt 5 native; USB 3.2 Gen 2x2 (20 Gbps) tunneling" | Written in |
+| T10 | "Sony α-series cameras recognize the IPU as a subordinate processor; metadata (focal length, ISO, aperture) flows bidirectionally" | Written in |
+| T11 | "Single USIC (Universal Serial Interface Controller)" | Written in |
+| T12 | "Sony's proprietary FCI (Fast Compact Interface) metadata protocol" | Written in |
+| T13 | Lens profile learning: "profiles persist locally on the APU" | Written in |
+| T14 | "Sony E-mount, RF-mount, PL-mount via LUT; 200+ factory profiles included" · "Sony FE, RF, and third-party mount profiles" | Written in |
+| T15 | LPNPU scene AI: Scene Recognition, Noise Modeling, Blur Risk Assessment, Color Grading Hints; "<40 ms inference" | Written in, on families with an LPNPU |
+| T16 | "AI models are burned into the IPU's on-die neural compute fabric at manufacture; Sony and Intel co-optimize these models annually" | Written in |
+| T17 | "All LPNPU inference is local—no cloud connectivity" | Written in |
+| T18 | Video codecs: "H.265 (HEVC), VP9, BionzXR (Sony native), ProRes intermediate" · "ProRes/H.265 dual-encoding support" | Written in |
+| T19 | "201 MP RAW + processed JPEG/H.265 simultaneously" | Written in |
+| T20 | "Latency (E2E) <85 ms (24 MP) → <120 ms (201 MP full quality)" · "Sub-40 ms video pipeline latency" | Written in |
+| T21 | "Power Consumption 8.5 W (active processing) / 0.3 W (standby)" | Written in |
+| T22 | "256 MB SRAM (frame buffers) + 1 GB eSRAM (LUT storage, AI models)" | Written in |
+| T23 | Active processor: "real-time ISP correction, AI-assisted framing hints, and BionzXR compression before transmission" | Written in |
+| T24 | Use-case features: live tethered 4K preview, on-device multi-frame HDR, metadata overlay, AI motion-blur alerts, "Custom demosaic and color space options", "Real-time defect detection via AI", "Geometric rectification for 3D reconstruction" | Written in |
+| T25 | From other V1 pages: "IPU 8.2 L3 cache" (BionzXR page), "single IPU 8.2 transcode farm" for 4× α1 (BionzXR page), "BIONZXR + IPU" on FOveros 2.0 "PAM-8 ring modulators · 1310 nm" with "Copper hybrid fallback" (hub) | Written in |
 
 ## 1. V1 framing (verbatim)
 

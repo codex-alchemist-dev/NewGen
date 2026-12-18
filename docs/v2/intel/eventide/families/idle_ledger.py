@@ -217,7 +217,7 @@ for n, ((a, b, c, w), (d, e, g, _)) in LFL_3L.items():
 # the sensor hub (sensors already land on the IO tile over I3C / SPI, IO notes option B); the SONAR check runs DSP-only
 # on the Killer S1 pre-filter (already inside its 0.5-1.5 mW chip-1 figure); a confirmed event wakes a Compute Tile core
 # through the HWTD root director. IO-tile MCU in retention with a slow sensor poll: 0.05 mW (A, small-MCU class).
-IO_MCU = 0.05
+IO_MCU = 0.05  # V1 audit (Dec 18): i500 always-on home is V1 SmartSound/Wake-on-Voice on 14A-E (hub L116); 0.05 mW kept as placeholder, no V1 figure
 i5 = fam["Core i500 (I9)"]
 def deep_i500(T, killer_mW=1.5):
     d = deep(i5, T, killer_mW=killer_mW); d["GNA"] = 0.0; d["IOMCU"] = IO_MCU; return d

@@ -53,3 +53,12 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Media: BionzXR 2 / 3 / 4 / 4 cores. Sustained AV2 8K60 about 4.5 W. VRV2 2 ms or less. IPU 64–160 MP.
 - Audio: two SoRT dies, 1.04 M ray paths per block, 758 mW combined peak.
 - Memory: "Z-Angle Memory + optional DDR6 expansion" (V1 family page). Capacity 64–512 GB is a SKU-page figure kept as a working figure (`A`). Stack peaks U3/U5 10.5, U7 21, U9 31.5 TB/s (ZAM report ed. 2, PR 790). Kache latency ~8 ns (Kache tile page; the SKU pages' 9 ns is dropped).
+
+## V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+- Cellular: "5G Sub-6 / mmWave, 4G LTE, VoLTE" (SKU). Integrated 5G modem on the Killer S1 (hub L1370).
+- Kache latency: the SKU pages give 9 ns and 12 ns; the tooltip says "~8ns".
+- Package: 35×30 mm (SKU).
+- Elementalist on the SKU pages: U3-535HX E580, U5-555HX E770, U7-575HX E980 (E980 is not in the hub lineup), U9-595HX E1080. The hub says "Up to ×1 Arc E1080" (X-suffix only, hub L1516). Francis decided Elementalist goes on every Core Ultra part.

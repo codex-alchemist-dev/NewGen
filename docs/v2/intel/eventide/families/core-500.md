@@ -46,3 +46,12 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Media: MFX AV1 8K120 decode at 1.0 W (0.25 nJ/px). No BionzXR and no IPU (V1).
 - Audio: one SoRT die. 522,000 ray paths per block (about 85× V1) at V1's 412 mW combined peak.
 - Memory: ZAM, on package (V1 family page). Capacity 32–72 GB is a SKU-page figure the family page does not give; kept as a working figure (`A`), on two stacks. Bandwidth 5–6 TB/s, the hub figure, power-capped (ZAM report ed. 2, PR 790; the suffix ratios are withdrawn). Kache latency ~8 ns (Kache tile page; the SKU pages' 12 ns is dropped).
+
+## V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+- Cellular: "5G Sub-6 / mmWave, 4G LTE, VoLTE" (SKU). Integrated 5G modem on the Killer S1 (hub L1370).
+- Kache latency: the SKU pages give 9 ns and 12 ns; the tooltip says "~8ns".
+- Package: 35×30 mm (SKU).
+- Camera: the SKU pages say "IPU Not present · no camera pipeline on Core 500". The family page and hub do not settle this. Open V1 conflict.

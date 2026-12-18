@@ -52,3 +52,12 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Audio: four SoRT dies, 2.09 M ray paths per block (about 85× V1), 1,450 mW combined peak.
 - Memory: ZAM 1 TB (X7) and 2 TB (X9, 8 stacks × 256 GB) at stack peaks of 31.5 TB/s (X7, 6 stacks) and 42 TB/s (X9, 8 stacks), one figure per part (ZAM report ed. 2, PR 790; the suffix ratios are withdrawn). At 1.2 pJ/bit X9 is about 403 W at full bandwidth. Inline encryption at that rate needs about 1,312 AES-XTS lanes (ZAM P2, open).
 - Director cores: 8 or 9 on X9. Both hold the V8 burst under 50% load (Thread Director V2 §3b). Francis picks.
+
+## V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+- Cellular: "5G Sub-6 / mmWave, 4G LTE, VoLTE" (SKU). Integrated 5G modem on the Killer S1 (hub L1370).
+- Kache latency: the SKU pages give 9 ns and 12 ns; the tooltip says "~8ns".
+- Package: 58.5×51 mm (SKU).
+- Elementalist on the SKU pages: X7 E1080 ×2/×1/×2, X9 E1080 ×4/×2/×4.

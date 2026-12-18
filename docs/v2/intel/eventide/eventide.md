@@ -63,6 +63,17 @@ Francis's rule (Dec 18): every V2 doc must carry every V1 technology unless V2 s
 | PSM: EGP, CSME 2.0 (AMT, DRM), Silicon Security Engine, Microsoft Pluton 2.1, vPro, Intel TDT AI (V1 hub L1439-1468) | Security | V1, kept |
 | Low Power Island, UHE+LPE (V1 hub L97) | Low-power cluster | V1, kept (none on i500, per the family page) |
 
+## Partner lineage (V1, verbatim; restored from the V1 audit, Dec 18)
+
+| Partner | V1 text (hub line) | What it carries |
+|---|---|---|
+| Lightmatter USA | "Lightmatter USA (photonic interconnect IP)" (L127); "Photonic Tile Interconnect · Co-developed with Lightmatter USA" (L148) | FOveros 2.0 photonic interconnect |
+| Sony Semiconductor | "High-Performance Media · Intel × Sony · 06E" (L1161); "8-Core Camera-Grade Transcoder · Intel 06E · Co-developed with Sony Semiconductor" (L1163) | QuickSync BionzXR, camera pipeline |
+| Bang & Olufsen | "Intel® Klangkerne™ Audio Engine · Intel 14A-E · Co-developed with Bang & Olufsen" (L1230) | Klangkerne audio, with SoRT stacked on it |
+| OPPO / BBK | "Intel® Killer™ × OPPO SignalBoost S1 · Intel 14A-E · Up to 2× chips" (L1366); "integrated 5G modem" (L1370) | Killer S1 Wi-Fi and 5G |
+| Ford Mustang | "a Ford Mustang V8 cylinder-offset firing pattern" (L208); "Octets of UHP cores fire in Ford Mustang V8 offset sequence" (L392) | V8 HyperBOOST 1-4-6-3-8-5-7-2 |
+| Microsoft | "Pluton 2.1 is also included" (L1448) | PSM, alongside EGP and CSME 2.0 |
+
 ## V1 conflicts found (for the coordinator, not resolved here)
 
 Working defaults for conflicts 4, 5, 6 and 8, and the other open non-node questions, are in [families/DEFAULTS.md](families/DEFAULTS.md) (PROPOSED, Dec 18).

@@ -52,3 +52,11 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Camera and media: one BionzXR core (V1). Encode costs 2.3 nJ/px, so 4K60 AV2 is about 1.1 W. IPU 64–160 MP. MFX with 2 cores.
 - Audio: two SoRT dies, same as Atom 500 (S5 gives about 33× V1 without Kache).
 - Area: 12 × 10 mm package (V1), same open question as Atom 500.
+
+## V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+- Cellular: "5G Sub-6 / mmWave, 4G LTE, VoLTE" (SKU). Integrated 5G modem on the Killer S1 (hub L1370).
+- UHE counts: P7-574DX is 2+8 (SKU).
+- Package: 12×10 mm (SKU).

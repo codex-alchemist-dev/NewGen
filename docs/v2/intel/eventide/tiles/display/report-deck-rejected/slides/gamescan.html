@@ -1,0 +1,19 @@
+<section id="gamescan" class="dark">
+<p class="eyebrow">Review challenge · exact game scan-out, 16K 15360 × 9600</p>
+<h2>A game frame reaches the last row in 0.833 ms</h2>
+<div class="row" style="gap:24px;">
+<div class="card rise" style="flex:1;padding:24px;"><p class="tag">1 · Fence</p><p class="body" style="margin-top:8px;">GPU tile signals its plane fence (D40). The Quick Scan latch holds the plane steady.</p></div>
+<div class="card rise d1" style="flex:1;padding:24px;"><p class="tag">2 · Present at band</p><p class="body" style="margin-top:8px;">Scan starts at the next band edge, with no wait for vertical blank (D34).</p></div>
+<div class="card rise d2" style="flex:1;padding:24px;"><p class="tag">3 · Compose and pack</p><p class="body" style="margin-top:8px;">Plane cores compose each 75-row band; iDP-Pack sends 60 bits per pixel.</p></div>
+<div class="card rise d3" style="flex:1;padding:24px;"><p class="tag">4 · Write</p><p class="body" style="margin-top:8px;">128 bands, 6.51 µs each. Split columns give 174 ns per row.</p></div>
+<div class="card rise d4" style="flex:1;padding:24px;"><p class="tag">5 · Hold</p><p class="body" style="margin-top:8px;">The panel holds the frame in-pixel until the next one. No repeats.</p></div>
+</div>
+<p class="body" style="margin:48px 0 16px;">Scan time for one frame on V1’s PCIe 6.0 ×48 link (3.07 Tbps)</p>
+<div style="display:grid;grid-template-columns:520px 1fr;row-gap:18px;align-items:center;">
+<p class="bl">96-bit raw · 14.16 Gbit</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow" style="width:1000px;background:#F2A93B;"></div><p class="bl">4.608 ms</p></div>
+<p class="bl">iDP-Pack 60-bit, lossless · 8.85 Gbit</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d1" style="width:625px;background:#BFD0DC;"></div><p class="bl">2.880 ms</p></div>
+<p class="bl">iDP-Pack + 3.46:1 coding · 2.56 Gbit</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d2" style="width:181px;background:#5FD3E3;"></div><p class="bl">0.833 ms, a 1,200 Hz scan</p></div>
+</div>
+<p class="source">On iDP-Light (2 fibres, 28.7 Tbps) the raw 96-bit frame also scans in 0.833 ms with no coding.</p>
+<aside>Arithmetic: 15360 × 9600 = 147.5 Mpx. At 96 bits that is 14.16 Gbit, which takes 4.608 ms on 3.072 Tbps: raw 96-bit 16K cannot reach 1200 Hz on V1's PCIe 6.0 ×16×3 (that is conflict C2/C3). At 60 bits, 2.88 ms. Coding at 3.46:1 brings it to 0.833 ms. Coding is lossless first: it stays lossless when the content compresses that far (2D Kanvas measured 5.67:1 worst on real pages, 2.84–3.3:1 on noise), and otherwise falls back to visually lossless VRV2 inside the published DSC 3:1 and VDC-M 5:1 range. Band slot = 0.833 ms ÷ 128 bands = 6.51 µs.</aside>
+</section>

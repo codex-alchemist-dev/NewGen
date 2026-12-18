@@ -1,0 +1,31 @@
+<section id="keepalive">
+<p class="eyebrow">Review challenge · 180 s keep-alive</p>
+<h2>A hot panel refreshes every 3 minutes, and nobody sees it</h2>
+<div class="row" style="gap:56px;">
+<div style="width:980px;">
+<svg width="980" height="520" viewBox="0 0 980 520" data-alt="Drift of the worst pixel over 540 seconds at 85 °C: a sawtooth that climbs to 0.5 LSB and is reset every 180 seconds; a typical pixel stays near zero.">
+<line x1="90" y1="440" x2="950" y2="440" stroke="#14213D" stroke-width="2"/>
+<line x1="90" y1="40" x2="90" y2="440" stroke="#14213D" stroke-width="2"/>
+<line x1="90" y1="80" x2="950" y2="80" stroke="#B5651D" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="940" y="70" text-anchor="end" font-family="Inter" font-size="22" fill="#B5651D">1 LSB: one visible code step</text>
+<line x1="90" y1="260" x2="950" y2="260" stroke="#0E7C8C" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="940" y="250" text-anchor="end" font-family="Inter" font-size="22" fill="#0E7C8C">0.5 LSB: HWTD refresh trigger</text>
+<polyline fill="none" stroke="#0E7C8C" stroke-width="5" points="90,440 370,260 370,440 650,260 650,440 930,260 930,440"/>
+<polyline fill="none" stroke="#4A5568" stroke-width="3" points="90,440 930,438"/>
+<text x="120" y="420" font-family="Inter" font-size="20" fill="#4A5568">typical pixel: 0.005 LSB</text>
+<text x="90" y="475" text-anchor="middle" font-family="Inter" font-size="22" fill="#14213D">0</text>
+<text x="370" y="475" text-anchor="middle" font-family="Inter" font-size="22" fill="#14213D">180 s</text>
+<text x="650" y="475" text-anchor="middle" font-family="Inter" font-size="22" fill="#14213D">360 s</text>
+<text x="930" y="475" text-anchor="middle" font-family="Inter" font-size="22" fill="#14213D">540 s</text>
+<text x="40" y="250" text-anchor="middle" font-family="Inter" font-size="22" fill="#14213D" transform="rotate(-90 40 250)">drift (LSB)</text>
+<text x="520" y="510" text-anchor="middle" font-family="Inter" font-size="22" fill="#4A5568">worst-case cell (100× leakage tail), panel at 85 °C, Ea 1.0 eV</text>
+</svg>
+</div>
+<div class="col" style="flex:1;gap:24px;">
+<div><p class="num44 teal">74 µW</p><p class="body">every 180 s: 13.3 mJ per full rewrite (both layers, random-data upper bound). 15 µW with real-image coherence.</p></div>
+<div><p class="num44 teal">13 µW</p><p class="body">every 1,000 s, the cap at or below 60 °C.</p></div>
+<div><p class="num44 amber">0.049%</p><p class="body">the largest step, ≤ 0.5 LSB, once every 180 s (0.0056 Hz). A single non-periodic step, the shutter does not move, and the light keeps running locally. That is not flicker.</p></div>
+</div>
+</div>
+<aside>Energy: 15360 × 9600 × 6 writes × 15 pJ = 13.3 mJ, ÷ 180 s = 74 µW. Only the worst 100×-leakage tail cell reaches 0.5 LSB in 180 s; a nominal cell drifts about 0.005 LSB, so the step on nearly every pixel is about a hundredth of a code. Flicker needs periodic light modulation; here the backlight and PWM never change and the rewrite restores a fraction of a code once in three minutes. At mid and bright codes 0.5 LSB is about 20× under a 1% contrast step; at near-black codes the relative step is larger but the light is near black, where contrast thresholds rise. HWTD can shorten the interval further if needed. Band CRC readback (D29) rewrites any band that changes for other reasons.</aside>
+</section>

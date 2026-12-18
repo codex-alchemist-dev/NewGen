@@ -1,0 +1,31 @@
+<section id="drive1200" class="dark">
+<p class="eyebrow">Review challenge · 16K at 1,200 Hz, full motion, panel drive</p>
+<h2>7.96 W down to 0.63 W, and a row in 174 ns</h2>
+<div class="row" style="gap:80px;">
+<div style="width:900px;">
+<svg width="900" height="560" viewBox="0 0 900 560" data-alt="Waterfall: 7.96 W start, coherence to 1.59, split columns to 0.80, charge recycling to 0.56, block skip to 0.39, plus gate lines 0.63 W total.">
+<g font-family="Inter" font-size="20" fill="#F3F1EC" text-anchor="middle">
+<rect x="20" y="60" width="110" height="420" fill="#F2A93B"/><text x="75" y="45">7.96 W</text><text x="75" y="510">Start</text><text x="75" y="536" fill="#BFD0DC">random</text>
+<rect x="165" y="396" width="110" height="84" fill="#5FD3E3"/><text x="220" y="381">1.59</text><text x="220" y="510">B coherence</text><text x="220" y="536" fill="#BFD0DC">coherent ×0.2</text>
+<rect x="310" y="438" width="110" height="42" fill="#5FD3E3"/><text x="365" y="423">0.80</text><text x="365" y="510">E split</text><text x="365" y="536" fill="#BFD0DC">×0.5</text>
+<rect x="455" y="450" width="110" height="30" fill="#5FD3E3"/><text x="510" y="435">0.56</text><text x="510" y="510">A recycle</text><text x="510" y="536" fill="#BFD0DC">×0.7</text>
+<rect x="600" y="459" width="110" height="21" fill="#5FD3E3"/><text x="655" y="444">0.39</text><text x="655" y="510">D skip</text><text x="655" y="536" fill="#BFD0DC">×0.7</text>
+<rect x="745" y="447" width="110" height="33" fill="#F3F1EC"/><text x="800" y="432" font-weight="700">0.63 W</text><text x="800" y="510">Total</text><text x="800" y="536" fill="#BFD0DC">+0.24 gate</text>
+</g>
+<line x1="0" y1="480" x2="900" y2="480" stroke="#BFD0DC" stroke-width="2"/>
+</svg>
+<p class="body">Worst case, noise at a true 1,200 fps: 3.03 W. HWTD holds 3.0 W by picking 1,189 Hz.</p>
+</div>
+<div style="flex:1;">
+<p class="body" style="margin-bottom:20px;">Time to write one row</p>
+<div class="col" style="gap:18px;">
+<div><p class="bl">8K120 oxide panel, shipped (SID 2019) · 1.929 µs</p><div class="bar grow" style="width:560px;background:#BFD0DC;"></div></div>
+<div><p class="bl">16K@1200, one-ended · 0.087 µs</p><div class="bar grow d1" style="width:25px;background:#F2A93B;"></div></div>
+<div><p class="bl">E, driven from both ends · 0.174 µs</p><div class="bar grow d2" style="width:50px;background:#5FD3E3;"></div></div>
+<div><p class="bl">E′, 8 segments · 0.694 µs</p><div class="bar grow d3" style="width:201px;background:#5FD3E3;"></div></div>
+<div><p class="bl">16 segments · 1.389 µs</p><div class="bar grow d4" style="width:403px;background:#5FD3E3;"></div></div>
+</div>
+</div>
+</div>
+<aside>15360 × 9600 × 3 writes (SDR) × 15 pJ × 1200 Hz = 7.96 W. Coherence: column energy follows the step between neighbouring rows; measured 0.042 and 0.122 of random on two repo Blender renders, design figure 0.2. Split columns halve column capacitance and double line time. Line-time reference: "62-3: A 120Hz 1G1D 8k4k LCD with Oxide TFT", SID Symposium 2019 — 8K at 120 Hz with one gate line per row gives 1.929 µs. A single 86.8 ns row (C17) is beyond today's IGZO, so 1200 Hz needs route E or E′ whatever the power. Motion vectors save link bits, not panel writes.</aside>
+</section>

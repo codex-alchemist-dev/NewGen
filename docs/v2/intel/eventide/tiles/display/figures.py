@@ -636,3 +636,33 @@ print("hub ledger, panel at 0 Hz: TCON Deep 40 uW + keep-alive %.1f uW (<=60 C, 
 print("  panel refresh side 53 / 114 / 55 uW vs U7 deep idle 4.6-13.7 mW -> %.1f-%.1f%% at worst" % (0.114 / 13.7 * 100, 0.114 / 4.6 * 100))
 print("  what refresh on demand saves vs 60 Hz self-refresh on a static screen: 16K %.0f mW, 4K (3840x2400) %.1f mW (SDR, 15 pJ)" % (full3 * 60 * 1e3, k4 * 60 * 1e3))
 print("  70 Wh, 16K static screen, light 0.47 W: refresh at 60 Hz would cost %.0f h of %.0f h" % (70 / 0.47 - 70 / (0.47 + full3 * 60), 70 / 0.47))
+
+# ============================================================
+print("\n=== ROUND 16: V1 SKU audit (Francis rejected the earlier pitch, Dec 18) ===")
+# V1 SKU pages, Display Engine rows (Intel/Eventide/SKU/*/index.html)
+TIERS = [
+    ("Tier 1: Atom, Atom Ultra, Core 500, Core i500, Core Ultra U/V/H", 2, 5120, 2880, 240, "PCIe 6.0", 3.072),
+    ("Tier 2: Core Ultra HX, Xeon 7 HX, Xeon 9 598HK", 4, 7680, 4320, 480, "PCIe 6.0", 3.072),
+    ("Tier 3: Xeon 9 597HX, 599HKX", 6, 15360, 9600, 1200, "PCIe 7.0", 6.144),
+]
+for n, d, w, h, hz, link, cap in TIERS:
+    px = w * h
+    raw = px * 96 * hz / 1e12
+    scan = 1e3 / hz
+    band = 64 / (h * hz) * 1e6 if h < 9600 else 75 / (h * hz) * 1e6
+    share = 10 + 7.2 + band + 4
+    echo = 0.14 - 0.029 + share / 1e3
+    selfref = px * 3 * 15e-12 * 60 * 1e3
+    print("%s: %d displays, %dx%d@%d, %s" % (n, d, w, h, hz, link))
+    print("   96-bit full motion %.2f Tbps (link %.2f Tbps, %.0f%% of link) ; Quick Scan %.3f ms ; row time %.3f us" % (raw, cap, raw / cap * 100, scan, 1e6 / (h * hz)))
+    print("   keypress display share %.1f us (band slot %.1f us) ; echo path %.3f ms ; through app %.3f-%.3f ms" % (share, band, echo, echo + 0.11, echo + 0.15))
+    print("   refresh on demand saves vs 60 Hz self-refresh on a static screen: %.1f mW (SDR, 15 pJ)" % selfref)
+# Tier 3 on its own SKU link (PCIe 7.0 x48 = 6.144 Tbps)
+P = 15360 * 9600
+for n, b in [("96-bit raw", 96), ("iDP-Pack 60-bit", 60)]:
+    print("tier 3 game scan-out on PCIe 7.0, %-16s %.3f ms" % (n, P * b / 6.144e12 * 1e3))
+print("tier 3: 0.833 ms needs %.2f:1 at 60-bit on PCIe 7.0 ; full-motion 1200 Hz link filled 6.144 Tbps x 2.5-4.63 pJ = %.1f-%.1f W (4 pJ %.1f W) ; at 3.46:1 %.1f W at 4 pJ" % (P*60*1200/6.144e12, 6.144*2.5, 6.144*4.63, 6.144*4, P*60*1200/3.46/1e12*4))
+print("tier 3 stereo 2x8K@1200: 60-bit 4.78 Tbps fits PCIe 7.0 raw ; 96-bit 7.64 Tbps needs %.2f:1" % (7.64/6.144))
+# Memory for Compressed Hold (E3): Kache Kore present on Core 500, Core i500, Core Ultra, Xeon; Atom has none (LPDDR6X)
+for n, pj in [("Kache Kore (Core 500, i500, Ultra, Xeon)", 0.4), ("LPDDR6X (Atom, Atom Ultra; no Kache Kore)", 5.0)]:
+    print("E3 hold re-read, 4K 8.3 MB at 48 Hz, %-44s %.1f mW" % (n, 8.3e6 * 8 * 48 * pj * 1e-12 * 1e3))

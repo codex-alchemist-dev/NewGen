@@ -21,3 +21,6 @@ XR motion-to-photon with event late warp: 0.35 ms (scene content stays 3.39 ms)
   conv 1.0: 3.45 / 3.87 / 4.28 ms (+0.5 exp: worst 4.78)
   conv 2.0: 4.45 / 4.87 / 5.28 ms (+0.5 exp: worst 5.78)
   max conversion for worst <=5 ms: 1.22 ms
+== Core i500 1080p30 call path (no NPU, no BionzXR; MFX fallback encode) ==
+  MFX encode on 06E Vmin 0.25 V: rx 3.9 + ISP 3.5 + seg 0 + encode 30.9 = 38.3 mW
+  MFX encode at 0.45 V reference: rx 3.9 + ISP 3.5 + seg 0 + encode 100.2 = 107.5 mW

@@ -34,3 +34,11 @@ for conv in (0.5,1.0,2.0):
     base_ = conv + 24e6*16/200e9*1e3 + 0.32 + 0.21
     print(f"  conv {conv}: {base_:.2f} / {base_+0.42:.2f} / {base_+0.83:.2f} ms (+0.5 exp: worst {base_+0.83+0.5:.2f})")
 print(f"  max conversion for worst <=5 ms: {5-(1.92+0.32+0.21+0.83+0.5):.2f} ms")
+print("== Core i500 1080p30 call path (no NPU, no BionzXR; MFX fallback encode) ==")
+px = 1920*1080*30
+vf = lambda v: (v/0.45)**2
+rx = px*10*6.25e-12                  # round 8 receiver line
+isp = px*180e-12*vf(0.25)            # round 8 C1+C2
+enc045 = px*2.3e-9*0.7               # call-preset energy reused for MFX fallback encode [A], no ROI (no mask without an NPU)
+for lab, enc in (("MFX encode on 06E Vmin 0.25 V", enc045*vf(0.25)), ("MFX encode at 0.45 V reference", enc045)):
+    print(f"  {lab}: rx {rx*1e3:.1f} + ISP {isp*1e3:.1f} + seg 0 + encode {enc*1e3:.1f} = {(rx+isp+enc)*1e3:.1f} mW")

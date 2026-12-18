@@ -1,11 +1,13 @@
 # Sonoral™ and AcoustX™ V2: software
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: everything here is Proposed. Francis decides.** Started Dec 18 2026, replacing the rejected pitch in `../REPORT.md` (PR 702).
 
 ## Scope (Francis, Dec 18 2026)
 
-- **Sonoral** is the open-source sound ray-tracing **model**: the acoustic maths, the impulse-response (IR) assembly, the bake tools and the file format.
-- **AcoustX** is Intel's **driver and API**. Intel owns it, and its source is published: `acx.dll` / `libacx.so`, `listener.h`, `compat.h`, the loader and the conformance suite.
+- **Roles of Sonoral and AcoustX are Francis's open call** (open-items Q1). V1 says AcoustX is the open specification and Sonoral is Intel's implementation (silicon, firmware and driver). Francis's Dec 18 note gives the reverse. Both are quoted in [v1-framing.md](v1-framing.md); these docs make no recommendation.
 - **SoRT** is the **hardware**, and it has its own thread and its own docs in `../sort/`. Every die figure, mW figure, ray-path count, store size, memory path and per-tier quantity belongs to SoRT. These docs cite SoRT and never derive a hardware number.
 - **Klangkerne** owns the base die, Sonica, the mix, Tiefton, Hallraum and every latency figure measured at the ear.
 
@@ -17,10 +19,15 @@
 | SoRT | hardware thread | runs the Sonoral model at the 2.67 ms deadline |
 | Klangkerne / Sonica | tile thread | mix, late tail, output |
 
+## Lineage (V1)
+
+Klangkerne, the tile Sonoral and AcoustX run on, is **Intel × Bang & Olufsen**, co-engineered with B&O's acoustic engineers in Copenhagen (Beosonic, the Intel × B&O Sound API, Sonica on Alloy OS, the Ford × B&O × Intel triangle). First-party signed transducer profiles come from Sony, B&O, OPPO and Asus. See [v1-framing.md](v1-framing.md#lineage-v1).
+
 ## Files
 
 | File | Contents |
 |---|---|
+| [V1-AUDIT.md](V1-AUDIT.md) | **Full V1 audit (Dec 18): every V1 fact verbatim, V2 misses and contradictions, V1 technology inventory** |
 | [v1-framing.md](v1-framing.md) | V1 words, verbatim, and the V1 lines that disagree about what Sonoral is |
 | [sonoral-model.md](sonoral-model.md) | Sonoral V2: the model, items M1–M16 |
 | [acoustx-driver.md](acoustx-driver.md) | AcoustX V2: driver architecture and API items X1–X38 |

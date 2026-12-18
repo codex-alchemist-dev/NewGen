@@ -1,5 +1,8 @@
 # AcoustX V2 round 2: spec v1.3 draft, deeper
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed, round 2 (Dec 17 2026).** Nothing here is Kept. Francis decides. Builds on round 1 ([acoustx.md](acoustx.md), X1–X8). Figures for Sonoral come from [sonoral-round-2.md](sonoral-round-2.md). Every v1.2 call and both headers stay valid.
 
 > **Superseded figures (round 14 read-back):** `ACX_BUDGET_TIER_C` (X11) is replaced by `ACX_BUDGET_TIER_LOWEST` (X27, round 5). All items are consolidated in [acx_v13.h](acoustx-v13/acx_v13.h) (round 10).

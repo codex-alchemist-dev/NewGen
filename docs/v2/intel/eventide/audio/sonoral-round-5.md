@@ -1,5 +1,8 @@
 # Sonoral™ V2 round 5: measured locality, Atom, the power table
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed, round 5 (Dec 17 2026).** Nothing here is Kept. Francis decides. R4 route and Atom A stay **favoured by Francis, proposed**. Figures from [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) (round 5 section of the `.out`).
 
 > **Superseded figures (round 14 read-back):** The 76× / 33× measured-locality figures (467,000 / 405,500 paths, 6.0 mW, invariant 312,000) are superseded by SoRT rounds 4–5: ~121× / 32× worst of five with T7 + T8, 743k / 393k paths, 4.7 mW, invariant 303k (round 12). M3 is replaced by round 9 and then round 12. Latest values are in [FIGURES.md](FIGURES.md).

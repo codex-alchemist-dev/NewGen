@@ -1,5 +1,8 @@
 # Sonoral™ V2 round 3: itemised, latency to the eardrum, bake measured
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed, round 3 (Dec 17 2026).** Nothing here is Kept. Francis decides. Answers the coordinator's four review challenges and adds the bake and Tiefton-handoff items. The SoRT treelet cache (S5, R4 route) stays **favoured by Francis, proposed**. Models: [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) (`.out` beside it) and [`sort/tools/bake/bench.py`](sort/tools/bake/bench.py) (measured on this container).
 
 > **Superseded figures (round 14 read-back):** The 85× / 94× / 522,000 / 5.6 mW figures are superseded (round 5: 76×; round 12: ~121×, 743k per die, 4.7 mW). The method (85× = energy ratio × cache gain, counted once) still holds. Latest values are in [FIGURES.md](FIGURES.md).

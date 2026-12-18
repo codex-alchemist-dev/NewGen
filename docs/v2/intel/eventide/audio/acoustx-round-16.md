@@ -1,5 +1,8 @@
 # AcoustX V2, round 16: a fixed bake for the CTS
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed.** Francis decides. This is a small fix to the CTS 1.3 plan ([acoustx-round-11.md](acoustx-round-11.md)), prompted by round 15 ([sonoral-round-15.md](sonoral-round-15.md)).
 
 ## The problem

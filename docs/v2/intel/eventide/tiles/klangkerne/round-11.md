@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 11 (Dec 17 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: everything here is **Proposed**. Nothing is kept until Francis decides. Figures are this thread's estimates for the coordinator's check. Intel publishes no leakage split for 14A-E, so the shares in §1 are planning assumptions.
 
 **Coordinator ask:** can V1's 1.8 mW leakage line shrink under HWTD power-cut of the unused Klang Cores (V1 True Tile Power-Cut), so that K22 Trickle on headphones lands near 1–1.5 mW? And what is the wake time from Trickle to full raw mode?

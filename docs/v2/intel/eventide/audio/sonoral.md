@@ -1,5 +1,8 @@
 # Sonoral™ V2 (SoRT pipeline spec · Intel · Eventide)
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 Working notes from the "Design Sonoral and AcoustX V2" thread (Dec 17 2026). Document only: pipeline, technologies, decisions, sources. No page plans.
 
 **Status: Proposed, round 1.** Nothing here is Kept. Francis decides. Hardware numbers come from the SoRT thread (`audio/sort/`, PR 476) and are cited, not re-derived. The SoRT thread owns the silicon; this file owns the pipeline that runs on it.

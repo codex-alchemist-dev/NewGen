@@ -2,7 +2,7 @@
 
 Status: **PROPOSED throughout.** Nothing here is decided until Francis rules. Questions that are not node decisions take a default, marked "default (proposed)", and sit on the list in §9. This report covers the BionzXR tile alone. It starts from the earlier combined media report (`REPORT.md`, now marked as a rejected pitch) and keeps every BionzXR item from it, so nothing regresses, then redoes the research for this tile and adds new technology. IPU and MFX items from the combined report are left to their own threads.
 
-Slide-deck report: https://claude.ai/artifact/BawY13kjivazhSxY7J1DMp (18 slides).
+Slide-deck report: https://claude.ai/artifact/H5YuWe3hjAXpvkDbtgy2wo (rebuild, 18 slides). The first deck (BawY13kjivazhSxY7J1DMp) was rejected for a filler slide.
 
 Arithmetic: `v2_calc.py` (run it; every figure below comes from it or from the cited round file). Earlier working: `README.md` (round 1), `ROUND3-QUALITY-PER-BIT.md`, `ROUND5-CALL-ENCODE-CUT.md`.
 
@@ -10,7 +10,7 @@ Arithmetic: `v2_calc.py` (run it; every figure below comes from it or from the c
 
 Read in full: `Intel/Eventide/Tile/BionzXR`. Read in context: hub `Intel/Eventide/index.html` (Tile Mosaic, Media & Codec Tiles, Product Family, Atom), `Tile/MFX`, `Tile/IPU`, `Technology/ThreadDirector`, `Family/*` (all six), every `SKU/*` media block, and the sister product `Sony/ILCE-0` (α0).
 
-Identity (keep these words):
+Identity (V1 wording, quoted for reference only; V2 headlines and taglines are set by Francis, none are proposed here):
 - Eyebrow: "Media Engine · QuickSync BionzXR · Intel × Sony · Intel 06E"
 - Headline: "Camera-Grade. Codec-Complete."
 - "The first camera-grade transcoder in a consumer mobile APU, co-engineered between Intel QuickSync and Sony's BionzXR team. Hardware-native support for AV2 encode, ProRes burst recording, and 8K cinema workflows — bridging professional imaging and consumer silicon."
@@ -40,7 +40,7 @@ Around the tile:
 
 ## 2. What V2 does
 
-V2 keeps BionzXR as Eventide's camera-grade encode engine on 06E, with Sony's BIONZ lineage and eight identical cores. It adds detail and pushes each V1 line further:
+V2 adds detail to BionzXR, the camera-grade encode engine on 06E, and pushes each V1 line further:
 1. Each core is a complete BIONZ XR-class imaging core (ISP + codec + image engines). SKUs change only the count.
 2. One number for efficiency at every size of job: energy per pixel, from a 1080p call to the 8K240 peak, with the clock stated.
 3. The full engine rate opens new formats with no new silicon: 16K60 and 4K960.

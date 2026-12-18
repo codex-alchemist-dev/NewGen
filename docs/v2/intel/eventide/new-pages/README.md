@@ -52,6 +52,7 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 15. **Call runtime round 4g (families thread, PR 681):** the call path falls to 19.8 mW (Media round 8, PR 673) and the camera sensor is sourced (OV02C, 82.2 mW). Call runtime is now 86 h on 16 in / 70 Wh and 139 h on 14 in / 99 Wh, at 146 mW chip. The phone range is now 2.3–4.8×. Added a condition: the ROI encode and the 0.25 V call path hold (Media C1–C4).
 16. **PRs 676 and 681 merged:** the "PR merges" conditions are dropped from rows 4 and 8 and from the pitches.
 17. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
+18. **Hub round 4h (coordinator, PR 704):** row 4 and the efficiency pitch now show 112 / 109 / 88 h (16 in, 70 Wh) and 190 / 178 / 142 h (14 in, 99 Wh), chip power 57 / 143 / 131 mW, and 2.3–5.0× a flagship phone. E4 drops the 2.5–46 mW static-page sum for the families thread's single deep-idle figure, 4.6–13.7 mW at 40 °C. The MFX M2 hours are marked not yet re-run. Row 4's conditions now lead with the panel figures, the 90% conversion path and the board lines.
 
 ## Round 3 changes
 

@@ -103,3 +103,24 @@ This audit was ordered after Francis rejected every V2 proposal. Every quote is 
 
 ## D. V1 technologies carried into V2
 All V1 GNA technologies, with their V2 status, are now written into `REPORT.md` §1a (Francis, Dec 18: V1 technologies stay in every V2 doc unless superseded).
+
+## E. Fixes applied (Dec 18, coordinator)
+Every point in B is set back to V1 in `REPORT.md` §0, the spec table, §7 and §9, and on the deck's cover, spec, conflicts and decisions slides:
+- B1: 4–8 TOPS by series.
+- B2: wake-on-voice stays on the LPNPU.
+- B3: coupled to Klangkerne as the tile page says.
+- B4: PR 784 reverted; i500 keeps the GNA.
+- B5: full vision scope and personalization restored.
+- B6: the dual pipeline runs in parallel.
+- B7: V1's context classes and purpose restored.
+- B8: Supersaver role restored.
+- B9: GNA Assist restored.
+- B10: sub-mW restored; captions withdrawn.
+- B12: roster quoted verbatim in A2.
+- B14: no headline on the cover.
+
+Web checks:
+- B11, GNA 3.5: Intel's Core Ultra PS-series datasheet (Meteor Lake) lists "Intel®GNA 3.5 (GMM and Neural Network Accelerator)" (https://cdrdv2-public.intel.com/819636/819636_Intel_Core_Ultra_Proc_PS_Datasheet__Rev001.pdf). Arrow Lake was not confirmed by this check. V1's two lines are compatible.
+- B13, GNA 3.1: TechInsights: "Clover Falls is a standalone chip that employs GNA 3.1 for proximity detection and facial recognition" (https://www.techinsights.com/ja/node/37544). The precedent is real.
+
+No new proposals.

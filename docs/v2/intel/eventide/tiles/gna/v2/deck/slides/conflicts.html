@@ -1,14 +1,14 @@
 <section id="conflicts" class="dark">
-<p class="eyebrow r1">V1 conflicts · defaults taken, and why</p>
-<h2 class="r2" style="width:1600px;">Six places V1 disagrees with itself, each with a default</h2>
-<table class="r3" style="margin-top:40px;">
-<tr><th style="width:560px;">Conflict</th><th style="width:420px;">Default (proposed)</th><th>Why</th></tr>
-<tr><td>Wake-on-voice and noise on GNA and LPNPU pages</td><td>GNA runs them; LPNPU gets the event</td><td>28 µW beats any always-on LPNPU path</td></tr>
-<tr><td>“Klangkerne tile (direct coupling on uncore)”</td><td>Own tile, direct path</td><td>Catalogue, SKU lithography and hub say own tile</td></tr>
-<tr><td>GNA 3.5 on Meteor Lake and on Arrow Lake</td><td>History lines only</td><td>Francis ruled GNA 5.0 for the tile (Dec 16)</td></tr>
-<tr><td>45 mW (tile) vs &lt;100 mW typical (SKU generator)</td><td>45 mW max</td><td>The tile page states it as max active</td></tr>
-<tr><td>Hub: speech recognition “at sub-milliwatt power”</td><td>Captions at ~1.45 mW, flagged</td><td>Wake and commands stay sub-mW; captions don’t</td></tr>
-<tr><td>Idle ledger books the wake path at 0.1 mW</td><td>28 µW quiet · 0.29 mW listening</td><td>Ledger to update</td></tr>
+<p class="eyebrow r1">V1 audit · where V2 went wrong, now fixed</p>
+<h2 class="r2" style="width:1600px;">Fourteen places V2 missed V1, all set back</h2>
+<table class="r3" style="margin-top:40px;font-size:24px;">
+<tr><th style="width:640px;">V2 had</th><th>Now, as V1</th></tr>
+<tr><td>~2 TOPS, “V1 states none”</td><td>4–8 TOPS by series</td></tr>
+<tr><td>Wake-on-voice moved to GNA</td><td>Stays on the LPNPU</td></tr>
+<tr><td>Own tile</td><td>Klangkerne tile, direct coupling</td></tr>
+<tr><td>No GNA on i500</td><td>GNA on every family (PR 784 reverted)</td></tr>
+<tr><td>Serial GMM gate; vision on calls only</td><td>GMM + DNN in parallel; full vision charter</td></tr>
+<tr><td>Captions at 1.45 mW; no Supersaver or GNA Assist role</td><td>Sub-mW; Supersaver and GNA Assist restored</td></tr>
 </table>
-<aside>From REPORT.md §7.</aside>
+<aside>Full list of 14 in V1-AUDIT.md §B and §E.</aside>
 </section>

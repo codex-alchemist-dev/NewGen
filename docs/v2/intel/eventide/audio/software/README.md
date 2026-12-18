@@ -1,0 +1,36 @@
+# Sonoral™ and AcoustX™ V2: software
+
+**Status: everything here is Proposed. Francis decides.** Started Dec 18 2026, replacing the rejected pitch in `../REPORT.md` (PR 702).
+
+## Scope (Francis, Dec 18 2026)
+
+- **Sonoral** is the open-source sound ray-tracing **model**: the acoustic maths, the impulse-response (IR) assembly, the bake tools and the file format.
+- **AcoustX** is Intel's **driver and API**. Intel owns it, and its source is published: `acx.dll` / `libacx.so`, `listener.h`, `compat.h`, the loader and the conformance suite.
+- **SoRT** is the **hardware**, and it has its own thread and its own docs in `../sort/`. Every die figure, mW figure, ray-path count, store size, memory path and per-tier quantity belongs to SoRT. These docs cite SoRT and never derive a hardware number.
+- **Klangkerne** owns the base die, Sonica, the mix, Tiefton, Hallraum and every latency figure measured at the ear.
+
+| Layer | Owner | What it is |
+|---|---|---|
+| Title | game / app | calls AcoustX |
+| **AcoustX** | Intel (source published) | API, driver, loader, validation, capture, CTS |
+| **Sonoral** | open source | model: resolver maths, IR assembly, Horizon Tail, bake, `.ablx`, `acx-ref` |
+| SoRT | hardware thread | runs the Sonoral model at the 2.67 ms deadline |
+| Klangkerne / Sonica | tile thread | mix, late tail, output |
+
+## Files
+
+| File | Contents |
+|---|---|
+| [v1-framing.md](v1-framing.md) | V1 words, verbatim, and the V1 lines that disagree about what Sonoral is |
+| [sonoral-model.md](sonoral-model.md) | Sonoral V2: the model, items M1–M16 |
+| [acoustx-driver.md](acoustx-driver.md) | AcoustX V2: driver architecture and API items X1–X38 |
+| [heights.md](heights.md) | The big-idea round: H1–H10 |
+| [research.md](research.md) | Real precedent and sources |
+| [open-items.md](open-items.md) | Defaults taken, questions for Francis, and what moved to SoRT |
+| [`../acoustx-v13/acx_v13.h`](../acoustx-v13/acx_v13.h) | Draft header (now free of hardware values) |
+
+## What changed from the rejected pitch
+
+- All hardware content (paths per die, mW, nJ per path, node stores, ZAM, Kache, locality, T7/T8 tree gains, per-tier power) is out. SoRT is moving it into `../sort/`.
+- **Atom / Atom Ultra have no ZAM and no Kache Kore** (LPDDR6X only, V1 SKU pages). Nothing in the software depends on either. Wherever the old docs said "refill from ZAM", the model now says "refill from system memory", and SoRT supplies the timing.
+- The software content is kept and improved: the model, API X1–X31, the bake, CTS, Horizon Tail as an algorithm, Acoustic Timewarp, Race, and Tier-Invariant. It adds a full big-idea round (H1–H10 → X32–X38).

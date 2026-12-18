@@ -1,0 +1,67 @@
+rooms      N=15  baked: g=0.219 RT60=0.25 s k=0.80
+   p1 far  0.05% | none: T30   -0.5% EDT  -0.2% C80 +0.03 ok   | baked: T30   +0.9% EDT  +2.0% C80 -0.23 ok   | probe g=0.006 k=1.05: T30   -0.5% EDT  -0.1% C50 +0.01 C80 +0.02 ok
+   p2 far  0.03% | none: T30   -0.6% EDT  -0.1% C80 +0.02 ok   | baked: T30   +0.4% EDT  +1.6% C80 -0.18 ok   | probe g=0.026 k=0.70: T30   -0.9% EDT  +0.1% C50 -0.01 C80 -0.00 ok
+   p3 far 10.04% | none: T30   -1.6% EDT  -9.9% C80 +1.31 OVER | baked: T30   -0.8% EDT  -8.4% C80 +1.12 OVER | probe g=0.397 k=0.65: T30   -1.6% EDT  -9.2% C50 +0.80 C80 +1.27 OVER
+   p4 far  0.17% | none: T30   -2.0% EDT  -0.5% C80 +0.10 ok   | baked: T30   -0.6% EDT  +1.6% C80 -0.17 ok   | probe g=0.026 k=1.10: T30   -0.8% EDT  -0.2% C50 +0.01 C80 +0.04 ok
+   p5 far  0.08% | none: T30   -0.7% EDT  -0.2% C80 +0.03 ok   | baked: T30   +0.1% EDT  +1.5% C80 -0.16 ok   | probe g=0.019 k=0.95: T30   -0.5% EDT  -0.0% C50 +0.00 C80 +0.01 ok
+rooms      N= 4  baked: g=0.267 RT60=0.25 s k=0.85
+   p1 far 11.86% | none: T30  -13.5% EDT -27.5% C80 +4.68 OVER | baked: T30   -3.1% EDT -13.9% C80 +2.39 OVER | probe g=0.197 k=1.00: T30   +3.2% EDT -13.9% C50 +1.19 C80 +2.09 OVER
+   p2 far 17.48% | none: T30   -8.0% EDT -36.5% C80 +5.46 OVER | baked: T30   -0.3% EDT -20.6% C80 +3.00 OVER | probe g=0.259 k=0.90: T30   +2.0% EDT -19.5% C50 +1.63 C80 +2.74 OVER
+   p3 far 10.73% | none: T30   -5.1% EDT -11.4% C80 +1.57 OVER | baked: T30   -1.2% EDT  -7.0% C80 +0.97 OVER | probe g=0.313 k=0.85: T30   -1.0% EDT  -6.2% C50 +0.49 C80 +0.88 OVER
+   p4 far 17.57% | none: T30   -8.4% EDT -28.9% C80 +4.42 OVER | baked: T30   -1.0% EDT -17.1% C80 +2.56 OVER | probe g=0.284 k=0.80: T30   -2.8% EDT -17.9% C50 +1.63 C80 +2.75 OVER
+   p5 far 18.46% | none: T30   -4.5% EDT -30.4% C80 +4.32 OVER | baked: T30   +0.9% EDT -17.8% C80 +2.48 OVER | probe g=0.277 k=0.85: T30   +1.2% EDT -17.4% C50 +1.49 C80 +2.44 OVER
+museum     N=15  baked: g=0.042 RT60=1.17 s k=0.80
+   p1 far  0.01% | none: T30   -0.3% EDT  -0.0% C80 +0.00 ok   | baked: T30   +0.7% EDT  +9.2% C80 -0.17 OVER | probe g=0.001 k=1.70: T30   -0.3% EDT  -0.0% C50 +0.00 C80 +0.00 ok
+   p2 far  0.05% | none: T30   +0.1% EDT  -0.2% C80 +0.01 ok   | baked: T30   -0.7% EDT  +5.5% C80 -0.20 OVER | probe g=0.001 k=0.90: T30   -0.2% EDT  -0.1% C50 +0.00 C80 +0.00 ok
+   p3 far  5.78% | none: T30   -2.5% EDT -40.2% C80 +1.29 OVER | baked: T30   +0.6% EDT  -6.1% C80 +0.08 OVER | probe g=0.057 k=0.75: T30   +0.5% EDT  +4.2% C50 -0.26 C80 -0.27 ok
+   p4 far  0.02% | none: T30   +0.0% EDT  -0.1% C80 +0.00 ok   | baked: T30   -0.3% EDT  +0.8% C80 -0.04 ok   | probe g=0.001 k=0.70: T30   +0.0% EDT  -0.1% C50 +0.00 C80 +0.00 ok
+   p5 far  3.02% | none: T30   -1.9% EDT -24.9% C80 +0.85 OVER | baked: T30   -0.9% EDT  -9.0% C80 +0.18 OVER | probe g=0.047 k=0.80: T30   -0.8% EDT  -6.9% C50 +0.01 C80 +0.10 OVER
+museum     N= 4  baked: g=0.032 RT60=1.17 s k=0.85
+   p1 far  5.86% | none: T30  -29.5% EDT -56.8% C80 +6.23 OVER | baked: T30   -1.8% EDT -22.9% C80 +1.24 OVER | probe g=0.039 k=0.80: T30   -2.0% EDT  -2.6% C50 +0.10 C80 +0.67 ok
+   p2 far  4.55% | none: T30   -1.3% EDT -14.7% C80 +0.74 OVER | baked: T30   +1.7% EDT  +3.1% C80 -0.45 ok   | probe g=0.017 k=0.85: T30   -0.6% EDT  -4.3% C50 +0.03 C80 +0.07 ok
+   p3 far  5.85% | none: T30   -3.2% EDT -41.1% C80 +1.32 OVER | baked: T30   +2.6% EDT  -6.1% C80 +0.14 OVER | probe g=0.047 k=0.70: T30   -0.2% EDT  +5.5% C50 -0.25 C80 -0.28 OVER
+   p4 far  0.59% | none: T30   -0.7% EDT  -2.6% C80 +0.11 ok   | baked: T30   -1.1% EDT  +6.1% C80 -0.38 OVER | probe g=0.006 k=0.95: T30   -1.3% EDT  -0.8% C50 +0.01 C80 +0.02 ok
+   p5 far  3.19% | none: T30   -2.5% EDT -26.4% C80 +0.91 OVER | baked: T30   +0.6% EDT  -7.9% C80 +0.16 OVER | probe g=0.035 k=0.80: T30   -0.4% EDT  -6.6% C50 +0.03 C80 +0.10 OVER
+urban      N=15  baked: g=0.000 RT60=1.44 s k=1.80
+   p1 far  0.02% | none: T30   -5.6% EDT  -0.1% C80 +0.01 OVER | baked: T30   -1.9% EDT  -0.0% C80 +0.00 ok   | probe g=0.000 k=1.60: T30   -2.5% EDT  -0.0% C50 +0.00 C80 +0.00 ok
+   p2 far  0.01% | none: T30   -3.0% EDT  -0.0% C80 +0.01 ok   | baked: T30   -1.0% EDT  -0.0% C80 +0.00 ok   | probe g=0.000 k=1.45: T30   -1.8% EDT  -0.0% C50 +0.00 C80 +0.00 ok
+   p3 far  0.00% | none: T30   -0.1% EDT  -0.0% C80 +0.00 ok   | baked: T30   +0.1% EDT  +0.0% C80 -0.00 ok   | probe g=0.000 k=0.50: T30   -0.0% EDT  -0.0% C50 +0.00 C80 +0.00 ok
+   p4 far  0.02% | none: T30   -7.8% EDT  -0.1% C80 +0.01 OVER | baked: T30   -2.7% EDT  -0.0% C80 +0.00 ok   | probe g=0.000 k=1.70: T30   +0.3% EDT  +0.0% C50 -0.00 C80 -0.00 ok
+   p5 far  0.01% | none: T30   -3.0% EDT  -0.0% C80 +0.01 ok   | baked: T30   -0.4% EDT  -0.0% C80 +0.00 ok   | probe g=0.000 k=1.95: T30   -0.7% EDT  -0.0% C50 +0.00 C80 +0.00 ok
+urban      N= 4  baked: g=0.000 RT60=1.44 s k=1.65
+   p1 far  0.25% | none: T30  -22.0% EDT  -3.0% C80 +0.19 OVER | baked: T30   -0.2% EDT  -0.1% C80 +0.02 ok   | probe g=0.000 k=1.50: T30   -4.5% EDT  -0.1% C50 +0.01 C80 +0.02 ok
+   p2 far  0.07% | none: T30  -15.8% EDT  -0.3% C80 +0.10 OVER | baked: T30   +1.2% EDT  +0.0% C80 -0.01 ok   | probe g=0.000 k=1.85: T30   -0.9% EDT  -0.1% C50 +0.01 C80 +0.02 ok
+   p3 far  0.01% | none: T30   -9.8% EDT  -0.0% C80 +0.13 OVER | baked: T30   +1.9% EDT  +0.0% C80 -0.02 ok   | probe g=0.000 k=1.20: T30   -2.7% EDT  -0.0% C50 +0.01 C80 +0.03 ok
+   p4 far  0.22% | none: T30  -33.9% EDT  -3.1% C80 +0.20 OVER | baked: T30   +0.5% EDT  -0.1% C80 +0.02 ok   | probe g=0.000 k=1.45: T30   -6.6% EDT  -0.0% C50 +0.00 C80 +0.01 OVER
+   p5 far  0.22% | none: T30  -19.7% EDT  -2.9% C80 +0.16 OVER | baked: T30   -1.1% EDT  -0.0% C80 +0.00 ok   | probe g=0.000 k=1.85: T30   +5.1% EDT  +0.0% C50 -0.00 C80 -0.00 OVER
+office     N=15  baked: g=0.082 RT60=0.42 s k=0.80
+   p1 far  0.53% | none: T30  -19.6% EDT  -2.4% C80 +0.29 OVER | baked: T30  -11.5% EDT +10.3% C80 -0.69 OVER | probe g=0.011 k=1.45: T30   -6.0% EDT  -0.4% C50 +0.03 C80 +0.06 OVER
+   p2 far  0.48% | none: T30  -12.9% EDT  -2.0% C80 +0.20 OVER | baked: T30   -2.6% EDT  +4.5% C80 -0.40 ok   | probe g=0.021 k=1.00: T30   -5.7% EDT  -0.3% C50 +0.02 C80 +0.01 OVER
+   p3 far  6.64% | none: T30   -7.4% EDT  -8.5% C80 +0.83 OVER | baked: T30  +12.2% EDT  -2.6% C80 +0.10 OVER | probe g=0.244 k=0.50: T30   +4.7% EDT  +4.5% C50 -0.27 C80 -0.45 ok
+   p4 far  0.03% | none: T30   -6.5% EDT  -0.1% C80 +0.03 OVER | baked: T30   +6.0% EDT  +5.2% C80 -0.65 OVER | probe g=0.003 k=2.10: T30   +2.1% EDT  -0.0% C50 +0.00 C80 +0.00 ok
+   p5 far  0.14% | none: T30   -9.5% EDT  -0.6% C80 +0.19 OVER | baked: T30   +0.3% EDT +10.5% C80 -0.81 OVER | probe g=0.009 k=1.35: T30   -2.1% EDT  +0.1% C50 -0.01 C80 -0.01 ok
+office     N= 4  baked: g=0.053 RT60=0.42 s k=1.00
+   p1 far  2.87% | none: T30  -36.3% EDT -13.0% C80 +1.61 OVER | baked: T30  -18.3% EDT  +7.7% C80 -0.34 OVER | probe g=0.020 k=1.55: T30   -3.5% EDT  -1.2% C50 +0.02 C80 +0.20 ok
+   p2 far  1.47% | none: T30  -26.3% EDT  -6.4% C80 +0.72 OVER | baked: T30   -5.6% EDT  +6.9% C80 -0.52 OVER | probe g=0.019 k=1.45: T30   +7.2% EDT  +0.2% C50 -0.03 C80 -0.00 OVER
+   p3 far  6.73% | none: T30  -16.5% EDT  -9.4% C80 +0.95 OVER | baked: T30  +15.8% EDT  -0.0% C80 -0.44 OVER | probe g=0.156 k=0.65: T30   +5.2% EDT +15.2% C50 -0.86 C80 -1.23 OVER
+   p4 far  1.72% | none: T30  -22.9% EDT  -8.3% C80 +1.34 OVER | baked: T30   +0.2% EDT  +8.2% C80 -0.55 OVER | probe g=0.020 k=1.30: T30   +2.2% EDT  -1.5% C50 +0.10 C80 +0.25 ok
+   p5 far  6.69% | none: T30  -33.5% EDT -42.0% C80 +5.15 OVER | baked: T30  -10.1% EDT -14.6% C80 +1.19 OVER | probe g=0.074 k=1.10: T30   -2.7% EDT  +0.1% C50 -0.25 C80 -0.07 ok
+forest T8  N=15  baked: g=0.000 RT60=0.67 s k=1.60
+   p1 far  0.06% | none: T30  -14.3% EDT  -0.2% C80 +0.07 OVER | baked: T30   +0.7% EDT  -0.0% C80 +0.01 ok   | probe g=0.000 k=1.40: T30   -4.7% EDT  -0.0% C50 +0.01 C80 +0.02 ok
+   p2 far  0.05% | none: T30  -13.5% EDT  -0.2% C80 +0.06 OVER | baked: T30   -0.8% EDT  -0.0% C80 +0.00 ok   | probe g=0.000 k=1.60: T30   -6.2% EDT  -0.1% C50 +0.01 C80 +0.02 OVER
+   p3 far  0.00% | none: T30   -0.7% EDT  -0.0% C80 +0.01 ok   | baked: T30   +2.7% EDT  +0.0% C80 -0.02 ok   | probe g=0.000 k=0.90: T30   -0.3% EDT  -0.0% C50 +0.00 C80 +0.00 ok
+   p4 far  0.01% | none: T30   -4.0% EDT  -0.0% C80 +0.02 ok   | baked: T30   +2.3% EDT  +0.0% C80 -0.00 ok   | probe g=0.000 k=1.25: T30   -1.4% EDT  -0.0% C50 +0.00 C80 +0.01 ok
+   p5 far  0.02% | none: T30   -8.3% EDT  -0.1% C80 +0.03 OVER | baked: T30   +1.0% EDT  +0.0% C80 -0.00 ok   | probe g=0.000 k=1.45: T30   -2.4% EDT  -0.0% C50 +0.00 C80 +0.00 ok
+forest T8  N= 4  baked: g=0.002 RT60=0.67 s k=0.90
+   p1 far  0.54% | none: T30  -37.6% EDT  -3.3% C80 +0.71 OVER | baked: T30  -20.1% EDT  +0.4% C80 -0.09 OVER | probe g=0.001 k=1.35: T30   +1.4% EDT  -0.2% C50 +0.03 C80 +0.06 ok
+   p2 far  0.52% | none: T30  -38.4% EDT  -4.4% C80 +0.61 OVER | baked: T30  -20.4% EDT  +0.3% C80 -0.06 OVER | probe g=0.001 k=1.20: T30  -11.8% EDT  -0.4% C50 +0.05 C80 +0.13 OVER
+   p3 far  0.02% | none: T30  -10.1% EDT  -0.1% C80 +0.12 OVER | baked: T30  +18.6% EDT  +0.2% C80 -0.43 OVER | probe g=0.000 k=1.75: T30   -4.5% EDT  -0.0% C50 +0.02 C80 +0.04 ok
+   p4 far  0.60% | none: T30  -35.8% EDT  -2.6% C80 +1.35 OVER | baked: T30  -15.1% EDT  -0.7% C80 +0.52 OVER | probe g=0.003 k=1.30: T30  +16.4% EDT  -0.2% C50 +0.06 C80 +0.13 OVER
+   p5 far  0.33% | none: T30  -34.9% EDT  -2.0% C80 +0.49 OVER | baked: T30  -14.9% EDT  +0.2% C80 -0.07 OVER | probe g=0.002 k=1.20: T30   +2.5% EDT  +0.2% C50 -0.03 C80 -0.08 ok
+JND (ISO 3382-1): T30/EDT 5%, C50/C80 1 dB. p2 = next to a zone boundary or doorway, p3 = far corner.
+N=15 no tail          : 12/25 positions inside JND on all four metrics; worst |T30| 19.6%, worst |EDT| 40.2%, worst |C80| 1.31 dB
+N=15 baked per scene  : 16/25 positions inside JND on all four metrics; worst |T30| 12.2%, worst |EDT| 10.5%, worst |C80| 1.12 dB
+N=15 probe-calibrated : 20/25 positions inside JND on all four metrics; worst |T30| 6.2%, worst |EDT| 9.2%, worst |C80| 1.27 dB
+N= 4 no tail          : 1/25 positions inside JND on all four metrics; worst |T30| 38.4%, worst |EDT| 56.8%, worst |C80| 6.23 dB
+N= 4 baked per scene  : 6/25 positions inside JND on all four metrics; worst |T30| 20.4%, worst |EDT| 22.9%, worst |C80| 3.00 dB
+N= 4 probe-calibrated : 12/25 positions inside JND on all four metrics; worst |T30| 16.4%, worst |EDT| 19.5%, worst |C80| 2.75 dB

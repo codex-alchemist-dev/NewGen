@@ -1,5 +1,7 @@
 # SoRT V2 round 11 (rev 3.2): five challenges on rev 3
 
+> **Corrected by [round 12](round-12.md).** §a used one listener position per scene; across five positions the baked tail does not hold (round 12 §1). §b's 3× urban run had the listener inside a building; on a street it is 106× at N = 15, not 70× (round 12).
+
 **Status: Proposed. Francis decides.** Written Dec 18 2026 to answer the coordinator's five challenges on rev 3. Tracer: [`tools/locality/trace5.c`](tools/locality/trace5.c), which is trace4 plus an echogram mode and scene-size switches. Commands: [`tools/locality/run_round11.sh`](tools/locality/run_round11.sh).
 
 ## (a) What far-zone sound loses under Neighbourhood-Bounded Traversal (A1)

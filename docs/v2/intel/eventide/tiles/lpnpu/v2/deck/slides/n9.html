@@ -1,0 +1,13 @@
+<section id="n9" class="light">
+<p class="eyebrow r1">N9 · Ternary assistant option (role 5)</p>
+<h2 class="r2">Twice the model at half the energy, if Francis keeps the assistant.</h2>
+<div class="r3" style="margin-top:56px;"><div class="col" style="gap:26px;"><div class="hrow"><p class="lbl" style="width:520px;">1B INT4, Kache (pitch default)</p><div class="bartrack"><div class="bar g" style="width:71.7%;background:#9AA7BD;"></div></div><p class="val" style="width:300px;">0.86 mJ/token</p></div>
+<div class="hrow"><p class="lbl" style="width:520px;">2B ternary, Kache</p><div class="bartrack"><div class="bar g" style="width:35.8%;background:#3AA0FF;"></div></div><p class="val" style="width:300px;">0.43 mJ/token</p></div>
+<div class="hrow"><p class="lbl" style="width:520px;">1B INT4, ZAM (Atom)</p><div class="bartrack"><div class="bar g" style="width:100.0%;background:#9AA7BD;"></div></div><p class="val" style="width:300px;">~1.2 mJ/token</p></div>
+<div class="hrow"><p class="lbl" style="width:520px;">2B ternary, ZAM (Atom)</p><div class="bartrack"><div class="bar g" style="width:48.3%;background:#1F6FC0;"></div></div><p class="val" style="width:300px;">0.58 mJ/token</p></div></div></div>
+<div class="row r4" style="margin-top:48px;gap:40px;">
+<div class="card" style="flex:1;"><p class="tag">While talking</p><p class="body-l">2.8 mW → 1.4 mW (Kache); ~1.9 mW on Atom</p></div>
+<div class="card" style="flex:1;"><p class="tag">Cost</p><p class="body-l">Adds a ternary/INT2 mode to V1’s “INT4, INT8, FP8, BF16”</p></div>
+<div class="card" style="flex:1;"><p class="tag">Based on</p><p class="body-l">Microsoft BitNet b1.58 2B4T (0.4 GB)</p></div></div>
+<aside>τ 3.5 assumed for both. Atom and Atom Ultra have no Kache, so weights come from ZAM.</aside>
+</section>

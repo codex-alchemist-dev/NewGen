@@ -190,4 +190,4 @@ On a laptop's 0.5 W browsing floor, 1.7 µW is about 0.0003%.
 
 ## 11. Deck
 
-Slide-deck V2 report: link added when published.
+Slide deck: https://claude.ai/artifact/96KxraDZLKUwMNWwn8mpYZ (slug 418783b6-5c29-45cc-83d3-bc6bfca78732). Source in `deck/` (`gen.py` writes the slides).

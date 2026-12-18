@@ -10,6 +10,27 @@ Visual report (slide deck): https://claude.ai/artifact/9ic4qV9keJtfHBuSqudnMz (s
 
 Numbers: `mfx_v2_calc.py` prints every figure here; its output is `mfx_v2_calc.out.txt`. Tags: **[V1]** page value, **[R]** repo V2 figure, **[S]** sourced, **[C]** computed here, **[A]** assumption.
 
+## 0. Current baseline: V1 restored (Dec 18)
+
+Every MFX fact below is V1 as written, quoted in `../V1-AUDIT.md` with page references. The one change is Francis's own decision. Sections 2–8 are the rejected V2 history and do not override this section.
+
+| Item | Baseline |
+|---|---|
+| Partner | "Intel — Sole Partner" (tile page eyebrow). QuickSync lineage: "Intel's QuickSync video pipeline has delivered fixed-function hardware encode/decode since Sandy Bridge" (BionzXR page). Spec row kept as V1 wrote it: "Integration: Lunar Lake, Panther Lake". |
+| Node | **Decode lanes: Intel 06E** (Francis, Dec 18). **Fallback encode and the rest of the tile stay on Intel 14A-E**, as V1 says ("Process Node: Intel 14A-E"; hub 14A-E card: "Battle-proven 14A for cost-optimal, reliable ancillary tiles"). The tile therefore spans two nodes. |
+| Tile class | "Media Decode Engine"; "Decode-First" design philosophy; "AV2 Decode Ready". |
+| Decode | Page: "H.264, H.265, AV1, AV2" plus VP9 (codec table). Hub: "AV2, AV1, H.266/VVC, H.265, H.264, VP9, VP8". The difference is open (Francis's list). |
+| Fallback encode | Page: "H.264, H.265 (Limited)". Hub: "H.265, AV1, H.264". Open. |
+| Max resolution | "8K @ 60fps" (spec row); the codec table lists AV1 and AV2 at 8K 120 fps. Open. |
+| Power | V1 figures stand: H.264 4K60 0.6 W, H.265 8K60 0.8 W, AV1 8K120 1.0 W, AV2 8K120 1.2 W, VP9 4K60 0.7 W; "Typical Power 0.8–1.2W (streaming)"; "up to 35% lower power consumption than Panther Lake's previous-gen QuickSync" (1.85 W → 1.2 W); "efficiency parity with BionzXR decode" (1.15 W). |
+| Thermal | "Low-power, passive-friendly". |
+| Core counts | V1 gives one: Atom 500 "QuickSync MFX camera pipeline (2 cores, compact)" (hub). No other family has a V1 MFX core count, and V2 sets none. |
+| Families that carry MFX | Family page: Core i500 ("2DKanvas, MFX QuickSync, IPU camera pipeline"). Hub cards: Core 500 ("2DKR, MFX QuickSync"), Core i500, Atom 500, Atom Ultra 500 ("Single BionzXR core (tiny) + QuickSync MFX"). The Ultra and Xeon family pages and hub cards do not mention MFX (open). |
+| Families without BionzXR | Core 500 ("No BionzXR media cores"), Core i500 ("No BionzXR"), Atom 500 on the hub ("no BionzXR"). On these lines MFX is the only media block, as the SKU pages also say ("the primary media block on this line — decode-focused"), and its "(Limited)" fallback encode is the only hardware encode on the package. That covers call encode and screen recording. Atom 500's family page says "BionzXR + QuickSync ISP camera pipeline", which conflicts (open). |
+| Use cases | Streaming playback ("→ Battery life +15–20%"); video calls ("Multiple concurrent streams remain smooth"); background processing ("Camera preview, screen recording, and media review run independently"). |
+| LP Island | Hub label "Low-Power Decode Engine · Intel 14A-E · LP Island". It conflicts with Core i500, which has "No Low Power Island" and carries MFX (open). |
+| SKU-only lines | Generated; never used as V1 facts. "LP Island active … MFX/IPU and the LPNPU wake on demand" appears on Atom SKUs only. "via BionzXR tone-mapping" appears on SKUs with 0 BionzXR cores. |
+
 ## 1. V1 framing (verbatim, for reference)
 
 Read in full: `Intel/Eventide/Tile/MFX`. Read in context: hub `Intel/Eventide/index.html` (node cards, "Media & Codec Tiles", family cards), `Tile/BionzXR`, `Tile/IPU`, all six `Family/*` pages, and the MFX, memory and Kache rows of all 107 `SKU/*` pages.
@@ -49,7 +70,7 @@ SKU and family words (SKU pages were generated; where they conflict with a famil
 | Core i500 | **Conventional DDR6**, no ZAM | Yes (Kache Kore V2: all non-Atom families) | Family: "Conventional DDR6 — no Z-Angle Memory" |
 | Core Ultra 500, Core Xeon 500 | ZAM (Ultra: "+ optional DDR6 expansion") | Yes | Family pages |
 
-## 2. What V2 does to the tile
+## 2. What V2 does to the tile — REJECTED
 
 The tile's role follows V1: MFX takes the routine decode, BionzXR stays free for encode and capture. Headline and tagline wording for V2 is not proposed here.
 
@@ -77,7 +98,7 @@ Basis: lane rate = 0.5 Gpx/s (a V1-design lane on 14A-E at 0.70 V, MX-4) × (Ion
 
 ## 4. Technologies
 
-### 4a. Carried from the earlier MFX work (kept, re-checked for 06E)
+### 4a. Carried from the earlier MFX work — REJECTED (kept, re-checked for 06E)
 
 | ID | Technology | Status in V2 |
 |---|---|---|
@@ -97,7 +118,7 @@ Basis: lane rate = 0.5 Gpx/s (a V1-design lane on 14A-E at 0.70 V, MX-4) × (Ion
 | M2 | **Lanes built to the 0.12 nJ/px class.** Samsung's ISSCC 2021 paper 4.8, "An Area and Energy Efficient 0.12nJ/Pixel 8K 30fps AV1 Video Decoder in 5nm CMOS Process" [S], beat V1's 0.25 nJ/px five years earlier on an older node. | **Default (proposed): taken as the lane design target.** On 06E it gives 4K60 at **4.9 mW** and AV1 8K120 at **0.20 W**. The V1-basis figures stay beside it as the floor. |
 | M4 | **Reference frames in Kache, compressed** (5.8 mW at 4K60, against 29 mW from ZAM). | Kept, **for Kache families only** (Core 500, i500, Ultra, Xeon). Atom has no Kache: see MX-24. |
 
-### 4b. New in V2 (all PROPOSED)
+### 4b. New in V2 (all PROPOSED) — REJECTED
 
 **MX-13. MFX Cores: 8-lane clusters on 06E.** The decode engine is built from one block, the lane, eight to a core, so MFX scales by count like every Eventide block. A V1-design MFX was eight lanes; one MFX core now carries the same eight lanes on a quarter of the silicon.
 - Laptop families: **9 cores, 72 lanes, 39.0 mm²**. Sized so V1's top tier, AV1/AV2 8K120 (3.98 Gpx/s), runs on the 0.45 V top rung [C].
@@ -129,7 +150,7 @@ Basis: lane rate = 0.5 Gpx/s (a V1-design lane on 14A-E at 0.70 V, MX-4) × (Ion
 
 **MX-25. Per-codec peak table on 06E (V1 rows re-priced).** At the lowest rung that fits in 72 lanes, V1 basis: H.264 4K60 **0.049 W** (V1 0.6 W); VP9 4K60 **0.057 W** (0.7 W); H.265 8K60 **0.102 W** (0.8 W); AV1 8K120 **0.413 W** (1.0 W); AV2 8K120 **0.496 W** (1.2 W) [C].
 
-## 5. V2 spec sheet (V1 → V2, proposed)
+## 5. V2 spec sheet (V1 → V2, proposed) — REJECTED
 
 | Spec | V1 | V2 |
 |---|---|---|
@@ -146,7 +167,7 @@ Basis: lane rate = 0.5 Gpx/s (a V1-design lane on 14A-E at 0.70 V, MX-4) × (Ion
 | Panel | — | Skip-map damage hints; grain at scanout |
 | Protection | — | Protected Lanes (PSM keys, TME-MK frames) |
 
-## 6. Battery effect (families ledger round 4h basis, Kache families)
+## 6. Battery effect — REJECTED (families ledger round 4h basis, Kache families)
 
 Taking the 4h ledger's MFX lines (4K video 93 mW, call 11.7 mW) down to the 06E figures, draw = loads ÷ 0.9:
 
@@ -159,7 +180,7 @@ Taking the 4h ledger's MFX lines (4K video 93 mW, call 11.7 mW) down to the 06E 
 
 Video gains a sixth of its runtime. Calls barely move, because decode was already small there; the call's levers are encode and the camera (BionzXR and IPU threads). These hours are the families thread's ledger with only the MFX line changed; that thread owns the ledger.
 
-## 7. V1 conflicts and the defaults taken
+## 7. V1 conflicts and the defaults taken — REJECTED
 
 | # | Conflict | Default (proposed) |
 |---|---|---|
@@ -177,7 +198,7 @@ Video gains a sixth of its runtime. Calls barely move, because decode was alread
 | 12 | SKU "HDR10+ Ultra, Dolby Vision 2 (via BionzXR tone-mapping)" means HDR playback wakes BionzXR, against the partition | Flag only. Default: V1 kept; MFX passes HDR metadata with each frame |
 | 13 | Hub node card lists MFX under 14A-E; SKU lithography row lists "Intel 14A-E · MFX, …" | Both move MFX to the 06E line (follows the decision) |
 
-## 8. What has to come true
+## 8. What has to come true — REJECTED
 
 - **Lane speed at low voltage.** The sizing uses the 06E Ion model without Inversa. A measured Inversa drive gain shrinks the array by a third; a slower device than the model grows it.
 - **Energy basis.** E ∝ V² from a 0.70 V reference with equal capacitance. Smaller 06E devices make this conservative.
@@ -186,15 +207,17 @@ Video gains a sixth of its runtime. Calls barely move, because decode was alread
 - **LPDDR6X pJ/bit** is an assumption (no absolute figure found).
 - **Skip share** for MX-17 is content-dependent.
 
-## 9. Francis's list (work continues on the defaults)
+## 9. Francis's list: open V1 conflicts (no proposed answers)
 
-1. **Node:** fallback encode moves to 06E with the lanes (MX-23). Default: yes.
-2. Array size: 9 cores, 72 lanes, 39 mm² (2.4× V1's decode area) to keep V1's 8K120 tier. Default: yes.
-3. M2 as the lane design target (0.12 nJ/px class). Default: yes.
-4. Reach tier: 16K60 (or 8K240) at 143 lanes, 77.5 mm², 0.83 W / 0.40 W. Default: not taken.
-5. MX-2 at the peak (+5 lanes for AV2 at AV1's energy per pixel). Default: not taken.
-6. Atom Ultra at 4 MFX cores; Ref-Resident 1080p on both Atom lines. Default: yes.
-7. Wording of conflicts 2, 8, 9, 10 and 12.
+1. Max resolution: "8K @ 60fps" spec row vs AV1/AV2 at 8K 120 fps in the codec table (tile page).
+2. Decode list: tile page (H.264, H.265, AV1, AV2, VP9) vs hub (adds H.266/VVC, VP8) vs SKU pages (H.266, no VP8).
+3. Fallback encode: tile page "H.264, H.265 (Limited)" vs hub "H.265, AV1, H.264".
+4. "LP Island" on the hub card vs Core i500, which has no LP Island and carries MFX.
+5. Which families carry MFX: the Ultra and Xeon family pages and hub cards do not mention it.
+6. Atom: hub "QuickSync MFX camera pipeline (2 cores, compact)" vs family page "BionzXR + QuickSync ISP camera pipeline"; hub "no BionzXR" vs family page "BionzXR +" on Atom 500.
+7. BionzXR "8 high-performance cores" (MFX tile page) vs "up to 4" (Ultra) and "8×" (Xeon) on the family pages.
+8. SKU "~35% lower power than BionzXR" vs tile page "efficiency parity with BionzXR decode" (1.2 W vs 1.15 W).
+9. Fallback encode node: V1 puts it on 14A-E, while the decode lanes are now on 06E, so the tile spans two nodes.
 
 ## Sources
 

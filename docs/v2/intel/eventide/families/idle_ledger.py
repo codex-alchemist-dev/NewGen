@@ -89,3 +89,24 @@ for st in ("AB", "A"):
     d = stretch(x9, 85)
     print(f"X9 stretch 85C, Kache {st}: total {sum(d.values()):.2f} mW;", {k: round(v, 2) for k, v in d.items()})
 KACHE_STRETCH_STATE = "AB"
+
+# Round 3h: deep idle, folding in the tile rounds that pushed the radio, security and audio floors (all PROPOSED).
+#   Killer S1 round 4 s2: chip 1 (Wi-Fi TWT + BLE + SONAR) ~0.7-1.5 mW (present 1.3, absent 0.5); chip 2 power-cut by HWTD.
+#     SONAR <= 0.3 mW is inside the chip 1 figure (DSP pre-filter; LPNPU only on Doppler energy).
+#   PSM round 4 s3: whole PSM in standby <= 0.5 mW (CSME domain up, reachable <= 200 us; vault in retention).
+#   Klangkerne K23: idle ~0.2 mW.
+#   ZAM: unchanged (stretch floor); ZAM round 8 M1 (IGZO access cell) shown as an option for 85 C.
+M1_85 = {"Core 500 (C9)": 1.6, "Core Ultra 500 (U7)": 3.3, "Core Ultra 500 (U9)": 5.0, "Core Xeon 500 (X7)": 5.0, "Core Xeon 500 (X9)": 6.9}
+def deep(f, T, killer_mW=1.5, zam_m1=None):
+    d = stretch(f, T)
+    d.update(PSM=0.5, Killer=killer_mW, SONAR=0.0, Audio=0.2)
+    if zam_m1 is not None: d["ZAM"] = zam_m1
+    return d
+print("\nRound 3h deep idle (mW): 40 C / 85 C / 85 C with ZAM M1 / 40 C user absent (Killer 0.5)")
+for n, f in fam.items():
+    a = sum(deep(f, 40).values()); b = sum(deep(f, 85).values())
+    c = sum(deep(f, 85, zam_m1=M1_85.get(n, f["zs"][1])).values()); e = sum(deep(f, 40, killer_mW=0.5).values())
+    print(f"   {n:26s} {a:6.1f} {b:6.1f} {c:6.1f} {e:6.1f}")
+for n in ("Core Ultra 500 (U7)", "Core Xeon 500 (X9)"):
+    for T in (40, 85):
+        print(f"{n} deep {T}C:", {k: round(v, 2) for k, v in deep(fam[n], T).items()})

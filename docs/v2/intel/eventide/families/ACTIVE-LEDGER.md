@@ -1,6 +1,6 @@
 # Eventide families: active-use ledger, browse / video / call (round 4, PROPOSED)
 
-Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases; round 4g uses Media round 8's call path and a sourced camera module (PR 673); round 4f folds in Media round 5 (PR 639: MFX M1/M2/M4, BionzXR B1+B2), adds the missing reference-read line, and uses Display round 10's 4K video panel figure (PR 650). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here.
+Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases; round 4g uses Media round 8's call path and a sourced camera module (PR 673); round 4f folds in Media round 5 (PR 639: MFX M1/M2/M4, BionzXR B1+B2), adds the missing reference-read line, and uses Display round 10's 4K video panel figure (PR 650). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here. Round 4h (Dec 18) rebases on the round 3h deep idle and itemises the whole laptop (section 2c).
 
 **Headline under test (Francis):** "even the strongest laptops get phone battery life when browsing, watching video or in meetings." HWTD runs the dynamic 0.5–15 W curve, heavily biased to 0.5 W. Nothing here is "envelope gated": HWTD picks every state.
 
@@ -189,6 +189,58 @@ Media round 8 (IPU ROUND8-CALL-PATH-30MW, PR 673) replaces two call lines. None 
 - **Check against Media's figures.** Media gets 151 mW and 85 h / 120 h. Media started from the round 4e call, which has no round 5 M1 cut on the 1080p30 decode. That cut removes about 4 mW, which accounts for the difference.
 - **The camera decided the gain.** With the 300 mW assumption, even a 0 mW media path stops near 67 h. With the sourced sensor, the call reaches 86 h on 16"/70 Wh, about 2.3× the phone's ~38 h.
 - **The 0.20 V point adds little.** It gains under 1 h, so 0.25 V is the default.
+
+## 2c. The whole laptop, itemised (round 4h)
+
+The review asked what the headline hours mean in watts. Round 4h also moves the active base onto the round 3h deep idle. It takes the Killer wake energy from Killer round 4 (about 60 µJ per wake, `U`; the old 20 µJ was `A`) and Klangkerne's round 11 Trickle (about 1.25 mW; the old figure was 3.2). Every row below has no V1 change.
+
+**Hours (whole laptop, panel figures from Display round 10, batteries `A`):**
+
+| Use | Chip | 16", 70 Wh | 14", 70 Wh | 16", 99 Wh | **14", 99 Wh** |
+|---|---|---|---|---|---|
+| Browse | 57 mW | 112 h | 134 h | 158 h | **190 h** |
+| 4K video, Kache ring | 143 mW | 109 h | 126 h | 154 h | **178 h** |
+| Video call | 131 mW | 88 h | 101 h | 124 h | **142 h** |
+
+**Where the watts go.** Each figure is drawn from the battery, so it includes the 10% conversion loss.
+
+| Line | Browse, 14" 99 Wh | Call, 14" 99 Wh | Browse, 16" 70 Wh | Video, 16" 70 Wh | Call, 16" 70 Wh |
+|---|---|---|---|---|---|
+| **Battery draw** | **522 mW → 190 h** | **695 mW → 142 h** | **627 mW → 112 h** | **644 mW → 109 h** | **800 mW → 88 h** |
+| Panel (Display round 10) | 376 (72%) | 376 (54%) | 470 (75%) | 400 (62%) | 470 (59%) |
+| Chip | 57 (11%) | 131 (19%) | 57 (9%) | 143 (22%) | 131 (16%) |
+| Camera module (OV02C) | — | 82 (12%) | — | — | 82 (10%) |
+| SSD, low-power state `A` | 10 | 10 | 10 | 10 | 10 |
+| EC, touchpad, keyboard scan `A` | 15 | 15 | 15 | 15 | 15 |
+| Sensors `A` | 2 | 2 | 2 | 2 | 2 |
+| USB-PD, board, clocks `A` | 10 | 10 | 10 | 10 | 10 |
+| PMIC and battery path, 10% `A` | 52 | 70 | 63 | 64 | 80 |
+
+**Chip lines (mW):**
+
+| Line | Browse | 4K video | Call |
+|---|---|---|---|
+| Always-on base (deep idle 8.6 less Killer idle 1.5, which moves to the Wi-Fi line) | 7.1 | 7.1 | 7.1 |
+| Arctic Wolf LPE (duty × 0.15 W, PR 399) | 22.5 | 12.0 | 60.0 |
+| Wi-Fi (idle 1.5 + 0.11 nJ/bit + 60 µJ per wake) | 4.7 | 4.8 | 8.4 |
+| ZAM traffic | 9.6 | — (Kache ring) | 1.0 |
+| 2D Kanvas compose | 8.3 | 6.1 | 10.0 |
+| Display tile + link | 5.0 | 10.0 | 8.0 |
+| MFX decode (M1) | — | 93.0 | 11.6 |
+| MFX references (Kache, M4) + frame writes | — | 5.7 + 3.0 | — |
+| Call path (camera link receiver, ISP, segmentation, ROI encode) | — | — | 19.8 |
+| Klangkerne (Trickle, plus mics in calls) | — | 1.25 | 2.75 |
+| GNA (echo, noise) | — | — | 2.0 |
+| **Total** | **57.2** | **143.0** | **130.7** |
+
+**Read:**
+- **The panel is the battery life.** It takes 54–75% of the draw in every case. The chip takes 9–22%, and the rest of the board, all assumed, takes about 6%.
+- **What would make it miss.** The figures depend on four things holding:
+  - the shipped panels hitting Display's figures (at 350 nits, 16" office work is 0.74 W per D44, which costs about a third of the hours);
+  - a 90% conversion path at half a watt, which is hard (`A`);
+  - the board lines at 37 mW (`A`);
+  - the batteries (`A`).
+- **The whole laptop draws 0.52–0.80 W.** That is a phone's average system power (~0.53 W, section 2) on a 14" laptop browsing, and about 1.5× it on a 16" laptop in a call.
 
 ## 3. Open
 

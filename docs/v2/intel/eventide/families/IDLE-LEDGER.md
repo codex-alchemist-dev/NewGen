@@ -1,6 +1,6 @@
 # Eventide families: idle ledger and the ≤0.1 W stretch (round 3, PROPOSED)
 
-Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here.
+Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here. Round 3h (Dec 18) adds the deep-idle column: Killer round 4, PSM round 4 and Klangkerne K23 bring every family under 20 mW at 40 °C.
 
 ## How to read the tags
 
@@ -102,6 +102,38 @@ Blocks that stay as they are: LPNPU Sentinel (about 22 µW, already shrunk in th
 - On the rated ZAM floor (2.5 mW/stack), X9 is about 72 mW at 85 °C and still clears.
 - The largest items left are the Killer S1 radios (8 mW per chip), PSM (6 mW) and the SONAR front end (4 mW per chip), all radio or security domains. Two Killer chips make X9 and Atom Ultra DX the heaviest on radios. The LPNPU is now a rounding error: about 22 µW.
 - Round 3's first version had X9 at 91–98 mW. Five tile rounds since then (2D Kanvas r13, ZAM r4, Kache retention, LPNPU Sentinel, Thread Director r4) bring it to about 59 mW at 85 °C with ZAM round 7's hot figures, roughly 40 mW lower.
+
+### Round 3h: deep idle under 20 mW, radios and security included (PROPOSED)
+
+The review asked for idle under 20 mW with the radios and security still on. Three tile rounds already pushed exactly those blocks, and this round folds them in. Every V1 always-on behaviour stays: Wi-Fi connected with wake on Wi-Fi, Bluetooth, SONAR presence, wake on voice, and CSME reachable.
+
+| Block | Stretch (above) | **Deep idle** | Source |
+|---|---|---|---|
+| Killer S1 chip 1 (Wi-Fi TWT + BLE + SONAR) | 8 + 4 mW | **≤1.5 mW** (1.3 present, 0.5 absent) | Killer round 4 §2 `[U]` |
+| Killer S1 chip 2 (two-chip parts) | 8 + 4 mW | **0**: HWTD power-cuts it, back in 10–50 ms | Killer round 4 §2.1 `[U]` |
+| SONAR | 4 mW per chip | **≤0.3 mW, inside chip 1**: a DSP pre-filter wakes the LPNPU only on Doppler energy | Killer round 4 §2.4 `[U]` |
+| PSM (CSME, vault, counters) | 6 mW | **≤0.5 mW**: CSME domain up and reachable in ≤200 µs, vault in retention | PSM round 4 §3 `[U]` |
+| Klangkerne idle | 1.8 mW | **≈0.2 mW** (K23 core-grain cut) | Klangkerne summary `[U]` |
+| Everything else | as stretch | unchanged | above |
+
+| Family (top part) | **Deep, 40 °C** | Deep, 85 °C | 85 °C with ZAM M1 (option) | 40 °C, user absent |
+|---|---|---|---|---|
+| Core 500 (C9) | **6.3 mW** | 8.6 | 6.6 | 5.3 |
+| Core i500 (I9) | **4.6 mW** | 5.0 | 5.0 | 3.6 |
+| Core Ultra 500 (U7) | **8.6 mW** | 12.8 | 8.9 | 7.6 |
+| Core Ultra 500 (U9) | **10.2 mW** | 14.4 | 10.6 | 9.2 |
+| Core Xeon 500 (X7) | **11.2 mW** | 26.5 | 11.0 | 10.2 |
+| Core Xeon 500 (X9) | **13.7 mW** | 29.2 | 13.8 | 12.7 |
+| Atom 500 (A9) | **4.6 mW** | 4.7 | 4.7 | 3.6 |
+| Atom Ultra 500 (P9 DX) | **4.8 mW** | 4.9 | 4.9 | 3.8 |
+
+`[this doc · A, built from tagged tile figures; idle_ledger.py round 3h]`
+
+**Read:**
+- **Every family idles under 20 mW at 40 °C**, radios and security included: 4.6 mW (Atom 500, Core i500) to 13.7 mW (X9).
+- **At 85 °C, X7 and X9 do not make 20 mW** (26.5 and 29.2 mW). What is left is ZAM refresh in a hot room: 20.5 and 22.3 mW, which holds only if 06E-M keeps its 10× margin. ZAM round 8's M1 (an IGZO access cell, OCTRAM-style) brings both to about 11–14 mW. M1 changes the 06E-M cell, so it is Francis's call. Without it, the 85 °C figure for the two Xeon parts stays at 27–29 mW.
+- X9 at 40 °C, itemised: ZAM 7.3, cut tiles 2.6, Killer 1.5, I/O 1.0, PSM 0.5, 2D Kanvas retained 0.26, HWTD root 0.23, Klangkerne 0.2, GNA 0.1, LPNPU Sentinel 0.02, Kache 0.01, Display 0.01. ZAM is now half of it.
+- **Figures to reconcile.** The stretch table above (19–43 mW) is the round 3g basis and is kept for history. Deep idle is the current hub figure. Pitch 4 in new-pages ("Chip side, static page", X9 about 12–46 mW) sums four blocks only: display path, 2D Kanvas, ZAM on its rated or stretch floor, and HWTD. That is why it reads close to, but not equal to, the full ledger. It now points here.
 
 ### X9 at 85 °C, itemised (round 3e)
 

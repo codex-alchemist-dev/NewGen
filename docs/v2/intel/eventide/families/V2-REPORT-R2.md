@@ -1,21 +1,21 @@
-# Eventide hub and families V2 · Report R2 (after the V1 SKU-page audit, Dec 18 2026)
+# Eventide hub and families V2 · Report R2 (V1 family pages first, Dec 18 2026)
 
-Status: **every item here is Proposed**, except where marked Francis. This replaces [v2-summary.md](v2-summary.md), which Francis rejected because several pitches assumed Atom parts use ZAM. Every family assumption was re-checked against all 96 V1 SKU pages (`Intel/Eventide/SKU/*`) before any figure below was written. It is not a page plan. **Slide deck (R2):** https://claude.ai/artifact/En9tiSuRgCA8YVWTxBiS94. The first deck (https://claude.ai/artifact/CgdL9K7ek6BoUqjPvktBZf) is marked rejected.
+Status: **every item here is Proposed**, except where marked Francis. This replaces [v2-summary.md](v2-summary.md), which Francis rejected because several pitches assumed Atom parts use ZAM. Every family assumption was re-checked against the six V1 family pages and the hub's family cards, which win over the generated SKU pages wherever the two differ (Francis, Dec 18). It is not a page plan. **Slide deck (R2):** https://claude.ai/artifact/En9tiSuRgCA8YVWTxBiS94. The first deck (https://claude.ai/artifact/CgdL9K7ek6BoUqjPvktBZf) is marked rejected.
 
 ## 1. Basis
 
-Every family figure below uses the memory, NPUs and LP Island that the V1 SKU pages list; the per-family V1 table is in [IDLE-LEDGER.md](IDLE-LEDGER.md) round 3k. ZAM bandwidth follows ZAM edition 2 (PR 728, V1 suffix ratios). Francis decisions used: Kache sizes, ZAM M1, Druid cut when there is no 3D.
+Every family figure below uses the memory, NPUs and LP Island that the V1 family pages list; the per-family V1 table is in [IDLE-LEDGER.md](IDLE-LEDGER.md) round 3l. SKU-page figures the family pages do not give (ZAM capacities, Kache latency) stay as working figures. ZAM bandwidth follows ZAM edition 2 (PR 728, V1 suffix ratios). Francis decisions used: Kache sizes, ZAM M1, Druid cut when there is no 3D.
 
 ## 2. What the audit changed
 
-1. **Atom and Atom Ultra memory.** The earlier ledgers left their LPDDR6X out of idle as "on the board". V1 puts it on the package. It is now booked.
-2. **Like for like.** Core i500's DRAM is now booked too (a laptop with 32 GB LPDDR6X), so every family carries its own memory line.
+1. **Atom and Atom Ultra memory.** The earlier ledgers left their LPDDR6X out of idle as "on the board". It is the phone SoC's own memory (on the package as a working figure; the family pages do not say where it sits). It is now booked.
+2. **Like for like.** Core i500's DRAM is now booked too. Its family page says conventional DDR6 (not LPDDR6X), so a 32 GB DDR6 laptop line is booked: about 0.2 W at 40 °C.
 3. **ZAM only where V1 has it.** ZAM sets the memory line on Core 500, Core Ultra and Xeon only.
 4. **Atom ZAM "conflict" withdrawn.** The 8–16 GB read earlier as ZAM was the LPDDR6X capacity. No ZAM on any Atom.
-5. **Defaults now follow the SKU pages:** Core Ultra LPNPU 20 / 24 / 28 / 32 TOPS (was 88); Atom Ultra P7 10 cores (was 7); Core i500 HX keeps its tier's Druid (was "top Druid").
-6. **Core i500 has no LP Island**, so its always-on work needs a home: working default, the GNA tile hosts the sensor hub and SONAR check behind the Killer DSP pre-filter (DEFAULTS row 17).
+5. **Family pages settle the old conflicts:** LPNPU 88 TOPS on every family that has one; HNPU up to 256 on Core Ultra, 256 on Xeon, a low-power configuration on Core 500; Atom Ultra P7 7 cores (2 UHE + 5 LPE); Atom LPDDR6X 8–24 GB and Atom Ultra 12–28 GB. These are V1 facts now, not defaults.
+6. **Core i500 has no LP Island**, so its always-on work needs a home: working default, the GNA tile hosts the sensor hub and SONAR check behind the Killer DSP pre-filter (DEFAULTS row 17). The family page disables both NPUs and lists no GNA, so this stays proposed.
 
-## 3. Idle, every family, DRAM booked (IDLE-LEDGER round 3k)
+## 3. Idle, every family, DRAM booked (IDLE-LEDGER rounds 3k–3l)
 
 Display at 0 Hz, every V1 always-on feature kept, Druid off.
 
@@ -28,11 +28,11 @@ Display at 0 Hz, every V1 always-on feature kept, Druid off.
 | Core Xeon 500 (X9) | 6.4 | 6.6 | **13.0 mW** | **13.8 mW** | ZAM |
 | Atom 500 (A9, 24 GB) | 4.6 | 13.6 | **18.3 mW** | **89.7 mW** | LPDDR6X, package |
 | Atom Ultra 500 (P9 DX, 28 GB) | 4.8 | 14.9 | **19.7 mW** | **91.2 mW** | LPDDR6X, package |
-| Core i500 (I9 laptop, 32 GB) | 4.6 | 16.1 | **20.7 mW** | **92.5 mW** | LPDDR6X, board |
+| Core i500 (I9 laptop, 32 GB) | 4.6 | 192 (96–288) | **~197 mW** | **~3.3 W (datasheet bound)** | DDR6, board |
 
-LPDDR6X line: Micron LPDDR5 self-refresh anchor (0.31 mW/GB floor; refresh 0.46 mW/GB at 25 °C to 9.7 at 85 °C), with commodity partial-array self-refresh on an 8 GB idle footprint (`A`). Whole-array refresh at 40 °C: 26.0 / 30.3 / 34.7 mW.
+LPDDR6X line: Micron LPDDR5 self-refresh anchor (0.31 mW/GB floor; refresh 0.46 mW/GB at 25 °C to 9.7 at 85 °C), with commodity partial-array self-refresh on an 8 GB idle footprint (`A`). Whole-array refresh at 40 °C: 26.0 / 30.3 mW. DDR6 line: DDR5 anchors, as DDR6 has no public datasheet. 40 °C uses measured DDR5 SO-DIMM suspend deltas, 3–9 mW/GB (central 6, `A`). 85 °C uses the Micron 16 Gb DDR5 self-refresh maxima, about 103 mW/GB.
 
-**Read:** every family idles at 6.2–20.7 mW at 40 °C, radios, security and memory included. Hot idle splits by memory: ZAM families hold 6.6–13.8 mW at 85 °C; commodity LPDDR6X families reach about 90 mW. All are far inside Francis's 1 W rule. No V2 memory change is proposed for Atom or i500.
+**Read:** the ZAM families and Atom idle at 6.2–19.7 mW at 40 °C, radios, security and memory included. Hot idle splits by memory: ZAM families hold 6.6–13.8 mW at 85 °C; Atom's LPDDR6X reaches about 90 mW. Core i500 on conventional DDR6 is the outlier: about 0.2 W at room temperature, still inside the 1 W rule, and a datasheet worst case of about 3.3 W at 85 °C, which is outside it. That is the family page's own framing ("without the efficiency architecture"). No V2 memory change is proposed for Atom or i500.
 
 ## 4. Battery life (U7 laptop, ACTIVE-LEDGER rounds 4i–4j)
 
@@ -43,17 +43,17 @@ The U7 is a ZAM part in V1, so the audit does not change it. Panel = Display V2 
 | 14" / 99 Wh | 191 h | 174 h | 143 h |
 | 16" / 70 Wh | 111 h | 106 h | 87 h |
 
-Whole laptop 0.52–0.80 W; panel 54–75% of it. Browse on 16"/70 Wh: 178 / 111 / 71 h at 100 / 200 / 350 nits. No Atom, Atom Ultra or i500 battery case is modelled yet; their LPDDR6X line would add about 14–16 mW at room temperature.
+Whole laptop 0.52–0.80 W; panel 54–75% of it. Browse on 16"/70 Wh: 178 / 111 / 71 h at 100 / 200 / 350 nits. No Atom, Atom Ultra or i500 battery case is modelled yet; Atom's LPDDR6X line would add about 14–15 mW at room temperature, and i500's DDR6 about 0.2 W.
 
 ## 5. For Francis (morning list)
 
-- The 15 open working defaults in [DEFAULTS.md](DEFAULTS.md), with rows 3, 4 and 10 now following the SKU pages, row 1 now V1 fact, and new row 17 (i500 always-on home).
-- V1 text vs SKU-page conflicts kept flagged: LPNPU 88 (family text) vs 20–32 (Core Ultra SKU pages); P7 7 cores (hub text) vs 10 (SKU pages).
+- The open working defaults in [DEFAULTS.md](DEFAULTS.md): rows 2, 5, 6, 8–15 and 17 (i500 always-on home). Rows 1, 3, 4, 18 and 19 are now V1 facts from the family pages.
+- Atom 500 BionzXR: the family page lists it, the hub card says none. Following the family page, the working default is a compact BionzXR present; the BionzXR tile thread sizes it.
 - MFX M2 (V1 8K120 peak 1.0 → 0.48 W): not taken.
 
 ## 6. Files
 
-- [IDLE-LEDGER.md](IDLE-LEDGER.md) round 3k + `idle_ledger.py` (prints every idle number).
+- [IDLE-LEDGER.md](IDLE-LEDGER.md) rounds 3k–3l + `idle_ledger.py` (prints every idle number).
 - [ACTIVE-LEDGER.md](ACTIVE-LEDGER.md) rounds 4i–4j + `active_ledger.py`.
 - [DEFAULTS.md](DEFAULTS.md), family files, and the hub [eventide.md](../eventide.md).
 - Slide deck R2: https://claude.ai/artifact/En9tiSuRgCA8YVWTxBiS94

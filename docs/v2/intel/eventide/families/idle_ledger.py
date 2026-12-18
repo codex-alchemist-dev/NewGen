@@ -188,3 +188,25 @@ for n, f in fam.items():
     LFL[n] = row
     (a, b, c, w), (d, e, g, _) = row
     print(f"   {n:26s} 40C {a:5.1f} + {b:5.1f} = {c:5.1f} | 85C {d:5.1f} + {e:5.1f} = {g:5.1f}  [{w}]")
+
+# Round 3l: V1 FAMILY PAGES win over the generated SKU pages (Francis, Dec 18: "SKU pages were generated, so some of
+# them didn't follow the intended thing. Follow the family page."). Family/hub facts used here:
+#   Atom 500: LPDDR6X 8-24 GB; Atom Ultra 500: LPDDR6X 12-28 GB (hub). Placement not stated: package-on-package kept (A).
+#   Core i500: "Conventional DDR6 - no Z-Angle Memory" (family page). Not LPDDR6X, so its memory line is re-booked.
+#   Kache on Core 500 / i500 is not on the family pages but is Francis's own card (Dec 17: 2-12 GB / 4-12 GB): kept.
+# DDR6 has no public datasheet; DDR5 is the anchor.
+#   85 C bound: Micron 16Gb DDR5 die rev D datasheet (Rev F 04/2024), self-refresh 0-85 C maxima, x8:
+#     IDD6N 112 mA x 1.1 V + IPP6N 15 mA x 1.8 V + IDDQ6N 50 mA x 1.1 V = 205 mW per 2 GB die = 102 mW/GB.
+#   40 C typical: measured DDR5 SO-DIMM suspend deltas (Framework community, s2idle): 8 GB stick 46 mW, 48 GB 449 mW,
+#     32 GB ~90 mW -> 3-9 mW/GB, battery-side. Central 6 mW/GB (A). No partial-array credit taken.
+DDR_40, DDR_40_BAND, DDR_85 = 6.0, (3.0, 9.0), (1.1*112 + 1.8*15 + 1.1*50)/2
+I500_GB = 32   # laptop working capacity (A); the family page gives none
+print(f"\nRound 3l (family pages win): Core i500 DDR6 line, {I500_GB} GB: 40 C {DDR_40*I500_GB:.0f} mW "
+      f"(band {DDR_40_BAND[0]*I500_GB:.0f}-{DDR_40_BAND[1]*I500_GB:.0f}), 85 C datasheet bound {DDR_85*I500_GB/1000:.2f} W ({DDR_85:.0f} mW/GB)")
+LFL_3L = dict(LFL)
+n = "Core i500 (I9)"
+c40, c85 = DEEP_M1[n]
+LFL_3L[n] = [(c40, DDR_40*I500_GB, c40 + DDR_40*I500_GB, "DDR6 board"), (c85, DDR_85*I500_GB, c85 + DDR_85*I500_GB, "DDR6 board")]
+print("Round 3l like-for-like deep idle (mW): chip w/o memory + memory = total, 40 C | 85 C")
+for n, ((a, b, c, w), (d, e, g, _)) in LFL_3L.items():
+    print(f"   {n:26s} 40C {a:5.1f} + {b:6.1f} = {c:6.1f} | 85C {d:5.1f} + {e:7.1f} = {g:7.1f}  [{w}]")

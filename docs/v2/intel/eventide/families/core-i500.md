@@ -38,8 +38,8 @@ From `scripts/generate-eventide-family-pages.js` (CoreI500).
 
 Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Graphics: Arc Druid D310–D390 only (no Elementalist, V1), off whenever there is no 3D work (Francis, Dec 17). The desktop runs on 2D Kanvas.
-- AI: no HNPU or LPNPU (V1). GNA stays (0.5 TOPS at 45 mW, proposed). Open: which NPU runs the PSM tile's TDT on i500.
+- AI: no HNPU or LPNPU ("HNPU and LPNPU both disabled", V1 family page). The family page lists no GNA; GNA (0.5 TOPS at 45 mW) stays as the proposed always-on home (DEFAULTS row 17). Open: which NPU runs the PSM tile's TDT on i500.
 - Media and camera: MFX decode on every part. IPU 32–64 MP. No BionzXR.
 - Audio: two SoRT dies, 1.04 M ray paths per block, 758 mW combined peak.
-- Memory: DDR6, no ZAM (V1). Kache latency 9 ns (V1).
+- Memory: "Conventional DDR6 — no Z-Angle Memory" (V1 family page; not LPDDR6X). Idle books a 32 GB DDR6 laptop line, about 0.2 W at 40 °C (IDLE-LEDGER round 3l). Kache latency 9 ns (SKU-page figure, kept as working figure).
 - Open: the HX suffix means "higher end GPU" in V1, but i500 has no Elementalist.

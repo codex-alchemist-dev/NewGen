@@ -2,6 +2,8 @@
 
 Running notes for the Sunset Cove V2 design thread. Kept and Proposed items only. Product voice. No page plans. Nothing here is decided unless it is under **Kept** and marked with the approving source.
 
+**Status, Dec 18 2026 (coordinator relay of Francis):** "imma reject ALL of your proposals for now" and "all docs need to have their V1 technologies (unless superceded) written in." Francis's own decisions stand; every other V2 proposal in these notes is rejected for now. Whether the Dec 17 "Yes, approve all" list counts as his decision is with the coordinator, so that section is left in place and marked as held. The verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md); the V1 baseline is written in under "V1 baseline carried into V2" below.
+
 ## V1 framing (verbatim from Intel/Eventide/CPU/SunsetCove/index.html)
 
 - Tagline: "The IPC workhorse of the Eventide generation. The highest instruction-per-clock throughput of any core in the lineup — and the core that reintroduces Hyper-Threading to Intel's P-core class for the first time since Lion Cove removed it."
@@ -11,15 +13,16 @@ Running notes for the Sunset Cove V2 design thread. Kept and Proposed items only
 - Design philosophy: "The Sunset Cove Dense Performance core takes the opposite architectural bet from the UHP Solar Eclipse… Sunset Cove maximizes IPC — instructions per clock cycle — across every execution unit in the design."
 - SMT section: "P-SMT uses disjoint execution port allocation… Each thread is assigned a dedicated subset of the 20-port execution array. There is no runtime arbitration between threads for port access, no contention latency, and no head-of-line blocking."
 - Scenario card: "P-SMT Always Active — Unlike prior SMT implementations, P-SMT does not degrade single-thread performance due to disjoint port allocation. Both threads can run simultaneously at full execution width."
-- Gen-on-gen block: "+38% IPC (single-thread), +92% MT throughput, +92% Perf/W (multi-thread), +44% ROB depth increase, +2.4× L2"
-- Full spec (V1): base 2.1 GHz, max turbo 5.2 GHz, 2 threads per core, decode 10-wide, ROB 720, 20 ports, L0 128 KB, L1 256 KB, L2 6 MB, no V8 HyperBOOST, TD class 2 (IPC-Bound MT), AVX-512, AMX, VNNI2, CET, ENQCMD, TSX-NI, CLDEMOTE.
+- Gen-on-gen block (vs Panther Lake P-core, Cougar Cove): "IPC — single-thread +38%", "MT throughput +92%", "Perf/W (multi-thread) +44%", "ROB depth increase +2.4×". (Corrected Dec 18; the earlier line here was wrong.)
+- Full spec (V1): base 2.1 GHz, max turbo 5.2 GHz, 2 threads per core, decode 10-wide, ROB 720, 20 ports, L0 128 KB (SKU pages: "128 KB instruction + 80 KB data"), L1 256 KB, L2 6 MB, no V8 HyperBOOST, TD class 2 (IPC-Bound MT), AVX-512, AMX, VNNI2, CET, ENQCMD, TSX-NI, CLDEMOTE.
 - Execution split (V1): per thread, 4 integer ALU, 2 FP/vector, 2 load, 1 store, 1 AGU = 10 ports per thread.
 
 ## Facts from the SKU pages (Intel/Eventide/SKU/*)
 
-- DP per Compute Tile: 2 (U3, I3), 4 (U9, I5, I7 and U9-597V), 6 (X7, X9), 8 (I9). Families U5, U7 carry 2; I9 carries 8.
-- X9-599HKX: 4 tiles, 24 DP total (6 per tile), 96 MB L3 total at V1 (12 MB per tile).
-- DP base/max turbo is 2.1 / 5.2 GHz on every SKU page that states it.
+- DP per Compute Tile: 2 (I3, U3, U5, U7), 4 (I5, I7, U9), 6 (X7, X9), 8 (I9). X7 = 12 DP (2 tiles), X9 = 24 DP (4 tiles). Atom 500, Atom Ultra 500 and Core 500 have no DP.
+- X9-599HKX: 4 tiles, 24 DP total (6 per tile). V1 L3 is "12 MB / tile · 48 MB total". (Corrected Dec 18: this line wrongly said 96 MB at V1; 96 MB is the V2 figure.)
+- DP base is 2.1 GHz on every SKU. Max turbo varies by suffix: T 4.5, V 4.6, U 4.7, H 4.9, F 5.0, HX and HK 5.1, HKX 5.2 GHz. Only X7-579HKX and X9-599HKX reach the core page's 5.2 GHz. (Corrected Dec 18.)
+- Core i500 is UHP + DP with no SPE ("Compute Tile — Solar Eclipse (UHP) + Sunset Cove (DP) only"). Earlier lines in these notes that call i500 "DP only" are corrected below.
 - Node on SKU pages: "Intel 04A (0.4nm-class GaNSi GAA)". The core page says "0.4nm-class GAA". The two differ.
 
 ## Decided (do not re-propose)
@@ -29,6 +32,52 @@ Running notes for the Sunset Cove V2 design thread. Kept and Proposed items only
 - **Tile L3 24 MB per Compute Tile (X9 = 96 MB).** Source: Francis, Dec 16. This changes the tile, so it is recorded here for the DP path; it is not a DP-core item.
 - **Power and clocks fully dynamic; every chip idles below 1 W.** Source: Francis, Dec 16. Applies to DP through AFFINITY and HWTD.
 - **HWTD = scalable director cores.** Source: Francis (FRANCIS-DECISIONS.md).
+
+## V1 baseline carried into V2 (Dec 18 audit; quotes and pages in V1-AUDIT.md)
+
+Every V1 Sunset Cove technology is part of V2 unless a decision above replaces it. Where one does, the replacement is named. Rows marked **gap** have no V2 ruling yet.
+
+**Core and threads**
+- Intel 04A, "0.4nm-class GAA" (SKU pages: "0.4nm-class GaNSi GAA"). Carried; node locked.
+- DP — Dense Performance, "the IPC workhorse", IPC class "Highest on-chip", "instruction throughput per mm² is unmatched in the x86 landscape". Carried.
+- P-SMT, 2 threads per core, disjoint port allocation "enforced in hardware", P-SMT thread arbiter. Carried on Sunset Cove-2T. Replaced on Core i500 by Sunset Cove-4T (4 threads).
+- 20 execution ports; per thread 4 integer ALU, 2 FP/vector, 2 load, 1 store, 1 AGU. Carried on 2T. **Gap:** port split across 4 threads on 4T.
+- "P-SMT Always Active … full execution width". Carried (idle-sibling release, coordinator ruling Dec 16).
+- 720-entry shared ROB pool, rename T0/T1. Carried on 2T; about 1,024 on 4T.
+
+**Front end and back end**
+- Inst fetch "TBM 5.0 · dual-thread". Carried.
+- "per-thread predictor". Carried, with ahead branch prediction added (Francis).
+- 10-wide decode. Replaced by 4×4 clustered 16-wide (Dec 16 decision).
+- µOP cache / Loop Stream Detector, "dual-thread aware". Carried.
+- "RETIRE / WRITEBACK — UNIFIED", in-order commit, both threads. Carried.
+- No V8 HyperBOOST. Carried.
+
+**Caches and fabric**
+- L0 extra-LLC 128 KB instruction. Carried (Francis, V1 size).
+- L0 80 KB data (SKU pages). Carried. **Gap:** no other V2 doc mentions it.
+- L1 I + D 256 KB. Replaced by 512 KB (Francis).
+- L2 6 MB private. Carried. **Gap:** V1 sizes it for 2 threads; 4T shares it across 4.
+- Compute Tile L3 12 MB per tile, 48 MB on 4 tiles. Replaced by 24 MB per tile, 96 MB on X9 (Francis).
+- L4 Kache Kore™ bLLC, 4 GB, APU-shared, reached "via FOveros 2.0". Carried as DP's miss path; V2 Kache tiers live in the Kache docs.
+- UHE↔DP migration with no bLLC coherency penalty (Lunar Eclipse page). Carried.
+
+**ISA**
+- AVX-512. Replaced in scope by APX + AVX10.2 at 512 bits on every core (Francis); V1's AVX-512 instructions stay, "UHP/DP only" ends.
+- AVX2, VNNI2, CET, ENQCMD, TSX-NI, CLDEMOTE, AES-NI, SHA-NI. Carried.
+- AMX, AMX-Tile, AMX-INT8, AMX-BF16, Deep Learning Boost, "Tile-based matrix multiply units on DP cores". Carried (FP16/FP8 declined by Francis).
+- "Both hardware threads have dedicated access to full-width VNNI2 and AMX matrix acceleration units." Carried on 2T. **Gap:** 4T.
+- AVX-512 and VNNI2 units "sized identically" to the SPE's. Carried.
+
+**Clocks, dispatch and platform**
+- Base 2.1 GHz, max turbo 5.2 GHz; SKU turbo ladder 4.5 to 5.2 GHz by suffix. Carried as V1 record; no V2 DP clock decision.
+- Thread Director Class 2 — IPC-Bound MT; THROUGHPUT dispatch → DP. Carried.
+- MESH/BVH Stage 1 (Symbiotic BVH Pipeline): top-tree rebuild/resort on DP under Performance/Unleashed, UHE fallback. Carried.
+- AFFINITY: Performance and Unleashed "DP + SPE All active; full SMT"; DP gated under Balanced/Efficiency. Carried.
+- Overclocking on HK/HKX: "UHP, DP, SPE; per-tile granular multiplier unlock". Carried.
+- DP counts per SKU (see Facts above). Carried. **Gap:** Core i500 thread counts change under 4T (e.g. I9-593H 24 → 40).
+- Workloads: productivity, runtimes and scripting, local AI inference, server-class MT on X500, compile fan-out. Carried.
+- Gen-on-gen vs Cougar Cove (+38% IPC, +92% MT, +44% Perf/W MT, +2.4× ROB). Carried as V1 record. **Gap:** no V2 figures.
 
 ## Proposed (awaiting coordinator ruling)
 
@@ -131,7 +180,7 @@ Note: the 04A area row shows arrays only, the total area of 0.012 mm² includes 
 
 - SPE area ≈ 0.12 of a UHP or DP core (kept density ≈ 8.3× SPE per UHP area). DP ≈ UHP area is accepted as a labelled assumption.
 - SPE throughput per core ≈ 0.4 to 0.6 of a DP core (Skymont-class IPC, about 0.85 of a P-core, times a lower clock).
-- SPE throughput per area ≈ 8.3 × (0.4 to 0.6) = **3.3 to 5.0**, against DP SMT4 at **1.00 to 1.24**. SPE wins clearly on Core Ultra 500 and Xeon 500. SMT4 pays only on Core i500 (DP only, no SPE).
+- SPE throughput per area ≈ 8.3 × (0.4 to 0.6) = **3.3 to 5.0**, against DP SMT4 at **1.00 to 1.24**. SPE wins clearly on Core Ultra 500 and Xeon 500. SMT4 pays only on Core i500 (UHP + DP, no SPE).
 - The break-even from the earlier draft (a 9× density and 0.25 to 0.50 IPC ratio) is superseded by these inputs.
 - V1 inconsistency, recorded: Venusmont is "4-wide decode" in one place and "8-wide · 4MB L2" in another. Owned by the Venusmont thread, not resolved here.
 
@@ -145,7 +194,7 @@ Note: the 04A area row shows arrays only, the total area of 0.012 mm² includes 
 **Rejected:** 40 execution ports (+40 to 60% core area, coordinator estimate).
 
 **PROPOSED (not decided; coordinator asks before merge):** two builds of one architecture.
-- **Sunset Cove-4T:** Core i500's DP-only tiles. Four threads per core, ROB about 1,024.
+- **Sunset Cove-4T:** Core i500 (UHP + DP tiles, no SPE). Four threads per core, ROB about 1,024.
 - **Sunset Cove-2T:** Core Ultra 500 and Xeon 500. Two threads per core, ROB 720 (V1).
 - Same ISA and microarchitecture. Only the thread state and register files differ.
 - Precedent: IBM POWER9 ships SMT4 and SMT8 variants of one core. AMD Zen 4 and Zen 4c are one architecture in two configurations.
@@ -174,7 +223,7 @@ Each item is checked against V1 first. None re-proposes V1 content.
 
 Francis chose "Two builds" on a card. This replaces the PROPOSED entry above.
 
-- **Sunset Cove-4T:** Core i500 (DP-only tiles). Four threads per core, ROB about 1,024 (about 256 per thread at 4T), about +2 to 3% core area (coordinator estimate).
+- **Sunset Cove-4T:** Core i500 (UHP + DP tiles, no SPE; the earlier "DP-only" wording was wrong, corrected Dec 18). Four threads per core, ROB about 1,024 (about 256 per thread at 4T), about +2 to 3% core area (coordinator estimate).
 - **Sunset Cove-2T:** Core Ultra 500 and Xeon 500 (DP plus SPE). Two threads per core, ROB 720 (V1).
 - Same ISA and microarchitecture in both builds. Only the thread state and register files differ.
 - Precedent: IBM POWER9 ships SMT4 and SMT8 variants of one core. AMD Zen 4 and Zen 4c are one architecture in two configurations.
@@ -246,6 +295,8 @@ Brief (Francis, Dec 17 12:20 UTC): push Sunset Cove to the extreme of its niche 
 - X3 and X7 both use idle or spare capacity. Their interaction with E1 and E3 needs a check.
 
 ## KEPT: every proposed item on Sunset Cove (Francis, card, Dec 17 2026 18:54 UTC: "Yes, approve all")
+
+**HELD, Dec 18:** Francis rejected all proposals for now. Whether this card-approved list stands is with the coordinator. Nothing below is removed until that ruling.
 
 Card question: "Mark every listed core technology as approved in the notes?" Card note: "All ~70 items move to Kept. Declined ones stay out." Francis chose "Yes, approve all" (relayed by coordinator). Everything still marked proposed in these notes moves here. Declined, parked and closed items stay out. Each entry is kept as written in its section above; the one-line label below is a pointer, not a new description.
 

@@ -40,6 +40,9 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round16/](round16/) | Round 16 script and results |
 | [round-17-review.md](round-17-review.md) | D26 just-in-time frame generation (×4 at native latency), D27/D28 cold wake 0.4–2.6 µs, derived conservative PPW line and its lifts |
 | [round17/](round17/) | Round 17 script and results |
-| [DRUID-V2-REPORT.md](DRUID-V2-REPORT.md) | **The complete Druid V2 report** (all proposed). Slide deck: https://claude.ai/artifact/LWT65Z95iqUv1uD9tTqjTr |
+| [round-18-family-audit.md](round-18-family-audit.md) | Family audit against the V1 SKU pages: Atom LPDDR6X (no ZAM, Kache or HNPU), i500 DDR6 (no NPU); corrected figures; D29 |
+| [round18/](round18/) | Round 18 script and results |
+| [DRUID-V2-REPORT-R2.md](DRUID-V2-REPORT-R2.md) | **The current Druid V2 report** (after the family audit). Deck: https://claude.ai/artifact/1SGPEHrTosXqg4xceu4ZBF (source in deck-r2/) |
+| [DRUID-V2-REPORT.md](DRUID-V2-REPORT.md) | REJECTED pitch (Francis, Dec 18), kept for the record. Old deck (marked rejected): https://claude.ai/artifact/LWT65Z95iqUv1uD9tTqjTr |
 
 Order of work: V1 read → conflicts → round 1 (cache, gating, clocks, binning, RT, AI formats, hybrid GPU, Hush Frames) → polish loops on what Francis keeps → Druid as a whole (lineup, power, headline numbers).

@@ -1,5 +1,8 @@
 # Druid V2 round 13: the low end (8 W and below) and casual 3D at 3–5 W (proposed, awaiting Francis)
 
+> **Correction (round 18):** the Atom package powers are V1's 1/2 W (A3/A5) and 2/3 W (A7/A9), and the phone pack is V1's 18.5 Wh with LPDDR6X counted. See round-18-family-audit.md §5–6.
+
+
 Script: `round13/round13.py`, output `round13/results.txt`. Model: the round 3 06E alpha-power fit, D390 V2 anchored at 22 W (20 cores, 1.68 GHz, 262 mV, 108 fps in Cyberpunk 2077 Ultra 1080p, median band), 10% planning leakage, D15 wake 0.5 µJ and 3.7 mW residual, D16 floor 0.20 V = 1.05 GHz. Assumed: 40 mW of uncore while awake. These are estimates.
 
 ## Where Druid runs at the low end (V1 generator)

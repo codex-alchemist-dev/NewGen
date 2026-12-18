@@ -1,5 +1,8 @@
 # Arc Druid V2: complete report (Dec 18 2026)
 
+> **REJECTED pitch (Francis, Dec 18 2026).** Some figures here assumed Atom uses ZAM. It does not: Atom and Atom Ultra use LPDDR6X with no Kache Kore and no HNPU, and Core i500 uses DDR6 with no NPU. The family audit is round-18-family-audit.md, and the new report is DRUID-V2-REPORT-R2.md.
+
+
 **Status: every item is proposed.** Francis decides. Where a question was open and was not a node decision, this report takes the best default and marks it *default (proposed)*. Those defaults are listed for Francis in §9, and none of them stopped work. There is no page plan here. The visual version is the slide deck linked from README.md.
 
 ## 1. Identity (V1, unchanged)

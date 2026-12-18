@@ -1,0 +1,23 @@
+<section id="d14" class="dark" data-transition="fade">
+<h2>Power delivery: stack the islands, don’t buck them</h2>
+<div class="cols2">
+<div>
+<div class="stack">
+<p class="layer">Layer 4 · 5 cores · 262 mV</p><p class="layer">Layer 3 · 5 cores · 262 mV</p><p class="layer">Layer 2 · 5 cores · 262 mV</p><p class="layer">Layer 1 · 5 cores · 262 mV</p>
+</div>
+<p class="small dim">1.05 V rail, 21 A at 22 W · whole-stack cut and DVFS · gating in sets of 4 (one per layer) · balance held by the wave dispatcher every clock</p>
+</div>
+<div>
+<div style="position:relative;width:760px;height:360px">
+<p class="bl" style="position:absolute;left:0;top:30px;width:300px">Plain buck at 262 mV</p>
+<div class="bar" style="position:absolute;left:300px;top:20px;width:312px;height:64px;background:#E9A23B"></div>
+<p class="bv" style="position:absolute;left:628px;top:30px;width:120px">~71%</p>
+<p class="bl" style="position:absolute;left:0;top:150px;width:300px">D14 Stacked Islands</p>
+<div class="bar" style="position:absolute;left:300px;top:140px;width:406px;height:64px;background:#36B7A8"></div>
+<p class="bv" style="position:absolute;left:722px;top:150px;width:120px">92.3%</p>
+</div>
+<p class="lede2">D10 wide and slow: 20 cores at 1.68 GHz / 262 mV instead of 14 at 2.4 GHz / 357 mV → ×1.855 dynamic energy.</p>
+<p class="small dim">Delivery figure: Zou et al., MICRO 2018 (voltage-stacked GPUs).</p>
+</div></div>
+<aside>Round 3 finding: buck at 262 mV ~71% invalidated round 2 x1.06.</aside>
+</section>

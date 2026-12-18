@@ -1,0 +1,50 @@
+1. MEMORY AND CACHE BY FAMILY (V1 SKU pages)
+   Atom 500 (A3/A5/A7/A9)     D310/D330/D360/D390            LPDDR6X-9800, dual-channel, on-package               peak    58.8 GB/s, 3.4 pJ/bit [A], Kache 0 GB, no HNPU (LPNPU only); package 1-2 W (A3/A5), 2-3 W (A7/A9); Druid 'max ~3W active'
+   Atom Ultra 500 (P3-P9)     D330/D360/D390/D390            LPDDR6X-9800, dual-channel, on-package               peak    58.8 GB/s, 3.4 pJ/bit [A], Kache 0 GB, no HNPU (LPNPU only); package 3-7 W base, 5-12 W max
+   Core 500 (C3-C9)           D310/D330/D360/D390            ZAM on-package, 4,125 GB/s aggregate                 peak  4125.0 GB/s, 1.2 pJ/bit [A], Kache 0.5-3 GB, HNPU low-power; package 3-9 W base, 5-15 W max
+   Core i500 (I3-I9)          D310/D330/D360/D390 (none on F) DDR6-9000 / LPDDR6X-9800 dual-channel, off-package   peak   216.0 GB/s, 6.0 pJ/bit [A], Kache 1-4 GB, no NPU at all; package 14-72 W base
+   Core Ultra 500 (U3-U9)     D310/D330/D360/D390            ZAM 4,125 GB/s + optional DDR6                       peak  4125.0 GB/s, 1.2 pJ/bit [A], Kache 2-4 GB, HNPU 256 TOPS; package 5-24 W base
+   Core Xeon 500 (X7/X9)      D390                           ZAM 4,125 GB/s + optional DDR6                       peak  4125.0 GB/s, 1.2 pJ/bit [A], Kache 3-4 GB, HNPU 256 TOPS; package 34-55 W base
+   [S] LPDDR6 channel = 24 bit (2x12-bit sub-channels); DDR6 DIMM = 96 bit (JEDEC preview). 'Dual-channel' read literally.
+   [A] energy: ZAM 1.2 pJ/bit (V1); LPDDR6X ~3.4 (LPDDR5X ~4.5 less ~25%, JEDEC); DDR6 off-package ~6.
+
+2. DRUID TRAFFIC BY FAMILY (Cyberpunk 2077 Ultra 1080p, median band)
+   D390 at 22 W                    222.0 GB/s | ZAM 2.13 W | LPDDR6X 6.04 W (378% of Atom peak) | DDR6 10.66 W (103% of i500 peak)
+   D390 at 8 W                     124.4 GB/s | ZAM 1.19 W | LPDDR6X 3.38 W (211% of Atom peak) | DDR6 5.97 W ( 58% of i500 peak)
+   D390 at 3 W (Atom A9 ceiling)    46.7 GB/s | ZAM 0.45 W | LPDDR6X 1.27 W ( 79% of Atom peak) | DDR6 2.24 W ( 22% of i500 peak)
+   D390 at 1.5 W                    23.2 GB/s | ZAM 0.22 W | LPDDR6X 0.63 W ( 40% of Atom peak) | DDR6 1.11 W ( 11% of i500 peak)
+   i500 at 22 W: 222 GB/s > 216 GB/s DDR6 peak (shared with the CPU). Kache bLLC (1-4 GB) must absorb it: at a 50% hit rate [A] DDR6 sees 111 GB/s, 5.3 W.
+   Atom: Druid never exceeds ~3 W (V1), so it needs <=47 GB/s of 58.8 GB/s; fine, but 80% of the bus at the ceiling.
+
+3. COLD WAKE ON ATOM (no Kache: parking and refill come from LPDDR6X)
+   WebGL canvas slice    2 MB: stream     0.0 us, stall    0.0 us -> first frame +   0.4 us
+   WebGL canvas slice   16 MB: stream     0.0 us, stall    0.0 us -> first frame +   0.4 us
+   light game   slice    2 MB: stream    80.2 us, stall    4.1 us -> first frame +   4.5 us
+   light game   slice   16 MB: stream     0.0 us, stall    0.0 us -> first frame +   0.4 us
+   AAA at 3 W   slice    2 MB: stream   561.7 us, stall   13.7 us -> first frame +  14.1 us
+   AAA at 3 W   slice   16 MB: stream     0.0 us, stall    0.0 us -> first frame +   0.4 us
+   keep all 16 MB retained (deep-cut 1.0 mW at 25 C) until 480 ms, then drop (refill 16 MB = 0.46 mJ)
+   keep all 16 MB retained (deep-cut 1.7 mW at 85 C) until 277 ms, then drop (refill 16 MB = 0.46 mJ)
+   Proposed Atom policy (D29): no Kache to park in, so keep the WHOLE L2 retained for ~0.5 s (phone ~25 C), then drop.
+   Francis: 'power cutting stuff like memory is bad'. A phone frame gap is far below 0.5 s, so games never see a cold L2.
+
+4. PHONE BATTERY, casual 3D at 60 fps, Atom Ultra P7/P9 (D390), V1 18.5 Wh pack, now with LPDDR6X traffic
+   Browser WebGL      GPU 0.08 W + LPDDR6X 0.03 W (  1.2 GB/s) -> 10.2 h (was 10.9 h at 19.4 Wh, no memory)
+   Light 3D           GPU 0.24 W + LPDDR6X 0.10 W (  3.7 GB/s) ->  9.1 h (was 10.0 h at 19.4 Wh, no memory)
+   Mobile-class 3D    GPU 0.64 W + LPDDR6X 0.27 W (  9.9 GB/s) ->  7.1 h (was  8.3 h at 19.4 Wh, no memory)
+   Older AAA at low   GPU 1.19 W + LPDDR6X 0.50 W ( 18.5 GB/s) ->  5.5 h (was  6.7 h at 19.4 Wh, no memory)
+
+5. WHAT CHANGES PER FAMILY
+   ZAM 256/400 GB/s allocation, ~2.1 W            | holds on: Core, Core Ultra, Xeon only              | Atom: LPDDR6X <=47 GB/s; i500: DDR6 behind Kache
+   RT compression into Kache (x1.03)              | holds on: Core, i500, Core Ultra, Xeon             | Atom: x1.00 -> 3.91x chain at 22 W (Atom never runs 22 W)
+   D25 Kache parking, D27/D28 cold wake 0.4-3.2 us | holds on: Core, i500, Core Ultra, Xeon             | Atom: D29 whole-L2 retention ~0.5 s; cold drop +~50-160 us
+   HNPU speculative-verify assist                 | holds on: Core (low-power HNPU), Core Ultra, Xeon  | not on Atom (no HNPU) or i500 (no NPU)
+   Phone battery 6.7-10.9 h                       | holds on: Atom Ultra                               | re-run with LPDDR6X and 18.5 Wh (section 4)
+   Laptop battery 4.7 h (ZAM 1.0 W)               | holds on: Core Ultra / Core                        | i500 laptops: DDR6 ~2-3 W more; not quoted
+   Low-end curve 7.6 fps/W (GPU tile only)        | holds on: all                                      | Atom package caps: A3/A5 2 W, A7/A9 3 W (V1), not 3-6 W
+
+6. ATOM A3 LOW END RE-RUN (D310, package 1 W base / 2 W max turbo per V1; round 13 wrongly used 3 W)
+   package 1 W: GPU ~0.6 W ->  4.5 fps native, ~ 7.5 with XeSS Quality;  9.2 GB/s LPDDR6X (16% of peak), memory 0.25 W
+   package 2 W: GPU ~1.5 W -> 11.2 fps native, ~18.8 with XeSS Quality; 23.1 GB/s LPDDR6X (39% of peak), memory 0.63 W
+   Casual 3D on A3 (60 fps): WebGL 0.08, light 3D 0.24, mobile-class 0.64 W fit; older AAA at low (1.19 W) fits only at 2 W turbo.
+   Cold wake on A3: same as section 3 (D310 L2 6 MB; whole L2 retained under D29).

@@ -1,0 +1,10 @@
+PROBE 1/64, 2 blocks: gk    : 22/25 inside JND; worst |T30| 6.6%, |EDT| 0.4%, |C80| 0.06 dB
+PROBE 1/64, 2 blocks: gkt   : 22/25 inside JND; worst |T30| 6.9%, |EDT| 0.4%, |C80| 0.06 dB
+PROBE 1/64, 2 blocks: env   : 21/25 inside JND; worst |T30| 10.0%, |EDT| 0.4%, |C80| 0.05 dB
+PROBE 1/64, 2 blocks: env+x : 21/25 inside JND; worst |T30| 10.1%, |EDT| 0.4%, |C80| 0.05 dB
+PROBE 1/64, 2 blocks: * = outside JND (T30/EDT 5%, C50/C80 1 dB). A7 resident set, N = 15.
+PROBE 1/8 (=1/64 over 16 blocks): gk    : 24/25 inside JND; worst |T30| 5.2%, |EDT| 0.6%, |C80| 0.03 dB
+PROBE 1/8 (=1/64 over 16 blocks): gkt   : 24/25 inside JND; worst |T30| 5.5%, |EDT| 0.6%, |C80| 0.04 dB
+PROBE 1/8 (=1/64 over 16 blocks): env   : 24/25 inside JND; worst |T30| 5.1%, |EDT| 0.6%, |C80| 0.03 dB
+PROBE 1/8 (=1/64 over 16 blocks): env+x : 24/25 inside JND; worst |T30| 5.1%, |EDT| 0.6%, |C80| 0.03 dB
+PROBE 1/8 (=1/64 over 16 blocks): * = outside JND (T30/EDT 5%, C50/C80 1 dB). A7 resident set, N = 15.

@@ -18,3 +18,9 @@ for hz in 0 2 1; do HZCLIP=1 HZEND=$hz LX=372 LZ=372 NODEB=48 QB=6 ASTKB=4096 NL
 # 5x scenes (rooms 36x27, museum 13x9, urban 22x22)
 cc -O2 -DRXN=36 -DRZN=27 -DMX=13 -DMZ=9 -DUN=22 -o trace5x5 trace5.c -lm
 for sc in 0 1 2; do for hz in 2 1; do HZCLIP=1 HZEND=$hz NODEB=48 QB=6 ASTKB=4096 NL=32 ./trace5x5 198000 4 3 2 1 1 4 64 64 1 $sc 0.12 1 0 4 0; done; done
+# ---- round 13: A7 (probe-driven resident set) and probe averaging window ----
+# PROBE=64 / 8 / 4 = 1 in 64 probe rays averaged over 2 / 16 / 32 blocks (sample-count equivalent)
+for PR in 64 8 4; do mkdir -p echo_a7_$PR; cat echo_pos/positions.txt | PR=$PR xargs -P 5 -L 1 sh -c 'fv=0; [ $0 = 4 ] && fv=1; ECHO=1 A7=1 PROBE=$PR ECHOF=echo_a7_$PR/echo_s$0_$1.txt LX=$2 LZ=$3 LY=$4 NODEB=48 QB=6 ./trace5 100000 3 16 2 1 1 4 64 64 1 $0 0.12 1 0 4 $fv'; done
+PROBE=4 python3 hz_tail.py echo_a7_4 > round13_a7_tails.out
+# A7 traversal cost (clean cache statistics): A7COST=1
+ECHO=1 A7=1 A7COST=1 PROBE=4 HZCLIP=1 HZEND=2 LX=3.0 LZ=2.5 NODEB=48 QB=6 ASTKB=4096 NL=32 ./trace5 198000 4 3 2 1 1 4 64 64 1 0 0.12 1 0 4 0

@@ -1,0 +1,12 @@
+<section id="decision" class="" data-transition="fade"><p class="eyebrow">Decided · Francis, Dec 18</p>
+<h2>The decode lanes move to Intel 06E.</h2>
+<div class="flow" style="margin-top:16px">
+<div class="node v1b fadein d1" style="flex:none;width:520px"><p class="tag">V1</p><h3>Intel 14A-E</h3><p>0.65–0.75 V · 16× logic vs 22 nm · 4.4× SRAM · lane 2.03 mm²</p></div>
+<svg class="arrow fadein d2" viewBox="0 0 56 28" width="56" height="28" aria-label="leads to"><path d="M2 14h44M36 4l12 10-12 10" stroke="#4CC9F0" stroke-width="4" fill="none"/></svg>
+<div class="node hot fadein d3"><p class="tag dec">V2 · decided</p><h3>Intel 06E · LP Island</h3><p>0.20–0.45 V rails · Vmin Ladder 0.20 / 0.25 / 0.30 V · 60× logic · 9.2× signature-cell SRAM · lane 0.54 mm² · standby ≤1 pA/µm</p></div>
+</div>
+<div class="row" style="margin-top:40px">
+<div class="card" style="flex:1"><h3>What it buys</h3><p>Energy per pixel falls with V²: ×0.082 at 0.20 V against V1’s 0.70 V point.</p></div>
+<div class="card" style="flex:1"><h3>What it costs</h3><p>A slow lane. At 0.45 V a 06E lane does 56 Mpx/s against 500 on 14A-E, so throughput comes from count.</p></div>
+<div class="card" style="flex:1"><h3>What it fixes</h3><p>V1’s “Intel 14A-E · LP Island” label. On 06E, MFX sits on the LP Island node in fact.</p></div>
+</div><p class="source">Sources: 06E DECISIONS (voltage ladder), 06E ELECTRICAL §4, tiles_x9.json node factors, 14A-E ELECTRICAL §1.</p><aside>Why: 06E is the efficiency node and the IPU already moved there. The trade (more lanes) was raised with the decision.</aside></section>

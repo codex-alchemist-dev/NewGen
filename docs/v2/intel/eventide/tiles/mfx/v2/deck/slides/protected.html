@@ -1,0 +1,12 @@
+<section id="protected" class="alt" data-transition="fade"><p class="eyebrow">MX-19 · Protected Lanes</p>
+<h2>Premium 4K stays protected end to end.</h2>
+<div class="flow" style="margin-top:24px">
+<div class="node fadein d1"><h3>PSM security tile</h3><p>Holds and unwraps content keys.</p></div><svg class="arrow" viewBox="0 0 56 28" width="56" height="28" aria-label="leads to"><path d="M2 14h44M36 4l12 10-12 10" stroke="#4CC9F0" stroke-width="4" fill="none"/></svg>
+<div class="node hot fadein d2"><h3>Lane input</h3><p>Each lane decrypts its slice (AES, CENC / CBCS).</p></div><svg class="arrow" viewBox="0 0 56 28" width="56" height="28" aria-label="leads to"><path d="M2 14h44M36 4l12 10-12 10" stroke="#4CC9F0" stroke-width="4" fill="none"/></svg>
+<div class="node hot fadein d3"><h3>TME-MK region</h3><p>References and output frames stay encrypted in memory.</p></div><svg class="arrow" viewBox="0 0 56 28" width="56" height="28" aria-label="leads to"><path d="M2 14h44M36 4l12 10-12 10" stroke="#4CC9F0" stroke-width="4" fill="none"/></svg>
+<div class="node fadein d4"><h3>Display</h3><p>Nothing in the clear leaves the tile.</p></div>
+</div>
+<div class="row" style="margin-top:48px">
+<div class="card" style="flex:1"><h3>Why</h3><p>Streaming services gate native 4K and HDR on a hardware-protected decode path. This is what lets V1’s “run at native resolution” hold for protected titles.</p></div>
+<div class="card" style="flex:1"><h3>Cost</h3><p>One small AES block per lane (not sized). Keys and memory encryption reuse V1 blocks: PSM, and TME-MK on every SKU.</p></div>
+</div><p class="source">V1: TME-MK listed on every SKU page.</p></section>

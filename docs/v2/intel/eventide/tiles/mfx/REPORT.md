@@ -1,3 +1,5 @@
+REJECTED pitch (Francis, Dec 18): combined-thread report, superseded by the per-tile V2 report.
+
 # MFX QuickSync Low-Power · V2 report
 
 Status: **complete V2 report, PROPOSED throughout.** Questions that are not node decisions are settled with a default, marked "default (proposed)", and listed for Francis's morning review. One node question (M3, decode lanes on 06E) stays open for him; the default keeps 14A-E. Working rounds: `README.md` (rounds 1–2), `ROUND3-DECODE.md`, `ROUND4-MX2-SIZING.md`, `ROUND5-4K60-CUT.md`.

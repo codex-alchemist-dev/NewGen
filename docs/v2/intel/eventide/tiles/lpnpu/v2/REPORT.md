@@ -17,7 +17,7 @@ These are V1's words, kept here as reference for what the tile is for. Headlines
 
 ## 2. V2 in one paragraph
 
-The LPNPU keeps 88 TOPS at under 1.4 W and its three roles. The always-on part now holds its watch at about **1.7 µW** (about 4 µW hot). The rejected pitch had 22 µW, and V1 had "<0.3W" idle. Its weights rest on an **IGZO Warm Shelf** stacked above the cores, so all 88 TOPS are back in about **1 µs** without touching Kache or ZAM. The co-pilot gains a **Long-Rhythm Forecaster**. On a 30 fps video-call thread, it calls the work 2 ms ahead correctly **76%** of the time, up from 57%. It learns in place from HWTD's own outcomes, and it gives HWTD a **Thermal Twin** of the chip. The tile is built from **2-TOPS Neuron Cores**, so HWTD wakes exactly the TOPS it needs, and V1's 20/24/28/32/88 TOPS family sizes become 10/12/14/16/44 cores.
+The LPNPU keeps 88 TOPS at under 1.4 W and its three roles. The always-on part now holds its watch at about **1.7 µW** (about 4 µW hot). The rejected pitch had 22 µW, and V1 had "<0.3W" idle. Its weights rest on an **IGZO Warm Shelf** stacked above the cores, so all 88 TOPS are back in about **1 µs** without touching Kache or ZAM. The co-pilot gains a **Long-Rhythm Forecaster**. On a 30 fps video-call thread, it calls the work 2 ms ahead correctly **76%** of the time, up from 57%. It learns in place from HWTD's own outcomes, and it gives HWTD a **Thermal Twin** of the chip. The tile is built from **2-TOPS Neuron Cores**, so HWTD wakes exactly the TOPS it needs, and V1's 88 TOPS is 44 cores.
 
 ## 3. Spec sheet
 
@@ -36,7 +36,7 @@ The LPNPU keeps 88 TOPS at under 1.4 W and its three roles. The always-on part n
 | SONAR | ~3 m, <100 ms, Doppler, "Zero imaging" | Kept; adds approach and leave direction and a people count (N10) |
 | Combined | "344 TOPS Combined" | Kept |
 
-Family sizes (V1 SKU pages, unchanged): 88 TOPS on Atom, Atom Ultra, Pro, Core 500 and Xeon; 20/24/28/32 TOPS on Core Ultra U3/U5/U7/U9. Core i500 is a V1 conflict left to Francis (§7 item 8), so no LPNPU is assumed there. Atom and Atom Ultra have no HNPU, no Kache and no ZAM (LPDDR6X only), so roles 4 and 5 change there (§7 item 9).
+Family sizes follow the V1 family pages (Francis, Dec 18: where SKU pages conflict, the family page wins). 88 TOPS on Atom 500, Atom Ultra 500, Core 500 and Core Xeon 500. Core Ultra 500 says "HNPU up to 256 TOPS + LPNPU always-on" with a "full LP Island" and gives no LPNPU figure, so the default is the full 88 TOPS (proposed). The SKU pages' 20/24/28/32 TOPS are not used. Core i500 has no LPNPU ("No NPU — HNPU and LPNPU both disabled"). Atom and Atom Ultra have no HNPU, no Kache and no ZAM (LPDDR6X only), so roles 4 and 5 change there (§7 item 9).
 
 ## 4. Carried technologies (from the rejected pitch, re-checked, PROPOSED)
 
@@ -109,7 +109,7 @@ Family sizes (V1 SKU pages, unchanged): 88 TOPS on Atom, Atom Ultra, Pro, Core 5
 
 ### N8. Neuron Cores (scalability through cores)
 - **What:** the main array is 44 identical 2-TOPS Neuron Cores in 4 clusters of 11 (so the pitch's 4 × 22 TOPS clusters remain). HWTD wakes cores one at a time.
-- **Figure:** V1's family sizes map exactly: 88 TOPS = 44 cores; Core Ultra U3/U5/U7/U9 20/24/28/32 TOPS = 10/12/14/16 cores. HWTD steps power in 2-TOPS increments, about 32 mW at peak efficiency.
+- **Figure:** 88 TOPS = 44 cores on every family with an LPNPU (family pages). HWTD steps power in 2-TOPS increments, about 32 mW at peak efficiency. A smaller part, if Francis ever wants one, is a core count, not a new design.
 - **Based on:** Eventide's "scalability through cores" principle.
 
 ### N9. Ternary assistant option (for role 5; Kache families, see §7 item 9 for Atom)
@@ -149,8 +149,8 @@ On a laptop's 0.5 W browsing floor, 1.7 µW is about 0.0003%.
 4. **Killer S1 "<10 mW continuously" for SONAR:** the compute is µW. The mW figure belongs to the radio.
 5. **HNPU page "~0.3–0.5 W continuous":** this is the level-1 escalation load; the tile idle stays "<0.3W" (V1).
 6. **IPU "LPNPU real-time scene classification, <40 ms inference":** kept as LPNPU work for the IPU. No vision block is added.
-8. **Core i500 (family audit, PR 723):** the family page says "No NPU — HNPU and LPNPU both disabled", but i500 SKU pages list "5 TOPS AI (NPU)" and "Wake on Voice (LPNPU-powered)". This is Francis's call. Nothing in this report assumes an LPNPU on i500.
-9. **Atom and Atom Ultra have no HNPU, no Kache and no ZAM.** V1 SKU pages: "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line". There, role 4 (drafting for the HNPU) does not exist, and the assistant (role 5, N9) reads its weights from LPDDR6X. At an assumed ~3 pJ/bit for LPDDR6X, the 2B ternary option costs about 2.8 mJ/token (~9 mW while talking), and the 1B INT4 option about 6.5 mJ/token (~21 mW). Ternary matters even more here. N2 (IGZO Warm Shelf) also matters most on Atom, because without it every LPNPU wake would refill from LPDDR6X.
+8. **Family page over SKU pages (Francis, Dec 18):** Core i500 has no LPNPU (family page), so the SKU lines "5 TOPS AI (NPU)" and "Wake on Voice (LPNPU-powered)" are not used. Core Ultra 500 takes the full 88 TOPS by default, since its family page gives no smaller figure.
+9. **Atom and Atom Ultra have no HNPU, no Kache and no ZAM.** V1 family pages: "LPDDR6X primary memory — no ZAM, no DDR6" and "No HNPU — the 04A-node NPU complex has no home on this die" (Atom 500). There, role 4 (drafting for the HNPU) does not exist, and the assistant (role 5, N9) reads its weights from LPDDR6X. At an assumed ~3 pJ/bit for LPDDR6X, the 2B ternary option costs about 2.8 mJ/token (~9 mW while talking), and the 1B INT4 option about 6.5 mJ/token (~21 mW). Ternary matters even more here. N2 (IGZO Warm Shelf) also matters most on Atom, because without it every LPNPU wake would refill from LPDDR6X.
 10. **Rule checks:** HWTD gates every wake, core, shelf refill and model (AFFINITY is only an input to HWTD). There is no runtime derating and there are no spare cores. Nodes are untouched: N2 and N3 use only the decided 06E IGZO and buried bias layer.
 
 ## 8. What has to come true
@@ -169,9 +169,8 @@ On a laptop's 0.5 W browsing floor, 1.7 µW is about 0.0003%.
 3. Role 5, always-on assistant? [yes, HWTD-optional]
 4. If role 5: 1B INT4 or 2B ternary (adds a ternary/INT2 mode)? [2B ternary]
 5. SONAR onlooker alert as a feature? [yes, off by default in the OS]
-6. 44 × 2-TOPS Neuron Cores as the core split? [yes]
+6. 44 × 2-TOPS Neuron Cores as the core split, with the full 88 TOPS on Core Ultra 500? [yes]
 7. HWTD C8 wording: Sentinel never sleeps, Neuron Cores power down? [yes]
-8. Core i500: LPNPU or not (family page vs SKU pages)? [no assumption made]
 
 ## 10. Sources
 

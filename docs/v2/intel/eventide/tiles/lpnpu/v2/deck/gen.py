@@ -146,11 +146,11 @@ sec('n7','dark',f'''{head("N7 · Thermal Twin","The LPNPU sees heat coming 1–1
 # 12 N8 neuron cores grid
 def grid(n,total=44):
     return ''.join(f'<div class="core{" on" if i<n else ""}" style="width:30px;height:30px;border-radius:5px;"></div>' for i in range(total))
-fams=[("Atom · Atom Ultra · Pro · Core 500 · Xeon","88 TOPS",44),("Core Ultra U9","32 TOPS",16),("Core Ultra U7","28 TOPS",14),("Core Ultra U5","24 TOPS",12),("Core Ultra U3","20 TOPS",10)]
-fr=''.join(f'<div class="hrow"><p class="lbl" style="width:600px;">{a}</p><div style="display:grid;grid-template-columns:repeat(22,30px);gap:6px;">{grid(n)}</div><p class="val">{b} = {n}</p></div>' for a,b,n in fams)
-sec('n8','light',f'''{head("N8 · Neuron Cores","Scalability through cores: 2 TOPS a core, and V1’s family sizes fall out exactly.")}
+fams=[("Atom 500 · Atom Ultra 500","88 TOPS",44),("Core 500","88 TOPS",44),("Core Ultra 500 (default)","88 TOPS",44),("Core Xeon 500","88 TOPS",44),("Core i500 · no LPNPU","—",0)]
+fr=''.join(f'<div class="hrow"><p class="lbl" style="width:600px;">{a}</p><div style="display:grid;grid-template-columns:repeat(22,30px);gap:6px;">{grid(n)}</div><p class="val">{(b+" = "+str(n)) if n else "none"}</p></div>' for a,b,n in fams)
+sec('n8','light',f'''{head("N8 · Neuron Cores","Scalability through cores: 44 cores of 2 TOPS, woken one at a time.")}
 <div class="col r3" style="margin-top:56px;gap:34px;">{fr}</div>
-<p class="body-l r4" style="margin-top:40px;">44 cores in 4 clusters of 11. HWTD wakes one core at a time, about 32 mW a step at peak efficiency. Core i500 is a V1 conflict left to Francis.</p>''','Family TOPS are V1 SKU-page figures, unchanged.')
+<p class="body-l r4" style="margin-top:40px;">44 cores in 4 clusters of 11. HWTD wakes one core at a time, about 32 mW a step at peak efficiency. Sizes follow the V1 family pages; Core Ultra 500 states no figure, so it takes the full 88 TOPS (proposed).</p>''','Family pages win over SKU pages (Francis, Dec 18); the SKU 20/24/28/32 TOPS are not used.')
 
 # 13 wake timeline
 ev=[("Event to Sentinel","<1 µs",0.000001),("Sentinel to all 88 TOPS (shelf)","~1 µs",0.000001),("Keyword end to awake Darkmont","~20 ms",0.02),("V1 SONAR display wake","<100 ms",0.1)]
@@ -210,7 +210,7 @@ sec('carried','dark',f'''{head("Carried from the rejected pitch","Material, re-c
 <p class="body-d r4" style="margin-top:20px;">Replaced: retain-or-reload of 7.5 MB → the IGZO Warm Shelf (N2).</p>''','All proposed.')
 
 # 18 conflicts
-cf=[("06E SRAM rails (Francis)","Sentinel 64 KB fine at 0.2 V; quote 0.2 V mode as 31 TOPS, no TOPS/W yet"),("Wake-on-voice on LPNPU and GNA pages","Two-stage: GNA detects, Sentinel verifies; noise suppression to GNA"),("“Never powers down” vs “even when the LPNPU does”","Sentinel never sleeps; Neuron Cores power down"),("Killer S1 “<10 mW continuously”","Compute is µW; the mW are the radio’s"),("Core i500: “No NPU” vs SKU “LPNPU-powered”","No assumption made; Francis’s call"),("Atom, Atom Ultra: no HNPU, Kache or ZAM (LPDDR6X)","No role 4; assistant reads LPDDR6X")]
+cf=[("06E SRAM rails (Francis)","Sentinel 64 KB fine at 0.2 V; quote 0.2 V mode as 31 TOPS, no TOPS/W yet"),("Wake-on-voice on LPNPU and GNA pages","Two-stage: GNA detects, Sentinel verifies; noise suppression to GNA"),("“Never powers down” vs “even when the LPNPU does”","Sentinel never sleeps; Neuron Cores power down"),("Killer S1 “<10 mW continuously”","Compute is µW; the mW are the radio’s"),("Core Ultra 500: no LPNPU figure on the family page","Full 88 TOPS (44 cores)"),("Atom, Atom Ultra: no HNPU, Kache or ZAM (LPDDR6X)","No role 4; assistant reads LPDDR6X")]
 tr=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in cf)
 sec('conflicts','light',f'''{head("V1 conflicts and the defaults taken","Six V1 conflicts, six proposed defaults.")}
 <div class="r3" style="margin-top:40px;"><table><tr><th>Conflict</th><th>Default (proposed)</th></tr>{tr}</table></div>''','HNPU "~0.3–0.5 W continuous" = level-1 escalation load; IPU scene AI stays LPNPU work.')
@@ -222,10 +222,10 @@ sec('come-true','dark',f'''{head("What has to come true","Six conditions. N2 car
 <div class="r3" style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;">{cards}</div>''','From REPORT.md §8.')
 
 # 20 francis (amber)
-qs=["Wake-on-voice: GNA detects → LPNPU verifies → Darkmont? [yes]","Role 4, drafting for the HNPU? [yes, HWTD-optional]","Role 5, always-on assistant? [yes, HWTD-optional]","If role 5: 1B INT4 or 2B ternary? [2B ternary]","SONAR onlooker alert? [yes, off by default]","44 × 2-TOPS Neuron Cores? [yes]","Sentinel never sleeps, Neuron Cores power down? [yes]","Core i500: LPNPU or not? [no assumption]"]
+qs=["Wake-on-voice: GNA detects → LPNPU verifies → Darkmont? [yes]","Role 4, drafting for the HNPU? [yes, HWTD-optional]","Role 5, always-on assistant? [yes, HWTD-optional]","If role 5: 1B INT4 or 2B ternary? [2B ternary]","SONAR onlooker alert? [yes, off by default]","44 × 2-TOPS Neuron Cores, full 88 TOPS on Core Ultra 500? [yes]","Sentinel never sleeps, Neuron Cores power down? [yes]"]
 li=''.join(f'<li>{q}</li>' for q in qs)
 sec('francis','amber',f'''<p class="eyebrow r1">For Francis</p>
-<h2 class="r2">Eight decisions, with a proposed default for each.</h2>
+<h2 class="r2">Seven decisions, with a proposed default for each.</h2>
 <ol class="r3" style="margin-top:44px;font-size:36px;line-height:1.6;">{li}</ol>''','Defaults in brackets, all proposed.')
 
 # 21 sources

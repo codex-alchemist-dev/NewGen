@@ -57,7 +57,7 @@ AFFINITY section:
 - Solar Eclipse: "The LPNPU co-pilot — the always-on 88 TOPS neural inference engine on Intel 06E — runs a lightweight on-chip AI model that continuously classifies inbound thread characteristics and predicts their dispatch class before they become runnable."
 - Thread Director: "LPNPU + GNA Co-Pilots", "Predictive AI Co-Pilot (LPNPU + GNA)", "Full power-cut of idle tiles in microseconds, proactive wake from LPNPU predictions.", "LPNPU for continuous learning and adaptation."
 - Families: Atom 500 "LPNPU AI, 88 TOPS always-on — the phone tier's sole NPU"; Atom Ultra 500 and Core 500 "LPNPU AI, 88 TOPS always-on"; Core Ultra 500 "HNPU up to 256 TOPS + LPNPU always-on"; Core Xeon 500 "HNPU 256 TOPS + LPNPU 88 TOPS"; Core i500 "No NPU — HNPU and LPNPU both disabled".
-- SKU pages (per the earlier NPU notes): 88 TOPS on Atom, Atom Ultra, Pro, Core 500 and Xeon; 20/24/28/32 TOPS on Core Ultra U3/U5/U7/U9.
+- SKU pages list 20/24/28/32 TOPS on Core Ultra U3/U5/U7/U9 and an LPNPU on some i500 parts. Francis (Dec 18): the family page wins where SKU pages conflict, so these are not used.
 
 ## 4. What the V2 work takes from this
 

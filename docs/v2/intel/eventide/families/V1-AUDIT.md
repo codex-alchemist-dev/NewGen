@@ -1516,7 +1516,7 @@ Each row gives the V1 quote, then what the V2 docs did. The quotes are in sectio
 |---|---|---|---|
 | M1 | "an integrated 5G modem" (hub L1370); "5G Sub-6 + mmWave · 4G LTE · VoLTE" (hub L1386; SKU Cellular on Atom, Atom Ultra, Core 500, Ultra, Xeon; i500 "Not present") | No modem anywhere: the IDLE-LEDGER, ACTIVE-LEDGER, phone hours and family docs never booked cellular idle or active power. | Miss |
 | M2 | SKU AFFINITY Supersaver: "0.5W … ~140h on a 70Wh battery"; Efficiency C9 1.7 W ~41.2 h, I9-594HX 1.8 W ~38.9 h, U7-574H 2.4 W ~29.2 h, U9-595HX 3.1 W ~22.6 h, X9-599HKX 5.7 W ~12.3 h; phones 0.05 W ~370 h, 0.3 W ~61.7 h on 18.5 Wh | V2 hours (111 to 191 h, whole laptop including the panel) were never set against V1's package-only hours, and the basis difference was never stated. | Miss |
-| M3 | Darkmont "0.18W / core" min operating power, "1–5W active" LPE-only system draw (hub L359-369) | ACTIVE-LEDGER books Arctic Wolf at 0.15 W per running core (PR 399), below V1's own minimum, without saying it undercuts V1. | Contradiction |
+| M3 | Darkmont "0.18W / core" min operating power, "1–5W active" LPE-only system draw (hub L359-369) | ACTIVE-LEDGER books Arctic Wolf at about 0.15 W per running core. This is a Francis decision (Dec 17, PR 397) that supersedes V1 Darkmont. The clash is quoted in ACTIVE-LEDGER §4b. | Superseded (Francis), clash quoted |
 | M4 | Partners: "Lightmatter USA (photonic interconnect IP)" (hub L127, L148); Sony (BionzXR, IPU); "Co-developed with Bang & Olufsen" (hub L1230); "Intel® Killer™ × OPPO SignalBoost S1" (hub L1366); "Ford Mustang V8 cylinder-offset firing pattern" (hub L208, L392); "Pluton 2.1 is also included" (hub L1448) | The hub doc `eventide.md` names none of them. | Miss |
 | M5 | Full V1 technology set (nodes, five core architectures, Elementalist, XeSS 5.0 / XeFG 3.0 / Xe-MFG 2.0 / XeLL, V8 HyperBOOST, TBM 5.0, Sonoral/AcoustX, and the others in section 7) | The hub doc only listed V2 additions, so V1 technologies were left out instead of carried in. | Miss (Francis rule, Dec 18) |
 | M6 | 14A-E tiles carry "SmartSound, Wake-on-Voice" (hub L116); "Wake-on-Voice · SONAR · TD Co-Pilot" (hub L1155) | Round 3m gave Core i500 a new IO-tile microcontroller as its always-on home. V1's 14A-E SmartSound/Wake-on-Voice path was never checked first. | Miss |
@@ -1565,7 +1565,7 @@ Francis's rule (Dec 18): every V2 doc must carry every V1 technology unless V2 s
 | DP Sunset Cove (hub L568) | 04A core | V1, kept |
 | SPE Venusmont (hub L570) | 04A core | V1, kept |
 | UHE Lunar Eclipse (hub L572) | 06E, "Next-Gen Lunar Lake Heir" (hub L320) | V1, kept |
-| LPE Darkmont (hub L357, L574): "0.18W / core", "1–5W active" | 06E E-core | **Superseded by name: Arctic Wolf** (Francis). V1 power figures still apply until replaced. |
+| LPE Darkmont (hub L357, L574): "0.18W / core", "1–5W active" | 06E E-core | **Superseded: Arctic Wolf** (Francis), at about 0.15 W per running core (Francis, Dec 17, PR 397). The V1 0.18 W is kept only as a quoted clash. |
 | V8 HyperBOOST, Ford Mustang 1-4-6-3-8-5-7-2 firing (hub L13, L208, L392, L557) | UHP octet burst firing, effective 10 GHz | V1, kept |
 | TBM 5.0 (hub L212, L557) | Max Turbo, feeds V8 firing windows | V1, kept |
 | Hardware Thread Director tile (hub L193-200, L554-560) | Hardware scheduling; powers tiles down in µs, wakes them below OS visibility | V1, kept. Rule: HWTD gates every feature (Francis). |

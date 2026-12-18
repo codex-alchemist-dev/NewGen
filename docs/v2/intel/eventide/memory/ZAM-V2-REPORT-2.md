@@ -1,42 +1,40 @@
-# Intel Z-Angle Memory (ZAM): the V2 report, edition 2 (family audit)
+# Intel Z-Angle Memory (ZAM): the V2 report, edition 2 (family audit, family pages win)
 
-Dec 18 2026. Francis rejected all current V2 pitches, because many assumed Atom SKUs use ZAM. This edition replaces `ZAM-V2-REPORT.md` (now marked REJECTED). Every family assumption has been checked against the V1 SKU pages (`Intel/Eventide/SKU/skus.json` and all 107 SKU pages on `main`) and against Francis's recorded decisions. Everything beyond V1 and decided V2 is **PROPOSED**. Defaults are marked **default (proposed)**. The IGZO Access Cell is Francis's decision (Dec 18) and is kept.
+Dec 18 2026. Francis rejected all current V2 pitches, because many assumed Atom SKUs use ZAM. This edition replaces `ZAM-V2-REPORT.md` (now marked REJECTED). Francis then ruled that the SKU pages were generated and partly wrong: **where they conflict, the V1 family pages win** (`Intel/Eventide/Family/*` and the hub's family cards). Every family assumption below is checked against those. Everything beyond V1 and decided V2 is **PROPOSED**. Defaults are marked **default (proposed)**. The IGZO Access Cell is Francis's decision (Dec 18) and is kept.
 
 Deck (edition 2): https://claude.ai/artifact/3Nd4u2qrjux6kUZsWB5F5U
 
 ---
 
-## 0. Family audit against the V1 SKU pages (new in edition 2)
-### 0.1 What each family carries in V1 (skus.json and SKU pages, read Dec 18)
-| Family | V1 memory | ZAM capacity | V1 ZAM bandwidth (by suffix) | Kache Kore bLLC | Kache latency |
-|---|---|---|---|---|---|
-| **Atom 500** (A3–A9) | LPDDR6X on package, 8–48 GB. "no ZAM, no DDR6" | **none** | — | **none** ("Not present") | — |
-| **Atom Ultra 500** (P3–P9) | LPDDR6X on package, 12–56 GB. "no ZAM, no DDR6" | **none** | — | **none** | — |
-| **Core i500** (I3–I9) | DDR6 up to 256 GB. "conventional — no ZAM" | **none** | — | 1 / 2 / 3 / 4 GB, "in front of DDR6" | 9 ns |
-| **Core 500** (C3–C9) | ZAM only, "no DDR6" | 32 / 40 / 56 / 72 GB | U 3,713 · V 3,575 · H 4,125 GB/s | 0.5 / 1 / 2 / 3 GB | 12 ns |
-| **Core Ultra 500** (U3–U9) | ZAM + up to 1 TB DDR6 | 64 / 128 / 256 / 512 GB | U 3,713 · V 3,575 · H 4,125 · HX 4,813 · HK 5,088 GB/s | 2 / 3 / 3 / 4 GB | 9 ns |
-| **Xeon 500** (X7, X9) | ZAM + up to 1 TB DDR6 | 1 TB / 2 TB | HX 4,813 · HK 5,088 · HKX 5,500 GB/s | 3 / 4 GB | 9 ns |
+## 0. Family audit (V1 family pages first; SKU pages only where the family pages are silent)
+### 0.1 What each family carries in V1
+| Family | Memory (family page / hub card) | ZAM | Kache Kore (family page) |
+|---|---|---|---|
+| **Atom 500** | "LPDDR6X primary memory (8-24 GB)" · "no ZAM, no DDR6" | **none** | "no Kache Kore" |
+| **Atom Ultra 500** | "LPDDR6X primary memory (12-28 GB)", "higher capacity than Atom 500" | **none** | "no Kache Kore" |
+| **Core i500** | "Conventional DDR6 — no Z-Angle Memory" | **none** | not stated |
+| **Core 500** | "Z-Angle Memory (ZAM), on-package, fanless" | yes | not stated |
+| **Core Ultra 500** | "Z-Angle Memory + optional DDR6 expansion" | yes | not stated |
+| **Xeon 500** | ZAM; "Built From … Kache Kore" | yes | yes |
 
-Every ZAM SKU page says "2× dual-channel ZAM controllers, 2–3 TB/s each" and "+ inline ECC".
-
-V1 states the reason Atom has no ZAM: "with no Kache Kore bLLC to mask ZAM's higher raw latency, on-package Z-Angle Memory loses its usual advantage at phone scale, so this line runs conventional LPDDR6X directly instead."
+Hub memory section (all ZAM families): "Base configurations ship with 2× dual-channel ZAM controllers for 5–6 TB/s effective bandwidth", "Up to 1 TB ZAM", and "the 4 GB Kache Kore™ bLLC acting as L4 cache to mask ZAM latency".
 
 ### 0.2 Result of the audit
-- **Atom, Atom Ultra and Core i500:** no figure in this report, in rounds 1–11 or in the rejected edition assumed ZAM on these families. Every ZAM figure covers **Core 500, Core Ultra 500 and Xeon 500 only**. Nothing in this report applies to LPDDR6X or to DDR6-only parts.
-- **Four family assumptions were wrong or unsupported and are fixed here:**
-  1. **Core 500 bandwidth.** The rejected edition kept "5–6 TB/s (V1)". That is the tile page. The SKU pages give **3,575–4,125 GB/s** by suffix. Fixed: Core 500 keeps the SKU-page figures (§5).
-  2. **Controller count.** The rejected edition defaulted to one controller per stack and flagged it as a V1 change. Francis recorded that the ZAM controller is **two units, the second optional** (FRANCIS-DECISIONS, Dec 16 23:15 PH). Fixed: V1's two controllers are kept (§7).
-  3. **Bandwidth by suffix.** V1 scales ZAM bandwidth by suffix (U, V, H, HX, HK, HKX), not only by family. The rejected edition gave one figure per family. Fixed: V2 peaks keep V1's suffix ratios (§5).
-  4. **Memory Hand-Off Gate scope.** It only acts where external RAM is fitted next to ZAM. Fixed: it is scoped to those builds (§4).
-- **One ladder ambiguity, defaulted:** the decided ladder (targets.md) reads "X9 8, X7/U9/I9 6, mid 4, C/low-U 2, Atom LPDDR". Core i500 has no ZAM in V1, so **"I9" is read as the Core Ultra 9 rung (U9)**. Default (proposed).
-- **Resolved V1 conflict:** Kache latency per family is in the SKU pages: 12 ns on Core 500, 9 ns on Core i500, Core Ultra and Xeon. The ZAM tile page's "~8 ns" is the outlier.
+- **Atom, Atom Ultra and Core i500:** no figure in this report assumes ZAM on them. Every ZAM figure covers Core 500, Core Ultra 500 and Xeon 500 only.
+- **Taken from the family pages over the SKU pages:**
+  1. **ZAM bandwidth is one family-level figure, 5–6 TB/s effective** (hub). The SKU pages' per-suffix figures (3.6–5.5 TB/s) are generated and are **not used**. The suffix-ratio proposal of the first edition-2 draft is withdrawn.
+  2. **Core 500 bandwidth: 5–6 TB/s**, the hub figure.
+  3. **Atom memory:** 8–24 GB (Atom 500) and 12–28 GB (Atom Ultra 500), LPDDR6X. Not a ZAM figure; recorded so no ZAM work uses the SKU pages' 8–48 / 12–56 GB.
+  4. **Kache latency:** the family pages give no per-family figure. The SKU pages' 9 / 12 ns are dropped; the tile page's "~8 ns" stands as the V1 figure, still flagged against the other pages (§9).
+- **Silent on the family pages, so taken from the SKU pages and marked unconfirmed:** per-SKU ZAM capacities (C 32–72 GB, U 64–512 GB, X7 1 TB; X9 2 TB is Francis's decided figure) and Kache sizes on Core 500, Core i500 and Core Ultra. Idle figures do not depend on capacity, only on the stack ladder and footprint.
+- **Kept from the first edition-2 pass (not from SKU data):** two ZAM controller units, the second optional (Francis, and the hub's "2× dual-channel"); Memory Hand-Off Gate scoped to builds with external RAM next to ZAM; ladder "I9" read as U9.
 
 ## 1. V1 source wording (reference only; V2 headlines are Francis's to set)
 - "Eventide breaks from convention — the base configuration uses no DDR memory at all."
 - "ZAM is bandwidth-optimised, not latency-optimised — raw access latency is approximately 40% higher than GDDR7."
 - "for AI inference, GPU texture streaming, and large working-set workloads, bandwidth is the bottleneck, not latency."
 - "every byte of ZAM and DDR6 is accessible by every tile".
-- Atom SKU pages: "with no Kache Kore bLLC to mask ZAM's higher raw latency, on-package Z-Angle Memory loses its usual advantage at phone scale". ZAM depends on Kache; no Kache, no ZAM.
+- Hub: "the 4 GB Kache Kore™ bLLC acting as L4 cache to mask ZAM latency". The Atom family pages list "no Kache Kore" and "no ZAM".
 - Badges: "5–6 TB/s Total Bandwidth", "Up to 2 TB Unified", "Intel 14A-E Controller", "−75% Power vs GDDR7".
 
 
@@ -98,20 +96,20 @@ V1 states the reason Atom has no ZAM: "with no Kache Kore bLLC to mask ZAM's hig
 - **In-pool page migration.** Pages move inside the pool, which Near Rows and Hammer Shield use.
 
 ## 5. Per family (proposed figures; ZAM families only)
-| SKU | ZAM (V1) | Stacks (ladder) | GB per stack | V2 peak bandwidth, top suffix | V2 bandwidth by suffix (V1 ratios kept) | Idle ≤45 °C (IGZO cell) | Idle 85 °C (IGZO cell) | 85 °C fallback |
-|---|---|---|---|---|---|---|---|---|
-| C3 / C5 / C7 / C9 | 32 / 40 / 56 / 72 GB | 2 | 16 / 20 / 28 / 36 | **4.1 TB/s (V1 kept)** | V 3.6 · U 3.7 · H 4.1 TB/s (V1 SKU pages, unchanged) | 1.6 mW | 1.6 mW | 3.6 mW |
-| U3 / U5 | 64 / 128 GB | 2 | 32 / 64 | 9.7 TB/s (HK) | V 6.8 · U 7.1 · H 7.9 · HX 9.2 · HK 9.7 | 1.6 mW | 1.6 mW | 5.5 mW |
-| U7 | 256 GB | 4 | 64 | 19.4 TB/s (HK) | V 13.7 · U 14.2 · H 15.8 · HX 18.4 · HK 19.4 | 3.3 mW | 3.3 mW | 7.2 mW |
-| U9 | 512 GB | 6 | ~85 | 29.1 TB/s (HK) | V 20.5 · U 21.3 · H 23.6 · HX 27.6 · HK 29.1 | 4.9 mW | 5.0 mW | 8.8 mW |
-| X7 | 1 TB | 6 | ~171 | 31.5 TB/s (HKX) | HX 27.6 · HK 29.1 · HKX 31.5 | 4.9 mW | 5.0 mW | 20.5 mW |
-| X9 | 2 TB | 8 | 256 | **42 TB/s (HKX)** | HX 36.8 · HK 38.9 · HKX 42 | 6.6 mW | 6.9 mW | 22.3 mW |
-| Core i500 | **no ZAM** (DDR6 up to 256 GB) | — | — | — | — | — | — | — |
-| Atom 500, Atom Ultra 500 | **no ZAM** (LPDDR6X) | — | — | — | — | — | — | — |
+| SKU | ZAM capacity (SKU pages, unconfirmed) | Stacks (ladder) | V2 peak bandwidth | Idle ≤45 °C (IGZO cell) | Idle 85 °C (IGZO cell) | 85 °C fallback |
+|---|---|---|---|---|---|---|
+| C3 / C5 / C7 / C9 | 32 / 40 / 56 / 72 GB | 2 | **5–6 TB/s** (hub figure; power-capped) | 1.6 mW | 1.6 mW | 3.6 mW |
+| U3 / U5 | 64 / 128 GB | 2 | 10.5 TB/s | 1.6 mW | 1.6 mW | 5.5 mW |
+| U7 | 256 GB | 4 | 21 TB/s | 3.3 mW | 3.3 mW | 7.2 mW |
+| U9 | 512 GB | 6 | 31.5 TB/s | 4.9 mW | 5.0 mW | 8.8 mW |
+| X7 | 1 TB | 6 | 31.5 TB/s | 4.9 mW | 5.0 mW | 20.5 mW |
+| X9 | 2 TB (decided) | 8 | **42 TB/s** | 6.6 mW | 6.9 mW | 22.3 mW |
+| Core i500 | **no ZAM** (DDR6) | — | — | — | — | — |
+| Atom 500 / Atom Ultra 500 | **no ZAM** (LPDDR6X, 8–24 / 12–28 GB) | — | — | — | — | — |
 
-- **Suffix ratios (default, proposed):** V1's own SKU-page ratios to the top part (5,500 GB/s): V 0.65, U 0.675, H 0.75, HX 0.875, HK 0.925, HKX 1.0. Applied to each family's stack peak (5.25 TB/s per stack). Core Ultra has no HKX part, so its top is HK.
-- **Core 500 (default, proposed):** keeps V1's SKU-page bandwidth unchanged. Full-rate 10.5 TB/s on two stacks would cost 2–7× its power budget (NOTES.md §6), so its stack peak is a burst figure only and not quoted.
-- **In-Stack Decode by family:** 70B INT4 (35.3 GB of weights) fits on C7, C9 and every Core Ultra and Xeon part. It does not fit C3 (32 GB) and leaves no KV room on C5 (40 GB). The decode figures in §6.6 are X9 figures.
+- **Peak bandwidth** is the stack ladder × 5.25 TB/s per stack. One figure per family, as the family pages and hub give one.
+- **Core 500 (default, proposed):** stays at the hub's 5–6 TB/s. Full-rate 10.5 TB/s on two stacks would cost 2–7× its power budget (NOTES.md §6), so its stack peak is a burst figure only and not quoted.
+- **In-Stack Decode by family:** with the SKU-page capacities, 70B INT4 (35.3 GB) fits C7, C9 and every Core Ultra and Xeon part, not C3, and leaves no KV room on C5. The decode figures in §6.6 are X9 figures.
 - **Single-controller builds:** a SKU that takes only one of the two ZAM controller units reaches half its stacks and half the bandwidth above.
 
 ## 6. Answers to the review challenges
@@ -234,10 +232,10 @@ V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, s
 | Z8 / Z9 (capacity, bandwidth) | Keep the decided 256 GB per stack and 42 TB/s. Both are listed as options only |
 | In-Stack Decode precision | Native W4A8, 44 TOPS per stack rated |
 | ECC | Layer-Kill striped on streams, a parity layer on CPU-random regions. ZAM FIT share 0.2 of 06E's 1.2 |
-| Core 500 bandwidth | V1's SKU-page figures kept: V 3.6, U 3.7, H 4.1 TB/s |
-| Bandwidth by suffix | V1's suffix ratios kept on every V2 stack peak (§5) |
+| Core 500 bandwidth | 5–6 TB/s (hub), power-capped |
+| Per-SKU ZAM capacity | SKU-page figures used, marked unconfirmed; family pages give none |
 | Ladder "I9" rung | Read as U9 (Core Ultra 9); Core i500 has no ZAM |
-| Controller mapping | V1's two ZAM controller units kept (Francis: second unit optional). On X9 each serves 4 stacks, 21 TB/s (flagged V1 change: V1 says 2–3 TB/s each) |
+| Controller mapping | V1's two ZAM controller units kept (Francis: second unit optional). On X9 each serves 4 stacks, 21 TB/s (flagged V1 change: the hub gives 5–6 TB/s from two controllers) |
 | Name | "Intel Z-Angle Memory" everywhere. The hub's "Zettascale" is flagged for correction |
 | QoS | Four classes. The 70% decode cap is kept but never binds |
 | Free-page source | Hardware zero-row path, plus the OS hint when the driver offers it |
@@ -252,17 +250,18 @@ V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, s
 4. **His rule on area:** is ≈1.3% of the base die acceptable for the Two-Rung Base Die?
 
 ## 9. V1 conflicts the page must flag
-- 8 stacks on V1's 2 controllers: per-controller rate 21 TB/s on X9 against V1's 2–3 TB/s.
-- ZAM bandwidth: the tile page's "5–6 TB/s" against the SKU pages' 3.6–5.5 TB/s by suffix. V2 keeps the SKU pages' suffix ratios.
-- X9 capacity: 1 TB on the tile page and hub against 2 TB on the SKU pages.
-- Kache latency: the tile page's ~8 ns against the SKU pages' 12 ns (Core 500) and 9 ns (others). The SKU pages are taken.
-- Core 500 external RAM: V1 SKU pages say "Not present"; Francis's third controller is on every SKU. Boards decide.
+- 8 stacks on V1's 2 controllers: per-controller rate 21 TB/s on X9 against the hub's 5–6 TB/s from two.
+- ZAM bandwidth: the generated SKU pages' 3.6–5.5 TB/s by suffix against the hub's 5–6 TB/s. Family pages win.
+- X9 capacity: 1 TB on the tile page and hub; Francis decided 2 TB (Dec 15).
+- Kache latency: the tile page's ~8 ns against the generated SKU pages' 9 / 12 ns. No family-page figure; ~8 ns stands.
+- Atom LPDDR6X capacity: family cards 8–24 / 12–28 GB against generated SKU pages 8–48 / 12–56 GB. Family cards win.
+- Core 500 external RAM: the family page lists ZAM only; Francis's third controller is on every SKU. Boards decide.
 - DDR6 speed grades.
 - The hub's name and its third-controller badge.
 - The ZAM cell: IGZO access transistor on 06E-M (decided Dec 18). V1's "DRAM dies" still holds, since the cell is 1T1C DRAM.
 
 ## Sources
-- V1 `Intel/Eventide/SKU/skus.json` and SKU pages on `main` (all 107), read Dec 18.
+- V1 family pages `Intel/Eventide/Family/*` and the hub's family cards and memory section (win on conflict, Francis Dec 18); SKU pages and skus.json only where those are silent.
 - FRANCIS-DECISIONS.md (Dec 16 23:11 and 23:15 PH); `gpu/architecture/elementalist/targets.md` (ladder).
 - Rounds 1–11 of this series and their source lists.
 - Liu, ISCA 2013; Kim, ISCA 2020; PVAC (arXiv 2604.20576); Chronus (arXiv 2502.12650); Graphene (MICRO 2020).

@@ -1,5 +1,8 @@
 # ZAM memory tile V2: round 2, every number pushed (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): "imma reject ALL of your proposals for now."** Every PROPOSED item, default and technology in this file is rejected. Only Francis's own decisions stand: 8 ZAM stacks on X9 (256 GB each, 2 TB, 42 TB/s); 06E-M cells with ≥10× JEDEC retention and active power-down; IGZO Access Cell (M1); FOveros 2.0 at 10 fJ/bit; stacks never gated (DVFS only); ZAM controller = two units, second optional; third (external RAM) controller = one fixed unit on every SKU; external DDR/LPDDR/CAMM/LPCAMM OEM-fitted and optional (except no-ZAM APUs). No new rounds. See `V1-AUDIT.md` for what this work missed or contradicted in V1.
+
+
 > **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
 > - Z6's 14× is withdrawn; the sourced figure is 8× at ≤45 °C and 4× at 85–105 °C (round 3 §1).
 > - §2 'X9 idle refresh power' and §6 per-family idle (10–43 mW) use the decided 0.161 W basis. They are superseded by round 5 §1.4 and round 7 §3 (≤45 °C 1.7–7.3 mW; 85 °C conditional).

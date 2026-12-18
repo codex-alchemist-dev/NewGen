@@ -1,5 +1,8 @@
 # ZAM memory tile V2: round 11, a route to ~0.15 pJ/bit all-in, TME-MK included (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): "imma reject ALL of your proposals for now."** Every PROPOSED item, default and technology in this file is rejected. Only Francis's own decisions stand: 8 ZAM stacks on X9 (256 GB each, 2 TB, 42 TB/s); 06E-M cells with ≥10× JEDEC retention and active power-down; IGZO Access Cell (M1); FOveros 2.0 at 10 fJ/bit; stacks never gated (DVFS only); ZAM controller = two units, second optional; third (external RAM) controller = one fixed unit on every SKU; external DDR/LPDDR/CAMM/LPCAMM OEM-fitted and optional (except no-ZAM APUs). No new rounds. See `V1-AUDIT.md` for what this work missed or contradicted in V1.
+
+
 Status: PROPOSED. Docs only. Nothing here is decided. Francis decides.
 
 **Goal (coordinator):** about 0.15 pJ per moved bit, all-in, with V1's always-on TME-MK (AES-XTS). The starting point is the round 3 stretch of 0.21 pJ/bit plus round 6's XTS energy of 0.08 pJ/bit: **0.29 pJ/bit**.

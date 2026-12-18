@@ -75,14 +75,14 @@ All of it stays PROPOSED, with the same figures. Full working: `../README.md`, `
 | IP-12 | HDR merge | 18 stops from a 14-stop sensor, 3 brackets at 2 EV |
 | R4 | Row streaming + Quick Scan | 1.3 / 1.8 ms per row |
 | XP-1/3 | XR passthrough | 3.39 ms, 433 mW |
-| C1–C6 | Call path | 19.8 mW with BionzXR (Core Ultra / Xeon); 88 h on 16"/70 Wh, 142 h on 14"/99 Wh (hub ledger 4h). Core i500 encodes on MFX, so its call figure needs its own pass (open) |
+| C1–C6 | Call path | 19.8 mW with BionzXR (Core Ultra / Xeon); 88 h on 16"/70 Wh, 142 h on 14"/99 Wh (hub ledger 4h). Core i500: 38.3 mW (§4b) |
 
 ### 4a. Family fit (V1 family pages; Francis Dec 18: family pages win over the generated SKU pages)
 
 | Family | IPU tile (family page) | Main memory | Scene AI | Encoder after the ISP |
 |---|---|---|---|---|
 | Core 500 | not named | "Z-Angle Memory (ZAM), on-package, fanless" | LPNPU | MFX ("No BionzXR media cores") |
-| Core i500 | **yes**: "2DKanvas, MFX QuickSync, IPU camera pipeline"; Built From "IPU Tile" | "Conventional DDR6 — no Z-Angle Memory" | **none**: "No NPU — HNPU and LPNPU both disabled" | MFX ("No BionzXR") |
+| Core i500 | **yes**: "2DKanvas, MFX QuickSync, IPU camera pipeline"; Built From "IPU Tile" | "Conventional DDR6 — no Z-Angle Memory" + Kache Kore (V1 1–4 GB; V2 4–12 GB, Francis Dec 17 card: 4× V1, non-X9 capped at 12 GB) | **none**: "No NPU — HNPU and LPNPU both disabled" | MFX ("No BionzXR") |
 | Core Ultra 500 | not named on the family page (hub: IPU 8.2 is a package tile) | "Z-Angle Memory + optional DDR6 expansion" | HNPU + LPNPU | BionzXR ("up to 4") |
 | Core Xeon 500 | not named on the family page (hub) | ZAM (hub) + Kache Kore (Built From) | HNPU + LPNPU | BionzXR ("8×") |
 | Atom 500 | **not named**: "BionzXR + QuickSync ISP camera pipeline" | "LPDDR6X primary memory — no ZAM, no DDR6"; "no Kache Kore" | LPNPU | BionzXR |
@@ -90,10 +90,27 @@ All of it stays PROPOSED, with the same figures. Full working: `../README.md`, `
 
 What this changes:
 - **Where the IPU is.** Core i500 is the only family whose page names the IPU tile. Core Ultra and Xeon carry it through the hub's tile list. The Atom pages name a "QuickSync ISP" camera pipeline, not the IPU. The generated SKU pages list "IPU 8.2" on Atom parts, but family pages win. Default (proposed): the IPU V2 figures apply to Core i500, Core Ultra and Xeon. Whether Atom's QuickSync ISP is built from IPU lanes is question 10 for Francis. The phone-tier lines in IP-14 and IP-15 depend on that answer.
-- **IP-7.** Models sit in the family's main memory: ZAM on Core Ultra and Xeon, DDR6 on Core i500. Kache Kore is not on the Core i500 family page (the 1 GB figure came from a generated SKU page and is dropped).
+- **IP-7.** Models sit in the family's main memory: ZAM on Core Ultra and Xeon, DDR6 on Core i500. Core i500 also has Kache Kore (Francis's Dec 17 card sets it at 4× V1, 4–12 GB; `caches/kache-kore/SIZES-PROPOSAL.md`), so the hot model and the call reference frames stay in Kache, not DDR6.
 - **IP-2, IP-11, scene AI.** These run only where the family has an NPU. On Core i500 the IPU runs its classical stages alone: the eight-stage ISP minus stage 6. This is V1's own "No NPU" line, not a V2 cut.
 - **IP-6.** "One encoder" means BionzXR on Core Ultra and Xeon, and MFX QuickSync on Core i500.
 - **IP-8 fibre dock.** A laptop and desktop path (Core i500 / Ultra / Xeon).
+
+### 4b. Core i500 call path (no NPU, no BionzXR)
+
+Core i500 has no NPU, so there is no person mask and no ROI encoding (round 8 C3, C4). The Druid iGPU is not used for the mask, because HWTD keeps it off without 3D work. Encode runs on MFX's fallback encoder ("Encode (Fallback): H.264, H.265 (Limited)", V1 MFX page). `ipu_v2_calc.py` prints:
+
+| Line | mW |
+|---|---|
+| Camera link receiver, 1080p30 10-bit RAW | 3.9 |
+| IPU ISP, call mode, 0.25 V | 3.5 |
+| Person mask | 0 (no NPU) |
+| MFX fallback encode, full frame, 06E Vmin 0.25 V `[A]` | 30.9 |
+| **Call path** | **38.3** |
+
+- The encode line reuses BionzXR's call-preset energy (2.3 nJ/px × 0.7 at 0.45 V) for MFX `[A]`. It assumes the encode fallback sits with MFX's decode lanes on 06E (default, proposed).
+- If the fallback encoder stays at the 0.45 V reference, the path is 107.5 mW.
+- Against 19.8 mW on Core Ultra and Xeon, the gap is the missing mask (×2.5 on encode) and nothing else.
+- No runtime hours are given: the hub ledger's call rows are for the Core Ultra laptop.
 
 Correction made in this pass: in ROUND9 §2, the 0.5 ms conversion sensitivity line repeated the 1.0 ms totals. It now reads 2.95 / 3.37 / 3.78 ms.
 

@@ -6,11 +6,9 @@ This report replaces the one Francis rejected on Dec 18 ([REPORT-rejected-2026-1
 
 ---
 
-## 1. Identity (V1's words) and what V2 adds
+## 1. What V2 adds
 
-**V1 identity (verbatim):** Klangkerne™, "Ray traced. In silicon." "The world's first fully vertically integrated audio stack on a consumer APU — now carrying SoRT, a dedicated sound-ray-tracing die, stacked directly on top." "Klangkerne began as the codec that ended codecs — mixer, DSP grid, Beosonic tuning and analog output on one tile." "One tile. Two dies. Four power domains."
-
-**V2 keeps that identity and the four domains** ("mixer/DSP · TE+DU · BDU+IRA · Hallraum"). It adds detail and improves the numbers. The point of the tile does not change: it is still the one audio codec of the APU, with SoRT stacked on top.
+V1's tile wording is quoted in [v1-framing.md](v1-framing.md) for reference only. This report proposes no headline or tagline wording; the V2 headlines are not settled here. The figures below are technical figures, all Proposed.
 
 **V2 in figures (all Proposed):**
 - **≥130 dB** dynamic range (unweighted, ≈132 dB(A)) from the tile's own analog output, at every volume step, from −55 °C to 125 °C. Design point ≈135.6 dB. **140 dB** from −10 dB volume down. V1: "125 dB".
@@ -148,7 +146,7 @@ Headphone drive power is outside these totals, as in V1 (≈280 mW drawn at the 
 ---
 
 ## 7. Reliability and temperature (round 13; decided rules applied)
-- The 130 dB headline holds from −55 °C to 125 °C (design point 137.0 dB down to 134.3 dB). No derating.
+- The stated ≥130 dB holds from −55 °C to 125 °C (design point 137.0 dB down to 134.3 dB). No derating.
 - Twin audio PLL and N+1 class-G pump phases, both fenced only on real failure. ECC and scrub on coefficient memory; parity only on delay lines. DICE latches at pump and PLL control.
 - Output electromigration is sized for 79 mA rms / 112 mA peak at 105 °C over 30 years (2 bumps per output pin).
 - An idle DAC→ADC self-calibration feeds HWTD ageing telemetry.

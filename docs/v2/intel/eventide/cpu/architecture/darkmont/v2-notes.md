@@ -2,7 +2,7 @@
 
 > **Rename note (Francis, Dec 16 2026).** The Eventide LPE core is now **Arctic Wolf**, rebuilt on Intel 06E. It replaces the name "Darkmont" in V2 work. This file kept its folder name (`darkmont/`) for now, so links do not break. Quotes from the V1 page keep the V1 name "Darkmont", because that is what the V1 page says. Other V2 docs that name the core have been updated in prose. Their V1 quotes and repo paths stay as they are.
 
-Status (Dec 18 2026, Francis, relayed by coordinator): **all V2 proposals are rejected for now.** Francis's own decisions stand. This core was reopened for a verbatim V1 audit: see [V1-AUDIT.md](V1-AUDIT.md) and "V1 technologies written in" below. Whether the items he approved on the Dec 17 "approve all" card count as his own decisions is with the coordinator; their labels below are unchanged until that is answered.
+Status (Dec 18 2026, Francis, relayed by coordinator): **all V2 proposals are rejected for now.** Francis's own decisions stand. This core was reopened for a verbatim V1 audit: see [V1-AUDIT.md](V1-AUDIT.md) and "V1 technologies written in" below. Items he approved on the Dec 17 "approve all" card (P1–P4, P7, P8, B1, B2, X1–X7) count as his picks and stay Kept, pending his confirmation (coordinator, Dec 18).
 
 Earlier status: working notes. Nothing about this core is locked. Dec 17: Francis said he has already approved the proposed items on this core, so they are now KEPT, with his message cited in each section header. Items marked KEPT or DECIDED are current decisions, open to change until Francis says otherwise. Kept items are decided. Proposed items await the coordinator and Francis. Product voice; no page plans.
 
@@ -56,7 +56,7 @@ Every V1 technology and fact for this core, with its V2 status. "Carried" means 
 | Pipeline: inst fetch; "area-optimized TAGE"; decode "PTL E-core width"; "uOP CACHE / LOOP STREAM DETECTOR"; rename/alloc "efficiency-sized"; ROB "compact OOO window"; scheduler "minimal dispatch width"; INT "ALU · AGU · branch"; FP/vector "AVX2 · VNNI · SSE4.2"; load/store "L2 1MB → bLLC 4GB"; retire (core) | Carried. Same width and backend as the V1 base; Arctic Wolf widths are unsourced. |
 | Silicon saved spent on "deeper power gating logic and finer-grained clock distribution" (core) | Carried. |
 | ISA available: SSE4.2, AVX2, VNNI, CET (core) | Carried. **Added** APX and AVX10.2 (Francis "Both" card, Dec 16). |
-| ISA absent: AVX-512 (core) | Superseded by **AVX10.2 at 512-bit, double-pumped on a 256-bit datapath, power-gated** (Francis "Both" card, Dec 16). The "Considered and not proposed" line below still lists AVX-512 as excluded: inconsistency to fix. |
+| ISA absent: AVX-512 (core) | Superseded by **AVX10.2 at 512-bit, double-pumped on a 256-bit datapath, power-gated** (Francis "Both" card, Dec 16). |
 | ISA absent: AMX, P-SMT, TBM 5.0 (core) | Carried as absent. TBM 5.0 was missing from these notes until this audit. X8 (SMT) declined by Francis. |
 | SMT none; V8 HyperBOOST not supported (core, hub) | Carried. |
 | CET shadow stack, "Hardware ROP/JOP mitigation even on the lowest-power core" (core) | Carried. |
@@ -82,9 +82,28 @@ Every V1 technology and fact for this core, with its V2 status. "Carried" means 
 ### Gaps this audit found in these notes
 
 1. Not written in before: TBM 5.0 (absent), SSE4.2/AVX2/VNNI as an explicit list, CET shadow stack as a feature, thermal silence, cluster consolidation, ">90% gate-off", connected standby, presence detection, background-app list, four of the eight workload-map tiles, −60% idle and +48% node figures, AFFINITY profile roles, MESH/BVH LPE fallback, family LPE counts, the full pipeline block list. All now in the table above.
-2. Internal inconsistency: P6 (AVX10.2/512, decided) versus the "Considered and not proposed" line that still lists AVX-512 as excluded. The decided P6 is the current record; the old line should be reworded. Not changed in this pass.
+2. Internal inconsistency, fixed: the "Considered and not proposed" line no longer lists AVX-512 as excluded; it names P6 as the replacement.
 3. The Kache line assumed 4 GB on every part. Atom and Atom Ultra LPE cores have no L4.
 4. Thirteen V1-against-V1 conflicts are listed in V1-AUDIT.md section 6. None is resolved here.
+
+### For Francis: V1 conflicts to rule on (coordinator, Dec 18)
+
+None of these is resolved in the docs. Quotes and pages are in V1-AUDIT.md section 6.
+
+1. Class name: "Low Power Efficiency" (core, hub) vs "Low Power Execution" (Thread Director, LPNPU).
+2. Max turbo: 3.0 GHz (core) vs 2.3–3.1 GHz (SKUs).
+3. Atom 500 counts: "0-2× UHE + 6-8× LPE" (hub, family) vs SKUs (A9 3 UHE + 5 LPE; no Atom 500 SKU above 6 LPE).
+4. Atom Ultra P7: "2 UHE + 5 LPE" (hub, family) vs P7 SKUs 2 + 8; "2× UHE" vs P9 4 UHE (P9-599HF 3).
+5. Kache size: "4 GB" (core) vs 0.5–4 GB by SKU, none on Atom and Atom Ultra.
+6. Node gain 06E vs 14A: +48% (core) vs +54% (Lunar, hub).
+7. Who goes first: "Darkmont handles everything it can before any other core wakes up" (core) vs "UHE … Class 0 — First Assignment" (Lunar) and "UHE primary; LPE overflow" (hub BALANCED).
+8. Workload scope: video, Zoom, browsing in the LPE envelope (hub) vs background-only workload map (core).
+9. LPE power ceiling: 1–5W island (core), "LPE Max (5W)" (Thread Director) vs "LPE Cores ~8W" (LPNPU page).
+10. Undervolt: "certified −80mV undervolt bin" (core) vs "slight undervolting" (hub).
+11. Thread Director "16 cores" for LPE vs 2–8 on every non-Xeon SKU.
+12. Predecessor node "PTL 14A" (core) vs real Panther Lake on Intel 18A (TechInsights, Oct 2025).
+13. Comparison table: PTL 14A column L1 "None"; the 128 KB L1 is called the "first private tier" but is cluster-shared.
+14. Power floor (flagged by the hub thread): the V2 estimate is ~0.15 W per core, while V1 Darkmont's floor is 0.18 W. V1 stays the record until Francis rules.
 
 ## Arctic Wolf: what is sourced (Dec 16)
 
@@ -244,7 +263,7 @@ Option A keeps the buffer on the V1 detector's scale. B and C are not proposed a
 - Ahead branch prediction (+4.4% IPC at ~1.5× energy per prediction, ISCA 2025). Energy cost. Kept only for Lunar Eclipse and above.
 - Memory renaming and load address/value prediction. Area and energy cost.
 - Wide bitset units for compile liveness and interference. Area cost; Francis's separate idea, routed through the coordinator.
-- AVX-512, AMX, P-SMT. Excluded by V1 on purpose. AVX10 and APX: see the open items above.
+- AMX and P-SMT. Excluded by V1 on purpose, and still excluded. V1's AVX-512 exclusion is superseded by P6 (AVX10.2 at 512-bit, double-pumped on a 256-bit datapath, power-gated; Francis "Both" card, Dec 16), and APX is added by P5.
 - Second taken branch per cycle. Predictor cost; no precedent in these sources.
 
 ## Sourced context for the front end (Skymont, not Arctic Wolf)

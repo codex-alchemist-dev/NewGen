@@ -1,5 +1,8 @@
 # Druid V2 round 3: open items closed, wake figures, new technologies (proposed, awaiting Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 > **Correction (round 18):** the ZAM allocation (§4) holds on Core, Core Ultra and Xeon only. Atom is LPDDR6X and i500 is DDR6. See round-18-family-audit.md §3.
 
 

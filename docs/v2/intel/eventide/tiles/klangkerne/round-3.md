@@ -1,5 +1,8 @@
 # Klangkerne V2 round 3: a 130 dB on-tile headline, convolution pushed further, K14–K15
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: **Proposed, awaiting Francis.** Figures are this thread's estimates for the coordinator's check unless a source is named. Every item passes the V1 purpose check (it adds detail to, or improves, the audio DSP base die's job). Nothing changes the point of the tile.
 
 ## 1. Noise floor: 130 dB stated, about 135 dB design point

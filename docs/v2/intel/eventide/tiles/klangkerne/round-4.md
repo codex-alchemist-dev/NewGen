@@ -1,5 +1,8 @@
 # Klangkerne V2 round 4: the 140 dB moonshot rung and the headphone side
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: **Proposed, awaiting Francis.** Figures are this thread's estimates for the coordinator's check. Both topics add detail to V1's Hallraum ("renders that field faithfully to whatever transducer is actually on your head") and to the analog output V1 claims. The point of the tile is unchanged.
 
 ## 1. 140 dB: the moonshot rung

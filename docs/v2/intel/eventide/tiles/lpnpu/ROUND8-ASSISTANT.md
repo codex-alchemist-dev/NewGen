@@ -1,3 +1,5 @@
+REJECTED (Francis, Dec 18): every V2 proposal here is rejected, and V1 stands on every point. See `v2/V1-AUDIT.md`.
+
 # LPNPU round 8: the always-on assistant, in milliwatts
 
 Status: PROPOSED, docs only. Requested by the coordinator in round 8. Nothing here is decided.

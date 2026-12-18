@@ -98,7 +98,17 @@ What the OPPO line contributes to the tile, by V1's own wording: hardware signal
 - Atom Ultra 500: "the signature DX suffix: dual Killer S1 controllers running independent quad-band WiFi 7 MLO stacks — 8 bands total"; "DX suffix: 2× Killer S1 controllers, independent quad-band MLO — 8 bands total, phone appears as two devices"; "The top phone tier — dual-ISP WiFi bonding is the signature, headline feature."
 - SKU pages: 81 read "1× X1 chip (4 bands)", 18 read "2× X1 chips (8 bands total)"; Wi-Fi line "Intel® Killer™ Wi-Fi 7 (802.11be)". Every family lists Wake on Wi-Fi (SONAR); Core i500 has no LP Island and no LPNPU (SKU pages).
 
-## Conflicts inside V1 (for Francis's list, not resolved here)
+## Added in the Dec 18 audit
+The full, numbered V1 technology register (68 items, with V2 status) is in [V1-AUDIT.md](V1-AUDIT.md). Facts this file missed:
+- Hub: "on Atom Ultra 500, a signature dual-Killer-S1 8-band WiFi bonding trick"; Atom 500 "Single, compact Killer S1 (4 bands)"; "DX suffix: full-size dual Killer S1 (8 bands) / Signature dual-ISP WiFi bonding; the top phone tier."
+- Hub: "The OPPO-derived AI LinkBoost and the Intel Killer Prioritization Engine work in tandem: hardware-level gaming traffic prioritisation combined with dynamic multi-band signal optimisation — maintaining consistent <30ms gaming latency even under maximum network contention."
+- Thread Director: "Packet steering (Killer S1 fabric) <1 ns · Real-time demux inside the controller fabric".
+- Dual chip: "Dead Zone Mitigation 2× antenna coverage"; "Aggregation DoubleShot Pro active".
+- Use cases: "Fail-safe: 4G LTE fallback if 5G drops."; "Zero WiFi dependency."
+- SKU: 18 SKUs carry two chips (Atom Ultra DX/DXL/DXXL, Core Ultra X7/X9 HX/HK/HKX); 8 Core i500 F/T SKUs read "Not present (Killer S1 tile disabled)" yet list "Intel® Wake on Wi-Fi (SONAR)".
+- No V1 page states a SIM or eSIM count.
+
+## Conflicts inside V1 (REJECTED Dec 18: these framed V1 as wrong; kept as a record only)
 1. ~~S1 vs X1~~ **Settled by Francis, Dec 18: the name is Killer S1.** It is OPPO × Intel, as BionzXR is Sony × Intel: the newest chip in OPPO's signal-chip line, with Intel Killer features. The "X1" on the hub card and SKU chip rows is not the tile's name.
 2. "Full 8×8 MIMO" vs 11.5 Gbps: at 2.88 Gbps per 320 MHz 4K-QAM stream, 11.5 Gbps is 4 streams.
 3. SONAR "runs on the LPNPU", but Core i500 has no LPNPU while its SKU pages list SONAR.

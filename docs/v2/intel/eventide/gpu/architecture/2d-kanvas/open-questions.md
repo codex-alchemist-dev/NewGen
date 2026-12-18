@@ -1,5 +1,22 @@
-# 2D Kanvas V2: open questions for the coordinator
+# 2D Kanvas V2: open questions
 
+## Open for Francis (Dec 18, after the V1 audit): family coverage
+
+These come from V1-AUDIT.md. They carry **no proposed answer**: Francis decides.
+
+- **F1. Core Ultra 500 and Core Xeon 500.** Their family pages and the hub family table don't list 2DKR (Ultra: "Up to ×1 Arc E1080 · LPiGPU (Arc Druid)"; Xeon: "Up to 4× Arc E1080 · LPiGPU (Arc Druid)"). Other pages imply they have it:
+  - every generated SKU page, Ultra and Xeon included, carries the 2DKR block;
+  - Thread Director says "Every SKU — including the biggest Xeon 9 — can live here … 2D Kanvas owns the display path";
+  - the 2DKR page and Elementalist page describe 2DKR alongside Elementalist, which only Ultra and Xeon carry.
+
+  Do Core Ultra 500 and Core Xeon 500 carry 2DKR?
+- **F2. Core i500 F-suffix.** The hub says "F-suffix: no GPU at all". The F SKU page (I3-536F) carries the 2DKR block. Does an F part carry 2DKR?
+- **F3. Node on LP-Island families.** The LPNPU page says the LPNPU runs "on the same LP Island as the LPE cores and 2DKR tile". The hub, the 2DKR page and every SKU page put 2DKR on Intel 14A-E. Which one holds?
+- **F4. Atom "2DKanvas frame-level routing".** This phrase appears only on the Atom 500 family page, and V1 doesn't define it. Thread Director's "GPU path swap (Druid ↔ 2D Kanvas)" may be what it means. What does it mean?
+
+---
+
+## Earlier questions (REJECTED with all V2 proposals, Dec 18; kept for the record)
 
 > **Dec 18:** every question below except Q5 (node) now has a proposed default in V2-REPORT.md §8, so work continues. Q5 and the V1 wording items are on the morning list (V2-REPORT.md §9).
 Each has a recommendation. Only the coordinator brings these to Francis.

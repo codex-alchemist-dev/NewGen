@@ -1,5 +1,8 @@
 # Arc Druid V2: report, revision 2 (Dec 18 2026, after the family audit)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 > Replaces DRUID-V2-REPORT.md, which Francis rejected on Dec 18 because some figures assumed Atom uses ZAM. Every family assumption below is checked against the V1 SKU pages (round-18-family-audit.md).
 
 **Status: every item is proposed.** Francis decides. Where a question was open and was not a node decision, this report takes the best default and marks it *default (proposed)*. Those defaults are listed for Francis in §9, and none of them stopped work. There is no page plan here. The visual version is the slide deck linked from README.md.

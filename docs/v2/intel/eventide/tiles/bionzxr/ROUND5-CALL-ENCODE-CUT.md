@@ -1,3 +1,5 @@
+**REJECTED (Francis, Dec 18): every unapproved V2 proposal is rejected pending a verbatim V1 audit. See `V1-AUDIT.md`. Decisions Francis picked himself still stand.**
+
 # BionzXR round 5: cutting the 1080p30 call encode line (PROPOSED)
 
 Status: **Proposed, awaiting Francis.** Arithmetic: `../ipu/round5_calc.py`.

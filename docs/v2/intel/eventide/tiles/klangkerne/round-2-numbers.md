@@ -1,5 +1,8 @@
 # Klangkerne V2 round 2: numbers for K10, K4, K3, power and latency
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: **Proposed, awaiting Francis.** All figures are this thread's estimates for the coordinator's physics check unless a source is named. Nothing here is decided.
 
 ## 1. K10 output stage at 200 mW into 32 Ω

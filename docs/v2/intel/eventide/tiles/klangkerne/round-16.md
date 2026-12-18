@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 16 (Dec 18 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: everything here is **Proposed**. Nothing is kept until Francis decides. Figures are estimates unless a source is named.
 This round answers three review challenges relayed by the coordinator (Dec 18): Bluetooth earbuds, the 135.6 dB figure in the deck, and the headset-side power of a 32 kHz IMU.
 

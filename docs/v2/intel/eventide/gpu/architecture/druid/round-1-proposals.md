@@ -1,5 +1,8 @@
 # Druid V2 round 1: proposals (awaiting coordinator check, then Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 Status of every item: **Proposed, awaiting Francis.** D7 withdrawn; D8 is V1 behaviour; D10 and GPU Blink added Dec 17. Nothing here is decided.
 Each item names the V1 line it builds on (v1-framing.md), its precedent, its cost, and what must come true. Items run from the most grounded to the boldest.
 

@@ -1,5 +1,8 @@
 # Klangkerne + SoRT joint power table (Dec 17 2026; SoRT rows confirmed by Sonoral)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: **every figure is Proposed**, and these are estimates. Klangkerne rows come from Klangkerne rounds 2–13. SoRT rows come from Sonoral `audio/FIGURES.md` (PRs 597, 627) and SoRT round 4 (PRs 612, 622). **Sonoral confirmed them (Dec 17, 21:58 UTC)** and corrected the reference-scene figure to 4.6 mW with T7 / 7.1 mW without. Scope: Core 500, one SoRT die, the V1 reference scene (64 sources, one listener) unless a row says otherwise.
 
 V1 splits the tile into four power domains ("mixer/DSP · TE+DU · BDU+IRA · Hallraum"), and the V1 tile page gives figures per domain (from the gating demo): D1 82 / 22, D2 238 / 0, D3 54 / 0, D4 38 / 9 mW (full / raw). These add to 412 and 31 mW. The table keeps V1's four domains.

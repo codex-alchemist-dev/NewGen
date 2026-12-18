@@ -1,5 +1,7 @@
 # Kache Kore idle retention (round 3, PROPOSED)
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC).** Every proposal in this file is rejected. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
+
 Status: PROPOSED, Dec 17 2026. The coordinator accepted the HWTD ladder in round 1. Round 3 (`kache_round3.py`) adds the variation sigma the 0.30 V hold needs (§2a) and lays the ladder out at 40 °C and 85 °C (§5). Every figure here is still proposed. Kache Kore V2 owns Kache retention (idle ledger open item 7). Docs only, product voice, no page plan. `kache_retention.py` and `kache_round3.py` print every number here.
 
 Round 2 makes two changes:

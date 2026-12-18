@@ -1,3 +1,5 @@
+REJECTED pitch (Francis, Dec 18): combined-thread report, superseded by the per-tile V2 report.
+
 # IPU 8.2 · V2 report
 
 Status: **complete V2 report, PROPOSED throughout.** Questions that are not node decisions are settled with a default, marked "default (proposed)", and listed for Francis's morning review. The IPU's move to 06E is Francis's (Dec 15). Working rounds: `README.md` (rounds 1–2), `CAMERA-TX-LEDGER.md`, `ROUND3-ISP-AI-HDR.md`, `LATENCY-CAMERA-TO-DISPLAY.md`, `ROUND5-XR-PASSTHROUGH.md`, `ROUND8-CALL-PATH-30MW.md`, `round5_calc.py`, `round8_calc.py`.

@@ -1,3 +1,5 @@
+REJECTED pitch (Francis, Dec 18): combined-thread report, superseded by the per-tile V2 report.
+
 # QuickSync BionzXR · V2 report
 
 Status: **complete V2 report, PROPOSED throughout.** Everything here is a proposal until Francis rules. Questions that are not node decisions are settled with a default, marked "default (proposed)", and listed for his morning review. Working rounds and arithmetic: `README.md` (round 1), `ROUND3-QUALITY-PER-BIT.md`, `ROUND5-CALL-ENCODE-CUT.md`, `../ipu/ROUND5-XR-PASSTHROUGH.md`, `../ipu/ROUND8-CALL-PATH-30MW.md`.

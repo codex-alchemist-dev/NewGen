@@ -18,7 +18,7 @@ There is no standalone 04A page on `main`. The node is described only through th
 |---|---|---|
 | "GaN-Si gate material with 3x thermal conductivity" | No GaN or GaN-Si gate stack is in production. Gate stacks are high-k dielectric plus metal gate (HfO2 / TiN / W class). GaN's bulk thermal conductivity (~130 W/m·K) is below silicon's (~150 W/m·K), so "3x" is not a material property. | Remove. Replace with a real thermal lever (see G2: backside diamond spreader), marked speculative. |
 | "0.4nm-class" | Angstrom naming is a marketing label. imec's roadmap ends at A3 (0.3 nm class) in 2038. Nothing public reaches 0.4 nm. | Keep as NewGen's name for the node, with a note that it sits beyond the published roadmap. |
-| "Voltage floor 0.35 V" | SRAM minimum voltage (Vmin) usually sets the floor, not logic. This number needs an SRAM Vmin argument, which the page does not give. | Keep, but tie it to the SRAM strategy in G3. |
+| "Voltage floor 0.35 V" | SRAM minimum voltage (Vmin) usually sets the floor, not logic. This number needs an SRAM Vmin argument, which the page does not give. | Superseded by the 0.25 V floor (Francis, Dec 16), tied to the SRAM strategy in G3. |
 | PowerVia 2.0 | Intel's backside power is PowerVia. It shipped on 18A (Panther Lake, 2026). "2.0" is a NewGen name. | Keep as NewGen's name, with the grounded precedent stated. |
 
 ## 2. Grounded precedent (checked this round)
@@ -79,7 +79,7 @@ Labels: **G** = grounded (precedent exists, risk is only scale or cost). **S** =
 - Must come true: a low-temperature (below ~400 °C, BEOL-safe) diamond deposition or transfer at wafer scale, with thermal conductivity well above silicon's ~150 W/m·K. Not established.
 - Effect: lower peak temperature on the compute tile (the Unleashed hotspot is the CPU block, ~111–127 °C in the floorplan model).
 
-**G3. SRAM Vmin attack to hold the 0.35 V floor.** Keep the logic floor by making SRAM work at low voltage: redundancy, assist circuits, and a bit-cell that tolerates low Vmin.
+**G3. SRAM Vmin attack to hold the 0.25 V floor (Francis, Dec 16; V1 said 0.35 V).** Keep the logic floor by making SRAM work at low voltage: redundancy, assist circuits, and a bit-cell that tolerates low Vmin.
 - Precedent: SRAM assist and redundancy are standard in production at sub-0.5 V. Vmin is the known limit.
 - Must come true: SRAM Vmin ≤ 0.35 V at the stacked cache size (G1 helps, since smaller arrays per tier have lower Vmin).
 - Effect: keeps the energy path toward 0.08–0.15.

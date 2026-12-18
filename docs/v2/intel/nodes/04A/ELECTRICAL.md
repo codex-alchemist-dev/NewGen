@@ -171,9 +171,11 @@ Francis's card pick (Dec 16 2026, 21:06 PH, post-lock addition), applied to 04A 
 
 **Open.** Ripple of 2 mV peak is a budget, not yet measured. Settling time of the regulator at 1–2 mV steps, retune settling for 1 MHz steps (a fractional-N retune changes the divider without a full relock), and the 10 mA budget's accuracy under the ageing monitors: none are measured.
 
-### Proposed: transition ordering, V/f slope, droop handling (coordinator, pending Francis)
+### REJECTED (Dec 18): transition ordering, V/f slope, droop handling (coordinator)
 
-Status: **proposed, not decided.** Pending Francis's go-ahead.
+**REJECTED by Francis (Dec 18 2026): all V2 proposals he did not decide himself are rejected. Kept for the record only; not part of 04A.**
+
+Status: **rejected (Francis, Dec 18).**
 
 1. **Transition ordering.** Going up, voltage leads frequency by the regulator settling time plus a guard band. Going down, frequency drops first, then voltage follows.
 2. **V/f slope.** About 10 MHz per mV at both the 04A top (6 GHz, 0.5 V) and near the 06E floor (2 GHz, 0.30 V). Computed from the alpha-power model, df/dV = f·(α/(V − Vt) − 1/V), with α = 1.3 and Vt = 0.15 V: 10.3 MHz/mV for 04A and 10.7 MHz/mV for 06E. The 06E figure depends on Vt. At Vt = 0.20 V it rises to 19 MHz/mV, so the 06E Vt needs checking. At this slope, 1 MHz clock steps interpolate about 10× finer than the 1–2 mV voltage steps.
@@ -182,9 +184,11 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Open (proposed items).** Regulator slew rate (dV/dt), settling time, V-lead time, and droop detector response. None is measured.
 
-### Proposed: current resolution, droop budget, slew and settling (coordinator, pending Francis)
+### REJECTED (Dec 18): current resolution, droop budget, slew and settling (coordinator)
 
-Status: **proposed, not decided.** Pending Francis's go-ahead.
+**REJECTED by Francis (Dec 18 2026): all V2 proposals he did not decide himself are rejected. Kept for the record only; not part of 04A.**
+
+Status: **rejected (Francis, Dec 18).**
 
 1. **Current resolution.** The 1 µA step applies to gated and retention islands that draw milliamps or less, which get a separate low-range current sense. On active rails, regulator telemetry resolves about 1/1000 of full scale, roughly 10–60 mA. That matches the 10 mA slices.
 2. **Target impedance.** For a 30 A load step against the 2 mV steady-state ripple: Z = 2 mV ÷ 30 A ≈ 67 µΩ (computed).
@@ -197,7 +201,7 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Consistency check (computed, flagged).** Items 3 and 5 do not agree. A 5 mV/ns regulator delivers almost no correction in its first nanosecond, so the 1 ns reaction assumed in item 3 is not what the slew figure allows. Taking the regulator as silent for 20 ns to settling, a 30 A step on 5 µF of on-die capacitance droops about 120 mV, and on 15 µF about 40 mV. Neither meets the 2 mV steady-state figure unaided. Planned HWTD ramps avoid the step. The unplanned case relies on the 15–20 mV detector budget, which the figures above do not yet support. This needs resolving before the droop budget is treated as closed.
 
-**Resolved as proposed (pending Francis), coordinator ruling (Dec 17):**
+**Coordinator ruling (Dec 17), rejected with the proposal (Dec 18):**
 
 1. **Unplanned steps.** HWTD issues every island wake, so a full 30 A step is always planned. Unplanned steps are bursts inside a running core, about 10 A or less within a few ns. On-die deep-trench capacitance is sized at about 5 µF per core. Adaptive clock stretch absorbs droop up to about 10% of V (roughly 25–50 mV at 0.25–0.5 V). Arithmetic (computed): 10 A over 20 ns into 5 µF gives about 40 mV, inside the stretch budget. The 2 mV figure stays as steady-state ripple only.
 2. **Two impedances, two budgets.** Ripple target 2 mV / 30 A ≈ 67 µΩ (steady state). Droop budget 20 mV / 30 A ≈ 0.67 mΩ (transient). Both are correct for different budgets.
@@ -205,9 +209,11 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Flagged after the ruling (computed).** The 60 A peak is covered only because it is planned. If the same 60 A arrived unplanned inside a running core, 60 A over 20 ns into 5 µF gives about 240 mV, far beyond the 25–50 mV stretch budget. The planned-ramp argument therefore depends on every peak being a scheduled wake. This needs confirming before the 60 A peak is treated as closed.
 
-### Proposed: unplanned droop at or below 5 mV (coordinator, pending Francis)
+### REJECTED (Dec 18): unplanned droop at or below 5 mV (coordinator)
 
-Status: **proposed, not decided.** Pending Francis's go-ahead. This supersedes the 25–50 mV unplanned-droop goal above as the target. Clock stretch stays as the backstop.
+**REJECTED by Francis (Dec 18 2026): all V2 proposals he did not decide himself are rejected. Kept for the record only; not part of 04A.**
+
+Status: **rejected (Francis, Dec 18).** This supersedes the 25–50 mV unplanned-droop goal above as the target. Clock stretch stays as the backstop.
 
 **Two different slews.** The setpoint slew (5 mV/ns) is how fast the target voltage moves. Load-current response is how fast the per-island regulator, a digital or hybrid LDO-class stage fed from the 1.4 V rail, can supply extra current at a fixed setpoint. The second can be about 1 ns (coordinator-cited precedent: on-die LDOs with sub-ns transient response; not read here).
 
@@ -224,9 +230,11 @@ Supplied by three layers:
 
 **Open.** Load-response time of the per-island stage (about 1 ns) is not measured. The predictive stretch depends on HWTD predicting instruction-mix changes ahead of time, which is not yet shown. The on-package capacitor value per island is not sized.
 
-### Proposed: di/dt limiter per core (coordinator, pending Francis)
+### REJECTED (Dec 18): di/dt limiter per core (coordinator)
 
-Status: **proposed, not decided.** Pending Francis's go-ahead.
+**REJECTED by Francis (Dec 18 2026): all V2 proposals he did not decide himself are rejected. Kept for the record only; not part of 04A.**
+
+Status: **rejected (Francis, Dec 18).**
 
 - **Mechanism.** Each core has a hardware di/dt limiter that caps current rise at about 10 A per 20 ns (0.5 A/ns, computed).
 - **Release.** HWTD can lift the cap when it has pre-announced the step and the regulator ramp has already started.
@@ -236,7 +244,7 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 Every Lunar Eclipse wake and every input-driven path is pre-announced by HWTD, so the limiter never fires on them. It only catches rogue bursts. (Design claim, coordinator, Dec 17; the word "every" depends on HWTD pre-announcing all such paths, which is not yet shown.)
 
-**Closed as proposed (coordinator ruling, Dec 17).** The slope limit alone closes the electrical case, so no level cap is needed.
+**Coordinator ruling (Dec 17), rejected with the proposal (Dec 18).** The slope limit alone closes the electrical case, so no level cap is needed.
 
 - At a 0.5 A/ns ramp, the per-island regulator, which responds in about 1 ns, tracks the load continuously. Droop is then set by the slope, not the level: ΔI·t / C = 0.5 A × 1 ns / 2 µF ≈ 0.25 mV (computed), inside the 5 mV target.
 - An unplanned 60 A is reachable only as a ramp of at least 120 ns (60 A ÷ 0.5 A/ns, computed), which the regulator tracks.
@@ -244,9 +252,11 @@ Every Lunar Eclipse wake and every input-driven path is pre-announced by HWTD, s
 
 **Dependency (open, unmeasured).** The result assumes the per-island regulator responds in about 1 ns. That is not measured here, and the 0.25 mV figure falls apart if its response is much slower.
 
-### Proposed: whole-rail decoupling capacitance per power domain (Thread Director query, Dec 17, pending Francis)
+### REJECTED (Dec 18): whole-rail decoupling capacitance per power domain (Thread Director query, Dec 17)
 
-Status: **proposed, not decided.** Pending Francis's go-ahead.
+**REJECTED by Francis (Dec 18 2026): all V2 proposals he did not decide himself are rejected. Kept for the record only; not part of 04A.**
+
+Status: **rejected (Francis, Dec 18).**
 
 | Item | Value | Tag | Basis |
 |---|---|---|---|
@@ -259,7 +269,9 @@ Status: **proposed, not decided.** Pending Francis's go-ahead.
 
 **Resolved (coordinator, Dec 17).** The 5 µF per core figure was unsupported and is dropped. The trench pool of 1.5–4 µF per core is used, which covers the 2 µF requirement.
 
-## Proposed: power-gate loop inductance per domain (Thread Director query, pending Francis)
+## REJECTED (Dec 18): power-gate loop inductance per domain (Thread Director query)
+
+**REJECTED by Francis (Dec 18 2026): all V2 proposals he did not decide himself are rejected. Kept for the record only; not part of 04A.**
 
 Asked by the Thread Director design (staged gate fingers): a fault cut keeps the rail within 5 mV only if the loop inductance per power domain is at most 33 pH. Computed from the backside-rail geometry on this sheet (script: `electrical-loopL.py`).
 
@@ -274,7 +286,9 @@ Asked by the Thread Director design (staged gate fingers): a fault cut keeps the
 
 Open: rail pitch, pillar pitch and height are assumptions; the regulator ~1 ns response (open item above) still governs anything slower than the local capacitance can hold.
 
-### Proposed: island power-switch open time (Thread Director query, pending Francis)
+### REJECTED (Dec 18): island power-switch open time (Thread Director query)
+
+**REJECTED by Francis (Dec 18 2026): all V2 proposals he did not decide himself are rejected. Kept for the record only; not part of 04A.**
 
 Open time means the time from the gate command until rail-side island current is near zero. **Estimate: about 0.1 to 0.3 ns.** The switch is not the limit. The limit is the 5 mV bound on L·di/dt, which sets the minimum staged-finger ramp: L·I / 5 mV = 2.4 ns at 0.4 pH, or 0.18 ns at 0.03 pH, for a 30 A island.
 

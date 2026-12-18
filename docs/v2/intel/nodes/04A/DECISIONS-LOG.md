@@ -124,3 +124,5 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 - (Dec 17 2026) Added MORNING-SUMMARY.md (decided / proposed-pending-Francis / open-data), coordinator suggestion.
 
 - (Dec 18 2026) V1 audit after Francis reopened the nodes: V1-AUDIT.md (every V1 04A line verbatim with page and V2 status), roster items 42-50 carry missing V1 technologies; 8 conflicts listed for Francis. Not merged.
+
+- (Dec 18 2026) ELECTRICAL.md and SECURITY.md proposals marked REJECTED (Francis, Dec 18), kept for the record; README G3 now 0.25 V floor; roster count fixed to fifty.

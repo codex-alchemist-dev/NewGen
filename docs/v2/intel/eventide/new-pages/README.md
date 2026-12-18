@@ -53,6 +53,7 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 16. **PRs 676 and 681 merged:** the "PR merges" conditions are dropped from rows 4 and 8 and from the pitches.
 17. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 18. **Hub round 4h (coordinator, PR 704):** row 4 and the efficiency pitch now show 112 / 109 / 88 h (16 in, 70 Wh) and 190 / 178 / 142 h (14 in, 99 Wh), chip power 57 / 143 / 131 mW, and 2.3–5.0× a flagship phone. E4 drops the 2.5–46 mW static-page sum for the families thread's single deep-idle figure, 4.6–13.7 mW at 40 °C. The MFX M2 hours are marked not yet re-run. Row 4's conditions now lead with the panel figures, the 90% conversion path and the board lines.
+19. **Hub rounds 4i–4j (coordinator, PR 714):** row 4 and the efficiency pitch now show 111 / 106 / 87 h (16 in, 70 Wh) and 191 / 174 / 143 h (14 in, 99 Wh), with the panel lines tied to Display round 10's own rows and a brightness range (178 / 112 / 71 h at 100 / 200 / 350 nits). Deep idle with ZAM M1 (Francis): 4.6–13.0 mW at 40 °C, 4.7–13.8 mW at 85 °C. Rows 4, 6 and 8 are flagged: their media or NPU figures are pending the new per-tile reports, because Francis rejected the combined media and NPU reports.
 
 ## Round 3 changes
 

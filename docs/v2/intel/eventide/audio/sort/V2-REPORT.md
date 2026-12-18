@@ -25,7 +25,7 @@ Sources inside this folder:
 | Atom, worst of five scenes | ~60× | **~135×** at 5 pJ/bit (155× at 3.75, 89× at 10) |
 | Atom whole-die power, V1 reference scene | 10.9 mW (Sonoral model priced the misses as ZAM) | **~4.1 mW** (3.9–4.9); Kache tiers ~3.8 mW |
 | Atom paths per block | ~370k per die (energy cap) | **~660k per die** (lane cap); ~1.3 M per package at the SKU generator's 2 dies |
-| LPDDR6X latency | not addressed | **A3**: 2 rays in flight per lane hide up to 200 ns |
+| LPDDR6X latency | not addressed | **A3**: 4 rays in flight per lane keep ≥99% utilisation at 200 ns with bursts (round 11; 2 rays drop to 85–94%) |
 
 **Hardware moved in from the Sonoral docs.** Pipeline spec, stage budgets, tier tables, per-tier power, dispatch, X9 merge, the itemised reference-scene power, Horizon Tail hardware and the T7/T8 bake timings now live in this folder ([pipeline-and-power.md](pipeline-and-power.md), [horizon-and-bake.md](horizon-and-bake.md), `tools/pipeline_model.py`, `tools/bake/`). The Sonoral files cite them.
 
@@ -201,7 +201,9 @@ Refit cost (round 7–8): ≤0.56 ms per block for 12k mover triangles on one SB
 |---|---|---|---|
 | A1 | **Neighbourhood-Bounded Traversal**: child boxes outside the resident zone set are never opened; a ray leaving the set ends at the Horizon Tail portal. Same 15-zone set on every tier; N = 4 as a low-power HWTD option | Atom worst of five 68× → **135×** (N = 4: 243×) at 5 pJ/bit; LPDDR6X share 0.06–0.59% of fetches | proposed (default on Atom) |
 | A2 | S5 is Atom's store (no separate 1 MB store) | 4 MB beats 1 MB at every energy (round 9 §3) | proposed |
-| A3 | 2 rays in flight per lane (Little's law) | hides up to 200 ns of LPDDR6X latency; ~2.3 KB per die | proposed |
+| A3 | 4 rays in flight per lane (rev 3.2; was 2) | ≥99% lane utilisation at 200 ns loaded latency with bursts; ~6.9 KB per die | proposed |
+| A5 | Fit-to-S5 resident set: size the neighbourhood in bytes, not zones | 3× urban: 70× → 216× at 5 pJ/bit | proposed |
+| C1/C2 | Zone-banked custom material slots; bake-time folding past 32 per neighbourhood | ~0.1 µJ per zone crossing | proposed |
 | A4 | Zone refill prefetch from X25 hints and listener velocity | ~5 µJ per crossing at 5 pJ/bit; 50–100 µW at 10 crossings/s | proposed |
 
 ### 6.6 Parked (shift the tile's point; Francis's rule)
@@ -269,7 +271,7 @@ Headphone drive (up to 200 mW at 32 Ω) is stated separately. **Typical game (de
 3. **Strict T3:** default config I's T3. Strict is a listener.h opt-in that costs 13–16% of gain.
 4. **Atom tier ×2 or ×1:** default V1's ×2.
 10. **Material LUT layout:** Francis chose 8 KB; default layout 128 materials × 16 bands × (α, τ, scattering), 32 title-custom slots (round 10).
-9. **Atom memory (rev 3):** default A1 with the die's own S5 and N = 15 (~135× at 5 pJ/bit); N = 4 as a low-power option (243×).
+9. **Atom memory (rev 3.2):** default A1 with the die's own S5 and N = 15 (~135× at 5 pJ/bit, measured LPDDR5X; ~155× expected LPDDR6X; 89× floor), inside JND with a baked Horizon Tail onset; A5 sizes the resident set to fit S5 (3× urban 70× → 216×); N = 4 only where the bake's far energy is under ~3%; A3 at 4 rays per lane; custom materials zone-banked past 32 (round 11).
 5. **Headline figures** (the wording is Francis's): ~195× V1 per die, worst of five scenes; ~160× at any source count (with T9; 231–273× best). Atom ~135×.
 7. **T9 compressed treelet nodes:** default yes (new .ablx node format; no V1 rule changes).
 8. **Lanes:** default 36; 48 if T9 is taken.

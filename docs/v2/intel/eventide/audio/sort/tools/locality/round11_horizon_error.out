@@ -1,0 +1,49 @@
+scene        N case                   far E%  T30 %  EDT %  C50 dB  C80 dB 0-80ms dB 80ms+ dB
+rooms       15 truncated, no tail       0.05   -0.5   -0.2    0.01    0.03     -0.00    -0.03
+rooms       15 + Horizon Tail, onset t0   0.05   -0.4   -0.1    0.00    0.01      0.00    -0.01
+rooms       15 + Horizon Tail, onset 2t0   0.05    2.5    0.0   -0.00   -0.00     -0.00     0.00
+rooms        4 truncated, no tail      11.86  -13.5  -27.5    2.96    4.68     -0.38    -5.06
+rooms        4 + Horizon Tail, onset t0  11.86    4.6  -12.8    1.06    1.91      0.09    -1.82
+rooms        4 + Horizon Tail, onset 2t0  11.86   96.0    7.2   -0.23   -1.51     -0.10     1.40
+rooms      full: T30 0.25 s EDT 0.39 s C50 6.53 C80 12.02 dB
+museum      15 truncated, no tail       0.01   -0.3   -0.0    0.00    0.00      0.00    -0.00
+museum      15 + Horizon Tail, onset t0   0.01   -0.1   -0.0    0.00    0.00      0.00    -0.00
+museum      15 + Horizon Tail, onset 2t0   0.01   -0.7   -0.0    0.00    0.00      0.00    -0.00
+museum       4 truncated, no tail       5.86  -29.5  -56.8    4.20    6.23     -0.00    -6.23
+museum       4 + Horizon Tail, onset t0   5.86    6.5   -0.0    0.03    0.41      0.03    -0.38
+museum       4 + Horizon Tail, onset 2t0   5.86   53.0   -0.0    0.00   -0.00     -0.00     0.00
+museum     full: T30 1.20 s EDT 0.27 s C50 9.81 C80 10.80 dB
+urban       15 truncated, no tail       0.02   -5.6   -0.1    0.01    0.01      0.00    -0.01
+urban       15 + Horizon Tail, onset t0   0.02   -3.4   -0.0    0.00    0.00      0.00    -0.00
+urban       15 + Horizon Tail, onset 2t0   0.02   -1.8   -0.0    0.00    0.01      0.00    -0.01
+urban        4 truncated, no tail       0.25  -22.0   -3.0    0.10    0.19      0.00    -0.19
+urban        4 + Horizon Tail, onset t0   0.25  -13.6   -0.0    0.00    0.00      0.00    -0.00
+urban        4 + Horizon Tail, onset 2t0   0.25   12.8   -0.1    0.01    0.01      0.00    -0.01
+urban      full: T30 1.57 s EDT 0.30 s C50 8.98 C80 11.99 dB
+office      15 truncated, no tail       0.55  -20.7   -2.9    0.13    0.30      0.00    -0.30
+office      15 + Horizon Tail, onset t0   0.55  -15.4   -0.1    0.00    0.04      0.00    -0.04
+office      15 + Horizon Tail, onset 2t0   0.55   33.1   -0.0    0.00    0.00      0.00    -0.00
+office       4 truncated, no tail       2.90  -37.0  -13.5    0.77    1.65     -0.01    -1.66
+office       4 + Horizon Tail, onset t0   2.90  -23.5   -4.3    0.09    0.68      0.05    -0.63
+office       4 + Horizon Tail, onset 2t0   2.90   28.0    0.6    0.00   -0.08     -0.01     0.08
+office     full: T30 0.47 s EDT 0.42 s C50 6.61 C80 10.43 dB
+forest T8   15 truncated, no tail       0.06  -14.3   -0.2    0.04    0.07      0.00    -0.07
+forest T8   15 + Horizon Tail, onset t0   0.06   -9.3   -0.0    0.00    0.00      0.00    -0.00
+forest T8   15 + Horizon Tail, onset 2t0   0.06   18.1   -0.0    0.00    0.00      0.00    -0.00
+forest T8    4 truncated, no tail       0.54  -37.6   -3.3    0.33    0.71      0.00    -0.71
+forest T8    4 + Horizon Tail, onset t0   0.54  -14.1   -0.0    0.00    0.02      0.00    -0.01
+forest T8    4 + Horizon Tail, onset 2t0   0.54   61.2   -0.0    0.00    0.00      0.00    -0.00
+forest T8  full: T30 0.76 s EDT 0.19 s C50 10.98 C80 14.26 dB
+JND (ISO 3382-1): T30/EDT 5%, C50/C80 1 dB.
+
+Baked onset ratio k (per scene, fitted at bake on T30), N = 15 and N = 4:
+  rooms      N=15 k=1.10: T30  -0.0%  EDT  -0.1%  C50 +0.00  C80 +0.01 dB
+  rooms      N= 4 k=1.00: T30  +4.6%  EDT -12.8%  C50 +1.06  C80 +1.91 dB
+  museum     N=15 k=1.05: T30  -0.0%  EDT  -0.0%  C50 +0.00  C80 +0.00 dB
+  museum     N= 4 k=1.00: T30  +6.5%  EDT  -0.0%  C50 +0.03  C80 +0.41 dB
+  urban      N=15 k=1.70: T30  -1.6%  EDT  -0.0%  C50 +0.00  C80 +0.00 dB
+  urban      N= 4 k=1.55: T30  -0.3%  EDT  -0.0%  C50 +0.00  C80 +0.00 dB
+  office     N=15 k=1.45: T30  -0.8%  EDT  -0.0%  C50 +0.00  C80 +0.00 dB
+  office     N= 4 k=1.50: T30  -1.0%  EDT  -1.0%  C50 +0.00  C80 +0.18 dB
+  forest T8  N=15 k=1.45: T30  -0.3%  EDT  -0.0%  C50 +0.00  C80 +0.00 dB
+  forest T8  N= 4 k=1.25: T30  +1.2%  EDT  -0.0%  C50 +0.00  C80 +0.00 dB

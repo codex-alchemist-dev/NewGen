@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 17: family audit after the Dec 18 rejection (Dec 18 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: everything here is **Proposed**. The earlier report and deck were rejected by Francis on Dec 18 (relayed by the coordinator), because V2 pitches assumed Atom SKUs use ZAM. This round audits every family assumption in the Klangkerne notes against the V1 SKU model and SKU pages, and fixes each affected figure.
 
 ---
@@ -59,3 +62,5 @@ Memory access energy: ZAM ≈1.2 pJ/bit (Druid round 3). LPDDR6X on the Atom pac
 ## 4. Rules added
 - Never name a memory or NPU in a Klangkerne figure without saying which families have it. Default wording: "the family's main memory (ZAM, LPDDR6X or DDR6)".
 - Read the SKU model's `hasZam / hasKacheKore / hasHnpu / hasNpu / hasIpu / hasLpIsland` lines before any per-family claim. Note that `hasZam` in the model code returns true for Atom, but the model's own comments and every rendered Atom page say "no ZAM". The pages and comments are V1's stated product, and Francis confirmed it on Dec 18.
+
+**V1 restored (Dec 18, V1 audit):** V1 ray budgets apply (Sonoral and every SKU page): Core 500 ×1 cluster, 6,144 ray-paths per 128-sample block, 64 sources; Atom, Atom Ultra, Core i500 and Core Ultra ×2, 12,288, 128; Xeon ×4, 24,576, 256. The earlier V2 path counts are withdrawn. V1's 8 octave bands apply everywhere ("8-octave-band payload per ray", "64 × 8 bands × 16-bit", ".ablx … eight 8-bit values", `ACX_BANDS_OCTAVE_8`); the 16-band adoption in round 18 is withdrawn.

@@ -1,6 +1,6 @@
 # Display Tile V2: start here (summary for Francis)
 
-**The finished V2 report is a slide deck:** [Eventide Display Tile V2 report](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7). README §3m (round 14) has the review answers and the proposed defaults behind it.
+**The finished V2 report is a slide deck:** [Eventide Display Tile V2 report](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7). README §3m (round 14) has the review answers and the proposed defaults behind it; §3n (round 15) brackets the link energy with published transceivers, cuts 16K@120 bit by bit, and ties the 0 Hz panel into the hub battery ledger.
 
 This page summarises `README.md` (rounds 1–14) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
 

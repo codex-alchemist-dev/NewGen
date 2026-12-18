@@ -1,0 +1,15 @@
+<section id="path0833" class="alt">
+<p class="eyebrow">Round 15 · which path makes 0.833 ms</p>
+<h2>A full-change 16K frame needs 10.62 Tbps for 0.833 ms</h2>
+<table>
+<tr><th>Path</th><th>Capacity</th><th>Makes 0.833 ms when</th><th>Power at 120 fps</th><th>Burst during the scan</th></tr>
+<tr><td><b>PCIe 6.0 ×48, V1 link (default)</b></td><td>3.07 Tbps</td><td>coding ≥ 3.46:1; or 3:1 with ≥ 13% of blocks unchanged. At 3:1 on a full change: 0.960 ms</td><td><b>0.77–1.42 W</b></td><td>7.7–14.2 W</td></tr>
+<tr><td>PCIe 7.0 ×48 (C4 alternative)</td><td>6.14 Tbps</td><td>coding ≥ 1.73:1</td><td>same bits, same energy</td><td>15–28 W</td></tr>
+<tr><td>iDP-Light, 2 fibres (D17)</td><td>28.7 Tbps</td><td>always: raw 96-bit with 1.69× margin</td><td><b>0.85 W</b></td><td>8.5 W</td></tr>
+</table>
+<div class="row" style="margin-top:32px;gap:32px;">
+<div class="card rise" style="flex:1;padding:24px 32px;"><p class="num44 teal">Default</p><p class="body" style="margin-top:8px;">PCIe 6.0 with iDP-Pack and coding. If a frame will not code to 3.46:1, the scan stretches to 0.960 ms at most instead of losing more quality.</p></div>
+<div class="card rise d1" style="flex:1;padding:24px 32px;"><p class="num44 amber">Burst, not average</p><p class="body" style="margin-top:8px;">The link runs flat out for 0.833 ms, about 10% of each 120 Hz frame, then parks. The regulator sees the burst; the battery sees the average.</p></div>
+</div>
+<aside>Power at 120 fps uses the 2.5–4.63 pJ/bit bracket for electrical links (1.23 W at the working 4 pJ) and 0.5 pJ/bit for iDP-Light. PCIe 7.0 doubles the lanes' rate, so the same frame costs the same energy at a similar pJ/bit, but the burst doubles. 0.960 ms is still under a 1,000 Hz frame.</aside>
+</section>

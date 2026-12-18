@@ -1,0 +1,17 @@
+<section id="cuts120">
+<p class="eyebrow">Round 15 · 16K at 120 Hz, every bit cut</p>
+<h2>From 7.86 W of link to 0.62 W, without touching the panel</h2>
+<div style="display:grid;grid-template-columns:620px 1fr;row-gap:22px;align-items:center;">
+<p class="bl">96-bit raw · 1.70 Tbps</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow" style="width:786px;background:#BFC7D1;"></div><p class="bl">7.86 → 4.25 W</p></div>
+<p class="bl">iDP-Pack 60-bit · 1.06 Tbps</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d1" style="width:492px;background:#BFC7D1;"></div><p class="bl">4.92 → 2.65 W</p></div>
+<p class="bl">+ DSC-class 3:1 visually lossless · 0.35 Tbps</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d2" style="width:164px;background:#0E7C8C;"></div><p class="bl">1.64 → 0.88 W</p></div>
+<p class="bl">+ unchanged blocks held in the panel · 0.25 Tbps</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d3" style="width:115px;background:#0E7C8C;"></div><p class="bl"><b>1.15 → 0.62 W</b>, the 16K laptop</p></div>
+<p class="bl">+ foveated scan-out, gaze panels only · 0.04 Tbps</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d4" style="width:18px;background:#B5651D;"></div><p class="bl">0.18 → 0.10 W, VR</p></div>
+</div>
+<p class="body" style="margin-top:24px;">Bars at 4.63 pJ/bit; each label runs from 4.63 to 2.5 pJ/bit. On iDP-Light at 0.5 pJ the same rows read 0.85, 0.53, 0.18, 0.12 and 0.02 W.</p>
+<div class="row" style="margin-top:32px;gap:32px;">
+<div class="card rise" style="flex:1;padding:24px 32px;"><p class="body"><b style="color:#14213D;">Panel frame memory is already there:</b> In-Pixel Hold keeps every row, so a row that did not change is never sent again.</p></div>
+<div class="card rise d1" style="flex:1;padding:24px 32px;"><p class="body"><b style="color:#14213D;">Desktop at 120 Hz</b>, 5% of blocks changing: 0.018 Tbps, 44 mW at 2.5 pJ.</p></div>
+</div>
+<aside>DSC is visually lossless at 3:1 and VDC-M at up to 5:1 (VESA). The 0.7 for held blocks is the round 12 game estimate (static HUD, sky, UI). Foveation needs gaze, so it applies to VR panels; the estimate is 5% of the frame at full resolution, 25% at a quarter and 70% at a sixteenth. A laptop or desktop panel stops at the fourth row.</aside>
+</section>

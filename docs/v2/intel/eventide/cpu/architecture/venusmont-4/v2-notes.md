@@ -27,6 +27,25 @@ Name conflict (V1 uses three forms): subhead "Spammable Performance E-Core"; spe
 - Power: per-core gate, under 1 ns transition, sub-µW idle (V1).
 - Area basis: 9 SPE in the area of one UHP core (about 0.84 mm² per the overnight research, `docs/v2/...` Solar Eclipse basis).
 
+## V1 baseline carried into V2 (verbatim audit, Dec 18; full quotes in V1-AUDIT.md)
+
+Every V1 technology below stays in V2 unless a line names its replacement.
+
+- **Node:** Intel 04A ("0.4nm-class GAA"). Five-class lineup: UHP, DP, SPE on 04A; UHE, LPE on 06E. V1 body text says "GaNSi gate material" (flagged; Francis's call).
+- **Density:** nine SPE in the area of one UHP Solar Eclipse core on the same 04A node; "4-wide decode vs 8-wide, no deep OOO engine, cluster-shared L2 instead of per-core large private L2". A 4-wide decoder is "approximately half the silicon area of an 8-wide decoder".
+- **Core:** 4-wide decode; "streamlined OOO" (rename/ROB), no OOO depth near the DP's 720-entry ROB; branch prediction in fetch; no SMT, no Hyper-Threading.
+- **Clocks:** base 1.8 GHz, max turbo 3.6 GHz. SKU bins: 3.2 GHz (U, V), 3.4 GHz (H), 3.5 GHz (HX), 3.6 GHz (HK, HKX).
+- **ISA (V1):** AVX-512, VNNI2, AVX-VNNI, CET present. AMX, P-SMT, TBM 5.0 absent. V8 HyperBOOST not supported. V2 adds APX and AVX10.2 (Francis). AMX stays out (Francis card).
+- **Vector units:** full-width AVX-512 and VNNI2, V1 "sized identically to those in the DP core". V2: full width kept (Francis); shared one unit per 3 cores (T2; status to check).
+- **Caches (V1):** L0 24 KB per core (V2: removed, Francis); cluster L1 128 KB shared I+D (V2: about 192 KB without L0, estimate); cluster L2 2 MB per 9-SPE cluster; L3 12 MB per tile, 48 MB total (V2: 24 MB per tile, 96 MB on X9); L3 → FOveros 2.0 photonic fabric → Kache Kore 4 GB bLLC, APU-shared, "−70% latency vs DRAM"; bLLC miss → ZAM / DDR6.
+- **Power:** per-core fine gate, under 1 ns transition, sub-µW idle; "288-core population remains viable at mobile TDP through selective activation".
+- **Thread Director:** Class 3 — Parallel Density. The 9-SPE cluster presents as a single scheduling unit. HWTD does "cluster-level scheduling · per-core fine power gate management · tile sleep/wake arbitration". Threads start on UHE (Class 0) and move to the SPE cluster only when throughput-bound. Compile: "DP and SPE fan out across the compile; UHP takes the linker's critical path." Low-power affinity: "UHP/SPE cores idle or low power".
+- **GPU coupling:** MESH/BVH (SBP) Stage 2, leaf-level bbox refit, runs on SPE; falls back to idle LPE (Darkmont) where SPE is absent; "never SPE-exclusive". Results stream to Kache Kore over FOveros 2.0.
+- **Workloads:** scientific simulation, 3D rendering (Blender, V-Ray, Arnold), AI data preprocessing (with VNNI2), parallel compilation ("make -j288"), encoding and "server-class fan-out" (TD page). Scaling chart 8T/32T/64T/128T/288T, labelled illustrative.
+- **Gen-on-gen vs Panther Lake E-core:** core density +320%, MT throughput +280% ("same thermal envelope"), perf/W (parallel) +38%, max thread count +900%+.
+- **Lineup:** Core Xeon 500 288+ (X9 288, X7 144); Core Ultra 500 "limited SPE" (U3 9, U5 18, U7 27, U9 36); Core i500, Core 500, A and P series: none. SPE overclocking ("per-tile granular multiplier unlock") on HK/HKX SKUs.
+- **V1 conflicts to resolve (Francis):** SKU ISA row says "AVX-512 (UHP/DP only)"; Core i500 HK SKUs list SPE overclocking with no SPE; four name forms incl. "Spatial Processing Engine" (TD page). See V1-AUDIT.md §8.
+
 ## Kept (decided items that apply to Venusmont 4)
 
 - 04A current pick (Dec 16), open to change. Francis has not locked it; many rounds of back and forth remain. Node heroes approved (04A: "The world's first process node below half a nanometre.").

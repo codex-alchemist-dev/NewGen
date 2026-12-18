@@ -2,7 +2,7 @@
 
 > **REJECTED pitch (Francis, Dec 18):** the first report deck ([REJECTED pitch: Eventide Display Tile V2 report](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7)) and the per-family claims of rounds 1–15 below. Francis rejected all V2 pitches because many assumed Atom uses ZAM.
 
-**The current report is the audited deck:** [Eventide Display Tile V2 report, audited against V1 SKUs](https://claude.ai/artifact/CvLLN1m6DXmcUiT8h43iz4) (28 slides). README §3o (round 16) has the V1 SKU audit. In short:
+**The current report is the audited deck:** [Eventide Display Tile V2 report, audited against V1 SKUs](https://claude.ai/artifact/CvLLN1m6DXmcUiT8h43iz4) (24 slides, no filler: every slide carries new technology, figures or a decision). README §3o (round 16) has the V1 SKU audit. In short:
 - **Three display tiers in V1 (SKU pages):** tier 1 (Atom, Atom Ultra, Core 500, Core i500, Core Ultra U/V/H): 2 displays, 5,120 × 2,880 @ 240 Hz, PCIe 6.0. Tier 2 (Core Ultra HX, Xeon 7 HX, Xeon 9 598HK): 4 displays, 7,680 × 4,320 @ 480 Hz, PCIe 6.0. Tier 3 (Xeon 9 597HX, 599HKX): 6 displays, 15,360 × 9,600 @ 1,200 Hz, PCIe 7.0.
 - Every 16K / 1,200 Hz / six-display figure below is tier 3 only. The battery-headline laptop is tier 1: 16-inch 4K day 3.51 Wh (0.44 W).
 - Keystroke to photon with instant echo: 0.23 ms (tier 1), 0.16 ms (tier 2), 0.14 ms (tier 3).

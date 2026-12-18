@@ -59,26 +59,12 @@ This page summarises `README.md` (rounds 1–16) and `figures.py`. It was last r
   - D45 Panel Scroll Store (asked for by 2D Kanvas). It cuts scroll link traffic 12×, but the whole display path only 1.55× on the SDR basis, because panel drive is unchanged.
   - Panel drive basis, agreed in round 10: damaged pixels × driven subpixels (3 for SDR, 6 for both layers) × 15 pJ. A 4K SDR full frame costs 373 µJ.
 
-## Decisions waiting for Francis
-1. **C1 width.** 16384 (Display page) or 15360 (X9 SKU, XCD-LED)? Recommendation: 15360 × 9600.
-2. **C2/C3 arithmetic.** V1's "4.7 Tbps" is really 18.12 Tbps. PCIe 6.0 ×16×3 is 3.07 Tbps per direction, not 768 Gbps. These are corrections, so no choice is needed.
-3. **C4 link generation.** PCIe 6.0 (Display, XCD-LED) or 7.0 (X9 SKU, catalog)?
-4. **C5 protocol name.** iDP 1.0, eDP 2.5 or eDP 2.0?
-5. **C6 primaries.** "5-channel" or 6-primary RGBMCY? Recommendation: 6-primary (Puretone).
-6. **C7 96-bit layout.** The stated channels don't add up to 96.
-7. **C8 refresh units.** 1200 Hz frame rate or 250 kHz per-pixel?
-8. **C9 per-eye 8K@1200 VR.** It needs 7.64 Tbps raw: 1.56:1 at 60 bits on PCIe 6.0, or raw on D17 iDP-Light.
-9. **C10 HDMI version.** 2.2 or 2.1 FRL?
-10. **C15 16K@1200 full-motion panel drive (15360 × 9600, 16:10).** On the round 10 basis at 15360 wide it is 8.0 W for SDR (3 writes) and 15.9 W with both layers (6 writes) at 15 pJ, or 27–53 W at 50 pJ. Round 2's 1 pJ per write was optimistic. Round 12 route (coherence, split columns, charge recycling, block skip, HWTD rate pick): typical about 0.6 W, worst case held at 3.0 W. C17: the 86.8 ns line time at 1200 Hz needs split columns (route E). It is a docked load; the battery headline is unaffected.
-11. **C16 250 kHz FRC.** It cannot run continuously (about 330 W). Proposal: FRC off for SDR.
-12. **C17 16K@1200 line time.** 86.8 ns per row; full-height IGZO columns cannot settle in it. Needs route E (dual-ended split columns, 174 ns) or E′ (8 in-panel segments, 694 ns).
-13. **D17 iDP-Light.** Replaces V1's electrical PCIe panel transport with 2 fibres through the hinge. It is the only way to carry 16K@1200 96-bit uncompressed.
-14. **D32 Gamut Fold.** Changes V1's "MCY channels are discarded" on RGB outputs.
-15. **Panel Replay as an Xe-sync tier bar.** External monitors without Panel Replay leave a 0.32 Wh/day PHY floor at 4K144 whatever the compositor; with it plus inline DSC (E5) and Compressed Hold in Kache, the SoC side is 0.077 Wh/day. Recommendation: require Panel Replay for a Certified tier (tier names are Francis's).
-16. **Smaller items:**
-    - C11–C14: which families drive 16K (family pages are silent), the 2D Kanvas 8K60 limit, tile area, and display logic placement.
-    - D28: the 0.10 FIT allocation.
-    - D31: link encryption stays parked.
+## Decided by Francis (Dec 18) — README §3q
+- **C1** 16K = 15360 × 9600. **C4** PCIe 6.0 ×16×3 + iDP-Pack + coding. **D17** iDP-Light added as the 16K option.
+- **C15/C17** split columns: 16K@1200 drive 0.63 W typical, 3.0 W cap. **C11** every family can drive 16K@1200.
+- **Xe-sync** certified monitors must support Panel Replay. **D32 Gamut Fold dropped:** RGB outputs use a native RGB-only mode.
+- **Headline:** "Instant on Every Screen." Sub-line proposed for confirmation: "A still screen stops refreshing: the display engine powers off and the panel holds the image for about 50 microwatts. Touch a key and the first line lights 40 microseconds later."
+- Standing defaults: iDP 1.0, RGBMCY 6 × 16-bit, 1,200 Hz scan / 250 kHz step with FRC off for SDR, HDMI 2.2, C9 coded on PCIe and raw on iDP-Light, D28 0.10 FIT, D31 parked. V2 area now 2.12 mm² (10.5%).
 
 ## What has to come true (panel maker and cross-tile)
 - **Sony/ASUS panel:**

@@ -683,3 +683,16 @@ print("C9 stereo 2x8K@1200: 60-bit 4.78 Tbps needs %.2f:1 on PCIe 6.0 ; raw 96-b
 print("Family facts used: Atom/Atom Ultra LPDDR6X, no Kache Kore, LPNPU only ; Core 500 ZAM, LPNPU + low-power HNPU ;")
 print("  Core i500 DDR6, no NPU, no LP Island ; Core Ultra ZAM (+DDR6), HNPU + LPNPU ; Xeon Kache Kore named. E3 hold copy:")
 print("  Kache Kore where present (1.3 mW at 4K 48 Hz), else main memory (LPDDR6X 15.9 mW).")
+
+# ============================================================
+print("\n=== ROUND 18: Francis's decisions (Dec 18) ===")
+# Decided: C1 15360x9600 ; C4 PCIe 6.0 x16x3 + iDP-Pack + coding ; D17 iDP-Light added as the 16K option ;
+# C15/C17 split columns ; C11 every family can drive 16K@1200 ; Panel Replay required for Xe-sync certification ;
+# D32 Gamut Fold DROPPED (RGB outputs use a native RGB-only mode).
+area18 = dict(area)
+area18.pop("gamut fold LUTs (D32)")
+t18 = sum(area18.values())
+print("V2 additions without D32: %.2f mm2 = %.1f%% of the 20.2 mm2 box" % (t18, t18 / 20.16 * 100))
+ka = 15360 * 9600 * 6 * 15e-12  # both layers, random-data upper bound (as round 2-12)
+print("headline sub-line check: tile 0 W ; panel refresh side 40 uW TCON + %.0f uW keep-alive (<=60 C, every 1,000 s) = %.0f uW ; 85 C (every 180 s) %.0f uW ; wake 40 us Hot / 115 us Deep"
+      % (ka / 1000 * 1e6, 40 + ka / 1000 * 1e6, 40 + ka / 180 * 1e6))

@@ -157,6 +157,34 @@ These are models built on real anchors. None is measured silicon at 06E. The pag
     - Draft cost is 4 × 0.5 GB = 2 GB per pass, a 6% overhead.
     - Single stream: 1,813 × 3.36 ÷ 1.06 ≈ **5,700 tok/s**.
   - **In-Stack Decode plus speculation:** 11,400 × 3.36 ÷ 1.06 ≈ **36,000 tok/s** single stream. This is the extreme case. The deck quotes the batch-1, no-speculation figures.
+- **Bytes per token against bandwidth (review pass 2).** 70B at INT4 reads **~35.3 GB of weights per pass** (70 B params × 0.5 byte, plus scales). Each mode below is GB read per output token × tok/s = bandwidth used.
+
+| Mode | GB read per output token | Bandwidth used | tok/s |
+|---|---|---|---|
+| Through the link, one stream, batch 1 | 35.3 | 64 TB/s (link, full) | 1,813 |
+| Through the link, batch 6 | 35.3 ÷ 6 = 5.9 | 64 TB/s | ~10,900 total (1,813 per stream) |
+| Through the link, speculation, α = 0.8 | (35.3 + 2.0) ÷ 3.36 = 11.1 | 64 TB/s | ~5,700 one stream |
+| Through the link, speculation, α = 0.54 (measured pair) | (35.3 + 2.0) ÷ 2.07 = 18.0 | 64 TB/s | ~3,550 one stream |
+| **In-Stack Decode, batch 1, no speculation** | **35.3** | **~402 TB/s inside the stacks** (power-bound at 290 W; 512 TB/s internal peak) | **~11,400** |
+
+- **11,400 does not rest on speculation or batching.** It is one stream at batch 1. Every byte of every token is read; the reads happen inside the stacks at ~402 TB/s, which never crosses the 64 TB/s link.
+- **Speculation inputs, stated.** Default draft model (proposed): a ~1B-parameter INT4 sibling of the target with the same tokenizer (~0.5 GB), k = 4 tokens per round. Acceptance α = 0.8 is an assumption for a matched draft. The only measured figure in hand is lower: TinyLlama-1.1B drafting for 4-bit Llama-2-7B averages **α = 0.54** across chat, code, reasoning and maths (arXiv 2604.14682, Tables I–II; chat 0.565, maths 0.518). At α = 0.54 a round yields 2.07 tokens, so one stream gets ~3,550 tok/s through the link. The deck shows both.
+
+### 6.6b Hot retention with the current cell: the planning figure (review pass 2)
+While Francis decides the access device, the report uses one planning figure for the **decided silicon-FET 06E-M cell** plus temperature-tracked refresh.
+
+- **Reading taken (default, proposed):** "≥10× JEDEC retention" is read at JEDEC's own rated point. JEDEC's 64 ms refresh window is specified up to 85 °C, so the planning figure is **640 ms at 85 °C**. This is the reading the round 7 idle model already uses (commodity LPDDR5 self-refresh at 85 °C, ÷10).
+- **Is it plausible for the current cell?** The leakage budget for 640 ms at 85 °C is 2.5 fA (8 fF × 0.2 V ÷ 0.64 s). The silicon FET's subthreshold leakage, with a −0.3 V wordline and reverse back bias, is ~0.05 fA: 50× inside the budget. GIDL is the unknown, and the 85–105 °C measurement settles it.
+- **Temperature-tracked refresh (default, proposed):** extend the decided 06E **Heat-Aware Refresh Ladder** (decided for the IGZO Kache tiers) to ZAM. The refresh interval follows the stack's own temperature sensors (HWTD telemetry). Above 85 °C it halves per +10 °C, following the JEDEC practice of doubling refresh above 85 °C. Deep Retention Bins stay on (4× when hot).
+
+| Stack temperature | Refresh window (planning) | X9 idle, planning | X9 idle if the 10× margin is gone when hot |
+|---|---|---|---|
+| ≤45 °C | ≥640 ms (bins 8×) | **7.3 mW** | 7.3 mW |
+| 85 °C | 640 ms | **22.3 mW** | 162 mW |
+| 95 °C | 320 ms | **~38 mW** | ~317 mW |
+| 105 °C (self-heating cap) | 160 ms | **~69 mW** | ~627 mW |
+
+Arithmetic: X9 = 8 × 0.81 mW floor + refresh + 0.35 mW hot scrub; refresh is 15.5 mW at 85 °C and doubles per +10 °C. The right column is the bound if 06E-M falls back to commodity retention when hot (round 7). The ≤45 °C figure is the typical one; an idle chip rarely sits at 85 °C.
 
 ### 6.7 The IGZO Access Cell changes V1, so it stays with Francis
 V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, but it is a node-level change to 06E-M. **It stays proposed for Francis.** The report's baseline figures use the decided 06E-M cell, and the IGZO figures are shown only as the option.

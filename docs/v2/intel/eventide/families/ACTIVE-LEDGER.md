@@ -285,6 +285,10 @@ Francis adopted ZAM M1 (the IGZO access cell). In active use it changes only the
 
 `[this doc · A; active_ledger.py round 4j]`. The hours are those of round 4i to the hour; each gains under 0.1 h. The battery story is set by the panel, not by ZAM. M1's gain is in hot idle: a laptop left asleep in a hot car or bag.
 
+## 2f. V1 SKU-page audit (round 3k, Dec 18)
+
+The battery cases use the Core Ultra U7, which V1 builds on ZAM with an LPNPU (28 TOPS on the SKU page). The audit changes none of its lines. No Atom, Atom Ultra or Core i500 battery case is modelled yet; their DRAM is commodity LPDDR6X (on package for Atom, on the board for i500), which adds about 14–16 mW at room temperature (IDLE-LEDGER round 3k).
+
 ## 3. Open
 
 1. Panel power: Display owns it (PRs 624, 650). The 4K video figure (0.40 W) is in from round 10. Still open: panel power at higher brightness (Display D44 gives 0.74 W at 350 nits for 16" office documents).

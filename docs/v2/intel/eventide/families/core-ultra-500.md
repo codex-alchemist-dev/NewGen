@@ -23,7 +23,7 @@ V1 conflict (round 1): the stat "1× Arc E1080 (X-suffix)" applies to the whole 
 - Diamond CVD carrier under the 04A backside power network (Francis card, Dec 16).
 - Lunar Eclipse and Arctic Wolf (V1: Darkmont) on 06E with micro steps and the Vmin ladder (Francis, Dec 16–17).
 - ZAM on 06E with 06E-M long-retention cells (Francis, Dec 16).
-- HNPU 96–256 TOPS (model) and LPNPU (V1 88; model 20–32, see hub conflict 8).
+- HNPU and LPNPU per the V1 SKU pages: HNPU U3 65, U7 192, U9 173 TOPS; LPNPU U3 20, U5 24, U7 28, U9 32 TOPS (round 3k audit; V1 family text says LPNPU 88).
 - Power: fully dynamic, idles below 1 W (Francis, Dec 16).
 
 ## Figures that roll up
@@ -47,7 +47,7 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
   - U9: E580 / E750 / E770 / E1060 / E1080
 - Laptop GPU compute runs from about 16 TFLOPS FP32 (U3-537V) to about 491 TFLOPS (U9-595HX).
 - HX power (Francis, Dec 16): PBP about 55 W; MTP U3 125 / U5 160 / U7 200 / U9 250 W; peaks 165 / 210 / 265 / 330 W.
-- AI: HNPU up to 256 TOPS INT2 (about 512 with 2:4 sparsity) at 6–8 W. 8B model decode about 665–745 tok/s (W4A8 with speculation), stretch about 2,000 tok/s (NPU-V2-SUMMARY). LPNPU 88 TOPS.
+- AI: HNPU up to 256 TOPS INT2 (about 512 with 2:4 sparsity) at 6–8 W. 8B model decode about 665–745 tok/s (W4A8 with speculation), stretch about 2,000 tok/s (NPU-V2-SUMMARY). LPNPU 20–32 TOPS per the V1 SKU pages.
 - Media: BionzXR 2 / 3 / 4 / 4 cores. Sustained AV2 8K60 about 4.5 W. VRV2 2 ms or less. IPU 64–160 MP.
 - Audio: two SoRT dies, 1.04 M ray paths per block, 758 mW combined peak.
 - Memory: ZAM 64–512 GB (V1 SKU pages) plus optional external RAM. Kache latency 9 ns (V1).

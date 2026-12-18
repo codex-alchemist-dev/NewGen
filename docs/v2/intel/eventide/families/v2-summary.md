@@ -1,3 +1,5 @@
+> **REJECTED pitch (Francis, Dec 18).** Francis rejected the V2 pitches because several assumed Atom parts use ZAM. This summary and the first report deck are kept for history only. The corrected report is [V2-REPORT-R2.md](V2-REPORT-R2.md), after a V1 SKU-page audit (IDLE-LEDGER round 3k).
+
 # Eventide hub and families V2 · Summary for review (rounds 1–4h, Dec 18 2026)
 
 Status: **every item here is Proposed.** Nothing is kept until Francis decides. This file only gathers what rounds 1–4f already contain, with figures and where to find them. It is not a page plan. Each figure's basis and tag (`F` Francis, `C` coordinator, `U` unchecked tile figure, `A` estimate) are in the file named.
@@ -84,15 +86,15 @@ A working default has been taken on every item: see [DEFAULTS.md](DEFAULTS.md). 
 
 | # | Question | Working default |
 |---|---|---|
-| 1 | Atom / Atom Ultra ZAM | absent (hub and family text) |
-| 2 | Core 500 "2 Cores"; Atom Ultra P7 | two core types, 4–9 cores; P7 7 cores |
-| 3 | LPNPU TOPS on Core Ultra | 88 |
+| 1 | Atom / Atom Ultra ZAM | V1 fact: none (LPDDR6X on-package, no Kache) |
+| 2 | Core 500 "2 Cores"; Atom Ultra P7 | two core types, 4–9 cores; P7 10 cores (SKU pages, round 3k) |
+| 3 | LPNPU TOPS on Core Ultra | SKU pages: 20 / 24 / 28 / 32 (round 3k) |
 | 4 | Director cores | 1 / 1 / 1 / 2 / 2 / 4 / 8 (Atom, Atom Ultra, Core 500, i500, Ultra, X7, X9) |
 | 5 | LP Island L3 | 8 MB (V1) |
 | 6 | Core 500 ZAM bandwidth | two stacks, about 10.5 TB/s |
 | 7 | 2D Kanvas cores; Q5 | one core; Q5 yes |
 | 8 | Atom package | smaller tile set |
-| 9 | i500 HX | top Druid and top media configuration |
+| 9 | i500 HX | tier's Druid, as the SKU pages (round 3k) |
 | 10 | i500 SONAR | Killer DSP pre-filter + GNA |
 | 11 | IPU "0.3 W (standby)" | kept as camera-armed standby; cut when closed |
 | 12 | Family names | V1 names |

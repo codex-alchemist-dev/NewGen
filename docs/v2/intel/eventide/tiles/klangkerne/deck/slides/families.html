@@ -3,9 +3,9 @@
 <h2>One tile, five families, different memory</h2>
 <table class="t" style="font-size:26px">
 <tr><th style="width:330px">Family</th><th style="width:300px">Main memory</th><th style="width:150px">Kache</th><th style="width:250px">NPUs</th><th>What changes for Klangkerne</th></tr>
-<tr><td>Core 500</td><td>ZAM</td><td>not stated</td><td>HNPU + LPNPU</td><td>No camera: Sweet Spot Follow and Ear Fit need a USB camera</td></tr>
-<tr><td>Core i500</td><td><b style="color:#F0A53C">DDR6, no ZAM</b></td><td>not stated</td><td><b style="color:#F0A53C">none</b></td><td>Fits on Klang Cores; tails in DDR6 after 8 on-tile zones; no predicted wake</td></tr>
-<tr><td>Core Ultra / Xeon</td><td>ZAM + DDR6</td><td>Xeon: yes</td><td>HNPU + LPNPU</td><td>As written</td></tr>
+<tr><td>Core 500</td><td>ZAM</td><td>yes</td><td>HNPU + LPNPU</td><td>No camera: Sweet Spot Follow and Ear Fit need a USB camera</td></tr>
+<tr><td>Core i500</td><td><b style="color:#F0A53C">DDR6, no ZAM</b></td><td>yes</td><td><b style="color:#F0A53C">none</b></td><td>Fits on Klang Cores; tails in Kache; no predicted wake</td></tr>
+<tr><td>Core Ultra / Xeon</td><td>ZAM + DDR6</td><td>yes</td><td>HNPU + LPNPU</td><td>As written</td></tr>
 <tr><td>Atom / Atom Ultra</td><td><b style="color:#F0A53C">LPDDR6X, no ZAM</b></td><td><b style="color:#F0A53C">none</b></td><td>LPNPU only</td><td>Profiles, IRs and tails from LPDDR6X; first 8 tail zones on-tile; Ear Fit on the LPNPU</td></tr>
 </table>
 <div style="display:flex;gap:28px;margin-top:40px">
@@ -13,6 +13,6 @@
 <div class="card" style="flex:1;padding:24px 32px"><p class="big" style="font-size:44px">≈1.2 mW</p><p class="lbl">Trickle playback holds on Atom phones: the PCM read costs ≈0.01 mW</p></div>
 <div class="card" style="flex:1;padding:24px 32px"><p class="big" style="font-size:44px">3.9–4.1 mW</p><p class="lbl">Horizon Tail at 64 zones × 4 listeners on Atom (3.5 mW on ZAM)</p></div>
 </div>
-<p class="foot"><span>Rounds 17 and 19 · Core i500 tails ≈4.9–5.8 mW at 64 zones × 4 · conflict #20: Atom has no bLLC</span><span>4</span></p>
-<aside>Sources: V1 family pages (Intel/Eventide/Family/*), which win over the generated SKU pages. Atom: "LPDDR6X primary memory — no ZAM, no DDR6", "no Kache Kore". Core i500: "Conventional DDR6 — no Z-Angle Memory", "No NPU". Core 500: "Z-Angle Memory (ZAM)", "No BionzXR media cores". Deep-cut break-even: 0.08 s on ZAM, 0.2–0.3 s on Atom, 0.6–0.8 s on Core i500.</aside>
+<p class="foot"><span>Round 17 · fixes F1–F12 · new V1 conflict #20: .ablx “lives in shared bLLC”, but Atom has no bLLC</span><span>4</span></p>
+<aside>Sources: V1 family pages (Intel/Eventide/Family/*), which win over the generated SKU pages; Kache per the hub and CPU pages and the Kache Kore V2 README (only Atom has none). Atom: "LPDDR6X primary memory — no ZAM, no DDR6", "no Kache Kore". Core i500: "Conventional DDR6 — no Z-Angle Memory", "No NPU". Deep-cut break-even: 0.08 s on ZAM, 0.2–0.3 s on Atom, 0.6–0.8 s on Core i500.</aside>
 </section>

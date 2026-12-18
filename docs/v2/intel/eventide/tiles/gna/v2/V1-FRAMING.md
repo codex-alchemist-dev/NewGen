@@ -1,6 +1,6 @@
 # GNA 5.0 — V1 framing, read in depth (Dec 18 2026)
 
-Every line below is copied verbatim from the V1 site. V2 keeps all of it. Sources: `Intel/Eventide/Tile/GNA/index.html` (tile page), `Intel/Eventide/index.html` (hub), `Intel/Eventide/Technology/ThreadDirector/index.html` (TD page), `Intel/Eventide/assets/tile-catalog.js` (catalogue), `Intel/Eventide/Tile/LPNPU/index.html`, `Intel/Eventide/Tile/Klangkerne/index.html`, SKU pages.
+Every line below is copied verbatim from the V1 site, as reference. Francis leads the reorientation of V2 headlines and wording, so nothing here is assumed to carry over. Sources: `Intel/Eventide/Tile/GNA/index.html` (tile page), `Intel/Eventide/index.html` (hub), `Intel/Eventide/Technology/ThreadDirector/index.html` (TD page), `Intel/Eventide/assets/tile-catalog.js` (catalogue), `Intel/Eventide/Tile/LPNPU/index.html`, `Intel/Eventide/Tile/Klangkerne/index.html`, SKU pages.
 
 ## Tile page: identity
 - Eyebrow: "Audio Intelligence · GNA 5.0 · Intel 14A-E"

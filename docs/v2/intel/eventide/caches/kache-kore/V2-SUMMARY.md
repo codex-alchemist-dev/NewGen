@@ -1,3 +1,5 @@
+> **REJECTED pitch (Francis, Dec 18).** Francis rejected all current V2 pitches because many assumed Atom SKUs use ZAM. This summary is kept as history. The family audit is in `ROUND8-FAMILY-AUDIT.md`, and the new report is `V2-REPORT.md`.
+
 # Kache Kore V2: summary of rounds 1–6
 
 Status: Dec 18 2026, refreshed after round 7. Everything here is PROPOSED unless it is marked decided, and Francis decides. Detail and sources are in `README.md`, `SIZES-PROPOSAL.md`, `RETENTION.md`, `ACTIVE.md` and `ROUND4.md` to `ROUND7.md`. Every number comes from the `kache_*.py` scripts in this folder. The visual report deck is the "Kache Kore V2 report" artifact (https://claude.ai/artifact/Ssyq6HrfZ62PgkjRDzdiCL).

@@ -1,0 +1,17 @@
+<section id="kv" class="alt foot-pad">
+<p class="eyebrow">AI · LLM KV cache in Kache, X9</p>
+<h2>Energy always drops; speed needs bandwidth</h2>
+<p class="body" style="margin:0 0 28px">8B model at 128k, kept XMX5 paged FP4 KV, INT4 weights from ZAM at 42 TB/s. Speed vs keeping all KV in ZAM (5,126 tok/s, 79 mJ/token).</p>
+<div class="rows" style="gap:16px">
+<div class="row"><p class="lab" style="width:420px">10 TB/s · all KV in Kache</p><div class="bar amber" style="width:206px"></div><p class="val">0.47× · −36–46% energy</p></div>
+<div class="row"><p class="lab" style="width:420px">10 TB/s · balanced split</p><div class="bar" style="width:544px"></div><p class="val">1.24× · −14–17%</p></div>
+<div class="row"><p class="lab" style="width:420px">24 TB/s · all KV in Kache</p><div class="bar dim" style="width:492px"></div><p class="val">1.12× · −36–46%</p></div>
+<div class="row"><p class="lab" style="width:420px">24 TB/s · balanced split</p><div class="bar" style="width:689px"></div><p class="val">1.57× · −26–32%</p></div>
+<div class="row"><p class="lab" style="width:420px">48 TB/s · all in Kache = balanced</p><div class="bar" style="width:900px"></div><p class="val">2.05× · −36–46%</p></div>
+</div>
+<div class="cards" style="margin-top:32px">
+<div class="card" style="padding:28px 40px"><p class="big" style="font-size:48px">21.5 TB/s break-even</p><p class="small">Above it, moving all KV is faster and cheaper</p></div>
+<div class="card" style="padding:28px 40px"><p class="big amber" style="font-size:48px">Never slower</p><p class="small">HWTD’s balanced split never loses speed</p></div>
+</div>
+<p class="foot">Reconciles round 4 (energy) with overnight round 18 (0.47×) · ROUND5.md</p>
+</section>

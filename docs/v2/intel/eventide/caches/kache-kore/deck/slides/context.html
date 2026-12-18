@@ -1,0 +1,16 @@
+<section id="context" class="foot-pad">
+<p class="eyebrow">AI · max context and 70B at 48 TB/s</p>
+<h2>488k tokens at FP4, and Druid evicts none</h2>
+<div class="cards">
+<div class="card hi" style="padding:32px 40px"><p class="small">8B, FP4 KV (32 KB per token)</p><p class="big" style="font-size:64px">488k tokens</p><p class="small">16 GB of KV; the fastest split keeps 10.7 GB in Kache at 4,500 tok/s. 244k at FP8.</p></div>
+<div class="card hi" style="padding:32px 40px"><p class="small">70B, FP4 KV (80 KB per token)</p><p class="big amber" style="font-size:64px">1,200 tok/s</p><p class="small">at 128k (1.30×). Up to 195k tokens fit in 16 GB.</p></div>
+</div>
+<table style="margin-top:32px">
+<tr><th>8B at 488k, with this beside it</th><th class="num">KV in Kache</th><th class="num">Speed</th><th class="num">Memory energy</th><th>KV evicted</th></tr>
+<tr><td>Nothing (all KV in ZAM, baseline)</td><td class="num">0 GB</td><td class="num">2,100 tok/s</td><td class="num">194 mJ</td><td>—</td></tr>
+<tr><td><b>Druid load</b></td><td class="num">10.7 GB</td><td class="num"><b>4,500 tok/s</b></td><td class="num">≤121 mJ</td><td><b>None</b></td></tr>
+<tr><td>Elementalist game, 6 GB working set</td><td class="num">7.6 GB</td><td class="num">3,400 tok/s</td><td class="num">≤142 mJ</td><td>3 GB to ZAM</td></tr>
+<tr><td>Elementalist game, 10 GB working set</td><td class="num">3.6 GB</td><td class="num">2,570 tok/s</td><td class="num">≤169 mJ</td><td>7 GB to ZAM</td></tr>
+</table>
+<p class="foot">KV is written through to ZAM, so demotion is a drop with no write-back · game sizes assumed · ROUND6 §4, ROUND7 §3</p>
+</section>

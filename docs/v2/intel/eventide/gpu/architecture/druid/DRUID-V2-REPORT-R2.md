@@ -5,7 +5,7 @@
 **Status: every item is proposed.** Francis decides. Where a question was open and was not a node decision, this report takes the best default and marks it *default (proposed)*. Those defaults are listed for Francis in §9, and none of them stopped work. There is no page plan here. The visual version is the slide deck linked from README.md.
 
 ## 1. Identity (V1, unchanged)
-Arc Druid is Eventide's power-efficient GPU: **Xe4E on Intel 06E, with its own Xe4E instruction set** (Francis, Dec 17). It is to Elementalist what Lunar Eclipse is to Solar Eclipse. V1's words still frame it: "Efficiency, redefined." and "the maximum useful work per milliwatt". V2 is judged on performance per watt and low-power snappiness, and **nothing in V2 adds latency**.
+Arc Druid is Eventide's power-efficient GPU: **Xe4E on Intel 06E, with its own Xe4E instruction set** (Francis, Dec 17). It is to Elementalist what Lunar Eclipse is to Solar Eclipse. Headline and tagline wording is Francis's to set; nothing here proposes it. V2 is judged on performance per watt and low-power snappiness, and **nothing in V2 adds latency**.
 
 **HWTD power-cuts Druid whenever there is no 3D work** (Francis: "no 3d? Only the 2dkr actually needs to run"). V1's "always-on" means always available, not always awake.
 
@@ -146,7 +146,7 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 ## 9. For Francis's morning list (none blocks work)
 1. Lineup names and core counts (Q2): default 20/16/12/8.
 2. Which clock the page leads with (Q3): default 1.68 GHz sustained, 2.4 GHz boost.
-3. The headline: ~4.0× lead, ~3.4× conservative.
+3. Perf-per-watt figure: ~4.0× lead, ~3.4× conservative (figures only; headline wording is his).
 4. The clock-mesh reserve: kept uncounted.
 5. Block Max sideband with Display: Druid agrees.
 6. Frame-generation default: on and latency-neutral via D26, off for latency-sensitive play.

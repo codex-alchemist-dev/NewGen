@@ -26,7 +26,7 @@ S('cover','dark',f'''<p class="eyebrow">Intel · Eventide · Arc Druid · V2 rep
 <div class="stat"><p class="num">7.6 fps/W</p><p class="cap">flat from 0.5 W to ~9 W</p></div>
 <div class="stat"><p class="num">0.4–3.2 µs</p><p class="cap">fully cut to first frame</p></div>
 </div>
-<p class="foot">Every family assumption checked against the V1 SKU pages. Every item is proposed. Francis decides. Dec 18 2026.</p>''','Status: every item proposed; defaults for open non-node questions marked proposed.')
+<p class="foot">All items proposed. Dec 18 2026.</p>''','')
 
 # 3 specs
 rows=[('Xe4E cores / shaders','20 / 5,120','16 / 4,096','12 / 3,072','8 / 2,048'),
@@ -41,7 +41,7 @@ rows=[('Xe4E cores / shaders','20 / 5,120','16 / 4,096','12 / 3,072','8 / 2,048'
 tr=''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)
 S('lineup','light',f'''<h2>Lineup: four dies, cores in sets of four</h2>
 <table class="spec"><tr><th></th><th>D390</th><th>D360</th><th>D330</th><th>D310</th></tr>{tr}</table>
-<p class="note">Default (proposed): generator names; D14 Stacked Islands needs core counts in multiples of 4. API: DirectX 13, Vulkan 1.4, OpenCL 3.1. Own Druid tile on 06E.</p>''','Q2/Q3 defaults; Francis may change names and lead clock.')
+<p class="note">Default (proposed): generator names; D14 Stacked Islands needs core counts in multiples of 4. API: DirectX 13, Vulkan 1.4, OpenCL 3.1. Own Druid tile on 06E.</p>''','')
 
 # families
 famrows=[('Atom 500','D310–D390','LPDDR6X-9800 · 58.8 GB/s','none','no HNPU','≤ ~3 W'),('Atom Ultra 500','D330–D390','LPDDR6X-9800','none','no HNPU','≤ ~3 W'),('Core 500','D310–D390','ZAM · 4,125 GB/s','0.5–3 GB','low-power HNPU','to ~15 W pkg'),('Core i500','D310–D390 (not F)','DDR6-9000 · 216 GB/s','1–4 GB','no NPU','DDR6 cap'),('Core Ultra 500','D310–D390','ZAM + DDR6','2–4 GB','HNPU 256T','3–22 W'),('Core Xeon 500','D390','ZAM + DDR6','3–4 GB','HNPU 256T','3–22 W')]
@@ -244,24 +244,23 @@ S('canvas','dark',f'''<h2>A WebGL canvas inside a 2D Kanvas desktop</h2>
 <p class="lede2">Druid is cut between canvas frames: wake + warm is under 1% of a frame’s energy. D22 vsync pre-wake saves another 2 mW at zero latency.</p>''','')
 
 # 15 decisions
-dec=[('Wide and slow, 20 cores','Dynamic energy falls with V²; Francis favoured it'),('Voltage stacking, not a low-V buck','92.3% vs ~71% delivery'),('Always cut when idle','Francis’s rule; cut beats clock-gated after ~6 µs'),('L2 retained, then parked in Kache','“power cutting stuff like memory is bad”'),('Floor-then-cut below ~9 W','Same energy per op on any core count, shorter frames'),('Frame gen latency-neutral (D26), off for esports','Generation hides in the CPU frame; esports CPU frames are too short'),('Keep a 2 MB L2 slice for ~25 ms (D27)','+0.2 mW buys a 2.6 µs AAA wake (Kache families)'),('Atom keeps all of L2 for ~0.5 s (D29)','No Kache; LPDDR6X refill costs 0.46 mJ'),('Cap Druid on i500 by DDR6 traffic','22 W needs 222 GB/s, more than the 216 GB/s bus'),('No native-60 path-tracing claim','Native is ~17–29 fps')]
+dec=[('Wide and slow, 20 cores','Dynamic energy falls with V²: ×1.855 at 262 mV vs 357 mV'),('Voltage stacking, not a low-V buck','92.3% vs ~71% delivery'),('Always cut when idle','Cut beats clock-gated idle after 3.3–6.4 µs'),('L2 retained, then parked in Kache','Retention ~1–1.7 mW vs a 0.16–0.46 mJ refill'),('Floor-then-cut below ~9 W','Same energy per op on any core count, shorter frames'),('Frame gen latency-neutral (D26), off for esports','Generation hides in the CPU frame; esports CPU frames are too short'),('Keep a 2 MB L2 slice for ~25 ms (D27)','+0.2 mW buys a 2.6 µs AAA wake (Kache families)'),('Atom keeps all of L2 for ~0.5 s (D29)','No Kache; LPDDR6X refill costs 0.46 mJ'),('Cap Druid on i500 by DDR6 traffic','22 W needs 222 GB/s, more than the 216 GB/s bus'),('No native-60 path-tracing claim','Native is ~17–29 fps')]
 tr=''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a,b in dec)
 S('decisions','light',f'''<h2>Decisions and why</h2>
 <table class="spec dec"><tr><th>Decision (proposed)</th><th>Why</th></tr>{tr}</table>''','')
 
 # 16 morning list
-S('morning','accentbg',f'''<h2>For Francis’s morning list</h2>
+S('morning','accentbg',f'''<h2>Open decisions, with proposed defaults</h2>
 <ol class="big">
 <li>Lineup: D390 / D360 / D330 / D310 at 20 / 16 / 12 / 8 cores</li>
 <li>Lead clock: 1.68 GHz sustained, 2.4 GHz kept as boost</li>
-<li>Headline: ~4.0× B390 perf per watt; ~3.4× conservative (now derived)</li>
+<li>Perf per watt vs B390: ~4.0× lead, ~3.4× conservative (derived)</li>
 <li>Clock-mesh reserve stays uncounted</li>
 <li>Block Max sideband with Display: Druid agrees</li>
 <li>Frame gen: on and latency-neutral (D26), off for latency-sensitive play</li>
 <li>i500: DDR6 traffic ≤ ~60% of the bus (22 W with Kache, else 15 W)</li>
 <li>Atom: D29 whole-L2 retention for ~0.5 s</li>
-</ol>
-<p class="small">Each has a default in the docs, so none of them blocks work.</p>''','')
+</ol>''','')
 
 # 17 must come true
 S('mustcome','dark',f'''<h2>What must come true</h2>

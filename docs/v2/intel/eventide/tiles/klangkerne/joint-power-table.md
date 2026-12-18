@@ -34,4 +34,4 @@ HWTD keeps the coincident Klangkerne + SoRT sum under V1's 412 mW. This goes to 
 3. FIGURES.md now carries the Stream profile at ≈0.36 ms wired (0.53 ms with look-ahead). The 0.95 ms blocking row is limited to the default and low-latency profiles (PR 627).
 4. Tiefton at 0.11 mW is noted. Sonoral's sheet has no Tiefton row.
 
-**Family note (round 17, Dec 18):** the Klangkerne and SoRT rows above are for Core 500 (ZAM). The "Atom 9.9 mW (T7)" SoRT figure is Sonoral's and is pending Sonoral's own Atom memory re-audit (Atom has no ZAM and no Kache; LPDDR6X only). Klangkerne's Atom deltas are in round-17.md §3: Trickle unchanged; Horizon Tail ≈3.9–4.1 mW at 64 × 4.
+**Family note (round 17, Dec 18):** the Klangkerne and SoRT rows above are for Core 500 (ZAM). The "Atom 9.9 mW (T7)" SoRT figure is Sonoral's and is pending the SoRT thread's Atom memory re-audit (SoRT now owns all sound-ray-tracing hardware figures; Sonoral is software only) (Atom has no ZAM and no Kache; LPDDR6X only). Klangkerne's Atom deltas are in round-17.md §3: Trickle unchanged; Horizon Tail ≈3.9–4.1 mW at 64 × 4.

@@ -1,0 +1,21 @@
+<section id="sources" class="foot">
+<p class="eyebrow">Sources and method</p>
+<h2>Where the numbers come from</h2>
+<div class="row" style="gap:56px;">
+<div class="col" style="flex:1;">
+<h3>V1, quoted verbatim</h3>
+<p class="body">Display tile page (Unified Display Engine), Thread Director page (refresh to zero), XCD-LED page (15360 × 9600, 10,000 / 21,000 nits, 8,192 zones), I/O tile page (display tunnels), 14A-E sheets.</p>
+<h3 style="margin-top:24px;">Real precedent</h3>
+<p class="body">imec 2T0C IGZO DRAM (&gt; 10³ s retention) · LG 1–120 Hz oxide laptop LCD · Linux i915 eDP ALPM timings · SID 2019 “62-3: A 120Hz 1G1D 8k4k LCD with Oxide TFT” · VESA DSC 3:1, VDC-M 5:1, Panel Replay · Pixtronix shutter recycling · Synopsys PCIe 6.0 L0p.</p>
+</div>
+<div class="col" style="flex:1;">
+<h3>Arithmetic</h3>
+<p class="body">figures.py in docs/v2/intel/eventide/tiles/display on v2-docs. Run python3 -I figures.py; the REPORT section prints every number in this deck.</p>
+<h3 style="margin-top:24px;">Measured here</h3>
+<p class="body">Row coherence 0.042 and 0.122 on two repo Blender renders. 2D Kanvas compression ratios on 14 real pages.</p>
+<h3 style="margin-top:24px;">Estimates</h3>
+<p class="body">Write energy 15 pJ, link 4 pJ/bit, standby powers, areas. Each is marked in the README.</p>
+</div>
+</div>
+<aside>Full detail: README.md (rounds 1–14) and SUMMARY.md in the same folder. Every V2 item is proposed.</aside>
+</section>

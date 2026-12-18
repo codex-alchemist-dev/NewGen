@@ -1,4 +1,4 @@
-# Display Tile V2 (Unified Display Engine), rounds 1–13
+# Display Tile V2 (Unified Display Engine), rounds 1–14
 
 Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.
@@ -859,6 +859,34 @@ Every case is now under 1.3 W even at baseline, except 16K full-screen video on 
 - **E5. Inline DSC.** The DSC encoder takes 2DKR's inline-composed stream slice by slice, so damaged slices are never written to memory and read back. With Compressed Hold (E3) on, each damaged slice is written once, compressed, into the hold copy. That is about 4× fewer bits than an uncompressed write-back, with no read-back.
 - **E3 update: Compressed Hold in Kache.** While an external monitor is attached, the compressed hold copy lives in Kache (8.3 MB at 4K, 33 MB at 8K, small against the 3 GB L4). Re-reads fall from 5 to 0.4 pJ/bit. The 48 Hz static re-read drops from 16 mW to 1.3 mW at 4K (8.3 MB × 8 × 48 × 0.4 pJ) and from 64 mW to 5 mW at 8K. This helps every compositor, Druid included.
 - **2DKR's day figure supports E4.** Without Panel Replay, the always-trained PHY sets a floor of 0.32 Wh per 8-hour day at 4K144, whatever the compositor. With Panel Replay plus inline DSC, 2DKR's SoC-side day is 0.077 Wh. Recommendation for Francis: make Panel Replay a requirement for an Xe-sync Certified tier (XS9).
+
+## 3m. Round 14: the finished V2 report, review answers and proposed defaults (all PROPOSED)
+
+**The report is a slide deck:** "Eventide Display Tile V2 report", https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7 (22 slides). Every number in it is printed by the REPORT section of `figures.py`.
+
+### Review challenges, answered
+- **Exact game scan-out (15360 × 9600 on PCIe 6.0 ×48, 3.072 Tbps).** Steps: plane fence (D40, Quick Scan latch) → present at the next band edge (D34) → plane cores compose each 75-row band, iDP-Pack sends 60 bits → panel writes 128 bands, split columns give 174 ns per row → panel holds the frame (XS1).
+  - 96-bit raw: 14.16 Gbit per frame, 4.608 ms scan, 36.0 µs per band. Raw 96-bit 16K cannot reach 1200 Hz on V1's PCIe 6.0 link (C2/C3).
+  - iDP-Pack 60-bit lossless: 8.85 Gbit, 2.880 ms, 22.5 µs.
+  - iDP-Pack + 3.46:1 coding: 2.56 Gbit, 0.833 ms, 6.51 µs. Coding is lossless first and falls back to visually lossless VRV2 within the DSC 3:1 / VDC-M 5:1 range. On iDP-Light the raw frame also scans in 0.833 ms.
+- **180 s keep-alive (85 °C, Ea 1.0 eV): energy and flicker.** A full rewrite of both layers is 13.3 mJ (6 writes × 15 pJ, random-data upper bound): 74 µW every 180 s, 15 µW with real-image coherence, 13.3 µW at the 1,000 s cap. Only the 100× leakage tail cell reaches 0.5 LSB (0.049% of the code range) in 180 s; a nominal cell drifts about 0.005 LSB. It is one non-periodic step at 0.0056 Hz, the backlight and PWM never change, so it is not flicker. The static refresh side is now 40 µW TCON + 13 µW = 53 µW (supersedes the 41 µW in SUMMARY.md, which used the old 1 pJ basis).
+- **16K@120 game.** Link: PCIe 6.0 iDP-Pack lossless 1.06 Tbps → 4.25 W; with 3.46:1 coding 0.31 Tbps → 1.23 W; iDP-Light raw 96-bit 1.70 Tbps → 0.85 W. Drive 0.063 W typical (0.30 W noise). Compose 2 planes at 5.6 pJ: 0.20 W. Totals 4.51 / 1.49 / 1.11 W. Quick Scan shows the bottom row 7.5 ms sooner than a classic 120 Hz scan.
+- **16K@1200 link and the "0.6 W over 4.8 Tbps = 0.12 pJ/bit" reading.** 0.63 W is panel drive (round 12), not link. 4.78 Tbps is stereo 2 × 8K@1200 at 60 bits (C9), not 16K; 16K@1200 is 10.62 Tbps at 60 bits and 16.99 Tbps at 96 bits. Link power: PCIe 6.0 ×48 coded to fill the link 3.07 Tbps × 4 pJ = 12.3 W (6.1–18.4 W over 2–6 pJ); iDP-Light raw 8.5 W; iDP-Light with VRV2 6:1 1.42 W. Sources: Synopsys, "Successful PCI Express 6.0 Designs at 64GT/s with IP" (L0p saves "several picojoules per bit"); the 2–6 pJ range is an estimate until a published PCIe 6.0 PHY figure is found (on the morning list).
+- **Split-column timing.** Line times: shipped 8K120 oxide 1G1D LCD ("62-3: A 120Hz 1G1D 8k4k LCD with Oxide TFT", SID Symposium 2019) 1.929 µs; 16K@1200 single-ended 0.087 µs; E dual-ended halves 0.174 µs; E′ 8 segments 0.694 µs; 16 segments 1.389 µs.
+
+### Proposed defaults for the non-node V1 conflicts (coordinator: take the best default, mark it proposed, keep going)
+- C1: 15360 × 9600, 16:10. C2/C3: arithmetic corrections (16.99 Tbps at 15360, 18.12 at 16384; PCIe 6.0 ×48 = 3.07 Tbps per direction).
+- C4: PCIe 6.0, with iDP-Pack and lossless-first coding (D27) as the default transport; D17 iDP-Light as an X9-class option.
+- C5: iDP 1.0. C10: HDMI 2.2 (Display page).
+- C6: 6-primary RGBMCY (Puretone). C7: 96 bits = 6 × 16-bit channels; 60 bits panel-native.
+- C8: 1200 Hz is the frame/scan rate; 250 kHz is the panel's per-subpixel modulation step.
+- C9: stereo 2 × 8K@1200 on PCIe 6.0 needs 1.56:1 lossless-first coding; uncompressed only on D17.
+- C11: the 16K path only on X9-599HKX / 597HX. C12: owned by 2D Kanvas. C13: V1's box stands; V2 additions are 2.35 mm² (11.7%). C14: still flagged.
+- C15–C17: covered by the round 12 route (still flagged). C16: FRC off for SDR.
+- D32 Gamut Fold on by default (flagged). D28 0.10 FIT. D31 link encryption parked. Panel Replay proposed as an Xe-sync Certified tier bar (tier names are Francis's).
+
+### Area of all V2 additions (REPORT section)
+Tracker 0.12, replay with ECC 0.58, plane cores 0.80, zone hints 0.05, counters 0.02, sensors 0.02, D32 0.23, D36 0.05, D37 0.06, D38 0.083, twin PLL 0.04, D42 0.15, DSC encoders 0.15: total 2.35 mm² of V1's 4.2 × 4.8 = 20.2 mm² box.
 
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).

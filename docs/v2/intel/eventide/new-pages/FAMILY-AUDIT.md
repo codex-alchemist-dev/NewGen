@@ -1,5 +1,7 @@
 # Family audit of the rejected pitches (Dec 18 2026)
 
+> **ALL PROPOSALS REJECTED (Francis, Dec 18 2026, second ruling).** Every unapproved proposal in this folder is REJECTED. Decisions Francis picked himself (marked KEPT or DECIDED) still stand. No new rounds. The verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md).
+
 Status: **REJECTED pitches, under audit.** Francis rejected all current V2 pitches because many figures assumed Atom SKUs use ZAM. This file checks every family assumption in PITCHES.md and HEADLINES.md against the V1 family and SKU pages (`Intel/Eventide/Family/*` and `Intel/Eventide/SKU/*` on main). The pitches will be rebuilt after the tile threads send corrected figures.
 
 ## 1. What each family has (V1)

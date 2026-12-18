@@ -1,5 +1,8 @@
 # Druid V2 round 14: a WebGL canvas inside a 2D Kanvas desktop (proposed, awaiting Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 Script: `round14/round14.py`, output `round14/results.txt`. This uses the same model as round 13: all 20 cores at the 0.20 V floor (8.85 W), 40 mW of uncore while awake, D15 cut-and-wake 0.5 µJ, shader warm 39 nJ per core (round 3 §5b), and residuals of 3.7 mW (warm) and 1.7 mW (deep) at 85 °C. Assumed: WebGL work per full 1080p frame is 1% of a Cyberpunk Ultra frame, scaled by canvas area. These are estimates.
 
 ## What V1 already does (not new)

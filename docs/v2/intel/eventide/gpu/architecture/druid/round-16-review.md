@@ -1,5 +1,8 @@
 # Druid V2 round 16: answers to the coordinator's review (proposed, awaiting Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 > **Correction (round 18):** Atom has no ZAM. It refills from LPDDR6X. See round-18-family-audit.md §4.
 
 

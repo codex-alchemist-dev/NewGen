@@ -48,7 +48,7 @@ for kind,hz,st in [('full',0,1024),('full',0,2048),('full',0,4096),('nbhd',1,102
 # DU+IRA+BDU 0.11, leakage 1.35, always-on 0.70 mW; 30% clock/control overhead on on-die dynamic only (not on LPDDR I/O).
 print("\nRev 3 default (Atom, 4 MB S5 as store, N=15 neighbourhood), worst of five scenes:")
 sel=[r for r in R if r['kind']=='nbhd' and r['hz']==2 and r['st']==4096]
-for X in [3.75,5,8,10]:
+for X in [3.75,5,8,10,20,35]:  # 20 = plain LPDDR5 SoC (PIM-AI A17 row); 35 = DDR5 (NVIDIA slide via MemExplorer ref 18), DDR6-without-Kache proxy
     w=max(sel,key=lambda r:E(r,X)); e=E(w,X); io=Eio(w,X)
     trav=6144*e/(128/48000)*1e-9; ion=6144*io/(128/48000)*1e-9
     tot=trav+0.23+0.3*(trav-ion+0.23)+1.35+0.70

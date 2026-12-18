@@ -114,6 +114,8 @@ Rev 3 default (Atom, 4 MB S5 as store, N=15 neighbourhood), worst of five scenes
       5 pJ/bit: worst urban, 135x, 0.68 nJ/path; traversal at V1 budget 1.56 mW; whole SoRT ref scene 4.13 mW; energy cap 829k paths/block/die
       8 pJ/bit: worst urban, 103x, 0.89 nJ/path; traversal at V1 budget 2.04 mW; whole SoRT ref scene 4.62 mW; energy cap 632k paths/block/die
      10 pJ/bit: worst urban, 89x, 1.03 nJ/path; traversal at V1 budget 2.37 mW; whole SoRT ref scene 4.94 mW; energy cap 545k paths/block/die
+     20 pJ/bit: worst urban, 53x, 1.73 nJ/path; traversal at V1 budget 3.98 mW; whole SoRT ref scene 6.56 mW; energy cap 324k paths/block/die
+     35 pJ/bit: worst urban, 33x, 2.78 nJ/path; traversal at V1 budget 6.41 mW; whole SoRT ref scene 8.98 mW; energy cap 201k paths/block/die
   lane cap (36 lanes x 0.26 G visits/s, 37.8 visits+leaves/path): 660k paths/block/die
   LPDDR6X latency 100 ns: 55 M fetches/s/die (2.7 GB/s), 5.5 fetches in flight; rays in flight per lane 1.15 -> 42 per die (~2.6 KB state)
   LPDDR6X latency 150 ns: 55 M fetches/s/die (2.7 GB/s), 8.3 fetches in flight; rays in flight per lane 1.23 -> 44 per die (~2.8 KB state)

@@ -2,23 +2,28 @@
 
 **Status: Proposed. Francis decides.** Written Dec 18 2026 after Francis rejected the V2 pitches that assumed Atom uses ZAM. Raw data: [`tools/atom/`](tools/atom/). Tracer: [`tools/locality/trace4.c`](tools/locality/trace4.c) (trace3 plus two switches, below).
 
-## 1. Memory per family (V1 SKU pages, all 107 checked in rev 2 §0)
+## 1. Memory per family (V1 family pages; Francis, Dec 18: where SKU pages conflict, the family page wins)
 
-| Family | Main memory | Kache Kore | Where the acoustic BLAS lives |
+| Family | Main memory (family page) | Kache Kore | Where the acoustic BLAS lives |
 |---|---|---|---|
-| Core 500, Core Ultra 500, Xeon 500 / X9 | ZAM (Ultra and Xeon also DDR6) | yes | bLLC, S5 in front |
-| Core i500 | DDR6, **no ZAM** | yes, 1–4 GB | bLLC, S5 in front |
-| **Atom 500, Atom Ultra 500** | **on-package LPDDR6X only** | **none** | LPDDR6X, S5 in front |
+| Xeon 500 / X9 | ZAM + DDR6 | yes (16 GB) | bLLC, S5 in front |
+| Core Ultra 500 | ZAM + optional DDR6 | yes | bLLC, S5 in front |
+| Core 500 | ZAM, on-package | yes | bLLC, S5 in front |
+| Core i500 | conventional DDR6, **no ZAM** | yes (4–12 GB) | bLLC, S5 in front |
+| **Atom 500** | **LPDDR6X, 8–24 GB** (hub family card); no ZAM, no DDR6 | **none** (family page) | LPDDR6X, S5 in front |
+| **Atom Ultra 500** | **LPDDR6X, 12–28 GB** (hub card; "higher capacity than Atom 500") | **none** (family page) | LPDDR6X, S5 in front |
 
-Nothing in rev 3 depends on ZAM on any family.
+Kache Kore per family follows Francis's Dec 17 card (`caches/kache-kore/SIZES-PROPOSAL.md`: every family 4× its V1 size, non-X9 capped at 12 GB, Atom none) and the hub, which calls it the central cache for all tiles. Nothing in rev 3 depends on ZAM on any family.
+
+**SoRT dies per package** (1 on Core 500, 2 on Atom, Atom Ultra, i500 and Ultra, 4 on Xeon) come only from the SKU generator. No family page gives a count. Every figure below is per die; package totals are marked as SKU-generator counts for Francis to confirm.
 
 ## 2. Energy per LPDDR6X bit: which basis
 
-Two sources disagree by about 2×, because they count different things:
-- **Device read** (DRAM array, core and DRAM-side I/O): LPDDR5X ~5 pJ/bit, LPDDR6 ~3.75 pJ/bit (MemExplorer, arXiv 2604.16007, via the coordinator).
-- **System level** (adds the SoC-side PHY and memory controller): LPDDR5X ~10 pJ/bit (PIM-AI, arXiv 2411.17309, Table 1, counting both interfaces), with LPDDR6 about 20–30% lower (SK hynix; Keysight).
+Both sources re-read Dec 18 (rev 3.1):
+- **MemExplorer** ([arXiv 2604.16007](https://arxiv.org/pdf/2604.16007), Table 1): LPDDR5X, 1 package, **~5 pJ/bit read** (marked as experiment data), ~6.5 write, **~50 ns** I/O latency; LPDDR6 ~3.75 read (computed: "20% to 30% more energy efficient than LPDDR5X"). Its Figure 5 defines e_read as the "end-to-end energy consumed when retrieving data from the memory cells and transferring it to the" compute die. So it is end-to-end, not array-only, though the paper does not split controller and PHY. The same paper cites an NVIDIA slide: LPDDR5X 5 pJ/bit against **DDR5 35 pJ/bit**.
+- **PIM-AI** ([arXiv 2411.17309](https://arxiv.org/html/2411.17309v1), Table 1): phone SoCs on LPDDR5X/LPDDR5T at **10 pJ/bit**, A17 Pro on LPDDR5 at 20. Section 3.2 says these include "both the SoC interface and the corresponding memory-side interface, resulting in a 2x factor". The values cite no source.
 
-SoRT pays both sides, because the PHY and the controller sit on the Eventide package. On-package LPDDR6X (V1: soldered on package) has a much shorter channel than a board-level LPDDR5X, so its system figure sits below the board-level 10. **Basis: 5 pJ/bit**, bracketed by 3.75 (device only) and 10 (board-level system). Every figure below gives the bracket. These sources were relayed and not re-read in this round.
+**Basis: 5 pJ/bit** (MemExplorer's measured LPDDR5X end-to-end figure; LPDDR6X should sit at or below it). The bracket is 3.75 (MemExplorer LPDDR6) to 10 (PIM-AI, phone LPDDR5X with both interfaces doubled). The PIM-AI 20 is plain LPDDR5 and does not apply to LPDDR6X (priced for reference in `tools/atom/atom_rev3.out`: 53×).
 
 ## 3. The finding: Atom already carries 4 MB of S5
 
@@ -64,7 +69,7 @@ What leaves the neighbourhood is not lost: round 5 measured 0.04–6.9% of path 
 
 Whole-die lines use the itemised model ([`tools/pipeline_model.py`](tools/pipeline_model.py), R12b: resolvers 0.12, DU/IRA/BDU 0.11, leakage 1.35, always-on 0.70 mW), with the 30% clock and control overhead applied to on-die energy only, not to LPDDR6X I/O. The rejected rev 2-era figure was 10.9 mW (it priced Atom misses as ZAM). A Kache-tier die with T9 is ~3.8 mW on the same scene, so **Atom is no longer the expensive tier.**
 
-**Throughput.** The 36 lanes cap Atom at **~660k paths per block per die** (37.8 node and leaf visits per path, worst scene), below the 829k energy cap. Per Atom package (2 dies): **~1.3 M paths per block**, against V1's 12,288.
+**Throughput.** The 36 lanes cap Atom at **~660k paths per block per die** (37.8 node and leaf visits per path, worst scene), below the 829k energy cap. Per Atom package at the SKU generator's 2 dies: ~1.3 M paths per block, against V1's 12,288.
 
 ## 6. A3, latency hidden by rays in flight (Little's law)
 
@@ -87,11 +92,14 @@ A zone crossing refills one room's subtree into S5: about 125 KB with T9 nodes (
 ## 8. Tier-Invariant mode (answer to Klangkerne)
 
 - In Tier-Invariant mode **every tier traces the N = 15 neighbourhood** (A1), so Atom and Kache tiers return bit-identical IRs. On Kache tiers this costs only the 0.04–6.9% of path energy that now goes to the Horizon Tail instead of being traced.
-- **The lowest tier is now Core 500** (one die, ~800k paths per block), not Atom (two dies, ~1.3 M). Using the same rule as before: K = 1 up to about half the lowest tier's rate (~400k paths), K = 2 up to 0.77× (~616k). Klangkerne's swap rule (K from the scene record, overrun keeps the old IR) is unchanged.
+- **The rule is now per die**, because die counts per package are SKU-generator figures only. In Tier-Invariant mode every die traces the same N = 15 neighbourhood with the same 36 lanes, so every die is lane-capped at ~660k paths per block. K = 1 up to about half of that (~330k paths per die), K = 2 up to 0.77× (~508k). A package with more dies scales these totals. Klangkerne's swap rule (K from the scene record, overrun keeps the old IR) is unchanged.
 - **Where `.ablx` lives on Atom:** in LPDDR6X, with the resident neighbourhood in each die's S5. V1's "shared bLLC" is wrong for Atom (Klangkerne V1 conflict #20; SoRT v1-conflicts #10).
 
 ## 9. Must come true
 
-- On-package LPDDR6X at ≤10 pJ/bit system level (≤5 for the 135× line).
-- Zone-clipped traversal is honest only if `.ablx` V2 zones carry tight bounds; museum vaults spanning zones raised the N = 4 museum miss rate at 1–2 MB (0.76%), and 4 MB absorbs it.
-- Scenes are synthetic; caches are clock-replacement models; Atom is modelled with 2 L0s (pessimistic against 36).
+- On-package LPDDR6X at ≤10 pJ/bit end to end (≤5 for the 135× line).
+- Francis confirms how many SoRT dies each family has (SKU generator only).
+
+## 10. Open for Francis
+
+- **SoRT dies per family** (SKU generator: 1 on Core 500, 2 on Atom, Atom Ultra, i500 and Ultra, 4 on Xeon; no family page gives a count). Default (proposed): keep them.

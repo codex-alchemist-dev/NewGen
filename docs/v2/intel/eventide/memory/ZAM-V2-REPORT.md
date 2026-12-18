@@ -1,0 +1,203 @@
+# Intel Z-Angle Memory (ZAM): the V2 report
+
+Status: this is the finished V2 report for the ZAM tile. It is a backing doc for the V2 report deck. Everything that goes beyond V1 and the decided V2 facts is **PROPOSED**. Where Francis has not ruled on a question that is not a node decision, the report takes the best default and marks it **default (proposed)**. Node decisions stay on his list.
+
+Deck (the visual V2 report): https://claude.ai/artifact/9dF2wmPsuSAtbWwMs7rYFW
+
+Detail is in rounds 1–11 (`ZAM-V2-ROUND*.md`) and in `ZAM-V2-SUMMARY.md`. Models live in `tools/`.
+
+---
+
+## 1. Identity (V1, kept word for word)
+- "Eventide breaks from convention — the base configuration uses no DDR memory at all."
+- "ZAM is bandwidth-optimised, not latency-optimised — raw access latency is approximately 40% higher than GDDR7."
+- "for AI inference, GPU texture streaming, and large working-set workloads, bandwidth is the bottleneck, not latency."
+- "every byte of ZAM and DDR6 is accessible by every tile".
+- Badges: "5–6 TB/s Total Bandwidth", "Up to 2 TB Unified", "Intel 14A-E Controller", "−75% Power vs GDDR7".
+
+The tile's point is unchanged in V2: one unified, bandwidth-first pool on the package. HWTD schedules it and cuts its power.
+
+## 2. Decided V2 baseline (not re-decided here)
+- **Stacks and bandwidth:** 8 stacks on X9 at ~42 TB/s (5.25 TB/s per stack); 256 GB per stack, 2 TB on X9.
+- **Stack ladder:** X9 8; X7 / U9 6; mid 4; C and low-U 2.
+- **Cells and base die:** cells on Intel 06E-M with ≥10× JEDEC retention (≥640 ms), plus active power-down. 06E base die. 0.4 µm hybrid bonding. FOveros 2.0 at 10 fJ/bit.
+- **Power and energy:** DVFS only; stacks are never gated. 1.2 pJ/bit.
+- **Kept from Elementalist V2:** lossless compression (~1.3×) and logic in the base die.
+- **Controllers:** the third controller is fixed on every SKU. External DRAM is standard OEM RAM.
+- **Reliability and temperature:** 30-year life (3.8 FIT chip-wide; 06E share 1.2). External −55 to 125 °C; Tj ≤ 105 °C under HWTD.
+
+## 3. V2 spec sheet (proposed)
+| Metric | V1 | V2 decided | **V2 report** |
+|---|---|---|---|
+| Energy per moved bit, all-in with TME-MK | ~1.1 pJ/bit | 1.2 (no TME-MK term) | **0.57 rated; 0.158 with the full route** (§6.5) |
+| X9 ZAM power at 42 TB/s | — | ~403 W | **~53 W** at 0.158 pJ/bit |
+| Latency per class (unloaded, at the tile) | "~40% higher than GDDR7" | — | Row hit 31 ns · closed 45 ns · conflict 59 ns. **Near Rows:** 24 / 31 / 38 ns |
+| X9 idle, ≤45 °C | — | 1,288 mW (0.161 W × 8) | **7.3 mW** |
+| X9 idle, 85 °C | — | — | **22.3 mW** (06E-M at 10×) · **6.9 mW** with the IGZO Access Cell (proposed, Francis) |
+| Row-hammer cost | — | "disturb weak" (does not fit a 1T1C cell) | **0%** performance on every workload modelled (§6.3) |
+| 70B INT4 decode on X9, TME-MK on | — | — | **~2,100 tok/s** rated · ~3,540 stretch · ceiling ~11,400 (§6.6) |
+| Encryption | TME-MK, AES-XTS | — | 48 line-rate engines on X9, ~2 ns |
+
+## 4. Technologies (product voice)
+**Energy**
+- **Mini-Row Activation.** A cache-line miss opens only the 128 B it needs, not a 1 KB page.
+- **Z-Path Banks.** Every bank gets its own vertical lane, so data travels about 100 µm, not millimetres.
+- **Whisper TSVs and Hush Bonds.** Vertical I/O runs at a whisper: 0.1 V across hybrid bonds.
+- **Two-Rung Base Die.** Streams run the controller and encryption on 06E's 0.30 V rung. CPU fills keep the fast rung.
+- **Compress, then encrypt.** Data is stored compressed, so every later stage moves fewer bits.
+- **Bank-Edge XTS.** Data is decrypted where it leaves the bank, so clear data never crosses the base die.
+
+**Bandwidth and compute**
+- **In-Stack Decode.** GEMV lanes in every base die run LLM decode next to the weights. Only activations leave the stack.
+- **Near Rows.** HWTD pins the CPU's hottest pages into a fast segment of each bank: −50% array time.
+- **Four-class QoS.**
+  - A real-time reserve for display and audio.
+  - A capped latency class for CPU fills.
+  - Weighted bandwidth for the GPU and NPU.
+  - Background work only when idle.
+
+**Idle**
+- **Deep Retention Bins.** Each row is refreshed only as often as it needs: 8× fewer refreshes when cool, 4× when hot.
+- **Free-Page Refresh Skip.** Pages that hold nothing are not refreshed.
+- **Pulse Pumps, Whisper Island, Dark Park, Weak-Row Repair.** These bring the stack's idle floor to 0.81 mW.
+- **Memory Hand-Off Gate.** HWTD switches off the external DRAM path whenever ZAM covers the load.
+
+**Reliability and security**
+- **Hammer Shield.** A disturb count per victim row that every activation resets. Victim refreshes run in refresh time the bins already freed.
+- **Three-tier ECC with Layer-Kill.** Correction on the die, on the line and on the layer: a whole failed layer is rebuilt inline.
+- **TME-MK at line rate.** Full-memory AES-XTS with 64K keys, decrypted in about 2 ns.
+
+**Telemetry**
+- **ZAM telemetry tap.** Counters stream into HWTD.
+- **In-pool page migration.** Pages move inside the pool, which Near Rows and Hammer Shield use.
+
+## 5. Per family (proposed figures)
+| SKU | ZAM (V1 SKU pages) | Stacks | Peak bandwidth | Idle ≤45 °C | Idle 85 °C (06E-M at 10×) | With IGZO Access Cell, 85 °C |
+|---|---|---|---|---|---|---|
+| C3 – C9 | 32–72 GB | 2 | **5–6 TB/s** (V1 kept; footnote) | 1.7 mW | 3.6 mW | 1.6 mW |
+| U3 / U5 | 64 / 128 GB | 2 | 10.5 TB/s | 1.8 mW | 5.5 mW | 1.6 mW |
+| U7 | 256 GB | 4 | 21 TB/s | 3.4 mW | 7.2 mW | 3.3 mW |
+| U9 | 512 GB | 6 | 31.5 TB/s | 5.0 mW | 8.8 mW | 5.0 mW |
+| X7 | 1 TB | 6 | 31.5 TB/s | 5.7 mW | 20.5 mW | 5.0 mW |
+| X9 | 2 TB | 8 | 42 TB/s | 7.3 mW | 22.3 mW | 6.9 mW |
+| i500, Atom, Atom Ultra | no ZAM (V1) | — | — | — | — | — |
+
+## 6. Answers to the review challenges
+### 6.1 "−28%": against which baseline?
+- **The baseline** is ZAM's own closed-row (bank-idle) access of **45 ns**, measured unloaded at the requesting tile: fabric 2 + controller 5 + tRCD 14 + tCL 14 + burst 2 + base die 6 + fabric 2 (round 5 §2).
+- **The calculation:** with Near Rows, if 90% of latency-critical Kache misses land on pinned rows (31 ns), the average is 0.9 × 31 + 0.1 × 45 ≈ 32 ns. That is −28% against ZAM's 45 ns closed-row class.
+- **What it is not compared with:** GDDR7, DDR6 or V1. V1's "~40% higher than GDDR7" stays the general line.
+
+### 6.2 Where does free-page information come from?
+There are two sources. Both are proposed, and the hardware path is the default.
+1. **Hardware, with no software needed (default).** The base-die compressor already flags all-zero lines.
+   - A row written entirely with zeros is marked zero in the Hammer Shield counter mat (one bit per row). It is skipped by refresh, and a read returns zeros.
+   - Operating systems already zero freed pages in the background. Windows keeps a zeroed-page list. Linux can zero on free (`init_on_free`).
+   - So free memory turns into zero rows with no new interface.
+2. **OS hint, which is faster.** The HWTD driver passes the OS free-page list (2 MB granules) to the controller. This is the page-exact form of LPDDR partial-array self-refresh.
+- In both cases no stack, channel or byte stops being addressable, which keeps the decided "stacks never gated".
+
+### 6.3 Row-hammer folded into the refresh bins: half-double and many-sided
+**The rules (model `tools/rh_sim2.c`):**
+- Every activation resets the activated row's own disturb count. That includes a Z6 bin refresh and a Hammer Shield victim refresh.
+- Every activation adds to its neighbours: ±1 counts 1, ±2 counts ¼.
+- A victim at the threshold is refreshed, and that refresh disturbs its own neighbours in turn.
+
+So the bins and the shield are one mechanism, and a mitigation's own refreshes are counted. That second rule is what defeats half-double.
+
+**Run conditions:** one bank kept 100% busy for 22.2 M activations, with Z6 bin refreshes running throughout. T = 512.
+
+| Pattern | Victim refreshes | Bank time | Highest count reached |
+|---|---|---|---|
+| Random misses | 0 | **0%** | 47 |
+| LLM weight sweep | 0 | **0%** | 150 |
+| Double-sided | 97,705 | 0.44% | 512.8 |
+| 16-sided | 108,606 | 0.49% | 512.8 |
+| 64-sided, dense | 86,994 | 0.39% | 512.8 |
+| **Half-double** (single far aggressor) | 108,698 | 0.49% | 512.8 |
+| Half-double with rare near touches | 65,173 | 0.29% | 512.8 |
+| Feinting mix | 97,706 | 0.44% | 512.8 |
+
+- **No row ever passes the threshold** in any pattern. 512.8 is the threshold plus one ¼ step. Each count is tied to its own victim, so many-sided and half-double patterns cannot hide behind a sampling table.
+- **0% performance:** the worst attack uses 0.49% of bank time, and Z6 bins free 2.8–3.2% of bank time from the decided refresh budget. Victim refreshes take no data cycles, even under attack. Normal traffic triggers none.
+- **What has to hold:** the real hammer threshold of a 06E-M cell must be above 512 activations. Commodity worst case today is 4.8k (Kim, ISCA 2020). T = 256 also fits the freed time (0.88% worst case).
+
+### 6.4 X9 idle is quoted as 0.8, 7 and 22 mW: reconciled
+| Figure | What it is |
+|---|---|
+| **0.81 mW** | The idle floor of **one stack** (stretch), with no refresh (round 4) |
+| **7.3 mW** | **All of X9** at ≤45 °C: 8 × 0.81 floor + 0.74 refresh (bins and free-page skip) + 0.09 scrub |
+| **22.3 mW** | **All of X9 at 85 °C**, assuming 06E-M holds 10× when hot: 8 × 0.81 + 15.5 refresh + 0.35 hot scrub |
+| 6.9 mW | All of X9 at 85 °C with the IGZO Access Cell (proposed for Francis) |
+
+The typical figure is 7.3 mW. 22.3 mW is the worst-case line.
+
+### 6.5 Sourcing 0.16 pJ/bit with AES included
+| Term (moved bit) | Value | Source chain |
+|---|---|---|
+| Activation | 0.020 streams / 0.044 random | Round 3 model: 230 pJ per 1 KB activation, from the decided 1.2 pJ/bit split, with a 0.8 V array and local wordline drivers |
+| Datapath | 0.03 | 0.1 V swing on ~100 µm Z-Path lines (round 11 L4) |
+| Vertical | 0.005 | 0.1 V hybrid bonds. Hybrid bonding gives "an order of magnitude lower energy per bit" than microbumps (SemiEngineering) |
+| Base die | 0.035 | 0.08 × (0.30/0.45)² on the decided 06E Vmin Ladder |
+| **AES-XTS** | **0.035** | Two independent anchors: (a) AES-256 at ~0.5 pJ/bit in 28 nm (arXiv 2604.23205), scaled to 06E (÷6) and to 0.30 V (×0.44); (b) an MIT low-voltage AES core at **54.12 pJ per 128-bit block at 0.35 V** = 0.42 pJ/bit (DSpace 1721.1/55146; the node is not given in the abstract), scaled ~12× for 06E |
+| Link | 0.01 | Decided FOveros 2.0 |
+| **Total** | **0.135 streams / 0.159 random; 0.158 blended** | 80% bandwidth class, 20% latency class at 0.249 |
+
+These are models built on real anchors. None is measured silicon at 06E. The page figure is a pitch figure.
+
+### 6.6 70B at ~11,000 tok/s needs ~385–400 TB/s, not 64: the decode math
+- **Where the bandwidth comes from.** 64 TB/s is the **external** rate. In-Stack Decode reads weights **inside** each stack.
+  - The internal row bandwidth is ~64 TB/s per stack, so ~512 TB/s across X9 (round 2). That is about 12× the external rate; SK hynix AiM shows 8–16× internal bandwidth.
+  - The power limit sets the rate: 290 W ÷ (0.09 pJ/bit × 8) ≈ 400 TB/s, which is below 512.
+  - 400 TB/s ÷ 35.3 GB = **~11,400 tok/s at batch 1, no speculation**. This is the ceiling and needs every round 11 condition.
+- **Without In-Stack Decode (external 64 TB/s):** 64 TB/s ÷ 35.3 GB = **1,813 weight passes per second**.
+  - **Batching:** one weight pass serves B sequences. Batch 6 gives 6 × 1,813 ≈ **10,900 tok/s aggregate**, but only 1,813 per stream.
+  - **Speculative decoding:** a 1B INT4 draft (~0.5 GB) proposes k = 4 tokens and the 70B model verifies them in one pass.
+    - With acceptance α = 0.8, the expected tokens per pass are (1 − α^(k+1)) / (1 − α) = 3.36.
+    - Draft cost is 4 × 0.5 GB = 2 GB per pass, a 6% overhead.
+    - Single stream: 1,813 × 3.36 ÷ 1.06 ≈ **5,700 tok/s**.
+  - **In-Stack Decode plus speculation:** 11,400 × 3.36 ÷ 1.06 ≈ **36,000 tok/s** single stream. This is the extreme case. The deck quotes the batch-1, no-speculation figures.
+
+### 6.7 The IGZO Access Cell changes V1, so it stays with Francis
+V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, but it is a node-level change to 06E-M. **It stays proposed for Francis.** The report's baseline figures use the decided 06E-M cell, and the IGZO figures are shown only as the option.
+
+## 7. Defaults taken (proposed; Francis can overturn any)
+| Question | Default |
+|---|---|
+| Energy figure on the page | **0.16 pJ/bit all-in** as the headline pitch. 0.57 is the rated floor |
+| Idle basis | Split figure (refresh by temperature plus a floor). Stretch floor 0.81 mW per stack |
+| Row-hammer | Hammer Shield, T = 512 |
+| Two-Rung Base Die area (≈1.3% of the base die) | Adopt. It buys about 2× energy at 0% performance |
+| AES key length | Keep AES-256-XTS. The 128-bit option is not used |
+| Z8 / Z9 (capacity, bandwidth) | Keep the decided 256 GB per stack and 42 TB/s. Both are listed as options only |
+| In-Stack Decode precision | Native W4A8, 44 TOPS per stack rated |
+| ECC | Layer-Kill striped on streams, a parity layer on CPU-random regions. ZAM FIT share 0.2 of 06E's 1.2 |
+| Core 500 bandwidth | V1's 5–6 TB/s, footnoted. Core Ultra 2-stack parts show 10.5 TB/s (flagged V1 change) |
+| Controller mapping | One dual-channel ZAM controller per stack on 14A-E, 5.25 TB/s each (flagged V1 change: V1 has 2 controllers) |
+| Name | "Intel Z-Angle Memory" everywhere. The hub's "Zettascale" is flagged for correction |
+| QoS | Four classes. The 70% decode cap is kept but never binds |
+| Free-page source | Hardware zero-row path, plus the OS hint when the driver offers it |
+
+## 8. Francis's list (only what the report could not default)
+1. **Node: the 06E-M access device.** Silicon FET (the 85 °C margin is unproven) or the IGZO Access Cell (V1-level change)?
+2. **Node: the 06E-M retention measurement** at 45, 85, 95 and 105 °C. It sets whether the 85 °C line is 22.3 or 6.9 mW on X9.
+3. **Decided figures:**
+   - Replace 1.2 pJ/bit with the proposed figures?
+   - Replace the 0.161 W per stack idle figure with the split basis?
+   - Retire "disturb weak" for ZAM? The DECISIONS.md and FRANCIS-DECISIONS grouping still lists it.
+4. **His rule on area:** is ≈1.3% of the base die acceptable for the Two-Rung Base Die?
+
+## 9. V1 conflicts the page must flag
+- 8 stacks against V1's 2 controllers.
+- C-series bandwidth.
+- X9 capacity: 1 TB on the tile page and hub against 2 TB on the SKU pages.
+- Kache latency: 8, 9 or 12 ns.
+- DDR6 speed grades.
+- The hub's name and its third-controller badge.
+
+## Sources
+- Rounds 1–11 of this series and their source lists.
+- Liu, ISCA 2013; Kim, ISCA 2020; PVAC (arXiv 2604.20576); Chronus (arXiv 2502.12650); Graphene (MICRO 2020).
+- Kioxia OCTRAM (Dec 2024); arXiv 2604.23205 (AES at 28 nm); MIT DSpace 1721.1/55146 (54.12 pJ per encryption at 0.35 V).
+- Micron LPDDR5 IDD6 datasheet.
+- Model: `tools/rh_sim2.c`.

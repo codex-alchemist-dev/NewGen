@@ -1,0 +1,82 @@
+<section id="system" style="background:var(--ink);padding:90px 128px 150px">
+<p class="eyebrow">Round 7 · ns-3 · Killer + router features · real 5.48 ms PPDUs</p>
+<h2 style="margin-bottom:24px;font-size:54px">A Wi-Fi 8 or restricted-TWT router takes the hop under 1 ms</h2>
+<div style="display:flex;gap:40px;margin-bottom:6px;margin-left:500px"><p style="font-size:24px"><span style="color:var(--hot)">■</span> Hop delay p99</p><p style="font-size:24px"><span style="color:var(--cool)">■</span> Input age at the router p99 (Lane Sense)</p></div>
+<div style="position:relative;height:30px"><p class="lbl m" style="left:596px;top:0;font-size:20px;color:var(--mut)">0.1</p><p class="lbl m" style="left:980px;top:0;font-size:20px;color:var(--mut)">1</p><p class="lbl m" style="left:1364px;top:0;font-size:20px;color:var(--mut)">10</p><p class="lbl m" style="left:1570px;top:0;font-size:20px;color:var(--mut)">ms, log scale</p></div>
+<div style="position:relative">
+<div style="position:absolute;left:1000px;top:0;bottom:0;width:0;border-left:2px dashed var(--soft);opacity:.6"></div>
+<div class="rise d0" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">Killer alone, 2 links<br><span style="font-size:18px;color:var(--mut)">Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:936px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:948px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">13.62 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:240px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:252px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.21 ms</p>
+</div></div>
+<div class="rise d1" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">Killer alone, 4 links<br><span style="font-size:18px;color:var(--mut)">Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:840px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:852px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">7.68 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:98px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:110px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.09 ms</p>
+</div></div>
+<div class="rise d2" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">Neighbour network, no NPCA<br><span style="font-size:18px;color:var(--mut)">Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:912px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:924px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">11.77 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:240px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:252px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.21 ms</p>
+</div></div>
+<div class="rise d3" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">Neighbour network + NPCA<br><span style="font-size:18px;color:var(--mut)">Wi-Fi 8 router + Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:778px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:790px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">5.29 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:78px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:90px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.08 ms</p>
+</div></div>
+<div class="rise d4" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">Preemption point every 1 ms<br><span style="font-size:18px;color:var(--mut)">Wi-Fi 8 router, neighbours + Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:557px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:569px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">1.41 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:78px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:90px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.08 ms</p>
+</div></div>
+<div class="rise d0" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">Preemption point every 0.5 ms<br><span style="font-size:18px;color:var(--mut)">Wi-Fi 8 router, neighbours + Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:475px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:514px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">0.86 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:78px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:90px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.08 ms</p>
+</div></div>
+<div class="rise d1" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">Neighbour network + preemption<br><span style="font-size:18px;color:var(--mut)">Wi-Fi 8 router, neighbours + Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:473px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:514px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">0.85 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:78px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:90px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.08 ms</p>
+</div></div>
+<div class="rise d2" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">NPCA + preemption<br><span style="font-size:18px;color:var(--mut)">Wi-Fi 8 router, neighbours + Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:450px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:514px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">0.74 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:78px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:90px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.08 ms</p>
+</div></div>
+<div class="rise d3" style="display:flex;align-items:center;height:58px">
+<p style="width:500px;font-size:23px;color:var(--paper);line-height:1.15">Restricted TWT slot<br><span style="font-size:18px;color:var(--mut)">Wi-Fi 7 router, neighbours + Killer</span></p>
+<div style="width:1150px;position:relative;height:50px">
+<div class="grow" style="position:absolute;left:0;top:2px;height:22px;width:78px;background:var(--hot);border-radius:4px"></div>
+<p class="lbl m" style="left:90px;top:0;line-height:1;color:var(--paper);background:var(--ink);padding:0 6px;z-index:1">0.08 ms</p>
+<div class="grow" style="position:absolute;left:0;top:28px;height:18px;width:78px;background:var(--cool);border-radius:4px"></div>
+<p class="lbl m" style="left:90px;top:28px;line-height:1;color:var(--cool);background:var(--ink);padding:0 6px;z-index:1">0.08 ms</p>
+</div></div>
+</div>
+<p class="source">ns-3.44, 802.11be, EHT-MCS 9, 80 MHz links, RTS/CTS on, duplication on every link, 8 neighbours at 400 Mb/s each, 3 seeds × 10 s per row. Dashed line: 1 ms. Router features are emulated with stock ns-3 MAC controls (ROUND-7.md).</p>
+</section>

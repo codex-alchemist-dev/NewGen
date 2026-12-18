@@ -1,4 +1,4 @@
-# Display Tile V2 (Unified Display Engine), rounds 1–14
+# Display Tile V2 (Unified Display Engine), rounds 1–15
 
 Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.
@@ -887,6 +887,48 @@ Every case is now under 1.3 W even at baseline, except 16K full-screen video on 
 
 ### Area of all V2 additions (REPORT section)
 Tracker 0.12, replay with ECC 0.58, plane cores 0.80, zone hints 0.05, counters 0.02, sensors 0.02, D32 0.23, D36 0.05, D37 0.06, D38 0.083, twin PLL 0.04, D42 0.15, DSC encoders 0.15: total 2.35 mm² of V1's 4.2 × 4.8 = 20.2 mm² box.
+
+## 3n. Round 15: the panel link, drilled (coordinator review; all PROPOSED)
+
+Figures are from `figures.py` ROUND 15. The panel is 15360 × 9600 (C1 default).
+
+### Bracket for the electrical link energy (replaces the bare 4 pJ estimate)
+| Published figure | Energy per bit | Source |
+|---|---|---|
+| 112G DSP-based PAM-4 transceiver, 5nm, for a large switch (long reach) | 4.63 pJ/b | "A 4.63pJ/b 112Gb/s DSP-Based PAM-4 Transceiver for a Large-Scale Switch in 5nm FinFET", ISSCC 2023 (IEEE Xplore 10067613) |
+| 112G PAM-4/NRZ transceiver for low-power IOs, 5nm, 280 mW | 2.5 pJ/b | "A 280mW 112Gb/s PAM-4/NRZ Transceiver for Low-Power IOs in 5nm FinFET Technology" |
+| 112G PAM-4 transmitter alone, 7nm | 0.88 pJ/b | IBM, "A 0.88pJ/bit 112Gb/s PAM4 Transmitter…", VLSI 2024 (TX only, not a link) |
+| UCIe 1.0 standard package, target | 0.5 pJ/b | UCIe 1.0 key metrics (D. Das Sharma, IEEE SCV EPS 2023) |
+| UCIe 1.0 advanced package, target | 0.25 pJ/b | same |
+
+- The hinge link (tens of cm of flex, two connectors) is a medium-reach channel, so the realistic electrical band is the 112G transceiver pair: **2.5–4.63 pJ/b**. The working 4 pJ sits inside it.
+- UCIe figures are on-package reach (millimetres). They are not reachable over a hinge; they are the floor an electrical link cannot cross, and the reason D17 iDP-Light (0.5 pJ/b system target) is the only way to reach that band off-package.
+- No published 224G transceiver energy figure was found in the sources read, so the bracket uses 112G parts.
+
+### 16K@120, every bit cut, link power at 4.63 / 2.5 / 0.5 / 0.25 pJ/b
+| Cut (cumulative) | Rate | 4.63 | 2.5 | 0.5 | 0.25 |
+|---|---|---|---|---|---|
+| 96-bit raw | 1.699 Tbps | 7.86 W | 4.25 W | 0.85 W | 0.42 W |
+| iDP-Pack 60-bit (D27) | 1.062 Tbps | 4.92 W | 2.65 W | 0.53 W | 0.27 W |
+| + DSC-class 3:1 visually lossless (VDC-M reaches 5:1) | 0.354 Tbps | 1.64 W | 0.88 W | 0.18 W | 0.09 W |
+| + unchanged blocks held in the panel, not resent (D1/D13, ×0.7 for games) | 0.248 Tbps | 1.15 W | 0.62 W | 0.12 W | 0.06 W |
+| + foveated scan-out (only with gaze: VR panels; ×0.156, estimate) | 0.039 Tbps | 0.18 W | 0.10 W | 0.02 W | 0.01 W |
+
+- Foveation fraction (estimate): 5% of the frame at full resolution, 25% at 1/4, 70% at 1/16. A laptop or desktop panel has no gaze input, so the 16K laptop stops at the fourth row. The panel-side frame memory is the In-Pixel Hold (D13): unchanged rows are never resent.
+- Desktop work at 120 Hz with 5% of blocks changing per frame: 0.018 Tbps, 44 mW at 2.5 pJ.
+
+### Which path makes 0.833 ms, stated plainly
+- A full-change 16K frame in 0.833 ms needs 10.62 Tbps at 60 bits, 16.99 Tbps at 96 bits.
+- **PCIe 6.0 ×48 (3.07 Tbps, V1 link):** makes 0.833 ms only at ≥ 3.46:1 coding (inside the VDC-M 5:1 class). At 3:1 a full-change frame takes 0.960 ms; 3:1 makes 0.833 ms once ≥ 13% of blocks are unchanged. Power at 120 fps: 0.77–1.42 W over 2.5–4.63 pJ/b (1.23 W at 4 pJ). During the scan itself the link bursts at 7.7–14.2 W for 0.833 ms, about 10% duty at 120 fps.
+- **PCIe 7.0 ×48 (6.14 Tbps, C4 alternative):** makes it at 1.73:1.
+- **iDP-Light (28.7 Tbps):** makes it raw at 96 bits with 1.69× margin. Power at 120 fps 0.85 W; burst 8.5 W during the scan.
+- **Default (C4): PCIe 6.0 with iDP-Pack and coding.** If coding cannot reach 3.46:1 on a frame, the scan stretches to at most 0.960 ms at 3:1 rather than dropping quality further.
+
+### Hub battery ledger tie-in
+- Panel at 0 Hz, refresh side: TCON Deep 40 µW + keep-alive 13.3 µW at ≤ 60 °C (1,000 s) = **53 µW**; 74 µW keep-alive at 85 °C (180 s), so **114 µW** worst; 55 µW with real-image coherence. Proposed replacement for IDLE-LEDGER's "keep-alive <1 mW full panel" line.
+- Against the families' deep idle of 4.6–13.7 mW at 40 °C, the worst case is 0.8–2.5%.
+- What refresh on demand saves against 60 Hz panel self-refresh on a static screen (SDR, 15 pJ): 398 mW on a 16K panel, 25 mW on a 3840 × 2400 panel. On 70 Wh with 0.47 W of light, a 16K panel would lose 68 of 149 static-screen hours to 60 Hz self-refresh.
+- The hub's idle ledger holds Hot for 2 s after input; Display's default is 0.5 s, which HWTD may stretch to 2 s. Both are HWTD choices; energy per 2 s window is 8.6 mJ.
 
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).

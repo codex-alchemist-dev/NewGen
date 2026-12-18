@@ -1,0 +1,9 @@
+<section id="trusted" class="light">
+<p class="eyebrow r1">IO-L · IO-M · Trusted Ports and Port Watch</p>
+<h2 class="r1">Confidential VMs can own a device; every port reports</h2>
+<div class="row r2" style="margin-top:56px;gap:40px;">
+<div class="card" style="width:812px;"><p class="tag">Trusted Ports (IO-L)</p><p class="body-l">Each PCIe and TB6 Port Core supports PCIe IDE plus TDISP: a device attaches to a confidential VM with its link encrypted and its configuration locked. That lets a TDX guest on Xeon 500 own an NVMe drive or accelerator directly.</p><p class="mid deep">≈0.03<span class="unit"> mm² per PCIe core</span></p></div>
+<div class="card" style="width:812px;"><p class="tag">Port Watch (IO-M)</p><p class="body-l">BER, optical power, link power and DMA rate from every Port Core go to HWTD, which alerts the PSM tile. A fibre tap shows as a loss step on Light Dock.</p><p class="mid deep">≤1<span class="unit"> µs, zero new hardware</span></p></div>
+</div>
+<aside>TDISP builds on IDE’s AES-GCM (Synopsys). Trusted Ports share the AES cores of IO-E and IO-G where present.</aside>
+</section>

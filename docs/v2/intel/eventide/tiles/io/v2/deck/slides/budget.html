@@ -1,0 +1,28 @@
+<section id="budget" class="dark">
+<p class="eyebrow r1">The cost of V2</p>
+<h2 class="r1">≈2.75 mm² of new area; ≈50 mW when idle</h2>
+<div class="row r2" style="margin-top:44px;gap:56px;align-items:flex-start;">
+<div style="width:820px;">
+<table>
+<tr><th>Addition</th><th>mm²</th></tr>
+<tr><td>10GbE PHY + MAC + MACsec</td><td class="num">1.50</td></tr>
+<tr><td>UFS Core (phone tiers)</td><td class="num">0.40</td></tr>
+<tr><td>Light Dock Seal, 24 AES cores</td><td class="num">0.35</td></tr>
+<tr><td>Need Engine</td><td class="num">0.30</td></tr>
+<tr><td>eGPU ×16 tunnel root</td><td class="num">0.10</td></tr>
+<tr><td>IDE on hot-swap, Lane-Scale, time, input</td><td class="num">0.10</td></tr>
+</table>
+</div>
+<div style="width:780px;">
+<table>
+<tr><th>State</th><th>Tile power</th></tr>
+<tr><td>Nothing plugged in</td><td class="num">≈50 mW</td></tr>
+<tr><td>Desk: one TB6 lane, light NVMe</td><td class="num">0.7–1.0 W</td></tr>
+<tr><td>Light Dock full, sealed</td><td class="num">≈1.2 W</td></tr>
+<tr><td>Four copper TB6 ports flat out</td><td class="num">5.1–7.7 W</td></tr>
+</table>
+</div>
+</div>
+<p class="foot">Against the 56.3 mm² tile in the round-14 floorplan model (about 5%).</p>
+<aside>Areas are engineering estimates except the AES figure, which is CALC from CAST gate counts at an assumed 0.04 µm² per gate.</aside>
+</section>

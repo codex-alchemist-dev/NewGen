@@ -1,0 +1,23 @@
+<section id="storage" class="light">
+<p class="eyebrow r1">IO-G · Straight-Line Storage</p>
+<h2 class="r1">48 GB/s striped, straight to the DirectStorage stage</h2>
+<div class="row r2" style="margin-top:48px;gap:56px;align-items:flex-start;">
+<div class="col" style="width:760px;gap:28px;">
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:220px;">One V1 slot</p><div class="bartrack" style="width:360px;"><div class="bar g" style="width:180px;background:#3AA0FF;"></div></div><p class="lbl num">24 GB/s</p></div>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:220px;">Both, VMD RAID-0</p><div class="bartrack" style="width:360px;"><div class="bar g" style="width:360px;background:#1F6FC0;"></div></div><p class="lbl num">48 GB/s</p></div>
+<p class="body-l small">Flit headroom: 32 GB/s raw, 29.5 after framing; V1’s ~24 is 81% of it, so V1 holds.</p>
+<div class="card"><p class="tag">Also</p><p class="body-l">NVMe 2.3 Power Limit Config and Self-reported Drive Power put each SSD under HWTD. PCIe IDE seals hot-swap slots.</p></div>
+</div>
+<div class="col" style="width:840px;gap:14px;">
+<p class="small body-l">V1 DirectStorage 2.0 path; NVMe DMA lands in the stage the driver names, no bounce copy:</p>
+<div class="box hl"><p><b>NVMe</b> · PCIe 6.0 ×4 via the I/O tile</p></div>
+<p class="deep" style="font-size:28px;margin-left:40px;">↓</p>
+<div class="box"><p><b>DDR6 staging</b></p></div>
+<p class="deep" style="font-size:28px;margin-left:40px;">↓</p>
+<div class="box"><p><b>ZAM runtime</b></p></div>
+<p class="deep" style="font-size:28px;margin-left:40px;">↓</p>
+<div class="box"><p><b>Kache Kore bLLC</b> · hot data; GPU decompress-on-fill opens assets</p></div>
+</div>
+</div>
+<aside>The I/O tile adds no second decompressor; the kept GPU engine does it. Tile share of a 4 KB read ≤2 µs, 128 ns on the wire.</aside>
+</section>

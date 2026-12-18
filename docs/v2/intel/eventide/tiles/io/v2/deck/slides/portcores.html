@@ -1,0 +1,18 @@
+<section id="portcores" class="dark">
+<p class="eyebrow r1">IO-A · Scalability through cores</p>
+<h2 class="r1">Every port is a Port Core</h2>
+<div class="r2" style="position:relative;width:1664px;height:560px;margin-top:40px;">
+<div class="box" style="position:absolute;left:0;top:0;width:1664px;height:560px;border-color:#3A4D6E;"></div>
+<p class="tag" style="position:absolute;left:28px;top:16px;">I/O tile · 14A-E · 56.3 mm²</p>
+<div class="box hl" style="position:absolute;left:28px;top:64px;width:300px;height:170px;"><p><b>TB6 Port Core ×4</b></p><p class="body-d">TB6 · USB4 · DP 2.1 · PCIe tunnels</p></div>
+<div class="box hl" style="position:absolute;left:356px;top:64px;width:300px;height:170px;"><p><b>PCIe 6.0 ×4 Core ×2</b></p><p class="body-d">NVMe · hot-swap · IDE</p></div>
+<div class="box hl" style="position:absolute;left:684px;top:64px;width:300px;height:170px;"><p><b>10GbE Core</b></p><p class="body-d">MACsec · 802.1AS time</p></div>
+<div class="box hl" style="position:absolute;left:1012px;top:64px;width:300px;height:170px;"><p><b>UFS 5.0 Core</b></p><p class="body-d">Phone tiers only</p></div>
+<div class="box ahl" style="position:absolute;left:1340px;top:64px;width:296px;height:170px;"><p><b>Each core holds</b></p><p class="body-d">PHY, DMA, cipher, arbiter, VT-d, sensors</p></div>
+<div class="box" style="position:absolute;left:28px;top:258px;width:1608px;height:90px;"><p><b>Need Engine</b> · arbiter cores, flit preemption, ≤100 ns decisions <span class="blue">◄ HWTD telemetry, budgets, gating</span></p></div>
+<div class="box" style="position:absolute;left:28px;top:368px;width:790px;height:90px;"><p><b>Light Dock Seal</b> · 24 AES-256-GCM cores <span class="blue">► FOveros 2.0 fibre</span></p></div>
+<div class="box" style="position:absolute;left:846px;top:368px;width:790px;height:90px;"><p><b>Common Time · Input Lane · Port Watch</b> <span class="blue">► PSM</span></p></div>
+<p class="body-d" style="position:absolute;left:28px;top:480px;width:1600px;font-size:26px;">A SKU instances the cores it needs, up to V1’s “Up to 4” Thunderbolt 6 ports. One core’s fault stays in that core.</p>
+</div>
+<aside>Why: Eventide scales through cores. HWTD sees each Port Core as a core it can gate, wake and budget. USB4 ports are TB6 Port Cores running USB4, which is how V1’s “2 (shared with TB6)” works.</aside>
+</section>

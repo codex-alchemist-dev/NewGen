@@ -1,0 +1,22 @@
+<section id="commontime" class="light">
+<p class="eyebrow r1">IO-J · Common Time</p>
+<h2 class="r1">One clock for every wire</h2>
+<div class="r2" style="position:relative;width:1664px;height:400px;margin-top:40px;">
+<div class="box ahl" style="position:absolute;left:632px;top:0;width:400px;height:100px;"><p><b>HWTD timebase</b></p></div>
+<div style="position:absolute;left:830px;top:100px;width:4px;height:60px;background:#4A5568;"></div>
+<div style="position:absolute;left:180px;top:160px;width:1304px;height:4px;background:#4A5568;"></div>
+<div style="position:absolute;left:180px;top:160px;width:4px;height:50px;background:#4A5568;"></div>
+<div style="position:absolute;left:615px;top:160px;width:4px;height:50px;background:#4A5568;"></div>
+<div style="position:absolute;left:1050px;top:160px;width:4px;height:50px;background:#4A5568;"></div>
+<div style="position:absolute;left:1484px;top:160px;width:4px;height:50px;background:#4A5568;"></div>
+<div class="box hl" style="position:absolute;left:30px;top:210px;width:300px;height:150px;"><p><b>PCIe PTM</b></p><p class="body-l">NVMe, eGPU</p></div>
+<div class="box hl" style="position:absolute;left:465px;top:210px;width:300px;height:150px;"><p><b>USB4 time sync</b></p><p class="body-l">TB6 daisy chains</p></div>
+<div class="box hl" style="position:absolute;left:900px;top:210px;width:300px;height:150px;"><p><b>IEEE 802.1AS</b></p><p class="body-l">10GbE</p></div>
+<div class="box hl" style="position:absolute;left:1334px;top:210px;width:300px;height:150px;"><p><b>Echo / Input Lane</b></p><p class="body-l">key timestamps</p></div>
+</div>
+<div class="row r3" style="gap:40px;">
+<div class="card" style="width:800px;"><p class="tag">Target</p><p class="body-l">≤10 ns between Port Cores, ≤100 ns to devices. 100 ns is 0.48% of one 48 kHz audio sample.</p></div>
+<div class="card" style="width:820px;"><p class="tag">Why</p><p class="body-l">V1’s studio case: daisy-chained interfaces stay sample-aligned and Klangkerne sees one clock, behind V1’s “locked at &lt;1 ms”.</p></div>
+</div>
+<aside>≈0.01 mm². PTM hardware-timestamps link time from root to endpoints (Electronic Design).</aside>
+</section>

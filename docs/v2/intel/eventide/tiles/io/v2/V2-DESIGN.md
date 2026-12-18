@@ -8,11 +8,11 @@ Rules followed: V1 figures stay (160 Gbps symmetric, 240 Gbps boost, ~24 GB/s NV
 
 ---
 
-## The V2 idea in one line
+## What V2 adds, in one paragraph
 
-**Every Wire. Every Protocol. One Tile.** V2 keeps the line and makes it true at every scale: every port is a Port Core, every byte is scheduled by Need Technologies against HWTD telemetry, every link that leaves the package is sealed, and the tile drops to about 50 mW when nothing is plugged in.
+Every port is a Port Core, every byte is scheduled by Need Technologies against HWTD telemetry, every link that leaves the package is sealed, and the tile drops to about 50 mW when nothing is plugged in. Headlines and taglines for the V2 tile are Francis's to set; none are proposed here.
 
-Headline V2 figures (proposed):
+V2 figures (proposed):
 
 | | V1 | V2 (proposed) |
 |---|---|---|

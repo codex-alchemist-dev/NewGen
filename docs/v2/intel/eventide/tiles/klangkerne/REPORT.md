@@ -38,12 +38,12 @@ V1's tile wording is quoted in [v1-framing.md](v1-framing.md) for reference only
 - **K23 core-grain power-cut:** V1's True Tile Power-Cut applied inside the tile, per Klang Core and per memory block. HWTD cuts what is not addressed. Instruction memory is retained by default as a design choice: +0.03 mW, and it keeps a 2–5 µs wake. HWTD may also cut it after the break-even: ≈0.08 s on ZAM, ≈0.2–0.3 s on Atom, ≈0.6–0.8 s on Core i500 (rounds 11, 17).
 - **Area over V1's 18 mm²** (estimates): analog 130 dB route and headphone side ≈+0.7–1.25 mm² (140 dB rung ≈+1.5–2.35); capture ≈0.15–0.25 mm²; Stream Lane <0.02 mm²; twin PLL <0.01 mm². The rest re-uses existing blocks.
 
-### 3b. Per-family facts Klangkerne depends on (V1 SKU model and pages; round 17)
+### 3b. Per-family facts Klangkerne depends on (V1 family pages win over the generated SKU pages; rounds 17 and 19)
 | Family | Main memory | Kache (bLLC) | NPUs | Camera | SoRT clusters | Klangkerne consequences |
 |---|---|---|---|---|---|---|
-| Core 500 | ZAM | yes | HNPU + LPNPU | **no** | 1 | K7 and K17 need a USB camera, else they fall back (fixed sweet spot; V1 photogrammetry delta) |
-| Core i500 | **DDR6, no ZAM** | yes | **none** | yes | 2 | fits run on Klang Cores; no predicted wake; Horizon lines in Kache; deep-cut break-even ≈0.6–0.8 s |
-| Core Ultra 500 | ZAM + DDR6 | yes | HNPU + LPNPU | yes | 2 | as written |
+| Core 500 | ZAM | not stated | HNPU + LPNPU | **no** (no IPU, no BionzXR) | 1 | K7 and K17 need a USB camera, else they fall back (fixed sweet spot; V1 photogrammetry delta) |
+| Core i500 | **DDR6, no ZAM** | not stated | **none** | yes (IPU) | 2 | fits run on Klang Cores; no predicted wake; Horizon lines: first ≈8 zones on-tile, rest in DDR6 (≈4.9–5.8 mW at 64 × 4); deep-cut break-even ≈0.6–0.8 s |
+| Core Ultra 500 | ZAM + DDR6 | not stated | HNPU + LPNPU | yes | 2 | as written |
 | Core Xeon 500 | ZAM + DDR6 | yes | HNPU + LPNPU | yes | 4 | as written |
 | Atom / Atom Ultra 500 | **LPDDR6X only, no ZAM** | **none** | LPNPU only | yes | 2 | profiles, IR partitions, .ablx reads and Horizon lines use LPDDR6X (first ≈8 Horizon zones in Klang Core memory); Ear Fit on the LPNPU; break-even ≈0.2–0.3 s |
 
@@ -87,7 +87,7 @@ Room data has five sources (round 15 §2): the title's .ablx scene, V1's FEM bak
 | K8 | Room Fit: measured real-room modes | Klangkerne owns it (agreed with SoRT); fit on a Klang Core on every family | 1, 17 |
 | K20 | Phantom Bass for small speakers | modal harmonic resonators with no IMD; ≈0.02–0.05 mW | 9 |
 | S7 tail | FDN late tail from SoRT's per-band RT60 and level | 32 B per listener-zone per block | open-questions |
-| Horizon Tail | far-zone tails beyond the resident set (Sonoral round 12) | shared 300 ms per-zone delay lines in the family's memory (ZAM; Kache on Core i500; Klang Core memory for ≈8 zones then LPDDR6X on Atom), RT60-clustered FDN banks; ≈1–2 mW typical, ≤3.5 mW at 64 × 4 (≈3.9–4.1 mW on Atom) | 14, 17 |
+| Horizon Tail | far-zone tails beyond the resident set (Sonoral round 12) | shared 300 ms per-zone delay lines in the family's memory (ZAM; Klang Core memory for ≈8 zones then DDR6 on Core i500 or LPDDR6X on Atom), RT60-clustered FDN banks; ≈1–2 mW typical, ≤3.5 mW at 64 × 4 (≈3.9–4.1 mW on Atom) | 14, 17 |
 
 ### 4d. Output and listening
 | ID | What | Key figures | Round |

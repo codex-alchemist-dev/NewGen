@@ -48,5 +48,5 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - AI: HNPU 256 TOPS, LPNPU 88 TOPS (V1 344 combined) on top of the GPU's FP4 figures.
 - Media: 8 BionzXR cores. Encode costs 2.3 nJ/px. IPU 201 MP.
 - Audio: four SoRT dies, 2.09 M ray paths per block (about 85× V1), 1,450 mW combined peak.
-- Memory: ZAM 1 TB (X7) and 2 TB (X9, 8 stacks × 256 GB) at about 42 TB/s. At 1.2 pJ/bit that is about 403 W at full bandwidth. Inline encryption at that rate needs about 1,312 AES-XTS lanes (ZAM P2, open).
+- Memory: ZAM 1 TB (X7) and 2 TB (X9, 8 stacks × 256 GB) at about 36.8 / 38.9 / 42 TB/s on HX / HK / HKX (ZAM edition 2, PR 728, V1 suffix ratios). At 1.2 pJ/bit that is about 403 W at full bandwidth. Inline encryption at that rate needs about 1,312 AES-XTS lanes (ZAM P2, open).
 - Director cores: 8 or 9 on X9. Both hold the V8 burst under 50% load (Thread Director V2 §3b). Francis picks.

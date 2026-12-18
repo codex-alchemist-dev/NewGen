@@ -13,6 +13,8 @@ Status: **every item here is Proposed**, except where marked Francis. This repla
 | Core Ultra 500 (U3–U9) | ZAM 64–512 GB | 2–4 GB (V1) | HNPU 65–192, LPNPU 20 / 24 / 28 / 32 | yes | Druid; Elementalist E580–E1080 on HX |
 | Core Xeon 500 (X7, X9) | ZAM 1–2 TB | 3–4 GB (V1) | HNPU 224 / 256, LPNPU 88 | yes | Elementalist E1080 + Druid D390 LP |
 
+ZAM bandwidth (ZAM edition 2, PR 728) follows V1's by-suffix ratios: V 0.65, U 0.675, H 0.75, HX 0.875, HK 0.925, HKX 1.0. X9 HX / HK / HKX about 36.8 / 38.9 / 42 TB/s; Core Ultra U3 HK about 9.7 TB/s; Core 500 about 3.6–4.1 TB/s. Idle does not move.
+
 Francis decisions on top of V1 (kept): Kache Core 500 2–12, Core i500 4–12, Core Ultra 8–12, X7 12, X9 16 GB, Atom none; ZAM M1 IGZO access cell (Dec 18); Druid is cut whenever there is no 3D.
 
 ## 2. What the audit changed

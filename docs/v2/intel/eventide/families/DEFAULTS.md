@@ -12,7 +12,7 @@ Status: PROPOSED. The coordinator asked for the best default on every open quest
 | 4 | LPNPU TOPS on Core Ultra | **As the V1 SKU pages: U3 20, U5 24, U7 28, U9 32 TOPS** (changed in round 3k). Every other family with an LPNPU lists 88 | The SKU pages are the per-part spec | 88 on every part (V1 family text) |
 | 5 | Director cores per family | **Atom 1 (Francis), Atom Ultra 1, Core 500 1, Core i500 2, Core Ultra 2, Xeon X7 4, X9 8 (Francis)** | Two per Compute Tile, one where there is only an LP Island; matches both Francis figures | any count |
 | 6 | LP Island L3 on 06E families | **8 MB, as V1** | No V2 round asked for a change | a larger LP L3 |
-| 7 | Core 500 ZAM bandwidth | **Two stacks at the decided per-stack rate, about 10.5 TB/s** | 42 TB/s ÷ 8 stacks (decided) × 2 | V1's 5–6 TB/s |
+| 7 | Core 500 ZAM bandwidth | **Superseded by ZAM edition 2 (PR 728): about 3.6–4.1 TB/s, by V1's suffix ratios** (was about 10.5 TB/s) | ZAM owns the figure; V1's by-suffix ratios | — |
 | 8 | 2D Kanvas cores on non-16K parts; Q5 | **One Kanvas core; Q5 yes** (an always-on micro-core on the 06E rail) | The 0.26 mW retained figure in every idle line needs Q5 | two cores; no Q5 (retained part goes back up) |
 | 9 | Atom package area | **Smaller tile set** (LP Island-class tiles only), not a stacked build | Keeps every V1 tile identity; no new packaging | stacked build |
 | 10 | Core i500 HX "higher end GPU" with no Elementalist | **HX keeps its tier's Druid, as the V1 SKU pages list (I3 D310, I5 D330, I7 D360, I9 D390)** (changed in round 3k) | Follows the SKU pages; Druid is still cut whenever there is no 3D | top Druid on every HX |

@@ -1,5 +1,7 @@
 # Round 19: family facts re-checked against the V1 family pages
 
+> Corrected in round 20 (round-20-atom-bandwidth.md): at 3 W the Atom frame is memory-bound, not power-bound. With D30 both dies run 8 cores at 21.8–22.1 fps and the render fills the frame (41–44 ms). The 22.7 fps and 14.8/18.5 ms below are superseded.
+
 Ruling (Dec 18): the V1 SKU pages were generated and partly wrong; where they conflict, the **V1 family page wins** (`Intel/Eventide/Family/<family>/index.html` and the family cards on `Intel/Eventide/index.html`). Every family fact used in round 18 and in `DRUID-V2-REPORT-R2.md` was re-checked.
 
 ## 1. Confirmed by the family pages (no change)

@@ -1,0 +1,58 @@
+(a) OPERATING POINT AT 3 W, Cyberpunk Ultra 1080p class
+   floor 200 mV = 1.05 GHz; per core at floor 444 mW (leakage 84 mW = 19%); energy/op 424.5 mW/GHz on any die
+   D390 (20c): floor-then-cut, 20 cores at 200 mV / 1.05 GHz, duty 34% -> 22.7 fps; compute-only render 14.8 ms; floor knee 8.9 W
+   D360 (16c): floor-then-cut, 16 cores at 200 mV / 1.05 GHz, duty 42% -> 22.7 fps; compute-only render 18.5 ms; floor knee 7.1 W
+   Below its knee neither die can go lower than the 0.20 V floor, so both run the same V/f point; the
+   wider die only finishes sooner and is cut longer. Energy per frame differs only by cut residual:
+   D390: cut 29.2 ms x 3.70 mW = 108 uJ per frame (of 132 mJ)
+   D360: cut 25.5 ms x 2.96 mW = 76 uJ per frame (of 132 mJ)
+   Payoff budget, D390 over D360 (same title):
+        5 W: D390  37.8 fps, D360  37.8 fps, D390 + 0.1%
+        6 W: D390  45.4 fps, D360  45.4 fps, D390 + 0.1%
+        7 W: D390  53.0 fps, D360  52.9 fps, D390 + 0.1%
+      7.5 W: D390  56.8 fps, D360  55.5 fps, D390 + 2.3%
+        8 W: D390  60.5 fps, D360  57.6 fps, D390 + 5.1%
+        9 W: D390  67.9 fps, D360  61.6 fps, D390 +10.1%
+       10 W: D390  72.3 fps, D360  65.6 fps, D390 +10.3%
+       12 W: D390  80.2 fps, D360  72.1 fps, D390 +11.3%
+       15 W: D390  90.1 fps, D360  80.4 fps, D390 +12.0%
+       22 W: D390 108.3 fps, D360  95.2 fps, D390 +13.8%
+   Below 3.0 W with an 8-core floor the 0.20 V minimum is reached by both dies; extra-core leakage is
+   paid only while running and per op it is identical (leak/core x more cores x shorter time).
+
+(b)+(d) IS THE 3 W FRAME SET BY POWER, RENDER OR MEMORY? (Atom, no Kache: L2 is the last cache)
+   DRAM traffic per Cyberpunk-class frame: 2.05 GB (round 18)
+   D390 floor burst over 14.8 ms:   138 GB/s vs LPDDR6X-9800 58.8 GB/s (80% usable 47.0)
+   D390 floor burst over 14.8 ms:   138 GB/s vs LPDDR6X-10400 62.4 GB/s (80% usable 49.9)
+   D360 floor burst over 18.5 ms:   111 GB/s vs LPDDR6X-9800 58.8 GB/s (80% usable 47.0)
+   D360 floor burst over 18.5 ms:   111 GB/s vs LPDDR6X-10400 62.4 GB/s (80% usable 49.9)
+   LPDDR6X-9800: memory cap 23.0 fps; power cap at 3 W 22.7 fps
+   LPDDR6X-10400: memory cap 24.4 fps; power cap at 3 W 22.7 fps
+   -> Floor-then-cut on Atom is memory-bound, not compute-bound: the render cannot finish in 15-19 ms.
+   Render time = max(compute time, traffic / usable bus). Cores waiting on DRAM are clock-gated but still leak
+   (84 mW per core at the floor). Find the fps where GPU energy fits 3 W:
+   LPDDR6X-9800 D390 all 20 cores (naive floor-then-cut):  16.5 fps, render 43.5 ms (stalled), 3.00 W
+   LPDDR6X-9800 D360 all 16 cores (naive floor-then-cut):  18.0 fps, render 43.5 ms (stalled), 3.00 W
+   LPDDR6X-9800 any die,  4 cores (D30 bandwidth-matched):  13.5 fps, render 74.1 ms, 1.82 W
+   LPDDR6X-9800 any die,  8 cores (D30 bandwidth-matched):  21.8 fps, render 43.5 ms, 3.00 W
+   LPDDR6X-9800 any die, 12 cores (D30 bandwidth-matched):  19.7 fps, render 43.5 ms, 3.00 W
+   LPDDR6X-10400 D390 all 20 cores (naive floor-then-cut):  16.9 fps, render 41.0 ms (stalled), 3.00 W
+   LPDDR6X-10400 D360 all 16 cores (naive floor-then-cut):  18.4 fps, render 41.0 ms (stalled), 3.00 W
+   LPDDR6X-10400 any die,  4 cores (D30 bandwidth-matched):  13.5 fps, render 74.1 ms, 1.82 W
+   LPDDR6X-10400 any die,  8 cores (D30 bandwidth-matched):  22.1 fps, render 41.0 ms, 3.00 W
+   LPDDR6X-10400 any die, 12 cores (D30 bandwidth-matched):  20.0 fps, render 41.0 ms, 3.00 W
+   D30 (proposed): HWTD picks the core count from the DRAM-traffic counter so the render just fills the
+   bus. On Atom both dies then run the same 8 cores: die width does not matter for heavy titles at 3 W.
+
+(d) LIGHTER TITLES ON ATOM (traffic scales with work per frame) [A]
+   browser WebGL     30 fps:   0.6 GB/s average (   1% of 58.8)
+   browser WebGL     60 fps:   1.2 GB/s average (   2% of 58.8)
+   light 3D          30 fps:   1.8 GB/s average (   3% of 58.8)
+   light 3D          60 fps:   3.7 GB/s average (   6% of 58.8)
+   mobile-class 3D   30 fps:   4.9 GB/s average (   8% of 58.8)
+   mobile-class 3D   60 fps:   9.8 GB/s average (  17% of 58.8)
+   older AAA low     30 fps:   9.2 GB/s average (  16% of 58.8)
+   older AAA low     60 fps:  18.4 GB/s average (  31% of 58.8)
+   Cyberpunk Ultra   30 fps:  61.4 GB/s average ( 104% of 58.8)
+   Cyberpunk Ultra   60 fps: 122.8 GB/s average ( 209% of 58.8)
+   D390 at its floor knee (8.9 W) would need: 138 GB/s: LPDDR6X caps Druid long before the die does.

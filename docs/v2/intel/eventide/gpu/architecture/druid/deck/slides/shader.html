@@ -1,0 +1,6 @@
+<section id="shader" class="light" data-transition="fade">
+<h2>Shader core: faster per joule, same Xe4E instruction set</h2>
+<div class="grid3"><div class="card"><h3>D17 Register-file cache</h3><p class="small">hardware-managed, no encodings</p><p class="gain">×1.045</p></div><div class="card"><h3>D18 Uniform detection</h3><p class="small">runtime, no encodings</p><p class="gain">×1.07 with D17</p></div><div class="card"><h3>D2 Lane-group gating</h3><p class="small">4-lane groups on top of V1 per-EU</p><p class="gain">×1.01</p></div><div class="card"><h3>D12 Cross-draw wave packing</h3><p class="small">fills wave tails across draws</p><p class="gain">overlaps D2</p></div><div class="card"><h3>D11 VRS</h3><p class="small">Tier 2, from Elementalist V1</p><p class="gain">×1.05–1.08</p></div><div class="card"><h3>D13 Neural texture decode</h3><p class="small">capacity mode, off on input paths</p><p class="gain">LPDDR parts</p></div></div>
+<p class="note">Francis: Druid keeps its own Xe4E ISA. Every item is microarchitecture only. Xe4E binaries stay exactly as V1 defines them.</p>
+<aside></aside>
+</section>

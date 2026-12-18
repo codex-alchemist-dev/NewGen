@@ -1,5 +1,7 @@
 # Druid V2 · Summary for review (rounds 1–10, Dec 17 2026)
 
+> **Complete report (Dec 18):** [DRUID-V2-REPORT.md](DRUID-V2-REPORT.md), with the review answers in [round-16-review.md](round-16-review.md) and the slide deck at https://claude.ai/artifact/LWT65Z95iqUv1uD9tTqjTr. Everything is still proposed.
+
 Status: **every item here is Proposed.** Nothing is kept until Francis decides. D10 is **favoured by Francis** (card, Dec 17), and it is still proposed. This file only gathers what the rounds already contain, with figures and where to find them. It is not a page plan. Each figure's basis, cost and "must come true" are in the file named.
 
 Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 06E with its **own Xe4E instruction set** (Francis), Lunar Eclipse to Elementalist's Solar Eclipse. Judged on performance per watt and low-power snappiness, with nothing that adds latency.

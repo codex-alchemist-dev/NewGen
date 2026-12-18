@@ -1,0 +1,70 @@
+section { padding:128px; box-sizing:border-box; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
+section h1, section h2, section h3, .num { font-family:'Space Grotesk', Arial, sans-serif; margin:0; }
+section h2 { font-size:64px; line-height:1.1; font-weight:600; margin-bottom:32px; }
+section h3 { font-size:32px; line-height:1.2; font-weight:600; margin:0 0 12px; }
+section p { font-size:28px; line-height:1.35; margin:0; }
+.dark { background:#0F1620; color:#F4F2EC; }
+.dark h2, .dark h3 { color:#F4F2EC; }
+.dark p { color:#B9C7CF; }
+.light { background:#F4F2EC; color:#1B2430; }
+.light h2, .light h3 { color:#1B2430; }
+.light p { color:#4A5563; }
+.accentbg { background:#36B7A8; color:#0F1620; }
+.accentbg h2, .accentbg p, .accentbg li { color:#0F1620; }
+.eyebrow { font-size:28px; letter-spacing:0.08em; text-transform:uppercase; color:#36B7A8; margin-bottom:24px; }
+.dark .eyebrow { color:#36B7A8; }
+.hero { font-size:140px; line-height:1; font-weight:700; color:#F4F2EC; margin-bottom:28px; }
+.lede { font-size:36px; max-width:1300px; }
+.lede2 { font-size:30px; margin-top:24px; }
+.bigstats { display:flex; gap:40px; margin-top:72px; }
+.stat { flex:1; border-top:4px solid #36B7A8; padding-top:20px; }
+.num { font-size:56px; font-weight:600; color:#36B7A8; }
+.dark .num { color:#36B7A8; }
+.num.ink { color:#1B2430; }
+.cap { font-size:24px; margin-top:8px; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#8794A0; }
+.cols3 { display:flex; gap:32px; }
+.cols3 > div { flex:1; }
+.cols2 { display:flex; gap:64px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px; }
+.card { background:#FFFFFF; border:2px solid #DAD6CC; border-radius:16px; padding:32px; box-sizing:border-box; }
+.card.accent { background:#0F1620; border-color:#0F1620; }
+.card.accent h3 { color:#36B7A8; }
+.card.accent p { color:#B9C7CF; }
+.card p + p { margin-top:12px; }
+.mini { background:#17212E; border-radius:16px; padding:28px; box-sizing:border-box; }
+.small { font-size:24px; }
+.dim { color:#9FB0BA; }
+.gain { font-family:'Space Grotesk', Arial, sans-serif; font-size:40px; font-weight:600; color:#36B7A8; margin-top:16px; }
+.light .gain { color:#1F7F74; }
+.flowrow { display:flex; align-items:center; gap:24px; margin-top:56px; }
+.pill { background:#0F1620; color:#F4F2EC; border-radius:40px; padding:20px 32px; font-size:26px; }
+.light .pill { color:#F4F2EC; }
+.spec { border-collapse:collapse; width:100%; }
+.spec th { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; text-align:left; padding:12px 16px; border-bottom:3px solid #36B7A8; color:#1B2430; }
+.spec td { font-size:26px; padding:10px 16px; border-bottom:1px solid #D8D3C8; color:#1B2430; }
+.spec.dec td { font-size:26px; padding:12px 16px; }
+.note { font-size:24px; margin-top:28px; }
+.dimnote { color:#9FB0BA; }
+.mt { margin-top:40px; }
+.bar { border-radius:6px; }
+.bl { font-size:26px; margin:0; }
+.bv { font-size:26px; font-weight:600; margin:0; white-space:nowrap; }
+.dark .bv { color:#F4F2EC; }
+.light .bv { color:#1B2430; }
+.wv { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; text-align:center; color:#F4F2EC; margin:0; }
+.wl { font-size:24px; line-height:1.2; text-align:center; margin:0; }
+.ax { font-size:24px; text-align:center; margin:0; color:#4A5563; }
+.side { display:flex; flex-direction:column; gap:8px; }
+.side .small { margin-bottom:24px; }
+.stack { display:flex; flex-direction:column; gap:10px; width:700px; margin-bottom:24px; }
+.layer { background:#36B7A8; color:#0F1620; font-size:28px; font-weight:600; padding:22px 28px; border-radius:10px; }
+.dark .layer { color:#0F1620; }
+.ladder { display:flex; gap:20px; align-items:stretch; }
+.rung { flex:1; background:#FFFFFF; border:2px solid #DAD6CC; border-radius:16px; padding:28px; box-sizing:border-box; }
+.rung p { font-size:26px; }
+.rung.accent { background:#0F1620; border-color:#0F1620; }
+.rung.accent h3 { color:#36B7A8; }
+.rung.accent p { color:#B9C7CF; }
+.sub { color:#36B7A8; }
+.big li { font-size:36px; line-height:1.4; margin-bottom:12px; }

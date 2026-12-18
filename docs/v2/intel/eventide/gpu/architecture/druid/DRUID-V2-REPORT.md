@@ -1,0 +1,128 @@
+# Arc Druid V2: complete report (Dec 18 2026)
+
+**Status: every item is proposed.** Francis decides. Where a question was open and was not a node decision, this report takes the best default and marks it *default (proposed)*. Those defaults are listed for Francis in §9, and none of them stopped work. There is no page plan here. The visual version is the slide deck linked from README.md.
+
+## 1. Identity (V1, unchanged)
+Arc Druid is Eventide's power-efficient GPU: **Xe4E on Intel 06E, with its own Xe4E instruction set** (Francis, Dec 17). It is to Elementalist what Lunar Eclipse is to Solar Eclipse. V1's words still frame it: "Efficiency, redefined." and "the maximum useful work per milliwatt". V2 is judged on performance per watt and low-power snappiness, and **nothing in V2 adds latency**.
+
+**HWTD power-cuts Druid whenever there is no 3D work** (Francis: "no 3d? Only the 2dkr actually needs to run"). V1's "always-on" means always available, not always awake.
+
+## 2. Lineup and spec sheet
+Default (proposed): the generator names, with D14 core counts in multiples of 4.
+
+| | D390 | D360 | D330 | D310 |
+|---|---|---|---|---|
+| V1 cores (generator) | 14 | 12 | 10 | 7 |
+| **V2 Xe4E cores / shaders** | **20 / 5,120** | 16 / 4,096 | 12 / 3,072 | 8 / 2,048 |
+| Sustained clock at envelope top | 1.68 GHz @ 262 mV, 22 W | 1.55 GHz, 15 W | 1.60 GHz, 12 W | 1.60 GHz, 8 W |
+| Boost (V1 figure) | 2.4 GHz on up to 8 cores within 22 W | same rule | same rule | same rule |
+| Floor | 1.05 GHz @ 0.20 V (D16) | same | same | same |
+| FP32 at sustained clock | 17.2 TF | 12.7 TF | 9.8 TF | 6.6 TF |
+| XMX4E / INT4 TOPS | 160 / ~553 | 128 / ~408 | 96 / ~316 | 64 / ~211 |
+| RTU4 (BVH8) | 80 | 64 | 48 | 32 |
+| L2 (06E signature cell) | 16 MB | 12 MB | 8 MB | 6 MB |
+| Power envelope | 3–22 W (V1) | 2–15 W (V1 D380 row) | 1.5–12 W | 1–8 W (V1) |
+| Below the envelope | D16 floor-then-cut down to ~0.5 W; fully cut ~0.05 mW | same | same | same |
+| Cyberpunk 2077 Ultra 1080p native at envelope top | 108 fps | 80 fps | 62 fps | 41 fps |
+| API | DirectX 13, Vulkan 1.4, OpenCL 3.1 (V1 Druid page) | same | same | same |
+
+Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Default (proposed).
+
+## 3. The technologies (D-numbers), by area
+**Power delivery and clocks**
+- **D14 Stacked Islands.** 4 electrical layers × 5 cores in series on a 1.05 V rail at 92.3% delivery (Zou et al., MICRO 2018). A plain buck at 262 mV would give only ~71%. Cut and DVFS act on the whole stack, gating runs in sets of 4, and there is no bypass.
+- **06E micro-voltage steps** (~1 mV, ~1 MHz; approved node steps) remove fixed guard band: ×1.12.
+- **D10 Wide and slow** (favoured by Francis): 20 cores at 1.68 GHz instead of 14 at 2.4 GHz, ×1.855 in dynamic energy.
+- **D3 Frame-deadline clocking.** For latency-tolerant content only.
+- **D24 Instant-on clock.** An ADPLL restarts from its stored code in ~0.1 µs.
+
+**Power states (Druid is never kept on)**
+- **D15 Warm-cut and deep-cut, D16 Floor-then-cut, GPU Blink** (NV-flop state).
+- **D22 Vsync pre-wake, D23 Hot-set snapshot, D25 Kache parking.**
+- Ladder: warm-cut 3.7 mW and 0.3 µs; deep-cut 1.7 mW and 1.8 µs (0.4 µs with D24); full cut ~0.05 mW and **1.5–17 µs** cold wake.
+
+**Shader core (no new encodings: Druid's ISA stays V1's)**
+- **D2 Lane-group gating, D12 Cross-draw wave packing.**
+- **D17 Register-file cache, D18 Uniform detection** (×1.07 together).
+- **D11 VRS** (Elementalist V1), **D13 Neural texture decode** (capacity mode, off on input paths).
+
+**Memory**
+- **D1 16 MB L2** cuts memory traffic ~30%. **D4 Binning + tile elimination** (Elementalist V1 Kachelraster).
+- **ZAM**: 256 GB/s sustained and 400 GB/s burst (HWTD allocation), ~2.1 W. RT compression into Kache: ×1.03.
+
+**Ray tracing (RTU4 keeps V1's quality-per-watt role)**
+- **D5 BVH8, D6 Reservoir sampling, D20 Ray sorting before traversal** (1.3–2.0× trace, Meister et al. 2025).
+- **D21 Trace-quality builds** on the V1 Symbiotic BVH Pipeline: ~34–36 nodes/ray.
+
+**Display and latency**
+- **D9 Hush Frames, D19 Band-raced rendering.**
+- Block Max sideband (Display), XeSS at ~0.80 ms, Xe-MFG at 1.3 ms per generated frame.
+
+**Cross-tile**
+- HNPU speculative-verify assist (no 3D only, at the floor, ~1.0–1.7 W). It hands back to 3D within one ~15–25 µs GEMM.
+
+**Withdrawn:** D7 (FP4 on XMX4E; V1 gives FP4 to XMX5). **Not a proposal:** D8 (V1 HWTD behaviour).
+
+## 4. Headline figures
+| Figure | Value |
+|---|---|
+| Perf per watt vs Arc B390 (worst title) | **~4.0× lead** (4.03×, +40% over RTX 5060 Laptop-class at 22 W); **~3.4× conservative** |
+| Bands (worst / median / best) | 3.40× / 4.03× / 4.72× |
+| Cyberpunk 2077 Ultra 1080p at 8 / 15 / 22 W | 58 / 91 / 108 fps (median band, native) |
+| Low end | flat **~7.6 fps/W from 0.5 to ~9 W**; 3 W = 22.7 fps native, ~38 with XeSS Quality |
+| Casual 3D at 60 fps | 0.08 W (WebGL) to 1.2 W (older AAA at low) |
+| Input-to-photon, Cyberpunk at 22 W | 10.7 ms (XeSS Quality); camera turn ~0.7 ms via late-warp; B390 laptop today 60–80+ ms |
+| Esports input-to-photon | ~2.75–3.6 ms |
+| Path tracing (Cyberpunk Overdrive 1080p, 22 W) | native ~17–29 fps; XeSS Quality + D20 + D21 ~36–69; + MFG ×2 ~62–118 |
+| Gaming battery (75 Wh) | 4.7 h at 8 W GPU (15% menus), 5.2 h (30% menus) |
+| Phone (Atom Ultra, 19.4 Wh), casual 3D | 6.7–10.9 h |
+| WebGL canvas in a 2DKR desktop | 12.6 / 38.9 / 82.8 mW (640×360 / 720p / 1080p at 60 Hz); static ~0.05 mW |
+| Cold wake, fully cut → first frame | 1.5–17 µs (0.02–0.2% of a 120 Hz frame); Atom up to ~42 µs |
+
+## 5. The PPW chain (worst title, × B390)
+1.58 (V1) → ×1.08 D1 → ×1.03 D4 → ×1.01 D2 → ×1.12 micro-voltage → ×1.086 D14 → ×1.855 D10 → ×0.914 leakage → ×1.03 Kache RT compression → ×1.07 D17+D18 = **4.03×** (108.6 fps at 22 W). Itemised in round-16-review.md §8.
+
+## 6. Decisions and why
+| Decision | Why |
+|---|---|
+| Wide and slow (20 cores) | Dynamic energy falls with V²; 06E is built for moderate clocks; Francis favoured it |
+| Voltage stacking instead of a low-V buck | A buck at 262 mV gives ~71%; the stack gives 92.3% |
+| Always cut when idle, never kept on | Francis's rule; cut beats clock-gated idle for gaps over ~6 µs |
+| L2 kept in retention while cut, parked in Kache when dropped | "power cutting stuff like memory is bad"; the refill sets the cold wake |
+| Floor-then-cut below ~9 W | Same energy per operation on any core count; shorter frames, so lower latency |
+| No V8 burst on Druid | Elementalist owns burst; 06E is built for moderate clocks |
+| No ISA changes | Francis: Druid keeps its own Xe4E ISA. D17 and D18 are microarchitecture only |
+| Frame gen off for input-critical titles, ×2 extrapolation default | The ×4 game-state response is 14.6 ms vs 10.7 ms native; the camera is late-warped at 0.7 ms anyway |
+| No native-60 path-tracing claim | Native is ~17–29 fps; 60 needs XeSS + MFG |
+
+## 7. Must come true
+- 06E alpha-power fit (Vt 0.12 V, α 1.3) holds near threshold.
+- Stacked-island balance is held by the wave dispatcher every clock, with a per-layer clamp.
+- 06E SRAM assist cell works at 0.2 V.
+- GPU Blink NV flops on 06E (unsized).
+- Kache has capacity for up to 16 MB of victim lines per Druid cut.
+- Druid's fabric port receives ≥1 TB/s (HNPU assist).
+- RTU4 reaches 0.6–1.0 of Ada's RT per raster unit.
+
+## 8. V1 conflicts and defaults (from v1-conflicts.md)
+| Conflict | Default (proposed) |
+|---|---|
+| Lineup: page D390/D380/D310 vs generator four | Generator names, 20/16/12/8 cores |
+| Clock: 2.4 GHz vs 1.69–1.87 GHz | 1.68 GHz sustained all-core; 2.4 GHz kept as boost |
+| Power: page 3–22 W vs SKU pages "max ~3W active" | Page ranges; the SKU rows were a generator default |
+| API: DirectX 13 vs "DX12U FL 12_1" | DirectX 13, matching the Druid page and Elementalist |
+| Where Druid lives | Own Druid tile on 06E (floorplan); i500 carries it without an LP Island |
+| RTU4 "first time" / "none at this tier" | Reframe around quality per watt and area-light sampling; the "first" claims are false |
+| +58% PPW | Replaced by ~4.0× / ~3.4× |
+| Clock ladder "32-step" | 06E micro steps, with D3 as the controller |
+
+## 9. For Francis's morning list (none blocks work)
+1. Lineup names and core counts (Q2): default 20/16/12/8.
+2. Which clock the page leads with (Q3): default 1.68 GHz sustained, 2.4 GHz boost.
+3. The headline: ~4.0× lead, ~3.4× conservative.
+4. The clock-mesh reserve: kept uncounted.
+5. Block Max sideband with Display: Druid agrees.
+6. Frame-generation default: off for input-critical titles, ×2 extrapolation otherwise.
+
+## 10. Files
+Rounds 1–16 (round-*.md), v1-framing.md, v1-conflicts.md, inherited.md, open-questions.md, v2-summary.md, and scripts in ppw/, lane-trace/, round3/, round5/, round13/–round16/, shader-warm/.

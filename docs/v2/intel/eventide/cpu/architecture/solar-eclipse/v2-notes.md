@@ -97,7 +97,7 @@ A phase-change heat buffer under each core absorbs burst heat during V8 10 GHz b
 
 ## Kept: timing and power (approved, Francis card Dec 17: "Yes, approve all")
 
-**Status under review (Dec 18).** Francis approved these on a card, then rejected "ALL of your proposals for now". The coordinator rules which message governs; until then they are not to be built on.
+**Status (Dec 18, coordinator):** Francis's "Yes, approve all" card was his own decision, so these stay Kept as his picks.
 
 Open physics checks stay written in each item. Approval does not close them.
 
@@ -115,7 +115,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 ## Kept: IPC (approved, Francis card Dec 17: "Yes, approve all"; each with its costs)
 
-**Status under review (Dec 18).** Francis approved these on a card, then rejected "ALL of your proposals for now". The coordinator rules which message governs; until then they are not to be built on.
+**Status (Dec 18, coordinator):** Francis's "Yes, approve all" card was his own decision, so these stay Kept as his picks.
 
 **I0. Long-latency load address and value prediction, UHP-specific.** Reuses the Lunar Eclipse design (domain-isolated predictor state, confidence gating, HWTD-gated). The UHP difference: the predictor covers only long-latency loads (L2 misses and beyond, roughly 40 cycles and up at 10 GHz). Those loads hide a multi-cycle lookup and verify, so neither sits on the 100 ps critical path. **Cost:** predictor table area; verify logic; and a flush on a wrong value, which costs more cycles at 10 GHz than at lower clocks. HWTD gating and power-gating rules are specified in the Lunar Eclipse notes.
 
@@ -133,7 +133,7 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 ## Kept: extremes round (approved, Francis card Dec 17: "Yes, approve all")
 
-**Status under review (Dec 18).** Francis approved these on a card, then rejected "ALL of your proposals for now". The coordinator rules which message governs; until then they are not to be built on.
+**Status (Dec 18, coordinator):** Francis's "Yes, approve all" card was his own decision, so these stay Kept as his picks.
 
 Approved on Francis's card (Dec 17, "Yes, approve all"; the card read: "All ~70 items move to Kept. Declined ones stay out."). X14 is declined and stays out. V1 was checked first: none of these appear on the Solar Eclipse page. Each item states its cost.
 

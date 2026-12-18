@@ -37,6 +37,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-19.md](round-19.md) | Round 19: external-monitor desktop day (4K144, 8K60; Compressed Hold, Panel Replay, Hold in Kache, inline DSC). >5× vs Druid on the system path only with Panel Replay (6.4–6.9×) (script: round-19-calc.py) |
 | [round-20.md](round-20.md) | Round 20: review challenges (fair video credit vs Druid on a Display plane, panel scroll owned by 2DKR with subpixel text and partial redraw, external ratio on one basis) |
 | [round-21.md](round-21.md) | Round 21: video system figure (2DKR floor 0.06 mW, shared-path split, damage-aware video; ~1.1× under HWTD policy, 6.6× whole path), scroll per frame at 120/240/1,000 Hz, typing while scrolling, one basis for 4.8×/4.9× |
+| [round-22.md](round-22.md) | Round 22: every figure redone per family from the V1 SKU pages (Atom: LPDDR6X, no ZAM, no Kache; Core i500: DDR6, no LP Island) |
+| [V2-REPORT-R2.md](V2-REPORT-R2.md) | **Current V2 report (revision 2, per family).** Replaces V2-REPORT.md, rejected by Francis Dec 18 |
 | [V2-REPORT.md](V2-REPORT.md) | **The complete V2 report** (Dec 18): architecture, power, latency, cross-tile status, proposed defaults, morning list |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 

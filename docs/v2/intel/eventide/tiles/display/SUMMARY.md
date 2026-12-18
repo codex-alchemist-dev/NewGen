@@ -63,7 +63,7 @@ This page summarises `README.md` (rounds 1–16) and `figures.py`. It was last r
 - **C1** 16K = 15360 × 9600. **C4** PCIe 6.0 ×16×3 + iDP-Pack + coding. **D17** iDP-Light added as the 16K option.
 - **C15/C17** split columns: 16K@1200 drive 0.63 W typical, 3.0 W cap. **C11** every family can drive 16K@1200.
 - **Xe-sync** certified monitors must support Panel Replay. **D32 Gamut Fold dropped:** RGB outputs use a native RGB-only mode.
-- **Headline:** "Instant on Every Screen." Sub-line proposed for confirmation: "A still screen stops refreshing: the display engine powers off and the panel holds the image for about 50 microwatts. Touch a key and the first line lights 40 microseconds later."
+- **Headline (decided):** "Instant on Every Screen." Sub-line (approved as written): "A still screen stops refreshing: the display engine powers off and the panel holds the image for about 50 microwatts. Touch a key and the first line lights 40 microseconds later."
 - Standing defaults: iDP 1.0, RGBMCY 6 × 16-bit, 1,200 Hz scan / 250 kHz step with FRC off for SDR, HDMI 2.2, C9 coded on PCIe and raw on iDP-Light, D28 0.10 FIT, D31 parked. V2 area now 2.12 mm² (10.5%).
 
 ## What has to come true (panel maker and cross-tile)

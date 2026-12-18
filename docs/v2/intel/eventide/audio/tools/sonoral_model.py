@@ -312,3 +312,30 @@ for lc, la in ((121.0, 32.0), (80.0, 11.0)):
     ast = 210e-3 / (6144 * la * 42 / BLOCK) * 1e12
     pdc, pa = int(6144 * lc), int(2 * 6144 * la)
     print(f"  {lc:.0f}x/{la:.0f}x: die {pdc:,}, X9 {4*pdc:,}, Atom pkg {pa:,}; ref {scene_power(PATHS_REF, st, 1):.2f} mW, Atom {scene_power(PATHS_REF, ast, 1):.2f} mW; invariant {int(0.77*min(pa, pdc)):,}, K=1 to {pa//2:,}")
+
+# ---------------- Report review additions (Dec 18) ----------------
+print("\n== REPORT: itemised reference scene (Core 500 121x, Atom 32x; mid values) ==")
+def itemise(step_pj, label):
+    trav = STEPS_PER_PATH * step_pj
+    _, res, ira = per_path_pj(1)
+    du = 2.4e6 * BLOCK * du_pj(1)
+    bdu = SOURCES * 7 * bdu_pj(1)
+    parts = {"traversal": PATHS_REF * trav, "resolvers": PATHS_REF * res, "IR assembly": PATHS_REF * ira,
+             "diffraction (DU)": du, "binaural fork (BDU)": bdu}
+    tomw = lambda pj: pj * 1e-12 / BLOCK * 1e3
+    dyn = sum(parts.values())
+    print(f"  {label}")
+    for k, v in parts.items():
+        print(f"    {k:22s} {tomw(v):5.2f} mW")
+    print(f"    {'overhead (30% of dyn.)':22s} {tomw(dyn)*0.3:5.2f} mW")
+    leak = CORE_MM2 * LEAK_MW_MM2[1]
+    print(f"    {'leakage, 1 core awake':22s} {leak:5.2f} mW")
+    print(f"    {'always-on (ctl + SRAM)':22s} {0.7:5.2f} mW")
+    print(f"    {'TOTAL':22s} {tomw(dyn)*1.3 + leak + 0.7:5.2f} mW")
+itemise(26.0 * 85.0 / 121.0, "Core 500, 121x (step %.1f pJ)" % (26.0 * 85.0 / 121.0))
+itemise(210e-3 / (6144 * 32 * 42 / BLOCK) * 1e12, "Atom, 32x (step %.0f pJ)" % (210e-3 / (6144 * 32 * 42 / BLOCK) * 1e12))
+
+print("\n== REPORT: teleport worst case ==")
+for store, mb in (("S5 4 MB", 4), ("Atom 1 MB", 1)):
+    print(f"  {store}: own room 50 us; whole store {mb*1048576/5.5e9*1e3:.2f} ms (block 2.67 ms)")
+print(f"  IR history restarts: 1 of 8 frames in block 1 -> energy noise x{8**0.5:.1f}, back to 8/8 in 8 blocks = {8*BLOCK*1e3:.0f} ms")

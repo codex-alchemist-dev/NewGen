@@ -1,6 +1,6 @@
 # Media tiles V2 summary: BionzXR, IPU 8.2, MFX (rounds 1–8)
 
-Status: every V2 item here is **PROPOSED**. Nothing is decided until Francis rules. This is a one-sheet for the morning. Detail lives in each tile's folder (`bionzxr/`, `ipu/`, `mfx/`).
+Status: every V2 item here is **PROPOSED**. Nothing is decided until Francis rules. This is a one-sheet for the morning. The complete V2 report for each tile is `bionzxr/REPORT.md`, `ipu/REPORT.md` and `mfx/REPORT.md`. Non-node questions are settled there with proposed defaults. Working rounds live beside them.
 
 ## 1. What each tile is (V1, kept)
 

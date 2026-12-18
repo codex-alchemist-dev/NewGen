@@ -1,10 +1,10 @@
 == 1. Families (V1) ==
-  Core 500                   Kache 2-12 GB   | ZAM only, 32-72 GB (no DDR6)               | HNPU 16-36 + LPNPU   | Druid D310-D390
-  Core i500                  Kache 4-12 GB   | DDR6 only, up to 256 GB (no ZAM)           | none (GNA 5.0 only)  | Druid D310-D390; F parts have no iGPU
-  Core Ultra 500             Kache 8-12 GB   | ZAM 64-512 GB + up to 1 TB DDR6            | HNPU + LPNPU         | Elementalist (every part, Francis Dec 17) + Druid
-  Xeon X7                    Kache 12-12 GB  | ZAM 1 TB + DDR6                            | HNPU + LPNPU         | E1080 x1-x2 + Druid
-  Xeon X9                    Kache 16-16 GB  | ZAM 2 TB + DDR6                            | HNPU + LPNPU         | E1080 x2-x4 + Druid
-  Atom 500 / Atom Ultra 500  Kache none      | LPDDR6X only, 8-56 GB (no ZAM, no DDR6)    | LPNPU only           | Druid
+  Core 500                   Kache 2-12 GB   | ZAM only, on-package (no DDR6)             | low-power HNPU + LPNPU | Druid
+  Core i500                  Kache 4-12 GB   | conventional DDR6 (no ZAM)                 | none (HNPU and LPNPU disabled) | Druid only; F-suffix none
+  Core Ultra 500             Kache 8-12 GB   | ZAM + optional DDR6                        | HNPU + LPNPU         | Elementalist (every part, Francis Dec 17) + Druid
+  Xeon X7                    Kache 12-12 GB  | ZAM + DDR6                                 | HNPU + LPNPU         | up to 4x E1080 + Druid
+  Xeon X9                    Kache 16-16 GB  | ZAM + DDR6                                 | HNPU + LPNPU         | up to 4x E1080 + Druid
+  Atom 500 / Atom Ultra 500  Kache none      | LPDDR6X only (no ZAM, no DDR6)             | LPNPU only           | Druid
 
  DDR6 dual-channel bandwidth 230-307 GB/s (A: 2 x 96-bit, 9.6-12.8 GT/s)
 

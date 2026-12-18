@@ -13,7 +13,7 @@
  *  - SoRT never arbitrates the audio block: all deadline behaviour is reported, not chosen.
  *
  * Item map: X1-X8 round 1 (acoustx.md), X9-X16 round 2, X17-X20 round 3,
- *           X21-X24 round 4, X25-X27 round 5, X28 round 9, X29 round 13, X30 round 16.
+ *           X21-X24 round 4, X25-X27 round 5, X28 round 9, X29 round 13, X30 round 16, X31 report.
  */
 #ifndef ACX_V13_H
 #define ACX_V13_H
@@ -173,6 +173,12 @@ acxResult acxZonePin(acxScene *s, uint32_t zoneId, bool pinned);               /
  * Klangkerne routes each far zone's sources into that zone's Horizon feed;
  * SoRT carries no audio. Default: the implementation infers it from the source position. */
 #define ACX_ZONE_AUTO 0xFFFFu
+
+/* X31: doors and destruction as portal toggles (SoRT round 7 R1/R2). The bake tool cuts
+ * doorways and destructible regions into portal quads; the title only sets openness.
+ * Door: openness = angle / 90 deg mapped through the bake's 8-entry tau(angle) table.
+ * Destruction: 0 while intact, 1 when broken; lands in the next block, no rebuild. */
+acxResult acxPortalSetOpenness(acxScene *s, uint32_t portalId, float openness01);  /* X31 */
 acxResult acxSourceSetZone(acxScene *s, uint32_t sourceId, uint16_t zoneId);   /* X29 */
 
 /* ---------- X26: occlusion, batched per block (20 B per source) ---------- */

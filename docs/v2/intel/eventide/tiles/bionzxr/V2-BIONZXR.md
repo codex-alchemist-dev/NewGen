@@ -87,7 +87,7 @@ New in this per-tile pass:
 | BX-21 | **Quality preset matches slow software** (round 2) | Within 5% of AVM: −26.3% / −30.5% vs AV1 reference; −29.8% / −33.8% vs SVT-AV1 preset 4 | 4× cycles per pixel at the 8K60 cap |
 | BX-22 | **Call encode to 4.3 mW** (round 2): static-block skip, ISP motion reuse, 0.20 V | 12.2 → 9.1 → 6.8 → 4.3 mW | `ROUND2.md` §2 |
 | BX-23 | **Wide cores**: two pixel lanes per core (round 2) | 8K480 = 16K120 at 17.8 W, 1.12 nJ/px; 44.5 mm² (V1 change) | `ROUND2.md` §3 |
-| BX-24 | **Stills burst engine** (HEIF, AVIF, JPEG XL) | α1 50 MP × 120 fps = 75% of X9 | α0 "120fps HEIF 16K hardware" |
+| BX-24 | **Stills burst engine** (HEIF, AVIF, JPEG XL) | α1 50 MP × 120 fps = 75% of the 8K240 base, 38% of the 8K480 wide peak | α0 "120fps HEIF 16K hardware" |
 | BX-25 | **Multi-view VRV** for volumetric capture | 3 × 8K60 = 5.97 Gpx/s | MV-HEVC precedent |
 | BX-26 | **Always-on Replay** | 1440p60, 154 mW, 750 MB per 5 min | one core, any family with BionzXR |
 

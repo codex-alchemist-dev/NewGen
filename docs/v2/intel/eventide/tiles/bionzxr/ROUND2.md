@@ -46,19 +46,20 @@ Status: every item PROPOSED. Arithmetic: `round2_calc.py`. Answers the coordinat
 
 | Preset | Lookahead depth | Added latency | Lookahead power |
 |---|---|---|---|
-| Quality (recording) | 16 frames at 60 fps | 267 ms | up to 249 mW at the full engine rate |
+| Quality (recording) | 16 frames at 60 fps | 267 ms | 249 mW at the 8K240 base peak; 0.50 W at the 8K480 wide-core peak |
 | Live streaming | 4 frames at 60 fps | 67 ms | scales with pixel rate |
 | VRV, Transport and Call | off | **0 ms** | **0 mW (power-cut by HWTD)** |
 
 - It analyses at quarter resolution: 1/16 of the pixels, 0.50 Gpx/s at the 8K240 peak, at 0.5 nJ per analysed pixel (design figure).
 - The call and VR paths never wait for it.
+- At a full-rate Speed preset the Lookahead core is off, so the tile holds 18 W (17.8 W wide). Left on, the tile draws 18.25 W at 8K240 or 18.3 W at 8K480 (coordinator check, Dec 18).
 
 ## 5. New uses on the same silicon
 
 | ID | Use | Figures |
 |---|---|---|
-| BX-24 | **Stills burst engine:** HEIF, AVIF and JPEG XL from the same cores (α0 has "120fps HEIF 16K hardware") | α1 50 MP at 120 fps = 5.97 Gpx/s = 75% of the X9 engine |
-| BX-25 | **Multi-view VRV:** three or more views with inter-view prediction for volumetric capture (V1: "volumetric capture", "light field streaming") | 3 views of 8K60 = 5.97 Gpx/s; second-view bit saving to measure (MV-HEVC precedent) |
+| BX-24 | **Stills burst engine:** HEIF, AVIF and JPEG XL from the same cores (α0 has "120fps HEIF 16K hardware") | α1 50 MP at 120 fps = 5.97 Gpx/s = 75% of the 8K240 base peak, 38% of the 8K480 wide-core peak |
+| BX-25 | **Multi-view VRV:** three or more views with inter-view prediction for volumetric capture (V1: "volumetric capture", "light field streaming") | 3 views of 8K60 = 5.97 Gpx/s (75% of base, 38% of wide); second-view bit saving to measure (MV-HEVC precedent) |
 | BX-26 | **Always-on Replay:** one core keeps the last 5 minutes of gameplay or screen at 1440p60 | 0.22 Gpx/s on one 0.25 V core = 154 mW; 750 MB ring buffer at 20 Mb/s. Fits Atom Ultra's single core, buffer in LPDDR6X |
 
 ## 6. New questions for Francis

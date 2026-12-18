@@ -31,7 +31,7 @@ codec_area_core = 10.4 / 8
 wide_area = 42.0 - 3.79 + 0.6 * codec_area_core * 8   # used area + 60% more codec engine
 
 # (4) Lookahead core: quarter resolution = 1/16 of the pixels, 0.5 nJ per analysed pixel (design)
-la_rate = PEAK / 16; la_power = la_rate * 0.5e-9
+la_rate = PEAK / 16; la_power = la_rate * 0.5e-9; la_power_wide = 2 * la_power
 la_depth = {"Quality (16 frames @60)": 16 / 60, "Live (4 frames @60)": 4 / 60, "VRV and Call (off)": 0.0}
 
 # Extra heights
@@ -47,5 +47,6 @@ if __name__ == "__main__":
     print(f"    full-cost pixels {eff_px/1e6:.1f} Mpx/s vs one core at 0.20 V ~160 Mpx/s")
     print(f"(3) wide: {wide_rate/1e9:.1f} Gpx/s (8K480 = 16K120), core {wide_core_power:.2f} W, total {wide_core_power*8:.1f} W, {wide_nj:.2f} nJ/px, area {wide_area:.1f} mm^2")
     print(f"(4) lookahead {la_rate/1e9:.2f} Gpx/s analysed, {la_power*1e3:.0f} mW at peak; depth " + ", ".join(f"{k} {v*1e3:.0f} ms" for k, v in la_depth.items()))
-    print(f"    stills 50MP x120 {stills/1e9:.2f} Gpx/s ({stills/PEAK*100:.0f}% X9); 3 views 8K60 {views3/1e9:.2f}; replay 1440p60 {replay_mw:.0f} mW, {replay_mb:.0f} MB per 5 min at 20 Mb/s")
+    print(f"    lookahead at 8K480 wide peak {la_power_wide:.2f} W; tile with lookahead on: {18+la_power:.2f} W base, {wide_core_power*8+la_power_wide:.2f} W wide")
+    print(f"    stills 50MP x120 {stills/1e9:.2f} Gpx/s ({stills/PEAK*100:.0f}% of base, {stills/wide_rate*100:.0f}% of wide); 3 views 8K60 {views3/1e9:.2f}; replay 1440p60 {replay_mw:.0f} mW, {replay_mb:.0f} MB per 5 min at 20 Mb/s")
     assert steps[-1][1] <= 5.0

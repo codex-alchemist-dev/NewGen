@@ -200,10 +200,10 @@ V2 docs checked: `README.md`, `tech-roster.md`, `ELECTRICAL.md`, `REPLACEABLE-ED
 | 1 | "Extended Mature Node" (hub) | Covered: tech-roster, V1 section |
 | 2 | "Battle-proven 14A for cost-optimal, reliable ancillary tiles" (hub) | Covered: tech-roster, V1 section |
 | 3 | "14A architecture, extended yield variant (14A-E)" (hub) | Covered: tech-roster, V1 section |
-| 4 | "3rd-gen RibbonFET with Backside Power Delivery" (hub) | **Gap and conflict.** Missing from tech-roster. Roster item 2 says "RibbonFET 2" (inside Francis's Dec 15 blanket approval of the 14A-E roster), and Francis named 04A's transistor "RibbonFET 3" (Dec 15). No decision says V2 replaces V1's "3rd-gen RibbonFET" on 14A-E. Added to the roster V1 section with the conflict noted; needs Francis's call |
+| 4 | "3rd-gen RibbonFET with Backside Power Delivery" (hub) | **Superseded by Francis:** README §17 records "\"3rd-gen RibbonFET\" replaced by \"RibbonFET 2\"" (Dec 16 02:31 PH). 04A carries "RibbonFET 3". The V1 line was missing from the roster V1 section; added with the replacement named. (Corrected Dec 18: the first version of this audit missed the §17 row.) |
 | 5 | "Wider design rules for higher yield; SRAMs optimized for density" (hub) | Covered: tech-roster, V1 section |
 | 6 | "Most cost-efficient node on package; reduces BOM on non-critical tiles" (hub) | Covered: tech-roster, V1 section |
-| 7 | Stat cells "Mature", "High-yield baseline", "Min BOM contribution", ">98% Tile yield rate" (hub) | Covered: tech-roster, V1 section. README yield estimates (controller 88.1% raw, about 97% with repair) differ from V1's ">98%"; Francis said to disregard yield (Dec 16), so no action. V1's ">98%" stays as written |
+| 7 | Stat cells "Mature", "High-yield baseline", "Min BOM contribution", ">98% Tile yield rate" (hub) | Covered: tech-roster, V1 section. Yields revert to V1's ">98%" (coordinator, Dec 18); README derived yield figures no longer apply where they differ |
 | 8 | "Tiles built on 14A-E" list (hub) | Covered. **Superseded in part by Francis (card, Dec 15):** IPU 8.2 moves to 06E beside BionzXR |
 | 9 | Thread Director "Intel 14A-E (scheduler logic)" (hub; tile-sizes.js) | **Superseded by Francis (card, Dec 15):** Thread Director moves to 06E. Named in tech-roster V1 section |
 | 10 | GNA "enhanced for minimum leakage"; "minimum leakage power and always-on viability" (Tile/GNA) | **Gap.** In README §12.1, missing from tech-roster. Added to the roster V1 section |
@@ -240,3 +240,5 @@ V2 docs checked: `README.md`, `tech-roster.md`, `ELECTRICAL.md`, `REPLACEABLE-ED
 - `README.md` §12.1: corrects the Klangkerne quote to V1's "Foveros 2.0" spelling.
 
 No other content is changed. No V2 proposal is re-proposed.
+
+Follow-up (Dec 18, coordinator): proposal sections in README §6, tech-roster (research additions, inherited kit, beyond-kit items, on-package regulation line) and SECURITY §3 are marked REJECTED; yields revert to V1's ">98%"; row 4 corrected.

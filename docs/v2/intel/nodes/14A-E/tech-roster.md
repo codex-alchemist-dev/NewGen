@@ -37,7 +37,7 @@ Product-voice technology roster. Real Intel technologies only. Each entry has on
 
 ## Proposed additions (research round, Dec 15; awaiting Francis review)
 
-Status: proposed. Not on any page. Each entry says what Intel published and where, so the line between Intel-stated and inherited is visible.
+Status: REJECTED (Francis, Dec 18: all V2 proposals rejected for now; his own decisions stand). Was: proposed. Not on any page. Each entry says what Intel published and where, so the line between Intel-stated and inherited is visible.
 
 P1. **14A process status.** Intel 14A PDK 0.9 is silicon-validated and generally available. PDK 1.0 is due Q1 2027. Risk production for Intel products is H2 2027; high-volume manufacturing 2028. Based on: [Intel PDK 0.9 explainer, Nov 2026](https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/what-is-the-intel-14a-pdk-0-9-and-why-it-matters.html) and [Tom's Hardware, PDK 0.9](https://www.tomshardware.com/tech-industry/semiconductors/intel-14a-moves-closer-to-production-as-pdk-0-9-becomes-available-process-design-kit-gives-developers-important-production-milestone-ahead-of-1-0-in-2027).
     Conflict to record: [TweakTown](https://www.tweaktown.com/news/111778/intels-14a-node-will-enter-risk-production-in-2028-while-10a-and-7a-nodes-are-on-the-roadmap/index.html) headlines 14A risk production as 2028, and [TrendForce](https://www.trendforce.com/news/2025/04/30/news-intel-ramps-up-foundry-race-14a-risk-production-in-2027-18a-variants-drop-in-2026-and-2028/) says 2027. Intel's own Nov 2026 text says H2 2027.
@@ -60,7 +60,7 @@ P8. **PHY and SerDes on the 18A family.** 224G long-reach SerDes (for UALink and
 
 ## Inherited baseline: 18A analog kit carried into 14A-E (proposed)
 
-Status: proposed, awaiting Francis. Each line says where the item comes from. The ADG brief names the analog and passive items; Cadence's list names the IP. The IP items are not from the ADG brief.
+Status: REJECTED (Francis, Dec 18: all V2 proposals rejected for now). Was: proposed, awaiting Francis. Each line says where the item comes from. The ADG brief names the analog and passive items; Cadence's list names the IP. The IP items are not from the ADG brief.
 
 Analog and passive kit, based on 18A ADG (Intel Foundry ADG platform brief, Feb 2026):
 - Omni MIM capacitors for power integrity on high-frequency decoupling. Hosted on: all 14A-E tiles, mainly I/O, Display, PSM.
@@ -81,6 +81,8 @@ PHY and SerDes, based on Cadence's 18A and 18A-P IP list (Apr 2025), not on the 
 - eUSB2 v2.0 and MIPI SoundWire I3S. Hosted on: Klangkerne (audio) and GNA.
 
 ## Proposed items beyond the inherited kit (NewGen, hosted tiles)
+
+**Status: REJECTED (Francis, Dec 18: all V2 proposals rejected for now; his own decisions stand).** Kept for the record.
 
 These are not published by Intel for 14A or 14A-E. Each is a proposal in product voice for the hosted tile, to be reviewed before use.
 
@@ -112,7 +114,7 @@ Quoted as written on V1. The tile mapping is ours where V1 gives none.
 
 Added by the V1 audit (Dec 18; see `V1-AUDIT.md`). Verbatim, with the page:
 
-- "RibbonFET generation" / "3rd-gen RibbonFET with Backside Power Delivery": hub 14A-E card. Conflict, open for Francis: roster item 2 says "RibbonFET 2", and 04A's transistor is named "RibbonFET 3". No decision replaces V1's line for 14A-E.
+- "RibbonFET generation" / "3rd-gen RibbonFET with Backside Power Delivery": hub 14A-E card. Superseded: "RibbonFET 2" (README §17, Francis, Dec 16 02:31 PH). 04A carries "RibbonFET 3".
 - "14A-E process node for minimum leakage power and always-on viability"; "Intel 14A-E (enhanced for minimum leakage)": Tile/GNA.
 - "fabricated on Intel’s 14A-E efficiency process node"; "14A-E offers substantially lower leakage current and lower power per transistor, the right optimisation for silicon that runs continuously managing memory traffic.": Tile/ZAM (memory controller tile).
 - "It handles all routine decode (streaming, video calls, background capture review) with the most power-efficient silicon in the package.": Tile/MFX.
@@ -147,5 +149,7 @@ Tile: Killer S1 (14A-E). Intel-stated: no. Both entries are NewGen design choice
 
 
 ## On-package regulation (proposed, Dec 16 sweep; internal)
+
+**Status: REJECTED (Francis, Dec 18: all V2 proposals rejected for now; his own decisions stand).** Kept for the record. The regulators themselves stay: Francis decided them on cards (Dec 16, 19:33 and 19:46 PH; see REPLACEABLE-EDGE-TILES.md).
 
 P-R1. **Integrated voltage regulation.** Based on: [Intel foundry power delivery white paper, Aug 2026](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-08/foundry-power-delivery-white-paper.pdf), C2VR figures: over 90% efficiency, 10 A/mm², input up to 2.4 V, thinned under 100 µm. Node not stated in the paper. Footnote disagreement: the footnote cites 12.7 W/mm² and 92% peak efficiency from a 2024 IEEE paper, which does not match the body text. Use the body figures only, and do not claim a 14A-E application without a source.

@@ -1,16 +1,16 @@
 <section id="keypress" class="alt">
-<p class="eyebrow">Latency · keystroke to photon, by tier</p>
+<p class="eyebrow">Latency · keystroke to photon, by panel class</p>
 <h2>The tile’s share is one band of the panel’s scan</h2>
 <p class="body" style="margin-bottom:16px;">Display share = encode 10 µs + transfer 7.2 µs + wait for one band (Priority Band Insert) + pixel 4 µs</p>
 <div style="display:grid;grid-template-columns:520px 1fr;row-gap:22px;align-items:center;">
-<p class="bl">Tier 1 · 5K @ 240 Hz, band 92.6 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow" style="width:683px;background:#0E7C8C;"></div><p class="num44">114 µs</p></div>
-<p class="bl">Tier 2 · 8K @ 480 Hz, band 30.9 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d1" style="width:313px;background:#0E7C8C;"></div><p class="num44">52 µs</p></div>
-<p class="bl">Tier 3 · 16K @ 1,200 Hz, band 6.5 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d2" style="width:166px;background:#0E7C8C;"></div><p class="num44">28 µs</p></div>
+<p class="bl">5K @ 240 Hz, band 92.6 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow" style="width:683px;background:#0E7C8C;"></div><p class="num44">114 µs</p></div>
+<p class="bl">8K @ 480 Hz, band 30.9 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d1" style="width:313px;background:#0E7C8C;"></div><p class="num44">52 µs</p></div>
+<p class="bl">16K @ 1,200 Hz, band 6.5 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d2" style="width:166px;background:#0E7C8C;"></div><p class="num44">28 µs</p></div>
 </div>
 <table style="margin-top:48px;">
-<tr><th>End to end</th><th>Tier 1 (phones, mainstream laptops)</th><th>Tier 2</th><th>Tier 3</th></tr>
-<tr><td>2D Kanvas instant echo</td><td><b>0.23 ms</b></td><td>0.16 ms</td><td>0.14 ms</td></tr>
+<tr><th>End to end</th><th>240 Hz panel (phones, laptops)</th><th>480 Hz panel</th><th>1,200 Hz panel</th></tr>
+<tr><td>2D Kanvas speculative echo</td><td><b>0.23 ms</b></td><td>0.16 ms</td><td>0.14 ms</td></tr>
 <tr><td>Through the app</td><td>0.34–0.38 ms</td><td>0.27–0.31 ms</td><td>0.25–0.29 ms</td></tr>
 </table>
-<aside>Upstream of the tile (input to 2DKR, render) is the same on every tier; only the band wait changes with the panel's row rate. From Deep standby add about 70 µs. Every tier carries 2D Kanvas per the SKU pages. Core i500 has no NPU, so its Hot window is HWTD's fixed 0.5 s, not LPNPU-predicted; latency is unchanged.</aside>
+<aside>Upstream of the tile (input to 2DKR, render) is the same on every panel; only the band wait changes with the panel's row rate. From Deep standby add about 70 µs. Every family carries 2D Kanvas (V1 family pages). Core i500 has no NPU, so its Hot window is HWTD's fixed 0.5 s, not LPNPU-predicted; latency is unchanged.</aside>
 </section>

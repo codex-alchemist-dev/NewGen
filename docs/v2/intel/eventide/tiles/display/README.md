@@ -1,6 +1,6 @@
-# Display Tile V2 (Unified Display Engine), rounds 1–16
+# Display Tile V2 (Unified Display Engine), rounds 1–17
 
-> **REJECTED pitch (Francis, Dec 18) for rounds 1–15 and the first report deck.** Francis rejected all V2 pitches because many assumed the wrong family make-up. Round 16 (§3o) audits every Display figure against the V1 SKU pages and supersedes the per-family claims below. The new report deck is linked in SUMMARY.md.
+> **REJECTED pitch (Francis, Dec 18) for rounds 1–15 and the first report deck.** Francis rejected all V2 pitches because many assumed the wrong family make-up. Round 16 (§3o) audited the figures against the V1 SKU pages; round 17 (§3p) re-bases them on the V1 family pages, which win where the two conflict. The new report deck is linked in SUMMARY.md.
 
 Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.
@@ -961,6 +961,32 @@ Francis rejected the earlier pitches (Dec 18) because many assumed Atom SKUs use
 7. **Refresh on demand per tier**, saving against 60 Hz panel self-refresh on a static screen: 39.8 mW (5K), 89.6 mW (8K), 398 mW (16K). The panel's 0 Hz refresh side is 53–114 µW on every tier.
 8. **Hub ledger:** round 15 compared the panel to the families' deep-idle range from the hub's idle ledger. That ledger used ZAM on Atom and is under the same rejection, so the comparison is withdrawn until the hub's ledger is rebuilt. Display's own figure (53–114 µW) stands.
 9. **Not affected:** the tile's mechanism (D1–D45), the panel drive basis, area (sized for the six-core tile), reliability, HDR path and the V1 framing. No Display figure ever used ZAM.
+
+## 3p. Round 17: family pages win over the generated SKU pages (all PROPOSED)
+
+Francis (Dec 18): the SKU pages were generated and some do not follow the intent; follow the family page. Re-checked against `Intel/Eventide/Family/*/index.html`. Figures: `figures.py` ROUND 17.
+
+### Family facts (V1 family pages)
+| Family | Memory | Kache Kore | NPU | LP Island |
+|---|---|---|---|---|
+| Atom 500, Atom Ultra 500 | "LPDDR6X primary memory — no ZAM, no DDR6" | "no Kache Kore" | LPNPU 88 TOPS only, "No HNPU" | yes |
+| Core 500 | ZAM on-package | not stated | LPNPU + HNPU (low-power configuration) | LP Island only |
+| Core i500 | "Conventional DDR6" | not stated | "No NPU — HNPU and LPNPU both disabled" | "No Low Power Island" |
+| Core Ultra 500 | "Z-Angle Memory + optional DDR6 expansion" | not stated | HNPU up to 256 TOPS + LPNPU | full |
+| Core Xeon 500 | ZAM | named ("Built From … Kache Kore") | HNPU 256 + LPNPU 88 | full |
+
+The family pages say nothing about display count, resolution, refresh rate or link. Every family carries 2D Kanvas.
+
+### What changes from round 16
+1. **SKU display tiers withdrawn.** The 2 / 4 / 6-display tiers and their SKU names came from the generated SKU pages. Figures now go by **panel class** (5K@240, 8K@480, 16K@1200); the per-panel numbers of round 16 item 3 and item 7 stand unchanged under those labels.
+2. **C4 back to PCIe 6.0** ×16×3 with iDP-Pack, per the Display page. PCIe 7.0 appears only in the catalog and the generated SKU pages; it stays listed as a C4 alternative. On PCIe 6.0: 16K game scan-out 4.608 ms raw, 2.880 ms at 60 bits; 0.833 ms needs 3.46:1 (or 3:1 with ≥13% of blocks held); iDP-Light (D17) carries it raw.
+3. **C9** stereo 2 × 8K@1200 needs 1.56:1 at 60 bits on PCIe 6.0; raw 96-bit fits only iDP-Light.
+4. **C11 reopened:** which families drive 16K@1200 is not set by any family page. Default: the tile supports the Display page's six outputs and 16K@1200; any per-family cap is Francis's call.
+5. **Laptop figures** are per panel (16-inch 4K day 3.51 Wh; 16K day 3.68 Wh), not tied to a family.
+6. **E3 Compressed Hold:** Kache Kore where present, else main memory. Atom/Atom Ultra (no Kache Kore) re-read LPDDR6X at 15.9 mW (4K 48 Hz); with Kache 1.3 mW. Panel Replay removes it everywhere.
+7. **Unchanged:** Core i500 has no NPU and no LP Island (fixed 0.5 s Hot window, from its family page); hub ledger comparison stays withdrawn; mechanism, drive basis, area, reliability and HDR are unaffected.
+
+Deck: [Eventide Display Tile V2 report, audited against V1 family pages](https://claude.ai/artifact/CvLLN1m6DXmcUiT8h43iz4), same 24 slides, tier wording replaced by panel class; sources in `report-deck/`.
 
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).

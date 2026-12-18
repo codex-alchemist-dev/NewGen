@@ -640,6 +640,8 @@ print("  70 Wh, 16K static screen, light 0.47 W: refresh at 60 Hz would cost %.0
 # ============================================================
 print("\n=== ROUND 16: V1 SKU audit (Francis rejected the earlier pitch, Dec 18) ===")
 # V1 SKU pages, Display Engine rows (Intel/Eventide/SKU/*/index.html)
+# SUPERSEDED by ROUND 17: the SKU pages were generated; the family pages win (Francis, Dec 18).
+# The per-panel figures below stay valid as panel classes; the SKU names and PCIe 7.0 do not.
 TIERS = [
     ("Tier 1: Atom, Atom Ultra, Core 500, Core i500, Core Ultra U/V/H", 2, 5120, 2880, 240, "PCIe 6.0", 3.072),
     ("Tier 2: Core Ultra HX, Xeon 7 HX, Xeon 9 598HK", 4, 7680, 4320, 480, "PCIe 6.0", 3.072),
@@ -666,3 +668,18 @@ print("tier 3 stereo 2x8K@1200: 60-bit 4.78 Tbps fits PCIe 7.0 raw ; 96-bit 7.64
 # Memory for Compressed Hold (E3): Kache Kore present on Core 500, Core i500, Core Ultra, Xeon; Atom has none (LPDDR6X)
 for n, pj in [("Kache Kore (Core 500, i500, Ultra, Xeon)", 0.4), ("LPDDR6X (Atom, Atom Ultra; no Kache Kore)", 5.0)]:
     print("E3 hold re-read, 4K 8.3 MB at 48 Hz, %-44s %.1f mW" % (n, 8.3e6 * 8 * 48 * pj * 1e-12 * 1e3))
+
+# ============================================================
+print("\n=== ROUND 17: family pages win over generated SKU pages (Francis, Dec 18) ===")
+# V1 family pages (Intel/Eventide/Family/*/index.html) set no display count, resolution, rate or link.
+# So figures go by PANEL CLASS; the link is the Display page's iDP 1.0 over PCIe 6.0 x16x3 (C4).
+L6 = 3.072e12
+for n, w, h, hz in [("5K @ 240 Hz", 5120, 2880, 240), ("8K @ 480 Hz", 7680, 4320, 480), ("16K @ 1200 Hz", 15360, 9600, 1200)]:
+    px = w * h
+    print("%-14s full-motion 60-bit %.2f Tbps = %.0f%% of PCIe 6.0 x48 ; scan %.3f ms" % (n, px * 60 * hz / 1e12, px * 60 * hz / L6 * 100, 1e3 / hz))
+P = 15360 * 9600
+print("16K on PCIe 6.0: raw 96-bit %.3f ms, 60-bit %.3f ms ; 0.833 ms needs %.2f:1" % (P*96/L6*1e3, P*60/L6*1e3, P*60*1200/L6))
+print("C9 stereo 2x8K@1200: 60-bit 4.78 Tbps needs %.2f:1 on PCIe 6.0 ; raw 96-bit 7.64 Tbps fits iDP-Light (28.7 Tbps)" % (4.78e12 / L6))
+print("Family facts used: Atom/Atom Ultra LPDDR6X, no Kache Kore, LPNPU only ; Core 500 ZAM, LPNPU + low-power HNPU ;")
+print("  Core i500 DDR6, no NPU, no LP Island ; Core Ultra ZAM (+DDR6), HNPU + LPNPU ; Xeon Kache Kore named. E3 hold copy:")
+print("  Kache Kore where present (1.3 mW at 4K 48 Hz), else main memory (LPDDR6X 15.9 mW).")

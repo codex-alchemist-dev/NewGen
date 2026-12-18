@@ -1,0 +1,17 @@
+<section id="echo" class="dark">
+<p class="eyebrow r1">T5 · Echo-Free Capture</p>
+<h2 class="r2" style="width:1600px;">Klangkerne hands GNA the exact speaker signal, so every capture is clean</h2>
+<div class="r3" style="position:absolute;left:128px;top:430px;width:1664px;height:500px;">
+<div class="box" style="position:absolute;left:0;top:0;width:360px;"><p class="k">Klangkerne</p><p class="v">music, game</p><p class="d">final speaker feed</p></div>
+<div class="box" style="position:absolute;left:652px;top:0;width:360px;"><p class="k">Speakers</p><p class="v">in the room</p><p class="d">echo reaches the mics</p></div>
+<div class="box" style="position:absolute;left:0;top:280px;width:360px;"><p class="k">Mics, ×4</p><p class="v">voice + echo</p><p class="d">+ room noise</p></div>
+<div class="box hot" style="position:absolute;left:652px;top:280px;width:360px;"><p class="k">GNA joint model</p><p class="v">2M INT4</p><p class="d">echo + noise, 2 ms frames</p></div>
+<div class="box" style="position:absolute;left:1304px;top:280px;width:360px;"><p class="k">Out</p><p class="v">clean voice</p><p class="d">call, dictation, wake word</p></div>
+<p class="pin arr" style="left:400px;top:20px;">→ → →</p>
+<p class="pin arr" style="left:400px;top:300px;">→ → →</p>
+<p class="pin arr" style="left:1052px;top:300px;">→ → →</p>
+<p class="pin" style="left:240px;top:214px;font-size:26px;color:#F2A93B;">↓ reference tap, sample-aligned (Klangkerne K5)</p>
+</div>
+<p class="foot">Noise path under 5 ms mic to ear (carried). Compute ≈45 µW. Based on DTLN-aec (1.8M params) and RNNoise (88k weights).</p>
+<aside>The reference tap is proposed on the Klangkerne thread; this is GNA’s side of it. Must come true: the tap has a fixed, known delay.</aside>
+</section>

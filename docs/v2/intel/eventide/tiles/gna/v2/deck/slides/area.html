@@ -1,0 +1,18 @@
+<section id="area" class="light">
+<p class="eyebrow r1">Area · decision</p>
+<h2 class="r2" style="width:1600px;">Everything fits the floorplan’s existing 8.7 mm² slot</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:96px;border:3px dashed #9A5B00;box-sizing:border-box;border-radius:8px;"></div>
+<p class="pin small" style="left:128px;top:380px;color:#9A5B00;">X9 floorplan GNA slot, 8.7 mm²</p>
+<div class="g" style="position:absolute;left:128px;top:432px;width:383px;height:72px;background:#3AA0FF;"></div>
+<p class="pin small" style="left:128px;top:540px;font-weight:600;">Logic + CIM · 2.00</p>
+<div class="g" style="position:absolute;left:511px;top:432px;width:113px;height:72px;background:#A9BCD6;"></div>
+<p class="pin small" style="left:511px;top:600px;font-weight:600;">SRAM 2.5 MB · 0.59</p>
+<div class="g" style="position:absolute;left:623px;top:432px;width:214px;height:72px;background:#F2A93B;"></div>
+<p class="pin small" style="left:623px;top:540px;font-weight:600;">MRAM audio · 1.12</p>
+<div class="g" style="position:absolute;left:838px;top:432px;width:886px;height:72px;background:#C9821F;"></div>
+<p class="pin small" style="left:838px;top:600px;font-weight:600;">MRAM captions · 4.63</p>
+<div class="g" style="position:absolute;left:1723px;top:432px;width:29px;height:72px;background:#0E1726;"></div>
+<p class="pin small" style="left:1540px;top:540px;width:252px;text-align:right;font-weight:600;">Analog · 0.15</p>
+<p class="pin" style="left:1492px;top:380px;width:300px;text-align:right;font-size:24px;font-weight:600;">used: 8.5 mm²</p>
+<div class="row r4" style="position:absolute;left:128px;top:700px;width:1664px;gap:32px;"><div class="box" style="flex:1;"><p class="k">Decision (proposed)</p><p class="d">Use the slot as it is. The floorplan doesn’t change.</p></div><div class="box" style="flex:1;"><p class="k">Why</p><p class="d">Captions need 17 MB of MRAM; the combined thread’s cut to 2.6 mm² would have left no room.</p></div><div class="box" style="flex:1;"><p class="k">Fallback</p><p class="d">Without captions the tile is ~3.9 mm², and the cut stays open.</p></div></div>
+<aside>MRAM area assumes a 14A-E cell at half the 22FFL cell (0.0486 µm²). At 22FFL density the captions store alone is 9.3 mm².</aside></section>

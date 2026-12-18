@@ -128,7 +128,7 @@ Round 7's museum and urban rows were already crowds only. Here rooms is added, a
 - V1's Material LUT has 64 entries (64 × 8 bands × 16 bit = 1 KB). Each opening is a static portal quad whose material index says what it is.
 - **Open or closed:** the driver writes the quad's 6-bit material index (portal or wall material). **No limit per zone**: any number of quads, and the 64-bit residency mask covers 64 zones.
 - **Mid-swing doors (partial τ):** 8 reserved LUT entries hold **8 shared τ levels**, spaced evenly in dB from 1/16 to 0.9 (each step ×1.46, 1.6 dB). A swinging door's quad points at the nearest level; below 1/16 (under ~6°) it reads as closed. **Any number of doors may swing at once.** Quantization error is ≤±0.8 dB, the same size as R1's own 0.3–0.9 dB error against real door geometry.
-- So the LUT holds 54 materials + 1 portal entry + 8 τ levels + 1 spare, out of V1's 64.
+- So the LUT holds 54 materials + 1 portal entry + 8 τ levels + 1 spare, out of V1's 64. (Superseded Dec 18: the LUT is 8 KB with 128 entries; see [round-10-lut.md](round-10-lut.md).)
 - **Flag:** V1 does not say how many of the 64 materials a title uses. If titles need all 64, the τ levels come from the 16-bit band coefficients' spare range instead (not yet checked).
 
 **Toggle-to-audible latency.**

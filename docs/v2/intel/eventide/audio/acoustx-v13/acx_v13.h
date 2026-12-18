@@ -12,8 +12,10 @@
  *  - No "AcoustX off" (X7): no call here disables tracing; HWTD gates power.
  *  - SoRT never arbitrates the audio block: all deadline behaviour is reported, not chosen.
  *
- * Item map: X1-X8 round 1 (acoustx.md), X9-X16 round 2, X17-X20 round 3,
- *           X21-X24 round 4, X25-X27 round 5, X28 round 9, X29 round 13, X30 round 16, X31 report.
+ * Item map: X1-X31 see software/acoustx-driver.md; X32-X38 software/heights.md (Dec 18).
+ * Scope (Francis, Dec 18): AcoustX = Intel's driver/API (source published), Sonoral = open-source
+ * model, SoRT = hardware. This header carries NO hardware values; every quantity is reported
+ * by the implementation and set by SoRT.
  */
 #ifndef ACX_V13_H
 #define ACX_V13_H
@@ -58,13 +60,13 @@ typedef struct acxDeviceCaps {
     uint32_t tapsPerListener;         /* 8192 */
     uint32_t tapFractionBits;         /* 6 -> 1/64 sample */
     /* quantities: scale by tier */
-    uint32_t dies;                    /* 1 / 2 / 4 */
-    uint32_t pathsPerBlock;           /* e.g. 743,000 Core 500 (SoRT r5, T7+T8) */
-    uint32_t sourcesMax;              /* 1,024 / 2,048 / 4,096 */
-    uint32_t listenerSlots;           /* 4 / 8 / 16 (4 vs 8 on 1-die: Francis) */
-    uint64_t diffractionEvalsPerSec;  /* ~256M per die, 3rd order */
-    uint32_t residentStoreBytes;      /* X28: 4 MB S5, 1 MB Atom store */
-    uint32_t pathsPerBlockLowestTier; /* X27: what ACX_BUDGET_TIER_LOWEST resolves to (~303k today) */
+    uint32_t dies;                    /* reported */
+    uint32_t pathsPerBlock;           /* reported by the implementation; value set by SoRT */
+    uint32_t sourcesMax;              /* reported; value set by SoRT */
+    uint32_t listenerSlots;           /* reported; value set by SoRT / Klangkerne */
+    uint64_t diffractionEvalsPerSec;  /* reported; value set by SoRT */
+    uint32_t residentStoreBytes;      /* X28: reported; value set by SoRT (no ZAM/Kache assumed) */
+    uint32_t pathsPerBlockLowestTier; /* X27: what ACX_BUDGET_TIER_LOWEST resolves to (value set by SoRT) */
 } acxDeviceCaps;
 acxResult acxDeviceGetCaps(acxDeviceCaps *out);                              /* X1 */
 
@@ -200,5 +202,44 @@ typedef struct acxDeviceStats {
     float    horizonTailEnergyShare;    /* X28: share of IR energy from Horizon Tail */
 } acxDeviceStats;
 acxResult acxDeviceGetStats(acxDeviceStats *out);
+
+
+/* ======================= Dec 18 big-idea round (software/heights.md) ======================= */
+
+/* X32 (H2): capture and replay. Loader layer; absent unless enabled. */
+acxResult acxCaptureBegin(acxScene *s, const char *path, uint32_t maxBlocks);
+acxResult acxCaptureEnd(acxScene *s);
+acxResult acxReplayOpen(const char *path, acxScene **outScene);   /* bit-exact in invariant mode */
+
+/* X33 (H3): validation is a loader layer (ACX_LAYERS=validation); no call here by design. */
+
+/* X34 (H4): acx-portable ICD reports itself through acxImplInfo (X21); no new call. */
+
+/* X35 (H5): arrival records, 8 B per source per block, same block as the IR. */
+typedef enum acxPathType { ACX_PATH_DIRECT = 0, ACX_PATH_REFLECTED = 1,
+                           ACX_PATH_DIFFRACTED = 2, ACX_PATH_TRANSMITTED = 3 } acxPathType;
+typedef struct acxArrivalRecord {
+    int16_t  azimuthCentiDeg;     /* first audible arrival, listener frame */
+    int16_t  elevationCentiDeg;
+    uint8_t  pathType;            /* acxPathType */
+    uint8_t  order;               /* reflections + diffractions on that path */
+    int16_t  levelCentiDb;
+} acxArrivalRecord;
+typedef void (*acxArrivalFn)(void *user, uint64_t blockIndex, const acxListener *l,
+                             const acxArrivalRecord *records, uint32_t sourceCount);
+acxResult acxSceneSetArrivalCallback(acxScene *s, acxArrivalFn fn, void *user);
+
+/* X36 (H6): Fair Hearing profile = invariant budget + fixed HRTF + identical records. */
+#define ACX_SCENE_FAIR_HEARING 0x100u   /* acxSceneDesc.flags */
+
+/* X37 (H1): Fit-from-Sweep, bake-time only (acx-ref differentiable mode). */
+typedef struct acxFitInput { const float *rir; uint32_t samples; uint32_t sampleRate;
+                             float srcPos[3]; float micPos[3]; } acxFitInput;
+acxResult acxBakeFitMaterials(acxScene *s, const acxFitInput *rirs, uint32_t count,
+                              uint32_t firstCustomSlot, acxMaterialDesc *outFitted);
+
+/* X38 (H10): ear photos -> on-device fit -> SOFA delta over the base set -> X17 handle. */
+acxResult acxHrtfFitFromEarPhotos(const void *leftJpeg, size_t leftBytes,
+                                  const void *rightJpeg, size_t rightBytes, acxHrtfProfile *out);
 
 #endif /* ACX_V13_H */

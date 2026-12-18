@@ -245,8 +245,8 @@ static S*HITS; static long long dysteps,dyhits; static int pathdy;
 static int tracedyn(S*s,V o,V d,int lane,float*th,int*ht){if(NDYN<=0){HITS=s;return trace1(s,o,d,lane,th,ht);}
  float td;int hd;TMAX0=1e30f;long long s0=steps;int a=trace1(&DY,o,d,lane,&td,&hd);dysteps+=steps-s0;TMAX0=a?td:1e30f;int b=trace1(s,o,d,lane,th,ht);TMAX0=1e30f;
  if(b){HITS=s;return 1;}if(a){HITS=&DY;*th=td;*ht=hd;pathdy=1;return 1;}return 0;}
-typedef struct{V o,d;unsigned long long key;int alive;float len,E;int lis,out4,out15;}R;
-static int ECHO=0;static double EG[6][1000];
+typedef struct{V o,d;unsigned long long key;int alive;float len,E;int lis,out4,out15,probe;}R;
+static int ECHO=0,PROBE=64;static double EG[11][1000]; /* 5-10: probe rays (1 in PROBE listener rays): all, in4, in15, cross4, cross15 */
 static int SORT;
 static unsigned long long part(unsigned x){unsigned long long r=0;for(int i=0;i<10;i++)r|=((unsigned long long)((x>>i)&1))<<(3*i);return r;}
 static unsigned long long keyof(V o,V d){
@@ -257,7 +257,7 @@ static unsigned long long keyof(V o,V d){
  int bx=(int)((px+1)*4);if(bx>7)bx=7;int bz=(int)((pz+1)*4);if(bz>7)bz=7;return (m<<6)|(bx*8+bz);}
 static int cmpr(const void*a,const void*b){unsigned long long x=((R*)a)->key,y=((R*)b)->key;return x<y?-1:x>y;}
 int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3]);SORT=atoi(argv[4]);int WF=atoi(argv[5]),LODB=atoi(argv[6]);LEAFMAX=atoi(argv[7]);int L0KB=atoi(argv[8]),AL0KB=atoi(argv[9]);rs+=atoi(argv[10]);SCN=argc>11?atoi(argv[11]):0;float HLOD=argc>12?atof(argv[12]):1e-3f;SAH=argc>13?atoi(argv[13]):0;NSRC=argc>14?atoi(argv[14]):0;SLEAF=argc>15?atoi(argv[15]):4;FOLV=argc>16?atoi(argv[16]):0;HZ=argc>17?atoi(argv[17]):0;PORT=argc>18?atoi(argv[18]):0;DYN=argc>19?atoi(argv[19]):0;NDYN=argc>20?atoi(argv[20]):0;DPOL=argc>21?atoi(argv[21]):0;AGE=argc>22?atof(argv[22]):0;if(argc>23)DQ=atof(argv[23]);if(!DYN)NDYN=0;SC[0].pstart=SC[1].pstart=1<<30;zgrid();
- {char*e;if((e=getenv("NODEB")))NODEB=atoi(e);if((e=getenv("QB")))QB=atoi(e);if((e=getenv("ASTKB")))ASTKB=atoi(e);if((e=getenv("NL")))LANES=atoi(e);if((e=getenv("HZEND")))HZEND=atoi(e);if((e=getenv("HZCLIP")))HZCLIP=atoi(e);if((e=getenv("ECHO")))ECHO=atoi(e);}
+ {char*e;if((e=getenv("NODEB")))NODEB=atoi(e);if((e=getenv("QB")))QB=atoi(e);if((e=getenv("ASTKB")))ASTKB=atoi(e);if((e=getenv("NL")))LANES=atoi(e);if((e=getenv("HZEND")))HZEND=atoi(e);if((e=getenv("HZCLIP")))HZCLIP=atoi(e);if((e=getenv("ECHO")))ECHO=atoi(e);if((e=getenv("PROBE")))PROBE=atoi(e);}
  make(0,1);make(1,2);quant8(SC[0].n8,SC[0].nn8);quant8(SC[1].n8,SC[1].nn8);SC[0].keybase=0;SC[1].keybase=SC[0].nn8+SC[0].nbn;int NK=SC[1].keybase+SC[1].nn8+SC[1].nbn;SKB=NK;SKB0=NK;if(NDYN>0){dyn_init();DY.keybase=NK;DKB0=NK;NK+=4*DY.cap+16;SKB=NK;SKB0=NK;}if(NSRC>0){NK+=4*NSRC+8;SP=malloc(NSRC*sizeof(V));sidx=malloc(NSRC*sizeof(int));sbn=malloc(2*NSRC*sizeof(BN));sn8=malloc(2*NSRC*sizeof(N8));}
  for(int l=0;l<LANES;l++)L0[l]=mk(L0KB*1024/NODEB,NK);S5=mk(4*1048576/NODEB,NK);ATOM=mk(ASTKB*1024/NODEB,NK);for(int l=0;l<2;l++)AL0[l]=mk(AL0KB*1024/NODEB,NK);for(int l=0;l<LANES;l++)L0[l].isl0=1;AL0[0].isl0=AL0[1].isl0=1;
  if(NDYN>0){LASTP=malloc(NDYN*sizeof(V));dyn_tris();dyn_build();for(float t=0;t<AGE;t+=0.05f)dyn_move(0.05f);dyn_tris();dyn_refit();for(int i=0;i<NDYN;i++)LASTP[i]=DYN==1?MP[i]:v(MA[i],0,0);t_build=t_refit=0;n_build=n_refit=0;}
@@ -268,6 +268,7 @@ int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3
   if(SCN==2){L=v(BX/2-6+1.5f*blk*(128/48000.f),1.6f,BZ/2-6);SPX=40;SPZ=40;}
   if(SCN==3){L=v(BX/2+0.3f+1.5f*blk*(128/48000.f),1.2f,BZ/2+0.4f);SPX=15;SPZ=10;}
   if(SCN==4){L=v(BX/2+1.5f*blk*(128/48000.f),1.6f,BZ/2);SPX=15;SPZ=15;}
+  {char*e;if((e=getenv("LX")))L.x=atof(e)+1.5f*blk*(128/48000.f);if((e=getenv("LZ")))L.z=atof(e);if((e=getenv("LY")))L.y=atof(e);} /* round 12: listener position override */
   V src[64];for(int s=0;s<64;s++){src[s]=v(fminf(fmaxf(L.x+(rnd()*2-1)*SPX,0.3f),BX-0.3f),0.3f+rnd()*2.4f,fminf(fmaxf(L.z+(rnd()*2-1)*SPZ,0.3f),BZ-0.3f));
    if(SCN==2){if(rnd()<0.5f)src[s].x=floorf(src[s].x/42)*42-6+(rnd()*8-4);else src[s].z=floorf(src[s].z/42)*42-6+(rnd()*8-4);} /* on a street */}
   if(blk==1){for(int l=0;l<LANES;l++)L0[l].hit=L0[l].miss=0;S5.hit=S5.miss=0;ATOM.hit=ATOM.miss=0;AL0[0].hit=AL0[0].miss=AL0[1].hit=AL0[1].miss=0;steps=leaves=s5m=atm=paths=0;hzended=hzsegs=0;ptests=0;dysteps=0;dyhits=0;n_upd=0;ssteps=sleaves=shits=0;memset(cx,0,sizeof cx);}
@@ -275,7 +276,7 @@ int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3
   if(NDYN>0)dyn_block(128/48000.f);
   if(NSRC>0){for(int k=0;k<NSRC;k++){V q=v(fminf(fmaxf(L.x+(rnd()*2-1)*SPX*2,0.3f),BX-0.3f),0.3f+rnd()*2.4f,fminf(fmaxf(L.z+(rnd()*2-1)*SPZ*2,0.3f),BZ-0.3f));
     if(SCN==2){if(rnd()<0.5f)q.x=floorf(q.x/42)*42-6+(rnd()*8-4);else q.z=floorf(q.z/42)*42-6+(rnd()*8-4);}SP[k]=q;}srcbuild();}
-  for(int i=0;i<P;i++){r[i].o=(NSRC!=0||(i&1))?L:src[(i>>1)&63];r[i].d=rdir();r[i].alive=1;r[i].lis=(NSRC!=0||(i&1));r[i].len=0;r[i].E=1;r[i].out4=r[i].out15=0;}
+  for(int i=0;i<P;i++){r[i].o=(NSRC!=0||(i&1))?L:src[(i>>1)&63];r[i].d=rdir();r[i].alive=1;r[i].lis=(NSRC!=0||(i&1));r[i].len=0;r[i].E=1;r[i].out4=r[i].out15=0;r[i].probe=r[i].lis&&((i>>1)%PROBE==0);}
   if(!WF){ if(SORT){for(int i=0;i<P;i++)r[i].key=keyof(r[i].o,r[i].d);qsort(r,P,sizeof(R),cmpr);}
    for(int i=0;i<P;i++){int lane=SORT?(int)((long long)i*LANES/P):i%LANES;V o=r[i].o,d=r[i].d;
     int out[2]={0,0};double E=1;pathdy=0;
@@ -288,14 +289,14 @@ int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3
     int na=0;for(int i=0;i<P;i++)na+=r[i].alive;int k=0;
     for(int i=0;i<P;i++){if(!r[i].alive)continue;int lane=SORT?(int)((long long)k*LANES/na):k%LANES;k++;float th;int ht;
      if(!tracedyn(s,r[i].o,r[i].d,lane,&th,&ht)){if(NSRC>0)srctest(r[i].o,r[i].d,1e4f,lane);r[i].alive=0;continue;}if(NSRC>0)srctest(r[i].o,r[i].d,th,lane);hzsegs++;if(ECHO&&blk>0&&r[i].lis){V h=add(r[i].o,mul(r[i].d,th));r[i].len+=th;int z=zoneof(h);
-       if(!r[i].out4&&!isres(0,z)){r[i].out4=1;int tb=(int)(r[i].len/0.343f);if(tb<1000)EG[3][tb]+=r[i].E;}
-       if(!r[i].out15&&!isres(1,z)){r[i].out15=1;int tb=(int)(r[i].len/0.343f);if(tb<1000)EG[4][tb]+=r[i].E;}
+       if(!r[i].out4&&!isres(0,z)){r[i].out4=1;int tb=(int)(r[i].len/0.343f);if(tb<1000){EG[3][tb]+=r[i].E;if(r[i].probe)EG[8][tb]+=r[i].E;}}
+       if(!r[i].out15&&!isres(1,z)){r[i].out15=1;int tb=(int)(r[i].len/0.343f);if(tb<1000){EG[4][tb]+=r[i].E;if(r[i].probe)EG[9][tb]+=r[i].E;}}
        V tl=sub(L,h);float dl=sqrtf(dot(tl,tl));V dd=mul(tl,1/dl);float ts;int hs;V h2=add(h,mul(dd,2e-3f));
-       if(!tracedyn(s,h2,dd,lane,&ts,&hs)||ts>dl-0.01f){double e=r[i].E*0.88/(dl*dl+1);int tb=(int)((r[i].len+dl)/0.343f);if(tb<1000){EG[0][tb]+=e;if(!r[i].out4)EG[1][tb]+=e;if(!r[i].out15)EG[2][tb]+=e;}}
+       if(!tracedyn(s,h2,dd,lane,&ts,&hs)||ts>dl-0.01f){double e=r[i].E*0.88/(dl*dl+1);int tb=(int)((r[i].len+dl)/0.343f);if(tb<1000){EG[0][tb]+=e;if(!r[i].out4)EG[1][tb]+=e;if(!r[i].out15)EG[2][tb]+=e;if(r[i].probe){EG[5][tb]+=e;if(!r[i].out4)EG[6][tb]+=e;if(!r[i].out15)EG[7][tb]+=e;}}}
        r[i].E*=0.88f;}
      if(HZEND&&!isres(HZEND-1,zoneof(add(r[i].o,mul(r[i].d,th))))){hzended++;r[i].alive=0;continue;}T*t=&HITS->tri[ht];V d=r[i].d;V n=nrm(cross(sub(t->b,t->a),sub(t->c,t->a)));if(dot(n,d)>0)n=mul(n,-1);r[i].o=add(add(r[i].o,mul(d,th)),mul(n,(LODB>0&&b+1==LODB)?HLOD:1e-3f));V rr=sub(d,mul(n,2*dot(d,n)));V q=rdir();if(dot(q,n)<0)q=mul(q,-1);r[i].d=nrm(add(mul(rr,0.7f),mul(q,0.3f)));}}
    paths+=P;}}
- if(ECHO){char*f=getenv("ECHOF");FILE*fo=fopen(f?f:"echo.txt","w");for(int b=0;b<1000;b++)fprintf(fo,"%d %g %g %g %g %g\n",b,EG[0][b],EG[1][b],EG[2][b],EG[3][b],EG[4][b]);fclose(fo);}
+ if(ECHO){char*f=getenv("ECHOF");FILE*fo=fopen(f?f:"echo.txt","w");for(int b=0;b<1000;b++)fprintf(fo,"%d %g %g %g %g %g %g %g %g %g %g\n",b,EG[0][b],EG[1][b],EG[2][b],EG[3][b],EG[4][b],EG[5][b],EG[6][b],EG[7][b],EG[8][b],EG[9][b]);fclose(fo);}
  long long h=0,m=0;for(int l=0;l<LANES;l++){h+=L0[l].hit;m+=L0[l].miss;}double tot=h+m;long long ah=AL0[0].hit+AL0[1].hit;
  if(NDYN>0)printf("DYN=%d N=%d pol=%d age=%.1fs | dyn tris %d dyn nodes %d | dyn steps/path %.2f | paths touching a mover %.1f%% (path-at-a-time runs) | updates/block %.2f | build %.1f us refit %.1f us (this CPU, 1 thread) | ",DYN,NDYN,DPOL,AGE,DY.ntri,DY.nn8,dysteps/(double)paths,100.0*dyhits/(double)paths,n_upd/(double)(B-1),n_build?1e6*t_build/n_build:0,n_refit?1e6*t_refit/n_refit:0);
  if(PORT)printf("PORT portal crossings/path %.3f | ",ptests/(double)paths);

@@ -1,5 +1,8 @@
 # V1 framing (read Dec 18 2026, verbatim)
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 Sources: `Intel/Eventide/Technology/Sonoral/index.html`, `Technology/AcoustX/index.html`, `Tile/Klangkerne/index.html`, `scripts/eventide-glossary.js`, `assets/tile-catalog.js`, the Atom family pages `Family/Atom500`, `Family/AtomUltra500`, and the Atom SKU page `SKU/A3-533U`. Where a generated SKU page and its family page disagree, the family page wins (Francis, Dec 18).
 
 ## Sonoral page

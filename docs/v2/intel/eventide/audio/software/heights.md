@@ -1,5 +1,8 @@
 # Big-idea round: Sonoral and AcoustX at their limit (software only)
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: Proposed. Francis decides.** Every idea here is software: model, driver, tools or file formats. None of them needs new silicon. Each one runs on SoRT as it is, or on the developer's machine. Each item has: what it is, what it's based on, how it fits V1, what has to come true, and the API item it adds.
 
 ## H1. Fit-from-Sweep (X37): real rooms in, materials out

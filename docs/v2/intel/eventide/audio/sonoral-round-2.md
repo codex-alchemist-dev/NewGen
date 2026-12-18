@@ -1,5 +1,8 @@
 # Sonoral™ V2 round 2: the whole pipeline, priced and pushed
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed, round 2 (Dec 17 2026).** Nothing here is Kept. Francis decides. Builds on round 1 ([sonoral.md](sonoral.md)) and on the SoRT thread's hardware (PR 476). The SoRT treelet cache (S5) and the ~85× route (R4) are **favoured by Francis, proposed**. Every number comes from [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) (output in [`sort/tools/pipeline_model.out`](sort/tools/pipeline_model.out)) unless it is quoted from V1 or SoRT. Model constants are estimates for 04A, with low / mid / high ranges.
 
 > **Superseded figures (round 14 read-back):** 85×, 522,000 paths and 5.6 mW are superseded by measured locality (round 5: 76×) and then SoRT rounds 4–5 (round 12: ~121×, 4.7 mW). The 3.0 ms Timewarp figure is corrected in round 3. Latest values are in [FIGURES.md](FIGURES.md).

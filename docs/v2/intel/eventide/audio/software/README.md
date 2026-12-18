@@ -1,5 +1,8 @@
 # Sonoral™ and AcoustX™ V2: software
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: everything here is Proposed. Francis decides.** Started Dec 18 2026, replacing the rejected pitch in `../REPORT.md` (PR 702).
 
 ## Scope (Francis, Dec 18 2026)
@@ -21,6 +24,7 @@
 
 | File | Contents |
 |---|---|
+| [V1-AUDIT.md](V1-AUDIT.md) | **Full V1 audit (Dec 18): every V1 fact verbatim, V2 misses and contradictions, V1 technology inventory** |
 | [v1-framing.md](v1-framing.md) | V1 words, verbatim, and the V1 lines that disagree about what Sonoral is |
 | [sonoral-model.md](sonoral-model.md) | Sonoral V2: the model, items M1–M16 |
 | [acoustx-driver.md](acoustx-driver.md) | AcoustX V2: driver architecture and API items X1–X38 |

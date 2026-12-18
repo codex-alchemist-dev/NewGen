@@ -1,5 +1,8 @@
 # Open items, defaults taken, and what moved to SoRT
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: Proposed.** Defaults are taken so the work keeps moving. Francis can overrule any of them.
 
 ## Questions for Francis

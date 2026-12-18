@@ -1,5 +1,8 @@
 # Sonoral™ V2: the open-source sound ray-tracing model
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: Proposed. Francis decides.** Sonoral is software. It is the published model of how sound travels through a scene: the resolver maths, the impulse-response (IR) assembly, the bake and the `.ablx` file. SoRT is the hardware that runs this model at the 2.67 ms deadline. Every rate, ray-path count, power figure and store size belongs to SoRT (`../sort/`). Every ear latency belongs to Klangkerne.
 
 V1 lines this work is checked against are in [v1-framing.md](v1-framing.md). Headline and identity wording for V2 is Francis's to set; nothing here proposes it.

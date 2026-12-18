@@ -1,5 +1,8 @@
 # Round 2: answers to the coordinator's six challenges (software only)
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: Proposed. Francis decides.** No hardware figures appear here. Where a per-tier quantity matters, it comes from SoRT (`../sort/V2-REPORT.md` rev 3).
 
 ## 1. Personal HRTF from ear photos (H10, X38), plus Turn-to-Look refinement (new X39)

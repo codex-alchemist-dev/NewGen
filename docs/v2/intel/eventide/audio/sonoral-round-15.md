@@ -1,5 +1,8 @@
 # Sonoral™ V2, round 15: what T7 and T8 cost at bake time (measured), plus SoRT's Horizon Tail answers
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed.** Francis decides. The headline (~121× per die, Atom 32×, worst of five scenes) depends on two items SoRT runs only at bake time: **T7**, a binned-SAH acoustic BLAS, and **T8**, foliage baked as scattering volumes. This round measures what they cost. The tool is [`sort/tools/bake/t7t8.c`](sort/tools/bake/t7t8.c), with output in [`sort/tools/bake/t7t8.out`](sort/tools/bake/t7t8.out). It compiles SoRT's own builder and scenes (`sort/tools/locality/trace3.c`, leaf size 4, as in SoRT round 5), so the trees timed are the trees SoRT traced. It ran on one 2.1 GHz Xeon core (this container).
 
 ## 1. Measured build times (one core)

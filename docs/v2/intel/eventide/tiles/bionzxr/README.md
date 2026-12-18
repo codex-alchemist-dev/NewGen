@@ -1,3 +1,5 @@
+**REJECTED (Francis, Dec 18): every unapproved V2 proposal is rejected pending a verbatim V1 audit. See `V1-AUDIT.md`. Decisions Francis picked himself still stand.**
+
 # BionzXR (media encode tile) · V2 notes · round 1
 
 Status: DRAFT for coordinator review. Every V2 item below is PROPOSED. Nothing here is decided.

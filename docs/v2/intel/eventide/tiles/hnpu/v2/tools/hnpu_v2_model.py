@@ -95,21 +95,19 @@ assert out["agents"][16] > out["agents"][1]
 assert out["xess_1080to4k_ms_full"] < 1.2            # inside V1's 0.5-1.2 ms window
 assert out["model_stack"][1]["W"] < 14.0             # inside V1 turbo
 
-# 9. Core 500 "low-power configuration" HNPU sizing (V1 SKU pages: 16-36 TOPS INT2)
-#    4 matrix cores (same 04A core as the full tile), clock set from the Vmin ladder.
-C500_CORES = 4
+# 9. Core 500 "low-power configuration" HNPU sizing (V1 family page gives no size; SKU-page figures dropped per Francis)
+#    6 matrix cores (same 04A core as the full tile) so the tile alone clears Copilot+'s 40 TOPS. Clock from the Vmin ladder.
+C500_CORES = 6
 RUNGS = {"0.25V": (110 / 256, 0.93 / 110), "0.45V": (1.0, 7.0 / 256), "0.50V": (282 / 256, 9.5 / 282)}  # (clock vs nominal, W per TOPS)
 c500 = {}
-for sku_tops in (16, 24, 32, 36):
-    nominal = C500_CORES * 8
-    rung = "0.25V" if sku_tops <= nominal * RUNGS["0.25V"][0] + 2 else ("0.45V" if sku_tops <= nominal else "0.50V")
-    W = sku_tops * RUNGS[rung][1] if rung != "0.25V" else sku_tops * RUNGS["0.25V"][1]
-    w4 = sku_tops * 180 / 256
-    best = max((round(spec_toks(t, n, port=p, tops=w4)), n, p) for n, t in {1: 1.0, 4: 2.8, 8: 3.6}.items() for p in (0.5, 1.0))
-    c500[sku_tops] = dict(rung=rung, W=round(W, 2), w4a8_tops=round(w4), best_8B=best)
+for rung, (clk, w_per_tops) in RUNGS.items():
+    tops = C500_CORES * 8 * clk
+    w4 = tops * 180 / 256
+    best = max((round(spec_toks(t, n, port=1.0, tops=w4)), n) for n, t in {1: 1.0, 4: 2.8, 8: 3.6}.items())
+    c500[rung] = dict(tops_int2=round(tops, 1), W=round(tops * w_per_tops, 2), w4a8_tops=round(w4, 1), best_8B=best)
 # area: 7.1 mm2 tile = ~4.0 mm2 SRAM (32 MB) + ~3.1 mm2 cores/fabric -> per core ~0.097 mm2
-c500["area_mm2"] = round(C500_CORES * 3.1 / 32 + 8 * 4.0 / 32 + 0.3, 2)   # 4 cores + 8 MB + fixed
-c500["copilot_plus_with_lpnpu"] = 16 + 88 >= 40
+c500["area_mm2"] = round(C500_CORES * 3.1 / 32 + 8 * 4.0 / 32 + 0.3, 2)   # 6 cores + 8 MB + fixed
+c500["copilot_plus_alone"] = c500["0.45V"]["tops_int2"] >= 40
 out["core500"] = c500
-assert c500["area_mm2"] < 2.5 and c500[36]["W"] < 1.5
+assert c500["area_mm2"] < 2.5 and c500["copilot_plus_alone"] and c500["0.50V"]["W"] < 2.0
 print(json.dumps(out, indent=1, default=lambda x: round(x, 3)))

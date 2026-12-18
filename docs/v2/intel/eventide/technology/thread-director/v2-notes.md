@@ -710,7 +710,7 @@ These are not node decisions, so the work does not wait on them. Each default is
 | — | X9 director count | **9** (one per compute tile, one per E1080, one root) | Matches the decision wording "4 + 4 + 1". |
 | — | P11 vs "HWTD gates everything" | **Keep P11 as a freeze-only reflex; HWTD makes every decision after it** | It acts below HWTD the way the decided clamps and clock stretch do. |
 
-## 3i. Round 11 (Dec 18): family audit against the V1 SKU pages
+## 3i. Round 11 (Dec 18): family audit against the V1 SKU pages (family facts superseded by 3k where the family pages differ)
 
 Why: Francis rejected the round-10 pitch set (Dec 18) because pitches across V2 assumed Atom uses ZAM. V1 says it does not. This round checks every family assumption in this thread's notes and scripts against the V1 SKU pages (`Intel/Eventide/SKU/*/index.html` and `skus.json`, 107 SKUs).
 
@@ -792,6 +792,132 @@ What this says:
 - C8: applies to LPNPU families only.
 - The P4 island count (108) and P5 hierarchy are X9 figures; smaller families have fewer islands and a single director with no leaf/root split.
 
+
+## 3j. Round 12 (Dec 18): worst case, gating and wake per family, heavy load in user terms, the i500 predictor
+
+### "Within 0.04% of ideal": what it means, and the worst case
+
+- **Ideal** is an offline oracle. For each thread it knows every future kind and work amount and picks the class path with the least total EDP plus migration cost over the whole trace (exact Viterbi; equal to the capacity-constrained ILP when capacity is slack). No real scheduler can reach it; it is the bound.
+- **HWTD** is the round-6 hybrid predictor with the P10 1 ms plan, the current epoch classified on the fly.
+- **Traces**: the three real-code mixes (callgrind: 3 × gcc cc1; x264 + SQLite; Lua + SQLite), plus the two synthetic round-6 stress traces (gaming 60 fps, video call). Script: `sim/worst_case.py`.
+
+| Trace | Worst thread, whole trace (X9 / i500 / Atom) | Worst 1 ms window (X9) | Worst 10 ms window (X9) |
+|---|---|---|---|
+| Compile (real) | 0.01 / 0.02 / 0.01% | 7.4% | 0.4% |
+| Video encode + SQLite (real) | 0.04 / 0.05 / 0.03% | 9.3% | 8.8% |
+| Lua + SQLite (real) | 0.02 / 0.04 / 0.00% | 3.9% | 0.4% |
+| Gaming 60 fps (synthetic) | 0.91 / 1.00 / 0.79% | 70% | 16% |
+| **Video call (synthetic): the worst trace** | **6.3** / 0.9 / 4.4% | 980% | 168% |
+
+Reading it:
+- **On real code, the worst whole-trace thread is 0.05%** (i500, video encode). The worst trace overall is the synthetic video call at 6.3% on X9, where threads change kind every few epochs.
+- Short windows look far worse because the ideal pre-positions with full hindsight. The 980% window was checked: 1 ms in which the thread sleeps 8 of 10 epochs, the ideal costs about 0.16 of one average active epoch, and HWTD pays one UHE→LPE move. A large percentage of almost nothing, but it is the real worst case, so it is shown.
+
+### Gating and wake per family, against an OS-only baseline
+
+Model: `sim/gating_wake.py`, 20 s per workload.
+- **Workloads**:
+  - Typing: keystroke intervals lognormal, mean 238.7 ms and SD 111.6 ms, from Dhakal et al., CHI 2018, 136 M keystrokes; plus the 530 ms caret timer.
+  - Video playback: 30 fps plus 10 ms audio packets.
+  - Scroll: 120 Hz flings with 2–8 s reading pauses.
+  - Idle: a 1 Hz timer plus Poisson network wakes at 2/s.
+- **OS baseline**: the OS idle governor picks a C-state from min(next timer, median of the last 8 idles). Exit latency and residency come from Linux `intel_idle`'s Alder Lake-L table: C6 170/500 µs, C8 200/600 µs, C10 230/700 µs.
+- **HWTD**:
+  - Cuts the domain when predicted idle exceeds break-even (P3).
+  - Timers and device rhythms are predicted exactly.
+  - Random events fall back to the same median the OS uses.
+  - Wake takes 2 µs for an island and 5 µs for the package (assumptions).
+- **Pre-wake** (the lever): for an expected event, the domain starts waking early, so the event sees 0 µs. Expected events are timers, vsync, audio DMA and detected rhythms.
+
+**Core islands (one light-work island per family):** power is at parity.
+- A modern governor already cuts most idle leakage: LPE 0.024–0.19 mW for the OS and 0.027–0.18 mW for HWTD; the i500 DP island 0.2–0.5 mW for both.
+- HWTD is 12 µW worse on random network wakes.
+- **The win is latency.** Every event pays the 230 µs C10 exit on the OS path. HWTD's mean is 1.9–2 µs, and with pre-wake it is **0 µs for video, audio, scroll frames and timers**. Keystrokes and network packets still see 2 µs because they cannot be predicted.
+
+**Package domain (fabric + memory to self-refresh + LP island):** the lever that makes it big.
+
+The OS can cut the package only when its 230 µs exit fits every device's latency tolerance. During playback and scrolling, display and audio deadlines often hold it shallow. HWTD with pre-wake cuts the package between frames anyway, because the wake is hidden.
+
+Package assumptions: awake floor = V1 Supersaver (Atom 0.05 W; Core 500, Ultra and Xeon 0.5 W; i500 has no figure, 0.5 W taken), cut residual 10%, E_cycle 20 µJ for Atom and 100 µJ for the others.
+
+| Family | Workload | OS, deep allowed | OS, held shallow | HWTD + pre-wake | Event wake, OS → HWTD |
+|---|---|---|---|---|---|
+| Atom / Atom Ultra | Video playback | 7.5 mW | 39.2 mW | **7.4 mW** | 230 µs → **0 µs** |
+| Atom / Atom Ultra | Scroll / browse | 5.4 mW | 39.5 mW | **5.4 mW** | 230 µs → **0 µs** |
+| Atom / Atom Ultra | Typing, idle | 5.0 mW | 5.0 mW | 5.0 mW | 230 µs → 3.5 µs |
+| Core 500, i500, Ultra, Xeon | Video playback | 62 mW | 392 mW | **62 mW** | 230 µs → **0 µs** |
+| Core 500, i500, Ultra, Xeon | Scroll / browse | 52 mW | 395 mW | **52 mW** | 230 µs → **0 µs** |
+
+What this says, plainly:
+- **Against an OS that is allowed deep package states, the mW are the same.** HWTD's gain there is wake latency: 230 µs down to 0 µs on every predictable event.
+- **Against an OS held shallow by device deadlines, HWTD with pre-wake uses 5.3–7.6× less package power** during playback and scrolling (Atom 39 → 5.4–7.4 mW; larger parts 392–395 → 52–62 mW). Pre-wake removes the reason to stay shallow.
+- Not modelled: the real share of time a given OS spends held shallow during media. The 5.3–7.6× is the bound when it is held throughout.
+
+### Heavy mixed load on X9, in user terms
+
+Model: `sim/heavy_mix.py`.
+- **Load**: 314 threads on X9's 400 slots for 370 ms. A 60 fps game (render, audio, 4 workers), 8 x264 encode threads (real kinds) and 300 gcc cc1 threads (real kinds).
+- **Scheduling**: capacity is shared, latency threads pick first (V1). HWTD sees the current kind 99% right; the OS acts on its last 1 ms tick.
+
+| Measure | HWTD | OS 1 ms tick | HWTD advantage |
+|---|---|---|---|
+| Game latency phases, p99 time | **50 µs** | 122 µs | **2.4× faster** |
+| Game latency phases over budget | **0.4%** | 36.3% | **90× fewer** |
+| Game render CPU per frame, p99 | **4.81 ms** | 5.35 ms | 10% shorter |
+| Encode throughput | 182 fps per thread | 182 fps per thread | none |
+| Compile job | 588 mJ, 778 ms CPU | 592 mJ, 782 ms CPU | about 1% |
+
+Light real-code mixes in the same terms: compile shows latency-phase p99 **45 vs 180 µs (4×)**, 0.1% vs 13.5% over budget, and 8% less CPU time; video and Lua show 45 vs 129 µs. Energy is equal within 1% on all of them.
+
+Where HWTD beats the OS by the most: **responsiveness of latency-sensitive phases under load** (2.4–4× at p99, up to 90× fewer over-budget phases). It does not win on batch throughput or joules once every core is busy; the model has no class choice left to make there. The 87.7% EDP gap quoted earlier comes almost entirely from those late latency phases, which the EDP metric penalises.
+
+### Core i500: the GNA predictor (withdrawn in 3k: the family page shows no GNA)
+
+- **Work**: 24 threads × 250 ops per 100 µs epoch = 6,000 ops per epoch, 60 MOPS.
+- **Plan latency**: at 1–5% small-kernel efficiency of the GNA's 5 TOPS, compute takes about 24–120 ns. Writing 24 plan entries over the fabric (≤10 ns a hop, pipelined) adds about 0.1–0.3 µs. **Plan refresh is about 0.2–0.5 µs per 100 µs epoch.** The LPNPU path on the other families is the same order, because both are bound by kernel launch and fabric writes, not TOPS.
+- **Decision latency is unchanged at <100 ns on every family**: the director decides from the P6 tables, and the predictor only refreshes plans in the background. A late plan means a one-epoch-old plan, never a slower decision.
+- **Gating**: the compute part runs 0.2–0.5% of each epoch, so it is power-gated between runs.
+  - Its own break-even is about 32 µs (a 10 nF rail at 0.4 V = 1.6 nJ over about 0.05 mW of leakage, assumptions), shorter than the 100 µs gap.
+  - The epoch timer pre-wakes it, so gating adds no latency.
+  - Predictor state (0.35 KB × 24 threads = 8.4 KB) stays in retention SRAM.
+  - With every thread asleep, the GNA predictor is fully gated and wakes on the first event. The director runs on the last plans meanwhile.
+- **Power**: about **0.05–0.15 mW** gated, against 0.07–0.2 mW ungated (round 11).
+
+
+## 3k. Round 13 (Dec 18): family pages over SKU pages; the i500 predictor moves to the director core
+
+Rule (Francis, Dec 18): the SKU pages were generated and are partly wrong. Where they conflict, the V1 family page (`Intel/Eventide/Family/<Family>/index.html`) wins. Every family fact in 3i and 3j was re-checked against the family pages.
+
+### Family facts, family pages first
+
+| Family | Family page says (verbatim where quoted) | Change from 3i |
+|---|---|---|
+| Atom 500 | "0-2× Lunar Eclipse (UHE) + 6-8× Darkmont (LPE)"; "A3 is LPE-only"; "LPNPU AI, 88 TOPS always-on — the phone tier's sole NPU"; "No HNPU"; "LPDDR6X primary memory — no ZAM, no DDR6"; "no Kache Kore"; "0.05W Idle floor" | Agrees. Core range widened to 6–10 (A3 has no UHE). |
+| Atom Ultra 500 | "2× Lunar Eclipse (UHE, 4.3-5.0GHz) + 5-8× Darkmont (LPE)"; "LPNPU AI, 88 TOPS always-on"; "No HNPU on this line"; "LPDDR6X primary memory"; "no Kache Kore" | Agrees. |
+| Core 500 | "No Compute Tile — LP Island only"; UHE + LPE; "LPNPU AI, 88 TOPS always-on"; "HNPU present in a low-power configuration"; "Z-Angle Memory (ZAM), on-package" | Kache Kore is not stated (3i took 0.5–3 GB from SKU pages). |
+| Core i500 | "Compute Tile only, no LP Island, no NPU, no ZAM"; "Solar Eclipse (UHP) + Sunset Cove (DP) only"; "No NPU — HNPU and LPNPU both disabled"; "Conventional DDR6" | **No GNA listed.** The 3i/3j GNA predictor is withdrawn. Kache Kore is not stated. |
+| Core Ultra 500 | "Single Compute Tile with limited SPE cores"; "Full Low Power Island — UHE + LPE"; "HNPU up to 256 TOPS + LPNPU always-on"; "Z-Angle Memory + optional DDR6 expansion" | LPNPU is 88 TOPS (the SKU pages' 32 TOPS is dropped). Kache Kore is not stated. |
+| Xeon 500 | "HNPU 256 TOPS + LPNPU 88 TOPS"; "Kache Kore" in "Built From" | Agrees. |
+
+No family page lists a GNA. The V1 TD page still names the GNA as the predictor that keeps running "even when the LPNPU does" sleep. Where a family does not carry it, the director-core predictor below takes that role.
+
+Core counts per SKU still come from the SKU core rows, because the family pages give ranges only. The P1 director counts and the per-family placement runs (3i) are unchanged: every family stays within one director's 50% target except Ultra (2) and Xeon (9).
+
+### Core i500: the predictor runs on the director core
+
+- **Load**: 24 threads × 250 ops per 100 µs epoch = 60 MOPS. On a director core at about 1 GOPS (a scalar core with the 2-bit packed kinds and running per-lag counters of 3f; assumption), that is **6% of the core**. Adding the V8-burst decision load (16%, P1) gives **22%, under the 50% target**, so i500 keeps one director.
+- **Decision latency**: unchanged at **<100 ns**. Table lookups (P6) take priority over the predictor, which runs in the gaps.
+- **Plan refresh**: about **6 µs per 100 µs epoch**, against 0.2–0.5 µs on the LPNPU path. Plans still refresh every epoch, so the P10 plan is never more than one epoch old, the same as on the LPNPU families.
+- **Power**: 5–20 pJ per op on a 06E scalar core (assumption) gives **0.3–1.2 mW at 24 busy threads** and about **0.05–0.2 mW at 4 active threads**. Between runs the core clock-gates (6% duty). When every thread sleeps, the predictor stops, its state (0.35 KB per thread, 8.4 KB) stays in retention, and the root drops to its µW state (3h).
+- **Option, not default**: a fixed-function predictor block in the director (Markov counters plus period counters as hard logic) would cut this to about 1–3 pJ per op (0.06–0.2 mW busy), at a small area cost not yet sized.
+- **What i500 gives up**: only the learned long-range model, which V1 never promised on a part with no NPU.
+
+### Other corrections
+
+- **C8 default flipped**: the family pages say the LPNPU is "always-on" on every family that has it. Default now (PROPOSED): the LPNPU stays on under HWTD, in its lowest state when idle. The director-core predictor covers any moment it is unavailable, which is the case the TD page assigns to the GNA.
+- **P7 shared blocks**: Core 500 is fabric + ZAM, and i500 is fabric + DDR6, each plus Kache Kore if a part fits it. No metering figure depends on Kache.
+- **Package floor (3j)**: Atom's 0.05 W is on its family page. The 0.5 W used for Core 500, i500, Ultra and Xeon came from SKU pages and is now an assumption. The 3j conclusions are ratios and stand.
+- **Subsystem power (3i)**: on i500 the scheduler is about 5–6 mW active plus the predictor's 0.3–1.2 mW busy. There is no GNA or LPNPU term.
 
 ## 4. Overlaps and what this thread does not re-propose
 

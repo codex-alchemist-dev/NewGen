@@ -128,14 +128,19 @@ acxResult acxSceneGetBakeInfo(const acxScene *s, acxBakeInfo *out);
 acxResult acxSceneReadbackIR(acxScene *s, acxListener *l, void *dst, size_t bytes, size_t *written);
 
 /* ---------- materials: X4 transmission, X12 custom slots ---------- */
-#define ACX_BANDS 8                        /* octave bands, 125 Hz - 16 kHz (ISO), per FIGURES */
+#define ACX_BANDS 8                        /* octave bands, 125 Hz - 16 kHz: records (zone hints, occlusion) fold half-octave pairs */
+#define ACX_MATERIAL_BANDS 16              /* half-octave bands, ~50 Hz - 16 kHz: materials and the IR (8 KB LUT, SoRT round 10) */
 typedef struct acxMaterialDesc {
-    float absorption[ACX_BANDS];
-    float scattering[ACX_BANDS];
-    float transmissionDb[ACX_BANDS];       /* X4 */
+    float absorption[ACX_MATERIAL_BANDS];
+    float scattering[ACX_MATERIAL_BANDS];  /* per band (V2) */
+    float transmissionDb[ACX_MATERIAL_BANDS]; /* X4 */
 } acxMaterialDesc;
-#define ACX_MATERIAL_CUSTOM_FIRST 48       /* 48 .ablx presets; slots 48..63 are the title's */
-#define ACX_MATERIAL_CUSTOM_COUNT 16
+/* 128-entry table (8 KB, Francis Dec 18): 0..85 library (foliage types incl.), 86 portal, 87..94 shared door tau
+ * levels, 95 spare, 96..127 title-custom. Numbering is the API's view; SoRT owns the LUT layout. */
+#define ACX_MATERIAL_LIBRARY_COUNT 86
+#define ACX_MATERIAL_ENTRIES 128
+#define ACX_MATERIAL_CUSTOM_FIRST 96
+#define ACX_MATERIAL_CUSTOM_COUNT 32
 acxResult acxMaterialRegisterCustom(acxScene *s, uint32_t slot, const acxMaterialDesc *d); /* X12 */
 
 /* ---------- X13 / X18: codec bridge ---------- */
@@ -241,5 +246,11 @@ acxResult acxBakeFitMaterials(acxScene *s, const acxFitInput *rirs, uint32_t cou
 /* X38 (H10): ear photos -> on-device fit -> SOFA delta over the base set -> X17 handle. */
 acxResult acxHrtfFitFromEarPhotos(const void *leftJpeg, size_t leftBytes,
                                   const void *rightJpeg, size_t rightBytes, acxHrtfProfile *out);
+
+/* ======================= Round 2 (software/round-2.md) ======================= */
+#define ACX_ERROR_LAYER_ABSENT (-32)   /* X32 called without the capture layer loaded (off by default) */
+/* X39: Turn-to-Look HRTF refinement, opt-in, on device; paused under ACX_SCENE_FAIR_HEARING. */
+acxResult acxHrtfRefineEnable(acxListener *l, bool enable);
+acxResult acxHrtfRefineHint(acxScene *s, uint32_t sourceId);   /* this source invites a look */
 
 #endif /* ACX_V13_H */

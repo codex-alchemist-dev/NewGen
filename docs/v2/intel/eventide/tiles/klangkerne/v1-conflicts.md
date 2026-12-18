@@ -31,7 +31,7 @@ Found while reading V1 (Dec 17 2026). Each item quotes both sides. These are not
 
 7. **Bond name casing.** The Klangkerne page, Sonoral page, SKU generator and glossary all write "Foveros 2.0" for the SoRT-to-Klangkerne bond, next to "ASSI 2.0 … 0.4µm-pitch hybrid bond". The hub and SKU lithography rows write "FOveros 2.0 (FiberOptic-VEROS) — photonic". The 14A-E node README quotes the Klangkerne page as "FOveros 2.0 hybrid bond", which is not the page's casing. Whether this face-to-face bond is the photonic FOveros 2.0 or a copper hybrid bond (ASSI 2.0) inside the FOveros 2.0 package is a question, not a typo (open-questions Q1).
 
-8. **Material LUT size (SoRT).** Sonoral: "one 8 KB table". SKU generator: "64 × 8 bands × 16-bit SRAM": 64 × 8 × 16 bit = 8,192 bit = 1 KB, not 8 KB. Same wording as SoRT V2's list. Klangkerne page: absorption stored as "eight 8-bit values".
+8. **Material LUT size (SoRT).** Sonoral: "one 8 KB table". SKU generator: "64 × 8 bands × 16-bit SRAM": 64 × 8 × 16 bit = 8,192 bit = 1 KB, not 8 KB. Same wording as SoRT V2's list. Klangkerne page: absorption stored as "eight 8-bit values". **Update (round 18):** per the SoRT thread, Francis chose the 8 KB table as V1 states; SoRT round 10 fills it with 16 half-octave bands per material. Klangkerne uses all 16 for the early IR and keeps 8 bands for the late tail.
 
 9. **Tiefton LUT bytes.** "up to 48 modes, each stored as frequency, Q, and per-band coupling gain. 288 bytes per zone." 288 / 48 = 6 bytes per mode, which fits frequency + Q + one gain at 16 bits each, not a gain per band.
 

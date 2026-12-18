@@ -55,6 +55,7 @@ Use cards: "Neural Noise Cancellation" ("Real-time suppression of background noi
 
 ## SKU pages (all families)
 - "Intel® Smart Sound Technology — Yes — accelerated by the GNA tile"; "Lithography (Ancillary): Intel 14A-E · … GNA"
+- SKU pages were generated and are partly wrong; the family page wins (Francis, Dec 18). Core i500 family page: "No NPU — HNPU and LPNPU both disabled", with no GNA in its tile list. So i500 carries no GNA.
 
 ## Neighbours (overlaps to respect)
 - LPNPU V1 also lists "Wake-on-Voice" via "Gaussian Mixture Model (GMM) phoneme analysis" and "Background Noise Suppression".

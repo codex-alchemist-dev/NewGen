@@ -270,7 +270,6 @@ Headphone drive (up to 200 mW at 32 Ω) is stated separately. **Typical game (de
 3. **Strict T3:** default config I's T3. Strict is a listener.h opt-in that costs 13–16% of gain.
 4. **Atom tier ×2 or ×1:** default V1's ×2.
 10. **Material LUT layout:** Francis chose 8 KB; default layout 128 materials × 16 bands × (α, τ, scattering), 32 title-custom slots (round 10).
-11. **Kache Kore on Core 500, Ultra, i500 and SoRT dies per family** (family pages are silent): default yes on Core 500 and Ultra, and keep the SKU generator's die counts; i500 is ~33× V1 if it has no Kache (round-9 §10).
 9. **Atom memory (rev 3):** default A1 with the die's own S5 and N = 15 (~135× at 5 pJ/bit); N = 4 as a low-power option (243×).
 5. **Headline figures** (the wording is Francis's): ~195× V1 per die, worst of five scenes; ~160× at any source count (with T9; 231–273× best). Atom ~135×.
 7. **T9 compressed treelet nodes:** default yes (new .ablx node format; no V1 rule changes).

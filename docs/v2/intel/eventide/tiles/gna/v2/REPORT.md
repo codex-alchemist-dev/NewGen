@@ -15,7 +15,7 @@ V1 gives GNA three jobs, and V2 deepens all three:
 
 ## 2. V2 in one paragraph
 
-GNA 5.0 V2 listens for **under 30 µW** in a quiet room, more than 30× under V1's "<1 mW". It does that by hearing before it samples: an analog sound detector keeps the ADC off until something is there, and every model sits in non-volatile memory, so nothing leaks while it waits. When sound arrives it runs a cascade (energy, V1's GMM voice gate, wake word, commands) at about **0.3 mW**. A four-mic call with echo cancellation, noise suppression and an "only you" voice filter runs at about **1.4 mW**. With the 45 mW ceiling barely touched, GNA also writes down what it hears: **live captions on the tile at about 2.3 mW**, which delivers the hub's "always-on speech recognition" without waking an NPU. Everything fits the X9 floorplan's existing **8.7 mm²** GNA slot with no floorplan change.
+GNA 5.0 V2 listens for **under 30 µW** in a quiet room, more than 30× under V1's "<1 mW". It does that by hearing before it samples: an analog sound detector keeps the ADC off until something is there, and every model sits on a 06E IGZO gain-cell die stacked on the tile, which holds its data at near-zero cost, so nothing leaks while it waits. When sound arrives it runs a cascade (energy, V1's GMM voice gate, wake word, commands) at about **0.3 mW**. A four-mic call with echo cancellation, noise suppression and an "only you" voice filter runs at about **1.4 mW**. With the 45 mW ceiling barely touched, GNA also writes down what it hears: **live captions on the tile at about 1.45 mW**, which delivers the hub's "always-on speech recognition" without waking an NPU. GNA itself stays on 14A-E, unchanged. The stack's footprint is **~7.1 mm²**, inside the X9 floorplan's existing 8.7 mm² GNA slot.
 
 ## 3. Spec sheet
 
@@ -30,10 +30,10 @@ GNA 5.0 V2 listens for **under 30 µW** in a quiet room, more than 30× under V1
 | Quiet-room idle | <1 mW | **~28 µW** tile (+18 µW mic) |
 | Listening for the wake word | — | **~0.29 mW** tile (+0.15 mW mic) |
 | Four-mic call | — | **~1.4 mW** |
-| Live captions | — | **~2.3 mW** |
+| Live captions | — | **~1.45 mW** |
 | Latency | not stated | noise path <5 ms mic to ear; wake word <50 ms; speaker ID <200 ms; captions <250 ms word to text |
-| Memory | not stated | 2.5 MB SRAM working set + 21 MB MRAM (audio set 4.1 MB, captions 17 MB) |
-| Area | not stated | ~8.5 mm², inside the floorplan's 8.7 mm² slot |
+| Memory | not stated | 2.5 MB SRAM working set on the GNA die + 21 MB IGZO on a stacked 06E die (audio set 4.1 MB, captions 17 MB) |
+| Area | not stated | 14A-E GNA die ~2.7 mm² under a ~7.1 mm² 06E IGZO die; footprint ~7.1 mm² in the 8.7 mm² slot |
 | Cores | — | 6 kinds, all HWTD-gated (T9) |
 | Software | OpenVINO 5.0 GNA plugin | Kept |
 
@@ -43,7 +43,7 @@ Each entry: what it is, the figure, and what it is based on.
 
 **T1. Hear-Before-Sample front end.** An analog energy and voice detector on 14A-E's MIM capacitors watches the microphone before any ADC runs. The ADC and every digital core stay off until sound crosses the threshold. The microphone itself sits in wake-on-sound mode. Figure: quiet-room tile power ~28 µW (detector 5, always-on domain 10, 64 KB retained state 13). Onset loss under 1 ms: the mic reaches normal mode within 200 µs. Based on Aspinity's analog detect-before-digitise (AML100, always-on system under 100 µA) and the Vesper VM1010 wake-on-sound mic (10 µA).
 
-**T2. Never-Forget Weights.** Every model lives in embedded STT-MRAM on the tile, so weights cost zero power while GNA waits and survive a full power-cut. On sound, the active set is copied into the compute-in-memory SRAM in about 40 µs for about 33 µJ. Figure: removes the ~0.4 mW SRAM leakage that set the combined thread's 0.6–0.8 mW idle. Based on Intel 22FFL STT-MRAM (0.0486 µm² cell, 10.6 Mb/mm², 4 ns read, 10-year retention) and Samsung's MRAM in-memory computing (Nature 2022).
+**T2. Weight Shelf (IGZO, stacked).** A 06E die carrying one layer of the IGZO 2T0C gain cell, the cell already decided for Kache's 06E tiers and the LPNPU's Warm Shelf, is hybrid-bonded on top of the 14A-E GNA die. It holds every model while GNA waits, and the GNA's SRAM is simply switched off. On sound, the active set is copied into the compute-in-memory SRAM in about 4 µs for about 16 µJ. Refresh costs ~0.0002 µW at 25 °C and ~0.18 µW even at 1 s hot retention. Figure: removes the ~0.4 mW SRAM leakage that set the combined thread's 0.6–0.8 mW idle. No node changes: 14A-E is untouched, and 06E uses only its decided cell. A newer-node die bonded onto a 14A-E die is how V1 already builds Klangkerne (04A SoRT on the 14A-E base die). Based on imec IGZO 2T0C (>10³ s retention, BEOL-stackable) and the Kache and LPNPU V2 figures (0.4 pJ/bit planning read).
 
 **T3. Listening Cascade (GMM revived).** Four stages, each waking the next: analog energy (T1) → V1's GMM voice gate (20k-parameter class, 0.1 µW) → wake word (300k INT8, 1.4 µW) → commands (4M INT2, 4.6 µW) → event to the LPNPU Sentinel. V1's "GMM + DNN Dual Pipeline" becomes the gate that keeps the DNN asleep through non-speech sound. Based on V1's GMM path and Xylo Audio 2 (291 µW keyword spotting) as the bar GNA beats.
 
@@ -53,7 +53,7 @@ Each entry: what it is, the figure, and what it is based on.
 
 **T6. Only You.** A target-speaker filter (2.2M params at INT4, 10 µW) uses the speaker-ID template enrolled on GNA to keep only the owner's voice in a call, a step past V1's "Speaker ID & Separation". Templates never leave GNA's memory. Based on Google VoiceFilter-Lite (2.2 MB, streaming).
 
-**T7. Live Captions on GNA.** A 34M-parameter streaming speech model at INT4 sits in 17 MB of MRAM and streams through a dedicated weight-streaming core, four 20 ms frames per weight pass to match its 80 ms look-ahead. Figure: ~2.3 mW total, 1.7 Gb/s MRAM read, <250 ms word to text. That is V1's "always-on speech recognition" done on the tile, with the 1.4 W LPNPU left asleep. Text stays on the tile until an app asks for it. Based on Moonshine streaming tiny (34M, 4.49% WER LibriSpeech clean).
+**T7. Live Captions on GNA.** A 34M-parameter streaming speech model at INT4 sits in 17 MB of the IGZO shelf (T2) and streams through a dedicated weight-streaming core, four 20 ms frames per weight pass to match its 80 ms look-ahead. Figure: ~1.45 mW total, 1.7 Gb/s IGZO read across the bond, <250 ms word to text. That is V1's "always-on speech recognition" done on the tile, with the 1.4 W LPNPU left asleep. Text stays on the tile until an app asks for it. Based on Moonshine streaming tiny (34M, 4.49% WER LibriSpeech clean).
 
 **T8. The Watch core (standing watch).** A small scalar core runs Thread Director's fallback predictor whenever the LPNPU is gated: V1's "so prediction never sleeps even when the LPNPU does". It also pre-filters telemetry, audio events and sensor streams. Figure: 0.05–0.15 mW at 20 active threads and near zero with none (Thread Director V2 sizing, §3f). During the tickless OS pause it is the "GNA standing watch" (V1) that raises the resume event. Based on the TD thread's round-6 predictor.
 
@@ -74,23 +74,23 @@ Each entry: what it is, the figure, and what it is based on.
 | Quiet room | 28 µW | 18 µW (wake-on-sound) | T1 detector, always-on domain, 64 KB retained |
 | Listening | 0.29 mW | 0.15 mW | one ADC, GMM gate, wake word |
 | Four-mic call | 1.4 mW | 4 × 0.15 mW | T5, T6, wake word, gate |
-| Live captions | 2.3 mW | 0.15 mW | listening + T7 |
+| Live captions | 1.45 mW | 0.15 mW | listening + T7 |
 | Max active | 45 mW | — | V1 ceiling |
 
 V1's "<1 mW" idle is beaten by ~36×; every mode stays under V1's 45 mW. The microphone ADC (0.2 mW per channel, assumed) is now the largest item when listening.
 
 ## 6. Area (fits the existing slot)
 
-| Block | mm² |
-|---|---|
-| Logic and CIM macros | 2.00 |
-| 2.5 MB SRAM working set | 0.59 |
-| MRAM, audio set (4.1 MB) | 1.12 |
-| MRAM, captions (17 MB) | 4.63 |
-| Analog front end, 4 channels | 0.15 |
-| **Total** | **~8.5** (floorplan slot 8.7) |
+| Die | Block | mm² |
+|---|---|---|
+| 14A-E GNA (bottom) | Logic and CIM macros | 2.00 |
+| | 2.5 MB SRAM working set | 0.59 |
+| | Analog front end, 4 channels | 0.15 |
+| | **GNA die** | **2.74** |
+| 06E shelf (top) | IGZO, 21 MB at ~0.03 µm² per cell, one layer | **7.10** |
+| Stack | **Footprint** | **~7.1** (floorplan slot 8.7) |
 
-The combined thread proposed cutting the slot to 2.6 mm². This report uses the slot instead, so the floorplan does not change. Without T7 the tile is ~3.9 mm², and the cut stays available.
+The combined thread proposed cutting the slot to 2.6 mm². This report uses the slot instead, so the floorplan does not change. Without T7 the shelf holds only the 4.1 MB audio set (~1.4 mm²), the footprint is the 2.74 mm² GNA die, and the cut stays available.
 
 ## 7. V1 conflicts and the defaults taken (proposed)
 
@@ -100,22 +100,23 @@ The combined thread proposed cutting the slot to 2.6 mm². This report uses the 
 | "Klangkerne tile (direct coupling on uncore)" vs own 14A-E tile (catalogue, SKU lithography, hub) | Own tile with a direct path |
 | Timeline "Meteor Lake (2023) GNA 3.5" vs "Arrow Lake (GNA 3.5)" | History lines only; current tile is GNA 5.0 (Francis ruling, Dec 16) |
 | 45 mW (tile) vs <100 mW typical (SKU generator) | 45 mW max |
-| Hub says "sub-milliwatt" for all tasks including speech recognition | Captions run at ~2.3 mW: sub-mW for wake, gate and quiet; captions are above it. Flag |
+| Hub says "sub-milliwatt" for all tasks including speech recognition | Captions run at ~1.45 mW: sub-mW for wake, gate and quiet; captions are above it. Flag |
 | Idle ledger books the GNA wake path at 0.1 mW | 28 µW quiet, 0.29 mW listening (ledger to update) |
+| SKU pages give every family "Smart Sound … accelerated by the GNA tile"; the Core i500 family page lists no GNA ("No NPU — HNPU and LPNPU both disabled") | Family page wins (Francis, Dec 18): Core i500 carries no GNA. GNA V2 ships on Atom, Atom Ultra, Core 500, Core Ultra and Xeon |
 
 ## 8. What has to come true
 
-1. Francis gives the go-ahead to add MRAM to locked 14A-E, and 14A-E offers embedded STT-MRAM at about twice 22FFL density (~20 Mb/mm²). At 22FFL density the captions store alone is 9.3 mm² and T7 would not fit the slot.
+1. The 06E IGZO cell reaches ~0.03 µm² stacked (the LPNPU thread's assumption) and holds at least ~1 s at 85–125 °C (the open 06E retention gate). At twice the cell area the shelf is ~14 mm², over the slot, and T7 would need a second IGZO layer.
 2. An analog detector on 14A-E reaches about 5 µW with a false-wake rate low enough that the ADC stays off in a quiet room.
 3. Charge-domain CIM holds ~44 TOPS/W INT8 on 14A-E with temperature calibration triggered by HWTD.
 4. A 34M streaming model reads well at INT4 and holds its accuracy when its weights stream four frames at a time.
-5. MRAM read energy of about 1 pJ/bit including periphery (sets the captions power).
+5. IGZO read at the Kache planning figure of 0.4 pJ/bit, plus at most 0.08 pJ/bit across the hybrid bond (sets the captions power).
 6. Klangkerne's K5 reference path (proposed on that thread) has fixed, known delay.
 
 ## 9. Questions for Francis (none blocks work; defaults taken)
 
 1. Live captions on GNA (T7), using the existing 8.7 mm² slot. Default: yes.
-2. MRAM weights on a 14A-E tile (T2), a new memory type on the node roster. **14A-E is locked, so this needs Francis's explicit go-ahead before T2 and T7 can stand.** Default until then: proposed, not adopted.
+2. A 06E IGZO shelf die stacked on the 14A-E GNA die (T2). No node changes. Default: yes. (MRAM on 14A-E was ruled out by Francis on Dec 18.)
 3. GNA owns wake-on-voice and noise suppression; LPNPU gets the event. Default: yes.
 4. Level 0 of the ladder. Default: yes.
 5. Talker Focus uses the camera only when it is already on. Default: yes.
@@ -124,4 +125,17 @@ The combined thread proposed cutting the slot to 2.6 mm². This report uses the 
 
 ## 10. Rules applied
 
-HWTD gates everything (no envelope gating). 30-year design life with ageing monitors and SRAM upset counters reporting to HWTD; no runtime derating, no spare cores. ECC on SRAM and MRAM. Security at zero cost: audio, templates and caption text stay on the tile; SRAM is cleared by power-cut; MRAM speaker templates sit behind the PSM key (TME-MK covers memory, not this on-tile store, so the key path is PSM's). No page plans, no SKU pages.
+HWTD gates everything (no envelope gating). 30-year design life with ageing monitors and SRAM upset counters reporting to HWTD; no runtime derating, no spare cores. ECC and scrub on SRAM and IGZO. Security at zero cost: audio, templates and caption text stay on the tile; SRAM and the IGZO shelf lose their contents on a power-cut, and the shelf is refilled from storage at boot. Speaker templates on the shelf sit behind the PSM key (TME-MK covers main memory, not this on-tile store). No page plans, no SKU pages.
+
+## 11. Weight store after Francis's MRAM ruling (Dec 18)
+
+Francis: "14a-e is the MOST locked since it's an already existing Intel node. Find another solution, or move to another node which may be more receptive of the change." Options compared (`budget.py`):
+
+| Option | Quiet room | Captions | Area | Every GNA family? | Verdict |
+|---|---|---|---|---|---|
+| **B. 06E IGZO shelf die stacked on the 14A-E GNA (default)** | 28 µW (28.3 hot) | **1.45 mW** | footprint 7.1 mm² | yes | No node change. Same cell as Kache and the LPNPU shelf |
+| A. Whole GNA moved to 06E, IGZO in its own BEOL | ~28 µW | ~1.45 mW | ~7.1 mm² | yes | Changes V1's "Intel 14A-E" node spec, and the mic ADCs, MIM caps and SoundWire stay on 14A-E (roster) anyway |
+| C. Borrow Kache's IGZO tiers or the LPNPU shelf | ~28 µW | ~1.45 mW, with Kache awake | none | **no** | Atom has no Kache; the LPNPU shelf is full with its own 8 MB |
+| D. No new memory: SRAM off, reload from main memory | 92 µW (wake-word set kept in SRAM) | 1.6 mW from ZAM; 5.9 mW from Atom's LPDDR6X | none | yes | Fallback. Keeps the memory system awake during captions |
+
+B keeps every figure but one: captions drop from 2.3 to 1.45 mW, because an IGZO read (0.4 pJ/bit) costs less than the MRAM read assumed before (1 pJ/bit). What changes is that the shelf is not non-volatile: it needs refresh and empties on a power-cut.

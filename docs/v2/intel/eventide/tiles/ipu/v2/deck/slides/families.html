@@ -1,14 +1,13 @@
 <section id="families" class="light foot">
-<p class="eyebrow">Family fit, checked against the V1 SKU pages</p>
-<h2>No ZAM on Atom or Core i500</h2>
+<p class="eyebrow">Family fit, from the V1 family pages</p>
+<h2>The IPU lives on Core i500, Ultra and Xeon</h2>
 <table class="rise">
-<tr><th>Family</th><th>IPU (example SKU)</th><th>Main memory (V1)</th><th>Scene AI</th><th>Encoder after the IPU</th></tr>
-<tr><td>Core i500</td><td>Yes (I3-534HX: 32 MP)</td><td>DDR6 / LPDDR6X off-package + 1 GB Kache Kore, no ZAM</td><td>None: “No NPU (AI disabled)”</td><td>MFX (“No BionzXR”)</td></tr>
-<tr><td>Core Ultra 500</td><td>Yes (U7-575HX: 128 MP)</td><td>ZAM + Kache Kore</td><td>LPNPU</td><td>BionzXR</td></tr>
-<tr><td>Core Xeon 500</td><td>Yes (X9-597HX: 201 MP)</td><td>ZAM + Kache Kore</td><td>LPNPU</td><td>BionzXR</td></tr>
-<tr><td>Atom 500</td><td>Yes</td><td>LPDDR6X, “no ZAM, no Kache Kore on this line”</td><td>LPNPU</td><td>MFX</td></tr>
-<tr><td>Atom Ultra 500</td><td>Yes</td><td>LPDDR6X, no ZAM, no Kache Kore</td><td>LPNPU</td><td>“Single BionzXR core (tiny)” + MFX</td></tr>
+<tr><th>Family</th><th>IPU tile</th><th>Main memory</th><th>Scene AI</th><th>Encoder after the ISP</th></tr>
+<tr><td>Core i500</td><td>Yes: “IPU camera pipeline”</td><td>“Conventional DDR6 — no Z-Angle Memory” + Kache Kore (V2 4–12 GB)</td><td>None: “HNPU and LPNPU both disabled”</td><td>MFX (“No BionzXR”)</td></tr>
+<tr><td>Core Ultra 500</td><td>Yes (hub tile list)</td><td>“Z-Angle Memory + optional DDR6”</td><td>HNPU + LPNPU</td><td>BionzXR, up to 4</td></tr>
+<tr><td>Core Xeon 500</td><td>Yes (hub tile list)</td><td>ZAM + Kache Kore</td><td>HNPU + LPNPU</td><td>BionzXR, 8×</td></tr>
+<tr><td>Atom / Atom Ultra 500</td><td>Not named: “BionzXR + QuickSync ISP camera pipeline”</td><td>“LPDDR6X primary memory — no ZAM, no DDR6”, no Kache Kore</td><td>LPNPU</td><td>BionzXR</td></tr>
 </table>
-<p class="why">Why it matters: AI models live in each family’s own main memory, and “one encoder” means BionzXR where it exists, MFX where it doesn’t.</p>
-<p class="source">Source: V1 hub family cards and SKU pages (A3-535UL, P5-554DX, I3-534HX, U7-575HX, X9-597HX)</p>
+<p class="why">Default (proposed): IPU V2 figures cover Core i500, Ultra and Xeon. Models sit in ZAM or DDR6; one encoder means BionzXR, or MFX on Core i500. Atom’s QuickSync ISP is question 10.</p>
+<p class="source">Source: Intel/Eventide/Family pages (they win over the generated SKU pages); hub tile list</p>
 </section>

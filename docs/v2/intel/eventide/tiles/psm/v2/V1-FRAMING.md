@@ -88,7 +88,13 @@ Use cases: "Enterprise Fleet Management" · "Hardware-Attested AI Inference" ("A
 - "The Eventide PSM (Power & Security Management) tile works hand-in-hand with Need Technologies to monitor CPU demand and thermal state, dynamically throttling lower-priority I/O when the system approaches thermal limits." (Note the expansion "Power & Security Management" here.)
 - "PSM Coordination: The PSM tile monitors for DMA abuse (excessive memory access, latency anomalies) and can hot-disable a port or enforce stricter rate-limits in real-time."
 
-## 11. SKU pages (all 107)
+## 10b. Family pages (these win over SKU pages: Francis, Dec 18 — "SKU pages were generated, so some of them didn't follow the intended thing. Follow the family page.")
+
+- Core i500: "No NPU — HNPU and LPNPU both disabled"; "Compute Tile only, no LP Island, no NPU, no ZAM."
+- Core Xeon 500: "The top of the Eventide stack — vPro, Pluton, full AFFINITY™." and "Full AFFINITY™ + vPro + Pluton".
+- No family page mentions PSM, TDT, EGP, SGX, AMT or TME-MK. Pluton and vPro are named only on the Xeon 500 family page.
+
+## 11. SKU pages (all 107; generated, lower authority than family pages)
 
 - "Intel® Threat Detection Technology (TDT): NPU + hardware performance-monitor anomaly detection on the PSM tile — 150+ MITRE ATT&CK behaviors, ransomware and cryptojacking detection below the OS."
 - "Microsoft Pluton 2.1: Hardware TPM 2.1 + Pluton security processor, integrated into the PSM tile as a root of trust below the OS — parallel to Alloy OS's EGP root."
@@ -103,10 +109,10 @@ Use cases: "Enterprise Fleet Management" · "Hardware-Attested AI Inference" ("A
 
 ## 13. V1 tensions to carry (not resolved here)
 
-1. Pluton: "integrated into the CPU die" (tile page) vs "integrated into the PSM tile" (all SKU pages) and "also included" on the PSM tile (hub).
+1. Pluton: "integrated into the CPU die" (tile page) vs "also included" on the PSM tile (hub). The SKU pages' "integrated into the PSM tile" is generated text and carries no weight. Family pages name Pluton only on Xeon 500, so which families carry Pluton is also open.
 2. "TPM 2.1": no TCG "TPM 2.1" specification was found (search Dec 18); TCG's current library is TPM 2.0 (v1.85 adds PQC). V1 name kept; question for Francis.
 3. Power role: hub gives PSM "power control functions" and "all-tile sleep/wake sequencing"; I/O page says PSM throttles I/O. Standing ruling: HWTD gates everything; PSM may only request.
 4. TDT "pause execution" vs the HWTD-gates-everything rule.
-5. SGX-NG on the all-family list vs SGX on Xeon 500 only (SKU pages).
-6. vPro "Xeon 500 class" vs AMT on every SKU.
+5. SGX-NG scope: the tile page lists it; no family page scopes it. "SGX on Xeon 500 only" came from SKU pages (generated), so it is not a V1 fact.
+6. vPro: "Xeon 500 class" (tile page, hub, Xeon family page). AMT on every SKU came from SKU pages only.
 7. Certifications (FIPS 140-3 L2, EAL 3+) stated without certificate numbers.

@@ -67,34 +67,50 @@ All of it stays PROPOSED, with the same figures. Full working: `../README.md`, `
 | IP-3 | TB5 PCIe raw ingest [V1 CHANGE] | 19.9 fps at 201 MP 16-bit; USB stays as fallback |
 | IP-4 | Preview lane | now 1.3–1.8 ms per row with row streaming |
 | IP-5 | Stripe working set [V1 CHANGE] | 27 MB, 3.2 mm² |
-| IP-6 | One encoder [V1 CHANGE] | IPU stage 8 hands off to BionzXR where the family has it, otherwise to MFX QuickSync (§4a) |
-| IP-7 | Models in main memory under TME-MK [V1 CHANGE] | ZAM on Core Ultra / Xeon; DDR6 / LPDDR6X off-package on Core i500; LPDDR6X on Atom / Atom Ultra (§4a); annual updates from a replaceable store |
+| IP-6 | One encoder [V1 CHANGE] | IPU stage 8 hands off to BionzXR on Core Ultra / Xeon, to MFX QuickSync on Core i500 (§4a) |
+| IP-7 | Models in main memory under TME-MK [V1 CHANGE] | ZAM on Core Ultra / Xeon; DDR6 on Core i500 (§4a); annual updates from a replaceable store |
 | IP-8 | Fibre-dock raw ingest | 96.5 Gbps on one 200 G wavelength; package side 0.27 W |
 | IP-10 | Stage energy budget | 20/60/150/150/50/LPNPU/70/100 pJ/px = 600 |
 | IP-11 | AI RAW denoise on the LPNPU | 32 pJ/px |
 | IP-12 | HDR merge | 18 stops from a 14-stop sensor, 3 brackets at 2 EV |
 | R4 | Row streaming + Quick Scan | 1.3 / 1.8 ms per row |
 | XP-1/3 | XR passthrough | 3.39 ms, 433 mW |
-| C1–C6 | Call path | 19.8 mW with BionzXR (laptop families that carry it); 88 h on 16"/70 Wh, 142 h on 14"/99 Wh (hub ledger 4h). Atom 500 encodes on MFX, so its call figure needs its own pass (open) |
+| C1–C6 | Call path | 19.8 mW with BionzXR (Core Ultra / Xeon); 88 h on 16"/70 Wh, 142 h on 14"/99 Wh (hub ledger 4h). Core i500: 38.3 mW (§4b) |
 
-### 4a. Family fit (V1 SKU pages, checked Dec 18)
+### 4a. Family fit (V1 family pages; Francis Dec 18: family pages win over the generated SKU pages)
 
-The combined work assumed ZAM everywhere. V1 says otherwise, and every IPU item now follows the V1 family facts:
-
-| Family | IPU | Main memory (V1) | Scene AI (LPNPU) | Encoder after IPU |
+| Family | IPU tile (family page) | Main memory | Scene AI | Encoder after the ISP |
 |---|---|---|---|---|
-| Core 500 | not listed ("2DKR, MFX QuickSync") | — | — | — |
-| Core i500 | yes (e.g. I3-534HX: 32 MP) | "DDR6 / LPDDR6X (conventional, off-package) — no ZAM on this line" + 1 GB Kache Kore | **none** ("No NPU (AI disabled)", "No Low Power Island") | MFX ("No BionzXR") |
-| Core Ultra 500 | yes (e.g. U7-575HX: 128 MP) | ZAM + Kache Kore | LPNPU | BionzXR |
-| Core Xeon 500 | yes (e.g. X9-597HX: 201 MP) | ZAM + Kache Kore | LPNPU | BionzXR |
-| Atom 500 | yes | **LPDDR6X, "no ZAM, no Kache Kore on this line"** | LPNPU | MFX ("No HNPU, no Kache Kore, no BionzXR") |
-| Atom Ultra 500 | yes | **LPDDR6X, no ZAM, no Kache Kore** | LPNPU | "Single BionzXR core (tiny)" + MFX |
+| Core 500 | not named | "Z-Angle Memory (ZAM), on-package, fanless" | LPNPU | MFX ("No BionzXR media cores") |
+| Core i500 | **yes**: "2DKanvas, MFX QuickSync, IPU camera pipeline"; Built From "IPU Tile" | "Conventional DDR6 — no Z-Angle Memory" + Kache Kore (V1 1–4 GB; V2 4–12 GB, Francis Dec 17 card: 4× V1, non-X9 capped at 12 GB) | **none**: "No NPU — HNPU and LPNPU both disabled" | MFX ("No BionzXR") |
+| Core Ultra 500 | not named on the family page (hub: IPU 8.2 is a package tile) | "Z-Angle Memory + optional DDR6 expansion" | HNPU + LPNPU | BionzXR ("up to 4") |
+| Core Xeon 500 | not named on the family page (hub) | ZAM (hub) + Kache Kore (Built From) | HNPU + LPNPU | BionzXR ("8×") |
+| Atom 500 | **not named**: "BionzXR + QuickSync ISP camera pipeline" | "LPDDR6X primary memory — no ZAM, no DDR6"; "no Kache Kore" | LPNPU | BionzXR |
+| Atom Ultra 500 | **not named**: "BionzXR + QuickSync ISP camera pipeline" | "LPDDR6X primary memory"; "no Kache Kore" | LPNPU | BionzXR |
 
 What this changes:
-- **IP-7.** Models sit in the family's main memory: ZAM, DDR6 or LPDDR6X. On Atom the local model cache matters more, because there is no Kache Kore to hide LPDDR6X latency.
-- **IP-2, IP-11, scene AI.** These run only where the family has the LPNPU. On Core i500 the IPU runs its classical stages alone, which is still the full eight-stage ISP minus stage 6. This is V1's own "AI disabled" line, not a V2 cut.
-- **IP-6.** "One encoder" means BionzXR where the family carries it, and MFX QuickSync on Core i500 and Atom 500.
-- **IP-8 fibre dock.** This is a laptop and desktop path (Core i500 / Ultra / Xeon). Phones use the on-package camera links.
+- **Where the IPU is.** Core i500 is the only family whose page names the IPU tile. Core Ultra and Xeon carry it through the hub's tile list. The Atom pages name a "QuickSync ISP" camera pipeline, not the IPU. The generated SKU pages list "IPU 8.2" on Atom parts, but family pages win. Default (proposed): the IPU V2 figures apply to Core i500, Core Ultra and Xeon. Whether Atom's QuickSync ISP is built from IPU lanes is question 10 for Francis. The phone-tier lines in IP-14 and IP-15 depend on that answer.
+- **IP-7.** Models sit in the family's main memory: ZAM on Core Ultra and Xeon, DDR6 on Core i500. Core i500 also has Kache Kore (Francis's Dec 17 card sets it at 4× V1, 4–12 GB; `caches/kache-kore/SIZES-PROPOSAL.md`), so the hot model and the call reference frames stay in Kache, not DDR6.
+- **IP-2, IP-11, scene AI.** These run only where the family has an NPU. On Core i500 the IPU runs its classical stages alone: the eight-stage ISP minus stage 6. This is V1's own "No NPU" line, not a V2 cut.
+- **IP-6.** "One encoder" means BionzXR on Core Ultra and Xeon, and MFX QuickSync on Core i500.
+- **IP-8 fibre dock.** A laptop and desktop path (Core i500 / Ultra / Xeon).
+
+### 4b. Core i500 call path (no NPU, no BionzXR)
+
+Core i500 has no NPU, so there is no person mask and no ROI encoding (round 8 C3, C4). The Druid iGPU is not used for the mask, because HWTD keeps it off without 3D work. Encode runs on MFX's fallback encoder ("Encode (Fallback): H.264, H.265 (Limited)", V1 MFX page). `ipu_v2_calc.py` prints:
+
+| Line | mW |
+|---|---|
+| Camera link receiver, 1080p30 10-bit RAW | 3.9 |
+| IPU ISP, call mode, 0.25 V | 3.5 |
+| Person mask | 0 (no NPU) |
+| MFX fallback encode, full frame, 06E Vmin 0.25 V `[A]` | 30.9 |
+| **Call path** | **38.3** |
+
+- The encode line reuses BionzXR's call-preset energy (2.3 nJ/px × 0.7 at 0.45 V) for MFX `[A]`. It assumes the encode fallback sits with MFX's decode lanes on 06E (default, proposed).
+- If the fallback encoder stays at the 0.45 V reference, the path is 107.5 mW.
+- Against 19.8 mW on Core Ultra and Xeon, the gap is the missing mask (×2.5 on encode) and nothing else.
+- No runtime hours are given: the hub ledger's call rows are for the Core Ultra laptop.
 
 Correction made in this pass: in ROUND9 §2, the 0.5 ms conversion sensitivity line repeated the 1.0 ms totals. It now reads 2.95 / 3.37 / 3.78 ms.
 
@@ -125,7 +141,7 @@ Correction made in this pass: in ROUND9 §2, the 0.5 ms conversion sensitivity l
   - Input: 801.6 Mpx, 1.60 GB at 16 bits. This matches Sony's "~2 GB" file `[D]`.
   - On 4 lanes: 0.42 s and 0.32 J (align and merge at 250 pJ/px `[A]`, plus the 600 pJ/px ISP on the output).
   - Capture takes 0.53 s at 30 fps.
-  - Phone tiers: a 32 MP camera gives 128 MP, and 48 MP gives 192 MP.
+  - If the phone ISP uses IPU lanes (question 10): a 32 MP camera gives 128 MP, and 48 MP gives 192 MP.
 - **Why it matters:** "201 Megapixels" stops being a spec that only a 201 MP sensor can reach. Every α1-class Sony body tethered to Eventide gets it handheld.
 - **Must come true:** an alignment robust enough for subject motion. Wronski's robustness masks are the precedent, and Event Fusion (IP-13) marks the moving regions.
 
@@ -136,7 +152,7 @@ Correction made in this pass: in ROUND9 §2, the 0.5 ms conversion sensitivity l
 - **Precedent `[S]`.** Complementary CYGM filters were shipped by Sony (ICX252AK CCD), Canon, Nikon and Panasonic. They pass a broader spectrum than Bayer RGB, which helps luminance. Multispectral mosaic sensors are commercial (imec snapshot mosaics).
 - **Figures `[D]`.** The mean filter transmission rises from 0.333 (Bayer) to 0.500, which is 1.5× the light, or **+0.58 stop**. The six measured bands also give a better spectral fit than three.
 - **Cost `[A]`.** The demosaic goes from 60 to about 90 pJ/px. That is +5% on the 600 pJ/px pipeline.
-- **Default (proposed):** RGBCMY applies to NewGen camera modules (laptop, phone, XR). Tethered Sony α bodies stay Bayer, so the Sony path is unchanged.
+- **Default (proposed):** RGBCMY applies to NewGen camera modules (laptop and XR; phones only if question 10 says yes). Tethered Sony α bodies stay Bayer, so the Sony path is unchanged.
 
 ### IP-16 · Gaze-Foveated and Motion-Adaptive ISP (borrowed from CRT-VR)
 - **What it is.** XR passthrough uses CRT-VR's three foveation stages. The headset's gaze, which the CRT-VR panel already takes, also steers the ISP:
@@ -176,10 +192,10 @@ From the handoff ROUND9, checked and corrected.
 5. "Lunar Lake / Meteor Lake era" → retired with the 06E move.
 6. BionzXR cites an IPU "L3 cache" → shared table store.
 7. <40 ms inference at 30 fps → IP-2.
-8. Models "burned into" the IPU vs run on the LPNPU → LPNPU, stored in the family's main memory (no ZAM on Atom or Core i500).
+8. Models "burned into" the IPU vs run on the LPNPU → LPNPU, stored in the family's main memory (no ZAM on Core i500).
 
 ## 8. Francis list (work continues on the defaults)
-1. IP-5 + IP-7 memory re-plan (moves area; models go to each family's own main memory, with no ZAM on Atom or Core i500).
+1. IP-5 + IP-7 memory re-plan (moves area; models go to each family's own main memory, with DDR6 on Core i500).
 2. IP-3: TB5 in place of the USB 3.2 tunnel.
 3. IP-6: one encoder.
 4. Which latency figure to state for which pipeline.
@@ -188,6 +204,7 @@ From the handoff ROUND9, checked and corrected.
 7. **New:** IP-14. Should "201 MP" be shown as reachable handheld from 50 MP bodies?
 8. **New:** IP-15. Does an RGBCMY mosaic go in NewGen camera modules?
 9. **New:** IP-16 foveated ISP, which borrows gaze from the headset (CRT-VR rule: the headset sends gaze; no eye-tracking hardware is described here).
+10. **New (family pages):** Atom's "BionzXR + QuickSync ISP camera pipeline": is it built from IPU lanes? Default (proposed): no; the IPU V2 figures cover Core i500, Core Ultra and Xeon only.
 
 ## 9. Open figures
 - Event Lane 50 pJ/event and the late-warp 0.05 ms.

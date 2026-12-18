@@ -31,6 +31,7 @@ Silicon and power (V1):
 SKU counts (V1 SKU media blocks, verified this round):
 - Xeon 500 (X7/X9): 8 cores. Core Ultra 500: U3 2, U5 3, U7 4, U9 4 (family text: "BionzXR media cores (up to 4)"). Atom Ultra 500 (P-series): 1 core on every P-series block (family text: "BionzXR + QuickSync ISP camera pipeline").
 - Core i500 and Core 500: 0 cores. Atom 500 (A-series): 0 cores per block.
+- Dec 18: family pages win over SKU pages (Francis). Atom 500 now gets one Compact core: see `FAMILY-PAGES.md`.
 
 Tile-to-tile fabric (V1 hub): "Every tile-to-tile data path inside Eventide runs on silicon photonic waveguides, not copper."
 

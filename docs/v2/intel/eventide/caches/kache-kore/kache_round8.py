@@ -4,15 +4,15 @@ family-dependent Kache figure with each family's real backing memory, NPU and GP
 Tags in ROUND8-FAMILY-AUDIT.md. Inputs are earlier rounds' figures unless marked A (assumption made here)."""
 GB, MB = 1e9, 2**20
 
-# ---- V1 family facts (skus.json + SKU pages on main, read Dec 18) ----
+# ---- V1 family facts (family pages on main win over the generated SKU pages: Francis, Dec 18) ----
 FAM = [
  # name,             Kache V2 GB (decided), backing memory,                 NPU,              GPU on the Kache port
- ("Core 500",        (2, 12),  "ZAM only, 32-72 GB (no DDR6)",            "HNPU 16-36 + LPNPU", "Druid D310-D390"),
- ("Core i500",       (4, 12),  "DDR6 only, up to 256 GB (no ZAM)",        "none (GNA 5.0 only)", "Druid D310-D390; F parts have no iGPU"),
- ("Core Ultra 500",  (8, 12),  "ZAM 64-512 GB + up to 1 TB DDR6",         "HNPU + LPNPU",       "Elementalist (every part, Francis Dec 17) + Druid"),
- ("Xeon X7",         (12, 12), "ZAM 1 TB + DDR6",                         "HNPU + LPNPU",       "E1080 x1-x2 + Druid"),
- ("Xeon X9",         (16, 16), "ZAM 2 TB + DDR6",                         "HNPU + LPNPU",       "E1080 x2-x4 + Druid"),
- ("Atom 500 / Atom Ultra 500", None, "LPDDR6X only, 8-56 GB (no ZAM, no DDR6)", "LPNPU only", "Druid"),
+ ("Core 500",        (2, 12),  "ZAM only, on-package (no DDR6)",          "low-power HNPU + LPNPU", "Druid"),
+ ("Core i500",       (4, 12),  "conventional DDR6 (no ZAM)",              "none (HNPU and LPNPU disabled)", "Druid only; F-suffix none"),
+ ("Core Ultra 500",  (8, 12),  "ZAM + optional DDR6",                     "HNPU + LPNPU",       "Elementalist (every part, Francis Dec 17) + Druid"),
+ ("Xeon X7",         (12, 12), "ZAM + DDR6",                              "HNPU + LPNPU",       "up to 4x E1080 + Druid"),
+ ("Xeon X9",         (16, 16), "ZAM + DDR6",                              "HNPU + LPNPU",       "up to 4x E1080 + Druid"),
+ ("Atom 500 / Atom Ultra 500", None, "LPDDR6X only (no ZAM, no DDR6)", "LPNPU only", "Druid"),
 ]
 print("== 1. Families (V1) ==")
 for n, k, m, npu, gpu in FAM:
@@ -22,7 +22,7 @@ for n, k, m, npu, gpu in FAM:
 EZ = 1.21e-12                       # ZAM 1.2 decided + 0.01 fabric (round 6)
 ED = (6e-12, 10e-12, 15e-12)        # DDR6 off-package DIMM path, low/planning/high (A). Anchors: HBM2 3.97 pJ/bit
                                     # (O'Connor et al., MICRO 2017), LPDDR-class ~4.5 (Druid round 3), GDDR5-class ~14.
-DDR6_BW = (2*96/8*9.6e9, 2*96/8*12.8e9)   # dual-channel, 96-bit DDR6 DIMMs (JEDEC preview), V1 "DDR6-9600+" to 12.8 GT/s
+DDR6_BW = (2*96/8*9.6e9, 2*96/8*12.8e9)   # two channels assumed (family page gives none), 96-bit DDR6 DIMMs (JEDEC preview), V1 "DDR6-9600+" to 12.8 GT/s
 print(f"\n DDR6 dual-channel bandwidth {DDR6_BW[0]/GB:.0f}-{DDR6_BW[1]/GB:.0f} GB/s (A: 2 x 96-bit, 9.6-12.8 GT/s)")
 
 # ---- retention power per MB (back-solved from RETENTION.md, X9 hot tier 4,571 MB) ----

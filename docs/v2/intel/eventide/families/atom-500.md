@@ -13,7 +13,7 @@ From `scripts/generate-eventide-family-pages.js` (Atom500).
 - Use: "Everyday mainstream phones — extreme battery life, from the LPE-only budget floor up to A9."
 
 V1 conflicts:
-- ~~"no ZAM" conflict~~ **Withdrawn (round 3k audit, Dec 18): there is no conflict.** Every V1 Atom SKU page lists "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line", 8–48 GB. The 8–16 GB figure read earlier as ZAM was the LPDDR6X capacity.
+- ~~"no ZAM" conflict~~ **Withdrawn (round 3k audit, Dec 18): there is no conflict.** The family page says "LPDDR6X primary memory — no ZAM, no DDR6" and the hub card gives 8–24 GB (round 3l: the family pages win over the SKU pages, whose 8–48 GB is dropped). The 8–16 GB figure read earlier as ZAM was the LPDDR6X capacity.
 - "6-8× Darkmont": the SKU model has 6, 6, 6 and 5 LPE cores across A3 to A9. "0-2× UHE": A9 has 3 UHE in the model.
 
 ## V2 technologies that apply
@@ -24,7 +24,7 @@ V1 conflicts:
 - Director core: one on Atom (Francis).
 - Power: fully dynamic; idles below 1 W (Francis, Dec 16). The V1 0.05 W idle floor is a V1 figure and stays.
 - Reliability and temperature: 30-year life, Tj ≤ 105 °C self-heating, −55 to 125 °C external.
-- Memory (V1 fact): LPDDR6X on-package, soldered, LPDDR6X-9800, dual channel, in-band ECC. No ZAM, no Kache Kore. Its self-refresh is on the package and counts in idle (IDLE-LEDGER round 3k).
+- Memory (V1 fact, family page and hub): LPDDR6X, 8–24 GB. No ZAM, no Kache Kore. The family page does not say where it sits or its speed; on the package (package-on-package), LPDDR6X-9800 dual channel is kept as a working figure from the SKU pages (`A`). Its self-refresh counts in idle (IDLE-LEDGER rounds 3k–3l).
 
 ## Figures that roll up
 
@@ -43,6 +43,6 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Graphics: Arc Druid D310–D390, off whenever there is no 3D work (Francis, Dec 17). The desktop and UI run on one always-on 2D Kanvas core ("2DKR-first", V1). Phone-class panel drive is 0.93 mW at 60 Hz and 0 W static with refresh on demand.
 - Director: one director core (Francis). Sized at about 8% load in a burst (Thread Director V2 P1).
 - AI: LPNPU 88 TOPS, the sole NPU (V1); always-on Sentinel about 22 µW (V2; V1 "<0.3W Idle" for the tile). GNA 0.5 TOPS at 45 mW.
-- Camera and media: IPU 48–128 MP. MFX with 2 cores. No BionzXR (V1 SKU pages; the family text conflicts, see BionzXR §3.2).
+- Camera and media: IPU 48–128 MP. MFX with 2 cores. BionzXR: V1 conflict between the family page ("BionzXR + QuickSync ISP camera pipeline") and the hub card ("no BionzXR", "QuickSync MFX camera pipeline (2 cores, compact)"). Francis's ruling (Dec 18) puts the family page first, so the working default is a compact BionzXR present; the BionzXR tile thread owns its size (see BionzXR §3.2).
 - Audio: two SoRT dies. With no Kache, the S5 treelet cache takes Atom from 0.8× to about 33× V1 rays on the measured trace. This answers the V1 conflict of Atom's BLAS living in Kache.
 - Area: 12 × 10 mm package (V1). Earlier research puts the tile set above the usable area. Open for Francis.

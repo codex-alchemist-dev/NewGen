@@ -135,11 +135,50 @@ The review asked for idle under 20 mW with the radios and security still on. Thr
 - X9 at 40 °C, itemised: ZAM 7.3, cut tiles 2.6, Killer 1.5, I/O 1.0, PSM 0.5, 2D Kanvas retained 0.26, HWTD root 0.23, Klangkerne 0.2, GNA 0.1, LPNPU Sentinel 0.02, Kache 0.01, Display 0.01. ZAM is now half of it.
 - **Figures to reconcile.** The stretch table above (19–43 mW) is the round 3g basis and is kept for history. Deep idle is the current hub figure. Pitch 4 in new-pages ("Chip side, static page", X9 about 12–46 mW) sums four blocks only: display path, 2D Kanvas, ZAM on its rated or stretch floor, and HWTD. That is why it reads close to, but not equal to, the full ledger. It now points here.
 
-### Round 3k: V1 SKU-page audit, DRAM booked on every family (Dec 18)
+### Round 3l: the V1 family pages win over the SKU pages (Dec 18)
+
+Francis ruled that the V1 SKU pages were generated and partly miss the intent, so where they conflict, the V1 family pages and hub text win. Round 3k took its facts from the SKU pages; this round re-checks each one against the six family pages (`Intel/Eventide/Family/*`) and the hub's family cards.
+
+**V1 facts, from the family pages and hub cards:**
+
+| Family | Memory | Kache Kore | NPUs | LP Island | Cores |
+|---|---|---|---|---|---|
+| Atom 500 | "LPDDR6X primary memory — no ZAM, no DDR6", 8–24 GB (hub) | none ("no Kache Kore") | LPNPU 88, "the phone tier's sole NPU"; no HNPU | yes | 0–2 UHE + 6–8 LPE |
+| Atom Ultra 500 | LPDDR6X, "higher capacity than Atom 500", 12–28 GB (hub) | none | LPNPU 88; no HNPU | yes | 2 UHE + 5–8 LPE; **P7 = 7 cores (2 UHE + 5 LPE)**; HF suffix = 9-core 3 + 6 foldable (Atom Ultra 9 only) |
+| Core 500 | ZAM, on package, fanless | not on the family page; Francis card Dec 17: 2–12 GB | LPNPU 88; HNPU "low-power configuration" (no TOPS figure) | LP Island only | UHE + LPE |
+| Core i500 | **"Conventional DDR6 — no Z-Angle Memory"** | not on the family page; Francis card Dec 17: 4–12 GB | **none: "HNPU and LPNPU both disabled"** | **no** | UHP + DP, no SPE |
+| Core Ultra 500 | "Z-Angle Memory + optional DDR6 expansion" | Kache bLLC (hub); Francis 8–12 GB | **HNPU up to 256 TOPS + LPNPU (88, hub LPNPU section)** | full | UHP + limited SPE + UHE + LPE |
+| Core Xeon 500 | ZAM (+ DDR6, hub memory section) | Kache Kore (family page); Francis 12 / 16 GB | **HNPU 256 + LPNPU 88** | full | up to 4 Compute Tiles, 288+ SPE |
+
+**What changes from round 3k:**
+- **LPNPU is 88 TOPS on every family that has one** (Core Ultra was 20 / 24 / 28 / 32 from the SKU pages). The idle ledger books the LPNPU Sentinel at 22 µW, which does not depend on TOPS, so no idle figure moves.
+- **HNPU follows the family text:** Core Ultra "up to 256 TOPS", Xeon 256, Core 500 "low-power configuration". The SKU-page figures (U3 65, U7 192, U9 173; X7 224; Core 500 16–36) are dropped. HNPU is cut at idle, so no idle figure moves.
+- **Atom Ultra P7 is 7 cores (2 UHE + 5 LPE).** Battery and idle use the P9 DX, so nothing moves.
+- **Atom memory is 8–24 GB (Atom 500) and 12–28 GB (Atom Ultra).** The SKU pages' 8–48 and 12–56 GB are dropped. The ledger already used 24 and 28 GB. The family pages do not say where the LPDDR6X sits; the ledger keeps it on the package (phone package-on-package, `A`), and the figure is the same either way.
+- **Core i500 memory is DDR6, not LPDDR6X.** Round 3k booked a 32 GB LPDDR6X laptop from the SKU pages' "DDR6 / LPDDR6X". The family page says conventional DDR6, so the memory line is re-booked as DDR6 (below).
+- **Kache stays on Core 500 and i500.** The family pages do not list it, but the sizes are Francis's own card (Dec 17), not SKU-page figures.
+- **Core i500 always-on home (DEFAULTS row 17):** the family page lists no GNA either, and disables both NPUs. The GNA default stays proposed; its basis is now the hub's GNA 5.0 audio path, not the SKU pages' "GNA only".
+
+**DDR6 memory line (Core i500).** DDR6 has no public datasheet, so DDR5 is the anchor.
+- **85 °C bound:** Micron 16 Gb DDR5 die rev D datasheet (Rev F, 04/2024), self-refresh 0–85 °C maxima, x8: IDD6N 112 mA × 1.1 V + IPP6N 15 mA × 1.8 V + IDDQ6N 50 mA × 1.1 V = 205 mW per 2 GB die, about 103 mW/GB `[datasheet max]`.
+- **40 °C typical:** measured DDR5 SO-DIMM suspend deltas (Framework community, s2idle): 8 GB stick 46 mW, 48 GB stick 449 mW, 32 GB stick about 90 mW, so 3–9 mW/GB, battery side. Central figure 6 mW/GB `A`. No partial-array credit is taken.
+
+| Family (top part) | Chip without memory, 40 °C | Memory, 40 °C | **Total, 40 °C** | **Total, 85 °C** | Memory type |
+|---|---|---|---|---|---|
+| Core i500 (I9 laptop, 32 GB) | 4.6 | 192 (96–288) | **~197 mW** | **~3.3 W (datasheet bound)** | DDR6, board |
+
+Every other row of the round 3k like-for-like table stands (Core 500 6.2, U7 8.5, U9 10.1, X7 10.5, X9 13.0, A9 18.3, P9 DX 19.7 mW at 40 °C). `[this doc · A; idle_ledger.py round 3l]`
+
+**Read:**
+- **Core i500 is the one family that moves, and it moves a lot.** Conventional DDR6 has no LPDDR-class low-power self-refresh, so 32 GB costs about 0.2 W at room temperature, ten times the Atom line. The 85 °C figure is the datasheet worst case, about 3.3 W; real hot DIMMs sit well below it, but no measured figure was found.
+- This matches the family page's own framing ("Classic Intel performance tier … without the efficiency architecture"). No V2 memory change is proposed for i500.
+- The other seven rows do not move: every round 3k change from the SKU pages that the family pages reverse (LPNPU TOPS, HNPU TOPS, P7 cores, Atom capacity range) sits outside the idle sums.
+
+### Round 3k: V1 SKU-page audit, DRAM booked on every family (Dec 18; superseded where the family pages differ, see round 3l)
 
 Francis rejected the earlier pitches because several assumed Atom parts use ZAM. This round re-checks every family assumption against all 96 V1 SKU pages (`Intel/Eventide/SKU/*`).
 
-**V1 facts, from the SKU pages:**
+**V1 facts, from the SKU pages** (Francis, Dec 18: the family pages win where these differ; see round 3l):
 
 | Family | Memory | Kache Kore | NPUs | LP Island |
 |---|---|---|---|---|
@@ -271,7 +310,7 @@ The stretch totals above assume Kache at ladder step 2 (A + B). At ≤45 °C the
 
 ## 4. V1 conflicts found in this round (not resolved)
 
-1. **Core i500 and SONAR.** V1 SKU pages list Wake on Wi-Fi (SONAR) on every family, and V1 says "SONAR processing runs on the LPNPU". V1 Core i500 has its LPNPU disabled. Either SONAR runs elsewhere on i500 (GNA or the S1), or i500 drops it. Open for Francis. In the ledger, i500 counts only the S1 front end (≤5 mW).
+1. **Core i500 and SONAR.** V1 SKU pages (and the hub) list Wake on Wi-Fi (SONAR) on every family, and V1 says "SONAR processing runs on the LPNPU". V1 Core i500 has its LPNPU disabled. Either SONAR runs elsewhere on i500 (GNA or the S1), or i500 drops it. Open for Francis. In the ledger, i500 counts only the S1 front end (≤5 mW).
 2. **IPU standby 0.3 W (V1).** HWTD cuts the IPU when the camera is closed, so this ledger counts about 1 mW. V1's 0.3 W figure stays as V1 wording for camera-armed standby.
 
 ## 5. Open items

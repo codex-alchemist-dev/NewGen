@@ -3,7 +3,7 @@
 Status: every item is PROPOSED. Francis decides. Dec 18 2026, thread "Design Killer S1 V2".
 Scope: the Killer S1 wireless tile only (Intel 14A-E, locked). No page plans, no SKU pages, no headline or tagline proposals.
 Inputs: the V1 reading in [V1-FRAMING.md](V1-FRAMING.md); decided V2 items (Wi-Fi 8 on the S1, Doherty + DPD transmit, 8-chain array-gain uplink: `docs/v2/intel/nodes/14A-E/tech-roster.md` S1, T1, T2); the rejected combined-thread rounds 3–5 (`../NOTES.md`, `../ROUND-3.md` to `../ROUND-5.md`), used here as material only.
-Simulation: [ROUND-6.md](ROUND-6.md) (ns-3.44, real 5.48 ms PPDUs, 8 busy neighbours).
+Simulation: [ROUND-6.md](ROUND-6.md) (ns-3.44, real 5.48 ms PPDUs, 8 busy neighbours). Report deck: https://claude.ai/artifact/DvuRKBuYhF1FuGzWNLfvWk (source in `deck/`).
 Figure key: SIM = ns-3 result, reproducible from `round6_ns3_longppdu.py`. CALC = derived here, inputs stated. EST = engineering estimate. Sources are linked where they were read.
 
 Family pages win over the generated SKU pages wherever they disagree (Francis, Dec 18).

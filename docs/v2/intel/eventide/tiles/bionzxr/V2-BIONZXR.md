@@ -34,7 +34,7 @@ Around the tile:
 - MFX: "Offloads BionzXR from routine decode work, freeing the full codec engine for encode and capture pipelines." / "BionzXR is a 06E tile with 8 high-performance cores engineered for encode intensity and advanced computational workloads. It excels at the complex: real-time encoding, AI upscaling, and codec complexity." / "It's not a compromise; it's a partition." / chart "1.15W BionzXR (Decode)".
 - Thread Director: "media on MFX, imaging on IPU and BionzXR". Hub: "Wakes GPU, NPU, BionzXR tiles on-demand — below OS visibility".
 - SKU pages: "QuickSync BionzXR — Intel × Sony's flagship media encode/decode engine, including the industry's first shipping AV2 hardware encoder."; "HDR10+ Ultra, Dolby Vision 2 (via BionzXR tone-mapping)"; "Max Encode Resolution 8K120 ProRes; 8K240 AV1; 4K480 AV2".
-- Core counts (SKU media blocks): X7/X9 8; U3 2; U5 3; U7 4; U9 4; Atom Ultra (P) 1; Core 500 (C), Core i500 (I), Atom 500 (A) none. Hub Atom Ultra: "Single BionzXR core (tiny) + QuickSync MFX".
+- Core counts (SKU media blocks): X7/X9 8; U3 2; U5 3; U7 4; U9 4; Atom Ultra (P) 1; Core 500 (C), Core i500 (I), Atom 500 (A) none. **Superseded Dec 18: family pages win over SKU pages; Atom 500 gets one Compact core (BX-27, `FAMILY-PAGES.md`).** Hub Atom Ultra: "Single BionzXR core (tiny) + QuickSync MFX".
 - α0 (sister product): "Four QuickSync Bionz-XR cores run in parallel, each assigned to a sensor quadrant." Core figure: "6-CH SPECTRAL DEMOSAIC RGBMCY → unified image space", "ADAPTIVE NR ENGINE", "TONE PIPELINE S-Log4 / Hexa RAW curves", "HDR MERGE", "VIDEO CODEC BLOCK 8K60 XAVC-HS · ProRes RAW", "Single core · 42 TOPS imaging".
 - Floorplan (Francis direction, Dec 15 round 7): "Each core is a whole Sony BIONZ XR-class imaging chip": RAW ISP, multi-codec engines, image/AI engines (NR, demosaic, AI subject recognition), 8 MB line buffers per core; 8 cores model at 35.1 mm².
 
@@ -83,13 +83,14 @@ New in this per-tile pass:
 | BX-17 | **Film-grain synthesis** in AV1/AV2 encode: grain is measured, removed, sent as parameters and re-made at decode | Bit saving on grainy film content, to measure | AV1/AV2 film grain tool (in the standards) |
 | BX-18 | **Hexa RAW.** The ISP reads α0 six-channel RGBMCY RAW (6-ch spectral demosaic, Hexa RAW curves) as well as Bayer RAW | No new block; part of each core's ISP | Sister product α0; Eventide Display is RGB+MCY |
 | BX-19 | **Tether link budget**, stated per V1 use case | ProRes RAW 6K120 12-bit in = 28.7 Gb/s (36% of one TB5 port); α1 8K30 RAW = 11.9 Gb/s (15%) | V1 "Sony USB-C / TB5 plug-and-play RAW ISP" |
-| BX-20 | **Per-SKU peak, stated by count** | Atom Ultra 1 core 8K30/4K120; U3 8K60; U5 8K90; U7/U9 8K120 = **4K480** (matches the V1 SKU "4K480 AV2"); X500 8K240 | BX-1 |
+| BX-20 | **Per-SKU peak, stated by count** | Atom 500 1 Compact core 4K60 (BX-27); Atom Ultra 1 core 8K30/4K120; U3 8K60; U5 8K90; U7/U9 8K120 = **4K480** (matches the V1 SKU "4K480 AV2"); X500 8K240 | BX-1 |
 | BX-21 | **Quality preset matches slow software** (round 2) | Within 5% of AVM: −26.3% / −30.5% vs AV1 reference; −29.8% / −33.8% vs SVT-AV1 preset 4 | 4× cycles per pixel at the 8K60 cap |
 | BX-22 | **Call encode to 4.3 mW** (round 2): static-block skip, ISP motion reuse, 0.20 V | 12.2 → 9.1 → 6.8 → 4.3 mW | `ROUND2.md` §2 |
 | BX-23 | **Wide cores**: two pixel lanes per core (round 2) | 8K480 = 16K120 at 17.8 W, 1.12 nJ/px; 44.5 mm² (V1 change) | `ROUND2.md` §3 |
 | BX-24 | **Stills burst engine** (HEIF, AVIF, JPEG XL) | α1 50 MP × 120 fps = 75% of the 8K240 base, 38% of the 8K480 wide peak | α0 "120fps HEIF 16K hardware" |
 | BX-25 | **Multi-view VRV** for volumetric capture | 3 × 8K60 = 5.97 Gpx/s | MV-HEVC precedent |
 | BX-26 | **Always-on Replay** | 1440p60, 154 mW, 750 MB per 5 min | one core, any family with BionzXR |
+| BX-27 | **Compact core** (Atom 500): half the pixel lanes, 4K-wide line buffers | 1.96 mm², 4K60 at 1.12 W, 4K30 250 mW, call 4.3 mW, Replay 1080p60 87 mW (`FAMILY-PAGES.md`) | V1 Atom 500 family page "BionzXR + QuickSync ISP camera pipeline" |
 
 ## 4. Area budget (V1 42 mm²)
 
@@ -126,7 +127,8 @@ Peak power density: 0.43 W/mm².
 | Core X500 (X7/X9) | 8 | Z-Angle Memory + Kache Kore L4 | 7.96 Gpx/s → 38 GB/s |
 | Core Ultra 500 (U) | 2–4 | Z-Angle Memory + Kache Kore L4 | 4 cores: 19 GB/s |
 | Atom Ultra 500 (P) | 1 | **LPDDR6X only: "no ZAM, no Kache Kore on this line"** | 1.0 Gpx/s → 4.8 GB/s |
-| Core 500, Core i500 (DDR6, no NPU), Atom 500 | 0 | — | — |
+| Atom 500 (A) | 1 Compact | **LPDDR6X only: no ZAM, no DDR6** (family page) | 0.5 Gpx/s → 2.4 GB/s |
+| Core 500 (ZAM on package), Core i500 (DDR6, no NPU) | 0 | — | — |
 
 Nothing in this report assumes ZAM or Kache on Atom. The 1080p30 call encode moves 0.30 GB/s, which any of these memories carries. The per-family memory energy is left to the memory V2 thread.
 
@@ -138,8 +140,8 @@ Nothing in this report assumes ZAM or Kache on Atom. The 1080p30 call encode mov
 | 2 | SKU pages print "8K240 AV1" on 2-, 3- and 4-core SKUs | Peak scales with count (BX-20). The SKU "4K480 AV2" already equals the 4-core rate |
 | 3 | Tile page AV2 8K240 vs SKU "4K480 AV2" | Tile page (8 cores) 8K240; 4-core SKUs 4K480 |
 | 4 | SKU pages: LP Island "bundles … BionzXR media encode … into a single tile" vs hub mosaic / tile page (own 42 mm² tile) | Own tile, beside the IPU (floorplan B6c) |
-| 5 | Atom 500 family "BionzXR + QuickSync ISP camera pipeline" vs hub "No … BionzXR" and 0-core SKU blocks | 0 cores |
-| 6 | Hub Atom Ultra "Single BionzXR core (tiny)" | Same core design, one core (scalability through cores); "tiny" = a one-core tile |
+| 5 | Atom 500 family "BionzXR + QuickSync ISP camera pipeline" vs hub "No … BionzXR" and 0-core SKU blocks | One Compact core (BX-27; family page wins, Dec 18) |
+| 6 | Hub Atom Ultra "Single BionzXR core (tiny)" | One standard core; the Compact core (Atom 500) is now the smallest step |
 | 7 | "1.2 mW/MHz" with no clock | Clock read from V1: 1,875 MHz (BX-10) |
 | 8 | "~3.2% of total AP die area" implies 1,312 mm² | 42 mm² kept; share line dropped |
 | 9 | 0-core SKUs list "AV2 (hardware encode)" | AV2 encode only on SKUs with BionzXR cores |
@@ -164,7 +166,7 @@ Nothing in this report assumes ZAM or Kache on Atom. The 1080p30 call encode mov
 4. Copper line resolved as in-tile tables + photonic frames.
 5. Lookahead core as a new BionzXR core type (BX-14).
 6. Call encode owner: BionzXR at 4.3 mW (round 2) or MFX's limited encode. Default: HWTD picks the cheaper of the two.
-7. Atom Ultra "tiny" core = one standard core.
+7. Atom Ultra "tiny" core = one standard core; Atom 500 gets one Compact core (half lanes, 4K60, 1.96 mm²).
 8. Wide cores (BX-23): 8K480 / 16K120 at 18 W, 44.5 mm² against V1 42 mm².
 9. Always-on Replay (BX-26).
 

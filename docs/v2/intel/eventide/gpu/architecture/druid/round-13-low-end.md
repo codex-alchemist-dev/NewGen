@@ -1,5 +1,8 @@
 # Druid V2 round 13: the low end (8 W and below) and casual 3D at 3–5 W (proposed, awaiting Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 > **Correction (round 18):** the Atom package powers are V1's 1/2 W (A3/A5) and 2/3 W (A7/A9), and the phone pack is V1's 18.5 Wh with LPDDR6X counted. See round-18-family-audit.md §5–6.
 
 

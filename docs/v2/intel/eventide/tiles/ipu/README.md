@@ -1,5 +1,7 @@
 # IPU 8.2 (image processing tile) · V2 notes · round 1
 
+> **REJECTED (Francis, Dec 18 2026, 11:03Z): every unapproved proposal in this file is rejected.** Francis's own decisions still stand (the IPU's move from 14A-E to 06E, Dec 15). No new rounds. See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 Status: DRAFT for coordinator review. Every V2 item below is PROPOSED. Nothing here is decided.
 Node: **Intel 06E** (moved from 14A-E by Francis, Dec 15 card; see `docs/v2/intel/nodes/06E/DECISIONS.md`). The V1 page still says 14A-E. The 14A-E README records the move (line 270, "Thread Director and IPU 8.2 move to 06E").
 Source page: `Intel/Eventide/Tile/IPU/index.html` (V1). Hub and SKU pages cross-checked.

@@ -1,5 +1,7 @@
 # IPU round 5: XR passthrough on the locked path (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03Z): every unapproved proposal in this file is rejected.** Francis's own decisions still stand (the IPU's move from 14A-E to 06E, Dec 15). No new rounds. See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 Status: **Proposed, awaiting Francis.** Arithmetic: `round5_calc.py` (same folder).
 
 Scope: an Eventide machine drives a tethered headset. The headset's passthrough cameras feed the IPU, the display tile's late-warp engine reprojects each band with the shared predicted pose (Vision/XR pitch P3, `new-pages/PITCHES.md` §9), and the frames go to the headset panels. This is Eventide tile content. It is not CRT-VR page content, which keeps passthrough and MR off the page.

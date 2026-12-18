@@ -1,14 +1,14 @@
 <section id="spec" class="light">
-<p class="eyebrow r1">Spec sheet · what V2 adds</p>
-<h2 class="r2" style="width:1600px;">Every figure V2 adds to the GNA spec sheet</h2>
+<p class="eyebrow r1">Spec sheet · V1 positions restored</p>
+<h2 class="r2" style="width:1600px;">The GNA spec sheet, back to what V1 states</h2>
 <table class="r3" style="margin-top:40px;">
-<tr><th style="width:360px;">Item</th><th style="width:560px;">V1</th><th>V2, proposed</th></tr>
-<tr><td>Power</td><td>45 mW max · &lt;1 mW idle</td><td>45 mW kept · 28 µW quiet · 0.29 mW listening</td></tr>
-<tr><td>Precision · ops</td><td>INT8, BF16 · GMM, 1D, 2D conv</td><td>Kept · + INT4, INT2 · GMM is the voice gate</td></tr>
-<tr><td>Compute</td><td>not stated</td><td>~2 TOPS INT8 at ~44 TOPS/W</td></tr>
-<tr><td>Latency</td><td>not stated</td><td>noise &lt;5 ms · wake &lt;50 ms · speaker ID &lt;200 ms · captions &lt;250 ms</td></tr>
-<tr><td>Memory</td><td>not stated</td><td>2.5 MB SRAM + 21 MB IGZO on a stacked 06E shelf</td></tr>
-<tr><td>Area · placement</td><td>own 14A-E tile (catalogue)</td><td>14A-E GNA die 2.7 mm² under a 7.1 mm² 06E shelf, in the 8.7 mm² slot</td></tr>
+<tr><th style="width:360px;">Item</th><th>V1 (verbatim source)</th></tr>
+<tr><td>Power</td><td>“45 mW (sustained audio processing)” · “&lt;1 mW (always-on standby)” · hub: “all at sub-milliwatt power”</td></tr>
+<tr><td>Compute</td><td>4–8 TOPS by series (SKU pages): 4 on A3/A5/C3/C5/I3/I5, up to 8 on X7/X9</td></tr>
+<tr><td>Pipeline · ops</td><td>“GMM + DNN Dual Pipeline” · INT8, BF16 · GMM, 1D and 2D convolution</td></tr>
+<tr><td>Placement</td><td>“Klangkerne tile (direct coupling on uncore)” · “Direct hardware path to Klangkerne”</td></tr>
+<tr><td>Wake-on-voice</td><td>LPNPU-powered (LPNPU page, every SKU page); GNA keeps “Wake-Word Detection”</td></tr>
+<tr><td>Other roles</td><td>Vision for audio-visual context · Supersaver “LPNPU + GNA managed” · TD “GNA Assist” and standing watch</td></tr>
 </table>
-<aside>From REPORT.md §3. Figures from budget.py.</aside>
+<aside>From REPORT.md §0 and V1-AUDIT.md.</aside>
 </section>

@@ -1,5 +1,8 @@
 # Druid V2 round 2: more technologies and hard figures (proposed, awaiting Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 > **Superseded figures.** Round 2 PPW lines (×1.06 regulators, D10 ×1.45 at 30% leakage, 3.40× chain) are replaced by round 3 (D14, 10% leakage, ×1.70) and round-5-figures.md §F (4.03× worst title). 3.40× survives only as the worst-title band and the ~3.4× conservative line.
 
 Francis (Dec 17): "your progress is good. Just needs more tech and shit and figures. Lots of figures will be important when we make pages EVENTUALLY." Everything here is a pitch, built on Xe4E with Druid's own instruction set, and fitted to V1's efficiency purpose. "(mine)" marks arithmetic for the coordinator to check.

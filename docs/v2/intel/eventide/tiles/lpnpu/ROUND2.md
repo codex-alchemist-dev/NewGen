@@ -1,3 +1,5 @@
+REJECTED (Francis, Dec 18): every V2 proposal here is rejected, and V1 stands on every point. See `v2/V1-AUDIT.md`.
+
 # LPNPU — V2 round 2: more technology, harder numbers
 
 Status: PROPOSED, docs only, nothing decided. Follows V1: the LPNPU stays "Eventide's intelligence layer that never sleeps", 88 TOPS, under 1.4 W peak, on the 06E LP island, with its three V1 roles (always-on inference, HWTD co-pilot, system intelligence). Every item adds to that.

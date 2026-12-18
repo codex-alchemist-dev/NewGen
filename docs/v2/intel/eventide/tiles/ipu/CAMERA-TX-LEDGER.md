@@ -1,5 +1,7 @@
 # IPU fibre-dock: camera-side transmitter ledger (round 3) · PROPOSED
 
+> **REJECTED (Francis, Dec 18 2026, 11:03Z): every unapproved proposal in this file is rejected.** Francis's own decisions still stand (the IPU's move from 14A-E to 06E, Dec 15). No new rounds. See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 Status: PROPOSED. Companion to IP-8 in `README.md`. Covers the camera-side transmitter that IP-8 did not price. The IPU-side receiver and serialiser are in IP-8; the comb light is a dock-side source.
 
 ## Scope and assumptions

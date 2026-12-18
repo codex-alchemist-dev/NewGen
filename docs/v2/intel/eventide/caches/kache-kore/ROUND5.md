@@ -1,5 +1,7 @@
 # Kache Kore round 5: KV cache in Kache, speed and energy together (PROPOSED)
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC).** Every proposal in this file is rejected. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
+
 Status: PROPOSED, Dec 17 2026. Docs only, product voice, no page plan. `kache_round5.py` prints every number here (output in `kache_round5.out`). This reconciles round 4 §3 (energy) with the overnight missing-tiles round 18 C1 re-run (speed, `research-overnight/missing-tiles/round18/c1_rerun.py`). Tags: `F` Francis / kept, `C` coordinator, `D` derived (ACTIVE.md), `A` assumption.
 
 ## 1. One model for both metrics

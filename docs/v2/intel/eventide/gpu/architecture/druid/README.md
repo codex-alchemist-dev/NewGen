@@ -36,5 +36,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-4-technologies.md](round-4-technologies.md) | D17 register-file cache, D18 uniform detection, clock-mesh reserve, page figure sheet |
 | [open-questions.md](open-questions.md) | Q1–Q10 (Q1 closed by Francis), challenge answers, Francis report items |
 | [lane-trace/](lane-trace/) | D2 lane-idle trace: GPGPU-Sim patch, proxies, results |
+| [round-16-review.md](round-16-review.md) | Answers to the coordinator review: cold-wake stages and inrush, wake energy vs idle, frame-gen latency, menu gain, path tracing floor, D21 source, PPW and battery itemised, low end |
+| [round16/](round16/) | Round 16 script and results |
+| [DRUID-V2-REPORT.md](DRUID-V2-REPORT.md) | **The complete Druid V2 report** (all proposed). Slide deck: https://claude.ai/artifact/LWT65Z95iqUv1uD9tTqjTr |
 
 Order of work: V1 read → conflicts → round 1 (cache, gating, clocks, binning, RT, AI formats, hybrid GPU, Hush Frames) → polish loops on what Francis keeps → Druid as a whole (lineup, power, headline numbers).

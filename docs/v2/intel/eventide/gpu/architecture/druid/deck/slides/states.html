@@ -1,0 +1,17 @@
+<section id="states" class="light" data-transition="fade">
+<h2>Power states: Druid is never kept on</h2>
+<div class="ladder">
+<div class="rung"><h3>Clock-gated</h3><p>~0.2 W · inside a frame only</p><p class="small">gaps &lt; ~6 µs</p></div>
+<x-shape kind="arrow-right" style="background:#36B7A8;width:56px;height:28px;align-self:center"></x-shape>
+<div class="rung"><h3>Warm-cut</h3><p>3.7 mW · wake 0.3 µs</p><p class="small">PLL locked, L2 retained</p></div>
+<x-shape kind="arrow-right" style="background:#36B7A8;width:56px;height:28px;align-self:center"></x-shape>
+<div class="rung"><h3>Deep-cut</h3><p>1.7 mW · wake 1.8 µs</p><p class="small">0.4 µs with D24 instant-on clock</p></div>
+<x-shape kind="arrow-right" style="background:#36B7A8;width:56px;height:28px;align-self:center"></x-shape>
+<div class="rung accent"><h3>Full cut</h3><p>~0.05 mW · wake 1.5–17 µs</p><p class="small">L2 parked in Kache (D25)</p></div>
+</div>
+<table class="spec mt"><tr><th>Go deeper after</th><th>Canvas (1 MB)</th><th>Light game (4 MB)</th><th>AAA (16 MB)</th></tr>
+<tr><td>Deep → full cut, 85 °C</td><td>6 ms</td><td>24 ms</td><td>98 ms</td></tr>
+<tr><td>with D25 Kache parking</td><td>4 ms</td><td>8 ms</td><td>27 ms</td></tr></table>
+<p class="note">Wake energy: 0.50 µJ stack + 39 nJ per warmed core (156 nJ for 4; 1.28 µJ for 20). Cut beats clock-gated idle after 3.3–6.4 µs.</p>
+<aside>Break-evens round 15/16.</aside>
+</section>

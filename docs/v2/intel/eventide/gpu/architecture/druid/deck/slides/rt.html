@@ -1,0 +1,27 @@
+<section id="rt" class="dark" data-transition="fade">
+<h2>Ray tracing: sort rays, build better trees</h2>
+<div class="cols2" style="gap:48px">
+<div><h3 class="sub">Node visits per ray</h3><div style="position:relative;width:1180px;height:200px"><p class="bl" style="position:absolute;left:0;top:8px;width:496px">Round 9 baseline</p>
+<div class="bar" style="position:absolute;left:520px;top:0px;width:433px;height:44px;background:#7C8B96"></div>
+<p class="bv" style="position:absolute;left:969px;top:8px;width:340px">50 nodes/ray</p>
+<p class="bl" style="position:absolute;left:0;top:66px;width:496px">With D21 (×1.18, conservative)</p>
+<div class="bar" style="position:absolute;left:520px;top:58px;width:312px;height:44px;background:#36B7A8"></div>
+<p class="bv" style="position:absolute;left:848px;top:66px;width:340px">36</p>
+<p class="bl" style="position:absolute;left:0;top:124px;width:496px">With D21 (×1.30, Karras & Aila)</p>
+<div class="bar" style="position:absolute;left:520px;top:116px;width:294px;height:44px;background:#8FD9CF"></div>
+<p class="bv" style="position:absolute;left:830px;top:124px;width:340px">34</p></div>
+<p class="small dim">D20 ray sorting before traversal: 1.3–2.0× trace (Meister et al. 2025). D5 BVH8. D6 reservoir sampling.</p></div>
+</div>
+<h3 class="sub mt">Cyberpunk 2077 RT Overdrive, 1080p, Druid alone at 22 W</h3>
+<div style="position:relative;width:1664px;height:200px"><p class="bl" style="position:absolute;left:0;top:8px;width:496px">Native</p>
+<div class="bar" style="position:absolute;left:520px;top:0px;width:99px;height:44px;background:#7C8B96"></div>
+<p class="bv" style="position:absolute;left:635px;top:8px;width:340px">~17–29 fps</p>
+<p class="bl" style="position:absolute;left:0;top:66px;width:496px">XeSS Quality + D20 + D21</p>
+<div class="bar" style="position:absolute;left:520px;top:58px;width:225px;height:44px;background:#36B7A8"></div>
+<p class="bv" style="position:absolute;left:761px;top:66px;width:340px">~36–69 fps</p>
+<p class="bl" style="position:absolute;left:0;top:124px;width:496px">+ Xe-MFG ×2</p>
+<div class="bar" style="position:absolute;left:520px;top:116px;width:390px;height:44px;background:#8FD9CF"></div>
+<p class="bv" style="position:absolute;left:926px;top:124px;width:340px">~62–118 fps</p></div>
+<p class="note dimnote">Anchored to a desktop RTX 4060 (19.5 fps native). The range is RTU4 at 0.6–1.0 of Ada per unit. Native 60 fps path tracing is not claimed.</p>
+<aside></aside>
+</section>

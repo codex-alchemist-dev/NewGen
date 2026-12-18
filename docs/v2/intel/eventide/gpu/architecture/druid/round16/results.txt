@@ -1,0 +1,35 @@
+1. WHAT SETS THE COLD WAKE (D23+D24+D25, AAA working set 16 MB)
+   rail ramp 49 ns | HWTD 50 ns | Blink restore 5 ns | D24 clock 100 ns | L2 refill from Kache 16.8 us (1 TB/s assumed)  -> refill is 98% of the 17 us
+   Without D25 (Atom, from ZAM at 400 GB/s): refill 41.9 us
+
+2. INRUSH ON THE D14 STACK RAIL
+   staged ramp, peak 20 A: switch banks close in stages over ~100 ns -> di/dt ~0.20 A/ns; charge 0.97 uC; stored 0.13 uJ (0.28 uJ with switch and stage losses, round 3)
+   staged ramp, peak  5 A: switch banks close in stages over ~400 ns -> di/dt ~0.01 A/ns; charge 0.97 uC; stored 0.13 uJ (0.28 uJ with switch and stage losses, round 3)
+   Stack design current at 22 W: 22 / 1.05 V = 21.0 A. A 20 A staged ramp stays inside it; the per-island regulator supplies it.
+
+3. WAKE ENERGY vs BREAK-EVEN (reconciles 0.5 uJ, 156 nJ, 1.28 uJ)
+   wake with  4 cores warmed: 0.50 uJ stack + 4 x 39 nJ = 156 nJ -> 0.656 uJ; beats clock-gated idle (0.2 W) for gaps > 3.3 us
+   wake with 20 cores warmed: 0.50 uJ stack + 20 x 39 nJ = 780 nJ -> 1.280 uJ; beats clock-gated idle (0.2 W) for gaps > 6.4 us
+   156 nJ is the 4-core shader warm alone; round 3's 2.5 us break-even counted the stack only (0.5 uJ / 0.2 W).
+
+4. BATTERY 4.7 h ITEMISED (75 Wh, GPU 8 W, 15% menus)
+   play: GPU 8.0 + CPU 4.0 + display 3.0 + ZAM 1.0 + other 1.5 = 17.5 W
+   menus: Druid cut 0.0037 + 2DKR 0.10 + CPU 2.0 + display 3.0 + ZAM 0.2 + other 1.5 = 6.80 W
+   average 0.85 x 17.5 + 0.15 x 6.80 = 15.90 W -> 75 Wh / 15.90 = 4.72 h
+
+5. LOW END: 7.6 fps/W AND 23 fps AT 3 W (Cyberpunk 2077 Ultra, 1080p native, no upscaler, median band)
+   22 W: 108.4 fps -> 4.93 fps/W; floor energy/op x0.65 -> 7.58 fps/W (model gives 7.56 with 40 mW uncore)
+   3 W: 22.7 fps native; with XeSS Quality (render x0.578 + 0.80 ms): 38 fps
+   The old '3 W = 4 cores at 1.39 GHz, 17.9 fps' row was superseded inside round 13: 20 cores at the floor, cut between, is better.
+
+6. PPW CHAIN ITEMISED (worst title, x B390)
+   V1 D390 (+58%)             x1.58   -> 1.58x  ( 42.5 fps at 22 W)
+   D1 16 MB L2                x1.08   -> 1.71x  ( 45.9 fps at 22 W)
+   D4 binning floor           x1.03   -> 1.76x  ( 47.3 fps at 22 W)
+   D2 lane groups             x1.01   -> 1.78x  ( 47.8 fps at 22 W)
+   06E micro-voltage          x1.12   -> 1.99x  ( 53.5 fps at 22 W)
+   D14 Stacked Islands        x1.086  -> 2.16x  ( 58.1 fps at 22 W)
+   D10 wide and slow          x1.855  -> 4.01x  (107.8 fps at 22 W)
+   leakage on +43% area       x0.914  -> 3.66x  ( 98.5 fps at 22 W)
+   RT compression in Kache    x1.03   -> 3.77x  (101.5 fps at 22 W)
+   D17 + D18                  x1.07   -> 4.03x  (108.6 fps at 22 W)

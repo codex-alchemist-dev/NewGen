@@ -11,7 +11,7 @@ Status: every item is PROPOSED. Figure key as in REPORT.md: **GIVEN** = V1 text 
 ### 1.1 The figure
 - **≈140 µs is one ML-DSA-87 *sign*** on one PQC engine at 500 MHz, unmasked: ≈70k cycles (EST: ≈15k cycles per attempt × ≈3.85 expected attempts + setup). The masked engine (REPORT P1) is ≤0.2 ms (EST).
 - **ML-DSA-87 verify:** ≈25k cycles = ≈50 µs. **LMS SHA-256/192 verify:** ≈404 SHA-256 compressions × 65 cycles = ≈52 µs (CALC).
-- **The boot path never signs.** Firmware is signed off-chip; the PSM only verifies. Signing happens later, when the OS or a remote verifier asks for an attestation.
+- **Corrected to V1 (Dec 18):** the Silicon Security Engine on the PSM tile does FW signing as the "On-tile CA" (hub); CSME verifies all tile firmware before execution. The original "signed off-chip" line is withdrawn.
 
 ### 1.2 Signed manifests instead of signed images (PROPOSED: "Shadow Verify")
 Round 3 verified each image after reading it, which left ≈0.3 ms of signature checks on the critical path. V2 changes the order:
@@ -21,7 +21,7 @@ Round 3 verified each image after reading it, which left ≈0.3 ms of signature 
 3. Signature checks on the manifests run while the images stream in behind them. Each 64 KB chunk is hashed as it arrives (Keccak at ≈2.2 GB/s vs 0.4 GB/s flash, round 3) and compared with its manifest entry.
 4. A tile's regulator ramp starts as soon as its manifest passes, with the tile held in reset and its isolation clamps closed. Reset is released (the "unmask") when its last chunk matches. HWTD still decides power: it ramps the island on the PSM's request.
 
-### 1.3 Cold-boot chain (24 images, EST: 18 tiles plus PSM, CSME, Pluton, HWTD and two option ROMs)
+### 1.3 Cold-boot chain (EST image count; corrected Dec 18: the hub states 12 silicon domains, and Pluton firmware is not in this chain: V1 updates it only via the "Windows Update channel" with its own firmware binding)
 
 | Work | Engine time | On the critical path? |
 |---|---|---|
@@ -31,7 +31,7 @@ Round 3 verified each image after reading it, which left ≈0.3 ms of signature 
 | Last chunk hash after its last byte arrives | 1 Keccak block, 24 cycles = **48 ns** | Yes |
 | **Added boot time from all signature work** | | **≈0.05 µs** (CALC) |
 
-Result: power to the first LP Island instruction drops from ≈10.9 ms to **≈10.6 ms** (CALC: round 3's 0.3 ms LMS step leaves the critical path), and to **≈5.6 ms** with Fast-Fetch. The engine is busy ≈4.3 ms of the 10 ms read, so one engine is enough; Xeon 500's extra engines (REPORT P1) take it to ≈1.1 ms each.
+Result (i500: first Compute Tile instruction, REPORT §0b): power to the first LP Island instruction drops from ≈10.9 ms to **≈10.6 ms** (CALC: round 3's 0.3 ms LMS step leaves the critical path), and to **≈5.6 ms** with Fast-Fetch. The engine is busy ≈4.3 ms of the 10 ms read, so one engine is enough; Xeon 500's extra engines (REPORT P1) take it to ≈1.1 ms each.
 
 Must come true: the self-tests (≈0.2 ms) and entropy start-up (≈0.1 ms) finish before the first manifest check; they run while the first 7.5 µs of manifests and the first image chunks are read, so they do (CALC).
 

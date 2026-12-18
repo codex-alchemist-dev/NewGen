@@ -128,3 +128,6 @@ Decisions Francis picked himself still stand and are not re-litigated here: CNSA
 - 14A-E node; "TPM 2.1" name kept (no such TCG spec exists, noted); CSME firmware loading for all tiles; one-way anti-rollback counters; HMAC measurement cache; 150+ ATT&CK behaviours; DMA hot-disable as a PSM action.
 
 The V1 technology roster (every V1 item, status kept or superseded) is now §0 of [REPORT.md](REPORT.md), per Francis (Dec 18): all docs carry their V1 technologies unless superseded.
+
+## 3. Status (Dec 18)
+All 23 points are corrected back to V1 in [REPORT.md](REPORT.md) §0b and inline (coordinator, Dec 18). Items 15, 16, 18 and 22 are open for Francis with no proposed answer. The "PSM may only request throttling" rule was a coordinator ruling, not Francis's, so V1 wins.

@@ -190,7 +190,7 @@ Francis: framing and exact words matter as much as specs. Every V1 14A-E tagline
 
 **Klangkerne** (`Intel/Eventide/Tile/Klangkerne/index.html`)
 - "Intel 14A-E + 04A"; "18 mm² Base die · Intel 14A-E"; "7.2 mm² SoRT die · Intel 04A"
-- "joined by a FOveros 2.0 hybrid bond at 0.4 µm pitch"; "FOveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch"
+- "joined by a Foveros 2.0 hybrid bond at 0.4 µm pitch"; "Foveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch" (V1 spells it "Foveros" on this page; corrected Dec 18 from an earlier misquote, see `V1-AUDIT.md`)
 - "2.1B transistors" (on the base die)
 
 **GNA** (`Intel/Eventide/Tile/GNA/index.html`)

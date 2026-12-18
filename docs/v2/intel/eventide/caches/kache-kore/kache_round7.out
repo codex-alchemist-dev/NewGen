@@ -1,0 +1,23 @@
+CACTI 22 nm 12 MB bank (S): area 18.70 mm2, access 2.29 ns | data core 0.720 + H-tree 1.493 | tag core 0.110 + H-tree 0.619 + compare 0.017 | global wire 105 ps/mm delay-optimal
+CACTI 22 nm 1 MB bank (S): area 1.83 mm2, access 1.08 ns | data core 0.349 + H-tree 0.736 | tag core 0.131 + H-tree 0.170 + compare 0.017 | global wire 105 ps/mm delay-optimal
+Wire-length scale to the V2 bank: 12 MB x0.196, 1 MB-class near-port bank x0.181 (A: core delays kept at 22 nm values)
+V2 bank: tag lookup 0.25 ns, data read 1.01 ns, fast near-port bank 0.48 ns
+
+| Levers | CPU | GPU packet | GPU circuit (H5) |
+| round 2 budget (unsourced split) | 4.10 | 5.50 | — |
+| sourced, no levers | 3.95–4.45 | 5.31–5.82 | 4.31–4.82 |
+| H1 Alloyed Tags | 3.71–4.22 | 5.08–5.59 | 4.08–4.59 |
+| H1 + H2 Near-Port Banks (2 x 2 mm) | 2.45–2.58 | 3.82–3.94 | 2.82–2.94 |
+| H1 + H2 + H3 Early Probe | 2.20–2.33 | 3.57–3.69 | 2.57–2.69 |
+| H1-H4 fast near-port bank | 1.67–1.80 | 3.04–3.16 | 2.04–2.16 |
+| H1 + H6 Express Lines, any bank (16 mm at TL speed) | 2.25–2.25 | 3.62–3.62 | 2.62–2.62 |
+
+Split of the sourced no-lever CPU hit (delay-optimal wire): detect 0.50, hops 0.20, tag 0.25, route 1.68, bank 1.01, fill 0.30
+GPU-CPU gap with the same levers = photonic flight 0.37 ns (circuit) / 1.37 ns (packet)
+
+== 488k context: precision and room under load (X9 16 GB, 8B, FP4 paged KV) ==
+  488k at FP4: KV 16.0 GB; fastest split keeps 10.7 GB in Kache -> 4,502 tok/s
+  244k at FP8: KV 16.0 GB; fastest split keeps 10.7 GB in Kache -> 4,502 tok/s
+  Druid load: KV room 13.4 GB, KV in Kache 10.7 GB -> 4,502 tok/s, <= 121 mJ/token (no eviction)
+  Elementalist game, 6 GB working set (A): KV room 7.6 GB, KV in Kache 7.6 GB -> 3,399 tok/s, <= 142 mJ/token (3.0 GB demoted to ZAM)
+  Elementalist game, 10 GB (A): KV room 3.6 GB, KV in Kache 3.6 GB -> 2,568 tok/s, <= 169 mJ/token (7.0 GB demoted to ZAM)

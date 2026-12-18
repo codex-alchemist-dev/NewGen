@@ -1,0 +1,27 @@
+<section id="modes" class="dark">
+<p class="eyebrow r1">Power by mode, tile only</p>
+<h2 class="r2" style="width:1600px;">Every mode sits inside V1’s ceiling, and the quiet room sits far under V1’s idle</h2>
+<p class="pin" style="left:128px;top:424px;font-size:28px;font-weight:600;">Quiet room</p>
+<div class="g" style="position:absolute;left:380px;top:420px;width:146px;height:44px;border-radius:8px;background:#F2A93B;"></div>
+<p class="pin" style="left:542px;top:422px;font-size:28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#F2A93B;">28 µW</p>
+<p class="pin" style="left:128px;top:524px;font-size:28px;font-weight:600;">Listening</p>
+<div class="g" style="position:absolute;left:380px;top:520px;width:477px;height:44px;border-radius:8px;background:#3AA0FF;"></div>
+<p class="pin" style="left:873px;top:522px;font-size:28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#3AA0FF;">0.29 mW</p>
+<p class="pin" style="left:128px;top:624px;font-size:28px;font-weight:600;">Four-mic call</p>
+<div class="g" style="position:absolute;left:380px;top:620px;width:694px;height:44px;border-radius:8px;background:#3AA0FF;"></div>
+<p class="pin" style="left:1090px;top:622px;font-size:28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#3AA0FF;">1.4 mW</p>
+<p class="pin" style="left:128px;top:724px;font-size:28px;font-weight:600;">Live captions</p>
+<div class="g" style="position:absolute;left:380px;top:720px;width:770px;height:44px;border-radius:8px;background:#3AA0FF;"></div>
+<p class="pin" style="left:1166px;top:722px;font-size:28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#3AA0FF;">2.3 mW</p>
+<div style="position:absolute;left:380px;top:820px;width:1300px;height:2px;background:#2A3A55;"></div>
+<p class="pin small" style="left:320px;top:832px;width:120px;text-align:center;color:#7F93B0;">10 µW</p>
+<p class="pin small" style="left:645px;top:832px;width:120px;text-align:center;color:#7F93B0;">100 µW</p>
+<p class="pin small" style="left:970px;top:832px;width:120px;text-align:center;color:#7F93B0;">1 mW</p>
+<p class="pin small" style="left:1295px;top:832px;width:120px;text-align:center;color:#7F93B0;">10 mW</p>
+<p class="pin small" style="left:1620px;top:832px;width:120px;text-align:center;color:#7F93B0;">100 mW</p>
+<div style="position:absolute;left:1030px;top:380px;width:3px;height:440px;background:#BFD0E6;opacity:0.7;"></div>
+<p class="pin small" style="left:1040px;top:372px;color:#BFD0E6;">V1 idle “&lt;1 mW”</p>
+<div style="position:absolute;left:1567px;top:380px;width:3px;height:440px;background:#BFD0E6;opacity:0.7;"></div>
+<p class="pin small" style="left:1577px;top:372px;color:#BFD0E6;">V1 max 45 mW</p>
+<p class="foot">Log scale. Mics are off-tile: +18 µW in wake-on-sound, +0.15 mW each when on. Source: budget.py.</p>
+<aside>Quiet room = analog detector + always-on domain + 64 KB retained. Listening adds one ADC and the wake-word cascade. Call adds four ADCs and the echo, noise and Only You models. Captions add the streaming model.</aside></section>

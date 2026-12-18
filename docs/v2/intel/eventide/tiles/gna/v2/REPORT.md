@@ -1,5 +1,7 @@
 # GNA 5.0 V2 — per-tile report (Intel 14A-E)
 
+Slide deck: https://claude.ai/artifact/WupkyxhiefYt9VvrS4miGo (source in deck/).
+
 Status: Dec 18 2026, own thread. Every V2 item is **PROPOSED**; nothing is Kept or locked until Francis decides. The combined-thread work (`../README.md`, `../ROUND2.md`, `../ROUND3.md`, `../REPORT.md`, rejected as a pitch) was used as material and is not regressed: every figure it reached is carried here or superseded with a reason. Figures come from `budget.py` (run it; it self-checks). Sources: `SOURCES.md`. V1 quotes: `V1-FRAMING.md`.
 
 ## 1. What GNA is (V1, kept word for word)

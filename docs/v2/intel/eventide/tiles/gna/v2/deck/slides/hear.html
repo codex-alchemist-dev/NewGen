@@ -1,0 +1,18 @@
+<section id="hear" class="light">
+<p class="eyebrow r1">T1 · Hear-Before-Sample</p>
+<h2 class="r2" style="width:1600px;">The ADC stays off until there is something to hear</h2>
+<div class="flow r3" style="margin-top:56px;">
+<div class="box" style="width:300px;"><p class="k">Mic</p><p class="v">18 µW</p><p class="d">wake-on-sound mode</p></div><p class="arr">→</p>
+<div class="box hot" style="width:340px;"><p class="k">Analog detector</p><p class="v">5 µW</p><p class="d">energy and voice, on MIM caps</p></div><p class="arr">→</p>
+<div class="box off" style="width:300px;"><p class="k">ADC</p><p class="v">off</p><p class="d">0.2 mW when on</p></div><p class="arr">→</p>
+<div class="box off" style="width:340px;"><p class="k">Digital cores</p><p class="v">off</p><p class="d">wake on trip</p></div>
+</div>
+<p class="pin" style="left:128px;top:640px;font-size:28px;font-weight:600;">Quiet-room tile power, 28 µW</p>
+<div class="g" style="position:absolute;left:128px;top:700px;width:277px;height:64px;background:#F2A93B;"></div>
+<p class="pin small" style="left:140px;top:780px;">Detector · 5 µW</p>
+<div class="g" style="position:absolute;left:405px;top:700px;width:555px;height:64px;background:#1F6FC0;"></div>
+<p class="pin small" style="left:417px;top:780px;">Always-on domain · 10 µW</p>
+<div class="g" style="position:absolute;left:960px;top:700px;width:727px;height:64px;background:#A9BCD6;"></div>
+<p class="pin small" style="left:972px;top:780px;">64 KB retained · 13.1 µW</p>
+<p class="foot">Mic reaches normal mode in 200 µs, so onset loss is under 1 ms. Based on Aspinity AML100 and Vesper VM1010.</p>
+<aside>Detector and always-on figures are assumptions to size next; mic figures are the VM1010 datasheet (10 µA wake-on-sound at 1.8 V).</aside></section>

@@ -1,0 +1,16 @@
+<section id="weights" class="dark">
+<p class="eyebrow r1">T2 · Never-Forget Weights</p>
+<h2 class="r2" style="width:1600px;">Models live in MRAM, so waiting costs nothing</h2>
+<p class="pin" style="left:128px;top:420px;font-size:28px;font-weight:600;">Idle with weights held in SRAM (combined thread)</p>
+<div class="g" style="position:absolute;left:128px;top:470px;width:1400px;height:56px;border-radius:8px;background:#7F93B0;"></div>
+<p class="pin" style="left:1548px;top:478px;font-size:32px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#A9BCD6;">0.6–0.8 mW</p>
+<p class="pin" style="left:128px;top:570px;font-size:28px;font-weight:600;">Idle with weights in MRAM (V2)</p>
+<div class="g" style="position:absolute;left:128px;top:620px;width:49px;height:56px;border-radius:8px;background:#F2A93B;"></div>
+<p class="pin" style="left:197px;top:628px;font-size:32px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#F2A93B;">0.028 mW</p>
+<div class="row r4" style="position:absolute;left:128px;top:740px;width:1664px;gap:32px;">
+<div class="box" style="flex:1;"><p class="k">Wake reload</p><p class="v">40 µs · 33 µJ</p><p class="d">active set copied into CIM SRAM</p></div>
+<div class="box" style="flex:1;"><p class="k">Held in MRAM</p><p class="v">21 MB</p><p class="d">audio set 4.1 MB + captions 17 MB</p></div>
+<div class="box" style="flex:1;"><p class="k">Survives</p><p class="v">power-cut</p><p class="d">no reload from ZAM or storage</p></div>
+</div>
+<aside>Based on Intel 22FFL STT-MRAM (0.0486 µm², 10.6 Mb/mm², 4 ns read, 10-year retention) and Samsung MRAM in-memory computing (Nature 2022). Removes the ~0.4 mW SRAM leakage that set the old idle.</aside>
+</section>

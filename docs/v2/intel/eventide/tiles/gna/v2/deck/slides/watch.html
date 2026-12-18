@@ -1,0 +1,17 @@
+<section id="watch" class="light">
+<p class="eyebrow r1">T8 · The Watch core</p>
+<h2 class="r2" style="width:1600px;">“So prediction never sleeps even when the LPNPU does”</h2>
+<p class="pin" style="left:128px;top:428px;font-size:28px;font-weight:600;">LPNPU</p>
+<div class="r3" style="position:absolute;left:420px;top:420px;width:463px;height:56px;background:#3AA0FF;border-radius:8px;box-sizing:border-box;padding:12px 16px;"><p style="font-size:24px;margin:0;white-space:nowrap;color:#0E1726;">awake</p></div>
+<div class="r3" style="position:absolute;left:889px;top:420px;width:664px;height:56px;background:#D8D1C0;border-radius:8px;box-sizing:border-box;padding:12px 16px;"><p style="font-size:24px;margin:0;white-space:nowrap;color:#0E1726;">gated</p></div>
+<div class="r3" style="position:absolute;left:1559px;top:420px;width:195px;height:56px;background:#3AA0FF;border-radius:8px;box-sizing:border-box;padding:12px 16px;"><p style="font-size:24px;margin:0;white-space:nowrap;color:#0E1726;">awake</p></div>
+<p class="pin" style="left:128px;top:548px;font-size:28px;font-weight:600;">OS kernel</p>
+<div class="r3" style="position:absolute;left:420px;top:540px;width:597px;height:56px;background:#A9BCD6;border-radius:8px;box-sizing:border-box;padding:12px 16px;"><p style="font-size:24px;margin:0;white-space:nowrap;color:#0E1726;">ticking</p></div>
+<div class="r3" style="position:absolute;left:1023px;top:540px;width:463px;height:56px;background:#D8D1C0;border-radius:8px;box-sizing:border-box;padding:12px 16px;"><p style="font-size:24px;margin:0;white-space:nowrap;color:#0E1726;">tickless pause</p></div>
+<div class="r3" style="position:absolute;left:1492px;top:540px;width:262px;height:56px;background:#A9BCD6;border-radius:8px;box-sizing:border-box;padding:12px 16px;"><p style="font-size:24px;margin:0;white-space:nowrap;color:#0E1726;">resumed</p></div>
+<p class="pin" style="left:128px;top:668px;font-size:28px;font-weight:600;">GNA Watch core</p>
+<div class="r3" style="position:absolute;left:420px;top:660px;width:1334px;height:56px;background:#F2A93B;border-radius:8px;box-sizing:border-box;padding:12px 16px;"><p style="font-size:24px;margin:0;white-space:nowrap;color:#0E1726;">fallback predictor + telemetry pre-filter, always</p></div>
+<div class="r4" style="position:absolute;left:1492px;top:400px;width:3px;height:360px;background:#9A5B00;"></div>
+<p class="pin r4" style="left:1062px;top:772px;width:420px;text-align:right;font-size:24px;color:#9A5B00;white-space:normal;">GNA raises the resume event: “The next input resumes it”</p>
+<p class="foot">Cost: 0.05–0.15 mW at 20 active threads, near zero with none (Thread Director V2 sizing). V1: “GNA keeps watch at microwatt cost while tiles sleep”.</p>
+<aside>The predictor is the Thread Director thread’s round-6 hybrid predictor; it is V1’s fallback, sized in V2. No new purpose is added to GNA.</aside></section>

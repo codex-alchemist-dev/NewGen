@@ -1,0 +1,14 @@
+<section id="spec" class="light">
+<p class="eyebrow r1">Spec sheet · what V2 adds</p>
+<h2 class="r2" style="width:1600px;">Every figure V2 adds to the GNA spec sheet</h2>
+<table class="r3" style="margin-top:40px;">
+<tr><th style="width:360px;">Item</th><th style="width:560px;">V1</th><th>V2, proposed</th></tr>
+<tr><td>Power</td><td>45 mW max · &lt;1 mW idle</td><td>45 mW kept · 28 µW quiet · 0.29 mW listening</td></tr>
+<tr><td>Precision · ops</td><td>INT8, BF16 · GMM, 1D, 2D conv</td><td>Kept · + INT4, INT2 · GMM is the voice gate</td></tr>
+<tr><td>Compute</td><td>not stated</td><td>~2 TOPS INT8 at ~44 TOPS/W</td></tr>
+<tr><td>Latency</td><td>not stated</td><td>noise &lt;5 ms · wake &lt;50 ms · speaker ID &lt;200 ms · captions &lt;250 ms</td></tr>
+<tr><td>Memory</td><td>not stated</td><td>2.5 MB SRAM + 21 MB MRAM</td></tr>
+<tr><td>Area · placement</td><td>own 14A-E tile (catalogue)</td><td>~8.5 mm² in the 8.7 mm² slot · direct path to Klangkerne</td></tr>
+</table>
+<aside>From REPORT.md §3. Figures from budget.py.</aside>
+</section>

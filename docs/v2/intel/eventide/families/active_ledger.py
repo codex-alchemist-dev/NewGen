@@ -235,3 +235,41 @@ def itemise(k, size, B):
     for n, v in sorted(chip_items[k].items(), key=lambda kv: -kv[1]): print(f"        {v:6.1f}  {n}")
 for args in (("Browse", "14in", 99), ("Video call", "14in", 99), ("Browse", "16in", 70), ("4K video (Kache ring)", "16in", 70), ("Video call", "16in", 70)):
     itemise(*args)
+
+# Round 4i: panel lines tied to Display V2 (README round 10 table, 16" and 14" rows, routes; PR 650).
+# Display rows include their own refresh assumption: office = refresh on demand at ~3 full frames/s (P1),
+# video = 24 fps full screen. 4K SDR full frame = 373 uJ (Display SUMMARY, 15 pJ x 3 writes). Here the refresh
+# part is swapped for each use's own damage rate; light + electronics stay as Display gives them.
+FRAME4K = 373e-6   # J per full 4K SDR frame
+DISP = {"browse": dict(row="4K, office, light documents, 200 nits", p16=0.47, p14=0.37, disp_fps=3.0, use_fps=120*0.08),
+        "video":  dict(row="4K, full-screen video 24 fps, 300 nits", p16=0.40, p14=0.32, disp_fps=24.0, use_fps=60.0),
+        "call":   dict(row="4K, office, light documents, 200 nits", p16=0.47, p14=0.37, disp_fps=3.0, use_fps=30*0.25)}
+def panel_mW(kind, size):
+    d = DISP[kind]; p = d["p16"] if size == "16in" else d["p14"]
+    return p*1e3 - d["disp_fps"]*FRAME4K*1e3 + d["use_fps"]*FRAME4K*1e3
+KIND = {"Browse": "browse", "4K video (Kache ring)": "video", "Video call": "call"}
+print("\nRound 4i panel (mW) and runtime (h) 16in70 / 14in70 / 16in99 / 14in99:")
+for k, items in chip_items.items():
+    chip = sum(items.values()); kd = KIND[k]
+    res = []
+    for size, B in (("16in", 70), ("14in", 70), ("16in", 99), ("14in", 99)):
+        load = chip + panel_mW(kd, size) + rest + CAM_H.get(k, 0)
+        res.append(B/((load/1e3)/EFF2))
+    rf = DISP[kd]["use_fps"]*FRAME4K*1e3
+    print(f"   {k:24s} panel16 {panel_mW(kd,'16in'):6.1f} (refresh {rf:4.1f}, light+electronics {panel_mW(kd,'16in')-rf:6.1f}) panel14 {panel_mW(kd,'14in'):6.1f}: " + " / ".join(f"{x:.0f}" for x in res))
+# Static page (reading, 0 Hz): Display static row 0.47 W at 200 nits is all light; refresh side ~41 uW (D11).
+# Ambient (D44, 16" office, routes): 100 nits 0.21, 200 nits 0.42, 350 nits 0.74 W light.
+for nits, light in ((100, 0.21), (200, 0.42), (350, 0.74)):
+    chip = sum(chip_items["Browse"].values())
+    load = chip + (light + 0.05)*1e3 + rest
+    print(f"   browse 16in 70 Wh at {nits} nits (D44 light {light} W + 0.05 W electronics): {70/((load/1e3)/EFF2):.0f} h")
+
+# Round 4j: ZAM M1 adopted (Francis, Dec 18). The U7 deep-idle base moves 8.6 -> 8.5 mW (IDLE-LEDGER round 3j:
+# ZAM idle 3.4 -> 3.3 mW at 40 C). M1 leaves ZAM timings and access energy alone (ZAM round 8 s4), so the traffic lines
+# stay. Re-run of the round 4i runtimes with the new base:
+BASE_3J = 8.5
+print("\nRound 4j runtime with ZAM M1 (h) 16in70 / 14in70 / 16in99 / 14in99, chip mW:")
+for k, items in chip_items.items():
+    chip = sum(items.values()) - BASE_3H + BASE_3J; kd = KIND[k]
+    res = [B/(((chip + panel_mW(kd, s) + rest + CAM_H.get(k, 0))/1e3)/EFF2) for s, B in (("16in",70),("14in",70),("16in",99),("14in",99))]
+    print(f"   {k:24s} chip {chip:6.1f}: " + " / ".join(f"{x:.2f}" for x in res))

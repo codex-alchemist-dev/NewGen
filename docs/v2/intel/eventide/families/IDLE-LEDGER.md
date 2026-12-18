@@ -1,6 +1,6 @@
 # Eventide families: idle ledger and the ≤0.1 W stretch (round 3, PROPOSED)
 
-Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here. Round 3h (Dec 18) adds the deep-idle column: Killer round 4, PSM round 4 and Klangkerne K23 bring every family under 20 mW at 40 °C.
+Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here. Round 3h (Dec 18) adds the deep-idle column: Killer round 4, PSM round 4 and Klangkerne K23 bring every family under 20 mW at 40 °C. Round 3i (Dec 18) brings hot Xeon idle under 20 mW without the M1 cell (Cold Park). Round 3j (Dec 18) folds in ZAM M1, which **Francis adopted**: every family idles at 4.6–13.0 mW at 40 °C and 4.7–13.8 mW at 85 °C.
 
 ## How to read the tags
 
@@ -131,9 +131,59 @@ The review asked for idle under 20 mW with the radios and security still on. Thr
 
 **Read:**
 - **Every family idles under 20 mW at 40 °C**, radios and security included: 4.6 mW (Atom 500, Core i500) to 13.7 mW (X9).
-- **At 85 °C, X7 and X9 do not make 20 mW** (26.5 and 29.2 mW). What is left is ZAM refresh in a hot room: 20.5 and 22.3 mW, which holds only if 06E-M keeps its 10× margin. ZAM round 8's M1 (an IGZO access cell, OCTRAM-style) brings both to about 11–14 mW. M1 changes the 06E-M cell, so it is Francis's call. Without it, the 85 °C figure for the two Xeon parts stays at 27–29 mW.
+- **At 85 °C, X7 and X9 do not make 20 mW** (26.5 and 29.2 mW). What is left is ZAM refresh in a hot room: 20.5 and 22.3 mW, which holds only if 06E-M keeps its 10× margin. ZAM round 8's M1 (an IGZO access cell, OCTRAM-style) brings both to about 11–14 mW. **Francis adopted M1 (Dec 18): see round 3j.**
 - X9 at 40 °C, itemised: ZAM 7.3, cut tiles 2.6, Killer 1.5, I/O 1.0, PSM 0.5, 2D Kanvas retained 0.26, HWTD root 0.23, Klangkerne 0.2, GNA 0.1, LPNPU Sentinel 0.02, Kache 0.01, Display 0.01. ZAM is now half of it.
 - **Figures to reconcile.** The stretch table above (19–43 mW) is the round 3g basis and is kept for history. Deep idle is the current hub figure. Pitch 4 in new-pages ("Chip side, static page", X9 about 12–46 mW) sums four blocks only: display path, 2D Kanvas, ZAM on its rated or stretch floor, and HWTD. That is why it reads close to, but not equal to, the full ledger. It now points here.
+
+### Round 3j: ZAM M1 adopted (Francis, Dec 18)
+
+Francis adopted ZAM round 8's M1: the 06E-M cell transistor is built on 06E's IGZO device, OCTRAM-style (a vertical IGZO FET over the storage capacitor). Refresh shrinks to a guard-band term of about 0.6 µW/GB, so ZAM idle becomes its floor plus scrub and is nearly flat with temperature (ZAM round 8 §4 `[F decision; figures U]`). The ZAM lines are ZAM's IGZO-cell figures (ZAM round 8 table at 85 °C; ZAM PR 715 at ≤45 °C). X9's ZAM holds about 6.9 mW up to 95–105 °C. The fallback column keeps the silicon-cell figures (round 3h).
+
+| Family (top part) | **Deep, 40 °C** | **Deep, 85 °C** | 40 °C, user absent | ZAM line, ≤45 / 85 °C | Fallback, silicon cell: 40 / 85 °C |
+|---|---|---|---|---|---|
+| Core 500 (C9) | **6.2 mW** | **6.6 mW** | 5.2 | 1.6 / 1.6 | 6.3 / 8.6 |
+| Core i500 (I9) | **4.6 mW** | **5.0 mW** | 3.6 | no ZAM | 4.6 / 5.0 |
+| Core Ultra 500 (U7) | **8.5 mW** | **8.9 mW** | 7.5 | 3.3 / 3.3 | 8.6 / 12.8 |
+| Core Ultra 500 (U9) | **10.1 mW** | **10.6 mW** | 9.1 | 4.9 / 5.0 | 10.2 / 14.4 |
+| Core Xeon 500 (X7) | **10.5 mW** | **11.0 mW** | 9.5 | 4.9 / 5.0 | 11.2 / 26.5 |
+| Core Xeon 500 (X9) | **13.0 mW** | **13.8 mW** | 12.0 | 6.6 / 6.9 | 13.7 / 29.2 |
+| Atom 500 (A9) | **4.6 mW** | **4.7 mW** | 3.6 | no ZAM | 4.6 / 4.7 |
+| Atom Ultra 500 (P9 DX) | **4.8 mW** | **4.9 mW** | 3.8 | no ZAM | 4.8 / 4.9 |
+
+`[this doc · A; idle_ledger.py round 3j]`
+
+**Read:**
+- **Every family now idles under 14 mW from 40 °C to 85 °C**, radios and security included. Hot X9 goes from 29.2 to 13.8 mW; hot X7 from 26.5 to 11.0 mW.
+- The 85 °C line no longer waits on 06E-M's 10× margin. The one gate left is storage-capacitor leakage at 85–105 °C (ZAM round 8 §4).
+- **Cold Park (round 3i) is not used.** With refresh gone it would save under 0.05 mW. It stays on file only as the fallback if the capacitor-leakage gate misses.
+- Battery hours do not move: the U7 base drops 0.1 mW (ACTIVE-LEDGER round 4j).
+
+### Round 3i: hot Xeon idle without the M1 cell (PROPOSED; superseded by round 3j, kept as fallback)
+
+At 85 °C the ZAM line is refresh on the idle footprint plus the periphery floor and scrub (ZAM round 7 §3.2). The idle footprint is 8 GB on Core 500, 16 GB on Core Ultra and 64 GB on Xeon (ZAM round 5 §1.4). On X9 that is refresh 15.5 + floor 6.5 + scrub 0.35 = 22.3 mW. The review asked for routes that leave the 06E-M cell as it is.
+
+| Route | What it does | Credit taken |
+|---|---|---|
+| **T1. Temperature-tracked refresh** | Refresh period set per bank from its retention bin, re-set as temperature moves | **None extra.** Z6 already does this (4× at 85–105 °C, RAIDR-class bins). Counting it again would double-count |
+| **T2. Cold Park compression** | Above about 70 °C, and once idle passes break-even, HWTD has the ZAM base die compress idle-cold pages with the round 11 compress-then-encrypt engine. Fewer pages hold data, so fewer pages need refresh (Z7) | Ratio **2×** (`A`; zram/LZ4 class is 2–3×). Display, 2D Kanvas and OS-hot pages are excluded, so the keypress path is unchanged |
+| **T3. Kache IGZO park** | Up to 8 GB of the compressed footprint moves into Kache's 06E IGZO tier: a gain cell with retention above 10³ s, holding at about 8.4 nW/MB at 85 °C | 8 GB (`A`: Kache is at ladder step 2, with 64 MB kept, so its IGZO tier has room) |
+| T4. Empty-stack cut (bound only) | Consolidate the footprint into one stack, and cut the stacks that hold no data | **Not taken.** Francis: power-cutting memory is bad. Shown only as a bound |
+
+| Family (85 °C, deep idle) | Round 3h | **T2 + T3 (Cold Park)** | + T4 bound | ZAM line | Break-even |
+|---|---|---|---|---|---|
+| Core 500 (C9) | 8.6 mW | **6.7 mW** | 5.9 | 3.6 → 1.7 | 42 s |
+| Core Ultra 500 (U7) | 12.8 mW | **9.0 mW** | 9.0 | 7.2 → 3.4 | 42 s |
+| Core Ultra 500 (U9) | 14.4 mW | **10.6 mW** | 9.8 | 8.8 → 5.0 | 42 s |
+| Core Xeon 500 (X7) | 26.5 mW | **16.9 mW** | 14.5 | 20.5 → 10.9 | 66 s |
+| Core Xeon 500 (X9) | 29.2 mW | **19.6 mW** | 13.9 | 22.3 → 12.7 | 66 s |
+
+`[this doc · A; idle_ledger.py round 3i]`. Break-even counts reading and writing the footprint once at 0.57 pJ/bit, plus 0.1 pJ/bit for the engine (`A`).
+
+**Read:**
+- **Best figure without M1: X9 19.6 mW at 85 °C**, under 20 mW with every V1 always-on feature kept. X7 is 16.9 mW. With M1, X9 is 13.8 mW.
+- **It rests on the compression ratio.** X9 is 22.2 mW at 1.5×, 19.6 at 2×, 18.0 at 2.5× and 17.0 at 3×. Below about 1.9×, X9 misses 20 mW.
+- **The cost is on wake.** A parked page decompresses on first touch, which takes microseconds a page in the base die (`A`). Pages on the keypress-to-photon path are never parked. Cold Park runs only when hot, so at 40 °C nothing changes.
+- **ZAM owns T2.** It reuses ZAM round 11's engine, and the ZAM thread should confirm the ratio and engine energy.
 
 ### X9 at 85 °C, itemised (round 3e)
 

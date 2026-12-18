@@ -110,3 +110,49 @@ for n, f in fam.items():
 for n in ("Core Ultra 500 (U7)", "Core Xeon 500 (X9)"):
     for T in (40, 85):
         print(f"{n} deep {T}C:", {k: round(v, 2) for k, v in deep(fam[n], T).items()})
+
+# Round 3i: hot Xeon idle without ZAM M1 (PROPOSED). At 85 C the ZAM line is refresh on the idle footprint
+# (Z6 4x bins + Z7 free-page skip; footprint 8 GB C / 16 GB U / 64 GB X, ZAM r5 s1.4) + periphery floor + scrub (ZAM r7 s3.2).
+#  T1 temperature-tracked refresh: already in Z6 (retention bins re-set by temperature, RAIDR-class); no further credit taken.
+#  T2 Cold Park compression: HWTD, above ~70 C and after break-even, compresses idle-cold pages in the ZAM base die
+#     (R11 compress-then-encrypt engine). Ratio 2x (A; zram LZ4 class is 2-3x). Display, 2DKR and OS-hot pages excluded.
+#  T3 Kache IGZO park: up to 8 GB of the compressed footprint moves into Kache's 06E IGZO tier (hold 8.39 nW/MB at 85 C),
+#     where no refresh is needed for >10^3 s (imec 2T0C). Kache's own content is at its ladder step 2 (64 MB kept).
+#  T4 (flagged, not default) Empty-stack cut: footprint consolidated into one stack; stacks holding no data drop their floor.
+#     Francis: power-cutting memory is bad, so this is shown only as a bound.
+REFRESH85 = {"Core 500 (C9)": (1.94, 8), "Core Ultra 500 (U7)": (3.88, 16), "Core Ultra 500 (U9)": (3.88, 16),
+             "Core Xeon 500 (X7)": (15.5, 64), "Core Xeon 500 (X9)": (15.5, 64)}
+STACKS = {"Core 500 (C9)": 2, "Core Ultra 500 (U7)": 1, "Core Ultra 500 (U9)": 2, "Core Xeon 500 (X7)": 4, "Core Xeon 500 (X9)": 8}
+FLOOR_STACK = 0.81
+def cold_park(n, ratio=2.0, park_GB=8.0):
+    ref, fp = REFRESH85[n]
+    phys = fp/ratio; parked = min(park_GB, phys); left = phys - parked
+    return ref*left/fp, parked*1024*8.39e-6   # mW refresh left, mW IGZO hold
+def breakeven_s(fp_GB, saved_mW, pj_bit=0.57, engine_pj_bit=0.1):
+    bits = fp_GB*8e9
+    return (2*bits*pj_bit + bits*engine_pj_bit)*1e-12 / (saved_mW*1e-3)
+print("\nRound 3i, deep idle at 85 C without M1 (mW): today / T2+T3 Cold Park / + T4 bound | ZAM line | break-even")
+for n in REFRESH85:
+    f = fam[n]; base = sum(deep(f, 85).values()); z = f["zs"][1]
+    ref, _ = REFRESH85[n]; left, hold = cold_park(n)
+    z23 = z - ref + left + hold; t23 = base - z + z23
+    t4 = t23 - (STACKS[n]-1)*FLOOR_STACK
+    be = breakeven_s(REFRESH85[n][1], ref - left - hold)
+    print(f"   {n:26s} {base:6.1f} {t23:6.1f} {t4:6.1f} | ZAM {z:5.1f} -> {z23:5.2f} | {be:5.0f} s")
+
+# Round 3j: ZAM M1 (IGZO access cell, OCTRAM-style) ADOPTED by Francis (Dec 18 2026 card).
+# ZAM round 8 s4: refresh becomes a guard-band term (~0.6 uW/GB); ZAM idle = floor + scrub, nearly flat with temperature.
+# 85 C line = ZAM r8 table; 40 C line = ZAM PR 715 <=45 C figures.
+# Cold Park (round 3i) saves under 0.05 mW once refresh is gone, so it is not used; it stays only as the fallback if the
+# remaining gate (storage-capacitor leakage at 85-105 C) misses.
+# ZAM PR 715 (IGZO cell figures): <=45 C line per family; X9 holds ~6.9 mW at 95-105 C.
+M1_45 = {"Core 500 (C9)": 1.6, "Core Ultra 500 (U7)": 3.3, "Core Ultra 500 (U9)": 4.9, "Core Xeon 500 (X7)": 4.9, "Core Xeon 500 (X9)": 6.6}
+def zam_m1(n, f, T):
+    if n not in M1_85: return f["zs"][0 if T < 85 else 1]
+    return M1_45[n] if T < 85 else M1_85[n]
+def deep_m1(n, T, killer_mW=1.5):
+    return deep(fam[n], T, killer_mW=killer_mW, zam_m1=zam_m1(n, fam[n], T))
+DEEP_M1 = {n: (sum(deep_m1(n, 40).values()), sum(deep_m1(n, 85).values())) for n in fam}
+print("\nRound 3j deep idle with ZAM M1 adopted (mW): 40 C / 85 C / 40 C user absent")
+for n in fam:
+    print(f"   {n:26s} {DEEP_M1[n][0]:6.1f} {DEEP_M1[n][1]:6.1f} {sum(deep_m1(n, 40, killer_mW=0.5).values()):6.1f}")

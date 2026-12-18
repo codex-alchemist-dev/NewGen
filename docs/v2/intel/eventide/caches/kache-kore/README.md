@@ -4,6 +4,22 @@ Status: working product document, Dec 16 2026. Owner: Kache Kore V2 thread. Scop
 
 Kache Kore is Eventide's L4 bLLC, a central cache tile shared by every tile on the package. It is the only level that spans the CPU, GPU and NPU tiles (see `../CACHES.md` §3). On Core i500 there is no NPU, and the F parts have no iGPU (round 8).
 
+## Canonical Kache Kore sizes per family (use these everywhere)
+
+DECIDED: Francis's Dec 17 card, "4×, X9 stays largest": V2 = min(4 × V1, 12 GB), X9 = 16 GB. Presence follows the V1 family pages (Francis, Dec 18: the family page wins over the generated SKU pages). Per-SKU list: `SIZES-PROPOSAL.md`.
+
+| Family | Has Kache? | Tier 3 | Tier 5 | Tier 7 | Tier 9 | Range |
+|---|---|---|---|---|---|---|
+| Core 500 (C) | yes | 2 GB | 4 GB | 8 GB | 12 GB | 2–12 GB |
+| Core i500 (I) | yes | 4 GB | 8 GB | 12 GB | 12 GB | 4–12 GB |
+| Core Ultra 500 (U) | yes | 8 GB | 12 GB | 12 GB | 12 GB | 8–12 GB |
+| Xeon 500 (X) | yes | — | — | X7: 12 GB | X9: 16 GB | 12–16 GB |
+| Atom 500 (A), Atom Ultra 500 (P) | **no** ("no Kache Kore", family pages) | — | — | — | — | none |
+
+- "4 GB" is V1's figure (hub, Elementalist page). It is not a V2 size for any family.
+- Every Core and Xeon family has Kache, including Core 500, i500 and Ultra. Only Atom and Atom Ultra have none.
+- Hot tier (04A SRAM) is 1/3.5 of each size (assumption); the rest is IGZO (06E).
+
 ## 1. V1 framing (verbatim)
 
 Quoted from the V1 pages. These words stay as the product identity. V2 numbers are added beside them, never in place of them.

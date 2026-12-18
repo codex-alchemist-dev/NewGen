@@ -125,7 +125,7 @@ The table below keeps the round 4 panel sensitivity. It still uses the old 0.1 W
 | Video call | 315 mW | 52 h | 37 h | 23 h |
 
 **Read:**
-- **The headline holds, with room.** With the Display tile's own panel figures and every system line itemised, a 16" laptop on 70 Wh gets about 109 h of browsing, 105 h of 4K video (section 2a) and 86 h of video calls (section 2b), all with no V1 change, against about 38 h of video on a flagship phone. That is 2.3–2.9× the phone on 16"/70 Wh, and up to 4.8× on 14"/99 Wh. Narrow mode (0.27–0.41 W, Display PR 624) adds more.
+- **Against a flagship phone:** With the Display tile's own panel figures and every system line itemised, a 16" laptop on 70 Wh gets about 109 h of browsing, 105 h of 4K video (section 2a) and 86 h of video calls (section 2b), all with no V1 change, against about 38 h of video on a flagship phone. That is 2.3–2.9× the phone on 16"/70 Wh, and up to 4.8× on 14"/99 Wh. Narrow mode (0.27–0.41 W, Display PR 624) adds more.
 - **The panel is still the largest item**, at 0.40–0.47 W (Display rounds 8–10), against a chip of 0.07–0.20 W (section 2a). The camera module is next in calls. The panel comes in under half the 1 W the round 4 check assumed, so the earlier 1 W rows were pessimistic. Browsing stays above the phone up to about 1.5 W of panel power, and video up to about 1.3 W. The headline now depends on the shipped panels matching Display's figures, and on brightness: Display D44 gives 0.74 W at 350 nits for 16" office documents.
 - The camera module (sensor, about 3–8 nJ/px per the IPU round 3 anchors) sits outside the chip and costs about as much as the whole chip in a call.
 

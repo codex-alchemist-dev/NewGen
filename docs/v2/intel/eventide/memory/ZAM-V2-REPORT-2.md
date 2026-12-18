@@ -2,7 +2,7 @@
 
 Dec 18 2026. Francis rejected all current V2 pitches, because many assumed Atom SKUs use ZAM. This edition replaces `ZAM-V2-REPORT.md` (now marked REJECTED). Every family assumption has been checked against the V1 SKU pages (`Intel/Eventide/SKU/skus.json` and all 107 SKU pages on `main`) and against Francis's recorded decisions. Everything beyond V1 and decided V2 is **PROPOSED**. Defaults are marked **default (proposed)**. The IGZO Access Cell is Francis's decision (Dec 18) and is kept.
 
-Deck (edition 2): DECK_URL
+Deck (edition 2): https://claude.ai/artifact/3Nd4u2qrjux6kUZsWB5F5U
 
 ---
 

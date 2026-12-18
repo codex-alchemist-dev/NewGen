@@ -1,0 +1,15 @@
+<section id="determinism" class="light" data-transition="fade">
+<p class="eyebrow">AcoustX Tier-Invariant mode</p>
+<h2>Same sound on every tier, bit for bit</h2>
+<div class="grid3" style="margin-top:48px">
+<div class="card rise d1"><h3>Fixed-point resampling</h3><p class="small" style="margin-top:12px">K15 runs in Q32.32. The Doppler ratio is an exact shift, phase error ≈−184 dB.</p></div>
+<div class="card rise d2"><h3>Ordered mix</h3><p class="small" style="margin-top:12px">The frequency-domain sum runs in source-ID order on one core: ≈+0.01 mW, no added latency.</p></div>
+<div class="card rise d3"><h3>Deterministic IR swaps</h3><p class="small" style="margin-top:12px">K from the scene record. On an overrun the old IR is kept and the event logged. Q1.15 crossfades.</p></div>
+</div>
+<div style="display:flex;gap:32px;margin-top:40px;align-items:center">
+<div style="flex:1"><p class="big">197k</p><p class="small">paths at K = 1 on Atom, the lowest tier (T7 + T8)</p></div>
+<div style="flex:1"><p class="big">303k</p><p class="small">paths maximum at K = 2</p></div>
+<div style="flex:1.4"><p class="body">The determinism point is the mix output, before Hallraum, Level-True and headphone sensing, which stay per-listener.</p></div>
+</div>
+<p class="foot"><span>Rounds 8 and 10 · D4 figures from Sonoral’s Deterministic Race</span><span>14</span></p>
+</section>

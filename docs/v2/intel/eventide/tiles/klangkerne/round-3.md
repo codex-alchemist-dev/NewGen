@@ -146,3 +146,5 @@ Full scale stays 2.53 V rms (200 mW into 32 Ω). Floors at that full scale:
 | Idle | ≤1.8 mW (V1, tile) | gated | ≤1.8 mW |
 | Raw playback | ~24 mW | ~7 mW (normal listening) | **≈31 mW, matching V1** |
 | Full ray-traced, 64 sources | ~35–50 mW (convolution and HRTF now ~1.8) | ~7 mW normal; ~280 mW at the 200 mW headphone peak | 42–57 mW plus drive |
+
+**Family correction (round 17, Dec 18):** long-IR partitions stream from ZAM (Core 500, Ultra, Xeon), LPDDR6X (Atom) or DDR6/Kache (Core i500). See round-17.md F11.

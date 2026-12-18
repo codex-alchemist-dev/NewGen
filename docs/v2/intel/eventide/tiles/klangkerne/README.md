@@ -27,7 +27,9 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [round-14.md](round-14.md) | Horizon Tail, Klangkerne side (Sonoral round 12): t₀ taps on shared per-zone delay lines in ZAM, G_b shaping, RT60-clustered Horizon FDN banks (≈3.5 mW at 64×4), 40 B record accepted |
 | [round-15.md](round-15.md) | Review challenges: Late Pose (pose applied at the output, head turn to ear ≈0.07 ms in-ear) and the five sources of room-model data |
 | [round-16.md](round-16.md) | Bluetooth buds (≈20–35 ms plain, ≈0.07 ms with Late Pose in the bud), the 135.6 dB design point's basis and levers, headset power of a 32 kHz IMU (≈1.7–1.9 mW) |
-| [REPORT.md](REPORT.md) | **Complete V2 report** (Dec 18): identity, architecture, every technology with figures, power, latency, reliability, control, conflicts, defaults taken and the morning list |
+| [round-17.md](round-17.md) | Family audit after Francis's Dec 18 rejection: Atom/Atom Ultra have no ZAM and no Kache (LPDDR6X), Core i500 no ZAM and no NPU, Core 500 no camera; twelve fixes (F1–F12) and re-computed figures |
+| [REPORT.md](REPORT.md) | Complete V2 report, family-audited (replaces the rejected one) |
+| [REPORT-rejected-2026-12-18.md](REPORT-rejected-2026-12-18.md) | Rejected pitch (Francis, Dec 18), kept as a record |
 | [v2-summary.md](v2-summary.md) | One-file summary for review: V1 vs V2 spec sheet, K1–K24 + H1–H5 one-liners, items for Francis, corrections |
 | [joint-power-table.md](joint-power-table.md) | Joint Klangkerne + SoRT power by state and V1 domain (draft; SoRT rows owned by Sonoral/SoRT) |
 | [control-surface.md](control-surface.md) | Who sets what: user / title / HWTD-only controls for K1–K24 and H1–H5, mapped onto V1 Sonica groups |

@@ -37,3 +37,5 @@ Status: **Proposed.** This answers Sonoral round 12 (`audio/sonoral-round-12.md`
 **Precedent.** Coupled-room acoustics, with energy exchange through apertures (Kuttruff, *Room Acoustics*); coupled and multi-slope FDNs in game reverbs; "portal" reverb in game audio middleware (sound propagation through portals into neighbouring spaces, e.g. Wwise Spatial Audio rooms and portals).
 
 **Must come true.** The bank clustering error stays inaudible (listening tests). AcoustX sends source zone ids. ZAM provides about 31 MB/s for the delay lines on Atom, where ZAM exists. On parts without ZAM (Core i500, v1-conflicts #9), the lines go in Kache or bLLC, or the count is capped at what fits in Klang Core memory (about 8 zones).
+
+**Family correction (round 17, Dec 18):** Atom has **no ZAM** and no Kache. The sentence above that says "on Atom, where ZAM exists" was wrong. On Atom, the first ≈8 zones' delay lines sit in Klang Core memory and the rest in LPDDR6X: ≈3.9–4.1 mW at 64 × 4, and still ≈1–2 mW for a typical 8–16-zone scene. Core i500 uses Kache. See round-17.md F1 and §3.

@@ -25,7 +25,7 @@ These bind Klangkerne. They are listed so no round re-proposes or contradicts th
 
 ## From other V2 work
 - Elementalist V2 display tile carries the latency features (late warp, flip metering); audio has its own clock domain (V1 "2.67 ms audio-block deadline, not the frame").
-- ZAM is one unified pool reached by every client (HRTF sets and transducer profiles load from ZAM in V1).
+- ZAM is one unified pool reached by every client **on the families that have it** (HRTF sets and transducer profiles load from ZAM in V1). Core i500 has no ZAM (DDR6) and no NPU; Atom and Atom Ultra have no ZAM and no Kache Kore (LPDDR6X only) and only the LPNPU; Core 500 has no camera pipeline (round 17).
 - Kache Kore: SRAM hot tier on 04A, IGZO capacity tiers on 06E; the acoustic BLAS lives there in V1.
 - Overnight research (reference, not V2): dossier 19 (Wave Lane, Live Proxy, Motion Cue, Room Fit, Sweet Spot Follow) and missing-tiles AUD1 (echo reference tap), AUD2 (speaker protection), B6/AUD3 (haptics), XB6 (direct Killer S1 audio path). Items used in round 1 credit these.
 

@@ -74,3 +74,5 @@ For comparison, a constant-velocity predictor leaves ½αt² ≈ 0.005° (round 
 ## 4. Status
 - §1 answers the coordinator's predictor question.
 - K17 and K18 are new, Proposed, and stay inside V1's point (K17 sharpens V1's own delta layer; K18 uses data V1 and earlier rounds already hold).
+
+**Family correction (round 17, Dec 18):** the Ear Fit model fit runs on the HNPU (Core 500, Ultra, Xeon), the LPNPU (Atom, Atom Ultra) or the Klang Cores (Core i500, which has no NPU). "Laptop speakers" means the device's own speakers (laptop or phone). Core 500 has no camera pipeline, so without a USB camera Ear Fit falls back to V1's photogrammetry delta. See round-17.md F5, F8, F9.

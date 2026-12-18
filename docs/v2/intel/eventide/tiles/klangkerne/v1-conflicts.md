@@ -26,7 +26,7 @@ Found while reading V1 (Dec 17 2026). Each item quotes both sides. These are not
 
 6. **Peak power versus SoRT cluster count.**
    - Page: "412 mW Peak combined power" for the whole tile, and "Traversal Engine … 210 mW peak".
-   - SKU model: 1 SoRT cluster on Core 500, 2 on laptop class, 4 on Xeon 500, with the TE figure given "per cluster".
+   - SKU model: 1 SoRT cluster on Core 500, 2 on Core i500, Core Ultra, Atom and Atom Ultra, 4 on Xeon 500 (wording corrected in round 17), with the TE figure given "per cluster".
    - On a 2-cluster part the two TEs alone reach 420 mW, above the 412 mW combined peak (840 mW for four on Xeon 500). The 412 mW figure only closes for the 1-cluster Core 500 case. Same wording as SoRT V2's list.
 
 7. **Bond name casing.** The Klangkerne page, Sonoral page, SKU generator and glossary all write "Foveros 2.0" for the SoRT-to-Klangkerne bond, next to "ASSI 2.0 … 0.4µm-pitch hybrid bond". The hub and SKU lithography rows write "FOveros 2.0 (FiberOptic-VEROS) — photonic". The 14A-E node README quotes the Klangkerne page as "FOveros 2.0 hybrid bond", which is not the page's casing. Whether this face-to-face bond is the photonic FOveros 2.0 or a copper hybrid bond (ASSI 2.0) inside the FOveros 2.0 package is a question, not a typo (open-questions Q1).
@@ -39,7 +39,7 @@ Found while reading V1 (Dec 17 2026). Each item quotes both sides. These are not
 
 11. **Hallraum profile handshake.** "handshaken over the OPPO networking tile's BT/USB negotiiation" (spelling as on the page). USB negotiation runs on the I/O tile, BT on Killer S1 (Intel × OPPO).
 
-18. **Profiles "from ZAM" on parts without ZAM** (raised by the SoRT thread). Hallraum: "loaded from ZAM in under 0.2 ms". SKU model: Core i500 has no ZAM ("Core i500 uses classic DDR, no ZAM"). On i500 the profile comes from DDR, and the 0.2 ms figure is unchecked there.
+18. **Profiles "from ZAM" on parts without ZAM** (raised by the SoRT thread). Hallraum: "loaded from ZAM in under 0.2 ms". SKU model: Core i500 has no ZAM ("Core i500 uses classic DDR, no ZAM"). On i500 the profile comes from DDR, and the 0.2 ms figure is unchecked there. **Widened (round 17):** Atom and Atom Ultra have no ZAM either (A9-593U: "Up to 24 GB on-package LPDDR6X (no ZAM, no DDR6)"). Profiles load from LPDDR6X there; 1.1 MB at ≥50 GB/s is ≤0.03 ms, so the 0.2 ms figure holds on every family.
 
 ## B. V1 against arithmetic or real-world facts
 
@@ -64,3 +64,4 @@ Found while reading V1 (Dec 17 2026). Each item quotes both sides. These are not
     - Page: "up to 48 modes … 48 biquad resonators"; "crossover to geometric ray tracing sits at 180 Hz, blended at 24 dB/oct across the 140–220 Hz region".
     - In a 100 m³ rigid rectangular room the 48th mode is at about 140 Hz; 159 modes lie below 220 Hz (exact count, round 8 §3). Sonoral V2's coarse solve found about 128 Hz (PR 555, B1).
     - 48 matches the distinct modes below the Schroeder frequency of a typical 100 m³ room (T60 0.5 s). Above that, modes overlap. V1's count holds if the band from the Schroeder frequency to 220 Hz is covered by cluster resonators (round 8 K19, proposed).
+20. **.ablx "lives in shared bLLC" on parts without bLLC** (round 17). AcoustX/Sonoral: ".ablx … lives in shared bLLC beside it." SKU model: Atom and Atom Ultra have no Kache Kore ("phone die is too small to host the bLLC interposer"; page: L4/bLLC "0 GB"). On Atom the proxy must live in LPDDR6X. Recommendation: state the per-family home of .ablx (SoRT/Sonoral's call); Klangkerne reads it from LPDDR6X on Atom.

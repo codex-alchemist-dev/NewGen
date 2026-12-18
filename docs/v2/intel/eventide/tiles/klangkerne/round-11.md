@@ -83,3 +83,5 @@ Speakers do not change much (≈16 mW in round 10), because the transducer's own
 - HWTD's Trickle selection follows what is addressed, as in V1 ("nothing wakes unless it is addressed"). HWTD gates everything.
 
 **Precedent.** Power gating with state-retention SRAM in phone SoCs and microcontrollers; low-power audio islands that play audio while the main SoC sleeps; class-G headphone amplifiers with multiple rail steps (common in phone audio codecs).
+
+**Family correction (round 17, Dec 18):** the deep-cut reload comes from the family's main memory, not always ZAM. Break-even is ≈0.08 s on ZAM, ≈0.2–0.3 s on Atom (LPDDR6X) and ≈0.6–0.8 s on Core i500 (DDR6). Core i500 has no LPNPU, so it has no predicted wake; the retained instruction memory keeps the 2–5 µs wake. See round-17.md F2, F7.

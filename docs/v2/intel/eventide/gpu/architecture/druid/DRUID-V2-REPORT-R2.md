@@ -30,17 +30,18 @@ Default (proposed): the generator names, with D14 core counts in multiples of 4.
 
 Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Default (proposed).
 
-## 2b. Families (V1 SKU pages; round-18-family-audit.md)
+## 2b. Families (V1 family pages first, SKU pages where the family page is silent; round-18-family-audit.md, round-19-family-pages.md)
 | Family | Dies | Memory | Kache | NPU for the HNPU assist | Druid's working range |
 |---|---|---|---|---|---|
-| Atom 500 | D310 (A3), D330 (A5), D360 (A7), D390 (A9) | **LPDDR6X-9800, 58.8 GB/s, no ZAM** | **none** | **no HNPU** | package 1–2 W (A3/A5), 2–3 W (A7/A9); Druid ≤ ~3 W |
-| Atom Ultra 500 | D330, D360, D390, D390 | **LPDDR6X-9800, no ZAM** | **none** | **no HNPU** | package 3–7 W base, 5–12 W max; Druid ≤ ~3 W |
+| Atom 500 | D310 (A3), D330 (A5), D360 (A7, A9; proposed, see below) | **LPDDR6X, 58.8–62.4 GB/s, no ZAM** | **none** | **no HNPU** | package 1–2 W (A3/A5), 2–3 W (A7/A9); Druid ≤ ~3 W |
+| Atom Ultra 500 | D330, D360, D390, D390 | **LPDDR6X, 58.8–62.4 GB/s, no ZAM** | **none** | **no HNPU** | package 3–7 W base, 5–12 W max; Druid ≤ ~3 W |
 | Core 500 | D310–D390 | ZAM, 4,125 GB/s | 0.5–3 GB | low-power HNPU | package 3–9 W base, 5–15 W max |
-| Core i500 | D310–D390 (none on F) | **DDR6-9000, 216 GB/s, off-package** | 1–4 GB | **no NPU** | package 14–72 W base; Druid capped by DDR6 traffic |
+| Core i500 | D310–D390 (none on F) | **DDR6, 216–230 GB/s, off-package** | 1–4 GB | **no NPU** | package 14–72 W base; Druid capped by DDR6 traffic |
 | Core Ultra 500 | D310–D390 | ZAM + optional DDR6 | 2–4 GB | HNPU 256 TOPS | package 5–24 W base |
 | Core Xeon 500 | D390 | ZAM + optional DDR6 | 3–4 GB | HNPU 256 TOPS | package 34–55 W base |
 
-- **Atom.** Druid needs at most 47 GB/s at its ~3 W ceiling, 80% of the LPDDR6X bus. There is no Kache, so the L2 is the last cache before DRAM. D1 and D4 save ~3× more system energy per byte than on ZAM parts.
+- **Atom 500 vs Atom Ultra.** The V1 family pages give Atom Ultra a "bigger Arc Druid class than Atom 500", so Atom 500 tops out at D360 (proposed); D390 is Atom Ultra only. At 3 W fps is unchanged (22.7 fps, both below their floor knee); render time is 18.5 ms on D360 vs 14.8 ms on D390.
+- **Atom.** Druid needs at most 47 GB/s at its ~3 W ceiling, 75–80% of the LPDDR6X bus. There is no Kache, so the L2 is the last cache before DRAM. D1 and D4 save ~3× more system energy per byte than on ZAM parts.
 - **Core i500.** At 22 W Druid would need 222 GB/s, more than the whole DDR6 bus. Kache absorbs it; at a 50% hit rate [A] DDR6 sees 111 GB/s, ~5.3 W. **Default (proposed):** HWTD caps Druid so DDR6 traffic stays ≤ ~60% of the bus after Kache hits.
 - **ZAM parts (Core, Core Ultra, Xeon)** keep the 256 GB/s sustained / 400 GB/s burst allocation, ~2.1 W.
 
@@ -152,6 +153,7 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 6. Frame-generation default: on and latency-neutral via D26, off for latency-sensitive play.
 7. i500 Druid cap: HWTD holds DDR6 traffic ≤ ~60% of the bus (default 22 W with Kache, otherwise 15 W).
 8. Atom: D29 whole-L2 retention for ~0.5 s.
+9. Atom 500 top die: default D360, with D390 on Atom Ultra only (V1 family pages: Atom Ultra has the bigger Druid class).
 
 ## 10. Files
-Rounds 1–18 (round-*.md; round 18 = the family audit), v1-framing.md, v1-conflicts.md, inherited.md, open-questions.md, v2-summary.md, and scripts in ppw/, lane-trace/, round3/, round5/, round13/–round18/, shader-warm/.
+Rounds 1–19 (round-*.md; round 18 = the family audit, round 19 = family-page re-check), v1-framing.md, v1-conflicts.md, inherited.md, open-questions.md, v2-summary.md, and scripts in ppw/, lane-trace/, round3/, round5/, round13/–round18/, shader-warm/.

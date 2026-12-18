@@ -48,7 +48,7 @@ famrows=[('Atom 500','D310–D360','LPDDR6X · 58.8–62.4 GB/s','none','no HNPU
 ft=''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>' for a,b,c,d,e,f in famrows)
 S('families','light',f'''<h2>Six families, three memory systems</h2>
 <table class="spec"><tr><th>Family</th><th>Druid dies</th><th>Memory (V1)</th><th>Kache bLLC</th><th>NPU</th><th>Druid range</th></tr>{ft}</table>
-<p class="note">Atom has no ZAM, no Kache Kore and no HNPU; Core i500 has no ZAM, no NPU and no LP Island. Atom 500 tops out at D360 (proposed) so Atom Ultra carries the bigger Druid class; at 3 W both give 22.7 fps, D360 renders in 18.5 ms vs 14.8 ms. Bandwidth spans DDR6-9000 to 9600 and LPDDR6X-9800 to 10400; LPDDR6 channel 24 bit, DDR6 DIMM 96 bit.</p>''','round 18, round 19')
+<p class="note">Atom has no ZAM, no Kache Kore and no HNPU; Core i500 has no ZAM, no NPU and no LP Island. Atom 500 tops out at D360 (proposed) so Atom Ultra carries the bigger Druid class; on LPDDR6X a heavy title is memory-bound at 3 W, so D30 runs 8 cores on either die: 21.8–22.1 fps; D390 pays only above ~7.5 W. Bandwidth spans DDR6-9000 to 9600 and LPDDR6X-9800 to 10400; LPDDR6 channel 24 bit, DDR6 DIMM 96 bit.</p>''','round 18, round 19')
 
 # 4 PPW waterfall
 steps=[('V1 D390 (+58%)',1.58),('D1 16 MB L2',1.08),('D4 binning',1.03),('D2 lane groups',1.01),('06E micro-voltage',1.12),('D14 Stacked Islands',1.086),('D10 wide and slow',1.855),('Leakage, +43% area',0.914),('RT compression in Kache',1.03),('D17 + D18',1.07)]
@@ -131,7 +131,7 @@ S('lowend','light',f'''<h2>The low end: floor-then-cut is the whole curve below 
 </div>
 <div class="side">
 <p class="num ink">7.6 fps/W</p><p class="small">from 0.5 W to ~9 W, vs 4.9 at 22 W</p>
-<p class="num ink">22.7 fps</p><p class="small">at 3 W native; ~38 with XeSS Quality</p>
+<p class="num ink">22.7 fps</p><p class="small">at 3 W (ZAM); Atom 21.8–22.1 (D30)</p>
 <p class="num ink">1.7–1.8×</p><p class="small">V1 at 1–5 W</p>
 </div></div>
 <p class="note">Cyberpunk 2077 Ultra 1080p native, median band. All 20 cores at 0.20 V (1.05 GHz) for part of each frame, then a whole-stack cut.</p>''','Knee ~0.44 W per core.')
@@ -244,7 +244,7 @@ S('canvas','dark',f'''<h2>A WebGL canvas inside a 2D Kanvas desktop</h2>
 <p class="lede2">Druid is cut between canvas frames: wake + warm is under 1% of a frame’s energy. D22 vsync pre-wake saves another 2 mW at zero latency.</p>''','')
 
 # 15 decisions
-dec=[('Wide and slow, 20 cores','Dynamic energy falls with V²: ×1.855 at 262 mV vs 357 mV'),('Voltage stacking, not a low-V buck','92.3% vs ~71% delivery'),('Always cut when idle','Cut beats clock-gated idle after 3.3–6.4 µs'),('L2 retained, then parked in Kache','Retention ~1–1.7 mW vs a 0.16–0.46 mJ refill'),('Floor-then-cut below ~9 W','Same energy per op on any core count, shorter frames'),('Frame gen latency-neutral (D26), off for esports','Generation hides in the CPU frame; esports CPU frames are too short'),('Keep a 2 MB L2 slice for ~25 ms (D27)','+0.2 mW buys a 2.6 µs AAA wake (Kache families)'),('Atom keeps all of L2 for ~0.5 s (D29)','No Kache; LPDDR6X refill costs 0.46 mJ'),('Cap Druid on i500 by DDR6 traffic','22 W needs 222 GB/s, more than the 216 GB/s bus'),('No native-60 path-tracing claim','Native is ~17–29 fps')]
+dec=[('Wide and slow, 20 cores','Dynamic energy falls with V²: ×1.855 at 262 mV vs 357 mV'),('Voltage stacking, not a low-V buck','92.3% vs ~71% delivery'),('Always cut when idle','Cut beats clock-gated idle after 3.3–6.4 µs'),('L2 retained, then parked in Kache','Retention ~1–1.7 mW vs a 0.16–0.46 mJ refill'),('Floor-then-cut below ~9 W','Same energy per op on any core count, shorter frames'),('Frame gen latency-neutral (D26), off for esports','Generation hides in the CPU frame; esports CPU frames are too short'),('Keep a 2 MB L2 slice for ~25 ms (D27)','+0.2 mW buys a 2.6 µs AAA wake (Kache families)'),('Atom keeps all of L2 for ~0.5 s (D29)','No Kache; LPDDR6X refill costs 0.46 mJ'),('Atom width matched to the bus (D30)','Full width stalls: 16.5 fps; 8 cores: 21.8 fps at 3 W'),('Cap Druid on i500 by DDR6 traffic','22 W needs 222 GB/s, more than the 216 GB/s bus'),('No native-60 path-tracing claim','Native is ~17–29 fps')]
 tr=''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a,b in dec)
 S('decisions','light',f'''<h2>Decisions and why</h2>
 <table class="spec dec"><tr><th>Decision (proposed)</th><th>Why</th></tr>{tr}</table>''','')
@@ -261,6 +261,7 @@ S('morning','accentbg',f'''<h2>Open decisions, with proposed defaults</h2>
 <li>i500: DDR6 traffic ≤ ~60% of the bus (22 W with Kache, else 15 W)</li>
 <li>Atom: D29 whole-L2 retention for ~0.5 s</li>
 <li>Atom 500 top die D360; D390 on Atom Ultra only</li>
+<li>Atom: D30 bandwidth-matched width (8 cores fill LPDDR6X)</li>
 </ol>''','')
 
 # 17 must come true

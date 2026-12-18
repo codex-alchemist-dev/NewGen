@@ -43,6 +43,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-18-family-audit.md](round-18-family-audit.md) | Family audit against the V1 SKU pages: Atom LPDDR6X (no ZAM, Kache or HNPU), i500 DDR6 (no NPU); corrected figures; D29 |
 | [round18/](round18/) | Round 18 script and results |
 | [round-19-family-pages.md](round-19-family-pages.md) | Family facts re-checked against the V1 family pages (family page wins over SKU pages): all confirmed except Atom Ultra's bigger Druid class, so Atom 500 tops out at D360 (proposed) |
+| [round-20-atom-bandwidth.md](round-20-atom-bandwidth.md) | Atom at 3 W is memory-bound on LPDDR6X; D30 bandwidth-matched width (8 cores, 21.8–22.1 fps); D390 pays over D360 only above ~7.5 W; PPW lead unchanged |
+| [round20/](round20/) | Round 20 script and results |
 | [DRUID-V2-REPORT-R2.md](DRUID-V2-REPORT-R2.md) | **The current Druid V2 report** (after the family audit). Deck: https://claude.ai/artifact/1SGPEHrTosXqg4xceu4ZBF (source in deck-r2/) |
 | [DRUID-V2-REPORT.md](DRUID-V2-REPORT.md) | REJECTED pitch (Francis, Dec 18), kept for the record. Old deck (marked rejected): https://claude.ai/artifact/LWT65Z95iqUv1uD9tTqjTr |
 

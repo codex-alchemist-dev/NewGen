@@ -40,8 +40,9 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 | Core Ultra 500 | D310–D390 | ZAM + optional DDR6 | 2–4 GB | HNPU 256 TOPS | package 5–24 W base |
 | Core Xeon 500 | D390 | ZAM + optional DDR6 | 3–4 GB | HNPU 256 TOPS | package 34–55 W base |
 
-- **Atom 500 vs Atom Ultra.** The V1 family pages give Atom Ultra a "bigger Arc Druid class than Atom 500", so Atom 500 tops out at D360 (proposed); D390 is Atom Ultra only. At 3 W fps is unchanged (22.7 fps, both below their floor knee); render time is 18.5 ms on D360 vs 14.8 ms on D390.
-- **Atom.** Druid needs at most 47 GB/s at its ~3 W ceiling, 75–80% of the LPDDR6X bus. There is no Kache, so the L2 is the last cache before DRAM. D1 and D4 save ~3× more system energy per byte than on ZAM parts.
+- **Atom 500 vs Atom Ultra.** The V1 family pages give Atom Ultra a "bigger Arc Druid class than Atom 500", so Atom 500 tops out at D360 (proposed); D390 is Atom Ultra only.
+- **Atom is memory-bound at 3 W (round 20).** A floor sprint needs 111–138 GB/s against 47–50 GB/s usable LPDDR6X, so the render fills the frame (41–44 ms). **D30 bandwidth-matched width (proposed):** HWTD runs the fewest cores (8) that fill the bus, giving **21.8–22.1 fps** at 3 W on any die (naive full width: 16.5–18.4). Die width only pays above ~7.5 W GPU power, which Atom never reaches.
+- **Atom.** At its ~3 W ceiling a heavy title fills the usable LPDDR6X bus (memory cap 23.0–24.4 fps); casual loads need ≤ 31%. There is no Kache, so the L2 is the last cache before DRAM. D1 and D4 save ~3× more system energy per byte than on ZAM parts.
 - **Core i500.** At 22 W Druid would need 222 GB/s, more than the whole DDR6 bus. Kache absorbs it; at a 50% hit rate [A] DDR6 sees 111 GB/s, ~5.3 W. **Default (proposed):** HWTD caps Druid so DDR6 traffic stays ≤ ~60% of the bus after Kache hits.
 - **ZAM parts (Core, Core Ultra, Xeon)** keep the 256 GB/s sustained / 400 GB/s burst allocation, ~2.1 W.
 
@@ -88,7 +89,7 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 | Perf per watt vs Arc B390 (worst title, ZAM/Kache families at 22 W) | **~4.0× lead** (4.03×, +40% over RTX 5060 Laptop-class at 22 W); **~3.4× conservative** (derived: low-case chain 3.05× × uncounted levers ×1.125, round 17 §3) |
 | Bands (worst / median / best) | 3.40× / 4.03× / 4.72× |
 | Cyberpunk 2077 Ultra 1080p at 8 / 15 / 22 W | 58 / 91 / 108 fps (median band, native) |
-| Low end | flat **~7.6 fps/W from 0.5 to ~9 W**; 3 W = 22.7 fps native, ~38 with XeSS Quality |
+| Low end | flat **~7.6 fps/W from 0.5 to ~9 W**; 3 W = 22.7 fps native on ZAM families (21.8–22.1 on Atom LPDDR6X, D30), ~38 with XeSS Quality |
 | Casual 3D at 60 fps | 0.08 W (WebGL) to 1.2 W (older AAA at low) |
 | Input-to-photon, Cyberpunk at 22 W | 10.7 ms (XeSS Quality), also with Xe-MFG ×4 via D26 (8.5 ms with D19); camera turn ~0.7 ms via late-warp; B390 laptop today 60–80+ ms |
 | Esports input-to-photon | ~2.75–3.6 ms |
@@ -154,6 +155,7 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 7. i500 Druid cap: HWTD holds DDR6 traffic ≤ ~60% of the bus (default 22 W with Kache, otherwise 15 W).
 8. Atom: D29 whole-L2 retention for ~0.5 s.
 9. Atom 500 top die: default D360, with D390 on Atom Ultra only (V1 family pages: Atom Ultra has the bigger Druid class).
+10. D30 bandwidth-matched width on Atom (no Kache): default on.
 
 ## 10. Files
-Rounds 1–19 (round-*.md; round 18 = the family audit, round 19 = family-page re-check), v1-framing.md, v1-conflicts.md, inherited.md, open-questions.md, v2-summary.md, and scripts in ppw/, lane-trace/, round3/, round5/, round13/–round18/, shader-warm/.
+Rounds 1–20 (round-*.md; round 18 = the family audit, round 19 = family-page re-check, round 20 = Atom bandwidth), v1-framing.md, v1-conflicts.md, inherited.md, open-questions.md, v2-summary.md, and scripts in ppw/, lane-trace/, round3/, round5/, round13/–round18/, shader-warm/.

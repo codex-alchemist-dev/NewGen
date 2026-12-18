@@ -1,0 +1,9 @@
+<section id="ufs-eth" class="dark">
+<p class="eyebrow r1">IO-H · IO-I · Two more Port Cores</p>
+<h2 class="r1">Phone-tier flash and 10GbE, in the same tile</h2>
+<div class="row r2" style="margin-top:56px;gap:40px;">
+<div class="card" style="width:812px;"><p class="tag">UFS 5.0 Core (phone tiers)</p><p class="mid">10.8<span class="unit"> GB/s interface</span></p><p class="body-d">V1 SKUs: “UFS 5.0 · ~7 GB/s sustained · phone tiers use on-board UFS”. No V1 page names its home; V2 puts it on the I/O tile, so every wire stays here.</p><p class="body-d">≈0.4 mm² with its M-PHY lanes; gated to zero on NVMe SKUs.</p></div>
+<div class="card" style="width:812px;"><p class="tag">10GbE Core (decided S4)</p><p class="mid">≤1<span class="unit"> W at 10 Gbps</span></p><p class="body-d">Against 1.95 W for a 2025 10GbE card. ≤20 mW in Energy-Efficient Ethernet idle. MACsec in hardware (≈0.002 mm², ≤3 mW) and 802.1AS time for Common Time.</p><p class="body-d">≈1.5 mm² PHY + MAC on 14A-E.</p></div>
+</div>
+<aside>UFS 5.0 interface rate is JEDEC’s 10.8 GB/s; V1’s ~7 GB/s sustained stays the stated figure. Q3 confirms the home.</aside>
+</section>

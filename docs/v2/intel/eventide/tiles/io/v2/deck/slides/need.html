@@ -1,0 +1,20 @@
+<section id="need" class="dark">
+<p class="eyebrow r1">IO-C · Need Technologies 2.0</p>
+<h2 class="r1">The Need Engine: flit preemption on HWTD budgets</h2>
+<div class="row r2" style="margin-top:44px;gap:56px;">
+<div class="col" style="width:900px;gap:12px;">
+<div class="tier" style="background:#3AA0FF;color:#0E1726;"><p class="num" style="width:40px;">1</p><p><b>Display tunnels + input</b> · “Frame-locked and preemptive”</p></div>
+<div class="tier" style="background:#2C7FD0;color:#F4F1EA;"><p class="num" style="width:40px;">2</p><p><b>Audio streams</b> · “Zero-dropout guarantee”</p></div>
+<div class="tier" style="background:#24609E;color:#F4F1EA;"><p class="num" style="width:40px;">3</p><p><b>Storage</b> · preemptable only by Tiers 1–2</p></div>
+<div class="tier" style="background:#1D4673;color:#F4F1EA;"><p class="num" style="width:40px;">4</p><p><b>PCIe peripherals</b> · eGPUs, accelerators</p></div>
+<div class="tier" style="background:#16233A;color:#F4F1EA;border:2px solid #2A3A55;"><p class="num" style="width:40px;">5</p><p><b>USB bulk</b> · fills what is left</p></div>
+<p class="body-d small" style="margin-top:8px;">Input joins Tier 1 as a detail, keeping five tiers (question Q4).</p>
+</div>
+<div class="col" style="width:700px;gap:24px;">
+<div class="card"><p class="tag">Preempt at one flit</p><p class="mid">12.8<span class="unit"> ns</span></p><p class="body-d">256-byte flit on a TB6 port; 8 ns on PCIe 6.0 ×4</p></div>
+<div class="card"><p class="tag">I/O-added display jitter</p><p class="mid">0.11<span class="unit"> µs</span></p><p class="body-d">vs V1’s &lt;100 µs guarantee: ≈890× margin</p></div>
+<p class="body-d small">Queue depth, stalls and per-port power go to HWTD every frame; HWTD returns each tier’s budget.</p>
+</div>
+</div>
+<aside>Arbiter slice per Port Core plus a root arbiter, ≤100 ns decisions, ≤0.3 mm².</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="seal" class="dark">
+<p class="eyebrow r1">IO-E · Light Dock Seal</p>
+<h2 class="r1">Post-quantum keys, line-rate AES, hitless rekey</h2>
+<div class="r2" style="position:relative;width:1664px;height:300px;margin-top:56px;">
+<div class="box ahl" style="position:absolute;left:0;top:0;width:440px;height:260px;"><p><b>PSM tile</b></p><p class="body-d">ML-KEM-1024 + ML-DSA-87 attach handshake (CNSA 2.0), ≤5 ms</p></div>
+<x-connector style="position:absolute;left:440px;top:120px;width:160px;height:4px;background:#A9BCD6;"></x-connector>
+<p style="position:absolute;left:446px;top:136px;width:150px;font-size:24px;margin:0;" class="body-d">encrypted channel</p>
+<div class="box hl" style="position:absolute;left:600px;top:0;width:440px;height:260px;"><p><b>I/O tile key slots</b></p><p class="body-d">Two slots, switched on a frame boundary; zeroed on undock</p></div>
+<x-connector style="position:absolute;left:1040px;top:120px;width:160px;height:4px;background:#A9BCD6;"></x-connector>
+<div class="box hl" style="position:absolute;left:1200px;top:0;width:464px;height:260px;"><p><b>24 AES-256-GCM cores</b></p><p class="body-d">12 each way × 204.8 Gbps = 2,458 Gbps · ≈0.35 mm²</p></div>
+</div>
+<div class="row r3" style="gap:32px;">
+<div class="card" style="width:400px;"><p class="tag">Transmit</p><p class="mid">+1<span class="unit"> ns</span></p></div>
+<div class="card" style="width:400px;"><p class="tag">Rekey ratchet</p><p class="mid">2<span class="unit"> s</span></p></div>
+<div class="card" style="width:400px;"><p class="tag">Fresh handshake</p><p class="mid">60<span class="unit"> min</span></p></div>
+<div class="card" style="width:400px;"><p class="tag">Tag overhead</p><p class="mid">0.29<span class="unit">%</span></p></div>
+</div>
+<aside>Rekey every 2 s by HKDF-SHA-384 stays under half the AES-GCM key-use limit at full rate. Strict receive (release after the tag checks) is the default.</aside>
+</section>

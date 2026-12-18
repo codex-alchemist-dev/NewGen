@@ -3,14 +3,14 @@
 <h2>V1 conflicts, with the default each one now uses</h2>
 <table style="font-size:24px;" class="tight">
 <tr><th style="width:90px;">Item</th><th style="width:560px;">V1 says</th><th>Default in the V2 docs</th></tr>
-<tr><td>C1</td><td>16384 wide (Display) · 15360 (X9 SKU, XCD-LED)</td><td>15360 × 9600, 16:10</td></tr>
+<tr><td>C1</td><td>16384 wide (Display) · 15360 (XCD-LED; generated X9 SKU page)</td><td>15360 × 9600, 16:10</td></tr>
 <tr><td>C2/C3</td><td>“4.7 Tbps” · PCIe 6.0 ×16×3 bandwidth</td><td>Arithmetic: 16.99 Tbps at 15360; the link is 3.07 Tbps per direction</td></tr>
-<tr><td>C4</td><td>PCIe 6.0 (Display, XCD-LED) · 7.0 (SKU, catalog)</td><td>Follow the SKU pages: PCIe 7.0 on the two 16K parts, 6.0 everywhere else; iDP-Light as a tier 3 option</td></tr>
+<tr><td>C4</td><td>PCIe 6.0 (Display, XCD-LED) · 7.0 (catalog, generated SKU pages)</td><td>PCIe 6.0 ×16×3 with iDP-Pack, per the Display page; iDP-Light (D17) as the 16K option</td></tr>
 <tr><td>C5 · C10</td><td>iDP 1.0 / eDP · HDMI 2.2 / 2.1 FRL</td><td>iDP 1.0 · HDMI 2.2, as on the Display page</td></tr>
 <tr><td>C6 · C7</td><td>“5-channel” · 96-bit layout does not add up</td><td>6-primary RGBMCY (Puretone) · 96 bits = 6 × 16-bit channels, 60 bits panel-native</td></tr>
 <tr><td>C8</td><td>1200 Hz · 250 kHz</td><td>1200 Hz is the scan rate; 250 kHz is the panel’s per-subpixel modulation step</td></tr>
-<tr><td>C9</td><td>per-eye 8K@1200 at 96-bit</td><td>tier 3 only; fits PCIe 7.0 raw at 60 bits, needs 1.24:1 at 96 bits</td></tr>
-<tr><td>C11 · C13</td><td>16K tiers · 20.2 mm² box</td><td>16K path on Xeon 9 599HKX / 597HX only (SKU pages) · box stands, V2 adds 2.35 mm²</td></tr>
+<tr><td>C9</td><td>per-eye 8K@1200 at 96-bit</td><td>needs 1.56:1 at 60 bits on PCIe 6.0; raw on iDP-Light</td></tr>
+<tr><td>C11 · C13</td><td>which families drive 16K · 20.2 mm² box</td><td>open: family pages set no display limits, so the tile supports 16K@1200 as on the Display page · box stands, V2 adds 2.35 mm²</td></tr>
 <tr><td>D32</td><td>“MCY channels are discarded” on RGB outputs</td><td>Gamut Fold on by default (flagged)</td></tr>
 </table>
 <style>#defaults td,#defaults th{padding:8px 16px;}</style>

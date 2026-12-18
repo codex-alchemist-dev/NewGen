@@ -2,12 +2,12 @@
 
 > **REJECTED pitch (Francis, Dec 18):** the first report deck ([REJECTED pitch: Eventide Display Tile V2 report](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7)) and the per-family claims of rounds 1–15 below. Francis rejected all V2 pitches because many assumed Atom uses ZAM.
 
-**The current report is the audited deck:** [Eventide Display Tile V2 report, audited against V1 SKUs](https://claude.ai/artifact/CvLLN1m6DXmcUiT8h43iz4) (24 slides, no filler: every slide carries new technology, figures or a decision). README §3o (round 16) has the V1 SKU audit. In short:
-- **Three display tiers in V1 (SKU pages):** tier 1 (Atom, Atom Ultra, Core 500, Core i500, Core Ultra U/V/H): 2 displays, 5,120 × 2,880 @ 240 Hz, PCIe 6.0. Tier 2 (Core Ultra HX, Xeon 7 HX, Xeon 9 598HK): 4 displays, 7,680 × 4,320 @ 480 Hz, PCIe 6.0. Tier 3 (Xeon 9 597HX, 599HKX): 6 displays, 15,360 × 9,600 @ 1,200 Hz, PCIe 7.0.
-- Every 16K / 1,200 Hz / six-display figure below is tier 3 only. The battery-headline laptop is tier 1: 16-inch 4K day 3.51 Wh (0.44 W).
-- Keystroke to photon with instant echo: 0.23 ms (tier 1), 0.16 ms (tier 2), 0.14 ms (tier 3).
-- C4 now follows the SKU pages (PCIe 7.0 on the 16K parts). Atom has no Kache Kore, so its Compressed Hold re-reads LPDDR6X (15.9 mW at 4K 48 Hz). Core i500 has no NPU, so its Hot window is HWTD's fixed 0.5 s.
-- No Display figure used ZAM. The comparison with the hub's idle ledger is withdrawn until that ledger is rebuilt.
+**The current report is the audited deck:** [Eventide Display Tile V2 report, audited against V1 family pages](https://claude.ai/artifact/CvLLN1m6DXmcUiT8h43iz4) (24 slides, no filler: every slide carries new technology, figures or a decision). README §3p (round 17) re-bases it on the V1 family pages, which win over the generated SKU pages. In short:
+- **Figures go by panel class, not SKU tier.** The family pages set no display limits, so the deck quotes 5K@240, 8K@480 and 16K@1200 panels. The SKU-page tiers of round 16 are withdrawn.
+- Keystroke to photon with speculative echo: 0.23 ms (240 Hz panel), 0.16 ms (480 Hz), 0.14 ms (1,200 Hz). 16-inch 4K laptop day 3.51 Wh (0.44 W).
+- **C4 is PCIe 6.0** ×16×3 with iDP-Pack, per the Display page (PCIe 7.0 only on the catalog and generated SKU pages). 16K at 0.833 ms needs 3.46:1 on it; iDP-Light carries it raw.
+- Family facts: Atom/Atom Ultra LPDDR6X with no Kache Kore, so Compressed Hold re-reads LPDDR6X (15.9 mW at 4K 48 Hz). Core i500 has no NPU and no LP Island, so its Hot window is HWTD's fixed 0.5 s.
+- No Display figure used ZAM. The comparison with the hub's idle ledger stays withdrawn until that ledger is rebuilt.
 
 **The first (rejected) report deck:** [link](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7). README §3m (round 14) has the review answers and the proposed defaults behind it; §3n (round 15) brackets the link energy with published transceivers, cuts 16K@120 bit by bit, and ties the 0 Hz panel into the hub battery ledger.
 
@@ -67,7 +67,7 @@ This page summarises `README.md` (rounds 1–16) and `figures.py`. It was last r
 5. **C6 primaries.** "5-channel" or 6-primary RGBMCY? Recommendation: 6-primary (Puretone).
 6. **C7 96-bit layout.** The stated channels don't add up to 96.
 7. **C8 refresh units.** 1200 Hz frame rate or 250 kHz per-pixel?
-8. **C9 per-eye 8K@1200 VR.** It needs 7.64 Tbps, which exceeds even PCIe 7.0. It fits on D17 iDP-Light.
+8. **C9 per-eye 8K@1200 VR.** It needs 7.64 Tbps raw: 1.56:1 at 60 bits on PCIe 6.0, or raw on D17 iDP-Light.
 9. **C10 HDMI version.** 2.2 or 2.1 FRL?
 10. **C15 16K@1200 full-motion panel drive (15360 × 9600, 16:10).** On the round 10 basis at 15360 wide it is 8.0 W for SDR (3 writes) and 15.9 W with both layers (6 writes) at 15 pJ, or 27–53 W at 50 pJ. Round 2's 1 pJ per write was optimistic. Round 12 route (coherence, split columns, charge recycling, block skip, HWTD rate pick): typical about 0.6 W, worst case held at 3.0 W. C17: the 86.8 ns line time at 1200 Hz needs split columns (route E). It is a docked load; the battery headline is unaffected.
 11. **C16 250 kHz FRC.** It cannot run continuously (about 330 W). Proposal: FRC off for SDR.
@@ -76,7 +76,7 @@ This page summarises `README.md` (rounds 1–16) and `figures.py`. It was last r
 14. **D32 Gamut Fold.** Changes V1's "MCY channels are discarded" on RGB outputs.
 15. **Panel Replay as an Xe-sync tier bar.** External monitors without Panel Replay leave a 0.32 Wh/day PHY floor at 4K144 whatever the compositor; with it plus inline DSC (E5) and Compressed Hold in Kache, the SoC side is 0.077 Wh/day. Recommendation: require Panel Replay for a Certified tier (tier names are Francis's).
 16. **Smaller items:**
-    - C11–C14: SKU tiers, the 2D Kanvas 8K60 limit, tile area, and display logic placement.
+    - C11–C14: which families drive 16K (family pages are silent), the 2D Kanvas 8K60 limit, tile area, and display logic placement.
     - D28: the 0.10 FIT allocation.
     - D31: link encryption stays parked.
 

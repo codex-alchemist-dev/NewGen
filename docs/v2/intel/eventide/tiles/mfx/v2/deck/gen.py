@@ -16,15 +16,15 @@ def sec(id,body,cls='',notes='',src=''):
     S[id]=s+'</section>'
 
 sec('cover','''<p class="eyebrow">Intel Eventide · MFX QuickSync Low-Power · V2 report</p>
-<h1 style="width:1500px">Streaming Without the Tax.<br><span style="color:#4CC9F0">Now on 06E.</span></h1>
-<p class="lede" style="margin-top:32px;width:1400px">The always-on decode engine moves to the efficiency node and becomes an array of small, slow lanes. A 4K60 stream goes from a 125 mW job to a 10 mW job.</p>
+<h1 style="width:1500px">MFX decode lanes<br><span style="color:#4CC9F0">on Intel 06E</span></h1>
+<p class="lede" style="margin-top:32px;width:1400px">An array of small, slow decode lanes on the efficiency node, lit per stream by Thread Director.</p>
 <div class="row" style="margin-top:24px">
 <div class="card fadein d1" style="width:400px"><p class="big v1">125 mW</p><p>4K60 AV1 at V1’s rate</p></div>
 <div class="card fadein d2" style="width:400px"><p class="big">10 mW</p><p>4K60 AV1 on 06E, 0.20 V rung</p></div>
 <div class="card fadein d3" style="width:400px"><p class="big">0.41 W</p><p>8K120 AV1 peak (V1: 1.0 W)</p></div>
 </div>''','',
 'One decided item: decode lanes on 06E (Francis, Dec 18). Everything else in this deck is proposed.',
-'Dec 18 2026 · PROPOSED throughout except the 06E node call · numbers: docs/v2/intel/eventide/tiles/mfx/v2/mfx_v2_calc.py')
+'Dec 18 2026 · proposed except the 06E node call · numbers: docs/v2/intel/eventide/tiles/mfx/v2/mfx_v2_calc.py')
 
 sec('decision','''<p class="eyebrow">Decided · Francis, Dec 18</p>
 <h2>The decode lanes move to Intel 06E.</h2>
@@ -152,7 +152,7 @@ sec('protected','''<p class="eyebrow">MX-19 · Protected Lanes</p>
 <div class="card" style="flex:1"><h3>Cost</h3><p>One small AES block per lane (not sized). Keys and memory encryption reuse V1 blocks: PSM, and TME-MK on every SKU.</p></div>
 </div>''','alt','','V1: TME-MK listed on every SKU page.')
 
-sec('memory',f'''<p class="eyebrow">Where references live · checked against V1 SKU pages</p>
+sec('memory',f'''<p class="eyebrow">MX-24 · Where references live</p>
 <h2>Kache where it exists. On the tile where it doesn’t.</h2>
 <div class="row" style="margin-top:8px">
 <div class="col" style="width:700px"><table>
@@ -226,7 +226,7 @@ sec('conflicts','''<p class="eyebrow">V1 conflicts · defaults taken (proposed)<
 </table>''','','Also kept from the earlier rounds: VVC/VP8 added, AV1 encode stays with BionzXR, battery line computed, 35% wording kept apart from Intel’s.',
 'Full list of 13: MFX-V2.md section 7.')
 
-sec('francis','''<p class="eyebrow">For Francis · work continues on the defaults</p>
+sec('francis','''<p class="eyebrow">Open questions · each with a proposed default</p>
 <h2>Seven questions, one of them a node call.</h2>
 <div class="col" style="margin-top:8px;gap:16px">
 <div class="card"><p class="tag dec">Node</p><p><b style="color:#F2EFE6">Fallback encode moves to 06E with the lanes?</b> Default: yes, one tile on one node.</p></div>

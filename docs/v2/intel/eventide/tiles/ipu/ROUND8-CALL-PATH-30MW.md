@@ -1,5 +1,7 @@
 # Round 8: the 1080p30 call path (IPU + BionzXR) under 30 mW (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03Z): every unapproved proposal in this file is rejected.** Francis's own decisions still stand (the IPU's move from 14A-E to 06E, Dec 15). No new rounds. See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 Status: **Proposed, awaiting Francis.** Arithmetic: `round8_calc.py` (same folder).
 
 The goal: BionzXR call encode plus the IPU call path under 30 mW, which lifts a 16" laptop's call runtime toward 80 h. Today the families ledger (round 4e) books 143 mW encode + 37 mW ISP = **180 mW**. Round 5 cut the encode to 31 mW, which makes 68 mW.

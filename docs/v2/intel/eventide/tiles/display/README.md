@@ -1000,13 +1000,13 @@ Decided by Francis on decision cards (Dec 18):
 | C11 16K scope | **Every family** can drive 16K@1200 (no tile cost) |
 | Xe-sync | **Panel Replay required** for certified monitors (0.077 vs 0.32 Wh per day at 4K144) |
 | D32 Gamut Fold | **Dropped.** RGB displays run a native RGB-only mode (Francis: "Ofc we still support a native rgb-only mode") |
-| V2 headline | **"Instant on Every Screen."** with a battery sub-line (wording below, for his confirmation) |
+| V2 headline | **DECIDED (Francis, Dec 18): "Instant on Every Screen."** Sub-line approved as written (below) |
 
 Standing defaults (not carded): iDP 1.0 (C5); 6-primary RGBMCY, 96 bits = 6 × 16-bit, 60-bit panel-native (C6/C7); 1,200 Hz scan and 250 kHz subpixel step, FRC off for SDR (C8/C16); HDMI 2.2 (C10); C9 stereo coded on PCIe 6.0 (1.56:1 at 60 bits) and raw on iDP-Light; C2/C3 arithmetic corrections; D28 0.10 FIT; D31 link encryption parked.
 
 Area: without D32 the V2 additions are **2.12 mm², 10.5%** of the 20.2 mm² box (was 2.35 mm²).
 
-Headline sub-line, accurate to the figures (`figures.py` ROUND 18): "A still screen stops refreshing: the display engine powers off and the panel holds the image for about 50 microwatts. Touch a key and the first line lights 40 microseconds later." Basis: tile 0 W; panel refresh side 40 µW TCON + 13 µW keep-alive = 53 µW up to 60 °C (114 µW at 85 °C); Hot wake 40 µs. The panel's light is not included: refresh on demand removes refresh, not light, so the line must not say the screen itself drops to microwatts.
+Headline sub-line, APPROVED by Francis as written (Dec 18), accurate to the figures (`figures.py` ROUND 18): "A still screen stops refreshing: the display engine powers off and the panel holds the image for about 50 microwatts. Touch a key and the first line lights 40 microseconds later." Basis: tile 0 W; panel refresh side 40 µW TCON + 13 µW keep-alive = 53 µW up to 60 °C (114 µW at 85 °C); Hot wake 40 µs. The panel's light is not included: refresh on demand removes refresh, not light, so the line must not say the screen itself drops to microwatts.
 
 The tile is not marked locked; Francis locks it.
 

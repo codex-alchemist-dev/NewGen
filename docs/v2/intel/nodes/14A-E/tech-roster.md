@@ -110,6 +110,17 @@ Quoted as written on V1. The tile mapping is ours where V1 gives none.
 - "SmartSound" maps to the Klangkerne audio engine (our mapping; V1 lists both on the same tile list).
 - "Wake-on-Voice" maps to GNA 5.0 ("always-on speech recognition ... wake-word detection", GNA card).
 
+Added by the V1 audit (Dec 18; see `V1-AUDIT.md`). Verbatim, with the page:
+
+- "RibbonFET generation" / "3rd-gen RibbonFET with Backside Power Delivery": hub 14A-E card. Conflict, open for Francis: roster item 2 says "RibbonFET 2", and 04A's transistor is named "RibbonFET 3". No decision replaces V1's line for 14A-E.
+- "14A-E process node for minimum leakage power and always-on viability"; "Intel 14A-E (enhanced for minimum leakage)": Tile/GNA.
+- "fabricated on Intel’s 14A-E efficiency process node"; "14A-E offers substantially lower leakage current and lower power per transistor, the right optimisation for silicon that runs continuously managing memory traffic.": Tile/ZAM (memory controller tile).
+- "It handles all routine decode (streaming, video calls, background capture review) with the most power-efficient silicon in the package.": Tile/MFX.
+- "Process" / "Intel 14A-E · ~4 mm²": hub 2DKR card; "Die area" / "~4 mm² (Intel 14A-E)": GPU/2DKanvas. V1 figure stands; the floorplan's 9.6 and 10.8 mm² are not Francis decisions.
+- "An 18 mm² Klangkerne base die on Intel 14A-E, and a 7.2 mm² SoRT ray-tracing die on Intel 04A, joined by a Foveros 2.0 hybrid bond at 0.4 µm pitch. Total height added to the package: thirty-eight microns."; "Foveros 2.0 hybrid bond, ASSI 2.0 signalling, 0.4 µm pitch."; "18 mm² · Intel 14A-E 2.1B transistors": Tile/Klangkerne. V1's 0.4 µm is the Eventide bond pitch; roster item 7 is Intel's real Foveros Direct figure.
+- "Sits in a cluster of independent 06E/14A-E tiles (Arc Druid, BionzXR, LPNPU) that power up and down together but are physically separate dies.": tile-catalog.js, LP Island entry.
+- 14A as the baseline that 04A and 06E are measured against: "+62%" / "Perf/mm² vs 14A" and "−48%" / "Active power vs 14A" (hub 04A card); "+54%" / "PPW vs Intel 14A", "−61%" / "Idle leakage vs 14A", "+22% IPC uplift vs 14A at same frequency" (hub 06E card); "This improvement comes entirely from 06E’s superior transistor characteristics: lower interconnect resistance, tighter gate control, and reduced parasitic capacitance." (CPU/Darkmont).
+
 ## 2028 standards baseline (decided: Francis, decision card, Dec 16)
 
 Status: decided. These are the standards the 14A-E analog, RF and PHY tiles meet by 2028. Each line says what was checked and where.

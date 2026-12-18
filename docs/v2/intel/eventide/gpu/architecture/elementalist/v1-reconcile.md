@@ -33,7 +33,7 @@ These V1 Elementalist lines were missing from the V2 docs. They stand as written
 - XMX5 precision support: "... BF16 native · TF32 native · FP16 native · FP32 accumulate". TF32 stays native.
 - "Framework DirectML, OneAPI, ONNX" (also relevant to the driver thread).
 - FOveros 2.0 box: "GEN-ON-GEN vs EMIB (PRIOR GEN) · Tile-to-tile latency −65% · Bisection bandwidth +4× · Max tile count +2×". Any V2 latency-cut figure uses V1's −65%.
-- Shader Binary Prefetch: "SBP Stage 2 is therefore not SPE-exclusive: on tiers without SPE it falls back to idle LPE (Darkmont) cores."
+- Symbiotic BVH Pipeline (SBP): "SBP Stage 2 is therefore not SPE-exclusive: on tiers without SPE it falls back to idle LPE (Darkmont) cores."
 - Multi-tile: "This is not SLI. This is not CrossFire. This is one GPU, built from four tiles, with single-GPU programming semantics." V2's per-frame load balancing (multi-tile.md) is internal work distribution under one device, never "SFR" in page wording.
 - API: "DXR 1.2, Vulkan RT 1.4". The V2 API audit (DXR 2.0, Vulkan 1.4 / Roadmap 2026) supersedes these upward; they are not dropped.
 

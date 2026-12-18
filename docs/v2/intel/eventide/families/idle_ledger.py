@@ -156,3 +156,35 @@ DEEP_M1 = {n: (sum(deep_m1(n, 40).values()), sum(deep_m1(n, 85).values())) for n
 print("\nRound 3j deep idle with ZAM M1 adopted (mW): 40 C / 85 C / 40 C user absent")
 for n in fam:
     print(f"   {n:26s} {DEEP_M1[n][0]:6.1f} {DEEP_M1[n][1]:6.1f} {sum(deep_m1(n, 40, killer_mW=0.5).values()):6.1f}")
+
+# Round 3k: V1 SKU-page audit (Dec 18, after Francis rejected the pitches). V1 facts, all 96 SKU pages:
+#   Atom 500 / Atom Ultra 500: LPDDR6X ON-PACKAGE (soldered), no ZAM, no Kache Kore. A9 24-48 GB, P9 28-56 GB.
+#   Core i500: DDR6 / LPDDR6X off-package, no ZAM, no LP Island, no LPNPU, no HNPU (GNA only); Kache 1-4 GB (V1).
+# Error fixed: rounds 3-3j called Atom's LPDDR6X "device-side, on the board" and left it out of chip idle. V1 puts it
+# on the package, so it is counted here. Anchor: Micron LPDDR5 IDD6 (ZAM round 4 s1): per GB, temperature-flat floor
+# 0.31 mW; refresh 0.46 mW at 25 C, 0.92 at 45 C, 9.7 at 85 C (datasheet maximum). 40 C by doubling every 20 C.
+# Commodity partial-array self-refresh (PASR) keeps refresh on the idle footprint only (8 GB, A); floor on every die.
+LP_FLOOR = 0.31
+def lp_refresh(T):
+    return 9.7 if T >= 85 else 0.46*2**((T-25)/20)
+def lpddr_mW(GB, T, footprint=8.0, pasr=True):
+    return GB*LP_FLOOR + (min(footprint, GB) if pasr else GB)*lp_refresh(T)
+LPDDR = {"Atom 500 (A9)": (24, "package"), "Atom Ultra 500 (P9 DX)": (28, "package"), "Core i500 (I9)": (32, "board")}
+print("\nRound 3k, V1 audit: memory line (mW) 40 C PASR / 85 C PASR / 40 C full array, and chip+memory deep idle 40 / 85 C")
+for n, (GB, where) in LPDDR.items():
+    m40, m85, full = lpddr_mW(GB, 40), lpddr_mW(GB, 85), lpddr_mW(GB, 40, pasr=False)
+    c40, c85 = DEEP_M1[n]
+    print(f"   {n:26s} {GB} GB {where:7s} mem {m40:5.1f} / {m85:5.1f} / {full:5.1f} | chip {c40:4.1f}/{c85:4.1f} -> {c40+m40:5.1f} / {c85+m85:5.1f}")
+# Like-for-like (coordinator, PR 723 audit): book the DRAM line on both sides. Chip without memory + memory line.
+print("\nRound 3k like-for-like deep idle (mW): chip w/o memory | memory (where) | total, at 40 C and 85 C")
+LFL = {}
+for n, f in fam.items():
+    row = []
+    for T in (40, 85):
+        tot = DEEP_M1[n][0 if T < 85 else 1]; z = zam_m1(n, f, T) if f["zs"][0] else 0.0
+        if n in LPDDR: m = lpddr_mW(LPDDR[n][0], T); where = "LPDDR6X " + LPDDR[n][1]
+        else: m = z; where = "ZAM"
+        row.append((tot - z, m, tot - z + m, where))
+    LFL[n] = row
+    (a, b, c, w), (d, e, g, _) = row
+    print(f"   {n:26s} 40C {a:5.1f} + {b:5.1f} = {c:5.1f} | 85C {d:5.1f} + {e:5.1f} = {g:5.1f}  [{w}]")

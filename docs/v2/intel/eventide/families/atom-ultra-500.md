@@ -15,7 +15,7 @@ From `scripts/generate-eventide-family-pages.js` (AtomUltra500).
 V1 hub, verbatim: "P7: 7-core foldable config (2 UHE + 5 LPE)" and "HF Foldable — 9-core 3+6 (Atom Ultra 9 only)".
 
 V1 conflicts:
-- P7 is 7 cores in V1 text. The SKU model builds P7 as 2 UHE + 8 LPE = 10 cores.
+- P7 is 7 cores in V1 hub text. Every V1 P7 SKU page lists 2 UHE + 8 LPE = 10 cores; the working default follows the SKU pages (round 3k).
 - The HF foldable is 9 cores in V1 text (3+6). The model's P9-599HF has 9 cores.
 - "2× UHE" in the family feature line; the model's P9 has 4 UHE.
 
@@ -28,7 +28,7 @@ V1 conflicts:
 - Power: fully dynamic; idles below 1 W (Francis, Dec 16).
 - Reliability and temperature: 30-year life, Tj ≤ 105 °C self-heating, −55 to 125 °C external.
 - Dual Killer S1 (DX): V1 figure, 8 bands, unchanged in this round.
-- ZAM: depends on the Atom ZAM conflict (see Atom 500).
+- Memory (V1 fact): LPDDR6X on-package, soldered, 12–56 GB. No ZAM, no Kache Kore. Self-refresh counts in idle (IDLE-LEDGER round 3k).
 
 ## Figures that roll up
 
@@ -39,7 +39,6 @@ V1 conflicts:
 ## Open for Francis
 
 - P7 and HF core counts: V1 text or the SKU model.
-- ZAM on Atom Ultra (same question as Atom 500).
 - Director core count for this family.
 
 ## Round 2: figures from the tile V2 rounds (PROPOSED)

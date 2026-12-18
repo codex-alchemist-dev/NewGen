@@ -1,6 +1,6 @@
 # Eventide families: idle ledger and the ≤0.1 W stretch (round 3, PROPOSED)
 
-Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here. Round 3h (Dec 18) adds the deep-idle column: Killer round 4, PSM round 4 and Klangkerne K23 bring every family under 20 mW at 40 °C. Round 3i (Dec 18) brings hot Xeon idle under 20 mW without the M1 cell (Cold Park). Round 3j (Dec 18) folds in ZAM M1, which **Francis adopted**: every family idles at 4.6–13.0 mW at 40 °C and 4.7–13.8 mW at 85 °C.
+Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here. Round 3h (Dec 18) adds the deep-idle column: Killer round 4, PSM round 4 and Klangkerne K23 bring every family under 20 mW at 40 °C. Round 3i (Dec 18) brings hot Xeon idle under 20 mW without the M1 cell (Cold Park). Round 3j (Dec 18) folds in ZAM M1, which **Francis adopted**: every family idles at 4.6–13.0 mW at 40 °C and 4.7–13.8 mW at 85 °C. **Round 3k (Dec 18) supersedes that range:** a V1 SKU-page audit found Atom's on-package LPDDR6X and Core i500's DRAM left out; with the DRAM line booked on every family, deep idle is 6.2–20.7 mW at 40 °C.
 
 ## How to read the tags
 
@@ -43,7 +43,7 @@ Idle means a static desktop with the Display at 0 Hz, no 3D work, no camera, and
 | **Kache hot tier** (SRAM on 04A) | Left at the 0.45 V park rail: 8.8 mW (12 GB) and 12 mW (16 GB) at 40 °C; 357 / 476 mW at 85 °C. HWTD ladder step 1 (option A, 0.30 V + back gate): 0.22 / 0.29 mW at 40 °C, 13 / 18 mW at 85 °C. Step 2 (A + B, 64 MB kept): 0.01 mW at 40 °C, 0.34 / 0.38 mW at 85 °C | Step 1 exit under 1 µs; a moved line costs IGZO latency (about 10–14 ns) once | `Kache RETENTION r2 · C` (ladder accepted by the coordinator; figures proposed, 04A-cell rate, replaces the Druid-rate line) |
 | **Kache IGZO tiers** (06E 2T0C gain cell) | Refresh hold about 0.08 nW/MB at 25 °C and about 8 nW/MB at 85 °C. Microwatts even at 16 GB | Tier access about 10–14 ns | retention >10³ s `Kache README · F` (node decision); refresh energy 10 fJ/bit and 10 s at 85 °C `this doc · A` (retention above 85 °C is an open gate) |
 | **ZAM** (Z6 retention bins + Z7 used-page refresh + periphery floor) | Base floor (5 mW/stack): Core 500 C3 / C9 10.6 mW; Core Ultra U3 11.3, U7 21.3, U9 31.3 mW; Xeon X7 35.0, X9 45.0 mW at ≤45 °C. At 85 °C: 11.3 / 12.5 / 22.5 / 32.5 / 40.1 / 50.1 mW. Rated floor (2.5 mW/stack): 5.6 / 6.3 / 11.3 / 16.3 / 20.0 / 25.0 mW. Stretch floor (0.81 mW/stack): 2.2 / 2.9 / 4.5 / 6.1 / 9.9 / 11.5 mW | External path wake ≤1.5 µs | `ZAM r3 §1.6 · C` (round 3 accepted by the coordinator); floors `ZAM r4 §4 · U`. **Round 6 (≤45 °C, corrected refresh basis, 24 h patrol scrub):** base floor C 9.9, U3 10.0, U7 19.8, U9 29.6, X7 30.1, X9 39.9 mW; stretch C 1.7, U3 1.8, U7 3.4, U9 5.0, X7 5.6, X9 7.3 mW `ZAM r6 · U`. **Round 7 (85 °C, hot scrub included):** base C 11.8, U3 13.7, U7 23.5, U9 33.4, X7 45.1, X9 55.1 mW; rated 7.0 / 8.9 / 13.9 / 19.0 / 30.7 / 35.9 mW; stretch 3.6 / 5.5 / 7.2 / 8.8 / 20.5 / 22.3 mW `ZAM r7 §3.2 · U`. These assume 06E-M keeps its 10× retention margin at 85 °C (DEC16 §5, pending). Without it, stretch is 21–162 mW. 85 °C is the worst-case line; ≤45 °C is typical. |
-| Core i500 DDR6, Atom and Atom Ultra LPDDR6X | Self-refresh is device-side, on the board. It is not chip idle. | Controller wake ≤1.5 µs (ZAM P1 external path) | `ZAM r2 P1 · U` |
+| Core i500 DDR6 / LPDDR6X (off-package), Atom and Atom Ultra LPDDR6X (**on-package**, V1) | ~~Self-refresh is device-side, on the board. It is not chip idle.~~ **Wrong for Atom, and not like for like anywhere: corrected in round 3k.** V1 solders Atom's LPDDR6X on the package, and every family now books its DRAM line | Controller wake ≤1.5 µs (ZAM P1 external path) | `ZAM r2 P1 · U`; V1 SKU pages |
 
 ### Ledger totals with today's tile figures
 
@@ -134,6 +134,49 @@ The review asked for idle under 20 mW with the radios and security still on. Thr
 - **At 85 °C, X7 and X9 do not make 20 mW** (26.5 and 29.2 mW). What is left is ZAM refresh in a hot room: 20.5 and 22.3 mW, which holds only if 06E-M keeps its 10× margin. ZAM round 8's M1 (an IGZO access cell, OCTRAM-style) brings both to about 11–14 mW. **Francis adopted M1 (Dec 18): see round 3j.**
 - X9 at 40 °C, itemised: ZAM 7.3, cut tiles 2.6, Killer 1.5, I/O 1.0, PSM 0.5, 2D Kanvas retained 0.26, HWTD root 0.23, Klangkerne 0.2, GNA 0.1, LPNPU Sentinel 0.02, Kache 0.01, Display 0.01. ZAM is now half of it.
 - **Figures to reconcile.** The stretch table above (19–43 mW) is the round 3g basis and is kept for history. Deep idle is the current hub figure. Pitch 4 in new-pages ("Chip side, static page", X9 about 12–46 mW) sums four blocks only: display path, 2D Kanvas, ZAM on its rated or stretch floor, and HWTD. That is why it reads close to, but not equal to, the full ledger. It now points here.
+
+### Round 3k: V1 SKU-page audit, DRAM booked on every family (Dec 18)
+
+Francis rejected the earlier pitches because several assumed Atom parts use ZAM. This round re-checks every family assumption against all 96 V1 SKU pages (`Intel/Eventide/SKU/*`).
+
+**V1 facts, from the SKU pages:**
+
+| Family | Memory | Kache Kore | NPUs | LP Island |
+|---|---|---|---|---|
+| Atom 500 (A3–A9) | "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line", 8–48 GB | none | LPNPU 88 | yes |
+| Atom Ultra 500 (P3–P9) | same, 12–56 GB | none | LPNPU 88 | yes |
+| Core 500 (C3–C9) | ZAM 32–72 GB | 0.5–3 GB (V1; Francis 2–12) | HNPU 16–36, LPNPU 88 | yes |
+| Core i500 (I3–I9) | "DDR6 / LPDDR6X (conventional, off-package) — no ZAM on this line", up to 256 GB | 1–4 GB (V1; Francis 4–12) | **none** ("Integrated NPU: None"); GNA only | **no** (Compute Tile only) |
+| Core Ultra 500 (U3–U9) | ZAM 64–512 GB | 2–4 GB (V1; Francis 8–12) | HNPU 65–192, **LPNPU 20 / 24 / 28 / 32** | yes |
+| Core Xeon 500 (X7, X9) | ZAM 1–2 TB | 3–4 GB (V1; Francis 12 / 16) | HNPU 224 / 256, LPNPU 88 | yes |
+
+**What was wrong here:**
+- Rounds 3–3j left Atom's LPDDR6X out of idle as "on the board". V1 puts it on the package.
+- Core i500's DRAM was left out too, while ZAM was counted on the other families. So the 4.6 mW Atom and i500 figures were not like for like.
+- ZAM sets the memory line only on the ZAM families (Core 500, Core Ultra, Xeon), not on every family.
+- The ledger's `lpnpu` flags were already right (i500 none). The ZAM and Kache flags were already zero on Atom and Atom Ultra.
+
+**Memory line for LPDDR6X.** Anchor: Micron LPDDR5 self-refresh, IDD6 (ZAM round 4 §1). Per GB: 0.31 mW flat floor on every die. Refresh is 0.46 mW at 25 °C, 0.92 at 45 °C, and 9.7 at 85 °C (the datasheet maximum). Commodity partial-array self-refresh keeps refresh on the 8 GB idle footprint only (`A`). Sizes are the smallest top-part configuration: A9 24 GB and P9 DX 28 GB (V1), and an i500 laptop with 32 GB of LPDDR6X (`A`; V1 allows DDR6 or LPDDR6X). A desktop i500 on DDR6 DIMMs is wall-powered and not modelled.
+
+**Like for like, deep idle with the DRAM line booked:**
+
+| Family (top part) | Chip without memory, 40 °C | Memory, 40 °C | **Total, 40 °C** | **Total, 85 °C** | Memory type |
+|---|---|---|---|---|---|
+| Core 500 (C9) | 4.6 | 1.6 | **6.2 mW** | **6.6 mW** | ZAM, on package |
+| Core i500 (I9) | 4.6 | 16.1 | **20.7 mW** | **92.5 mW** | LPDDR6X, board (laptop) |
+| Core Ultra 500 (U7) | 5.2 | 3.3 | **8.5 mW** | **8.9 mW** | ZAM |
+| Core Ultra 500 (U9) | 5.2 | 4.9 | **10.1 mW** | **10.6 mW** | ZAM |
+| Core Xeon 500 (X7) | 5.6 | 4.9 | **10.5 mW** | **11.0 mW** | ZAM |
+| Core Xeon 500 (X9) | 6.4 | 6.6 | **13.0 mW** | **13.8 mW** | ZAM |
+| Atom 500 (A9) | 4.6 | 13.6 | **18.3 mW** | **89.7 mW** | LPDDR6X, on package |
+| Atom Ultra 500 (P9 DX) | 4.8 | 14.9 | **19.7 mW** | **91.2 mW** | LPDDR6X, on package |
+
+`[this doc · A; idle_ledger.py round 3k]`. Without partial-array self-refresh (whole array refreshed), the LPDDR6X lines at 40 °C are 26.0 / 30.3 / 34.7 mW.
+
+**Read:**
+- **With the DRAM line booked, every family idles at 6.2–20.7 mW at 40 °C.** The ZAM families are lowest, because ZAM's IGZO cell (M1) turns refresh into a guard band. Commodity LPDDR6X refresh grows steeply with heat, so Atom, Atom Ultra and i500 reach about 90 mW at 85 °C. That is still far inside Francis's 1 W rule.
+- This is V1 memory, unchanged. No V2 memory change is proposed for Atom or i500 in this round.
+- **Core i500 has no LP Island (V1), so the always-on functions need a home.** Working default (proposed, DEFAULTS row 17): the GNA tile on 14A-E hosts the sensor hub and the SONAR check, with the Killer DSP pre-filter in front; HWTD's root director stays where it is. The chip-side figure above already counts GNA, Killer, PSM and HWTD, and no LP Island.
 
 ### Round 3j: ZAM M1 adopted (Francis, Dec 18)
 

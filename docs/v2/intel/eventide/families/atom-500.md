@@ -13,7 +13,7 @@ From `scripts/generate-eventide-family-pages.js` (Atom500).
 - Use: "Everyday mainstream phones — extreme battery life, from the LPE-only budget floor up to A9."
 
 V1 conflicts:
-- "no ZAM": the V1 Atom SKU pages say "on-package Z-Angle Memory loses its usual advantage", and the SKU model sets ZAM on A-line tiers (8–16 GB).
+- ~~"no ZAM" conflict~~ **Withdrawn (round 3k audit, Dec 18): there is no conflict.** Every V1 Atom SKU page lists "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line", 8–48 GB. The 8–16 GB figure read earlier as ZAM was the LPDDR6X capacity.
 - "6-8× Darkmont": the SKU model has 6, 6, 6 and 5 LPE cores across A3 to A9. "0-2× UHE": A9 has 3 UHE in the model.
 
 ## V2 technologies that apply
@@ -24,7 +24,7 @@ V1 conflicts:
 - Director core: one on Atom (Francis).
 - Power: fully dynamic; idles below 1 W (Francis, Dec 16). The V1 0.05 W idle floor is a V1 figure and stays.
 - Reliability and temperature: 30-year life, Tj ≤ 105 °C self-heating, −55 to 125 °C external.
-- ZAM: depends on the conflict above. If ZAM is present, 06E-M long-retention cells apply.
+- Memory (V1 fact): LPDDR6X on-package, soldered, LPDDR6X-9800, dual channel, in-band ECC. No ZAM, no Kache Kore. Its self-refresh is on the package and counts in idle (IDLE-LEDGER round 3k).
 
 ## Figures that roll up
 
@@ -34,7 +34,6 @@ V1 conflicts:
 
 ## Open for Francis
 
-- ZAM present or absent on Atom (blocks every Atom memory line).
 - Family core counts (6–8 LPE, 0–2 UHE in V1 text vs model).
 - LP Island L3 in V2.
 

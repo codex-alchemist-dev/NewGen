@@ -19,6 +19,6 @@ Status: PROPOSED. The coordinator asked for the best default on every open quest
 | 13 | Family names | **V1 names kept** | Coordinator ruling, Dec 17 | Core U500 / Core X500 |
 | 14 | ZAM floor in the hub | **Stretch floor 0.81 mW per stack**; the rated 2.5 mW is shown as the conservative line | Matches ZAM's proposed figure | rated floor |
 | 15 | MFX M2 (lower 8K120 peak) | **Not taken. V1's 1.0 W peak is kept**; ledgers use M1 | M2 changes a V1 page figure | M2 (video chip 143 → about 95 mW) |
-| 16 | ZAM M1 (IGZO access cell) | **Not taken.** The 85 °C line stays conditional on 06E-M's margin | It changes the 06E-M cell, which is close to a node decision | M1 (X9 at 85 °C: 29 → 14 mW) |
+| 16 | ZAM M1 (IGZO access cell) | **DECIDED by Francis (Dec 18): adopted.** No longer a default | — | — |
 
-Node items are not defaulted. Items 15 and 16 change a V1 figure or a cell, so the default leaves them as they are.
+Node items are not defaulted. Item 15 changes a V1 figure, so the default leaves it as it is. Item 16 (ZAM M1) was decided by Francis on Dec 18 and has left the morning list; every hub and family idle figure now uses it (IDLE-LEDGER round 3j).

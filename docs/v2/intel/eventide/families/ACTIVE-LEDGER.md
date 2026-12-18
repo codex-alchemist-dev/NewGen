@@ -1,6 +1,6 @@
 # Eventide families: active-use ledger, browse / video / call (round 4, PROPOSED)
 
-Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases; round 4g uses Media round 8's call path and a sourced camera module (PR 673); round 4f folds in Media round 5 (PR 639: MFX M1/M2/M4, BionzXR B1+B2), adds the missing reference-read line, and uses Display round 10's 4K video panel figure (PR 650). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here. Round 4h (Dec 18) rebases on the round 3h deep idle and itemises the whole laptop (section 2c).
+Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases; round 4g uses Media round 8's call path and a sourced camera module (PR 673); round 4f folds in Media round 5 (PR 639: MFX M1/M2/M4, BionzXR B1+B2), adds the missing reference-read line, and uses Display round 10's 4K video panel figure (PR 650). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here. Round 4h (Dec 18) rebases on the round 3h deep idle and itemises the whole laptop (section 2c). Round 4i (Dec 18) ties each panel line to its Display V2 row and refresh on demand (section 2d). Round 4j (Dec 18) folds in ZAM M1, adopted by Francis (section 2e).
 
 **Headline under test (Francis):** "even the strongest laptops get phone battery life when browsing, watching video or in meetings." HWTD runs the dynamic 0.5–15 W curve, heavily biased to 0.5 W. Nothing here is "envelope gated": HWTD picks every state.
 
@@ -241,6 +241,49 @@ The review asked what the headline hours mean in watts. Round 4h also moves the 
   - the board lines at 37 mW (`A`);
   - the batteries (`A`).
 - **The whole laptop draws 0.52–0.80 W.** That is a phone's average system power (~0.53 W, section 2) on a 14" laptop browsing, and about 1.5× it on a 16" laptop in a call.
+
+## 2d. Panel lines tied to Display V2 (round 4i)
+
+The review asked which panel figure the hours use, and how it ties to refresh on demand. Every panel line now names its row in the Display tile's own table: README round 10, routes, PR 650 `[U]`.
+- **Which row.** Each use takes a 4K panel row:
+  - Browse and call use "4K, office, light documents, 200 nits": 0.47 W on 16", 0.37 W on 14".
+  - Video uses "4K, full-screen video, 24 fps, 300 nits": 0.40 W on 16", 0.32 W on 14".
+- **Refresh on demand.** Each Display row carries its own refresh assumption: about 3 full frames a second for office (P1, refresh on demand), and 24 fps for video. A full 4K SDR frame costs 373 µJ (15 pJ × 3 writes). Here that refresh part is swapped for each use's own damage rate. Light and the 0.05 W electronics stay as Display gives them.
+
+| Use | Display row | Refresh in the row | This use's refresh | **Panel, 16"** | Panel, 14" |
+|---|---|---|---|---|---|
+| Browse, 4K at 120 Hz, 8% damage | office, 200 nits | 1.1 mW | 3.6 mW (9.6 frames/s) | **472 mW** | 372 mW |
+| 4K60 video | video 24 fps, 300 nits | 9.0 mW | 22.4 mW (60 fps, full screen: an upper bound for a window) | **413 mW** | 333 mW |
+| Video call | office, 200 nits | 1.1 mW | 2.8 mW (30 fps on a quarter of the screen) | **472 mW** | 372 mW |
+
+- **The panel is light.** Refresh is 1–5% of it, because refresh on demand writes only what changes. A still page at 0 Hz drops refresh to the Display tile's ≈41 µW hold, but the 0.47 W of light stays. 0 Hz removes refresh, not light (Display round 10).
+
+**Hours, round 4i (replaces 2c's hours; chip lines unchanged):**
+
+| Use | 16", 70 Wh | 14", 70 Wh | 16", 99 Wh | **14", 99 Wh** |
+|---|---|---|---|---|
+| Browse | 111 h | 135 h | 157 h | **191 h** |
+| 4K video, Kache ring | 106 h | 123 h | 150 h | **174 h** |
+| Video call | 87 h | 101 h | 123 h | **143 h** |
+
+**Brightness decides it** (Display D44, 16" office documents, routes; light plus 0.05 W electronics). Browsing on 16"/70 Wh gives:
+- 100 nits: **178 h**
+- 200 nits: **112 h**
+- 350 nits: **71 h**
+
+The headline assumes 200 nits for office work and 300 nits for video (Display's rows).
+
+## 2e. ZAM M1 adopted (round 4j)
+
+Francis adopted ZAM M1 (the IGZO access cell). In active use it changes only the always-on base: ZAM idle on U7 goes from 3.4 to 3.3 mW, so the base goes from 8.6 to 8.5 mW (IDLE-LEDGER round 3j). M1 leaves ZAM's timings and access energy as they were (ZAM round 8 §4), so the page and frame traffic lines stay.
+
+| Use (U7) | Chip | 16" / 70 Wh | 14" / 70 Wh | 16" / 99 Wh | 14" / 99 Wh |
+|---|---|---|---|---|---|
+| Browse | 57.1 mW | 111 h | 135 h | 157 h | 191 h |
+| 4K video, Kache ring | 142.9 mW | 106 h | 123 h | 150 h | 174 h |
+| Video call | 130.6 mW | 87 h | 101 h | 123 h | 143 h |
+
+`[this doc · A; active_ledger.py round 4j]`. The hours are those of round 4i to the hour; each gains under 0.1 h. The battery story is set by the panel, not by ZAM. M1's gain is in hot idle: a laptop left asleep in a hot car or bag.
 
 ## 3. Open
 

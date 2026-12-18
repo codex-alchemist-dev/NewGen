@@ -78,7 +78,7 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
 - [Atom Ultra 500](families/atom-ultra-500.md)
 - [Round 2 roll-up across families](families/ROUND-2-ROLLUP.md)
 - [Round 3 idle ledger and ≤0.1 W stretch](families/IDLE-LEDGER.md)
-- [Active-use ledger (rounds 4–4h): browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md). On Display's own panel figures, a 16" U7 laptop on 70 Wh gets about 112 h browsing, 109 h 4K video and 88 h of video calls with no V1 change (14"/99 Wh: 190 / 178 / 142 h; batteries assumed). The whole laptop draws 0.52–0.80 W, and the panel is 54–75% of it (round 4h, itemised), against about 38 h of video on a flagship phone.
+- [Active-use ledger (rounds 4–4i): browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md). On Display V2's round 10 panel rows with refresh on demand (office rows at about 3 frames/s, video at 24 fps, 200 nits), a 16" U7 laptop on 70 Wh gets about 111 h browsing, 106 h 4K video and 87 h of video calls with no V1 change (14"/99 Wh: 191 / 174 / 143 h; batteries assumed; round 4i). The whole laptop draws 0.52–0.80 W, and the panel is 54–75% of it, so brightness sets the hours: browse on 16"/70 Wh is 178 h at 100 nits and 71 h at 350 nits. That compares with about 38 h of video on a flagship phone.
 
 ## Round 2: hub-level figures from the tile V2 rounds (PROPOSED)
 
@@ -89,7 +89,7 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
   - MFX: AV1 8K120 decode at 1.0 W (V1). 4K60 decode at about 93 mW with no V1 change (Media round 5, M1).
   - LPNPU: listening and presence on an always-on Sentinel core at about 22 µW (V1: "<0.3W Idle" for the tile).
   - SoRT: about 85× V1's acoustic rays at V1's power.
-- **Idle ([IDLE-LEDGER.md](families/IDLE-LEDGER.md), round 3h deep idle):** with Display at 0 Hz and every V1 always-on feature kept (Wi-Fi connected, Bluetooth, SONAR, wake on voice, CSME reachable), every family idles at **4.6–13.7 mW at 40 °C** (Atom 500 and Core i500 to X9), radios and security included. At 85 °C X7 and X9 reach 27–29 mW because of hot ZAM refresh; ZAM M1 (Francis option) brings them to 11–14 mW. Today's tile figures, before the pushes, gave 63–184 mW. `[this doc · A, built from tagged tile figures]`
+- **Idle ([IDLE-LEDGER.md](families/IDLE-LEDGER.md), rounds 3h–3j deep idle):** with Display at 0 Hz and every V1 always-on feature kept (Wi-Fi connected, Bluetooth, SONAR, wake on voice, CSME reachable), every family idles at **4.6–13.3 mW at 40 °C and 4.7–13.8 mW at 85 °C** (Atom 500 and Core i500 to X9), radios and security included. The hot figure uses ZAM's IGZO access cell (M1, adopted by Francis Dec 18), which turns ZAM refresh into a guard band so idle hardly moves with temperature. Today's tile figures, before the pushes, gave 63–184 mW. `[this doc · A, built from tagged tile figures]`
 - **AI on the package:** HNPU 256 TOPS INT2 (about 512 with 2:4 sparsity), LPNPU 88, GNA 0.5. Elementalist E1080 ×4 adds 306 PF FP4 dense / 593 PF sparse.
 - **Graphics (Elementalist hero line, approved Dec 17):** "One GPU, from the thinnest laptop to the most powerful workstation Intel has ever built." X9: about 30× RTX 5090 raster typical, about 45× compute-bound, about 40× ray tracing.
 - **Memory:** X9 ZAM 2 TB in 8 stacks at about 42 TB/s, against V1's "5–6 TB/s" and "Up to 2 TB" (2 TB unchanged).

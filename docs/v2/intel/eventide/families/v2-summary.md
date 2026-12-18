@@ -14,28 +14,28 @@ Scope: the Intel/Eventide hub and the six families (Atom 500, Atom Ultra 500, Co
 | L3 | "12 MB / tile · 48 MB total" vs hub "96MB" | 24 MB per Compute Tile, X9 96 MB (**Francis**) | eventide.md |
 | Director cores | — | Atom 1, X9 about 8 (**Francis**); others open | families.md |
 | Core Ultra GPU | "Up to ×1 Arc® Elementalist E1080 (X-suffix only)" | an Elementalist on every part (E310 to E1080), Druid on HK/HX only (**Francis direction**) | core-ultra-500.md |
-| Chip idle | "<1 W" rule (Francis) | **deep idle 4.6–13.7 mW at 40 °C** on every family, radios and security included (before the tile pushes: 63–184 mW) | IDLE-LEDGER.md round 3h |
-| Chip idle at 85 °C | — | under 15 mW on every family except X7 / X9 (27 / 29 mW, hot ZAM refresh; 11 / 14 mW with ZAM M1) | IDLE-LEDGER.md round 3h |
+| Chip idle | "<1 W" rule (Francis) | **deep idle 4.6–13.3 mW at 40 °C** on every family, radios and security included (before the tile pushes: 63–184 mW) | IDLE-LEDGER.md rounds 3h, 3j |
+| Chip idle at 85 °C | — | **4.7–13.8 mW on every family**, with ZAM M1 (IGZO access cell, **adopted by Francis Dec 18**). Before M1: X7 / X9 27 / 29 mW (hot ZAM refresh); Cold Park (round 3i, 17 / 20 mW) is kept only as a fallback | IDLE-LEDGER.md rounds 3h–3j |
 | Desktop, 2D Kanvas vs Druid cut per frame | — | 8 h day 4K 0.10 vs 0.43 Wh (4.5×), 16K 1.12 vs 7.69 Wh (6.9×); page load 10.7 vs 29.1 mJ | ROUND-2-ROLLUP.md |
 | Chip power, browse / 4K video / call (U7) | LPE "sustained operational envelope" covers all three | **57 / 143 / 131 mW** with no V1 change (video with the Kache ring and Media's M1+M4; call with Media round 8's 19.8 mW call path). With the Francis option M2: video 114 mW | ACTIVE-LEDGER.md |
-| Battery life, 16" on 70 Wh | — | **112 h browse, 109 h 4K video, 88 h call** (no V1 change; whole laptop 0.63–0.80 W) | ACTIVE-LEDGER.md |
-| Battery life, 14" on 99 Wh | — | **190 h browse, 178 h 4K video, 142 h call** (whole laptop 0.52–0.70 W) | ACTIVE-LEDGER.md |
+| Battery life, 16" on 70 Wh | — | **111 h browse, 106 h 4K video, 87 h call** (no V1 change; panel = Display round 10 rows, refresh on demand, 200 nits; whole laptop 0.63–0.80 W) | ACTIVE-LEDGER.md round 4i |
+| Battery life, 14" on 99 Wh | — | **191 h browse, 174 h 4K video, 143 h call** (whole laptop 0.52–0.70 W) | ACTIVE-LEDGER.md round 4i |
 | "Phone battery life" headline | Francis headline | holds at 2.3–5.0× a flagship phone's ~38 h of video | ACTIVE-LEDGER.md |
 
 ## 2. Idle ledger, per family
 
 Display at 0 Hz, every V1 always-on feature kept (CSME active, Wake on Wi-Fi, SONAR, wake-on-voice, presence). Druid off (Francis ruling).
 
-| Family (top part) | Today, 40 °C | Stretch, 40 °C | **Deep, 40 °C** | Deep, 85 °C |
-|---|---|---|---|---|
-| Core 500 (C9) | 112 mW | 24 mW | **6.3 mW** | 8.6 mW |
-| Core i500 (I9) | 102 mW | 19 mW | **4.6 mW** | 5.0 mW |
-| Core Ultra 500 (U7) | 124 mW | 26 mW | **8.6 mW** | 12.8 mW |
-| Core Ultra 500 (U9) | 134 mW | 28 mW | **10.2 mW** | 14.4 mW |
-| Core Xeon 500 (X7) | 137 mW | 29 mW | **11.2 mW** | 26.5 mW |
-| Core Xeon 500 (X9) | 184 mW | 43 mW | **13.7 mW** | 29.2 mW |
-| Atom 500 (A9) | 63 mW | 22 mW | **4.6 mW** | 4.7 mW |
-| Atom Ultra 500 (P9 DX) | 94 mW | 34 mW | **4.8 mW** | 4.9 mW |
+| Family (top part) | Today, 40 °C | Stretch, 40 °C | **Deep, 40 °C (M1)** | Deep, 85 °C (M1) | Deep, 85 °C before M1 |
+|---|---|---|---|---|---|
+| Core 500 (C9) | 112 mW | 24 mW | **6.2 mW** | 6.6 mW | 8.6 mW |
+| Core i500 (I9) | 102 mW | 19 mW | **4.6 mW** | 5.0 mW | 5.0 mW |
+| Core Ultra 500 (U7) | 124 mW | 26 mW | **8.5 mW** | 8.9 mW | 12.8 mW |
+| Core Ultra 500 (U9) | 134 mW | 28 mW | **10.2 mW** | 10.6 mW | 14.4 mW |
+| Core Xeon 500 (X7) | 137 mW | 29 mW | **10.6 mW** | 11.0 mW | 26.5 mW |
+| Core Xeon 500 (X9) | 184 mW | 43 mW | **13.3 mW** | 13.8 mW | 29.2 mW |
+| Atom 500 (A9) | 63 mW | 22 mW | **4.6 mW** | 4.7 mW | 4.7 mW |
+| Atom Ultra 500 (P9 DX) | 94 mW | 34 mW | **4.8 mW** | 4.9 mW | 4.9 mW |
 
 What the stretch shrinks:
 - Unplugged TB6 ports are cut: 40 → 1 mW.
@@ -53,17 +53,19 @@ Deep idle (round 3h) then takes the radio and security floors from their own til
 - PSM ≤0.5 mW (PSM r4).
 - Klangkerne ≈0.2 mW (K23).
 
+Round 3j folds in ZAM M1 (Francis adopted it Dec 18): refresh shrinks to a guard band, so ZAM idle is floor plus scrub and nearly flat with temperature.
+
 The 43 mW X9 figure seen elsewhere is the round 3g stretch; the new-pages "static page" sum (X9 12–46 mW) adds up four blocks only. Deep idle is the current figure.
 
-## 3. Active use, U7 laptop (round 4h, no V1 change)
+## 3. Active use, U7 laptop (rounds 4h–4i, no V1 change)
 
 | Use | Chip | Whole laptop, 16" 70 Wh | Biggest chip lines |
 |---|---|---|---|
-| Browse, 4K at 120 Hz | 57 mW | 627 mW → 112 h | Arctic Wolf 22.5, ZAM 9.6, 2D Kanvas 8.3, base 7.1, Display 5, Wi-Fi 4.7 |
-| 4K60 video, Kache ring | 143 mW | 644 mW → 109 h | MFX decode 93 (M1), Arctic Wolf 12, Display 10, base 7.1, 2D Kanvas 6.1, references 5.7 |
-| 1080p30 video call | 131 mW | 800 mW → 88 h | Arctic Wolf 60, call path 19.8, MFX 11.6, 2D Kanvas 10, Wi-Fi 8.4, Display 8 |
+| Browse, 4K at 120 Hz | 57 mW | 630 mW → 111 h | Arctic Wolf 22.5, ZAM 9.6, 2D Kanvas 8.3, base 7.1, Display 5, Wi-Fi 4.7 |
+| 4K60 video, Kache ring | 143 mW | 659 mW → 106 h | MFX decode 93 (M1), Arctic Wolf 12, Display 10, base 7.1, 2D Kanvas 6.1, references 5.7 |
+| 1080p30 video call | 131 mW | 802 mW → 87 h | Arctic Wolf 60, call path 19.8, MFX 11.6, 2D Kanvas 10, Wi-Fi 8.4, Display 8 |
 
-The panel takes 54–75% of the battery draw in every case; the chip takes 9–22%. Full itemisation: ACTIVE-LEDGER.md section 2c. No GPU runs in any of the three uses.
+The panel takes 54–75% of the battery draw in every case; the chip takes 9–22%. Full itemisation: ACTIVE-LEDGER.md section 2c. Round 4i (section 2d) ties the panel to Display V2's round 10 rows: browse and call use the 4K office row (0.47 W on 16", refresh on demand, 200 nits), video uses the 24 fps row (0.40 W, 300 nits), and each row's refresh part is swapped for the use's own frame rate (refresh is only 1–5% of the panel). Brightness is the big lever: browse on 16"/70 Wh is 178 h at 100 nits, 111 h at 200 nits and 71 h at 350 nits. No GPU runs in any of the three uses.
 
 ## 4. Files
 
@@ -96,12 +98,10 @@ A working default has been taken on every item: see [DEFAULTS.md](DEFAULTS.md). 
 | 12 | Family names | V1 names |
 | 13 | ZAM floor | stretch 0.81 mW/stack, rated 2.5 shown |
 | 14 | MFX M2 (V1 8K120 peak 1.0 → 0.48 W) | not taken |
-| 15 | ZAM M1 IGZO access cell (X9 85 °C idle 29 → 14 mW) | not taken |
 
 ## 6. Still to fold in
 
 - A measured CPU duty trace. None usable was found in public sources.
-- Panel power at higher brightness (Display D44: 0.74 W at 350 nits, 16" office documents).
 - Battery sizes per family.
 - Klangkerne, Killer wake energy and Trickle are now folded in (round 4h).
 

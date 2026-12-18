@@ -199,7 +199,7 @@ Refit cost (round 7–8): ≤0.56 ms per block for 12k mover triangles on one SB
 
 | ID | Proposal | Figure | Status |
 |---|---|---|---|
-| A1 | **Neighbourhood-Bounded Traversal**: child boxes outside the resident zone set are never opened; a ray leaving the set ends at the Horizon Tail portal. Same 15-zone set on every tier; N = 4 as a low-power HWTD option | Atom worst of five 68× → **135×** (N = 4: 243×) at 5 pJ/bit; LPDDR6X share 0.06–0.59% of fetches | proposed (default on Atom) |
+| A1 | **Neighbourhood-Bounded Traversal**: child boxes outside the resident zone set are never opened; a ray leaving the set ends at the Horizon Tail portal. Same 15-zone set on every tier; N = 4 only where the bake's far energy is under ~3% (round 11) | Atom worst of five 68× → **135×** (N = 4: 243×) at 5 pJ/bit; inside ISO 3382 JND at N = 15 with a baked Horizon Tail onset; LPDDR6X share 0.06–0.59% of fetches | proposed (default on Atom) |
 | A2 | S5 is Atom's store (no separate 1 MB store) | 4 MB beats 1 MB at every energy (round 9 §3) | proposed |
 | A3 | 4 rays in flight per lane (rev 3.2; was 2) | ≥99% lane utilisation at 200 ns loaded latency with bursts; ~6.9 KB per die | proposed |
 | A5 | Fit-to-S5 resident set: size the neighbourhood in bytes, not zones | 3× urban: 70× → 216× at 5 pJ/bit | proposed |

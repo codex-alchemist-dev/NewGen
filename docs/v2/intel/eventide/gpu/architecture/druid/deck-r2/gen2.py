@@ -44,11 +44,11 @@ S('lineup','light',f'''<h2>Lineup: four dies, cores in sets of four</h2>
 <p class="note">Default (proposed): generator names; D14 Stacked Islands needs core counts in multiples of 4. API: DirectX 13, Vulkan 1.4, OpenCL 3.1. Own Druid tile on 06E.</p>''','')
 
 # families
-famrows=[('Atom 500','D310–D390','LPDDR6X-9800 · 58.8 GB/s','none','no HNPU','≤ ~3 W'),('Atom Ultra 500','D330–D390','LPDDR6X-9800','none','no HNPU','≤ ~3 W'),('Core 500','D310–D390','ZAM · 4,125 GB/s','0.5–3 GB','low-power HNPU','to ~15 W pkg'),('Core i500','D310–D390 (not F)','DDR6-9000 · 216 GB/s','1–4 GB','no NPU','DDR6 cap'),('Core Ultra 500','D310–D390','ZAM + DDR6','2–4 GB','HNPU 256T','3–22 W'),('Core Xeon 500','D390','ZAM + DDR6','3–4 GB','HNPU 256T','3–22 W')]
+famrows=[('Atom 500','D310–D360','LPDDR6X · 58.8–62.4 GB/s','none','no HNPU','≤ ~3 W'),('Atom Ultra 500','D330–D390','LPDDR6X · 58.8–62.4 GB/s','none','no HNPU','≤ ~3 W'),('Core 500','D310–D390','ZAM · 4,125 GB/s','0.5–3 GB','low-power HNPU','to ~15 W pkg'),('Core i500','D310–D390 (not F)','DDR6 · 216–230 GB/s','1–4 GB','no NPU','DDR6 cap'),('Core Ultra 500','D310–D390','ZAM + DDR6','2–4 GB','HNPU 256T','3–22 W'),('Core Xeon 500','D390','ZAM + DDR6','3–4 GB','HNPU 256T','3–22 W')]
 ft=''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>' for a,b,c,d,e,f in famrows)
 S('families','light',f'''<h2>Six families, three memory systems</h2>
 <table class="spec"><tr><th>Family</th><th>Druid dies</th><th>Memory (V1)</th><th>Kache bLLC</th><th>NPU</th><th>Druid range</th></tr>{ft}</table>
-<p class="note">From the V1 SKU pages. Atom has no ZAM, no Kache Kore and no HNPU. Core i500 has no ZAM and no NPU. LPDDR6 channel 24 bit; DDR6 DIMM 96 bit.</p>''','round 18')
+<p class="note">Atom has no ZAM, no Kache Kore and no HNPU; Core i500 has no ZAM, no NPU and no LP Island. Atom 500 tops out at D360 (proposed) so Atom Ultra carries the bigger Druid class; at 3 W both give 22.7 fps, D360 renders in 18.5 ms vs 14.8 ms. Bandwidth spans DDR6-9000 to 9600 and LPDDR6X-9800 to 10400; LPDDR6 channel 24 bit, DDR6 DIMM 96 bit.</p>''','round 18, round 19')
 
 # 4 PPW waterfall
 steps=[('V1 D390 (+58%)',1.58),('D1 16 MB L2',1.08),('D4 binning',1.03),('D2 lane groups',1.01),('06E micro-voltage',1.12),('D14 Stacked Islands',1.086),('D10 wide and slow',1.855),('Leakage, +43% area',0.914),('RT compression in Kache',1.03),('D17 + D18',1.07)]
@@ -260,6 +260,7 @@ S('morning','accentbg',f'''<h2>Open decisions, with proposed defaults</h2>
 <li>Frame gen: on and latency-neutral (D26), off for latency-sensitive play</li>
 <li>i500: DDR6 traffic ≤ ~60% of the bus (22 W with Kache, else 15 W)</li>
 <li>Atom: D29 whole-L2 retention for ~0.5 s</li>
+<li>Atom 500 top die D360; D390 on Atom Ultra only</li>
 </ol>''','')
 
 # 17 must come true
@@ -268,7 +269,7 @@ S('mustcome','dark',f'''<h2>What must come true</h2>
 <div class="mini"><h3>06E near threshold</h3><p class="small dim">Alpha-power fit (Vt 0.12 V, α 1.3) holds at 0.20–0.26 V; SRAM assist cell works at 0.2 V.</p></div>
 <div class="mini"><h3>Stack balance</h3><p class="small dim">Wave dispatcher keeps the 4 layers balanced every clock, with a per-layer clamp.</p></div>
 <div class="mini"><h3>GPU Blink</h3><p class="small dim">NV flops on 06E hold ~2 Mbit of state plus the hot-set table.</p></div>
-<div class="mini"><h3>Memory by family</h3><p class="small dim">Kache holds 16 MB per cut; Atom gets ≥47 GB/s LPDDR6X; i500 Kache absorbs ≥50%.</p></div>
+<div class="mini"><h3>Memory by family</h3><p class="small dim">Kache holds 16 MB per cut; Atom gets ≥47 GB/s LPDDR6X (of 58.8–62.4); i500 Kache absorbs ≥50%.</p></div>
 <div class="mini"><h3>RTU4 per unit</h3><p class="small dim">0.6–1.0 of Ada’s RT per raster-equivalent unit.</p></div>
 <div class="mini"><h3>Fabric port</h3><p class="small dim">≥1 TB/s receive for the HNPU assist (Core, Core Ultra, Xeon; not Atom or i500).</p></div>
 </div>

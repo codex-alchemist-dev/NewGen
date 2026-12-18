@@ -42,6 +42,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round17/](round17/) | Round 17 script and results |
 | [round-18-family-audit.md](round-18-family-audit.md) | Family audit against the V1 SKU pages: Atom LPDDR6X (no ZAM, Kache or HNPU), i500 DDR6 (no NPU); corrected figures; D29 |
 | [round18/](round18/) | Round 18 script and results |
+| [round-19-family-pages.md](round-19-family-pages.md) | Family facts re-checked against the V1 family pages (family page wins over SKU pages): all confirmed except Atom Ultra's bigger Druid class, so Atom 500 tops out at D360 (proposed) |
 | [DRUID-V2-REPORT-R2.md](DRUID-V2-REPORT-R2.md) | **The current Druid V2 report** (after the family audit). Deck: https://claude.ai/artifact/1SGPEHrTosXqg4xceu4ZBF (source in deck-r2/) |
 | [DRUID-V2-REPORT.md](DRUID-V2-REPORT.md) | REJECTED pitch (Francis, Dec 18), kept for the record. Old deck (marked rejected): https://claude.ai/artifact/LWT65Z95iqUv1uD9tTqjTr |
 

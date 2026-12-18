@@ -1,5 +1,7 @@
 # Druid V2 round 18: family audit against the V1 SKU pages (Dec 18 2026, all proposed)
 
+> Re-checked in round 19 against the V1 family pages, which win over the SKU pages: all facts here hold except the Atom 500 top die (D360 proposed, D390 on Atom Ultra only) and memory speed (now a range, LPDDR6X-9800 to 10400, DDR6-9000 to 9600). See round-19-family-pages.md.
+
 **Why.** Francis rejected the earlier pitches (Dec 18) because some of them assumed that Atom SKUs use ZAM. They do not. This round checks every family assumption against the V1 SKU pages (`Intel/Eventide/SKU/skus.json` and the 107 SKU deep dives on main) and re-runs every figure that depends on memory. Script: `round18/round18.py`, output `round18/results.txt`.
 
 ## 1. What V1 says, family by family

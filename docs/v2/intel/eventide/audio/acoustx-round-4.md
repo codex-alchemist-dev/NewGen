@@ -1,5 +1,8 @@
 # AcoustX V2 round 4: so it will not be the last
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed, round 4 (Dec 17 2026).** Nothing here is Kept. Francis decides. V1's promise is the frame: "Intel's Sonoral™ is the first; the specification exists so it will not be the last." Round 4 is about what a second implementation needs. Rulings from round 3 are logged in [acoustx-round-3.md](acoustx-round-3.md).
 
 ## X21. One loader, many implementations

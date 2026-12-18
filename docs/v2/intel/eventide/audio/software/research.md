@@ -1,5 +1,8 @@
 # Research: real precedent for the software items
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 | Topic | Precedent | Used for | Source |
 |---|---|---|---|
 | Open-source game acoustics | Steam Audio, all SDK source under Apache 2.0 (Feb 2024) | Sonoral as open model; H4 | https://news.slashdot.org/story/24/02/20/2122208/valve-makes-all-steam-audio-sdk-source-code-available-under-apache-20-license · https://valvesoftware.github.io/steam-audio |

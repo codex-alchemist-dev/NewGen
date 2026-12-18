@@ -1,6 +1,8 @@
 # Display Tile V2: start here (summary for Francis)
 
-This page summarises `README.md` (rounds 1–13) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
+**The finished V2 report is a slide deck:** [Eventide Display Tile V2 report](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7). README §3m (round 14) has the review answers and the proposed defaults behind it.
+
+This page summarises `README.md` (rounds 1–14) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
 
 ## What V1 says (kept as is)
 - **Unified Display Engine on Intel 14A-E.** "One Controller. Six Displays. No Limits." No-MUX, so any GPU tile can drive any display.
@@ -8,7 +10,7 @@ This page summarises `README.md` (rounds 1–13) and `figures.py`. It was last r
 - **Refresh on Demand is already V1**, on the Thread Director page: "The display pipeline drops below the industry's 1Hz floor — to zero… A static page costs the display engine nothing at all." V2 supplies the mechanism and the figures. It does not claim the idea.
 
 ## The V2 headline, in figures
-- **Static screen.** The display tile is power-cut (0 W). The panel holds the image in-pixel for up to 1,000 s, and its refresh side costs about 41 µW. Light is separate and is the dominant cost (next point).
+- **Static screen.** The display tile is power-cut (0 W). The panel holds the image in-pixel for up to 1,000 s, and its refresh side costs about 53 µW (40 µW TCON + 13 µW keep-alive). Light is separate and is the dominant cost (next point).
 - **Laptop panel (16-inch XCD-LED), SDR basis (round 10).** With routes P1–P8:
   - Office: 0.36–0.49 W.
   - Full-screen video: 0.43 W (16K).

@@ -539,3 +539,52 @@ print("  HWTD rate pick to hold 3.0 W on noise content: %.0f Hz" % (HZ*(3.0-gate
 for fps in (240, 480, 720, 1200):
     print("  rendered %4d fps (held between frames, XS1): typical %.2f W, noise %.2f W" % (fps, p*fps/HZ+gate*fps/HZ, worst*fps/HZ+gate*fps/HZ))
 print("E' 8 in-panel column segments: line time %.0f ns, column C /8" % (1/HZ/H*1e9*8))
+
+# =====================================================================
+# REPORT (final consolidation): figures restated on current bases.
+# Width default 15360 x 9600 (C1 proposed default).
+# =====================================================================
+print("\n=== REPORT ===")
+W, H = 15360, 9600
+ka6 = W*H*6*15e-12/1000.0
+print("keep-alive at 1,000 s, 6 writes x 15 pJ: %.1f uW ; static refresh side = TCON Deep 40 uW + keep-alive = %.0f uW" % (ka6*1e6, 40+ka6*1e6))
+print("96-bit = 6 x 16-bit channels: %d bits ; panel-native 6 x 10 = %d bits" % (6*16, 6*10))
+print("16K@1200 at 15360: 96-bit %.2f Tbps, 60-bit %.2f Tbps ; PCIe 6.0 x48 3.072 Tbps -> ratio %.2f:1 / %.2f:1"
+      % (W*H*1200*96/1e12, W*H*1200*60/1e12, W*H*1200*96/3.072e12, W*H*1200*60/3.072e12))
+print("D17 margin at 15360: %.2fx" % (28.7e12/(W*H*1200*96)))
+vr = 2*7680*4320*1200
+print("C9 stereo 2x8K@1200: 96-bit %.2f, 60-bit %.2f Tbps -> on PCIe 6.0 x48 needs %.2f:1 (lossless-first)" % (vr*96/1e12, vr*60/1e12, vr*60/3.072e12))
+area = {"damage tracker + bitmap (D1/D18)": 0.12, "replay buffers, 5 x 4K external, with ECC (D12/D29)": 0.58,
+        "plane cores (D3)": 0.80, "zone hints (D19)": 0.05, "counters/hooks/genlock (D10/D21)": 0.02,
+        "telemetry sensors (D7/D20)": 0.02, "gamut fold LUTs (D32)": 0.23, "writeback DMA (D36)": 0.05,
+        "1D LUTs (D37)": 0.06, "gain/aging maps (D38)": 0.083, "twin timing PLL (D28)": 0.04,
+        "MIP scalers (D42)": 0.15, "DSC encoders, 5 external outputs (D39, estimate 0.03 each)": 0.15}
+tot = sum(area.values())
+for k, v in area.items(): print("  %-58s %.3f mm2" % (k, v))
+print("V2 additions total %.2f mm2 = %.1f%% of V1's 4.2 x 4.8 = %.1f mm2 box" % (tot, tot/20.16*100, 20.16))
+# --- Review challenges (REPORT) ----------------------------------------
+print("\n--- review challenges ---")
+L6 = 48*64e9
+for name, bits, ratio in (("96-bit raw", 96, 1), ("iDP-Pack 60-bit lossless", 60, 1), ("iDP-Pack + coding 3.46:1", 60, 3.46)):
+    fb = W*H*bits/ratio
+    print("game scanout 15360x9600 %-26s frame %.2f Gbit, scan %.3f ms, band slot %.2f us" % (name, fb/1e9, max(fb/L6, 1/1200)*1e3, max(fb/L6, 1/1200)/128*1e6))
+# keep-alive energy at 85 C, 180 s
+full6 = W*H*6*15e-12
+print("keep-alive full rewrite (6 writes, 15 pJ, random-data upper bound) %.1f mJ ; every 180 s = %.0f uW ; every 1,000 s = %.1f uW ; with coherence 0.2: %.0f uW at 180 s"
+      % (full6*1e3, full6/180*1e6, full6/1000*1e6, full6*0.2/180*1e6))
+print("keep-alive step: <= 0.5 LSB of 10-bit = %.3f%% of code range ; rewrite rate %.4f Hz" % (0.5/1023*100, 1/180))
+# 16K@120 game
+fps = 120
+drv_typ = W*H*3*fps*15e-12*0.2*0.5*0.7*0.7 + 0.24*fps/1200
+drv_noise = W*H*3*fps*15e-12*0.5*0.7 + 0.24*fps/1200
+comp = W*H*2*fps*5.6e-12
+for name, bits, ratio, pj in (("PCIe 6.0, iDP-Pack lossless", 60, 1, 4e-12), ("PCIe 6.0, iDP-Pack + 3.46:1", 60, 3.46, 4e-12),
+                              ("iDP-Light 96-bit raw", 96, 1, 0.5e-12)):
+    rate = W*H*bits/ratio*fps
+    print("16K@120 game link %-28s %.2f Tbps -> %.2f W" % (name, rate/1e12, rate*pj))
+print("16K@120 drive typical %.3f W, noise %.2f W ; compose 2 planes at 5.6 pJ %.2f W ; Quick Scan saves %.1f ms vs classic" % (drv_typ, drv_noise, comp, (1/120-1/1200)*1e3))
+print("16K@1200 link: 60-bit coded to fill x48 = 3.07 Tbps x 4 pJ = %.1f W (2-6 pJ: %.1f-%.1f W) ; iDP-Light raw 96-bit %.1f W, VRV2 6:1 %.2f W"
+      % (3.072e12*4e-12, 3.072e12*2e-12, 3.072e12*6e-12, W*H*1200*96*0.5e-12, W*H*1200*96/6*0.5e-12))
+print("4.78 Tbps = 2 x 8K@1200 at 60-bit (stereo VR), not 16K")
+for name, rows, hz in (("8K120 oxide 1G1D (SID 2019)", 4320, 120), ("16K@1200 single-ended", 9600, 1200), ("E dual-ended halves", 4800, 1200), ("E' 8 segments", 1200, 1200), ("16 segments", 600, 1200)):
+    print("line time %-30s %.3f us" % (name, 1/(rows*hz)*1e6))

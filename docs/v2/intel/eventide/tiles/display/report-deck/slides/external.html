@@ -1,0 +1,17 @@
+<section id="external" class="alt">
+<p class="eyebrow">External monitors · DP and HDMI</p>
+<h2>With Panel Replay, a monitor’s static screen costs 0 W</h2>
+<table>
+<tr><th>Monitor</th><th>Quick Scan</th><th>Static screen, tile power</th></tr>
+<tr><td>NewGen iDP panel (XCD-LED)</td><td>0.833 ms</td><td><b style="color:#0E7C8C;">0 W</b>, held in-pixel up to 1,000 s</td></tr>
+<tr><td>VRR monitor with Panel Replay</td><td>at its top rate (2.08 ms at 480 Hz)</td><td><b style="color:#0E7C8C;">0 W</b>, the monitor replays its own copy</td></tr>
+<tr><td>VRR monitor without Panel Replay</td><td>at its top rate</td><td>≈ 61 mW at 4K240: PHY plus a re-read from Kache</td></tr>
+<tr><td>Fixed-rate monitor, no QFT</td><td>off; beam racing only</td><td>as above</td></tr>
+</table>
+<div class="row" style="margin-top:56px;gap:32px;">
+<div class="card rise" style="flex:1;"><p class="num44 amber">0.32 Wh</p><p class="body" style="margin-top:8px;">per 8-hour day at 4K144 without Panel Replay: the always-trained PHY, whatever the compositor.</p></div>
+<div class="card rise d1" style="flex:1;"><p class="num44 teal">0.077 Wh</p><p class="body" style="margin-top:8px;">with Panel Replay, inline DSC from 2D Kanvas (E5) and the hold copy in Kache.</p></div>
+<div class="card rise d2" style="flex:1;"><p class="num44 teal">2.5–4×</p><p class="body" style="margin-top:8px;">less link power with DSC at 8 bpp, so Link Fit makes it the default.</p></div>
+</div>
+<aside>Quick Scan comes free on Adaptive-Sync and HDMI VRR: active lines go out at the monitor's top rate and blanking stretches. Compressed Hold in Kache cuts the 4K 48 Hz re-read from 16 mW to 1.3 mW (5 to 0.4 pJ/bit), so 4K240 static is about 60 mW PHY + 1.3 mW. Recommendation for Francis: make Panel Replay a requirement for an Xe-sync Certified tier; the tier names are his.</aside>
+</section>

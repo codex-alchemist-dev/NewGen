@@ -2,6 +2,8 @@
 
 Status: **PROPOSED throughout.** Nothing here is decided until Francis rules. Questions that are not node decisions take a default, marked "default (proposed)", and sit on the list in §9. This report covers the BionzXR tile alone. It starts from the earlier combined media report (`REPORT.md`, now marked as a rejected pitch) and keeps every BionzXR item from it, so nothing regresses, then redoes the research for this tile and adds new technology. IPU and MFX items from the combined report are left to their own threads.
 
+Slide-deck report: https://claude.ai/artifact/BawY13kjivazhSxY7J1DMp (18 slides).
+
 Arithmetic: `v2_calc.py` (run it; every figure below comes from it or from the cited round file). Earlier working: `README.md` (round 1), `ROUND3-QUALITY-PER-BIT.md`, `ROUND5-CALL-ENCODE-CUT.md`.
 
 ## 1. V1 framing (verbatim)

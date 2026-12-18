@@ -1,0 +1,34 @@
+Atom 500 — Eventide Family Overview
+← Back to Overview
+Product Family · Phone · Mainstream
+Eventide,
+rescaled for your pocket.
+The Eventide architecture in a phone SoC — LP Island, Arc Druid, 2DKanvas, Thread Director — with no Compute Tile, no Elementalist, and no Kache Kore.
+2.6-4.0
+GHz clock ladder (A3→A9)
+0.05W
+Idle floor
+88T
+LPNPU AI
+Tile Composition
+No Compute Tile, no Elementalist GPU, no Kache Kore
+0-2× Lunar Eclipse (UHE) + 6-8× Darkmont (LPE)
+A3 is LPE-only — no UHE cores at all, the floor of the whole Atom stack
+Arc® Druid LP iGPU + 2DKanvas frame-level routing
+LPNPU AI, 88 TOPS always-on — the phone tier's sole NPU
+No HNPU — the 04A-node NPU complex has no home on this die
+LPDDR6X primary memory — no ZAM, no DDR6
+BionzXR + QuickSync ISP camera pipeline
+Single Killer S1 tile — quad-band WiFi 7
+Built From
+Lunar Eclipse (UHE)
+→
+Darkmont (LPE)
+→
+Arc Druid
+→
+2DKanvas
+→
+Thread Director
+→
+Everyday mainstream phones — extreme battery life, from the LPE-only budget floor up to A9.

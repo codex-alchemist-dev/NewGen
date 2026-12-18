@@ -1,0 +1,33 @@
+Core Xeon 500 — Eventide Family Overview
+← Back to Overview
+Product Family · X500 · Ultimate
+No compromise.
+Mobile supercomputer.
+Up to 4× Compute Tiles, 4× Arc E1080, 288+ SPE cores. The top of the Eventide stack — vPro, Pluton, full AFFINITY™.
+4×
+Compute Tiles (max)
+4×
+Arc E1080 (max)
+2000W
+Unleashed, docked
+Tile Composition
+Up to 4× Compute Tiles
+288+ SPE (Venusmont) cores
+Full Low Power Island
+Up to 4× Arc® Elementalist E1080
+Arc® Druid LP iGPU always present
+HNPU 256 TOPS + LPNPU 88 TOPS
+8× BionzXR media cores
+Full AFFINITY™ + vPro + Pluton, up to 2,000W docked
+Built From
+Solar Eclipse (UHP)
+→
+Venusmont (SPE)
+→
+Elementalist GPU
+→
+Kache Kore
+→
+Killer S1
+→
+No-compromise. Mobile supercomputer, OEM/SI workstation channel.

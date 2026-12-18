@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18, 11:03 UTC): every V2 proposal in this file is rejected for now.** Francis: "this does not inspire confidence that ANY of your threads ever even analyzed their V1s". No new rounds. A verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md). Only decisions Francis made himself still stand: nodes locked (04A, 06E, 14A-E, FOveros 2.0); ZAM M1 IGZO access cell; Kache sizes per family (card, Dec 17); 24 MB L3 per Compute Tile; X9 ZAM 2 TB (256 GB × 8); director cores Atom 1, X9 about 8; Elementalist on every Core Ultra part; Druid may shut off with no 3D work; every chip idles below 1 W; Tj ≤ 105 °C, −55 to 125 °C, 30-year life; micro steps 1–2 mV / 10 mA / 1 MHz; HWTD gates every feature; Darkmont renamed Arctic Wolf; the V1 family pages win over the generated SKU pages. Everything else below (defaults, ledgers, idle and battery figures, pitches) is rejected, kept for history only.
+
 # Atom Ultra 500: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Product voice. Content only.
@@ -50,3 +52,11 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Camera and media: one BionzXR core (V1). Encode costs 2.3 nJ/px, so 4K60 AV2 is about 1.1 W. IPU 64–160 MP. MFX with 2 cores.
 - Audio: two SoRT dies, same as Atom 500 (S5 gives about 33× V1 without Kache).
 - Area: 12 × 10 mm package (V1), same open question as Atom 500.
+
+## V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+- Cellular: "5G Sub-6 / mmWave, 4G LTE, VoLTE" (SKU). Integrated 5G modem on the Killer S1 (hub L1370).
+- UHE counts: P7-574DX is 2+8 (SKU).
+- Package: 12×10 mm (SKU).

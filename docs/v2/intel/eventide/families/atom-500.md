@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18, 11:03 UTC): every V2 proposal in this file is rejected for now.** Francis: "this does not inspire confidence that ANY of your threads ever even analyzed their V1s". No new rounds. A verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md). Only decisions Francis made himself still stand: nodes locked (04A, 06E, 14A-E, FOveros 2.0); ZAM M1 IGZO access cell; Kache sizes per family (card, Dec 17); 24 MB L3 per Compute Tile; X9 ZAM 2 TB (256 GB × 8); director cores Atom 1, X9 about 8; Elementalist on every Core Ultra part; Druid may shut off with no 3D work; every chip idles below 1 W; Tj ≤ 105 °C, −55 to 125 °C, 30-year life; micro steps 1–2 mV / 10 mA / 1 MHz; HWTD gates every feature; Darkmont renamed Arctic Wolf; the V1 family pages win over the generated SKU pages. Everything else below (defaults, ledgers, idle and battery figures, pitches) is rejected, kept for history only.
+
 # Atom 500: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Product voice. Content only.
@@ -46,3 +48,17 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Camera and media: IPU 48–128 MP. MFX with 2 cores. BionzXR: V1 conflict between the family page ("BionzXR + QuickSync ISP camera pipeline") and the hub card ("no BionzXR", "QuickSync MFX camera pipeline (2 cores, compact)"). Francis's ruling (Dec 18) puts the family page first, so the working default is a compact BionzXR present; the BionzXR tile thread owns its size (see BionzXR §3.2).
 - Audio: two SoRT dies. With no Kache, the S5 treelet cache takes Atom from 0.8× to about 33× V1 rays on the measured trace. This answers the V1 conflict of Atom's BLAS living in Kache.
 - Area: 12 × 10 mm package (V1). Earlier research puts the tile set above the usable area. Open for Francis.
+
+## V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+- **BionzXR is a three-way V1 conflict:**
+  - Family page: "BionzXR + QuickSync ISP camera pipeline".
+  - Hub card: "No HNPU, no Kache Kore, no BionzXR" (hub L1566).
+  - SKU pages: "Not present · BionzXR is Core Ultra 500 / Xeon 500 and Atom Ultra 500 only".
+  - Francis's rule puts the family page first, so the working value is "present", but two pages say no. This stays an open V1 conflict and is not a V2 choice.
+- **UHE counts:** the hub says "0-2× Lunar Eclipse (UHE, 2.6-4.0 GHz) + 6-8× Darkmont (LPE)" (hub L1562). The SKU pages go above that: A9 has 3 UHE and P9-598DXXL has 4. The family page wins where it states counts.
+- **Druid, V1:** "Min 0.3W standby, max ~3W active" (SKU). Superseded by Francis's ruling: Druid may power off with no 3D work.
+- **Cellular:** "5G Sub-6 / mmWave, 4G LTE, VoLTE" (SKU). Integrated 5G modem on the Killer S1 (hub L1370).
+- **Package:** 12×10 mm (SKU).

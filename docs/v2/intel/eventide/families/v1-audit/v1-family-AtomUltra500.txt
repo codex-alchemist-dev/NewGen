@@ -1,0 +1,34 @@
+Atom Ultra 500 — Eventide Family Overview
+← Back to Overview
+Product Family · Phone · Flagship
+Two radios.
+One phone.
+Atom's flagship tier adds a bigger Arc Druid class, UHE clocks up to 5.0GHz, and the signature DX suffix: dual Killer S1 controllers running independent quad-band WiFi 7 MLO stacks — 8 bands total.
+5.0
+GHz peak (P9 flagship)
+7
+cores on P7 (foldable)
+8
+WiFi 7 bands, DX suffix
+Tile Composition
+No Compute Tile, no Elementalist GPU, no Kache Kore
+2× Lunar Eclipse (UHE, 4.3-5.0GHz) + 5-8× Darkmont (LPE)
+P7 is a dedicated 7-core config (2 UHE + 5 LPE) tuned for foldables
+Bigger Arc® Druid class than Atom 500 + 2DKanvas
+LPNPU AI, 88 TOPS always-on
+No HNPU on this line
+LPDDR6X primary memory, higher capacity than Atom 500
+BionzXR + QuickSync ISP camera pipeline
+DX suffix: 2× Killer S1 controllers, independent quad-band MLO — 8 bands total, phone appears as two devices
+Built From
+Killer S1
+→
+Arc Druid
+→
+2DKanvas
+→
+Thread Director
+→
+Darkmont (LPE)
+→
+The top phone tier — dual-ISP WiFi bonding is the signature, headline feature.

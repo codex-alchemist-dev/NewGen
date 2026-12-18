@@ -1,3 +1,4 @@
+# REJECTED (Francis, Dec 18 11:03 UTC): all V2 proposals rejected for now; figures kept for history only. See V1-AUDIT.md.
 """Eventide active-use ledger, round 4 (PROPOSED): browse, 4K video, video call on a Core Ultra 500 U7 laptop.
 Every input is a tile-doc figure (source in comment) or a labelled ASSUMPTION (A). Prints every number in ACTIVE-LEDGER.md."""
 BASE = 26.2            # U7 stretch idle at 40 C, mW (IDLE-LEDGER round 3f)

@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18, 11:03 UTC): every V2 proposal in this file is rejected for now.** Francis: "this does not inspire confidence that ANY of your threads ever even analyzed their V1s". No new rounds. A verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md). Only decisions Francis made himself still stand: nodes locked (04A, 06E, 14A-E, FOveros 2.0); ZAM M1 IGZO access cell; Kache sizes per family (card, Dec 17); 24 MB L3 per Compute Tile; X9 ZAM 2 TB (256 GB × 8); director cores Atom 1, X9 about 8; Elementalist on every Core Ultra part; Druid may shut off with no 3D work; every chip idles below 1 W; Tj ≤ 105 °C, −55 to 125 °C, 30-year life; micro steps 1–2 mV / 10 mA / 1 MHz; HWTD gates every feature; Darkmont renamed Arctic Wolf; the V1 family pages win over the generated SKU pages. Everything else below (defaults, ledgers, idle and battery figures, pitches) is rejected, kept for history only.
+
 # Eventide families: idle ledger and the ≤0.1 W stretch (round 3, PROPOSED)
 
 Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here. Round 3h (Dec 18) adds the deep-idle column: Killer round 4, PSM round 4 and Klangkerne K23 bring every family under 20 mW at 40 °C. Round 3i (Dec 18) brings hot Xeon idle under 20 mW without the M1 cell (Cold Park). Round 3j (Dec 18) folds in ZAM M1, which **Francis adopted**: every family idles at 4.6–13.0 mW at 40 °C and 4.7–13.8 mW at 85 °C. **Round 3k (Dec 18) supersedes that range:** a V1 SKU-page audit found Atom's on-package LPDDR6X and Core i500's DRAM left out; with the DRAM line booked on every family, deep idle is 6.2–20.7 mW at 40 °C.
@@ -334,3 +336,21 @@ The stretch totals above assume Kache at ladder step 2 (A + B). At ≤45 °C the
 6. A SONAR radio front-end power model at a variable chirp rate (the compute side is settled at about 0.3 µW).
 7. Kache retention: answered by `caches/kache-kore/RETENTION.md` (round 1, proposed). Its HWTD ladder awaits the coordinator and Francis.
 8. For Francis (via the coordinator): the family names (V1 names kept for now) and the two V1 conflicts in section 4.
+
+## 6. V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+- **5G modem (audit M1).** V1 has "an integrated 5G modem" on the Killer × OPPO SignalBoost S1 (hub L1370), covering "5G Sub-6 + mmWave · 4G LTE · VoLTE" (hub L1386). The SKU pages list cellular on Atom, Atom Ultra, Core 500, Core Ultra and Xeon, and "Not present" on Core i500.
+  - It is now booked as an idle line on every family except i500.
+  - V1 gives no modem power figure, so the line's value is **open** and belongs to the Killer S1 thread. The totals above leave it out, so every non-i500 idle total reads "+ modem".
+- **Core i500 always-on (audit M6).** The V1 path is restored: SmartSound and Wake-on-Voice on the 14A-E tiles (hub L116), plus the family page's "No Low Power Island — classic always-on design".
+  - The round 3m IO-tile microcontroller is withdrawn.
+  - Its 0.05 mW line stays in `idle_ledger.py` as a placeholder for SmartSound retention until a figure exists. No V1 figure is given.
+- **Refresh on demand and LP-only idle are V1 (audit M11).** AFFINITY Supersaver: "Display 0Hz refresh-on-demand", "LPNPU + GNA managed", "LPE cores only", "Typical TDP 0.5–5W" (hub L1632-1649). The idle state in section 1 is V1 Supersaver behaviour, not a V2 addition.
+- **V1 envelopes (audit M12):** "On Battery 0.5W – 45W envelope", "On Adapter 15W – 175W envelope", "Docked Up to 2,000W envelope". The Francis 0.5–15 W dynamic laptop curve sits inside the V1 battery envelope.
+- **V1 ceilings beside the V2 tile figures (audit M13):**
+  - 2DKR: "<1W active · <0.1W idle · 0W GPU overhead" (hub L732).
+  - LPNPU: "88 TOPS, <1.4W, always-on" (hub L580) and "never sleeps" (hub L1144).
+  - GNA 5.0: "sub-milliwatt power" (hub L1265).
+- **Druid V1 (audit M8):** "Always-on in Eventide" (hub L873), "Standby · low-activity · full (no shutdown)" (hub L891) and "3W sustained active floor" (hub L702). These are superseded by Francis's ruling that Druid may power off with no 3D work, which is why the ledger books Druid cut.

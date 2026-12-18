@@ -35,7 +35,7 @@ Full list in `audio/sort/v1-conflicts.md`. The ones that change what this page s
 | # | V1 says | Problem | Proposed V2 handling |
 |---|---|---|---|
 | C1 | "Five blocks." Block table lists four (TE, DU, BDU, IRA); LUT is the fifth | Counting only | Keep "Five blocks. One deadline." and name the LUT as the fifth block explicitly |
-| C2 | Material LUT "64 × 8 bands × 16-bit = 8 KB" | 64 × 8 × 16 bit = 1 KB | V1 arithmetic error. Logged; V2 uses 1 KB (P5) |
+| C2 | Material LUT "64 × 8 bands × 16-bit = 8 KB" | 64 × 8 × 16 bit = 1 KB | V1 arithmetic error. Logged; V2 uses 1 KB (P5). Superseded Dec 18: Francis chose 8 KB as V1 states (sort/round-10-lut.md).*(Superseded Dec 18: Francis chose the 8 KB LUT as V1 states; 128 entries × 16 half-octave bands, see [sort/round-10-lut.md](sort/round-10-lut.md).)* |
 | C3 | "96M ray-steps/s @ 210 mW" and "9 ns bLLC round-trip would cost ~22 potential ray-steps" | Two rates, 2.2 nJ/step vs 86 pJ/step | Reconciled in SoRT round 2 §1: logic about 2.4 G steps/s, memory holds it to 0.1–0.2 G steps/s |
 | C4 | "The acoustic BLAS lives in shared bLLC (Kache Kore)" | Atom has no Kache Kore | ~~Atom BLAS in ZAM/DRAM~~ **corrected Dec 18:** Atom has LPDDR6X only (no ZAM); SoRT owns the answer ([sort/V2-REPORT.md](sort/V2-REPORT.md) §0) |
 | C5 | Motion-to-ear 6.4 ms (Sonoral) vs 6.5 ms (Klangkerne) | Rounding | Use 6.5 ms on both pages in V2 (Klangkerne owns the headline) |
@@ -56,7 +56,7 @@ Full list in `audio/sort/v1-conflicts.md`. The ones that change what this page s
 
 ## 6. Open questions (for the coordinator, then Francis)
 
-- **Q1. Closed (Dec 17, coordinator).** LUT logged as V1 arithmetic error; page uses 1 KB (P5).
+- **Q1. Closed (Dec 17, coordinator).** LUT logged as V1 arithmetic error; page uses 1 KB (P5). Superseded Dec 18: Francis chose 8 KB as V1 states (sort/round-10-lut.md).
 - **Q2.** S5 treelet cache (P8): V1's "One cache. One exception." sentence is the main V1 line this changes. Keep, or rewrite with the sorted-locality alternative (no S5, about 7× at mid values)?
 - **Q3.** Benchmark SoRT column (§5): filled as a bound (about 139 mW). The SoRT thread should extend its model to DU, BDU and IRA to replace the bound.
 - **Q4.** Sonica vs AcoustX (cross-ref to acoustx.md Q1): does `listener.h` reach SoRT through Sonica, or directly?

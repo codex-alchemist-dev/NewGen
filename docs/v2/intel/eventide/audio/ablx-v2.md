@@ -18,10 +18,10 @@ Every V1 field stays. V2 adds fields and packs them tighter.
 | Nodes | Compressed BVH8 (8-bit quantised child boxes, Ylitie et al. 2017), treelet-ordered so a treelet is one contiguous read | 80 B per node, ~1 node per 21 triangles: **3.8 B/tri** |
 | Leaves | Triangles with 16-bit vertices quantised to the leaf box, ~3 per leaf | **18 B/tri** |
 | Surface index | 16-bit surface-palette index + 1 flag byte (3 diffraction-edge bits, 1 thin-partition bit for transmission) | **3 B/tri** |
-| Surface palette | One entry per unique surface: V1's 6-bit material index, 8 × 8-bit α, 8-bit scattering, **plus** 8 × 8-bit transmission | 18 B per entry, ≤65,536 entries |
+| Surface palette | One entry per unique surface: material index (6-bit in V1, **7-bit** in V2 for the 128-entry table), 8 × 8-bit α, 8-bit scattering, **plus** 8 × 8-bit transmission | 18 B per entry, ≤65,536 entries |
 | Edges | One record per flagged diffraction edge: two vertex refs, wedge angle, two quantised face normals; ~35% of edges flagged (measured) | 16 B per edge: **8.4 B/tri** |
 | Zones and portals | Per zone: bounds, volume, 8-band RT60 prior + level (AcoustX X25); per portal: two zone ids, area, centre | 64 B per zone, 32 B per portal |
-| Material table | The 64-entry LUT image: 48 presets + 16 title slots (AcoustX X12) | 1 KB (2 KB with transmission) |
+| Material table | The 128-entry LUT image: 86 library + 32 title slots + portal + door levels (AcoustX X12; SoRT round 10) | **8 KB** |
 | Klangkerne chunk | Tiefton modal data per zone; format owned by the Klangkerne thread | sized by Klangkerne |
 
 **Surface palette.** V1 stores the surface fields on every surface (about 10 B each). Most surfaces in a level share a handful of materials, so V2 stores each unique combination once and gives every triangle a 16-bit index. Per-triangle surface cost falls from ~10 B to 3 B, even after adding transmission.

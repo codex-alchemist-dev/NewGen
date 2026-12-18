@@ -143,7 +143,7 @@ Golden scenes ship pre-baked with a SHA-256. A full run is ~34 device-hours per 
 | # | Conflict | V2 handling |
 |---|---|---|
 | C1 | "Five blocks", four listed | name the LUT as the fifth block |
-| C2 | LUT "8 KB" = 1 KB | V1 arithmetic error, logged; V2 uses 1 KB |
+| C2 | LUT "8 KB" = 1 KB | V1 arithmetic error, logged; V2 uses 1 KB *(Superseded Dec 18: Francis chose the 8 KB LUT as V1 states; 128 entries × 16 half-octave bands, see [sort/round-10-lut.md](sort/round-10-lut.md).)* |
 | C3 | 96M steps/s vs 9 ns bLLC cost | reconciled in SoRT round 2 (logic vs memory-bound rates) |
 | C4 | Atom has no Kache Kore, yet the BLAS "lives in shared bLLC" | **Rejected premise (ZAM on Atom).** Atom is LPDDR6X only; SoRT owns the answer: [sort/V2-REPORT.md](sort/V2-REPORT.md) §0 |
 | C5 | 6.4 ms (Sonoral) vs 6.5 ms (Klangkerne) | 6.5 ms on both |

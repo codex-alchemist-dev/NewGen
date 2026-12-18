@@ -32,7 +32,7 @@ All hardware values were removed from the item text. Where a field reports a har
 | X1 | `acxDeviceGetCaps`: quantities only (dies, paths per block, sources, listener slots, resident store), never feature flags | quantities |
 | X2 | `blockSamples`: 128 default, 64 opt-in | timing |
 | X3 | `acxSceneCommit` returns ON_TIME / LATE_HOLD; counters in stats. Reported, never arbitrated | timing |
-| X4 | Per-band transmission in `acxMaterialDesc` (model M2) | materials |
+| X4 | Per-band transmission in `acxMaterialDesc`, 16 half-octave bands (model M2) | materials |
 | X5 | `acxSceneRefit` / `acxSceneNeedsBake` (V1's refit-vs-bake rule made queryable) | scene |
 | X6 | Many listeners per scene (model M5) | listener |
 | X7 | No "AcoustX off" (V1) | power |
@@ -40,7 +40,7 @@ All hardware values were removed from the item text. Where a field reports a har
 | X9 | Latency mode: Deadline / Race (model M7) | timing |
 | X10, X20 | Late pose with timestamp and angular velocity; implementation predicts to ear time (model M6) | listener |
 | X11, X19, X27 | Tier-Invariant: `ACX_BUDGET_TIER_LOWEST`, seed, IR readback for CTS (model M8) | determinism |
-| X12 | 16 custom material slots (48 presets + 16 = V1's 64 entries) | materials |
+| X12 | 32 custom material slots in the 128-entry table (86 library, 1 portal, 8 shared door levels, 1 spare, 32 title) | materials |
 | X13, X18 | Codec bridge: Atmos, DTS:X, MPEG-H (Sony 360 Reality Audio); up to 128 objects, clustered to each codec's limit | bridge |
 | X14 | Fixed feature values readable (HOA 7, diffraction order 3, 8,192 taps, 1/64 sample), identical on every tier | quantities |
 | X15 | CTS 1.3 (see below) | conformance |
@@ -63,6 +63,7 @@ All hardware values were removed from the item text. Where a field reports a har
 | **X36** | **Fair Hearing profile** (H6) | determinism |
 | **X37** | **Fit-from-Sweep** bake API (H1) | bake |
 | **X38** | **Personal HRTF from ear photos**, SOFA out to X17 (H10) | listener |
+| **X39** | **Turn-to-Look** HRTF refinement from head turns, opt-in (round 2) | listener |
 
 Draft header: [`../acoustx-v13/acx_v13.h`](../acoustx-v13/acx_v13.h), which compiles clean as C11; record sizes are asserted in `size_check.c`.
 

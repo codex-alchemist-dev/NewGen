@@ -1,0 +1,15 @@
+<section id="wireless" class="light" data-transition="fade">
+<p class="eyebrow">Bluetooth earbuds · round 16</p>
+<h2>Over the radio, Late Pose moves into the bud</h2>
+<div style="display:flex;gap:32px;margin-top:48px">
+<div class="card rise d1" style="flex:1"><p class="tag v1">Plain LE Audio</p><p class="big" style="margin-top:20px;color:#4A5160">≈20–35 ms</p><p class="small">Pose goes up the radio, audio comes back down. Prediction leaves ≈2–4° of error on a sudden turn. Classic Bluetooth: ≈100–200 ms.</p></div>
+<div class="card rise d2" style="flex:1;background:#10151F"><p class="tag v2">Late Pose in the bud</p><p class="big" style="margin-top:20px;color:#F0A53C">≈0.07 ms</p><p class="small" style="color:#B9C2CF">Each bud runs its own 32 kHz gyro and the 6-MAC stage at its DAC. Klangkerne sends y₀, the derivative signals and the pose y₀ was rendered for.</p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:32px">
+<div class="rise d3"><p class="big" style="font-size:44px">−34 dB</p><p class="small">error at a 4° miss, with a second-order yaw term (−42 dB at 1°)</p></div>
+<div class="rise d3"><p class="big" style="font-size:44px">≈250 kbps</p><p class="small">per bud: LC3 audio plus four low-rate correction streams</p></div>
+<div class="rise d4"><p class="big" style="font-size:44px">+0.5–1 mW</p><p class="small">per bud over a head-tracking bud at 8 kHz</p></div>
+<div class="rise d4"><p class="big" style="font-size:44px">0.2–0.4 ms</p><p class="small">if the bud codec can only apply it before its interpolator</p></div>
+</div>
+<p class="foot"><span>Must come true: bud codec applies the stage after its interpolator; pose stamps on LE Audio’s shared timebase</span><span>8</span></p>
+</section>

@@ -131,6 +131,7 @@ Headphone drive power is outside these totals, as in V1 (≈280 mW drawn at the 
 | Raw path | 2.9 ms | ≈1.3–1.5 ms with micro-blocks |
 | Head turn to ear, wired | — | ≈0.07 ms in-ear with Late Pose (≈0.36 ms Stream profile alone) |
 | Head turn to ear, Wi-Fi headset | — | ≈4–6 ms, ≈0.1° after prediction |
+| Head turn to ear, Bluetooth LE Audio buds | — | ≈20–35 ms without Late Pose in the bud; ≈0.07 ms with Late Pose in the bud (≈0.2–0.4 ms if the bud codec applies it before its interpolator) (round 16) |
 | Monitoring round trip (input to headphone) | — | ≈0.25 ms |
 
 ---
@@ -191,7 +192,7 @@ Nineteen are logged, each with a recommendation. The ones that matter most:
 ## 11. Must come true (across the report)
 - 14A-E gets thick-oxide, 1.8 V-tolerant devices and precision analog for K10/K24. These are unpublished; v1-conflicts #13.
 - Package bumps carry 112 mA peak per output pin at 105 °C over 30 years.
-- Headsets stream an 8 kHz gyro on an isochronous link (32 kHz, sent sample by sample, ≤10 µs filter delay, for Late Pose).
+- Headsets stream an 8 kHz gyro on an isochronous link (32 kHz, sent sample by sample, ≤10 µs filter delay, for Late Pose). A 32 kHz 6-axis IMU costs ≈1.7–1.9 mW in the headset, of which ≈0.1–0.2 mW is the step from 8 kHz (round 16). Bud codecs apply Late Pose after their interpolator.
 - Signed first-party profiles carry minimum-phase sets, sensitivity measured on an IEC 60318-4 ear simulator, and the Ear Fit and Hallraum coefficients.
 - Listening tests pass: excess-phase residual, K19 cluster accuracy (±1 dB), Horizon bank RT60 error, K20 harmonic weights.
 - AcoustX sends source zone ids, and the scene record carries K and K_T.
@@ -199,4 +200,4 @@ Nineteen are logged, each with a recommendation. The ones that matter most:
 ---
 
 ## 12. Files
-README.md (index) · v1-framing.md · v1-conflicts.md · inherited.md · round-1-proposals.md … round-15.md · joint-power-table.md · control-surface.md · open-questions.md · v2-summary.md (one-page summary) · **REPORT.md (this file)** · deck/ (source of the visual V2 report deck, https://claude.ai/artifact/HakHxGdjA67FwJyM84Zg9e).
+README.md (index) · v1-framing.md · v1-conflicts.md · inherited.md · round-1-proposals.md … round-16.md · joint-power-table.md · control-surface.md · open-questions.md · v2-summary.md (one-page summary) · **REPORT.md (this file)** · deck/ (source of the visual V2 report deck, https://claude.ai/artifact/HakHxGdjA67FwJyM84Zg9e).

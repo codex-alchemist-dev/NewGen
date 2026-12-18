@@ -147,7 +147,7 @@ Before this round, only family 13 re-baked. Proposed: geometry-dependent familie
 | 14 Arrival records | yes | **yes, within 5°** |
 | 15 Capture replay | yes | yes, on the vendor's bake |
 
-So **11 of 15 families now exercise the vendor's bake path**. The other 4 are scene-independent or need golden scenes to be bit-exact. Fair Hearing pins one `.ablx` by SHA-256 for every player, so bake differences never enter a fairness check.
+So **12 of 15 families now exercise the vendor’s bake path**. The other 3 (binaural ITD, late pose, codec bridge) do not depend on the scene. Fair Hearing pins one `.ablx` by SHA-256 for every player, so bake differences never enter a fairness check.
 
 ## 7. Francis's 8 KB Material LUT (Dec 18): what changes in software
 

@@ -14,7 +14,7 @@ V1 against V1 (page vs page, page vs SKU pages and generator), and V1 against th
 
 ## C. Arithmetic inside V1
 
-5. **Material LUT size.** "64 × 8 bands × 16-bit = 8 KB". 64 × 8 × 16 bit = 8,192 bit = **1 KB** (8 Kbit). Appears on Sonoral (twice) and in the SKU generator.
+5. **Material LUT size.** "64 × 8 bands × 16-bit = 8 KB". 64 × 8 × 16 bit = 8,192 bit = **1 KB** (8 Kbit). Appears on Sonoral (twice) and in the SKU generator. **Resolved Dec 18 (Francis): 8 KB, as V1 states; V2 fills it with 128 materials × 16 bands × 32 bits ([round-10-lut.md](round-10-lut.md)).**
 6. **Traversal rate vs the LUT argument (two V1 denominators: 2,187 pJ/step from 96M/s, 86 pJ/step from 2.44 G/s; reconciled in round-2-energy.md §1).** Sonoral: a 9 ns bLLC round-trip "would cost ~22 potential ray-steps per fetch at TE rates". At the stated 96M ray-steps/s, 9 ns is 0.86 of a step. 22 steps per 9 ns means ~2.4 G steps/s, which matches one step per clock at the 0.4 ns (2.5 GHz) LUT cycle. So either the TE takes ~26 clocks per step, or "96M ray-steps/s" counts something larger than one node visit.
 7. **Block count.** Sonoral: "Five blocks." Klangkerne page and catalog list four (TE, DU, BDU, IRA); Sonoral counts the Material LUT as the fifth.
 8. **Motion-to-ear latency.** Klangkerne page 6.5 ms; Sonoral benchmark table 6.4 ms.

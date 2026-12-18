@@ -54,7 +54,7 @@ V1 quotes are in [v1-framing.md](v1-framing.md). Headlines and taglines for the 
 | 1–2 | One 7.2 mm² die vs ×1 / ×2 / ×4 "clusters" by tier; N2's "four dies" came from reading clusters as dies | **One cluster = one die** on every tier: Core 500 = 1 die; Atom, Atom Ultra, Core i500, Core Ultra = 2 dies; Xeon 500 / X9 = 4 dies (N2's stacks). V1's "7.2 mm² die" stays true everywhere |
 | 3 | "412 mW Peak combined" fits one cluster only | Joint table with Klangkerne (§8): per die 346 mW; tiers 412 / 758 / 1,450 mW |
 | 4 | "~118 mW" printed on every SKU | Per-tier figures replace it (§8) |
-| 5 | Material LUT is 1 KB (64 × 8 × 16-bit), not "8 KB" | 1 KB |
+| 5 | V1 writes "64 × 8 bands × 16-bit = 8 KB" (the product is 1 KB) | **8 KB, as V1 states (Francis, Dec 18)**; V2 fills it: 128 materials × 16 bands × 32 bits (α, τ, scattering) ([round-10-lut.md](round-10-lut.md)) |
 | 6 | Two pJ-per-step denominators (2,187 vs 86) | Reconciled: V1 is memory-bound. V2's energy model is in round-2 §1–2 |
 | 9 | Phones get ×2 clusters | Default (proposed): keep V1's ×2 for Atom tiers |
 | 10 | Atom has no Kache Kore, yet the BLAS "lives in bLLC". V1's own design gives ~0.8× there | BLAS in LPDDR6X; the die's own S5 holds the neighbourhood (A1). Atom ~135× worst of five at 5 pJ/bit (rev 3) |
@@ -72,7 +72,7 @@ V1 quotes are in [v1-framing.md](v1-framing.md). Headlines and taglines for the 
 | Node memory | none on die ("SoRT owns almost no memory") | **S5: 4 MB treelet cache** per die (the listener's neighbourhood) + **64 KB L0 per lane** (T6) |
 | Atom node memory | none (BLAS "in bLLC", which Atom lacks) | **S5 itself** (same die on every tier), in front of LPDDR6X; no separate store (rev 3) |
 | Diffraction (DU), Binaural Divergence (BDU), IR Assembler (IRA) | V1 blocks | Kept, sliced per lane. IRA gains the **scoped dirty flag** (R4) |
-| Seven fixed resolvers, Material LUT | V1 | Kept. LUT entries also carry **portal** materials (Horizon Tail, R1, R2) and **foliage volume σ** (T8) |
+| Seven fixed resolvers, Material LUT | V1 | Kept. LUT is **8 KB** (Francis): 128 entries × 16 half-octave bands × (α 12 b, τ 12 b, scattering 8 b); 9 copies per die (~0.011 mm²). Entries also carry **portal** materials (Horizon Tail, R1, R2), **8 τ levels** (D2) and **foliage volume σ** (T8) |
 | Source handling | 64 / 128 / 256 sources by tier | **S6 Source Cluster Unit**: 1,024 sources → ~256 voices |
 | Ray order | path at a time | **T1** Morton + 64 direction-bin sort, **T2** wavefront per bounce. HWTD picks wavefront or path-at-a-time per tier |
 
@@ -81,6 +81,7 @@ V1 quotes are in [v1-framing.md](v1-framing.md). Headlines and taglines for the 
 | Item | Area |
 |---|---|
 | S5 4 MB + 36 × 64 KB L0 (6.3 MB SRAM, small-array periphery ×2–2.5) | ~0.8–0.95 mm² |
+| 8 KB Material LUT × 9 copies | ~0.011 mm² |
 | 36 lanes of logic | ~0.06–0.5 mm² |
 | **Total added on the 7.2 mm² die** | **~0.9–1.4 mm² (12–20%)** |
 
@@ -132,10 +133,10 @@ At full rate a die runs 36 lanes × 0.26 G = ~9.4 G steps/s at ~30 node visits p
 ### 5.4 Non-traversal blocks (estimate, flagged)
 
 V1 spends 136 mW on DU, BDU and IRA for 6,144 paths per block, about 59 nJ per path, the same memory-bound profile as V1's TE. V2's lane slices run near the floor:
-- IRA accumulation: ~10–30 pJ per surviving path (8 band adds plus a tap-buffer read-modify-write).
+- IRA accumulation: ~20–60 pJ per surviving path (16 band adds with the 8 KB LUT, round 10, plus a tap-buffer read-modify-write; 10–30 pJ at 8 bands).
 - UTD: ~200 pJ per edge evaluation (8 bands).
 
-At 130× V1's paths, that is ~8 mW of IRA plus ~58 mW of DU (at V1's 2.4 M edge evaluations/s × 121). **Inside V1's 136 mW.** Not synthesized.
+At 130× V1's paths, that is ~12 mW of IRA (16 bands with the 8 KB LUT, round 10; ~8 mW at 8 bands) plus ~58 mW of DU (at V1's 2.4 M edge evaluations/s × 121). **Inside V1's 136 mW.** Not synthesized.
 
 ## 6. Proposals (each with V1 check, precedent, cost, what must come true; full text in the round files)
 
@@ -267,6 +268,7 @@ Headphone drive (up to 200 mW at 32 Ω) is stated separately. **Typical game (de
 2. **T4, all-coarse proxy (changes V1's 250:1):** default **no**. T3 already gives 121×, and T4 adds ~8% but blurs early reflections.
 3. **Strict T3:** default config I's T3. Strict is a listener.h opt-in that costs 13–16% of gain.
 4. **Atom tier ×2 or ×1:** default V1's ×2.
+10. **Material LUT layout:** Francis chose 8 KB; default layout 128 materials × 16 bands × (α, τ, scattering), 32 title-custom slots (round 10).
 9. **Atom memory (rev 3):** default A1 with the die's own S5 and N = 15 (~135× at 5 pJ/bit); N = 4 as a low-power option (243×).
 5. **Headline figures** (the wording is Francis's): ~195× V1 per die, worst of five scenes; ~160× at any source count (with T9; 231–273× best). Atom ~135×.
 7. **T9 compressed treelet nodes:** default yes (new .ablx node format; no V1 rule changes).

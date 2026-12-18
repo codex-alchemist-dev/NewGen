@@ -10,7 +10,7 @@ Every new figure is printed by `ipu_v2_calc.py` (output: `calc-output.txt`). Bas
 
 Read in full: `Intel/Eventide/Tile/IPU/index.html`. Read in context: the hub (`Intel/Eventide/index.html`: Tile Mosaic, node table, FOveros fabric, "Vision & Imaging"), `Tile/BionzXR`, `Tile/LPNPU`, and the SKU IPU blocks.
 
-Identity (keep these words):
+Identity (V1 wording, quoted for reference only; V2 headlines and taglines are Francis's to set):
 - Eyebrow: "Image Processing Unit · IPU 8.2 · Intel × Sony · Intel 14A-E"
 - Hero: **"201 Megapixels. Zero Compromise."**
 - Sub: "Professional image acquisition, AI-assisted scene classification, and native Sony integration in a single tile."
@@ -32,11 +32,11 @@ Use cases: "Professional Photography", "Video Production & Monitoring" ("Sub-40 
 
 Lineage (BionzXR V1): "14-stop dynamic range, advanced AF/AE, 4K240 & 8K60 native capture."
 
-**The tile's whole point, which V2 keeps:** a camera-grade, Sony-native RAW ISP that takes up to 201 MP, with the LPNPU's scene AI working beside it, in one tile. Every V2 item below either makes that true at higher numbers or widens what "camera input" can be.
+**The tile's whole point (V1), which V2 builds on:** a camera-grade, Sony-native RAW ISP that takes up to 201 MP, with the LPNPU's scene AI working beside it, in one tile. Every V2 item below either makes that true at higher numbers or widens what "camera input" can be.
 
-## 2. The V2 story in one line
+## 2. What V2 adds
 
-**201 Megapixels. Zero Compromise.** In V2 the 201 MP comes from any α1-class camera held in the hand, and V2 adds three things: motion the camera sees in tenths of a millisecond, colour captured in the same six primaries NewGen panels show, and XR passthrough that spends its pixels where the eye is looking.
+V2 adds handheld 200.4 MP super-resolution, 0.1 ms event motion, a six-primary colour path and gaze-foveated XR processing, on top of the carried-over fixes. No headline or tagline is proposed here.
 
 ## 3. V2 spec sheet (V1 → V2)
 
@@ -170,7 +170,7 @@ From the handoff ROUND9, checked and corrected.
 
 ## 7. V1 conflicts (unchanged from the combined work, defaults kept)
 1. 256 MB + 1 GB does not fit 30 mm² → IP-5 + IP-7.
-2. "Sub-100ms" vs "<85 / <120 / Sub-40 ms" → the headline keeps "Sub-100ms End-to-End" for full quality; live view gets its own line.
+2. "Sub-100ms" vs "<85 / <120 / Sub-40 ms" → state which figure belongs to which pipeline (full quality, video, live view). Headline wording is Francis's.
 3. The USB tunnel caps 201 MP at 6.2 fps → IP-3 + IP-8.
 4. Two encoders → IP-6.
 5. "Lunar Lake / Meteor Lake era" → retired with the 06E move.
@@ -182,7 +182,7 @@ From the handoff ROUND9, checked and corrected.
 1. IP-5 + IP-7 memory re-plan (moves area; models go to each family's own main memory, with no ZAM on Atom or Core i500).
 2. IP-3: TB5 in place of the USB 3.2 tunnel.
 3. IP-6: one encoder.
-4. The latency headline wording.
+4. Which latency figure to state for which pipeline.
 5. IP-8 fibre-dock ingest.
 6. **New:** IP-13 Event Fusion. Does an event-capable camera class enter the camera roster?
 7. **New:** IP-14. Should "201 MP" be shown as reachable handheld from 50 MP bodies?

@@ -1,6 +1,6 @@
 # SoRT V2 report, rev 3 (Dec 18 2026)
 
-> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1.
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1. Multiples here used the 210 mW TE peak as V1's baseline; V1-AUDIT §6 rebases them on V1's measured 118 mW (×0.562).
 
 Status: **every V2 item here is Proposed**, awaiting Francis. Where a choice was open, this report takes the best default, marks it "default (proposed)", and lists it in §12 for the morning. Inherited decisions (nodes, N2, N3, standing rules) are listed as decided, with their source. This is a document of the tile's technology, figures and decisions. It is not a page plan.
 

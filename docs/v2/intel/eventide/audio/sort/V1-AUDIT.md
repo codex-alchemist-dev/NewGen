@@ -153,7 +153,7 @@ With every V2 proposal rejected, each V1 technology below **stands as V1 wrote i
 
 **M4. V1's measured power overwritten.** V1: "118 mW Benchmark scene, audio workload", "Typical Power ~118 mW", "412 mW Peak combined". V2 claimed ~3.8 mW (Kache tiers) and ~4.2 mW (Atom) for the whole die on the same scene, replaced the per-SKU 118 mW with per-tier figures (346 mW per die; 412/758/1,450 mW), and called Atom "no longer the expensive tier". That rewrites V1's headline benchmark ("One draws 118 milliwatts").
 
-**M5. Wrong baseline for every "×" figure.** V2's "91.1 nJ per path" is the TE's **210 mW peak** ÷ (6,144 paths / 2.67 ms). V1's reference scene (64 × 32 × 3 = 6,144 paths) is **measured at 118 mW for the whole SoRT**, traversal included. So every V2 multiple (85×, 121×, 135×, 195×) was set against a V1 number about 1.8× too high.
+**M5. Wrong baseline for every "×" figure (corrected in §6).** V2's "91.1 nJ per path" is the TE's **210 mW peak** ÷ (6,144 paths / 2.67 ms). V1's reference scene (64 × 32 × 3 = 6,144 paths) is **measured at 118 mW for the whole SoRT**, traversal included. So every V2 multiple (85×, 121×, 135×, 195×) was set against a V1 number about 1.8× too high.
 
 **M6. Material LUT layout changed past V1.** V1: "6-bit material index", "64 × 8 bands × 16-bit", "48 material presets … extendable to 64", ".ablx … eight 8-bit values", the TE's "8-octave-band payload per ray", and the API's `ACX_BANDS_OCTAVE_8`. Francis chose only the size (8 KB). Round 10 also changed the index (7-bit), the entries (128), the bands (16 half-octave), the width (32-bit) and the count ("9 copies per die"). That breaks the 8-band payload, the .ablx format, the AcoustX band constant and "one 8 KB table".
 
@@ -195,3 +195,55 @@ With every V2 proposal rejected, each V1 technology below **stands as V1 wrote i
 8. "412 mW Peak combined" alongside one cluster's 210 mW TE peak at ×2 and ×4 tiers.
 
 Full V1 conflict notes from Dec 17: [v1-conflicts.md](v1-conflicts.md). That file lists conflicts. It is not a set of approved resolutions.
+
+## 6. Every multiple rebased on V1's measured 118 mW
+
+V2 set its multiples against **91.1 nJ per path**: the TE's 210 mW *peak* over 6,144 paths per 2.67 ms block. V1's measured figure for that same reference scene (64 × 32 × 3 = 6,144 paths, "a single Core 500 cluster") is **118 mW** for the whole SoRT, which is **51.3 nJ per path**. Rebased, every multiple shrinks by 118/210 = **0.562**. The V2 energy-per-path values are unchanged; only the V1 baseline is corrected. Absolute figures in mW are not affected. All rows are rejected proposals, kept for the record.
+
+| Figure | As published (210 mW basis) | Rebased (118 mW, measured) |
+|---|---|---|
+| Dec 17 card target (round 2, R4) | ~85× | **~48×** |
+| Round 3, rooms only | ~94× | **~53×** |
+| Round 4, worst scene, T7 SAH tree | 125× | **70×** |
+| Round 5, worst of five with T7 + T8 | 121× | **68×** |
+| Round 8, T9, worst of five (Kache tiers) | 195× | **110×** |
+| Round 8, any source count | ≥139× | **≥78×** |
+| Round 8, 256 voices, forest | 164× | **92×** |
+| Atom rev 2 (rejected ZAM basis) | 60× | **34×** |
+| Atom rev 3, worst of five at 5 pJ/bit | 135× | **76×** |
+| Atom rev 3, at 3.75 / 10 pJ/bit | 155× / 89× | **87× / 50×** |
+| Atom after A6 + A7 | ~133× | **~75×** |
+| Atom at 5× scale (museum) | ~105× | **~59×** |
+| Rooms / museum / urban / office / forest, T9 | 251× / 231× / 213× / 273× / 195× | **141× / 130× / 120× / 153× / 110×** |
+
+## 7. V1 memory model restored
+
+The SoRT design of record is V1's again: **"SoRT owns almost no memory. The acoustic BLAS lives in shared bLLC (Kache Kore) beside the graphics BVH it was decimated from; HRTF sets, transducer profiles and IR history ride the central memory controller and ZAM bandwidth. The design duplicates nothing — except one 8 KB table, on purpose."** (Technology/Sonoral § Memory Hierarchy). S5, the 64 KB L0 per lane, the A3 ray state, the A7 zone tables, the 9 LUT copies and the Atom node store are all withdrawn with the rest of the rejected proposals. The only on-die memory is the one 8 KB Material LUT, at the size Francis confirmed.
+
+## 8. Francis's four calls (V1 text only, no recommendation)
+
+**1. Is a cluster a separate die?**
+- Klangkerne § Architecture Overview: "a 7.2 mm² SoRT ray-tracing die on Intel 04A"; "One tile. Two dies."
+- Sonoral stats: "1–4 clusters Feature-uniform · quantity-scaled"; "96M ray-steps/s Traversal Engine, per cluster".
+- Sonoral § SoRT Microarchitecture: "Each SoRT cluster is a short, deep pipeline of fixed-function blocks"; tiers "Core 500 ×1", "Laptop-class ×2", "Xeon 500 ×4".
+- Sonoral § Methodology: "SoRT is a single Core 500 cluster."
+- SKU pages: "SoRT Clusters ×N"; "Die Size 7.2 mm²"; block rows "(per cluster)".
+- Decided elsewhere: N2 (Francis, Dec 16), four SoRT dies on X9 as two 2-high stacks.
+
+**2. How is the 8 KB Material LUT laid out?**
+- Sonoral block table: "64 × 8 bands × 16-bit = 8 KB · 1-cycle" (these fields multiply to 1 KB).
+- Sonoral § resolvers: "6-bit material index into the local 8 KB LUT: 8 absorption bands × 16-bit, single-cycle."
+- Klangkerne § Acoustic Asset Pipeline: "a 6-bit material index, per-band absorption α as eight 8-bit values, an 8-bit scattering coefficient … 48 material presets … extendable to 64."
+- Klangkerne and Sonoral: "8-octave-band payload per ray". AcoustX: `.bands = ACX_BANDS_OCTAVE_8`; ".ablx 48-preset library".
+- Decided: 8 KB, as V1 states (Francis, Dec 18 card).
+
+**3. Does Atom carry SoRT, and with how many clusters?**
+- Sonoral badge: "Core 500 · Laptop · Xeon 500". Tier table rows: Core 500, Laptop-class, Xeon 500.
+- Sonoral: "a handheld gets the same UTD diffraction and the same binaural math as a Xeon workstation — just fewer rays."
+- Atom 500 family: "The Eventide architecture in a phone SoC — LP Island, Arc Druid, 2DKanvas, Thread Director — with no Compute Tile, no Elementalist, and no Kache Kore."; "No HNPU — the 04A-node NPU complex has no home on this die". No family page lists Klangkerne or SoRT.
+- SKU generator: `tier.line === "C" ? 1 : tier.line === "X" ? 4 : 2`; Atom SKU pages show "SoRT Clusters ×2", "12,288 ray-paths", "128" sources.
+- Atom SKU pages: "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line". Sonoral: "The acoustic BLAS lives in shared bLLC (Kache Kore)".
+
+**4. Motion-to-ear latency: 6.5 or 6.4 ms?**
+- Klangkerne § Latency Budget: "6.5 milliseconds, accounted for."; spec row "Motion-to-ear latency 6.5 ms full-RT · 2.9 ms raw".
+- Sonoral § Deep Benchmarks table: "Motion-to-ear latency … SoRT 6.4 ms".

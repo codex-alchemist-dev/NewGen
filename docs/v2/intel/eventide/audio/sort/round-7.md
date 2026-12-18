@@ -1,6 +1,6 @@
 # SoRT V2 round 7: dynamic scenes
 
-> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1.
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1. Multiples here used the 210 mW TE peak as V1's baseline; V1-AUDIT §6 rebases them on V1's measured 118 mW (×0.562).
 
 Status: **Proposed, awaiting Francis.** The coordinator asked for this round on Dec 17: measure how moving geometry (doors, crowds, destructible walls) hurts the ~121×. Cover refit against rebuild per audio block, the cost of a stale BVH in accuracy and in locality, and inventive routes.
 

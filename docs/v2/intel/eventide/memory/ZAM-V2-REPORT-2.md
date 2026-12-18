@@ -31,7 +31,7 @@ V1 states the reason Atom has no ZAM: "with no Kache Kore bLLC to mask ZAM's hig
 - **One ladder ambiguity, defaulted:** the decided ladder (targets.md) reads "X9 8, X7/U9/I9 6, mid 4, C/low-U 2, Atom LPDDR". Core i500 has no ZAM in V1, so **"I9" is read as the Core Ultra 9 rung (U9)**. Default (proposed).
 - **Resolved V1 conflict:** Kache latency per family is in the SKU pages: 12 ns on Core 500, 9 ns on Core i500, Core Ultra and Xeon. The ZAM tile page's "~8 ns" is the outlier.
 
-## 1. V1 source wording (reference only; V2 headlines are Dom-tron's to set)
+## 1. V1 source wording (reference only; V2 headlines are Francis's to set)
 - "Eventide breaks from convention — the base configuration uses no DDR memory at all."
 - "ZAM is bandwidth-optimised, not latency-optimised — raw access latency is approximately 40% higher than GDDR7."
 - "for AI inference, GPU texture streaming, and large working-set workloads, bandwidth is the bottleneck, not latency."
@@ -226,7 +226,7 @@ V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, s
 ## 7. Defaults taken (proposed; Francis can overturn any)
 | Question | Default |
 |---|---|
-| Energy figure | 0.16 pJ/bit all-in; 0.57 rated floor. Headline wording is Dom-tron's |
+| Energy figure | 0.16 pJ/bit all-in; 0.57 rated floor. Headline wording is Francis's |
 | Idle basis | Split figure (refresh by temperature plus a floor). Stretch floor 0.81 mW per stack |
 | Row-hammer | Hammer Shield, T = 512 |
 | Two-Rung Base Die area (≈1.3% of the base die) | Adopt. It buys about 2× energy at 0% performance |

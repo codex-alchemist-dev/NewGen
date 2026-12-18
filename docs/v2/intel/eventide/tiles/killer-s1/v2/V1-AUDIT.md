@@ -164,3 +164,26 @@ No rejected thread proposal supersedes anything.
 
 ## 5. Marked REJECTED (Dec 18)
 These are rejected: K1–K15 in V2-REPORT.md, the defaults in its section 3, the questions in its section 4, the conclusions of ROUND-6.md and ROUND-7.md, the deck, and the V1-FRAMING.md "conflicts" list. The sim data stays as material only. Round 8 (dual router) was started and then stopped. It is not committed.
+
+## 6. V1 restored on all 16 points (coordinator, Dec 18)
+For the V2 docs, these V1 positions stand as V1 states them. The register in section 1 is the tile's technology set.
+1. The OPPO side is carried in full: X1 SignalBoost lineage, Dynamic Signal Source Changer, +25% TX Power Boost (delivered by decided T1), AI LinkBoost and Cloud Game Signal Algorithm (#13–18).
+2. Each chip is quad-band: "2× 5 GHz, 1× 2.4 GHz, 1× 6 GHz". Dual chips give "8 total bands available to MLO scheduler" (#20).
+3. On dual-chip parts the two chips run "independent quad-band … MLO stacks", appear "as two devices" and do "dual-ISP WiFi bonding". Per Francis, each chip can join a separate router (#33–34).
+4. Smart AP Selection "dynamically switches to the strongest, least congested access point available" (#8).
+5. The traffic split stands: "Gaming Band — Chip 1, dedicated 5/6 GHz"; "Bulk Downloads — Chip 2, all 8 bands"; "DoubleShot Pro active"; "No cross-chip interference" (#32).
+6. Gaming latency is "<30ms" with the Killer Engine active (consistently "~30ms" under heavy download, against 80–160 ms without it). On the dedicated gaming band it is "~8ms" (#10, #22).
+7. The radio is "320 MHz Channel Width", "4K-QAM", 5.8 Gbps per chip and 11.5 Gbps dual. Coverage is "115 m effective" and the "1-bar gameplay" promise stands (#15, #17, #24–27).
+8. Cellular is "a full 5G modem" with Sub-6, mmWave, EN-DC, VoLTE and 4G LTE fallback, plus "Dual 5G mmWave on-device backup" (#51–60).
+9. Carrier aggregation stays as V1 states it: "Bond up to 3× 5G Sub-6 carriers … (e.g., AT&T + T-Mobile roaming integration)" (#56).
+10. On two-chip parts Bluetooth is doubled: "2× 2.4 GHz" per V1, and Francis's "double the bluetooth devices", "split the work of bluetooth".
+11. MIMO is "Full 8×8 MIMO capacity" and "8×8 capable per 2× chip configuration", as V1 states it (#26).
+12. V1 wording is not pitched as something to correct. The Bluetooth version follows Francis's "the latest bluetooth".
+13. Killer S1 ships on 18 dual-chip SKUs (Atom Ultra P3/P5/P7/P9 DX, DXL and DXXL; Core Ultra X7/X9 HX, HK and HKX) and 81 single-chip SKUs. It is disabled on the 8 Core i500 F/T SKUs, which still list "Intel® Wake on Wi-Fi (SONAR)" (section 2).
+14. Every V1 technology is written into the V2 docs (section 1). Each one names its replacement where Francis superseded it: Wi-Fi 8 (S1) and the latest Bluetooth.
+15. Each Killer S1 tile counts as a core (hub "Up to 2× chips"; Francis "we treat everything as a core").
+16. Thread Director packet steering: "Packet steering (Killer S1 fabric) <1 ns · Real-time demux inside the controller fabric" (#12).
+
+**SIM and eSIM (Francis, Dec 18, his figures; not in V1):** on dual-tile parts, "quad physical sim PLUS double the active e-sims", connecting to "various cell towers".
+
+Round 8 (dual router) is on hold until Francis reopens proposals.

@@ -1,5 +1,7 @@
 # 2D Kanvas V2: open questions for the coordinator
 
+
+> **Dec 18:** every question below except Q5 (node) now has a proposed default in V2-REPORT.md §8, so work continues. Q5 and the V1 wording items are on the morning list (V2-REPORT.md §9).
 Each has a recommendation. Only the coordinator brings these to Francis.
 
 - **Q1. Area figure (round 2 answer in round-2-k6-budget.md §3: 10.8 mm² as V1-equivalent; ~16 / 19 / 39 / 66 mm² for 1 / 2 / 8 / 16 cores).** V1 "~4 mm²" vs the floorplan's parts-based 10.8 mm² (Open in 14A-E README §17.1). Round 1 would add K2 ~1.0–1.5, K3 ~0.3–0.5, K4 ~0.8–1.0, K1+K7 ~0.5 and ~2.6 per extra Kanvas Core. *Recommendation:* carry the parts-based figure, sized per SKU by core count (K5), once Francis picks round-1 items.

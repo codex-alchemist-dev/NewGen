@@ -78,7 +78,7 @@ The "one Keccak, one NTT" engine from round 3, built with first-order masking ag
 Every tile on the package gets its own layered identity, and the PSM signs them all at once.
 - Each tile boots with a DICE identity: a unique secret in the tile's fuses, combined with the hash of the firmware it runs. Standard: TCG DICE ([DICE Attestation Architecture](https://trustedcomputinggroup.org/wp-content/uploads/DICE-Attestation-Architecture-Version-1.1-Revision-18_pub.pdf)). The Silicon Security Engine ("On-tile CA", GIVEN) issues each tile's certificate.
 - The PSM collects each tile's measurement (SHA3-384, 48 B), builds a Merkle tree and signs the root once with ML-DSA-87.
-- CALC for an 18-tile Core Ultra: Mosaic Token ≈ 4,627 B signature + 18 × 48 B leaves + ~300 B payload ≈ **5.8 KB, one 140 µs signature**. Eighteen separate tokens would be ≈88 KB and ≈2.5 ms of engine time.
+- CALC for an 18-tile package (EST tile count; the hub states "12 distinct silicon domains"): Mosaic Token ≈ 4,627 B signature + 18 × 48 B leaves + ~300 B payload ≈ **5.8 KB, one 140 µs signature**. Eighteen separate tokens would be ≈88 KB and ≈2.5 ms of engine time.
 - A verifier can check one tile (Merkle path, 5 × 48 B) without seeing the rest.
 - Device-side protocol: DMTF SPDM 1.4, which adds ML-KEM, ML-DSA and SLH-DSA ([SPDM 1.4 overview](https://www.dmtf.org/sites/default/files/SPDM_1.4_Features_Overview.pdf), a work-in-progress snapshot, June 2025).
 - Cost: a per-tile identity secret in fuses (the 14A-E roster already proposes OTP and eFuse). Firmware for the rest.
@@ -87,7 +87,7 @@ Every tile on the package gets its own layered identity, and the PSM signs them 
 ### P3. Model Passport (zero added hardware)
 Extends V1's "Hardware-Attested AI Inference" use case.
 - When a model is installed, the PSM hashes its weights with SHA3-384 and stores the hash in the measurement cache (V1: "Cache is protected by HMAC").
-- Attestation tokens for an AI session then include the model hash, the NPU firmware hash and the TME-MK key ID of the memory it runs in.
+- Attestation tokens for an AI session then include the model hash, the NPU firmware hash and, where memory encryption is present, the key ID of the memory it runs in (TME-MK is listed only on the generated SKU pages; no family page names it).
 - Hash time, CALC at ≈2.2 GB/s per engine: an 8B model at 4-bit weights (≈4 GB) ≈ **1.8 s once at install**; a 70B model (≈35 GB) ≈ 16 s on one engine, ≈4 s on a 4-engine Xeon 500.
 - Loads then check 1 MB chunks against the stored Merkle tree as they stream, at engine idle time.
 
@@ -111,7 +111,7 @@ Extends V1's "Hardware-Attested AI Inference" use case.
 - Cost: a dark port and a slow converter on one lane; EST area small. Francis's call because it adds to the light tile.
 
 ### P7. TDT V2: detection cores and ATLAS coverage
-- V1 is kept: TDT's NPU is "a dedicated NPU on the PSM tile". **Proposed reading:** it is the PSM's own engine, separate from HNPU and LPNPU, so TDT runs on every SKU including Core i500 (whose HNPU and LPNPU are off). This answers the open i500 question without adding anything.
+- V1 is kept: TDT's NPU is "a dedicated NPU on the PSM tile". **Proposed reading:** it is the PSM's own engine, separate from HNPU and LPNPU. The Core i500 family page confirms "No NPU — HNPU and LPNPU both disabled"; no family page says which families carry TDT (the all-SKU listing came from generated SKU pages). Wherever TDT ships, including i500, it runs on the PSM's own NPU.
 - Built as detection cores, one per sensor domain (CPU, GPU, NPU, memory, I/O, fabric), fed by HWTD telemetry ("sensors everywhere", Francis Dec 16). EST ≈0.1 GOPS per core, ≤5 mW each when active, all off in standby (carried from round 1).
 - V1's hub says "MITRE ATT&CK / ATLAS mapped". V2 gives the ATLAS side real targets: model-extraction query patterns and abnormal weight reads on the NPUs, watched from the same telemetry.
 - Response: V1 says TDT "can trigger hardware breakpoints, pause execution, or alert". Under the HWTD-gates-everything rule, V2 reads "pause" as a request that HWTD carries out (proposed; on the Francis list).
@@ -147,13 +147,13 @@ Extends V1's "Hardware-Attested AI Inference" use case.
 | Model Passport | SHA3-384 rate from the round-3 engine | Model stores accept a PSM-held hash |
 | LightPrint | Sci Rep 2022 PUF | Stable from −55 °C to 125 °C and over 30 years with heater-held reads |
 | QuantumSeed | 100 Gbps on-chip vacuum QRNG; shipping phone QRNGs | A receiver lane can be darkened without disturbing the fabric |
-| TDT on i500 | V1 says the NPU is on the PSM tile | Francis accepts the reading |
+| TDT on i500 | V1 says the NPU is on the PSM tile | i500 carries TDT, and the reading holds |
 
 ---
 
 ## 7. Questions for Francis (work did not stop for these; best defaults taken)
 
-1. **Pluton location.** Tile page: "integrated into the CPU die". SKU pages: "integrated into the PSM tile". Default: PSM tile (107 SKU pages + hub).
+1. **Pluton: where, and on which families.** Tile page: "integrated into the CPU die"; hub: "Pluton 2.1 is also included" on the PSM tile. Family pages name Pluton only on Xeon 500 (SKU pages, generated, are not used). Default: PSM tile, on every family, as the tile page's dual-root model describes.
 2. **"TPM 2.1".** No TCG spec by that name was found. Default: keep the V1 name; implement it on TPM 2.0 library v1.85 (decided S2).
 3. **CSME "remaining active" in standby.** Default: domain up, reachable in ≤200 µs, PSM ≤0.5 mW. If "active" means always clocked: ~2–3 mW.
 4. **Masked PQC engine** (P1): +≈0.025 mm². Default: proposed, not added.
@@ -161,9 +161,9 @@ Extends V1's "Hardware-Attested AI Inference" use case.
 6. **LightPrint** (P5) and **QuantumSeed** (P6) on the light tile. Default: proposed, not added.
 7. **Link encryption on the fibre exit** (open since Dec 16, FOveros SECURITY.md). The dock fibre already gets PSM-derived session keys (carried, §3). Default for any other fibre exit: proposed, not added.
 8. **TDT "pause execution"** as a request to HWTD. Default: yes.
-9. **TDT's NPU on i500**: the PSM's own engine, so i500 keeps TDT. Default: yes.
+9. **TDT's NPU, and whether i500 carries TDT**: the NPU is the PSM's own engine (default). Whether i500 carries TDT is open: no family page lists it.
 10. **CNSA 2.0 set on every SKU** (one engine, no SKU split). Default: yes.
-11. **SGX-NG** on all families (tile page) vs SGX on Xeon only (SKU pages). Default: unchanged, flagged.
+11. **SGX-NG scope**: tile page lists it; no family page scopes it (the Xeon-only reading came from generated SKU pages). Default: unchanged, flagged.
 12. **Certifications** (FIPS 140-3 Level 2, EAL 3+, SP800-193): V1 carries no certificate IDs. Default (carried from the combined-thread summary): keep them out of V2 copy until IDs exist.
 
 ---

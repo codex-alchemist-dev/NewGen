@@ -1,7 +1,7 @@
 # HNPU V2 (per-tile) — 1. V1 framing, verbatim
 
 Status: per-tile HNPU V2 thread, Dec 18 2026. This file only quotes V1. Nothing here is new.
-Sources: `Intel/Eventide/Tile/HNPU/index.html` (HNPU page), `Intel/Eventide/index.html` (hub), `Intel/Eventide/GPU/Druid/index.html`, `Intel/Eventide/Tile/LPNPU/index.html`, the SKU pages (`Intel/Eventide/SKU/*`).
+Sources: `Intel/Eventide/Tile/HNPU/index.html` (HNPU page), `Intel/Eventide/index.html` (hub), `Intel/Eventide/GPU/Druid/index.html`, `Intel/Eventide/Tile/LPNPU/index.html`, the family pages (`Intel/Eventide/Family/*`). SKU pages are quoted only for wording; their figures are not used (Francis, Dec 18).
 
 ## 1.1 HNPU page: identity and hero
 
@@ -87,20 +87,20 @@ SKU pages (e.g. X9-599HKX, U3-533U): "AI — HNPU: HNPU is the primary high-thro
 5. Escalation "~6–12 W sustained" vs spec "~6–8 W sustained".
 6. "HNPU XMX5 units" (hub) vs XMX5 = Elementalist's GPU matrix unit.
 7. Lunar Lake "120 TOPS" is the platform figure; NPU 4 is 48 TOPS (Intel), so 256 is 5.3×.
-8. **New this pass:** SKU pages say "XeSS 3 (XMX5-accelerated)", hub and HNPU page say XeSS 5.0 on the HNPU.
+8. **New this pass:** SKU pages say "XeSS 3 (XMX5-accelerated)", hub and HNPU page say XeSS 5.0 on the HNPU. Settled by Francis's rule (family/hub pages win over generated SKU pages): XeSS 5.0.
 9. **New this pass:** Level 3 "driven by OS scheduling" vs hub HWTD "without driver round-trip" / "below OS visibility".
 
-## 1.9 Which V1 families carry an HNPU, and what memory it sits on (checked on every V1 SKU page, Dec 18)
+## 1.9 Which V1 families carry an HNPU, and what memory it sits on (V1 family pages and hub, Dec 18)
 
-| Family (V1 SKU pages) | HNPU | Memory | Kache Kore | V1 ZAM bandwidth row |
-|---|---|---|---|---|
-| Core 500 (C3–C9) | **Yes**, 16–36 TOPS | ZAM ("FOveros-mounted"), DDR6/LPDDR6X support | 0.5–3 GB | 3,575–4,125 GB/s aggregate |
-| Core Ultra 500 (U3–U9) | **Yes**, 62–237 TOPS | ZAM, DDR6/LPDDR6X support | 2–4 GB | 3,575–5,088 GB/s |
-| Core Xeon 500 (X7, X9) | **Yes**, 224–256 TOPS | ZAM, DDR6/LPDDR6X support | 3–4 GB | 4,813–5,500 GB/s |
-| Core i500 (I3–I9) | **No** ("Not present") | DDR6 / LPDDR6X, conventional, off-package; **no ZAM** | 1 GB | — |
-| Atom 500 (A3–A9) | **No** | LPDDR6X on-package; **"no ZAM, no Kache"** | Not present | — |
-| Atom Ultra 500 (P3–P9) | **No** | LPDDR6X on-package; **no ZAM, no Kache** | Not present | — |
+Francis (Dec 18): the SKU pages were generated and partly wrong; where they conflict, **the family page wins**. Per-SKU HNPU TOPS, Kache sizes and ZAM bandwidth rows from the SKU pages are not used anywhere in this V2.
 
-Per-SKU HNPU TOPS (V1, INT2): C 16/18/16, 22/24/21, 27/30/26, 32/36/31; U3 65/72/84/89/62; U5 108/120/140/148/104; U7 140/156/182/192/135; U9 173/192/224/237/166; X7 224/237/256; X9 224/237/256.
+| Family | HNPU (family page, verbatim) | Memory (family page / hub) |
+|---|---|---|
+| Core 500 | "HNPU present in a low-power configuration" (hub: "HNPU (low config)") | "Z-Angle Memory (ZAM), on-package, fanless" |
+| Core Ultra 500 | "HNPU up to 256 TOPS + LPNPU always-on" | "Z-Angle Memory + optional DDR6 expansion" |
+| Core Xeon 500 | "HNPU 256 TOPS + LPNPU 88 TOPS" | ZAM; Kache Kore (hub: "4 GB L4 — masks ZAM latency") |
+| Core i500 | "No NPU — HNPU and LPNPU both disabled" | "Conventional DDR6 — no Z-Angle Memory" |
+| Atom 500 | "No HNPU — the 04A-node NPU complex has no home on this die" | "LPDDR6X primary memory — no ZAM, no DDR6"; "no Kache Kore" |
+| Atom Ultra 500 | "No HNPU on this line" | "LPDDR6X primary memory"; "no Kache Kore" |
 
-Rule for this thread: **every HNPU host has ZAM and Kache Kore.** No HNPU item assumes ZAM on Atom, Atom Ultra or Core i500, because those parts have no HNPU at all. Nothing in this V2 changes any SKU page.
+Rule for this thread: every HNPU host has on-package ZAM. No HNPU item assumes ZAM on Atom, Atom Ultra or Core i500, because those parts have no HNPU. Where Kache Kore is named, it is the hub's 4 GB L4; the family pages do not size it per family, and this V2 does not either. Nothing here changes any family or SKU page.

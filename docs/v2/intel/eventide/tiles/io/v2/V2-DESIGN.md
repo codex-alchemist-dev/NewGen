@@ -211,3 +211,17 @@ Francis's Dec 16 repairability route names service-replaceable edge tiles. The I
 | Round 3 §3.4 10GbE MACsec | IO-I |
 | Round 3 IDE on NVMe | IO-G, IO-L |
 | V1 conflicts list | `QUESTIONS-FOR-FRANCIS.md` §A |
+
+## Family-page check (Dec 18)
+
+Francis's ruling: the V1 SKU pages were generated and partly wrong, so where they conflict with a V1 family page, the family page wins. Every family fact this design uses was re-checked against `Intel/Eventide/Family/*/index.html`:
+
+| Fact used here | Family page says | Result |
+|---|---|---|
+| i500 has no LP Island, so the key goes to a Sunset Cove (DP) core | Core i500: "Compute Tile only, no LP Island, no NPU, no ZAM"; "Solar Eclipse (UHP) + Sunset Cove (DP) only"; "No Low Power Island — classic always-on design" | Holds. The X3b-i500 path stands. |
+| i500 memory is DDR6 | "Conventional DDR6 — no Z-Angle Memory" | Holds |
+| Atom / Atom Ultra: no Compute Tile, LPDDR6X, no Kache | Atom 500 / Atom Ultra 500: "No Compute Tile, no Elementalist GPU, no Kache Kore"; "LPDDR6X primary memory — no ZAM, no DDR6" | Holds |
+| Core Ultra: ZAM with optional DDR6 | "Z-Angle Memory + optional DDR6 expansion" | Holds |
+| Xeon 500: up to 4 Compute Tiles, docked | "Up to 4× Compute Tiles … up to 2,000W docked" | Holds |
+
+These facts come only from SKU pages. No family page states them, and none contradicts them, so they stay and are marked SKU-sourced: the i500 DP core counts (2/4/8), UFS 5.0 on the phone tiers, VMD, the PCIe lane counts (Q5), TDX on Xeon X7/X9, and "USB4 Gen 4×2", which is already outranked by the tile page's "USB4 Gen 5" (A2).

@@ -1,15 +1,15 @@
 # Kache Kore V2 report, rev 2 (family-audited)
 
-Status: Dec 18 2026. This replaces `V2-SUMMARY.md`, which Francis rejected on Dec 18 along with every other V2 pitch. Every figure below has been checked against the V1 SKU pages for the family it applies to (`ROUND8-FAMILY-AUDIT.md`). Everything is PROPOSED unless it is marked decided. Headline and tagline wording is Francis's; nothing here is a headline proposal. Every number comes from the `kache_*.py` scripts in this folder. The visual deck is "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1); its source is in `deck/`.
+Status: Dec 18 2026. This replaces `V2-SUMMARY.md`, which Francis rejected on Dec 18 along with every other V2 pitch. Every figure below has been checked against the V1 family page for the family it applies to (`ROUND8-FAMILY-AUDIT.md`). Everything is PROPOSED unless it is marked decided. Headline and tagline wording is Francis's; nothing here is a headline proposal. Every number comes from the `kache_*.py` scripts in this folder. The visual deck is "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1); its source is in `deck/`.
 
-## 1. Which families have Kache (V1)
+## 1. Which families have Kache (V1 family pages; Francis: family page wins over SKU pages)
 
 | Family | Kache V2 (decided) | Backing memory (V1) | NPU (V1) | GPU on the Kache fabric |
 |---|---|---|---|---|
-| Core 500 | 2–12 GB | ZAM only, 32–72 GB, "no DDR6" | HNPU 16–36 TOPS + LPNPU | Druid D310–D390 |
-| Core i500 | 4–12 GB | **DDR6 only**, up to 256 GB, "no ZAM" | **none** (GNA only) | Druid D310–D390; F parts have no iGPU |
-| Core Ultra 500 | 8–12 GB | ZAM 64–512 GB + up to 1 TB DDR6 | HNPU + LPNPU | Elementalist on every part (Francis, Dec 17) + Druid |
-| Xeon X7 / X9 | 12 / 16 GB | ZAM 1 / 2 TB + DDR6 | HNPU + LPNPU | E1080 ×1–×4 + Druid |
+| Core 500 | 2–12 GB | ZAM only, on-package | low-power HNPU + LPNPU 88 TOPS | Druid; no Elementalist |
+| Core i500 | 4–12 GB | **conventional DDR6**, no ZAM | **none** ("HNPU and LPNPU both disabled") | Druid only; F-suffix has no iGPU |
+| Core Ultra 500 | 8–12 GB | ZAM + optional DDR6 | HNPU + LPNPU | Elementalist on every part (Francis, Dec 17) + Druid |
+| Xeon X7 / X9 | 12 / 16 GB | ZAM + DDR6 | HNPU 256 + LPNPU 88 TOPS | up to 4× E1080 + Druid |
 | **Atom 500, Atom Ultra 500** | **none** | LPDDR6X only, no ZAM, no DDR6 | LPNPU only | Druid |
 
 Nothing in this report applies to Atom. No Kache figure in any round assumed ZAM on Atom.
@@ -19,7 +19,7 @@ Nothing in this report applies to Atom. No Kache figure in any round assumed ZAM
 - "a dedicated 4 GB beyond-Last-Level Cache tile built on Intel 04A, directly connected to every tile on the SoC via FOveros 2.0 photonic short-path."
 - "cache at a scale that functions as cache-latency DRAM for the entire APU."
 - "shared across CPU, GPU, and NPU simultaneously". "HW Thread Director dynamically routes hot data".
-- "the request hits Kache Kore at ~8 ns latency" (Elementalist), "9 ns typical" (X9 and I9 SKU pages), 12 ns (Core 500 SKU pages).
+- "the request hits Kache Kore at ~8 ns latency" (Elementalist), "9 ns typical" (X9 SKU page).
 - bLLC is Intel's own term. V1 expands it as "beyond-Last-Level Cache" (hub) and "bandwidthLLC" (Elementalist).
 
 ## 3. Decided (Francis)
@@ -83,9 +83,7 @@ Nothing in this report applies to Atom. No Kache figure in any round assumed ZAM
 2. The X9 SKU page labels the LP Island L3 "8 MB (Kache Kore™ shared)".
 3. The P9-599HF text mentions Kache, but skus.json has none.
 4. V1's "40×" was measured against one 96 MB die. The V2 figure is 85× against 192 MB.
-5. Core 500 SKU pages: DirectStorage "NVMe → DDR6 staging → ZAM runtime", but the same pages say "no DDR6".
-6. Every SKU page's DirectStorage tooltip says "from DDR6 through ZAM", i500 included. The i500 value line is right: "NVMe → DDR6 → Kache Kore™ bLLC hot data".
-7. Core i500 SKU pages give Kache 1–4 GB, and the i500 family page does not mention Kache.
+5. SKU-page conflicts (DirectStorage path, i500 Kache mention) are settled by Francis's Dec 18 ruling: the family page wins. See ROUND8 §6.
 
 ## 8. Francis's list
 

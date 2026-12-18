@@ -2,6 +2,8 @@
 
 Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined items kept as a record. Decided items and V1 content are not re-proposed here. Dropped ideas are deleted, not kept. No page plans.
 
+**Status, Dec 18 (Francis):** "imma reject ALL of your proposals for now." Francis's own decisions stand. Every item that was only a proposal or a coordinator ruling is marked REJECTED (for now) below. The full verbatim V1 record is in `V1-AUDIT.md` in this folder.
+
 ## V1 framing (verbatim, from Intel/Eventide/CPU/SolarEclipse/index.html)
 
 - Hero: "The fastest-clocking x86 core Intel has ever committed to silicon."
@@ -13,9 +15,43 @@ Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined it
 - V8 section: "10 GHz. All 8." · "Inspired by the iconic firing order of a V8 engine"
 - Thread Director: "Class 1 — Frequency-Bound Dispatch"; "The Thread Director tile is dedicated silicon, not firmware."
 
+## V1 technologies carried into V2
+
+Every V1 technology and fact stands in V2 unless a line below names its replacement. Quotes and page paths are in `V1-AUDIT.md`, section 6.
+
+**Identity.** UHP, "Ultra High Performance · P-core Evolution". "The fastest-clocking x86 core Intel has ever committed to silicon." TD dispatch "Class 1 — Frequency-Bound" in the five-class taxonomy; the Thread Director routes "LATENCY" work, burst compute, game physics and the linker's critical path here.
+
+**Node and physical.** Intel 04A, 0.4nm-class GAA. "GaNSi nanosheet, 4-stack" (the 04A thread must say whether CFET replaces it). PowerVia 2.0 backside PDN, which removes the IR drop and inductive noise that limit high-frequency designs. Physical core size "Large (thermal spread layout)", "built wide for heat dispersion", and co-designed with 04A's thermal spreading "from the very first layout pass". Nine Venusmont cores fit in one Solar Eclipse core's area.
+- Voltage floor: V1 0.35 V is **superseded** by the 0.25 V headline with a 0.25/0.30/0.35 V Vmin ladder (Francis, Dec 16).
+- GaNSi 850 W/m·K: V1 conflict, listed below.
+
+**Clocks.** Base 2.4 GHz. Max turbo 6.0 GHz (TBM 5.0, single core). Turbo Boost Max 5.0: "Continuous per-core voltage-frequency profiling. Feeds V8 HyperBOOST with real-time thermal headroom data." Overclocking on HK and HKX SKUs: "per-tile granular multiplier unlock". The per-SKU turbo ladder and Francis's 6.0 GHz decision are under "V1 conflicts" below.
+
+**V8 HyperBOOST 1.0.** Effective 10 GHz sustained burst, "10 GHz. All 8." Octets of 8 UHP cores fire in the Ford Mustang V8 offset order 1-4-6-3-8-5-7-2 ("offset thermal spread"), with each core in a FIRE, COOL or WIND state. Burst window 8–40 ms per cycle. HWTD's V8 HyperBOOST Sequencer pre-schedules the windows from TBM 5.0 data and modulates each core's window before any core nears its ceiling: "it does not react to throttle events, it prevents them." Ford's powertrain thermal engineering informed the burst scheduler's thermal model. Unleashed AFFINITY only, external PSU and cooler required, auto-disabled on battery. AFFINITY rows: Balanced "Boost on-demand only", V8 disabled; Performance "All active; max turbo", V8 "Off on battery; dock unlocks"; Unleashed "All active; V8 HyperBOOST"; Efficiency and Supersaver: Compute Tile shut down, with fallback to UHE Lunar Eclipse. Solar Eclipse is the only core with V8 HyperBOOST.
+
+**Front end.** 8-wide decode. µOP cache and Loop Stream Detector: hot loops bypass decode, which saves decode power and gives "thermal relief during sustained workloads". Instruction fetch is "TBM 5.0 thermal-aware".
+- Branch predictor: V1 "indirect + cond. hybrid" is **superseded** by a TAGE-class predictor (Francis card, Dec 17). Not yet named: what predicts indirect targets.
+
+**Back end.** "a deliberately streamlined out-of-order engine rather than the ultra-deep ROB and extensive execution port array of the DP". Rename and allocate; ROB "OOO · thermally-limited"; scheduler "µOP dispatch queue"; integer ports "ALU · AGU · shift · branch"; FP and vector ports "AVX-512 · AMX · VNNI2"; load and store ports "L0 96KB → L2 4MB → bLLC"; retire tracks the V8 burst window. No SMT, "by architectural decision": "threads are power, not sharing."
+
+**ISA.** AVX-512, AMX (AMX-Tile, AMX-INT8, AMX-BF16), VNNI2, TSX-NI, CET, ENQCMD, CLDEMOTE, AVX2, AES-NI and SHA-NI (crypto extensions on UHP and DP).
+- **Added** (Francis, Dec 16): APX and AVX10.2 with full 512-bit vectors on every core. AVX10.2 includes the AVX-512 instructions. V1's "AVX-512 (UHP/DP only)" is **superseded** by 512-bit on every core.
+
+**Caches.** L0 extra-LLC 96 KB per core, unique to UHP, a second-level instruction buffer that keeps the 8-wide decode fed at 6.0 GHz. L1 256 KB per core (I + D). L2 4 MB private. Kache Kore bLLC 4 GB, APU-shared, over FOveros 2.0, about 70% lower latency than DRAM. Misses go to ZAM or DDR6.
+- L3: V1 12 MB per tile (48 MB total) is **superseded** by 24 MB per Compute Tile, X9 = 96 MB (Francis, Dec 16).
+- The SKU pages' extra "64 KB data" L0 is a V1 conflict, listed below.
+
+**Thread Director and LPNPU.** HWTD is dedicated silicon on 14A-E, with sub-100 ns arbitration and pre-distributed burst scheduling. The LPNPU co-pilot (88 TOPS, always on, Intel 06E) predicts a thread's dispatch class before it is runnable, so the target UHP core pre-stages its TBM 5.0 frequency target.
+
+**V1 figures vs the Panther Lake P-core (Cougar Cove).** Peak clock +67%. Single-thread IPC +18%. ST burst (V8) +210%. Perf/mm² on 04A +62%. Active power −48%. V2 has not re-derived these figures.
+
+**Use cases.** Competitive gaming, video export, build and compilation (UHP takes the critical path while Venusmont takes the parallel units), and real-time signal processing.
+
+**Families.** UHP sits on every Compute Tile: Core i500 (UHP + DP only), Core U500 (Core Ultra), and Core X500 (up to 4 tiles, 32 UHP cores, "4×8-core tiles"). SKUs carry 2, 4, 6 or 8 UHP cores per tile. Atom carries no UHP cores.
+
 ## Kept
 
-- **8-wide decode as 4×2 clusters (coordinator ruling, pending Francis's review).** Shortest timing paths for the 10 GHz burst and four taken-branch steers per clock.
+- **REJECTED (for now, Francis Dec 18): 8-wide decode as 4×2 clusters.** This was a coordinator ruling, not a Francis decision. V1's plain "8-wide" decode stands. Record of the proposal: shortest timing paths for the 10 GHz burst and four taken-branch steers per clock.
 - **10 GHz V8 HyperBOOST is V1 content** (Solar Eclipse page, "10 GHz. All 8."). Not a V2 item. V2 work below (P1/P2, droop and wire items) is what makes the V1 10 GHz hold. 04A gives headroom (Dirac-source cells, Frame-Time Lanes, clock mesh, heat channels).
 - **Cache sizes at V1 values (Francis, Dec 16).** L0 96 KB, L1 256 KB, L2 4 MB unchanged.
 - **L0 read path gets Frame-Time Lanes (Francis, Dec 17).** About 6% area on those paths. The L0 read is on the V8 burst path. Source: caches/l0/ROUND3.md, H2.
@@ -33,7 +69,7 @@ Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined it
 - **ISA baseline on every Eventide core: APX and AVX10.2 with full 512-bit vectors (Francis, Dec 16).** Matches the Nova Lake baseline. Intel publicly confirmed AVX10.2 and APX for Nova Lake in November 2025 (Phoronix; TechPowerUp, 13 Nov 2025). 512-bit on every core follows Francis's decision. Intel's November 2025 confirmation is cited as precedent only: a Linux patch and HotHardware report 512-bit across cores, and a later compiler leak questioned it.
   - **Against V1.** V1 Solar Eclipse has neither APX nor AVX10. Its page lists AVX-512, AMX, VNNI2, TSX-NI, CET, ENQCMD and CLDEMOTE. Its SKU pages list AVX2, AVX-512 (UHP and DP only), AMX-Tile, AMX-INT8, AMX-BF16, AES-NI and SHA-NI.
   - **Change from V1.** V1 has AVX-512 on UHP and DP only. This baseline extends 512-bit vectors to every core, so the Venusmont and Darkmont pages are affected too.
-  - **Where 512-bit lives (coordinator ruling, pending Francis's review).** Full-width 512-bit datapaths sit on the penumbra lanes. Steering sends vector ops there, since they are rarely on the critical path. Umbra stays scalar and integer, with its small hot register file.
+  - **REJECTED (for now, Francis Dec 18): where 512-bit lives.** This was a coordinator ruling. Record of the proposal: Full-width 512-bit datapaths sit on the penumbra lanes. Steering sends vector ops there, since they are rarely on the critical path. Umbra stays scalar and integer, with its small hot register file.
 - **Highlight: fine-grain steps for turbo headroom (decided at node level for 04A and 06E, Francis, Dec 16 and Dec 17).** The core's turbo comes from three finer grains on the 04A per-island regulators and PLL:
   - **Voltage steps of about 1–2 mV.** At the 0.25 V floor, that is about 0.4–0.8% of supply. Island ripple is held to 2 mV peak by interleaved phases and on-die decap, so the steps are not masked.
   - **Current budgets of about 10 mA per island,** allotted by HWTD. This is a power-budget grain, separate from the voltage grain.
@@ -43,7 +79,9 @@ Running notes for the Solar Eclipse V2 thread. Kept items only, plus declined it
   - **Cost.** Regulator and PLL control logic only; nothing is added to the compute path. Area and power are not sized.
 - **Dual-path fetch on low-confidence branches, HWTD-gated (Francis, Dec 17).** Decided for UHP and DP. It runs only when fetch slots are idle and stays off during bursts that have no idle slots. Source: caches/l0/ROUND3.md, H4.
 
-## PROPOSED: thermal buffer, Sprint Reservoir (signature, favoured by Francis; polish in progress)
+## REJECTED (for now, Francis Dec 18): thermal buffer, Sprint Reservoir
+
+This was a proposal (Francis: "not bad to add") and was never decided, so it falls under the Dec 18 rejection. The text below is kept as a record.
 
 A phase-change heat buffer under each core absorbs burst heat during V8 10 GHz bursts, so the core can run longer at the burst clock before its junction reaches the cap.
 
@@ -58,6 +96,8 @@ A phase-change heat buffer under each core absorbs burst heat during V8 10 GHz b
   - Conductivity: the buffer is only useful if heat reaches it faster than the core heats up. This needs the same thermal path check as the diamond carrier.
 
 ## Kept: timing and power (approved, Francis card Dec 17: "Yes, approve all")
+
+**Status under review (Dec 18).** Francis approved these on a card, then rejected "ALL of your proposals for now". The coordinator rules which message governs; until then they are not to be built on.
 
 Open physics checks stay written in each item. Approval does not close them.
 
@@ -75,6 +115,8 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 
 ## Kept: IPC (approved, Francis card Dec 17: "Yes, approve all"; each with its costs)
 
+**Status under review (Dec 18).** Francis approved these on a card, then rejected "ALL of your proposals for now". The coordinator rules which message governs; until then they are not to be built on.
+
 **I0. Long-latency load address and value prediction, UHP-specific.** Reuses the Lunar Eclipse design (domain-isolated predictor state, confidence gating, HWTD-gated). The UHP difference: the predictor covers only long-latency loads (L2 misses and beyond, roughly 40 cycles and up at 10 GHz). Those loads hide a multi-cycle lookup and verify, so neither sits on the 100 ps critical path. **Cost:** predictor table area; verify logic; and a flush on a wrong value, which costs more cycles at 10 GHz than at lower clocks. HWTD gating and power-gating rules are specified in the Lunar Eclipse notes.
 
 **I4. Ahead branch prediction (reuse of the Lunar Eclipse kept item).** Predicts the next fetch block ahead of the fetch cycle. At 10 GHz the predictor latency is on the critical path: a multi-cycle predictor costs a fetch bubble per predicted taken branch, so the UHP version must answer in one cycle or hide its latency behind the micro-BTB steer (I2). Gain: +4.4% IPC geomean is the Lunar/ISCA 2025 figure, not re-measured for UHP. **Cost:** about 1.5× energy per prediction (ISCA 2025), and predictor area. **Physics check:** predictor lookup in cycles at 10 GHz, not yet run.
@@ -90,6 +132,8 @@ Each item states its cost. Items with a cost are flagged so the coordinator can 
 **I3. µOP cache burst prefetch ahead of V8 windows.** HWTD tells the L0 which µOP-cache lines the next burst window will need, so the µOP cache is warm when the window opens. **Cost:** L0 bandwidth shared with normal fetch, and prefetch energy that is wasted if HWTD predicts the wrong thread.
 
 ## Kept: extremes round (approved, Francis card Dec 17: "Yes, approve all")
+
+**Status under review (Dec 18).** Francis approved these on a card, then rejected "ALL of your proposals for now". The coordinator rules which message governs; until then they are not to be built on.
 
 Approved on Francis's card (Dec 17, "Yes, approve all"; the card read: "All ~70 items move to Kept. Declined ones stay out."). X14 is declined and stays out. V1 was checked first: none of these appear on the Solar Eclipse page. Each item states its cost.
 
@@ -162,3 +206,11 @@ These are V1 values that disagree with other V1 pages or with decided items. Not
 - **Thermal conductivity:** the page says GaNSi peak 850 W/m·K and also "3× that of conventional silicon". These do not agree (3× silicon is about 450 W/m·K, against about 150 W/m·K for silicon). Needs a source.
 - **Cache wording:** the page says "four-tier cache hierarchy" and then lists five levels (L0, L1, L2, L3, bLLC).
 - **L3 size:** the page says 12 MB per tile, 48 MB total. Francis decided 24 MB per Compute Tile (X9 = 96 MB).
+- **Found in the Dec 18 V1 audit** (details and quotes in `V1-AUDIT.md`, section 8):
+  - **V8 on SKUs with fewer than 8 UHP cores.** Every Compute Tile SKU says "All 8 UHP (Solar Eclipse) cores" fire, but I3, U3 and U5 have 2 or 4 UHP cores and I5 and U7 have 6, and their titles still claim 8.6–9.9 GHz HyperBOOST.
+  - **Data L0.** SKU pages list "96 KB instruction + 64 KB data" for the UHP L0; the Solar Eclipse page has only the 96 KB instruction L0.
+  - **AMX on UHP.** Solar Eclipse and the SKU pages put AMX on UHP; the Lunar Eclipse page says AMX tiles "are dedicated to the DP core".
+  - **"Widest on chip".** The Solar Eclipse page calls its 8-wide decode "widest on chip" and "widest on compute tile", but the same page and Sunset Cove give DP 10-wide.
+  - **GaNSi wording.** "gate material" on Solar Eclipse, "substrate" on Lunar Eclipse.
+  - **LPNPU page row label** "Data Path (UHP Solar Eclipse)" sits under "DP Cores".
+  - **Indirect prediction.** TAGE replaces V1's "indirect + cond. hybrid", but V2 names no indirect-target predictor.

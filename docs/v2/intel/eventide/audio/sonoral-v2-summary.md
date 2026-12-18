@@ -1,5 +1,7 @@
 # Sonoral™ and AcoustX V2: summary (refreshed round 13)
 
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all V2 pitches because many assumed Atom SKUs use ZAM. V1 Atom 500 and Atom Ultra 500 have on-package LPDDR6X only (no ZAM, no Kache Kore); Core i500 has DDR6 (no ZAM) but does have Kache Kore. Francis also ruled that SoRT owns all sound-ray-tracing hardware (Sonoral = the open-source model, AcoustX = the Intel driver). Hardware sections were moved to [sort/](sort/README.md); current hardware figures: [sort/V2-REPORT.md](sort/V2-REPORT.md). Kept below for the record.
+
 **Status: everything here is Proposed. Francis decides.** This page is a one-page index. Every figure is copied from [FIGURES.md](FIGURES.md), which holds the latest value per item, and the round files hold the reasoning. SoRT owns the silicon (sort/) and Klangkerne owns the tile and the late tail (tiles/klangkerne/).
 
 ## Identity (V1's words, kept)
@@ -11,23 +13,9 @@
 
 V2 keeps these lines and the page's point. It adds numbers and capabilities.
 
-## Sonoral V2 in figures (worst of five scenes; SoRT T7 + T8, both bake-time)
+## Sonoral V2 in figures
 
-| | V1 | V2 |
-|---|---|---|
-| Ray-paths per block, Core 500 die | 6,144 | **743,000 (~121×)** |
-| Atom package / Xeon X9 | 12,288 / 24,576 | **393,000 / 2.97 M** |
-| Sources per die | 64 | **1,024** (clustered to 256 voices) |
-| SoRT power, V1 reference scene | 118 mW | **4.7 mW** (Atom 10.9) |
-| Energy per ray-path | 51 nJ | **~1.6 nJ** |
-| Early-IR reach | 2,048 taps (43 ms) | **8,192 taps (171 ms)** |
-| Delay-tap resolution | — | **1/64 sample (0.11 mm)** |
-| UTD evaluations per die | 2.4 M/s | **256 M/s, 3rd order** |
-| HOA order | — | **7th** |
-| Full-RT motion-to-ear | 6.4 ms | **6.4 ms default; 4.4 ms Race** |
-| Head turn to ear, wired | 6.4 ms | **≈1.3 ms (≈0 perceived); ≈0.36 ms Stream profile** |
-| Bit-exact on every tier | "behaves identically" | **Tier-Invariant: up to 303k paths, +23 µW** |
-| Scene size (.ablx) | 14–60 MB | **6.1–26 MB** |
+> **Moved to SoRT (Dec 18).** The figure table was hardware (paths per die, mW, Atom). It now lives in [sort/V2-REPORT.md](sort/V2-REPORT.md); the old table is kept in [sort/pipeline-and-power.md](sort/pipeline-and-power.md).
 
 ## AcoustX v1.3 (draft header: [acx_v13.h](acoustx-v13/acx_v13.h))
 

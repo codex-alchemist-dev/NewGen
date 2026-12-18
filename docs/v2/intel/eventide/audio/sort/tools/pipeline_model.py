@@ -3,7 +3,7 @@
 Every constant is an estimate for Intel 04A unless marked V1 or SoRT. Ranges are
 (low, mid, high). Traversal energy per step comes from the SoRT thread's
 energy_model.py case E (PR 476): 26 pJ mid, 23.4 / 29.2 pJ at 0.1 / 1.0 pJ/bit bLLC.
-Run: python3 sonoral_model.py
+Run: python3 pipeline_model.py   (moved from audio/tools/sonoral_model.py on Dec 18; SoRT owns hardware figures)
 """
 
 BLOCK = 128 / 48000            # s, V1 default audio block (2.67 ms)

@@ -1,6 +1,6 @@
 # .ablx V2: the acoustic BLAS file, byte by byte
 
-**Status: Proposed, round 7 (Dec 17 2026).** Nothing here is Kept. Francis decides. Sizes from [`tools/ablx_size.py`](tools/ablx_size.py) (`.out` beside it). The edge-flag ratio is measured ([`tools/bake_bench.py`](tools/bake_bench.py)); everything else is an estimate.
+**Status: Proposed, round 7 (Dec 17 2026).** Nothing here is Kept. Francis decides. Sizes from [`tools/ablx_size.py`](tools/ablx_size.py) (`.out` beside it). The edge-flag ratio is measured ([`sort/tools/bake/bench.py`](sort/tools/bake/bench.py)); everything else is an estimate.
 
 ## V1 framing
 

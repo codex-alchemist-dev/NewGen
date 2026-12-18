@@ -28,7 +28,7 @@ V1 check: it follows the X25 zone model, one more field per source, and there is
 
 - **Far → resident.** When a zone becomes resident again, its rays continue past the portal and its Horizon feed fades out over one block. There is no click and no double-counting.
 - **Tier-Invariant.** The inputs are fixed point and changes land on block boundaries, so the mix stays bit-exact (X19).
-- **Parts without ZAM.** The delay lines are capped at what fits in Kache/bLLC, about 8 zones in core memory. This is a quantity limit only: the feature stays the same on every tier.
+- **Parts without ZAM.** The delay lines are capped at what fits in Kache/bLLC, about 8 zones in core memory. This is a quantity limit only: the feature stays the same on every tier. **Correction (Dec 18):** Atom and Atom Ultra have no Kache Kore and no ZAM; their delay lines sit in LPDDR6X (see [sort/V2-REPORT.md](sort/V2-REPORT.md) §0).
 
 ## 4. What still has to come true
 

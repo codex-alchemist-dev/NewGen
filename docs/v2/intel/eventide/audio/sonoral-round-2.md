@@ -1,6 +1,6 @@
 # Sonoral™ V2 round 2: the whole pipeline, priced and pushed
 
-**Status: Proposed, round 2 (Dec 17 2026).** Nothing here is Kept. Francis decides. Builds on round 1 ([sonoral.md](sonoral.md)) and on the SoRT thread's hardware (PR 476). The SoRT treelet cache (S5) and the ~85× route (R4) are **favoured by Francis, proposed**. Every number comes from [`tools/sonoral_model.py`](tools/sonoral_model.py) (output in [`tools/sonoral_model.out`](tools/sonoral_model.out)) unless it is quoted from V1 or SoRT. Model constants are estimates for 04A, with low / mid / high ranges.
+**Status: Proposed, round 2 (Dec 17 2026).** Nothing here is Kept. Francis decides. Builds on round 1 ([sonoral.md](sonoral.md)) and on the SoRT thread's hardware (PR 476). The SoRT treelet cache (S5) and the ~85× route (R4) are **favoured by Francis, proposed**. Every number comes from [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) (output in [`sort/tools/pipeline_model.out`](sort/tools/pipeline_model.out)) unless it is quoted from V1 or SoRT. Model constants are estimates for 04A, with low / mid / high ranges.
 
 > **Superseded figures (round 14 read-back):** 85×, 522,000 paths and 5.6 mW are superseded by measured locality (round 5: 76×) and then SoRT rounds 4–5 (round 12: ~121×, 4.7 mW). The 3.0 ms Timewarp figure is corrected in round 3. Latest values are in [FIGURES.md](FIGURES.md).
 
@@ -26,45 +26,15 @@ V1 purpose kept on every item: fixed-function acoustic ray tracing, one 2.67 ms 
 
 ## R1. The whole pipeline, priced (replaces round 1's 139 mW bound)
 
-Round 1 held DU, BDU and IRA at V1's 136 mW as an upper bound. Round 2 prices every block per ray-path.
-
-Per ray-path at mid values (pJ): traversal 1,092 (42 steps × 26 pJ, SoRT case E) + resolvers 52 (distance, material ×3 bounces, Doppler, 3rd-order directivity, HOA encode) + IRA 10 (one 20 B tap read-modify-write plus decay) = **1,155 pJ**. Per block for the reference scene: plus V1's DU rate (6,400 evaluations at 37 pJ) and 448 binaural forks at 10 pJ. Plus 30% for clock tree and control. Plus leakage for one awake sound core, the S5 banks that hold one room, and the shared IRA.
-
-| Case | Dynamic | Leakage | Whole SoRT | vs V1 118 mW |
-|---|---|---|---|---|
-| Low | 2.9 mW | 1.4 mW | 4.3 mW | 28× lower |
-| **Mid** | **3.6 mW** | **2.1 mW** | **5.6 mW** | **21× lower** |
-| High | 5.0 mW | 3.4 mW | 8.4 mW | 14× lower |
-
-Energy per ray-path on the same scene (V1 columns from V1's own power figures):
-
-| Path | nJ per ray-path |
-|---|---|
-| CPU software | 799 |
-| GPU compute | 486 |
-| GPU RTU-shared | 278 |
-| SoRT V1 | 51 |
-| **SoRT V2** | **2.4** (1.8–3.7) |
-
-The reference scene takes 1.0 ms of one sound core's 2.67 ms block, so the deadline has 2.7× headroom on a single core. HWTD's deadline clocking (round 1 P2) can spend that headroom as lower voltage. That saving is **not** counted above, so 5.6 mW is the figure before deadline clocking.
-
-Must come true: SoRT case E (hit rates 80 / 19 / 1%, still owed a locality trace); leakage density 5–20 mW/mm² for awake 04A logic at 0.25–0.35 V (estimate).
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#r1-the-whole-pipeline-priced-replaces-round-1s-139-mw-bound-from-audiosonoral-round-2md). Sonoral cites it; it does not model hardware.
 
 ## R2. Cross-check against SoRT
 
-Same per-path energy, solved for the most ray-paths a die can run inside its 346 mW peak (32 cores awake, 46 mW leakage mid): **533,000 per block** (336,000 high, 701,000 low). SoRT's own model says 522,466. The two models agree within 2%, so the 85× route holds when the non-traversal blocks are included.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#r2-cross-check-against-sort-from-audiosonoral-round-2md). Sonoral cites it; it does not model hardware.
 
 ## R3. Ray-paths behind every impulse response
 
-V1's IR Assembler keeps an "8-frame history" with exponential decay. Every IR therefore carries eight blocks of rays. V1: 6,144 × 8 = 49,152. V2 per tier:
-
-| Tier | V1 | V2 |
-|---|---|---|
-| Core 500 (1 die) | 49,152 | 4.18 M |
-| Atom, Atom Ultra, Core i500, Core Ultra (2 dies) | 98,304 | 8.36 M |
-| Xeon / X9 (4 dies) | 196,608 | 16.7 M |
-
-V1 check: no new mechanism. This is V1's own history depth applied to V2's ray count.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#r3-ray-paths-behind-every-impulse-response-from-audiosonoral-round-2md). Sonoral cites it; it does not model hardware.
 
 ## R4. Acoustic Timewarp™ (head turns at raw-mode latency)
 
@@ -107,10 +77,7 @@ V1 check: no new mechanism. This is V1's own history depth applied to V2's ray c
 
 ## R8. Diffraction at 256 M evaluations per second, up to 3rd order
 
-- **What.** One Diffraction Unit per sound core, 8 M UTD evaluations/s each: **256 M/s per die** (V1: 2.4 M/s per cluster, 107×). Paths may bend round up to 3 edges.
-- **Sizing.** 1,024 sources × 64 diffracted paths × 3 edges per 2.67 ms block = 73.7 M/s, so the spec has 3.5× margin. At full rate the DUs draw about 9.4 mW (mid).
-- **V1 check.** V1's DU, flags and UTD math are unchanged. Edges are still flagged at bake and "evaluated only where flagged".
-- **Precedent.** Schissler, Mehra and Manocha, high-order diffraction for interactive sound propagation (SIGGRAPH 2014).
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#r8-diffraction-at-256-m-evaluations-per-second-up-to-3rd-order-from-audiosonoral-round-2md). Sonoral cites it; it does not model hardware.
 
 ## R9. 7th-order Ambisonics on every tier
 
@@ -120,31 +87,11 @@ V1 check: no new mechanism. This is V1's own history depth applied to V2's ray c
 
 ## R10. V2 tier sheet (all features on every tier; quantities scale)
 
-| | Core 500 | Atom, Atom Ultra, Core i500, Core Ultra | Xeon / X9 |
-|---|---|---|---|
-| SoRT dies | 1 | 2 | 4 |
-| Ray-paths per block | 522,000 | 1.04 M | 2.09 M |
-| Behind every IR | 4.2 M | 8.4 M | 16.7 M |
-| Sources (SoRT S6) | 1,024 | 2,048 | 4,096 |
-| Listener slots | 4 | 8 | 16 |
-| UTD evaluations/s | 256 M | 512 M | 1.02 G |
-| Diffraction order | 3 | 3 | 3 |
-| HOA order | 7 | 7 | 7 |
-| Early-IR reach | 171 ms | 171 ms | 171 ms |
-| Delay-tap resolution | 1/64 sample | 1/64 sample | 1/64 sample |
-| Head-turn latency | 2.3 ms | 2.3 ms | 2.3 ms |
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#r10-v2-tier-sheet-all-features-on-every-tier-quantities-scale-from-audiosonoral-round-2md). Sonoral cites it; it does not model hardware.
 
 ## R11. Benchmark column, round 2 (proposed)
 
-| Row | CPU software | GPU compute | GPU RTU-shared | SoRT V1 | **SoRT V2** |
-|---|---|---|---|---|---|
-| Power (audio workload) | 1,840 mW | 1,120 mW | 640 mW | 118 mW | **5.6 mW** |
-| Motion-to-ear | 62 ms | 41 ms | 18 ms | 6.4 ms | **6.4 ms default · 4.4 ms Race · 2.3 ms head turn** |
-| Frame impact | −4.1% | −7.8% | −11.2% | 0.0% | **0.0%** |
-| Diffraction fidelity | none / faked | none | none | full UTD | **full UTD, 3rd order, plus transmission** |
-| Max sources at deadline | 24 | 48 | 96 | 64 / 128 / 256 | **1,024 / 2,048 / 4,096** |
-
-The first three columns are V1's and stay as V1 measured them.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#r11-benchmark-column-round-2-proposed-from-audiosonoral-round-2md). Sonoral cites it; it does not model hardware.
 
 ## Open questions (round 2)
 

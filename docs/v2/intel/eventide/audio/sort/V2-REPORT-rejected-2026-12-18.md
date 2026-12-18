@@ -1,6 +1,6 @@
 # SoRT V2 report (complete, Dec 18 2026)
 
-> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches because many assumed Atom SKUs use ZAM. Superseded by [V2-REPORT.md](V2-REPORT.md) (rev 2, with the family memory audit). Kept unchanged below for the record.
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches because many assumed Atom SKUs use ZAM. Superseded by rev 2 ([V2-REPORT-rev2-rejected-2026-12-18.md](V2-REPORT-rev2-rejected-2026-12-18.md), also rejected) and now by [V2-REPORT.md](V2-REPORT.md) (rev 3). Kept unchanged below for the record.
 
 Status: **every V2 item here is Proposed**, awaiting Francis. Where a choice was open, this report takes the best default, marks it "default (proposed)", and lists it in §12 for the morning. Inherited decisions (nodes, N2, N3, standing rules) are listed as decided, with their source. This is a document of the tile's technology, figures and decisions. It is not a page plan.
 

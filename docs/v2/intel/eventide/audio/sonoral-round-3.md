@@ -1,6 +1,6 @@
 # Sonoral™ V2 round 3: itemised, latency to the eardrum, bake measured
 
-**Status: Proposed, round 3 (Dec 17 2026).** Nothing here is Kept. Francis decides. Answers the coordinator's four review challenges and adds the bake and Tiefton-handoff items. The SoRT treelet cache (S5, R4 route) stays **favoured by Francis, proposed**. Models: [`tools/sonoral_model.py`](tools/sonoral_model.py) (`.out` beside it) and [`tools/bake_bench.py`](tools/bake_bench.py) (measured on this container).
+**Status: Proposed, round 3 (Dec 17 2026).** Nothing here is Kept. Francis decides. Answers the coordinator's four review challenges and adds the bake and Tiefton-handoff items. The SoRT treelet cache (S5, R4 route) stays **favoured by Francis, proposed**. Models: [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) (`.out` beside it) and [`sort/tools/bake/bench.py`](sort/tools/bake/bench.py) (measured on this container).
 
 > **Superseded figures (round 14 read-back):** The 85× / 94× / 522,000 / 5.6 mW figures are superseded (round 5: 76×; round 12: ~121×, 743k per die, 4.7 mW). The method (85× = energy ratio × cache gain, counted once) still holds. Latest values are in [FIGURES.md](FIGURES.md).
 
@@ -8,43 +8,7 @@
 
 ## C1. The 5.6 mW, itemised (V1 reference scene, Core 500, mid values)
 
-### SoRT die
-
-| Line | mW | V1 assumption it retires |
-|---|---|---|
-| Traversal + node fetch (case E: S5/L0 hits, sorting, compressed BVH8 inside the 26 pJ/step) | 2.52 | "The acoustic BLAS lives in shared bLLC" / "One cache. One exception." (S5, favoured); V1's unstated node format |
-| Resolvers (distance, material ×3, Doppler, directivity, HOA 3rd order) | 0.12 | none: V1's seven resolvers, priced |
-| IRA tap accumulate | 0.02 | none |
-| DU at V1's rate (6,400 evaluations per block) | 0.09 | none |
-| BDU forks (448) | 0.002 | none |
-| Clock tree and control (30%) | 0.83 | none |
-| Leakage: one awake sound core, the S5 banks for one room, shared IRA | 2.05 | "Absence of a caller is the power switch" as the only gate: HWTD per-core gating (round 1 P3) |
-| **SoRT total** | **5.63** | |
-| Source clustering (SoRT S6) | 0 at 64 sources | V1 tier-table column "Max concurrent sources" (64 on Core 500) per cluster: clustering pays off only above 64 |
-
-**Counted once.** SoRT's "~85×" is 2,187 pJ/step (V1's stated 96M steps/s at 210 mW) ÷ 26 pJ/step (case E). It splits into **2.1×** (V1's stated step energy sits above SoRT's own model of V1's memory design, case A at 1,044 pJ/step) and **40×** (case A ÷ case E: treelet cache, L0, sorting, compression). The "94×" is the same ratio at 0.1 pJ/bit bLLC energy, a sensitivity, not an extra factor. In the 5.6 mW figure the saving appears **only** as lower energy per step at V1's ray count. In the 522,000-paths figure it appears **only** as more rays at V1's power. The two are never multiplied. Same scene at case A: 101 mW of traversal alone.
-
-**MAC-energy sensitivity.** The model uses 0.1 pJ/MAC on 04A; Klangkerne uses 2 pJ/MAC on 14A-E. At 2 pJ/MAC the SoRT total becomes **7.4 mW**, because traversal dominates and does not depend on MAC energy.
-
-### Whole audio chain (Klangkerne lines are Klangkerne's figures, cited)
-
-| Line | mW | Owner, V1 assumption retired |
-|---|---|---|
-| SoRT (above) | 5.6 | Sonoral |
-| Klang Cores and FDN | ~25 | Klangkerne |
-| Convolution + HRTF, frequency-domain sum, HRTF folded into the IR (K4, round 3) | ~1.8 | Klangkerne; retires one inverse FFT per source and the separate HRTF stage |
-| Hallraum digital | ~5 | Klangkerne |
-| Tiefton | 0.9 | V1 |
-| Late HOA rotation (K16) | 0.3 | Klangkerne |
-| Doppler and stream ASRC (K15, 64 streams) | ~0.8 | Klangkerne |
-| Analog output, normal listening | ~7 | Klangkerne (headphone drive stated separately) |
-| **Chain total** | **≈46 mW** (Klangkerne's own range gives 47–63) | |
-
-The ray tracer is now one of the smallest lines in the audio budget. The largest is the Klangkerne mixer.
-
-### New V1 conflict found while itemising
-
-- **C8.** The reference scene needs 6,144 × 42 ≈ 258,000 ray-steps per block = 96.7 M steps/s, which is V1's full TE rate ("96M ray-steps/s @ 210 mW peak"). Yet V1 prints 118 mW for the whole audio workload, below the TE's 210 mW peak. Either the 42 steps per path is high or the 118 mW is a time-average. Logged for Francis. V2's per-path figures use 42 steps as the upper bound, so the V2 total does not depend on how this is resolved.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#c1-the-56-mw-itemised-v1-reference-scene-core-500-mid-values-from-audiosonoral-round-3md). Sonoral cites it; it does not model hardware.
 
 ## C2 / T1. Acoustic Timewarp waterfall, to the eardrum
 
@@ -101,19 +65,7 @@ Other cases (Klangkerne round 6): Wi-Fi headset about **4–6 ms** physical, ≈
 
 ## B1. The bake, measured
 
-Measured on this container (one core of a 2.1 GHz Xeon). V1 states the bake as "roughly 4 s per reverb zone for the Tiefton FEM solve on a Core 500 development machine, plus the proxy build itself".
-
-| Stage | Measured here | Notes |
-|---|---|---|
-| QEM decimation, 2.1 M → 8,400 triangles (V1's 250:1) | **5.1 s** (0.41 M triangles/s) | pyfqmr (fast quadric mesh reduction), one core |
-| Diffraction-edge flagging on the proxy | **7.7 ms** (10,550 shared edges, 3,705 flagged at >20°) | dihedral test, NumPy |
-| Low-frequency modal solve, 100 m³ room, 4,536 nodes, 48 modes | **0.37 s** | finite differences + shift-invert Lanczos (SciPy). Tiefton's own solve is FEM and belongs to Klangkerne |
-
-Reading: the proxy build, not the modal solve, is the longest bake stage on a single core. Both parallelise by region.
-
-**Data for SoRT S9 (runtime re-decimation on the Symbiotic BVH Pipeline, not on SoRT):** a 50,000-triangle destruction region at the measured rate takes 0.12 s on one core, about 46 blocks; spread over 8 CPU cores, about 15 ms, about **6 blocks** (linear scaling, estimate).
-
-**Cross-thread note for Klangkerne (Tiefton).** In this coarse solve, 48 modes of a 100 m³ room reached only about 128 Hz, short of the 180 Hz crossover. V1's "48 biquad resonators" may not cover a small room up to 180 Hz. Klangkerne owns Tiefton and should check with its FEM.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/horizon-and-bake.md](sort/horizon-and-bake.md#b1-the-bake-measured-from-audiosonoral-round-3md). Sonoral cites it; it does not model hardware.
 
 ## B2. The Tiefton handoff, from Sonoral's side
 

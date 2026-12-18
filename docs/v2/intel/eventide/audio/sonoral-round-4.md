@@ -1,28 +1,14 @@
 # Sonoral™ V2 round 4: dispatch, multi-die merge, the compat path
 
-**Status: Proposed, round 4 (Dec 17 2026).** Nothing here is Kept. Francis decides. Rulings from round 3 are logged in [sonoral-round-3.md](sonoral-round-3.md). The SoRT treelet cache (S5, R4 route) stays **favoured by Francis, proposed**. Figures come from [`tools/sonoral_model.py`](tools/sonoral_model.py) (round 4 section of the `.out`).
+**Status: Proposed, round 4 (Dec 17 2026).** Nothing here is Kept. Francis decides. Rulings from round 3 are logged in [sonoral-round-3.md](sonoral-round-3.md). The SoRT treelet cache (S5, R4 route) stays **favoured by Francis, proposed**. Figures come from [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) (round 4 section of the `.out`).
 
 ## D1. Ray dispatch across the sound cores
 
-- **What.** The dispatcher deals each block's ray-paths to the sound cores (SoRT S4) by a fixed hash of (source cluster, ray index). The same rays go to the same cores every block, so cores keep their treelets warm in L0 (SoRT round 2) and Tier-Invariant mode (AcoustX X11) needs no extra mechanism.
-- **Figures.** At case E a die runs 522,466 ray-paths per block, **16,327 per core**. With independent path costs, a static partition leaves the slowest core about **0.8–3.1% behind** the mean (2σ, path-cost spread 0.5–2× the mean). Deadline clocking (round 1 P2) absorbs that as guard band.
-- **Why not work stealing.** Stealing would move rays between cores at run time. That breaks treelet locality and makes the ray-to-core map vary per block. Under 3% imbalance is cheaper than either.
-- **V1 check.** One deadline, one scheduling domain, fixed function. "SoRT never arbitrates" holds: the dispatcher deals rays inside the block.
-- **Must come true.** Path costs inside one block are not strongly correlated by core. A hot spot (one source behind complex geometry) spreads, because the hash scatters that source's rays over every core.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#d1-ray-dispatch-across-the-sound-cores-from-audiosonoral-round-4md). Sonoral cites it; it does not model hardware.
 
 ## D2. X9: four dies, one impulse response
 
-- **What.** On Xeon / X9 (4 SoRT dies in two 2-high stacks, Francis N2), each die traces its share of the sources and assembles a partial IR. Partial IRs merge by adding taps at the same delay before the handoff to Klangkerne. Taps are fixed point in Tier-Invariant mode, so the sum is the same in any order.
-- **Figures** (8,192 taps × 20 B per listener, three dies sending to the merging die):
-
-| Listeners | Data per block | Bandwidth | Bond energy at 0.05 pJ/bit |
-|---|---|---|---|
-| 1 | 480 KB | 0.18 GB/s | 0.07 mW |
-| 4 | 1.9 MB | 0.74 GB/s | 0.29 mW |
-| 16 (X9 listener slots) | 7.5 MB | **2.95 GB/s** | **1.2 mW** |
-
-- **V1 check.** V1 shows 1–4 clusters scaling one IR budget. This states how four dies make one IR.
-- **Must come true.** The bond carries ~3 GB/s between stacked SoRT dies or through the Klangkerne base. That is small for a hybrid bond (the copper Foveros pitch question belongs to the FOveros 2.0 log). The 0.05 pJ/bit figure is an estimate for hybrid bonding.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#d2-x9-four-dies-one-impulse-response-from-audiosonoral-round-4md). Sonoral cites it; it does not model hardware.
 
 ## D3. The compat.h path on Sonoral V2
 

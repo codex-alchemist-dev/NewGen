@@ -1,13 +1,12 @@
-/* bake_t7t8.c - Sonoral round 15: bake-time cost of SoRT T7 (binned-SAH acoustic BLAS)
+/* t7t8.c (was audio/tools/bake_t7t8.c; moved to SoRT Dec 18) - bake-time cost of SoRT T7 (binned-SAH acoustic BLAS)
  * and T8 (foliage baked as scattering volumes). Reuses SoRT's own builder and scenes
- * (../sort/tools/locality/trace3.c, main() renamed) so the trees timed are the trees SoRT traced.
- * Build: cc -O2 -o bake_t7t8 bake_t7t8.c -lm     Run: ./bake_t7t8
+ * (../locality/trace3.c, main() renamed) so the trees timed are the trees SoRT traced.
+ * Build: cc -O2 -o t7t8 t7t8.c -lm     Run: ./t7t8
  * Times one core, wall clock; scene generation is excluded where possible (timed separately). */
 #define main trace3_main
-#include "../sort/tools/locality/trace3.c"
+#include "../locality/trace3.c"
 #undef main
 #include <time.h>
-static double now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
 static void reset(S*s){free(s->tri);free(s->ti);free(s->cen);free(s->bn);free(s->n8);memset(s,0,sizeof(*s));}
 int main(void){
   const char*names[]={"rooms","museum","urban","office","forest"};

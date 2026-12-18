@@ -107,3 +107,22 @@ ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True); clean(ax); ax.tic
 ax.text(2, 40, "HWTD: 0.00–0.04%\non every family", ha="center", color=INK, fontsize=17, weight="bold")
 ax.legend(frameon=False, loc="upper right", labelcolor=INK)
 fig.tight_layout(); fig.savefig("fig_family.png"); plt.close(fig)
+
+
+# 6. Round 12: Atom package-domain power per light workload (sim/gating_wake.py)
+wls = ["Typing", "Video playback", "Scroll / browse", "Idle + notifications"]
+pol = [("OS, deep states allowed", [4.98, 7.50, 5.42, 5.02], "#5B6475"),
+       ("OS, held shallow during deadline work", [4.98, 39.19, 39.50, 5.02], ORANGE),
+       ("HWTD + pre-wake", [4.98, 7.42, 5.42, 5.02], BLUE)]
+fig, ax = plt.subplots(figsize=(13, 6.2), dpi=150)
+x = np.arange(len(wls)); w = 0.26
+for j, (n, vals, c) in enumerate(pol):
+    xs = x + (j - 1) * (w + 0.01)
+    ax.bar(xs, vals, w, color=c, label=n)
+    for xi, v in zip(xs, vals):
+        ax.text(xi, v + 0.8, f"{v:.1f}", ha="center", color=INK, fontsize=13)
+ax.set_xticks(x); ax.set_xticklabels(wls, color=INK, fontsize=15)
+ax.set_ylabel("Atom package power (mW)"); ax.set_ylim(0, 58)
+ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True); clean(ax); ax.tick_params(axis="x", length=0)
+ax.legend(frameon=False, loc="upper right", labelcolor=INK, fontsize=14)
+fig.tight_layout(); fig.savefig("fig_wake.png"); plt.close(fig)

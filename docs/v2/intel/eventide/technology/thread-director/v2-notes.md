@@ -793,6 +793,97 @@ What this says:
 - The P4 island count (108) and P5 hierarchy are X9 figures; smaller families have fewer islands and a single director with no leaf/root split.
 
 
+## 3j. Round 12 (Dec 18): worst case, gating and wake per family, heavy load in user terms, the i500 predictor
+
+### "Within 0.04% of ideal": what it means, and the worst case
+
+- **Ideal** is an offline oracle. For each thread it knows every future kind and work amount and picks the class path with the least total EDP plus migration cost over the whole trace (exact Viterbi; equal to the capacity-constrained ILP when capacity is slack). No real scheduler can reach it; it is the bound.
+- **HWTD** is the round-6 hybrid predictor with the P10 1 ms plan, the current epoch classified on the fly.
+- **Traces**: the three real-code mixes (callgrind: 3 × gcc cc1; x264 + SQLite; Lua + SQLite), plus the two synthetic round-6 stress traces (gaming 60 fps, video call). Script: `sim/worst_case.py`.
+
+| Trace | Worst thread, whole trace (X9 / i500 / Atom) | Worst 1 ms window (X9) | Worst 10 ms window (X9) |
+|---|---|---|---|
+| Compile (real) | 0.01 / 0.02 / 0.01% | 7.4% | 0.4% |
+| Video encode + SQLite (real) | 0.04 / 0.05 / 0.03% | 9.3% | 8.8% |
+| Lua + SQLite (real) | 0.02 / 0.04 / 0.00% | 3.9% | 0.4% |
+| Gaming 60 fps (synthetic) | 0.91 / 1.00 / 0.79% | 70% | 16% |
+| **Video call (synthetic): the worst trace** | **6.3** / 0.9 / 4.4% | 980% | 168% |
+
+Reading it:
+- **On real code, the worst whole-trace thread is 0.05%** (i500, video encode). The worst trace overall is the synthetic video call at 6.3% on X9, where threads change kind every few epochs.
+- Short windows look far worse because the ideal pre-positions with full hindsight. The 980% window was checked: 1 ms in which the thread sleeps 8 of 10 epochs, the ideal costs about 0.16 of one average active epoch, and HWTD pays one UHE→LPE move. A large percentage of almost nothing, but it is the real worst case, so it is shown.
+
+### Gating and wake per family, against an OS-only baseline
+
+Model: `sim/gating_wake.py`, 20 s per workload.
+- **Workloads**:
+  - Typing: keystroke intervals lognormal, mean 238.7 ms and SD 111.6 ms, from Dhakal et al., CHI 2018, 136 M keystrokes; plus the 530 ms caret timer.
+  - Video playback: 30 fps plus 10 ms audio packets.
+  - Scroll: 120 Hz flings with 2–8 s reading pauses.
+  - Idle: a 1 Hz timer plus Poisson network wakes at 2/s.
+- **OS baseline**: the OS idle governor picks a C-state from min(next timer, median of the last 8 idles). Exit latency and residency come from Linux `intel_idle`'s Alder Lake-L table: C6 170/500 µs, C8 200/600 µs, C10 230/700 µs.
+- **HWTD**:
+  - Cuts the domain when predicted idle exceeds break-even (P3).
+  - Timers and device rhythms are predicted exactly.
+  - Random events fall back to the same median the OS uses.
+  - Wake takes 2 µs for an island and 5 µs for the package (assumptions).
+- **Pre-wake** (the lever): for an expected event, the domain starts waking early, so the event sees 0 µs. Expected events are timers, vsync, audio DMA and detected rhythms.
+
+**Core islands (one light-work island per family):** power is at parity.
+- A modern governor already cuts most idle leakage: LPE 0.024–0.19 mW for the OS and 0.027–0.18 mW for HWTD; the i500 DP island 0.2–0.5 mW for both.
+- HWTD is 12 µW worse on random network wakes.
+- **The win is latency.** Every event pays the 230 µs C10 exit on the OS path. HWTD's mean is 1.9–2 µs, and with pre-wake it is **0 µs for video, audio, scroll frames and timers**. Keystrokes and network packets still see 2 µs because they cannot be predicted.
+
+**Package domain (fabric + memory to self-refresh + LP island):** the lever that makes it big.
+
+The OS can cut the package only when its 230 µs exit fits every device's latency tolerance. During playback and scrolling, display and audio deadlines often hold it shallow. HWTD with pre-wake cuts the package between frames anyway, because the wake is hidden.
+
+Package assumptions: awake floor = V1 Supersaver (Atom 0.05 W; Core 500, Ultra and Xeon 0.5 W; i500 has no figure, 0.5 W taken), cut residual 10%, E_cycle 20 µJ for Atom and 100 µJ for the others.
+
+| Family | Workload | OS, deep allowed | OS, held shallow | HWTD + pre-wake | Event wake, OS → HWTD |
+|---|---|---|---|---|---|
+| Atom / Atom Ultra | Video playback | 7.5 mW | 39.2 mW | **7.4 mW** | 230 µs → **0 µs** |
+| Atom / Atom Ultra | Scroll / browse | 5.4 mW | 39.5 mW | **5.4 mW** | 230 µs → **0 µs** |
+| Atom / Atom Ultra | Typing, idle | 5.0 mW | 5.0 mW | 5.0 mW | 230 µs → 3.5 µs |
+| Core 500, i500, Ultra, Xeon | Video playback | 62 mW | 392 mW | **62 mW** | 230 µs → **0 µs** |
+| Core 500, i500, Ultra, Xeon | Scroll / browse | 52 mW | 395 mW | **52 mW** | 230 µs → **0 µs** |
+
+What this says, plainly:
+- **Against an OS that is allowed deep package states, the mW are the same.** HWTD's gain there is wake latency: 230 µs down to 0 µs on every predictable event.
+- **Against an OS held shallow by device deadlines, HWTD with pre-wake uses 5.3–7.6× less package power** during playback and scrolling (Atom 39 → 5.4–7.4 mW; larger parts 392–395 → 52–62 mW). Pre-wake removes the reason to stay shallow.
+- Not modelled: the real share of time a given OS spends held shallow during media. The 5.3–7.6× is the bound when it is held throughout.
+
+### Heavy mixed load on X9, in user terms
+
+Model: `sim/heavy_mix.py`.
+- **Load**: 314 threads on X9's 400 slots for 370 ms. A 60 fps game (render, audio, 4 workers), 8 x264 encode threads (real kinds) and 300 gcc cc1 threads (real kinds).
+- **Scheduling**: capacity is shared, latency threads pick first (V1). HWTD sees the current kind 99% right; the OS acts on its last 1 ms tick.
+
+| Measure | HWTD | OS 1 ms tick | HWTD advantage |
+|---|---|---|---|
+| Game latency phases, p99 time | **50 µs** | 122 µs | **2.4× faster** |
+| Game latency phases over budget | **0.4%** | 36.3% | **90× fewer** |
+| Game render CPU per frame, p99 | **4.81 ms** | 5.35 ms | 10% shorter |
+| Encode throughput | 182 fps per thread | 182 fps per thread | none |
+| Compile job | 588 mJ, 778 ms CPU | 592 mJ, 782 ms CPU | about 1% |
+
+Light real-code mixes in the same terms: compile shows latency-phase p99 **45 vs 180 µs (4×)**, 0.1% vs 13.5% over budget, and 8% less CPU time; video and Lua show 45 vs 129 µs. Energy is equal within 1% on all of them.
+
+Where HWTD beats the OS by the most: **responsiveness of latency-sensitive phases under load** (2.4–4× at p99, up to 90× fewer over-budget phases). It does not win on batch throughput or joules once every core is busy; the model has no class choice left to make there. The 87.7% EDP gap quoted earlier comes almost entirely from those late latency phases, which the EDP metric penalises.
+
+### Core i500: the GNA predictor
+
+- **Work**: 24 threads × 250 ops per 100 µs epoch = 6,000 ops per epoch, 60 MOPS.
+- **Plan latency**: at 1–5% small-kernel efficiency of the GNA's 5 TOPS, compute takes about 24–120 ns. Writing 24 plan entries over the fabric (≤10 ns a hop, pipelined) adds about 0.1–0.3 µs. **Plan refresh is about 0.2–0.5 µs per 100 µs epoch.** The LPNPU path on the other families is the same order, because both are bound by kernel launch and fabric writes, not TOPS.
+- **Decision latency is unchanged at <100 ns on every family**: the director decides from the P6 tables, and the predictor only refreshes plans in the background. A late plan means a one-epoch-old plan, never a slower decision.
+- **Gating**: the compute part runs 0.2–0.5% of each epoch, so it is power-gated between runs.
+  - Its own break-even is about 32 µs (a 10 nF rail at 0.4 V = 1.6 nJ over about 0.05 mW of leakage, assumptions), shorter than the 100 µs gap.
+  - The epoch timer pre-wakes it, so gating adds no latency.
+  - Predictor state (0.35 KB × 24 threads = 8.4 KB) stays in retention SRAM.
+  - With every thread asleep, the GNA predictor is fully gated and wakes on the first event. The director runs on the last plans meanwhile.
+- **Power**: about **0.05–0.15 mW** gated, against 0.07–0.2 mW ungated (round 11).
+
+
 ## 4. Overlaps and what this thread does not re-propose
 
 - Memory-bound stall counter: proposed in `cpu/architecture/lunar-eclipse/v2-notes.md` (memory-bound detector, V2 addition to HWTD telemetry). This thread consumes it. Not re-proposed.

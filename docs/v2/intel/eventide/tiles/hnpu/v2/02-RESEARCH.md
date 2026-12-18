@@ -33,7 +33,7 @@ Status: research notes. These are the "based on" lines behind the technologies i
 
 | Item | Re-check | Keep? |
 |---|---|---|
-| 1 TB/s ZAM Direct port | V1 SKU pages give 3.6–5.5 TB/s aggregate ZAM on every HNPU host; 1 TB/s is 18–28% of that | Keep, proposed |
+| 1 TB/s ZAM Direct port | Every HNPU family has on-package ZAM (family pages); the ZAM thread confirms 1 TB/s fits its QoS class | Keep, proposed |
 | 780 / 665–745 tok/s at tree 60 | Model reproduces 782 / 665–743 from published τ 6.23 | Keep as the **published-τ floor** |
 | "Up to 1,000" at tree 30 | Depends on τ(30)/τ(60) = 0.852, a fit, not a measurement; greedy (T=0) only; T=1 gives 812–907 | Keep as a figure **only with** the must-come-true line; 780 stays the conservative figure |
 | 70B ~2,100 tok/s on X9 | That is ZAM In-Stack Decode, an X9/ZAM figure, not the HNPU's | Not an HNPU figure. Kept as a partner line only |

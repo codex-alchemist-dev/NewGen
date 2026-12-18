@@ -15,16 +15,16 @@ Sources inside this folder:
 
 ## 0. What changed in rev 3
 
-**Atom, re-done without ZAM or Kache Kore** ([round-9.md](round-9.md)). V1: Atom 500 and Atom Ultra 500 have on-package LPDDR6X only; Core i500 has DDR6 (no ZAM) and does have Kache Kore. Nothing in rev 3 depends on ZAM on any family.
+**Atom, re-done without ZAM or Kache Kore** ([round-9.md](round-9.md)). V1 family pages (which win over SKU pages): Atom 500 (8–24 GB) and Atom Ultra 500 (12–28 GB) have LPDDR6X only and no Kache Kore; Core i500 has conventional DDR6 and no ZAM; only Xeon's family page names Kache Kore. Nothing in rev 3 depends on ZAM, and rev 3.1 prices the tiers whose family page is silent on Kache without it (round-9 §5b: i500 without Kache would be ~33×).
 
 | | Rev 2 (rejected) | **Rev 3 (proposed)** |
 |---|---|---|
 | Atom node memory | separate 1 MB store | **the die's own 4 MB S5** (every SoRT die is the same die); the 1 MB store and its ~0.10 mm² are dropped |
 | Atom traversal | whole scene | **A1 Neighbourhood-Bounded Traversal**: the same 15-zone resident set as every tier; rays leaving it hand off to the Horizon Tail portal |
-| LPDDR6X energy basis | 4 pJ/bit | **5 pJ/bit**, bracketed 3.75 (device read) to 10 (board-level system) |
+| LPDDR6X energy basis | 4 pJ/bit | **5 pJ/bit**, bracketed 3.75 (MemExplorer LPDDR6) to 10 (PIM-AI, phone LPDDR5X with both interfaces); both papers re-read |
 | Atom, worst of five scenes | ~60× | **~135×** at 5 pJ/bit (155× at 3.75, 89× at 10) |
 | Atom whole-die power, V1 reference scene | 10.9 mW (Sonoral model priced the misses as ZAM) | **~4.1 mW** (3.9–4.9); Kache tiers ~3.8 mW |
-| Atom paths per block | ~370k per die (energy cap) | **~660k per die** (lane cap), ~1.3 M per package |
+| Atom paths per block | ~370k per die (energy cap) | **~660k per die** (lane cap); ~1.3 M per package at the SKU generator's 2 dies |
 | LPDDR6X latency | not addressed | **A3**: 2 rays in flight per lane hide up to 200 ns |
 
 **Hardware moved in from the Sonoral docs.** Pipeline spec, stage budgets, tier tables, per-tier power, dispatch, X9 merge, the itemised reference-scene power, Horizon Tail hardware and the T7/T8 bake timings now live in this folder ([pipeline-and-power.md](pipeline-and-power.md), [horizon-and-bake.md](horizon-and-bake.md), `tools/pipeline_model.py`, `tools/bake/`). The Sonoral files cite them.
@@ -51,7 +51,7 @@ V1 quotes are in [v1-framing.md](v1-framing.md). Headlines and taglines for the 
 
 | # | V1 conflict | V2 resolution (proposed) |
 |---|---|---|
-| 1–2 | One 7.2 mm² die vs ×1 / ×2 / ×4 "clusters" by tier; N2's "four dies" came from reading clusters as dies | **One cluster = one die** on every tier: Core 500 = 1 die; Atom, Atom Ultra, Core i500, Core Ultra = 2 dies; Xeon 500 / X9 = 4 dies (N2's stacks). V1's "7.2 mm² die" stays true everywhere |
+| 1–2 | One 7.2 mm² die vs ×1 / ×2 / ×4 "clusters" by tier; N2's "four dies" came from reading clusters as dies | **One cluster = one die** on every tier: Core 500 = 1 die; Atom, Atom Ultra, Core i500, Core Ultra = 2 dies; Xeon 500 / X9 = 4 dies (N2's stacks). These counts come from the SKU generator only; no family page gives one, so they are Francis's to confirm. V1's "7.2 mm² die" stays true everywhere |
 | 3 | "412 mW Peak combined" fits one cluster only | Joint table with Klangkerne (§8): per die 346 mW; tiers 412 / 758 / 1,450 mW |
 | 4 | "~118 mW" printed on every SKU | Per-tier figures replace it (§8) |
 | 5 | V1 writes "64 × 8 bands × 16-bit = 8 KB" (the product is 1 KB) | **8 KB, as V1 states (Francis, Dec 18)**; V2 fills it: 128 materials × 16 bands × 32 bits (α, τ, scattering) ([round-10-lut.md](round-10-lut.md)) |
@@ -119,7 +119,7 @@ Measured hit rates: L0 93–97% on four scenes, 90.5% in the T8 forest. bLLC car
 
 At full rate a die runs 36 lanes × 0.26 G = ~9.4 G steps/s at ~30 node visits per path. That is **~300 M paths/s, ~800,000 paths per block, about 130× V1's 6,144**. With T9, V1's 210 mW traversal share would feed ~1.2 M paths per block, so **48 lanes (~1.07 M paths per block, +~0.14–0.29 mm²) become worth it** (round 8 §3). Lane count does not change efficiency (measured within 1% at 32/40/48).
 
-**Atom default (proposed, rev 3):** capped by lanes, not energy: ~660,000 paths per block per die (37.8 visits per path, worst scene), below the 829,000 energy cap at 5 pJ/bit. ~1.3 M per package.
+**Atom default (proposed, rev 3):** capped by lanes, not energy: ~660,000 paths per block per die (37.8 visits per path, worst scene), below the 829,000 energy cap at 5 pJ/bit. ~1.3 M per package (SKU-generator die count).
 
 ### 5.3 What the efficiency buys (HWTD chooses per title)
 
@@ -210,12 +210,13 @@ S11 on-die wave solver; S12 room capture (superseded by Klangkerne Room Fit); S1
 
 ## 7. Tiers (default, proposed)
 
-| Tier | Dies | Paths per block at full rate (Kache tiers) | V1 paths per block | Notes |
+| Tier | Dies (SKU generator) | Paths per block at full rate | V1 paths per block | Memory and Kache Kore (family page) |
 |---|---|---|---|---|
-| Core 500 | 1 | ~800,000 | 6,144 | ZAM |
-| Core i500, Core Ultra | 2 | ~1.6 M | 12,288 | i500: DDR6, no ZAM; Ultra: ZAM + DDR6; both have Kache Kore |
-| Atom 500, Atom Ultra 500 | 2 | ~1.3 M (lane-capped, A1) | 12,288 | LPDDR6X only (no Kache Kore, no ZAM); S5 in front of LPDDR6X |
-| Xeon 500 / X9 | 4 (two 2-high stacks, N2) | ~3.2 M | 24,576 | ZAM + DDR6 |
+| Core 500 | 1 | ~800,000 | 6,144 | ZAM on-package; Kache not stated (default: yes) |
+| Core Ultra | 2 | ~1.6 M | 12,288 | ZAM + optional DDR6; Kache not stated (default: yes) |
+| Core i500 | 2 | ~1.6 M with Kache; ~1.3 M lane-capped with A1 if none | 12,288 | conventional DDR6, no ZAM; Kache not stated (SKU pages: yes); ~33× V1 without it |
+| Atom 500, Atom Ultra 500 | 2 | ~1.3 M (lane-capped, A1) | 12,288 | LPDDR6X only, 8–24 / 12–28 GB; no Kache Kore, no ZAM; S5 in front of LPDDR6X |
+| Xeon 500 / X9 | 4 (two 2-high stacks, N2) | ~3.2 M | 24,576 | ZAM + DDR6; Kache Kore (stated) |
 
 Every die carries the same 36 lanes and the same features. Only quantity scales, so V1's determinism rule holds. HWTD wakes as many lanes as the title and the memory can feed.
 
@@ -269,6 +270,7 @@ Headphone drive (up to 200 mW at 32 Ω) is stated separately. **Typical game (de
 3. **Strict T3:** default config I's T3. Strict is a listener.h opt-in that costs 13–16% of gain.
 4. **Atom tier ×2 or ×1:** default V1's ×2.
 10. **Material LUT layout:** Francis chose 8 KB; default layout 128 materials × 16 bands × (α, τ, scattering), 32 title-custom slots (round 10).
+11. **Kache Kore on Core 500, Ultra, i500 and SoRT dies per family** (family pages are silent): default yes on Core 500 and Ultra, and keep the SKU generator's die counts; i500 is ~33× V1 if it has no Kache (round-9 §10).
 9. **Atom memory (rev 3):** default A1 with the die's own S5 and N = 15 (~135× at 5 pJ/bit); N = 4 as a low-power option (243×).
 5. **Headline figures** (the wording is Francis's): ~195× V1 per die, worst of five scenes; ~160× at any source count (with T9; 231–273× best). Atom ~135×.
 7. **T9 compressed treelet nodes:** default yes (new .ablx node format; no V1 rule changes).
@@ -278,7 +280,7 @@ Headphone drive (up to 200 mW at 32 Ω) is stated separately. **Typical game (de
 ## 13. Limits (flagged once)
 
 - Scenes are synthetic, and the caches are clock-replacement models.
-- Atom's LPDDR6X is priced at 5 pJ/bit (bracket 3.75–10); with A1 Atom stays ≥89× across the bracket. The two energy sources were relayed, not re-read.
+- Atom's LPDDR6X is priced at 5 pJ/bit (bracket 3.75–10); with A1 Atom stays ≥89× across the bracket. Both energy papers were re-read Dec 18 (round-9 §2); MemExplorer's figure is end-to-end, PIM-AI's 10 doubles for both interfaces and cites no source.
 - The per-bit energies, the 6 pJ logic figure and T9's 2.5 pJ reduced-precision box test are estimates.
 - Lanes are not synthesized.
 - Accuracy checks are geometric acoustics against geometric acoustics, not a wave reference or a listening test.

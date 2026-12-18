@@ -49,7 +49,8 @@ The V1 +54% is kept here as the V1 value only.
 Relayed by the coordinator. Cross-reference only: ZAM's own V2 topic designs ZAM.
 
 - **Call:** ZAM gets both long-retention cells and active power-down states.
-- **06E cells:** ZAM's cell access transistors are built on 06E's low-leak devices. Target: retention at least 10× the JEDEC requirement.
+- **06E cells:** ZAM's cell access transistor is 06E's IGZO FET, a vertical IGZO device over the storage capacitor (ZAM M1, OCTRAM-style; Francis, card, Dec 18 12:29 PH, replacing the earlier silicon low-leak access device). The cell stays 1T1C. Target: retention at least 10× the JEDEC requirement.
+- **Hot retention (measurement still needed):** IGZO OFF current and capacitor leakage at 85–105 °C. No hot retention figure is used until it is measured.
 - **Derived target:** JEDEC's standard refresh window is 64 ms, so 10× is at least 640 ms of retention. The temperature for the 640 ms target is not yet stated; it is gated on a 85 to 105 °C retention measurement (LOW-VOLTAGE-0.2V.md, post-lock section).
 - **Power-down states:** ZAM gets active power-down states.
 - **Why:** the overnight research says V1's 0.5 W Supersaver floor needs both. The coordinator's figure for ZAM idle today is about 6.4 W, mostly refresh. That figure is from the coordinator and is not re-derived here.

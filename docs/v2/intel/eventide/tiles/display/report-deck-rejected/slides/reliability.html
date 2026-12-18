@@ -1,0 +1,13 @@
+<section id="reliability" class="dark">
+<p class="eyebrow">30-year life · soft errors · temperature · security</p>
+<h2>Built to Francis’s rules: no derating, no spare cores</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+<div class="card rise"><p class="num44 teal">0.10 FIT</p><p class="body" style="margin-top:8px;">the tile’s share of 14A-E’s 0.8 FIT. About 0.0026% cumulative over 30 years.</p></div>
+<div class="card rise d1"><p class="num44 teal">Twin PLL</p><p class="body" style="margin-top:8px;">the one choke point: if the timing PLL died, all six displays would go dark. Switchover within one frame.</p></div>
+<div class="card rise d2"><p class="num44 teal">Lane map-out</p><p class="body" style="margin-top:8px;">a dead link lane steps the Lane Ladder down one width. No spare lanes.</p></div>
+<div class="card rise d1"><p class="num44 amber">SECDED ECC</p><p class="body" style="margin-top:8px;">on replay buffers, bitmaps and line buffers. Band CRC readback catches a strike on a held pixel.</p></div>
+<div class="card rise d2"><p class="num44 amber">−55 to 125 °C</p><p class="body" style="margin-top:8px;">from outside; HWTD caps self-heating at 105 °C. The hold keeps 36–940× margin at 85 °C.</p></div>
+<div class="card rise d3"><p class="num44 amber">Trusted top plane</p><p class="body" style="margin-top:8px;">writable only by the security tile, so an app overlay cannot fake a sign-in prompt. No new silicon.</p></div>
+</div>
+<aside>D28–D31. Chip budget per Francis: 0.1% cumulative failure over 30 years is about 3.8 FIT. DICE latches only on PLL control and the scan counter's control state. Link encryption on the internal iDP link is a real power and area cost, so it stays parked unless Francis asks for it.</aside>
+</section>

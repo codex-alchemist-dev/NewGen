@@ -1,4 +1,6 @@
-# Display Tile V2 (Unified Display Engine), rounds 1–15
+# Display Tile V2 (Unified Display Engine), rounds 1–16
+
+> **REJECTED pitch (Francis, Dec 18) for rounds 1–15 and the first report deck.** Francis rejected all V2 pitches because many assumed the wrong family make-up. Round 16 (§3o) audits every Display figure against the V1 SKU pages and supersedes the per-family claims below. The new report deck is linked in SUMMARY.md.
 
 Status: PROPOSED. Nothing here is decided. Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).
 Node: Intel 14A-E (V1 Display page). Page: `Intel/Eventide/Tile/Display/index.html`.
@@ -929,6 +931,36 @@ Figures are from `figures.py` ROUND 15. The panel is 15360 × 9600 (C1 default).
 - Against the families' deep idle of 4.6–13.7 mW at 40 °C, the worst case is 0.8–2.5%.
 - What refresh on demand saves against 60 Hz panel self-refresh on a static screen (SDR, 15 pJ): 398 mW on a 16K panel, 25 mW on a 3840 × 2400 panel. On 70 Wh with 0.47 W of light, a 16K panel would lose 68 of 149 static-screen hours to 60 Hz self-refresh.
 - The hub's idle ledger holds Hot for 2 s after input; Display's default is 0.5 s, which HWTD may stretch to 2 s. Both are HWTD choices; energy per 2 s window is 8.6 mJ.
+
+## 3o. Round 16: V1 SKU audit (supersedes per-family claims in rounds 1–15; all PROPOSED)
+
+Francis rejected the earlier pitches (Dec 18) because many assumed Atom SKUs use ZAM. This round reads the Display Engine, memory, cache and NPU rows of every V1 SKU page (`Intel/Eventide/SKU/*/index.html`) and the family pages, and fixes every Display figure that depended on them. Figures: `figures.py` ROUND 16.
+
+### What V1 says, per family (verbatim rows, grouped)
+| Family | Memory | Kache Kore | NPU | Display Engine (SKU page) |
+|---|---|---|---|---|
+| Atom 500, Atom Ultra 500 (phones) | LPDDR6X primary, "no ZAM, no DDR6" | none ("no Kache Kore") | LPNPU only, "No HNPU" | 2 displays, "Up to 5,120×2,880 @ 240 Hz", PCIe 6.0 ×16×3 |
+| Core 500 (C) | ZAM | 0.5–3 GB | LPNPU + low-power HNPU | 2 displays, 5,120×2,880 @ 240 Hz, PCIe 6.0 |
+| Core i500 (I) | "Conventional DDR6 — no Z-Angle Memory" | 1–4 GB | "No NPU — HNPU and LPNPU both disabled"; "No Low Power Island" | 2 displays, 5,120×2,880 @ 240 Hz, PCIe 6.0 |
+| Core Ultra 500 U/V/H | ZAM (+ optional DDR6) | 2–4 GB | HNPU + LPNPU | 2 displays, 5,120×2,880 @ 240 Hz, PCIe 6.0 |
+| Core Ultra HX, Xeon 7 HX, Xeon 9 598HK | ZAM | 2–4 GB | HNPU + LPNPU | 4 displays, "Up to 7,680×4,320 @ 480 Hz", PCIe 6.0 |
+| Xeon 9 597HX, 599HKX | ZAM | 4 GB | HNPU + LPNPU | 6 displays, "Up to 15,360×9,600 @ 1200 Hz", **PCIe 7.0** ×16×3 |
+
+### What changes in the Display work
+1. **16K, 1200 Hz and six displays are tier 3 only** (Xeon 9 597HX/599HKX). Every 16K figure (Quick Scan 0.833 ms, 0.63 W drive, link brackets, 16K laptop day) applies to those two SKUs, not to the mainstream laptop.
+2. **C4 is settled by the SKU pages:** the 16K path is PCIe 7.0 ×48 (6.14 Tbps); every other SKU is PCIe 6.0. The round 14 default (PCIe 6.0 for 16K) is withdrawn. On PCIe 7.0: game scan-out 2.304 ms raw 96-bit, 1.440 ms at 60 bits; 0.833 ms needs 1.73:1. Full-motion 1200 Hz with the link full: 15.4–28.4 W (24.6 W at 4 pJ); coded to 3.46:1, 12.3 W at 4 pJ. Stereo 2 × 8K@1200 fits raw at 60 bits; 96 bits needs 1.24:1.
+3. **Per-tier keypress and scan** (D25 band insert; display share = encode 10 + transfer 7.2 + band slot + pixel 4 µs):
+   | Tier | Panel max | Quick Scan | Band slot | Display share | Echo path | Through the app |
+   |---|---|---|---|---|---|---|
+   | 1 | 5K @ 240 Hz | 4.17 ms | 92.6 µs | 114 µs | 0.23 ms | 0.34–0.38 ms |
+   | 2 | 8K @ 480 Hz | 2.08 ms | 30.9 µs | 52 µs | 0.16 ms | 0.27–0.31 ms |
+   | 3 | 16K @ 1200 Hz | 0.833 ms | 6.5 µs | 28 µs | 0.14 ms | 0.25–0.29 ms |
+4. **The battery-headline laptop is tier 1** (Core Ultra U, up to 5K). Its panel figures are the 4K/8K rows of round 10: 16-inch 4K office 0.69 → 0.47 W, video 0.57 → 0.40 W, 8-hour day 5.14 → 3.51 Wh (14-inch 4.15 → 2.79 Wh); 5K sits between the 4K and 8K rows. The 16K day (3.68 Wh) is a Xeon 9 mobile workstation figure.
+5. **Compressed Hold (E3) is not in Kache on Atom.** Atom and Atom Ultra have no Kache Kore, so the hold copy stays in LPDDR6X: 15.9 mW at 4K 48 Hz instead of 1.3 mW. Core 500, Core i500, Core Ultra and Xeon keep it in Kache. Panel Replay (E4) removes the re-read on every family.
+6. **Core i500 has no NPU and no LP Island.** The Hot window cannot use LPNPU predictions there (V1 "proactive wake from LPNPU predictions"); HWTD runs the fixed 0.5 s window. The tile itself is unchanged.
+7. **Refresh on demand per tier**, saving against 60 Hz panel self-refresh on a static screen: 39.8 mW (5K), 89.6 mW (8K), 398 mW (16K). The panel's 0 Hz refresh side is 53–114 µW on every tier.
+8. **Hub ledger:** round 15 compared the panel to the families' deep-idle range from the hub's idle ledger. That ledger used ZAM on Atom and is under the same rejection, so the comparison is withdrawn until the hub's ledger is rebuilt. Display's own figure (53–114 µW) stands.
+9. **Not affected:** the tile's mechanism (D1–D45), the panel drive basis, area (sized for the six-core tile), reliability, HDR path and the V1 framing. No Display figure ever used ZAM.
 
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).

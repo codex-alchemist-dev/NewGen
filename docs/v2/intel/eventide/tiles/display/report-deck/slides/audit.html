@@ -1,0 +1,11 @@
+<section id="audit" class="dark">
+<p class="eyebrow">What changed since the rejected pitch</p>
+<h2>Every figure re-checked against the V1 SKU pages</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+<div class="card rise"><p class="tag">The trigger</p><p class="body" style="margin-top:12px;">Francis rejected the V2 pitches because many assumed Atom uses ZAM. V1: Atom and Atom Ultra run on LPDDR6X, with no ZAM and no Kache Kore. Core i500 has no NPU, no LP Island and no ZAM; it uses DDR6.</p></div>
+<div class="card rise d1"><p class="tag">What the audit found in Display</p><p class="body" style="margin-top:12px;">No Display figure used ZAM. But the earlier report showed 16K, 1,200 Hz and six displays as if every chip had them. V1 gives that only to Xeon 9 597HX and 599HKX, on PCIe 7.0.</p></div>
+<div class="card rise d2"><p class="tag">Fixed</p><p class="body" style="margin-top:12px;">Keypress and scan now per tier. The battery laptop uses 4K and 5K panels. The 16K path runs on PCIe 7.0. Atom’s Compressed Hold lives in LPDDR6X, not Kache. Core i500’s Hot window runs without LPNPU hints.</p></div>
+<div class="card rise d3"><p class="tag">Withdrawn</p><p class="body" style="margin-top:12px;">The round 14 default of PCIe 6.0 for 16K. The comparison with the hub’s idle ledger, which assumed ZAM on Atom and is under the same rejection.</p></div>
+</div>
+<aside>Source: the Display Engine, memory, cache and AI rows of every V1 SKU page under Intel/Eventide/SKU, and the six family pages. Detail in README §3o, figures in figures.py ROUND 16. The rejected deck stays available, marked as rejected.</aside>
+</section>

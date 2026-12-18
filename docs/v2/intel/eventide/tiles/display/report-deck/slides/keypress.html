@@ -1,22 +1,16 @@
 <section id="keypress" class="alt">
-<p class="eyebrow">Latency · keystroke to photon at a 1,000 Hz scan</p>
-<h2>The display tile’s share is 29 µs</h2>
-<div style="width:1664px;">
-<p class="body" style="margin-bottom:16px;">Inside the tile, one keypress band (Hot window, link ×1)</p>
-<div style="display:flex;height:96px;border-radius:8px;overflow:hidden;">
-<div class="grow" style="width:574px;background:#0E7C8C;color:#F3F1EC;font-size:24px;padding:12px 20px;box-sizing:border-box;">Encode<br><b>10 µs</b></div>
-<div class="grow d1" style="width:411px;background:#14213D;color:#F3F1EC;font-size:24px;padding:12px 20px;box-sizing:border-box;">Transfer<br><b>7.2 µs</b></div>
-<div class="grow d2" style="width:449px;background:#B5651D;color:#F3F1EC;font-size:24px;padding:12px 20px;box-sizing:border-box;">Insert slot (D25)<br><b>7.8 µs</b></div>
-<div class="grow d3" style="width:230px;background:#4A5568;color:#F3F1EC;font-size:24px;padding:12px 20px;box-sizing:border-box;">Pixel<br><b>4 µs</b></div>
+<p class="eyebrow">Latency · keystroke to photon, by tier</p>
+<h2>The tile’s share is one band of the panel’s scan</h2>
+<p class="body" style="margin-bottom:16px;">Display share = encode 10 µs + transfer 7.2 µs + wait for one band (Priority Band Insert) + pixel 4 µs</p>
+<div style="display:grid;grid-template-columns:520px 1fr;row-gap:22px;align-items:center;">
+<p class="bl">Tier 1 · 5K @ 240 Hz, band 92.6 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow" style="width:683px;background:#0E7C8C;"></div><p class="num44">114 µs</p></div>
+<p class="bl">Tier 2 · 8K @ 480 Hz, band 30.9 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d1" style="width:313px;background:#0E7C8C;"></div><p class="num44">52 µs</p></div>
+<p class="bl">Tier 3 · 16K @ 1,200 Hz, band 6.5 µs</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d2" style="width:166px;background:#0E7C8C;"></div><p class="num44">28 µs</p></div>
 </div>
-<p class="body" style="margin:56px 0 16px;">End to end, two paths (display share in teal)</p>
-<div style="display:grid;grid-template-columns:420px 1fr;row-gap:20px;align-items:center;">
-<p class="bl">2D Kanvas instant echo</p>
-<div style="display:flex;align-items:center;gap:16px;"><div style="display:flex;"><div class="bar grow" style="width:366px;background:#14213D;"></div><div class="bar grow d1" style="width:96px;background:#0E7C8C;"></div></div><p class="num44">0.14 ms</p></div>
-<p class="bl">Through the app</p>
-<div style="display:flex;align-items:center;gap:16px;"><div style="display:flex;"><div class="bar grow" style="width:795px;background:#14213D;"></div><div class="bar grow d1" style="width:96px;background:#0E7C8C;"></div></div><p class="num44">0.25–0.29 ms</p></div>
-</div>
-<p class="body" style="margin-top:40px;">From Deep standby, add about 70 µs. Without Priority Band Insert (D25), the worst case is 1.24 ms.</p>
-</div>
-<aside>D25 Priority Band Insert lets a single-band update jump the scan order instead of waiting for the beam; 2D Kanvas agreed it for single-band groups (X2b). The echo path is the 2D Kanvas proposal: the key-down goes straight to 2DKR, which draws the glyph into the focused field. The input path to 2DKR belongs to the I/O tile (X3b). "Speculative echo" is the technique's working name; instant echo and predictive echo are name options for Francis.</aside>
+<table style="margin-top:48px;">
+<tr><th>End to end</th><th>Tier 1 (phones, mainstream laptops)</th><th>Tier 2</th><th>Tier 3</th></tr>
+<tr><td>2D Kanvas instant echo</td><td><b>0.23 ms</b></td><td>0.16 ms</td><td>0.14 ms</td></tr>
+<tr><td>Through the app</td><td>0.34–0.38 ms</td><td>0.27–0.31 ms</td><td>0.25–0.29 ms</td></tr>
+</table>
+<aside>Upstream of the tile (input to 2DKR, render) is the same on every tier; only the band wait changes with the panel's row rate. From Deep standby add about 70 µs. Every tier carries 2D Kanvas per the SKU pages. Core i500 has no NPU, so its Hot window is HWTD's fixed 0.5 s, not LPNPU-predicted; latency is unchanged.</aside>
 </section>

@@ -1,0 +1,31 @@
+<section id="rod" class="dark">
+<p class="eyebrow">Refresh on demand · V1 idea, V2 mechanism</p>
+<h2>Three states, and the screen falls to the cheapest</h2>
+<div class="row" style="gap:32px;align-items:stretch;">
+<div class="card rise" style="flex:1;min-height:300px;">
+<p class="tag">Scanning</p>
+<p class="mid teal" style="margin-top:16px;">damage only</p>
+<p class="body" style="margin-top:24px;">Only changed 64 × 75 blocks go out. The link steps ×1 to ×48 without a retrain. A full 16K frame scans in 0.833 ms.</p>
+</div>
+<div class="card rise d1" style="flex:1;min-height:270px;">
+<p class="tag">Hot window</p>
+<p class="mid teal" style="margin-top:16px;">4.3 mW</p>
+<p class="body" style="margin-top:24px;">Held by HWTD for 0.5 s after the last input. The link keeps one lane ready. Wake to first line in 40 µs.</p>
+</div>
+<div class="card rise d2" style="flex:1;min-height:240px;border-color:#5FD3E3;">
+<p class="tag">Deep · any static screen</p>
+<p class="mid amber" style="margin-top:16px;">0 W tile</p>
+<p class="body" style="margin-top:24px;">The tile is power-cut. The panel spends 40 µW on its TCON and 13 µW on keep-alive. Wake in 115 µs.</p>
+</div>
+</div>
+<div style="margin-top:48px;">
+<p class="body" style="margin-bottom:16px;">Idle to first lit line</p>
+<div style="display:grid;grid-template-columns:360px 1fr;row-gap:14px;align-items:center;">
+<p class="bl">NewGen panel, Hot</p><div class="bar grow" style="width:200px;background:#5FD3E3;"></div>
+<p class="bl">NewGen panel, Deep</p><div class="bar grow d1" style="width:575px;background:#5FD3E3;"></div>
+<p class="bl">Today’s panel, 120 Hz</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d2" style="width:980px;background:#F2A93B;"></div><p class="bl" style="color:#F2A93B;">8.3 ms, 72× Deep ▸</p></div>
+</div>
+<p class="body" style="margin-top:8px;">Bars to scale: 40 µs · 115 µs. Today’s bar is cut; at scale it would be 41,500 px.</p>
+</div>
+<aside>V1 owns the idea: the Thread Director page says the pipeline drops to zero and a static page costs the display engine nothing. V2 names the mechanism: In-Pixel Hold on IGZO gain cells (1,000 s), a Hot-Standby TCON that keeps its PLL locked, and a link that parks. Hot is never a standing state; it is a 0.5 s window HWTD holds after input. Today's PSR-class panels take about one frame to resync. Wake figures are estimates built on the eDP ALPM fast-wake timings in the Linux i915 driver (about 42 µs).</aside>
+</section>

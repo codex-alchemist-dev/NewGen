@@ -1,8 +1,17 @@
 # Display Tile V2: start here (summary for Francis)
 
-**The finished V2 report is a slide deck:** [Eventide Display Tile V2 report](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7). README §3m (round 14) has the review answers and the proposed defaults behind it; §3n (round 15) brackets the link energy with published transceivers, cuts 16K@120 bit by bit, and ties the 0 Hz panel into the hub battery ledger.
+> **REJECTED pitch (Francis, Dec 18):** the first report deck ([REJECTED pitch: Eventide Display Tile V2 report](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7)) and the per-family claims of rounds 1–15 below. Francis rejected all V2 pitches because many assumed Atom uses ZAM.
 
-This page summarises `README.md` (rounds 1–14) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
+**The current report is the audited deck:** [Eventide Display Tile V2 report, audited against V1 SKUs](https://claude.ai/artifact/CvLLN1m6DXmcUiT8h43iz4) (28 slides). README §3o (round 16) has the V1 SKU audit. In short:
+- **Three display tiers in V1 (SKU pages):** tier 1 (Atom, Atom Ultra, Core 500, Core i500, Core Ultra U/V/H): 2 displays, 5,120 × 2,880 @ 240 Hz, PCIe 6.0. Tier 2 (Core Ultra HX, Xeon 7 HX, Xeon 9 598HK): 4 displays, 7,680 × 4,320 @ 480 Hz, PCIe 6.0. Tier 3 (Xeon 9 597HX, 599HKX): 6 displays, 15,360 × 9,600 @ 1,200 Hz, PCIe 7.0.
+- Every 16K / 1,200 Hz / six-display figure below is tier 3 only. The battery-headline laptop is tier 1: 16-inch 4K day 3.51 Wh (0.44 W).
+- Keystroke to photon with instant echo: 0.23 ms (tier 1), 0.16 ms (tier 2), 0.14 ms (tier 3).
+- C4 now follows the SKU pages (PCIe 7.0 on the 16K parts). Atom has no Kache Kore, so its Compressed Hold re-reads LPDDR6X (15.9 mW at 4K 48 Hz). Core i500 has no NPU, so its Hot window is HWTD's fixed 0.5 s.
+- No Display figure used ZAM. The comparison with the hub's idle ledger is withdrawn until that ledger is rebuilt.
+
+**The first (rejected) report deck:** [link](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7). README §3m (round 14) has the review answers and the proposed defaults behind it; §3n (round 15) brackets the link energy with published transceivers, cuts 16K@120 bit by bit, and ties the 0 Hz panel into the hub battery ledger.
+
+This page summarises `README.md` (rounds 1–16) and `figures.py`. It was last refreshed after the round 11 self-audit: every V1 quote was re-checked against the V1 pages, and superseded figures are marked in the README. Every V2 item is PROPOSED and is an addition to V1. Nothing below changes the tile's point. Wherever a number appears, `figures.py` prints it.
 
 ## What V1 says (kept as is)
 - **Unified Display Engine on Intel 14A-E.** "One Controller. Six Displays. No Limits." No-MUX, so any GPU tile can drive any display.

@@ -1,0 +1,20 @@
+<section id="k120">
+<p class="eyebrow">Review challenge · 16K at 120 Hz, a game</p>
+<h2>The link is the cost; the panel is not</h2>
+<p class="lead" style="margin-bottom:40px;">Display-side power for a 16K game at 120 fps, by transport. Every frame still scans in 0.833 ms.</p>
+<div style="display:grid;grid-template-columns:480px 1fr;row-gap:28px;align-items:center;">
+<p class="bl">PCIe 6.0, iDP-Pack lossless<br><span style="color:#4A5568;">1.06 Tbps</span></p>
+<div style="display:flex;align-items:center;gap:16px;"><div style="display:flex;"><div class="bar grow" style="width:960px;background:#14213D;"></div><div class="bar grow d1" style="width:15px;background:#B5651D;"></div><div class="bar grow d2" style="width:49px;background:#0E7C8C;"></div></div><p class="num44">4.51 W</p></div>
+<p class="bl">PCIe 6.0, iDP-Pack + 3.46:1<br><span style="color:#4A5568;">0.31 Tbps</span></p>
+<div style="display:flex;align-items:center;gap:16px;"><div style="display:flex;"><div class="bar grow" style="width:300px;background:#14213D;"></div><div class="bar grow d1" style="width:15px;background:#B5651D;"></div><div class="bar grow d2" style="width:49px;background:#0E7C8C;"></div></div><p class="num44">1.49 W</p></div>
+<p class="bl">iDP-Light, raw 96-bit<br><span style="color:#4A5568;">1.70 Tbps</span></p>
+<div style="display:flex;align-items:center;gap:16px;"><div style="display:flex;"><div class="bar grow" style="width:207px;background:#14213D;"></div><div class="bar grow d1" style="width:15px;background:#B5651D;"></div><div class="bar grow d2" style="width:49px;background:#0E7C8C;"></div></div><p class="num44">1.11 W</p></div>
+</div>
+<div class="row" style="margin-top:40px;gap:40px;">
+<p class="body"><span style="display:inline-block;width:24px;height:24px;background:#14213D;vertical-align:middle;"></span> Link</p>
+<p class="body"><span style="display:inline-block;width:24px;height:24px;background:#B5651D;vertical-align:middle;"></span> Panel drive 0.063 W (0.30 W on noise-like content)</p>
+<p class="body"><span style="display:inline-block;width:24px;height:24px;background:#0E7C8C;vertical-align:middle;"></span> Compose, 2 planes at 5.6 pJ: 0.20 W</p>
+</div>
+<div class="card" style="margin-top:40px;padding:24px 32px;"><p class="body"><b style="color:#14213D;">Quick Scan:</b> a classic 120 Hz scan takes 8.33 ms to reach the bottom row. Quick Scan takes 0.833 ms, so the bottom of the screen shows the frame <b style="color:#B5651D;">7.5 ms sooner</b>, with no extra energy.</p></div>
+<aside>Link energy assumes 4 pJ/bit electrical (estimate) and 0.5 pJ/bit for iDP-Light, with the link parked between scans. Panel drive is the round 12 typical figure scaled to 120 fps (0.63 W at 1200 fps). Compose energy is the 5.6 pJ per pixel per plane agreed with 2D Kanvas (X7). Light power is separate and depends on the scene.</aside>
+</section>

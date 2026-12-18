@@ -1,0 +1,33 @@
+<section id="pipeline" class="alt">
+<p class="eyebrow">Architecture</p>
+<h2>From planes to held pixels</h2>
+<div style="position:absolute;left:128px;top:330px;width:1664px;height:600px;">
+<div data-group style="position:absolute;left:0;top:40px;width:300px;height:300px;">
+<x-shape kind="rounded" style="position:absolute;left:0;top:0;width:300px;height:300px;background:#FBFAF7;border:2px solid #D9D3C7;"></x-shape>
+<p style="position:absolute;left:24px;top:24px;width:252px;font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:600;">Sources</p>
+<p class="body" style="position:absolute;left:24px;top:80px;width:252px;">Arc E GPU tiles, Druid, 2D Kanvas. Each plane carries a ready fence and a Block Max value.</p>
+</div>
+<div data-group style="position:absolute;left:380px;top:0;width:420px;height:380px;">
+<x-shape kind="rounded" style="position:absolute;left:0;top:0;width:420px;height:380px;background:#14213D;"></x-shape>
+<p style="position:absolute;left:28px;top:24px;width:364px;font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:600;color:#F3F1EC;">Display tile, 14A-E</p>
+<p style="position:absolute;left:28px;top:80px;width:364px;font-size:24px;line-height:1.5;color:#BFD0DC;">Damage tracker, 30,720 blocks<br>Plane cores: compose on scan-out<br>LUT stage, gamut fold, maps<br>Band commit, fences, arbiter<br>Zone hints · power ledger<br>Six display cores</p>
+</div>
+<div data-group style="position:absolute;left:880px;top:40px;width:340px;height:300px;">
+<x-shape kind="rounded" style="position:absolute;left:0;top:0;width:340px;height:300px;background:#FBFAF7;border:2px solid #D9D3C7;"></x-shape>
+<p style="position:absolute;left:24px;top:24px;width:292px;font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:600;">iDP link</p>
+<p class="body" style="position:absolute;left:24px;top:80px;width:292px;">Damaged blocks only. Lane Ladder ×0/×1/×4/×16/×48. iDP-Pack 60-bit. Parks between scans.</p>
+</div>
+<div data-group style="position:absolute;left:1300px;top:0;width:364px;height:380px;">
+<x-shape kind="rounded" style="position:absolute;left:0;top:0;width:364px;height:380px;background:#0E7C8C;"></x-shape>
+<p style="position:absolute;left:28px;top:24px;width:308px;font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:600;color:#F3F1EC;">XCD-LED panel</p>
+<p style="position:absolute;left:28px;top:80px;width:308px;font-size:24px;line-height:1.5;color:#E6F4F6;">Hot-Standby TCON<br>In-Pixel Hold, 1,000 s<br>Event Scan by band<br>Meridian: zones, layers<br>Split columns</p>
+</div>
+<x-shape kind="arrow-right" style="position:absolute;left:310px;top:170px;width:60px;height:40px;background:#B5651D;"></x-shape>
+<x-shape kind="arrow-right" style="position:absolute;left:810px;top:170px;width:60px;height:40px;background:#B5651D;"></x-shape>
+<x-shape kind="arrow-right" style="position:absolute;left:1230px;top:170px;width:60px;height:40px;background:#B5651D;"></x-shape>
+<div class="card" style="position:absolute;left:0;top:440px;width:1664px;padding:24px 32px;">
+<p class="body"><b style="color:#14213D;">HWTD over everything (V1):</b> power-cuts the tile on a static screen, holds a 0.5 s Hot window after input, reads panel temperature, ageing and a per-frame panel power prediction, and picks link width and full-motion rate on its power curve.</p>
+</div>
+</div>
+<aside>Compose-on-scan-out is the 2D Kanvas V2 proposal: no full composed frame is written to memory. The display tile composes each damaged band as it is sent.</aside>
+</section>

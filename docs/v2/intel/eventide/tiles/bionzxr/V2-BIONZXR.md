@@ -126,14 +126,13 @@ Derived from V1 only: 8K240 = 7.96 Gpx/s, so 1.0 Gpx/s per core and 2.26 nJ/px a
 | BX-3 | Energy per pixel at the peak | 2.26 nJ/px (18 W ÷ 8K240) | Addition; no clock is stated |
 | BX-4 | ProRes 4444 XQ 12-bit to 8K60 | 1.99 Gpx/s = 25% of the engine | Addition under V1 "ProRes HQ" |
 | BX-7 / BX-21 | AV2 quality presets near the AVM reference | AVM v13 vs AV1 −29.81% PSNR / −33.79% VMAF (arXiv 2605.15800) | Addition |
-| BX-11 | Core anatomy = BIONZ XR-class imaging chip (Francis floorplan) | Floorplan model 35.1 mm² for 8 cores | Addition. Open: the floorplan's 8 MB line buffers per core sit far below α0's 48 MB ISP + 32 MB encode cache; not reconciled |
+| BX-11 | Core anatomy = BIONZ XR-class imaging chip (Francis floorplan) | Floorplan model 35.1 mm² for 8 cores | Addition. The α0 caches stand ("L1/L2 ISP CACHE · 48MB", "L1/L2 ENCODE CACHE · 32MB"); the floorplan's 8 MB line-buffer figure is withdrawn |
 | BX-12 | Same pixel rate as 8K240 gives 16K60 and 4K960 | 7.96 Gpx/s | Addition |
 | BX-13 | Teaming: Gang (one stream over N cores), Ladder (one analysis, many rungs) | — | Addition. Fleet withdrawn: V1's "4× α1 … single IPU 8.2 transcode farm" stays |
 | BX-16 | Super Resolution, the V1 "AI upscaling" specified | 4K → 8K60 = 1.99 Gpx/s | Addition under V1 MFX "AI upscaling" |
 | BX-17 | Film-grain synthesis in AV1/AV2 | — | Addition |
 | BX-18 | Hexa RAW in the ISP | — | Addition from α0 "S-Log4 / Hexa RAW curves", "6-CH SPECTRAL DEMOSAIC" |
 | BX-19 | Tether link budget | ProRes RAW 6K120 12-bit in = 28.7 Gb/s (36% of one TB5 port) | Addition. The α1 line is corrected (see §3) |
-| BX-23 | Wide cores, two pixel lanes | 8K480 at 17.8 W, 44.5 mm² | V1 change (42 mm²); needs Francis |
 | BX-24 | Stills engine (HEIF, AVIF, JPEG XL) | Real α1 burst: 50 MP × 30 fps = 1.49 Gpx/s = 19% of the 8K240 rate | Addition under α0 "HEIF / AVIF ENGINE" |
 | BX-25 | Multi-view VRV | 3 × 8K60 = 5.97 Gpx/s | Addition |
 | B1 | Vmin Ladder points for the core | 1.00 / 0.70 / 0.45 nJ/px at 0.30 / 0.25 / 0.20 V (E ∝ V² from an assumed 0.45 V peak rail) | Addition on Francis's 06E Vmin Ladder |
@@ -155,10 +154,9 @@ Area (V1 42 mm²): 35.1 core model + 0.24 SR weights + 1.20 film-grain/tone-map 
 | BX-26 Always-on Replay | Not a V1 BionzXR role (routine background work is MFX's) | MFX "Background Processing" |
 | BX-14 Lookahead core "new" | V1 already has it | "temporal analysis at full gate count" |
 | BX-13 Fleet (8 cameras on BionzXR) | It replaced V1 without saying so | "4× α1 cameras, all feeding a single IPU 8.2 transcode farm" |
+| BX-23 wide cores (44.5 mm²) | Exceeded V1's tile area | "42 mm²" |
 | α1 "50 MP × 120 fps", "α1 8K30 RAW in" | Real-world error: the α1 shoots 50.1 MP at up to 30 fps ([Engadget](https://www.engadget.com/sony-a1-full-frame-full-frame-mirrorless-camera-154222241.html)) and sends RAW video over HDMI to external recorders ([IBC](https://ibc.org/create-and-produce/atomos-develops-apple-prores-raw-recording-from-the-sony-alpha-1/7370.article)) | Fixed in BX-24 / BX-19 |
 | "Core X500"; Core Ultra on Kache Kore | Wrong name; family memory misread | "Core Xeon 500"; Core Ultra "Z-Angle Memory + optional DDR6 expansion" |
 
 ## 4. Questions for Francis
 1. Atom 500 BionzXR: the family page includes it, but V1 gives no count or size.
-2. Wide cores (BX-23) take the tile past V1's 42 mm². Keep them or drop them?
-3. Floorplan core buffers (8 MB) against the α0 core caches (48 + 32 MB): which one sets the Eventide core?

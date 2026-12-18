@@ -23,7 +23,7 @@ Sources inside this folder:
 | Atom traversal | whole scene | **A1 Neighbourhood-Bounded Traversal**: the same 15-zone resident set as every tier; rays leaving it hand off to the Horizon Tail portal |
 | LPDDR6X energy basis | 4 pJ/bit | **5 pJ/bit**, bracketed 3.75 (MemExplorer LPDDR6) to 10 (PIM-AI, phone LPDDR5X with both interfaces); both papers re-read |
 | Atom, worst of five scenes | ~60× | **~135×** at 5 pJ/bit (155× at 3.75, 89× at 10) |
-| Atom whole-die power, V1 reference scene | 10.9 mW (Sonoral model priced the misses as ZAM) | **~4.15 mW** with A3 ray state and A6 probes (3.9–5.0); Kache tiers ~3.8 mW |
+| Atom whole-die power, V1 reference scene | 10.9 mW (Sonoral model priced the misses as ZAM) | **~4.2 mW** with A3 ray state, A6 probes and A7 (3.9–5.0); Kache tiers ~3.8 mW |
 | Atom paths per block | ~370k per die (energy cap) | **~660k per die** (lane cap); ~1.3 M per package at the SKU generator's 2 dies |
 | LPDDR6X latency | not addressed | **A3**: 4 rays in flight per lane keep ≥99% utilisation at 200 ns with bursts (round 11; 2 rays drop to 85–94%) |
 
@@ -83,6 +83,7 @@ V1 quotes are in [v1-framing.md](v1-framing.md). Headlines and taglines for the 
 | S5 4 MB + 36 × 64 KB L0 (6.3 MB SRAM, small-array periphery ×2–2.5) | ~0.8–0.95 mm² |
 | 8 KB Material LUT × 9 copies | ~0.011 mm² |
 | A3 ray state, 4 rays per lane (6.9 KB) | ~0.004 mm² |
+| A7 zone lists (4.6 KB) and zone score table (1 KB) | ~0.0035 mm² |
 | 36 lanes of logic | ~0.06–0.5 mm² |
 | **Total added on the 7.2 mm² die** | **~0.9–1.4 mm² (12–20%)** |
 
@@ -200,9 +201,9 @@ Refit cost (round 7–8): ≤0.56 ms per block for 12k mover triangles on one SB
 
 | ID | Proposal | Figure | Status |
 |---|---|---|---|
-| A6 | Probe paths: 1 in 64 listener rays ignores the bound; SoRT sets the Horizon Tail gain and onset from them at runtime (round 12) | 20 / 25 listener positions inside ISO 3382 JND at N = 15 (12 / 25 untailed, 16 / 25 baked-only); +0.8% energy | proposed |
-| A7 | Probe-driven resident set: zones whose probes return energy before 80 ms join the set | targets the 2 remaining EDT misses; untested | proposed |
-| A1 | **Neighbourhood-Bounded Traversal**: child boxes outside the resident zone set are never opened; a ray leaving the set ends at the Horizon Tail portal. Same 15-zone set on every tier; N = 4 only where the bake's far energy is under ~3% (round 11) | Atom worst of five 68× → **135×** (N = 4: 243×) at 5 pJ/bit; with A6, 20 / 25 listener positions inside ISO 3382 JND at N = 15 (round 12); LPDDR6X share 0.06–0.59% of fetches | proposed (default on Atom) |
+| A6 | Probe paths: 1 in 64 listener rays ignores the bound; SoRT sets the Horizon Tail gain and onset from them, averaged over 32 blocks (85 ms) (rounds 12–13) | with A7: **25 / 25 listener positions inside ISO 3382 JND at N = 15** (worst T30 2.9%, EDT 0.1%, C80 0.01 dB); +0.8% energy | proposed |
+| A7 | Probe-driven resident set: the 15 zones whose probes deliver the most listener energy before 80 ms (round 13) | fixes both early-energy misses; +0–3% energy (+1% on Atom's worst scene); ~0.0035 mm² | proposed |
+| A1 | **Neighbourhood-Bounded Traversal**: child boxes outside the resident zone set are never opened; a ray leaving the set ends at the Horizon Tail portal. Same 15-zone set on every tier; N = 4 only where the bake's far energy is under ~3% (round 11) | Atom worst of five 68× → **135×** (N = 4: 243×) at 5 pJ/bit; with A6 + A7, 25 / 25 listener positions inside ISO 3382 JND at N = 15 (round 13); LPDDR6X share 0.06–0.59% of fetches | proposed (default on Atom) |
 | A2 | S5 is Atom's store (no separate 1 MB store) | 4 MB beats 1 MB at every energy (round 9 §3) | proposed |
 | A3 | 4 rays in flight per lane (rev 3.2; was 2) | ≥99% lane utilisation at 200 ns loaded latency with bursts; ~6.9 KB per die, ~0.004 mm², ~0.02–0.08 mW leakage (now in the totals, round 12) | proposed |
 | A5 | Fit-to-S5 resident set: size the neighbourhood in bytes, not zones; a power option only where A6 shows far energy under ~3% | 0 mm², ≤4 B per zone, ~0 bake time; worst at 5× scale ~105× (museum, N = 15) at 5 pJ/bit | proposed |
@@ -274,7 +275,7 @@ Headphone drive (up to 200 mW at 32 Ω) is stated separately. **Typical game (de
 3. **Strict T3:** default config I's T3. Strict is a listener.h opt-in that costs 13–16% of gain.
 4. **Atom tier ×2 or ×1:** default V1's ×2.
 10. **Material LUT layout:** Francis chose 8 KB; default layout 128 materials × 16 bands × (α, τ, scattering), 32 title-custom slots (round 10).
-9. **Atom memory (rev 3.2):** default A1 with the die's own S5 and N = 15 (~135× at 5 pJ/bit, measured LPDDR5X; ~155× expected LPDDR6X; 89× floor), 20 / 25 listener positions inside JND with A6 probe-calibrated Horizon Tail; worst at 5× scale ~105×; A5 sizes the resident set to fit S5 as a power option; N = 4 only where A6 measures far energy under ~3%; A3 at 4 rays per lane; custom materials zone-banked past 32 (rounds 11–12).
+9. **Atom memory (rev 3.2):** default A1 with the die's own S5 and N = 15 (~135× at 5 pJ/bit, measured LPDDR5X; ~155× expected LPDDR6X; 89× floor), 25 / 25 listener positions inside JND with A6 + A7 (Atom worst ~133× after their cost); worst at 5× scale ~105×; A5 sizes the resident set to fit S5 as a power option; N = 4 only where A6 measures far energy under ~3%; A3 at 4 rays per lane; custom materials zone-banked past 32 (rounds 11–12).
 5. **Headline figures** (the wording is Francis's): ~195× V1 per die, worst of five scenes; ~160× at any source count (with T9; 231–273× best). Atom ~135×.
 7. **T9 compressed treelet nodes:** default yes (new .ablx node format; no V1 rule changes).
 8. **Lanes:** default 36; 48 if T9 is taken.

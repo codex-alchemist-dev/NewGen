@@ -22,6 +22,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-7.md](round-7.md) | Round 7: dynamic scenes. Movers −14–17%, refit vs rebuild on SBP, stale destroyed wall −39 dB, doors and destruction as portal toggles, motion quantum, scoped dirty flag |
 | [round-8.md](round-8.md) | Round 8: review answers. T9 compressed treelet nodes (worst of five 195×, Atom 60×), ≥139× at any source count, lanes 40/48, T8 without the bake, crowds only, carve boxes, openings, toggle latency, refit cost |
 | [round-9.md](round-9.md) | Round 9 (rev 3): Atom on LPDDR6X without ZAM or Kache Kore. S5 as Atom's store, Neighbourhood-Bounded Traversal (A1) ~135× at 5 pJ/bit, latency hiding, Atom power, Tier-Invariant answer |
+| [round-13.md](round-13.md) | Round 13 (rev 3.4): A7 probe-driven resident set implemented; probe averaging over 32 blocks; 25 / 25 listener positions inside JND at N = 15; costs |
 | [round-12.md](round-12.md) | Round 12 (rev 3.3): five listener positions per scene (baked tail fails; A6 probe calibration 20/25 inside JND), A5 cost and 5× scale (~105× worst), A3 added to area and leakage |
 | [round-11.md](round-11.md) | Round 11 (rev 3.2): A1 accuracy (inside JND at N = 15 with a baked Horizon Tail onset), S5 fit at 1× and 3× scenes, A5 Fit-to-S5 resident set, exact LPDDR lines, 4 rays in flight, custom materials past 32 |
 | [round-10-lut.md](round-10-lut.md) | Round 10: the 8 KB Material LUT (Francis, Dec 18): 128 materials × 16 bands × 32 bits, area and energy |

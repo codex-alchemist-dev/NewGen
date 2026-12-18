@@ -1,3 +1,5 @@
+REJECTED (Francis, Dec 18 11:03 PH): every proposal in this report is rejected for now, pending the verbatim V1 audit (`V1-AUDIT.md`). Francis's own rulings still stand: no change to 14A-E (no MRAM), and the family page wins over SKU pages.
+
 # GNA 5.0 V2 — per-tile report (Intel 14A-E)
 
 Slide deck: https://claude.ai/artifact/WupkyxhiefYt9VvrS4miGo (source in deck/).
@@ -12,6 +14,32 @@ V1 gives GNA three jobs, and V2 deepens all three:
 1. **Audio and speech AI for Klangkerne**: noise, wake word, speaker ID, acoustic context (tile page).
 2. **The standing watch**: "microwatt-class signal classification — telemetry, audio events, sensor streams — so prediction never sleeps even when the LPNPU does" (Thread Director page).
 3. **Always-on speech recognition** (hub: "GNA handles always-on speech recognition").
+
+## 1a. V1 technologies, all carried into V2 unless a V2 item supersedes them
+
+Francis (Dec 18): every V2 doc carries its V1 technologies, including node and core architecture, unless V2 supersedes them. Superseding items are proposals and were rejected on Dec 18, so until Francis approves a replacement the V1 entry stands as written.
+
+| V1 technology (verbatim source) | V2 status |
+|---|---|
+| GNA 5.0, "Gaussian and neural inference co-processor" (tile page) | Carried |
+| Intel 14A-E, "enhanced for minimum leakage" (tile page) | Carried; locked node, unchanged |
+| "GMM + DNN Dual Pipeline" (tile page) | Carried. T3 (GMM as a serial voice gate) would change it: rejected, so the dual pipeline stands |
+| Precision "INT8, BF16" (tile page) | Carried; INT4 and INT2 were additions (rejected) |
+| "GMM (Gaussian Mixture Model), 1D Convolution, 2D Convolution" (tile page) | Carried |
+| "Vision inference for audio-visual context detection" (tile page) | Carried in full. T12 would limit it to calls: rejected |
+| "Klangkerne integration", "Klangkerne tile (direct coupling on uncore)" (tile page); "Direct hardware path to Klangkerne" (hub) | Carried as V1 states it; placement is a Francis question (V1-AUDIT B3) |
+| "OpenVINO 5.0 GNA Plugin (optimized kernel library)" (tile page) | Carried |
+| "Neural Noise Cancellation", DNN models (tile page) | Carried; T5 Echo-Free Capture adds to it (rejected) |
+| "Wake-Word Detection", "waking the CPU only when activated" (tile page) | Carried; the GNA-vs-LPNPU split for wake-on-voice is a Francis question (V1-AUDIT B2) |
+| "Speaker ID & Separation", "personalization without high power cost" (tile page) | Carried; T6 Only You adds to it (rejected) |
+| "Acoustic Context Awareness: office, car, outdoors, music playback … to tune processing parameters dynamically" (tile page) | Carried as stated; T11 (HWTD telemetry) adds to it (rejected) |
+| "always-on speech recognition" (hub) | Carried; T7 captions add to it (rejected) |
+| "HW Offload / Zero CPU Cost", "no CPU in the loop" (tile page, hub) | Carried |
+| "Max Power (Active) 45 mW", "Idle Power <1 mW", "Sub-mW" (tile page) | Carried; V2 figures were rejected |
+| "Peak Throughput" 4–8 TOPS by series (SKU pages) | Carried; V2's ~2 TOPS was below it and is withdrawn |
+| TD co-pilot: "pre-filters low-rate telemetry streams", "standing watch", "GNA Assist", "Predictive AI Co-Pilot (LPNPU + GNA)" (Thread Director page) | Carried; T8 Watch core adds to it (rejected) |
+| "SUPERSAVER … LPNPU + GNA managed" (hub) | Carried |
+| "Intel® Smart Sound Technology … accelerated by the GNA tile" (SKU pages) | Carried |
 
 ## 2. V2 in one paragraph
 

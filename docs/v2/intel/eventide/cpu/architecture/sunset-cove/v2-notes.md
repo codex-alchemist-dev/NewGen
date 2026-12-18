@@ -2,7 +2,7 @@
 
 Running notes for the Sunset Cove V2 design thread. Kept and Proposed items only. Product voice. No page plans. Nothing here is decided unless it is under **Kept** and marked with the approving source.
 
-**Status, Dec 18 2026 (coordinator relay of Francis):** "imma reject ALL of your proposals for now" and "all docs need to have their V1 technologies (unless superceded) written in." Francis's own decisions stand; every other V2 proposal in these notes is rejected for now. Whether the Dec 17 "Yes, approve all" list counts as his decision is with the coordinator, so that section is left in place and marked as held. The verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md); the V1 baseline is written in under "V1 baseline carried into V2" below.
+**Status, Dec 18 2026 (coordinator relay of Francis):** "imma reject ALL of your proposals for now" and "all docs need to have their V1 technologies (unless superceded) written in." Francis's own decisions stand; every other V2 proposal in these notes is rejected for now. The Dec 17 "Yes, approve all" list stands: Francis, Dec 18 12:35 UTC, "Anything I, Francis, decided on or locked, still stands." The verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md); the V1 baseline is written in under "V1 baseline carried into V2" below.
 
 ## V1 framing (verbatim from Intel/Eventide/CPU/SunsetCove/index.html)
 
@@ -296,7 +296,7 @@ Brief (Francis, Dec 17 12:20 UTC): push Sunset Cove to the extreme of its niche 
 
 ## KEPT: every proposed item on Sunset Cove (Francis, card, Dec 17 2026 18:54 UTC: "Yes, approve all")
 
-**HELD, Dec 18:** Francis rejected all proposals for now. Whether this card-approved list stands is with the coordinator. Nothing below is removed until that ruling.
+**Stands (Francis, Dec 18 12:35 UTC):** "Anything I, Francis, decided on or locked, still stands."
 
 Card question: "Mark every listed core technology as approved in the notes?" Card note: "All ~70 items move to Kept. Declined ones stay out." Francis chose "Yes, approve all" (relayed by coordinator). Everything still marked proposed in these notes moves here. Declined, parked and closed items stay out. Each entry is kept as written in its section above; the one-line label below is a pointer, not a new description.
 

@@ -88,3 +88,5 @@ V1 already has "Multi-Zone Audio Routing: simultaneous output to speakers, headp
 | D4 confirmation (three details) | 0 | 0 | 0 (swap at K, fixed) |
 | K22 Trickle Playback | headphones ≈2.9–3.4 mW total; speakers ≈16 mW (transducer-dominated); meetings +1–2 mW | 0 (gating inside existing domains) | none added; exit in under one block |
 | Multi-listener sizing | ≈2.6 mW per listener | units scale (K1) | — |
+
+**V1 restored (Dec 18, V1 audit):** V1 ray budgets apply (Sonoral and every SKU page): Core 500 ×1 cluster, 6,144 ray-paths per 128-sample block, 64 sources; Atom, Atom Ultra, Core i500 and Core Ultra ×2, 12,288, 128; Xeon ×4, 24,576, 256. The earlier V2 path counts are withdrawn. V1's 8 octave bands apply everywhere ("8-octave-band payload per ray", "64 × 8 bands × 16-bit", ".ablx … eight 8-bit values", `ACX_BANDS_OCTAVE_8`); the 16-band adoption in round 18 is withdrawn.

@@ -140,7 +140,7 @@ Carried over unchanged in substance; these are dependencies other V2 threads use
 - **Budget rule (coordinator, Dec 17):** input time runs from receipt at the I/O tile; the device poll is outside it.
 - **To 2D Kanvas:** ≤30 µs (doorbell input) or ≤40 µs (built-in keyboard, touchpad, pen and touch over SPI or I3C; plain I2C does not fit: 165 µs for a 16-byte report).
 - **To an LPE core (X3b):** ≈9 µs awake, ≈19 µs gated, inside 30 to 40 µs.
-- **Core i500 path (X3b-i500, new; family audit PR 723).** V1 Core i500 is "Compute Tile only, no LP Island" ("Solar Eclipse (UHP) + Sunset Cove (DP) only", "classic always-on design"), so it has no LPE core to take the key. On i500, HWTD sends the key straight to a **Sunset Cove (DP) core on the Compute Tile**, the same way:
+- **Core i500 path (X3b-i500, new; family audit PR 723).** V1 Core i500 is "Compute Tile only, no LP Island" ("Solar Eclipse (UHP) + Sunset Cove (DP) only", "classic always-on design"), so it has no LPE core to take the key. Checked Dec 18 against all 20 V1 i500 SKU pages: each has "Compute Tiles 1", "Total DP Cores (Sunset Cove)" 2 (I3), 4 (I5) or 8 (I9), and "Total LPE Cores (Darkmont) Not present · no LP Island on Core i500". On i500, HWTD sends the key straight to a **Sunset Cove (DP) core on the Compute Tile**, the same way:
 
   | Stage | Budget |
   |---|---|

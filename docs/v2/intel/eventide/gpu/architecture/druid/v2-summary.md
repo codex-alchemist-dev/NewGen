@@ -32,7 +32,7 @@ Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 0
 | Ray rate | "RT rays/s at 10W +500%" (vs software RT on prior LP iGPUs) | 33.6 G nodes/s; ~0.93 G incoherent rays/s (36 nodes/ray), 1.2–1.9 G with D20 | round-5 §N–O |
 | Path tracing (Cyberpunk Overdrive 1080p, 22 W) | — | **~36–69 fps** with XeSS Quality + D20 + D21 (RTX 4060-anchored) | round-5 §O |
 | Low end (8 W and below) | "3W sustained active floor" | ~7.6 fps/W flat from 0.5 to ~9 W via D16 floor-then-cut (1.5× its 22 W efficiency); ~1.7–1.8× V1 at 1–5 W; casual 3D 0.08–1.2 W at 60 fps | round-13 |
-| Cold wake (fully cut → first frame) | "wake within two cycles" (per EU, never cut) | ~1.5–17 µs with D23–D25 (0.02–0.5% of a 120 Hz frame), ~0.05 mW cut; hidden by V1 TD prediction | round-15 |
+| Cold wake (fully cut → first frame) | "wake within two cycles" (per EU, never cut) | **0.4–3.2 µs** with D27+D28 (was 1.5–17 µs with D23–D25); ~0.25 mW for the first ~25 ms, then ~0.05 mW; hidden by V1 TD prediction | round-15, round-17 |
 | WebGL canvas in a 2DKR desktop | — | Druid 12.6 / 38.9 / 82.8 mW at 60 Hz (640×360 / 720p / 1080p canvas); static page: Druid fully cut, ~0.05 mW | round-14 |
 | Gaming battery life (75 Wh, HWTD cuts Druid in menus) | — | 4.7 h (15% menus) to 5.2 h (30% menus) at 8 W GPU; 3.1–3.5 h at 15 W | round-5 §I, §L |
 
@@ -64,6 +64,9 @@ Druid's V1 purpose is unchanged: Eventide's power-efficient GPU, Xe4E on Intel 0
 | D23 | Hot-set snapshot | NV-flop table of last frame's hot L2 lines + TLB; bulk refill on wake (AAA 109 → 42 µs) | round-15 |
 | D24 | Instant-on clock | ADPLL restart from stored DCO code, ~0.1 µs; deep-cut wake 1.8 → 0.4 µs | round-15 |
 | D25 | Kache parking | dropped L2 hot lines parked in Kache Kore; cold wake 1.5–17 µs, 6–44 µJ (not on Atom) | round-15 |
+| D26 | Just-in-time generation | generated frames run inside the next CPU frame; ×4 at native 10.7 ms in Cyberpunk-class titles; off for latency-sensitive play | round-17 |
+| D27 | Retained hot slice | 2 MB of L2 kept when fully cut, +0.2 mW, parked after ~25 ms | round-17 |
+| D28 | Run-on-cold | cores start at 0.40 µs, L2 streams back from Kache in hot-set order | round-17 |
 | — | HNPU speculative-verify assist (cross-tile, NPU thread, hnpu/ROUND11 §6) | no 3D only; XMX4E W4A8 at INT8 rate, at the 0.20 V floor ~172 TOPS, ~1.0–1.7 W; same 1,190–1,330 tok/s (weight-read bound); hands back within one ~15–25 µs GEMM when 3D arrives. Must come true: ≥1 TB/s fabric receive, L2 streaming ring | NPU thread |
 | — | Block Max sideband | Display PR 602 cross-tile item; ~10 nJ per 1080p frame | round-5 §M |
 | — | Clock-mesh reserve | 06E resonant mesh: ×1.05 fps if new, ×1.01–1.04 if V1 covers it (uncounted) | round-4 |

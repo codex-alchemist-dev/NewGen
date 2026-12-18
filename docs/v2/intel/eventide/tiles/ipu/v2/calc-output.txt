@@ -1,0 +1,23 @@
+== IP-14 Handheld Super-Res 201 MP ==
+output 200.4 MP; input 801.6 Mpx; raw bytes 16-bit 1.60 GB (Sony ARQ ~2 GB [S])
+energy 0.32 J; time on 4 lanes 0.42 s; capture at 30 fps 0.53 s
+  32 MP camera -> 128 MP super-res
+  48 MP camera -> 192 MP super-res
+  64 MP camera -> 256 MP super-res
+== IP-15 Puretone Capture (RGBCMY mosaic) ==
+mean filter transmission Bayer 0.333, RGBCMY 0.500, gain 1.50x = +0.58 stop
+== IP-16 Foveated + motion-adaptive ISP (XR, 2 x 9 MP, 120 Hz) ==
+pixel rate 2.16 Gpx/s; ISP at 180 pJ/px 389 mW; foveated fraction 0.35 -> 136 mW (-65%)
+motion mode all stage 3 (0.25): same ISP power carries 4x frame rate; 2x2 binned readout halves rows -> 8.33/2 = 4.17 ms -> 240 Hz sensor limit
+== IP-13 Event Fusion ==
+event pixels 2.23 MP (1 per 16 RGB px); event frame period at 10 kHz 0.10 ms
+  event lane at 10 Mev/s x 50 pJ/ev [A] = 0.5 mW
+  event lane at 100 Mev/s x 50 pJ/ev [A] = 5.0 mW
+  event lane at 1000 Mev/s x 50 pJ/ev [A] = 50.0 mW
+slow motion: 30 fps base -> 960 fps synthesized = x32
+XR motion-to-photon with event late warp: 0.35 ms (scene content stays 3.39 ms)
+== IP-17 Global shutter (round 9 check, sensitivity line corrected) ==
+  conv 0.5: 2.95 / 3.37 / 3.78 ms (+0.5 exp: worst 4.28)
+  conv 1.0: 3.45 / 3.87 / 4.28 ms (+0.5 exp: worst 4.78)
+  conv 2.0: 4.45 / 4.87 / 5.28 ms (+0.5 exp: worst 5.78)
+  max conversion for worst <=5 ms: 1.22 ms

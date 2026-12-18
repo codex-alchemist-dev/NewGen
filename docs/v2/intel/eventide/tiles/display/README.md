@@ -1,5 +1,7 @@
 # Display Tile V2 (Unified Display Engine), rounds 1–18
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC): every unapproved V2 proposal in this folder is rejected for now.** Only Francis's own card picks (README §3q) and HEADLINE.md stand. See [V1-AUDIT.md](V1-AUDIT.md) for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 > **REJECTED pitch (Francis, Dec 18) for rounds 1–15 and the first report deck.** Francis rejected all V2 pitches because many assumed the wrong family make-up. Round 16 (§3o) audited the figures against the V1 SKU pages; round 17 (§3p) re-bases them on the V1 family pages, which win where the two conflict. The new report deck is linked in SUMMARY.md.
 
 Status: PROPOSED, except the items Francis decided on Dec 18 (§3q). Francis decides. Figures are proposals with the arithmetic in `figures.py` (same folder).

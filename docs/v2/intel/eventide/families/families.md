@@ -67,3 +67,10 @@ Per-family power, area and performance from the merged tile rounds: [ROUND-2-ROL
 
 ---
 Round 1, Dec 17 2026. Docs only, branch `claude/project-thread-9p2vgj`, draft PR into `v2-docs`.
+
+## Round 3h–4h and defaults (Dec 18, PROPOSED)
+
+- Deep idle under 20 mW on every family at 40 °C, radios and security included: [IDLE-LEDGER.md](IDLE-LEDGER.md) round 3h.
+- The whole laptop, itemised, 0.52–0.80 W: [ACTIVE-LEDGER.md](ACTIVE-LEDGER.md) section 2c.
+- Defaults taken on the open non-node questions (director cores, Atom ZAM, LPNPU TOPS and more): [DEFAULTS.md](DEFAULTS.md). They supersede the "Open items" list above for working purposes; Francis can flip any of them.
+- Summary for review: [v2-summary.md](v2-summary.md).

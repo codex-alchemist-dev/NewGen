@@ -169,3 +169,69 @@ for lab, cp in CALL_PATH.items():
     for cam_lab, cam in (("ledger camera 300", CAM_MW), ("OV02C 82.2", CAM_OV02C)):
         res = [B/(((t + 0.47*sc*1e3 + rest + cam)/1e3)/EFF2) for B in (70, 99) for sc in (1.0, 0.8)]
         print(f"   {lab}, {cam_lab:18s} chip {t:5.1f}: " + " / ".join(f"{x:.0f}" for x in res))
+
+# Round 4h: rebase on the round 3h deep idle and itemise the whole laptop.
+# Base: U7 deep idle at 40 C = 8.6 mW (IDLE-LEDGER round 3h), of which Killer chip 1 idle 1.5 is re-added by the Wi-Fi line.
+# Wi-Fi wake energy: Killer round 4 s2.2 EST ~60 uJ per TWT wake (Rx ~40 mW x 1.5 ms) replaces the 20 uJ assumption.
+# Klangkerne Trickle on headphones: ~1.25 mW (round 11, K22 + K23) replaces 3.2 (round 10). Call mics stay 1.5.
+BASE_3H, KILLER_3H, E_WAKE_K4, TRICKLE_11 = 8.6, 1.5, 60e-6, 1.25
+def wifi_h(mbps, sp): return KILLER_3H + mbps*1e6*E_BIT*1e3 + sp*E_WAKE_K4*1e3
+base_h = BASE_3H - KILLER_3H
+chip_items = {
+ "Browse": {
+   "Always-on base (deep idle, Killer idle moved to the Wi-Fi line)": base_h,
+   "Arctic Wolf LPE, 10% duty + one page load a minute": CPU_BROWSE,
+   "Wi-Fi, 2 Mb/s, 50 wakes/s": wifi_h(*WIFI["browse"]),
+   "ZAM page traffic": 9.6,
+   "2D Kanvas compose": 13 - 5 + 0.26,
+   "Display tile + link, partial 120 Hz": 5,
+ },
+ "4K video (Kache ring)": {
+   "Always-on base": base_h,
+   "MFX AV1 decode 4K60, M1": 93,
+   "Arctic Wolf LPE, 8% duty": CPU_VIDEO,
+   "Wi-Fi, 25 Mb/s, 10 wakes/s": wifi_h(*WIFI["video"]),
+   "2D Kanvas compose from Kache ring": 6.1,
+   "MFX reference reads from Kache, M4": REF_KACHE,
+   "MFX frame writes to Kache ring": 3.0,
+   "Display tile + link, 60 Hz window": 10,
+   "Klangkerne Trickle, headphones": TRICKLE_11,
+ },
+ "Video call": {
+   "Always-on base": base_h,
+   "Arctic Wolf LPE, 40% duty (WebRTC)": CPU_CALL,
+   "Call path: camera link Rx + ISP + segmentation + ROI encode (0.25 V)": 19.8,
+   "MFX decode 1080p30, M1": dec1080*M1,
+   "Wi-Fi, 8 Mb/s, 100 wakes/s": wifi_h(*WIFI["call"]),
+   "2D Kanvas compose, call window": 10,
+   "Display tile + link": 8,
+   "Klangkerne Trickle + meeting mics": TRICKLE_11 + 1.5,
+   "GNA echo and noise suppression": 2,
+   "ZAM frame traffic (same-die handoff)": 1,
+ },
+}
+PANEL_H = {"Browse": 0.47, "4K video (Kache ring)": 0.40, "Video call": 0.47}
+CAM_H = {"Video call": CAM_OV02C}
+print("\nRound 4h chip (mW):", {k: round(sum(v.values()), 1) for k, v in chip_items.items()})
+H4 = {}
+for k, items in chip_items.items():
+    chip = sum(items.values())
+    for size, sc in (("16in", 1.0), ("14in", 0.8)):
+        for B in (70, 99):
+            panel = PANEL_H[k]*sc*1e3
+            load = chip + panel + rest + CAM_H.get(k, 0)
+            wall = load/EFF2
+            H4[(k, size, B)] = (B/(wall/1e3), chip, panel, load, wall)
+print("Round 4h runtime (h) 16in70 / 14in70 / 16in99 / 14in99:")
+for k in chip_items:
+    print(f"   {k:24s}", " / ".join(f"{H4[(k,s,B)][0]:.0f}" for s, B in (("16in",70),("14in",70),("16in",99),("14in",99))))
+def itemise(k, size, B):
+    h, chip, panel, load, wall = H4[(k, size, B)]
+    print(f"\nItemised whole laptop: {k}, {size}, {B} Wh -> {h:.0f} h, {wall:.0f} mW from the battery")
+    rows = [("Panel (Display round 10)", panel), ("Chip (itemised below)", chip)]
+    rows += [(n, v) for n, v in SYS.items() if v] + ([("Camera module, OV02C", CAM_H[k])] if k in CAM_H else [])
+    rows += [("PMIC + battery path loss (10%)", wall - load)]
+    for n, v in rows: print(f"   {v:7.1f}  {100*v/wall:5.1f}%  {n}")
+    for n, v in sorted(chip_items[k].items(), key=lambda kv: -kv[1]): print(f"        {v:6.1f}  {n}")
+for args in (("Browse", "14in", 99), ("Video call", "14in", 99), ("Browse", "16in", 70), ("4K video (Kache ring)", "16in", 70), ("Video call", "16in", 70)):
+    itemise(*args)

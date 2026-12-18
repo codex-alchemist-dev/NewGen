@@ -22,6 +22,8 @@ Quotes are from `Intel/Eventide/index.html` unless marked otherwise. Every V2 li
 
 ## V1 conflicts found (for the coordinator, not resolved here)
 
+Working defaults for conflicts 4, 5, 6 and 8, and the other open non-node questions, are in [families/DEFAULTS.md](families/DEFAULTS.md) (PROPOSED, Dec 18).
+
 1. **"Four process nodes" vs "three distinct in-house Intel process nodes".** The hero says four, the body says three (04A, 06E, 14A-E) plus the photonic interconnect. V2 uses the three-node wording.
 2. **L3 size.** The CPU pages say "12 MB / tile · 48 MB total (4 tiles)". The hub's decorative block is labelled "L3 CACHE CONTENTS · 96MB". Francis decided 24 MB per Compute Tile (X9 = 96 MB), which matches the hub label. The CPU pages need the same update in their own round.
 3. **Kache Kore size.** Hub text says "4 GB" everywhere. The SKU model varies it per tier (0.5–4 GB). Francis decided new sizes per family (see below), which supersede both.
@@ -76,7 +78,7 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
 - [Atom Ultra 500](families/atom-ultra-500.md)
 - [Round 2 roll-up across families](families/ROUND-2-ROLLUP.md)
 - [Round 3 idle ledger and ≤0.1 W stretch](families/IDLE-LEDGER.md)
-- [Round 4 active-use ledger: browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md). On Display's own panel figures, a 16" U7 laptop on 70 Wh gets about 109 h browsing, 105 h 4K video and 86 h of video calls with Media's round 5 and round 8 cuts, a sourced camera sensor and no V1 change (14"/99 Wh: 183 / 172 / 139 h; batteries assumed), against about 38 h of video on a flagship phone.
+- [Active-use ledger (rounds 4–4h): browse, video, call, and the phone battery life check](families/ACTIVE-LEDGER.md). On Display's own panel figures, a 16" U7 laptop on 70 Wh gets about 112 h browsing, 109 h 4K video and 88 h of video calls with no V1 change (14"/99 Wh: 190 / 178 / 142 h; batteries assumed). The whole laptop draws 0.52–0.80 W, and the panel is 54–75% of it (round 4h, itemised), against about 38 h of video on a flagship phone.
 
 ## Round 2: hub-level figures from the tile V2 rounds (PROPOSED)
 
@@ -87,7 +89,7 @@ Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs. X9 = 16 GB. Atom and Atom Ultra 
   - MFX: AV1 8K120 decode at 1.0 W (V1). 4K60 decode at about 93 mW with no V1 change (Media round 5, M1).
   - LPNPU: listening and presence on an always-on Sentinel core at about 22 µW (V1: "<0.3W Idle" for the tile).
   - SoRT: about 85× V1's acoustic rays at V1's power.
-- **Idle (round 3, [IDLE-LEDGER.md](families/IDLE-LEDGER.md)):** with Display at 0 Hz, today's tile figures give 63–184 mW at 40 °C (Atom 500 to X9). At 85 °C X9 is about 210 mW with Kache on the accepted retention ladder (667 mW if Kache were left at its park rail), all well inside Francis's 1 W rule. The proposed ≤0.1 W stretch reaches 19–43 mW at 40 °C on every family (X9 59 mW at 85 °C with ZAM round 7's hot figures, about 76 mW in the first ~1.8 s of an idle before Kache's ladder reaches step 2), with every V1 always-on feature kept. `[this doc · A, built from tagged tile figures]`
+- **Idle ([IDLE-LEDGER.md](families/IDLE-LEDGER.md), round 3h deep idle):** with Display at 0 Hz and every V1 always-on feature kept (Wi-Fi connected, Bluetooth, SONAR, wake on voice, CSME reachable), every family idles at **4.6–13.7 mW at 40 °C** (Atom 500 and Core i500 to X9), radios and security included. At 85 °C X7 and X9 reach 27–29 mW because of hot ZAM refresh; ZAM M1 (Francis option) brings them to 11–14 mW. Today's tile figures, before the pushes, gave 63–184 mW. `[this doc · A, built from tagged tile figures]`
 - **AI on the package:** HNPU 256 TOPS INT2 (about 512 with 2:4 sparsity), LPNPU 88, GNA 0.5. Elementalist E1080 ×4 adds 306 PF FP4 dense / 593 PF sparse.
 - **Graphics (Elementalist hero line, approved Dec 17):** "One GPU, from the thinnest laptop to the most powerful workstation Intel has ever built." X9: about 30× RTX 5090 raster typical, about 45× compute-bound, about 40× ray tracing.
 - **Memory:** X9 ZAM 2 TB in 8 stacks at about 42 TB/s, against V1's "5–6 TB/s" and "Up to 2 TB" (2 TB unchanged).

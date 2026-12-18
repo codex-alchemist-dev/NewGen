@@ -1,6 +1,6 @@
 # Thread Director (HWTD) V2: complete report (Dec 18, 2026, round 11, family-audited)
 
-Everything here is PROPOSED until Francis rules. It replaces `SUMMARY.md`, which Francis rejected on Dec 18 (pitches across V2 assumed Atom uses ZAM). Every family figure below was checked against the V1 SKU pages (`Intel/Eventide/SKU`, 107 SKUs). Working, sources and scripts: `v2-notes.md` sections 3–3i and `sim/`. Slide deck: see the thread reply.
+Everything here is PROPOSED until Francis rules. It replaces `SUMMARY.md`, which Francis rejected on Dec 18 (pitches across V2 assumed Atom uses ZAM). Every family figure below was checked against the V1 SKU pages (`Intel/Eventide/SKU`, 107 SKUs). Working, sources and scripts: `v2-notes.md` sections 3–3i and `sim/`. Slide deck: https://claude.ai/artifact/4qiDTMC2BHk4LY7tAim68c
 
 ## 1. The six families, as V1 builds them
 

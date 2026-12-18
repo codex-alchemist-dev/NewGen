@@ -1,6 +1,6 @@
 # Kache Kore V2 report, rev 2 (family-audited)
 
-Status: Dec 18 2026. This replaces `V2-SUMMARY.md`, which Francis rejected on Dec 18 along with every other V2 pitch. Every figure below has been checked against the V1 SKU pages for the family it applies to (`ROUND8-FAMILY-AUDIT.md`). Everything is PROPOSED unless it is marked decided, and Francis decides. Every number comes from the `kache_*.py` scripts in this folder. The visual deck is "Kache Kore V2 report, rev 2" (link in README).
+Status: Dec 18 2026. This replaces `V2-SUMMARY.md`, which Francis rejected on Dec 18 along with every other V2 pitch. Every figure below has been checked against the V1 SKU pages for the family it applies to (`ROUND8-FAMILY-AUDIT.md`). Everything is PROPOSED unless it is marked decided, and Francis decides. Every number comes from the `kache_*.py` scripts in this folder. The visual deck is "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1); its source is in `deck/`.
 
 ## 1. Which families have Kache (V1)
 

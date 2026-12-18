@@ -1,0 +1,19 @@
+<section id="colddata" class="alt foot-pad">
+<p class="eyebrow">Idle · step 2 · X9 and i500</p>
+<h2>Cold data: drop clean, demote dirty</h2>
+<div style="display:flex;align-items:center;gap:28px">
+<div class="box hi" style="width:440px;flex:none"><h3>Hot tier · 04A SRAM</h3><p class="body">4.57 GB on X9. Step 2 empties 4.51 GB of it.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;flex:1">
+<div class="row" style="gap:20px"><x-shape kind="arrow-right" style="background:#B98CFF;width:90px;height:36px"></x-shape><div class="box" style="flex:1"><p class="body"><b style="color:#B98CFF">64 MB stays</b> at the 0.30 V rung, in the near-port banks</p></div></div>
+<div class="row" style="gap:20px"><x-shape kind="arrow-right" style="background:#6FD3C1;width:90px;height:36px"></x-shape><div class="box" style="flex:1"><p class="body"><b style="color:#6FD3C1">Dirty lines → IGZO tiers</b> (06E), refreshed sooner by the Heat-Aware Ladder. Nothing dirty is lost.</p></div></div>
+<div class="row" style="gap:20px"><x-shape kind="arrow-right" style="background:#F2B84B;width:90px;height:36px"></x-shape><div class="box" style="flex:1"><p class="body"><b style="color:#F2B84B">Clean lines are dropped</b>: the backing memory holds them (ZAM, or DDR6 on i500)</p></div></div>
+</div>
+</div>
+<table style="margin-top:36px">
+<tr><th>Full refill on wake</th><th class="num">From IGZO</th><th class="num">From backing memory</th><th class="num">Pays back at 85 °C</th></tr>
+<tr><td>X9, 4.51 GB, ZAM</td><td class="num">4.7–13.0 mJ</td><td class="num">43.6 mJ · 107 µs</td><td class="num">&lt;3 s</td></tr>
+<tr><td><b style="color:#F2B84B">I9, 3.36 GB, DDR6</b></td><td class="num">3.5–9.7 mJ</td><td class="num">161–404 mJ · 11–15 ms</td><td class="num">13–32 s</td></tr>
+</table>
+<p class="small" style="margin-top:16px"><b style="color:#F2B84B">i500 rule:</b> demote everything to IGZO by default (pays back in 1.5 s), and drop clean lines only on idles over ~30 s at 85 °C. A DDR6 refill costs ~28× an IGZO one.</p>
+<p class="foot">Move costs 0.5–3.9 mJ plus 0.4–3.9 mJ of write-back (10–30% dirty, assumed) · ROUND6.md §2, ROUND8 §3 · DDR6 6–15 pJ/bit assumed</p>
+</section>

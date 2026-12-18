@@ -89,7 +89,7 @@ Proposed, awaiting Francis (from the coordinator):
 - Idle retention for the hot tier: retention voltage with back gate, and a 64 MB retained set with the rest moved to IGZO or ZAM. Sizes, break-even times and per-family idle mW in `RETENTION.md`.
 - Active-mode figures: hit latency per tier, pJ/bit and fabric bandwidth against demand, in `ACTIVE.md`.
 - Later rounds: per-bank rungs, glyph tier and KV energy in `ROUND4.md`; KV speed and energy reconciled in `ROUND5.md`; review answers (idle sums, cold data, ~3 ns hit, max context) in `ROUND6.md`.
-- Whole V2 report: `V2-REPORT.md` (rev 2, family-audited, round 8). The earlier `V2-SUMMARY.md` and its deck (https://claude.ai/artifact/Ssyq6HrfZ62PgkjRDzdiCL) are a REJECTED pitch (Francis, Dec 18), kept as history.
+- Whole V2 report: `V2-REPORT.md` (rev 2, family-audited, round 8), deck "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1, source in `deck/`). The earlier `V2-SUMMARY.md` and its deck (https://claude.ai/artifact/Ssyq6HrfZ62PgkjRDzdiCL) are a REJECTED pitch (Francis, Dec 18), kept as history.
 
 Research ideas, not decided:
 - LLM context engine on the Kache gain-cell tiers (overnight missing-tiles research, `/mnt/project-files/research-overnight/missing-tiles/`). KV-cache in Kache would need at least about 24 TB/s, and Kache's bandwidth is not stated in V1.

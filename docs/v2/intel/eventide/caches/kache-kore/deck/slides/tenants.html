@@ -1,0 +1,15 @@
+<section id="tenants" class="alt foot-pad">
+<p class="eyebrow">AI and graphics · who pins what, per family</p>
+<h2>Tenants follow each family’s silicon</h2>
+<p class="small" style="margin:0 0 10px">Example X9 mix of 16 GB</p>
+<div class="stack" style="width:1664px;height:72px"><div class="seg s2" style="width:12px;height:72px"></div><div class="seg s3" style="width:73px;height:72px"></div><div class="seg s1" style="width:166px;height:72px;background:#D9BFFF">3B</div><div class="seg s1" style="width:436px;height:72px">KV 4.19 GB</div><div class="seg s4" style="width:977px;height:72px">Game, GPU and CPU working sets · about 9.5 GB</div></div>
+<table style="margin-top:32px">
+<tr><th>Tenant</th><th>Core 500</th><th>Core i500</th><th>Core Ultra</th><th>Xeon</th></tr>
+<tr><td>64 MB idle set + 16 MB glyph tier</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>HNPU 3B pin · 1.6 GB</td><td>to size</td><td style="color:#F2B84B">no NPU</td><td>yes</td><td>yes</td></tr>
+<tr><td>LPNPU 1B slice · 0.7 GB</td><td>yes</td><td style="color:#F2B84B">no NPU</td><td>yes</td><td>yes</td></tr>
+<tr><td>LLM model + KV</td><td>HNPU or Druid</td><td style="color:#F2B84B">CPU or Druid (K3)</td><td>HNPU or Elementalist</td><td>HNPU or E1080</td></tr>
+<tr><td>Step-2 idle predictor</td><td>LPNPU</td><td style="color:#F2B84B">HWTD director cores</td><td>LPNPU</td><td>LPNPU</td></tr>
+</table>
+<p class="foot">Partition rule still open · glyph tier drawn wider to be seen · Core 500’s low-power HNPU pin is the NPU thread’s to size · ROUND8 §4</p>
+</section>

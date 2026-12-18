@@ -1,0 +1,15 @@
+<section id="latency" class="alt foot-pad">
+<p class="eyebrow">Active · hit latency on X9, sourced with CACTI 7</p>
+<h2>X9: from V1’s ~8 ns to about 2.5 ns</h2>
+<p class="small" style="margin:0 0 10px">Where today’s ~4 ns CPU hit goes (ns): wire is the biggest term, not the tag</p>
+<div class="stack" style="width:1664px;height:56px"><div class="seg s2" style="width:722px;height:56px">On-die wire 1.68–2.19</div><div class="seg s1" style="width:434px;height:56px">Bank read 1.01</div><div class="seg s4" style="width:215px;height:56px">Detect 0.5</div><div class="seg s4" style="width:129px;height:56px;background:#5A4C86">Fill 0.3</div><div class="seg s3" style="width:107px;height:56px">Tag 0.25</div><div class="seg s4" style="width:57px;height:56px;background:#3A2F5C"></div></div>
+<div class="rows" style="gap:16px;margin-top:36px">
+<div class="row"><p class="lab" style="width:560px">V1: “~8 ns” (Elementalist)</p><div class="bar ghost" style="width:900px;height:44px"></div><p class="val">8.0</p></div>
+<div class="row"><p class="lab" style="width:560px">CPU today, sourced</p><div class="bar dim" style="width:500px;height:44px"></div><p class="val">3.95–4.45 ns</p></div>
+<div class="row"><p class="lab" style="width:560px">CPU + H1 Alloyed Tags + H2 Near-Port Banks</p><div class="bar" style="width:290px;height:44px"></div><p class="val">2.45–2.58 ns</p></div>
+<div class="row"><p class="lab" style="width:560px">CPU + H3 Early Probe</p><div class="bar" style="width:262px;height:44px"></div><p class="val">2.20–2.33 ns</p></div>
+<div class="row"><p class="lab" style="width:560px">GPU today, packet path</p><div class="bar dim" style="width:655px;height:44px"></div><p class="val">5.31–5.82 ns</p></div>
+<div class="row"><p class="lab" style="width:560px">GPU + H1–H5 at its Kache corner</p><div class="bar amber" style="width:243px;height:44px"></div><p class="val">2.04–2.16 ns</p></div>
+</div>
+<p class="foot">Last segment: FOveros hops 0.2 · CACTI 7, 12 MB bank at 22 nm, wire 105–137 ps/mm, scaled to the V2 bank · levers H1–H4 apply per port on every family; per-family figures need port distances · ROUND7.md</p>
+</section>

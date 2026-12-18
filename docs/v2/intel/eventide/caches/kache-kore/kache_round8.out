@@ -1,0 +1,54 @@
+== 1. Families (V1) ==
+  Core 500                   Kache 2-12 GB   | ZAM only, 32-72 GB (no DDR6)               | HNPU 16-36 + LPNPU   | Druid D310-D390
+  Core i500                  Kache 4-12 GB   | DDR6 only, up to 256 GB (no ZAM)           | none (GNA 5.0 only)  | Druid D310-D390; F parts have no iGPU
+  Core Ultra 500             Kache 8-12 GB   | ZAM 64-512 GB + up to 1 TB DDR6            | HNPU + LPNPU         | Elementalist (every part, Francis Dec 17) + Druid
+  Xeon X7                    Kache 12-12 GB  | ZAM 1 TB + DDR6                            | HNPU + LPNPU         | E1080 x1-x2 + Druid
+  Xeon X9                    Kache 16-16 GB  | ZAM 2 TB + DDR6                            | HNPU + LPNPU         | E1080 x2-x4 + Druid
+  Atom 500 / Atom Ultra 500  Kache none      | LPDDR6X only, 8-56 GB (no ZAM, no DDR6)    | LPNPU only           | Druid
+
+ DDR6 dual-channel bandwidth 230-307 GB/s (A: 2 x 96-bit, 9.6-12.8 GT/s)
+
+== 2. Break-even per MB, i500 (DDR6) beside ZAM (RETENTION §3) ==
+  To ZAM, clean, 1.2 pJ/bit                10.2 uJ | vs 0.45 V:     18 s /   4.0 s /    97 ms | vs A:    160 s /   2.6 s
+  To ZAM, dirty (write back + restore)     20.3 uJ | vs 0.45 V:     36 s /   7.9 s /   195 ms | vs A:    320 s /   5.2 s
+  To DDR6, clean, 6 pJ/bit                 50.3 uJ | vs 0.45 V:     90 s /  19.7 s /   483 ms | vs A:    793 s /  12.8 s
+  To DDR6, dirty, 6 pJ/bit                100.7 uJ | vs 0.45 V:    180 s /  39.3 s /   967 ms | vs A:   1587 s /  25.6 s
+  To DDR6, clean, 10 pJ/bit                83.9 uJ | vs 0.45 V:    150 s /  32.8 s /   806 ms | vs A:   1322 s /  21.3 s
+  To DDR6, dirty, 10 pJ/bit               167.8 uJ | vs 0.45 V:    300 s /  65.6 s /  1611 ms | vs A:   2645 s /  42.6 s
+  To DDR6, clean, 15 pJ/bit               125.8 uJ | vs 0.45 V:    225 s /  49.2 s /  1208 ms | vs A:   1984 s /  32.0 s
+  To DDR6, dirty, 15 pJ/bit               251.7 uJ | vs 0.45 V:    450 s /  98.3 s /  2417 ms | vs A:   3967 s /  63.9 s
+
+== 3. Step 2 on the I9 (12 GB, DDR6) ==
+  hot tier 3.43 GB, moved 3.36 GB, IGZO tiers 8.57 GB
+  dirty 10%: R1 demote all 3.5-9.7 mJ + displaced write-back to DDR6 27 mJ (10 pJ) | R2 drop clean 0.3-1.0 mJ + write-back 2.7 mJ
+  dirty 30%: R1 demote all 3.5-9.7 mJ + displaced write-back to DDR6 81 mJ (10 pJ) | R2 drop clean 1.0-2.9 mJ + write-back 24.2 mJ
+  refill on wake (share of moved lines touched again):
+     5% (0.17 GB): from IGZO 0.2-0.5 mJ | from DDR6 8/13/20 mJ, bulk 0.5-0.7 ms
+    25% (0.84 GB): from IGZO 0.9-2.4 mJ | from DDR6 40/67/101 mJ, bulk 2.7-3.7 ms
+   100% (3.36 GB): from IGZO 3.5-9.7 mJ | from DDR6 161/269/404 mJ, bulk 11.0-14.6 ms
+   85 C: step 2 saves 12.66 mW; a full DDR6 refill at 6 pJ/bit (161 mJ) pays back in 13 s
+   85 C: step 2 saves 12.66 mW; a full DDR6 refill at 10 pJ/bit (269 mJ) pays back in 21 s
+   85 C: step 2 saves 12.66 mW; a full DDR6 refill at 15 pJ/bit (404 mJ) pays back in 32 s
+   85 C: R1 round trip through IGZO (19.4 mJ worst) pays back in 1.5 s
+   40 C: step 2 saves 0.21 mW; a full DDR6 refill at 6 pJ/bit (161 mJ) pays back in 769 s
+   40 C: step 2 saves 0.21 mW; a full DDR6 refill at 10 pJ/bit (269 mJ) pays back in 1,282 s
+   40 C: step 2 saves 0.21 mW; a full DDR6 refill at 15 pJ/bit (404 mJ) pays back in 1,923 s
+   40 C: R1 round trip through IGZO (19.4 mJ worst) pays back in 92.3 s
+  first touch on a dropped line: DDR6 self-refresh exit ~0.3-0.4 us (A: DDR5 tXS = tRFC + 10 ns) + controller wake <=1.5 us (ledger) + ~90 ns access (A)
+  Wake Warm, 1 GB: from IGZO ~20 us (X9 port); from DDR6 3.3-4.3 ms
+
+== 4. KV split rule per family ==
+  X9, ZAM 42 TB/s, Kache 48 TB/s: KV-only split at 8B 128k = 2.05x (round 5); ceiling (Z+K)/Z = 2.14x
+  Core 500 / Ultra / X7: ZAM and Kache port bandwidth per family are not set in V2. Gain = 1 + K/Z, never below 1.
+  i500 8B INT4, 32k FP4 KV: 5.05 GB (fits the 12 GB I9 with 7.0 GB left)
+    all in DDR6 at 230 GB/s:  45.6 tok/s, memory energy 404 mJ/token (10 pJ)
+    all in DDR6 at 307 GB/s:  60.8 tok/s, memory energy 404 mJ/token (10 pJ)
+    pinned in Kache, port 0.5 TB/s (A):     99 tok/s, 5-15 mJ/token
+    pinned in Kache, port 1.0 TB/s (A):    198 tok/s, 5-15 mJ/token
+    pinned in Kache, port 2.0 TB/s (A):    396 tok/s, 5-15 mJ/token
+  i500 8B INT4, 128k FP4 KV: 8.19 GB (fits the 12 GB I9 with 3.8 GB left)
+    all in DDR6 at 230 GB/s:  28.1 tok/s, memory energy 656 mJ/token (10 pJ)
+    all in DDR6 at 307 GB/s:  37.5 tok/s, memory energy 656 mJ/token (10 pJ)
+    pinned in Kache, port 0.5 TB/s (A):     61 tok/s, 9-24 mJ/token
+    pinned in Kache, port 1.0 TB/s (A):    122 tok/s, 9-24 mJ/token
+    pinned in Kache, port 2.0 TB/s (A):    244 tok/s, 9-24 mJ/token

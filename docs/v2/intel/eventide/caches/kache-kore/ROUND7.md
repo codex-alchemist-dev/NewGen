@@ -53,7 +53,7 @@ Round 2 overstated the tag and understated the wire. Wire is the biggest term, w
 
 - **Precision: FP4.** This is the kept XMX5 paged FP4 KV format: 32 KB per token for an 8B model (Llama-3-8B shape). At FP8, the same 16 GB holds 244k tokens.
 - **Correction to round 6:** 488k does not need all 16 GB of Kache. The fastest placement is the balanced split from round 5, which keeps **10.7 GB** of the 16 GB of KV in Kache and the rest in ZAM. That gives **4,500 tok/s**. Round 6's 3,000 tok/s was for all KV in Kache, which is slower.
-- **Room under load** (X9, 16 GB). Pinned in every case: the 64 MB idle-kept set (glyph tier inside it), the HNPU 3B pin (1.6 GB) and the LPNPU 1B slice (0.7 GB).
+- **Room under load** (X9, 16 GB). Pinned in every case: the 64 MB idle-kept set (glyph tier inside it), the HNPU 3B pin (1.6 GB) and the LPNPU 1B slice (0.7 GB). (Round 8: X9 only. Core i500 has no NPU and no pins; see ROUND8-FAMILY-AUDIT.md §4.)
 
 | Concurrent load | KV room | KV kept in Kache | Speed | Memory energy per token | Eviction |
 |---|---|---|---|---|---|

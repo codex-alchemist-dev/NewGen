@@ -135,7 +135,7 @@ PSM card:
 - "Base die" / "18 mm² · Intel 14A-E 2.1B transistors"
 - Diagram label: "KLANGKERNE BASE · 18 mm² · INTEL 14A-E"
 - Stack caption: "Foveros 2.0 hybrid bond, ASSI 2.0 signalling, 0.4 µm pitch."
-- Spelling note: this page writes "Foveros" (lowercase o) all 6 times it names the bond, never "FOveros". The hub and Killer S1 page write "FOveros 2.0".
+- Spelling note: this page writes "Foveros" (lowercase o) all 6 times, each time for the base-die-to-SoRT hybrid bond. The hub and Killer S1 page write "FOveros 2.0" for the photonic interconnect. Both are quoted as written. The hub and Killer S1 page write "FOveros 2.0".
 
 **`Tile/KillerS1`**
 - "Wireless · Killer SignalBoost S1 · Intel × OPPO · Intel 14A-E"
@@ -203,7 +203,7 @@ V2 docs checked: `README.md`, `tech-roster.md`, `ELECTRICAL.md`, `REPLACEABLE-ED
 | 4 | "3rd-gen RibbonFET with Backside Power Delivery" (hub) | **Gap and conflict.** Missing from tech-roster. Roster item 2 says "RibbonFET 2" (inside Francis's Dec 15 blanket approval of the 14A-E roster), and Francis named 04A's transistor "RibbonFET 3" (Dec 15). No decision says V2 replaces V1's "3rd-gen RibbonFET" on 14A-E. Added to the roster V1 section with the conflict noted; needs Francis's call |
 | 5 | "Wider design rules for higher yield; SRAMs optimized for density" (hub) | Covered: tech-roster, V1 section |
 | 6 | "Most cost-efficient node on package; reduces BOM on non-critical tiles" (hub) | Covered: tech-roster, V1 section |
-| 7 | Stat cells "Mature", "High-yield baseline", "Min BOM contribution", ">98% Tile yield rate" (hub) | Covered: tech-roster, V1 section. **Conflict:** README yield estimates (controller 88.1% raw, about 97% with repair) fall below V1's ">98%". Those estimates were proposals, now rejected, so V1's ">98%" stands |
+| 7 | Stat cells "Mature", "High-yield baseline", "Min BOM contribution", ">98% Tile yield rate" (hub) | Covered: tech-roster, V1 section. README yield estimates (controller 88.1% raw, about 97% with repair) differ from V1's ">98%"; Francis said to disregard yield (Dec 16), so no action. V1's ">98%" stays as written |
 | 8 | "Tiles built on 14A-E" list (hub) | Covered. **Superseded in part by Francis (card, Dec 15):** IPU 8.2 moves to 06E beside BionzXR |
 | 9 | Thread Director "Intel 14A-E (scheduler logic)" (hub; tile-sizes.js) | **Superseded by Francis (card, Dec 15):** Thread Director moves to 06E. Named in tech-roster V1 section |
 | 10 | GNA "enhanced for minimum leakage"; "minimum leakage power and always-on viability" (Tile/GNA) | **Gap.** In README §12.1, missing from tech-roster. Added to the roster V1 section |
@@ -229,7 +229,7 @@ V2 docs checked: `README.md`, `tech-roster.md`, `ELECTRICAL.md`, `REPLACEABLE-ED
 1. The SKU "Lithography (Ancillary)" line lists IPU on all 107 SKUs, including the 12 Core 500 SKUs whose IPU row says "Not present · no camera pipeline on Core 500".
 2. The SKU ancillary list omits the memory controller (ZAM page: "Intel 14A-E Controller") and the Thread Director scheduler logic (hub), although both are 14A-E on V1.
 3. The hub card's "Tiles built on 14A-E" names "vPro/Pluton", "Network I/O", "SmartSound", "Wake-on-Voice" and "Display partial logic". The SKU line names PSM, I/O, Klangkerne, GNA and Display. The tile pages say "Display" and "I/O" are whole tiles on 14A-E, not partial logic.
-4. "Foveros 2.0" (Klangkerne page) against "FOveros 2.0" (hub, Killer S1 page).
+4. Two spellings appear, each in its own context: "Foveros 2.0 hybrid bond" names the die-to-die bond between the Klangkerne base die and SoRT (Klangkerne page); "FOveros 2.0" names the photonic interconnect (hub, Killer S1 page). Recorded as written, with no change.
 5. "Intel 14A-E (Lunar Lake / Meteor Lake era)" (IPU page) dates the node to products that shipped years earlier.
 6. "Panther Lake’s 14A node" (Darkmont, Lunar Eclipse): Panther Lake ships on Intel 18A.
 

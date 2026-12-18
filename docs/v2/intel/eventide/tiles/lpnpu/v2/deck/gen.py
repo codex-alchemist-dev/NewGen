@@ -18,13 +18,13 @@ FOOT=lambda t: f'<p class="foot">{t}</p>'
 
 # 1 cover
 sec('cover','dark',f'''<p class="eyebrow r1">Eventide V2 · LPNPU · Intel 06E · per-tile report · proposed</p>
-<h1 class="r2" style="max-width:1500px;">The intelligence layer that never sleeps, now almost free to keep awake.</h1>
+<h1 class="r2" style="max-width:1500px;">LPNPU V2: an always-on watch at 1.7 µW, full 88 TOPS in 1 µs.</h1>
 <div class="row r3" style="margin-top:72px;gap:72px;">
 <div class="col" style="gap:6px;"><p class="mid blue">1.7<span class="unit"> µW</span></p><p class="body-d">always-on watch (3.9 µW hot)</p></div>
 <div class="col" style="gap:6px;"><p class="mid">~1<span class="unit"> µs</span></p><p class="body-d">sleep to all 88 TOPS</p></div>
 <div class="col" style="gap:6px;"><p class="mid amb">76<span class="unit">%</span></p><p class="body-d">30 fps work called 2 ms ahead</p></div>
 </div>
-{FOOT("Dec 18 2026 · every V2 item is proposed until Francis decides · docs: tiles/lpnpu/v2/REPORT.md")}''',
+{FOOT("Dec 18 2026 · docs: tiles/lpnpu/v2/REPORT.md")}''',
 'Per-tile LPNPU V2. Replaces the rejected combined NPU pitch; that work was used as material only.')
 
 # 2 identity
@@ -212,7 +212,7 @@ sec('carried','dark',f'''{head("Carried from the rejected pitch","Material, re-c
 # 18 conflicts
 cf=[("06E SRAM rails (Francis)","Sentinel 64 KB fine at 0.2 V; quote 0.2 V mode as 31 TOPS, no TOPS/W yet"),("Wake-on-voice on LPNPU and GNA pages","Two-stage: GNA detects, Sentinel verifies; noise suppression to GNA"),("“Never powers down” vs “even when the LPNPU does”","Sentinel never sleeps; Neuron Cores power down"),("Killer S1 “<10 mW continuously”","Compute is µW; the mW are the radio’s"),("Core i500: “No NPU” vs SKU “LPNPU-powered”","No assumption made; Francis’s call"),("Atom, Atom Ultra: no HNPU, Kache or ZAM (LPDDR6X)","No role 4; assistant reads LPDDR6X")]
 tr=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in cf)
-sec('conflicts','light',f'''{head("V1 conflicts and the defaults taken","Each default is proposed and none blocks work.")}
+sec('conflicts','light',f'''{head("V1 conflicts and the defaults taken","Six V1 conflicts, six proposed defaults.")}
 <div class="r3" style="margin-top:40px;"><table><tr><th>Conflict</th><th>Default (proposed)</th></tr>{tr}</table></div>''','HNPU "~0.3–0.5 W continuous" = level-1 escalation load; IPU scene AI stays LPNPU work.')
 
 # 19 come true
@@ -224,8 +224,8 @@ sec('come-true','dark',f'''{head("What has to come true","Six conditions. N2 car
 # 20 francis (amber)
 qs=["Wake-on-voice: GNA detects → LPNPU verifies → Darkmont? [yes]","Role 4, drafting for the HNPU? [yes, HWTD-optional]","Role 5, always-on assistant? [yes, HWTD-optional]","If role 5: 1B INT4 or 2B ternary? [2B ternary]","SONAR onlooker alert? [yes, off by default]","44 × 2-TOPS Neuron Cores? [yes]","Sentinel never sleeps, Neuron Cores power down? [yes]","Core i500: LPNPU or not? [no assumption]"]
 li=''.join(f'<li>{q}</li>' for q in qs)
-sec('francis','amber',f'''<p class="eyebrow r1">For Francis · none blocks work</p>
-<h2 class="r2">Eight questions, each with a default.</h2>
+sec('francis','amber',f'''<p class="eyebrow r1">For Francis</p>
+<h2 class="r2">Eight decisions, with a proposed default for each.</h2>
 <ol class="r3" style="margin-top:44px;font-size:36px;line-height:1.6;">{li}</ol>''','Defaults in brackets, all proposed.')
 
 # 21 sources

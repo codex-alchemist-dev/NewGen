@@ -7,6 +7,36 @@ Simulation: [ROUND-6.md](ROUND-6.md) (ns-3.44, real 5.48 ms PPDUs, 8 busy neighb
 Figure key: SIM = ns-3 result, reproducible from `../round6_ns3_longppdu.py` or `sim7/round7_full_system.py`. CALC = derived here, inputs stated. EST = engineering estimate. Sources are linked where they were read.
 
 Family pages win over the generated SKU pages wherever they disagree (Francis, Dec 18).
+Name: **Killer S1**, settled by Francis on Dec 18. The tile is OPPO × Intel, as BionzXR is Sony × Intel: the newest chip in OPPO's signal-chip line with Intel Killer features, quad-band MLO, the latest Bluetooth and 5G or newer cellular.
+
+---
+
+## 0. OPPO S1 × Intel Killer: lineage and audit (added Dec 18)
+
+### OPPO's side of the tile
+The S1 continues OPPO's own connectivity silicon (details and sources in [V1-FRAMING.md](V1-FRAMING.md#oppo-s1-lineage-real-oppo-chips-researched-dec-18-2026)): **SignalBoost X1** (Reno13 and Find X8, Nov 2024: one-bar gaming, +25% Wi-Fi transmit power, 115 m, AI LinkBoost), the **Shanhai communication enhancement chip** (Find X9, Oct 2025: six antenna sensing units, antenna-level signal sensing, −58% attenuation, weak-signal Wi-Fi gaming latency −35%), and **MariSilicon Y** (Dec 2022: Bluetooth audio SoC, N6RF, 12 Mb/s URLC, 24-bit/192 kHz). Intel's side is Killer: Prioritization Engine, Intelligence Engine, DoubleShot Pro. No OPPO product published as "S1" was found; the S1 is the next chip of OPPO's line, built with Intel.
+
+### Audit of K1–K11 against the OPPO side
+| Item | Killer side | OPPO side | Flag |
+|---|---|---|---|
+| K1 Freshest-Slot | Gaming packet content | V1 "Cloud Game Signal Algorithm", "1-bar gameplay" | **Ignored OPPO's weak-signal case.** Rounds 6–7 ran every device at 5 m and EHT-MCS 9; one-bar coverage was never simulated. |
+| K2 Lane Sense | Medium clock for HWTD | V1 "AI LinkBoost" predicts congestion 200 ms ahead | **Built without crediting or extending AI LinkBoost.** Lane Sense is the µs-scale layer under it. |
+| K3 Quad-link duplication | Killer MLO | V1 "Dynamic Signal Source Changer" (antenna and band choice) | **Antenna choice ignored.** Duplication picks links, never antennas. |
+| K4 Router asks | Killer | none | Killer only; fine. |
+| K5 Twin Path | Killer steering | OPPO cellular signal work (X1, Shanhai chip) | **Cellular link treated as a generic 5G modem.** No OPPO weak-signal or antenna work on the cellular side; no 5G-Advanced or 6G path. |
+| K6 L4S lane | Killer queues | Extends "Cloud Game Signal Algorithm" | Credited; fine. |
+| K7 SONAR | Intel SONAR | Shanhai chip's antenna-level sensing | **Missed**: per-antenna sensing units could feed SONAR and antenna choice. |
+| K8 Proximity Key | Bluetooth Channel Sounding | none | Fine, but on Core 6.3 now. |
+| K9 2 kHz controller link | Killer gaming | MariSilicon Y low-latency Bluetooth | **MariSilicon Y ignored**: OPPO's own Bluetooth silicon is the obvious base for the S1's Bluetooth side. |
+| K10 Idle | Eventide HWTD | none | Fine. |
+| K11 Link cores | Eventide cores | none | Fine. |
+| (decided) T1 Doherty + DPD | — | V1 "+25% TX Power Boost", "115 meters" | **Not credited**: T1 is the V2 form of OPPO's transmit-power line, and the report never said so. |
+
+### New OPPO-side items (PROPOSED)
+- **K12. Signal Source Changer 2, antenna-level.** Every Wi-Fi chain (8 on a two-chip part) and every cellular antenna gets a sensing unit (coupler and power detector), the laptop form of the Find X9's six antenna sensing units. The S1 sees a hand on the palm rest, a lap, a metal desk or the lid angle detuning an antenna, and re-picks the antenna subset per PPDU from the Block Ack and sounding feedback it already receives. Feeds K7 SONAR as extra sensing channels. Figures still to model (EST only so far).
+- **K13. One-bar gaming.** The OPPO X1 promise ("just one bar") on the laptop: Freshest-Slot and Lane Sense at the cell edge, with T1's Doherty + DPD transmit power and K12's antenna pick. Next ns-3 round: rerun rounds 6–7 with the laptop at the coverage edge (low MCS, long PPDUs from neighbours) to measure input age and loss there.
+- **K14. Cellular: 5G-Advanced now, 6G-ready front end.** V1 already promises firmware updates "for new 5G standards (e.g., 5G Advanced)". V2 adds an RF front end that also covers the new spectrum "around 7 GHz" that 6G is being specified for; 3GPP's first 6G release targets functional freezes in late 2028 and its final ASN.1 freeze in March 2029, with device bandwidth up to 400 MHz downlink and 200 MHz uplink ([Qualcomm, Jun 2026](https://www.qualcomm.com/news/onq/2026/06/6g-standardization-release-21-milestones)). The S1's Wi-Fi front end already spans 5.15–7.125 GHz, next to that range. Shanhai-style antenna sensing applies to the cellular antennas too.
+- **K15. OPPO Bluetooth audio on the S1.** The S1's Bluetooth side builds on MariSilicon Y: a 12 Mb/s-class OPPO link for lossless 24-bit/192 kHz gaming-headset audio beside the K9 2 kHz controller link, on Bluetooth Core 6.3 (6 May 2026), the latest release.
 
 ---
 
@@ -76,7 +106,7 @@ The Killer asks for these when the access point offers them, and never lowers it
 
 ### K8. Proximity Key over Bluetooth Channel Sounding
 - **What it is.** The S1 ranges to the owner's phone or watch with Bluetooth Channel Sounding: lock on walk-away, unlock on approach when SONAR also sees a person. Complements V1's anti-theft.
-- **Figures.** Phase-based ranging with a round-trip-time cross-check against relay attacks; early implementations reach ±20 cm; up to 150 m at maximum power ([Bluetooth SIG, Channel Sounding](https://www.bluetooth.com/learn-about-bluetooth/feature-enhancements/channel-sounding/)). Core 6.3 (May 5 2026) adds inline phase-correction transfer and per-PHY RTT accuracy ([RF Wireless World](https://www.rfwireless-world.com/terminology/bluetooth-6-3-new-features)).
+- **Figures.** Phase-based ranging with a round-trip-time cross-check against relay attacks; early implementations reach ±20 cm; up to 150 m at maximum power ([Bluetooth SIG, Channel Sounding](https://www.bluetooth.com/learn-about-bluetooth/feature-enhancements/channel-sounding/)). Core 6.3 (6 May 2026) adds inline phase-correction transfer and per-PHY RTT accuracy ([RF Wireless World](https://www.rfwireless-world.com/terminology/bluetooth-6-3-new-features)).
 - **Must come true.** A paired phone or watch with Channel Sounding (Bluetooth 6.0 or later).
 
 ### K9. 2 kHz controller link
@@ -100,10 +130,9 @@ The Killer asks for these when the access point offers them, and never lowers it
 6. Carrier aggregation within one operator.
 
 ## 4. For Francis (questions; work does not wait on them)
-1. Name: S1 (tile page, hub section, Wi-Fi lines) or X1 (hub card, SKU chip rows)? V1 also names OPPO's real Reno13 chip "X1".
-2. Accept the 8-chain, 4-stream reading of "8×8 MIMO"?
-3. Gaming metric: report input age at the access point (K1) alongside hop delay?
-4. Does Core i500 get SONAR, given its family page has no LPNPU?
-5. Twin Path: worth the cellular data and the 0.3–0.6 W while ranked?
-6. V1 dates and wording to correct in V2 copy: Bluetooth 6.2 "approved 2024" (released November 2025), LC3 and "Adaptive Channel Map" as new in 6.2, LPNPU page "WiFi 6 / 6E", "AT&T + T-Mobile" carrier aggregation.
-7. Gaming hop figure: which router does it assume? Measured hop p99 (ROUND-7): restricted TWT 0.08 ms, Wi-Fi 8 preemption every 0.5 ms 0.86 ms, no router feature 13.6 ms. Default meanwhile: state all three with the router named.
+1. Accept the 8-chain, 4-stream reading of "8×8 MIMO"?
+2. Gaming metric: report input age at the access point (K1) alongside hop delay?
+3. Does Core i500 get SONAR, given its family page has no LPNPU?
+4. Twin Path: worth the cellular data and the 0.3–0.6 W while ranked?
+5. V1 dates and wording to correct in V2 copy: Bluetooth 6.2 "approved 2024" (released November 2025), LC3 and "Adaptive Channel Map" as new in 6.2, LPNPU page "WiFi 6 / 6E", "AT&T + T-Mobile" carrier aggregation.
+6. Gaming hop figure: which router does it assume? Measured hop p99 (ROUND-7): restricted TWT 0.08 ms, Wi-Fi 8 preemption every 0.5 ms 0.86 ms, no router feature 13.6 ms. Default meanwhile: state all three with the router named.

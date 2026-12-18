@@ -67,7 +67,7 @@ V2 keeps "201 Megapixels. Zero Compromise.", the eight-stage RAW pipeline and So
 | **Total per row** | **1.3 ms** | **1.8 ms average, 2.2 ms worst** |
 | + half the exposure at 1/1,000 s | 1.8 ms | 2.3 ms |
 
-Every case clears 5 ms. A global-shutter sensor is 6.0 ms average and 10.5 ms worst, so the sub-5 ms figure needs rolling readout. Against the 60 ms TI AM62A anchor, that is 33× lower.
+Every case clears 5 ms. **The sub-5 ms claim depends on a rolling-shutter stacked sensor read out row by row.** A global-shutter sensor is 6.0 ms average and 10.5 ms worst, because each row waits for its turn in the 8.33 ms readout. Against the 60 ms TI AM62A anchor, that is 33× lower.
 
 **AV2 source.** Lei, Vibhoothi, Hoang, Du, Khsib, "Video Quality Evaluation Methodology and Result of AV2 Compression Performance", arXiv 2605.15800 (May 15, 2026). AV2 v13.0 vs AV1, random access: −29.81% PSNR-YUV and −33.79% VMAF BD-rate. Read this round from the abstract.
 
@@ -95,13 +95,13 @@ At 90 Hz it is 3.78 ms. Against Apple R1's 12 ms, that is 3.5× lower. Exposure 
 | ID | Technology | Figures | Status |
 |---|---|---|---|
 | IP-1 | Identical ISP lanes by SKU tier | 0.6 Gpx/s; 32–48 MP 1 lane, 64–96 MP 2, 128–160 MP 3, 201 MP 4 | Default (proposed) |
-| IP-2 | Scene-AI cadence | Every second frame at 30 fps (66.7 ms, about 60% busy); two contexts optional | Default: every second frame (no area) |
+| IP-2 | Scene-AI cadence | Every second frame at 30 fps (66.7 ms, about 60% busy); two contexts optional | Default (proposed): every second frame (no area) |
 | IP-3 | TB5 PCIe raw ingest | 19.9 fps at 201 MP; USB stays as fallback | Default (proposed) |
 | IP-4 | Preview lane | ≤40 ms at 4K60, now 1.3–1.8 ms per row with row streaming | Default (proposed) |
 | IP-5 | Stripe-based memory | 27 MB, 3.2 mm² | Default (proposed) |
 | IP-6 | One encoder (BionzXR) | IPU stage 8 hands off | Default (proposed) |
 | IP-7 | Models in ZAM under TME-MK | Annual updates from a replaceable store | Default (proposed) |
-| IP-8 | Fibre-dock raw ingest | 96.5 Gbps on one 200 G wavelength; dock comb (option A); camera Tx 0.23 W; warm re-lock 1 ms; warm standby 0.67 W + TEC | Default: option A, HWTD keeps the comb dark until a camera links |
+| IP-8 | Fibre-dock raw ingest | 96.5 Gbps on one 200 G wavelength; dock comb (option A); camera Tx 0.23 W; warm re-lock 1 ms; warm standby 0.67 W + TEC | Default (proposed): option A, HWTD keeps the comb dark until a camera links |
 | IP-10 | ISP stage budget | 20 / 60 / 150 / 150 / 50 / LPNPU / 70 / 100 pJ/px = 600 | Default (proposed) |
 | IP-11 | AI RAW denoise on the LPNPU | 32 pJ/px; 0.75 ms per 33 MP frame | Addition |
 | IP-12 | HDR merge | 18 stops; 3-exposure 24 MP 30 fps on 4 lanes; 0.25 s per 201 MP bracket | Addition |

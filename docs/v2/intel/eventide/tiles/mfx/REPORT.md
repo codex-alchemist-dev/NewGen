@@ -60,7 +60,7 @@ HWTD gates every feature, using lane stall counters (MX-5).
 | ID | Technology | Figures | Status |
 |---|---|---|---|
 | MX-1 | nJ/px per codec on the page | Table above | Default (proposed) |
-| MX-2 | AV2 at AV1's energy per pixel | Needs −16.7%; wide-slow lanes only (10 × 0.4 Gpx/s, V × 0.913, +25% lane area) | Default: option A, keep 1.2 W + HWTD DVFS (coordinator); 1.0 W as option B |
+| MX-2 | AV2 at AV1's energy per pixel | Needs −16.7%; wide-slow lanes only (10 × 0.4 Gpx/s, V × 0.913, +25% lane area) | Default (proposed): option A, keep 1.2 W + HWTD DVFS (coordinator); 1.0 W as option B |
 | MX-3 | Concurrent-stream budget | 4 × 1080p60 + 1 × 4K60 HEVC = 1.0 Gpx/s, 0.40 W | Default (proposed) |
 | MX-4 | Eight identical lanes | 0.5 Gpx/s each | Default (proposed) |
 | MX-5 | Lane stall counters to HWTD | Counter logic only | Default (proposed) |

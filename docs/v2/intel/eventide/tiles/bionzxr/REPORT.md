@@ -73,7 +73,7 @@ HWTD gates every feature, and True Tile Power-Cut is the V1 baseline.
 | BX-7 | AV2 quality preset within 10% of AVM | −22.8% / −27.2% vs AV1; within 5% gives −26.3% / −30.5% | 10% is a design figure. Hardware AV1 sits within about ±5% of real-time software presets (arXiv 2511.18686) |
 | BX-8 | Preset ladder | Quality preset to 8K60, Speed preset to 8K240, Call preset | Default (proposed) |
 | BX-9 | VRV2 over VRV1 | ≈22.8% fewer bits | Low-delay gain to measure |
-| B1 | Call core on the 06E Vmin Ladder | 0.25 V: 0.71 nJ/px; 0.20 V: 0.45 nJ/px; clock 0.30 / 0.16 Gpx/s, against 62 Mpx/s needed | Default 0.25 V (proposed) |
+| B1 | Call core on the 06E Vmin Ladder | 0.25 V: 0.71 nJ/px; 0.20 V: 0.45 nJ/px; clock 0.30 / 0.16 Gpx/s, against 62 Mpx/s needed | Default (proposed): 0.25 V |
 | B2 | Call preset (one reference, low delay, narrow search) | −30% encode energy (assumption) | To measure |
 | C4 | ROI encode from the LPNPU person mask | Face and shoulders 25% at full cost, background 20%: factor 0.40 | To measure |
 | XP-2 | VRV2 Transport profile (intra, 64-row bands, DSC class) | 20 pJ/px; 3.54 Gpx/s headset link = 71 mW + 71 mW link, against 8.1 W for a full encode | New; keeps the V1 "Codec Transport" line affordable |

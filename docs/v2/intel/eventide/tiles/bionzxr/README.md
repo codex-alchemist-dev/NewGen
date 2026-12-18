@@ -8,7 +8,7 @@ Source page: `Intel/Eventide/Tile/BionzXR/index.html` (V1). Hub and family pages
 
 Read in full: `Tile/BionzXR`. Read in context: hub (`Intel/Eventide/index.html`, "Media & Codec Tiles" and "Tile Mosaic"), `Family/CoreUltra500`, `Family/CoreXeon500`, `Family/Core500`, `Family/CoreI500`, `Family/Atom500`, `Family/AtomUltra500`, `SKU/*` (media blocks in all 107 SKU pages), `Tile/MFX`, `Tile/IPU`, `Tile/Display`, `Tile/IO`, `Sony/CRT-VR`.
 
-Headline and identity (keep these words on any future page):
+Headline and identity (V1 wording, for reference only; V2 headlines are set by Francis):
 - "Camera-Grade. Codec-Complete."
 - "The first camera-grade transcoder in a consumer mobile APU, co-engineered between Intel QuickSync and Sony's BionzXR team."
 - Hub: "The world's first camera-grade media engine integrated in a consumer mobile processor."

@@ -1,4 +1,4 @@
-# SoRT V2 · Summary for review (rounds 1–6, Dec 17 2026)
+# SoRT V2 · Summary for review (rounds 1–7, Dec 17 2026)
 
 Status: **every item here is Proposed.** Nothing is kept until Francis decides.
 - R4 (S5 treelet cache + S4 sound cores + ray sorting) and the Atom 1 MB node store are **favoured by Francis** (card, Dec 17: "Go to ~85×"). Both are still proposed.
@@ -24,6 +24,8 @@ SoRT's V1 purpose is unchanged: a dedicated sound-ray-tracing die on Intel 04A, 
 | Block | 2.67 ms (128 samples at 48 kHz), never late | Kept as default. S8 adds an opt-in 64-sample mode (1.33 ms) through listener.h | round-1 S8 |
 | Power | "412 mW Peak combined power" (fits one cluster); "1.8 mW Idle leakage" | Joint table with Klangkerne: SoRT die peak 346 mW (TE 210 + DU/BDU/IRA 136). C 412 / A-P-I-U 758 / X 1,450 mW | round-2 §5 |
 | Phone power example | — | V1's Atom ray budget costs ~5 mW of traversal at V2 Atom efficiency (estimate) | round-3 |
+| Moving geometry | "Runtime refit covers transforms and visibility; it does not re-decimate." Destruction is stale "until the next bake" | Movers cost 14–17% of gain (doors 118×, 1,024 walkers 105–108×). With doors as portal toggles (R1), rooms are back to ~141×. Leaf refit ≤0.56 ms per block on SBP, top-tree rebuild every ~0.25 s | round-7 §1–2, §4 |
+| Destruction accuracy | stale proxy: −39 dB in the next room (measured) | portal toggles + T8 debris volume: within 0.1 dB, next block (R2) | round-7 §3–4 |
 | Late reverb | Klangkerne FDN, parametric | S7: geometric per-band decay per listener and zone, handed to the FDN | round-1 S7, round-4 §4 |
 
 ## 2. Proposals, one line each
@@ -48,6 +50,10 @@ SoRT's V1 purpose is unchanged: a dedicated sound-ray-tracing die on Intel 04A, 
 | T8 | Foliage as scattering volumes | canopies baked as Beer–Lambert media. Forest goes from 80× to 121× (Atom 11× to 32×). Accuracy within forest-to-forest spread | round-5 §2, round-6 §1 |
 | K4 | Changed-tap flag | SoRT flags which IR tap range changed, so Klangkerne re-transforms only that | open-questions |
 | K8 | Room Fit candidates | SoRT traces candidate rooms only when no AcoustX title holds it | open-questions |
+| R1 | Doors as portal toggles | door = static portal quad, τ = angle/90° written per block; within ~1 dB of real door geometry, no refits | round-7 §4 |
+| R2 | Destruction as portal toggles | pre-cut breakable walls, τ 0 → 1 when broken, T8 debris volume; answers V1 Design Debt 02 | round-7 §4 |
+| R3 | Motion quantum | refit a mover only after it moves 1 cm; 3× fewer refits, no gain change | round-7 §4 |
+| R4 | Scoped dirty flag | IR Assembler flushes only taps from paths that hit a mover (2.5–29%), not the whole 8-block history | round-7 §4 |
 | — | Horizon Tail hardware (with Sonoral) | portal = reserved Material LUT entry + 64-bit zone mask; ~17 pJ per ended path | round-6 §2 |
 
 Parked as shifting the tile's point: S11 (wave solver), S12 (room capture; superseded by Klangkerne Room Fit), S13 (radio ray tracing).

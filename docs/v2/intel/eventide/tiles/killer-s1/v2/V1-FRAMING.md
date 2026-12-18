@@ -26,6 +26,20 @@ Sources: `Intel/Eventide/Tile/KillerS1/index.html` (tile page), `Intel/Eventide/
 - "Cloud Game Signal Algorithm: Specialized latency prediction and bandwidth allocation for cloud gaming (GeForce NOW, PlayStation Plus Premium) — maintains 1-bar gameplay without stuttering."
 - "The S1 re-engineers these OPPO innovations for Intel's 14A-E Eventide APU package, embedding the same RF engineering discipline into the modem and antenna co-design."
 
+## OPPO S1 lineage (real OPPO chips, researched Dec 18 2026)
+V1 frames the tile as "Intel × OPPO" with the badge "BBK Electronics", and its OPPO section rests on OPPO's own connectivity silicon. The real line it builds on:
+
+| Year | OPPO chip | Shipped in | What it does (as published) |
+|---|---|---|---|
+| Dec 2021 | MariSilicon X | Find X5 Pro | OPPO's first self-developed chip: imaging NPU ([TechCrunch](https://techcrunch.com/2021/12/14/oppos-first-self-developed-chip-is-all-about-imaging-performance/)) |
+| Dec 2022 | MariSilicon Y | (announced at INNO DAY 2022) | Bluetooth audio SoC on TSMC N6RF; 12 Mb/s with OPPO's URLC codec; 24-bit/192 kHz audio; on-chip NPU ([Notebookcheck](https://www.notebookcheck.net/OPPO-MariSilicon-Y-unveiled-as-a-first-gen-audio-SoC-backed-to-transcend-current-Bluetooth-features-and-functions.674555.0.html)) |
+| Nov 2024 | **SignalBoost X1** | Reno13 series, Find X8 | Self-developed connectivity chip: "smooth performance even in low-signal environments", play with "just one bar"; +25% Wi-Fi transmit power, coverage up to 115 m, with AI LinkBoost and Wi-Fi positioning ([Gizmochina](https://www.gizmochina.com/2024/11/21/oppo-reno-13-series-equip-custom-networking-chip-x1-reportedly-can-play-smoothly-with-one-bar-of-signal/); [VARINDIA](https://varindia.com/news/Power-Meets-Play:-OPPO-Reno13%E2%80%99s-Dual-Chip-Advantage)) |
+| Oct 2025 | **Shanhai communication enhancement chip** (山海通信增强芯片) | Find X9 series | Connects six antenna sensing units for "antenna-level" signal sensing (claimed first); −58% signal attenuation; Wi-Fi gaming in weak signal: directional signal up to +200%, average latency −35%; Bluetooth to 400 m; paired with the "Shanhai signal map" AI network selection, +42.3% accuracy ([NetEase, OPPO launch coverage](https://www.163.com/dy/article/KAS5R89G051191D6.html)) |
+
+The Find X9 itself: Wi-Fi 7 with 320 MHz at 6 GHz, 2×2 MIMO, Bluetooth 6.0, 5G NR ([OPPO Find X9 specs](https://www.oppo.com/en/smartphones/series-find/find-x9/specs/)). Search found no OPPO product published as "S1"; in Eventide the S1 is the next chip of this line, built with Intel for a laptop package.
+
+What the OPPO line contributes to the tile, by V1's own wording: hardware signal strength in weak coverage ("1-bar gameplay"), antenna and band source selection ("Dynamic Signal Source Changer"), transmit power ("+25% TX Power Boost", "115 meters"), predictive band and channel switching ("AI LinkBoost"), and cloud-game signal handling. The latest Bluetooth (Core 6.3, released 6 May 2026, [Bluetooth SIG](https://www.bluetooth.com/de/blog/just-released-bluetooth-core-6-3/)) and the cellular modem ("5G Sub-6 and mmWave", "firmware updates for new 5G standards (e.g., 5G Advanced)") sit on the same tile.
+
 ## Wi-Fi 7 and MLO
 - "WiFi 7's marquee feature — Multi-Link Operation (MLO) — allows a single device to simultaneously use multiple frequency bands and channels without losing connection. This is the foundation of Killer SignalBoost S1's performance"
 - "Low-Latency Gaming Band: One band (e.g., 5 GHz or 6 GHz, less congested) dedicated to UDP gaming traffic. Single-path, minimal hops, ~8ms latency. Killer Engine steers gaming packets here exclusively."
@@ -85,7 +99,7 @@ Sources: `Intel/Eventide/Tile/KillerS1/index.html` (tile page), `Intel/Eventide/
 - SKU pages: 81 read "1× X1 chip (4 bands)", 18 read "2× X1 chips (8 bands total)"; Wi-Fi line "Intel® Killer™ Wi-Fi 7 (802.11be)". Every family lists Wake on Wi-Fi (SONAR); Core i500 has no LP Island and no LPNPU (SKU pages).
 
 ## Conflicts inside V1 (for Francis's list, not resolved here)
-1. S1 vs X1: tile, hub section and Wi-Fi lines say S1; hub card and SKU chip rows say X1. The tile page names OPPO's real Reno13 chip "X1 SignalBoost", so "S1" reads as the Eventide re-engineering of it.
+1. ~~S1 vs X1~~ **Settled by Francis, Dec 18: the name is Killer S1.** It is OPPO × Intel, as BionzXR is Sony × Intel: the newest chip in OPPO's signal-chip line, with Intel Killer features. The "X1" on the hub card and SKU chip rows is not the tile's name.
 2. "Full 8×8 MIMO" vs 11.5 Gbps: at 2.88 Gbps per 320 MHz 4K-QAM stream, 11.5 Gbps is 4 streams.
 3. SONAR "runs on the LPNPU", but Core i500 has no LPNPU while its SKU pages list SONAR.
 4. "Bluetooth Core 6.2 (approved 2024)": the SIG released 6.2 in November 2025; 6.3 followed on May 5 2026.

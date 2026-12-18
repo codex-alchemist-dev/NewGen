@@ -105,7 +105,7 @@ The combined thread proposed cutting the slot to 2.6 mm². This report uses the 
 
 ## 8. What has to come true
 
-1. 14A-E offers embedded STT-MRAM at about twice 22FFL density (~20 Mb/mm²). At 22FFL density the captions store alone is 9.3 mm² and T7 would not fit the slot.
+1. Francis gives the go-ahead to add MRAM to locked 14A-E, and 14A-E offers embedded STT-MRAM at about twice 22FFL density (~20 Mb/mm²). At 22FFL density the captions store alone is 9.3 mm² and T7 would not fit the slot.
 2. An analog detector on 14A-E reaches about 5 µW with a false-wake rate low enough that the ADC stays off in a quiet room.
 3. Charge-domain CIM holds ~44 TOPS/W INT8 on 14A-E with temperature calibration triggered by HWTD.
 4. A 34M streaming model reads well at INT4 and holds its accuracy when its weights stream four frames at a time.
@@ -115,7 +115,7 @@ The combined thread proposed cutting the slot to 2.6 mm². This report uses the 
 ## 9. Questions for Francis (none blocks work; defaults taken)
 
 1. Live captions on GNA (T7), using the existing 8.7 mm² slot. Default: yes.
-2. MRAM weights on a 14A-E tile (T2), a new memory type on the node roster. Default: yes.
+2. MRAM weights on a 14A-E tile (T2), a new memory type on the node roster. **14A-E is locked, so this needs Francis's explicit go-ahead before T2 and T7 can stand.** Default until then: proposed, not adopted.
 3. GNA owns wake-on-voice and noise suppression; LPNPU gets the event. Default: yes.
 4. Level 0 of the ladder. Default: yes.
 5. Talker Focus uses the camera only when it is already on. Default: yes.

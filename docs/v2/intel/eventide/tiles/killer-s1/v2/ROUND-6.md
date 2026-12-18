@@ -1,5 +1,8 @@
 # Killer S1 V2, round 6: real 5.48 ms PPDUs and client-only levers (ns-3)
 
+> **REJECTED (Francis, Dec 18 2026): every proposal, default and conclusion in this file is rejected for now. Decisions Francis made himself still stand: name Killer S1, Wi-Fi 8 (S1), 6G-ready front end (S5), Doherty + DPD (T1), array-gain uplink (T2), and his Dec 18 dual-tile direction. Material only. See [V1-AUDIT.md](V1-AUDIT.md).**
+
+
 Status: PROPOSED results for the per-tile V2 thread, Dec 18 2026. Challenge from the coordinator: with the Killer alone, round 5 reached p99 2.0 ms against a 1.0 ms target, with neighbours held to 64 KB A-MPDUs. Find client-only levers and rerun with real ~5.5 ms PPDUs.
 
 ## Setup

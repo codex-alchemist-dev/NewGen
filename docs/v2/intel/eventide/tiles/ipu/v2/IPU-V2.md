@@ -90,7 +90,7 @@ All of it stays PROPOSED, with the same figures. Full working: `../README.md`, `
 
 What this changes:
 - **Where the IPU is.** Core i500 is the only family whose page names the IPU tile. Core Ultra and Xeon carry it through the hub's tile list. The Atom pages name a "QuickSync ISP" camera pipeline, not the IPU. The generated SKU pages list "IPU 8.2" on Atom parts, but family pages win. Default (proposed): the IPU V2 figures apply to Core i500, Core Ultra and Xeon. Whether Atom's QuickSync ISP is built from IPU lanes is question 10 for Francis. The phone-tier lines in IP-14 and IP-15 depend on that answer.
-- **IP-7.** Models sit in the family's main memory: ZAM on Core Ultra and Xeon, DDR6 on Core i500. Core i500 also has Kache Kore (Francis's Dec 17 card sets it at 4× V1, 4–12 GB; `caches/kache-kore/SIZES-PROPOSAL.md`), so the hot model and the call reference frames stay in Kache, not DDR6.
+- **IP-7.** Models sit in the family's main memory: ZAM on Core Ultra and Xeon, DDR6 on Core i500. Core i500 also has Kache Kore. `caches/kache-kore/SIZES-PROPOSAL.md` (Francis, Dec 17 card): "Rule: V2 = min(4 × V1, 12 GB) for non-X9 SKUs"; table row "Core i500 | 1–4 GB | 4–12 GB". Plain 4× would give 16 GB on I9 parts, and the 12 GB cap applies there, so the hot model and the call reference frames stay in Kache, not DDR6.
 - **IP-2, IP-11, scene AI.** These run only where the family has an NPU. On Core i500 the IPU runs its classical stages alone: the eight-stage ISP minus stage 6. This is V1's own "No NPU" line, not a V2 cut.
 - **IP-6.** "One encoder" means BionzXR on Core Ultra and Xeon, and MFX QuickSync on Core i500.
 - **IP-8 fibre dock.** A laptop and desktop path (Core i500 / Ultra / Xeon).

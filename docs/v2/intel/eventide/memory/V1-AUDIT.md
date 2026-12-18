@@ -360,4 +360,4 @@ Status key:
 23. **Energy.** V2 proposed 0.158 pJ/bit all-in against V1's FOveros "~0.08 pJ/bit". Francis's 10 fJ/bit link decision stands. The V1 −75%-vs-GDDR7 claim was never reconciled with a V2 figure that Francis approved.
 24. **Name.** V2 proposed "correcting" the hub's "Zettascale". That is Francis's call, not a fix.
 
-Nothing in this file is merged. Every V2 proposal stays REJECTED until Francis rules.
+**Restored (coordinator-approved, Dec 18):** all 24 points are restored in `ZAM-V2-REPORT-2.md` §1A (V1 technologies, with each replacement by a Francis decision named). The V1 self-conflicts (§2) are on Francis's list in §8A, with no recommendation. Every V2 proposal stays REJECTED until Francis rules.

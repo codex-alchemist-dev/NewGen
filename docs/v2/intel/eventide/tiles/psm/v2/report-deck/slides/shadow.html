@@ -1,0 +1,22 @@
+<section id="shadow">
+<p class="eyebrow">Shadow Verify · boot chain</p>
+<h2>All signature checks hide under the flash read</h2>
+<div style="position:relative;width:1664px;height:390px;margin-top:0">
+<p class="lbl mono" style="left:0;top:0;color:#B9C6D8">Flash read · 4 MB at 400 MB/s</p>
+<div class="rise" style="position:absolute;left:0;top:40px;width:1600px;height:56px;background:#2A3A57;border-radius:6px"></div>
+<div class="rise" style="position:absolute;left:0;top:40px;width:12px;height:56px;background:#F2A93B"></div>
+<p class="lbl" style="left:24px;top:52px;color:#F3F0E8">manifests first (3 KB, 7.5 µs), then images</p>
+<p class="lbl mono" style="left:0;top:130px;color:#B9C6D8">PQC engine · 24 manifest checks, LMS + ML-DSA-87</p>
+<div class="rise d1" style="position:absolute;left:16px;top:170px;width:392px;height:56px;background:#3FD0C9;border-radius:6px"></div>
+<p class="lbl" style="left:430px;top:182px">2.45 ms of work</p>
+<p class="lbl mono" style="left:0;top:260px;color:#B9C6D8">Keccak · chunk hashes, streamed with the read</p>
+<div class="rise d2" style="position:absolute;left:16px;top:300px;width:1584px;height:56px;background:repeating-linear-gradient(90deg,#3FD0C9 0 18px,#18243A 18px 28px);border-radius:6px"></div>
+<p class="lbl" style="left:1150px;top:372px;color:#F2A93B">last chunk: 48 ns after its last byte</p>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="card"><p class="big" style="font-size:64px">≈0.05 µs</p><p>added boot time from all signature work</p></div>
+<div class="card"><p class="big" style="font-size:64px">10.9 → 10.6 ms</p><p>power to the LP Island (5.6 ms with Fast-Fetch)</p></div>
+<div class="card"><p class="big" style="font-size:64px">140 µs</p><p>is an ML-DSA-87 <b>sign</b>, 500 MHz, one engine; boot only verifies (≈50 µs)</p></div>
+</div>
+<p class="foot">Scale: 160 px per ms · 24 images EST · ROUND-2.md §1</p>
+</section>

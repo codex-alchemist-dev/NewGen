@@ -30,7 +30,7 @@ Chart: "1.85W PTL QuickSync (Previous Generation)", "1.2W MFX QuickSync LP (Inte
 
 Use cases: "Streaming Playback … → Battery life +15–20%"; "Video Calls … Multiple concurrent streams remain smooth without hogging computational resources. → Thermal headroom for encoding"; "Background Processing … → Stable frame rates, zero stutter".
 
-SKU and family words:
+SKU and family words (SKU pages were generated; where they conflict with a family page, the family page wins, Francis Dec 18):
 - 51 SKUs: "AV2, AV1, H.266, H.265, H.264, VP9 decode · ~35% lower power than BionzXR for sustained playback".
 - 56 SKUs (no BionzXR): "… VP9 decode · the primary media block on this line — decode-focused".
 - 49 SKUs: "LP Island active for everyday light use — MFX/IPU and the LPNPU wake on demand under Thread Director."
@@ -38,14 +38,14 @@ SKU and family words:
 - Atom 500: "QuickSync MFX camera pipeline (2 cores, compact)". Atom Ultra 500: "Single BionzXR core (tiny) + QuickSync MFX".
 - Core i500: "2DKanvas, MFX QuickSync, IPU camera pipeline".
 
-**Memory per family (V1, checked on the SKU pages; this sets where MFX references live):**
+**Memory per family (V1 family pages; Kache presence from the Kache Kore V2 decision; this sets where MFX references live):**
 
 | Family | Primary memory | Kache Kore | Source line |
 |---|---|---|---|
-| Atom 500, Atom Ultra 500 | LPDDR6X on-package | **None** | "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line" |
-| Core 500 | ZAM | Yes (0.5 GB on C3-534H) | "Intel® Z-Angle Memory (ZAM)" |
-| Core i500 | DDR6 / LPDDR6X off-package, **no ZAM** | Yes ("1 GB shared LLC in front of DDR6") | "no ZAM on this line" |
-| Core Ultra 500, Core Xeon 500 | ZAM | Yes (3–4 GB) | SKU memory rows |
+| Atom 500, Atom Ultra 500 | LPDDR6X | **None** | Family: "No Compute Tile, no Elementalist GPU, no Kache Kore"; "LPDDR6X primary memory — no ZAM, no DDR6" |
+| Core 500 | ZAM | Yes (Kache Kore V2: all non-Atom families) | Family: "Z-Angle Memory (ZAM), on-package, fanless" |
+| Core i500 | **Conventional DDR6**, no ZAM | Yes (Kache Kore V2: all non-Atom families) | Family: "Conventional DDR6 — no Z-Angle Memory" |
+| Core Ultra 500, Core Xeon 500 | ZAM (Ultra: "+ optional DDR6 expansion") | Yes | Family pages |
 
 ## 2. What V2 does to the tile
 
@@ -138,7 +138,7 @@ Basis: lane rate = 0.5 Gpx/s (a V1-design lane on 14A-E at 0.70 V, MX-4) × (Ion
 | 8K120 AV1 peak | 1.0 W | **0.41 W**; 0.20 W with M2 |
 | Typical power | "0.8–1.2W (streaming)" | 8K streaming 0.10–0.50 W; 4K streaming 5–23 mW |
 | vs PTL QuickSync, V1's chart point (1.2 W) | −35% (1.85 → 1.2 W) | **0.50 W, −73%** (the AV2 8K120 row, 0.45 V) |
-| vs BionzXR decode (V1 1.15 W) | "parity" (page) / "~35% lower" (SKU) | **−57%** at the same row: the SKU line now holds |
+| vs BionzXR decode (V1 1.15 W) | "parity" (page) | **−57%** at the same row |
 | Call gallery 7 × 7 | — | 6.9 mW |
 | References | — | Kache families: Kache, compressed (5.8 mW at 4K60). Atom: on-tile at 1080p (0 mW) |
 | Panel | — | Skip-map damage hints; grain at scanout |
@@ -168,7 +168,7 @@ Video gains a sixth of its runtime. Calls barely move, because decode was alread
 | 5 | "Battery life +15–20%" has no method | MX-6 line, plus section 6 hours |
 | 6 | "Up to 35%" vs Intel's own 14A-vs-18A 35% | Kept apart by wording; V2 adds the −73% figure |
 | 7 | AV2 costs 20% more per pixel than AV1 | Stated as a trade (MX-10) |
-| 8 | SKU "~35% lower power than BionzXR" vs page "parity" | On 06E MFX is −57% at the same row, so the SKU line holds; page "parity" retires |
+| 8 | SKU "~35% lower power than BionzXR" vs page "parity" | The SKU line is generated, so the page and hub basis wins: the 35% is against PTL QuickSync. On 06E MFX is also −57% against V1's BionzXR decode figure, stated as a fact, not as the SKU line |
 | 9 | "Typical Power 0.8–1.2W (streaming)" matches only the 8K rows | Restated as 8K and 4K figures (section 5) |
 | 10 | Spec row "Integration: Lunar Lake, Panther Lake" on an Eventide tile | Read as QuickSync lineage; V2 sheet says "Eventide, every family" (the IPU retired its similar line) |
 | 11 | Atom calls MFX a "camera pipeline (2 cores, compact)" | Kept: 2 MFX cores; "camera" read as V1's "background capture review" |

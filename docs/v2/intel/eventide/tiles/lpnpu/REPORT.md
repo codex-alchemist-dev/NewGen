@@ -1,5 +1,7 @@
 # LPNPU V2 report (Intel 06E)
 
+Slide deck (all three tiles): https://claude.ai/artifact/YD7mpdg93e5hoz26xcwzj1 (source in ../deck/).
+
 Status: final V2 report, Dec 18 2026. Every V2 item is PROPOSED. Nothing is Kept or locked until Francis decides. Where a question was not a node decision, I took a default and listed it in §7 and §9. Detail is in the round files (§10).
 
 ## 1. Identity (V1, verbatim, kept)

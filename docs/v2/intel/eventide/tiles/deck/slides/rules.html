@@ -1,0 +1,13 @@
+<section id="rules" class="dark">
+<p class="eyebrow r1">Project rules, applied to all three tiles</p>
+<h2 class="r2">HWTD gates everything. Nothing costs performance.</h2>
+<div class="r3" style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;">
+<div class="card"><h3 class="blue">Gating</h3><p class="body-d" style="font-size:26px;">Cores, ports, trees, the Kache pin and the Druid borrow are all set by HWTD. AFFINITY is an input, not a tier.</p></div>
+<div class="card"><h3 class="blue">Sensors</h3><p class="body-d" style="font-size:26px;">Utilisation, memory-bound stalls, temperature, ageing, upset counters and τ per pass go to HWTD.</p></div>
+<div class="card"><h3 class="blue">30-year life</h3><p class="body-d" style="font-size:26px;">Node margin, idle self-healing while cut, ageing monitors. No derating, no spare cores.</p></div>
+<div class="card"><h3 class="amb">Soft errors</h3><p class="body-d" style="font-size:26px;">ECC and scrub on every SRAM, upset counters to HWTD. DICE only in HWTD, regulator and PLL control.</p></div>
+<div class="card"><h3 class="amb">Temperature</h3><p class="body-d" style="font-size:26px;">105 °C self-heating cap held by HWTD. Works from −55 to 125 °C ambient.</p></div>
+<div class="card"><h3 class="amb">Security, zero cost</h3><p class="body-d" style="font-size:26px;">Weights in ZAM under TME-MK, decrypted in-die. SRAM cleared by power-cut. Audio never leaves the package.</p></div>
+</div>
+<aside>Rules from Francis's Dec 16 decisions (reliability, soft errors, temperature, zero-cost security) and the HWTD gating rule.</aside>
+</section>

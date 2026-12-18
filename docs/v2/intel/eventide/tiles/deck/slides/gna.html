@@ -1,0 +1,17 @@
+<section id="gna" class="light">
+<p class="eyebrow r1">GNA 5.0 · Intel 14A-E · "The Engine That Never Sleeps"</p>
+<h2 class="r2" style="width:1600px;">Compute-in-memory puts 2 TOPS inside V1's 45 mW</h2>
+<div class="row r3" style="margin-top:48px;gap:32px;">
+<div class="card" style="flex:1;"><p class="tag">Efficiency</p><p class="mid deep">44<span class="unit"> TOPS/W</span></p><p class="body-l">charge-domain MACs on 14A-E capacitors</p></div>
+<div class="card" style="flex:1;"><p class="tag">Noise suppression</p><p class="mid deep">&lt;5<span class="unit"> ms</span></p><p class="body-l">mic to ear, 2 ms frames</p></div>
+<div class="card" style="flex:1;"><p class="tag">Listening</p><p class="mid deep">0.6–0.8<span class="unit"> mW</span></p><p class="body-l">one mic, wake word (V1: &lt;1 mW)</p></div>
+</div>
+<table class="r4" style="margin-top:40px;">
+<tr><th>Item</th><th>V1</th><th>V2, proposed</th></tr>
+<tr><td>Power</td><td>45 mW max · &lt;1 mW idle</td><td>Kept · 1.5–2 mW with four mics plus noise suppression</td></tr>
+<tr><td>Latency</td><td>not stated</td><td>Wake word &lt;50 ms · speaker ID &lt;200 ms</td></tr>
+<tr><td>Owner of</td><td>wake word, noise (also on LPNPU page)</td><td>GNA owns both · Level 0 of the escalation ladder</td></tr>
+<tr><td>Area</td><td>not stated</td><td>~2.6 mm² (floorplan input of 8.7 mm² was oversized)</td></tr>
+</table>
+<aside>2 MB SRAM holds wake word (300k INT8), noise suppression (1.6M INT4) and commands (4M INT2). Compute-in-memory accuracy is held across -55 to 125 °C by per-macro calibration that HWTD triggers.</aside>
+</section>

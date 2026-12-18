@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18 2026):** every proposal in this file is rejected for now, pending the verbatim V1 audit in `V1-AUDIT.md`. Nothing here is decided.
+
 # HNPU V2 (per-tile) — 2. Research: where real NPUs and inference chips are (Dec 2026)
 
 Status: research notes. These are the "based on" lines behind the technologies in `03-TECHNOLOGIES.md`. Every figure here is from the cited source; my own estimates are marked "estimate" and come from `tools/hnpu_v2_model.py`.

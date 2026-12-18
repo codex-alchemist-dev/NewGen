@@ -1,8 +1,42 @@
+> **REJECTED (Francis, Dec 18 2026):** every proposal in this file is rejected for now, pending the verbatim V1 audit in `V1-AUDIT.md`. Nothing here is decided.
+
 # HNPU V2 (per-tile) — 3. Technologies
 
 Status: **every item is PROPOSED.** Product voice. Figures come from `tools/hnpu_v2_model.py` (output in `tools/model_out.json`). "Carried" means the item came from the earlier combined NPU work (rejected as a pitch, used here as material) and was re-checked in this pass. "New" means first proposed here.
 
 Each item is tagged with the V1 job it serves (see `01-V1-FRAMING.md` §1.7): **LLM**, **Copilot+**, **Gaming** (XeSS 5.0, Xe-MFG 2.0, XeLL Pro+ edge regen), **Background** (diffusion, interpolation, style transfer, transcription, translation), or **All**.
+
+## V1. V1 technologies (written in; V1 stands unless a Francis decision supersedes it)
+
+Quoted sources and page references are in `V1-AUDIT.md` §1. Where a V2 item below conflicts with a row here, this row wins until Francis decides.
+
+| # | V1 technology | V1 wording / figures | Superseded by |
+|---|---|---|---|
+| V1-1 | Intel 04A (CMOS) | "Manufactured on Intel 04A—the same cutting-edge node as the HPiGPU"; hub 04A card: ASSI 2.0 0.4 µm hybrid bond, GaNSi lateral spreading | Hub "0.35V min operating" → 04A V2 Vmin ladder, 0.25 V headline (Francis, Dec 16, `nodes/04A/DECISIONS-LOG.md`) |
+| V1-2 | Tile-Array NPU Architecture | "distributed tile-array"; "Each tile operates as an independent compute island" | — |
+| V1-3 | INT2 matrix multiplication | "4× the effective throughput of INT4 at the same silicon area" | — (V1 table 256/180 conflict is a Francis question) |
+| V1-4 | 32 MB scratchpad SRAM | "unified working memory for tile-to-tile data movement"; "tile-to-tile coherency" | — |
+| V1-5 | 7 precision modes | INT2 256T · INT4 180T · INT8 120T · FP8 96T · BF16 48T · FP16 48T (spec table 64) · FP32 ~12T | — |
+| V1-6 | Frameworks | OpenVINO 5.0, ONNX Runtime, TensorFlow Lite, PyTorch Export | — |
+| V1-7 | Power | ~6–8 W sustained; ~12–14 W turbo; ~35 TOPS/W | — |
+| V1-8 | Copilot+ | "256 TOPS = 6.4× minimum 40 TOPS requirement" | — |
+| V1-9 | HNPU × XeSS 5.0 pipeline | dedicated HNPU path; INT2 quantization pipeline; model ~32–48 MB, "under 64 MB, fitting entirely in tile SRAM for zero-copy execution"; ~0.5–1.2 ms per frame, independent of GPU load | — |
+| V1-10 | XeSS 5.0 APIs and engines | DirectX 12, Vulkan (XeSS 5.0 extensions), OpenXeSS 5.0 API, Unreal Engine 5.5+, OpenVINO custom pipelines; 1440p→4K, 1080p→4K, 720p→1440p; up to 3.5× framerate; "powered by HNPU XMX5" | — |
+| V1-11 | Xe-MFG 2.0 | "AI engine: HNPU + Xe5 XMX5"; 4× with XeSS 5.0; 2–4 frames per render | — |
+| V1-12 | XeFG 3.0 | up to 2× per frame; up to 7× effective fps with XeSS; part of the "Powered by HNPU + Xe5" suite | — |
+| V1-13 | XeLL Pro+ edge regeneration | "HNPU edge-regeneration pass to AI-inpaint the newly revealed screen borders"; "≤ native w/ 4× MFG" | — |
+| V1-14 | HWTD escalation model | Level 1 LPNPU ~0.3–0.5 W; Level 2 HNPU ~6–12 W, "Activated by app demand or thermal headroom"; Level 3 GPU XMX5 "driven by OS scheduling" | — |
+| V1-15 | NPU offload | "Identifies AI and graphics tasks in CPU instruction stream; offloads to HNPU or Arc E1080 without driver round-trip"; <100 ns decisions | — |
+| V1-16 | Tile sleep/wake | "Powers down entire compute tiles in microseconds. Wakes GPU, NPU, BionzXR tiles on-demand — below OS visibility"; wake from LPNPU predictions | — |
+| V1-17 | Unified coherent memory | single coherent address space over ZAM + DDR6; Kache hot / ZAM warm / DDR6 cold; "the HNPU can access the same model weights the CPU prepared without any data movement"; <2 ns coherency | — |
+| V1-18 | AFFINITY modes | Balanced "Shared HNPU + LPNPU"; Performance "Full 256 TOPS"; Unleashed "Full 344 TOPS"; Supersaver → Unleashed; Battery / Adapter / Dock contexts | — |
+| V1-19 | Druid workload split | "Background AI → LPNPU, GPU inference → XMX4E, Batch AI → HNPU, Heavy GPU AI → XMX5" | — |
+| V1-20 | Use cases | LLM 7B–13B "with full context windows"; XeSS; diffusion, frame interpolation, style transfer; transcription and translation | — |
+| V1-21 | Lunar Lake comparison | "+112%" vs 120 TOPS; 3× perf/W (~35 vs ~12 TOPS/W) | — (real-world 48 TOPS conflict is a Francis question) |
+| V1-22 | Sole Intel IP | badge | — |
+| V1-23 | Family configurations | Core 500 "HNPU present in a low-power configuration"; Core Ultra "HNPU up to 256 TOPS"; Xeon "HNPU 256 TOPS"; i500 "HNPU and LPNPU both disabled"; Atom/Atom Ultra no HNPU | — |
+| V1-24 | AMX complement (SKU pages only) | "AMX-INT8 / AMX-BF16 matrix acceleration on UHP/DP cores, complementing HNPU and XMX5" | — |
+| V1-25 | TME-MK (SKU pages, every family) | memory encryption of weights at rest | — |
 
 ## A. The array: "Tile-Array NPU Architecture", scaled as cores
 

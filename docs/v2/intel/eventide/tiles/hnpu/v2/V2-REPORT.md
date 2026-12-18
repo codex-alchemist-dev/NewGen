@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18 2026):** every proposal in this file is rejected for now, pending the verbatim V1 audit in `V1-AUDIT.md`. Nothing here is decided.
+
 # HNPU V2 report (per-tile thread, Intel 04A)
 
 Status: Dec 18 2026. **Every V2 item is PROPOSED.** Nothing is kept or locked until Francis decides. This is the HNPU's own V2, done as a single-tile thread. The earlier combined NPU report (`../REPORT.md`) is a rejected pitch and is used only as material; everything taken from it was re-checked (`02-RESEARCH.md` §2.3).

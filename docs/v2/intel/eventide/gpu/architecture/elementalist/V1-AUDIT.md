@@ -259,6 +259,8 @@ These close every GAP above. They stand as V1 states them unless a Francis decis
 - Derivations go on the number itself, never in a footnote.
 
 ## 4 (section). V1 conflicts found
+All 12 are on Francis's list (open-questions.md), with no recommendation (coordinator, Dec 18).
+
 1. **XMX5 baseline.** The body says "2× the per-clock throughput of XMX4E", but the stat says "2× TOPS/unit vs XMX2 per clock" and the gen-on-gen box says "+340%" vs XMX2.
 2. **XeSS version.** The SKU pages say "XeSS 3 (XMX5-accelerated)". The hub and the Elementalist page say XeSS 5.0.
 3. **XeSS engine.** The hub says XeSS 5.0 is "powered by HNPU XMX5", and the HNPU page runs it on the HNPU. The Elementalist page says XMX5 "generates whole intermediate frames" for XeSS 5.0.
@@ -267,12 +269,12 @@ These close every GAP above. They stand as V1 states them unless a Francis decis
 6. **AI TOPS.** The hub has ~67,830 (×4), ~16,958 per tile. The SKU pages have 67,584 and 16,896.
 7. **Balanced profile.** The hub says "Arc E1080 1 tile; others sleep". The TD page's 15–45 W row says "E1080 tiles dark", and its low-power gaming row says "LPiGPU only (E1080s gated)".
 8. **iGPU vs dGPU.** The Sonoral page says "an Elementalist dGPU"; every other page says iGPU.
-9. **VR output hardware.** The tile catalog says VRV1/VRV2 "output hardware" is on every Elementalist tile. Francis's V2 rule says no scan-out hardware in a GPU. Codec blocks may be allowed where scan-out is not; this needs a ruling.
+9. **VR output hardware.** The tile catalog says VRV1/VRV2 "output hardware" is on every Elementalist tile. Francis's V2 rule says no scan-out hardware in a GPU.
 10. **Xe2 shaders.** "256 in Xe2/Xe4E" is wrong: Xe2 has 128 per core (already in v1-reconcile).
 11. **BVH width.** "industry-standard two" is wrong: Xe2 is 6-wide (already in v1-reconcile).
 12. **FOveros bandwidth.** "3.2 TB/s" bisection vs the hub's "448 Tbps" (already in v1-reconcile).
 
 ## 5 (section). Errors found in the V2 docs
 - **v1-reconcile.md** called SBP "Shader Binary Prefetch". V1's name is "Symbiotic BVH Pipeline". Fixed in this PR.
-- **perf-compare.md** places the Adreno X2-90 on a raster scale. V1 says it is compared "on efficiency/TOPS only". This needs a fix, but it is not done here because perf-compare's status is pending Francis.
-- **headlines.md and the hero line** give one RT figure (~40×). V1 requires raw and effective to be labelled separately. The headline needs a raw/effective split before it reaches a page.
+- **perf-compare.md** places the Adreno X2-90 on a raster scale. V1 says it is compared "on efficiency/TOPS only". Fixed in this PR (coordinator, Dec 18: follow V1): X2-90 cells now show PPW only.
+- **headlines.md and the hero line** give one RT figure (~40×). V1 requires raw and effective to be labelled separately. Fixed in this PR (coordinator, Dec 18: follow V1): headlines.md and the hero support line now give raw ~25× / effective ~40×.

@@ -10,7 +10,7 @@ Francis: "We're at the cusp of Rubin, so compare Elementalist to Rubin and impro
 | Metric | E1080 x4 | Rubin part | Lead |
 |---|---|---|---|
 | Raster | ~30x 5090 typical, ~45x peak | RTX 6090 ~1.33x 5090 | ~22x typical, ~34x peak |
-| Path-traced RT | ~40x 5090 | RTX 6090 ~2x 5090 | ~20x (V1 claimed ~27x over the current flagship) |
+| Path-traced RT (effective; raw ~25x) | ~40x 5090 | RTX 6090 ~2x 5090 | ~20x (V1 claimed ~27x over the current flagship) |
 | Memory bandwidth | ~42 TB/s ZAM pool | 6090 ~2 TB/s; R200 22 TB/s | ~20x / ~1.9x |
 | Memory capacity | 2 TB on-package ZAM (plus optional OEM-fitted external DRAM, up to 2 TB supported on every SKU) | R200 288 GB | ~7x on ZAM alone |
 | FP4 | ~67.8 PF dense / ~135.7 PF sparse | R200 35 PF dense / 50 PF sparse (Tom's Hardware spec table labels the 50 PF figure "with sparsity") | ~1.9x dense, ~2.7x sparse |

@@ -1,3 +1,5 @@
+**REJECTED (Francis, Dec 18 2026): every proposal in this report is rejected. Only Francis's own decision stands: the decode lanes move to Intel 06E. See `../V1-AUDIT.md`.**
+
 # MFX QuickSync Low-Power · V2 (per-tile report)
 
 Status: **PROPOSED throughout**, Dec 18 2026. One item is decided: **the decode lanes move to Intel 06E** (Francis, card, Dec 18). Everything else is proposed. Questions that are not node decisions carry a default, marked "default (proposed)", and sit on Francis's list (section 9). Work never waits on that list.

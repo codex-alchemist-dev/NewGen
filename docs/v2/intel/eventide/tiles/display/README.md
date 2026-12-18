@@ -1012,6 +1012,19 @@ Headline sub-line, APPROVED by Francis as written (Dec 18), accurate to the figu
 
 The tile is not marked locked; Francis locks it.
 
+## 3r. Round 19: hold and drive recomputed on V1's XCD-LED (MEMS shutters; figures only, Francis's picks unchanged)
+
+V1-AUDIT item 1–2: the earlier panel model used an invented IGZO backplane. V1's XCD-LED uses a per-pixel MEMS shutter array with drive circuits on 06E ("consume essentially zero power when shutters are held open"; "Sub-µW idle per shutter cluster"). `figures.py` ROUND 19:
+
+| Figure | IGZO model (old) | V1 MEMS basis (corrected) |
+|---|---|---|
+| Panel hold on a still screen | 53 µW (≤60 °C), 114 µW (85 °C), keep-alive rewrites | about 4 mW (leakage estimate), V1 bound < 8 mW (sub-µW per zone cluster) to < 31 mW (per 64 × 75 block); no keep-alive rewrites |
+| 16K@1200 full-motion drive | 7.96 W raw, 0.63 W typical with routes, 3.0 W cap | 0.18 W (1 pJ per shutter write, 10 fF at 10 V); bracket 0.02–0.80 W; no route needed |
+| Line-time limit | 86.8 ns full-height column, needs split columns | none: 06E drivers address each cluster in parallel (833 µs per cluster per frame) |
+| Wake to first lit line | 40 µs (Hot) | 40 µs if the XCD-LED shutter switches in ≤ 4 µs (250 kHz native); about 0.44 ms if ILCE-0's "MEMSLV switching <0.4 ms" applies (V1 conflict) |
+
+Grayscale reading: V1 does not say how a shutter makes grey. Held analog valves fit "held open … essentially zero power"; binary PWM at 250 kHz would cost about 18 W on a still screen, so it is not V1's intent.
+
 ## 4. Open questions (for coordinator)
 1. C1 width: 15,360 or 16,384? Recommend 15,360 × 9,600 for X9 (matches SKU and panel).
 2. C4 link generation: PCIe 6.0 or 7.0? PCIe 7.0 ×16×3 = 6.14 Tbps, which fits the 16K uncompressed budget at 33% damage.

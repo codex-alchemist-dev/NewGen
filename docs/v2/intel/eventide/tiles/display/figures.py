@@ -696,3 +696,20 @@ print("V2 additions without D32: %.2f mm2 = %.1f%% of the 20.2 mm2 box" % (t18, 
 ka = 15360 * 9600 * 6 * 15e-12  # both layers, random-data upper bound (as round 2-12)
 print("headline sub-line check: tile 0 W ; panel refresh side 40 uW TCON + %.0f uW keep-alive (<=60 C, every 1,000 s) = %.0f uW ; 85 C (every 180 s) %.0f uW ; wake 40 us Hot / 115 us Deep"
       % (ka / 1000 * 1e6, 40 + ka / 1000 * 1e6, 40 + ka / 180 * 1e6))
+
+# ============================================================
+print("\n=== ROUND 19: hold and drive recomputed on V1's real XCD-LED (MEMS shutters, not IGZO) ===")
+# V1 XCD-LED: "MEMS Micro-Shutter Array — 16K Native ... Operates per-pixel"; drive circuits on 06E,
+# "<0.3nA/um gate leakage", "Sub-uW idle per shutter cluster", "consume essentially zero power when shutters are held open".
+# Shutters read as analog light valves holding their level (binary PWM at 250 kHz would cost ~18 W on a static screen).
+NP = 15360 * 9600
+print("shutters (per pixel): %.1f M" % (NP / 1e6))
+print("hold, leakage estimate 0.3 nA/um x 0.1 um x 1 V per shutter: %.1f mW" % (NP * 0.3e-9 * 0.1 * 1 * 1e3))
+for n, lab in [(8192, "cluster = backlight zone (128x64)"), (30720, "cluster = 64x75 block")]:
+    print("hold, V1 bound <1 uW per cluster, %s: < %.1f mW" % (lab, n * 1e-6 * 1e3))
+print("binary PWM at 250 kHz (rejected reading): %.0f W on a static screen at 1 pJ, half toggling" % (NP * 250e3 * 0.5 * 1e-12))
+for C, V in [(5e-15, 5), (10e-15, 10), (20e-15, 15)]:
+    E = C * V * V
+    print("shutter write C %2.0f fF, %2d V: %.3f pJ ; 16K full-motion 1200 Hz drive %.3f W" % (C * 1e15, V, E * 1e12, NP * 1200 * E))
+print("line time: 06E drivers per cluster address shutters in parallel; a 64x75 cluster has 833 us per frame at 1200 Hz (11 us per 64-shutter row)")
+print("switching: 250 kHz native implies <= 4 us; ILCE-0 MEMSLV says <0.4 ms -> wake %.0f us, keypress %.2f ms if 0.4 ms applies" % (40 - 4 + 400, 0.14 - 0.004 + 0.4))

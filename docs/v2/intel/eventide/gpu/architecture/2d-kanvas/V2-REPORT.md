@@ -1,6 +1,6 @@
 # 2D Kanvas Renderer (2DKR) V2: complete report
 
-Status: **complete as a V2 report, Dec 18 2026 (round 20 review included). Every item is Proposed until Francis decides.** Where a question was not a node decision, this report takes the best default and marks it *proposed default* (§8). Questions that need Francis are on the morning list (§9) and don't block anything here.
+Status: **complete as a V2 report, Dec 18 2026 (round 20 and round 21 reviews included). Every item is Proposed until Francis decides.** Where a question was not a node decision, this report takes the best default and marks it *proposed default* (§8). Questions that need Francis are on the morning list (§9) and don't block anything here.
 
 This is the single document to read. Detail, scripts and measurements are in the round files (index in §11). SUMMARY.md is the short version.
 
@@ -33,7 +33,7 @@ V2 keeps every V1 identity line. It adds no shader, no 3D ALU and no Z-buffer. V
 | Retained (always-on) power | — | **0.26 mW** |
 | Scroll, per 4K screen at 1,000 Hz, system | — | **223 mJ** with the Panel Scroll Store, vs 1,460 mJ for Druid composing (**6.5×**) |
 | External monitor day, 4K144 | — | **0.077 Wh** with Panel Replay + inline DSC: **4.9×** under Druid on the internal-panel basis (6.4× counting the battery side only) |
-| Video in a window, 1 h | — | **1.2–1.8×** against a power-cut Druid that also uses a Display plane (about 1.1× system); video is a Display-plane job |
+| Video in a window, 1 h | — | About **1.1× system** against a power-cut Druid that also uses a Display plane (1.65× only if Druid is held warm-cut). The whole path falls **6.6×** (37.4 → 5.7 mW), mostly through Display, MFX and Kache levers (round 21) |
 | Output targets | 8K60 | **16K60 · 8K240 · 4K 1,000 Hz** |
 | Area | ~4 mm² | ≈ **16 / 19 / 39 / 66 mm²** for 1 / 2 / 8 / 16 Kanvas Cores (10.8 mm² is the V1-equivalent build) |
 
@@ -144,6 +144,8 @@ Office at 4K: 2DKR 0.5 mW vs Druid 5.6 mW (11×, compositor only).
 - **Vector bursts:** 29× / 17× / 16× (§3.5).
 - **Video in a window**, one hour of 4K60 in a 2560 × 1440 window. Fair baseline: a power-cut Druid that also puts the video on a Display plane (round 20). **1.24× (MFX to ZAM) to 1.78× (MFX to a Kache ring) on compositor and memory, about 1.1× on the system.** Druid's excess is almost all its warm-cut residual (3.7 vs 0.26 mW). Against Druid composing the video it is 4.9× (round 14), but that is not the fair case.
 
+- **Round 21, video system figure.** 2DKR's floor drops to ~0.06 mW (shared 06E always-on regulator, retention-only island, micro-core clock-gated and woken by HWTD on damage). The video system is set by the shared path, not the compositor: at 24 fps it splits **panel link 3.54, panel drive 3.98, memory 1.19, Display 0.53, 2DKR 0.12 mW**. A zero-power compositor would cap the ratio at 1.41×. With damage-aware video (K1 tiles on the video plane, from MFX skip blocks and letterbox, proposed), system is **1.65×** against a Druid held warm-cut, 1.30× against deep-cut, and **1.14× under HWTD's own policy** (Druid fully off while the controls are hidden). The report claims about 1.1×. The whole path drops 6.6× (37.4 → 5.67 mW), with the owner of each lever named in round-21.md.
+
 ### 4.5 Window animations (compositor only)
 - **Exposé, 8 windows over 250 ms:** 71 mJ at 1,000 Hz, 9.0 mJ at 120 Hz (10–11×).
 - **Snap:** 40 / 4.9 mJ (12×).
@@ -162,6 +164,7 @@ Per 4K screen at 1,000 Hz, electrical link, SDR drive:
 - **Scrolling is bound by panel drive**, because every pixel is rewritten each frame.
 - **The store's gain:** 1.9× over the plane path with the compositor counted, 1.55× on Display's display-path-only basis, and 6.4× on link and compositor alone.
 - **At 120 Hz:** 27 mJ per screen. HWTD picks the rate (K8).
+- **Per frame** (round 21; 2 screens/s; store path vs Druid): 120 Hz **454 µJ** vs 2,920 (6.4×, 55 mW); 240 Hz **450 µJ** (6.5×, 108 mW); 1,000 Hz **447 µJ** (6.5×, 447 mW). Drive is 373 µJ of each frame.
 
 ### 4.7 External monitors (system = SoC side: compositor, display memory, DSC encode, PHY)
 | 8 h day | 4K144 VRR | 8K60 |
@@ -175,6 +178,12 @@ Per 4K screen at 1,000 Hz, electrical link, SDR drive:
   - with Panel Replay alone: 4.8–4.9×;
   - without Panel Replay: 1.65–2.7×. A trained DP/HDMI link runs all day for every compositor (0.32 Wh at 4K144).
 - **Hold write:** with Compressed Hold on, damaged slices are still written once, compressed, into the hold copy. That is in the hold rows.
+
+### 4.8 One basis for 4.8× and 4.9× (round 21)
+Both count the compositor, its memory, the panel link and the panel drive (damaged pixels × 45 pJ, SDR).
+- Internal 4K: 0.046 + 0.055 = **0.101 Wh** vs 0.43 + 0.055 = 0.485 Wh → **4.8×**.
+- External 4K144 (Panel Replay + inline DSC): 0.077 + 0.029 = **0.106 Wh** vs 0.490 + 0.029 = 0.519 Wh → **4.9×**.
+- The external SoC figure already includes the link PHY and DSC encode. 6.4× is the battery side only.
 
 ## 5. Latency (chip side)
 
@@ -194,6 +203,10 @@ Assumptions for the table above: 1 kHz poll, OS 0.3 ms, app 1.0 ms. The rows bel
 | Echo on Inter-style fonts (26% wait for the app) | 0.18 |
 | App path + Event Scan (Display's 0.25 ms figure is this path) | 0.29 |
 | Beam racing only | 0.76 |
+
+**Typing while a scroll runs** (round 21):
+- Caret in a fixed field (chat box), or inside the scrolling surface: still **0.14 ms** at every rate. 2DKR runs both the echo and the origin curve, so it places the echo where the caret will be when its band is scanned.
+- A key that itself scrolls (Enter at the bottom) needs a full rescan: **1.71 ms** at 1,000 Hz (1.21 with scan on demand), 6.3 / 4.2 at 240 Hz, 12.3 / 8.2 at 120 Hz. This holds for every compositor.
 
 V1's "<100 μs" is the I/O tile's display-tunnel bound, not an input-to-photon figure.
 
@@ -259,7 +272,7 @@ V1's "<100 μs" is the I/O tile's display-tunnel bound, not an input-to-photon f
 ## 11. File index
 - SUMMARY.md: short version.
 - v1-framing.md, v1-reread.md, v1-conflicts.md, inherited.md: V1 sources and checks.
-- round-1-proposals.md to round-19.md: the work. Each round file opens with a file-status line saying what still holds.
+- round-1-proposals.md to round-21.md: the work. Each round file opens with a file-status line saying what still holds.
 - cross-tile-dependencies.md: X1–X10.
 - open-questions.md: the Q list, with the defaults from §8.
 - measure/: measured pages, glyph corpora, echo flags.

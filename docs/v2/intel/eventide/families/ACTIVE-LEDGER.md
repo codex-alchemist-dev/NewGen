@@ -275,7 +275,7 @@ The headline assumes 200 nits for office work and 300 nits for video (Display's 
 
 ## 2e. ZAM M1 adopted (round 4j)
 
-Francis adopted ZAM M1 (the IGZO access cell). In active use it changes only the always-on base: ZAM idle on U7 goes from 3.4 to 3.3 mW, so the base goes from 8.6 to 8.5 mW (IDLE-LEDGER round 3j). M1 leaves ZAM's timings and access energy as they were (ZAM round 8 §4), so the page and frame traffic lines stay.
+Francis adopted ZAM M1 (the IGZO access cell). In active use it changes only the always-on base: ZAM idle on U7 goes from 3.4 to 3.3 mW, so the base goes from 8.6 to 8.5 mW (IDLE-LEDGER round 3j; ZAM PR 715). M1 leaves ZAM's timings and access energy as they were (ZAM round 8 §4), so the page and frame traffic lines stay.
 
 | Use (U7) | Chip | 16" / 70 Wh | 14" / 70 Wh | 16" / 99 Wh | 14" / 99 Wh |
 |---|---|---|---|---|---|

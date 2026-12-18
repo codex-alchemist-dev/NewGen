@@ -142,12 +142,14 @@ for n in REFRESH85:
 
 # Round 3j: ZAM M1 (IGZO access cell, OCTRAM-style) ADOPTED by Francis (Dec 18 2026 card).
 # ZAM round 8 s4: refresh becomes a guard-band term (~0.6 uW/GB); ZAM idle = floor + scrub, nearly flat with temperature.
-# 85 C line = ZAM r8 table. 40 C line = the lower of the round 6 figure and the r8 figure (refresh can only shrink).
+# 85 C line = ZAM r8 table; 40 C line = ZAM PR 715 <=45 C figures.
 # Cold Park (round 3i) saves under 0.05 mW once refresh is gone, so it is not used; it stays only as the fallback if the
 # remaining gate (storage-capacitor leakage at 85-105 C) misses.
+# ZAM PR 715 (IGZO cell figures): <=45 C line per family; X9 holds ~6.9 mW at 95-105 C.
+M1_45 = {"Core 500 (C9)": 1.6, "Core Ultra 500 (U7)": 3.3, "Core Ultra 500 (U9)": 4.9, "Core Xeon 500 (X7)": 4.9, "Core Xeon 500 (X9)": 6.6}
 def zam_m1(n, f, T):
     if n not in M1_85: return f["zs"][0 if T < 85 else 1]
-    return min(f["zs"][0], M1_85[n]) if T < 85 else M1_85[n]
+    return M1_45[n] if T < 85 else M1_85[n]
 def deep_m1(n, T, killer_mW=1.5):
     return deep(fam[n], T, killer_mW=killer_mW, zam_m1=zam_m1(n, fam[n], T))
 DEEP_M1 = {n: (sum(deep_m1(n, 40).values()), sum(deep_m1(n, 85).values())) for n in fam}

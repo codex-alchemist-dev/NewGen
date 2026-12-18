@@ -14,7 +14,7 @@ Scope: the Intel/Eventide hub and the six families (Atom 500, Atom Ultra 500, Co
 | L3 | "12 MB / tile · 48 MB total" vs hub "96MB" | 24 MB per Compute Tile, X9 96 MB (**Francis**) | eventide.md |
 | Director cores | — | Atom 1, X9 about 8 (**Francis**); others open | families.md |
 | Core Ultra GPU | "Up to ×1 Arc® Elementalist E1080 (X-suffix only)" | an Elementalist on every part (E310 to E1080), Druid on HK/HX only (**Francis direction**) | core-ultra-500.md |
-| Chip idle | "<1 W" rule (Francis) | **deep idle 4.6–13.3 mW at 40 °C** on every family, radios and security included (before the tile pushes: 63–184 mW) | IDLE-LEDGER.md rounds 3h, 3j |
+| Chip idle | "<1 W" rule (Francis) | **deep idle 4.6–13.0 mW at 40 °C** on every family, radios and security included (before the tile pushes: 63–184 mW) | IDLE-LEDGER.md rounds 3h, 3j |
 | Chip idle at 85 °C | — | **4.7–13.8 mW on every family**, with ZAM M1 (IGZO access cell, **adopted by Francis Dec 18**). Before M1: X7 / X9 27 / 29 mW (hot ZAM refresh); Cold Park (round 3i, 17 / 20 mW) is kept only as a fallback | IDLE-LEDGER.md rounds 3h–3j |
 | Desktop, 2D Kanvas vs Druid cut per frame | — | 8 h day 4K 0.10 vs 0.43 Wh (4.5×), 16K 1.12 vs 7.69 Wh (6.9×); page load 10.7 vs 29.1 mJ | ROUND-2-ROLLUP.md |
 | Chip power, browse / 4K video / call (U7) | LPE "sustained operational envelope" covers all three | **57 / 143 / 131 mW** with no V1 change (video with the Kache ring and Media's M1+M4; call with Media round 8's 19.8 mW call path). With the Francis option M2: video 114 mW | ACTIVE-LEDGER.md |
@@ -26,14 +26,14 @@ Scope: the Intel/Eventide hub and the six families (Atom 500, Atom Ultra 500, Co
 
 Display at 0 Hz, every V1 always-on feature kept (CSME active, Wake on Wi-Fi, SONAR, wake-on-voice, presence). Druid off (Francis ruling).
 
-| Family (top part) | Today, 40 °C | Stretch, 40 °C | **Deep, 40 °C (M1)** | Deep, 85 °C (M1) | Deep, 85 °C before M1 |
+| Family (top part) | Today, 40 °C | Stretch, 40 °C | **Deep, 40 °C (M1)** | Deep, 85 °C (M1) | Deep, 85 °C, fallback silicon cell |
 |---|---|---|---|---|---|
 | Core 500 (C9) | 112 mW | 24 mW | **6.2 mW** | 6.6 mW | 8.6 mW |
 | Core i500 (I9) | 102 mW | 19 mW | **4.6 mW** | 5.0 mW | 5.0 mW |
 | Core Ultra 500 (U7) | 124 mW | 26 mW | **8.5 mW** | 8.9 mW | 12.8 mW |
-| Core Ultra 500 (U9) | 134 mW | 28 mW | **10.2 mW** | 10.6 mW | 14.4 mW |
-| Core Xeon 500 (X7) | 137 mW | 29 mW | **10.6 mW** | 11.0 mW | 26.5 mW |
-| Core Xeon 500 (X9) | 184 mW | 43 mW | **13.3 mW** | 13.8 mW | 29.2 mW |
+| Core Ultra 500 (U9) | 134 mW | 28 mW | **10.1 mW** | 10.6 mW | 14.4 mW |
+| Core Xeon 500 (X7) | 137 mW | 29 mW | **10.5 mW** | 11.0 mW | 26.5 mW |
+| Core Xeon 500 (X9) | 184 mW | 43 mW | **13.0 mW** | 13.8 mW | 29.2 mW |
 | Atom 500 (A9) | 63 mW | 22 mW | **4.6 mW** | 4.7 mW | 4.7 mW |
 | Atom Ultra 500 (P9 DX) | 94 mW | 34 mW | **4.8 mW** | 4.9 mW | 4.9 mW |
 

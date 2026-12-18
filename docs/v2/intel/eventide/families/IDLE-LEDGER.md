@@ -1,6 +1,6 @@
 # Eventide families: idle ledger and the ≤0.1 W stretch (round 3, PROPOSED)
 
-Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here. Round 3h (Dec 18) adds the deep-idle column: Killer round 4, PSM round 4 and Klangkerne K23 bring every family under 20 mW at 40 °C. Round 3i (Dec 18) brings hot Xeon idle under 20 mW without the M1 cell (Cold Park). Round 3j (Dec 18) folds in ZAM M1, which **Francis adopted**: every family idles at 4.6–13.3 mW at 40 °C and 4.7–13.8 mW at 85 °C.
+Status: PROPOSED. Round 3, Dec 17 2026; updated in round 3b with 2D Kanvas round 13 (PR 554) and ZAM round 4 (PR 552); round 3c adds Kache retention (PR 566, `caches/kache-kore/RETENTION.md`) and the LPNPU Sentinel (PR 567, `tiles/lpnpu/SENTINEL.md`); round 3d adds the HWTD root idle from Thread Director round 4 (PR 575); round 3e moves the Kache line to Kache RETENTION round 2 (PR 580) and itemises X9 at 85 °C; round 3f takes ZAM's ≤45 °C figures from ZAM round 6 (PR 584, corrected refresh basis, patrol scrub included); round 3g takes ZAM's 85 °C figures from ZAM round 7 (PR 621) and fixes X7's Kache to the decided 12 GB (it was counted at 16 GB). Docs only, product voice, no page plans. `idle_ledger.py` (same folder) prints every number here. Round 3h (Dec 18) adds the deep-idle column: Killer round 4, PSM round 4 and Klangkerne K23 bring every family under 20 mW at 40 °C. Round 3i (Dec 18) brings hot Xeon idle under 20 mW without the M1 cell (Cold Park). Round 3j (Dec 18) folds in ZAM M1, which **Francis adopted**: every family idles at 4.6–13.0 mW at 40 °C and 4.7–13.8 mW at 85 °C.
 
 ## How to read the tags
 
@@ -137,18 +137,18 @@ The review asked for idle under 20 mW with the radios and security still on. Thr
 
 ### Round 3j: ZAM M1 adopted (Francis, Dec 18)
 
-Francis adopted ZAM round 8's M1: the 06E-M cell transistor is built on 06E's IGZO device, OCTRAM-style (a vertical IGZO FET over the storage capacitor). Refresh shrinks to a guard-band term of about 0.6 µW/GB, so ZAM idle becomes its floor plus scrub and is nearly flat with temperature (ZAM round 8 §4 `[F decision; figures U]`). The 85 °C ZAM line is ZAM round 8's table. The 40 °C line takes the lower of the round 6 figure and the round 8 figure, since refresh can only shrink.
+Francis adopted ZAM round 8's M1: the 06E-M cell transistor is built on 06E's IGZO device, OCTRAM-style (a vertical IGZO FET over the storage capacitor). Refresh shrinks to a guard-band term of about 0.6 µW/GB, so ZAM idle becomes its floor plus scrub and is nearly flat with temperature (ZAM round 8 §4 `[F decision; figures U]`). The ZAM lines are ZAM's IGZO-cell figures (ZAM round 8 table at 85 °C; ZAM PR 715 at ≤45 °C). X9's ZAM holds about 6.9 mW up to 95–105 °C. The fallback column keeps the silicon-cell figures (round 3h).
 
-| Family (top part) | **Deep, 40 °C** | **Deep, 85 °C** | 40 °C, user absent | ZAM line, 40 / 85 °C |
-|---|---|---|---|---|
-| Core 500 (C9) | **6.2 mW** | **6.6 mW** | 5.2 | 1.6 / 1.6 |
-| Core i500 (I9) | **4.6 mW** | **5.0 mW** | 3.6 | no ZAM |
-| Core Ultra 500 (U7) | **8.5 mW** | **8.9 mW** | 7.5 | 3.3 / 3.3 |
-| Core Ultra 500 (U9) | **10.2 mW** | **10.6 mW** | 9.2 | 5.0 / 5.0 |
-| Core Xeon 500 (X7) | **10.6 mW** | **11.0 mW** | 9.6 | 5.0 / 5.0 |
-| Core Xeon 500 (X9) | **13.3 mW** | **13.8 mW** | 12.3 | 6.9 / 6.9 |
-| Atom 500 (A9) | **4.6 mW** | **4.7 mW** | 3.6 | no ZAM |
-| Atom Ultra 500 (P9 DX) | **4.8 mW** | **4.9 mW** | 3.8 | no ZAM |
+| Family (top part) | **Deep, 40 °C** | **Deep, 85 °C** | 40 °C, user absent | ZAM line, ≤45 / 85 °C | Fallback, silicon cell: 40 / 85 °C |
+|---|---|---|---|---|---|
+| Core 500 (C9) | **6.2 mW** | **6.6 mW** | 5.2 | 1.6 / 1.6 | 6.3 / 8.6 |
+| Core i500 (I9) | **4.6 mW** | **5.0 mW** | 3.6 | no ZAM | 4.6 / 5.0 |
+| Core Ultra 500 (U7) | **8.5 mW** | **8.9 mW** | 7.5 | 3.3 / 3.3 | 8.6 / 12.8 |
+| Core Ultra 500 (U9) | **10.1 mW** | **10.6 mW** | 9.1 | 4.9 / 5.0 | 10.2 / 14.4 |
+| Core Xeon 500 (X7) | **10.5 mW** | **11.0 mW** | 9.5 | 4.9 / 5.0 | 11.2 / 26.5 |
+| Core Xeon 500 (X9) | **13.0 mW** | **13.8 mW** | 12.0 | 6.6 / 6.9 | 13.7 / 29.2 |
+| Atom 500 (A9) | **4.6 mW** | **4.7 mW** | 3.6 | no ZAM | 4.6 / 4.7 |
+| Atom Ultra 500 (P9 DX) | **4.8 mW** | **4.9 mW** | 3.8 | no ZAM | 4.8 / 4.9 |
 
 `[this doc · A; idle_ledger.py round 3j]`
 

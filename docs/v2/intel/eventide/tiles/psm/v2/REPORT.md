@@ -2,11 +2,36 @@
 
 Per-tile V2 thread "Design PSM tile V2" (Dec 18 2026). Scope: the PSM tile only. Docs only, product voice. No page plans, no SKU pages, Umbra/Penumbra untouched.
 
-**Status: every V2 item is PROPOSED. Nothing here is decided. Francis decides.** Items that cost performance, area or power are marked **Francis's call**. The node (Intel 14A-E) is locked and not touched.
+**Status: REJECTED (Francis, Dec 18): every V2 proposal in this report (P1–P8 and all §3–§5 additions) is rejected for now. Francis-picked decisions still stand. See [V1-AUDIT.md](V1-AUDIT.md).** Items that cost performance, area or power are marked **Francis's call**. The node (Intel 14A-E) is locked and not touched.
 
 Figure key: **GIVEN** = V1 text or a decided V2 doc. **CALC** = derived here (inputs stated). **EST** = engineering estimate, not synthesised or measured. Sources are linked where read for this report.
 
 V1 framing, quoted word for word: [V1-FRAMING.md](V1-FRAMING.md). Earlier combined-thread work (rejected as a pitch, Dec 18, used here as material only): `../NOTES.md`, `../ROUND-3.md`, `../ROUND-4.md`. Nothing from those rounds is regressed; every figure carried over is listed in §3 with its source.
+
+## 0. V1 technologies on the PSM tile (all kept; none superseded)
+
+Every V2 proposal below is rejected, so nothing in V1 is superseded. Every V1 technology stays, worded as in V1. Quotes and page references: [V1-AUDIT.md](V1-AUDIT.md) §1. The only Francis-picked change is S2: Pluton's TPM gets post-quantum keys on TPM 2.0 library v1.85. That extends Pluton and does not replace it.
+
+| V1 technology | V1 source | V2 status |
+|---|---|---|
+| Process node: Intel 14A-E ("Extended Mature Node", 3rd-gen RibbonFET with Backside Power Delivery) | Tile page, hub | Kept (node locked) |
+| Dual Root of Trust: EGP + Microsoft Pluton 2.1, separate key stores, measurement chains and firmware binding | Tile page, hub | Kept |
+| Eventide Guardian Protocol (EGP) for Alloy OS / "Eventide OS security model": on-tile AES-256 key vault in non-volatile memory, secure boot measurement chain, per-app attestation tokens, anti-rollback one-way counters, HMAC measurement cache, attestation binding (PCRs, nonces, tile firmware version), isolated from the Pluton domain | Tile page, hub | Kept |
+| Microsoft Pluton 2.1, hardware "TPM 2.1": credential storage, BitLocker key isolation, Windows Hello hardware root, Windows Update firmware, physical memory attack resistance, FIPS 140-3 Level 2 | Tile page, hub | Kept; S2 PQC keys added (Francis) |
+| Intel CSME 2.0 (Intel Management Engine): AMT, hardware DRM root, secure firmware loading for all tiles, own power domain that remains active in suspend, hibernate and standby | Tile page, hub | Kept |
+| Silicon Security Engine: on-tile CA, FW signing | Hub | Kept |
+| Intel vPro ("Platform Certified"; "mandatory for Xeon 500 class"; "HW-rooted vPro") | Tile page, hub, Xeon family | Kept |
+| Intel Threat Detection Technology: dedicated NPU on the PSM tile + hardware performance monitor at line rate, 150+ MITRE ATT&CK behaviours, ATLAS mapped, ransomware, cryptojacking and supply-chain detection; can trigger breakpoints, pause execution or alert | Tile page, hub | Kept |
+| Intel Boot Guard, Intel CET (shadow stack + indirect branch tracking), Intel Key Locker, VT-x/VT-d (IOMMU, DMA remapping), Intel TXT, Intel SGX-NG (Alloy OS enclaves, EGP-attested) | Tile page, hub | Kept |
+| NIST SP800-193 Platform Firmware Resiliency | Tile page | Kept |
+| Compliance: vPro certified, FIPS 140-3 (Level 2), NIST SP800-193, EAL 3+, "Government deployable" | Tile page | Kept |
+| Firmware updates: EGP OEM signed; Pluton via Windows Update; synchronized release cycle | Tile page | Kept |
+| Platform PUNIT: all-tile sleep/wake sequencing; the hub's "power control functions" | Hub | Kept |
+| PSM to I/O: DMA-abuse monitoring, port hot-disable and rate limits, a dedicated encrypted channel to the I/O controller, I/O throttling with Need Technologies | I/O page | Kept |
+| Use cases: enterprise fleet management, hardware-attested AI inference, secure content pipeline (DRM) | Tile page | Kept |
+| SKU-page-only items (generated, lower authority): VT-rp, TME-MK; SGX and TDX on Xeon SKUs | SKU pages | Listed; scope open (family pages silent) |
+
+V1 names no core architecture for the PSM's processors (EGP, Pluton, CSME, SSE, the TDT NPU). None is invented here.
 
 ---
 

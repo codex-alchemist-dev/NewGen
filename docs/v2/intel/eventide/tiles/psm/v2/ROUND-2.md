@@ -1,5 +1,7 @@
 # PSM tile V2, round 2: answers to the coordinator's six challenges
 
+**REJECTED (Francis, Dec 18): every proposal in this round is rejected for now. See [V1-AUDIT.md](V1-AUDIT.md).**
+
 Status: every item is PROPOSED. Figure key as in REPORT.md: **GIVEN** = V1 text or a decided doc; **CALC** = derived here, inputs stated; **EST** = engineering estimate, not synthesised or measured. Engine clock is 500 MHz on the PSM's always-on domain (EST, round 3) throughout.
 
 ---

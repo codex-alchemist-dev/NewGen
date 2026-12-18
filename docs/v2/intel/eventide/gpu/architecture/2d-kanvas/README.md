@@ -36,6 +36,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | (round 18) | Self-audit: file-status line at the top of every round file, V1 quote fixed in round 8 ("Alpha blend units: 8 parallel"), "predictive echo" added as a name option in SUMMARY (technique name stays "speculative echo"), retired 1 pJ drive figures replaced, ratios labelled compositor only or system |
 | [round-19.md](round-19.md) | Round 19: external-monitor desktop day (4K144, 8K60; Compressed Hold, Panel Replay, Hold in Kache, inline DSC). >5× vs Druid on the system path only with Panel Replay (6.4–6.9×) (script: round-19-calc.py) |
 | [round-20.md](round-20.md) | Round 20: review challenges (fair video credit vs Druid on a Display plane, panel scroll owned by 2DKR with subpixel text and partial redraw, external ratio on one basis) |
+| [round-21.md](round-21.md) | Round 21: video system figure (2DKR floor 0.06 mW, shared-path split, damage-aware video; ~1.1× under HWTD policy, 6.6× whole path), scroll per frame at 120/240/1,000 Hz, typing while scrolling, one basis for 4.8×/4.9× |
 | [V2-REPORT.md](V2-REPORT.md) | **The complete V2 report** (Dec 18): architecture, power, latency, cross-tile status, proposed defaults, morning list |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 

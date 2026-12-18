@@ -9,18 +9,18 @@
 <p class="bl" style="position:absolute;left:0;top:136px;width:576px">XeSS Quality</p>
 <div class="bar" style="position:absolute;left:600px;top:128px;width:120px;height:48px;background:#36B7A8"></div>
 <p class="bv" style="position:absolute;left:736px;top:136px;width:340px">10.7 ms</p>
-<p class="bl" style="position:absolute;left:0;top:200px;width:576px">Xe-MFG ×2 extrapolation (default)</p>
-<div class="bar" style="position:absolute;left:600px;top:192px;width:135px;height:48px;background:#8FD9CF"></div>
-<p class="bv" style="position:absolute;left:751px;top:200px;width:340px">12.0 ms</p>
-<p class="bl" style="position:absolute;left:0;top:264px;width:576px">Xe-MFG ×4 extrapolation</p>
-<div class="bar" style="position:absolute;left:600px;top:256px;width:164px;height:48px;background:#8FD9CF"></div>
-<p class="bv" style="position:absolute;left:780px;top:264px;width:340px">14.6 ms (12.4 band-raced)</p>
+<p class="bl" style="position:absolute;left:0;top:200px;width:576px">Xe-MFG ×4, generation queued first</p>
+<div class="bar" style="position:absolute;left:600px;top:192px;width:164px;height:48px;background:#7C8B96"></div>
+<p class="bv" style="position:absolute;left:780px;top:200px;width:340px">14.6 ms</p>
+<p class="bl" style="position:absolute;left:0;top:264px;width:576px">Xe-MFG ×4 with D26 just-in-time</p>
+<div class="bar" style="position:absolute;left:600px;top:256px;width:120px;height:48px;background:#8FD9CF"></div>
+<p class="bv" style="position:absolute;left:736px;top:264px;width:340px">10.7 ms (8.5 band-raced)</p>
 <p class="bl" style="position:absolute;left:0;top:328px;width:576px">Camera turn via late-warp</p>
 <div class="bar" style="position:absolute;left:600px;top:320px;width:7px;height:48px;background:#E9A23B"></div>
 <p class="bv" style="position:absolute;left:623px;top:328px;width:340px">~0.7 ms, any mode</p>
 <p class="bl" style="position:absolute;left:0;top:392px;width:576px">Esports mode</p>
 <div class="bar" style="position:absolute;left:600px;top:384px;width:36px;height:48px;background:#E9A23B"></div>
 <p class="bv" style="position:absolute;left:652px;top:392px;width:340px">~2.75–3.6 ms</p></div>
-<p class="note">×4 is slower than native because 3 generated frames (3 × 1.3 ms) delay the next real one; the camera is late-warped at 0.7 ms anyway. B390 floor: TechPowerUp LDAT v2 measured 82.3 ms at 61 fps GPU-bound, Reflex off.</p>
+<p class="note">D26 runs the 3 generated frames (3 × 1.3 ms) inside the next 4 ms CPU frame, so they no longer delay the real one. The camera is late-warped at 0.7 ms anyway. B390 floor: TechPowerUp LDAT v2 measured 82.3 ms at 61 fps GPU-bound, Reflex off.</p>
 <aside></aside>
 </section>

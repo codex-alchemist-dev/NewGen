@@ -1,0 +1,43 @@
+1. FRAME GENERATION: can x2/x3/x4 reach native's 10.7 ms game-state latency?
+   native XeSS Quality: 10.7 ms; with D19 8.5 ms
+   Cyberpunk-class, CPU 4 ms [C]:
+      x2: serial  12.0 ms | D26 just-in-time  10.7 ms (+0.0 over native) | +D19   8.5 ms
+      x3: serial  13.3 ms | D26 just-in-time  10.7 ms (+0.0 over native) | +D19   8.5 ms
+      x4: serial  14.6 ms | D26 just-in-time  10.7 ms (+0.0 over native) | +D19   8.5 ms
+   mid CPU 2.5 ms [A]:
+      x2: serial  10.5 ms | D26 just-in-time   9.2 ms (+0.0 over native) | +D19   7.0 ms
+      x3: serial  11.8 ms | D26 just-in-time   9.3 ms (+0.1 over native) | +D19   7.1 ms
+      x4: serial  13.1 ms | D26 just-in-time  10.6 ms (+1.4 over native) | +D19   8.4 ms
+   esports, CPU 1.2 ms [A]:
+      x2: serial   9.2 ms | D26 just-in-time   8.0 ms (+0.1 over native) | +D19   5.8 ms
+      x3: serial  10.5 ms | D26 just-in-time   9.3 ms (+1.4 over native) | +D19   7.1 ms
+      x4: serial  11.8 ms | D26 just-in-time  10.6 ms (+2.7 over native) | +D19   8.4 ms
+   Generated frames are also late-warped from the newest input on the display tile: camera ~0.7 ms in every mode [C].
+   Rule (D26): Nmax = 1 + floor(CPU_ms / 1.30). Cyberpunk-class (4 ms): x4 latency-neutral. Esports (1.2 ms): none -> off.
+
+2. COLD WAKE, full cut -> first frame running at speed, target <= 5 us
+   WebGL canvas  1.0 MB: round 15   1.45 us -> D27+D28 first instruction 0.40 us, stream  0.00 us in background, early misses    0.0 KB, stall  0.00 us =>  0.40 us
+   light game    4.0 MB: round 15   4.60 us -> D27+D28 first instruction 0.40 us, stream  2.10 us in background, early misses   14.3 KB, stall  0.09 us =>  0.49 us
+   AAA          16.0 MB: round 15  17.18 us -> D27+D28 first instruction 0.40 us, stream 14.68 us in background, early misses  343.3 KB, stall  2.15 us =>  2.55 us
+   D27 cost: 2.0 MB retained = 0.20 mW at 85 C (full cut 0.05 -> 0.25 mW)
+   Worst case (no prediction, everything misses once): 0.5 us bound if every 14 MB line misses before the stream lands (it cannot: the stream finishes in 14.7 us).
+
+3. PPW: a derived conservative line, and what lifts it back to 4.0x
+   lead 4.03x, derived conservative 3.05x (the old 3.40x was round 2's superseded chain)
+     prove D10 wide and slow        x1.078 -> 3.29x   (06E alpha-power fit held at 0.26 V (Vt 0.12 V))
+     prove Leakage, +43% area       x1.039 -> 3.42x   (leakage share <=10% hot (bottom-up says 0.9%))
+     prove D1 16 MB L2              x1.038 -> 3.55x   (L2 hit-rate trace on 06E cell timing (Accel-Sim, 3 titles))
+     prove 06E micro-voltage        x1.037 -> 3.68x   (06E Vmin Ladder silicon point at 0.25 V)
+     prove RT compression in Kache  x1.030 -> 3.79x   (Kache RT trace)
+     prove D17 + D18                x1.029 -> 3.90x   (RF-cache hit rate on Xe4E traces)
+     prove D14 Stacked Islands      x1.025 -> 3.99x   (stack balance under real titles (88% -> 92.3%))
+     prove D2 lane groups           x1.010 -> 4.03x   (lane-trace already measured; keep)
+   Uncounted levers that raise either line (not in the chain):
+     resonant clock mesh reserve              x1.05
+     D11 VRS tier 2 where the title uses it   x1.05
+     D12 cross-draw wave packing              x1.02
+   conservative 3.05x x uncounted 1.125 = 3.43x; lead x uncounted = 4.54x
+
+2b. D27 slice policy: keep the 2 MB slice only while it pays
+   refill of 2 MB from Kache = 5.0 uJ; slice costs 0.2 mW -> park it after 25 ms of cut
+   AAA after a long cut (slice parked, D28 only): 3.2 us; long-idle residual back to ~0.05 mW

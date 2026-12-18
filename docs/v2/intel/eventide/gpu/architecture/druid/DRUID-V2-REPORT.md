@@ -38,8 +38,8 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 
 **Power states (Druid is never kept on)**
 - **D15 Warm-cut and deep-cut, D16 Floor-then-cut, GPU Blink** (NV-flop state).
-- **D22 Vsync pre-wake, D23 Hot-set snapshot, D25 Kache parking.**
-- Ladder: warm-cut 3.7 mW and 0.3 µs; deep-cut 1.7 mW and 1.8 µs (0.4 µs with D24); full cut ~0.05 mW and **1.5–17 µs** cold wake.
+- **D22 Vsync pre-wake, D23 Hot-set snapshot, D25 Kache parking, D27 Retained hot slice (2 MB), D28 Run-on-cold.**
+- Ladder: warm-cut 3.7 mW and 0.3 µs; deep-cut 1.7 mW and 1.8 µs (0.4 µs with D24); full cut ~0.25 mW for the first ~25 ms (slice retained), then ~0.05 mW; **0.4–3.2 µs** cold wake (round 17).
 
 **Shader core (no new encodings: Druid's ISA stays V1's)**
 - **D2 Lane-group gating, D12 Cross-draw wave packing.**
@@ -56,6 +56,7 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 
 **Display and latency**
 - **D9 Hush Frames, D19 Band-raced rendering.**
+- **D26 Just-in-time generation**: generated frames run inside the next CPU frame, so ×4 adds no game-state latency in Cyberpunk-class titles (round 17).
 - Block Max sideband (Display), XeSS at ~0.80 ms, Xe-MFG at 1.3 ms per generated frame.
 
 **Cross-tile**
@@ -66,18 +67,18 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 ## 4. Headline figures
 | Figure | Value |
 |---|---|
-| Perf per watt vs Arc B390 (worst title) | **~4.0× lead** (4.03×, +40% over RTX 5060 Laptop-class at 22 W); **~3.4× conservative** |
+| Perf per watt vs Arc B390 (worst title) | **~4.0× lead** (4.03×, +40% over RTX 5060 Laptop-class at 22 W); **~3.4× conservative** (derived: low-case chain 3.05× × uncounted levers ×1.125, round 17 §3) |
 | Bands (worst / median / best) | 3.40× / 4.03× / 4.72× |
 | Cyberpunk 2077 Ultra 1080p at 8 / 15 / 22 W | 58 / 91 / 108 fps (median band, native) |
 | Low end | flat **~7.6 fps/W from 0.5 to ~9 W**; 3 W = 22.7 fps native, ~38 with XeSS Quality |
 | Casual 3D at 60 fps | 0.08 W (WebGL) to 1.2 W (older AAA at low) |
-| Input-to-photon, Cyberpunk at 22 W | 10.7 ms (XeSS Quality); camera turn ~0.7 ms via late-warp; B390 laptop today 60–80+ ms |
+| Input-to-photon, Cyberpunk at 22 W | 10.7 ms (XeSS Quality), also with Xe-MFG ×4 via D26 (8.5 ms with D19); camera turn ~0.7 ms via late-warp; B390 laptop today 60–80+ ms |
 | Esports input-to-photon | ~2.75–3.6 ms |
 | Path tracing (Cyberpunk Overdrive 1080p, 22 W) | native ~17–29 fps; XeSS Quality + D20 + D21 ~36–69; + MFG ×2 ~62–118 |
 | Gaming battery (75 Wh) | 4.7 h at 8 W GPU (15% menus), 5.2 h (30% menus) |
 | Phone (Atom Ultra, 19.4 Wh), casual 3D | 6.7–10.9 h |
 | WebGL canvas in a 2DKR desktop | 12.6 / 38.9 / 82.8 mW (640×360 / 720p / 1080p at 60 Hz); static ~0.05 mW |
-| Cold wake, fully cut → first frame | 1.5–17 µs (0.02–0.2% of a 120 Hz frame); Atom up to ~42 µs |
+| Cold wake, fully cut → first frame | 0.4–3.2 µs with D27+D28 (was 1.5–17 µs); Atom up to ~42 µs before D27/D28 |
 
 ## 5. The PPW chain (worst title, × B390)
 1.58 (V1) → ×1.08 D1 → ×1.03 D4 → ×1.01 D2 → ×1.12 micro-voltage → ×1.086 D14 → ×1.855 D10 → ×0.914 leakage → ×1.03 Kache RT compression → ×1.07 D17+D18 = **4.03×** (108.6 fps at 22 W). Itemised in round-16-review.md §8.
@@ -92,7 +93,8 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 | Floor-then-cut below ~9 W | Same energy per operation on any core count; shorter frames, so lower latency |
 | No V8 burst on Druid | Elementalist owns burst; 06E is built for moderate clocks |
 | No ISA changes | Francis: Druid keeps its own Xe4E ISA. D17 and D18 are microarchitecture only |
-| Frame gen off for input-critical titles, ×2 extrapolation default | The ×4 game-state response is 14.6 ms vs 10.7 ms native; the camera is late-warped at 0.7 ms anyway |
+| Frame gen on but latency-neutral (D26 caps N), off for latency-sensitive play | D26 hides (N−1) × 1.3 ms inside the CPU frame: ×4 at 10.7 ms in Cyberpunk-class titles; esports CPU frames are too short |
+| Keep 2 MB of L2 retained when fully cut (D27) | +0.2 mW for ~25 ms buys a ~2.6 µs AAA cold wake (3.2 µs after the slice is parked) instead of 17 µs; "power cutting stuff like memory is bad" |
 | No native-60 path-tracing claim | Native is ~17–29 fps; 60 needs XeSS + MFG |
 
 ## 7. Must come true
@@ -103,6 +105,8 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 - Kache has capacity for up to 16 MB of victim lines per Druid cut.
 - Druid's fabric port receives ≥1 TB/s (HNPU assist).
 - RTU4 reaches 0.6–1.0 of Ada's RT per raster unit.
+- D26: the per-title CPU-time estimate is within ~0.3 ms. D27/D28: 256 misses in flight; L2 tags and hot-set table survive the cut.
+- For the lead PPW figure: D10's voltage fit and the ≤10% leakage share (the two biggest lifts over the conservative line).
 
 ## 8. V1 conflicts and defaults (from v1-conflicts.md)
 | Conflict | Default (proposed) |
@@ -122,7 +126,7 @@ Druid lives on its own **Druid tile on 06E**, as the X9 floorplan models it. Def
 3. The headline: ~4.0× lead, ~3.4× conservative.
 4. The clock-mesh reserve: kept uncounted.
 5. Block Max sideband with Display: Druid agrees.
-6. Frame-generation default: off for input-critical titles, ×2 extrapolation otherwise.
+6. Frame-generation default: on and latency-neutral via D26, off for latency-sensitive play.
 
 ## 10. Files
 Rounds 1–16 (round-*.md), v1-framing.md, v1-conflicts.md, inherited.md, open-questions.md, v2-summary.md, and scripts in ppw/, lane-trace/, round3/, round5/, round13/–round16/, shader-warm/.

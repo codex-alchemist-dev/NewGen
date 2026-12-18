@@ -38,6 +38,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [lane-trace/](lane-trace/) | D2 lane-idle trace: GPGPU-Sim patch, proxies, results |
 | [round-16-review.md](round-16-review.md) | Answers to the coordinator review: cold-wake stages and inrush, wake energy vs idle, frame-gen latency, menu gain, path tracing floor, D21 source, PPW and battery itemised, low end |
 | [round16/](round16/) | Round 16 script and results |
+| [round-17-review.md](round-17-review.md) | D26 just-in-time frame generation (×4 at native latency), D27/D28 cold wake 0.4–2.6 µs, derived conservative PPW line and its lifts |
+| [round17/](round17/) | Round 17 script and results |
 | [DRUID-V2-REPORT.md](DRUID-V2-REPORT.md) | **The complete Druid V2 report** (all proposed). Slide deck: https://claude.ai/artifact/LWT65Z95iqUv1uD9tTqjTr |
 
 Order of work: V1 read → conflicts → round 1 (cache, gating, clocks, binning, RT, AI formats, hybrid GPU, Hush Frames) → polish loops on what Francis keeps → Druid as a whole (lineup, power, headline numbers).

@@ -24,7 +24,7 @@ S('cover','dark',f'''<p class="eyebrow">Intel · Eventide · Arc Druid · V2 rep
 <div class="stat"><p class="num">~4.0×</p><p class="cap">perf per watt vs Arc B390 (worst title)</p></div>
 <div class="stat"><p class="num">108 fps</p><p class="cap">Cyberpunk 2077 Ultra 1080p at 22 W</p></div>
 <div class="stat"><p class="num">7.6 fps/W</p><p class="cap">flat from 0.5 W to ~9 W</p></div>
-<div class="stat"><p class="num">1.5–17 µs</p><p class="cap">fully cut to first frame</p></div>
+<div class="stat"><p class="num">0.4–3.2 µs</p><p class="cap">fully cut to first frame</p></div>
 </div>
 <p class="foot">Every item is proposed. Francis decides. Dec 18 2026.</p>''','Status: every item proposed; defaults for open non-node questions marked proposed.')
 
@@ -74,6 +74,13 @@ bars.append(f'<div style="position:absolute;left:0;top:{ty}px;width:{x}px;border
 bars.append(f'<p class="bv" style="position:absolute;left:0px;top:{ty-44}px;width:560px;text-align:left;color:{A}">RTX 5060 Laptop-class target 2.88×</p>')
 S('ppw','dark',f'''<h2>Perf per watt: 1.58× to 4.03× vs Arc B390</h2>
 <div style="position:relative;width:1664px;height:740px;margin-top:24px">{''.join(bars)}</div>''','Worst-title chain; leakage drawn in amber as a loss. Conservative line 3.4x; best band 4.72x.')
+
+# conservative ladder
+steps=[('Low case of every step',3.05,'#7C8B96'),('Prove D10 voltage fit',3.29,T),('Prove leakage ≤10%',3.42,T),('Prove D1 L2 hit rate',3.55,T),('Prove 06E micro-voltage',3.68,T),('Prove Kache RT compression',3.79,T),('Prove D17 + D18',3.90,T),('Prove D14 balance',3.99,T),('Prove D2 (measured)',4.03,T),('+ uncounted levers ×1.125',4.54,A)]
+r,_=hbars([(a,v,c,f'{v:.2f}×') for a,v,c in steps],4.8,width=900,h=40,gap=12,label_w=560)
+S('conservative','dark',f'''<h2>The conservative line, derived: 3.05× → 4.03×</h2>
+<div style="position:relative;width:1664px;height:560px;margin-top:16px">{r}</div>
+<p class="note dimnote">Old 3.4× was round 2’s superseded chain. Now: every step at its low end = 3.05×; with the clock-mesh reserve, VRS and wave packing (×1.125) = 3.43×. The D10 and leakage proofs alone reach 3.42×.</p>''','round 17 §3')
 
 # 5 fps bands
 W=[(8,'49','58','68'),(15,'77','91','107'),(22,'91','108','127')]
@@ -154,7 +161,7 @@ S('states','light',f'''<h2>Power states: Druid is never kept on</h2>
 <x-shape kind="arrow-right" style="background:{T};width:56px;height:28px;align-self:center"></x-shape>
 <div class="rung"><h3>Deep-cut</h3><p>1.7 mW · wake 1.8 µs</p><p class="small">0.4 µs with D24 instant-on clock</p></div>
 <x-shape kind="arrow-right" style="background:{T};width:56px;height:28px;align-self:center"></x-shape>
-<div class="rung accent"><h3>Full cut</h3><p>~0.05 mW · wake 1.5–17 µs</p><p class="small">L2 parked in Kache (D25)</p></div>
+<div class="rung accent"><h3>Full cut</h3><p>~0.25 → 0.05 mW · wake 0.4–3.2 µs</p><p class="small">2 MB slice kept ~25 ms (D27), rest parked in Kache (D25)</p></div>
 </div>
 <table class="spec mt"><tr><th>Go deeper after</th><th>Canvas (1 MB)</th><th>Light game (4 MB)</th><th>AAA (16 MB)</th></tr>
 <tr><td>Deep → full cut, 85 °C</td><td>6 ms</td><td>24 ms</td><td>98 ms</td></tr>
@@ -173,14 +180,16 @@ sc=10
 cw=seg([('clock',1.5,'#7C8B96'),('refill',105.0,A),('tlb',2.0,'#C9D3D9')],sc,0,'AAA, demand refill')
 cw+=seg([('refill',41.9,T),('tlb',0.4,'#C9D3D9')],sc,100,'+ D23 hot-set snapshot')
 cw+=seg([('clock',0.3,'#7C8B96'),('refill',16.8,'#8FD9CF')],sc,200,'+ D24 clock + D25 Kache')
-S('coldwake','dark',f'''<h2>Cold wake: the L2 refill is 98% of it</h2>
-<div style="position:relative;width:1664px;height:300px;margin-top:40px">{cw}</div>
+cw+=seg([('start',0.4,'#7C8B96'),('stall',2.8,A)],sc,300,'D28 alone (after a long cut)')
+cw+=seg([('start',0.4,'#7C8B96'),('stall',2.2,T)],sc,400,'D28 + D27 2 MB hot slice')
+S('coldwake','dark',f'''<h2>Cold wake: from 108 µs to under 3.2 µs</h2>
+<div style="position:relative;width:1664px;height:470px;margin-top:16px">{cw}</div>
 <div class="cols3 mt">
-<div class="mini"><h3>D23 Hot-set snapshot</h3><p class="small dim">Hot L2 tags and TLB kept in GPU Blink NV flops; streamed back at 400 GB/s.</p></div>
-<div class="mini"><h3>D24 Instant-on clock</h3><p class="small dim">ADPLL restarts from its stored code in ~0.1 µs.</p></div>
-<div class="mini"><h3>D25 Kache parking</h3><p class="small dim">Dropped L2 lines become Kache victims, not lost. Not on Atom.</p></div>
+<div class="mini"><h3>D23–D25</h3><p class="small dim">Hot-set snapshot, instant-on clock, L2 parked in Kache: 17 µs.</p></div>
+<div class="mini"><h3>D28 Run-on-cold</h3><p class="small dim">Cores start at 0.40 µs; L2 streams back in hot-set order; early misses hidden by 256 in flight.</p></div>
+<div class="mini"><h3>D27 Retained hot slice</h3><p class="small dim">2 MB stays in retention for ~25 ms (+0.2 mW), then parks.</p></div>
 </div>
-<p class="note dimnote">Grey: rail, HWTD, restore and clock (~0.3–1.6 µs). One 120 Hz frame is 8,330 µs. V1 TD prediction starts the wake early, so it is usually off the critical path.</p>''','Inrush: 20 A staged at ~0.2 A/ns, 5 A when predicted.')
+<p class="note dimnote">Grey: rail, HWTD, restore, clock. Stall: early misses served from Kache. A 120 Hz frame is 8,330 µs; V1 TD prediction usually hides the wake.</p>''','Inrush: 20 A staged at ~0.2 A/ns, 5 A when predicted.')
 
 # 11 shader core cards
 cards=[('D17 Register-file cache','hardware-managed, no encodings','×1.045'),('D18 Uniform detection','runtime, no encodings','×1.07 with D17'),('D2 Lane-group gating','4-lane groups on top of V1 per-EU','×1.01'),('D12 Cross-draw wave packing','fills wave tails across draws','overlaps D2'),('D11 VRS','Tier 2, from Elementalist V1','×1.05–1.08'),('D13 Neural texture decode','capacity mode, off on input paths','LPDDR parts')]
@@ -202,10 +211,27 @@ S('rt','dark',f'''<h2>Ray tracing: sort rays, build better trees</h2>
 <p class="note dimnote">Anchored to a desktop RTX 4060 (19.5 fps native). The range is RTU4 at 0.6–1.0 of Ada per unit. Native 60 fps path tracing is not claimed.</p>''','')
 
 # 13 latency
-r,_=hbars([('B390 laptop today (sourced floor)',70,'#7C8B96','60–80+ ms'),('Native, XeLL, Quick Scan',13.8,T,'13.8 ms'),('XeSS Quality',10.7,T,'10.7 ms'),('Xe-MFG ×2 extrapolation (default)',12.0,'#8FD9CF','12.0 ms'),('Xe-MFG ×4 extrapolation',14.6,'#8FD9CF','14.6 ms (12.4 band-raced)'),('Camera turn via late-warp',0.7,A,'~0.7 ms, any mode'),('Esports mode',3.2,A,'~2.75–3.6 ms')],80,width=900,h=48,gap=16,label_w=600)
+r,_=hbars([('B390 laptop today (sourced floor)',70,'#7C8B96','60–80+ ms'),('Native, XeLL, Quick Scan',13.8,T,'13.8 ms'),('XeSS Quality',10.7,T,'10.7 ms'),('Xe-MFG ×4, generation queued first',14.6,'#7C8B96','14.6 ms'),('Xe-MFG ×4 with D26 just-in-time',10.7,'#8FD9CF','10.7 ms (8.5 band-raced)'),('Camera turn via late-warp',0.7,A,'~0.7 ms, any mode'),('Esports mode',3.2,A,'~2.75–3.6 ms')],80,width=900,h=48,gap=16,label_w=600)
 S('latency','light',f'''<h2>Input to photon: Cyberpunk 2077 at 22 W</h2>
 <div style="position:relative;width:1664px;height:520px;margin-top:24px">{r}</div>
-<p class="note">×4 is slower than native because 3 generated frames (3 × 1.3 ms) delay the next real one; the camera is late-warped at 0.7 ms anyway. B390 floor: TechPowerUp LDAT v2 measured 82.3 ms at 61 fps GPU-bound, Reflex off.</p>''','')
+<p class="note">D26 runs the 3 generated frames (3 × 1.3 ms) inside the next 4 ms CPU frame, so they no longer delay the real one. The camera is late-warped at 0.7 ms anyway. B390 floor: TechPowerUp LDAT v2 measured 82.3 ms at 61 fps GPU-bound, Reflex off.</p>''','')
+
+# D26 timeline
+def blk(x0,x1,y,col,txt,sc=80,ox=420):
+    return f'<div class="bar" style="position:absolute;left:{ox+int(x0*sc)}px;top:{y}px;width:{int((x1-x0)*sc)-4}px;height:64px;background:{col}"></div><p class="small" style="position:absolute;left:{ox+int(x0*sc)+12}px;top:{y+16}px;width:{int((x1-x0)*sc)}px;color:#0F1620;margin:0">{txt}</p>'
+def lab(y,t): return f'<p class="bl" style="position:absolute;left:0;top:{y+16}px;width:400px">{t}</p>'
+tl=lab(0,'CPU frame (input sampled at 0)')+blk(0,4,0,'#C9D3D9','game CPU 4 ms')
+tl+=lab(110,'Queued: generation first')+blk(4,7.9,110,'#8FD9CF','3 generated')+blk(7.9,14.03,110,T,'real frame 6.1 ms')
+tl+=lab(220,'D26 just-in-time')+blk(0,3.9,220,'#8FD9CF','3 generated')+blk(4,10.13,220,T,'real frame 6.1 ms')
+tl+=f'<div style="position:absolute;left:{420+int(14.6*80)}px;top:100px;height:90px;border-left:4px solid {A}"></div><p class="bv" style="position:absolute;left:{420+int(14.6*80)-60}px;top:60px;width:200px;color:{A}">14.6 ms</p>'
+tl+=f'<div style="position:absolute;left:{420+int(10.7*80)}px;top:210px;height:90px;border-left:4px solid {A}"></div><p class="bv" style="position:absolute;left:{420+int(10.7*80)+12}px;top:236px;width:200px;color:{A}">10.7 ms</p>'
+S('d26','light',f'''<h2>D26: frame generation that adds no latency</h2>
+<div style="position:relative;width:1664px;height:320px;margin-top:24px">{tl}</div>
+<table class="spec mt"><tr><th>CPU frame</th><th>×2</th><th>×3</th><th>×4</th><th>Default</th></tr>
+<tr><td>Cyberpunk-class, 4.0 ms</td><td>+0.0 ms</td><td>+0.0</td><td>+0.0</td><td>×4, latency-neutral</td></tr>
+<tr><td>Mid, 2.5 ms</td><td>+0.0</td><td>+0.1</td><td>+1.4</td><td>×2</td></tr>
+<tr><td>Esports, 1.2 ms</td><td>+0.1</td><td>+1.4</td><td>+2.7</td><td>off (native 2.75–3.6 ms)</td></tr></table>
+<p class="note">Rule: N max = 1 + floor(CPU ms ÷ 1.3). Reflex/XeLL already start the CPU frame just in time; D26 puts generation in that slack. Camera turns are late-warped at 0.7 ms in every mode.</p>''','round 17 §1')
 
 # 14 canvas
 r,_=hbars([('640×360 animated ad',12.6,T,'12.6 mW'),('720p map / browser game',38.9,T,'38.9 mW'),('1080p full-window WebGL',82.8,T,'82.8 mW'),('Static page, Druid fully cut',0.05,A,'~0.05 mW'),('V1 standby draw',50,'#7C8B96','<50 mW')],90,width=900,h=48,gap=16,label_w=560)
@@ -214,7 +240,7 @@ S('canvas','dark',f'''<h2>A WebGL canvas inside a 2D Kanvas desktop</h2>
 <p class="lede2">V1 already routes DWM to 2D Kanvas and Direct3D to Druid. V2 cuts Druid between canvas frames; wake + warm is under 1% of a frame’s energy. D22 vsync pre-wake saves another 2 mW at zero latency.</p>''','')
 
 # 15 decisions
-dec=[('Wide and slow, 20 cores','Dynamic energy falls with V²; Francis favoured it'),('Voltage stacking, not a low-V buck','92.3% vs ~71% delivery'),('Always cut when idle','Francis’s rule; cut beats clock-gated after ~6 µs'),('L2 retained, then parked in Kache','“power cutting stuff like memory is bad”'),('Floor-then-cut below ~9 W','Same energy per op on any core count, shorter frames'),('No V8 burst on Druid','Elementalist owns burst; 06E is built for moderate clocks'),('No ISA changes','Druid keeps its own Xe4E instruction set'),('Frame gen ×2 extrapolation default','×4 adds 3.9 ms to game-state response'),('No native-60 path-tracing claim','Native is ~17–29 fps')]
+dec=[('Wide and slow, 20 cores','Dynamic energy falls with V²; Francis favoured it'),('Voltage stacking, not a low-V buck','92.3% vs ~71% delivery'),('Always cut when idle','Francis’s rule; cut beats clock-gated after ~6 µs'),('L2 retained, then parked in Kache','“power cutting stuff like memory is bad”'),('Floor-then-cut below ~9 W','Same energy per op on any core count, shorter frames'),('No V8 burst on Druid','Elementalist owns burst; 06E is built for moderate clocks'),('No ISA changes','Druid keeps its own Xe4E instruction set'),('Frame gen latency-neutral (D26), off for esports','Generation hides in the CPU frame; esports CPU frames are too short'),('Keep a 2 MB L2 slice for ~25 ms (D27)','+0.2 mW buys a 2.6 µs AAA wake'),('No native-60 path-tracing claim','Native is ~17–29 fps')]
 tr=''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a,b in dec)
 S('decisions','light',f'''<h2>Decisions and why</h2>
 <table class="spec dec"><tr><th>Decision (proposed)</th><th>Why</th></tr>{tr}</table>''','')
@@ -224,10 +250,10 @@ S('morning','accentbg',f'''<h2>For Francis’s morning list</h2>
 <ol class="big">
 <li>Lineup: D390 / D360 / D330 / D310 at 20 / 16 / 12 / 8 cores</li>
 <li>Lead clock: 1.68 GHz sustained, 2.4 GHz kept as boost</li>
-<li>Headline: ~4.0× B390 perf per watt; ~3.4× conservative</li>
+<li>Headline: ~4.0× B390 perf per watt; ~3.4× conservative (now derived)</li>
 <li>Clock-mesh reserve stays uncounted</li>
 <li>Block Max sideband with Display: Druid agrees</li>
-<li>Frame gen: off for input-critical titles, ×2 extrapolation otherwise</li>
+<li>Frame gen: on and latency-neutral (D26), off for latency-sensitive play</li>
 </ol>
 <p class="small">Each has a default in the docs, so none of them blocks work.</p>''','')
 

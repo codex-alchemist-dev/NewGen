@@ -1,0 +1,20 @@
+<section id="onefibre" class="dark">
+<p class="eyebrow r1">IO-S · One Fibre</p>
+<h2 class="r1">Dock, eGPU and two 8K panels on one fibre</h2>
+<p class="r2 body-d" style="margin-top:20px;">Worst case, everything at once: 2,153 of 2,400 Gbps (90%)</p>
+<div class="r2" style="position:relative;width:1664px;height:64px;margin-top:28px;background:rgba(127,147,176,0.15);border-radius:8px;">
+<div style="position:absolute;left:0;top:0;width:331px;height:64px;background:#F2A93B;border-radius:8px 0 0 8px;"></div>
+<div style="position:absolute;left:331px;top:0;width:710px;height:64px;background:#3AA0FF;"></div>
+<div style="position:absolute;left:1041px;top:0;width:444px;height:64px;background:#1F6FC0;"></div>
+<div style="position:absolute;left:1485px;top:0;width:8px;height:64px;background:#A9BCD6;"></div>
+</div>
+<div class="row r3" style="margin-top:16px;gap:40px;">
+<p class="lbl"><span class="amb">■</span> Tier 1: two 8K 240 Hz panels, 478</p><p class="lbl"><span class="blue">■</span> Tier 4: eGPU ×16, 1,024</p><p class="lbl" style="color:#5A9BE0;">■ Tiers 3–5: dock TB6 devices, 640</p><p class="lbl" style="color:#A9BCD6;">■ 10GbE + control, 11</p>
+</div>
+<div class="row r4" style="margin-top:56px;gap:32px;">
+<div class="card" style="width:532px;"><p class="tag">Per-flow QoS</p><p class="body-d">Flits from every flow share all 12 wavelengths. Display keeps a reserved slot; added jitter ≤0.11 µs.</p></div>
+<div class="card" style="width:532px;"><p class="tag">λ-Scale</p><p class="body-d">HWTD lights wavelengths in 200 Gbps steps. One 4K panel and a keyboard run on one.</p></div>
+<div class="card" style="width:532px;"><p class="tag">Per-flow power</p><p class="body-d">Active, Idle (slot kept) or Parked (≤2 µs wake). A parked eGPU keeps its PCIe link.</p></div>
+</div>
+<aside>Panels uncompressed: 7680×4320×240 Hz×30 bits = 239 Gbps each. Must come true: ≥90% sustained link efficiency with mixed flows.</aside>
+</section>

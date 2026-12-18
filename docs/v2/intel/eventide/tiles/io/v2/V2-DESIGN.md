@@ -10,7 +10,7 @@ Rules followed: V1 figures stay (160 Gbps symmetric, 240 Gbps boost, ~24 GB/s NV
 
 ## What V2 adds, in one paragraph
 
-Every port is a Port Core, every byte is scheduled by Need Technologies against HWTD telemetry, every link that leaves the package is sealed, and the tile drops to about 50 mW when nothing is plugged in. Headlines and taglines for the V2 tile are Francis's to set; none are proposed here.
+Every port is a Port Core, every byte is scheduled by Need Technologies against HWTD telemetry, every link that leaves the package is sealed, and the tile drops to about 1.6 mW when nothing is plugged in (ROUND-2). Headlines and taglines for the V2 tile are Francis's to set; none are proposed here.
 
 V2 figures (proposed):
 
@@ -19,10 +19,10 @@ V2 figures (proposed):
 | Thunderbolt 6 | 160 Gbps sym / 240 boost, 4 ports | same, plus Boost Flip in ≤1 ms and Lane-Scale |
 | Light Dock (new) | none | 2.4 Tbps per direction over fibre, sealed |
 | External GPU | "80+ Gbps sustained" | PCIe 6.0 ×16 over Light Dock: 1,024 Gbps, 12.8× |
-| NVMe | ~24 GB/s per ×4 slot, 2 slots | 48 GB/s striped across both (VMD) |
+| NVMe | ~24 GB/s per ×4 slot, 2 slots | 48 GB/s reads across both (VMD Mirror-Read) |
 | Ethernet | 2.5GbE | 10GbE (decided S4), MACsec, hardware time |
 | Display tier | <100 µs guaranteed | same guarantee; I/O-added jitter ≤0.11 µs |
-| Idle, nothing plugged in | not stated | ≈50 mW tile |
+| Idle, nothing plugged in | not stated | ≈1.6 mW tile |
 | Tile bandwidth per direction | not stated | 1.16 Tbps copper, 3.56 Tbps with Light Dock |
 
 ---
@@ -85,7 +85,7 @@ A dock link leaves the package as light, through a FOveros 2.0 off-package fibre
 
 - **Rate:** 12 wavelengths × 200 Gbps 16-QAM = **2.4 Tbps per direction** (decided FOveros N5 lane format). Round 3 sized 800 Gbps; that could not carry a full-width eGPU, so V2 raises it.
 - **What it carries at once:** PCIe 6.0 ×16 to an external GPU (1,024 Gbps), all four TB6 ports' worth of downstream devices (640 Gbps) and 10GbE: 1,674 Gbps, 70% of the link (CALC).
-- **Energy:** 48 to 120 mW per direction for the optics (20 to 50 fJ/bit with coupling loss). The same bits on copper at 4 to 6 pJ/bit would cost 19 to 29 W (CALC). About 200× less energy per bit.
+- **Energy (corrected in ROUND-2 §2.1):** 0.42 to 0.65 pJ/bit with optics, receive DSP, AES and framing all counted: 2.0 to 3.1 W at full rate both ways. The same bits on copper at 4 to 6 pJ/bit would cost 19 to 29 W: about 6 to 14× less energy (CALC).
 - **Light Dock Seal (cipher):** AES-256-GCM, the cipher family of PCIe IDE, 256-bit keys per CNSA 2.0. Twelve AES cores per direction at 204.8 Gbps each = 2,458 Gbps (CALC). Area ≈0.35 mm² (CALC on EST gate area); power ≈0.96 W at full duplex rate, scaling with traffic, zero when gated.
 - **Keys:** attach handshake with ML-KEM-1024 and ML-DSA-87 on the PSM's post-quantum engine; hitless rekey every 2 s at full rate by HKDF-SHA-384; full handshake every 60 min and at every attach; key slots zeroed on undock. Session keys reach the I/O tile over V1's "dedicated, encrypted channel" from the PSM.
 - **Latency:** transmit +1 ns; receive +164 ns per 16 KB aggregated tag check at 800 Gbps, less at 2.4 Tbps (strict mode, default).
@@ -190,9 +190,9 @@ Francis's Dec 16 repairability route names service-replaceable edge tiles. The I
 
 | State | Tile power |
 |---|---|
-| Nothing plugged in, all Port Cores gated | ≈50 mW (4 × ≤10 mW sleeping ports, ≤10 mW logic, plug detect) |
+| Nothing plugged in, all Port Cores power-cut | ≈1.6 mW (ROUND-2 §1; round 1 said ≈50 mW) |
 | Desk use: one TB6 port on one lane, light NVMe | ≈0.7 to 1.0 W |
-| Light Dock at full 2.4 Tbps each way, sealed | ≈1.0 W cipher + 0.1 to 0.24 W optics |
+| Light Dock at full 2.4 Tbps each way, sealed | 2.0 to 3.1 W (ROUND-2 §2.1) |
 | Four copper TB6 ports flat out | 5.1 to 7.7 W (CALC) |
 
 ---

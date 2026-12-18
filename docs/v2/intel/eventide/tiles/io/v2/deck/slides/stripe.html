@@ -1,0 +1,15 @@
+<section id="stripe" class="light">
+<p class="eyebrow r1">IO-Q · Mirror-Read</p>
+<h2 class="r1">48 GB/s reads that survive a dead drive</h2>
+<table class="r2" style="margin-top:40px;">
+<tr><th>Mode</th><th>Reads</th><th>Writes</th><th>One drive fails</th></tr>
+<tr><td><b>Mirror-Read</b> (proposed default)</td><td class="num">48 GB/s</td><td class="num">24 GB/s</td><td>Keeps running at 24 GB/s, no data lost; 4 TB rebuild ≈170 s</td></tr>
+<tr><td>RAID-0 (opt-in)</td><td class="num">48 GB/s</td><td class="num">48 GB/s</td><td>Volume lost; the PSM flags this at creation</td></tr>
+<tr><td>Degraded link (a slot trains to ×2)</td><td colspan="3">Stripe weights follow each slot’s measured bandwidth; NVMe 2.3 Rapid Path Failure Recovery covers path loss</td></tr>
+</table>
+<div class="row r3" style="margin-top:48px;gap:40px;">
+<div class="card" style="width:800px;"><p class="tag">Per slot</p><p class="body-l">PCIe 6.0 ×4 at 64 GT/s, NVMe 3.0, ~24 GB/s sequential.</p></div>
+<div class="card" style="width:820px;"><p class="tag">Tile power at 48 GB/s</p><p class="body-l"><b>2.1–2.5 W</b>: PHYs 1.5–1.9 W, return path narrowed by L0p 0.3 W, root complex and VMD 0.3 W. HWTD caps each SSD via NVMe 2.3.</p></div>
+</div>
+<aside>Rebuild time at full write rate: 4 TB / 24 GB/s ≈ 167 s; slower if run as Tier 5 background.</aside>
+</section>

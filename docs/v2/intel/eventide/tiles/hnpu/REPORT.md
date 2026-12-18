@@ -1,3 +1,5 @@
+REJECTED pitch (Francis, Dec 18): combined-thread report, superseded by the per-tile V2 report.
+
 # HNPU V2 report (Intel 04A)
 
 Slide deck (all three tiles): https://claude.ai/artifact/YD7mpdg93e5hoz26xcwzj1 (source in ../deck/).

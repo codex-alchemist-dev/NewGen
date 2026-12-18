@@ -1,3 +1,5 @@
+**REJECTED (Francis, Dec 18): every unapproved V2 proposal is rejected pending a verbatim V1 audit. See `V1-AUDIT.md`. Decisions Francis picked himself still stand.**
+
 # BionzXR V2: family pages over SKU pages (Dec 18)
 
 Status: every item PROPOSED. Arithmetic: `family_calc.py`.

@@ -1,5 +1,7 @@
 # 2D Kanvas Renderer (2DKR) V2: report, revision 2 (per family)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): all V2 proposals in this folder are rejected for now.** Francis: "this does not inspire confidence that ANY of your threads ever even analyzed their V1s". Only decisions Francis picked himself stand (Display tile owns scan-out, Dec 15). See **V1-AUDIT.md** for the verbatim V1 re-read and every place this work missed or contradicted V1.
+
 Status: **Dec 18 2026, updated by round 23 (family pages win over the generated SKU pages, Francis). Replaces V2-REPORT.md, which Francis rejected** because it (like many V2 pitches) assumed ZAM and Kache Kore on every family. Every figure here is built on each family's memory and cache from the V1 family, hub and tile pages (rounds 22–23). Everything is **Proposed** until Francis decides; non-node questions carry a *proposed default* (§9).
 
 **Ratios** are labelled **compositor only** (the composing unit, its memory traffic, its wakes) or **system** (plus panel link and panel drive, identical whichever unit composes; drive basis Display PR 643: 15 pJ per subpixel write × damaged px × 3 writes SDR). Baselines: HWTD power-cuts Druid whenever no 3D work is queued; Druid is compared cut and woken per frame, never awake.

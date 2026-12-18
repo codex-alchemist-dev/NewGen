@@ -1,5 +1,7 @@
 # 2D Kanvas Renderer (2DKR) V2: summary of rounds 1–21
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): all V2 proposals in this folder are rejected for now.** Francis: "this does not inspire confidence that ANY of your threads ever even analyzed their V1s". Only decisions Francis picked himself stand (Display tile owns scan-out, Dec 15). See **V1-AUDIT.md** for the verbatim V1 re-read and every place this work missed or contradicted V1.
+
 > **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected this pitch: like many V2 pitches, it assumed ZAM and Kache Kore on every family. V1 SKU pages: Atom 500 and Atom Ultra 500 have no ZAM and no Kache Kore (LPDDR6X on-package); Core i500 has no ZAM, no NPU and no LP Island (DDR6). Kept for the record only. The replacement is **V2-REPORT-R2.md** (per-family figures, round 22): Atom day 0.140 Wh vs Druid 0.569 (4.1× compositor only, 3.5× system); Core/Ultra/X7 4K 4.8× system; X9 16K 4.7×; worst case per family (X9 0.59 W at 60 Hz content).
 
 

@@ -122,3 +122,5 @@ Francis approved everything below. Entries that were coordinator rulings or figu
 - (Dec 17 2026) Proposed (Thread Director query, pending Francis): island power-switch open time ~0.1-0.3 ns (header ~5 m width, ~6-10 nF gate, staged fingers); the 5 mV L·di/dt bound sets the ramp (2.4 ns at 0.4 pH). ELECTRICAL.md.
 
 - (Dec 17 2026) Added MORNING-SUMMARY.md (decided / proposed-pending-Francis / open-data), coordinator suggestion.
+
+- (Dec 18 2026) V1 audit after Francis reopened the nodes: V1-AUDIT.md (every V1 04A line verbatim with page and V2 status), roster items 42-50 carry missing V1 technologies; 8 conflicts listed for Francis. Not merged.

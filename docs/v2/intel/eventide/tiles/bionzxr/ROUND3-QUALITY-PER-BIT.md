@@ -1,3 +1,5 @@
+**REJECTED (Francis, Dec 18): every unapproved V2 proposal is rejected pending a verbatim V1 audit. See `V1-AUDIT.md`. Decisions Francis picked himself still stand.**
+
 # BionzXR · round 3: encoder quality per bit vs AV1/AV2 references · PROPOSED
 
 Status: PROPOSED. Follows V1 (AV2 hardware encode, VRV1/VRV2, 8K240 peak). Adds quality-per-bit figures.

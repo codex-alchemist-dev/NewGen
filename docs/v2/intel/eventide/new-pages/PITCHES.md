@@ -1,4 +1,6 @@
-# Eventide V2 new-page pitches (PROPOSED, round 4)
+# Eventide V2 new-page pitches (REJECTED, round 4)
+
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches because many figures assumed Atom SKUs use ZAM. V1 fact: Atom 500 and Atom Ultra 500 have no ZAM and no Kache Kore; they use LPDDR6X. Core i500 has no NPU and no ZAM; it uses DDR6. Every figure below stays for history only until the family audit (FAMILY-AUDIT.md) and the tile threads' corrected figures rebuild it.
 
 Each entry is content only, not a page plan. Status tags: **KEPT** = Francis decision or kept V2 item. **PROPOSED** = awaiting Francis. **V1** = already in V1 Eventide, cited, not new.
 

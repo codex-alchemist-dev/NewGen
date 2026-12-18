@@ -84,6 +84,12 @@ New in this per-tile pass:
 | BX-18 | **Hexa RAW.** The ISP reads α0 six-channel RGBMCY RAW (6-ch spectral demosaic, Hexa RAW curves) as well as Bayer RAW | No new block; part of each core's ISP | Sister product α0; Eventide Display is RGB+MCY |
 | BX-19 | **Tether link budget**, stated per V1 use case | ProRes RAW 6K120 12-bit in = 28.7 Gb/s (36% of one TB5 port); α1 8K30 RAW = 11.9 Gb/s (15%) | V1 "Sony USB-C / TB5 plug-and-play RAW ISP" |
 | BX-20 | **Per-SKU peak, stated by count** | Atom Ultra 1 core 8K30/4K120; U3 8K60; U5 8K90; U7/U9 8K120 = **4K480** (matches the V1 SKU "4K480 AV2"); X500 8K240 | BX-1 |
+| BX-21 | **Quality preset matches slow software** (round 2) | Within 5% of AVM: −26.3% / −30.5% vs AV1 reference; −29.8% / −33.8% vs SVT-AV1 preset 4 | 4× cycles per pixel at the 8K60 cap |
+| BX-22 | **Call encode to 4.3 mW** (round 2): static-block skip, ISP motion reuse, 0.20 V | 12.2 → 9.1 → 6.8 → 4.3 mW | `ROUND2.md` §2 |
+| BX-23 | **Wide cores**: two pixel lanes per core (round 2) | 8K480 = 16K120 at 17.8 W, 1.12 nJ/px; 44.5 mm² (V1 change) | `ROUND2.md` §3 |
+| BX-24 | **Stills burst engine** (HEIF, AVIF, JPEG XL) | α1 50 MP × 120 fps = 75% of X9 | α0 "120fps HEIF 16K hardware" |
+| BX-25 | **Multi-view VRV** for volumetric capture | 3 × 8K60 = 5.97 Gpx/s | MV-HEVC precedent |
+| BX-26 | **Always-on Replay** | 1440p60, 154 mW, 750 MB per 5 min | one core, any family with BionzXR |
 
 ## 4. Area budget (V1 42 mm²)
 
@@ -107,7 +113,8 @@ V1's 42 mm² holds; the V2 blocks fit with 3.8 mm² left.
 | 1080p30, one core, 0.45 V | 62.2 Mpx/s | 141 mW |
 | 1080p30, 0.25 V | | 43 mW |
 | 1080p30, 0.25 V, call preset | | 31 mW |
-| 1080p30, 0.25 V, call preset, subject-aware | | **12.2 mW** |
+| 1080p30, 0.25 V, call preset, subject-aware | | 12.2 mW |
+| + static skip, ISP motion reuse, 0.20 V (round 2) | | **4.3 mW** |
 | VRV2 Transport, 2 × 3,840² at 120 Hz | 3.54 Gpx/s | 71 mW |
 
 Peak power density: 0.43 W/mm².
@@ -156,7 +163,9 @@ Nothing in this report assumes ZAM or Kache on Atom. The 1080p30 call encode mov
 3. 16K60 and 4K960 on X500 (BX-12).
 4. Copper line resolved as in-tile tables + photonic frames.
 5. Lookahead core as a new BionzXR core type (BX-14).
-6. Call encode owner: BionzXR at 12.2 mW (subject-aware) or MFX's limited encode. Default: HWTD picks the cheaper of the two.
+6. Call encode owner: BionzXR at 4.3 mW (round 2) or MFX's limited encode. Default: HWTD picks the cheaper of the two.
 7. Atom Ultra "tiny" core = one standard core.
+8. Wide cores (BX-23): 8K480 / 16K120 at 18 W, 44.5 mm² against V1 42 mm².
+9. Always-on Replay (BX-26).
 
 No node decision is open for BionzXR.

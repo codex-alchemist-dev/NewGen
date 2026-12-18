@@ -4,7 +4,7 @@ REJECTED (Francis, Dec 18 11:03 PH): every proposal in this report is rejected f
 
 - **Compute:** 4–8 TOPS by series, as the SKU pages give it (4: A3/A5/C3/C5/I3/I5 · 5: A7/A9/C7/C9/I7/I9/P3/P5/U3 · 6: P7/P9/U5/U7 · 7: U9 · 8: X7/X9). The ~2 TOPS figure is withdrawn.
 - **Wake-on-voice:** stays on the LPNPU, as the LPNPU page and every SKU page give it ("LPNPU-powered"). GNA keeps V1's "Wake-Word Detection" use case, running alongside the LPNPU.
-- **Placement:** as V1 states it: "Integration: Klangkerne tile (direct coupling on uncore)", "Direct hardware path to Klangkerne". No separate-tile default.
+- **Placement:** in the Klangkerne tile, as V1 states it: "Integration: Klangkerne tile (direct coupling on uncore)", "Direct hardware path to Klangkerne". No separate-tile default.
 - **Pipeline:** V1's "GMM + DNN Dual Pipeline", with GMM and DNN running in parallel. The serial voice-gate cascade (T3) is withdrawn.
 - **Acoustic context:** V1's classes "office, car, outdoors, music playback", used "to tune processing parameters dynamically".
 - **Vision:** V1's full "Vision inference for audio-visual context detection" and "Audio-visual context awareness enables personalization". T12's call-only limit is withdrawn.
@@ -139,8 +139,8 @@ The combined thread proposed cutting the slot to 2.6 mm². This report uses the 
 
 | Conflict | Status |
 |---|---|
-| Wake-on-voice on the LPNPU (LPNPU page, all SKU pages) vs "Wake-Word Detection" on GNA (tile page, hub) | Both carried as V1 writes them; the split is Francis's |
-| "Klangkerne tile (direct coupling on uncore)" (tile page) vs GNA listed apart in SKU lithography | V1 tile-page wording carried; Francis's |
+| Wake-on-voice on the LPNPU (LPNPU page, all SKU pages) and "Wake-Word Detection" on GNA (tile page, hub) | Both carried as V1 writes them |
+| "Klangkerne tile (direct coupling on uncore)" (tile page) vs GNA listed apart in SKU lithography | GNA sits in the Klangkerne tile (tile page wins) |
 | 45 mW (tile) vs <100 mW typical (SKU generator) | Tile page wins: 45 mW max |
 | Idle ledger books the GNA wake path at 0.1 mW | Under V1's "<1 mW"; no change proposed |
 
@@ -155,8 +155,7 @@ The combined thread proposed cutting the slot to 2.6 mm². This report uses the 
 
 ## 9. Questions for Francis
 
-1. Wake-on-voice split: the LPNPU (LPNPU page, SKU pages) or the GNA's "Wake-Word Detection" (tile page, hub), or both as V1 writes it? No default taken.
-2. Placement: inside the Klangkerne tile (tile page) or a tile of its own beside it (SKU lithography list)? No default taken.
+None. V1 answers both earlier questions (coordinator, Dec 18): wake-on-voice runs as V1 writes it, and GNA sits in the Klangkerne tile.
 
 ## 10. Rules applied
 

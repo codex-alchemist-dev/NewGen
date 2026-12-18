@@ -2,20 +2,9 @@
 
 Status: **every item here is Proposed**, except where marked Francis. This replaces [v2-summary.md](v2-summary.md), which Francis rejected because several pitches assumed Atom parts use ZAM. Every family assumption was re-checked against all 96 V1 SKU pages (`Intel/Eventide/SKU/*`) before any figure below was written. It is not a page plan. **Slide deck (R2):** https://claude.ai/artifact/En9tiSuRgCA8YVWTxBiS94. The first deck (https://claude.ai/artifact/CgdL9K7ek6BoUqjPvktBZf) is marked rejected.
 
-## 1. V1 facts the families are built on (from the SKU pages)
+## 1. Basis
 
-| Family | Memory | Kache Kore | NPUs | LP Island | Graphics |
-|---|---|---|---|---|---|
-| Atom 500 (A3–A9) | LPDDR6X **on package**, soldered, 8–48 GB. **No ZAM, no Kache** | none | LPNPU 88 | yes | Druid D310–D390 |
-| Atom Ultra 500 (P3–P9) | LPDDR6X on package, 12–56 GB. **No ZAM, no Kache** | none | LPNPU 88 | yes | Druid D330–D390 |
-| Core 500 (C3–C9) | ZAM 32–72 GB | 0.5–3 GB (V1) | HNPU 16–36, LPNPU 88 | yes | Druid D310–D390 |
-| Core i500 (I3–I9) | DDR6 / LPDDR6X **off package**, up to 256 GB. **No ZAM** | 1–4 GB (V1) | **none**; GNA only | **no** (Compute Tile only) | Druid D310–D390 by tier; F parts none |
-| Core Ultra 500 (U3–U9) | ZAM 64–512 GB | 2–4 GB (V1) | HNPU 65–192, LPNPU 20 / 24 / 28 / 32 | yes | Druid; Elementalist E580–E1080 on HX |
-| Core Xeon 500 (X7, X9) | ZAM 1–2 TB | 3–4 GB (V1) | HNPU 224 / 256, LPNPU 88 | yes | Elementalist E1080 + Druid D390 LP |
-
-ZAM bandwidth (ZAM edition 2, PR 728) follows V1's by-suffix ratios: V 0.65, U 0.675, H 0.75, HX 0.875, HK 0.925, HKX 1.0. X9 HX / HK / HKX about 36.8 / 38.9 / 42 TB/s; Core Ultra U3 HK about 9.7 TB/s; Core 500 about 3.6–4.1 TB/s. Idle does not move.
-
-Francis decisions on top of V1 (kept): Kache Core 500 2–12, Core i500 4–12, Core Ultra 8–12, X7 12, X9 16 GB, Atom none; ZAM M1 IGZO access cell (Dec 18); Druid is cut whenever there is no 3D.
+Every family figure below uses the memory, NPUs and LP Island that the V1 SKU pages list; the per-family V1 table is in [IDLE-LEDGER.md](IDLE-LEDGER.md) round 3k. ZAM bandwidth follows ZAM edition 2 (PR 728, V1 suffix ratios). Francis decisions used: Kache sizes, ZAM M1, Druid cut when there is no 3D.
 
 ## 2. What the audit changed
 

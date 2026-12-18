@@ -1,0 +1,26 @@
+<section id="lanesense" style="background:var(--ink)">
+<p class="eyebrow">K2 · Lane Sense  ·  K11 · Link cores</p>
+<h2 style="width:1600px;margin-bottom:32px">A medium clock on every band, read from headers the radio already decodes</h2>
+<div class="row" style="align-items:flex-start">
+<div class="col" style="flex:0 0 880px">
+<div style="display:grid;grid-template-columns:repeat(4,205px);gap:20px">
+<div class="card rise" style="padding:20px"><p class="k" style="font-size:22px">Chip 1 · 5L</p><p class="fig" style="font-size:32px">free</p></div>
+<div class="card rise d1" style="padding:20px"><p class="k" style="font-size:22px">Chip 1 · 6</p><p class="fig" style="font-size:32px;color:var(--hot)">2.91 ms</p></div>
+<div class="card rise d2" style="padding:20px"><p class="k" style="font-size:22px">Chip 1 · 5H</p><p class="fig" style="font-size:32px;color:var(--hot)">0.44 ms</p></div>
+<div class="card rise d3" style="padding:20px"><p class="k" style="font-size:22px">Chip 1 · 2.4</p><p class="fig" style="font-size:32px">free</p></div>
+<div class="card rise d1" style="padding:20px"><p class="k" style="font-size:22px">Chip 2 · 5L</p><p class="fig" style="font-size:32px;color:var(--hot)">5.02 ms</p></div>
+<div class="card rise d2" style="padding:20px"><p class="k" style="font-size:22px">Chip 2 · 6</p><p class="fig" style="font-size:32px">free</p></div>
+<div class="card rise d3" style="padding:20px"><p class="k" style="font-size:22px">Chip 2 · 5H</p><p class="fig" style="font-size:32px;color:var(--hot)">1.37 ms</p></div>
+<div class="card rise d4" style="padding:20px"><p class="k" style="font-size:22px">Chip 2 · 2.4</p><p class="fig" style="font-size:32px;color:var(--hot)">0.08 ms</p></div>
+</div>
+<p style="margin-top:20px;font-size:24px;color:var(--mut)">Illustration: time until each link core’s channel is free, as Lane Sense would hand it to HWTD.</p>
+<div class="card" style="margin-top:28px;padding:28px"><p class="k">Link cores · 4 per chip</p><p>One MAC pipeline per band, each with its classifier, clock and Freshest-Slots. HWTD schedules 4 or 8 like any core class.</p></div>
+</div>
+<div class="col">
+<div class="card"><p class="k">Clock resolution</p><p class="fig">13.6 µs</p><p>One OFDM symbol. Every PPDU header states its length</p></div>
+<div class="card" style="margin-top:24px"><p class="k">Input age with the latch on the predicted access</p><p class="fig">≈0.1 ms</p><p>Removes the 0.5 ms snapshot grid from K1’s 0.57 ms (CALC)</p></div>
+
+</div>
+</div>
+<aside>Lane Sense also drives the link pick: the first copy goes to the link that frees first.</aside>
+</section>

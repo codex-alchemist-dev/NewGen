@@ -1,0 +1,23 @@
+<section id="sonar" style="background:var(--paper)" class="light">
+<p class="eyebrow">K7 · SONAR, stitched and bistatic</p>
+<h2 style="width:1600px">Sweeping 5 and 6 GHz together sharpens range from 47 cm to 7.6 cm</h2>
+<div style="position:relative;width:1664px;height:250px">
+<svg aria-label="Frequency axis from 5150 to 7125 MHz: one 320 MHz channel versus the full stitched span" width="1664" height="250" viewBox="0 0 1664 250" style="position:absolute;left:0;top:0">
+<rect x="0" y="120" width="1664" height="4" fill="#C9C3B4"/>
+<rect x="0" y="40" width="628" height="60" rx="6" fill="#2FC6B5" opacity=".55"/>
+<rect x="654" y="40" width="1010" height="60" rx="6" fill="#2FC6B5"/>
+<rect x="1100" y="150" width="270" height="40" rx="6" fill="#FF5A36"/>
+</svg>
+<p class="lbl" style="left:16px;top:52px;color:#0D1424">5 GHz band, 745 MHz</p>
+<p class="lbl" style="left:670px;top:52px;color:#0D1424">6 GHz band, 1,200 MHz</p>
+<p class="lbl" style="left:1390px;top:156px;color:#0D1424">one 320 MHz channel</p>
+<p class="lbl m" style="left:0;top:200px;color:#3E4A63">5150 MHz</p>
+<p class="lbl m" style="left:1520px;top:200px;color:#3E4A63">7125 MHz</p>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="card col"><p class="k">Range resolution</p><p class="fig">0.47 m → 7.6 cm</p><p>c / 2B over a 1,975 MHz aperture (CALC). Chronos (NSDI 2016) stitched Wi-Fi bands for decimetre localisation</p></div>
+<div class="card col"><p class="k">Bistatic on two-chip parts</p><p class="fig">chip 1 → chip 2</p><p>One 360° antenna sounds, the other listens, so the receiver is not blinded by its own transmitter. IEEE 802.11bf-2025 covers bistatic sensing below 7 GHz</p></div>
+<div class="card col"><p class="k">Pre-filter on the tile</p><p class="fig">≤0.3 mW idle</p><p>Wakes the LPNPU only on Doppler energy. New use: a second person behind you dims the screen</p></div>
+</div>
+<aside>Families without an LPNPU (Core i500) could run approach and leave detection on the pre-filter alone; whether they get SONAR is a question for Francis. A sweep of six 320 MHz blocks takes about 1 ms (EST); on one-chip parts it runs inside TWT sleep gaps.</aside>
+</section>

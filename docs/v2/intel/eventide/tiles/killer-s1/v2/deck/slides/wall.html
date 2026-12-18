@@ -1,0 +1,24 @@
+<section id="wall" style="background:var(--ink)">
+<p class="eyebrow">The long-PPDU wall</p>
+<h2 style="width:1600px">One 5.48 ms transmission ahead of the game packet sets the tail</h2>
+<div class="row" style="align-items:flex-start">
+<div class="col" style="flex:0 0 720px">
+<p style="font-size:28px">A packet that lands while a link is busy waits out the rest of that transmission. With full-length PPDUs on a link busy a fraction ρ of the time, the wait tops 1 ms with probability 0.82ρ. Copies on k links all wait that long with probability (0.82ρ)<sup>k</sup>.</p>
+<p style="font-size:28px;margin-top:28px">A home router offers 2 to 4 links. Holding p99 at 1 ms would take 6 to 15.</p>
+</div>
+<div class="col" style="position:relative;height:560px">
+<p class="lbl m" style="left:0;top:0;color:var(--mut)">Links needed for p99 ≤ 1 ms (CALC)</p>
+<div style="position:absolute;left:0;top:70px;width:900px">
+<div class="rise d1" style="display:flex;align-items:center;gap:24px;margin-bottom:36px"><p style="width:130px;font-size:26px">ρ = 0.5</p><div class="grow d1" style="height:64px;width:360px;background:var(--cool);border-radius:8px"></div><p style="font-family:'JetBrains Mono';font-size:32px;color:var(--paper)">6</p></div>
+<div class="rise d2" style="display:flex;align-items:center;gap:24px;margin-bottom:36px"><p style="width:130px;font-size:26px">ρ = 0.7</p><div class="grow d2" style="height:64px;width:540px;background:#F0A33A;border-radius:8px"></div><p style="font-family:'JetBrains Mono';font-size:32px;color:var(--paper)">9</p></div>
+<div class="rise d3" style="display:flex;align-items:center;gap:24px"><p style="width:130px;font-size:26px">ρ = 0.9</p><div class="grow d3" style="height:64px;width:690px;background:var(--hot);border-radius:8px"></div><p style="font-family:'JetBrains Mono';font-size:32px;color:var(--paper)">15</p></div>
+</div>
+<div style="position:absolute;left:154px;top:50px;width:0;height:360px;border-left:4px dashed var(--paper)"></div>
+<div style="position:absolute;left:394px;top:50px;width:0;height:360px;border-left:4px dashed var(--paper)"></div>
+<p class="lbl" style="left:90px;top:420px;color:var(--paper)">1 link</p>
+<p class="lbl" style="left:300px;top:420px;color:var(--paper)">4 links: most a router offers</p>
+<p class="lbl" style="left:0;top:480px;width:880px;white-space:normal;color:var(--mut)">Measured neighbour PPDUs: p90 and max 5.48 ms, the Wi-Fi 7 limit (SIM)</p>
+</div>
+</div>
+<aside>Bar length is proportional to links needed, 60 px per link. Residual-life calculation for fixed 5.48 ms busy periods, independent links assumed.</aside>
+</section>

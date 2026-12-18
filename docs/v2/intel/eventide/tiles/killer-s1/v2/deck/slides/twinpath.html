@@ -1,0 +1,22 @@
+<section id="twinpath" style="background:var(--ink)">
+<p class="eyebrow">K5 · Twin Path  ·  K6 · L4S lane</p>
+<h2 style="width:1600px">Two new paths around a crowded router</h2>
+<div class="row">
+<div class="card col rise">
+<h3>Twin Path: Wi-Fi and 5G at once in ranked play</h3>
+<p style="margin-top:12px">The S1 sends each game packet over Wi-Fi and its own 5G link; the server keeps the first. HWTD turns it on only while a Killer-prioritised game runs.</p>
+<div class="row" style="margin-top:36px;gap:32px">
+<div><p class="fig" style="font-family:'JetBrains Mono';font-size:48px;color:var(--cool);font-weight:600">0.3–0.6 ms</p><p style="font-size:24px">mmWave air one-way, configured grants (CALC)</p></div>
+<div><p class="fig" style="font-family:'JetBrains Mono';font-size:48px;color:var(--hot);font-weight:600">+0.3–0.6 W</p><p style="font-size:24px">modem while active (EST)</p></div>
+</div>
+<p style="margin-top:32px;font-size:24px;color:var(--mut)">Based on 3GPP TS 24.193 Rel-18 steering modes: “active-standby, smallest delay, load balancing, priority based or redundant”.</p>
+</div>
+<div class="card col rise d1">
+<h3>L4S lane for cloud games and uploads</h3>
+<p style="margin-top:12px">The S1 gives ECN-marked L4S flows their own short uplink queue, away from bulk traffic, and shows whether the router and ISP honour L4S.</p>
+<div style="margin-top:36px"><p class="fig" style="font-family:'JetBrains Mono';font-size:48px;color:var(--cool);font-weight:600">−78%</p><p style="font-size:24px">“working latency” in Comcast’s L4S trials, developed with Valve, NVIDIA and Apple</p></div>
+<p style="margin-top:32px;font-size:24px;color:var(--mut)">Source: Tom’s Hardware, Jan 29 2025. L4S: IETF RFC 9330–9332.</p>
+</div>
+</div>
+<aside>Twin Path needs an operator that supports redundant multi-access sessions; the paths reach the server by different routes, so the gain is in stalls and tail loss rather than the median.</aside>
+</section>

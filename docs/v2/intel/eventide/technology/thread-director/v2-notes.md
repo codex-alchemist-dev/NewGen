@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18 11:03 UTC): every V2 proposal in this file is rejected for now.** That covers P2–P11, the round 10–13 items and every "default taken". Francis's own decisions still stand: scalable director cores (Atom 1, X9 ~8, one root, spares), fully dynamic power and clocks with every chip idling below 1 W, HWTD gating everything, and sensors shared with HWTD telemetry (see `../../FRANCIS-DECISIONS.md`). See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1. Section 7 of that file restores V1 on every proposal-only point (wake 1–10 ns, DVFS 10–100 ns, tile gate <1 µs, PPW +42/+44/+56/+64%, dispatch Classes 0–3, GNA as LPNPU pre-filter, LPE alive in standby, and every V1 role) and overrides any conflicting figure below.
+
 # Hardware Thread Director (HWTD): V2 notes, round 1
 
 Status: round 1 for the coordinator. Nothing here is decided. Every item is PROPOSED unless it says "kept" or "approved" and cites the decision.

@@ -1,11 +1,11 @@
 <section id="llm" class="light">
 <p class="eyebrow r1">C1 · Self-speculation engine</p>
-<h2 class="r2" style="width:1600px;">Llama 3.1 8B: about 700 tokens/s at published acceptance, up to about 1,000 with a matched tree</h2>
+<h2 class="r2" style="width:1600px;">Llama 3.1 8B: 665–745 tokens/s at published acceptance; ~1,000 is a fitted-tree stretch</h2>
 <div class="col r3" style="margin-top:56px;gap:24px;">
 <div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:520px;">No speculation</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:178px;background:#7F93B0;"></div></div><p class="lbl">228</p></div>
 <div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:520px;">Published τ 6.23, 60-token tree</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:583px;background:#1F6FC0;"></div></div><p class="lbl"><b>665–745</b></p></div>
 <div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:520px;">30-token tree, sampled (T=1)</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:710px;background:#A9BCD6;"></div></div><p class="lbl">812–907</p></div>
-<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:520px;">30-token tree, greedy</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:783px;background:#9A5B00;"></div></div><p class="lbl"><b>up to ~1,000</b></p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:520px;">30-token tree, greedy (stretch)</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:783px;background:#9A5B00;"></div></div><p class="lbl"><b>up to ~1,000</b></p></div>
 </div>
 <div class="row r4" style="margin-top:56px;gap:28px;">
 <div class="card" style="flex:1;"><h3>How</h3><p class="body-l">EAGLE-3-class draft heads, trained on the shipped quantised model, draft a tree; one weight read verifies it. HWTD sizes the tree from the memory-bound stall counter.</p></div>

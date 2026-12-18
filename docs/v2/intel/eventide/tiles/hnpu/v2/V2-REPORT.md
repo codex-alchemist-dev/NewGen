@@ -12,7 +12,7 @@ This V2 covers all four jobs. It adds the detail V1 left out: how the cores are 
 
 ## 2. V2 in one paragraph
 
-The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clocks one by one. Several jobs share the tile at once: a hard real-time Frame Lane for XeLL Pro+ edge regeneration, the resident XeSS 5.0 model computing inside the scratchpad, and an LLM streaming its weights from on-package ZAM through a 1 TB/s port. For language models the tile turns each weight read into many tokens, three ways: self-speculation, block decoding for diffusion LLMs, and batching agents. Llama 3.1 8B runs at about 665–745 tokens per second at published acceptance and up to about 1,000 with a matched tree, at V1's 7 W class power. Core 500 gets the same core, four of them.
+The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clocks one by one. Several jobs share the tile at once: a hard real-time Frame Lane for XeLL Pro+ edge regeneration, the resident XeSS 5.0 model computing inside the scratchpad, and an LLM streaming its weights from on-package ZAM through a 1 TB/s port. For language models the tile turns each weight read into many tokens, three ways: self-speculation, block decoding for diffusion LLMs, and batching agents. Llama 3.1 8B runs at 665–745 tokens per second at published acceptance, at V1's 7 W class power; about 1,000 is a fitted-tree stretch. Core 500 gets the same core, four of them.
 
 ## 3. Spec sheet
 
@@ -26,7 +26,7 @@ The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clo
 | Power | ~6–8 W sustained, ~12–14 W turbo | Same. Vmin ladder: 110 TOPS at 0.93 W (0.25 V) to 282 TOPS at 9.5 W (0.50 V) |
 | Scratchpad | 32 MB | 32 MB working set; 8 MB of it Compute-in-Scratchpad |
 | Weight path | not stated | ZAM Direct 1 TB/s (HWTD can trim to 0.25 TB/s) |
-| 8B decode | "real-time token generation for 7B–13B" | ~665–745 tok/s (published τ); **up to ~1,000** (30-token tree, greedy) |
+| 8B decode | "real-time token generation for 7B–13B" | **665–745 tok/s** (published τ); stretch ~1,000 (fitted 30-token tree, greedy) |
 | Agents | "local AI agents" | 16 agents ~2,400 tok/s aggregate (8B, 4k context) |
 | XeSS 5.0 | "~0.5–1.2 ms per frame" | Band-Raced: ~0.2 ms compute for 1080p → 4K, ~0.01 ms after the last band |
 | XeLL Pro+ edge regen | "HNPU AI border inpainting" | ~0.08 ms on a 4-core Frame Lane, straight to the display tile |

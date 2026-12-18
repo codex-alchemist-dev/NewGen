@@ -1,3 +1,4 @@
+# REJECTED (Francis, Dec 18 11:03 UTC): all V2 proposals rejected for now; figures kept for history only. See V1-AUDIT.md.
 """Eventide family idle ledger, round 3 (PROPOSED). Prints every number in IDLE-LEDGER.md.
 All inputs are tile-doc figures (source noted) or labelled ASSUMPTIONS."""
 import math

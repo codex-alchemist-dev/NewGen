@@ -47,7 +47,7 @@ V1's tile wording is quoted in [v1-framing.md](v1-framing.md) for reference only
 | Core Xeon 500 | ZAM + DDR6 | yes | HNPU + LPNPU | yes | 4 | as written |
 | Atom / Atom Ultra 500 | **LPDDR6X only, no ZAM** | **none** | LPNPU only | yes | 2 | profiles, IR partitions, .ablx reads and Horizon lines use LPDDR6X (first ≈8 Horizon zones in Klang Core memory); Ear Fit on the LPNPU; break-even ≈0.2–0.3 s |
 
-V1's "loaded from ZAM in under 0.2 ms" holds in time on every family (1.1 MB at ≥50 GB/s is ≤0.03 ms); only the memory named differs (V1 conflict #18, widened). .ablx "lives in shared bLLC" cannot hold on Atom (new V1 conflict #20).
+V1's "loaded from ZAM in under 0.2 ms" holds in time on every family (1.1 MB at ≥50 GB/s is ≤0.03 ms); only the memory named differs (V1 conflict #18, widened). .ablx "lives in shared bLLC" cannot hold on Atom (new V1 conflict #20); per the SoRT thread it lives in LPDDR6X there, with the 15-zone neighbourhood in SoRT's S5.
 
 ---
 
@@ -110,7 +110,7 @@ Room data has five sources (round 15 §2): the title's .ablx scene, V1's FEM bak
 ### 4f. Determinism (AcoustX Tier-Invariant mode)
 - K15 runs in fixed point. The ratio is 1 − Δdelay/(64×128), an exact shift, with a Q32.32 phase at ≈−184 dB.
 - The frequency-domain sum runs in source-ID order on one core: ≈+0.01 mW, no block latency.
-- IR swaps follow Sonoral's Deterministic Race: K is read from the scene record. The SoRT thread's figures for Atom (the lowest tier) with T7+T8: K = 1 up to ≈197k paths and K = 2 up to the 303k maximum. **Pending the SoRT thread's Atom memory re-audit** (SoRT owns these hardware figures) (Atom has no ZAM); Klangkerne's swap rule does not depend on memory type. On an overrun the previous IR is kept and the event is logged to the CTS. Crossfades use Q1.15.
+- IR swaps follow Sonoral's Deterministic Race: K is read from the scene record. SoRT thread figures after its Atom re-audit (SoRT round 9, PR 770): Atom traces ≈660k paths per block per die (≈1.3 M per package), so the lowest tier is now Core 500 (one die, ≈800k). K = 1 up to ≈400k paths, K = 2 up to ≈616k. Every tier traces the same 15-zone neighbourhood in Tier-Invariant mode, so IRs are bit-exact across tiers. Klangkerne's swap rule does not depend on memory type. On an overrun the previous IR is kept and the event is logged to the CTS. Crossfades use Q1.15.
 - The determinism point is the mix output, before Hallraum, K18 and H1–H5 (rounds 8, 10).
 
 ---
@@ -124,7 +124,7 @@ Room data has five sources (round 15 §2): the title's .ablx scene, V1's FEM bak
 | Trickle, laptop speakers | ≈16 mW (transducer-dominated; Klangkerne share ≈1.5 mW) | — |
 | Meetings | +≈1–2 mW (mics, decimation) | — |
 | Raw mode (game mix without SoRT) | ≈7–14 mW | 31 mW |
-| Full V1 reference scene (Core 500; Sonoral's Atom SoRT row pending its re-audit) | ≈41–47 mW with T7 (≈43–49 without); ≈48–54 with S7 late paths | SoRT "118 mW" |
+| Full V1 reference scene (Core 500; on Atom SoRT is ≈4.1 mW per the SoRT thread's round 9) | ≈41–47 mW with T7 (≈43–49 without); ≈48–54 with S7 late paths | SoRT "118 mW" |
 | Peak | held at 412 mW by an HWTD cap on the coincident sum (SoRT die peak 346) | 412 mW |
 | Each extra listener | ≈+2.6 mW on Klangkerne | — |
 
@@ -204,7 +204,7 @@ Twenty are logged, each with a recommendation. The ones that matter most:
 - Package bumps carry 112 mA peak per output pin at 105 °C over 30 years.
 - Headsets stream an 8 kHz gyro on an isochronous link (32 kHz, sent sample by sample, ≤10 µs filter delay, for Late Pose). A 32 kHz 6-axis IMU costs ≈1.7–1.9 mW in the headset, of which ≈0.1–0.2 mW is the step from 8 kHz (round 16). Bud codecs apply Late Pose after their interpolator.
 - Signed first-party profiles carry minimum-phase sets, sensitivity measured on an IEC 60318-4 ear simulator, and the Ear Fit and Hallraum coefficients.
-- Atom's LPDDR6X gives Klangkerne ≥10 GB/s and ≈31 MB/s steady for Horizon lines; the SoRT/Sonoral side states where .ablx lives on Atom (#20).
+- Atom's LPDDR6X gives Klangkerne ≥10 GB/s and ≈31 MB/s steady for Horizon lines; the SoRT thread places .ablx on Atom in on-package LPDDR6X, with the listener's 15-zone neighbourhood in each SoRT die's 4 MB S5 (SoRT round 9; #20).
 - Listening tests pass: excess-phase residual, K19 cluster accuracy (±1 dB), Horizon bank RT60 error, K20 harmonic weights.
 - AcoustX sends source zone ids, and the scene record carries K and K_T.
 

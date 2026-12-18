@@ -135,6 +135,17 @@ The review asked for idle under 20 mW with the radios and security still on. Thr
 - X9 at 40 °C, itemised: ZAM 7.3, cut tiles 2.6, Killer 1.5, I/O 1.0, PSM 0.5, 2D Kanvas retained 0.26, HWTD root 0.23, Klangkerne 0.2, GNA 0.1, LPNPU Sentinel 0.02, Kache 0.01, Display 0.01. ZAM is now half of it.
 - **Figures to reconcile.** The stretch table above (19–43 mW) is the round 3g basis and is kept for history. Deep idle is the current hub figure. Pitch 4 in new-pages ("Chip side, static page", X9 about 12–46 mW) sums four blocks only: display path, 2D Kanvas, ZAM on its rated or stretch floor, and HWTD. That is why it reads close to, but not equal to, the full ledger. It now points here.
 
+### Round 3m: no GNA on Core i500 (Dec 18)
+
+The V1 family pages give Core i500 no GNA, and the GNA thread confirmed it. The round 3k–3l default (GNA tile hosts the i500 sensor hub and SONAR check) is dropped.
+
+- **New always-on home (proposed, DEFAULTS rows 11 and 17):**
+  - An always-on microcontroller on the IO tile hosts the sensor hub. The sensors already land on the IO tile over I3C or SPI (IO notes, option B), and the IO tile is powered on every family.
+  - SONAR's check runs DSP-only on the Killer S1 pre-filter, already inside its 0.5–1.5 mW chip-1 figure.
+  - A confirmed event wakes a Compute Tile core through the HWTD root director. The director stays a scheduler and only routes the wake.
+- **Idle:** the 0.1 mW GNA line leaves i500 and an IO-tile microcontroller line of about 0.05 mW (`A`) comes in. Chip without memory is 4.56 mW at 40 °C (4.6 rounded, unchanged) and 4.92 mW at 85 °C. With 32 GB of DDR6 the total stays about 197 mW at 40 °C. `[this doc · A; idle_ledger.py round 3m]`
+- **Alternatives:** HWTD director cores (mixes scheduling with sensor work), the PSM tile (security domain), or a small always-on island (new area on a tier built without one).
+
 ### Round 3l: the V1 family pages win over the SKU pages (Dec 18)
 
 Francis ruled that the V1 SKU pages were generated and partly miss the intent, so where they conflict, the V1 family pages and hub text win. Round 3k took its facts from the SKU pages; this round re-checks each one against the six family pages (`Intel/Eventide/Family/*`) and the hub's family cards.
@@ -157,7 +168,7 @@ Francis ruled that the V1 SKU pages were generated and partly miss the intent, s
 - **Atom memory is 8–24 GB (Atom 500) and 12–28 GB (Atom Ultra).** The SKU pages' 8–48 and 12–56 GB are dropped. The ledger already used 24 and 28 GB. The family pages do not say where the LPDDR6X sits; the ledger keeps it on the package (phone package-on-package, `A`), and the figure is the same either way.
 - **Core i500 memory is DDR6, not LPDDR6X.** Round 3k booked a 32 GB LPDDR6X laptop from the SKU pages' "DDR6 / LPDDR6X". The family page says conventional DDR6, so the memory line is re-booked as DDR6 (below).
 - **Kache stays on Core 500 and i500.** The family pages do not list it, but the sizes are Francis's own card (Dec 17), not SKU-page figures.
-- **Core i500 always-on home (DEFAULTS row 17):** the family page lists no GNA either, and disables both NPUs. The GNA default stays proposed; its basis is now the hub's GNA 5.0 audio path, not the SKU pages' "GNA only".
+- **Core i500 always-on home (DEFAULTS row 17):** the family page lists no GNA either, and disables both NPUs. Superseded by round 3m: i500 has no GNA, so the sensor hub moves to an IO-tile microcontroller.
 
 **DDR6 memory line (Core i500).** DDR6 has no public datasheet, so DDR5 is the anchor.
 - **85 °C bound:** Micron 16 Gb DDR5 die rev D datasheet (Rev F, 04/2024), self-refresh 0–85 °C maxima, x8: IDD6N 112 mA × 1.1 V + IPP6N 15 mA × 1.8 V + IDDQ6N 50 mA × 1.1 V = 205 mW per 2 GB die, about 103 mW/GB `[datasheet max]`.
@@ -215,7 +226,7 @@ Francis rejected the earlier pitches because several assumed Atom parts use ZAM.
 **Read:**
 - **With the DRAM line booked, every family idles at 6.2–20.7 mW at 40 °C.** The ZAM families are lowest, because ZAM's IGZO cell (M1) turns refresh into a guard band. Commodity LPDDR6X refresh grows steeply with heat, so Atom, Atom Ultra and i500 reach about 90 mW at 85 °C. That is still far inside Francis's 1 W rule.
 - This is V1 memory, unchanged. No V2 memory change is proposed for Atom or i500 in this round.
-- **Core i500 has no LP Island (V1), so the always-on functions need a home.** Working default (proposed, DEFAULTS row 17): the GNA tile on 14A-E hosts the sensor hub and the SONAR check, with the Killer DSP pre-filter in front; HWTD's root director stays where it is. The chip-side figure above already counts GNA, Killer, PSM and HWTD, and no LP Island.
+- **Core i500 has no LP Island (V1), so the always-on functions need a home.** ~~Working default (proposed, DEFAULTS row 17): the GNA tile on 14A-E hosts the sensor hub and the SONAR check, with the Killer DSP pre-filter in front; HWTD's root director stays where it is. The chip-side figure above already counts GNA, Killer, PSM and HWTD, and no LP Island.~~ Superseded by round 3m: no GNA on i500; IO-tile microcontroller hosts the sensor hub.
 
 ### Round 3j: ZAM M1 adopted (Francis, Dec 18)
 
@@ -310,7 +321,7 @@ The stretch totals above assume Kache at ladder step 2 (A + B). At ≤45 °C the
 
 ## 4. V1 conflicts found in this round (not resolved)
 
-1. **Core i500 and SONAR.** V1 SKU pages (and the hub) list Wake on Wi-Fi (SONAR) on every family, and V1 says "SONAR processing runs on the LPNPU". V1 Core i500 has its LPNPU disabled. Either SONAR runs elsewhere on i500 (GNA or the S1), or i500 drops it. Open for Francis. In the ledger, i500 counts only the S1 front end (≤5 mW).
+1. **Core i500 and SONAR.** V1 SKU pages (and the hub) list Wake on Wi-Fi (SONAR) on every family, and V1 says "SONAR processing runs on the LPNPU". V1 Core i500 has its LPNPU disabled. Either SONAR runs elsewhere on i500, or i500 drops it. Working default (round 3m): DSP-only on the Killer S1. Open for Francis. In the ledger, i500 counts only the S1 front end (≤5 mW).
 2. **IPU standby 0.3 W (V1).** HWTD cuts the IPU when the camera is closed, so this ledger counts about 1 mW. V1's 0.3 W figure stays as V1 wording for camera-armed standby.
 
 ## 5. Open items

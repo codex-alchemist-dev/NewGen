@@ -38,8 +38,8 @@ From `scripts/generate-eventide-family-pages.js` (CoreI500).
 
 Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Graphics: Arc Druid D310–D390 only (no Elementalist, V1), off whenever there is no 3D work (Francis, Dec 17). The desktop runs on 2D Kanvas.
-- AI: no HNPU or LPNPU ("HNPU and LPNPU both disabled", V1 family page). The family page lists no GNA; GNA (0.5 TOPS at 45 mW) stays as the proposed always-on home (DEFAULTS row 17). Open: which NPU runs the PSM tile's TDT on i500.
+- AI: no HNPU or LPNPU ("HNPU and LPNPU both disabled", V1 family page). No GNA either (V1 family pages; confirmed by the GNA thread, round 3m). Always-on home, proposed: an IO-tile microcontroller hosts the sensor hub, and SONAR runs DSP-only on the Killer S1 pre-filter (DEFAULTS rows 11 and 17). Open: which NPU runs the PSM tile's TDT on i500.
 - Media and camera: MFX decode on every part. IPU 32–64 MP. No BionzXR.
 - Audio: two SoRT dies, 1.04 M ray paths per block, 758 mW combined peak.
-- Memory: "Conventional DDR6 — no Z-Angle Memory" (V1 family page; not LPDDR6X). Idle books a 32 GB DDR6 laptop line, about 0.2 W at 40 °C (IDLE-LEDGER round 3l). Kache latency 9 ns (SKU-page figure, kept as working figure).
+- Memory: "Conventional DDR6 — no Z-Angle Memory" (V1 family page; not LPDDR6X). Idle books a 32 GB DDR6 laptop line, about 0.2 W at 40 °C (IDLE-LEDGER round 3l). Kache latency ~8 ns (Kache tile page; the SKU pages' 9 ns is dropped).
 - Open: the HX suffix means "higher end GPU" in V1, but i500 has no Elementalist.

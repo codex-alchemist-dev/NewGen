@@ -68,7 +68,7 @@ BionzXR, IPU and SoRT counts are the V1 SKU-page counts that the tile docs verif
 - **ZAM capacity (V1 SKU pages; the family pages give none, so these stay working figures. Francis, Dec 18: where the two differ, the family pages win):** Core 500 32–72 GB, Core Ultra 64–512 GB, X7 1 TB, X9 2 TB (Francis: 256 GB per stack × 8). `[V1; X9 · F]`
 - **ZAM bandwidth:** X9 8 stacks about 42 TB/s (Elementalist V2). A two-stack C-series part is about 10.5 TB/s, which is a V1 change from "5–6 TB/s" and is open for Francis. `[Elementalist · F for X9; C-series · U]`
 - **ZAM energy at 1.2 pJ/bit:** X9 peak about 403 W. A battery tier at 2–4 TB/s is about 19–38 W. `[1.2 pJ/bit · F; totals · A]`
-- **Kache latency (V1 SKU pages):** 12 ns on Core 500, 9 ns on Core i500, Core Ultra and Xeon. `[V1]`
+- ~~**Kache latency (V1 SKU pages):** 12 ns on Core 500, 9 ns on Core i500, Core Ultra and Xeon.~~ Dropped (Dec 18, family pages win): the Kache tile page's ~8 ns stands. `[V1]`
 
 ## 3. Power by family
 

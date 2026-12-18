@@ -6,14 +6,14 @@
 
 | Family | Main memory (family page) | Kache Kore | Where the acoustic BLAS lives |
 |---|---|---|---|
-| Xeon 500 / X9 | ZAM + DDR6 | yes (16 GB) | bLLC, S5 in front |
-| Core Ultra 500 | ZAM + optional DDR6 | yes | bLLC, S5 in front |
-| Core 500 | ZAM, on-package | yes | bLLC, S5 in front |
+| Xeon 500 / X9 | ZAM + DDR6 | yes (12–16 GB) | bLLC, S5 in front |
+| Core Ultra 500 | ZAM + optional DDR6 | yes (8–12 GB) | bLLC, S5 in front |
+| Core 500 | ZAM, on-package | yes (2–12 GB) | bLLC, S5 in front |
 | Core i500 | conventional DDR6, **no ZAM** | yes (4–12 GB) | bLLC, S5 in front |
 | **Atom 500** | **LPDDR6X, 8–24 GB** (hub family card); no ZAM, no DDR6 | **none** (family page) | LPDDR6X, S5 in front |
 | **Atom Ultra 500** | **LPDDR6X, 12–28 GB** (hub card; "higher capacity than Atom 500") | **none** (family page) | LPDDR6X, S5 in front |
 
-Kache Kore per family follows Francis's Dec 17 card (`caches/kache-kore/SIZES-PROPOSAL.md`: every family 4× its V1 size, non-X9 capped at 12 GB, Atom none) and the hub, which calls it the central cache for all tiles. Nothing in rev 3 depends on ZAM on any family.
+Kache Kore per family follows Francis's Dec 17 card ("4×, X9 stays largest") and the canonical table in [`caches/kache-kore/README.md`](../../caches/kache-kore/README.md): Core 500 2–12 GB, Core i500 4–12 GB, Core Ultra 8–12 GB, Xeon 12–16 GB, Atom and Atom Ultra none. Nothing in rev 3 depends on ZAM on any family.
 
 **SoRT dies per package** (1 on Core 500, 2 on Atom, Atom Ultra, i500 and Ultra, 4 on Xeon) come only from the SKU generator. No family page gives a count. Every figure below is per die; package totals are marked as SKU-generator counts for Francis to confirm.
 

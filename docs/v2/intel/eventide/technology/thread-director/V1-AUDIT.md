@@ -24,7 +24,7 @@ The sources are the files on `main`:
 | TILE/* | Tile pages | `Intel/Eventide/Tile/*/index.html` |
 | SKU | SKU pages | the 107 pages under `Intel/Eventide/SKU/` (the count is how many of them carry the line) |
 
-The V1 quotes in sections 1–2 were checked by `audit_check.py` (224 quotes, 0 misses), which matches each one against the page text with whitespace normalised. Quotes in section 3 come from the V2 docs.
+The V1 quotes in sections 1–2 were checked by `audit_check.py` (226 V1 quotes, 0 misses), which matches each one against the page text with whitespace normalised. The "Francis picked" column in section 2b quotes `FRANCIS-DECISIONS.md`, and section 3 quotes the V2 docs.
 
 Where a SKU page conflicts with a family page, the **family page wins** (Francis, Dec 18).
 
@@ -322,6 +322,15 @@ The co-pilot benefits are "Sub-100ns Dispatch Advantage", "Predictive Core Prepa
 
 ---
 
+## 2b. Clashes between V1 and Francis's own picks (Francis to rule; no recommendation)
+
+| # | V1 says | Francis picked |
+|---|---|---|
+| VP-1 | Process node: TD data sheet "Intel 04A"; HUB "Intel 14A-E (scheduler logic)" | The Thread Director on Intel 06E, under the Dec 15 node card ("Everything from 04A, 06E, 14A-E, and FOveros 2.0, elementalist, I approve.") |
+| VP-2 | A single "Dedicated Scheduler (in-fabric)" tile; no spare directors stated | "HWTD = scalable director cores (Atom 1, X9 ~8, one root, spares)" |
+
+---
+
 ## 3. Where the rejected V2 work missed or contradicted V1
 
 **Contradictions.**
@@ -340,9 +349,9 @@ The co-pilot benefits are "Sub-100ns Dispatch Advantage", "Predictive Core Prepa
    - the "fewest possible clusters" consolidation
    
    C5 "LPE = Class 4" was invented; V1 gives the LPE no class number.
-7. **Process node.** C1's default of Intel 06E contradicts the TD data sheet's "Intel 04A" (the hub says 14A-E). Neither V1 value was used.
+7. **Process node.** Moved to V1-vs-pick clash VP-1 in section 2b, because the 06E move came from Francis's Dec 15 node card.
 8. **Core count.** C2's default of 376 overrode V1's stat "372" instead of listing it as V1-C2.
-9. **Spares.** C6 "no idle spare" contradicts Francis's own decision ("one root, spares").
+9. **Spares.** Moved to V1-vs-pick clash VP-2 in section 2b, because the spares are Francis's own decision.
 10. **GNA role.** C8 flipped the GNA/LPNPU roles back and forth, and round 13 made the i500 predictor run on a director core. In V1 the GNA's role is to "pre-filters low-rate telemetry streams" *for* the LPNPU, and to stand watch while the OS is tickless. It is not a standalone predictor.
 11. **Leaf/root topology.** P5 (leaf directors + root, X9 9 directors) was written as if it replaced V1's single "Dedicated Scheduler (in-fabric)" tile. It never said what becomes of the "smart mux/demux layer" placement. Francis's own scalable director-cores decision stands, but it must be written as living inside V1's in-fabric tile.
 12. **LPE gating.** The gating models cut LPE islands in standby. V1: "Thread Director keeps LPE alive through standby for wake-on-voice and background upkeep".
@@ -421,7 +430,7 @@ Each item stays in V2 as written in V1. Nothing below is superseded yet. A row c
 | V1 technology (TD role) | V1 source | V2 status |
 |---|---|---|
 | Dedicated in-fabric scheduler tile, smart mux/demux in FOveros 2.0 | TD, HUB, SKU | carried |
-| Process node Intel 04A (TD); hub says 14A-E for scheduler logic | TD, HUB | carried; V1-C1 open |
+| Process node Intel 04A (TD); hub says 14A-E for scheduler logic | TD, HUB | V1-C1 and VP-1 (Francis's 06E pick) open |
 | <100 ns decisions; 1–10 ns core wake; 10–100 ns DVFS via pre-programmed PMIC; <1 µs tile gate | TD | carried |
 | 5 core classes: UHP Solar Eclipse 04A, DP Sunset Cove, SPE Venusmont 04A, UHE Lunar Eclipse 06E, LPE Darkmont 06E | TD, CPU/* | carried |
 | Dispatch Classes 0–3 (UHE first, UHP freq-bound, DP IPC-bound, SPE parallel density); AVX-512 routing; fewest-cluster consolidation | CPU/* | carried |
@@ -446,3 +455,74 @@ Each item stays in V2 as written in V1. Nothing below is superseded yet. A row c
 | LPE kept alive through standby; LP Island last domain to power down | TD, SKU | carried (i500 has no LP Island) |
 | Power draw ~2–3 W typical | TD | carried |
 | Measured impact: +42/+44/+56/+64% PPW, +48% avg, 97% retention, 34% throttling reduction | TD | carried |
+
+---
+
+## 7. V1 restored in V2 (coordinator approval, Dec 18 11:11 UTC)
+
+On every point below, V2 had only a proposal and V1 had a statement, so V2 now carries the V1 statement. These lines replace the rejected V2 figures wherever `REPORT.md` and `v2-notes.md` give them.
+
+**Latencies.**
+
+| Decision | V1 latency (now V2) | Rejected V2 figure it replaces |
+|---|---|---|
+| Core wake / sleep | 1–10 ns | 2 µs island, 5 µs package |
+| DVFS, PMIC pre-programmed from predicted load | 10–100 ns | — |
+| Druid ↔ 2D Kanvas swap | 100–500 ns | — |
+| Full tile gate | <1 µs | — |
+| Killer S1 packet steering | <1 ns | — |
+| Every decision | <100 ns | — |
+
+The OS reference is V1's own: a "~1,000,000 ns" tick and "~10-50μs" OS decisions. V2 no longer uses an intel_idle baseline.
+
+**Results.** These are V1's, and V2 carries them:
+
+- PPW uplift vs the OS scheduler: Gaming +42%, Compilation +44%, Rendering +56%, ML Inference +64%, +48% average.
+- 97% performance retention and 34% throttling reduction.
+- "FAST RAMP-DOWN Lower idle power".
+
+The V2 "core-island mW parity" and "joules within 1%" findings are withdrawn.
+
+**How dispatch works.**
+
+- Classification is "per cache line, per frame, per packet". The 100 µs epoch model is withdrawn.
+- The dispatch classes are V1's:
+  - Class 0 UHE first assignment
+  - Class 1 frequency-bound UHP
+  - Class 2 IPC-bound MT DP
+  - Class 3 parallel-density SPE, with the 9-core cluster as one scheduling unit
+- AVX-512 work goes to the Compute Tile, and work is consolidated onto the fewest LPE clusters.
+- The LPE has no class number. "LPE = Class 4" is withdrawn.
+- MESH/BVH is the GPU-coupled dispatch class.
+
+**Co-pilots.**
+
+- The LPNPU co-pilot runs the prediction model.
+- The GNA "continuously pre-filters low-rate telemetry streams for it at microwatt cost" and keeps watch while the OS is tickless. It is not a standalone predictor.
+- On the i500 (V1-C7) the question stays open for Francis.
+
+**Standby.** "Thread Director keeps LPE alive through standby for wake-on-voice and background upkeep". V2 never cuts the LPE in standby, and the LP Island is the last domain to power down.
+
+**V1 roles written in.** Every V1 role in section 3 items 14–29 is a V2 role, as quoted in section 1:
+
+- MESH/BVH
+- XeAPO
+- the four prediction channels, including hints and history
+- GPU/NPU escalation, with the HNPU↔LPNPU escalation model
+- the Druid↔2D Kanvas swap
+- ZAM/Kache/DDR6 tier placement and predictive pre-fetch
+- E1080 unification
+- V8 HyperBOOST sequencing (1-4-6-3-8-5-7-2, 8–40 ms windows from TBM 5.0, auto-disable on battery, Ford thermal model)
+- AFFINITY contexts, profile sets, wake vetoes and sub-ms transitions
+- Refresh-on-Demand and System Quiescence
+- Killer S1 steering
+- Smoothness-First Arbitration
+- Kache hot-data routing
+- the Thermal Monitor Mesh, per-core and per-tile DTS, and ACPI C-states
+- the day-in-the-life envelope (0.8 / 6 / 120 / 1,850 W)
+- the Intel TD/APO, Ford, Lightmatter and Killer lineage
+
+**Still open for Francis:**
+
+- the 11 V1 self-conflicts (section 2)
+- the two V1-vs-pick clashes (section 2b)

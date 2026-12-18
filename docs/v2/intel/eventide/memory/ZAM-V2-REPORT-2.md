@@ -1,5 +1,8 @@
 # Intel Z-Angle Memory (ZAM): the V2 report, edition 2 (family audit, family pages win)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): "imma reject ALL of your proposals for now."** Every PROPOSED item, default and technology in this file is rejected. Only Francis's own decisions stand: 8 ZAM stacks on X9 (256 GB each, 2 TB, 42 TB/s); 06E-M cells with ≥10× JEDEC retention and active power-down; IGZO Access Cell (M1); FOveros 2.0 at 10 fJ/bit; stacks never gated (DVFS only); ZAM controller = two units, second optional; third (external RAM) controller = one fixed unit on every SKU; external DDR/LPDDR/CAMM/LPCAMM OEM-fitted and optional (except no-ZAM APUs). No new rounds. See `V1-AUDIT.md` for what this work missed or contradicted in V1.
+
+
 Dec 18 2026. Francis rejected all current V2 pitches, because many assumed Atom SKUs use ZAM. This edition replaces `ZAM-V2-REPORT.md` (now marked REJECTED). Francis then ruled that the SKU pages were generated and partly wrong: **where they conflict, the V1 family pages win** (`Intel/Eventide/Family/*` and the hub's family cards). Every family assumption below is checked against those. Everything beyond V1 and decided V2 is **PROPOSED**. Defaults are marked **default (proposed)**. The IGZO Access Cell is Francis's decision (Dec 18) and is kept.
 
 Deck (edition 2): https://claude.ai/artifact/3Nd4u2qrjux6kUZsWB5F5U
@@ -37,6 +40,63 @@ Hub memory section (all ZAM families): "Base configurations ship with 2× dual-c
 - Hub: "the 4 GB Kache Kore™ bLLC acting as L4 cache to mask ZAM latency". The Atom family pages list "no Kache Kore" and "no ZAM".
 - Badges: "5–6 TB/s Total Bandwidth", "Up to 2 TB Unified", "Intel 14A-E Controller", "−75% Power vs GDDR7".
 
+
+## 1A. V1 technologies restored (coordinator-approved, Dec 18; source quotes in `V1-AUDIT.md`)
+These V1 technologies carry into V2. Where a decision by Francis replaces one, the replacement is named. Nothing here is a new proposal. Every V2 idea in §3–§8 that touched one of these stays REJECTED.
+
+**The stack**
+- **Intel Z-Angle Memory.** "a proprietary vertical-stack memory architecture purpose-built for bandwidth and density". It is designed "from the ground up for client APU workloads".
+- **Z-angle TSV topology.** Dies are "stacked using through-silicon vias (TSVs) at optimised angles that minimise signal path length while maximising the number of parallel data channels per unit area".
+- **Multi-die wide I/O DRAM stacks.** *Replaced in part* by Francis's IGZO Access Cell (M1) on 06E-M. The dies stay 1T1C DRAM.
+- **Photonic-proximity mounting.** Stacks sit "directly on the FOveros 2.0 photonic substrate rather than through a traditional DIMM socket".
+- **Near-memory compute (V1).** The hub describes "a near-memory solution combining compute logic with DRAM stacks on the FOveros 2.0 base tile". This is V1's own technology. Any later in-stack compute builds on it and is not new.
+
+**Memory controller tile, Intel 14A-E (V1, kept)**
+- **14A-E controller tile.** "fabricated on Intel's 14A-E efficiency process node … lower leakage current and lower power per transistor". It stays on 14A-E, the most locked node, and no controller work moves to 06E.
+- **Silicon photonic waveguide link to the stacks.** It has "sub-nanosecond signalling overhead". The FOveros 2.0 link energy is Francis's 10 fJ/bit, replacing V1's ~0.08 pJ/bit.
+- **Two dual-channel ZAM controllers.** In V1, "each managing one ZAM memory stack". *Replaced* by Francis's decisions:
+  - The controller is two units, and the second is optional.
+  - X9 has 8 stacks, 256 GB per stack.
+  - The stack-to-controller mapping for more than two stacks is on Francis's list.
+- **Hardware scheduling by source tile and workload class.** "GPU texture fetches get bandwidth priority; CPU cache-line fills get latency priority".
+- **HWTD workload classification feeds the memory scheduler.**
+- **Per-channel power states.** "unused channels … enter deep sleep independently". This sits alongside Francis's "stacks never gated (DVFS only)": the stacks stay up, and channels may sleep. Whether both hold together is on Francis's list.
+- **Write-coalescing buffers.** These aggregate "small writes into full-width ZAM bursts".
+- **Comparison figures.** Against a DDR5 controller: aggregate BW +~8×, controller power −60%, HW scheduling per tile.
+
+**Reliability and security**
+- **Inline ECC, Xeon 500 class.** It works "without bandwidth overhead". Layer-Kill is rejected.
+- **Full ECC on the DDR6 tier.**
+- **TME-MK.** "Full-memory AES-XTS encryption across ZAM and DDR6 paths" (SKU pages).
+- **Signed controller firmware.** "All tile firmware (compute, I/O, memory controllers) is cryptographically signed and verified by CSME" (PSM).
+
+**DDR6 / LPDDR6X tier**
+- **Third dual-channel controller.** DDR6-9600+ / LPDDR6X-10400, role "Staging + capacity", "lower latency than ZAM" for small CPU working sets. *Availability replaced* by Francis's decisions:
+  - There is one fixed third controller on every SKU.
+  - External DDR, LPDDR, CAMM and LPCAMM are OEM-fitted and optional, except on APUs with no ZAM.
+
+**Unified memory**
+- **True unified memory with hardware coherency over FOveros 2.0.** "<2 ns signalling", zero copy, "Page migration Transparent", memory utilisation +~40%, AI model load −90%.
+- **Hot / warm / cold tier placement by the HW scheduler.** Kache Kore, then ZAM, then DDR6.
+- **Smart Memory Tiling.** It pins "frequently-accessed texture mipmap levels and shader constants in Kache Kore".
+- **Kache Kore bLLC masks ZAM latency** (~8 ns on the tile page).
+
+**DirectStorage 2.0**
+- **Four tiers.** NVMe at ~32 GB/s, then DDR6 staging at ~150 GB/s, then ZAM runtime, then Kache Kore (~8 ns), then L2/L1.
+- **Coordination.** HWTD predictive pre-fetch, zero CPU staging and zero driver copies.
+- **Figures against DirectStorage 1.x:** asset load −85%, shader stalls −95%.
+
+**V1 figures (kept as V1 statements)**
+- **Against GDDR7:** peak BW +~3×, BW density/mm² +~2.5×, raw latency +~40%, power −75%.
+- **Bandwidth:** 2–3 TB/s per controller, 5–6 TB/s effective. *Replaced on X9* by Francis's 42 TB/s.
+
+**Lineage**
+- **Lightmatter × Intel.** "Memory Controller Tile · Lightmatter × Intel · FOveros-Mounted". Eventide's memory subsystem is "built around Lightmatter's photonic fabric".
+- **Sony α0 (ILCE-0).** "32GB stacked Intel ZAM, 512 GB/s" beneath the sensor's logic layer, with a "ZAM INTERFACE · 128 GB/s" and "INTEL 0.6nm 06E EFFICIENT NODE · SONY × INTEL CO-DESIGN". ZAM already ships outside Eventide.
+
+**ZAM consumers named in V1**
+- **Sonoral and Klangkerne.** Transducer profiles load "from ZAM in under 0.2 ms". HRTF sets and IR history "ride the central memory controller and ZAM bandwidth".
+- **Elementalist.** It addresses "terabyte-class ZAM" as VRAM.
 
 ## 2. Decided V2 baseline (not re-decided here)
 - **Stacks and bandwidth:** 8 stacks on X9 at ~42 TB/s (5.25 TB/s per stack); 256 GB per stack, 2 TB on X9. Ladder (targets.md): X9 8, X7/U9 6, mid 4, C/low-U 2; Atom stays LPDDR6X. Other SKUs keep their V1 capacities across their stacks.
@@ -248,6 +308,20 @@ V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, s
    - Replace the 0.161 W per stack idle figure with the split basis?
    - Retire "disturb weak" for ZAM? The DECISIONS.md and FRANCIS-DECISIONS grouping still lists it.
 4. **His rule on area:** is ≈1.3% of the base die acceptable for the Two-Rung Base Die?
+
+## 8A. V1 self-conflicts for Francis (no recommendation)
+1. **ZAM capacity.** Tile and hub say "Up to 1 TB". Elementalist says X9 has "2 TB on-package ZAM". The X9 SKU page says 2 TB.
+2. **DDR6 capacity.** Tile, hub and SKU pages say 1 TB. Elementalist says "up to 2 TB DDR6" (X9 total "up to 4 TB").
+3. **Kache Kore latency.** Tile and Elementalist say "~8 ns". Sonoral says "9 ns bLLC round-trip". The SKU Kache rows say 9 ns (U, X, I) and 12 ns (C).
+4. **Kache Kore size.** The hub, tile and Elementalist give a blanket "4 GB". The SKU pages give 0.5–4 GB. The Core 500 family page lists no Kache.
+5. **Name.** The tile page uses "Intel Z-Angle Memory". The hub uses "Zettascale Attached Memory".
+6. **Third controller.** The tile page says "Higher SKUs only" (Core Ultra 500 and Xeon 500). The hub says "3× (higher SKU)". The C-line SKU pages say "Not present". The Core Ultra family page says "optional DDR6 expansion".
+7. **ECC scope.** The tile page and hub say "Xeon 500 class" inline ECC. Every ZAM SKU page says "+ inline ECC". The i500 and Atom SKU pages say "In-band ECC".
+8. **DDR6 speed.** Tile and hub say DDR6-9600+ / LPDDR6X-10400. The SKU pages say DDR6-7800 to 9400 and LPDDR6X-8600 to 10200.
+9. **Xeon 500 family page.** It has no ZAM line. The hub and the X7/X9 SKU pages carry ZAM.
+10. **Atom capacity.** The hub cards say 8–24 GB (Atom) and 12–28 GB (Atom Ultra). skus.json goes up to 48 / 56 GB.
+11. **Controller-to-stack mapping.** V1 has one controller per stack. Francis decided 8 stacks on X9.
+12. **Per-channel deep sleep (V1) next to "stacks never gated" (Francis).** Do both hold?
 
 ## 9. V1 conflicts the page must flag
 - 8 stacks on V1's 2 controllers: per-controller rate 21 TB/s on X9 against the hub's 5–6 TB/s from two.

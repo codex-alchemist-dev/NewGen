@@ -175,6 +175,8 @@ Page: `Intel/Eventide/index.html`.
 
 ## 11. Gaps (V1 content missing from the V2 docs, not superseded)
 
+Status Dec 18 (coordinator approval): all fifteen are written into TECH-ROSTER.md as rows 30–44.
+
 - G1. FOveros tile controller (Elementalist): hardware shader work distribution, cross-tile L2 coherency, synchronized display output, zero driver overhead, single PCIe device, Xe5 GPU only.
 - G2. Multi-tile GPU hardware arbitration: unified command queues and unified framebuffer across 4× E1080 (hub, Elementalist). P11 points to the Elementalist thread; this folder has no row.
 - G3. ZAM photonic mounting and memory link: photonic-proximity mounting, controller-to-ZAM silicon photonic waveguides, sub-nanosecond signalling overhead, "photonic memory links".
@@ -191,7 +193,7 @@ Page: `Intel/Eventide/index.html`.
 - G14. Partner lineage: Lightmatter USA as photonic interconnect IP, "Silicon Photonic IP", the joint development program, "photonic memory links", iDP over the photonic fabric, Lightmatter as the second NewGen company.
 - G15. Elementalist's sub-2 ns tile-to-tile latency as a stated figure (only coherency signalling carries "<2 ns" in V2).
 
-## 12. V1 internal conflicts (for the coordinator; not resolved here)
+## 12. V1 internal conflicts (on Francis's list in DECISIONS.md; not resolved here)
 
 1. The "−70%" comparator differs by page: the hub says "vs Foveros 1.0 copper"; Lunar Eclipse and Solar Eclipse say "roughly 70% lower than DDR6 DRAM round-trip latency"; Venusmont says "−70% latency vs DRAM".
 2. Bandwidth: the hub gives 448 Tbps aggregate; Elementalist gives "over 3.2 TB/s aggregate bisection bandwidth" (25.6 Tbps).
@@ -200,6 +202,8 @@ Page: `Intel/Eventide/index.html`.
 5. Tile power-cut timing: Thread Director gives "<1 µs" in its table and "in microseconds" in its comparison row.
 
 ## 13. V2 entries whose V1 basis was not found
+
+Status Dec 18: N1's V1 citation is struck and the basis is on Francis's list; row 18 is corrected to SoRT-only; C5's citation now points at the hub.
 
 1. DECISIONS N1: "V1's integrated laser stands (per chiplet, as V1 describes it)". No V1 Eventide page, SKU page, tile catalog, glossary or site data on `main` mentions a laser (search for "laser" finds only `Media/NewGenLogo.svg`). The decision is Francis's; its V1 premise is not in V1.
 2. TECH-ROSTER row 18 states 38 µm as the "total height the photonic and hybrid-bond layers add to the package". V1's 38 µm is only the SoRT-on-Klangkerne stack height.

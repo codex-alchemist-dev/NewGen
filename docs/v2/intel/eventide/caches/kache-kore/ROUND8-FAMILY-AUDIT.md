@@ -1,5 +1,7 @@
 # Kache Kore round 8: family audit against the V1 family pages (PROPOSED)
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC).** Every proposal in this file is rejected. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
+
 Status: PROPOSED, Dec 18 2026. Docs only, product voice, no page plan. Francis rejected every current V2 pitch on Dec 18 because many of them assumed that Atom SKUs use ZAM. This round checks every family assumption in the Kache docs against the V1 family pages, which win over the generated SKU pages (Francis, Dec 18). It also re-runs each figure that changes. `kache_round8.py` prints every number here (output in `kache_round8.out`).
 
 Tags: `F` Francis, `C` coordinator, `D` derived in earlier rounds, `A` assumption made here, `V1` the V1 pages.

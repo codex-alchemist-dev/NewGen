@@ -1,5 +1,8 @@
 # Sonoral™ V2 round 4: dispatch, multi-die merge, the compat path
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed, round 4 (Dec 17 2026).** Nothing here is Kept. Francis decides. Rulings from round 3 are logged in [sonoral-round-3.md](sonoral-round-3.md). The SoRT treelet cache (S5, R4 route) stays **favoured by Francis, proposed**. Figures come from [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) (round 4 section of the `.out`).
 
 ## D1. Ray dispatch across the sound cores

@@ -1,5 +1,8 @@
 # Klangkerne V2 round 6: pose-to-ear pushed further; what the minimum-phase Hallraum profile costs
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: **Proposed, awaiting Francis.** Every figure is this thread's estimate for the coordinator to check.
 
 Purpose check: both items add detail to K16 (the late HOA rotation) and to V1's Hallraum. Neither shifts the purpose of the tile.

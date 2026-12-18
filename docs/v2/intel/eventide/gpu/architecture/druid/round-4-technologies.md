@@ -1,5 +1,8 @@
 # Druid V2 round 4: more technologies and figures (proposed, awaiting Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 Everything here is a pitch, built on Xe4E with its own instruction set. None of these items changes the ISA; all of them are microarchitecture. They are judged on Druid's V1 purpose: performance per watt and low-power snappiness, with nothing that adds latency.
 
 Round 3 showed leakage is under 1% at the operating point (round-3-figures.md §1). So the levers left are dynamic energy: moving fewer bits, and switching fewer of them.

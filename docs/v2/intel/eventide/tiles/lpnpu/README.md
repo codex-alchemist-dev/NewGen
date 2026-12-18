@@ -1,3 +1,5 @@
+REJECTED (Francis, Dec 18): every V2 proposal here is rejected, and V1 stands on every point. See `v2/V1-AUDIT.md`.
+
 # LPNPU (Intel 06E) — V2 notes, round 1
 
 Status: round 1 for the coordinator. Docs only. Nothing here is decided. Every V2 item is PROPOSED, in product voice, and sits on top of V1.

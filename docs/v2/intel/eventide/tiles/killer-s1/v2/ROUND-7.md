@@ -1,5 +1,8 @@
 # Killer S1 V2, round 7: the Killer with router-side features, measured (ns-3)
 
+> **REJECTED (Francis, Dec 18 2026): every proposal, default and conclusion in this file is rejected for now. Decisions Francis made himself still stand: name Killer S1, Wi-Fi 8 (S1), 6G-ready front end (S5), Doherty + DPD (T1), array-gain uplink (T2), and his Dec 18 dual-tile direction. Material only. See [V1-AUDIT.md](V1-AUDIT.md).**
+
+
 Status: PROPOSED results for the per-tile V2 thread, Dec 18 2026. Ask from the coordinator after round 6: simulate Lane Sense instead of calculating it, and simulate the router-side features (Wi-Fi 8 preemption, restricted TWT, NPCA) paired with a Killer client, so the report shows measured p99 for the full system.
 
 ## Setup

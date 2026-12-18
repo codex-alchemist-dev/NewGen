@@ -1,5 +1,8 @@
 # Klangkerne V2 round 1: proposals (awaiting coordinator check, then Francis)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status of every item: **Proposed, awaiting Francis.** Nothing here is decided.
 Each item names the V1 line it builds on (v1-framing.md), its precedent, its cost and what must come true. Items run from the most grounded to the boldest. Area and power figures marked "estimate" are this thread's estimates, not derived from a model; physics checks belong to the coordinator.
 

@@ -1,5 +1,7 @@
 # Kache Kore round 7: sourced latency split, GPU hit, 488k context under load (PROPOSED)
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC).** Every proposal in this file is rejected. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
+
 Status: PROPOSED, Dec 18 2026. Docs only, product voice, no page plan. `kache_round7.py` prints every number here (output in `kache_round7.out`). It reads CACTI 7 runs saved in `cacti/` (config and output for each). This round answers the coordinator's second review on Dec 18. Tags: `S` sourced, `A` assumption made here.
 
 ## 1. Where the hit time goes, sourced

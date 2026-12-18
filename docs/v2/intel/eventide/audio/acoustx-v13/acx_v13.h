@@ -1,4 +1,7 @@
 /*
+ * REJECTED (Francis, Dec 18 2026): every V2 proposal in this draft header is rejected
+ * for now. Only the 8 KB Material LUT (128 x 16 bands, 32 custom slots) is his decision.
+ *
  * acx_v13.h  -  AcoustX v1.3 DRAFT additions, consolidated (Sonoral/AcoustX V2 round 10)
  * Status: PROPOSED. Francis decides. Not a shipping header.
  *

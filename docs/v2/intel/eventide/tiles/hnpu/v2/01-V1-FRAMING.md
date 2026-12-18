@@ -103,4 +103,4 @@ Francis (Dec 18): the SKU pages were generated and partly wrong; where they conf
 | Atom 500 | "No HNPU — the 04A-node NPU complex has no home on this die" | "LPDDR6X primary memory — no ZAM, no DDR6"; "no Kache Kore" |
 | Atom Ultra 500 | "No HNPU on this line" | "LPDDR6X primary memory"; "no Kache Kore" |
 
-Rule for this thread: every HNPU host has on-package ZAM. No HNPU item assumes ZAM on Atom, Atom Ultra or Core i500, because those parts have no HNPU. Where Kache Kore is named, it is the hub's 4 GB L4; the family pages do not size it per family, and this V2 does not either. Nothing here changes any family or SKU page.
+Rule for this thread: every HNPU host has on-package ZAM. No HNPU item assumes ZAM on Atom, Atom Ultra or Core i500, because those parts have no HNPU (i500: "HNPU and LPNPU both disabled"). Where Kache Kore is named, it is the hub's 4 GB L4; the family pages do not size it per family, and this V2 does not either. Nothing here changes any family or SKU page.

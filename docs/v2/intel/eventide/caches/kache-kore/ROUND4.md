@@ -1,5 +1,7 @@
 # Kache Kore round 4 (PROPOSED)
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC).** Every proposal in this file is rejected. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
+
 Status: PROPOSED, Dec 17 2026. Stacked on round 3 (PR 603, waiting for Francis). Docs only, product voice, no page plan. `kache_round4.py` prints every number here. Tags: `F` Francis, `C` coordinator, `U` tile doc unchecked, `A` assumption made here.
 
 ## 1. Per-bank retention rung on X9 (85 °C)

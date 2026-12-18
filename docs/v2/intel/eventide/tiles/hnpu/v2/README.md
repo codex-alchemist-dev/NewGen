@@ -1,6 +1,10 @@
+> **REJECTED (Francis, Dec 18 2026):** every proposal in this file is rejected for now, pending the verbatim V1 audit in `V1-AUDIT.md`. Nothing here is decided.
+
 # HNPU V2 — per-tile thread (Dec 18 2026)
 
 The HNPU's own V2, done as a single-tile thread after Francis rejected the combined NPU pitch. Read in order:
+
+0. `V1-AUDIT.md` — verbatim V1 audit: every V1 fact, the V1 technology inventory, and every place V2 missed or contradicted V1.
 
 1. `V2-REPORT.md` — the report: spec sheet, decisions and why, conflicts, Francis questions.
 2. `01-V1-FRAMING.md` — V1 HNPU page and surrounding pages, verbatim; HNPU family and memory check on the V1 family pages (they win over the generated SKU pages).

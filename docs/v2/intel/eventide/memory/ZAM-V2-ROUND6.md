@@ -1,5 +1,8 @@
 # ZAM memory tile V2: round 6, reliability and security at the stack level (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): "imma reject ALL of your proposals for now."** Every PROPOSED item, default and technology in this file is rejected. Only Francis's own decisions stand: 8 ZAM stacks on X9 (256 GB each, 2 TB, 42 TB/s); 06E-M cells with ≥10× JEDEC retention and active power-down; IGZO Access Cell (M1); FOveros 2.0 at 10 fJ/bit; stacks never gated (DVFS only); ZAM controller = two units, second optional; third (external RAM) controller = one fixed unit on every SKU; external DDR/LPDDR/CAMM/LPCAMM OEM-fitted and optional (except no-ZAM APUs). No new rounds. See `V1-AUDIT.md` for what this work missed or contradicted in V1.
+
+
 > **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
 > - §1.2 cell-type flag is resolved: ZAM is 1T1C (round 7 §1, round 8).
 > - §1.3 H1 Hammer Counters are superseded by the Hammer Shield (round 7 §2, 0% performance).

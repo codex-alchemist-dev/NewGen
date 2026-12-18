@@ -17,7 +17,7 @@ def hbars(rows, maxv, width=1100, h=52, gap=18, color=T, unit='', label_w=460, t
     return '\n'.join(out), y
 
 # 1 cover
-S('cover','dark',f'''<p class="eyebrow">Intel · Eventide · Arc Druid · V2 report, revision 2</p>
+S('cover','dark',f'''<p class="eyebrow">REJECTED pitch (Dec 18) · Intel · Eventide · Arc Druid · V2 report, revision 2</p>
 <h1 class="hero">Arc Druid V2</h1>
 <p class="lede">20 cores at 262 mV on stacked power islands, latency-neutral frame generation, and a sub-3 µs cold wake.</p>
 <div class="bigstats">

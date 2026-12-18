@@ -1,5 +1,8 @@
 # Druid V2 round 17: review pass (Dec 18 2026, all proposed)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 Script: `round17/round17.py`, output `round17/results.txt`. Tags in the script: [C] carried, [A] assumed, [S] sourced. Every item is a pitch; Francis decides.
 
 ## 1. Frame generation at or under native latency: D26 Just-in-time generation (proposed)

@@ -1,5 +1,7 @@
 # IPU 8.2 · round 3: ISP throughput and energy per pixel, AI denoise, HDR merge · PROPOSED
 
+> **REJECTED (Francis, Dec 18 2026, 11:03Z): every unapproved proposal in this file is rejected.** Francis's own decisions still stand (the IPU's move from 14A-E to 06E, Dec 15). No new rounds. See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 Status: PROPOSED, for coordinator review. Follows V1: the eight-stage pipeline, LPNPU scene AI, 201 MP input and the 8.5 W active figure all stay. Everything here adds figures to V1 stages; nothing changes a stage.
 
 ## 1. Anchors used (read this round; abstract or summary level)

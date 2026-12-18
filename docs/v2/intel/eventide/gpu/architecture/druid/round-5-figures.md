@@ -1,5 +1,8 @@
 # Druid V2 round 5: figures for the pages (proposed, awaiting Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 All figures are model estimates from `round5/round5.py` (output in `round5/results.txt`), not measurements. Sourced inputs are real benchmarks of today's Arc B390. Everything is a pitch.
 
 ## A. Game figure sheet, D390 V2

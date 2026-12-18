@@ -160,3 +160,30 @@
 == R12b: worst of five scenes: Core 121x, Atom 32x (T7+T8); 80x / 11x without T8 ==
   121x/32x: die 743,424, X9 2,973,696, Atom pkg 393,216; ref 4.65 mW, Atom 10.89 mW; invariant 302,776, K=1 to 196,608
   80x/11x: die 491,520, X9 1,966,080, Atom pkg 135,168; ref 5.83 mW, Atom 27.17 mW; invariant 104,079, K=1 to 67,584
+
+== REPORT: itemised reference scene (Core 500 121x, Atom 32x; mid values) ==
+  Core 500, 121x (step 18.3 pJ)
+    traversal               1.77 mW
+    resolvers               0.12 mW
+    IR assembly             0.02 mW
+    diffraction (DU)        0.09 mW
+    binaural fork (BDU)     0.00 mW
+    overhead (30% of dyn.)  0.60 mW
+    leakage, 1 core awake   1.35 mW
+    always-on (ctl + SRAM)  0.70 mW
+    TOTAL                   4.65 mW
+  Atom, 32x (step 68 pJ)
+    traversal               6.56 mW
+    resolvers               0.12 mW
+    IR assembly             0.02 mW
+    diffraction (DU)        0.09 mW
+    binaural fork (BDU)     0.00 mW
+    overhead (30% of dyn.)  2.04 mW
+    leakage, 1 core awake   1.35 mW
+    always-on (ctl + SRAM)  0.70 mW
+    TOTAL                  10.89 mW
+
+== REPORT: teleport worst case ==
+  S5 4 MB: own room 50 us; whole store 0.76 ms (block 2.67 ms)
+  Atom 1 MB: own room 50 us; whole store 0.19 ms (block 2.67 ms)
+  IR history restarts: 1 of 8 frames in block 1 -> energy noise x2.8, back to 8/8 in 8 blocks = 21 ms

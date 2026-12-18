@@ -1,5 +1,7 @@
 # Kache Kore V2 report, rev 2 (family-audited)
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC).** Every proposal in this file is rejected. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
+
 Status: Dec 18 2026. This replaces `V2-SUMMARY.md`, which Francis rejected on Dec 18 along with every other V2 pitch. Every figure below has been checked against the V1 family page for the family it applies to (`ROUND8-FAMILY-AUDIT.md`). Everything is PROPOSED unless it is marked decided. Headline and tagline wording is Francis's; nothing here is a headline proposal. Every number comes from the `kache_*.py` scripts in this folder. The visual deck is "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1); its source is in `deck/`.
 
 ## 1. Which families have Kache (V1 family pages; Francis: family page wins over SKU pages)

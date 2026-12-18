@@ -1,5 +1,7 @@
 # Kache Kore V2: product doc
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC).** Every V2 proposal is rejected; the decided items in the canonical size table stand. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
+
 Status: working product document, Dec 16 2026. Owner: Kache Kore V2 thread. Scope: technologies, innovations, research, decisions and sources. No page plan (page structure is Francis's). Voice is product voice; "proposed" marks items awaiting Francis.
 
 Kache Kore is Eventide's L4 bLLC, a central cache tile shared by every tile on the package. It is the only level that spans the CPU, GPU and NPU tiles (see `../CACHES.md` §3). On Core i500 there is no NPU, and the F parts have no iGPU (round 8).
@@ -22,7 +24,7 @@ DECIDED: Francis's Dec 17 card, "4×, X9 stays largest": V2 = min(4 × V1, 12 GB
 
 ## 1. V1 framing (verbatim)
 
-Quoted from the V1 pages. These words stay as the product identity. V2 numbers are added beside them, never in place of them.
+Quoted from the V1 pages for reference. The full verbatim audit, with every V1 technology V2 must carry, is `V1-AUDIT.md`.
 
 - Hub and cache page (`Intel/Eventide/index.html`): "Kache Kore™ is Intel's counter-strike — a dedicated 4 GB beyond-Last-Level Cache tile built on Intel 04A, directly connected to every tile on the SoC via FOveros 2.0 photonic short-path."
 - Hub: "It's not just more cache — it's cache at a scale that functions as cache-latency DRAM for the entire APU. The 4 GB bLLC holds entire game working sets, eliminating DRAM round-trips entirely for hot data."

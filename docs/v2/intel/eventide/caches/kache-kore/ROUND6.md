@@ -1,5 +1,7 @@
 # Kache Kore round 6: review answers (PROPOSED)
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC).** Every proposal in this file is rejected. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
+
 Status: PROPOSED, Dec 18 2026. Docs only, product voice, no page plan. `kache_round6.py` prints every number here (output in `kache_round6.out`). This round answers the coordinator's review of Dec 18. Tags: `F` Francis / kept, `C` coordinator, `D` derived in earlier rounds, `A` assumption made here.
 
 ## 1. "Kache retention 220 mW vs X9 at 53 mW"

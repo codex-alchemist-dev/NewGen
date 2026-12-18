@@ -1,0 +1,12 @@
+<section id="rungs" class="foot-pad">
+<p class="eyebrow">Idle · per-bank retention rung (round 4)</p>
+<h2>Every X9 bank finds its own floor. None needs 0.45 V on a grounded case.</h2>
+<div class="row" style="gap:28px;margin-bottom:28px"><span class="tag" style="background:#B98CFF;color:#120E22">0.30 V</span><span class="tag" style="background:#6FD3C1;color:#120E22">0.35 V</span><span class="tag" style="background:#F2B84B;color:#120E22">0.45 V</span><p class="small">Share of the 384 X9 banks at each rung, 85 °C, SECDED</p></div>
+<div class="rows" style="gap:26px">
+<div class="row"><p class="lab" style="width:460px">Si-class AVt, minimum size, k 1.2</p><div class="stack" style="width:900px"><div class="seg s1" style="width:225px">25%</div><div class="seg s3" style="width:675px">75%</div></div><p class="val">20.2 mW</p></div>
+<div class="row"><p class="lab" style="width:460px">4× device area, or AVt 0.5 mV·µm</p><div class="stack" style="width:900px"><div class="seg s1" style="width:900px">100%</div></div><p class="val">18.0 mW</p></div>
+<div class="row"><p class="lab" style="width:460px">Pessimistic k 2.5, 4× area</p><div class="stack" style="width:900px"><div class="seg s1" style="width:198px">22%</div><div class="seg s3" style="width:567px">63%</div><div class="seg s2" style="width:135px">15%</div></div><p class="val">21.2 mW</p></div>
+</div>
+<p class="body" style="margin-top:40px;width:1664px">Monte Carlo over 384 banks of 10⁸ bits with 10 mV bank-to-bank spread. A higher rung costs only the rail ratio: step 1 rises from 18.0 to at most 21.2 mW. The rung is found by scrub at test and again during idle self-healing, so it costs nothing at run time.</p>
+<p class="foot">Shares rounded · ROUND4.md §1 · per-bank rung proposed in RETENTION.md §2a</p>
+</section>

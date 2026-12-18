@@ -1,12 +1,12 @@
-# Eventide V2 new-page pitches: headline sheet (REJECTED)
+# Eventide V2 new-page pitches: figure sheet (REJECTED)
 
 > **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches because many figures assumed Atom SKUs use ZAM. V1 fact: Atom 500 and Atom Ultra 500 have no ZAM and no Kache Kore; they use LPDDR6X. Core i500 has no NPU and no ZAM; it uses DDR6. Every figure below stays for history only until the family audit (FAMILY-AUDIT.md) and the tile threads' corrected figures rebuild it.
 
-One line per pitch: the strongest claim, the latest merged figure behind it, its source, and the main thing that has to come true. Everything here is a pitch for Francis. Nothing is decided unless marked KEPT. Full detail, arithmetic and precedent links are in [PITCHES.md](PITCHES.md).
+One line per pitch: what the figures show, the latest merged figure behind it, its source, and the main thing that has to come true. This sheet holds figures and technologies only. It sets no headline or tagline, and no V1 wording is assumed to carry over. Nothing is decided unless marked KEPT. Full detail, arithmetic and precedent links are in [PITCHES.md](PITCHES.md).
 
 Figures are as merged on v2-docs on Dec 18 2026. Rows 4, 6 and 8 use media or NPU figures; Francis rejected the combined media and NPU reports, so those figures are pending the new per-tile reports. "PR" means a pull request into v2-docs in codex-alchemist-dev/NewGen.
 
-| # | Pitch | Strongest claim | Figure behind it | Source | What has to come true |
+| # | Pitch | What the figures show | Figure behind it | Source | What has to come true |
 |---|---|---|---|---|---|
 | 1 | Xe-sync | Every frame reaches the panel at the link's full speed at any frame rate from 0 Hz up, and generated frames land in even slots. | Full frame in 0.833 ms. That saves 15.8 ms at the bottom of the screen at 60 fps. Frame slot error ≤ 86.8 ns (one scan line at 1200 Hz). | Pitches PRs 547, 578; Display D10, D40 (PR 602); flip metering KEPT (Elementalist §7) | Panel makers build In-Pixel Hold (D13) and the Hot-Standby TCON (D14). For full-rate 16K, Francis rules on C4 (PCIe 6.0 or 7.0), C7 (96-bit layout) and D17 (iDP-Light). |
 | 2 | Refresh on Demand | A still screen refreshes 0 times a second, and the next keypress still reaches the screen in about a seventh of a millisecond. | Static display path ≈ 41 µW, with the display tile power-cut. The panel holds a frame for 1,000 s. Keypress to photon ≈ 0.14 ms for an echoed key (0.15–0.18 ms mean by font) with 2DKR speculative echo, ≈ 0.29 ms through the app. | Display D11, D13, D14, D25 (PRs 548, 577); 2D Kanvas rounds 13–14 (PR 554 and later); pitches PRs 568, 573 | The panel maker builds D13 and D14. Without them, a third-party panel still reaches 0 Hz, but each wake takes about one frame (16.7 ms at 60 Hz). |
@@ -19,9 +19,9 @@ Figures are as merged on v2-docs on Dec 18 2026. Rows 4, 6 and 8 use media or NP
 | 9 | Vision and XR tile | One predicted head pose turns the picture and the sound together. | Picture: pose ≤ 5.56 µs old per scan band at 1200 Hz. Sound: head turn to ear ≈ 0.36 ms wired (Klangkerne round 8 Stream profile), with ≈ 0.005° error after prediction (audible limit about 1°). | Pitch PR 568; Klangkerne rounds 6 and 8; Display D12, D22 | The Klangkerne thread agrees to take its pose from this tile (P3). Headsets send 8 kHz IMU data on an isochronous link. Francis rules on C9 (stereo 8K at 1200 Hz). |
 | 10 | Post-quantum security engine | The decided post-quantum standards run in hardware on the PSM before CNSA 2.0's first deadline. | ML-KEM-1024 and ML-DSA-87. Precedent engine (Adams Bridge, masked) is about 0.046 mm² at 5 nm. CNSA 2.0 acquisitions from January 1, 2027. | 14A-E roster S2, S3 (KEPT, Dec 16); pitch PR 547 | Francis rules whether the engine falls under the decided standards or counts as a cost item under the zero-cost security rule. |
 
-## Notes for the deck
+## Notes
 
-- Name option for Francis: "instant echo" as the page-facing name of 2DKR's speculative echo (pitch 2).
-- Xe-sync is Francis's name. Tier names for the Xe-sync and Refresh on Demand certifications are his to choose.
+- Name option: "instant echo" for 2DKR's speculative echo (pitch 2).
+- Xe-sync is Francis's name. Certification tier names for Xe-sync and Refresh on Demand are not set.
 - Refresh on Demand is a V1 feature (Thread Director page). The page gives it its own page; it is not a claim that it is new.
 - Refresh on Demand does not cut emission power. A lit screen still costs its light.

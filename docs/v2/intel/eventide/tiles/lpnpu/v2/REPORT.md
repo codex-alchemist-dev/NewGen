@@ -6,18 +6,18 @@ This replaces the rejected combined-thread pitch (`../REPORT.md`, PR 709). That 
 
 Files: `V1-FRAMING.md` (verbatim V1 quotes), this report, `sim/` (scripts and outputs). Deck: see §11.
 
-## 1. Identity (V1, kept word for word)
+## 1. V1 identity (reference only)
 
 - "Always-On Intelligence · LPNPU · Intel 06E"
 - "88 TOPS. Under One and a Half Watts."
 - "The LPNPU is Eventide's intelligence layer that never sleeps."
 - Three roles: "Always-On Inference", "Hardware Thread Director Co-Pilot", "System Intelligence Layer".
 
-V2 adds detail inside those words and does not change the tile's point. Full quotes are in `V1-FRAMING.md`.
+These are V1's words, kept here as reference for what the tile is for. Headlines and taglines for V2 are Francis's to set; nothing in this report proposes one. Full quotes are in `V1-FRAMING.md`.
 
 ## 2. V2 in one paragraph
 
-The LPNPU keeps 88 TOPS at under 1.4 W and its three roles. V2 makes "never sleeps" nearly free. The always-on part now holds its watch at about **1.7 µW** (about 4 µW hot). The rejected pitch had 22 µW, and V1 had "<0.3W" idle. Its weights rest on an **IGZO Warm Shelf** stacked above the cores, so all 88 TOPS are back in about **1 µs** without touching Kache or ZAM. The co-pilot gains a **Long-Rhythm Forecaster**. On a 30 fps video-call thread, it calls the work 2 ms ahead correctly **76%** of the time, up from 57%. It learns in place from HWTD's own outcomes, and it gives HWTD a **Thermal Twin** of the chip. The tile is built from **2-TOPS Neuron Cores**, so HWTD wakes exactly the TOPS it needs, and V1's 20/24/28/32/88 TOPS family sizes become 10/12/14/16/44 cores.
+The LPNPU keeps 88 TOPS at under 1.4 W and its three roles. The always-on part now holds its watch at about **1.7 µW** (about 4 µW hot). The rejected pitch had 22 µW, and V1 had "<0.3W" idle. Its weights rest on an **IGZO Warm Shelf** stacked above the cores, so all 88 TOPS are back in about **1 µs** without touching Kache or ZAM. The co-pilot gains a **Long-Rhythm Forecaster**. On a 30 fps video-call thread, it calls the work 2 ms ahead correctly **76%** of the time, up from 57%. It learns in place from HWTD's own outcomes, and it gives HWTD a **Thermal Twin** of the chip. The tile is built from **2-TOPS Neuron Cores**, so HWTD wakes exactly the TOPS it needs, and V1's 20/24/28/32/88 TOPS family sizes become 10/12/14/16/44 cores.
 
 ## 3. Spec sheet
 

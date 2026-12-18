@@ -8,11 +8,11 @@ Visual report (slide deck): https://claude.ai/artifact/9ic4qV9keJtfHBuSqudnMz (s
 
 Numbers: `mfx_v2_calc.py` prints every figure here; its output is `mfx_v2_calc.out.txt`. Tags: **[V1]** page value, **[R]** repo V2 figure, **[S]** sourced, **[C]** computed here, **[A]** assumption.
 
-## 1. V1 framing (verbatim, kept)
+## 1. V1 framing (verbatim, for reference)
 
 Read in full: `Intel/Eventide/Tile/MFX`. Read in context: hub `Intel/Eventide/index.html` (node cards, "Media & Codec Tiles", family cards), `Tile/BionzXR`, `Tile/IPU`, all six `Family/*` pages, and the MFX, memory and Kache rows of all 107 `SKU/*` pages.
 
-Identity:
+V1 headline and identity lines (reference only; V2 headlines are Francis's to set):
 - "Streaming Without the Tax."
 - "The always-on decode engine that handles the routine — so BionzXR stays free for the extraordinary."
 - "MFX QuickSync Low-Power on Intel 14A-E is the architectural heart of efficient media consumption, routing Netflix decode, video calls, and background capture review through purpose-built silicon while BionzXR focuses on what it does best: encode intensity and computational complexity."
@@ -49,9 +49,9 @@ SKU and family words:
 
 ## 2. What V2 does to the tile
 
-V2 keeps "Streaming Without the Tax." and the partition: MFX takes the routine decode, BionzXR stays free for encode and capture. The tile is still decode-first, still always-on, still the primary media block on every line without BionzXR.
+The tile's role follows V1: MFX takes the routine decode, BionzXR stays free for encode and capture. Headline and tagline wording for V2 is not proposed here.
 
-What changes is how low the tax goes. On 06E, MFX becomes an array of small, slow, identical decode lanes grouped into **MFX cores**. Thread Director lights only the lanes a stream needs, on the lowest voltage rung that keeps up. A 4K60 stream drops from a 125 mW job to a **10 mW** job; an 8K120 peak drops from 1.0 W to **0.41 W**. Built to the efficiency of shipping 2021 silicon (M2), those halve again.
+On 06E, MFX becomes an array of small, slow, identical decode lanes grouped into **MFX cores**. Thread Director lights only the lanes a stream needs, on the lowest voltage rung that keeps up. A 4K60 stream drops from a 125 mW job to a **10 mW** job; an 8K120 peak drops from 1.0 W to **0.41 W**. Built to the efficiency of shipping 2021 silicon (M2), those halve again.
 
 ## 3. Decided: decode lanes on 06E (Francis, Dec 18)
 

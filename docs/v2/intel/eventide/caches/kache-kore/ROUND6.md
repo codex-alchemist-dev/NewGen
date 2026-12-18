@@ -19,11 +19,11 @@ On X9 the hot tier is 4.57 GB (`A`: 1/3.5 of 16 GB). Step 2 keeps 64 MB at the 0
 | Route | What happens | Move cost, 10% / 30% dirty (`A`) |
 |---|---|---|
 | R1 Demote all | Every hot line goes to IGZO. IGZO makes room by dropping its coldest clean lines, which ZAM already holds, and writing its coldest dirty lines back to ZAM. | 4.7–13.0 mJ into IGZO, plus 4.4 / 13.1 mJ of write-back |
-| **R2 Drop clean, demote dirty (proposed)** | Clean hot lines are dropped, since ZAM holds them. Only dirty lines go to IGZO. | 0.5–1.3 / 1.4–3.9 mJ, plus 0.4 / 3.9 mJ of write-back |
+| **R2 Drop clean, demote dirty (proposed)** | Clean hot lines are dropped, since ZAM holds them (round 8: the backing memory, which is DDR6 on Core i500). Only dirty lines go to IGZO. | 0.5–1.3 / 1.4–3.9 mJ, plus 0.4 / 3.9 mJ of write-back |
 
 - **Nothing dirty is ever lost.** Dirty data stays on-chip in refreshed IGZO, or goes to ZAM. The Heat-Aware Refresh Ladder already gives dirty IGZO lines the shorter refresh interval (`F`).
 - R1 refills faster: the first touch is an IGZO hit. R2 moves less data: the first touch on a dropped clean line is a ZAM access.
-- HWTD picks per idle. Short predicted idles use R1, and long ones use R2. The input is the same LPNPU idle-time prediction that already sets the step-2 timer.
+- HWTD picks per idle. Short predicted idles use R1, and long ones use R2. The input is the same LPNPU idle-time prediction that already sets the step-2 timer. (Round 8: Core i500 has no LPNPU and no ZAM. Its predictor runs on the HWTD director cores, and it defaults to R1; see ROUND8-FAMILY-AUDIT.md §3.)
 
 Refill on wake, all from the moved 4.51 GB:
 

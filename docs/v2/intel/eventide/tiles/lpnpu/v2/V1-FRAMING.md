@@ -1,6 +1,6 @@
 # LPNPU V2: V1 framing (verbatim)
 
-Per-tile V2 thread, Dec 18 2026. Every quote below is copied from the V1 pages in the repo (text extracted from the HTML; only spacing differs). V2 keeps all of it.
+Per-tile V2 thread, Dec 18 2026. Every quote below is copied from the V1 pages in the repo (text extracted from the HTML; only spacing differs). This is reference for what the tile is for; V2 headlines and wording are Francis's to set.
 
 ## 1. LPNPU page (`Intel/Eventide/Tile/LPNPU/`)
 
@@ -59,8 +59,8 @@ AFFINITY section:
 - Families: Atom 500 "LPNPU AI, 88 TOPS always-on — the phone tier's sole NPU"; Atom Ultra 500 and Core 500 "LPNPU AI, 88 TOPS always-on"; Core Ultra 500 "HNPU up to 256 TOPS + LPNPU always-on"; Core Xeon 500 "HNPU 256 TOPS + LPNPU 88 TOPS"; Core i500 "No NPU — HNPU and LPNPU both disabled".
 - SKU pages (per the earlier NPU notes): 88 TOPS on Atom, Atom Ultra, Pro, Core 500 and Xeon; 20/24/28/32 TOPS on Core Ultra U3/U5/U7/U9.
 
-## 4. What this framing fixes for V2
+## 4. What the V2 work takes from this
 
-- Identity: the always-on intelligence layer that never sleeps; 88 TOPS; under 1.4 W peak; Intel 06E; LP Island.
-- Three roles stay the spine. V2 adds depth inside each one, and any extra role is a question for Francis.
-- SONAR stays Doppler presence, ~3 m, <100 ms, "Zero imaging".
+- The tile's purpose: an always-on neural processor on the 06E LP Island, 88 TOPS, under 1.4 W peak.
+- The three V1 roles set the scope of the technology work; any extra role is a question for Francis.
+- SONAR is Doppler presence, ~3 m, <100 ms, with no imaging.

@@ -1,0 +1,17 @@
+<section id="energy" class="foot-pad">
+<p class="eyebrow">Active · energy per bit on a hit</p>
+<h2>A Kache hit costs a fraction of a ZAM access, and far less than DDR6</h2>
+<div class="rows">
+<div class="row"><p class="lab">Hot tier (04A SRAM)</p><div style="display:flex;flex:none"><div class="bar" style="width:60px;border-radius:8px 0 0 8px"></div><div class="bar" style="width:98px;opacity:.45;border-radius:0 8px 8px 0"></div></div><p class="val">0.08–0.21 pJ/bit</p></div>
+<div class="row"><p class="lab">IGZO tier (06E)</p><div style="display:flex;flex:none"><div class="bar" style="width:98px;border-radius:8px 0 0 8px"></div><div class="bar" style="width:172px;opacity:.45;border-radius:0 8px 8px 0"></div></div><p class="val">0.13–0.36 pJ/bit</p></div>
+<div class="row"><p class="lab">Planning figure (coordinator)</p><div class="bar dim" style="width:300px"></div><p class="val">0.40 pJ/bit</p></div>
+<div class="row"><p class="lab">ZAM, rated (proposed)</p><div class="bar amber" style="width:428px"></div><p class="val">0.57 pJ/bit</p></div>
+<div class="row"><p class="lab">ZAM, decided</p><div class="bar amber" style="width:900px"></div><p class="val">1.2 pJ/bit</p></div>
+</div>
+<div class="cards" style="margin-top:44px">
+<div class="card"><p class="body">On-die wire is the biggest term. Low-swing wire at 0.1 V is the main lever.</p></div>
+<div class="card"><p class="body">The FOveros 2.0 hop adds only 0.01 pJ/bit (decided).</p></div>
+<div class="card hi"><p class="body"><b style="color:#F2B84B">Core i500:</b> a miss goes to DDR6 at ~10 pJ/bit (assumed, 6–15), 28–77× an IGZO hit.</p></div>
+</div>
+<p class="foot">Light part of a bar = the range’s upper end · ACTIVE.md §2, ROUND8 §3</p>
+</section>

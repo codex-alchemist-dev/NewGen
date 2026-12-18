@@ -2,7 +2,7 @@
 
 Status: working product document, Dec 16 2026. Owner: Kache Kore V2 thread. Scope: technologies, innovations, research, decisions and sources. No page plan (page structure is Francis's). Voice is product voice; "proposed" marks items awaiting Francis.
 
-Kache Kore is Eventide's L4 bLLC, a central cache tile shared by every tile on the package. It is the only level that spans the CPU, GPU and NPU tiles (see `../CACHES.md` §3).
+Kache Kore is Eventide's L4 bLLC, a central cache tile shared by every tile on the package. It is the only level that spans the CPU, GPU and NPU tiles (see `../CACHES.md` §3). On Core i500 there is no NPU, and the F parts have no iGPU (round 8).
 
 ## 1. V1 framing (verbatim)
 
@@ -68,7 +68,7 @@ Decided (Francis, Dec 17 2026, card): every family is 4× its V1 size, capped so
 - Feingeometrie cluster hierarchy resident on-package in Kache.
 - Smart Memory Tiling: pins mipmap levels and shader constants in Kache (Elementalist).
 - Sampler Feedback Streaming: loads only the texture regions sampled into Kache.
-- DirectStorage 2.0 staged path: DDR6 → ZAM → Kache bLLC hot data (V1 SKU pages).
+- DirectStorage 2.0 staged path: DDR6 → ZAM → Kache bLLC hot data (V1 SKU pages). On Core i500 the V1 path is "NVMe → DDR6 → Kache Kore™ bLLC hot data" (round 8).
 - Completed BVH nodes stream to Kache with no PCIe round trip (V1 Elementalist, "<8 ns zero-copy").
 
 ### 5b. V2 technologies
@@ -89,7 +89,7 @@ Proposed, awaiting Francis (from the coordinator):
 - Idle retention for the hot tier: retention voltage with back gate, and a 64 MB retained set with the rest moved to IGZO or ZAM. Sizes, break-even times and per-family idle mW in `RETENTION.md`.
 - Active-mode figures: hit latency per tier, pJ/bit and fabric bandwidth against demand, in `ACTIVE.md`.
 - Later rounds: per-bank rungs, glyph tier and KV energy in `ROUND4.md`; KV speed and energy reconciled in `ROUND5.md`; review answers (idle sums, cold data, ~3 ns hit, max context) in `ROUND6.md`.
-- Whole V2 report: `V2-SUMMARY.md`, and the visual deck "Kache Kore V2 report" (https://claude.ai/artifact/Ssyq6HrfZ62PgkjRDzdiCL).
+- Whole V2 report: `V2-REPORT.md` (rev 2, family-audited, round 8), deck "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1, source in `deck/`). The earlier `V2-SUMMARY.md` and its deck (https://claude.ai/artifact/Ssyq6HrfZ62PgkjRDzdiCL) are a REJECTED pitch (Francis, Dec 18), kept as history.
 
 Research ideas, not decided:
 - LLM context engine on the Kache gain-cell tiers (overnight missing-tiles research, `/mnt/project-files/research-overnight/missing-tiles/`). KV-cache in Kache would need at least about 24 TB/s, and Kache's bandwidth is not stated in V1.

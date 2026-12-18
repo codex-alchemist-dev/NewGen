@@ -1,0 +1,16 @@
+<section id="i500" class="foot-pad">
+<p class="eyebrow">New · Core i500 · K3 Kache-resident model</p>
+<h2>No NPU, no ZAM: Kache becomes i500’s fast memory</h2>
+<p class="body" style="margin:0 0 28px">8B INT4 model plus 128k FP4 KV is 8.2 GB, so it fits the I9’s 12 GB Kache with 3.8 GB left. Tokens per second:</p>
+<div class="rows" style="gap:16px">
+<div class="row"><p class="lab" style="width:460px">All in DDR6, 230–307 GB/s</p><div class="bar dim" style="width:125px"></div><p class="val">28–38 tok/s · 656 mJ/token</p></div>
+<div class="row"><p class="lab" style="width:460px">Pinned in Kache, 0.5 TB/s port</p><div class="bar" style="width:200px"></div><p class="val">61 tok/s</p></div>
+<div class="row"><p class="lab" style="width:460px">Pinned in Kache, 1 TB/s port</p><div class="bar" style="width:400px"></div><p class="val">122 tok/s</p></div>
+<div class="row"><p class="lab" style="width:460px">Pinned in Kache, 2 TB/s port</p><div class="bar amber" style="width:800px"></div><p class="val">244 tok/s · 9–24 mJ/token</p></div>
+</div>
+<div class="cards" style="margin-top:36px">
+<div class="card hi" style="padding:28px 40px"><p class="big" style="font-size:56px">27–73× less</p><p class="small">memory energy per token than DDR6 (10 pJ/bit planning)</p></div>
+<div class="card" style="padding:28px 40px"><p class="big amber" style="font-size:56px">HWTD-gated</p><p class="small">A game takes the space back; the model’s pages fall to DDR6</p></div>
+</div>
+<p class="foot">Port bandwidth to CPU or Druid on i500 assumed · DDR6 2 × 96-bit at 9.6–12.8 GT/s · Druid compute ceiling open · ROUND8 §5</p>
+</section>

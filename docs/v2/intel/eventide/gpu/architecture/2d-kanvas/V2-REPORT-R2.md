@@ -2,17 +2,12 @@
 
 Status: **Dec 18 2026. Replaces V2-REPORT.md, which Francis rejected** because it (like many V2 pitches) assumed ZAM and Kache Kore on every family. Every figure here is built on each family's real memory, cache and display from the V1 SKU pages (round 22). Everything is **Proposed** until Francis decides; non-node questions carry a *proposed default* (§9).
 
-**Ratios** are labelled **compositor only** (the composing unit, its memory traffic, its wakes) or **system** (plus panel link and panel drive, identical whichever unit composes; drive basis Display PR 643: 15 pJ per subpixel write × damaged px × 3 writes SDR). Baselines follow Francis's rule: HWTD power-cuts Druid whenever no 3D work is queued; Druid is compared cut and woken per frame, never awake.
+**Ratios** are labelled **compositor only** (the composing unit, its memory traffic, its wakes) or **system** (plus panel link and panel drive, identical whichever unit composes; drive basis Display PR 643: 15 pJ per subpixel write × damaged px × 3 writes SDR). Baselines: HWTD power-cuts Druid whenever no 3D work is queued; Druid is compared cut and woken per frame, never awake.
 
 ---
 
-## 1. Identity (V1, unchanged)
-
-> "Purpose-built 2D silicon. Zero 3D ALUs. Zero shaders. Zero Z-buffers. Every transistor dedicated to one mission: rendering the desktop at sub-millisecond latency while consuming less than a watt."
-
-V2 keeps every V1 identity line. It adds no shader, no 3D ALU and no Z-buffer. V2's job, in Francis's words, is to "follow through with V1… more detailed, and if possible, improve", and never to "change the entire point of a tile". The V1 framing, quoted verbatim, is in v1-framing.md and round-8.md §1.
-
-**Lineage.** The dedicated 2D engine ran from the Amiga blitter (1985) and IBM 8514/A (1987) through the 1990s Windows accelerators. It was then absorbed into 3D GPUs, so today desktop 2D runs on the 3D axis. 2DKR brings the blitter back as dedicated silicon at 16K, 96-bit and under 1 W. In V2 it also brings back hardware scrolling, in the line of the VGA start-address register and the Amiga scroll registers (§3.9).
+## 1. Headlines
+V2 headlines, identity lines and taglines are Francis's to set; this report proposes none and claims no V1 wording carries over. V1's own text is quoted for reference in v1-framing.md.
 
 ## 2. The families, as V1 defines them
 
@@ -208,10 +203,9 @@ Event Scan (Display D25) needs a hot-standby panel (D14). Speculative echo: 0 wr
 |---|---|
 | Q1 area | Parts-based per family: 1 core (Atom) ≈ 16 mm², 2 cores (Core, i500, Ultra) ≈ 19, 8 (X7) ≈ 39, 16 (X9) ≈ 66 mm². V1 ~4 mm² recorded. |
 | Q2 layer stacks | 2DKR composes; the Display tile is the final stack and does scan-out. |
-| Q4 F-suffix | F parts keep 2DKR; wording "no 3D GPU". |
-| Q6 lineage | Amiga blitter (1985) and IBM 8514/A (1987). |
+| Q4 F-suffix | F parts keep 2DKR (wording is Francis's). |
+| Q6 lineage facts | The first dedicated 2D engines were the Amiga blitter (1985) and IBM 8514/A (1987); how a page uses this is Francis's. |
 | Q7 output targets | **The V1 display maximum per family** (5K240 / 8K480 / 16K1200); no separate 2DKR targets. |
-| Q8 "no competitor" | Keep, worded "the whole desktop". |
 | Atom memory | LP-L3 2 MB partition + LPDDR6X (no Kache, no ZAM). |
 | Core i500 retention | Parked in Kache + 14A-E keeper (no LP Island). |
 | K1–K10, levers | Keep all ten; L1, L2, L3, L5, L6b; L4 dropped; L6a rejected. |
@@ -220,7 +214,8 @@ Event Scan (Display D25) needs a hot-standby panel (D14). Speculative echo: 0 wr
 1. **Q5, node** (LP-Island families only): keep 14A-E (working assumption), move 2DKR to 06E, or split (one always-on core + 4 pipes on 06E).
 2. **Atom area:** is ~16 mm² of 14A-E acceptable on a phone package, or should Atom carry a cut-down core (no vector engine, fewer pipes)?
 3. **V1 wording:** stage 6 "Direct scanout to panel" (Display owns scan-out); F-suffix "no iGPU at all"; IBM PC/AT line; 16384 vs 15360 × 9600; **LP Island "on every SKU" (SKU pages) vs Core i500 "No Low Power Island" (family page).**
-4. **Typing feature name:** "instant echo" or "predictive echo" (technique stays "speculative echo").
+4. **Typing feature name:** his to choose; options so far "instant echo", "predictive echo" (technique name in docs: "speculative echo").
+6. **Headlines and wording** (Q8 "no competitor" line and all V2 headlines): his.
 5. Confirm the defaults in §9.
 
 ## 11. Corrections (so rejected figures aren't reused)

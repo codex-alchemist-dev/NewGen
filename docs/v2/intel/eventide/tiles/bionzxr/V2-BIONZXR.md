@@ -110,6 +110,17 @@ V1's 42 mm² holds; the V2 blocks fit with 3.8 mm² left.
 
 Peak power density: 0.43 W/mm².
 
+## 5b. Memory each family gives BionzXR (V1 SKU pages, checked)
+
+| Family | BionzXR cores | Memory behind the tile (V1) | Encode traffic at the family peak (4.8 B/px) |
+|---|---|---|---|
+| Core X500 (X7/X9) | 8 | Z-Angle Memory + Kache Kore L4 | 7.96 Gpx/s → 38 GB/s |
+| Core Ultra 500 (U) | 2–4 | Z-Angle Memory + Kache Kore L4 | 4 cores: 19 GB/s |
+| Atom Ultra 500 (P) | 1 | **LPDDR6X only: "no ZAM, no Kache Kore on this line"** | 1.0 Gpx/s → 4.8 GB/s |
+| Core 500, Core i500 (DDR6, no NPU), Atom 500 | 0 | — | — |
+
+Nothing in this report assumes ZAM or Kache on Atom. The 1080p30 call encode moves 0.30 GB/s, which any of these memories carries. The per-family memory energy is left to the memory V2 thread.
+
 ## 6. V1 conflicts and defaults taken (V1 pages not edited)
 
 | # | Conflict | Default (proposed) |

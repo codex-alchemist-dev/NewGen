@@ -710,7 +710,7 @@ These are not node decisions, so the work does not wait on them. Each default is
 | — | X9 director count | **9** (one per compute tile, one per E1080, one root) | Matches the decision wording "4 + 4 + 1". |
 | — | P11 vs "HWTD gates everything" | **Keep P11 as a freeze-only reflex; HWTD makes every decision after it** | It acts below HWTD the way the decided clamps and clock stretch do. |
 
-## 3i. Round 11 (Dec 18): family audit against the V1 SKU pages
+## 3i. Round 11 (Dec 18): family audit against the V1 SKU pages (family facts superseded by 3k where the family pages differ)
 
 Why: Francis rejected the round-10 pitch set (Dec 18) because pitches across V2 assumed Atom uses ZAM. V1 says it does not. This round checks every family assumption in this thread's notes and scripts against the V1 SKU pages (`Intel/Eventide/SKU/*/index.html` and `skus.json`, 107 SKUs).
 
@@ -871,7 +871,7 @@ Light real-code mixes in the same terms: compile shows latency-phase p99 **45 vs
 
 Where HWTD beats the OS by the most: **responsiveness of latency-sensitive phases under load** (2.4–4× at p99, up to 90× fewer over-budget phases). It does not win on batch throughput or joules once every core is busy; the model has no class choice left to make there. The 87.7% EDP gap quoted earlier comes almost entirely from those late latency phases, which the EDP metric penalises.
 
-### Core i500: the GNA predictor
+### Core i500: the GNA predictor (withdrawn in 3k: the family page shows no GNA)
 
 - **Work**: 24 threads × 250 ops per 100 µs epoch = 6,000 ops per epoch, 60 MOPS.
 - **Plan latency**: at 1–5% small-kernel efficiency of the GNA's 5 TOPS, compute takes about 24–120 ns. Writing 24 plan entries over the fabric (≤10 ns a hop, pipelined) adds about 0.1–0.3 µs. **Plan refresh is about 0.2–0.5 µs per 100 µs epoch.** The LPNPU path on the other families is the same order, because both are bound by kernel launch and fabric writes, not TOPS.
@@ -883,6 +883,41 @@ Where HWTD beats the OS by the most: **responsiveness of latency-sensitive phase
   - With every thread asleep, the GNA predictor is fully gated and wakes on the first event. The director runs on the last plans meanwhile.
 - **Power**: about **0.05–0.15 mW** gated, against 0.07–0.2 mW ungated (round 11).
 
+
+## 3k. Round 13 (Dec 18): family pages over SKU pages; the i500 predictor moves to the director core
+
+Rule (Francis, Dec 18): the SKU pages were generated and are partly wrong. Where they conflict, the V1 family page (`Intel/Eventide/Family/<Family>/index.html`) wins. Every family fact in 3i and 3j was re-checked against the family pages.
+
+### Family facts, family pages first
+
+| Family | Family page says (verbatim where quoted) | Change from 3i |
+|---|---|---|
+| Atom 500 | "0-2× Lunar Eclipse (UHE) + 6-8× Darkmont (LPE)"; "A3 is LPE-only"; "LPNPU AI, 88 TOPS always-on — the phone tier's sole NPU"; "No HNPU"; "LPDDR6X primary memory — no ZAM, no DDR6"; "no Kache Kore"; "0.05W Idle floor" | Agrees. Core range widened to 6–10 (A3 has no UHE). |
+| Atom Ultra 500 | "2× Lunar Eclipse (UHE, 4.3-5.0GHz) + 5-8× Darkmont (LPE)"; "LPNPU AI, 88 TOPS always-on"; "No HNPU on this line"; "LPDDR6X primary memory"; "no Kache Kore" | Agrees. |
+| Core 500 | "No Compute Tile — LP Island only"; UHE + LPE; "LPNPU AI, 88 TOPS always-on"; "HNPU present in a low-power configuration"; "Z-Angle Memory (ZAM), on-package" | Kache Kore is not stated (3i took 0.5–3 GB from SKU pages). |
+| Core i500 | "Compute Tile only, no LP Island, no NPU, no ZAM"; "Solar Eclipse (UHP) + Sunset Cove (DP) only"; "No NPU — HNPU and LPNPU both disabled"; "Conventional DDR6" | **No GNA listed.** The 3i/3j GNA predictor is withdrawn. Kache Kore is not stated. |
+| Core Ultra 500 | "Single Compute Tile with limited SPE cores"; "Full Low Power Island — UHE + LPE"; "HNPU up to 256 TOPS + LPNPU always-on"; "Z-Angle Memory + optional DDR6 expansion" | LPNPU is 88 TOPS (the SKU pages' 32 TOPS is dropped). Kache Kore is not stated. |
+| Xeon 500 | "HNPU 256 TOPS + LPNPU 88 TOPS"; "Kache Kore" in "Built From" | Agrees. |
+
+No family page lists a GNA. The V1 TD page still names the GNA as the predictor that keeps running "even when the LPNPU does" sleep. Where a family does not carry it, the director-core predictor below takes that role.
+
+Core counts per SKU still come from the SKU core rows, because the family pages give ranges only. The P1 director counts and the per-family placement runs (3i) are unchanged: every family stays within one director's 50% target except Ultra (2) and Xeon (9).
+
+### Core i500: the predictor runs on the director core
+
+- **Load**: 24 threads × 250 ops per 100 µs epoch = 60 MOPS. On a director core at about 1 GOPS (a scalar core with the 2-bit packed kinds and running per-lag counters of 3f; assumption), that is **6% of the core**. Adding the V8-burst decision load (16%, P1) gives **22%, under the 50% target**, so i500 keeps one director.
+- **Decision latency**: unchanged at **<100 ns**. Table lookups (P6) take priority over the predictor, which runs in the gaps.
+- **Plan refresh**: about **6 µs per 100 µs epoch**, against 0.2–0.5 µs on the LPNPU path. Plans still refresh every epoch, so the P10 plan is never more than one epoch old, the same as on the LPNPU families.
+- **Power**: 5–20 pJ per op on a 06E scalar core (assumption) gives **0.3–1.2 mW at 24 busy threads** and about **0.05–0.2 mW at 4 active threads**. Between runs the core clock-gates (6% duty). When every thread sleeps, the predictor stops, its state (0.35 KB per thread, 8.4 KB) stays in retention, and the root drops to its µW state (3h).
+- **Option, not default**: a fixed-function predictor block in the director (Markov counters plus period counters as hard logic) would cut this to about 1–3 pJ per op (0.06–0.2 mW busy), at a small area cost not yet sized.
+- **What i500 gives up**: only the learned long-range model, which V1 never promised on a part with no NPU.
+
+### Other corrections
+
+- **C8 default flipped**: the family pages say the LPNPU is "always-on" on every family that has it. Default now (PROPOSED): the LPNPU stays on under HWTD, in its lowest state when idle. The director-core predictor covers any moment it is unavailable, which is the case the TD page assigns to the GNA.
+- **P7 shared blocks**: Core 500 is fabric + ZAM, and i500 is fabric + DDR6, each plus Kache Kore if a part fits it. No metering figure depends on Kache.
+- **Package floor (3j)**: Atom's 0.05 W is on its family page. The 0.5 W used for Core 500, i500, Ultra and Xeon came from SKU pages and is now an assumption. The 3j conclusions are ratios and stand.
+- **Subsystem power (3i)**: on i500 the scheduler is about 5–6 mW active plus the predictor's 0.3–1.2 mW busy. There is no GNA or LPNPU term.
 
 ## 4. Overlaps and what this thread does not re-propose
 

@@ -404,3 +404,31 @@ Francis favours Blink as Lunar Eclipse's signature invention. It is PROPOSED, no
 **Snappiness (coordinator ruling, Dec 17; pending Francis's review).** The restore runs in parallel with the island rail ramp, so total wake from Blink is at most about 50 ns (estimate). Today's shallowest C-state exit is about 1 µs or more. HWTD also pre-wakes the core on known timer events, and it blinks only when predicted idle exceeds about 1 µs. The snappiness rule covers active work. Blink makes idle wake faster than any existing sleep state, so it adds no latency against the baseline. Blink (nanoseconds) and deep sleep (microseconds, from the retention flops in TECH-STACK.md) are separate mechanisms and must be stated apart on any page.
 
 **Open.** Restore time and break-even are estimates. Area of the added flops and the power of the sequencing logic are not sized. The 1 µs break-even depends on the flop write cost, which the node docs do not give.
+
+## V1 technologies carried into V2 (from V1-AUDIT.md, Dec 18)
+
+Francis's rule (Dec 18): every V1 technology stays in the V2 docs unless V2 explicitly supersedes it, and the replacement is named. The full verbatim record and the coverage table are in `V1-AUDIT.md` in this folder. This section carries the V1 items the notes above did not yet state. Only Francis's own decisions supersede V1. On Dec 18 he rejected every other V2 proposal for now, so the P, X and T items, the coordinator rulings and Blink do not replace anything here.
+
+**Carried as V1 wrote them:**
+- Node traits: "efficiency-biased Vt (threshold voltage), ultra-low standby leakage under 0.3 nA/µm".
+- Clocks and power: "Base clock 1.6 GHz"; "Max turbo 4.8 GHz"; "Idle power (gate off) <0.2W"; "UHE OPERATING ZONE (1.2–5W)"; "−55% Min Operating Power vs Panther Lake LP-E"; "ST performance +52%" vs PTL LP-E; P-core parity named against "Cougar Cove on Panther Lake".
+- Front end: "efficiency-tuned TAGE" branch predictor (the kept ahead branch prediction builds on it); "µOP CACHE / LOOP STREAM DETECTOR · hot loops bypass decode → power savings during sustained workloads".
+- Back end: "REORDER BUFFER · OOO · efficiency-sized"; "SCHEDULER · µOP dispatch queue"; "INT EXECUTION PORTS · ALU · AGU · branch"; "LOAD / STORE PORTS · L2 3MB → bLLC 4GB"; "RETIRE / WRITEBACK · architectural state commit · per-cluster DVFS feedback".
+- ISA and features: "AVX2", "VNNI", "SSE4.2", "CET", "06E-DVFS". AMX stays absent ("AMX matrix tiles are dedicated to the DP core's compute-intensive workloads."). SMT stays absent.
+- Caches: L0 "48 KB" as an "Instruction buffer — efficiency-optimized for LP Island workloads"; L4 miss path "↓ miss → ZAM / DDR6"; "FOveros 2.0's photonic latency is roughly 70% lower than DDR6 DRAM round-trip latency"; thread migration with "no cache coherency penalty at the bLLC level".
+- V8 HyperBOOST: "Not supported — the thermal burst architecture requires the GaNSi substrate of the 04A node, not available on the 06E LP Island."
+- LPNPU co-pilot: "Deep integration with the 88 TOPS always-on LPNPU. Wake-on-voice, predictive dispatch, and AI-assisted power state management."
+- Role: "handling the workloads that constitute 80–90% of what most users do"; workload cards "Sustained Productivity", "Web Browsing", "Video Conferencing", "Battery-Critical Mobile".
+- Scheduling: escalation order LPE → UHE → Compute Tile (Darkmont page); "UHE primary; LPE overflow" (hub, Balanced mode); "UHE + LPE Primary; background tasks" (hub, Efficiency mode); the MESH/BVH Stage 1 "DP → UHE fallback · AFFINITY-selected" (Thread Director, Elementalist).
+- Darkmont comparison: "Primary role Efficiency P-core".
+
+**Superseded, with the replacement named (Francis decisions only):**
+- "6-wide" decode → 3×3 clustered decode, 9-wide (Kept above). "6-wide register rename" goes with it. The rename width of 8 rides on the kept item and needs Francis's confirmation.
+- "AVX-512 is not present on the UHE core" → ISA baseline, APX + AVX10.2 with 512-bit vectors (section above).
+- "+54% performance per watt over Intel 14A at node level" → 2.96× perf/W vs 14A (06E node, locked).
+- "+68% PPW vs Panther Lake LP-E" → Francis's V2 target: office work at last-gen P-core speed at about 5 W platform. The V2 number is open (ppw-ledger.md).
+- "0.6nm-class FinFlex GAA" → 06E with the FinFlex name dropped; the transistor is Inversa (06E node docs).
+- "SCHEDULER · µOP dispatch queue" and the execution ports → organised as Umbra and Penumbra lane clusters (Francis, Dec 16). V1's ports stay; the grouping changes.
+- Per-cluster DVFS, the resonant clock mesh and the L0 stay. Micro-steps (06E node), Both-Edge Clocking and the L0 0.5 ns target are additions on top, not replacements.
+
+**V1 conflicts to settle (V1 against V1, see V1-AUDIT.md §6b):** UHE max turbo (4.8 GHz on the CPU page vs up to 5.1 GHz on P9 SKUs); Atom Ultra UHE count (2 on the family page vs 4 on P9 SKUs); Atom 500 UHE count (0–2 vs 3 on A9 SKUs); Thread Director's "16 cores".

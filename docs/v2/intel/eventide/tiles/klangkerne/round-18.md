@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 18: 16-band material data from SoRT (Dec 18 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 All Proposed. Trigger: the SoRT thread's round 10 (PR 773, audio/sort/round-10-lut.md) fills V1's 8 KB Material LUT (size chosen by Francis, per the SoRT thread) with **16 half-octave bands per material** instead of 8 octave bands. SoRT's IR now carries 16 band gains per tap.
 
 ## Klangkerne's choice

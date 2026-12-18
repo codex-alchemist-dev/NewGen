@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 17: family audit after the Dec 18 rejection (Dec 18 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: everything here is **Proposed**. The earlier report and deck were rejected by Francis on Dec 18 (relayed by the coordinator), because V2 pitches assumed Atom SKUs use ZAM. This round audits every family assumption in the Klangkerne notes against the V1 SKU model and SKU pages, and fixes each affected figure.
 
 ---

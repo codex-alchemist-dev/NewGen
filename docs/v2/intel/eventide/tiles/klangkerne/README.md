@@ -1,5 +1,8 @@
 # Klangkerne V2 (audio DSP base die · Intel 14A-E) — design notes
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Working notes from the "Design Klangkerne V2" thread (started Dec 17 2026, at Francis's request through Lumen, alongside Druid, 2DKR and SoRT V2). Document only: technologies, research, decisions, sources. No page plans.
 
 Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
@@ -30,6 +33,7 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [round-17.md](round-17.md) | Family audit after Francis's Dec 18 rejection: Atom/Atom Ultra have no ZAM and no Kache (LPDDR6X), Core i500 no ZAM and no NPU, Core 500 no camera; twelve fixes (F1–F12) and re-computed figures |
 | [round-18.md](round-18.md) | SoRT's 16 half-octave material bands: all 16 used for the early IR (no Klangkerne cost), late tail stays 8 bands |
 | [round-19.md](round-19.md) | Family facts re-checked against the V1 family pages: all hold; Kache on every family except Atom |
+| [V1-AUDIT.md](V1-AUDIT.md) | Verbatim V1 audit after the Dec 18 rejection: every V1 fact quoted with page refs, 26 places V2 missed or contradicted V1, V1 technology roster |
 | [REPORT.md](REPORT.md) | Complete V2 report, family-audited (replaces the rejected one) |
 | [REPORT-rejected-2026-12-18.md](REPORT-rejected-2026-12-18.md) | Rejected pitch (Francis, Dec 18), kept as a record |
 | [v2-summary.md](v2-summary.md) | One-file summary for review: V1 vs V2 spec sheet, K1–K24 + H1–H5 one-liners, items for Francis, corrections |

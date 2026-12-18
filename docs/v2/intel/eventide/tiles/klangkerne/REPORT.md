@@ -1,5 +1,8 @@
 # Klangkerne V2 · Complete V2 report, family-audited (Dec 18 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 **Status: every item in this report is Proposed.** Francis decides. Nothing in it is Kept. Where an open question is not a node decision, this report takes the best default, marks it **Proposed (default taken)**, and moves on. Those defaults, plus the items that are Francis's alone, are listed in §10 for the morning list.
 
 This report replaces the one Francis rejected on Dec 18 ([REPORT-rejected-2026-12-18.md](REPORT-rejected-2026-12-18.md)): every family assumption is now checked against the V1 SKU model and pages (round 17, §3b). It gathers rounds 1–17, the joint power table, the control surface and the self-audit into one document. Each section names the round file that holds the reasoning, the precedent, the cost and what must come true. Figures are estimates unless marked measured. It is documentation of the tile's technology. It is not a page plan.

@@ -1,5 +1,8 @@
 > **REJECTED pitch (Francis, Dec 18 2026)** because V2 pitches assumed Atom uses ZAM. Kept as a record. Use [REPORT.md](REPORT.md) (family-audited, round 17).
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 # Klangkerne V2 · Summary for review (rounds 1–14, joint power table, control surface; self-audited Dec 17 2026)
 
 Status: **every item here is Proposed.** Nothing is kept until Francis decides. This file only gathers what rounds 1–13 already contain, with figures and where to find them. It is not a page plan. Each figure's basis, cost and "must come true" are in the round named.

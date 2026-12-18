@@ -41,7 +41,7 @@ Family headlines in V1 (keep the point):
 | A3 / A5 / A7 / A9 | 0 | – | – | – | 0 / 1 / 2 / 3 | 6 / 6 / 6 / 5 | D310–D390 | none | none |
 | P3 / P5 / P7 / P9 | 0 | – | – | – | 2 / 2 / 2 / 4 | 5 / 6 / 8 / 6 | D330–D390 | none | none |
 
-Source: `scripts/eventide-sku-model.js` TIER_TABLE, read as-is. Several cells disagree with V1 text (see hub conflicts). Nothing here is a new spec.
+Source: `scripts/eventide-sku-model.js` TIER_TABLE, read as-is. **Francis (Dec 18): the SKU pages were generated and partly wrong; where they differ, the family pages win.** Several cells disagree with V1 text (see hub conflicts). Nothing here is a new spec.
 
 ## Rolled-up V2 figures by family
 
@@ -56,10 +56,10 @@ Source: `scripts/eventide-sku-model.js` TIER_TABLE, read as-is. Several cells di
 
 ## Open items for Francis (family level)
 
-1. Atom and Atom Ultra: ZAM present or absent (V1 text vs V1 SKU pages). Blocks every Atom memory line.
+1. ~~Atom and Atom Ultra: ZAM present or absent.~~ Closed: no ZAM (V1 family pages; Francis, Dec 18: the family pages win over the SKU pages).
 2. Director core counts for Core 500, Core i500, Core Ultra 500, Core Xeon X7 and the Atom Ultra line.
 3. LP Island L3 for the 06E families (V1 8 MB, not decided).
-4. Corrections to family stats, once Francis rules on the SKU model: Core 500 core count and Atom Ultra P7 core count. (Core Ultra E1080 scope is superseded: Francis directed an Elementalist on every Core Ultra part, Dec 17.)
+4. Corrections to family stats: Atom Ultra P7 is 7 cores (family pages win, round 3l). Core 500 core count stays DEFAULTS row 2. (Core Ultra E1080 scope is superseded: Francis directed an Elementalist on every Core Ultra part, Dec 17.)
 
 ## Round 2
 

@@ -287,7 +287,7 @@ Francis adopted ZAM M1 (the IGZO access cell). In active use it changes only the
 
 ## 2f. V1 SKU-page audit (round 3k, Dec 18)
 
-The battery cases use the Core Ultra U7, which V1 builds on ZAM with an LPNPU (28 TOPS on the SKU page). The audit changes none of its lines. No Atom, Atom Ultra or Core i500 battery case is modelled yet; their DRAM is commodity LPDDR6X (on package for Atom, on the board for i500), which adds about 14–16 mW at room temperature (IDLE-LEDGER round 3k).
+The battery cases use the Core Ultra U7, which V1 builds on ZAM with an LPNPU (88 TOPS per the V1 family text, which wins over the SKU page's 28: Francis, Dec 18; the Sentinel figure used here does not depend on TOPS). The audit changes none of its lines. No Atom, Atom Ultra or Core i500 battery case is modelled yet. Atom's commodity LPDDR6X adds about 14–15 mW at room temperature; Core i500's conventional DDR6 (family page) adds about 0.2 W for 32 GB (IDLE-LEDGER rounds 3k–3l).
 
 ## 3. Open
 

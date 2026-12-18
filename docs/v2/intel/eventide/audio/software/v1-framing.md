@@ -1,6 +1,6 @@
 # V1 framing (read Dec 18 2026, verbatim)
 
-Sources: `Intel/Eventide/Technology/Sonoral/index.html`, `Technology/AcoustX/index.html`, `Tile/Klangkerne/index.html`, `scripts/eventide-glossary.js`, `assets/tile-catalog.js`, and the Atom SKU page `SKU/A3-533U`.
+Sources: `Intel/Eventide/Technology/Sonoral/index.html`, `Technology/AcoustX/index.html`, `Tile/Klangkerne/index.html`, `scripts/eventide-glossary.js`, `assets/tile-catalog.js`, the Atom family pages `Family/Atom500`, `Family/AtomUltra500`, and the Atom SKU page `SKU/A3-533U`. Where a generated SKU page and its family page disagree, the family page wins (Francis, Dec 18).
 
 ## Sonoral page
 
@@ -40,7 +40,13 @@ Sources: `Intel/Eventide/Technology/Sonoral/index.html`, `Technology/AcoustX/ind
 - Glossary: **"Sonoral": "Intel's audio ray-tracing platform brand — the software/driver layer that programs the SoRT die."**
 - Tile catalog (SoRT): "a hard 2.67ms real-time deadline (the Sonoral™ runtime's scheduling contract)" · **"Programmed by the Sonoral™ runtime and marketed under the AcoustX™ platform brand alongside Klangkerne."**
 
-## Atom SKU page (A3-533U)
+## Atom family pages (these win over SKU pages)
+
+- Atom 500: "No Compute Tile, no Elementalist GPU, no Kache Kore" · "LPDDR6X primary memory — no ZAM, no DDR6"
+- Atom Ultra 500: "No Compute Tile, no Elementalist GPU, no Kache Kore" · "LPDDR6X primary memory, higher capacity than Atom 500"
+- Neither family page mentions Sonoral, AcoustX or SoRT. The family facts the software relies on (LPDDR6X, no ZAM, no Kache Kore) match the SKU page.
+
+## Atom SKU page (A3-533U), generated; family page wins on conflict
 
 - "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line"
 - SoRT Clusters "×2", "feature-uniform across tiers, ray budget quantity-scaled", 128 sources.

@@ -42,6 +42,6 @@
 <div class="row" style="gap:16px;align-items:center;"><div style="width:40px;height:40px;border-radius:8px;background:#A9BCD6;"></div><p><b>16 cores · LLM</b> streaming weights from ZAM</p></div>
 <p class="why" style="margin-top:12px;">Why: V1 puts all three jobs on one tile. Without partitions, a chatbot pass could make a frame miss scan-out.</p>
 </div></div>
-<p class="foot">8 TOPS INT2 per core · per-SKU TOPS = active cores × clock rung · split shown is one example; HWTD changes it every pass.</p>
+<p class="foot">8 TOPS INT2 per core · a family’s TOPS = active cores × clock rung · split shown is one example; HWTD changes it every pass.</p>
 <aside>V1 calls these “independent compute islands”; here each island is one matrix core.</aside>
 </section>

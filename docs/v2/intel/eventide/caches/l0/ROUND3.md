@@ -1,5 +1,7 @@
 # Eventide L0 cache, round 3 ("hyperspeed")
 
+> **Status, Dec 18 2026:** Francis rejected all V2 proposals for now. Only items marked as his decisions stand; every other proposal and every coordinator ruling in this file is **REJECTED**. See [V1-AUDIT.md](V1-AUDIT.md).
+
 Round 3 proposals for the L0. Speed items (H1–H7) are for UHP and DP. Efficiency items (E1–E3) are for UHE, which may skip power-hungry items but gets at least some new ones. Each item: what it does, benefit, cost, precedent, V1 and kept-V2 check, and locked-node flags. Proposals for the coordinator to card. Product voice.
 
 ## Summary

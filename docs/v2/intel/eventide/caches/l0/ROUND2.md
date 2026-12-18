@@ -1,5 +1,7 @@
 # Eventide L0 cache, round 2
 
+> **Status, Dec 18 2026:** Francis rejected all V2 proposals for now. Only items marked as his decisions stand; every other proposal and every coordinator ruling in this file is **REJECTED**. See [V1-AUDIT.md](V1-AUDIT.md).
+
 Deeper set of L0 technologies, matching the depth of the Kache Kore set. Each item: what it does, benefit, cost, precedent, and V1 status. V1 is checked first; anything V1 already has is marked and not re-proposed. Proposals for the coordinator to turn into decisions. Product voice.
 
 ## Summary

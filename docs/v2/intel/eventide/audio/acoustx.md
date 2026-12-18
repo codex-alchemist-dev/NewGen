@@ -1,5 +1,8 @@
 # AcoustX V2 (open acoustic ray-tracing API · spec v1.3 draft)
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 Working notes from the "Design Sonoral and AcoustX V2" thread (Dec 17 2026). Document only: API surface, technologies, decisions, sources. No page plans.
 
 **Status: Proposed, round 1.** Nothing here is Kept. Francis decides. V1 is spec v1.2; everything below is a draft for v1.3, and every V1 call and header name stays valid.

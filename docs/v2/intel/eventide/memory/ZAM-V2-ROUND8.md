@@ -1,5 +1,8 @@
 # ZAM memory tile V2: round 8, does 06E-M keep its 10× retention margin at 85 °C? (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): "imma reject ALL of your proposals for now."** Every PROPOSED item, default and technology in this file is rejected. Only Francis's own decisions stand: 8 ZAM stacks on X9 (256 GB each, 2 TB, 42 TB/s); 06E-M cells with ≥10× JEDEC retention and active power-down; IGZO Access Cell (M1); FOveros 2.0 at 10 fJ/bit; stacks never gated (DVFS only); ZAM controller = two units, second optional; third (external RAM) controller = one fixed unit on every SKU; external DDR/LPDDR/CAMM/LPCAMM OEM-fitted and optional (except no-ZAM APUs). No new rounds. See `V1-AUDIT.md` for what this work missed or contradicted in V1.
+
+
 Status: PROPOSED. This round is docs only, and nothing in it is decided. Francis decides.
 
 The coordinator asked a question that round 7 §3 depends on. Round 7's 85 °C per-family idle (3.6–22 mW) assumes the decided 06E-M retention margin of ≥10× JEDEC still holds at 85 °C. This round checks the 06E docs. It then works out what each candidate access device would give, and proposes a route for Francis.

@@ -1,5 +1,7 @@
 # SoRT V2 round 11 (rev 3.2): five challenges on rev 3
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1. Multiples here used the 210 mW TE peak as V1's baseline; V1-AUDIT §6 rebases them on V1's measured 118 mW (×0.562).
+
 > **Corrected by [round 12](round-12.md).** §a used one listener position per scene; across five positions the baked tail does not hold (round 12 §1). §b's 3× urban run had the listener inside a building; on a street it is 106× at N = 15, not 70× (round 12).
 
 **Status: Proposed. Francis decides.** Written Dec 18 2026 to answer the coordinator's five challenges on rev 3. Tracer: [`tools/locality/trace5.c`](tools/locality/trace5.c), which is trace4 plus an echogram mode and scene-size switches. Commands: [`tools/locality/run_round11.sh`](tools/locality/run_round11.sh).

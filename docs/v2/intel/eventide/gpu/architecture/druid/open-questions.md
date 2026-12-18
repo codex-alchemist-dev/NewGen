@@ -1,5 +1,8 @@
 # Druid V2 open questions (to the coordinator)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 Each has a recommendation. None is decided.
 
 - **Q1. Closed.** **Q1 is closed (Francis, Dec 17; final wording under "Francis answers" item 3): "No shit druid has its own instruction set. Did it even read V1? … Druid is build on... What is it again? Not Xe5".** Druid stays on Xe4E with its own instruction set, per V1 ("ISA compat Xe4 full backward compat"; "Xe4E is not a cut-down Xe5"). No V1 line supports a shared IR or shared binary, so both are dropped. Option B is deleted.

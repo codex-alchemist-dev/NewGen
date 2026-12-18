@@ -1,5 +1,8 @@
 # Klangkerne V2 round 5: THD+N and left–right crosstalk
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: **Proposed, awaiting Francis.** All figures are this thread's estimates for the coordinator's check.
 
 Basis (as in round 4 §4a): unweighted, 20 Hz–20 kHz, full scale 2.53 V rms into 32 Ω (200 mW), unless a row says otherwise.

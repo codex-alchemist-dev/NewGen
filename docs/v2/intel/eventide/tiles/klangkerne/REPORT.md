@@ -1,5 +1,10 @@
 # Klangkerne V2 · Complete V2 report, family-audited (Dec 18 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+**V1 baseline:** every V1 technology (28 rows: Beosonic, B&O Spatial Audio Engine and Acoustic Tuning, Sonica, Hallraum tiers, HRTF set, codec bridge, Atmos/DTS:X, codec list, analog, latency, V1 ray budgets and 8 octave bands, .ablx, GNA, Klangkerne Protocol QoS), the Ford × B&O × Intel lineage and the B&O wH105 headphone (BangOlufsen/wH105/, which carries Klangkerne on 04A + 06E) are written in [V1-TECHNOLOGIES.md](V1-TECHNOLOGIES.md). V1 stands wherever this report differs.
+
+
 **Status: every item in this report is Proposed.** Francis decides. Nothing in it is Kept. Where an open question is not a node decision, this report takes the best default, marks it **Proposed (default taken)**, and moves on. Those defaults, plus the items that are Francis's alone, are listed in §10 for the morning list.
 
 This report replaces the one Francis rejected on Dec 18 ([REPORT-rejected-2026-12-18.md](REPORT-rejected-2026-12-18.md)): every family assumption is now checked against the V1 SKU model and pages (round 17, §3b). It gathers rounds 1–17, the joint power table, the control surface and the self-audit into one document. Each section names the round file that holds the reasoning, the precedent, the cost and what must come true. Figures are estimates unless marked measured. It is documentation of the tile's technology. It is not a page plan.
@@ -110,7 +115,7 @@ Room data has five sources (round 15 §2): the title's .ablx scene, V1's FEM bak
 ### 4f. Determinism (AcoustX Tier-Invariant mode)
 - K15 runs in fixed point. The ratio is 1 − Δdelay/(64×128), an exact shift, with a Q32.32 phase at ≈−184 dB.
 - The frequency-domain sum runs in source-ID order on one core: ≈+0.01 mW, no block latency.
-- IR swaps follow Sonoral's Deterministic Race: K is read from the scene record. SoRT thread figures after its Atom re-audit (SoRT round 9, PR 770): Atom traces ≈660k paths per block per die (≈1.3 M per package), so the lowest tier is now Core 500 (one die, ≈800k). K = 1 up to ≈400k paths, K = 2 up to ≈616k. Every tier traces the same 15-zone neighbourhood in Tier-Invariant mode, so IRs are bit-exact across tiers. Klangkerne's swap rule does not depend on memory type. On an overrun the previous IR is kept and the event is logged to the CTS. Crossfades use Q1.15.
+- IR swaps: V1 ray budgets apply (Sonoral and every SKU page): Core 500 ×1 cluster, 6,144 ray-paths per 128-sample block, 64 sources; Atom, Atom Ultra, Core i500 and Core Ultra ×2, 12,288, 128; Xeon ×4, 24,576, 256. The earlier V2 path counts are withdrawn. V1 bands apply: "8-octave-band payload per ray"; Material LUT "64 × 8 bands × 16-bit = 8 KB".
 - The determinism point is the mix output, before Hallraum, K18 and H1–H5 (rounds 8, 10).
 
 ---

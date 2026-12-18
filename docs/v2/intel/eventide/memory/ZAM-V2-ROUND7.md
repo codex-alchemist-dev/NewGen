@@ -1,5 +1,8 @@
 # ZAM memory tile V2: round 7, zero-cost row-hammer defence, the cell-type question, idle at 85 °C (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): "imma reject ALL of your proposals for now."** Every PROPOSED item, default and technology in this file is rejected. Only Francis's own decisions stand: 8 ZAM stacks on X9 (256 GB each, 2 TB, 42 TB/s); 06E-M cells with ≥10× JEDEC retention and active power-down; IGZO Access Cell (M1); FOveros 2.0 at 10 fJ/bit; stacks never gated (DVFS only); ZAM controller = two units, second optional; third (external RAM) controller = one fixed unit on every SKU; external DDR/LPDDR/CAMM/LPCAMM OEM-fitted and optional (except no-ZAM APUs). No new rounds. See `V1-AUDIT.md` for what this work missed or contradicted in V1.
+
+
 > **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
 > - §3's 85 °C idle depends on 06E-M keeping its 10× margin at 85 °C. The 06E docs leave this open (round 8 §1). With M1 (round 8 §4) the 85 °C line is 1.6–6.9 mW.
 

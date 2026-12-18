@@ -41,3 +41,5 @@ Order of work: shader compile → shader performance → IPC → XVE → RTU5 �
 - [perf-compare.md](perf-compare.md): every Arc E SKU vs NVIDIA, AMD, Apple, Qualcomm, perf and PPW ratios (draft)
 - [sku-pass.md](sku-pass.md): V2 across every Arc E- SKU (draft): cores, tiles, stack, clocks, FP4 TOPS, ZAM, power, battery; XMX5 leakage check
 - [v1-reconcile.md](v1-reconcile.md): full V1 read-through, V1 facts fixed (L2 12 MB, bin buffer, L0d, KPA), page corrections, surrounding-page edits
+- [V1-AUDIT.md](V1-AUDIT.md): verbatim V1 audit (Elementalist + hub, family and SKU pages): every V1 technology and fact, carried / superseded / gap / conflict, gaps written in (Dec 18)
+- [open-questions.md](open-questions.md): the 12 V1 conflicts on Francis's list, no recommendation (Dec 18)

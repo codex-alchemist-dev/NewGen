@@ -24,7 +24,7 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 
 ## Body bias and clocking
 
-**Adaptive body bias (ABB).** Forward body bias on the always-on islands raises the threshold at light load, and reverse bias lowers it for bursts. Based on FD-SOI body biasing (22FDX).
+**Adaptive body bias (ABB).** Reverse body bias on the always-on islands raises the threshold at light load to cut sub-threshold leakage, and the bias reverses to lower the threshold for turbo bursts (V1 Lunar Eclipse: "the ABB circuitry reverse-biases the transistor body terminals to increase the effective threshold voltage"). Based on FD-SOI body biasing (22FDX).
 
 **Self-referenced Vt ladder.** A critical-path replica sets each path's body bias, so the threshold tracks the actual process corner. Per-cluster body bias raises the threshold in light phases and lowers it for turbo. Based on FD-SOI body bias (22FDX) and V1 Lunar Eclipse.
 
@@ -99,3 +99,32 @@ The efficiency node of Eventide. Built from the ground up for efficiency and IPC
 **Omni MIM decoupling.** High-density MIM capacitance for the always-on regulator and PLL. Based on Omni MIM on 18A, 397 fF/µm².
 
 **Cross-node Foveros base.** 06E serves as the SRAM base die under another node's logic die. Based on V-Cache and Clearwater Forest on an Intel 3-T base die.
+
+## V1 technologies and facts carried into V2 (V1 audit, Dec 18)
+
+Restored from V1 after the verbatim audit (V1-AUDIT.md, section H). Each line quotes V1 and names its page. Where V2 replaces a V1 item, the replacement is named.
+
+- **Device (superseded).** V1 "0.6nm-class FinFlex GAA" (hub, SKU pages, Lunar Eclipse) is replaced by RibbonFET 2 with Inversa. The FinFlex name is dropped (DECISIONS).
+- **Efficiency-biased Vt.** V1 "efficiency-biased Vt" (hub) and "Multi-Vt (high-Vt dominant)" (Druid): the Multi-Vt set above is high-Vt dominant.
+- **Low-leakage transistor library.** V1 "06E’s low-leakage transistor library" (Darkmont): the ultra-low-leakage family and efficiency cells above.
+- **Standby leakage (superseded figure).** V1 "<0.3nA/µm gate leakage" (hub, XCD-LED), "ultra-low standby leakage under 0.3 nA/µm" (Lunar Eclipse). V2 restates it as standby Ioff, ≤1 pA/µm at 0.30 V and 25 °C (ELECTRICAL.md §3), which tightens V1's 300 pA/µm. Gate-versus-subthreshold label: open for Francis.
+- **Below N5 at standby.** V1 "At standby, the 06E die achieves leakage current below TSMC N5 — a node two full generations older — while delivering higher performance density when active." (Druid).
+- **Power per transistor.** V1 "−35% power per transistor compared to Intel 04A at equivalent logic density" (Druid; hub "−35% power/transistor vs 04A").
+- **Die area efficiency.** V1 "Die area efficiency +20%" vs Intel 04A (Druid).
+- **Soft-capped clock.** V1 "IPC and PPW maximized; frequency ceiling deliberately soft-capped" (hub).
+- **Node claim.** V1 "the most power-efficient process node Intel has ever built" (Druid). Kept alongside the V2 headline.
+- **Always-on substrate.** V1 "forming Eventide’s always-on efficiency substrate" and "Always-on" / "GPU-switch safe" (Druid).
+- **Parallel co-design with 04A.** V1 "not a derivative of Intel 04A — it is a purpose-designed efficiency process node developed in parallel"; "Co-designed with Intel 04A team" (Druid).
+- **Bridgeless cross-node bond.** V1 "bond directly to the Compute Tile (04A) through FOveros 2.0 without impedance-matching bridge logic"; "FOveros 2.0 (no bridge chip)"; "Data flows between the 04A and 06E dies at full fabric speed, with no protocol translation or bandwidth penalty"; "designed within the same foundry ecosystem" (Druid). Extends the shared upper metal pitch row.
+- **IPC causes.** V1 "+22% IPC … comes entirely from 06E’s superior transistor characteristics: lower interconnect resistance, tighter gate control, and reduced parasitic capacitance." (Darkmont).
+- **No GaNSi on 06E.** V1 "V8 HyperBOOST is not supported — the thermal burst architecture requires the GaNSi substrate of the 04A node, not available on the 06E LP Island." (Lunar Eclipse).
+- **Mesh inductors.** V1 "the resonant mesh uses on-die inductors that form LC oscillator circuits with the intrinsic capacitance of the clock network" (Lunar Eclipse). V1's "+68% PPW" already includes the resonant mesh, per-cluster DVFS and multi-Vt ABB (Lunar Eclipse), so none of them is counted again on top of it.
+- **Clock stepping (superseded).** V1 "Adaptive clock stepping adjusts voltage-frequency per-core every 100μs." (hub, Druid card) is replaced by the ~1 MHz micro steps (Francis card, Dec 17).
+- **LPE core (superseded).** V1 "PTL E-Core (Darkmont) rebin" (Darkmont) is replaced by the Arctic Wolf row above (Francis, Dec 16). The −80 mV bin carries over.
+- **BionzXR placement.** V1 "video encode workloads exhibit memory bandwidth patterns and thermal headroom characteristics that scale better on 06E than on 04A — particularly during burst encode sessions (8K240 AV2 sustained for >30 seconds)" (BionzXR).
+- **06E-only lines.** V1 "Atom carries no 04A silicon — efficiency-first 06E only" (all A-series and P-series SKU pages).
+- **MEMS on 06E.** V1 "MEMS actuator bodies. Shutter pivot mechanisms, electrostatic drive circuits, and electrical traces fab'd on 06E — proven, reliable, efficiency-biased process appropriate for high-cycle mechanical components." (Sony XCD-LED).
+- **Custom foundry co-design.** V1 "a three-year joint silicon engineering program between Sony Imaging Products and Intel's Custom Foundry division"; "Intel contributed … the 06E process node itself"; "exclusive co-development" (Sony ILCE-0).
+- **Three in-house nodes.** V1 "Eventide is the first consumer chip to leverage three distinct in-house Intel process nodes and a photonic tile interconnect simultaneously." (hub).
+
+V1 conflicts for Francis, not resolved here: node PPW "+54%" (hub, Lunar Eclipse) vs "+48%" (Darkmont); 2DKR on 14A-E (hub) vs "the same LP Island as the LPE cores and 2DKR tile" (LPNPU).

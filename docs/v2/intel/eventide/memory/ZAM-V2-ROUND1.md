@@ -1,5 +1,8 @@
 # ZAM memory tile V2: round 1 (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): "imma reject ALL of your proposals for now."** Every PROPOSED item, default and technology in this file is rejected. Only Francis's own decisions stand: 8 ZAM stacks on X9 (256 GB each, 2 TB, 42 TB/s); 06E-M cells with ≥10× JEDEC retention and active power-down; IGZO Access Cell (M1); FOveros 2.0 at 10 fJ/bit; stacks never gated (DVFS only); ZAM controller = two units, second optional; third (external RAM) controller = one fixed unit on every SKU; external DDR/LPDDR/CAMM/LPCAMM OEM-fitted and optional (except no-ZAM APUs). No new rounds. See `V1-AUDIT.md` for what this work missed or contradicted in V1.
+
+
 > **Superseded in later rounds (audit, round 10).** The text below is kept as written; these items have newer figures:
 > - P7 link energy: 27 W at V1's 0.08 pJ/bit is superseded by the decided 10 fJ/bit (~3.4 W). See round 2 §1.
 > - P2 encryption sizing (1,312 lanes) is superseded by round 6 §3: 6 engines per stack, 48 on X9, ~0.08 pJ/bit.

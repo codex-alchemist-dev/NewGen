@@ -5,7 +5,7 @@ description: 04A device-level security additions with zero performance, efficien
 
 # 04A device-level security
 
-**Status:** Approved by Francis (Dec 16 20:07 PH, card), limited to additions with zero cost in performance, efficiency or area. Anything with a cost is listed under "Proposed, awaiting Francis" and is not added.
+**Status:** Approved by Francis (Dec 16 20:07 PH, card), limited to additions with zero cost in performance, efficiency or area. Anything with a cost is listed under "REJECTED" and is not added.
 
 ## Product summary
 
@@ -36,7 +36,9 @@ Each island has its own on-package regulator, fed from a higher-voltage, low-cur
 | Back-gate re-centre after a glitch | None (existing bias) | None | Added |
 | Power-side-channel hiding from regulators and rails | None (already decided) | None | Recorded as a benefit |
 
-## Proposed, awaiting Francis
+## REJECTED (Francis, Dec 18 2026)
+
+Kept for the record only; not part of 04A.
 
 - Dedicated per-island fault sensors beyond the approved detectors. These would add area, so they are not part of this change.
 

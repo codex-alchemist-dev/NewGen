@@ -1,5 +1,8 @@
 # Big-idea round: Sonoral and AcoustX at their limit (software only)
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: Proposed. Francis decides.** Every idea here is software: model, driver, tools or file formats. None of them needs new silicon. Each one runs on SoRT as it is, or on the developer's machine. Each item has: what it is, what it's based on, how it fits V1, what has to come true, and the API item it adds.
 
 ## H1. Fit-from-Sweep (X37): real rooms in, materials out
@@ -62,8 +65,8 @@ An open classifier maps an engine's existing render materials (names, PBR textur
 The CTS golden scenes, with their meshes, `.ablx` files, acx-ref IRs and measured real-room RIRs where they exist, are published as an open benchmark set. Researchers and other vendors can then test against the same rooms Intel does.
 - **Based on:** Khronos CTS being public, and open graphics sample-scene sets.
 
-## H10. Personal HRTF from ear photos (X38)
-This is V1 Design Debt 03's mitigation ("Photogrammetry personalization (a delta layer over the base set, first-party tier)") made concrete:
+## H10. Personal HRTF from ear photos (X38): a V1 feature
+**This is V1, not a new idea.** V1 already has it: "Photogrammetry personalization (a delta layer over the base set, first-party tier)" (Sonoral, Design Debt 03) and "individualized HRTF slot" in the first-party transducer tier (Klangkerne, Hallraum). The steps below only describe the V1 feature in more detail, inside V1's first-party tier:
 1. Two ear photos go through an on-device fit.
 2. The fit outputs a delta layer over the base 720-direction set.
 3. The result is saved as a SOFA file and imported through X17 as an opaque handle.

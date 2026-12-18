@@ -1,5 +1,8 @@
 # Klangkerne V2 control surface (Klangkerne side only, Proposed, Dec 17 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: **Proposed.** This lists which settings the V2 features expose, who may set them, and what HWTD keeps to itself. It extends V1's Sonica groups, using V1's names. It is not an API design and not a page plan. AcoustX (spatial scenes) belongs to the Sonoral/AcoustX thread. Only the Klangkerne parameters that AcoustX passes through are listed here.
 
 **V1 Sonica groups (quoted names):** Device Enumeration · Spatial Renderer Control · DSP Parameter Injection · Low-Latency PCM Streams · Compressed Audio Support · Beosonic Parameter API · Hardware Attenuation Control ("0.1 dB granularity") · Multi-Zone Audio Routing.

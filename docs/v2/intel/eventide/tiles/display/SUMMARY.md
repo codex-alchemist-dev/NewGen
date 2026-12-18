@@ -1,5 +1,7 @@
 # Display Tile V2: start here (summary for Francis)
 
+> **REJECTED (Francis, Dec 18, 11:03 UTC): every unapproved V2 proposal in this folder is rejected for now.** Only Francis's own card picks (README §3q) and HEADLINE.md stand. See [V1-AUDIT.md](V1-AUDIT.md) for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 > **REJECTED pitch (Francis, Dec 18):** the first report deck ([REJECTED pitch: Eventide Display Tile V2 report](https://claude.ai/artifact/Sw7Bjd1Qf3z69q5yERmhz7)) and the per-family claims of rounds 1–15 below. Francis rejected all V2 pitches because many assumed Atom uses ZAM.
 
 **The current report is the audited deck:** [Eventide Display Tile V2 report, audited against V1 family pages](https://claude.ai/artifact/CvLLN1m6DXmcUiT8h43iz4) (24 slides, no filler: every slide carries new technology, figures or a decision). README §3p (round 17) re-bases it on the V1 family pages, which win over the generated SKU pages. In short:

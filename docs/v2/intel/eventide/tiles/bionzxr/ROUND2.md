@@ -1,3 +1,5 @@
+**REJECTED (Francis, Dec 18): every unapproved V2 proposal is rejected pending a verbatim V1 audit. See `V1-AUDIT.md`. Decisions Francis picked himself still stand.**
+
 # BionzXR V2 · round 2: pushing the heights (PROPOSED)
 
 Status: every item PROPOSED. Arithmetic: `round2_calc.py`. Answers the coordinator's four review challenges and adds three new uses. Memory per family stays as in `V2-BIONZXR.md` §5b (Atom Ultra: LPDDR6X only, no ZAM, no Kache).

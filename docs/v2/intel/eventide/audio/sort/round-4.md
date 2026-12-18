@@ -1,5 +1,7 @@
 # SoRT V2 round 4: three scenes, T3 accuracy, S6 clustering, S7 late reverb
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1. Multiples here used the 210 mW TE peak as V1's baseline; V1-AUDIT §6 rebases them on V1's measured 118 mW (×0.562).
+
 Status: **Proposed, awaiting Francis.** Everything here is a pitch. Asked for by the coordinator (Dec 17): go ahead with S6 and S7; check T3 (bounce LOD) for accuracy on a curved or furnished room; and test the ~94× on at least two more scenes, with hit rates per scene and the worst scene's gain.
 
 Tools (all in `tools/`):

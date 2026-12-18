@@ -1,3 +1,5 @@
+REJECTED (Francis, Dec 18): every V2 proposal here is rejected, and V1 stands on every point. See `v2/V1-AUDIT.md`.
+
 # LPNPU Sentinel: pushing the always-on floor from 5 mW toward 50 µW
 
 Status: PROPOSED, docs only. Asked for by the coordinator from the hub idle ledger (`families/IDLE-LEDGER.md`, PR 561), where the Sentinel's <5 mW is one of the largest idle items left. V1's role is kept: the LPNPU is still "Eventide's intelligence layer that never sleeps". An always-on part of it is powered at every moment; only the work it does between events is duty-cycled.

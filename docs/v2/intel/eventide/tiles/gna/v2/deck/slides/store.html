@@ -3,9 +3,9 @@
 <h2 class="r2" style="width:1600px;">Four ways to keep 21 MB of models without touching 14A-E</h2>
 <table class="r3" style="margin-top:40px;">
 <tr><th style="width:520px;">Option</th><th style="width:220px;">Quiet room</th><th style="width:300px;">Captions</th><th>Why not / why</th></tr>
-<tr style="background:#FBEBD0;"><td><b>B · 06E IGZO shelf stacked on GNA (picked)</b></td><td>28 µW</td><td>1.45 mW</td><td>No node change; every GNA family</td></tr>
+<tr style="background:#FBEBD0;"><td><b>B · 06E IGZO shelf stacked on GNA (picked)</b></td><td>28 µW</td><td>1.45 mW</td><td>No node change; every family</td></tr>
 <tr><td>A · Move the whole GNA to 06E</td><td>~28 µW</td><td>~1.45 mW</td><td>Changes V1’s 14A-E node; ADCs stay on 14A-E</td></tr>
-<tr><td>C · Borrow Kache IGZO or the LPNPU shelf</td><td>~28 µW</td><td>~1.45 mW, Kache awake</td><td>Atom has no Kache; LPNPU shelf is full</td></tr>
+<tr><td>C · Borrow Kache IGZO or the LPNPU shelf</td><td>~28 µW</td><td>~1.45 mW, Kache awake</td><td>Atom has no Kache; i500 has no LPNPU</td></tr>
 <tr><td>D · SRAM off, reload from main memory</td><td>92 µW</td><td>1.6 mW ZAM · 5.9 mW LPDDR6X</td><td>Fallback; memory system stays awake</td></tr>
 </table>
 <p class="foot">Captions drop from 2.3 to 1.45 mW because an IGZO read (0.4 pJ/bit) is cheaper than the MRAM read assumed before (1 pJ/bit). Source: budget.py.</p>

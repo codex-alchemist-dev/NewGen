@@ -1,8 +1,8 @@
 # 06E decisions log
 
-**LOCKED — Dec 16 2026 20:48 PH (Francis). Any change needs Francis's explicit go-ahead.**
+**Reopened Dec 18 for V1 carry-in** (Francis, Dec 18 11:04 UTC; locked Dec 16 2026 20:48 PH). Francis's decisions stand; other V2 proposals are rejected for now. See V1-AUDIT.md.
 
-**Status: LOCKED (Dec 16).** Francis chose on a card to lock the nodes once the checks closed. Any change to 06E from here needs Francis's explicit go-ahead.
+**Status: reopened Dec 18 for V1 carry-in.** Francis locked the nodes on a card on Dec 16, then reopened them on Dec 18 so every V1 technology is written into the V2 docs.
 
 Decided items for Intel 06E, with who decided and when. "Francis" is Francis Gabriel D. Robledo. Items are listed under who made the decision. Coordinator rulings are proposals until Francis confirms them.
 
@@ -63,6 +63,9 @@ Francis approved everything in 06E. These items came out of the coordinator's ro
 - Details: LOW-VOLTAGE-0.2V.md (post-lock section).
 
 ## Not decided (open)
+
+- **For Francis, V1 conflict (V1 audit, Dec 18): node PPW vs 14A.** "+54%" (hub, Lunar Eclipse, XCD-LED) vs "+48%" (Darkmont, "Node efficiency (06E vs 14A)"). Which figure stands?
+- **For Francis, V1 conflict (V1 audit, Dec 18): 2DKR placement.** The hub puts 2DKR on 14A-E; the LPNPU page says it runs "on the same LP Island as the LPE cores and 2DKR tile". Which is canon?
 
 - Family name: withdrawn by the coordinator. Nothing is decided.
 - IPC simulation result: not run yet. The gem5 build was restarted on Dec 15 and has not finished.

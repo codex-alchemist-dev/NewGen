@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 15 (Dec 18 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: everything here is **Proposed**. Nothing is kept until Francis decides.
 This round answers two review challenges relayed by the coordinator (Dec 18): a head turn to ear under 0.1 ms, and where the room-model data comes from.
 

@@ -1,5 +1,7 @@
 # SoRT V2: pipeline, throughput and power (moved from the Sonoral docs)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1. Multiples here used the 210 mW TE peak as V1's baseline; V1-AUDIT §6 rebases them on V1's measured 118 mW (×0.562).
+
 **Status: Proposed. Francis decides.** Pipeline spec, stage budgets, tier tables, per-tier power, dispatch, X9 merge, Atom and benchmark rows. These sections were written by the Sonoral/AcoustX thread on Dec 17–18 and moved here on Dec 18, when Francis ruled that SoRT owns all hardware (Sonoral = the open-source model, AcoustX = the Intel driver). Wording now speaks for SoRT. Figures are kept as written for the record; **the current figures are in [V2-REPORT.md](V2-REPORT.md) (rev 3)**, which supersedes them where they differ. Any Atom line below that mentions ZAM is wrong: V1 Atom and Atom Ultra have LPDDR6X only (no ZAM, no Kache Kore); see V2-REPORT.md §0.
 
 ### 3. Pipeline spec (proposed) (from `audio/sonoral.md`)

@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 14: Horizon Tail, the Klangkerne side (Dec 17 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: **Proposed.** This answers Sonoral round 12 (`audio/sonoral-round-12.md`, PRs 661/664).
 
 **The ask, in short.** When AcoustX streams zones (X28), a ray that leaves the resident set through a portal now ends at the portal. SoRT gives each far zone a per-band view gain G_b and an onset delay t₀. Klangkerne renders that zone's diffuse tail, fed by the zone's own sources, delayed by t₀ and scaled by G_b. The basis is coupled-room acoustics. **V1 check:** V1 gives the late tail to Klangkerne's FDN. Horizon Tail adds inputs to that same FDN and builds no second reverb, so the tile's point is unchanged.

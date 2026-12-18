@@ -1,5 +1,8 @@
 # AcoustX V2, round 10: v1.3 header consolidation
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed.** Francis decides. The draft header is [`acoustx-v13/acx_v13.h`](acoustx-v13/acx_v13.h). It compiles alone (C11, `-Wall -Wextra -pedantic`, no warnings). [`acoustx-v13/size_check.c`](acoustx-v13/size_check.c) asserts the record sizes stated in earlier rounds:
 
 > **Superseded figures (round 14 read-back):** The 340k figure for `pathsPerBlockLowestTier` is superseded by 303k (SoRT round 5, round 12).

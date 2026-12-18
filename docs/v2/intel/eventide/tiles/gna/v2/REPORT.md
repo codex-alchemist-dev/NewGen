@@ -1,3 +1,20 @@
+REJECTED (Francis, Dec 18 11:03 PH): every proposal in this report is rejected for now, pending the verbatim V1 audit (`V1-AUDIT.md`). Francis's own rulings still stand: no change to 14A-E (no MRAM), and the family page wins over SKU pages.
+
+## 0. V1 positions restored (Dec 18, after the V1 audit). These override anything below.
+
+- **Compute:** 4–8 TOPS by series, as the SKU pages give it (4: A3/A5/C3/C5/I3/I5 · 5: A7/A9/C7/C9/I7/I9/P3/P5/U3 · 6: P7/P9/U5/U7 · 7: U9 · 8: X7/X9). The ~2 TOPS figure is withdrawn.
+- **Wake-on-voice:** stays on the LPNPU, as the LPNPU page and every SKU page give it ("LPNPU-powered"). GNA keeps V1's "Wake-Word Detection" use case, running alongside the LPNPU.
+- **Placement:** in the Klangkerne tile, as V1 states it: "Integration: Klangkerne tile (direct coupling on uncore)", "Direct hardware path to Klangkerne". No separate-tile default.
+- **Pipeline:** V1's "GMM + DNN Dual Pipeline", with GMM and DNN running in parallel. The serial voice-gate cascade (T3) is withdrawn.
+- **Acoustic context:** V1's classes "office, car, outdoors, music playback", used "to tune processing parameters dynamically".
+- **Vision:** V1's full "Vision inference for audio-visual context detection" and "Audio-visual context awareness enables personalization". T12's call-only limit is withdrawn.
+- **Supersaver:** "LPNPU + GNA managed" (hub).
+- **Thread Director:** "LPNPU Co-Pilot · GNA Assist", telemetry pre-filter, "GNA keeps watch at microwatt cost while tiles sleep", "with the GNA standing watch".
+- **Power:** "Sub-mW" idle, "<1 mW (always-on standby)", "45 mW (sustained audio processing)". The hub's "all at sub-milliwatt power" stands, so nothing in V2 may state an always-on task above 1 mW. The 1.45 mW captions figure is withdrawn.
+- **Families:** GNA is on every family, i500 included. The i500 family page disables only "HNPU and LPNPU" (PR 784 reverted).
+- **History:** "Ice Lake (GNA 1.0) through Arrow Lake (GNA 3.5)" and "Meteor Lake (2023) GNA 3.5" do not conflict. Web check: Intel's Meteor Lake PS datasheet lists "Intel® GNA 3.5". Arrow Lake was not confirmed by the web check, but it does not contradict V1.
+- **Headline:** none proposed. Francis leads it.
+
 # GNA 5.0 V2 — per-tile report (Intel 14A-E)
 
 Slide deck: https://claude.ai/artifact/WupkyxhiefYt9VvrS4miGo (source in deck/).
@@ -13,6 +30,32 @@ V1 gives GNA three jobs, and V2 deepens all three:
 2. **The standing watch**: "microwatt-class signal classification — telemetry, audio events, sensor streams — so prediction never sleeps even when the LPNPU does" (Thread Director page).
 3. **Always-on speech recognition** (hub: "GNA handles always-on speech recognition").
 
+## 1a. V1 technologies, all carried into V2 unless a V2 item supersedes them
+
+Francis (Dec 18): every V2 doc carries its V1 technologies, including node and core architecture, unless V2 supersedes them. Superseding items are proposals and were rejected on Dec 18, so until Francis approves a replacement the V1 entry stands as written.
+
+| V1 technology (verbatim source) | V2 status |
+|---|---|
+| GNA 5.0, "Gaussian and neural inference co-processor" (tile page) | Carried |
+| Intel 14A-E, "enhanced for minimum leakage" (tile page) | Carried; locked node, unchanged |
+| "GMM + DNN Dual Pipeline" (tile page) | Carried. T3 (GMM as a serial voice gate) would change it: rejected, so the dual pipeline stands |
+| Precision "INT8, BF16" (tile page) | Carried; INT4 and INT2 were additions (rejected) |
+| "GMM (Gaussian Mixture Model), 1D Convolution, 2D Convolution" (tile page) | Carried |
+| "Vision inference for audio-visual context detection" (tile page) | Carried in full. T12 would limit it to calls: rejected |
+| "Klangkerne integration", "Klangkerne tile (direct coupling on uncore)" (tile page); "Direct hardware path to Klangkerne" (hub) | Carried as V1 states it; placement is a Francis question (V1-AUDIT B3) |
+| "OpenVINO 5.0 GNA Plugin (optimized kernel library)" (tile page) | Carried |
+| "Neural Noise Cancellation", DNN models (tile page) | Carried; T5 Echo-Free Capture adds to it (rejected) |
+| "Wake-Word Detection", "waking the CPU only when activated" (tile page) | Carried; the GNA-vs-LPNPU split for wake-on-voice is a Francis question (V1-AUDIT B2) |
+| "Speaker ID & Separation", "personalization without high power cost" (tile page) | Carried; T6 Only You adds to it (rejected) |
+| "Acoustic Context Awareness: office, car, outdoors, music playback … to tune processing parameters dynamically" (tile page) | Carried as stated; T11 (HWTD telemetry) adds to it (rejected) |
+| "always-on speech recognition" (hub) | Carried; T7 captions add to it (rejected) |
+| "HW Offload / Zero CPU Cost", "no CPU in the loop" (tile page, hub) | Carried |
+| "Max Power (Active) 45 mW", "Idle Power <1 mW", "Sub-mW" (tile page) | Carried; V2 figures were rejected |
+| "Peak Throughput" 4–8 TOPS by series (SKU pages) | Carried; V2's ~2 TOPS was below it and is withdrawn |
+| TD co-pilot: "pre-filters low-rate telemetry streams", "standing watch", "GNA Assist", "Predictive AI Co-Pilot (LPNPU + GNA)" (Thread Director page) | Carried; T8 Watch core adds to it (rejected) |
+| "SUPERSAVER … LPNPU + GNA managed" (hub) | Carried |
+| "Intel® Smart Sound Technology … accelerated by the GNA tile" (SKU pages) | Carried |
+
 ## 2. V2 in one paragraph
 
 GNA 5.0 V2 listens for **under 30 µW** in a quiet room, more than 30× under V1's "<1 mW". It does that by hearing before it samples: an analog sound detector keeps the ADC off until something is there, and every model sits on a 06E IGZO gain-cell die stacked on the tile, which holds its data at near-zero cost, so nothing leaks while it waits. When sound arrives it runs a cascade (energy, V1's GMM voice gate, wake word, commands) at about **0.3 mW**. A four-mic call with echo cancellation, noise suppression and an "only you" voice filter runs at about **1.4 mW**. With the 45 mW ceiling barely touched, GNA also writes down what it hears: **live captions on the tile at about 1.45 mW**, which delivers the hub's "always-on speech recognition" without waking an NPU. GNA itself stays on 14A-E, unchanged. The stack's footprint is **~7.1 mm²**, inside the X9 floorplan's existing 8.7 mm² GNA slot.
@@ -22,15 +65,15 @@ GNA 5.0 V2 listens for **under 30 µW** in a quiet room, more than 30× under V1
 | Item | V1 | V2 (proposed) |
 |---|---|---|
 | Headline | "The Engine That Never Sleeps" | Francis leads the V2 headline; no proposal here |
-| Node, placement | 14A-E; tile page says "Klangkerne tile (direct coupling on uncore)", hub says "Direct hardware path to Klangkerne" | Own 14A-E tile, direct path to Klangkerne (default, §7) |
+| Node, placement | 14A-E; tile page says "Klangkerne tile (direct coupling on uncore)", hub says "Direct hardware path to Klangkerne" | As V1 (§0) |
 | Precision | INT8, BF16 | Kept; INT4 and INT2 added for resident models |
-| Operations | GMM, 1D conv, 2D conv | Kept; GMM gets a V2 job as the voice gate (T3) |
-| Peak compute | not stated | ~2 TOPS INT8 at ~44 TOPS/W (CIM cores) |
+| Operations | GMM, 1D conv, 2D conv; "GMM + DNN Dual Pipeline" | Kept, dual pipeline in parallel (§0) |
+| Peak compute | 4–8 TOPS by series (SKU pages) | As V1 (§0); ~2 TOPS withdrawn |
 | Max active | 45 mW | 45 mW, kept as the ceiling |
 | Quiet-room idle | <1 mW | **~28 µW** tile (+18 µW mic) |
 | Listening for the wake word | — | **~0.29 mW** tile (+0.15 mW mic) |
 | Four-mic call | — | **~1.4 mW** |
-| Live captions | — | **~1.45 mW** |
+| Live captions | — | Withdrawn: above V1's "sub-milliwatt" (§0) |
 | Latency | not stated | noise path <5 ms mic to ear; wake word <50 ms; speaker ID <200 ms; captions <250 ms word to text |
 | Memory | not stated | 2.5 MB SRAM working set on the GNA die + 21 MB IGZO on a stacked 06E die (audio set 4.1 MB, captions 17 MB) |
 | Area | not stated | 14A-E GNA die ~2.7 mm² under a ~7.1 mm² 06E IGZO die; footprint ~7.1 mm² in the 8.7 mm² slot |
@@ -92,17 +135,14 @@ V1's "<1 mW" idle is beaten by ~36×; every mode stays under V1's 45 mW. The mic
 
 The combined thread proposed cutting the slot to 2.6 mm². This report uses the slot instead, so the floorplan does not change. Without T7 the shelf holds only the 4.1 MB audio set (~1.4 mm²), the footprint is the 2.74 mm² GNA die, and the cut stays available.
 
-## 7. V1 conflicts and the defaults taken (proposed)
+## 7. V1 conflicts (no defaults taken; V1 positions per §0)
 
-| Conflict | Default |
+| Conflict | Status |
 |---|---|
-| Wake-on-voice and noise suppression on both GNA and LPNPU pages | GNA runs them; LPNPU receives the event (T3, T10) |
-| "Klangkerne tile (direct coupling on uncore)" vs own 14A-E tile (catalogue, SKU lithography, hub) | Own tile with a direct path |
-| Timeline "Meteor Lake (2023) GNA 3.5" vs "Arrow Lake (GNA 3.5)" | History lines only; current tile is GNA 5.0 (Francis ruling, Dec 16) |
-| 45 mW (tile) vs <100 mW typical (SKU generator) | 45 mW max |
-| Hub says "sub-milliwatt" for all tasks including speech recognition | Captions run at ~1.45 mW: sub-mW for wake, gate and quiet; captions are above it. Flag |
-| Idle ledger books the GNA wake path at 0.1 mW | 28 µW quiet, 0.29 mW listening (ledger to update) |
-| SKU pages give every family "Smart Sound … accelerated by the GNA tile"; the Core i500 family page lists no GNA ("No NPU — HNPU and LPNPU both disabled") | Family page wins (Francis, Dec 18): Core i500 carries no GNA. GNA V2 ships on Atom, Atom Ultra, Core 500, Core Ultra and Xeon |
+| Wake-on-voice on the LPNPU (LPNPU page, all SKU pages) and "Wake-Word Detection" on GNA (tile page, hub) | Both carried as V1 writes them |
+| "Klangkerne tile (direct coupling on uncore)" (tile page) vs GNA listed apart in SKU lithography | GNA sits in the Klangkerne tile (tile page wins) |
+| 45 mW (tile) vs <100 mW typical (SKU generator) | Tile page wins: 45 mW max |
+| Idle ledger books the GNA wake path at 0.1 mW | Under V1's "<1 mW"; no change proposed |
 
 ## 8. What has to come true
 
@@ -113,15 +153,9 @@ The combined thread proposed cutting the slot to 2.6 mm². This report uses the 
 5. IGZO read at the Kache planning figure of 0.4 pJ/bit, plus at most 0.08 pJ/bit across the hybrid bond (sets the captions power).
 6. Klangkerne's K5 reference path (proposed on that thread) has fixed, known delay.
 
-## 9. Questions for Francis (none blocks work; defaults taken)
+## 9. Questions for Francis
 
-1. Live captions on GNA (T7), using the existing 8.7 mm² slot. Default: yes.
-2. A 06E IGZO shelf die stacked on the 14A-E GNA die (T2). No node changes. Default: yes. (MRAM on 14A-E was ruled out by Francis on Dec 18.)
-3. GNA owns wake-on-voice and noise suppression; LPNPU gets the event. Default: yes.
-4. Level 0 of the ladder. Default: yes.
-5. Talker Focus uses the camera only when it is already on. Default: yes.
-6. Acoustic presence (T13) as a SONAR complement, or left out. Default: proposed, reach item.
-7. Showing TOPS on the page (V1 shows none). Default: show ~2 TOPS.
+None. V1 answers both earlier questions (coordinator, Dec 18): wake-on-voice runs as V1 writes it, and GNA sits in the Klangkerne tile.
 
 ## 10. Rules applied
 
@@ -131,11 +165,11 @@ HWTD gates everything (no envelope gating). 30-year design life with ageing moni
 
 Francis: "14a-e is the MOST locked since it's an already existing Intel node. Find another solution, or move to another node which may be more receptive of the change." Options compared (`budget.py`):
 
-| Option | Quiet room | Captions | Area | Every GNA family? | Verdict |
+| Option | Quiet room | Captions | Area | Every family? | Verdict |
 |---|---|---|---|---|---|
 | **B. 06E IGZO shelf die stacked on the 14A-E GNA (default)** | 28 µW (28.3 hot) | **1.45 mW** | footprint 7.1 mm² | yes | No node change. Same cell as Kache and the LPNPU shelf |
 | A. Whole GNA moved to 06E, IGZO in its own BEOL | ~28 µW | ~1.45 mW | ~7.1 mm² | yes | Changes V1's "Intel 14A-E" node spec, and the mic ADCs, MIM caps and SoundWire stay on 14A-E (roster) anyway |
-| C. Borrow Kache's IGZO tiers or the LPNPU shelf | ~28 µW | ~1.45 mW, with Kache awake | none | **no** | Atom has no Kache; the LPNPU shelf is full with its own 8 MB |
+| C. Borrow Kache's IGZO tiers or the LPNPU shelf | ~28 µW | ~1.45 mW, with Kache awake | none | **no** | Atom has no Kache; i500 has no LPNPU; the LPNPU shelf is full with its own 8 MB |
 | D. No new memory: SRAM off, reload from main memory | 92 µW (wake-word set kept in SRAM) | 1.6 mW from ZAM; 5.9 mW from Atom's LPDDR6X | none | yes | Fallback. Keeps the memory system awake during captions |
 
 B keeps every figure but one: captions drop from 2.3 to 1.45 mW, because an IGZO read (0.4 pJ/bit) costs less than the MRAM read assumed before (1 pJ/bit). What changes is that the shelf is not non-volatile: it needs refresh and empties on a power-cut.

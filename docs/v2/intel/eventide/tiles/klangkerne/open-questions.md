@@ -1,5 +1,8 @@
 # Klangkerne V2 open questions (for the coordinator)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Each has a recommendation. None is decided. **Dec 18: for every question that is not a node or naming decision, the recommendation is taken as the default (Proposed) so work could finish; see REPORT.md §10.**
 
 - **Q1. Which bond joins SoRT to Klangkerne?** V1 tile, Sonoral, SKU and glossary text write "Foveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch"; the hub and lithography rows write "FOveros 2.0 (FiberOptic-VEROS) — photonic". Recommendation: the face-to-face bond is the copper ASSI 2.0 hybrid bond, inside the FOveros 2.0 package. Not a typo claim. **Coordinator (Dec 17): goes to Francis's report; his naming call.**

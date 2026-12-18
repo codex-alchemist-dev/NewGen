@@ -1,0 +1,17 @@
+<section id="scratchpad" class="light">
+<p class="eyebrow r1">A8 + B2 · Compute-in-Scratchpad, working-set scratchpad</p>
+<h2 class="r2" style="width:1600px;">A quarter of the 32 MB scratchpad also computes, so resident models never move their weights</h2>
+<div class="row r3" style="margin-top:72px;gap:0;width:1664px;">
+<div class="seg" style="width:416px;background:#F2A93B;border-radius:14px 0 0 14px;"><p>8 MB compute-in-memory</p></div>
+<div class="seg" style="width:416px;background:#A9BCD6;"><p>Activations</p></div>
+<div class="seg" style="width:416px;background:#C9D6E8;"><p>Hot layers + hot KV</p></div>
+<div class="seg" style="width:416px;background:#E0E8F2;border-radius:0 14px 14px 0;"><p>Weight block ×2 (double buffer)</p></div>
+</div>
+<p class="body-l r3" style="margin-top:16px;">0 MB · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · 32 MB</p>
+<div class="row r4" style="margin-top:56px;gap:28px;">
+<div class="card" style="flex:1;"><p class="tag">Lives in the 8 MB</p><h3>XeSS 5.0, edge regen, Copilot+ vision</h3><p class="body-l">Weights are multiplied where they sit. Zero weight traffic per frame.</p></div>
+<div class="card" style="flex:1;"><p class="tag">Streams past the rest</p><h3>LLMs from ZAM</h3><p class="body-l">“7B–13B models run from on-package ZAM, with hot layers and KV in tile SRAM.”</p></div>
+<div class="card" style="flex:1;"><p class="tag">Based on</p><h3>Digital CIM, shipping</h3><p class="body-l">d-Matrix Corsair (Hot Chips 2025); ISSCC digital CIM macros.</p></div>
+</div>
+<aside>Split of the 24 MB working set is illustrative; HWTD and the compiler place pages each pass. The XeSS model default: up to 32 MB INT2 resident (V1 conflict fix), the hot part in the 8 MB.</aside>
+</section>

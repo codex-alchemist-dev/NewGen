@@ -1,0 +1,19 @@
+<section id="memory" class="dark">
+<p class="eyebrow r1">B1–B5 · Feeding the cores</p>
+<h2 class="r2" style="width:1600px;">Weights stream from ZAM over a private 1 TB/s port; KV and small models sit in Kache Kore</h2>
+<div class="r3" style="position:relative;width:1664px;height:560px;margin-top:40px;">
+<div class="box" style="position:absolute;left:0;top:40px;width:420px;"><p class="tag">On-package ZAM</p><h3>Model weights</h3><p class="why">3.6–5.5 TB/s on every HNPU host (V1)</p></div>
+<div class="box" style="position:absolute;left:0;top:320px;width:420px;"><p class="tag">Kache Kore</p><h3>KV pages, pinned 3B model</h3><p class="why">0.5–4 GB per SKU (V1)</p></div>
+<div class="box" style="position:absolute;left:640px;top:120px;width:460px;height:320px;border-color:#3AA0FF;"><p class="tag">HNPU · 04A</p><h3>32 matrix cores</h3><p class="why">32 MB scratchpad</p><p class="why">Expert Streamer prefetches the next MoE expert</p></div>
+<div class="box" style="position:absolute;left:1300px;top:40px;width:364px;"><p class="tag">GPU</p><h3>Frame bands in</h3></div>
+<div class="box" style="position:absolute;left:1300px;top:320px;width:364px;"><p class="tag">Display tile</p><h3>Edge regen out</h3></div>
+<x-shape kind="arrow-right" style="position:absolute;left:440px;top:120px;width:180px;height:44px;background:#3AA0FF;"></x-shape>
+<p class="lbl blue" style="position:absolute;left:440px;top:70px;">ZAM Direct 1 TB/s</p>
+<x-shape kind="arrow-right" style="position:absolute;left:440px;top:390px;width:180px;height:44px;background:#A9BCD6;"></x-shape>
+<p class="lbl" style="position:absolute;left:440px;top:448px;">FP4 KV pages</p>
+<x-shape kind="arrow-left" style="position:absolute;left:1115px;top:100px;width:170px;height:44px;background:#A9BCD6;"></x-shape>
+<x-shape kind="arrow-right" style="position:absolute;left:1115px;top:390px;width:170px;height:44px;background:#F2A93B;"></x-shape>
+</div>
+<p class="foot">HWTD sets the port rate (down to 0.25 TB/s), KV placement and the Kache pin each pass. TME-MK covers weights at rest (V1).</p>
+<aside>Port = 18–28% of the V1 SKU-page ZAM bandwidth. 8B at 4k context: 0.14 GB of FP4 KV per stream. gpt-oss-20b in MXFP4: 1.9 GB of active weights per token, ~440 tok/s without speculation.</aside>
+</section>

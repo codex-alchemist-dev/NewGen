@@ -1,0 +1,24 @@
+<section id="moonshot" class="amber">
+<p class="eyebrow r1">G1 · Crazy heights · Model Stack</p>
+<h2 class="r2" style="width:1600px;">Put the weights on top of the cores: 8B at ~5,000 tokens/s inside V1’s turbo power</h2>
+<div class="row r3" style="margin-top:48px;gap:64px;align-items:flex-start;">
+<div style="position:relative;width:560px;height:460px;">
+<div style="position:absolute;left:40px;top:0;width:480px;height:64px;background:#14213D;border-radius:8px;opacity:.55;"></div>
+<div style="position:absolute;left:40px;top:72px;width:480px;height:64px;background:#14213D;border-radius:8px;opacity:.65;"></div>
+<div style="position:absolute;left:40px;top:144px;width:480px;height:64px;background:#14213D;border-radius:8px;opacity:.75;"></div>
+<div style="position:absolute;left:40px;top:216px;width:480px;height:64px;background:#14213D;border-radius:8px;opacity:.85;"></div>
+<div style="position:absolute;left:40px;top:300px;width:480px;height:12px;background:#FBFBF8;border-radius:4px;"></div>
+<div style="position:absolute;left:40px;top:330px;width:480px;height:110px;background:#1F6FC0;border-radius:10px;display:flex;align-items:center;justify-content:center;"><p style="color:#FBFBF8;font-weight:600;">HNPU · 32 cores</p></div>
+<p style="position:absolute;left:60px;top:14px;color:#FBFBF8;font-size:26px;">3D DRAM layers: model + KV</p>
+<p style="position:absolute;left:60px;top:250px;color:#FBFBF8;font-size:24px;">hybrid bonds · 16 TB/s</p>
+</div>
+<div class="col" style="width:1000px;gap:22px;">
+<p style="font-weight:600;">Llama 3.1 8B W4A8 tok/s</p>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:300px;">Self-speculation</p><div class="bartrack" style="width:500px;background:rgba(20,33,61,.15);"><div class="bar g" style="width:29px;background:#14213D;"></div></div><p class="lbl">665–745 (stretch ~1,000)</p></div>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:300px;"><b>Model Stack</b></p><div class="bartrack" style="width:500px;background:rgba(20,33,61,.15);"><div class="bar g" style="width:148px;background:#14213D;"></div></div><p class="lbl"><b>~5,000 · 2.5 mJ</b></p></div>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:300px;">Taalas HC1 (whole chip)</p><div class="bartrack" style="width:500px;background:rgba(20,33,61,.15);"><div class="bar g" style="width:500px;background:#6B4A12;"></div></div><p class="lbl">~17,000</p></div>
+<p style="font-size:26px;">Taalas casts one model into an 815 mm² chip. Model Stack gets a third of that on a 7 mm² tile that still runs any model, at 12.7 W.</p>
+<p style="font-size:26px;"><b>Has to come true:</b> 3D DRAM at ~3 Gb/mm²; 16 TB/s at 0.1 pJ/bit; ZAM’s “one pool” rule allowing one HNPU-near stack (Francis).</p>
+</div></div>
+<aside>Model: 4-token tree, τ 2.8, 0.05 ms pass overhead. Without speculation ~3,300 tok/s at 14 W. Other moonshots: ternary 8B ~2,000 tok/s; W2A8 + 2:4 ~2,000; Model Stack + ternary approaches the ~7,900 tok/s compute ceiling.</aside>
+</section>

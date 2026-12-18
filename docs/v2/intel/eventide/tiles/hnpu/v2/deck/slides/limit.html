@@ -1,0 +1,16 @@
+<section id="limit" class="light">
+<p class="eyebrow r1">The real limit</p>
+<h2 class="r2" style="width:1600px;">An 8B model is a weight-read problem: one read pays for about 45 tokens of compute</h2>
+<div class="col r3" style="margin-top:48px;gap:22px;">
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;">Read 4.04 GB at 1 TB/s</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:700px;background:#7F93B0;"></div></div><p class="lbl">4.04 ms</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;">Compute, 1 token</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:22px;background:#1F6FC0;"></div></div><p class="lbl">0.13 ms</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;">Compute, 30 tokens</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:659px;background:#1F6FC0;"></div></div><p class="lbl">3.8 ms</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;">Compute, 45 tokens</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:988px;background:#9A5B00;"></div></div><p class="lbl">5.7 ms</p></div>
+</div>
+<div class="row r4" style="margin-top:48px;gap:28px;">
+<div class="card" style="flex:1;"><p class="tag">Lever 1</p><h3>More tokens per read</h3><p class="body-l">Speculation, block decode, agent batching</p></div>
+<div class="card" style="flex:1;"><p class="tag">Lever 2</p><h3>Fewer bytes per weight</h3><p class="body-l">MXFP4, ternary, 2:4, mixture of experts</p></div>
+<div class="card" style="flex:1;"><p class="tag">Lever 3</p><h3>A faster read</h3><p class="body-l">ZAM Direct port; Model Stack (moonshot)</p></div>
+</div>
+<aside>Llama 3.1 8B W4A8 = 4.04 GB. Compute per token 16 GOP at 180 TOPS × 0.7 utilisation. With no lever the tile gives ~228 tok/s and its 256 TOPS sit idle.</aside>
+</section>

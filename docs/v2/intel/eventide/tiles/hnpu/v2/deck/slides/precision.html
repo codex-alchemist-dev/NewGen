@@ -1,0 +1,15 @@
+<section id="precision" class="dark">
+<p class="eyebrow r1">A4–A7 · W4A8, MXFP4/6, ternary, 2:4</p>
+<h2 class="r2" style="width:1600px;">Fewer bytes per weight is the cheapest speed-up: ternary reads 10× less than FP16</h2>
+<div class="col r3" style="margin-top:48px;gap:20px;">
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:340px;">FP16</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:1000px;background:#7F93B0;"></div></div><p class="lbl">16 GB · 61 tok/s</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:340px;">INT8</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:500px;background:#7F93B0;"></div></div><p class="lbl">8 GB · 120</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:340px;">MXFP4 (new)</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:266px;background:#3AA0FF;"></div></div><p class="lbl">4.25 GB · 217</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:340px;">W4A8</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:253px;background:#3AA0FF;"></div></div><p class="lbl">4.04 GB · 228</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:340px;">W4A8 + 2:4</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:189px;background:#3AA0FF;"></div></div><p class="lbl">3.03 GB · 296</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:340px;">Ternary (new)</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:104px;background:#F2A93B;"></div></div><p class="lbl">1.66 GB · 498</p></div>
+</div>
+<p class="why r4" style="margin-top:40px;width:1600px;">Why: open models ship in MXFP4 (gpt-oss) and natively ternary (BitNet b1.58). 4-bit keeps 98–99% of accuracy; post-training 2-bit keeps ~76% (arXiv 2404.14047), so INT2 is for models trained for it.</p>
+<p class="foot">Llama 3.1 8B-class weights · tok/s = one weight read per token at the 1 TB/s port, no speculation (speculation multiplies each).</p>
+<aside>Ternary runs on V1’s INT2 datapath as add/subtract with 8-bit activations. MXFP4 runs at the INT4 rate and shares its format with Elementalist’s XMX5.</aside>
+</section>

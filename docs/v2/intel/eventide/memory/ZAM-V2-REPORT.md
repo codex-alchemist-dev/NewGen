@@ -35,7 +35,7 @@ The tile's point is unchanged in V2: one unified, bandwidth-first pool on the pa
 | X9 idle, ≤45 °C | — | 1,288 mW (0.161 W × 8) | **7.3 mW** |
 | X9 idle, 85 °C | — | — | **22.3 mW** (06E-M at 10×) · **6.9 mW** with the IGZO Access Cell (proposed, Francis) |
 | Row-hammer cost | — | "disturb weak" (does not fit a 1T1C cell) | **0%** performance on every workload modelled (§6.3) |
-| 70B INT4 decode on X9, TME-MK on | — | — | **~2,100 tok/s** rated · ~3,540 stretch · ceiling ~11,400 (§6.6) |
+| 70B INT4 decode on X9, TME-MK on | — | — | **~2,100 tok/s** rated · ~3,540 stretch · ceiling ~11,400 (all single stream, batch 1) · ~10,900 batch 6 total via the 64 TB/s link (§6.6) |
 | Encryption | TME-MK, AES-XTS | — | 48 line-rate engines on X9, ~2 ns |
 
 ## 4. Technologies (product voice)

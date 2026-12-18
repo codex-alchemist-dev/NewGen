@@ -4,6 +4,8 @@ Status: **PROPOSED throughout**, Dec 18 2026. One item is decided: **the decode 
 
 Scope: the MFX tile only. This report starts from the earlier MFX work (the combined-thread rounds 1–5 in `../README.md`, `../ROUND3-DECODE.md`, `../ROUND4-MX2-SIZING.md`, `../ROUND5-4K60-CUT.md`, and the handoff calc `round6_calc.py`). Every item there is kept (MX-1 to MX-12, M1, M2, M4) and re-checked for 06E. The rejected combined pitch is `../REPORT.md`.
 
+Visual report (slide deck): https://claude.ai/artifact/9ic4qV9keJtfHBuSqudnMz (sources in `deck/`).
+
 Numbers: `mfx_v2_calc.py` prints every figure here; its output is `mfx_v2_calc.out.txt`. Tags: **[V1]** page value, **[R]** repo V2 figure, **[S]** sourced, **[C]** computed here, **[A]** assumption.
 
 ## 1. V1 framing (verbatim, kept)

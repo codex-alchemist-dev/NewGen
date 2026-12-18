@@ -1,0 +1,9 @@
+<section id="grain" class="" data-transition="fade"><p class="eyebrow">MX-18 · Grain at Scanout</p>
+<h2>Film grain is added on the way to the panel.</h2>
+<div class="flow" style="margin-top:24px">
+<div class="node hot fadein d1"><h3>MFX decodes</h3><p>Clean frame plus the stream’s grain parameters.</p></div><svg class="arrow" viewBox="0 0 56 28" width="56" height="28" aria-label="leads to"><path d="M2 14h44M36 4l12 10-12 10" stroke="#4CC9F0" stroke-width="4" fill="none"/></svg>
+<div class="node fadein d2"><h3>Frame stored clean</h3><p>Smooth frames compress better and skip more (MX-17).</p></div><svg class="arrow" viewBox="0 0 56 28" width="56" height="28" aria-label="leads to"><path d="M2 14h44M36 4l12 10-12 10" stroke="#4CC9F0" stroke-width="4" fill="none"/></svg>
+<div class="node hot fadein d3"><h3>2D Kanvas adds grain</h3><p>Synthesised while composing, the way the codec defines it.</p></div><svg class="arrow" viewBox="0 0 56 28" width="56" height="28" aria-label="leads to"><path d="M2 14h44M36 4l12 10-12 10" stroke="#4CC9F0" stroke-width="4" fill="none"/></svg>
+<div class="node fadein d4"><h3>Panel</h3><p>The picture the creator graded.</p></div>
+</div>
+<div class="card" style="margin-top:48px"><h3>Why it holds</h3><p>In AV1 and AV2, film grain is a decoder-side synthesis applied to output frames only. It never enters a reference frame, so moving it after storage changes nothing the decoder relies on.</p></div><p class="source">AV1 specification, film grain synthesis process (output-only).</p><aside>Cross-tile with 2D Kanvas, through the coordinator.</aside></section>

@@ -1,0 +1,12 @@
+<section id="memory" class="" data-transition="fade"><p class="eyebrow">Where references live · checked against V1 SKU pages</p>
+<h2>Kache where it exists. On the tile where it doesn’t.</h2>
+<div class="row" style="margin-top:8px">
+<div class="col" style="width:700px"><table>
+<tr><th>Family</th><th>Memory (V1)</th><th>References</th></tr>
+<tr><td>Core 500, Ultra, Xeon</td><td>ZAM + Kache</td><td>Kache, compressed (M4)</td></tr>
+<tr><td>Core i500</td><td>DDR6, no ZAM; Kache in front</td><td>Kache, compressed (M4)</td></tr>
+<tr><td>Atom, Atom Ultra</td><td>LPDDR6X; no ZAM, no Kache</td><td>On the tile at 1080p (MX-24)</td></tr>
+</table></div>
+<div class="col" style="flex:1"><h3>Reference reads, 4K60 / 1080p30</h3><div class="bars"><div class="bar fadein d0"><p class="lab">ZAM, 4K60</p><div class="track"><div class="fill v1 grow" style="width:38.4%"></div></div><p class="val">28.8 mW</p></div><div class="bar fadein d1"><p class="lab">Kache + comp., 4K60</p><div class="track"><div class="fill  grow" style="width:7.7%"></div></div><p class="val">5.8 mW</p></div><div class="bar fadein d2"><p class="lab">LPDDR6X raw, 4K60</p><div class="track"><div class="fill v1 grow" style="width:96.0%"></div></div><p class="val">72 mW</p></div><div class="bar fadein d3"><p class="lab">LPDDR6X + comp., 4K60</p><div class="track"><div class="fill v1 grow" style="width:57.6%"></div></div><p class="val">43.2 mW</p></div><div class="bar fadein d4"><p class="lab">Atom on-tile, 1080p</p><div class="track"><div class="fill  grow" style="width:0.6%"></div></div><p class="val">0 mW</p></div></div>
+<p style="font-size:24px;margin-top:12px">Ref-Resident 1080p: 8 compressed slots, 18.7 MB in 2.2 mm² of 06E signature-cell SRAM.</p></div>
+</div><p class="source">Refs read at 2× the frame after the 4 MB on-tile cache; lossless compression −40% (assumption). mfx_v2_calc.py §12.</p><aside>LPDDR6X at 3.0 pJ/bit is an assumption: about 4 pJ/bit LPDDR5X class, less 20–30% per SK hynix and Synopsys.</aside></section>

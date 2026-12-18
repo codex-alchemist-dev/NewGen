@@ -1,5 +1,8 @@
 # Druid V2 round 15: cold wake, from fully cut to the first rendered frame (proposed, awaiting Francis)
 
+> **Correction (round 18):** the Atom figures here assumed ZAM. Atom uses LPDDR6X with no Kache. See round-18-family-audit.md §4 (D29).
+
+
 Script: `round15/round15.py`, output `round15/results.txt`. Figures are estimates. Each one is carried from round 3 §5 or §5b, marked as assumed, or sourced (V1 ZAM ~1.2 pJ/bit). The budget for "not noticeable" is one frame at 120 Hz, **8.33 ms**.
 
 ## What V1 already does (not new)

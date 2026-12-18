@@ -1,5 +1,8 @@
 # Druid V2 round 16: answers to the coordinator's review (proposed, awaiting Francis)
 
+> **Correction (round 18):** Atom has no ZAM. It refills from LPDDR6X. See round-18-family-audit.md §4.
+
+
 Script: `round16/round16.py`, output `round16/results.txt`. Druid stays power-cut whenever it is idle. All figures are estimates.
 
 ## 1. What sets the 17 µs cold wake

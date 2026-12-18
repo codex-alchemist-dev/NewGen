@@ -1,5 +1,8 @@
 # Druid V2 · Summary for review (rounds 1–10, Dec 17 2026)
 
+> **REJECTED pitch (Francis, Dec 18 2026).** Some figures here assumed Atom uses ZAM. It does not: Atom and Atom Ultra use LPDDR6X with no Kache Kore and no HNPU, and Core i500 uses DDR6 with no NPU. The family audit is round-18-family-audit.md, and the new report is DRUID-V2-REPORT-R2.md.
+
+
 > **Complete report (Dec 18):** [DRUID-V2-REPORT.md](DRUID-V2-REPORT.md), with the review answers in [round-16-review.md](round-16-review.md) and the slide deck at https://claude.ai/artifact/LWT65Z95iqUv1uD9tTqjTr. Everything is still proposed.
 
 Status: **every item here is Proposed.** Nothing is kept until Francis decides. D10 is **favoured by Francis** (card, Dec 17), and it is still proposed. This file only gathers what the rounds already contain, with figures and where to find them. It is not a page plan. Each figure's basis, cost and "must come true" are in the file named.

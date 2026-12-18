@@ -1,0 +1,72 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T04:39:41Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project2/deck.css"
+  ]
+ },
+ "title": "Arc Druid V2 report, revision 2",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "identity",
+  "lineup",
+  "families",
+  "ppw",
+  "conservative",
+  "bands",
+  "d14",
+  "lowend",
+  "casual",
+  "atom",
+  "states",
+  "coldwake",
+  "shader",
+  "rt",
+  "latency",
+  "d26",
+  "canvas",
+  "decisions",
+  "morning",
+  "mustcome"
+ ],
+ "sections": {
+  "s1": {
+   "description": "What Druid is and the lineup",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Perf per watt and how it is built",
+   "start": "ppw"
+  },
+  "s3": {
+   "description": "Low power, power states and wake",
+   "start": "lowend"
+  },
+  "s4": {
+   "description": "Shader, ray tracing and latency",
+   "start": "shader"
+  },
+  "s5": {
+   "description": "Decisions and what Francis decides",
+   "start": "decisions"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

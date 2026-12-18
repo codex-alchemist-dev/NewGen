@@ -1,0 +1,14 @@
+<section id="identity" class="light" data-transition="fade">
+<h2>What Druid is, and what V2 keeps</h2>
+<div class="cols3">
+<div class="card"><h3>V1 identity</h3><p>“Efficiency, redefined.”<br>“the maximum useful work per milliwatt”</p><p class="small">Eventide’s power-efficient GPU: Xe4E on Intel 06E.</p></div>
+<div class="card"><h3>Francis’s rules</h3><p>Own Xe4E instruction set, not Xe5.<br>Druid : Elementalist = Lunar : Solar.<br>Nothing may add latency.</p></div>
+<div class="card accent"><h3>Never kept on</h3><p>“no 3d? Only the 2dkr actually needs to run.”</p><p class="small">HWTD power-cuts Druid whenever there is no 3D work. V1’s “always-on” means always available.</p></div>
+</div>
+<div class="flowrow">
+<p class="pill">Desktop / UI → 2D Kanvas</p><x-shape kind="arrow-right" style="background:#36B7A8;width:64px;height:32px"></x-shape>
+<p class="pill">3D appears → HWTD wakes Druid (~0.3 µs warm)</p><x-shape kind="arrow-right" style="background:#36B7A8;width:64px;height:32px"></x-shape>
+<p class="pill">3D ends → Druid cut (~0.05 mW)</p>
+</div>
+<aside>V1 routing: DWM to 2DKR; D3D/Vulkan to Druid.</aside>
+</section>

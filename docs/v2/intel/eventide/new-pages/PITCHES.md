@@ -270,6 +270,12 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 - Against a flagship phone's ~38 h of video: 1.7–4.8×.
 - Video call update (families round 4g, PR 681): Media round 8 (PR 673) cuts the call path (camera link receiver, ISP, segmentation, encode) to 19.8 mW. A sourced camera sensor, the OmniVision OV02C at 82.2 mW active per its product brief, replaces the 300 mW assumption. Chip power for a call is 146 mW. Call runtime: about 86 h on 16 in / 70 Wh, about 121 h on 16 in / 99 Wh, about 139 h on 14 in / 99 Wh. No V1 change. The camera figure is for the sensor's 1080p60 top mode, so it is an upper bound for a 1080p30 call. Against the phone's ~38 h, the range is now 2.3–4.8×.
 - Francis option, MFX M2: a V1 change that takes the AV1 8K120 peak from 1.0 W to about 0.48 W. Video chip power falls to 114 mW, and video runtime rises to about 114 h (16 in / 70 Wh) and about 189 h (14 in / 99 Wh). This is his call.
+- **Current figures, round 4h (families thread, PR 704, PROPOSED).** These supersede the lines above. The active base now sits on the round 3h deep idle, Killer wake energy is about 60 µJ (Killer round 4), and Klangkerne Trickle is about 1.25 mW (round 11). No V1 change.
+  - 16-inch laptop, 70 Wh: browse about 112 h, 4K video about 109 h (Kache ring), video call about 88 h.
+  - 14-inch laptop, 99 Wh: browse about 190 h, 4K video about 178 h, video call about 142 h.
+  - Chip power for browse / video / call: 57 / 143 / 131 mW. The whole laptop draws 0.52–0.80 W, and the panel takes 54–75% of it.
+  - Against the phone's ~38 h of video: 2.3–5.0× (computed).
+  - MFX M2 cuts 4K60 decode from 93 to 45 mW. Its hours have not been re-run on the round 4h base.
 
 **Battery hours on a 70 Wh laptop battery (computed: capacity ÷ platform power)**
 - 0.8 W (V1 Supersaver, reading): 87.5 h.
@@ -296,7 +302,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 | X9 (2 TB) | 8 | 45.0 mW | 11.5 mW |
 
 - *E3. Event-driven root director.* The Thread Director V2 thread (round 4, PROPOSED) puts the HWTD root at about 0.1–0.3 mW idle, or about 0.04 mW when it runs from the 32 kHz always-on clock between events and accepts a microsecond wake. This replaces the round 1 research estimate of 50–100 mW. V1 HWTD latency is unchanged: a leaf decision stays under 100 ns.
-- *E4. Static-screen ledger (new, round 4).* This adds up what the chip draws while a page sits still on screen, for example while reading. Every figure comes from a merged V2 round and is PROPOSED. (computed)
+- *E4. Static-screen ledger (new, round 4).* This shows what the chip draws while a page sits still on screen, for example while reading. Every figure comes from a merged V2 round and is PROPOSED. The bottom line is the families thread's single deep-idle figure (round 3h), which replaces the earlier block sum.
 
 | Block | Figure | Source |
 |---|---|---|
@@ -304,7 +310,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 | 2D Kanvas retained state | 0.26 mW | 2D Kanvas round 13 |
 | ZAM, whole pool | 2.2–45 mW by SKU and floor (table above) | ZAM rounds 2–4 |
 | HWTD root director | 0.04–0.3 mW | Thread Director round 4 |
-| **Chip side, static page** | **C3/C9 about 2.5–11 mW, U7 about 4.8–22 mW, X9 about 12–46 mW** | sum |
+| **Whole chip, deep idle at 40 °C** | **4.6 mW (Atom 500, Core i500) to 13.7 mW (X9); U7 8.6 mW** | families idle round 3h (PR 704), radios and security included |
 
   - What this says: with the picture still, the chip side draws milliwatts, against V1's 0.8 W Supersaver reading figure. Nearly all of the remaining platform power is panel light, radios and the sensors. Panel watts per SKU are the open input that decides the hours.
   - For activity, Francis's goal for the LPE cores is 0.15 W for browsing, video and meetings (LPE ledger, PR 399: fits, about 1.5–2 GHz estimated).

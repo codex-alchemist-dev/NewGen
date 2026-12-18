@@ -9,7 +9,8 @@ V1 lines this work is checked against are in [v1-framing.md](v1-framing.md). Hea
 | | V1 | V2 model |
 |---|---|---|
 | Resolvers | 7 | **7** (transmission folds into Material Fetch) |
-| Bands | 8 octaves | **8 octaves, 125 Hz–16 kHz** (ISO 266 centres) |
+| Material table | 64 entries | **128 entries** (86 library, 32 title-custom); size 8 KB as V1 states (Francis, Dec 18) |
+| Bands | 8 octaves | **16 half-octave bands, ~50 Hz–16 kHz**, for materials and the IR; records fold pairs to 8 octaves |
 | Diffraction | UTD, first order | **UTD to 3rd order** |
 | Ambisonics | HOA encode | **7th order (64 channels)** on every tier |
 | IR window | 2,048 taps (43 ms) | **8,192 taps (171 ms at 48 kHz)** |
@@ -36,7 +37,7 @@ Feature values are the same on every tier. How many paths a tier can trace per b
 
 V1 check: these are V1's seven, unchanged in role. Publishing them is what makes "open" concrete.
 
-**M2. Transmission inside Material Fetch.** Each material gains 8 per-band transmission values. Thin partitions carry a flag set at bake. The resolver count stays at seven. V1 had no transmission term; walls now pass sound the way real walls do.
+**M2. Transmission inside Material Fetch.** Each material holds 16 half-octave values each of absorption, transmission and scattering (scattering is now per band). Thin partitions carry a flag set at bake. The resolver count stays at seven. V1 had no transmission term; walls now pass sound the way real walls do.
 
 **M3. Higher-order diffraction.** UTD is chained to 3rd order around edges that the bake flagged. Edges are still "evaluated only where flagged" (V1).
 
@@ -79,9 +80,9 @@ The model emits a 40-byte horizon record per far zone per listener. Klangkerne p
 6. Tree build in the format SoRT walks.
 7. Foliage as volumes.
 
-Measured on one 2.1 GHz Xeon core (`../tools/bake_bench.py`): decimating 2.1 M → 8,400 triangles takes 5.1 s, and edge flagging takes 7.7 ms. Tree-build timings are SoRT's (`../sort/`).
+Measured on one 2.1 GHz Xeon core (`../sort/tools/bake/bench.py`, moved there by SoRT): decimating 2.1 M → 8,400 triangles takes 5.1 s, and edge flagging takes 7.7 ms. Tree-build timings are SoRT's (`../sort/`).
 
-**M16. `.ablx` V2.** The same file and the same role ("an acoustic BLAS the Traversal Engine walks directly"). It keeps every V1 field and adds transmission, zones, portals and a surface palette. That is ~33 B per proxy triangle against ~76 B implied by V1, so V1's 14–60 MB scenes shrink to 6.1–26 MB ([`../ablx-v2.md`](../ablx-v2.md)). The loader converts V1 files.
+**M16. `.ablx` V2.** The same file and the same role ("an acoustic BLAS the Traversal Engine walks directly"). It keeps every V1 field and adds transmission, zones, portals and a surface palette. The material index grows from 6 to 7 bits for the 128-entry table. That is ~33 B per proxy triangle against ~76 B implied by V1, so V1's 14–60 MB scenes shrink to 6.1–26 MB ([`../ablx-v2.md`](../ablx-v2.md)). The loader converts V1 files.
 
 **M17. `acx-ref`.** The model in executable form: an open-source, double-precision reference that produces the golden IRs for conformance (AcoustX CTS). It is deliberately slow and exact.
 

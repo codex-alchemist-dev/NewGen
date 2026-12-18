@@ -27,6 +27,7 @@
 | [heights.md](heights.md) | The big-idea round: H1–H10 |
 | [research.md](research.md) | Real precedent and sources |
 | [open-items.md](open-items.md) | Defaults taken, questions for Francis, and what moved to SoRT |
+| [round-2.md](round-2.md) | Round 2: HRTF accuracy + Turn-to-Look, fit accuracy, Fair Hearing proof, Sound Sight latency, capture size + privacy, CTS bake coverage |
 | [`../acoustx-v13/acx_v13.h`](../acoustx-v13/acx_v13.h) | Draft header (now free of hardware values) |
 
 ## What changed from the rejected pitch

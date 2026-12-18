@@ -3,13 +3,13 @@
 **Status: Proposed. Francis decides.** Every idea here is software: model, driver, tools or file formats. None of them needs new silicon. Each one runs on SoRT as it is, or on the developer's machine. Each item has: what it is, what it's based on, how it fits V1, what has to come true, and the API item it adds.
 
 ## H1. Fit-from-Sweep (X37): real rooms in, materials out
-The bake tool can learn a room's materials from a recording. The developer plays a sine sweep in the real space (or a set space), records about 12 impulse responses on a phone or measurement mic, and Sonoral fits per-band absorption, scattering and transmission for every surface. A differentiable mode of `acx-ref` makes this possible: the same model that renders the IR is run backwards to the materials that explain it. The fitted materials land in the 16 custom slots (X12).
+The bake tool can learn a room's materials from a recording. The developer plays a sine sweep in the real space (or a set space), records about 12 impulse responses on a phone or measurement mic, and Sonoral fits per-band absorption, scattering and transmission for every surface. A differentiable mode of `acx-ref` makes this possible: the same model that renders the IR is run backwards to the materials that explain it. The fitted materials land in the 32 custom slots (X12).
 - **Based on:** "Hearing Anything Anywhere" (Wang et al., Stanford + Sony AI, CVPR 2024), which fits per-surface reflection responses and source directivity from ~12 RIRs. Also Differentiable Acoustic Radiance Transfer (arXiv 2509.15946, 2025).
 - **V1 fit:** this extends the bake ("a bake-time cost"). Runtime is unchanged.
 - **Has to come true:** gradients through specular and diffraction paths have to be stable in double precision. The fit runs on the bake machine only, so cost is minutes, not milliseconds.
 
 ## H2. AcoustX Capture (X32): RenderDoc for sound
-One hotkey records every AcoustX call for N blocks into an `.acxcap` file: poses, sources, portal states and commits. Replay is bit-exact, because Tier-Invariant mode (M8) makes the trace deterministic. The viewer answers "why can I hear this": it shows every path to a chosen source with its order, material hits, diffraction edges and dB contribution, block by block.
+When the user or developer turns capture on (it is off by default; see round-2.md §5), one hotkey records every AcoustX call for N blocks into an `.acxcap` file: poses, sources, portal states and commits. Replay is bit-exact, because Tier-Invariant mode (M8) makes the trace deterministic. The viewer answers "why can I hear this": it shows every path to a chosen source with its order, material hits, diffraction edges and dB contribution, block by block.
 - **Size (computed):** at 64 moving sources × 12 B plus one 48 B pose per block, that's ~0.8 KB per block, or ~300 KB/s at 375 blocks/s. A 10,000-block capture (26.7 s) is ~8 MB. With all 1,024 sources moving it's ~12 KB per block (~4.6 MB/s).
 - **Based on:** RenderDoc (MIT licence) and PIX frame capture for graphics.
 - **V1 fit:** a loader layer, so it's absent unless turned on. That keeps "absence of a caller is the power switch".
@@ -55,7 +55,7 @@ In the editor, only the zones a designer touched are re-baked. The bake tool sho
 - **Based on:** incremental lightmap baking in game editors.
 
 ## H8. Material Autofill
-An open classifier maps an engine's existing render materials (names, PBR textures) to the 48 presets, with a confidence score per surface. Low-confidence surfaces get flagged for the sound designer. H1 can then refine the presets that matter.
+An open classifier maps an engine's existing render materials (names, PBR textures) to the 86 library materials, with a confidence score per surface. Low-confidence surfaces get flagged for the sound designer. H1 can then refine the presets that matter.
 - **V1 fit:** feeds V1's "material assignment" bake step.
 
 ## H9. Sonoral Scenes

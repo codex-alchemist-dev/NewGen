@@ -12,7 +12,7 @@ V1 purpose kept: "AcoustX defines what acoustic propagation hardware must do —
 |---|---|---|
 | compat.h power vs software baseline | −94% ("a twentieth of the power") | **−99.7%** on Sonoral V2 (5.4 mW vs 1,840 mW) |
 | listener.h premium over compat | +9% | **about +4%** on Sonoral V2 |
-| Material slots | ".ablx 48-preset library" | **48 presets + 16 title slots = 64**, the V1 LUT's 64 entries |
+| Material slots | ".ablx 48-preset library" | **48 presets + 16 title slots = 64**, the V1 LUT's 64 entries *(Superseded Dec 18: Francis chose the 8 KB LUT as V1 states; 128 entries × 16 half-octave bands, see [sort/round-10-lut.md](sort/round-10-lut.md).)* |
 | Codec bridge | Atmos / DTS:X | **Atmos / DTS:X / MPEG-H 3D Audio** |
 | Determinism | "A title tuned against one tier behaves identically on every other." | **Bit-exact IRs on every tier** in Tier-Invariant mode |
 | Conformance | not stated | **AcoustX CTS 1.3**: 7 test families, a 10-million-block soak with zero misses |

@@ -112,7 +112,7 @@ Room data has five sources (round 15 §2): the title's .ablx scene, V1's FEM bak
 ### 4f. Determinism (AcoustX Tier-Invariant mode)
 - K15 runs in fixed point. The ratio is 1 − Δdelay/(64×128), an exact shift, with a Q32.32 phase at ≈−184 dB.
 - The frequency-domain sum runs in source-ID order on one core: ≈+0.01 mW, no block latency.
-- IR swaps follow Sonoral's Deterministic Race: K is read from the scene record. Sonoral's figures for Atom (its lowest tier) with T7+T8: K = 1 up to ≈197k paths and K = 2 up to the 303k maximum. **Pending Sonoral's own Atom memory re-audit** (Atom has no ZAM); Klangkerne's swap rule does not depend on memory type. On an overrun the previous IR is kept and the event is logged to the CTS. Crossfades use Q1.15.
+- IR swaps follow Sonoral's Deterministic Race: K is read from the scene record. Sonoral's figures for Atom (its lowest tier) with T7+T8: K = 1 up to ≈197k paths and K = 2 up to the 303k maximum. **Pending the SoRT thread's Atom memory re-audit** (SoRT owns these hardware figures) (Atom has no ZAM); Klangkerne's swap rule does not depend on memory type. On an overrun the previous IR is kept and the event is logged to the CTS. Crossfades use Q1.15.
 - The determinism point is the mix output, before Hallraum, K18 and H1–H5 (rounds 8, 10).
 
 ---

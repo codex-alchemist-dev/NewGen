@@ -4,6 +4,8 @@ Status: **every item here is Proposed.** Nothing is kept until Francis decides. 
 
 Scope: the Intel/Eventide hub and the six families (Atom 500, Atom Ultra 500, Core 500, Core i500, Core Ultra 500, Core Xeon 500). The SKU tree waits until every tile is locked (Francis). The V1 family names are kept for now; the naming question is with Francis.
 
+**Final V2 report (slide deck):** https://claude.ai/artifact/CgdL9K7ek6BoUqjPvktBZf. It has 15 slides covering idle, battery life itemised, the families, the defaults and Francis's two levers.
+
 ## 1. Headline figures (V1 against V2 proposed)
 
 | Spec | V1 | V2 proposed | File |

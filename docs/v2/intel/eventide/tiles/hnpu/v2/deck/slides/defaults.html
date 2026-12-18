@@ -1,0 +1,17 @@
+<section id="defaults" class="dark">
+<p class="eyebrow r1">Defaults set where V1 contradicts itself (proposed)</p>
+<h2 class="r2" style="width:1600px;">Nine V1 conflicts, each with the default this V2 runs on</h2>
+<table class="r3" style="margin-top:36px;">
+<tr><th style="width:640px;">Conflict</th><th>Default</th></tr>
+<tr><td>XeSS model 32–48 MB vs 32 MB SRAM</td><td>Up to 32 MB INT2 resident; larger streams from Kache</td></tr>
+<tr><td>7B–13B “with full context” on silicon</td><td>Run from on-package ZAM; hot layers and KV in tile SRAM</td></tr>
+<tr><td>INT2 “4× INT4” vs 256 / 180</td><td>Table wins: 1.42×</td></tr>
+<tr><td>FP16 64 vs 48 TOPS</td><td>48</td></tr>
+<tr><td>“HNPU XMX5 units”</td><td>XMX5 is Elementalist’s; the HNPU has matrix cores</td></tr>
+<tr><td>Lunar Lake “120 TOPS”</td><td>NPU 4 = 48 TOPS, so 5.3×</td></tr>
+<tr><td>~6–12 W vs ~6–8 W sustained</td><td>6–8 W sustained, 12–14 W turbo</td></tr>
+<tr><td>SKU pages “XeSS 3” vs XeSS 5.0</td><td>XeSS 5.0: upscaler on HNPU, frame gen on XMX5</td></tr>
+<tr><td>Level 3 “OS scheduling” vs HWTD offload</td><td>HWTD routes all levels; OS intent via AFFINITY</td></tr>
+</table>
+<aside>Last two are new in this pass. Full quotes in 01-V1-FRAMING.md §1.8.</aside>
+</section>

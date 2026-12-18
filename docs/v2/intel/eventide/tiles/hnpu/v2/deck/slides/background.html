@@ -1,0 +1,12 @@
+<section id="background" class="dark">
+<p class="eyebrow r1">E1–E3 · Background AI</p>
+<h2 class="r2" style="width:1600px;">Background jobs finish before you notice they started</h2>
+<div class="row r3" style="margin-top:72px;gap:40px;">
+<div class="card" style="flex:1;"><p class="tag">Transcription</p><p class="mid blue">&lt;10 s</p><p class="body-d">for an hour of audio, Whisper large-v3-turbo class at batch (~23 ms per 30 s chunk at INT8). Live captions stay on the LPNPU.</p></div>
+<div class="card" style="flex:1;"><p class="tag">Instant Image</p><p class="mid blue">~0.06 s</p><p class="body-d">per 512² one-step image (SDXL-Turbo class) at FP8; ~0.7 s for 1024² in four steps.</p></div>
+<div class="card" style="flex:1;"><p class="tag">Direct Dispatch</p><p class="mid blue">µs</p><p class="body-d">job launch through user-mode queues in shared memory, the HNPU path for the hub’s “without driver round-trip”.</p></div>
+</div>
+<p class="why r4" style="margin-top:56px;width:1600px;">Today: AMD’s 50-TOPS NPU runs Whisper small at RTF 1.2 on a 30 s clip. A 256-TOPS tile with weight streaming runs the large model ~1,300× faster than real time (model).</p>
+<p class="foot">Model figures use public parameter and op counts at 50–70% utilisation; “under 10 s” keeps ~3× margin over the modelled ~3 s.</p>
+<aside>V1: “Background Diffusion &amp; Generative AI” and “Real-Time Transcription &amp; Translation”. The p-bit sampler (A9, from Elementalist V2) serves diffusion and energy-based models here.</aside>
+</section>

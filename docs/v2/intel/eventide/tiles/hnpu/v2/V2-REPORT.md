@@ -4,11 +4,11 @@ Status: Dec 18 2026. **Every V2 item is PROPOSED.** Nothing is kept or locked un
 
 Files: `01-V1-FRAMING.md` (V1 verbatim) · `02-RESEARCH.md` (precedent, sources) · `03-TECHNOLOGIES.md` (roster) · `tools/hnpu_v2_model.py` + `tools/model_out.json` (every figure) · deck source `deck/`.
 
-## 1. What the HNPU is (V1, kept word for word)
+## 1. What V1 says the HNPU does
 
-**"256 TOPS. On the World's Most Advanced Node."** "The HNPU is the primary AI compute engine for on-device LLM inference, Copilot+ compliance, real-time upscaling, and heavy background AI workloads."
+V1: "The HNPU is the primary AI compute engine for on-device LLM inference, Copilot+ compliance, real-time upscaling, and heavy background AI workloads." Headlines and taglines for V2 are Francis's to set; this report proposes none.
 
-V2 keeps that identity and all four jobs. It adds the detail V1 left out: how the cores are organised, where the weights come from, how one weight read turns into many tokens, how the gaming passes meet their deadlines, and how small the tile can go on Core 500.
+This V2 covers all four jobs. It adds the detail V1 left out: how the cores are organised, where the weights come from, how one weight read turns into many tokens, how the gaming passes meet their deadlines, and how small the tile can go on Core 500.
 
 ## 2. V2 in one paragraph
 
@@ -18,7 +18,6 @@ The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clo
 
 | Item | V1 | V2 (proposed) |
 |---|---|---|
-| Identity | "256 TOPS. On the World's Most Advanced Node." | Same |
 | Node, area | Intel 04A | 04A; 7.1 mm² (X9 floorplan model). Core 500: ~1.7 mm² |
 | Cores | "distributed tile-array", "independent compute island" | 32 matrix cores × 8 TOPS INT2; Core 500: 4 cores |
 | Partitions | — | Core Partitions + Frame Lane (hard real-time) |
@@ -46,7 +45,7 @@ The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clo
 | Add Block Decode and Agent Batching (new) | Research shows the HNPU's limit is the weight read (§2.2). Speculation was the only lever before; diffusion LLMs and multi-agent use are two more |
 | Add MXFP4/6 and ternary (new) | Real open models ship in MXFP4 (gpt-oss) and ternary (BitNet). Fewer bytes per weight is the cheapest speed-up |
 | Add Compute-in-Scratchpad (new) | Resident models (XeSS, edge regen, Copilot+) never need their weights moved |
-| Headline honesty (changed from earlier work) | Published τ gives 665–745; "up to 1,000" rests on a fitted tree ratio and greedy decoding. Both are stated; 780-class figures stop being "retired" |
+| 8B figure carried as a range (changed from earlier work) | Published τ gives 665–745; "up to 1,000" rests on a fitted tree ratio and greedy decoding. Both are stated; 780-class figures stop being "retired" |
 | Moonshot Model Stack (new) | The Taalas lesson: put the weights next to the MACs. ~5,000 tok/s 8B inside V1 turbo, still any model |
 
 ## 5. V1 conflicts and the defaults taken (proposed)
@@ -65,7 +64,7 @@ The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clo
 
 ## 6. What has to come true
 
-1. τ at a 30-token tree ≥ 4.4 at W4A8 on Llama 3.1 8B (for "up to 1,000"). Not measured; fitted from EAGLE-2 70B data. Below that, the figure is the published-τ 665–745.
+1. τ at a 30-token tree ≥ 4.4 at W4A8 on Llama 3.1 8B (for the "up to 1,000" figure). Not measured; fitted from EAGLE-2 70B data. Below that, the figure is the published-τ 665–745.
 2. ZAM Direct reaches 1 TB/s per HNPU (ZAM thread confirmed it fits its QoS class).
 3. Matched draft heads are trained per shipped model.
 4. XeSS 5.0's cost is near the assumed 4 kMAC per input pixel (XeSS op counts are not public). At 4× that, it is still ~0.8 ms, inside V1's window.
@@ -75,7 +74,7 @@ The V2 HNPU is 32 identical 04A matrix cores that HWTD wakes, partitions and clo
 
 ## 7. Questions for Francis (none blocks work; defaults are in place)
 
-1. 8B headline: "up to ~1,000 tok/s" (fitted tree, greedy) or the published-τ "~700 tok/s"?
+1. 8B figure: the fitted "up to ~1,000 tok/s" (greedy) or the published-τ "~700 tok/s"?
 2. Core 500 HNPU = 4 cores, 8 MB, ~1.7 mm², ~0.4–1.2 W. And Copilot+ on Core 500: does HNPU + LPNPU together count?
 3. XeSS 5.0 split: upscaler on the HNPU (V1), frame generation on XMX5 (Elementalist V2). Fix the SKU pages' "XeSS 3"?
 4. Model Stack moonshot: may one ZAM-class stack sit on the HNPU, inside ZAM's one pool?

@@ -7,6 +7,6 @@ The HNPU's own V2, done as a single-tile thread after Francis rejected the combi
 3. `02-RESEARCH.md` — real precedent and sources.
 4. `03-TECHNOLOGIES.md` — the full roster (A array, B memory, C LLM, D gaming, E background, F rules, G moonshots).
 5. `tools/hnpu_v2_model.py` — every figure (`python3 hnpu_v2_model.py`); output in `tools/model_out.json`.
-6. `deck/` — slide-deck source.
+6. `deck/` — slide-deck source; deck: https://claude.ai/artifact/Nfymn2eN9R1TzWziPf9Y7F
 
 Every V2 item is PROPOSED. The files one level up (`../README.md`, `../ROUND*.md`, `../REPORT.md`) are the earlier combined-thread work, kept as material only.

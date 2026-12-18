@@ -1,0 +1,24 @@
+<section id="gaming" class="light">
+<p class="eyebrow r1">D1–D3 · Band-Raced Upscaling, Edge Regen Lane, resident XeSS</p>
+<h2 class="r2" style="width:1600px;">The HNPU upscales each band as the GPU finishes it, then repaints the warped edge just before scan-out</h2>
+<div class="r3" style="position:relative;width:1664px;height:330px;margin-top:32px;">
+<p class="lbl" style="position:absolute;left:0;top:16px;width:220px;">GPU render</p>
+<p class="lbl" style="position:absolute;left:0;top:96px;width:220px;">HNPU · XeSS</p>
+<p class="lbl" style="position:absolute;left:0;top:176px;width:220px;">HNPU · Frame Lane</p>
+<p class="lbl" style="position:absolute;left:0;top:256px;width:220px;">Display</p>
+<div style="position:absolute;left:240px;top:6px;width:1080px;height:56px;display:flex;gap:6px;">
+<div style="flex:1;background:#7F93B0;border-radius:6px;"></div><div style="flex:1;background:#7F93B0;border-radius:6px;"></div><div style="flex:1;background:#7F93B0;border-radius:6px;"></div><div style="flex:1;background:#7F93B0;border-radius:6px;"></div><div style="flex:1;background:#7F93B0;border-radius:6px;"></div><div style="flex:1;background:#7F93B0;border-radius:6px;"></div><div style="flex:1;background:#7F93B0;border-radius:6px;"></div><div style="flex:1;background:#7F93B0;border-radius:6px;"></div></div>
+<div style="position:absolute;left:375px;top:86px;width:1080px;height:56px;display:flex;gap:6px;">
+<div style="flex:1;display:flex;justify-content:flex-start;"><div style="width:30px;background:#1F6FC0;border-radius:6px;"></div></div><div style="flex:1;display:flex;"><div style="width:30px;background:#1F6FC0;border-radius:6px;"></div></div><div style="flex:1;display:flex;"><div style="width:30px;background:#1F6FC0;border-radius:6px;"></div></div><div style="flex:1;display:flex;"><div style="width:30px;background:#1F6FC0;border-radius:6px;"></div></div><div style="flex:1;display:flex;"><div style="width:30px;background:#1F6FC0;border-radius:6px;"></div></div><div style="flex:1;display:flex;"><div style="width:30px;background:#1F6FC0;border-radius:6px;"></div></div><div style="flex:1;display:flex;"><div style="width:30px;background:#1F6FC0;border-radius:6px;"></div></div><div style="flex:1;display:flex;"><div style="width:30px;background:#1F6FC0;border-radius:6px;"></div></div></div>
+<div style="position:absolute;left:1440px;top:166px;width:60px;height:56px;background:#F2A93B;border-radius:6px;"></div>
+<div style="position:absolute;left:1530px;top:246px;width:134px;height:56px;background:#14213D;border-radius:6px;"></div>
+<p class="lbl" style="position:absolute;left:1080px;top:182px;width:340px;text-align:right;">input read → edge regen</p>
+<p class="lbl" style="position:absolute;left:1180px;top:262px;width:330px;text-align:right;">scan-out</p>
+</div>
+<div class="row r4" style="margin-top:24px;gap:28px;">
+<div class="card" style="flex:1;"><p class="mid deep">~0.2 ms</p><p class="body-l">1080p → 4K on the full HNPU; ~0.01 ms after the last band. V1 window: “~0.5–1.2 ms”.</p></div>
+<div class="card" style="flex:1;"><p class="mid" style="color:#9A5B00;">~0.08 ms</p><p class="body-l">XeLL Pro+ edge regen of a 5% border on a 4-core Frame Lane, straight to the late-warp engine.</p></div>
+<div class="card" style="flex:1;"><p class="mid deep">0 bytes</p><p class="body-l">of XeSS weight traffic per frame: the model lives in the scratchpad.</p></div>
+</div>
+<aside>Schematic timeline, not to scale. XeSS op count is not public: assumed 4 kMAC per input pixel; at 4× that it is still ~0.8 ms. Split (proposed): upscaler on the HNPU (V1), frame generation on XMX5 (Elementalist V2).</aside>
+</section>

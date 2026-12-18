@@ -1,0 +1,17 @@
+<section id="core500" class="light" style="padding:128px 128px 160px;">
+<p class="eyebrow r1">A11 · Sizing V1’s “HNPU present in a low-power configuration”</p>
+<h2 class="r2" style="width:1600px;">Core 500 gets the same core, four of them: about 1.7 mm² and 0.4–1.2 W</h2>
+<div class="col r3" style="margin-top:36px;gap:12px;">
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:300px;">C3 · 16 TOPS</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:56px;background:#9A5B00;"></div></div><p class="lbl">0.44 W · ~330 tok/s 8B</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:300px;">C5 · 24 TOPS</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:84px;background:#9A5B00;"></div></div><p class="lbl">0.66 W · ~485 tok/s</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:300px;">C7 · 32 TOPS</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:113px;background:#9A5B00;"></div></div><p class="lbl">0.88 W · ~635 tok/s</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:300px;">C9 · 36 TOPS</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:127px;background:#9A5B00;"></div></div><p class="lbl">1.21 W · ~640 tok/s</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:300px;">X9 · 256 TOPS</p><div class="bartrack" style="width:900px;"><div class="bar g" style="width:900px;background:#1F6FC0;"></div></div><p class="lbl">7 W · full 32-core tile</p></div>
+</div>
+<div class="row r4" style="margin-top:28px;gap:28px;">
+<div class="card" style="flex:1;"><h3>4 cores + 8 MB scratchpad</h3><p class="body-l">Same 04A core and software. V1’s 16–36 TOPS is 4 cores across the clock rungs.</p></div>
+<div class="card" style="flex:1;"><h3>Open: Copilot+</h3><p class="body-l">On its own it is under 40 TOPS. Does HNPU + LPNPU together count on Core 500? (Francis)</p></div>
+</div>
+<p class="foot">HNPU hosts (V1 SKU pages): Core 500, Core Ultra 500, Core Xeon 500, all with ZAM and Kache Kore. Atom, Atom Ultra and Core i500 have no HNPU.</p>
+<aside>8B tok/s: W4A8, 4-token tree, 1 TB/s port; the small array is compute-bound, so a small tree is best. Area: 4 × 0.097 mm² cores + 8 MB SRAM (~1.0 mm²) + 0.3 mm² fixed.</aside>
+</section>

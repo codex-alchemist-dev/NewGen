@@ -3,7 +3,7 @@
 Status: per-tile HNPU V2 thread, Dec 18 2026. This file only quotes V1. Nothing here is new.
 Sources: `Intel/Eventide/Tile/HNPU/index.html` (HNPU page), `Intel/Eventide/index.html` (hub), `Intel/Eventide/GPU/Druid/index.html`, `Intel/Eventide/Tile/LPNPU/index.html`, the SKU pages (`Intel/Eventide/SKU/*`).
 
-## 1.1 HNPU page: identity and hero (the words that must survive into V2)
+## 1.1 HNPU page: identity and hero
 
 - Eyebrow: "AI Compute · HNPU · Intel 04A"
 - Hero: **"256 TOPS. On the World's Most Advanced Node."**
@@ -70,7 +70,7 @@ Druid page: "The HNPU handles batch-mode and dedicated NPU inference: large mode
 
 SKU pages (e.g. X9-599HKX, U3-533U): "AI — HNPU: HNPU is the primary high-throughput AI inference tile, fabricated on Intel's leading-edge 04A node, separate from both CPU and GPU tiles."; "Scheduled by Thread Director alongside LPNPU and GPU XMX5 engines"; per-SKU HNPU TOPS (e.g. X9 "256 TOPS", U3-533U "65 TOPS"); "Intel® XeSS Support: Yes — XeSS 3 (XMX5-accelerated)"; "AMX-INT8 / AMX-BF16 matrix acceleration on UHP/DP cores, complementing HNPU and XMX5"; "Sustained Max Turbo across all active tiles — Compute, GPU and HNPU boosted, thermally gated by Thread Director."
 
-## 1.7 What V1 says the HNPU IS (the point V2 must not change)
+## 1.7 What V1 says the HNPU is for
 
 1. Eventide's **primary** AI engine on the most advanced node (04A), separate from CPU and GPU tiles.
 2. Four jobs: on-device LLMs, Copilot+, real-time upscaling (XeSS 5.0 plus the XeLL Pro+ edge pass), heavy background AI (diffusion, interpolation, style transfer, transcription and translation).

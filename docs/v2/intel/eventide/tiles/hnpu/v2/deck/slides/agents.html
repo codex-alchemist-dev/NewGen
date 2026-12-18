@@ -1,0 +1,19 @@
+<section id="agents" class="dark">
+<p class="eyebrow r1">C2–C3 · Block Decode and Agent Batching</p>
+<h2 class="r2" style="width:1600px;">Two more ways to fill each weight read: diffusion LLMs, and many agents sharing one pass</h2>
+<div class="row r3" style="margin-top:48px;gap:64px;align-items:flex-start;">
+<div class="col" style="width:1000px;gap:20px;">
+<p style="font-weight:600;">Agent Batching · 8B W4A8, 4k context each, aggregate tok/s</p>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:180px;">1 agent</p><div class="bartrack" style="width:640px;"><div class="bar g" style="width:40px;background:#3AA0FF;"></div></div><p class="lbl">221</p></div>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:180px;">4 agents</p><div class="bartrack" style="width:640px;"><div class="bar g" style="width:144px;background:#3AA0FF;"></div></div><p class="lbl">~800</p></div>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:180px;">8 agents</p><div class="bartrack" style="width:640px;"><div class="bar g" style="width:259px;background:#3AA0FF;"></div></div><p class="lbl">~1,450</p></div>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:180px;">16 agents</p><div class="bartrack" style="width:640px;"><div class="bar g" style="width:429px;background:#3AA0FF;"></div></div><p class="lbl">~2,400</p></div>
+<div class="row" style="align-items:center;gap:20px;"><p class="lbl" style="width:180px;">32 agents</p><div class="bartrack" style="width:640px;"><div class="bar g" style="width:640px;background:#3AA0FF;"></div></div><p class="lbl">~3,570</p></div>
+<p class="why">Each agent’s own KV (0.14 GB) is read every pass, so the curve bends.</p>
+</div>
+<div class="col" style="width:600px;gap:24px;">
+<div class="card"><p class="tag">Block Decode</p><h3>Diffusion LLMs, natively</h3><p class="why">Refines a 32-token block in parallel per pass. ~1,000 tok/s for an 8B diffusion LLM at ~4 tokens per step: the same read-bound class as speculation, for a new kind of model.</p></div>
+<div class="card"><p class="tag">Based on</p><p class="why">Mercury 2, 1,009 tok/s (Feb 2026); V1 lists “local AI agents” at Level 2.</p></div>
+</div></div>
+<aside>No speculation in the batching figures; adding it raises each, until the tile hits its ~45-positions-per-read compute balance.</aside>
+</section>

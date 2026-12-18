@@ -1,0 +1,16 @@
+<section id="decisions" class="light">
+<p class="eyebrow r1">Decisions taken in this pass (proposed) and why</p>
+<h2 class="r2" style="width:1600px;">Eight calls, each tied to the read-bound limit or a V1 promise with no mechanism</h2>
+<table class="r3" style="margin-top:40px;">
+<tr><th style="width:560px;">Decision</th><th>Why</th></tr>
+<tr><td>Core 500 = 4 cores + 8 MB, ~1.7 mm²</td><td>V1 range 16–36 TOPS is exactly 4 cores across the clock rungs; same software</td></tr>
+<tr><td>Core Partitions + Frame Lane</td><td>Edge regen has a per-frame deadline a shared queue cannot promise</td></tr>
+<tr><td>Band-Raced Upscaling, Edge Regen Lane</td><td>Gives “zero render latency overhead” a mechanism; pairs with GPU band-raced rendering</td></tr>
+<tr><td>Block Decode, Agent Batching</td><td>Two more ways to fill a weight read besides speculation</td></tr>
+<tr><td>MXFP4/6 and ternary modes (7 → 9 modes)</td><td>Open models ship in them; fewest bytes per weight</td></tr>
+<tr><td>8 MB Compute-in-Scratchpad</td><td>Resident models (XeSS, edge regen, Copilot+) never move weights</td></tr>
+<tr><td>8B figure carried as a range: 665–745 published, up to ~1,000 fitted</td><td>The 1,000 rests on a fitted tree ratio and greedy decoding</td></tr>
+<tr><td>Model Stack as the moonshot</td><td>Weights beside the MACs is the only lever past the port</td></tr>
+</table>
+<aside>Carried from earlier work after re-checking: 32 × 8 TOPS cores, ZAM Direct 1 TB/s, FP4 paged KV, Kache pin, 2:4, Vmin ladder, LPNPU drafting, Druid borrow.</aside>
+</section>

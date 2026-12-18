@@ -16,7 +16,7 @@ Quoted from V1. Sources and full quotes: `V1-AUDIT.md`. "Carried" means V2 keeps
 | V1 technology | V1 wording | V2 status |
 |---|---|---|
 | Process node | "I/O Controller · Intel 14A-E"; "3rd-gen RibbonFET with Backside Power Delivery"; "Wider design rules for higher yield; SRAMs optimized for density"; "Most cost-efficient node on package" | Carried (14A-E locked) |
-| Interconnect | FOveros 2.0, "FiberOptic-VEROS Photonic Interconnect", "Co-developed with Lightmatter USA", "on-package optical mesh", "Up to 448 Tbps", "~0.08 pJ/bit", "copper used for low-latency control paths" | Carried. Modulation "PAM-8 … 1310nm" superseded by 16-QAM primary with PAM-8 fallback (Francis, Dec 16) |
+| Interconnect | FOveros 2.0, "FiberOptic-VEROS Photonic Interconnect", "Co-developed with Lightmatter USA", "on-package optical mesh", "Up to 448 Tbps", "~0.08 pJ/bit", "copper used for low-latency control paths" | Carried. Francis's 16-QAM primary pick clashes with V1's PAM-8; listed in QUESTIONS-FOR-FRANCIS C2 |
 | Core architectures the tile serves | Solar Eclipse (UHP), Sunset Cove (DP), Venusmont (SPE), Lunar Eclipse (UHE), Darkmont (LPE), steered by the Hardware Thread Director at "sub-100ns latency"; per family as on the family pages (i500: "Solar Eclipse (UHP) + Sunset Cove (DP) only") | Carried |
 | GPUs on the I/O path | Arc Elementalist E1080 (up to ×4, "PCIe presentation single device"), Arc Druid; eGPU "Thunderbolt eGPU enclosure" | Carried |
 | Hardware Thread Director | "a smart mux/demux layer between cache, cores, GPU command queues, and I/O. It receives telemetry from every tile" | Carried |
@@ -27,10 +27,10 @@ Quoted from V1. Sources and full quotes: `V1-AUDIT.md`. "Carried" means V2 keeps
 | iDP reservation | "reserves a portion of its PCIe 6.0 fabric for the iDP display protocol — a private, low-latency tunnel"; "iDP over TB6 tunnel"; Display: "unified display fabric via PCIe 6.0 ×16×3" | Carried (the path is open question A1) |
 | NVMe 3.0 | "~24 GB/s sequential", "PCIe 6.0 ×4", "2", "M.2 2280 / U.2 Form-Factor", "hot-swap NVMe slots" | Carried |
 | USB4 Gen 5 | "80 Gbps", "×2 physical lanes", "2 (shared with TB6)", "USB 3.2 Gen 2x2 / Alt Mode" | Carried |
-| Ethernet | "Intel 2.5GbE · 2.5 Gbps · ×1 lane (PCIe Gen 3) · 1 · Ethernet 802.3bz"; "Intel 2.5GbE on-package" | **Superseded by 10GbE** (14A-E standards baseline S4, approved by Francis Dec 16) |
+| Ethernet | "Intel 2.5GbE · 2.5 Gbps · ×1 lane (PCIe Gen 3) · 1 · Ethernet 802.3bz"; "Intel 2.5GbE on-package" | V1 text restored; Francis's 10GbE pick (S4) clashes, listed in QUESTIONS-FOR-FRANCIS C1 |
 | DisplayPort | "DP 2.1 UHBR20 · 80 Gbps aggregated · 2 (simultaneous)"; "16K@60Hz or 12K@120Hz over a single cable"; Display: "DP 2.1b UHBR20 and HDMI 2.2 serve as fallback bridges" | Carried |
 | Intel Need Technologies | five tiers: "Display Tunnels (iDP / DP 2.1)" <100 μs; "Audio Streams (Klangkerne Protocol)" zero-dropout; "Storage (NVMe / PCIe SSDs)"; "PCIe Peripherals (GPUs, Accelerators)"; "USB Bulk Transfer (Mass Storage, Hubs)"; "The TB6 controller carries Intel Need Technologies" | Carried |
-| PSM thermal I/O throttling | "dynamically throttling lower-priority I/O when the system approaches thermal limits" | Carried as V1 wrote it (the Dec 17 "PSM requests, HWTD decides" ruling is a question for Francis, not a V1 fact) |
+| PSM thermal I/O throttling | "dynamically throttling lower-priority I/O when the system approaches thermal limits" | Carried as V1 wrote it; clash with the HWTD rule listed in QUESTIONS-FOR-FRANCIS C3 |
 | Klangkerne QoS | "Klangkerne QoS keeps audio latency locked at <1 ms" | Carried |
 | VT-d / IOMMU | "isolates each TB6 port and PCIe device to a separate IOMMU domain"; "Per-Port Isolation" | Carried |
 | TB6 DMA Security | "Intel DMA Security Certification", "whitelist validation and rate-limiting on each TB6 port" | Carried |
@@ -40,9 +40,41 @@ Quoted from V1. Sources and full quotes: `V1-AUDIT.md`. "Carried" means V2 keeps
 | VMD (SKU pages) | "Hardware-level NVMe RAID and hot-plug management via the I/O tile." | Carried (SKU-sourced) |
 | UFS 5.0 (SKU pages) | "~7 GB/s sustained · phone tiers use on-board UFS, not an NVMe slot" | Carried (SKU-sourced; no V1 page names the host tile) |
 | DirectStorage 2.0 | "NVMe storage streams game assets at PCIe 6.0 speeds into DDR6 staging memory"; "zero CPU staging overhead and zero driver-managed buffer copies"; "~32 GB/s" | Carried, per family memory (i500 has no ZAM stage; Core 500 has no DDR6 stage) |
-| Dock | "Specialized cooling + power-delivery dock", "liquid-assisted cooling", up to 2,000W | Carried. V1 gives it no data role; it is not the rejected "Light Dock" |
+| Dock | "Specialized cooling + power-delivery dock", "liquid-assisted cooling", up to 2,000W | Carried under V1's own name; the rejected "Light Dock" is not this dock |
 | Sony camera tethering | IPU "enumerates as a USB 3.2 Gen 2x2 device (20 Gbps) over Thunderbolt 5 alt-mode"; "Single USIC" | Carried (TB5 vs TB6 naming is question A6) |
 | Tile power-cut | "FOveros 2.0 cuts power to entire tiles (dark fiber-optic interconnects leak nothing)"; PSM "all-tile sleep/wake sequencing" | Carried |
+
+## V1 restored (Dec 18, coordinator-approved)
+
+Where the rejected V2 items above differ from V1, **V1 stands**. The list follows `V1-AUDIT.md` §5. Each line states V1's position, which every later V2 round starts from.
+
+1. **The dock is V1's cooling + power-delivery dock:** "Specialized cooling + power-delivery dock", "DOCK PROVIDES POWER + LIQUID-ASSISTED COOLING", "up to 2,000W on the top Core™ Xeon® 9" (SKU pages: "Unleashed dock (liquid-assisted) or OEM cooler"). The rejected "Light Dock" is not that dock and does not reuse its name.
+2. **Storage is NVMe 3.0:** "NVMe 3.0 · ~24 GB/s sequential · PCIe 6.0 ×4 · 2 · M.2 2280 / U.2 Form-Factor".
+3. **The PSM throttles I/O:** "The Eventide PSM … tile works hand-in-hand with Need Technologies to monitor CPU demand and thermal state, dynamically throttling lower-priority I/O when the system approaches thermal limits." (How this sits with the HWTD rule is in QUESTIONS-FOR-FRANCIS §C.)
+4. **Need Technologies Tier 1 is display only:** "Display Tunnels (iDP / DP 2.1) · Frame-locked and preemptive. Any display refresh cycle gets guaranteed latency <100 μs." The five tiers stand as V1 wrote them, with no input added.
+5. **The TB6 controller carries Need Technologies:** "The TB6 controller carries Intel Need Technologies" (hub), a framework "built into the I/O Controller tile" (tile page).
+6. **DirectStorage 2.0 is V1's:** "NVMe storage streams game assets at PCIe 6.0 speeds into DDR6 staging memory"; "zero CPU staging overhead and zero driver-managed buffer copies"; HWTD "coordinates the pre-fetch engine". It follows each family's memory as the family pages state it: i500 "no Z-Angle Memory"; Core 500 ZAM only; Atom "LPDDR6X primary memory — no ZAM, no DDR6".
+7. **The DirectStorage NVMe figure is "~32 GB/s"** (ZAM page). The tile figure is "~24 GB/s"; both are V1 and stand as written.
+8. **DMA monitoring and telemetry are V1's:** the PSM "monitors for DMA abuse (excessive memory access, latency anomalies) and can hot-disable a port or enforce stricter rate-limits in real-time"; the Thread Director "receives telemetry from every tile".
+9. **Tile power-cut is V1's:** "FOveros 2.0 cuts power to entire tiles (dark fiber-optic interconnects leak nothing)"; PSM "all-tile sleep/wake sequencing".
+10. **FOveros 2.0 is on-package:** "on-package optical mesh", "~0.08 pJ/bit", "Every tile-to-tile data path inside Eventide runs on silicon photonic waveguides".
+11. **The external GPU is V1's:** "160 Gbps TB6 bandwidth delivers 80+ Gbps sustained to a Thunderbolt eGPU enclosure"; on package, "up to ×4" Arc E1080 tiles with "PCIe presentation single device".
+12. **TB6 DMA Security:** "All Thunderbolt 6 devices must pass Intel DMA Security Certification. The I/O tile controller enforces whitelist validation and rate-limiting on each TB6 port."
+13. **vPro AMT:** "out-of-band threat detection, remote diagnostics, and secure port management even when the main OS is offline".
+14. **CSME firmware signing:** "All tile firmware (compute, I/O, memory controllers) is cryptographically signed and verified by CSME before execution."
+15. **The iDP reservation:** "reserves a portion of its PCIe 6.0 fabric for the iDP display protocol — a private, low-latency tunnel"; Display: "unified display fabric via PCIe 6.0 ×16×3".
+16. **Display fallbacks:** "DP 2.1b UHBR20 and HDMI 2.2 serve as fallback bridges"; "HDMI Forum certification".
+17. **PCIe 6.0 roles:** "NVMe SSDs and memory-attached devices"; "external accelerators, media interfaces"; "×4 (NVMe) / variable"; "A separate lane pool from the TB6 controller".
+18. **Form factors:** "M.2 2280 / U.2 Form-Factor"; "hot-swap NVMe slots".
+19. **Backward compatibility:** "Thunderbolt 3, 4, 5, and USB4 v1.0" (tile page) and "TB4, TB5, USB4, USB-C" (hub). Both are V1 text.
+20. **Klangkerne naming:** "Audio Streams (Klangkerne Protocol)"; "Klangkerne QoS keeps audio latency locked at <1 ms".
+21. **Display use case:** "true 16K@60Hz or 12K@120Hz over a single cable"; "DP 2.1 UHBR20 · 80 Gbps aggregated · 2 (simultaneous)".
+22. **Sony camera path:** IPU "enumerates as a USB 3.2 Gen 2x2 device (20 Gbps) over Thunderbolt 5 alt-mode"; "Single USIC (Universal Serial Interface Controller)"; SKU "native USB-C / Thunderbolt sensor ingestion".
+23. **USB negotiation for audio profiles:** "handshaken over the OPPO networking tile's BT/USB negotiiation" (Klangkerne page).
+24. **Lineage and node:** "Intel Collaboration"; "I/O Controller · Intel 14A-E"; "3rd-gen RibbonFET with Backside Power Delivery"; "Wider design rules for higher yield"; "Most cost-efficient node on package".
+25. **Coherent memory access:** "coherent, low-latency access to the ZAM unified memory pool from CPU, GPU, NPU, audio, display, and I/O domains".
+26. **SKU-page I/O entries carried as written:** Core 500 "USB4 Gen 3×2 (40 Gbps)"; i500 F/T "Thunderbolt 6 (host, optional)"; all SKUs "Up to 4" TB6 ports, the listed PCIe configurations and lanes, and VMD "Hardware-level NVMe RAID and hot-plug management via the I/O tile."
+27. **Per-family I/O:** no family page states it, so the SKU entries in item 26 are the only V1 source; they apply unless a family page says otherwise.
 
 ---
 

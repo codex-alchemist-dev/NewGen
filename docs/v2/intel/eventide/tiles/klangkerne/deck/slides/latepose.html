@@ -19,6 +19,6 @@
 <div class="card" style="flex:1;padding:24px 32px"><p class="big" style="font-size:44px">+1.5 mW</p><p class="lbl">while tracking; 0.5 mW yaw only (HWTD picks)</p></div>
 <div class="card" style="flex:1;padding:24px 32px"><p class="big" style="font-size:44px">VR timewarp</p><p class="lbl">precedent: newest pose applied at scan-out</p></div>
 </div>
-<p class="foot"><span>Must come true: headset gyro at 32 kHz with ≤10 µs filter delay (TDK ICM-42688-P lists 32 kHz)</span><span>8</span></p>
+<p class="foot"><span>Must come true: headset gyro at 32 kHz with ≤10 µs filter delay (TDK ICM-42688-P lists 32 kHz)</span><span>7</span></p>
 <aside>Waterfall: IMU filter 0.010, sample age 0.016 avg (0.031 worst), integration 0.001, transport 0.005, Late Pose + tick 0.003, PWM + filter 0.005, driver + 1 cm 0.03. Total ≈0.07 ms average, ≈0.09 worst, ≈0.12 over-ear. Derivative fields: yaw swaps each (l,m) channel with (l,−m) scaled by m; pitch and roll via the Ivanic–Ruedenberg recursion K16 already runs.</aside>
 </section>

@@ -1,5 +1,7 @@
 # SoRT V2 open questions (for the coordinator)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1.
+
 Each has a recommendation. None is decided.
 
 **Q1. Does one SoRT die = one cluster?** V1 prints one 7.2 mm² die with ×1/×2/×4 clusters by tier; N2 (Francis, Dec 16) set four dies as two 2-high stacks on X9, based on a floorplan note that read V1's four clusters as four dies. *Recommendation:* read it as one cluster per die on every tier: Core 500 = 1 die; Atom, Atom Ultra, Core i500, Core Ultra = 2 dies side by side (14.4 mm² fits the 18 mm² base); Xeon 500 = 4 dies as N2's two 2-high stacks. N2 stands as decided and V1's "7.2 mm² die" stays true on every SKU. With S4, "cluster" becomes "die of sound cores".

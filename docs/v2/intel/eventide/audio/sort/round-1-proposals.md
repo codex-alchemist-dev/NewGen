@@ -1,5 +1,7 @@
 # SoRT V2 round 1: proposals (awaiting coordinator check, then Francis)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1.
+
 Status of every item: **Proposed, awaiting Francis.** Nothing here is decided.
 Each item names the V1 line it builds on (v1-framing.md), its precedent, its cost, and what must come true. Items run from the most grounded to the boldest. Numbers marked "estimate" are mine and not derived from a tool.
 

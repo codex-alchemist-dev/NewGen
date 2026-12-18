@@ -1,5 +1,7 @@
 # SoRT V2 round 2: where the energy goes per ray-step
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1.
+
 Status: **Proposed, awaiting Francis.** Every number here is an estimate from `tools/energy_model.py` (output in `tools/energy_model.out`). Inputs are listed in the script and below. Nothing is measured.
 
 ## 1. The two V1 denominators (conflict #6, restated)

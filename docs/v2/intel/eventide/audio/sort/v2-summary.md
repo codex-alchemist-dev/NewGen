@@ -1,5 +1,7 @@
 # SoRT V2 · Summary for review (rounds 1–7, Dec 17 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1.
+
 > **Superseded (Dec 18 2026).** This summary predates Francis's Dec 18 rejection and its Atom lines use the rejected basis. Current: [V2-REPORT.md](V2-REPORT.md) (rev 3).
 
 > **Dec 18 2026:** Francis rejected all current V2 pitches (many assumed Atom uses ZAM). SoRT re-audited against the V1 SKU table: no SoRT figure assumed ZAM on Atom; Atom = LPDDR6X, no Kache Kore; Core i500 = DDR6 + Kache Kore. Atom ≥50× needs LPDDR6X ≤5 pJ/bit. See [V2-REPORT.md](V2-REPORT.md) §0 (rev 2).

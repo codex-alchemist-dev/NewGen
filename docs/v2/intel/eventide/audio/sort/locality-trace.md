@@ -1,5 +1,7 @@
 # SoRT V2: locality trace (Dec 17 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1.
+
 Owed since round 2: the hit rates behind R4 (favoured by Francis, "Go to ~85×") and Atom A were assumptions. This trace measures them. Status: **measured on a synthetic scene in a simple simulator**; it is evidence, not silicon. Tool: `tools/locality/trace.c` (build `cc -O2 -o trace trace.c -lm`); raw output `tools/locality/matrix.out`.
 
 ## Setup

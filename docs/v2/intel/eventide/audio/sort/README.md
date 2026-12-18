@@ -4,10 +4,11 @@ Working notes from the "Design SoRT V2" thread (started Dec 17 2026). Document o
 
 V1 has no SoRT page of its own. SoRT is described on `Tile/Klangkerne`, `Technology/Sonoral`, `Technology/AcoustX`, `assets/tile-catalog.js`, and every SKU page (via `scripts/generate-eventide-skus.js`).
 
-Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept; N2 and N3 are Francis decisions recorded in the FOveros 2.0 log and listed in inherited.md.
+**Status (Dec 18 2026, 11:03 UTC): Francis rejected every V2 proposal.** Every round file, the report, the summary and both moved hardware files carry a REJECTED banner. No new rounds. Still standing: Francis's own picks (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target) and the V1 text itself. Start with [V1-AUDIT.md](V1-AUDIT.md).
 
 | File | Topic |
 |---|---|
+| [V1-AUDIT.md](V1-AUDIT.md) | **V1 audit (Dec 18):** every V1 SoRT fact quoted and page-referenced, the V1 technology inventory, and 18 places V2 missed or contradicted V1 |
 | [v1-framing.md](v1-framing.md) | V1 SoRT text, quoted verbatim |
 | [v1-conflicts.md](v1-conflicts.md) | V1-vs-V1 and V1-vs-real-world conflicts (17) |
 | [inherited.md](inherited.md) | What SoRT inherits from the locked nodes, FOveros 2.0 N2/N3, RTU5, Kache and standing rules |

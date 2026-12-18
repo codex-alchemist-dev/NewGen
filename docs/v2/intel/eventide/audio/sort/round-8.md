@@ -1,5 +1,7 @@
 # SoRT V2 round 8: answers to the coordinator's review challenges
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC).** Every unapproved proposal in this file is rejected; no new rounds. Francis's own picks still stand (8 KB LUT size, N2, N3, the "Go to ~85×" card as a target). See [V1-AUDIT.md](V1-AUDIT.md) for where this work missed or contradicted V1.
+
 > **REJECTED pitch (Francis, Dec 18 2026)** for rev 1 of the report; figures here are unchanged by the family memory audit (see V2-REPORT.md §0).
 
 Status: **Proposed, awaiting Francis.** Dec 18 2026.

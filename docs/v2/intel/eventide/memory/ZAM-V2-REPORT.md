@@ -1,5 +1,7 @@
 # Intel Z-Angle Memory (ZAM): the V2 report
 
+Update Dec 18 2026: Francis adopted the IGZO Access Cell; idle figures below use it.
+
 Status: this is the finished V2 report for the ZAM tile. It is a backing doc for the V2 report deck. Everything that goes beyond V1 and the decided V2 facts is **PROPOSED**. Where Francis has not ruled on a question that is not a node decision, the report takes the best default and marks it **default (proposed)**. Node decisions stay on his list.
 
 Deck (the visual V2 report): https://claude.ai/artifact/9dF2wmPsuSAtbWwMs7rYFW
@@ -20,7 +22,7 @@ The tile's point is unchanged in V2: one unified, bandwidth-first pool on the pa
 ## 2. Decided V2 baseline (not re-decided here)
 - **Stacks and bandwidth:** 8 stacks on X9 at ~42 TB/s (5.25 TB/s per stack); 256 GB per stack, 2 TB on X9.
 - **Stack ladder:** X9 8; X7 / U9 6; mid 4; C and low-U 2.
-- **Cells and base die:** cells on Intel 06E-M with ≥10× JEDEC retention (≥640 ms), plus active power-down. 06E base die. 0.4 µm hybrid bonding. FOveros 2.0 at 10 fJ/bit.
+- **Cells and base die:** cells on Intel 06E-M with ≥10× JEDEC retention (≥640 ms), plus active power-down. **Access device (Francis, Dec 18 2026): the IGZO Access Cell (M1)**, a vertical 06E IGZO transistor over the storage capacitor, OCTRAM-style. It is a post-lock change to the 06E-M cell. Hot retention on IGZO is modelled, not yet measured (§6.6b). 06E base die. 0.4 µm hybrid bonding. FOveros 2.0 at 10 fJ/bit.
 - **Power and energy:** DVFS only; stacks are never gated. 1.2 pJ/bit.
 - **Kept from Elementalist V2:** lossless compression (~1.3×) and logic in the base die.
 - **Controllers:** the third controller is fixed on every SKU. External DRAM is standard OEM RAM.
@@ -32,8 +34,8 @@ The tile's point is unchanged in V2: one unified, bandwidth-first pool on the pa
 | Energy per moved bit, all-in with TME-MK | ~1.1 pJ/bit | 1.2 (no TME-MK term) | **0.57 rated; 0.158 with the full route** (§6.5) |
 | X9 ZAM power at 42 TB/s | — | ~403 W | **~53 W** at 0.158 pJ/bit |
 | Latency per class (unloaded, at the tile) | "~40% higher than GDDR7" | — | Row hit 31 ns · closed 45 ns · conflict 59 ns. **Near Rows:** 24 / 31 / 38 ns |
-| X9 idle, ≤45 °C | — | 1,288 mW (0.161 W × 8) | **7.3 mW** |
-| X9 idle, 85 °C | — | — | **22.3 mW** (06E-M at 10×) · **6.9 mW** with the IGZO Access Cell (proposed, Francis) |
+| X9 idle, ≤45 °C | — | 1,288 mW (0.161 W × 8) | **6.6 mW** (IGZO Access Cell; 7.3 mW on the silicon-FET cell) |
+| X9 idle, 85 °C | — | — | **6.9 mW** (IGZO Access Cell, decided Dec 18; hot retention to be measured) · 22.3 mW if it measures only 640 ms |
 | Row-hammer cost | — | "disturb weak" (does not fit a 1T1C cell) | **0%** performance on every workload modelled (§6.3) |
 | 70B INT4 decode on X9, TME-MK on | — | — | **~2,100 tok/s** rated · ~3,540 stretch · ceiling ~11,400 (all single stream, batch 1) · ~10,900 batch 6 total via the 64 TB/s link (§6.6) |
 | Encryption | TME-MK, AES-XTS | — | 48 line-rate engines on X9, ~2 ns |
@@ -57,7 +59,8 @@ The tile's point is unchanged in V2: one unified, bandwidth-first pool on the pa
   - Background work only when idle.
 
 **Idle**
-- **Deep Retention Bins.** Each row is refreshed only as often as it needs: 8× fewer refreshes when cool, 4× when hot.
+- **IGZO Access Cell** (decided Dec 18). Each ZAM cell's access transistor is a vertical IGZO device over the capacitor, so a cell holds its charge for hours, not milliseconds. Refresh shrinks to a guard band, and idle stays nearly flat from 45 °C to 105 °C.
+- **Deep Retention Bins.** Each row is refreshed only as often as it needs. With the IGZO cell they screen weak cells.
 - **Free-Page Refresh Skip.** Pages that hold nothing are not refreshed.
 - **Pulse Pumps, Whisper Island, Dark Park, Weak-Row Repair.** These bring the stack's idle floor to 0.81 mW.
 - **Memory Hand-Off Gate.** HWTD switches off the external DRAM path whenever ZAM covers the load.
@@ -72,14 +75,14 @@ The tile's point is unchanged in V2: one unified, bandwidth-first pool on the pa
 - **In-pool page migration.** Pages move inside the pool, which Near Rows and Hammer Shield use.
 
 ## 5. Per family (proposed figures)
-| SKU | ZAM (V1 SKU pages) | Stacks | Peak bandwidth | Idle ≤45 °C | Idle 85 °C (06E-M at 10×) | With IGZO Access Cell, 85 °C |
+| SKU | ZAM (V1 SKU pages) | Stacks | Peak bandwidth | **Idle ≤45 °C (IGZO cell)** | **Idle 85 °C (IGZO cell)** | 85 °C if hot retention measures only 640 ms |
 |---|---|---|---|---|---|---|
-| C3 – C9 | 32–72 GB | 2 | **5–6 TB/s** (V1 kept; footnote) | 1.7 mW | 3.6 mW | 1.6 mW |
-| U3 / U5 | 64 / 128 GB | 2 | 10.5 TB/s | 1.8 mW | 5.5 mW | 1.6 mW |
-| U7 | 256 GB | 4 | 21 TB/s | 3.4 mW | 7.2 mW | 3.3 mW |
-| U9 | 512 GB | 6 | 31.5 TB/s | 5.0 mW | 8.8 mW | 5.0 mW |
-| X7 | 1 TB | 6 | 31.5 TB/s | 5.7 mW | 20.5 mW | 5.0 mW |
-| X9 | 2 TB | 8 | 42 TB/s | 7.3 mW | 22.3 mW | 6.9 mW |
+| C3 – C9 | 32–72 GB | 2 | **5–6 TB/s** (V1 kept; footnote) | 1.6 mW | 1.6 mW | 3.6 mW |
+| U3 / U5 | 64 / 128 GB | 2 | 10.5 TB/s | 1.6 mW | 1.6 mW | 5.5 mW |
+| U7 | 256 GB | 4 | 21 TB/s | 3.3 mW | 3.3 mW | 7.2 mW |
+| U9 | 512 GB | 6 | 31.5 TB/s | 4.9 mW | 5.0 mW | 8.8 mW |
+| X7 | 1 TB | 6 | 31.5 TB/s | 4.9 mW | 5.0 mW | 20.5 mW |
+| X9 | 2 TB | 8 | 42 TB/s | 6.6 mW | 6.9 mW | 22.3 mW |
 | i500, Atom, Atom Ultra | no ZAM (V1) | — | — | — | — | — |
 
 ## 6. Answers to the review challenges
@@ -126,11 +129,12 @@ So the bins and the shield are one mechanism, and a mitigation's own refreshes a
 | Figure | What it is |
 |---|---|
 | **0.81 mW** | The idle floor of **one stack** (stretch), with no refresh (round 4) |
-| **7.3 mW** | **All of X9** at ≤45 °C: 8 × 0.81 floor + 0.74 refresh (bins and free-page skip) + 0.09 scrub |
-| **22.3 mW** | **All of X9 at 85 °C**, assuming 06E-M holds 10× when hot: 8 × 0.81 + 15.5 refresh + 0.35 hot scrub |
-| 6.9 mW | All of X9 at 85 °C with the IGZO Access Cell (proposed for Francis) |
+| **6.6 mW** | **All of X9** at ≤45 °C with the IGZO Access Cell: 8 × 0.81 floor + 0.09 scrub + <0.05 guard-band refresh |
+| **6.9 mW** | **All of X9 at 85 °C** with the IGZO Access Cell: 8 × 0.81 + 0.35 hot scrub + <0.05 refresh |
+| 7.3 mW | X9 at ≤45 °C on the silicon-FET cell (before Dec 18): 8 × 0.81 + 0.74 refresh + 0.09 scrub |
+| 22.3 mW | X9 at 85 °C if hot retention measures only 640 ms: 8 × 0.81 + 15.5 refresh + 0.35 hot scrub. Now the fallback line, not the plan |
 
-The typical figure is 7.3 mW. 22.3 mW is the worst-case line.
+With the IGZO cell, idle is nearly flat with temperature: 6.6 mW typical, 6.9 mW hot.
 
 ### 6.5 Sourcing 0.16 pJ/bit with AES included
 | Term (moved bit) | Value | Source chain |
@@ -170,24 +174,25 @@ These are models built on real anchors. None is measured silicon at 06E. The pag
 - **11,400 does not rest on speculation or batching.** It is one stream at batch 1. Every byte of every token is read; the reads happen inside the stacks at ~402 TB/s, which never crosses the 64 TB/s link.
 - **Speculation inputs, stated.** Default draft model (proposed): a ~1B-parameter INT4 sibling of the target with the same tokenizer (~0.5 GB), k = 4 tokens per round. Acceptance α = 0.8 is an assumption for a matched draft. The only measured figure in hand is lower: TinyLlama-1.1B drafting for 4-bit Llama-2-7B averages **α = 0.54** across chat, code, reasoning and maths (arXiv 2604.14682, Tables I–II; chat 0.565, maths 0.518). At α = 0.54 a round yields 2.07 tokens, so one stream gets ~3,550 tok/s through the link. The deck shows both.
 
-### 6.6b Hot retention with the current cell: the planning figure (review pass 2)
-While Francis decides the access device, the report uses one planning figure for the **decided silicon-FET 06E-M cell** plus temperature-tracked refresh.
+### 6.6b Hot retention with the IGZO Access Cell (decided Dec 18; measurement still open)
+Francis adopted the IGZO Access Cell (M1, round 8) on Dec 18 2026. The silicon-FET planning figure of review pass 2 becomes the fallback.
 
-- **Reading taken (default, proposed):** "≥10× JEDEC retention" is read at JEDEC's own rated point. JEDEC's 64 ms refresh window is specified up to 85 °C, so the planning figure is **640 ms at 85 °C**. This is the reading the round 7 idle model already uses (commodity LPDDR5 self-refresh at 85 °C, ÷10).
-- **Is it plausible for the current cell?** The leakage budget for 640 ms at 85 °C is 2.5 fA (8 fF × 0.2 V ÷ 0.64 s). The silicon FET's subthreshold leakage, with a −0.3 V wordline and reverse back bias, is ~0.05 fA: 50× inside the budget. GIDL is the unknown, and the 85–105 °C measurement settles it.
-- **Temperature-tracked refresh (default, proposed):** extend the decided 06E **Heat-Aware Refresh Ladder** (decided for the IGZO Kache tiers) to ZAM. The refresh interval follows the stack's own temperature sensors (HWTD telemetry). Above 85 °C it halves per +10 °C, following the JEDEC practice of doubling refresh above 85 °C. Deep Retention Bins stay on (4× when hot).
+- **Modelled retention:** Kioxia OCTRAM reports <1 aA OFF current per cell (temperature not stated). With a 100× allowance for 85 °C that is ~0.1 fA, so 8 fF × 0.2 V ÷ 0.1 fA ≈ **1.6 × 10⁴ s at 85 °C**, about 25,000× the 640 ms target.
+- **Refresh becomes a guard band:** one refresh per 10³ s at 85 °C (16× under the model), under 0.05 mW on X9 after free-page skip. Deep Retention Bins stay as a weak-cell screen.
+- **Temperature-tracked refresh (proposed):** the decided 06E Heat-Aware Refresh Ladder, extended to ZAM, halves the guard window per +10 °C above 85 °C (500 s at 95 °C, 250 s at 105 °C). It is still microwatts.
+- **Still to measure (flagged):** the IGZO OFF current and the storage capacitor's dielectric leakage at 85–105 °C. The 10× margin needs total leakage ≤ 2.5 fA; the model's margin rests on dielectric leakage staying ≤ 0.25 fA.
 
-| Stack temperature | Refresh window (planning) | X9 idle, planning | X9 idle if the 10× margin is gone when hot |
+| Stack temperature | Guard refresh window | **X9 idle, IGZO cell** | X9 if hot retention measures only 640 ms at 85 °C |
 |---|---|---|---|
-| ≤45 °C | ≥640 ms (bins 8×) | **7.3 mW** | 7.3 mW |
-| 85 °C | 640 ms | **22.3 mW** | 162 mW |
-| 95 °C | 320 ms | **~38 mW** | ~317 mW |
-| 105 °C (self-heating cap) | 160 ms | **~69 mW** | ~627 mW |
+| ≤45 °C | ≥10³ s | **6.6 mW** | 7.3 mW |
+| 85 °C | 10³ s | **6.9 mW** | 22.3 mW |
+| 95 °C | 500 s | **~6.9 mW** | ~38 mW |
+| 105 °C (self-heating cap) | 250 s | **~6.9 mW** | ~69 mW |
 
-Arithmetic: X9 = 8 × 0.81 mW floor + refresh + 0.35 mW hot scrub; refresh is 15.5 mW at 85 °C and doubles per +10 °C. The right column is the bound if 06E-M falls back to commodity retention when hot (round 7). The ≤45 °C figure is the typical one; an idle chip rarely sits at 85 °C.
+Arithmetic: X9 = 8 × 0.81 mW floor + scrub (0.09 cool, 0.35 hot) + refresh. The right column is the review pass 2 ladder (refresh 15.5 mW at 85 °C, doubling per +10 °C), kept as the fallback if the measurement comes in at only 10× JEDEC.
 
-### 6.7 The IGZO Access Cell changes V1, so it stays with Francis
-V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, but it is a node-level change to 06E-M. **It stays proposed for Francis.** The report's baseline figures use the decided 06E-M cell, and the IGZO figures are shown only as the option.
+### 6.7 The IGZO Access Cell: decided by Francis (Dec 18 2026)
+V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, so V1's wording holds. It is a post-lock, node-level change to 06E-M, and **Francis adopted it on Dec 18 2026**. The report's idle figures now use it. Hot retention stays flagged until measured (§6.6b).
 
 ## 7. Defaults taken (proposed; Francis can overturn any)
 | Question | Default |
@@ -207,8 +212,8 @@ V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, b
 | Free-page source | Hardware zero-row path, plus the OS hint when the driver offers it |
 
 ## 8. Francis's list (only what the report could not default)
-1. **Node: the 06E-M access device.** Silicon FET (the 85 °C margin is unproven) or the IGZO Access Cell (V1-level change)?
-2. **Node: the 06E-M retention measurement** at 45, 85, 95 and 105 °C. It sets whether the 85 °C line is 22.3 or 6.9 mW on X9.
+1. ~~Node: the 06E-M access device.~~ **Decided Dec 18 2026: the IGZO Access Cell.**
+2. **Node: the hot retention measurement** on the IGZO cell (OFF current and capacitor leakage at 45, 85, 95 and 105 °C). It confirms X9's 85 °C line at 6.9 mW; the fallback is 22.3 mW.
 3. **Decided figures:**
    - Replace 1.2 pJ/bit with the proposed figures?
    - Replace the 0.161 W per stack idle figure with the split basis?
@@ -222,6 +227,7 @@ V1 says "DRAM dies". A 1T1C cell with an IGZO access transistor is still DRAM, b
 - Kache latency: 8, 9 or 12 ns.
 - DDR6 speed grades.
 - The hub's name and its third-controller badge.
+- The ZAM cell: IGZO access transistor on 06E-M (decided Dec 18). V1's "DRAM dies" still holds, since the cell is 1T1C DRAM.
 
 ## Sources
 - Rounds 1–11 of this series and their source lists.

@@ -1,6 +1,6 @@
 # Eventide hub and families V2 · Report R2 (after the V1 SKU-page audit, Dec 18 2026)
 
-Status: **every item here is Proposed**, except where marked Francis. This replaces [v2-summary.md](v2-summary.md), which Francis rejected because several pitches assumed Atom parts use ZAM. Every family assumption was re-checked against all 96 V1 SKU pages (`Intel/Eventide/SKU/*`) before any figure below was written. It is not a page plan. Slide deck: see the end of this file.
+Status: **every item here is Proposed**, except where marked Francis. This replaces [v2-summary.md](v2-summary.md), which Francis rejected because several pitches assumed Atom parts use ZAM. Every family assumption was re-checked against all 96 V1 SKU pages (`Intel/Eventide/SKU/*`) before any figure below was written. It is not a page plan. **Slide deck (R2):** https://claude.ai/artifact/En9tiSuRgCA8YVWTxBiS94. The first deck (https://claude.ai/artifact/CgdL9K7ek6BoUqjPvktBZf) is marked rejected.
 
 ## 1. V1 facts the families are built on (from the SKU pages)
 
@@ -67,3 +67,4 @@ Whole laptop 0.52–0.80 W; panel 54–75% of it. Browse on 16"/70 Wh: 178 / 111
 - [IDLE-LEDGER.md](IDLE-LEDGER.md) round 3k + `idle_ledger.py` (prints every idle number).
 - [ACTIVE-LEDGER.md](ACTIVE-LEDGER.md) rounds 4i–4j + `active_ledger.py`.
 - [DEFAULTS.md](DEFAULTS.md), family files, and the hub [eventide.md](../eventide.md).
+- Slide deck R2: https://claude.ai/artifact/En9tiSuRgCA8YVWTxBiS94

@@ -1,0 +1,17 @@
+rejected pitch  floor 25C  21.8 uW   85C  59.6 uW
+per-tile V2     floor 25C   2.6 uW   85C  24.0 uW
++ Sleep Bias    floor 25C   1.7 uW   85C   3.9 uW
+IGZO shelf refresh: 0.0001 uW @1000 s, 0.067 uW @1 s
+reload Kache via port        15.73 us    25.2 uJ
+reload ZAM rated via port    15.73 us    35.9 uJ
+reload IGZO shelf, local      0.98 us     3.1 uJ
+Llama 3.2 1B (pitch default)   0.86 mJ/token (from ROUND8-ASSISTANT), 2.8 mW talking
+BitNet b1.58 2B                0.43 mJ/token  talking 1.42 mW  busy hour 0.22 mW
+long-rhythm scan 4.9 GOP/s for 20 threads: 15 uW @318 TOPS/W, 78 uW @63 TOPS/W
+thermal twin 2.2 GOP/s: 7-34 uW
+learn-in-place update (64k params): 6.1 nJ; at 10 Hz 61 nW
+Atom/AtomU/Core500/Pro/Xeon  88 TOPS = 44 Neuron cores
+U3                           20 TOPS = 10 Neuron cores
+U5                           24 TOPS = 12 Neuron cores
+U7                           28 TOPS = 14 Neuron cores
+U9                           32 TOPS = 16 Neuron cores

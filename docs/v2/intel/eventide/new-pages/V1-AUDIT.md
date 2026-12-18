@@ -196,3 +196,27 @@ Status: **ALL PITCHES REJECTED (Francis, Dec 18 2026).** No new rounds. This fil
 | 10 | PSM dual root (EGP + Pluton 2.1), TPM 2.1, CSME 2.0, AES-256 vault, FIPS 140-3 L2, SP800-193, EAL 3+, Government deployable | Partly; TPM version contradicts | TPM 2.1 → TPM 2.0 lib v1.85 (14A-E S2): **to confirm with Francis** |
 
 Elementalist, the process nodes and the core architectures appear here only where a pitch touches them. Their full V1 carry-in belongs to their own V2 docs.
+
+---
+
+## D. For Francis: V1 arithmetic and self-conflicts (listed, no recommendation)
+
+1. **16K link rate (Display tile).** V1: "16384 × 9600 × 1200 Hz × 96 bits/pixel = ~4.7 Terabits per second (Tbps)". The product of those factors is 18.12 Tbps. (computed)
+2. **PCIe link figures (Display tile).** V1: "delivering approximately 256 GB/s per ×16 lane . Three independent lanes sum to ~ 768 Gbps raw PCIe bandwidth"; "768 Gbps aggregate theoretical peak"; "PCIe 6.0 ×16×3 theoretical peak: ~786 Gbps". Three × 256 GB/s is 768 GB/s (6.1 Tbps), not 768 Gbps, and the page gives both 768 and 786 Gbps. (computed)
+3. **XCD-LED primaries.** Display tile: "forming a 5-channel display". Sony XCD-LED page: "RGBMCY 7-PRIMARY" (banner) and "6-PRIMARY RGBMCY COLOR SYSTEM" (body).
+4. **XCD-LED resolution, refresh and link.** Display tile: "16K (16384×9600)", "1200 Hz", iDP 1.0. Sony XCD-LED page: "15360 × 9600", "Native Refresh Rate 250 kHz", "AV2 / eDP2.5 / PCIe 6.0".
+5. **96-bit colour layout (Display tile).** V1: "32-bit RGB foundation plus 16-bit Cyan and 16-bit Yellow MCY correction channels", and per channel: "R 32-bit Precision", "G 32-bit Precision", "B 32-bit Precision", "C 16-bit Correction", "Y 16-bit Correction". 32 + 16 + 16 = 64 bits; 3 × 32 + 16 + 16 = 128 bits. Neither sum is 96. (computed)
+6. **Video call silicon.** Thread Director: "Casual 6W Video call + notes UHE cores wake, MFX decodes, IPU cleans up the camera feed". Hub: "Video playback, Zoom calls, web browsing, and background tasks are all within the LPE's sustained operational envelope without touching the UHE or Compute Tile."
+7. **Core i500 NPU.** Family page: "No NPU — HNPU and LPNPU both disabled". i500 SKU pages: "5 TOPS AI (NPU)" (4–5 TOPS), "Wake on Voice Yes (LPNPU-powered; always-on)", and TDT "NPU + hardware performance-monitor anomaly detection".
+8. **Core i500 Kache Kore.** i500 SKU pages: 1–4 GB "shared LLC in front of DDR6". The family page does not mention Kache Kore.
+9. **TME-MK on Atom.** Every Atom 500 and Atom Ultra 500 SKU page: "Full-memory AES-XTS encryption across ZAM and DDR6 paths". The same pages: "LPDDR6X (on-package, soldered) — no ZAM, no Kache Kore on this line".
+10. **Memory tooltip.** Every SKU page, Atom and i500 included, carries the tooltip "Z-Angle Memory — Intel's on-package, FOveros-stacked memory subsystem." next to the memory type.
+11. **TPM version.** V1 PSM and hub: "TPM 2.1". 14A-E tech roster S2 (V2): TPM 2.0 library v1.85.
+
+## E. V1 wording restored in PITCHES.md (Dec 18)
+
+- Pitch 1 link figures: V1's "768 Gbps aggregate theoretical peak" is now quoted; the computed rows are marked as not matching it.
+- Pitch 6 sensor path: V1's Darkmont and Thread Director sensor quotes replace "left out" and "no platform sensor path".
+- Pitch 8 Kache Kore: V1's hub wording replaces "caches model weights"; size given as V1 hub 4 GB and SKU pages 0.5–4 GB, none on Atom.
+- Pitch 10 TPM: V1's "TPM 2.1" is now quoted; the roster's TPM 2.0 library v1.85 is listed in §D.
+

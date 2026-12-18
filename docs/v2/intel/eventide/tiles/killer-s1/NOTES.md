@@ -1,3 +1,5 @@
+REJECTED pitch (Francis, Dec 18): combined-thread work, superseded by the per-tile V2 report.
+
 # Killer SignalBoost S1 (wireless tile, Intel 14A-E): V2 notes
 
 Status: round 1, PROPOSED items only. Nothing here is decided. Francis decides.

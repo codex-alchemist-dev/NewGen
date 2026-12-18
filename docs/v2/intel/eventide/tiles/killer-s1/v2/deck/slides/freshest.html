@@ -1,0 +1,30 @@
+<section id="freshest" style="background:var(--paper)" class="light">
+<p class="eyebrow">K1 · Freshest-Slot</p>
+<h2 style="width:1600px;margin-bottom:24px">Each attempt carries the newest input, so the wait stops ageing it</h2>
+<div style="position:relative;width:1664px;height:380px">
+<svg aria-label="Timeline: a game tick lands during a neighbour's 5.48 ms transmission; snapshots every 0.5 ms replace the waiting one; the attempt after the transmission carries the last snapshot" width="1664" height="380" viewBox="0 0 1664 380" style="position:absolute;left:0;top:0">
+<rect x="0" y="150" width="1664" height="4" fill="#C9C3B4"/>
+<rect x="120" y="70" width="1240" height="70" rx="8" fill="#16203A"/>
+<rect x="1380" y="70" width="70" height="70" rx="8" fill="#2FC6B5"/>
+<line x1="300" y1="40" x2="300" y2="160" stroke="#FF5A36" stroke-width="5"/>
+<g fill="#FF5A36">
+<circle cx="300" cy="200" r="9"/><circle cx="413" cy="200" r="9" opacity=".3"/><circle cx="526" cy="200" r="9" opacity=".3"/><circle cx="639" cy="200" r="9" opacity=".3"/><circle cx="752" cy="200" r="9" opacity=".3"/><circle cx="865" cy="200" r="9" opacity=".3"/><circle cx="978" cy="200" r="9" opacity=".3"/><circle cx="1091" cy="200" r="9" opacity=".3"/><circle cx="1204" cy="200" r="9" opacity=".3"/><circle cx="1317" cy="200" r="9"/>
+</g>
+<path d="M1317 215 C1330 280 1390 280 1412 150" stroke="#2FC6B5" stroke-width="4" fill="none"/>
+<rect x="300" y="300" width="1150" height="16" rx="8" fill="#FF5A36" opacity=".35"/>
+<rect x="1317" y="350" width="133" height="16" rx="8" fill="#2FC6B5"/>
+</svg>
+<p class="lbl" style="left:330px;top:88px;color:#F3F1EA">Neighbour transmission, 5.48 ms</p>
+<p class="lbl" style="left:1372px;top:20px;color:#0D1424">Game frame</p>
+<p class="lbl" style="left:250px;top:0px;color:#B8361A">Game tick</p>
+<p class="lbl" style="left:440px;top:222px;color:#3E4A63">Snapshot every 0.5 ms replaces the waiting one, no airtime</p>
+<p class="lbl" style="left:620px;top:268px;color:#3E4A63">Hop delay: tick to arrival</p>
+<p class="lbl" style="left:1150px;top:342px;color:#0D1424">Input age</p>
+</div>
+<div class="row" style="margin-top:0">
+<div class="card col"><p class="k">Input age at the router, p99</p><p class="fig">0.57 ms</p><p>Every client-only row in ns-3, against hop p99 of 6–14 ms for the same packets</p></div>
+<div class="card col"><p class="k">Extra airtime</p><p class="fig">0</p><p>One frame per attempt, as with normal retries. A failed attempt is rebuilt with newer input</p></div>
+<div class="card col"><p class="k">Precedent</p><p class="fig" style="font-size:32px">Age of Information</p><p>Newest-first service with stale updates dropped minimises information age (Kaul, Yates, Gruteser)</p></div>
+</div>
+<aside>The game opts in through the Killer SDK and sends cumulative input, so a skipped snapshot loses nothing. Hop delay is unchanged; what reaches the server is fresher by the time the packet waited.</aside>
+</section>

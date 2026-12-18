@@ -1,0 +1,178 @@
+{
+ "A": {
+  "name": "Plain VO, 2 links",
+  "who": "Killer alone",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   2.77,
+   9.12,
+   13.55,
+   22.65,
+   24.48
+  ],
+  "fresh": [
+   0.31,
+   0.55,
+   0.57,
+   0.57,
+   0.6
+  ],
+  "ppdu_max": 5.48
+ },
+ "B": {
+  "name": "Duplication, 2 links",
+  "who": "Killer alone",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   2.68,
+   9.59,
+   13.62,
+   21.7,
+   30.96
+  ],
+  "fresh": [
+   0.31,
+   0.54,
+   0.57,
+   0.57,
+   0.57
+  ],
+  "ppdu_max": 5.48
+ },
+ "C": {
+  "name": "Duplication, 3 links",
+  "who": "Killer alone",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   1.82,
+   6.13,
+   9.35,
+   13.15,
+   16.63
+  ],
+  "fresh": [
+   0.31,
+   0.55,
+   0.57,
+   0.57,
+   0.57
+  ],
+  "ppdu_max": 5.48
+ },
+ "D": {
+  "name": "Duplication, 4 links",
+  "who": "Killer alone",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   1.43,
+   5.08,
+   7.68,
+   10.27,
+   12.68
+  ],
+  "fresh": [
+   0.31,
+   0.54,
+   0.57,
+   0.57,
+   0.58
+  ],
+  "ppdu_max": 5.48
+ },
+ "G": {
+  "name": "Duplication, 4 links + laptop advertises 16 KB A-MPDU",
+  "who": "Killer alone",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 44,
+  "hop": [
+   1.23,
+   4.48,
+   6.03,
+   9.37,
+   11.34
+  ],
+  "fresh": [
+   0.3,
+   0.54,
+   0.57,
+   0.58,
+   0.58
+  ],
+  "ppdu_max": 5.48
+ },
+ "H": {
+  "name": "AP: short VO backoff + duplication, 2 links",
+  "who": "Needs the AP",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   1.66,
+   4.79,
+   5.38,
+   5.64,
+   5.69
+  ],
+  "fresh": [
+   0.31,
+   0.54,
+   0.57,
+   0.57,
+   0.57
+  ],
+  "ppdu_max": 5.48
+ },
+ "J": {
+  "name": "AP: short VO backoff + duplication, 4 links",
+  "who": "Needs the AP",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   0.86,
+   2.88,
+   4.11,
+   5.1,
+   5.6
+  ],
+  "fresh": [
+   0.28,
+   0.54,
+   0.56,
+   0.57,
+   0.58
+  ],
+  "ppdu_max": 5.48
+ },
+ "I": {
+  "name": "Reference: neighbours capped at 64 KB A-MPDU (round 5 setup)",
+  "who": "Reference",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   0.54,
+   1.86,
+   3.1,
+   5.34,
+   6.53
+  ],
+  "fresh": [
+   0.28,
+   0.53,
+   0.56,
+   0.57,
+   0.57
+  ],
+  "ppdu_max": 0.696
+ }
+}

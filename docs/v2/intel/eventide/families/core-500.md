@@ -43,4 +43,4 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - AI: LPNPU 88 TOPS at about 63 TOPS/W; always-on Sentinel about 22 µW (V2; V1 "<0.3W Idle" for the tile). HNPU low configuration (24–48 in the SKU model). GNA 0.5 TOPS at 45 mW.
 - Media: MFX AV1 8K120 decode at 1.0 W (0.25 nJ/px). No BionzXR and no IPU (V1).
 - Audio: one SoRT die. 522,000 ray paths per block (about 85× V1) at V1's 412 mW combined peak.
-- Memory: ZAM 32–72 GB (V1 SKU pages) on two stacks. Bandwidth about 10.5 TB/s vs V1 "5–6 TB/s" is open. Kache latency 12 ns (V1).
+- Memory: ZAM 32–72 GB (V1 SKU pages) on two stacks. Bandwidth about 3.6–4.1 TB/s by V1's suffix ratios (ZAM edition 2, PR 728). Kache latency 12 ns (V1).

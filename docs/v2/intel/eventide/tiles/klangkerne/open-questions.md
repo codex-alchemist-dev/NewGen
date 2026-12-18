@@ -1,6 +1,6 @@
 # Klangkerne V2 open questions (for the coordinator)
 
-Each has a recommendation. None is decided.
+Each has a recommendation. None is decided. **Dec 18: for every question that is not a node or naming decision, the recommendation is taken as the default (Proposed) so work could finish; see REPORT.md §10.**
 
 - **Q1. Which bond joins SoRT to Klangkerne?** V1 tile, Sonoral, SKU and glossary text write "Foveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch"; the hub and lithography rows write "FOveros 2.0 (FiberOptic-VEROS) — photonic". Recommendation: the face-to-face bond is the copper ASSI 2.0 hybrid bond, inside the FOveros 2.0 package. Not a typo claim. **Coordinator (Dec 17): goes to Francis's report; his naming call.**
 - **Q2. Boundary with SoRT V2.** V1 puts "FDN and convolution engines" and Tiefton on the base die. Recommendation: keep that split; Wave Lane (dossier S1) and any Room Fit hand-off to .ablx (K8) are joint items. Please relay K4, K8 and K9 to the SoRT thread.

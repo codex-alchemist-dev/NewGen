@@ -1,0 +1,13 @@
+<section id="room" class="light" data-transition="fade">
+<p class="eyebrow">Room data · round 15</p>
+<h2>Where every room model comes from</h2>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:48px">
+<div class="card rise d1" style="padding:28px"><p class="big" style="font-size:44px">1</p><h3 style="font-size:28px">Game scene (.ablx)</h3><p class="small" style="margin-top:12px">Title’s geometry tagged with V1’s 48 materials. Authored with the game.</p><p class="tag v1" style="margin-top:16px">V1</p></div>
+<div class="card rise d2" style="padding:28px"><p class="big" style="font-size:44px">2</p><h3 style="font-size:28px">FEM bake per zone</h3><p class="small" style="margin-top:12px">Up to 48 low modes, 288 B per zone, ~4 s bake. Feeds Tiefton.</p><p class="tag v1" style="margin-top:16px">V1</p></div>
+<div class="card rise d3" style="padding:28px"><p class="big" style="font-size:44px">3</p><h3 style="font-size:28px">Live re-solve</h3><p class="small" style="margin-top:12px">K13 re-solves a zone’s modes when a door opens or a wall breaks.</p><p class="tag v2" style="margin-top:16px">V2</p></div>
+<div class="card rise d4" style="padding:28px"><p class="big" style="font-size:44px">4</p><h3 style="font-size:28px">SoRT live decay</h3><p class="small" style="margin-top:12px">RT60 + level in 8 bands every 2.67 ms; Horizon RT60 prior for far zones.</p><p class="tag v2" style="margin-top:16px">V2 joint</p></div>
+<div class="card rise d5" style="padding:28px;background:#10151F"><p class="big" style="font-size:44px;color:#F0A53C">5</p><h3 style="font-size:28px;color:#F4F1EA">Your real room</h3><p class="small" style="margin-top:12px;color:#B9C2CF">K8 Room Fit: a 1 s sweep on the machine’s speakers, recorded on its mics, fitted.</p><p class="tag v2" style="margin-top:16px">V2</p></div>
+</div>
+<p class="body" style="margin-top:48px">Games use sources 1–4. The real room only sets speaker EQ and real-room bass, never a game’s virtual room. With no .ablx, only the output device and (if measured) the real room are corrected.</p>
+<p class="foot"><span>The listener is separate: V1’s 720-direction HRTF + photogrammetry delta, refined by K17 Ear Fit</span><span>8</span></p>
+</section>

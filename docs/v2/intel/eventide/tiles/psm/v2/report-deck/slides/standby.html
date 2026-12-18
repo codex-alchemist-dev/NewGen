@@ -1,0 +1,20 @@
+<section id="standby" class="light">
+<p class="eyebrow">Standby · carried from round 4</p>
+<h2>The whole PSM at half a milliwatt</h2>
+<div class="row" style="gap:80px;align-items:flex-end">
+<div style="display:flex;gap:48px;align-items:flex-end;height:500px;border-bottom:3px solid #0B1220;padding:0 24px;width:720px;box-sizing:border-box">
+<div class="col" style="align-items:center;gap:10px;flex:1"><p class="mono" style="font-size:28px;color:#0B1220">15 mW</p><div class="rise" style="width:150px;height:420px;background:#8CA3BF;border-radius:8px 8px 0 0"></div></div>
+<div class="col" style="align-items:center;gap:10px;flex:1"><p class="mono" style="font-size:28px;color:#0B1220">6 mW</p><div class="rise d1" style="width:150px;height:168px;background:#A0610B;border-radius:8px 8px 0 0"></div></div>
+<div class="col" style="align-items:center;gap:10px;flex:1"><p class="mono" style="font-size:28px;color:#0E7C77;font-weight:600">≤0.5 mW</p><div class="rise d2" style="width:150px;height:14px;background:#0E7C77;border-radius:4px 4px 0 0"></div></div>
+</div>
+<table style="flex:1">
+<tr><th>Block in standby</th><th>Power</th></tr>
+<tr><td>Keeper: RTC, wake, tamper sense, 4 KB key SRAM</td><td class="mono">≈0.03 mW</td></tr>
+<tr><td>CSME 2.0 parked, domain up, reachable in ≤200 µs</td><td class="mono">≤0.3 mW</td></tr>
+<tr><td>EGP and Pluton cores, power-cut by HWTD</td><td class="mono">≈0</td></tr>
+<tr><td>TDT, nothing to watch</td><td class="mono">0</td></tr>
+</table>
+</div>
+<div class="row" style="width:720px;gap:48px;padding:12px 24px 0;box-sizing:border-box"><p style="font-size:24px;flex:1;text-align:center">Round 1</p><p style="font-size:24px;flex:1;text-align:center">Idle ledger</p><p style="font-size:24px;flex:1;text-align:center">V2</p></div>
+<p class="foot">Reading for Francis: V1’s CSME “remaining active” = domain up and reachable. If it must stay clocked: ~2–3 mW</p>
+</section>

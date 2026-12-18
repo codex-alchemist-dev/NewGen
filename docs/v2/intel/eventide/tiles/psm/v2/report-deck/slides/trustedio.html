@@ -1,0 +1,15 @@
+<section id="trustedio" class="light">
+<p class="eyebrow">P4 · Trusted I/O · Francis’s call (I/O tile area)</p>
+<h2>An eGPU or SSD proves itself before it touches memory</h2>
+<div class="row" style="align-items:center;gap:20px;margin-top:24px">
+<div class="card rise"><h3>Device plugs in</h3><p>Thunderbolt 6 or PCIe 6.0: eGPU, NVMe</p></div>
+<x-shape kind="arrow-right" style="background:#0E7C77;width:48px;height:36px;flex:none"></x-shape>
+<div class="card rise d1" style="border-color:#0E7C77"><h3>PSM checks its identity</h3><p>SPDM, post-quantum signatures</p></div>
+<x-shape kind="arrow-right" style="background:#0E7C77;width:48px;height:36px;flex:none"></x-shape>
+<div class="card rise d2"><h3>Link keys to the I/O tile</h3><p>ML-KEM-1024 exchange, ≤15 µs</p></div>
+<x-shape kind="arrow-right" style="background:#0E7C77;width:48px;height:36px;flex:none"></x-shape>
+<div class="card rise d3"><h3>Encrypted, isolated link</h3><p>PCIe IDE and TDISP</p></div>
+</div>
+<p style="margin-top:64px;font-size:30px;width:1500px">Hot-disable stays a security action. Throttling stays a request to HWTD. The PSM side is firmware; the link encryption engines would sit on the I/O tile, so that cost is Francis’s call.</p>
+<p class="foot">Standards: PCIe TDISP and IDE · DMTF SPDM 1.4</p>
+</section>

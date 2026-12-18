@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18 11:03 UTC): every V2 proposal in this file is rejected for now.** That covers P2–P11, the round 10–13 items and every "default taken". Francis's own decisions still stand: scalable director cores (Atom 1, X9 ~8, one root, spares), fully dynamic power and clocks with every chip idling below 1 W, HWTD gating everything, and sensors shared with HWTD telemetry (see `../../FRANCIS-DECISIONS.md`). See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 # Thread Director (HWTD) V2: complete report (Dec 18, 2026, round 11, family-audited)
 
 Everything here is PROPOSED until Francis rules. It replaces `SUMMARY.md`, which Francis rejected on Dec 18 (pitches across V2 assumed Atom uses ZAM). Every family figure below was checked against the V1 SKU pages (`Intel/Eventide/SKU`, 107 SKUs). Working, sources and scripts: `v2-notes.md` sections 3–3i and `sim/`. Slide deck: https://claude.ai/artifact/4qiDTMC2BHk4LY7tAim68c

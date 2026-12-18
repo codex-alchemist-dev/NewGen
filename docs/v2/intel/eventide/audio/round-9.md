@@ -1,29 +1,16 @@
 # Sonoral™ and AcoustX V2, round 9: per-tier power at 125× and X28 Zone Streaming
 
-**Status: Proposed.** Francis decides. Figures come from [`tools/sonoral_model.py`](tools/sonoral_model.py), sections R8 and R9.
+**Status: Proposed.** Francis decides. Figures come from [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py), sections R8 and R9.
 
 > **Superseded figures (round 14 read-back):** the 125× / 36× basis (SoRT round 4, three scenes) is replaced by 121× / 32× (SoRT round 5, five scenes). See the note in section 1 and [FIGURES.md](FIGURES.md). Locality comes from SoRT round 4 ([sort/round-4.md](sort/round-4.md)): Core ~125× and Atom ~36×, worst of three scenes. Both need T7, the SAH acoustic BLAS built at bake time.
 
 ## 1. Per-tier SoRT power by workload (replaces round 5 M3)
 
-> **Superseded in round 12:** SoRT round 5 adds two scenes. The worst of five is 121× (Atom 32×) with T7 + T8. The per-tier row is now 4.7 / 13.8 / 49.8 mW (Atom 10.9 / 41.4 / 167). See FIGURES.md. The table below is kept as the round 9 record.
-
-| Tier (dies) | Path capacity per block | V1 reference 6,144 | 24,576 | 100,000 | 400,000 | 1,000,000 |
-|---|---|---|---|---|---|---|
-| Core 500 (×1) | 768,000 | **4.6 mW** | 13.5 | 48.6 | 188 | — |
-| Atom / Atom Ultra (×2, no Kache Kore) | 442,000 | **9.9 mW** | 37.6 | 149 | 592 | — |
-| Core i500 / Core Ultra (×2) | 1.54 M | 4.6 | 13.5 | 48.6 | 188 | 469 |
-| Xeon / X9 (×4) | 3.07 M | 4.6 | 13.5 | 48.6 | 188 | 469 |
-
-- HWTD wakes only the cores a workload needs. A small scene costs the same on every Kache tier, and the extra dies stay power-cut.
-- Round 5 (76×) gave 6.0 / 19 / 75 mW. This round gives 4.6 / 13.5 / 48.6 mW.
-- Without T7, the worst scene drops to ~59× and the V1 reference scene costs ~7.1 mW.
-- SoRT S6 clustering 1,024 sources down to ~256 voices adds ~25% ray energy (SoRT's estimate, measured in their round 5).
-- V1 check: the 2.67 ms block and the tiers ×1/×2/×4 are unchanged. Only the energy per path moves.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#1-per-tier-sort-power-by-workload-replaces-round-5-m3-from-audioround-9md). Sonoral cites it; it does not model hardware.
 
 ## 2. X28 Zone Streaming (AcoustX v1.3, proposed)
 
-V1 loads one scene into the bLLC. V2's .ablx ([ablx-v2.md](ablx-v2.md)) is zone-structured, so the SoRT store can hold the listener's neighbourhood and stream the rest from ZAM.
+V1 loads one scene into the bLLC. V2's .ablx ([ablx-v2.md](ablx-v2.md)) is zone-structured, so the SoRT store can hold the listener's neighbourhood and stream the rest from main memory (ZAM, DDR6 or, on Atom, LPDDR6X; corrected Dec 18, see [sort/V2-REPORT.md](sort/V2-REPORT.md)).
 
 | Figure | Value |
 |---|---|

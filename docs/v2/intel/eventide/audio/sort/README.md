@@ -21,10 +21,17 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-6.md](round-6.md) | Round 6: T8 foliage accuracy (within forest-to-forest spread), Horizon Tail portal hardware answers for Sonoral |
 | [round-7.md](round-7.md) | Round 7: dynamic scenes. Movers −14–17%, refit vs rebuild on SBP, stale destroyed wall −39 dB, doors and destruction as portal toggles, motion quantum, scoped dirty flag |
 | [round-8.md](round-8.md) | Round 8: review answers. T9 compressed treelet nodes (worst of five 195×, Atom 60×), ≥139× at any source count, lanes 40/48, T8 without the bake, crowds only, carve boxes, openings, toggle latency, refit cost |
-| [V2-REPORT.md](V2-REPORT.md) | The complete V2 report, rev 2 with the family memory audit (text form of the slide deck) |
+| [round-9.md](round-9.md) | Round 9 (rev 3): Atom on LPDDR6X without ZAM or Kache Kore. S5 as Atom's store, Neighbourhood-Bounded Traversal (A1) ~135× at 5 pJ/bit, latency hiding, Atom power, Tier-Invariant answer |
+| [pipeline-and-power.md](pipeline-and-power.md) | Moved from the Sonoral docs (Dec 18): pipeline spec, stage budgets, tiers, per-tier power, dispatch, X9 merge, itemised reference-scene power |
+| [horizon-and-bake.md](horizon-and-bake.md) | Moved from the Sonoral docs (Dec 18): Horizon Tail hardware, leak shares, T7/T8 bake timings |
+| [V2-REPORT.md](V2-REPORT.md) | **The complete V2 report, rev 3** (text form of the slide deck) |
+| [V2-REPORT-rev2-rejected-2026-12-18.md](V2-REPORT-rev2-rejected-2026-12-18.md) | Rev 2, rejected by Francis on Dec 18 |
 | [V2-REPORT-rejected-2026-12-18.md](V2-REPORT-rejected-2026-12-18.md) | Rev 1, rejected by Francis on Dec 18 |
 | [v2-summary.md](v2-summary.md) | **Summary for Francis: spec sheet V1 vs V2, proposals, his open calls** |
 | [tools/energy_model.py](tools/energy_model.py) | Energy-per-step model behind round 2 |
+| [tools/pipeline_model.py](tools/pipeline_model.py) | Whole-pipeline energy, latency and memory model (moved from audio/tools/sonoral_model.py) |
+| [tools/bake/](tools/bake/) | Bake benchmarks: decimation, edges, modal solve, T7/T8 builds (moved from audio/tools/) |
+| [tools/atom/](tools/atom/) | Round 9 Atom sweeps (trace4.c runs) and pricing script |
 
 ## V1 pages read (Dec 17, re-read after Francis's "read V1 and surrounding V1" rule)
 

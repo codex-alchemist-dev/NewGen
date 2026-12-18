@@ -1,5 +1,7 @@
 # Sonoral™ and AcoustX V2: complete report
 
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all V2 pitches because many assumed Atom SKUs use ZAM. V1 Atom 500 and Atom Ultra 500 have on-package LPDDR6X only (no ZAM, no Kache Kore); Core i500 has DDR6 (no ZAM) but does have Kache Kore. Francis also ruled that SoRT owns all sound-ray-tracing hardware (Sonoral = the open-source model, AcoustX = the Intel driver). Hardware sections were moved to [sort/](sort/README.md); current hardware figures: [sort/V2-REPORT.md](sort/V2-REPORT.md). Kept below for the record.
+
 **Status: everything in this report is Proposed. Francis decides.** This is the V2 report for `Intel/Eventide/Technology/Sonoral` (the pipeline that runs on SoRT) and `Intel/Eventide/Technology/AcoustX` (the open API). It brings 16 rounds of work into one document (Dec 17–18 2026). Where Francis's input was needed and the question was not a node decision, this report takes the best default, marks it **default taken (proposed)** in §8, and lists it for his review in §9.
 
 Ownership is the same as in V1:
@@ -34,37 +36,13 @@ The full framing is in [sonoral.md](sonoral.md) §1 and [acoustx.md](acoustx.md)
 
 ## 2. Sonoral V2 at a glance
 
-| | V1 | V2 (proposed) | Basis |
-|---|---|---|---|
-| Ray-paths per block, Core 500 die | 6,144 | **743,000 (~121×)** | worst of five scenes, SoRT measured locality + T7 + T8 |
-| Atom package / Xeon X9 | 12,288 / 24,576 | **393,000 / 2.97 M** | Atom 32× per die (no Kache Kore) |
-| Ray-paths behind every IR (8-frame history) | 49,152 | **5.9 M** (X9 23.8 M) | |
-| Sources per die | 64 | **1,024**, clustered to 256 voices (+18–34% ray energy, measured) | SoRT S6 |
-| SoRT power, V1 reference scene | 118 mW | **4.7 mW** (Atom 10.9 mW) | itemised model, R12b |
-| Energy per ray-path | 51 nJ | **~1.6 nJ** | |
-| SoRT peak per die | 210 mW TE | 346 mW, all blocks at full rate (HWTD keeps the coincident sum under V1's 412 mW) | joint power table |
-| Whole audio chain, reference scene | — | **≈46 mW** (42–48; 49–55 with S7 late paths) | Klangkerne joint table |
-| Full-RT motion-to-ear | 6.4 ms (Klangkerne 6.5) | **6.5 ms default** · 5.1 ms short block · **4.4 ms Race** | |
-| Head turn to ear, wired | 6.4 ms | **≈1.3 ms physical, ≈0 perceived** · **≈0.36 ms** Stream profile | Klangkerne K16/R6/R8 |
-| Delay-tap resolution | — | **1/64 sample (0.11 mm)** | |
-| Early-IR reach | 2,048 taps (43 ms) | **8,192 taps (171 ms)**, halls to ~29,000 m³ | |
-| UTD diffraction per die | 2.4 M/s | **256 M/s, up to 3rd order** | |
-| Ambisonics | not stated | **7th order (64 ch)** on every tier | |
-| Material LUT | "8 KB" | **1 KB** (2 KB with transmission); V1 arithmetic error logged | |
-| Bit-exact across tiers | "behaves identically" | **Tier-Invariant: up to 303k paths, +23 µW** | |
-| Scene file (.ablx) | 14–60 MB | **6.1–26 MB** (~33 B per triangle) | |
-| Streamed scenes | whole scene in bLLC | **neighbourhood resident (15 rooms; 3.8 on Atom) + Horizon Tail** | §4 |
-| Moving geometry | refit; destruction stale "until the next bake" | movers cost 14–17% of the gain; **doors and destruction become portal toggles**, landing next block | SoRT round 7 |
-
-Without T8 (foliage as volumes) the worst scene (forest) gives 80× (Atom 11×). Without T7 (SAH tree) the worst scene gives 59×. Both are bake-time only, and their cost was measured in §5.
-
----
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#2-sort-v2-at-a-glance-from-audioreportmd). Sonoral cites it; it does not model hardware.
 
 ## 3. The pipeline (Sonoral)
 
 **Kept from V1:** one 2.67 ms block, five blocks (TE, DU, BDU, IRA, Material LUT), seven fixed resolvers, listener-out tracing, and the IR landing within one block.
 
-**V2 items** (one line each; detail in the round files)
+**V2 items** (one line each; detail in the round files). P1–P11, D1 and D2 are SoRT hardware items; their detail moved to [sort/pipeline-and-power.md](sort/pipeline-and-power.md).
 
 | Id | Item | Round |
 |---|---|---|
@@ -89,7 +67,7 @@ Without T8 (foliage as volumes) the worst scene (forest) gives 80× (Atom 11×).
 | M4 | Tier-Invariant ceiling follows the lowest tier (now Atom): 303k paths, K = 2; K = 1 to ~197k | 5, 12 |
 | — | Horizon Tail (§4) | 9–15 |
 
-**Benchmark column for the page (V1's own benchmark scene: 64 sources × 32 rays × 3 bounces).** V1 SoRT reads 118 mW / 6.4 ms / 0.0% / full UTD. V2 Sonoral reads **4.7 mW / 6.5 ms default (4.4 ms Race) / 0.0% / full UTD to 3rd order**. The 0.0% frame-impact line holds because "SoRT never arbitrates" is unchanged.
+**Benchmark column.** Moved to SoRT: the hardware benchmark row (power, paths) is in [sort/V2-REPORT.md](sort/V2-REPORT.md). The 0.0% frame-impact line holds because "SoRT never arbitrates" is unchanged.
 
 ---
 
@@ -124,20 +102,7 @@ Detail: [round-9.md](round-9.md), [sonoral-round-12.md](sonoral-round-12.md), [s
 
 ## 5. Bake (V1: "The acoustic BLAS is a bake-time cost")
 
-All measured on one 2.1 GHz Xeon core, with SoRT's own builder and scenes for T7/T8.
-
-| Stage | Measured |
-|---|---|
-| QEM decimation 2.1 M → 8,400 triangles | 5.1 s |
-| Edge flagging | 7.7 ms |
-| 48-mode low-frequency solve, 100 m³ | 0.37 s (V1 Tiefton FEM ~4 s per zone) |
-| **T7 SAH tree** | ~0.2 M tris/s; **64 ms per room**; 0.9–20.6 s per whole scene; +1.6% on V1's ~4 s per zone |
-| **T8 foliage volumes** | halves forest triangles; SAH build 10.0 → 4.7 s (net saving) |
-| Runtime re-bake (X5) | median split (~15 ms for 50k triangles on 8 cores); SAH restored at the next full bake |
-
-Verdict: the 121× headline is honestly "bake-time only".
-
----
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/horizon-and-bake.md](sort/horizon-and-bake.md#5-bake-v1-the-acoustic-blas-is-a-bake-time-cost-from-audioreportmd). Sonoral cites it; it does not model hardware.
 
 ## 6. AcoustX v1.3 (draft header: [acoustx-v13/acx_v13.h](acoustx-v13/acx_v13.h))
 
@@ -180,7 +145,7 @@ Golden scenes ship pre-baked with a SHA-256. A full run is ~34 device-hours per 
 | C1 | "Five blocks", four listed | name the LUT as the fifth block |
 | C2 | LUT "8 KB" = 1 KB | V1 arithmetic error, logged; V2 uses 1 KB |
 | C3 | 96M steps/s vs 9 ns bLLC cost | reconciled in SoRT round 2 (logic vs memory-bound rates) |
-| C4 | Atom has no Kache Kore, yet the BLAS "lives in shared bLLC" | Atom: 1 MB node store + ZAM (SoRT route A) |
+| C4 | Atom has no Kache Kore, yet the BLAS "lives in shared bLLC" | **Rejected premise (ZAM on Atom).** Atom is LPDDR6X only; SoRT owns the answer: [sort/V2-REPORT.md](sort/V2-REPORT.md) §0 |
 | C5 | 6.4 ms (Sonoral) vs 6.5 ms (Klangkerne) | 6.5 ms on both |
 | C6 | phone tier not named in the tier table | name Atom / Atom Ultra (×2) |
 | C7 / A1 | "Zero watts" vs "1.8 mW" leakage | keep "zero watts, from the API's side of the fence"; Klangkerne V2 cuts idle to ~0.2 mW (K23) |
@@ -197,7 +162,7 @@ Golden scenes ship pre-baked with a SHA-256. A full run is ~34 device-hours per 
 | Question | Default taken | Why |
 |---|---|---|
 | Motion-to-ear figure (C5) | **6.5 ms** on both pages | Klangkerne owns the headline |
-| Atom BLAS home (C4) | **1 MB node store + ZAM** | the only measured route (32× worst case) |
+| Atom BLAS home (C4) | ~~1 MB node store + ZAM~~ **rejected (Atom has no ZAM)**; SoRT owns it | see [sort/V2-REPORT.md](sort/V2-REPORT.md) |
 | Phone tier naming (C6) | **name Atom / Atom Ultra ×2** in the tier table | matches the SKU generator |
 | "Zero watts" (A1) | keep the API sentence; Klangkerne gives the leakage figure | both true at their own layer |
 | Sonica vs AcoustX (A3/Q4) | **AcoustX `listener.h` reaches SoRT directly; Sonica is Klangkerne's native mix API**, and the two stack, so spatial IRs from AcoustX feed Sonica's mix | keeps V1's "DXR is the spec; RTX is the machine" layering |
@@ -222,35 +187,7 @@ Golden scenes ship pre-baked with a SHA-256. A full run is ~34 device-hours per 
 
 ## 9b. Review challenges (coordinator, Dec 18) and answers
 
-**The reference-scene power, itemised** (Core 500 at 121×, mid values; `tools/sonoral_model.py`, REPORT section):
-
-| Line | Core 500 | Atom |
-|---|---|---|
-| Traversal | 1.77 mW | 6.56 mW |
-| Resolvers (distance, material, Doppler, directivity, HOA) | 0.12 | 0.12 |
-| Diffraction (DU) + IR assembly + binaural fork | 0.11 | 0.11 |
-| Clock and control overhead (30% of dynamic) | 0.60 | 2.04 |
-| Leakage, one core awake | 1.35 | 1.35 |
-| Always-on control + SRAM | 0.70 | 0.70 |
-| **Total** | **4.65 mW** | **10.89 mW** |
-
-The 5.4 mW figure doesn't appear in any current file. The chain went 5.6 mW (round 2, 85× estimate), then 6.0 mW (round 5, 76× measured), then 4.65 mW (round 12, 121×). Any value in between is from a superseded round.
-
-**Why Atom draws ~11 mW against ~5–6 mW.** Every extra milliwatt is traversal. Atom has no Kache Kore, so node fetches that miss its 1 MB store go to ZAM. A step costs about 68 pJ there, against 18 pJ on a Kache tier (32× locality against 121×). Resolvers, DU, IRA, leakage and the always-on share are identical. Atom is still 11× under V1's 118 mW.
-
-**Teleport worst case** (listener jumps to an unloaded zone, no warning):
-
-| t | Event |
-|---|---|
-| 0 | Teleport. The previous IR keeps playing, so there is no gap. |
-| 50 µs | The listener's own room (271 KB) is refilled from ZAM. |
-| 0.76 ms | The whole 4 MB S5 store is refilled (Atom's 1 MB store: 0.19 ms). |
-| 2.67 ms | The first new IR lands on time: **zero missed blocks**. |
-| 21 ms | The 8-frame IR history is full again. In block 1 the energy noise is ×2.8 (1 of 8 frames). |
-
-Far rooms sound right from the first block, because every zone's 64 B reverb prior stays resident. The title's best practice is to call `acxZonePin()` before a scripted teleport. Zones that are on SSD rather than in ZAM are the title's streaming job, as in V1.
-
-**Bake +1.6%, shown.** Rooms scene: 12.28 s SAH ÷ 192 rooms = 64 ms per room. Against V1's ~4 s per zone, 64 ms ÷ 4,000 ms = **1.6%**. Measured against the median-split tree it replaces (30.5 ms per room), T7's extra is 33.5 ms, or **0.8%**. Full table in §5 and `tools/bake_t7t8.out`.
+> **Moved to SoRT (Dec 18).** The itemised reference-scene power, the Atom power explanation (which wrongly assumed ZAM on Atom), the teleport refill timeline and the bake +1.6% working are hardware. They now live in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#review-answers-moved-from-audioreportmd-9b) and are superseded by [sort/V2-REPORT.md](sort/V2-REPORT.md).
 
 **Does the CTS still test each vendor's own bake? Yes.** Families 1–12 load pre-baked golden scenes (with a SHA-256), so they test the implementation alone. Family 13 bakes the same source meshes with the vendor's own tool. The result must load, show 0 leaks, and match the golden acoustics within one ISO 3382-1 JND. It is not held to bit-exactness, so vendors can build better trees.
 
@@ -260,8 +197,8 @@ Far rooms sound right from the first block, because every zone's 64 B reverb pri
 
 ## 10. How the figures were made
 
-- [`tools/sonoral_model.py`](tools/sonoral_model.py) → `sonoral_model.out`: energy, latency and memory model. Sections are numbered by round: R5 measured locality, R8/R12b SoRT figures, R9 per-tier power, R12 Horizon Tail. Constants are cited inline: V1-derived 42 steps per path; SRAM 0.02–0.05 pJ/bit; 30% overhead.
-- [`tools/bake_bench.py`](tools/bake_bench.py) (decimation, edges, modal solve) and [`tools/bake_t7t8.c`](tools/bake_t7t8.c) (T7/T8 builds using SoRT's `trace3.c`): measured on this container.
+- [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) → `sonoral_model.out`: energy, latency and memory model. Sections are numbered by round: R5 measured locality, R8/R12b SoRT figures, R9 per-tier power, R12 Horizon Tail. Constants are cited inline: V1-derived 42 steps per path; SRAM 0.02–0.05 pJ/bit; 30% overhead.
+- [`sort/tools/bake/bench.py`](sort/tools/bake/bench.py) (decimation, edges, modal solve) and [`sort/tools/bake/t7t8.c`](sort/tools/bake/t7t8.c) (T7/T8 builds using SoRT's `trace3.c`): measured on this container.
 - [`tools/ablx_size.py`](tools/ablx_size.py): `.ablx` V2 layout sizes.
 - Locality, leak shares and door accuracy were measured by SoRT (`sort/tools/locality/`). Klangkerne figures come from its rounds 6–14 and are cited, not re-derived.
 - Real-world facts were checked against sources: Atmos 128 objects (PC); DTS:X 32; MPEG-H L1–L5; Sony 360RA 10/16/24 objects (Sony guideline PDF); SOFA = AES69; ISO 3382-1 JNDs; Woodworth ITD.

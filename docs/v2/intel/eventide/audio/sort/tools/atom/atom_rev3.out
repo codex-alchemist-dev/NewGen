@@ -1,0 +1,120 @@
+V1 = 91.1 nJ/path. Gain = V1 energy per path / Atom energy per path, per die.
+
+full trace store 1 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   35.0   1.87     63x     51x     35x     28x
+museum      31.8   1.24     90x     75x     53x     44x
+office      28.6   0.73    138x    118x     88x     75x
+rooms       31.8   0.75    125x    107x     79x     67x
+urban       31.2   2.13     67x     53x     36x     30x
+WORST                       63x     51x     35x     28x
+
+full trace store 2 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   35.0   1.27     81x     67x     47x     39x
+museum      31.8   1.08     98x     82x     59x     49x
+office      28.6   0.52    161x    141x    109x     95x
+rooms       31.8   0.72    128x    109x     81x     69x
+urban       31.2   1.61     81x     66x     46x     38x
+WORST                       81x     66x     46x     38x
+
+full trace store 4 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   35.0   0.86    102x     86x     63x     54x
+museum      31.8   0.35    164x    148x    120x    106x
+office      28.6   0.08    249x    241x    224x    214x
+rooms       31.8   0.12    219x    209x    188x    176x
+urban       31.2   1.55     83x     68x     47x     39x
+WORST                       83x     68x     47x     39x
+
+Neighbourhood N=4 store 0.5 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   28.6   0.46    172x    152x    119x    104x
+museum      27.4   1.13    112x     93x     66x     55x
+office      21.8   0.32    258x    234x    191x    170x
+rooms       23.1   0.37    236x    212x    169x    150x
+urban       21.8   1.07    153x    127x     91x     76x
+WORST                      112x     93x     66x     55x
+
+Neighbourhood N=4 store 1 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   28.6   0.15    233x    220x    194x    181x
+museum      27.4   0.95    124x    104x     75x     63x
+office      21.8   0.02    364x    361x    353x    348x
+rooms       23.1   0.03    343x    339x    328x    322x
+urban       21.8   0.89    169x    143x    104x     88x
+WORST                      124x    104x     75x     63x
+
+Neighbourhood N=4 store 2 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   28.6   0.02    273x    271x    265x    261x
+museum      27.4   0.76    139x    119x     88x     75x
+office      21.8   0.02    364x    361x    353x    348x
+rooms       23.1   0.02    348x    345x    338x    333x
+urban       21.8   0.25    280x    258x    217x    196x
+WORST                      139x    119x     88x     75x
+
+Neighbourhood N=4 store 4 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   28.6   0.02    273x    271x    265x    261x
+museum      27.4   0.09    252x    243x    224x    213x
+office      21.8   0.02    364x    361x    353x    348x
+rooms       23.1   0.02    348x    345x    338x    333x
+urban       21.8   0.11    326x    312x    283x    267x
+WORST                      252x    243x    224x    213x
+
+Neighbourhood N=15 store 0.5 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   33.4   1.33     83x     69x     48x     40x
+museum      31.7   1.73     73x     59x     40x     33x
+office      27.6   0.86    132x    112x     81x     69x
+rooms       30.2   0.89    121x    102x     74x     62x
+urban       28.9   2.13     72x     58x     39x     32x
+WORST                       72x     58x     39x     32x
+
+Neighbourhood N=15 store 1 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   33.4   0.84    109x     93x     68x     58x
+museum      31.7   1.21     92x     76x     54x     45x
+office      27.6   0.61    157x    136x    103x     88x
+rooms       30.2   0.67    140x    120x     90x     77x
+urban       28.9   1.75     83x     67x     46x     38x
+WORST                       83x     67x     46x     38x
+
+Neighbourhood N=15 store 2 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   33.4   0.60    129x    112x     85x     73x
+museum      31.7   1.07     99x     83x     59x     50x
+office      27.6   0.09    257x    248x    228x    217x
+rooms       30.2   0.23    204x    189x    160x    145x
+urban       28.9   1.37     98x     80x     56x     47x
+WORST                       98x     80x     56x     47x
+
+Neighbourhood N=15 store 4 MB
+scene      nodes  DRAM%  3.75pJ     5pJ     8pJ    10pJ
+forest T8   33.4   0.09    207x    200x    184x    175x
+museum      31.7   0.33    168x    152x    124x    110x
+office      27.6   0.06    267x    260x    245x    236x
+rooms       30.2   0.08    243x    235x    218x    208x
+urban       28.9   0.59    155x    135x    103x     89x
+WORST                      155x    135x    103x     89x
+
+Atom traversal power per die at 5 pJ/bit (worst of five scenes):
+  full hz=0 1 MB: 1.80 nJ/path (forest T8), DRAM I/O 77% of it | V1 budget 6,144 paths: 4.16 mW | at V1's 210 mW TE share: 311k paths/block
+  full hz=0 2 MB: 1.38 nJ/path (urban), DRAM I/O 75% of it | V1 budget 6,144 paths: 3.18 mW | at V1's 210 mW TE share: 406k paths/block
+  full hz=0 4 MB: 1.34 nJ/path (urban), DRAM I/O 74% of it | V1 budget 6,144 paths: 3.09 mW | at V1's 210 mW TE share: 417k paths/block
+  nbhd hz=1 1 MB: 0.88 nJ/path (museum), DRAM I/O 64% of it | V1 budget 6,144 paths: 2.02 mW | at V1's 210 mW TE share: 638k paths/block
+  nbhd hz=1 2 MB: 0.77 nJ/path (museum), DRAM I/O 59% of it | V1 budget 6,144 paths: 1.77 mW | at V1's 210 mW TE share: 730k paths/block
+  nbhd hz=1 4 MB: 0.37 nJ/path (museum), DRAM I/O 14% of it | V1 budget 6,144 paths: 0.86 mW | at V1's 210 mW TE share: 1496k paths/block
+  nbhd hz=2 2 MB: 1.14 nJ/path (urban), DRAM I/O 72% of it | V1 budget 6,144 paths: 2.62 mW | at V1's 210 mW TE share: 493k paths/block
+  nbhd hz=2 4 MB: 0.68 nJ/path (urban), DRAM I/O 52% of it | V1 budget 6,144 paths: 1.56 mW | at V1's 210 mW TE share: 829k paths/block
+
+Rev 3 default (Atom, 4 MB S5 as store, N=15 neighbourhood), worst of five scenes:
+   3.75 pJ/bit: worst urban, 155x, 0.59 nJ/path; traversal at V1 budget 1.35 mW; whole SoRT ref scene 3.93 mW; energy cap 952k paths/block/die
+      5 pJ/bit: worst urban, 135x, 0.68 nJ/path; traversal at V1 budget 1.56 mW; whole SoRT ref scene 4.13 mW; energy cap 829k paths/block/die
+      8 pJ/bit: worst urban, 103x, 0.89 nJ/path; traversal at V1 budget 2.04 mW; whole SoRT ref scene 4.62 mW; energy cap 632k paths/block/die
+     10 pJ/bit: worst urban, 89x, 1.03 nJ/path; traversal at V1 budget 2.37 mW; whole SoRT ref scene 4.94 mW; energy cap 545k paths/block/die
+  lane cap (36 lanes x 0.26 G visits/s, 37.8 visits+leaves/path): 660k paths/block/die
+  LPDDR6X latency 100 ns: 55 M fetches/s/die (2.7 GB/s), 5.5 fetches in flight; rays in flight per lane 1.15 -> 42 per die (~2.6 KB state)
+  LPDDR6X latency 150 ns: 55 M fetches/s/die (2.7 GB/s), 8.3 fetches in flight; rays in flight per lane 1.23 -> 44 per die (~2.8 KB state)
+  LPDDR6X latency 200 ns: 55 M fetches/s/die (2.7 GB/s), 11.0 fetches in flight; rays in flight per lane 1.31 -> 47 per die (~2.9 KB state)

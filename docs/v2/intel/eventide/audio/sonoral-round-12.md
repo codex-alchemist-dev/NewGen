@@ -1,6 +1,6 @@
 # Sonoral™ V2, round 12: Horizon Tail, the Sonoral side
 
-**Status: Proposed.** Francis decides. This round adds to AcoustX X28 ([round-9.md](round-9.md)). Figures come from [`tools/sonoral_model.py`](tools/sonoral_model.py) section R12 and are estimates. The asks to SoRT and Klangkerne are listed at the end. This round does not duplicate their hardware. SoRT owns traversal and Klangkerne owns the late-tail rendering (V1: the FDN is on Klangkerne).
+**Status: Proposed.** Francis decides. This round adds to AcoustX X28 ([round-9.md](round-9.md)). Figures come from [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) section R12 and are estimates. The asks to SoRT and Klangkerne are listed at the end. This round does not duplicate their hardware. SoRT owns traversal and Klangkerne owns the late-tail rendering (V1: the FDN is on Klangkerne).
 
 ## 1. What a ray sees through a portal
 
@@ -24,31 +24,11 @@ This is the familiar double-slope decay of coupled rooms, so a small reverberant
 
 ## 1b. How much energy goes through the horizon (SoRT round 5, measured)
 
-SoRT measured listener-out paths across five scenes (rooms, museum, urban, office, forest). Path energy is not weighted by source or by 1/r, so these are upper bounds.
-
-| Resident set | 3 bounces | 16 bounces |
-|---|---|---|
-| N = 15 zones (S5 tiers) | 0.04–6.9% of path energy | 2.1–9.0% |
-| N = 4 zones (Atom) | 10.5–18% | 21–57% |
-
-On the S5 tiers, Horizon Tail is a minor term for early paths and a single-digit share for deep late paths. On Atom it carries real IR energy, so there the accuracy of the zone RT60 (the X25 traced value blended with the prior) is what counts. CTS family 9 ([acoustx-round-11.md](acoustx-round-11.md)) is therefore mainly a test of the Atom tier. 13–24% of steps fall outside N = 4, so in section 2 read the 10–25% rows for Atom and the 1% row for S5 tiers.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/horizon-and-bake.md](sort/horizon-and-bake.md#1b-how-much-energy-goes-through-the-horizon-sort-round-5-measured-from-audiosonoral-round-12md). Sonoral cites it; it does not model hardware.
 
 ## 2. Hardware path on SoRT (proposed; SoRT owns it)
 
-1. **Portal proxies.** The bake writes each portal from the .ablx zones and portals section as one flagged quad in the resident BLAS. That adds one primitive per portal. T7's SAH build handles it like any leaf.
-2. **Termination.** When a ray hits a portal proxy whose far zone is not resident, the TE ends the path there. When the far zone is resident, the proxy is transparent and the path continues as today.
-3. **Accumulation.** For each portal, 8 band sums plus one energy-weighted length sum: 36 B. It uses integer (fixed-point) adds, so the order of addition doesn't matter. That keeps Tier-Invariant mode bit-exact (X19).
-4. **Handoff.** At block end, each far zone gets one Horizon record of 40 B: zone id, portal id, t₀ (µs), G_b (8 × 16-bit) and the zone's RT60 prior (8 × 16-bit, from X25). With 64 zones × 4 listeners that is 10 KB per block (3.8 MB/s). This is the same order as the S7 stream Klangkerne already sized (8 KB per block).
-
-| Cost (estimate) | Value |
-|---|---|
-| Energy per portal hit | ~17 pJ |
-| 1% / 10% / 25% of 768k paths leaving the set (round-9 basis; ~3% lower at 743k) | 0.05 / 0.50 / 1.24 mW |
-| Traversal those paths no longer spend (budget freed for more paths) | ~1 / 11 / 27 mW |
-| Accumulator SRAM, 64 / 256 portals | 2.2 / 9.0 KB |
-| Silicon | one flag bit per primitive, one accumulator bank |
-
-Net: Horizon Tail frees more traversal energy than it costs at every leak rate. In practice HWTD reinvests the freed budget in more paths inside the resident set, where they add detail.
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/horizon-and-bake.md](sort/horizon-and-bake.md#2-hardware-path-on-sort-proposed-sort-owns-it-from-audiosonoral-round-12md). Sonoral cites it; it does not model hardware.
 
 ## 3. V1 checks
 

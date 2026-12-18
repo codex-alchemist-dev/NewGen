@@ -1,26 +1,14 @@
 # Sonoral™ and AcoustX V2: figure sheet (latest value per item)
 
-**Status: every figure is Proposed.** Francis decides. **Complete report: [REPORT.md](REPORT.md).** One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); round 11 = CTS 1.3 test-vector plan ([acoustx-round-11.md](acoustx-round-11.md)); summary: [sonoral-v2-summary.md](sonoral-v2-summary.md); round 16 = fixed CTS bake + X30 ([acoustx-round-16.md](acoustx-round-16.md)); round 15 = T7/T8 bake cost measured + SoRT Horizon Tail answers ([sonoral-round-15.md](sonoral-round-15.md)); round 14 = read-back: every round file carries a "Superseded figures" note; round 13 = Horizon Tail end to end + X29 ([sonoral-round-13.md](sonoral-round-13.md)); round 12 = Horizon Tail on SoRT ([sonoral-round-12.md](sonoral-round-12.md)) + figures moved to SoRT round 5 (five scenes, [sort/round-5.md](sort/round-5.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`tools/sonoral_model.py`](tools/sonoral_model.py); bake timings: [`tools/bake_bench.py`](tools/bake_bench.py).
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all V2 pitches because many assumed Atom SKUs use ZAM. V1 Atom 500 and Atom Ultra 500 have on-package LPDDR6X only (no ZAM, no Kache Kore); Core i500 has DDR6 (no ZAM) but does have Kache Kore. Francis also ruled that SoRT owns all sound-ray-tracing hardware (Sonoral = the open-source model, AcoustX = the Intel driver). Hardware sections were moved to [sort/](sort/README.md); current hardware figures: [sort/V2-REPORT.md](sort/V2-REPORT.md). Kept below for the record.
+
+**Status: every figure is Proposed.** Francis decides. **Complete report: [REPORT.md](REPORT.md).** One row per item, newest round wins. Estimates unless marked measured. Detail and reasoning live in the round files: [sonoral.md](sonoral.md), [sonoral-round-2.md](sonoral-round-2.md) … [sonoral-round-5.md](sonoral-round-5.md); round 8 = consistency audit against SoRT round 4 ([sort/round-4.md](sort/round-4.md)), model section R8; round 9 = per-tier power + X28 Zone Streaming ([round-9.md](round-9.md)); round 10 = AcoustX v1.3 draft header ([acoustx-round-10.md](acoustx-round-10.md), [acx_v13.h](acoustx-v13/acx_v13.h)); round 11 = CTS 1.3 test-vector plan ([acoustx-round-11.md](acoustx-round-11.md)); summary: [sonoral-v2-summary.md](sonoral-v2-summary.md); round 16 = fixed CTS bake + X30 ([acoustx-round-16.md](acoustx-round-16.md)); round 15 = T7/T8 bake cost measured + SoRT Horizon Tail answers ([sonoral-round-15.md](sonoral-round-15.md)); round 14 = read-back: every round file carries a "Superseded figures" note; round 13 = Horizon Tail end to end + X29 ([sonoral-round-13.md](sonoral-round-13.md)); round 12 = Horizon Tail on SoRT ([sonoral-round-12.md](sonoral-round-12.md)) + figures moved to SoRT round 5 (five scenes, [sort/round-5.md](sort/round-5.md)); [acoustx.md](acoustx.md) … [acoustx-round-5.md](acoustx-round-5.md). Model: [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py); bake timings: [`sort/tools/bake/bench.py`](sort/tools/bake/bench.py).
 
 R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 
 ## Sonoral: throughput and power
 
-| Item | V1 | V2 (latest) | Round |
-|---|---|---|---|
-| Ray-paths per block per die, Core 500 | 6,144 | **743,000** (~121×, worst of five scenes, SoRT round 5 with T7 SAH tree + T8 foliage volumes, both bake-time only); 80× (492k) without T8, 59× without T7; ~134× lane cap | 12 |
-| Atom package (2 dies) | 12,288 | **393,000** (~32× per die, worst of five, T7 + T8 + wavefront); 11× without T8 | 12 |
-| Xeon / X9 (4 dies) | 24,576 | **2.97 M** | 12 |
-| Ray-paths behind every IR (8-frame history), Core 500 / X9 | 49,152 / 196,608 | **5.9 M / 23.8 M** | 12 |
-| Sources (SoRT S6), Core 500 / 2-die / X9 | 64 / 128 / 256 | **1,024 / 2,048 / 4,096**; clustering to 256 voices adds 18–34% ray energy (SoRT round 5, measured) | 2, 12 |
-| Whole-SoRT power, V1 reference scene | 118 mW | **4.7 mW** (Core 500); 10.9 mW (Atom); 5.8 / 27 mW without T8 | 12 |
-| Energy per ray-path | 51 nJ | **~1.6 nJ** (scaled to 121×) | 12 |
-| SoRT peak per die | 210 mW TE | **346 mW** (TE + DU + BDU + IRA) | SoRT r2 |
-| Whole audio chain, reference scene | — | **≈46 mW** (SoRT + Klangkerne); Klangkerne joint table 42–48 mW, 49–55 with S7 late paths (+6.8) | 3, 8 |
-| Per-tier SoRT power, 6,144 / 24,576 / 100k paths | — | **4.7 / 13.8 / 49.8 mW** (Kache tiers, 121×); Atom 10.9 / 41.4 / 167 mW | 12 |
-| X9 inter-die IR merge, 16 listeners | — | **2.95 GB/s, 1.2 mW** | 4 |
-| Dispatch imbalance (static hash) | — | **0.8–3.1%** (2σ) | 4 |
-| Ray coherence sorting | — | **always on for Atom; HWTD's choice elsewhere** | 5 |
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/pipeline-and-power.md](sort/pipeline-and-power.md#sort-throughput-and-power-from-audiofiguresmd). Sonoral cites it; it does not model hardware.
 
 ## Sonoral: latency
 
@@ -61,14 +49,7 @@ R4 route (S5 treelet cache) and Atom A are **favoured by Francis, proposed**.
 
 ## Bake (measured on this container, one 2.1 GHz Xeon core)
 
-| Stage | Measured |
-|---|---|
-| QEM decimation 2.1 M → 8,400 triangles (250:1) | **5.1 s** |
-| Diffraction-edge flagging | **7.7 ms** |
-| 48-mode low-frequency solve, 100 m³ room | **0.37 s** (V1 Tiefton FEM: ~4 s per zone) |
-| 50k-triangle re-bake region on 8 CPU cores (estimate) | **~15 ms ≈ 6 blocks** |
-| T7 SAH acoustic BLAS build (SoRT builder, one core) | **~0.2 M tris/s; 64 ms per room; 0.9–20.6 s per whole scene** (2.1–2.3× median split) |
-| T8 foliage volumes | **halves forest triangles (1.92 → 0.95 M); SAH build 10.0 → 4.7 s** |
+> **Moved to SoRT (Dec 18, Francis: all hardware belongs to SoRT).** This hardware section now lives in [sort/horizon-and-bake.md](sort/horizon-and-bake.md#bake-measured-on-this-container-one-21-ghz-xeon-core-from-audiofiguresmd). Sonoral cites it; it does not model hardware.
 
 ## AcoustX v1.3 draft
 

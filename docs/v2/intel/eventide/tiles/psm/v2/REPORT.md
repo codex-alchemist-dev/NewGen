@@ -56,6 +56,13 @@ Built the Eventide way, as scalable cores: root cores, a CSME core, PQC engines,
 | One-way counters, 512 fuses per slot | 42 years of monthly updates (CALC) | ROUND-3 §4.1 |
 | Key zeroing, 4 KB | 128 ns (CALC) | ROUND-3 §3.3 |
 | Brown-out hold-up for one counter write | 11 nF ≈ 0.028 mm² MIM on a 1.8 V node (CALC) | ROUND-3 §3.3 |
+| LMS firmware-signature verify | ≈52 µs (CALC) | ROUND-3 §2.3 |
+| Certificate chain (device CA, EK, AK) | ≈22 KB (CALC) | ROUND-3 §2.4 |
+| Engine load at 100 tokens/s | ≈0.2 mW average (CALC) | ROUND-3 §2.4 |
+| Dock-fibre session keys, derived on the PSM and loaded into the I/O tile's key slots | ≈0.4 ms of engine time per handshake (CALC) | ROUND-3 §2.4, `../io/ROUND-3.md` §2.4 |
+| Tamper zeroing only when two independent sensors agree (glitch alerts stay advisory, decided) | — | ROUND-3 §3.3 |
+| Fast-Fetch on by default; PUF-wrapped keys an option, off by default | — | combined-thread summary (branch claude/project-thread-5k3693) |
+| PSM stays on 14A-E (no move to the 06E 0.2 V floor) | — | ROUND-4 §3.1 |
 | Attestation-gated regulators, HWTD sensor feed | zero added hardware | NOTES PSM-3, PSM-4 |
 
 ---
@@ -154,12 +161,12 @@ Extends V1's "Hardware-Attested AI Inference" use case.
 4. **Masked PQC engine** (P1): +≈0.025 mm². Default: proposed, not added.
 5. **Trusted I/O link encryption** on the I/O tile (P4). Default: proposed, not added.
 6. **LightPrint** (P5) and **QuantumSeed** (P6) on the light tile. Default: proposed, not added.
-7. **Link encryption on the fibre exit** (open since Dec 16, FOveros SECURITY.md). Default: proposed, not added.
+7. **Link encryption on the fibre exit** (open since Dec 16, FOveros SECURITY.md). The dock fibre already gets PSM-derived session keys (carried, §3). Default for any other fibre exit: proposed, not added.
 8. **TDT "pause execution"** as a request to HWTD. Default: yes.
 9. **TDT's NPU on i500**: the PSM's own engine, so i500 keeps TDT. Default: yes.
 10. **CNSA 2.0 set on every SKU** (one engine, no SKU split). Default: yes.
 11. **SGX-NG** on all families (tile page) vs SGX on Xeon only (SKU pages). Default: unchanged, flagged.
-12. **Certifications** (FIPS 140-3 Level 2, EAL 3+): V1 wording kept as is.
+12. **Certifications** (FIPS 140-3 Level 2, EAL 3+, SP800-193): V1 carries no certificate IDs. Default (carried from the combined-thread summary): keep them out of V2 copy until IDs exist.
 
 ---
 

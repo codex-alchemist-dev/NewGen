@@ -33,5 +33,5 @@
 ## What changed from the rejected pitch
 
 - All hardware content (paths per die, mW, nJ per path, node stores, ZAM, Kache, locality, T7/T8 tree gains, per-tier power) is out. SoRT is moving it into `../sort/`.
-- **Atom / Atom Ultra have no ZAM and no Kache Kore** (LPDDR6X only, V1 SKU pages). Nothing in the software depends on either. Wherever the old docs said "refill from ZAM", the model now says "refill from system memory", and SoRT supplies the timing.
+- **Atom / Atom Ultra have no ZAM and no Kache Kore** (LPDDR6X, per the V1 Atom 500 and Atom Ultra 500 family pages). Nothing in the software depends on either. Wherever the old docs said "refill from ZAM", the model now says "refill from system memory", and SoRT supplies the timing.
 - The software content is kept and improved: the model, API X1–X31, the bake, CTS, Horizon Tail as an algorithm, Acoustic Timewarp, Race, and Tier-Invariant. It adds a full big-idea round (H1–H10 → X32–X38).

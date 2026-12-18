@@ -7,9 +7,12 @@ V1_MAX_mW, V1_IDLE_mW = 45.0, 1.0                    # V1 GNA page
 CIM_TOPS_W = 44.0                                    # A, charge-domain CIM at the macro (kept from round 2)
 STREAM_TOPS_W = 10.0                                 # A, digital MACs fed from MRAM (no CIM reuse)
 SRAM_LEAK_W_PER_BIT = 50e-12 * 0.5                   # A, 50 pA/bit at 0.5 V (round 2)
-MRAM_PJ_PER_BIT = 1.0                                # A, eMRAM read energy incl. periphery
-MRAM_UM2_22FFL = 0.0486                              # SRC, Intel 22FFL STT-MRAM cell
-MRAM_SHRINK = 2.0                                    # A, 14A-E MRAM cell vs 22FFL (must come true)
+IGZO_PJ_PER_BIT = 0.4                                # V2, Kache IGZO tier planning read energy (Kache V2-REPORT)
+BOND_PJ_PER_BIT = 0.08                               # V1, FOveros 2.0 figure, used as a ceiling for the hybrid-bond hop
+IGZO_UM2 = 0.03                                      # V2, stacked 2T0C cell assumed by the LPNPU thread
+IGZO_REFRESH_J_PER_BIT = 0.07e-6 / 64e6              # V2, LPNPU shelf: 0.07 uW for 64 Mbit at 1 s retention
+HOT_RETENTION_S, ROOM_RETENTION_S = 1.0, 1000.0      # hot = LPNPU planning floor; room = imec >1e3 s
+# MRAM on 14A-E was ruled out by Francis (Dec 18): 14A-E is a real Intel node and stays untouched.
 SRAM_UM2 = 0.021                                     # SRC, 18A HD cell, used as 14A-E SRAM (node docs)
 ARRAY_OVERHEAD = 1.4                                 # A, periphery
 ADC_mW_PER_CH = 0.2                                  # A, low-power audio sigma-delta (round 2)
@@ -33,7 +36,7 @@ models = {  # name: (params, bits, rate_hz)
 audio_bits = sum(p * b for p, b, r in models.values())
 CAPTIONS_PARAMS, CAPTIONS_BITS, CAPTIONS_FPS, CAPTIONS_BATCH = 34e6, 4, 50, 4   # SRC Moonshine streaming tiny 34M, 50 Hz; batch = 80 ms lookahead
 captions_bits = CAPTIONS_PARAMS * CAPTIONS_BITS
-mram_bits = audio_bits + captions_bits
+store_bits = audio_bits + captions_bits
 def mm2(bits, um2): return bits * um2 * ARRAY_OVERHEAD / 1e6
 
 # ---- power by mode (tile only; mics listed separately) ----
@@ -48,9 +51,12 @@ call_loaded_bits = sum(models[k][0] * models[k][1] for k in ("wake word", "echo 
 call = quiet + 4 * ADC_mW_PER_CH * 1e3 + leak_uW(call_loaded_bits) + sum(
     mac_uW(models[k][0], models[k][2], CIM_TOPS_W) for k in ("wake word", "echo + noise, joint", "only-you voice filter", "voice gate (GMM, V1 path)"))
 cap_traffic_bps = captions_bits * CAPTIONS_FPS / CAPTIONS_BATCH
-captions = listen + mac_uW(CAPTIONS_PARAMS, CAPTIONS_FPS, STREAM_TOPS_W) + cap_traffic_bps * MRAM_PJ_PER_BIT * 1e-12 * 1e6
-reload_uJ = audio_bits * MRAM_PJ_PER_BIT * 1e-6
-reload_us = audio_bits / (16 * 256 / 5e-9) * 1e6     # A, 16 banks x 256 bit per 5 ns read
+captions = listen + mac_uW(CAPTIONS_PARAMS, CAPTIONS_FPS, STREAM_TOPS_W) + cap_traffic_bps * (IGZO_PJ_PER_BIT + BOND_PJ_PER_BIT) * 1e-12 * 1e6
+reload_uJ = audio_bits * (IGZO_PJ_PER_BIT + BOND_PJ_PER_BIT) * 1e-6
+reload_us = audio_bits / 8e12 * 1e6                 # A, 1 TB/s over the hybrid bond
+refresh_room_uW = store_bits * IGZO_REFRESH_J_PER_BIT / ROOM_RETENTION_S * 1e6
+refresh_hot_uW = store_bits * IGZO_REFRESH_J_PER_BIT / HOT_RETENTION_S * 1e6
+quiet_hot = quiet + refresh_hot_uW
 
 # ---- area ----
 LOGIC_mm2 = 2.0                                      # round 3/7: 2 mm2 N3B-equivalent logic incl. CIM macros
@@ -58,25 +64,37 @@ SRAM_MB = 2.5
 area = {
     "logic + CIM macros": LOGIC_mm2,
     "2.5 MB SRAM (CIM working set)": mm2(SRAM_MB * MB, SRAM_UM2),
-    "MRAM, audio set": mm2(audio_bits, MRAM_UM2_22FFL / MRAM_SHRINK),
-    "MRAM, captions": mm2(captions_bits, MRAM_UM2_22FFL / MRAM_SHRINK),
     "analog front end, 4 ch": 0.15,                  # A
 }
-total_area = sum(area.values())
+gna_die = sum(area.values())                         # 14A-E die, unchanged node
+igzo_die = mm2(store_bits, IGZO_UM2)                  # 06E die, one IGZO layer, hybrid-bonded on top
+total_area = max(gna_die, igzo_die)                  # stack footprint
 
 if __name__ == "__main__":
-    print(f"audio set {audio_bits/MB:.2f} MB, captions {captions_bits/MB:.1f} MB, MRAM total {mram_bits/MB:.1f} MB")
+    print(f"audio set {audio_bits/MB:.2f} MB, captions {captions_bits/MB:.1f} MB, IGZO store {store_bits/MB:.1f} MB")
     for k, (p, b, r) in models.items():
         print(f"  {k:30s} {p/1e6:5.2f}M x{b}b  {p*b/MB:5.2f} MB  {mac_uW(p, r, CIM_TOPS_W):7.2f} uW at {r} Hz")
     print(f"quiet room   {quiet:8.1f} uW tile (+{MIC_WOS_uW:.0f} uW mic, wake-on-sound)   V1 idle <{V1_IDLE_mW*1e3:.0f} uW -> {V1_IDLE_mW*1e3/quiet:.0f}x under")
     print(f"listening    {listen:8.1f} uW tile (+{MIC_ON_uW:.0f} uW mic)")
     print(f"call, 4 mics {call:8.1f} uW tile (loaded set {call_loaded_bits/MB:.2f} MB of {SRAM_MB} MB)")
-    print(f"captions     {captions:8.1f} uW tile  (MRAM traffic {cap_traffic_bps/1e9:.2f} Gb/s)")
-    print(f"weight reload from MRAM: {reload_uJ:.1f} uJ, {reload_us:.1f} us")
+    print(f"captions     {captions:8.1f} uW tile  (IGZO traffic {cap_traffic_bps/1e9:.2f} Gb/s)")
+    print(f"IGZO refresh {refresh_room_uW:.4f} uW at 25 C, {refresh_hot_uW:.2f} uW hot (1 s retention); quiet room hot {quiet_hot:.1f} uW")
+    print(f"weight reload from IGZO: {reload_uJ:.1f} uJ, {reload_us:.1f} us")
     for k, v in area.items(): print(f"  area {k:30s} {v:5.2f} mm2")
-    print(f"area total {total_area:.2f} mm2 (floorplan slot 8.7 mm2)")
+    print(f"14A-E GNA die {gna_die:.2f} mm2, 06E IGZO die {igzo_die:.2f} mm2, stack footprint {total_area:.2f} mm2 (floorplan slot 8.7 mm2)")
     # self-checks: every mode inside V1's ceiling, idle inside V1's idle
     assert quiet < V1_IDLE_mW * 1e3 and listen < V1_IDLE_mW * 1e3
     assert max(call, captions) < V1_MAX_mW * 1e3
-    assert total_area < 8.7
+    assert total_area < 8.7 and quiet_hot < V1_IDLE_mW * 1e3
     assert call_loaded_bits <= SRAM_MB * MB, "call set must fit the CIM working set"
+
+# ---- alternatives to the stacked 06E IGZO die (Francis ruled out MRAM on 14A-E) ----
+def option_d(pj_per_bit):
+    """SRAM off, models reloaded from main memory; the wake-word set stays retained."""
+    q = quiet + leak_uW(models["wake word"][0] * 8 + models["voice gate (GMM, V1 path)"][0] * 8)
+    c = listen + mac_uW(CAPTIONS_PARAMS, CAPTIONS_FPS, STREAM_TOPS_W) + cap_traffic_bps * (pj_per_bit + BOND_PJ_PER_BIT) * 1e-12 * 1e6
+    return q, c
+if __name__ == "__main__":
+    for name, pj in (("ZAM (0.49 pJ/bit, V2 HNPU)", 0.49), ("LPDDR6X on Atom (~3 pJ/bit, A)", 3.0)):
+        q, c = option_d(pj)
+        print(f"option D, reload from {name}: quiet {q:.1f} uW, captions {c:.1f} uW (memory system kept awake)")

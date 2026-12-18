@@ -1,16 +1,17 @@
 <section id="weights" class="dark">
-<p class="eyebrow r1">T2 · Never-Forget Weights</p>
-<h2 class="r2" style="width:1600px;">Models live in MRAM, so waiting costs nothing</h2>
-<p class="pin" style="left:128px;top:420px;font-size:28px;font-weight:600;">Idle with weights held in SRAM (combined thread)</p>
-<div class="g" style="position:absolute;left:128px;top:470px;width:1400px;height:56px;border-radius:8px;background:#7F93B0;"></div>
-<p class="pin" style="left:1548px;top:478px;font-size:32px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#A9BCD6;">0.6–0.8 mW</p>
-<p class="pin" style="left:128px;top:570px;font-size:28px;font-weight:600;">Idle with weights in MRAM (V2)</p>
-<div class="g" style="position:absolute;left:128px;top:620px;width:49px;height:56px;border-radius:8px;background:#F2A93B;"></div>
-<p class="pin" style="left:197px;top:628px;font-size:32px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#F2A93B;">0.028 mW</p>
-<div class="row r4" style="position:absolute;left:128px;top:740px;width:1664px;gap:32px;">
-<div class="box" style="flex:1;"><p class="k">Wake reload</p><p class="v">40 µs · 33 µJ</p><p class="d">active set copied into CIM SRAM</p></div>
-<div class="box" style="flex:1;"><p class="k">Held in MRAM</p><p class="v">21 MB</p><p class="d">audio set 4.1 MB + captions 17 MB</p></div>
-<div class="box" style="flex:1;"><p class="k">Survives</p><p class="v">power-cut</p><p class="d">no reload from ZAM or storage</p></div>
+<p class="eyebrow r1">T2 · Weight Shelf, stacked IGZO</p>
+<h2 class="r2" style="width:1600px;">Models rest on a 06E IGZO die bonded on top of GNA, so waiting costs nothing</h2>
+<div class="r3" style="position:absolute;left:128px;top:400px;width:760px;height:460px;">
+<div style="position:absolute;left:0;top:0;width:760px;height:150px;box-sizing:border-box;background:#F2A93B;border-radius:12px;padding:24px;"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;font-weight:700;color:#0E1726;margin:0;">06E shelf die · 7.1 mm²</p><p style="font-size:24px;color:#0E1726;margin:0;">IGZO 2T0C gain cells · 21 MB · all models</p></div>
+<div style="position:absolute;left:0;top:156px;width:760px;height:20px;background:repeating-linear-gradient(90deg,#BFD0E6 0 6px,transparent 6px 14px);"></div>
+<p class="pin small" style="left:0;top:186px;color:#BFD0E6;">hybrid bond · ~1 TB/s · ≤0.08 pJ/bit</p>
+<div style="position:absolute;left:225px;top:230px;width:310px;height:150px;box-sizing:border-box;background:#3AA0FF;border-radius:12px;padding:20px;"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:700;color:#0E1726;margin:0;">14A-E GNA die</p><p style="font-size:24px;color:#0E1726;margin:0;">2.7 mm² · unchanged node</p></div>
 </div>
-<aside>Based on Intel 22FFL STT-MRAM (0.0486 µm², 10.6 Mb/mm², 4 ns read, 10-year retention) and Samsung MRAM in-memory computing (Nature 2022). Removes the ~0.4 mW SRAM leakage that set the old idle.</aside>
+<div class="col r4" style="position:absolute;left:960px;top:400px;width:832px;gap:24px;">
+<div class="box"><p class="k">Wake reload</p><p class="v">4 µs · 16 µJ</p><p class="d">active set into the CIM SRAM; was 40 µs from MRAM</p></div>
+<div class="box"><p class="k">Refresh</p><p class="v">0.0002 µW · 0.18 µW hot</p><p class="d">at 1,000 s and 1 s retention</p></div>
+<div class="box"><p class="k">Quiet-room idle</p><p class="v">28 µW · 28.3 µW hot</p><p class="d">SRAM fully off; was 0.6–0.8 mW with weights in SRAM</p></div>
+</div>
+<p class="foot">Same cell as Kache’s 06E tiers and the LPNPU shelf. A newer-node die on a 14A-E die is how Klangkerne already carries SoRT.</p>
+<aside>Replaces MRAM on 14A-E, which Francis ruled out on Dec 18. The shelf empties on a power-cut and is refilled from storage at boot.</aside>
 </section>

@@ -1,9 +1,9 @@
 <section id="captions" class="dark">
 <p class="eyebrow r1">T7 · Live Captions on GNA</p>
-<h2 class="r2" style="width:1600px;">Live captions on the tile at 2.3 mW, with both NPUs asleep</h2>
+<h2 class="r2" style="width:1600px;">Live captions on the tile at 1.45 mW, with both NPUs asleep</h2>
 <p class="pin" style="left:128px;top:434px;font-size:28px;font-weight:600;">GNA live captions</p>
-<div class="g" style="position:absolute;left:420px;top:430px;width:339px;height:44px;border-radius:8px;background:#F2A93B;"></div>
-<p class="pin" style="left:773px;top:432px;font-size:28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#F2A93B;">2.3 mW</p>
+<div class="g" style="position:absolute;left:420px;top:430px;width:288px;height:44px;border-radius:8px;background:#F2A93B;"></div>
+<p class="pin" style="left:722px;top:432px;font-size:28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#F2A93B;">1.45 mW</p>
 <p class="pin" style="left:128px;top:524px;font-size:28px;font-weight:600;">V1 GNA max</p>
 <div class="g" style="position:absolute;left:420px;top:520px;width:658px;height:44px;border-radius:8px;background:#7F93B0;"></div>
 <p class="pin" style="left:1092px;top:522px;font-size:28px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#7F93B0;">45 mW</p>
@@ -17,5 +17,5 @@
 <p class="pin small" style="left:1104px;top:710px;width:120px;text-align:center;color:#7F93B0;">100 mW</p>
 <p class="pin small" style="left:1352px;top:710px;width:120px;text-align:center;color:#7F93B0;">1 W</p>
 <p class="pin small" style="left:1600px;top:710px;width:120px;text-align:center;color:#7F93B0;">10 W</p>
-<div class="row r4" style="position:absolute;left:128px;top:790px;width:1664px;gap:32px;"><div class="box" style="flex:1;"><p class="k">Model</p><p class="d">34M streaming, INT4, 17 MB in MRAM</p></div><div class="box" style="flex:1;"><p class="k">Weight stream</p><p class="d">1.7 Gb/s, four 20 ms frames per pass</p></div><div class="box" style="flex:1;"><p class="k">Word to text</p><p class="d">under 250 ms; text stays on the tile</p></div></div>
-<aside>Based on Moonshine streaming tiny (34M, 4.49% WER LibriSpeech clean, 80 ms look-ahead). Hub V1: “GNA handles always-on speech recognition”. Must come true: ~1 pJ/bit MRAM reads and INT4 accuracy.</aside></section>
+<div class="row r4" style="position:absolute;left:128px;top:790px;width:1664px;gap:32px;"><div class="box" style="flex:1;"><p class="k">Model</p><p class="d">34M streaming, INT4, 17 MB on the IGZO shelf</p></div><div class="box" style="flex:1;"><p class="k">Weight stream</p><p class="d">1.7 Gb/s across the bond, four 20 ms frames per pass</p></div><div class="box" style="flex:1;"><p class="k">Word to text</p><p class="d">under 250 ms; text stays on the tile</p></div></div>
+<aside>Based on Moonshine streaming tiny (34M, 4.49% WER LibriSpeech clean, 80 ms look-ahead). Hub V1: “GNA handles always-on speech recognition”. Must come true: ~0.4 pJ/bit IGZO reads and INT4 accuracy.</aside></section>

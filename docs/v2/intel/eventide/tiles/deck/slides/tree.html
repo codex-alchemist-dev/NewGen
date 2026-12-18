@@ -1,0 +1,14 @@
+<section id="tree" class="dark">
+<p class="eyebrow r1">How the headline is earned</p>
+<h2 class="r2" style="width:1600px;">The verify tree was too big: halving it keeps 85% of the accepted tokens and removes the wait</h2>
+<div class="col r3" style="margin-top:56px;gap:28px;">
+<p style="font-size:28px;font-weight:600;">60-token tree (rounds 4–7)</p>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:260px;">Weight read</p><div class="bartrack" style="width:1100px;"><div class="bar g" style="width:516px;background:#7F93B0;"></div></div><p class="lbl">4.04 ms</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:260px;">Verify compute</p><div class="bartrack" style="width:1100px;"><div class="bar g" style="width:977px;background:#F2A93B;"></div></div><p class="lbl">7.65 ms → <b>665–745 tok/s</b></p></div>
+<p style="font-size:28px;font-weight:600;margin-top:24px;">30-token tree, sized by HWTD each pass</p>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:260px;">Weight read</p><div class="bartrack" style="width:1100px;"><div class="bar g" style="width:516px;background:#7F93B0;"></div></div><p class="lbl">4.04 ms</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:260px;">Verify compute</p><div class="bartrack" style="width:1100px;"><div class="bar g" style="width:488px;background:#3AA0FF;"></div></div><p class="lbl">3.82 ms → <b class="blue">1,028–1,149 tok/s</b></p></div>
+</div>
+<p class="foot">Pass = max(read, verify) + 0.35 ms draft · τ 4.5–5.0 from EAGLE-3's 6.23 on 8B.</p>
+<aside>HWTD reads the memory-bound stall counter: if verify outruns the read it grows the tree, if the read outruns verify it shrinks it. The τ(T) curve is fitted from EAGLE-2 70B tree data (2505.22179), not measured on 8B.</aside>
+</section>

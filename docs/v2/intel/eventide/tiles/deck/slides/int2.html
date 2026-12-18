@@ -1,0 +1,13 @@
+<section id="int2" class="light">
+<p class="eyebrow r1">Review answer · INT2's accuracy cost</p>
+<h2 class="r2" style="width:1500px;">4-bit keeps 98–99% of Llama 3 8B. Post-training 2-bit keeps three-quarters at best.</h2>
+<div class="col r3" style="margin-top:56px;gap:24px;">
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;font-weight:600;">FP16 (baseline)</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:980px;background:#7F93B0;"></div></div><p class="lbl" style="width:200px;"><b>68.6</b> · PPL 6.1</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;font-weight:600;">4-bit GPTQ</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:961px;background:#1F6FC0;"></div></div><p class="lbl" style="width:200px;"><b>67.3</b> · PPL 6.5</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;font-weight:600;">4-bit AWQ</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:974px;background:#1F6FC0;"></div></div><p class="lbl" style="width:200px;"><b>68.2</b> · PPL 6.6</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;font-weight:600;">2-bit DB-LLM (best 2-bit)</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:740px;background:#F2A93B;"></div></div><p class="lbl" style="width:200px;"><b>51.8</b> · PPL 13.6</p></div>
+<div class="row" style="align-items:center;gap:24px;"><p class="lbl" style="width:420px;font-weight:600;">2-bit GPTQ</p><div class="bartrack" style="width:1000px;"><div class="bar g" style="width:517px;background:#B45309;"></div></div><p class="lbl" style="width:200px;"><b>36.2</b> · PPL 210</p></div>
+</div>
+<p class="r4" style="margin-top:40px;font-size:30px;width:1600px;">So INT2 stays the moonshot. The stretch is W4A8 with 2:4 sparsity: <b>Sparse-Llama-3.1-8B-2of4 recovers 98.4%</b> of dense accuracy.</p>
+<p class="foot">Commonsense average (5 tasks) and WikiText2 perplexity, Llama 3 8B. Huang et al., arXiv 2404.14047, Table 1.</p>
+<aside>Sparse Llama: Red Hat / Neural Magic model card, OpenLLM v1 98.37%, Mosaic Gauntlet 97.3%, after 13B tokens of distillation. Quantisation-aware 2-bit training could close the INT2 gap later; not counted here.</aside></section>

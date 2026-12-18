@@ -1,0 +1,15 @@
+<section id="druid" class="dark">
+<p class="eyebrow r1">Review answer · borrowing Druid</p>
+<h2 class="r2" style="width:1600px;">Druid lends its matrix units at its 0.20 V floor: +17% speed, +4–5% tok/J</h2>
+<table class="r3" style="margin-top:44px;">
+<tr><th>Case</th><th>Tree</th><th>tok/s</th><th>tok/J</th><th>Power</th></tr>
+<tr><td><b>HNPU alone</b> (the headline)</td><td>30</td><td>1,028–1,149</td><td>92–103</td><td>7 W + ZAM</td></tr>
+<tr><td><b class="amb">+ Druid at 0.20 V floor</b> (172 TOPS)</td><td>60</td><td class="amb"><b>1,205–1,346</b></td><td class="amb"><b>96–108</b></td><td>+1.3 W</td></tr>
+<tr><td>+ Druid at 1.68 GHz (276 TOPS)</td><td>60</td><td>1,205–1,346</td><td>85–95</td><td>+3 W</td></tr>
+</table>
+<div class="row r4" style="margin-top:44px;gap:40px;">
+<div class="card" style="flex:1;"><h3>Power-cut savings kept</h3><p class="body-d">Druid wakes in ~104 ns for ~0.5 µJ, runs only while text is generated, then HWTD cuts it back to 1.7–3.7 mW. A 500-token answer nets ~0.25 J saved.</p></div>
+<div class="card" style="flex:1;"><h3>HNPU stays the AI owner</h3><p class="body-d">The HNPU holds the model, the draft and the schedule. Druid only verifies part of the tree, never during 3D work, and hands back within one GEMM (~15–25 µs).</p></div>
+</div>
+<aside>Full clock buys no speed: the pass is limited by the 4.04 ms weight read. Default: floor only. Druid figures from the Druid V2 thread (round 3 §5, round 5 §G).</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="big-vs-small" class="light">
+<p class="eyebrow r1">Review answer · why 70B "beats" 8B</p>
+<h2 class="r2">Different engines, 25× the power</h2>
+<div class="row r3" style="margin-top:48px;gap:40px;">
+<div class="card" style="flex:1;"><p class="tag">8B headline · every HNPU family</p><p class="mid deep">1,000<span class="unit"> tok/s</span></p><p class="body-l">HNPU tile, weights over a 1 TB/s port</p><p style="font-size:28px;"><b>~11.6 W</b> · 0.80–0.90 GB per token</p><p class="mid deep" style="font-size:72px;">~10 mJ<span class="unit"> per token</span></p></div>
+<div class="card" style="flex:1;"><p class="tag">70B headline · X9 only</p><p class="mid" style="color:#4A5568;">2,100<span class="unit"> tok/s</span></p><p class="body-l">ZAM In-Stack Decode, ~74 TB/s inside 8 stacks</p><p style="font-size:28px;"><b>~290 W</b> · 35.3 GB per token</p><p class="mid" style="font-size:72px;color:#4A5568;">~138 mJ<span class="unit"> per token</span></p></div>
+</div>
+<p class="r4" style="margin-top:36px;font-size:32px;"><b>Per joule the 8B headline is ~13× better.</b> The two are never shown side by side as one engine.</p>
+<p class="foot">8B on the same X9 In-Stack Decode: ~18,000 tok/s, an X9 figure, not the HNPU's.</p>
+<aside>Memory encryption (TME-MK) is on in the 70B figures. Stretch 3,540, ceiling ~11,400 (ZAM round 11).</aside>
+</section>

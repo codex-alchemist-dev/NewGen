@@ -1,0 +1,16 @@
+<section id="hnpu-spec" class="light">
+<p class="eyebrow r1">HNPU · Intel 04A · V1 kept, V2 added</p>
+<h2 class="r2">"256 TOPS. On the World's Most Advanced Node."</h2>
+<table class="r3" style="margin-top:40px;">
+<tr><th style="width:300px;">Item</th><th style="width:560px;">V1</th><th>V2, proposed</th></tr>
+<tr><td><b>Cores</b></td><td>"distributed tile-array"</td><td>32 matrix cores × 8 TOPS, each gated by HWTD</td></tr>
+<tr><td><b>Peak</b></td><td>256 INT2 · 180 INT4 · 48 FP16</td><td>Same table, read as W2A8 / W4A8 · 512 effective on 2:4 models</td></tr>
+<tr><td><b>Power</b></td><td>~6–8 W sustained · ~12–14 W turbo</td><td>Same · 110 TOPS at 0.93 W on the 0.25 V rung (118 TOPS/W)</td></tr>
+<tr><td><b>Memory</b></td><td>32 MB scratchpad</td><td>32 MB working set + 1 TB/s ZAM Direct port + FP4 KV in Kache</td></tr>
+<tr><td><b>8B decode</b></td><td>not stated</td><td><b>Up to 1,000 tok/s</b> · ~10 mJ per token</td></tr>
+<tr><td><b>70B</b></td><td>"7B–13B … full context"</td><td>X9: ~2,100 tok/s via ZAM In-Stack Decode, HNPU shards</td></tr>
+<tr><td><b>Vs Lunar Lake</b></td><td>"+112%" vs 120 TOPS</td><td>NPU 4 is 48 TOPS: <b>5.3×</b></td></tr>
+</table>
+<p class="foot">Area 7.1 mm² (X9 floorplan model) · family sizes stay V1's 16–256 TOPS.</p>
+<aside>Per-family HNPU TOPS (V1 SKU pages): Core 500 16–36, U3 62–89, U5 104–148, U7 135–192, U9 166–237, X7/X9 224–256. No HNPU on i500, Atom, Atom Ultra, Pro.</aside>
+</section>

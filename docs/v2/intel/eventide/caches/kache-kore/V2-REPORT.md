@@ -1,6 +1,6 @@
 # Kache Kore V2 report, rev 2 (family-audited)
 
-Status: Dec 18 2026. This replaces `V2-SUMMARY.md`, which Francis rejected on Dec 18 along with every other V2 pitch. Every figure below has been checked against the V1 SKU pages for the family it applies to (`ROUND8-FAMILY-AUDIT.md`). Everything is PROPOSED unless it is marked decided, and Francis decides. Every number comes from the `kache_*.py` scripts in this folder. The visual deck is "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1); its source is in `deck/`.
+Status: Dec 18 2026. This replaces `V2-SUMMARY.md`, which Francis rejected on Dec 18 along with every other V2 pitch. Every figure below has been checked against the V1 SKU pages for the family it applies to (`ROUND8-FAMILY-AUDIT.md`). Everything is PROPOSED unless it is marked decided. Headline and tagline wording is Francis's; nothing here is a headline proposal. Every number comes from the `kache_*.py` scripts in this folder. The visual deck is "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1); its source is in `deck/`.
 
 ## 1. Which families have Kache (V1)
 
@@ -14,13 +14,13 @@ Status: Dec 18 2026. This replaces `V2-SUMMARY.md`, which Francis rejected on De
 
 Nothing in this report applies to Atom. No Kache figure in any round assumed ZAM on Atom.
 
-## 2. What stays from V1 (verbatim anchors)
+## 2. V1 reference figures (quoted for comparison)
 
 - "a dedicated 4 GB beyond-Last-Level Cache tile built on Intel 04A, directly connected to every tile on the SoC via FOveros 2.0 photonic short-path."
 - "cache at a scale that functions as cache-latency DRAM for the entire APU."
 - "shared across CPU, GPU, and NPU simultaneously". "HW Thread Director dynamically routes hot data".
 - "the request hits Kache Kore at ~8 ns latency" (Elementalist), "9 ns typical" (X9 and I9 SKU pages), 12 ns (Core 500 SKU pages).
-- bLLC is Intel's own term. Both V1 expansions stay: "beyond-Last-Level Cache" (hub) and "bandwidthLLC" (Elementalist).
+- bLLC is Intel's own term. V1 expands it as "beyond-Last-Level Cache" (hub) and "bandwidthLLC" (Elementalist).
 
 ## 3. Decided (Francis)
 
@@ -32,9 +32,9 @@ Nothing in this report applies to Atom. No Kache figure in any round assumed ZAM
 | Other families | 4× V1, capped at 12 GB. Atom has none | Dec 17 |
 | Refresh | Heat-Aware Refresh Ladder: clean lines re-fetched from the backing memory above a threshold (DDR6 on i500), dirty lines refreshed sooner | Dec 16 |
 
-## 4. Headline figures (proposed), with the families each one covers
+## 4. Figures (proposed), with the families each one covers
 
-| Metric | Applies to | V2 proposed |
+| Metric | Applies to | V2 proposed figure |
 |---|---|---|
 | Hot-tier hit, CPU | X9 Compute Tile port (other families need their port distance) | 4.0–4.5 ns today; **2.45–2.58 ns** with Alloyed Tags + Near-Port Banks (CACTI-sourced) |
 | Hot-tier hit, GPU | X9, E1080 at a Kache corner | **2.04–2.16 ns** with H1–H5. Core 500 and i500 (Druid) are open |
@@ -89,7 +89,7 @@ Nothing in this report applies to Atom. No Kache figure in any round assumed ZAM
 
 ## 8. Francis's list
 
-1. Headline hit: "~2.5 ns" (X9), or keep V1's ~8 ns wording with V2 beside it? Add H6 Express Lines?
+1. Add H6 Express Lines (any X9 bank at 2.25 ns, top-metal cost)?
 2. Peak bandwidth 48 TB/s on X9, or widen the fabric (F1 or F2)? FOveros is locked.
 3. Adopt the retention ladder with per-bank rungs, with R2 on ZAM families and R1 by default on i500?
 4. Adopt KV Balanced Split as the HWTD rule, and a KV cap within Kache's partition?

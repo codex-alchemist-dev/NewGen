@@ -137,12 +137,20 @@ typedef struct{int cap;int*keys;unsigned char*ref;int hand;int*where;long long h
 static int DKB0=1<<30,DVER=0; /* dynamic keys >= DKB0; L0 copies older than DVER are stale (refit/rebuild invalidates them) */
 static CL mk(int cap,int nn){CL c;c.cap=cap;c.keys=malloc(cap*sizeof(int));for(int i=0;i<cap;i++)c.keys[i]=-1;c.ref=calloc(cap,1);c.hand=0;c.where=malloc(nn*sizeof(int));for(int i=0;i<nn;i++)c.where[i]=-1;c.hit=c.miss=0;c.stamp=calloc(cap,sizeof(int));c.isl0=0;return c;}
 static int acc(CL*c,int k){int s=c->where[k];if(s>=0){if(c->isl0&&k>=DKB0&&c->stamp[s]!=DVER){c->stamp[s]=DVER;c->miss++;return 0;}c->ref[s]=1;c->hit++;return 1;}c->miss++;for(;;){int h=c->hand;c->hand=(h+1)%c->cap;if(c->keys[h]<0||!c->ref[h]){if(c->keys[h]>=0)c->where[c->keys[h]]=-1;c->keys[h]=k;c->where[k]=h;c->ref[h]=1;c->stamp[h]=DVER;return 0;}c->ref[h]=0;}}
-#define LANES 32
-static CL L0[LANES],S5,ATOM,AL0[2];
+static int LANES=32; /* round 8: env NL */
+static CL L0[64],S5,ATOM,AL0[2];
 static long long steps,leaves,s5m,atm,paths;
 static int SKB0=1<<30; static long long cx[2][7]; /* per class (0 scene, 1 sources): total, L0, S5, bLLC, aL0, store, DRAM */
 static void fetch(int k,int lane){int c=k>=SKB0;cx[c][0]++;if(!acc(&L0[lane],k)){if(!acc(&S5,k)){s5m++;cx[c][3]++;}else cx[c][2]++;}else cx[c][1]++;if(!acc(&AL0[lane&1],k)){if(!acc(&ATOM,k)){atm++;cx[c][6]++;}else cx[c][5]++;}else cx[c][4]++;}
 static int isect(V o,V d,T*t,float*tt){V e1=sub(t->b,t->a),e2=sub(t->c,t->a),p=cross(d,e2);float det=dot(e1,p);if(fabsf(det)<1e-9f)return 0;float inv=1/det;V s=sub(o,t->a);float u=dot(s,p)*inv;if(u<0||u>1)return 0;V q=cross(s,e1);float w=dot(d,q)*inv;if(w<0||u+w>1)return 0;float x=dot(e2,q)*inv;if(x>1e-4f&&x<*tt){*tt=x;return 1;}return 0;}
+/* round 8 (Dec 18 2026): compressed treelet nodes. NODEB = bytes per node slot in every cache (default 80 = CWBVH),
+   QB = child-plane bits (0 = exact float boxes); child boxes rounded OUTWARD on a power-of-2 grid of the node's own box,
+   as a compressed wide BVH stores them. ASTKB = Atom store KB (default 1024). NL = lanes (default 32). */
+static int NODEB=80,QB=0,ASTKB=1024;
+static void quant8(N8*a,int n){if(!QB)return;float lv=(float)((1<<QB)-1);for(int k=0;k<n;k++){N8*x=&a[k];V lo=x->lo[0],hi=x->hi[0];
+ for(int i=1;i<x->nc;i++){lo=v(fminf(lo.x,x->lo[i].x),fminf(lo.y,x->lo[i].y),fminf(lo.z,x->lo[i].z));hi=v(fmaxf(hi.x,x->hi[i].x),fmaxf(hi.y,x->hi[i].y),fmaxf(hi.z,x->hi[i].z));}
+ float e[3]={hi.x-lo.x,hi.y-lo.y,hi.z-lo.z},o[3]={lo.x,lo.y,lo.z},sc[3];for(int j=0;j<3;j++){float d=e[j]/lv;sc[j]=d>0?exp2f(ceilf(log2f(d))):1e-6f;}
+ for(int i=0;i<x->nc;i++){float*L=&x->lo[i].x,*H=&x->hi[i].x;for(int j=0;j<3;j++){L[j]=o[j]+floorf((L[j]-o[j])/sc[j])*sc[j];H[j]=o[j]+ceilf((H[j]-o[j])/sc[j])*sc[j];}}}}
 static int slab(V o,V id,V lo,V hi,float tmax,float*tn){float t1=(lo.x-o.x)*id.x,t2=(hi.x-o.x)*id.x;float a=fminf(t1,t2),b=fmaxf(t1,t2);t1=(lo.y-o.y)*id.y;t2=(hi.y-o.y)*id.y;a=fmaxf(a,fminf(t1,t2));b=fminf(b,fmaxf(t1,t2));t1=(lo.z-o.z)*id.z;t2=(hi.z-o.z)*id.z;a=fmaxf(a,fminf(t1,t2));b=fminf(b,fmaxf(t1,t2));*tn=a;return b>=fmaxf(a,0)&&a<tmax;}
 static float TMAX0=1e30f;
 static int trace1(S*s,V o,V d,int lane,float*th,int*hitt){V id=v(1/d.x,1/d.y,1/d.z);int st[256],sp=0;st[sp++]=0;float best=TMAX0;int bt=-1;
@@ -167,7 +175,7 @@ static int scollapse(int b){int id=nsn8++;int set[8],ns=0;set[ns++]=b;
  while(ns<8){int best=-1;float ba=-1;for(int i=0;i<ns;i++)if(sbn[set[i]].cnt==0){V d=sub(sbn[set[i]].hi,sbn[set[i]].lo);float a=d.x*d.y+d.y*d.z+d.z*d.x;if(a>ba){ba=a;best=i;}}if(best<0)break;int x=set[best];set[best]=sbn[x].l;set[ns++]=sbn[x].r;}
  sn8[id].nc=ns;for(int i=0;i<ns;i++){sn8[id].lo[i]=sbn[set[i]].lo;sn8[id].hi[i]=sbn[set[i]].hi;sn8[id].leaf[i]=sbn[set[i]].cnt>0;}
  for(int i=0;i<ns;i++)sn8[id].child[i]=sn8[id].leaf[i]?set[i]:scollapse(set[i]);return id;}
-static void srcbuild(){nsbn=0;nsn8=0;for(int i=0;i<NSRC;i++)sidx[i]=i;sbuild(0,NSRC);scollapse(0);}
+static void srcbuild(){nsbn=0;nsn8=0;for(int i=0;i<NSRC;i++)sidx[i]=i;sbuild(0,NSRC);scollapse(0);quant8(sn8,nsn8);}
 static void srctest(V o,V d,float tmax,int lane){V id=v(1/d.x,1/d.y,1/d.z);int st[64],sp=0;st[sp++]=0;
  while(sp){int n=st[--sp];ssteps++;fetch(SKB+n,lane);N8*x=&sn8[n];
   for(int i=0;i<x->nc;i++){float tn;if(!slab(o,id,x->lo[i],x->hi[i],tmax,&tn))continue;
@@ -229,8 +237,9 @@ static unsigned long long keyof(V o,V d){
  int bx=(int)((px+1)*4);if(bx>7)bx=7;int bz=(int)((pz+1)*4);if(bz>7)bz=7;return (m<<6)|(bx*8+bz);}
 static int cmpr(const void*a,const void*b){unsigned long long x=((R*)a)->key,y=((R*)b)->key;return x<y?-1:x>y;}
 int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3]);SORT=atoi(argv[4]);int WF=atoi(argv[5]),LODB=atoi(argv[6]);LEAFMAX=atoi(argv[7]);int L0KB=atoi(argv[8]),AL0KB=atoi(argv[9]);rs+=atoi(argv[10]);SCN=argc>11?atoi(argv[11]):0;float HLOD=argc>12?atof(argv[12]):1e-3f;SAH=argc>13?atoi(argv[13]):0;NSRC=argc>14?atoi(argv[14]):0;SLEAF=argc>15?atoi(argv[15]):4;FOLV=argc>16?atoi(argv[16]):0;HZ=argc>17?atoi(argv[17]):0;PORT=argc>18?atoi(argv[18]):0;DYN=argc>19?atoi(argv[19]):0;NDYN=argc>20?atoi(argv[20]):0;DPOL=argc>21?atoi(argv[21]):0;AGE=argc>22?atof(argv[22]):0;if(argc>23)DQ=atof(argv[23]);if(!DYN)NDYN=0;SC[0].pstart=SC[1].pstart=1<<30;zgrid();
- make(0,1);make(1,2);SC[0].keybase=0;SC[1].keybase=SC[0].nn8+SC[0].nbn;int NK=SC[1].keybase+SC[1].nn8+SC[1].nbn;SKB=NK;SKB0=NK;if(NDYN>0){dyn_init();DY.keybase=NK;DKB0=NK;NK+=4*DY.cap+16;SKB=NK;SKB0=NK;}if(NSRC>0){NK+=4*NSRC+8;SP=malloc(NSRC*sizeof(V));sidx=malloc(NSRC*sizeof(int));sbn=malloc(2*NSRC*sizeof(BN));sn8=malloc(2*NSRC*sizeof(N8));}
- for(int l=0;l<LANES;l++)L0[l]=mk(L0KB*1024/80,NK);S5=mk(4*1048576/80,NK);ATOM=mk(1048576/80,NK);for(int l=0;l<2;l++)AL0[l]=mk(AL0KB*1024/80,NK);for(int l=0;l<LANES;l++)L0[l].isl0=1;AL0[0].isl0=AL0[1].isl0=1;
+ {char*e;if((e=getenv("NODEB")))NODEB=atoi(e);if((e=getenv("QB")))QB=atoi(e);if((e=getenv("ASTKB")))ASTKB=atoi(e);if((e=getenv("NL")))LANES=atoi(e);}
+ make(0,1);make(1,2);quant8(SC[0].n8,SC[0].nn8);quant8(SC[1].n8,SC[1].nn8);SC[0].keybase=0;SC[1].keybase=SC[0].nn8+SC[0].nbn;int NK=SC[1].keybase+SC[1].nn8+SC[1].nbn;SKB=NK;SKB0=NK;if(NDYN>0){dyn_init();DY.keybase=NK;DKB0=NK;NK+=4*DY.cap+16;SKB=NK;SKB0=NK;}if(NSRC>0){NK+=4*NSRC+8;SP=malloc(NSRC*sizeof(V));sidx=malloc(NSRC*sizeof(int));sbn=malloc(2*NSRC*sizeof(BN));sn8=malloc(2*NSRC*sizeof(N8));}
+ for(int l=0;l<LANES;l++)L0[l]=mk(L0KB*1024/NODEB,NK);S5=mk(4*1048576/NODEB,NK);ATOM=mk(ASTKB*1024/NODEB,NK);for(int l=0;l<2;l++)AL0[l]=mk(AL0KB*1024/NODEB,NK);for(int l=0;l<LANES;l++)L0[l].isl0=1;AL0[0].isl0=AL0[1].isl0=1;
  if(NDYN>0){LASTP=malloc(NDYN*sizeof(V));dyn_tris();dyn_build();for(float t=0;t<AGE;t+=0.05f)dyn_move(0.05f);dyn_tris();dyn_refit();for(int i=0;i<NDYN;i++)LASTP[i]=DYN==1?MP[i]:v(MA[i],0,0);t_build=t_refit=0;n_build=n_refit=0;}
  fprintf(stderr,"fine: %d tris %d nodes (%.1f MB) | coarse: %d tris %d nodes (%.1f MB)\n",SC[0].ntri,SC[0].nn8,SC[0].nn8*80/1048576.,SC[1].ntri,SC[1].nn8,SC[1].nn8*80/1048576.);
  R*r=malloc(sizeof(R)*P);
@@ -266,6 +275,6 @@ int main(int argc,char**argv){int P=atoi(argv[1]),B=atoi(argv[2]),BO=atoi(argv[3
  if(HZ)printf("HZ N=4: steps out %.2f%% energy out %.2f%% | N=15: steps out %.2f%% energy out %.2f%% | ",100*hz_st[0][1]/(hz_st[0][0]+hz_st[0][1]),100*hz_en[0][1]/(hz_en[0][0]+hz_en[0][1]),100*hz_st[1][1]/(hz_st[1][0]+hz_st[1][1]),100*hz_en[1][1]/(hz_en[1][0]+hz_en[1][1]));
  if(NSRC!=0){double a=cx[0][0]?cx[0][0]:1,b=cx[1][0]?cx[1][0]:1;printf("NSRC=%d srcnodes/path %.2f srcleaves/path %.2f srchits/path %.3f | scene R4 %.2f/%.2f/%.3f Atom %.2f/%.2f/%.3f | src R4 %.2f/%.2f/%.3f Atom %.2f/%.2f/%.3f | ",NSRC,ssteps/(double)paths,sleaves/(double)paths,shits/(double)paths,
   100*cx[0][1]/a,100*cx[0][2]/a,100*cx[0][3]/a,100*cx[0][4]/a,100*cx[0][5]/a,100*cx[0][6]/a,100*cx[1][1]/b,100*cx[1][2]/b,100*cx[1][3]/b,100*cx[1][4]/b,100*cx[1][5]/b,100*cx[1][6]/b);}
- printf("P=%d BO=%d sort=%d wf=%d lodb=%d leaf=%d L0=%dKB aL0=%dKB | nodes/path %.1f leaves/path %.1f | R4 L0 %.1f S5 %.1f bLLC %.2f | Atom L0 %.1f store %.1f DRAM %.2f\n",
+ printf("NODEB=%d QB=%d ASTKB=%d NL=%d | ",NODEB,QB,ASTKB,LANES);printf("P=%d BO=%d sort=%d wf=%d lodb=%d leaf=%d L0=%dKB aL0=%dKB | nodes/path %.1f leaves/path %.1f | R4 L0 %.1f S5 %.1f bLLC %.2f | Atom L0 %.1f store %.1f DRAM %.2f\n",
   P,BO,SORT,WF,LODB,LEAFMAX,L0KB,AL0KB,steps/(double)paths,leaves/(double)paths,100*h/tot,100*S5.hit/tot,100*s5m/tot,100*ah/tot,100*ATOM.hit/tot,100*atm/tot);
  return 0;}

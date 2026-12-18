@@ -1,5 +1,7 @@
 # Eventide V2 new-page pitches (REJECTED, round 4)
 
+> **ALL PROPOSALS REJECTED (Francis, Dec 18 2026, second ruling).** Every unapproved proposal in this folder is REJECTED. Decisions Francis picked himself (marked KEPT or DECIDED) still stand. No new rounds. The verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md).
+
 > **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches because many figures assumed Atom SKUs use ZAM. V1 fact: Atom 500 and Atom Ultra 500 have no ZAM and no Kache Kore; they use LPDDR6X. Core i500 has no NPU and no ZAM; it uses DDR6. Every figure below stays for history only until the family audit (FAMILY-AUDIT.md) and the tile threads' corrected figures rebuild it.
 
 Each entry is content only, not a page plan. Status tags: **KEPT** = Francis decision or kept V2 item. **PROPOSED** = awaiting Francis. **V1** = already in V1 Eventide, cited, not new.
@@ -61,7 +63,7 @@ Round 2 to round 4 changes are listed in [README.md](README.md). Round 3 adds cr
 - Precedent: HDMI 2.1 QFT ("transports each frame at a higher rate").
 - On a NewGen panel the frame travels as D15 Event Scan blocks, and the link powers only the lanes the frame needs (D16 Lane Ladder: ×1, ×4, ×16 or ×48). Full-screen 16K at 1200 Hz uses all 48 lanes, about 12.1 W on the electrical link (Display power table). That is a docked load. Partial-screen motion costs far less.
 - Display D40 (round 7, PR 602) takes Quick Scan into the tile. The game plane's fence starts the scan, and every other plane's newest ready frame is latched once at scan start, so one scan never shows two frames of the same plane. A keypress inserted mid-scan costs the game frame 6.66 µs. Above a link mode's highest full-frame rate (for example 326 fps for lossless iDP-Pack on PCIe 6.0 ×48), Event Scan carries the motion instead.
-- **Link mode per resolution (round 4, coordinator review).** A full frame in 0.833 ms is a 1200 Hz full-frame rate on the link, whatever the game's frame rate. Lane rate is taken as 64 Gb/s, so ×16 = 1.02 Tbps and ×48 = 3.07 Tbps on PCIe 6.0 (V1 "PCIe 6.0 ×16×3"); PCIe 7.0 doubles each step (conflict C4, open). iDP-Pack = lossless packing to XCD-LED's native 60 bits (6 primaries × 10-bit), Display D27; it touches the open 96-bit layout (C7). (computed: width × height × bits × 1200)
+- **Link mode per resolution (round 4, coordinator review).** A full frame in 0.833 ms is a 1200 Hz full-frame rate on the link, whatever the game's frame rate. V1 (Display tile): "Three independent 16-lane PCIe 6.0 modules, 768 Gbps aggregate theoretical peak." The rows below were computed at 64 Gb/s per lane (×16 = 1.02 Tbps, ×48 = 3.07 Tbps), which does not match V1's 768 Gbps; the difference is listed for Francis in V1-AUDIT.md §D. PCIe 7.0 doubles each step (conflict C4, open). iDP-Pack = lossless packing to XCD-LED's native 60 bits (6 primaries × 10-bit), Display D27; it touches the open 96-bit layout (C7). (computed: width × height × bits × 1200)
 
 | Panel | Full frame at 1200 Hz, 96-bit / 60-bit | Link mode for a 0.833 ms Quick Scan | Compression |
 |---|---|---|---|
@@ -374,7 +376,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 
 **What it is.** An always-on sensor hub in the LP Island for the hinge, accelerometer, gyro, ambient light, lid and skin-temperature sensors. It has its own small processor and SRAM, so the LPE cores and LPNPU can sleep while sensing continues.
 
-**Why it earns its own page.** It is Intel lineage that V1 Eventide left out. The Intel Integrated Sensor Hub (ISH) has been part of Intel SoCs since Cherry Trail: "a dedicated low power co-processor" that offloads sensor polling so the main processor can stay in low-power states longer. V1 Eventide has the LPNPU (SONAR presence, wake-on-voice, V1) and the GNA, but no platform sensor path.
+**Why it earns its own page.** V1 already has a sensor path: "The Hardware Thread Director classifies incoming work and routes background tasks, system telemetry, notification polling, audio playback, and ambient sensor processing to the LPE island." (Darkmont), and "The GNA handles continuous, microwatt-class signal classification — telemetry, audio events, sensor streams — so prediction never sleeps even when the LPNPU does." (Thread Director). The pitch adds Intel ISH lineage on top of that path. The Intel Integrated Sensor Hub (ISH) has been part of Intel SoCs since Cherry Trail: "a dedicated low power co-processor" that offloads sensor polling so the main processor can stay in low-power states longer. V1 also has the LPNPU (SONAR presence, wake-on-voice).
 
 **V2 technologies featured**
 - Island Sense Mesh (on-die sensors, shared with HWTD telemetry). KEPT.
@@ -433,14 +435,14 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 
 ## 8. LLM context engine (Kache Kore peripheral)
 
-**What it is.** A peripheral on the Kache Kore tile that keeps an LLM's key-value (KV) cache in the IGZO gain-cell tiers, so long conversations stop spilling to ZAM. V1 describes Kache Kore as a 4 GB bLLC that caches model weights, but not what it does for long contexts.
+**What it is.** A peripheral on the Kache Kore tile that keeps an LLM's key-value (KV) cache in the IGZO gain-cell tiers, so long conversations stop spilling to ZAM. V1 describes Kache Kore as "4GB bLLC / L4 cache on Intel 04A. Central cache for all tiles. Acts as cache-latency DRAM for the APU — eliminates DRAM round-trips for hot working sets." (hub). V1 does not describe what it does for long contexts.
 
 **Why it earns its own page.** Context length is now the main memory cost of local AI. A page on it shows Kache Kore doing a job no other cache does.
 
 **Figures (computed, Llama-3.1-8B shape: 32 layers, 8 KV heads, head size 128)**
 - KV cache per token: 128 KiB at FP16.
 - At 128k tokens: 16 GiB at FP16, 8 GiB at FP8, 4 GiB at FP4 (4.5 GiB with block scales).
-- The 4.5 GiB FP4 KV cache of an 8B model at 128k is about the size of Kache Kore (4 GB, V1).
+- The 4.5 GiB FP4 KV cache of an 8B model at 128k is about the size of Kache Kore (V1 hub: 4 GB; V1 SKU pages: 0.5–4 GB by SKU, with no Kache Kore on Atom 500 and Atom Ultra 500).
 - Decode reads the whole KV cache for every token: at 1,500 tok/s that is about 7.2 TB/s of KV reads, plus about 6.8 TB/s of FP4 weight reads (8B parameters). (computed)
 
 **V2 technologies featured**
@@ -506,7 +508,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 
 **What it is.** A hardware engine in the PSM tile for post-quantum signatures (ML-DSA-87) and key exchange (ML-KEM-1024). It runs the decided post-quantum standards at hardware speed.
 
-**Why it earns its own page.** The standards are already decided for Eventide: TPM 2.0 library v1.85 (ML-KEM for the Endorsement Key, ML-DSA for Attestation Keys) and CNSA 2.0, both hosted on PSM (14A-E tech roster S2 and S3, Francis card, Dec 16). V1's PSM keeps AES-256 master keys, which already stand against quantum attack. The gap is signatures and key exchange: secure boot, firmware signing and attestation.
+**Why it earns its own page.** V1's PSM hosts "TPM 2.1" ("Microsoft Pluton 2.1 EGP (In-House) Dual Root of Trust TPM 2.1"). ML-KEM for the Endorsement Key, ML-DSA for Attestation Keys and CNSA 2.0 are hosted on PSM (14A-E tech roster S2 and S3, Francis card, Dec 16). V1's PSM keeps AES-256 master keys, which already stand against quantum attack. The gap is signatures and key exchange: secure boot, firmware signing and attestation.
 
 **Figures (precedent, FIPS 203 and 204)**
 - ML-DSA-87 signature: 4,627 bytes. Public key: 2,592 bytes.

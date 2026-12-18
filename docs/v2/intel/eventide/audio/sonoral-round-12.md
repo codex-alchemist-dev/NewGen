@@ -1,5 +1,8 @@
 # Sonoral™ V2, round 12: Horizon Tail, the Sonoral side
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed.** Francis decides. This round adds to AcoustX X28 ([round-9.md](round-9.md)). Figures come from [`sort/tools/pipeline_model.py`](sort/tools/pipeline_model.py) section R12 and are estimates. The asks to SoRT and Klangkerne are listed at the end. This round does not duplicate their hardware. SoRT owns traversal and Klangkerne owns the late-tail rendering (V1: the FDN is on Klangkerne).
 
 ## 1. What a ray sees through a portal

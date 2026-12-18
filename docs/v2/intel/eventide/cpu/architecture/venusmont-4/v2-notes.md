@@ -27,6 +27,25 @@ Name conflict (V1 uses three forms): subhead "Spammable Performance E-Core"; spe
 - Power: per-core gate, under 1 ns transition, sub-µW idle (V1).
 - Area basis: 9 SPE in the area of one UHP core (about 0.84 mm² per the overnight research, `docs/v2/...` Solar Eclipse basis).
 
+## V1 baseline carried into V2 (verbatim audit, Dec 18; full quotes in V1-AUDIT.md)
+
+Every V1 technology below stays in V2 unless a line names its replacement.
+
+- **Node:** Intel 04A ("0.4nm-class GAA"). Five-class lineup: UHP, DP, SPE on 04A; UHE, LPE on 06E. V1 body text says "GaNSi gate material" (flagged; Francis's call).
+- **Density:** nine SPE in the area of one UHP Solar Eclipse core on the same 04A node; "4-wide decode vs 8-wide, no deep OOO engine, cluster-shared L2 instead of per-core large private L2". A 4-wide decoder is "approximately half the silicon area of an 8-wide decoder".
+- **Core:** 4-wide decode; "streamlined OOO" (rename/ROB), no OOO depth near the DP's 720-entry ROB; branch prediction in fetch; no SMT, no Hyper-Threading.
+- **Clocks:** base 1.8 GHz, max turbo 3.6 GHz. SKU bins: 3.2 GHz (U, V), 3.4 GHz (H), 3.5 GHz (HX), 3.6 GHz (HK, HKX).
+- **ISA (V1):** AVX-512, VNNI2, AVX-VNNI, CET present. AMX, P-SMT, TBM 5.0 absent. V8 HyperBOOST not supported. V2 adds APX and AVX10.2 (Francis). AMX stays out (Francis card).
+- **Vector units:** full-width AVX-512 and VNNI2, V1 "sized identically to those in the DP core". V2: full width kept (Francis); shared one unit per 3 cores (T2; status to check).
+- **Caches (V1):** L0 24 KB per core (V2: removed, Francis); cluster L1 128 KB shared I+D (V2: about 192 KB without L0, estimate); cluster L2 2 MB per 9-SPE cluster; L3 12 MB per tile, 48 MB total (V2: 24 MB per tile, 96 MB on X9); L3 → FOveros 2.0 photonic fabric → Kache Kore 4 GB bLLC, APU-shared, "−70% latency vs DRAM"; bLLC miss → ZAM / DDR6.
+- **Power:** per-core fine gate, under 1 ns transition, sub-µW idle; "288-core population remains viable at mobile TDP through selective activation".
+- **Thread Director:** Class 3 — Parallel Density. The 9-SPE cluster presents as a single scheduling unit. HWTD does "cluster-level scheduling · per-core fine power gate management · tile sleep/wake arbitration". Threads start on UHE (Class 0) and move to the SPE cluster only when throughput-bound. Compile: "DP and SPE fan out across the compile; UHP takes the linker's critical path." Low-power affinity: "UHP/SPE cores idle or low power".
+- **GPU coupling:** MESH/BVH (SBP) Stage 2, leaf-level bbox refit, runs on SPE; falls back to idle LPE (Darkmont) where SPE is absent; "never SPE-exclusive". Results stream to Kache Kore over FOveros 2.0.
+- **Workloads:** scientific simulation, 3D rendering (Blender, V-Ray, Arnold), AI data preprocessing (with VNNI2), parallel compilation ("make -j288"), encoding and "server-class fan-out" (TD page). Scaling chart 8T/32T/64T/128T/288T, labelled illustrative.
+- **Gen-on-gen vs Panther Lake E-core:** core density +320%, MT throughput +280% ("same thermal envelope"), perf/W (parallel) +38%, max thread count +900%+.
+- **Lineup:** Core Xeon 500 288+ (X9 288, X7 144); Core Ultra 500 "limited SPE" (U3 9, U5 18, U7 27, U9 36); Core i500, Core 500, A and P series: none. SPE overclocking ("per-tile granular multiplier unlock") on HK/HKX SKUs.
+- **V1 conflicts to resolve (Francis):** SKU ISA row says "AVX-512 (UHP/DP only)"; Core i500 HK SKUs list SPE overclocking with no SPE; four name forms incl. "Spatial Processing Engine" (TD page). See V1-AUDIT.md §8.
+
 ## Kept (decided items that apply to Venusmont 4)
 
 - 04A current pick (Dec 16), open to change. Francis has not locked it; many rounds of back and forth remain. Node heroes approved (04A: "The world's first process node below half a nanometre.").
@@ -41,21 +60,21 @@ Name conflict (V1 uses three forms): subhead "Spammable Performance E-Core"; spe
 
 ## Proposed (awaiting coordinator checks)
 
-P1. **Cluster as power island.** Each 9-SPE cluster is one island for the 04A per-island regulators and Vmin Ladder. Estimated about 32 islands per X9 (derived). Area: regulator per island is decided under 04A; the coordinator still needs its area figure for the 9-core island.
+P1. **REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Cluster as power island.** Each 9-SPE cluster is one island for the 04A per-island regulators and Vmin Ladder. Estimated about 32 islands per X9 (derived). Area: regulator per island is decided under 04A; the coordinator still needs its area figure for the 9-core island.
 
-P2. **Telemetry per cluster.** One HWTD counter block per 9-core cluster (IPC, stall class, L2 miss, gate state) instead of per core. Meets the sensors-everywhere approval at lower sensor area than per-core counters. Area: negligible per the coordinator (counter block per cluster).
+P2. **REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Telemetry per cluster.** One HWTD counter block per 9-core cluster (IPC, stall class, L2 miss, gate state) instead of per core. Meets the sensors-everywhere approval at lower sensor area than per-core counters. Area: negligible per the coordinator (counter block per cluster).
 
-P3. **Idle-core self-test.** Gated SPE cores run BIST and ageing checks during idle windows. V1 says most of a 200+ core population is idle at any time, so the test runs with no performance cost. Results feed HWTD (reliability rule). Area: negligible per the coordinator (BIST wrapper).
+P3. **REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Idle-core self-test.** Gated SPE cores run BIST and ageing checks during idle windows. V1 says most of a 200+ core population is idle at any time, so the test runs with no performance cost. Results feed HWTD (reliability rule). Area: negligible per the coordinator (BIST wrapper).
 
-P4. **Hot-spot spreading.** Above a temperature threshold only, HWTD spreads Class-3 work across clusters to avoid one hot cluster. Below the threshold behaviour is unchanged. Trade-off: cluster L2 locality falls while spreading is active.
+P4. **REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Hot-spot spreading.** Above a temperature threshold only, HWTD spreads Class-3 work across clusters to avoid one hot cluster. Below the threshold behaviour is unchanged. Trade-off: cluster L2 locality falls while spreading is active.
 
 ### Bold throughput-per-area proposals (coordinator request)
 
-B1. **Cluster L2 on the 06E base die.** The 2 MB cluster L2 sits on the 06E SRAM base under the 04A logic die (cross-node Foveros base). Gain: about 0.23 mm² of 04A area per cluster freed, about 0.025 mm² per core, which the logic budget can use. Cost: L2 hits cross the vertical link, so L2 latency rises by the link hop. Latency number not sourced yet. Precedent: AMD 3D V-Cache (SRAM die bonded under logic); Intel Foveros base-die concept in the node docs.
+B1. **REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Cluster L2 on the 06E base die.** The 2 MB cluster L2 sits on the 06E SRAM base under the 04A logic die (cross-node Foveros base). Gain: about 0.23 mm² of 04A area per cluster freed, about 0.025 mm² per core, which the logic budget can use. Cost: L2 hits cross the vertical link, so L2 latency rises by the link hop. Latency number not sourced yet. Precedent: AMD 3D V-Cache (SRAM die bonded under logic); Intel Foveros base-die concept in the node docs.
 
-B2. **AVX-512 upper-lane power gating in SPE cores.** The wide units gate when a core runs no vector code and wake on the first vector op. Gain: AVX-512 leakage leaves idle and scalar-heavy cores, which fits the sub-µW idle goal. Cost: a warm-up delay on the first vector op after a gated period. Precedent: Skylake-SP AVX-512 power gating with a warm-up period of roughly 10 µs (Intel public documentation, to verify). The V1 claim of full-width AVX-512 per core stays.
+B2. **REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). AVX-512 upper-lane power gating in SPE cores.** The wide units gate when a core runs no vector code and wake on the first vector op. Gain: AVX-512 leakage leaves idle and scalar-heavy cores, which fits the sub-µW idle goal. Cost: a warm-up delay on the first vector op after a gated period. Precedent: Skylake-SP AVX-512 power gating with a warm-up period of roughly 10 µs (Intel public documentation, to verify). The V1 claim of full-width AVX-512 per core stays.
 
-B3. **Cluster sleep with L2 kept on its own rail.** Whole 9-SPE clusters gate while their L2 stays on the 06E dynamic rail (about 0.45 V). Gain: a woken cluster does not refill L2 from Kache, which avoids the warm-up cost. Cost: L2 keeps leaking on its rail while the cluster sleeps. Precedent: 06E dynamic rail already decided for large arrays; per-island gating is decided on 04A.
+B3. **REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Cluster sleep with L2 kept on its own rail.** Whole 9-SPE clusters gate while their L2 stays on the 06E dynamic rail (about 0.45 V). Gain: a woken cluster does not refill L2 from Kache, which avoids the warm-up cost. Cost: L2 keeps leaking on its rail while the cluster sleeps. Precedent: 06E dynamic rail already decided for large arrays; per-island gating is decided on 04A.
 
 ## Physics check (redo, Dec 16 2026, on the current node picks)
 
@@ -78,10 +97,15 @@ Basis (coordinator ruling): compute tiles are on 04A, not a Node-2 proxy. Cluste
 
 ## V1 conflicts for Francis (carried by the coordinator)
 
-1. **Name: RESOLVED (coordinator ruling, Dec 16, under Francis's delegation).** Canon is "Spammable Performance E-Core" (SPE). V1 spec table "SPE — Spammable E-Core" and overview card "SPammable E-Core" need the same wording fix on their pages.
+1. **Name: REOPENED (Dec 18; the Dec 16 ruling was the coordinator's, not Francis's).** V1 has four forms: "Spammable Performance E-Core" (core hero), "SPE — Spammable E-Core" (spec), "SPammable E-Core" (hub), "Spatial Processing Engine" (Thread Director page). Francis's call. V1 spec table "SPE — Spammable E-Core" and overview card "SPammable E-Core" need the same wording fix on their pages.
 2. **04A badge:** this page says "Intel 04A · 0.4nm-class GAA". The approved 04A hero is "The world's first process node below half a nanometre." The page wording may need an update.
 3. **GaNSi gate material:** V1 body text ("GaNSi gate material") and the overview 04A card. The 04A README says no GaN or GaN-Si gate stack is in production and marks the claim "Remove". Francis's call.
 4. **Voltage floor:** the overview 04A card says "0.35V min operating". Decided floor is 0.25 V with the Vmin Ladder. Not on this page, but this page's cluster islands depend on it.
+5. **AVX-512 on SPE (V1 vs V1):** all 107 SKU pages say "AVX-512 (UHP/DP only)"; the core page says "AVX-512 + VNNI2 Full Width". V2 keeps full width (Francis). Francis's call on the SKU row.
+6. **SPE overclocking on Core i500:** I3/I5/I7/I9-HK list "Yes — UHP, DP, SPE" but the same pages say "Not present · Core i500 Compute Tile is UHP + DP only".
+7. **L0 wording:** "24 KB / core shared", "Per-Core L0", "24 KB / CORE (SHARED IN CLUSTER)". V2 removes L0 (Francis), so this matters only for V1 text.
+8. **Cluster L1 128 KB** is missing from the spec table and hub card; it appears only in the pipeline text, diagram and ladder.
+9. **Core count:** "288+" and "hundreds" vs exactly 288 (X9) and 144 (X7) on SKU pages.
 
 ## Open questions (coordinator answers, Dec 16)
 
@@ -140,8 +164,8 @@ Recommendation for the coordinator: get a sourced Lion Cove and Skymont area (wi
 ### Kept and dropped trade-offs (Francis, Dec 16, revised)
 
 - **T1 DROPPED. Double-pumped AVX-512.** Francis: keep FULL-width AVX-512. Superseded by T2 at full width. Recorded as a change, not a rejection of the idea.
-- **T2 KEPT. One full-width 512-bit AVX-512 unit shared per 3 cores, HWTD steered.** Gain: about 0.13 mm² per core saved versus a private unit (est., 0.20 mm² per full unit). Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
-- **T3 KEPT. L2 on the 06E base die.** Gain: about 0.35 mm² per core off the 04A logic die (est.). Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
+- **T2 REJECTED (Dec 18: Kept only by a thread/coordinator). V1 restored: each SPE core has its own full-width AVX-512 and VNNI2 units, "sized identically to those in the DP core".** Was: one full-width 512-bit AVX-512 unit shared per 3 cores, HWTD steered. Gain: about 0.13 mm² per core saved versus a private unit (est., 0.20 mm² per full unit). Cost: vector contention when two or more of the three are busy. Precedent: Bulldozer shared FPU.
+- **T3: L2 on the 06E base die. Stands under Francis's own stack decision** ("You can stack whatever tf you want under it though. Shovel everything under", Dec 16 21:00 PH). Gain: about 0.35 mm² per core off the 04A logic die (est.). Cost: each L2 hit pays the vertical-link hop. Latency not sourced. Precedent: AMD 3D V-Cache (SRAM die under logic).
 - The narrow 4-wide core is V1's own spec, so its IPC trade-off is not a new cost.
 
 ## Revised 9× closure (full-width AVX-512 shared per 3 cores)
@@ -249,21 +273,21 @@ Status: **Proposed.** Each checked against V1 first. Coordinator to check before
 - **Solar Eclipse P2** (staggered cluster wake). Source: `solar-eclipse/v2-notes.md` on v2-docs, P2. Cost there: a few cycles of ramp at burst start.
 - **Solar Eclipse P1** (critical-path monitors with adaptive clock stretch). Source: same file, P1. Replica path area not sized.
 
-### P7. Shadow-branch recovery in the SPE decode path (reuses Arctic Wolf B1)
+### P7. REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Shadow-branch recovery in the SPE decode path (reuses Arctic Wolf B1)
 
 - The SPE has no L0 (decided), so every fetch goes through the 4-wide decode path. Shadow-branch recovery targets front-end-bound code, which is where the SPE is most exposed after the L0 removal.
 - Gain: the Skia authors report about 5.7% on front-end-bound apps, on a larger core. For the SPE this is an estimate and needs a simulation before any figure goes on a page.
 - Area: a 12.25 KB side buffer, scaled to the SPE. At the SRAM basis used in the notes (0.0135 µm² per bit, 1.3× overhead) that is about 0.0018 mm² per core, about 2% of the 0.088 mm² logic budget. Estimate.
 - Cost: extra decode energy. Estimate needed.
 
-### P8. Staggered wake across each cluster (reuses Solar Eclipse P2)
+### P8. REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Staggered wake across each cluster (reuses Solar Eclipse P2)
 
 - The nine cores of a cluster enable in stages at wake, and clusters enable in stages across the package, so 288 cores do not step their current at once.
 - Gain: caps the package-wide current step. Protects the decap budget (the Solar Eclipse P2 numbers apply per cluster).
 - Cost: a few tens of nanoseconds of ramp per wake, which is small against V1's sub-nanosecond gate transition. Burst start on a fully idle package waits for the last stage. Estimate.
 - Area: none beyond the wake sequencer (HWTD).
 
-### P9. Critical-path and ageing monitors to HWTD (reuses Solar P1 and the 06E ageing rule)
+### P9. REJECTED (Dec 18: Kept only by a thread or the coordinator, not by Francis; V1 restored). Critical-path and ageing monitors to HWTD (reuses Solar P1 and the 06E ageing rule)
 
 - One replica critical path per 9-core cluster, plus one ageing monitor per cluster, both reporting to HWTD.
 - Gain: the clock or voltage margin is set from measured slack, and aged clusters are seen early. Both are zero runtime performance cost, consistent with the reliability rule.
@@ -420,7 +444,7 @@ Options for the card (no performance numbers were sized beyond the above):
 
 ## DECIDED: 3×3 grid in one UHP slot, 3-tier vertical split (Francis card, relayed by coordinator, Dec 16 21:00 PH)
 
-Francis: "stack whatever is needed under each core ... All I care is that the cores show up as a 3×3 grid in renders." Recorded as DECIDED, with the 288-core count (Dec 16 20:54 PH card), full-width AVX-512 per 3 cores, and the cooling condition below.
+Francis: "stack whatever is needed under each core ... All I care is that the cores show up as a 3×3 grid in renders." Recorded as DECIDED, with the 288-core count (Dec 16 20:54 PH card), full-width AVX-512 (per core, V1 restored after T2 was rejected on Dec 18), and the cooling condition below.
 
 ### Split (per SPE core, vertical), order updated Dec 16 21:14 PH
 Order top to bottom, per the coordinator relay (Francis was told: "integer logic on top, AVX-512 below, caches in the base"):

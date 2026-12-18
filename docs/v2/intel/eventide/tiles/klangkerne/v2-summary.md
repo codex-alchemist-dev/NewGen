@@ -1,5 +1,8 @@
 > **REJECTED pitch (Francis, Dec 18 2026)** because V2 pitches assumed Atom uses ZAM. Kept as a record. Use [REPORT.md](REPORT.md) (family-audited, round 17).
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 # Klangkerne V2 · Summary for review (rounds 1–14, joint power table, control surface; self-audited Dec 17 2026)
 
 Status: **every item here is Proposed.** Nothing is kept until Francis decides. This file only gathers what rounds 1–13 already contain, with figures and where to find them. It is not a page plan. Each figure's basis, cost and "must come true" are in the round named.
@@ -93,3 +96,5 @@ Status: **every item here is Proposed.** Nothing is kept until Francis decides. 
 - Every quoted string was checked against the V1 corpus by script. The V1 quotes match. Some match only with table-cell separators joined, such as the Hallraum tier rows and "Mixer / DSP path 1.0 ms" from the waterfall chart. One unverified third-party quote was turned into a paraphrase (TI, round 1 K6). One quote had a colon inserted, now removed (round 11). One V1 spec quote is now verbatim (this file).
 - The phrase "envelope gated" is gone from every file, even in negations. The wording is now "HWTD gates everything".
 - "FOveros 2.0" is used for the package. "Foveros 2.0 hybrid bond" appears only where V1 itself writes it (Q1).
+
+**V1 restored (Dec 18, V1 audit):** V1 ray budgets apply (Sonoral and every SKU page): Core 500 ×1 cluster, 6,144 ray-paths per 128-sample block, 64 sources; Atom, Atom Ultra, Core i500 and Core Ultra ×2, 12,288, 128; Xeon ×4, 24,576, 256. The earlier V2 path counts are withdrawn. V1's 8 octave bands apply everywhere ("8-octave-band payload per ray", "64 × 8 bands × 16-bit", ".ablx … eight 8-bit values", `ACX_BANDS_OCTAVE_8`); the 16-band adoption in round 18 is withdrawn.

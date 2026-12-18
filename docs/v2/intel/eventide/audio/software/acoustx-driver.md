@@ -1,5 +1,8 @@
 # AcoustX™ V2: Intel's acoustic ray-tracing driver and API (spec v1.3 draft)
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: Proposed. Francis decides.** AcoustX is software: the API (`listener.h`, `compat.h`), the driver binary (`acx.dll` / `libacx.so`), the loader, the validation and capture layers, and the conformance suite (CTS). Intel owns it, and the source is published. It is royalty-free for titles and for other vendors. Every V1 call and header name stays valid. Hardware quantities are reported by the driver and set by SoRT; none is defined here.
 
 ## Driver architecture (proposed)

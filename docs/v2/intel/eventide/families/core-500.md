@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18, 11:03 UTC): every V2 proposal in this file is rejected for now.** Francis: "this does not inspire confidence that ANY of your threads ever even analyzed their V1s". No new rounds. A verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md). Only decisions Francis made himself still stand: nodes locked (04A, 06E, 14A-E, FOveros 2.0); ZAM M1 IGZO access cell; Kache sizes per family (card, Dec 17); 24 MB L3 per Compute Tile; X9 ZAM 2 TB (256 GB × 8); director cores Atom 1, X9 about 8; Elementalist on every Core Ultra part; Druid may shut off with no 3D work; every chip idles below 1 W; Tj ≤ 105 °C, −55 to 125 °C, 30-year life; micro steps 1–2 mV / 10 mA / 1 MHz; HWTD gates every feature; Darkmont renamed Arctic Wolf; the V1 family pages win over the generated SKU pages. Everything else below (defaults, ledgers, idle and battery figures, pitches) is rejected, kept for history only.
+
 # Core 500: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Product voice. Content only.
@@ -44,3 +46,12 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - Media: MFX AV1 8K120 decode at 1.0 W (0.25 nJ/px). No BionzXR and no IPU (V1).
 - Audio: one SoRT die. 522,000 ray paths per block (about 85× V1) at V1's 412 mW combined peak.
 - Memory: ZAM, on package (V1 family page). Capacity 32–72 GB is a SKU-page figure the family page does not give; kept as a working figure (`A`), on two stacks. Bandwidth 5–6 TB/s, the hub figure, power-capped (ZAM report ed. 2, PR 790; the suffix ratios are withdrawn). Kache latency ~8 ns (Kache tile page; the SKU pages' 12 ns is dropped).
+
+## V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+- Cellular: "5G Sub-6 / mmWave, 4G LTE, VoLTE" (SKU). Integrated 5G modem on the Killer S1 (hub L1370).
+- Kache latency: the SKU pages give 9 ns and 12 ns; the tooltip says "~8ns".
+- Package: 35×30 mm (SKU).
+- Camera: the SKU pages say "IPU Not present · no camera pipeline on Core 500". The family page and hub do not settle this. Open V1 conflict.

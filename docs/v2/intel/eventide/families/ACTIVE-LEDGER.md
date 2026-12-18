@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18, 11:03 UTC): every V2 proposal in this file is rejected for now.** Francis: "this does not inspire confidence that ANY of your threads ever even analyzed their V1s". No new rounds. A verbatim V1 audit is in [V1-AUDIT.md](V1-AUDIT.md). Only decisions Francis made himself still stand: nodes locked (04A, 06E, 14A-E, FOveros 2.0); ZAM M1 IGZO access cell; Kache sizes per family (card, Dec 17); 24 MB L3 per Compute Tile; X9 ZAM 2 TB (256 GB × 8); director cores Atom 1, X9 about 8; Elementalist on every Core Ultra part; Druid may shut off with no 3D work; every chip idles below 1 W; Tj ≤ 105 °C, −55 to 125 °C, 30-year life; micro steps 1–2 mV / 10 mA / 1 MHz; HWTD gates every feature; Darkmont renamed Arctic Wolf; the V1 family pages win over the generated SKU pages. Everything else below (defaults, ledgers, idle and battery figures, pitches) is rejected, kept for history only.
+
 # Eventide families: active-use ledger, browse / video / call (round 4, PROPOSED)
 
 Status: PROPOSED. Round 4, Dec 17 2026; round 4b reconciles the CPU lines with the Arctic Wolf 0.15 W target (PR 399); round 4c rebuilds the Wi-Fi lines from the Killer S1 docs and records the search for a measured CPU duty source; round 4d replaces the assumed panel power with the Display tile's own figures (PR 624); round 4e itemises every system line and adds 14" and 99 Wh cases; round 4g uses Media round 8's call path and a sourced camera module (PR 673); round 4f folds in Media round 5 (PR 639: MFX M1/M2/M4, BionzXR B1+B2), adds the missing reference-read line, and uses Display round 10's 4K video panel figure (PR 650). Docs only, product voice, no page plans. `active_ledger.py` (same folder) prints every number here. Tags follow [IDLE-LEDGER.md](IDLE-LEDGER.md): `[source · check]`, with F = Francis, C = coordinator, U = unchecked tile figure, A = estimate made here. Round 4h (Dec 18) rebases on the round 3h deep idle and itemises the whole laptop (section 2c). Round 4i (Dec 18) ties each panel line to its Display V2 row and refresh on demand (section 2d). Round 4j (Dec 18) folds in ZAM M1, adopted by Francis (section 2e).
@@ -296,3 +298,39 @@ The battery cases use the Core Ultra U7, which V1 builds on ZAM with an LPNPU (8
 3. Wi-Fi: E_wake per TWT service period (20 µJ assumed) and RX energy per bit. These need Killer S1 figures. The model is in section 1a.
 4. Whether calls should encode on MFX (QuickSync Low-Power) instead of BionzXR. V1 gives encode to BionzXR, so this is only a question.
 5. Laptop battery capacity per family. 70 Wh is an assumption.
+
+## 4. V1 restored (Dec 18 audit)
+
+Restored from the V1 audit (Dec 18, [V1-AUDIT.md](V1-AUDIT.md) §5); coordinator-approved. V1 facts, not proposals.
+
+### 4a. V1's own battery hours beside V2 (audit M2)
+
+V1's hours are **package power only**, with the screen dimmed or excluded. The V2 hours in section 2c are the **whole laptop with the panel**. The two are not like for like. Both are kept so the gap is visible.
+
+| Source | Case | V1 package W | V1 hours |
+|---|---|---|---|
+| V1 SKU AFFINITY, Supersaver | Laptops, 70 Wh, screen dimmed | 0.5 W | ~140 h |
+| V1 SKU, Efficiency | C9 | 1.7 W | ~41.2 h |
+| V1 SKU, Efficiency | I9-594HX | 1.8 W | ~38.9 h |
+| V1 SKU, Efficiency | U7-574H | 2.4 W | ~29.2 h |
+| V1 SKU, Efficiency | U9-595HX | 3.1 W | ~22.6 h |
+| V1 SKU, Efficiency | X9-599HKX | 5.7 W | ~12.3 h |
+| V1 SKU, phones | 18.5 Wh | 0.05 W / 0.3 W | ~370 h / ~61.7 h |
+
+V2 (rejected round 4j, U7, whole laptop): 16" / 70 Wh gives 111 / 106 / 87 h and 14" / 99 Wh gives 191 / 174 / 143 h, for browse / video / call. Compared with V1:
+
+- V1 Supersaver at 0.5 W package gives 140 h, which falls between the V2 browse figures: 111 h for the 70 Wh laptop and 191 h for the 99 Wh one.
+- The V2 whole-laptop figures beat V1's U7 Efficiency hours (~29 h) by 3 to 6.5 times.
+
+### 4b. Arctic Wolf below the V1 Darkmont floor (audit M3): flagged for Francis
+
+- **V1:** Darkmont "Min operating power 0.18W / core" and "System draw (LPE only) 1–5W active" (hub L359-369).
+- **V2:** the CPU lines in section 1 book Arctic Wolf at **0.15 W per running core** (Arctic Wolf v2-notes, PR 399). That is **below V1's own minimum**.
+- Francis decided the name Darkmont → Arctic Wolf. He did not decide a power floor under V1's.
+- Until he rules, the V1 0.18 W stands. At 0.18 W the CPU lines rise by 20%: browse 22.5 → 27 mW, video 12 → 14.4 mW, call 60 → 72 mW.
+
+### 4c. 5G modem (audit M1)
+
+- V1's integrated 5G modem (hub L1370) is now a line in every use case on every family except Core i500, which has "Not present".
+- The use cases assume Wi-Fi is connected and the modem is idle and registered.
+- V1 gives no power figure, so the line is **open** (Killer S1 thread), and the hours above leave it out.

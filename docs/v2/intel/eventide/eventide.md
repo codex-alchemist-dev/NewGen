@@ -1,3 +1,5 @@
+> **REJECTED (Francis, Dec 18, 11:03 UTC): every V2 proposal in this file is rejected for now.** Francis: "this does not inspire confidence that ANY of your threads ever even analyzed their V1s". No new rounds. A verbatim V1 audit is in [V1-AUDIT.md](families/V1-AUDIT.md). Only decisions Francis made himself still stand: nodes locked (04A, 06E, 14A-E, FOveros 2.0); ZAM M1 IGZO access cell; Kache sizes per family (card, Dec 17); 24 MB L3 per Compute Tile; X9 ZAM 2 TB (256 GB × 8); director cores Atom 1, X9 about 8; Elementalist on every Core Ultra part; Druid may shut off with no 3D work; every chip idles below 1 W; Tj ≤ 105 °C, −55 to 125 °C, 30-year life; micro steps 1–2 mV / 10 mA / 1 MHz; HWTD gates every feature; Darkmont renamed Arctic Wolf; the V1 family pages win over the generated SKU pages. Everything else below (defaults, ledgers, idle and battery figures, pitches) is rejected, kept for history only.
+
 # Eventide hub: V2 content (rounds 1–2, PROPOSED)
 
 Status: PROPOSED. Round 1, Dec 17 2026. Docs only, product voice. This file holds content, not a page plan. Page planning belongs to Francis.
@@ -19,6 +21,58 @@ Quotes are from `Intel/Eventide/index.html` unless marked otherwise. Every V2 li
 - AFFINITY™ envelopes: "🔋 On Battery 0.5W – 45W envelope"; "🔌 On Adapter 15W – 175W envelope"; "🧊 Docked Up to 2,000W envelope"
 - Kache Kore™: "4 GB bLLC — 40× AMD V-Cache size"
 - Memory: "Up to 2 TB (ZAM + DDR6)"
+
+## V1 technology roster (every V1 technology, with V2 status)
+
+Francis's rule (Dec 18): every V2 doc must carry every V1 technology unless V2 supersedes it, and then it must name the replacement. All V2 *proposals* are rejected, so the status column shows only two things: **V1, kept** or **superseded by a Francis decision**. Copied from [families/V1-AUDIT.md](families/V1-AUDIT.md) section 7, where the quotes are.
+
+| V1 technology (hub ref) | V1 role, short | V2 status |
+|---|---|---|
+| Intel 04A, 0.4 nm GAA, GaNSi gate (V1 hub L52-72) | Compute, Kache Kore, iGPU, HNPU | V1, kept (node locked, Francis) |
+| Intel 06E, 0.6 nm (V1 hub L10) | Low Power Island, Druid, BionzXR, LPNPU, UHE/LPE | V1, kept (locked) |
+| Intel 14A-E (V1 hub L11, L116) | MFX, IPU 8.2, 2DKR, vPro/Pluton, network IO, SmartSound, Wake-on-Voice, display logic | V1, kept (most locked node) |
+| FOveros 2.0 photonic, with Lightmatter USA (V1 hub L12, L127, L148) | Photonic tile interconnect | V1, kept (locked) |
+| UHP Solar Eclipse (V1 hub L566) | 04A P-class core | V1, kept |
+| DP Sunset Cove (V1 hub L568) | 04A core | V1, kept |
+| SPE Venusmont (V1 hub L570) | 04A core | V1, kept |
+| UHE Lunar Eclipse (V1 hub L572) | 06E, "Next-Gen Lunar Lake Heir" (V1 hub L320) | V1, kept |
+| LPE Darkmont (V1 hub L357, L574): "0.18W / core", "1–5W active" | 06E E-core | **Superseded by name: Arctic Wolf** (Francis). V1 power figures still apply until replaced. |
+| V8 HyperBOOST, Ford Mustang 1-4-6-3-8-5-7-2 firing (V1 hub L13, L208, L392, L557) | UHP octet burst firing, effective 10 GHz | V1, kept |
+| TBM 5.0 (V1 hub L212, L557) | Max Turbo, feeds V8 firing windows | V1, kept |
+| Hardware Thread Director tile (V1 hub L193-200, L554-560) | Hardware scheduling; powers tiles down in µs, wakes them below OS visibility | V1, kept. Rule: HWTD gates every feature (Francis). |
+| System AFFINITY (V1 hub L542, L1611-1649): Battery 0.5–45 W, Adapter 15–175 W, Docked up to 2,000 W; Supersaver "0Hz refresh-on-demand", "LPNPU + GNA managed" | Envelope instruction to HWTD | V1, kept. The laptop curve is the 0.5–15 W dynamic curve (Francis); AFFINITY only instructs HWTD. |
+| Kache Kore L4, "4 GB bLLC" (V1 hub L72, L165, L857) | SoC-wide last-level cache | **Sizes superseded by the Francis Dec 17 card:** Core 500 2–12, i500 4–12, Ultra 8–12, Xeon 12/16 GB. Atom: none (V1). |
+| L3 24 MB per Compute Tile | CPU L3 | V1, kept (Francis) |
+| ZAM memory + ZAM controller (V1 hub L1323-1343): "Up to 1 TB ZAM", "5–6 TB/s effective" | Main memory on ZAM families | **X9 capacity superseded: 2 TB (256 GB × 8)** (Francis). Access cell: IGZO M1 (Francis, Dec 18). Atom: LPDDR6X; i500: DDR6 (V1 family pages). |
+| Arc Elementalist Xe5, E1080 lineup (V1 hub L14, L1516) | Performance iGPU | V1, kept. Francis: Elementalist on every Core Ultra part. |
+| Arc Druid Xe4E, D390/D380/D310 (V1 hub L97, L702, L873-893): "3W sustained active floor", "full (no shutdown)" | Low-power iGPU | **Always-on behaviour superseded:** Druid may power off with no 3D; HWTD cuts its rail (Francis). Own Xe4E ISA kept. |
+| 2DKR / 2DKanvas (V1 hub L40, L732): "<1W active · <0.1W idle" | 2D desktop renderer | V1, kept |
+| XeSS 5.0, XeFG 3.0, Xe-MFG 2.0, XeLL Pro+ (V1 hub L745-790) | Upscaling, frame generation, latency | V1, kept |
+| HNPU, "256 TOPS NPU" (V1 hub L15, L33) | Main NPU | V1, kept (family pages: Core Ultra up to 256, Xeon 256, Core 500 low-power config, Atom/i500 none) |
+| LPNPU, "88 TOPS, <1.4W, always-on", "never sleeps" (V1 hub L580, L1144) | Always-on prediction | V1, kept (none on i500, per the family page) |
+| GNA 5.0 audio AI path, "sub-milliwatt" (V1 hub L1259-1265) | Audio AI | V1, kept (none on i500, per the family page) |
+| QuickSync BionzXR, 8-core transcoder with Sony Semiconductor (V1 hub L1161-1163) | High-performance media | V1, kept. "World-First AV2 Encode" (V1 hub L16). |
+| MFX QuickSync (V1 hub L1192-1194) | Always-on low-power decode | V1, kept |
+| IPU 8.2 (V1 hub L39, L116) | Camera pipeline | V1, kept (Core 500 SKU: not present, open) |
+| Klangkerne audio engine with Bang & Olufsen (V1 hub L1228-1235) | Audio DSP | V1, kept |
+| SoRT acoustic ray tracing, AcoustX, Sonoral API (V1 hub L397-400) | Silicon on Klangkerne; driver; open API | V1, kept |
+| SmartSound, Wake-on-Voice (V1 hub L116, L1155) | 14A-E always-on audio | V1, kept |
+| Display Engine, iDP, "16K@1200Hz" (V1 hub L1275-1294) | Display | V1, kept |
+| Killer × OPPO SignalBoost S1, up to 2 chips, integrated 5G modem (V1 hub L1364-1386) | Wi-Fi, cellular | V1, kept |
+| IO: Thunderbolt 6 (160 Gbps), PCIe 6.0, USB4 Gen 5, NVMe 3.0, 2.5GbE (V1 hub L1404-1407) | IO tile | V1, kept |
+| PSM: EGP, CSME 2.0 (AMT, DRM), Silicon Security Engine, Microsoft Pluton 2.1, vPro, Intel TDT AI (V1 hub L1439-1468) | Security | V1, kept |
+| Low Power Island, UHE+LPE (V1 hub L97) | Low-power cluster | V1, kept (none on i500, per the family page) |
+
+## Partner lineage (V1, verbatim; restored from the V1 audit, Dec 18)
+
+| Partner | V1 text (hub line) | What it carries |
+|---|---|---|
+| Lightmatter USA | "Lightmatter USA (photonic interconnect IP)" (L127); "Photonic Tile Interconnect · Co-developed with Lightmatter USA" (L148) | FOveros 2.0 photonic interconnect |
+| Sony Semiconductor | "High-Performance Media · Intel × Sony · 06E" (L1161); "8-Core Camera-Grade Transcoder · Intel 06E · Co-developed with Sony Semiconductor" (L1163) | QuickSync BionzXR, camera pipeline |
+| Bang & Olufsen | "Intel® Klangkerne™ Audio Engine · Intel 14A-E · Co-developed with Bang & Olufsen" (L1230) | Klangkerne audio, with SoRT stacked on it |
+| OPPO / BBK | "Intel® Killer™ × OPPO SignalBoost S1 · Intel 14A-E · Up to 2× chips" (L1366); "integrated 5G modem" (L1370) | Killer S1 Wi-Fi and 5G |
+| Ford Mustang | "a Ford Mustang V8 cylinder-offset firing pattern" (L208); "Octets of UHP cores fire in Ford Mustang V8 offset sequence" (L392) | V8 HyperBOOST 1-4-6-3-8-5-7-2 |
+| Microsoft | "Pluton 2.1 is also included" (L1448) | PSM, alongside EGP and CSME 2.0 |
 
 ## V1 conflicts found (for the coordinator, not resolved here)
 

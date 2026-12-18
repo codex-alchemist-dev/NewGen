@@ -29,3 +29,11 @@ Work did not stop on any of these. Each has a proposed default that the design a
 | Q9 | Light Dock fast-mode receive (release before tag check) as an option? | Strict mode only. |
 | Q10 | Default stripe: Mirror-Read (48 GB/s reads, 24 GB/s writes, survives a drive failure) or RAID-0 (48 GB/s both ways, no redundancy)? | Mirror-Read (ROUND-2 §4). |
 | Q11 | Core i500: gate the DP core per keypress (≈24 µs, ≈0.3 mW while typing) or hold it clock-gated (≈9 µs, ≈20 mW)? | Gate per key; Typing Hold as an HWTD choice (ROUND-2 §5). |
+
+## C. V1 against Francis's own picks (listed for Francis; no recommendation)
+
+| # | V1 says | Francis's pick |
+|---|---|---|
+| C1 | "Intel 2.5GbE · 2.5 Gbps · ×1 lane (PCIe Gen 3) · 1 · Ethernet 802.3bz"; hub: "Intel 2.5GbE on-package" | 10GbE on the I/O tile (14A-E standards baseline S4, approved Dec 16) |
+| C2 | FOveros 2.0: "Modulation PAM-8 silicon photonic ring modulators; 1310nm wavelength" | Comb-fed coherent receive, 16-QAM primary, PAM-8 fallback (post-lock change, approved Dec 16) |
+| C3 | "The Eventide PSM … tile works hand-in-hand with Need Technologies to monitor CPU demand and thermal state, dynamically throttling lower-priority I/O when the system approaches thermal limits." | Dec 17 rule: nothing is envelope gated; HWTD gates everything |

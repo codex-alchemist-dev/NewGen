@@ -1,5 +1,8 @@
 # AcoustX V2 round 5: zones, occlusion, the lowest tier
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed, round 5 (Dec 17 2026).** Nothing here is Kept. Francis decides. Every v1.2 call stays valid.
 
 > **Superseded figures (round 14 read-back):** X27's figures (Atom 405,500 vs Core 500 467,000; maximum 312,000) are superseded. The latest figures are Atom 393k vs Core 500 743k and a maximum of 303k (round 12). The rule itself (pin to the lowest tier) is unchanged.

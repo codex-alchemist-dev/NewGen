@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 19: family facts re-checked against the V1 family pages (Dec 18 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 All Proposed. Where the generated SKU pages and a V1 family page conflict, the family page wins (per Francis, relayed, Dec 18). Every family fact from round 17 was re-checked against Intel/Eventide/Family/* on main.
 
 | Fact used by Klangkerne | Source | Result |

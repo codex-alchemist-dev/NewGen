@@ -1,5 +1,8 @@
 # Klangkerne V2 · Round 7 (Dec 17 2026)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): every V2 proposal in this file is rejected for now.** Only decisions Francis picked himself stand. See [V1-AUDIT.md](V1-AUDIT.md).
+
+
 Status: everything here is **Proposed**. Nothing is kept until Francis decides.
 Follows round 6 (pose-to-ear). Coordinator check on round 6: ½·6000·(1.3 ms)² ≈ 0.005° accepted; asked which predictor model is used and what its error is.
 

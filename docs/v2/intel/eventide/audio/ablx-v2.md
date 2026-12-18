@@ -1,5 +1,8 @@
 # .ablx V2: the acoustic BLAS file, byte by byte
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed, round 7 (Dec 17 2026).** Nothing here is Kept. Francis decides. Sizes from [`tools/ablx_size.py`](tools/ablx_size.py) (`.out` beside it). The edge-flag ratio is measured ([`sort/tools/bake/bench.py`](sort/tools/bake/bench.py)); everything else is an estimate.
 
 ## V1 framing

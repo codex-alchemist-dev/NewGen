@@ -1,5 +1,8 @@
 # Sonoral™ and AcoustX V2, round 13: Horizon Tail end to end
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed.** Francis decides. This round folds in Klangkerne's answers (tiles/klangkerne/round-14.md, PR 674) to the round 12 asks ([sonoral-round-12.md](sonoral-round-12.md)). SoRT's hardware answers (portal flag, T7, pJ per hit) are still pending and will be folded in when they arrive.
 
 ## 1. The chain

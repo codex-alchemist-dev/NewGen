@@ -1,5 +1,8 @@
 # ZAM memory tile V2: summary of rounds 1–8 (for the morning)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03 UTC): "imma reject ALL of your proposals for now."** Every PROPOSED item, default and technology in this file is rejected. Only Francis's own decisions stand: 8 ZAM stacks on X9 (256 GB each, 2 TB, 42 TB/s); 06E-M cells with ≥10× JEDEC retention and active power-down; IGZO Access Cell (M1); FOveros 2.0 at 10 fJ/bit; stacks never gated (DVFS only); ZAM controller = two units, second optional; third (external RAM) controller = one fixed unit on every SKU; external DDR/LPDDR/CAMM/LPCAMM OEM-fitted and optional (except no-ZAM APUs). No new rounds. See `V1-AUDIT.md` for what this work missed or contradicted in V1.
+
+
 Refreshed after round 11 (Dec 17); the thread is holding here until Francis rules. Status: everything here is PROPOSED unless it is marked decided. Francis decides. Detail and sources are in `ZAM-V2-ROUND1.md` to `ROUND11.md`, in this folder.
 
 ## 1. What stays from V1 (verbatim anchors)

@@ -1,5 +1,8 @@
 # AcoustX V2, round 11: CTS 1.3 test-vector plan
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `sort/round-10-lut.md`). V1 audit: `software/V1-AUDIT.md`.
+
+
 **Status: Proposed.** Francis decides. This round turns X15's seven test families into concrete vectors. It adds five families for the v1.3 items in [acx_v13.h](acoustx-v13/acx_v13.h). This is a plan for the conformance suite, not page content. V1 shows the "AcoustX Conformant" badge, and this plan defines what earns it.
 
 ## Scene set

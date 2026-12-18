@@ -28,7 +28,7 @@ Dates are Dec 2026. "Francis" is Francis Robledo (goals and canon). Items under 
 | C2 | Photonic Coherence Fabric (roster row 25): hardware cache coherency across tiles, under 2 ns signalling | V1 SKU generator |
 | C3 | Cross-Die Bond (roster row 27): the 04A and 06E bond is plain Foveros (copper), with no bridge chip. Naming call, Dec 16 (N3) | V1 Druid page |
 | C4 | V1's energy figure is 0.08 pJ/bit. At 448 Tbps that is about 36 W (CALC), which keeps the ×31 comparison | V1 Eventide index stats |
-| C5 | V1 "photons travel faster through the waveguide medium than electrons through copper" stays as V1 wording | V1 Eventide index; data/quotes.json |
+| C5 | V1 "photons travel faster through the waveguide medium than electrons through copper" stays as V1 wording | V1 Eventide index (hub showcase). Citation corrected Dec 18: data/quotes.json says "riding actual photons between tiles instead of electrons through copper", not "faster" |
 
 ## Decided by Francis (Dec 16 02:31 PH)
 
@@ -58,7 +58,7 @@ Francis approved the FOveros 2.0 items below. Items are listed with their origin
 
 | # | Decision | Who | When | Source |
 |---|---|---|---|---|
-| N1 | Laser: V1's integrated laser stands (per chiplet, as V1 describes it). The external laser module is dropped, so PROPOSED-TECHNOLOGIES.md item 2 is removed. Eventide has no gen 1 or gen 2: V2 is a richer rewrite of the same release, so the generational framing is removed. | Francis | Dec 16 | Coordinator relay |
+| N1 | Laser: the integrated laser stands (Francis's pick). Struck Dec 18: ~~V1's integrated laser stands (per chiplet, as V1 describes it)~~. No V1 page mentions a laser (V1-AUDIT.md section 13); the basis is on Francis's list. The external laser module is dropped, so PROPOSED-TECHNOLOGIES.md item 2 is removed. Eventide has no gen 1 or gen 2: V2 is a richer rewrite of the same release, so the generational framing is removed. | Francis | Dec 16 | Coordinator relay |
 | N2 | SoRT: four SoRT dies as two 2-high stacks on the 18 mm² Klangkerne base (V1 has one 7.2 mm² die). Two 7.2 mm² footprints (14.4 mm²) fit the 18 mm² base (CALC). Stack height is about 80 µm per stack (coordinator estimate, not measured: two 38 µm dies plus a hybrid-bond layer) | Francis | Dec 16 | Coordinator relay |
 | N3 | Naming: the copper Klangkerne bond ("Foveros 2.0 hybrid bond", ASSI 2.0 in V1) and the copper cross-die bond are plain copper Foveros. FOveros 2.0 is the photonic fabric only | Francis | Dec 16 | Coordinator relay |
 
@@ -72,7 +72,17 @@ Francis approved the FOveros 2.0 items below. Items are listed with their origin
 
 ## Awaiting Francis
 
-Nothing is awaiting Francis from this thread on Dec 16.
+On Francis's list (Dec 18, from V1-AUDIT.md):
+
+1. Laser basis (N1): the pick stands; its V1 citation is struck because no V1 page mentions a laser.
+2. Modulator route: PROPOSED items 12–14 (BTO ring, driverless drive, sub-7 fF junction) are REJECTED, so the 0.55 fJ/bit demo line in LEDGER.md has no accepted route.
+3. V1 conflict: the "−70%" comparator is "vs Foveros 1.0 copper" on the hub but "vs DDR6 DRAM" on the Lunar Eclipse, Solar Eclipse and Venusmont pages.
+4. V1 conflict: the hub gives 448 Tbps aggregate; Elementalist gives "over 3.2 TB/s aggregate bisection bandwidth".
+5. V1 conflict: V1 writes "Foveros 2.0" for the photonic fabric on Elementalist, Thread Director and divisions.json, and "FOveros 2.0" for the copper Druid cross-die bond.
+6. V1 conflict: Elementalist calls FOveros 2.0 "a second-generation photonic interconnect"; N1 records that Eventide has no gen 1 or gen 2.
+7. V1 conflict: Thread Director gives the tile power-cut as "<1 µs" in one table and "in microseconds" in another.
+
+Earlier note (Dec 16): nothing was awaiting Francis from this thread on that date.
 
 Coordinator decisions on Dec 16: the shared microcomb is a parked path to 10 fJ/bit (see Parked); the SoRT stack height is a labelled estimate; 1 Pbps is the V2 spec. Nothing is open from this log.
 

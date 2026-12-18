@@ -61,6 +61,8 @@ Plausibility checks:
 
 ## 6. V2 innovation proposals
 
+**Status: REJECTED (Francis, Dec 18: all V2 proposals rejected for now; his own decisions stand).** Kept for the record.
+
 ### Grounded (precedent exists)
 
 - **G1. Analog host plus dense base die.** Put PHY, I/O, Display, Killer S1 and PSM on 14A-E. Put dense SRAM and logic on a denser die. Precedent: Clearwater Forest's 18A-PT-style stack. Must come true: a 14A-E base die that can take a Foveros Direct-class hybrid bond at Intel's published pitch.
@@ -190,7 +192,7 @@ Francis: framing and exact words matter as much as specs. Every V1 14A-E tagline
 
 **Klangkerne** (`Intel/Eventide/Tile/Klangkerne/index.html`)
 - "Intel 14A-E + 04A"; "18 mm² Base die · Intel 14A-E"; "7.2 mm² SoRT die · Intel 04A"
-- "joined by a FOveros 2.0 hybrid bond at 0.4 µm pitch"; "FOveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch"
+- "joined by a Foveros 2.0 hybrid bond at 0.4 µm pitch"; "Foveros 2.0 hybrid bond · ASSI 2.0 0.4 µm pitch" (V1 spells it "Foveros" on this page; corrected Dec 18 from an earlier misquote, see `V1-AUDIT.md`)
 - "2.1B transistors" (on the base die)
 
 **GNA** (`Intel/Eventide/Tile/GNA/index.html`)
@@ -447,6 +449,8 @@ Decided. Francis approved everything in 14A-E on Dec 16, 02:31 PH, relayed throu
 | Dec 16 | Killer S1 transmit path: Doherty + DPD power amplifier, and an array-gain uplink power mode (about 0.55 W at 5 Gbps upload, overnight simulation, estimates). | Francis, on a card |
 | Dec 16 | 14A-E LOCKED. Any change now needs Francis's explicit go-ahead. | Francis, on a card (via coordinator) |
 | Dec 16 02:31 | Floorplan corrections F1–F5 (IPU and Thread Director to 06E, logic factor, ZAM 2 TB, PSM). | Francis |
+
+Dec 18 (coordinator, after the V1 audit): yields revert to V1's ">98%" tile yield rate. The derived yield figures above and in earlier sections no longer apply where they differ from it.
 
 ### 17.1 Open (not decided)
 

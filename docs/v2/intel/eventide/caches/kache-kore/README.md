@@ -2,7 +2,7 @@
 
 > **REJECTED (Francis, Dec 18, 11:03 UTC).** Every V2 proposal is rejected; the decided items in the canonical size table stand. Only Francis's own decisions stand (tiers, central placement, sizes, Heat-Aware Refresh Ladder; see `V1-AUDIT.md` §4). The verbatim V1 audit is `V1-AUDIT.md`.
 
-Status: working product document, Dec 16 2026. Owner: Kache Kore V2 thread. Scope: technologies, innovations, research, decisions and sources. No page plan (page structure is Francis's). Voice is product voice; "proposed" marks items awaiting Francis.
+Status: working product document, Dec 16 2026; V1 baseline restored Dec 18 (§2, §5a, §7). Owner: Kache Kore V2 thread. Scope: technologies, innovations, research, decisions and sources. No page plan (page structure is Francis's). Voice is product voice; "proposed" marks items awaiting Francis.
 
 Kache Kore is Eventide's L4 bLLC, a central cache tile shared by every tile on the package. It is the only level that spans the CPU, GPU and NPU tiles (see `../CACHES.md` §3). On Core i500 there is no NPU, and the F parts have no iGPU (round 8).
 
@@ -36,15 +36,65 @@ Quoted from the V1 pages for reference. The full verbatim audit, with every V1 t
 - X9-599HKX SKU page: "Kache Kore™ L4 / bLLC … 4 GB · shared cache interposer at the physical center of the package" and "9 ns typical" round trip.
 - V1 hub, rendered as a table: "bLLC (Kache Kore) 4 GB L4 — masks ZAM latency".
 
-## 2. Identity (product)
+## 2. Identity (V1, restored Dec 18)
 
-- Name: Kache Kore™ (V1 word, kept).
-- Term: bLLC is Intel's own cache term, used in V1 as is. V1 wording is not renamed. Where V1 expands it ("beyond-Last-Level Cache" on the hub, "bandwidthLLC" on the Elementalist page), both are kept verbatim.
-- Role: the central bLLC. Hot working sets stay on-package, so DRAM and ZAM round-trips drop out for them.
-- Built on: Intel 04A for the hot tier, and Intel 06E for the capacity tiers (decided, Dec 16; see §3).
-- Connected by: FOveros 2.0 photonic fabric (V1 wording).
-- Current decision (Francis, Dec 16, card pick, open to change): X9 Kache = 16 GB, about 85× AMD's biggest V-Cache. Basis: 16,384 MB ÷ 192 MB (Ryzen 9 9950X3D2 L3, March 2026). V1's "40× AMD V-Cache size" was against one 96 MB die and stays as V1 wording.
-- Size, V1: 4 GB per family ceiling. V2 sizes by tier, for every family (decided, Dec 16).
+The V2 rounds never carried V1's identity for Kache. It is restored here from the V1 pages, quoted. Item numbers point to `V1-AUDIT.md` §1. Where a Francis decision supersedes a V1 item, the decision is named.
+
+- Name: Kache Kore™. Term: bLLC, Intel's own cache term. V1 expands it as "beyond-Last-Level Cache" (hub) and "bandwidthLLC" (Elementalist); both stay as written.
+- What it is (tile catalog, item 52): codename "L4 / bLLC Shared Cache Interposer"; category "Cache · Fabric Hub"; tagline "Every tile's shortest path to everywhere else."; "The physical and logical center of the package — a shared L4/bLLC cache interposer that every other tile connects through over FOveros 2.0."
+- Direct attach (item 53): "Every tile — Compute, LP Island, GPU, HNPU, ZAM, and every ancillary die — attaches to it directly over the FOveros 2.0 fabric, rather than routing through a neighbor tile."
+- Node (item 52): "Intel 04A / 06E hybrid interposer". Francis's tier decision (§3: SRAM hot tier on 04A, IGZO 2T0C on 06E) is consistent with it. The hub says "built on Intel 04A" (item 6); see §7.
+- Role (items 5, 55, 57): "Central cache for all tiles. Acts as cache-latency DRAM for the APU — eliminates DRAM round-trips for hot working sets."; "Acts as a latency-hiding cache layer for ZAM/DDR6"; "Shared across CPU, GPU and NPU tiles simultaneously, letting a texture written by a GPU tile or an activation written by HNPU be read by a Compute Tile without leaving the cache hierarchy."
+- Memory role (item 12): "the 4 GB Kache Kore™ bLLC acting as L4 cache to mask ZAM latency".
+- Hub figures (item 9): "100% APU-unified (CPU + GPU + NPU)"; "−70% DRAM round-trips for hot worksets"; "HW Thread Director dynamically routes hot data" (item 8).
+- Size: V1 "4 GB" and the "40×" AMD comparison (items 1, 8, 9) are superseded in size by Francis's Dec 17 card (canonical table above). The comparison wording is Francis's to set; no V2 ratio is proposed.
+
+### 2a. Latency and access model (V1, restored)
+
+- Flat access model (Lunar Eclipse, item 42): "This flat cache access model — where every core in the system, regardless of tile, sees the same bLLC latency through the photonic fabric — is what allows the Thread Director to make clean dispatch decisions without worrying about cache residency."
+- Latency: "~8 ns latency — comparable to dedicated GDDR7 on discrete GPUs" (Elementalist and ZAM pages, items 24, 37); "9 ns typical" round trip (X9 SKU page, item 60); "a 9 ns bLLC round-trip" (Sonoral, item 48). The rejected V2 latency figures (about 2.5 ns, Near-Port Banks, GPU-corner path) do not stand.
+- Against DRAM (items 41, 44): "FOveros 2.0's photonic latency is roughly 70% lower than DDR6 DRAM round-trip latency."
+- Worst case (ZAM page, item 33): "For latency-sensitive CPU workloads with small working sets that miss the bLLC, DDR6 provides better worst-case access times."
+
+### 2b. Coherency (V1, restored)
+
+- Lunar Eclipse (item 42): "A thread can migrate from a UHE core on the LP Island to a DP core on the Compute Tile (or vice versa) without paying a cache coherency penalty at the bLLC level, because the bLLC is shared and the coherency protocol operates at the system level through the photonic fabric."
+- ZAM page (item 36): "The coherency protocol operates over FOveros 2.0’s photonic interconnect at sub-2 ns signalling latency".
+- Elementalist (item 24): "hardware cache coherency across tiles via FOveros 2.0".
+
+### 2c. Placement by temperature (V1, restored)
+
+- ZAM page (item 35): "If the texture is hot, it lives in Kache Kore. If it is warm, it lives in ZAM. If it is cold, it lives in DDR6. The memory scheduler handles tier placement transparently."
+- ZAM page (item 34): "The Hardware Thread Director and memory scheduler automatically place data on the optimal tier: hot working sets on Kache Kore™ bLLC, active runtime data on ZAM, large datasets and staging buffers on DDR6."
+- ZAM page (items 38–39): "the entire game world can reside in DDR6 (up to 1 TB), with the active play area in ZAM, and the immediate frame requirements in Kache Kore."; "Data flows automatically through tiers via Hardware Thread Director predictive pre-fetch. Zero CPU staging. Zero driver copies."
+- Per family, from the family pages: Core 500 has no DDR6, so its path is Kache then ZAM; Core i500 has no ZAM, so its path is Kache then DDR6. The rejected V2 KV Balanced Split (placement by bandwidth share) does not stand.
+
+### 2d. Uses named in V1 (restored)
+
+AI:
+- Hub GAMING IMPACT (item 10): "AI model inference Model weights cached in bLLC". The rejected V2 rule (weights in ZAM, only KV in Kache) does not stand.
+- Sunset Cove (item 46): "Token generation in LLM inference is memory-bandwidth and IPC limited. P-SMT + AMX + 6 MB L2 + Kache Kore™ bLLC create an optimal local inference environment."
+
+Gaming (hub item 10, Elementalist items 16, 23, 28):
+- "1% low frametime stability Near-eliminated stutter"
+- "Open world streaming Full zone held in bLLC"
+- "GPU framebuffer caching bLLC reduces VRAM pressure"
+- "absorbs the working set of most 1440p and many 4K game frames entirely on-package"
+- "Kache Kore bandwidth absorption 1.25×", inside "Compounded ~4.8–5×"
+- "The 4 GB bLLC holds entire game working sets, eliminating DRAM round-trips entirely for hot data." (hub, item 6)
+
+CPU cores:
+- Lunar Eclipse (items 40, 43): "full, first-class access to the 4 GB Kache Kore™ L4 bLLC"; "Full-bandwidth photonic fabric connection to Kache Kore™ bLLC. No memory penalty despite being on a separate tile and process node."
+- LP Island path (item 41): "the L2 miss path first reaches the 8 MB LP Island L3 (shared with LPE cores on the same 06E tile), then continues through FOveros 2.0 to the shared Kache Kore™ bLLC."
+- Darkmont (item 45): "ensuring that even cache-miss-heavy background tasks don’t need to wake the Compute Tile for DRAM bandwidth."; "Full bLLC access from LP Island — no bandwidth penalty for background tasks that exceed L2 working set."
+- Solar Eclipse (item 44): "this matters during V8 HyperBOOST burst windows: the burst sequence depends on all 8 UHP cores having rapid access to their working sets simultaneously — the bLLC makes this possible without each core competing for DRAM bandwidth."
+- Venusmont (item 47): "all 288+ SPE cores ultimately share the same 4 GB last-level cache resource."
+
+Audio:
+- Sonoral (item 48): "The acoustic BLAS lives in shared bLLC (Kache Kore) beside the graphics BVH it was decimated from".
+- Klangkerne (item 49): "A full scene lands at 14–60 MB … and lives in shared bLLC beside it"; "cluster scaling from Core 500 to Xeon 500".
+
+Footprint (tile-sizes.js, item 58): "4GB of shared bLLC at the physical center of the package. "Somewhat big" — real SRAM area, a clear centerpiece, sized between a Compute Tile and an E1080", 11.5 × 11.0 mm. The V2 size card changes the capacity; Francis has said tile size changes are fine in V2.
 
 ## 3. Tiers (V2, decided)
 
@@ -79,15 +129,43 @@ Decided (Francis, Dec 17 2026, card): every family is 4× its V1 size, capped so
 
 ## 5. Technologies
 
-### 5a. V1 features Kache Kore serves (already in V1; not re-proposed)
+### 5a. V1 technologies Kache Kore carries (restored Dec 18)
 
-- Kache Kore Prune Array: low-precision ray–AABB pruning ALUs inside Kache's SRAM bitlines, so missed rays are discarded in-cache (Elementalist, RT).
-- Persistent Hierarchy Residency (PHR): pins static world-geometry BVH across frames in the 4 GB (Elementalist). Shared with Feingeometrie cluster caching and the GI-proxy BLAS.
-- Feingeometrie cluster hierarchy resident on-package in Kache.
-- Smart Memory Tiling: pins mipmap levels and shader constants in Kache (Elementalist).
-- Sampler Feedback Streaming: loads only the texture regions sampled into Kache.
-- DirectStorage 2.0 staged path: DDR6 → ZAM → Kache bLLC hot data (V1 SKU pages). On Core i500 the V1 path is "NVMe → DDR6 → Kache Kore™ bLLC hot data" (round 8).
-- Completed BVH nodes stream to Kache with no PCIe round trip (V1 Elementalist, "<8 ns zero-copy").
+Each line is V1, quoted or named from the V1 page. Status follows `V1-AUDIT.md` §3: Carry, or Superseded by a named Francis decision.
+
+GPU and ray tracing (Elementalist):
+- Kache Kore Prune Array (KPA): "low-precision ray–AABB pruning ALUs directly in Kache Kore's SRAM bitlines. Rays that miss their bounding box are discarded in-cache". Carry. V1 also places it "at the tile-level L3"; see §7.
+- Persistent Hierarchy Residency (PHR): "pins the static world-geometry BVH in Kache Kore's 4 GB across frames; only dynamic subtrees are refit by SBP each frame." Shared with Feingeometrie cluster caching and the GI-proxy BLAS ("one cache infrastructure, several pipelines"). Carry.
+- Feingeometrie Engine: "the full cluster hierarchy resident on-package in Kache Kore's 4 GB bLLC". Carry.
+- Symbiotic BVH Pipeline (SBP): "FOveros 2.0 zero-copy · <8 ns Completed nodes stream to Kache Kore 4 GB bLLC · no PCIe round trip". Carry.
+- Sampler Feedback Streaming: "loads only the mip levels and texture regions the frame actually samples into Kache Kore". Carry.
+- Smart Memory Tiling: "automatically pins frequently-accessed texture mipmap levels and shader constants in Kache Kore". Carry.
+- Bandwidth absorption 1.25× in the GPU multiplier stack. Carry.
+
+Memory and storage:
+- Thread Director hot-data routing and predictive pre-fetch across Kache, ZAM and DDR6 (§2c). Carry.
+- DirectStorage 2.0, "a staged data path from DDR6 through ZAM to the Kache Kore bLLC for fast asset streaming" (glossary). Carry, per family: Core Ultra and Xeon "NVMe → DDR6 staging → ZAM runtime → Kache Kore™ bLLC hot data"; Core i500 "NVMe → DDR6 → Kache Kore™ bLLC hot data"; Core 500 NVMe → ZAM → Kache (family page: ZAM only, no DDR6).
+
+Fabric (hub FOveros 2.0 card):
+- "Direct FOveros 2.0 photonic short-path" to every tile; "tile-to-tile signaling latency drops by ~70%"; "what makes Kache Kore™ an effective bLLC for the entire SoC at once." Carry.
+- "Hybrid copper+photonic; copper used for low-latency control paths". Carry.
+- "448 Tbps aggregate photonic bandwidth", "0.08 pJ/bit", "PAM-8 silicon photonic ring modulators; 1310nm wavelength". Superseded in part by Francis's FOveros 2.0 V2 decisions (`../../FRANCIS-DECISIONS.md`: 10 fJ/bit; comb-fed coherent receive with 16-QAM primary and PAM-8 fallback).
+
+Node, 04A (hot tier; hub 04A card):
+- "Gate-All-Around nanosheet, 4-stack", "0.4nm-class GAA w/ GaNSi gate material"
+- "Ruthenium local interconnect, MoSi² contact"
+- "PowerVia 2.0 backside PDN + Hybrid Bonding"
+- "Advanced Stacked Silicon Interconnect (ASSI) 2.0 — 0.4µm pitch hybrid bond"
+- "0.35V min operating; sub-threshold Vt control ±2mV"
+- "GaNSi substrate lateral thermal spreading; peak 850 W/m·K"
+- Status: Carry. The 04A node docs (`../../../nodes/04A/`) own any change.
+
+Node, 06E (capacity tiers; hub 06E card):
+- FinFlex GAA with efficiency-biased Vt; gate leakage below 0.3 nA/µm
+- multi-Vt adaptive body biasing; resonant clock mesh
+- PowerVia 1.5; per-cluster DVFS
+- clock- and power-gating in under 1 ns; sub-µW idle per cluster
+- Status: Carry. The 06E node docs (`../../../nodes/06E/`) own any change.
 
 ### 5b. V2 technologies
 
@@ -99,7 +177,7 @@ Decided:
 - ECC and scrub on the IGZO memories, with upset counters to HWTD telemetry (Dec 16, 06E soft-error card). Hardened latches only at HWTD and regulator control, not in the cache arrays.
 - Per-island on-package regulators with thick backside rails serve the 06E capacity tiers (Dec 16).
 
-Proposed, awaiting Francis (from the coordinator):
+Rejected (Francis, Dec 18, 11:03 UTC), kept as history:
 - Sector tags of about 4 KB, or Alloy-style tags-in-data.
 - Hot tier at V1 speed (V1 ~8 ns access). IGZO tiers at about 10–14 ns, that is V1 plus about 2–5 ns. Coordinator estimate; V1 gives no ns per tier.
 - Near-zero idle leakage for the capacity tiers. Standby leakage stays a separate static term (Francis: every chip idles below 1 W).
@@ -109,7 +187,7 @@ Proposed, awaiting Francis (from the coordinator):
 - Later rounds: per-bank rungs, glyph tier and KV energy in `ROUND4.md`; KV speed and energy reconciled in `ROUND5.md`; review answers (idle sums, cold data, ~3 ns hit, max context) in `ROUND6.md`.
 - Whole V2 report: `V2-REPORT.md` (rev 2, family-audited, round 8), deck "Kache Kore V2 report, rev 2" (https://claude.ai/artifact/Y7CSMpoxhhSjstC51EZ6y1, source in `deck/`). The earlier `V2-SUMMARY.md` and its deck (https://claude.ai/artifact/Ssyq6HrfZ62PgkjRDzdiCL) are a REJECTED pitch (Francis, Dec 18), kept as history.
 
-Research ideas, not decided:
+Research ideas, rejected with the rest (Dec 18):
 - LLM context engine on the Kache gain-cell tiers (overnight missing-tiles research, `/mnt/project-files/research-overnight/missing-tiles/`). KV-cache in Kache would need at least about 24 TB/s, and Kache's bandwidth is not stated in V1.
 
 ## 6. Numbers
@@ -118,24 +196,51 @@ Research ideas, not decided:
 |---|---|---|---|
 | Capacity, V1 top | 4 GB bLLC | V1 hub, X9 page | V1 |
 | Capacity, V2 | by tier, per family | Dec 16 decision | Sizing open |
-| Latency, access | ~8 ns | V1 Elementalist, hub | V1 |
+| Latency, access | ~8 ns | V1 Elementalist, ZAM page | V1 |
 | Latency, round trip (X9) | 9 ns typical | V1 X9 SKU page | V1 |
-| Fabric demand, Kache | ~10 TB/s | floorplan-x9 analysis (`floorplan-x9.md` §fabric) | Analysis, not V1 |
-| Power, Kache | 30 W at the 2,000 W Unleashed case | floorplan-x9 budget | Analysis, not V1 |
-| Kache position | central, GPU → Kache 2.6–2.9 ns hop (floorplan) | floorplan-x9 | Analysis |
+| Latency vs DDR6 | ~70% lower | V1 Lunar Eclipse, Solar Eclipse | V1 |
+| DRAM round-trips, hot worksets | −70% | V1 hub | V1 |
+| GPU bandwidth absorption | 1.25× | V1 Elementalist | V1 |
+| Footprint, V1 4 GB | 11.5 × 11.0 mm | V1 tile-sizes.js | V1 |
+| Kache position | central, never under the GPUs | Francis, Dec 15 | Decided |
 
 Kache bandwidth is not stated in V1.
 
-## 7. Conflicts and checks for the coordinator
+## 7. For Francis: V1 against his picks, and V1 against itself
 
-1. V1 gives both "~8 ns" (access) and "9 ns typical" (X9 round trip). Both are kept as the V1 record, labelled by what they measure (coordinator confirmed).
-2. V1 inconsistency, recorded not fixed: the X9 SKU page lists "L3 (LP Island, shared) 8 MB (Kache Kore™ shared)". The label overlaps the LP Island L3 and Kache.
-3. V1 inconsistency, recorded not fixed: the P9-599HF page mentions Kache in its text, but skus.json (the SKU truth) has no Kache for it (`bllcGB` 0).
-4. The SKU pages show "?" as a tooltip mark, not a missing size. Confirmed; `../CACHES.md` C6 is updated to match.
-5. The 04A DECISIONS-LOG and the floorplan both say Kache capacity sits on 06E. The floorplan area (553 mm² of 06E over two tiers) is a model number, not a sizing decision.
+Quotes only, no recommendation. Item numbers point to `V1-AUDIT.md` §1.
+
+### 7a. V1 against a Francis decision
+
+1. **Ring and floorplan against "central, never under the GPUs" (Dec 15).**
+   - Tile catalog (item 54): "tiles that are most latency-sensitive to Kache Kore (Compute, LP Island, HNPU, ZAM) sit in the innermost ring around it. Tiles with looser latency budgets (wireless, camera, security, display) sit in the outer ring, furthest from the cache fabric."
+   - Floorplan script (item 59): "the GPU block anchors the full-height left edge, Kache Kore sits against its right edge vertically centred, the Compute block sits top-right with its corner against Kache"; "The Compute tiles split into a row ABOVE Kache and a row BELOW it".
+   - Francis decision: Kache stays central and never sits under the GPUs.
+2. **Size and AMD ratio against the Dec 17 size card.**
+   - Hub (items 1, 8, 9): "4 GB bLLC — 40× AMD V-Cache size"; "×40 vs AMD 3D V-Cache size".
+   - Francis decision: X9 16 GB; other families min(4 × V1, 12 GB); Atom none. The comparison line is his to set.
+3. **Hot tier "SRAM" against the IGZO capacity tiers (Dec 16).**
+   - Elementalist (items 20–21): KPA ALUs sit "inside Kache Kore's SRAM bitlines". tile-sizes.js (item 58): "real SRAM area".
+   - Francis decision: SRAM hot tier on 04A, IGZO 2T0C capacity tiers on 06E. V1 does not say which tier holds the KPA.
+
+### 7b. V1 against V1
+
+1. **KPA location.** "embeds low-precision ray–AABB pruning ALUs directly in Kache Kore's SRAM bitlines" and, in the same paragraph, "discarded in-cache at the tile-level L3, ahead of an L4 miss" (item 21); "a new 24 MB tile-level L3 … where the KPA pruning logic sits before a miss falls through to Kache Kore" (item 24).
+2. **Latency.** "~8 ns" (Elementalist, ZAM page, items 24, 31, 37) and "9 ns typical" round trip (X9 SKU page, item 60), "a 9 ns bLLC round-trip" (Sonoral, item 48). Kept as two V1 records, labelled access and round trip.
+3. **Node.** Hub: "a dedicated 4 GB beyond-Last-Level Cache tile built on Intel 04A" (item 6). Tile catalog: "Intel 04A / 06E hybrid interposer" (item 52).
+4. **Ring list against floorplan.** The ring list (item 54) names Compute, LP Island, HNPU and ZAM as innermost and does not name the GPU; the floorplan script (item 59) puts Kache against the GPU block.
+5. **AMD comparison.** "4 GB bLLC — 40× AMD V-Cache size" against "64 MB or 96 MB stacked SRAM" (items 7, 8), and "Where AMD's x3D tops out at 192 MB" (item 6).
+6. **Spelling.** "Foveros 2.0" on the Thread Director SBP line (item 50) and the Elementalist coherency line (item 24); "FOveros 2.0" everywhere else.
+7. **LP Island L3 label.** X9 SKU page: "L3 (LP Island, shared) … 8 MB (Kache Kore™ shared)" (item 60). Lunar Eclipse calls it "the 8 MB LP Island L3 (shared with LPE cores on the same 06E tile)" (item 41). Generated SKU page; the family pages do not mention it.
+8. **P9-599HF.** The SKU page text mentions Kache; `skus.json` gives `bllcGB` 0 and the Atom Ultra family page says "no Kache Kore". The family page wins (Francis, Dec 18).
+
+### 7c. Notes for the coordinator
+
+1. The SKU pages show "?" as a tooltip mark, not a missing size. `../CACHES.md` C6 matches.
+2. The 04A DECISIONS-LOG and the floorplan both say Kache capacity sits on 06E. The floorplan area (553 mm² of 06E over two tiers) is a model number, not a sizing decision.
 
 ## 8. Sources
 
-- V1: `Intel/Eventide/index.html`, `Intel/Eventide/GPU/Elementalist/index.html`, `Intel/Eventide/SKU/X9-599HKX/index.html`, `Intel/Eventide/SKU/U3-534H/index.html`, `Intel/Eventide/SKU/skus.json`.
+- V1 (full list with quotes in `V1-AUDIT.md`): `Intel/Eventide/index.html`, `Intel/Eventide/GPU/Elementalist/index.html`, `Intel/Eventide/Tile/ZAM/index.html`, the CPU core pages (Lunar Eclipse, Solar Eclipse, Darkmont, Sunset Cove, Venusmont), Sonoral, Klangkerne, Thread Director, `Intel/Eventide/assets/tile-catalog.js`, `tile-sizes.js`, `spec-engine.js`, `Intel/Eventide/SKU/X9-599HKX/index.html`, `Intel/Eventide/SKU/U3-534H/index.html`, `Intel/Eventide/SKU/skus.json`.
 - V2 kept decisions: `../../FRANCIS-DECISIONS.md`, `../CACHES.md`, `../../../nodes/06E/DEC16.md`, `../../../nodes/04A/KACHE-FRAMING.md`, `../../../nodes/04A/DECISIONS-LOG.md`, `../../../nodes/04A/TECH-ROSTER.md` (item 22), `../../packaging/floorplan-x9.md`.
 - Imec IGZO 2T0C and Kioxia OCTRAM: the sources cited in the 06E and 04A roster docs.

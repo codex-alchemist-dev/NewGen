@@ -1,5 +1,8 @@
 # Sonoral™ V2: the open-source sound ray-tracing model
 
+> **REJECTED (Francis, Dec 18 2026).** Francis rejected every V2 proposal here for now: the work did not show a full V1 analysis. Nothing in this file is decided. The one decision Francis made himself still stands: the 8 KB Material LUT (128 materials × 16 bands, 32 custom slots per game; `../sort/round-10-lut.md`). V1 audit: `../software/V1-AUDIT.md`.
+
+
 **Status: Proposed. Francis decides.** Sonoral is software. It is the published model of how sound travels through a scene: the resolver maths, the impulse-response (IR) assembly, the bake and the `.ablx` file. SoRT is the hardware that runs this model at the 2.67 ms deadline. Every rate, ray-path count, power figure and store size belongs to SoRT (`../sort/`). Every ear latency belongs to Klangkerne.
 
 V1 lines this work is checked against are in [v1-framing.md](v1-framing.md). Headline and identity wording for V2 is Francis's to set; nothing here proposes it.
@@ -9,16 +12,16 @@ V1 lines this work is checked against are in [v1-framing.md](v1-framing.md). Hea
 | | V1 | V2 model |
 |---|---|---|
 | Resolvers | 7 | **7** (transmission folds into Material Fetch) |
-| Material table | 64 entries | **128 entries** (86 library, 32 title-custom); size 8 KB as V1 states (Francis, Dec 18) |
-| Bands | 8 octaves | **16 half-octave bands, ~50 Hz–16 kHz**, for materials and the IR; records fold pairs to 8 octaves |
-| Diffraction | UTD, first order | **UTD to 3rd order** |
-| Ambisonics | HOA encode | **7th order (64 channels)** on every tier |
-| IR window | 2,048 taps (43 ms) | **8,192 taps (171 ms at 48 kHz)** |
-| Delay-tap resolution | sample | **1/64 sample (0.11 mm of path)** |
-| Listeners per scene | 1 | **many, inside the one block** |
-| Determinism | "behaves identically" | **bit-identical on every tier (Tier-Invariant)** |
-| Big scenes | whole scene loaded | **resident neighbourhood + Horizon Tail** |
-| Moving walls | stale until next bake | **doors and destruction as portal openness** |
+| Material table | "64 × 8 bands × 16-bit = 8 KB"; library "48 material presets … extendable to 64" (Klangkerne) | **8 KB as V1 states (Francis, Dec 18)**; SoRT owns the LUT layout (128 entries). V1's 48-preset library stands. |
+| Bands | "8-octave-band payload per ray"; `ACX_BANDS_OCTAVE_8` | **8 octave bands, as V1** (in `.ablx`, the API and the IR) |
+| Diffraction | "UTD edge-diffraction coefficients per band; edges flagged at bake, evaluated only where flagged" | **UTD to 3rd order** |
+| Ambisonics | HOA encode: "Emits scene-agnostic soundfield components for downstream mixers and the codec bridge" | **7th order (64 channels)** on every tier |
+| IR window | "2,048-tap staging buffer" | **8,192 taps (171 ms at 48 kHz)** |
+| Delay-tap resolution | "high-precision path length (the delay tap is the geometry)" | **1/64 sample (0.11 mm of path)** |
+| Listeners per scene | not stated in V1 | **many, inside the one block** |
+| Determinism | "A title tuned against one tier behaves identically on every other. That determinism is the point." | **bit-identical on every tier (Tier-Invariant)** |
+| Big scenes | not stated in V1; BLAS "14–60 MB" in bLLC | **resident neighbourhood + Horizon Tail** |
+| Moving walls | "inherits stale acoustic proxies until the next bake … it does not re-decimate" | **doors and destruction as portal openness** |
 | Reference code | — | **`acx-ref`, open source, double precision** |
 | Scene file | `.ablx` 14–60 MB | **`.ablx` V2, ~33 B per triangle (2.3× smaller)** |
 

@@ -1,0 +1,33 @@
+Core i500 — Eventide Family Overview
+← Back to Overview
+Product Family · Mid to Enthusiast
+The classic tier.
+No LP complexity.
+A conventional high-clock CPU tier — Compute Tile only, no LP Island, no NPU, no ZAM. Gaming and workstation performance without the efficiency architecture.
+1
+Compute Tile
+UHP+DP
+Core mix, no SPE
+DDR6
+Conventional memory
+Tile Composition
+Compute Tile — Solar Eclipse (UHP) + Sunset Cove (DP) only
+No SPE (Venusmont) cores in the Compute Tile
+No Low Power Island — classic always-on design
+Arc Druid iGPU only — no Elementalist (F-suffix removes it entirely)
+No NPU — HNPU and LPNPU both disabled
+2DKanvas, MFX QuickSync, IPU camera pipeline
+No BionzXR
+Conventional DDR6 — no Z-Angle Memory
+Built From
+Solar Eclipse (UHP)
+→
+Sunset Cove (DP)
+→
+Arc Druid
+→
+MFX Tile
+→
+IPU Tile
+→
+Classic Intel performance tier — gaming and workstation without LP Island complexity.

@@ -16,6 +16,8 @@
 
 ## 3. Proposed, awaiting Francis
 
+**Status: REJECTED (Francis, Dec 18: all V2 proposals rejected for now; his own decisions stand).** Kept for the record.
+
 These carry area or cost, so they are not added:
 
 - A separate clock-glitch detector bank, independent of the HWTD sensors. New area.

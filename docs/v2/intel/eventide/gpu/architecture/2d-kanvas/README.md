@@ -35,6 +35,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | round-17-calc.py | Round 17: desktop day restated with round 13–15 unit models; compositor-only and system ratios (SUMMARY updated) |
 | (round 18) | Self-audit: file-status line at the top of every round file, V1 quote fixed in round 8 ("Alpha blend units: 8 parallel"), "predictive echo" added as a name option in SUMMARY (technique name stays "speculative echo"), retired 1 pJ drive figures replaced, ratios labelled compositor only or system |
 | [round-19.md](round-19.md) | Round 19: external-monitor desktop day (4K144, 8K60; Compressed Hold, Panel Replay, Hold in Kache, inline DSC). >5× vs Druid on the system path only with Panel Replay (6.4–6.9×) (script: round-19-calc.py) |
+| [round-20.md](round-20.md) | Round 20: review challenges (fair video credit vs Druid on a Display plane, panel scroll owned by 2DKR with subpixel text and partial redraw, external ratio on one basis) |
+| [V2-REPORT.md](V2-REPORT.md) | **The complete V2 report** (Dec 18): architecture, power, latency, cross-tile status, proposed defaults, morning list |
 | [open-questions.md](open-questions.md) | Q1–Q8 for the coordinator, each with a recommendation |
 
 Order of work: V1 read → conflicts → round 1 → polish loops on what Francis keeps → 2DKR as a whole (area, power, headline numbers).

@@ -130,7 +130,6 @@ The combined thread proposed cutting the slot to 2.6 mm². This report uses the 
 | 45 mW (tile) vs <100 mW typical (SKU generator) | 45 mW max |
 | Hub says "sub-milliwatt" for all tasks including speech recognition | Captions run at ~1.45 mW: sub-mW for wake, gate and quiet; captions are above it. Flag |
 | Idle ledger books the GNA wake path at 0.1 mW | 28 µW quiet, 0.29 mW listening (ledger to update) |
-| SKU pages give every family "Smart Sound … accelerated by the GNA tile"; the Core i500 family page lists no GNA ("No NPU — HNPU and LPNPU both disabled") | Family page wins (Francis, Dec 18): Core i500 carries no GNA. GNA V2 ships on Atom, Atom Ultra, Core 500, Core Ultra and Xeon |
 
 ## 8. What has to come true
 
@@ -159,11 +158,11 @@ HWTD gates everything (no envelope gating). 30-year design life with ageing moni
 
 Francis: "14a-e is the MOST locked since it's an already existing Intel node. Find another solution, or move to another node which may be more receptive of the change." Options compared (`budget.py`):
 
-| Option | Quiet room | Captions | Area | Every GNA family? | Verdict |
+| Option | Quiet room | Captions | Area | Every family? | Verdict |
 |---|---|---|---|---|---|
 | **B. 06E IGZO shelf die stacked on the 14A-E GNA (default)** | 28 µW (28.3 hot) | **1.45 mW** | footprint 7.1 mm² | yes | No node change. Same cell as Kache and the LPNPU shelf |
 | A. Whole GNA moved to 06E, IGZO in its own BEOL | ~28 µW | ~1.45 mW | ~7.1 mm² | yes | Changes V1's "Intel 14A-E" node spec, and the mic ADCs, MIM caps and SoundWire stay on 14A-E (roster) anyway |
-| C. Borrow Kache's IGZO tiers or the LPNPU shelf | ~28 µW | ~1.45 mW, with Kache awake | none | **no** | Atom has no Kache; the LPNPU shelf is full with its own 8 MB |
+| C. Borrow Kache's IGZO tiers or the LPNPU shelf | ~28 µW | ~1.45 mW, with Kache awake | none | **no** | Atom has no Kache; i500 has no LPNPU; the LPNPU shelf is full with its own 8 MB |
 | D. No new memory: SRAM off, reload from main memory | 92 µW (wake-word set kept in SRAM) | 1.6 mW from ZAM; 5.9 mW from Atom's LPDDR6X | none | yes | Fallback. Keeps the memory system awake during captions |
 
 B keeps every figure but one: captions drop from 2.3 to 1.45 mW, because an IGZO read (0.4 pJ/bit) costs less than the MRAM read assumed before (1 pJ/bit). What changes is that the shelf is not non-volatile: it needs refresh and empties on a power-cut.

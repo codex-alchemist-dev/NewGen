@@ -1,6 +1,6 @@
 <section id="conflicts" class="dark">
 <p class="eyebrow r1">V1 conflicts · defaults taken, and why</p>
-<h2 class="r2" style="width:1600px;">Seven places V1 disagrees with itself, each with a default</h2>
+<h2 class="r2" style="width:1600px;">Six places V1 disagrees with itself, each with a default</h2>
 <table class="r3" style="margin-top:40px;">
 <tr><th style="width:560px;">Conflict</th><th style="width:420px;">Default (proposed)</th><th>Why</th></tr>
 <tr><td>Wake-on-voice and noise on GNA and LPNPU pages</td><td>GNA runs them; LPNPU gets the event</td><td>28 µW beats any always-on LPNPU path</td></tr>
@@ -9,7 +9,6 @@
 <tr><td>45 mW (tile) vs &lt;100 mW typical (SKU generator)</td><td>45 mW max</td><td>The tile page states it as max active</td></tr>
 <tr><td>Hub: speech recognition “at sub-milliwatt power”</td><td>Captions at ~1.45 mW, flagged</td><td>Wake and commands stay sub-mW; captions don’t</td></tr>
 <tr><td>Idle ledger books the wake path at 0.1 mW</td><td>28 µW quiet · 0.29 mW listening</td><td>Ledger to update</td></tr>
-<tr><td>SKU pages put GNA on every family; Core i500 family page lists none</td><td>No GNA on Core i500</td><td>Family page wins (Francis, Dec 18); i500 has “No NPU”</td></tr>
 </table>
 <aside>From REPORT.md §7.</aside>
 </section>

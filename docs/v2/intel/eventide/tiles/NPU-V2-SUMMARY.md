@@ -1,5 +1,7 @@
 # NPU tiles V2: morning summary (HNPU, LPNPU, GNA 5.0)
 
+**Final reports (Dec 18):** `hnpu/REPORT.md`, `lpnpu/REPORT.md`, `gna/REPORT.md`. The review answers are in `hnpu/ROUND12-REVIEW.md`. The single 8B headline is now **"Llama 3.1 8B at up to 1,000 tokens per second"**: full HNPU, W4A8. The other 8B figures are a family ladder or internal stretch and moonshot lines (ROUND12 §1). Where the reports differ from the tables below, the reports win.
+
 Status: summary of rounds 1–8. Every V2 item is PROPOSED. Nothing below is decided until Francis rules. Detail and sources are in each tile folder: `hnpu/`, `lpnpu/`, `gna/`.
 
 ## 1. V1 vs V2 at a glance

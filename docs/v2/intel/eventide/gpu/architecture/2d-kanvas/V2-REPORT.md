@@ -1,5 +1,8 @@
 # 2D Kanvas Renderer (2DKR) V2: complete report
 
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected this pitch: like many V2 pitches, it assumed ZAM and Kache Kore on every family. V1 SKU pages: Atom 500 and Atom Ultra 500 have no ZAM and no Kache Kore (LPDDR6X on-package); Core i500 has no ZAM, no NPU and no LP Island (DDR6). Kept for the record only. The replacement is V2-REPORT-R2.md.
+
+
 Status: **complete as a V2 report, Dec 18 2026 (round 20 and round 21 reviews included). Every item is Proposed until Francis decides.** Where a question was not a node decision, this report takes the best default and marks it *proposed default* (§8). Questions that need Francis are on the morning list (§9) and don't block anything here.
 
 This is the single document to read. Detail, scripts and measurements are in the round files (index in §11). SUMMARY.md is the short version.

@@ -25,6 +25,7 @@ Scope: the Klangkerne base die (18 mm², Intel 14A-E): mixer/DSP grid, FDN and c
 | [round-12.md](round-12.md) | Round 11 memory wording fixed; K24 capture path (8 digital mics, headset ADC, 120 dB line-in, one clock with output, ≈0.25 ms monitoring round trip) |
 | [round-13.md](round-13.md) | Decided reliability/temperature rules applied: 130 dB held −55…125 °C (≥134.3 dB design point), twin audio PLL, N+1 class-G pump, ECC/scrub on coefficients, DICE at pump/PLL control, output EM sizing, DAC→ADC idle ageing monitor, ≤0.1 FIT planning share |
 | [round-14.md](round-14.md) | Horizon Tail, Klangkerne side (Sonoral round 12): t₀ taps on shared per-zone delay lines in ZAM, G_b shaping, RT60-clustered Horizon FDN banks (≈3.5 mW at 64×4), 40 B record accepted |
+| [round-15.md](round-15.md) | Review challenges: Late Pose (pose applied at the output, head turn to ear ≈0.07 ms in-ear) and the five sources of room-model data |
 | [REPORT.md](REPORT.md) | **Complete V2 report** (Dec 18): identity, architecture, every technology with figures, power, latency, reliability, control, conflicts, defaults taken and the morning list |
 | [v2-summary.md](v2-summary.md) | One-file summary for review: V1 vs V2 spec sheet, K1–K24 + H1–H5 one-liners, items for Francis, corrections |
 | [joint-power-table.md](joint-power-table.md) | Joint Klangkerne + SoRT power by state and V1 domain (draft; SoRT rows owned by Sonoral/SoRT) |

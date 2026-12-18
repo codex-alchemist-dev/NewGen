@@ -15,7 +15,7 @@ This report gathers rounds 1–14, the joint power table, the control surface an
 **V2 in figures (all Proposed):**
 - **≥130 dB** dynamic range (unweighted, ≈132 dB(A)) from the tile's own analog output, at every volume step, from −55 °C to 125 °C. Design point ≈135.6 dB. **140 dB** from −10 dB volume down. V1: "125 dB".
 - **≤−120 dB THD+N** at 1 kHz. V1: "<0.005% THD+N @ 1kHz, −3dBFS".
-- Head turn to ear **≈0.36 ms** wired. After prediction it is ≈0 perceived (error <0.001°). V1 raw path: 2.9 ms.
+- Head turn to ear **≈0.07 ms** wired in-ear with Late Pose (round 15; ≈0.09 ms worst, ≈0.12 ms over-ear), ≈0.36 ms with the round 8 Stream profile alone. After prediction it is ≈0 perceived (error <0.001°). V1 raw path: 2.9 ms.
 - Video, music and meetings on headphones at **≈1.2–1.3 mW** for the whole tile. Idle **≈0.2 mW**. V1: raw "31 mW", idle "1.8 mW".
 - The full V1 reference scene, ray traced, at **≈41–47 mW** for the whole tile (SoRT 4.6 mW). V1 states SoRT alone at "118 mW".
 - V1's peak of **412 mW** is held: HWTD caps the sum of Klangkerne and SoRT when both peak together.
@@ -61,6 +61,7 @@ This report gathers rounds 1–14, the joint power table, the control surface an
 | K16 | Late 7th-order HOA rotation (Sonoral "Acoustic Timewarp") | ≈0.3 mW | 5 |
 | — | 8 kHz IMU, prediction to the time sound reaches the ear | constant-acceleration predictor, error <0.001° at 1.3 ms | 6, 7 |
 | — | Stream profile (per-sample head-tracked path) | wired head turn ≈0.36 ms (≈0.53 ms with 8-tap look-ahead); ≈0.41 mW while tracking | 8 |
+| — | Late Pose (pose applied at the 384 kHz output via yaw/pitch/roll derivative signals, 32 kHz gyro) | head turn to ear ≈0.07 ms in-ear (≈0.09 worst), ≈1.5 mW extra while tracking (≈0.5 mW yaw only) | 15 |
 | — | Shared pose with a Vision/XR tile (pitch P3) | publish predictor state, 48 B at 8 kHz; hop ≤10 ns (TD round 3); Klangkerne's own fusion stays for audio-only | 8 §4 |
 | K7 | Sweet Spot Follow: head-tracked crosstalk cancellation on speakers | camera pose 8–17 ms old; ≤ about 1° with prediction | 1, 6 |
 | K17 | Ear Fit: laptop speakers + bud mics refine V1's photogrammetry HRTF delta | ≈15 KB per person; 0 rendering cost | 7 |
@@ -68,6 +69,8 @@ This report gathers rounds 1–14, the joint power table, the control surface an
 Wi-Fi headsets: ≈4–6 ms physical, ≈0.1° error after prediction (round 6).
 
 ### 4c. Room, bass and reverb
+Room data has five sources (round 15 §2): the title's .ablx scene, V1's FEM bake per zone, K13 live re-solve on geometry events, SoRT's live S7 decay (and the Horizon RT60 prior), and K8's measurement of the real room. Game audio never uses the real-room fit.
+
 | ID | What | Key figures | Round |
 |---|---|---|---|
 | Tiefton (V1) + K19 Deep Bank | V1's 48 modes kept as the discrete part below the Schroeder frequency, plus cluster resonators to 220–300 Hz | 128 resonators cover any room size at T60 ≤0.8 s; 256 for live halls; ≈0.11 mW at 3 kHz multirate | 8 |
@@ -126,7 +129,7 @@ Headphone drive power is outside these totals, as in V1 (≈280 mW drawn at the 
 |---|---|---|
 | Full ray-traced motion to ear (default block) | 6.5 ms (tile) / 6.4 ms (Sonoral) | unchanged default. Opt-in short block and Race are Sonoral's (FIGURES.md) |
 | Raw path | 2.9 ms | ≈1.3–1.5 ms with micro-blocks |
-| Head turn to ear, wired | — | ≈0.36 ms (Stream profile) |
+| Head turn to ear, wired | — | ≈0.07 ms in-ear with Late Pose (≈0.36 ms Stream profile alone) |
 | Head turn to ear, Wi-Fi headset | — | ≈4–6 ms, ≈0.1° after prediction |
 | Monitoring round trip (input to headphone) | — | ≈0.25 ms |
 
@@ -196,4 +199,4 @@ Nineteen are logged, each with a recommendation. The ones that matter most:
 ---
 
 ## 12. Files
-README.md (index) · v1-framing.md · v1-conflicts.md · inherited.md · round-1-proposals.md … round-14.md · joint-power-table.md · control-surface.md · open-questions.md · v2-summary.md (one-page summary) · **REPORT.md (this file)**.
+README.md (index) · v1-framing.md · v1-conflicts.md · inherited.md · round-1-proposals.md … round-15.md · joint-power-table.md · control-surface.md · open-questions.md · v2-summary.md (one-page summary) · **REPORT.md (this file)**.

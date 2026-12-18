@@ -33,7 +33,7 @@ GNA, HWTD and Klangkerne itself are on every family. V1's Klangkerne section doe
 | F9 | Ear Fit says "laptop speakers" (7) | Atom is a phone | "the device's own speakers" (laptop or phone). |
 | F10 | v1-conflicts #6: "2 [SoRT clusters] on laptop class" | Imprecise | 2 clusters on Core i500, Core Ultra, Atom and Atom Ultra; 1 on Core 500; 4 on Xeon. |
 | F11 | Long-IR partitions (K4, K8) "streamed from ZAM (DDR on Core i500)" (1, 3) | Atom missing | Atom streams them from LPDDR6X. Cost in §3. |
-| F12 | Tier-Invariant sizing "on Atom (the lowest tier)": 197k / 303k paths; joint table "Atom 9.9 mW (T7)" | Sonoral's figures. If Sonoral's model put Atom IR history in ZAM, they move. | Kept as Sonoral's, marked **pending the SoRT thread's Atom memory re-audit (SoRT now owns all sound-ray-tracing hardware figures; Sonoral is software only)**. Klangkerne's swap rule (K from the scene record, overrun keeps the old IR) does not depend on memory type. |
+| F12 | Tier-Invariant sizing "on Atom (the lowest tier)": 197k / 303k paths; joint table "Atom 9.9 mW (T7)" | SoRT-thread figures (formerly relayed via Sonoral). If the model put Atom IR history in ZAM, they move. | Kept as the SoRT thread's, marked **pending the SoRT thread's Atom memory re-audit (SoRT now owns all sound-ray-tracing hardware figures; Sonoral is software only)**. Klangkerne's swap rule (K from the scene record, overrun keeps the old IR) does not depend on memory type. |
 
 No other Klangkerne figure depends on ZAM, Kache or an NPU. The analog output, latency (Stream profile, Late Pose), Tiefton/K19, K15, K16, K18, K20–K24 and reliability rounds use only on-tile resources.
 

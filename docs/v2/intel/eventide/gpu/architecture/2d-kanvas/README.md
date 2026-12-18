@@ -6,7 +6,7 @@ Working notes from the "Design 2D Kanvas V2" thread (started Dec 17 2026, at Fra
 
 Folder name follows `EVENTIDE-V2-DOC-TREE.md` (`gpu/architecture/2d-kanvas/`).
 
-**Headline (proposed):** under 1 W in every desktop case. Strict worst on measured frames (4 full-screen layers, every tile changing, V1 16384×9600, 96-bit): **0.85 W** with 1 GB of Kache (round 6). Lossless noise floor: **3.3:1** (stress median over 14 real pages).
+**Headline (REJECTED, Dec 18; see V2-BASE.md):** under 1 W in every desktop case. Strict worst on measured frames (4 full-screen layers, every tile changing, V1 16384×9600, 96-bit): **0.85 W** with 1 GB of Kache (round 6). Lossless noise floor: **3.3:1** (stress median over 14 real pages).
 
 Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **Open** (still being worked). As of Dec 17, nothing in this folder is Kept.
 
@@ -40,6 +40,7 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-20.md](round-20.md) | Round 20: review challenges (fair video credit vs Druid on a Display plane, panel scroll owned by 2DKR with subpixel text and partial redraw, external ratio on one basis) |
 | [round-21.md](round-21.md) | Round 21: video system figure (2DKR floor 0.06 mW, shared-path split, damage-aware video; ~1.1× under HWTD policy, 6.6× whole path), scroll per frame at 120/240/1,000 Hz, typing while scrolling, one basis for 4.8×/4.9× |
 | [round-22.md](round-22.md) | Round 22: every figure redone per family (family facts re-checked in round 23) (Atom: LPDDR6X, no ZAM, no Kache; Core i500: DDR6, no LP Island) |
+| [V2-BASE.md](V2-BASE.md) | **Current base (Dec 18):** V1 restored, every V1 fact carried, scan-out to Display (Francis) the only change; no proposals |
 | [V1-AUDIT.md](V1-AUDIT.md) | Verbatim V1 audit (Dec 18): every V1 fact quoted with its page, every V2 miss or contradiction, and every V1 technology with what V2 does with it |
 | [round-23.md](round-23.md) | Round 23: family pages win over the generated SKU pages; Kache per the canonical V2 table (2–16 GB, none on Atom), figures per panel class, Kanvas Cores per family |
 | [V2-REPORT-R2.md](V2-REPORT-R2.md) | **Current V2 report (revision 2, per family).** Replaces V2-REPORT.md, rejected by Francis Dec 18 |

@@ -1,4 +1,4 @@
-# PSM tile V2 report: Security Beneath the Software
+# PSM tile V2 report
 
 Per-tile V2 thread "Design PSM tile V2" (Dec 18 2026). Scope: the PSM tile only. Docs only, product voice. No page plans, no SKU pages, Umbra/Penumbra untouched.
 
@@ -10,11 +10,9 @@ V1 framing, quoted word for word: [V1-FRAMING.md](V1-FRAMING.md). Earlier combin
 
 ---
 
-## 1. The V2 idea in one line
+## 1. The V2 idea
 
-V1: **"Security Beneath the Software"** — a dual root of trust (EGP + Pluton 2.1), CSME 2.0 on its own power domain, TDT on its own NPU, isolated on its own 14A-E tile.
-
-V2 keeps that identity and adds detail in three directions:
+V2 headlines and taglines are not set here; that reorientation is led separately. This report adds technology and figures to the PSM tile in three directions:
 
 1. **Quantum-safe for the whole life of the chip.** Eventide is designed for a 20–30-year life (GIVEN, Francis Dec 16). Keys signed today must still hold in 2056. So every root on the tile signs and exchanges keys with the CNSA 2.0 post-quantum set, on every SKU.
 2. **Every tile proves itself.** The PSM already loads and checks firmware for "all other processor tiles" (GIVEN, CSME). V2 gives each tile its own identity and folds all of them into one signed **Mosaic Token**: one signature that proves the whole package.

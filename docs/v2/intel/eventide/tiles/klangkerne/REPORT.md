@@ -191,7 +191,7 @@ Nineteen are logged, each with a recommendation. The ones that matter most:
 ## 11. Must come true (across the report)
 - 14A-E gets thick-oxide, 1.8 V-tolerant devices and precision analog for K10/K24. These are unpublished; v1-conflicts #13.
 - Package bumps carry 112 mA peak per output pin at 105 °C over 30 years.
-- Headsets stream an 8 kHz gyro on an isochronous link.
+- Headsets stream an 8 kHz gyro on an isochronous link (32 kHz, sent sample by sample, ≤10 µs filter delay, for Late Pose).
 - Signed first-party profiles carry minimum-phase sets, sensitivity measured on an IEC 60318-4 ear simulator, and the Ear Fit and Hallraum coefficients.
 - Listening tests pass: excess-phase residual, K19 cluster accuracy (±1 dB), Horizon bank RT60 error, K20 harmonic weights.
 - AcoustX sends source zone ids, and the scene record carries K and K_T.
@@ -199,4 +199,4 @@ Nineteen are logged, each with a recommendation. The ones that matter most:
 ---
 
 ## 12. Files
-README.md (index) · v1-framing.md · v1-conflicts.md · inherited.md · round-1-proposals.md … round-15.md · joint-power-table.md · control-surface.md · open-questions.md · v2-summary.md (one-page summary) · **REPORT.md (this file)**.
+README.md (index) · v1-framing.md · v1-conflicts.md · inherited.md · round-1-proposals.md … round-15.md · joint-power-table.md · control-surface.md · open-questions.md · v2-summary.md (one-page summary) · **REPORT.md (this file)** · deck/ (source of the visual V2 report deck, https://claude.ai/artifact/HakHxGdjA67FwJyM84Zg9e).

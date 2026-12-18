@@ -1,0 +1,18 @@
+<section id="engine" class="light">
+<p class="eyebrow">P1 · Masked PQC engine · Francis’s call (area)</p>
+<h2>Side-channel armour costs 0.15% of the tile</h2>
+<div class="row" style="gap:64px;align-items:flex-end">
+<div style="flex:1.2;display:flex;gap:56px;align-items:flex-end;height:420px;border-bottom:3px solid #0B1220;padding:0 24px">
+<div class="col" style="align-items:center;gap:12px;flex:1"><p class="mono" style="font-size:28px;color:#0B1220">≈0.025</p><div class="rise" style="width:140px;height:200px;background:#8CA3BF;border-radius:8px 8px 0 0"></div></div>
+<div class="col" style="align-items:center;gap:12px;flex:1"><p class="mono" style="font-size:28px;color:#0B1220">0.046</p><div class="rise d1" style="width:140px;height:368px;background:#A0610B;border-radius:8px 8px 0 0"></div></div>
+<div class="col" style="align-items:center;gap:12px;flex:1"><p class="mono" style="font-size:28px;color:#0B1220">≤0.05</p><div class="rise d2" style="width:140px;height:400px;background:#0E7C77;border-radius:8px 8px 0 0"></div></div>
+</div>
+<div class="col" style="flex:1">
+<p style="font-size:28px"><b style="color:#0B1220">mm² per engine.</b> Left: round-3 engine, unmasked. Middle: Caliptra’s Adams Bridge (ML-DSA-87 + ML-KEM-1024), masked, at 5 nm. Right: PSM V2 masked engine on 14A-E (EST).</p>
+<p style="font-size:28px">Masking splits every secret into two shares and adds a second NTT unit, so power and EM traces show nothing. Sign time stays ≤0.2 ms (EST).</p>
+<p style="font-size:28px">Same Keccak runs SLH-DSA in firmware; HQC (NIST backup KEM, final 2027) is a firmware target.</p>
+</div>
+</div>
+<div class="row" style="margin-top:16px;gap:56px;width:900px;padding-left:24px"><p style="font-size:24px;flex:1;text-align:center">Unmasked</p><p style="font-size:24px;flex:1;text-align:center">Adams Bridge</p><p style="font-size:24px;flex:1;text-align:center">PSM V2</p></div>
+<p class="foot">Source: Caliptra Adams Bridge spec (masked build 12,387 µm² logic + 33,500 µm² SRAM) · tile area from X9 floorplan model</p>
+</section>

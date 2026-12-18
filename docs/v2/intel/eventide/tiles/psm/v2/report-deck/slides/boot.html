@@ -1,0 +1,26 @@
+<section id="boot">
+<p class="eyebrow">Boot and resume · carried from earlier rounds</p>
+<h2>Power on to running in 11 ms, wake in 71 µs</h2>
+<p class="mono" style="font-size:24px;margin-bottom:12px">Cold boot, power at the PSM rail → first LP Island instruction (0–12 ms)</p>
+<div style="display:flex;height:64px;width:1500px;margin-bottom:8px">
+<div class="rise" style="width:68px;background:#F2A93B"></div>
+<div class="rise d1" style="width:1250px;background:#3FD0C9"></div>
+<div class="rise d2" style="width:38px;background:#F2A93B"></div>
+<div class="rise d3" style="width:6px;background:#F3F0E8"></div>
+</div>
+<p style="font-size:24px;margin-bottom:28px"><b style="color:#F2A93B">0.5 ms</b> regulator, reset, fuses, self-tests, entropy, key unwrap · <b style="color:#3FD0C9">10 ms</b> read 4 MB firmware, hashed as it streams · <b style="color:#F2A93B">0.3 ms</b> post-quantum signature checks · then HWTD powers the LP Island → <b style="color:#F3F0E8">≈10.9 ms</b></p>
+<p class="mono" style="font-size:24px;margin-bottom:12px">Fast-Fetch option (faster board flash, no tile change)</p>
+<div style="display:flex;height:64px;width:1500px;margin-bottom:8px">
+<div class="rise" style="width:68px;background:#F2A93B"></div>
+<div class="rise d1" style="width:625px;background:#3FD0C9"></div>
+<div class="rise d2" style="width:38px;background:#F2A93B"></div>
+<div class="rise d3" style="width:6px;background:#F3F0E8"></div>
+</div>
+<p style="font-size:24px;margin-bottom:36px">→ <b style="color:#F3F0E8">≈5.9 ms</b> to the LP Island · first keypress ≈6.0 ms · first pixel ≈6.9 ms</p>
+<div class="row">
+<div class="card"><p class="big" style="font-size:64px">≈71 µs</p><p>Resume: wake at the I/O tile → restored LPE core’s first instruction</p></div>
+<div class="card"><p class="big" style="font-size:64px">≈80 µs</p><p>Key accepted by the OS input handler</p></div>
+<div class="card"><p class="big" style="font-size:64px">128 ns</p><p>All 4 KB of volatile keys zeroed on shutdown</p></div>
+</div>
+<p class="foot">CALC from EST steps · ROUND-3 §3, ROUND-4 §1–2 · scale 125 px per ms</p>
+</section>

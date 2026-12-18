@@ -180,3 +180,4 @@ Extends V1's "Hardware-Attested AI Inference" use case.
 - [Synopsys, TDISP for PCIe and CXL](https://www.synopsys.com/designware-ip/technical-bulletin/tee-device-interface-secure-protocol.html)
 - [TCG DICE Attestation Architecture](https://trustedcomputinggroup.org/wp-content/uploads/DICE-Attestation-Architecture-Version-1.1-Revision-18_pub.pdf) (search result; not opened)
 - NSA CNSA 2.0 FAQ (read in round 3)
+Slide deck: https://claude.ai/artifact/4uDVpn2Md4PktNY9cYHRXL (source in v2/report-deck/).

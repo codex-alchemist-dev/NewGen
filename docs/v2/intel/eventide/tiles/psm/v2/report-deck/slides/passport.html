@@ -1,0 +1,15 @@
+<section id="passport" class="light">
+<p class="eyebrow">P3 · Model Passport · zero added hardware</p>
+<h2>Proof of which model ran</h2>
+<p style="width:1500px;font-size:30px">Builds on V1’s “Hardware-Attested AI Inference”: “AI models can request EGP attestation, proving they executed in a verified environment.”</p>
+<div class="row" style="margin-top:48px;align-items:stretch">
+<div class="card rise"><p class="mono" style="font-size:24px;color:#0E7C77">1 · Install</p><h3>Hash the weights once</h3><p>SHA3-384 at ≈2.2 GB/s per engine. Stored in the HMAC-protected measurement cache.</p></div>
+<div class="card rise d1"><p class="mono" style="font-size:24px;color:#0E7C77">2 · Load</p><h3>Check as it streams</h3><p>1 MB chunks checked against a Merkle tree in engine idle time.</p></div>
+<div class="card rise d2"><p class="mono" style="font-size:24px;color:#0E7C77">3 · Run</p><h3>Sign the session</h3><p>Token carries model hash, NPU firmware hash and the TME-MK key ID of its memory.</p></div>
+</div>
+<div class="row" style="margin-top:32px">
+<div class="card"><p class="big" style="font-size:64px;color:#0E7C77">≈1.8 s</p><p>8B model, 4-bit (≈4 GB), once at install</p></div>
+<div class="card"><p class="big" style="font-size:64px;color:#0E7C77">≈4 s</p><p>70B model on a 4-engine Xeon 500 (≈16 s on one)</p></div>
+</div>
+<p class="foot">CALC from the round-3 engine’s SHA3-384 rate</p>
+</section>

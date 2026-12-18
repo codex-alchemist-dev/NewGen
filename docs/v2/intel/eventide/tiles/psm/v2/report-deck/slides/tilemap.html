@@ -1,0 +1,15 @@
+<section id="tilemap">
+<p class="eyebrow">Tile map</p>
+<h2>Scalable security cores on one 14A-E tile</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+<div class="card rise"><h3>EGP root core</h3><p>Vault, measured boot, per-app tokens, anti-rollback</p><p class="tag">V1 · + PQC tokens</p></div>
+<div class="card rise d1"><h3>Pluton 2.1 core</h3><p>TPM 2.1, BitLocker, Windows Hello</p><p class="tag">V1 · + v1.85 PQC keys</p></div>
+<div class="card rise d2"><h3>CSME 2.0 core</h3><p>AMT, DRM root, secure firmware loading</p><p class="tag">V1 · parked ≤0.5 mW</p></div>
+<div class="card rise d3"><h3>Silicon Security Engine</h3><p>On-tile CA, firmware signing</p><p class="tag">V1 · + tile certificates</p></div>
+<div class="card rise d1" style="border-color:#3FD0C9"><h3>PQC engine ×1–4</h3><p>One Keccak, one NTT, masked</p><p class="tag">V2 · Xeon 500 gets 2–4</p></div>
+<div class="card rise d2"><h3>TDT NPU</h3><p>Detection cores, one per sensor domain</p><p class="tag">V1 · + ATLAS targets</p></div>
+<div class="card rise d3"><h3>Platform PUNIT</h3><p>All-tile sleep/wake sequencing</p><p class="tag">V1 · measure → unmask → HWTD</p></div>
+<div class="card rise d4" style="border-color:#3FD0C9"><h3>Keeper + OTP</h3><p>RTC, wake, tamper, 4 KB key SRAM, one-way fuses</p><p class="tag">V2 · ≈0.03 mW</p></div>
+</div>
+<p class="foot">Cyan border = new V2 block · tile ≈17.2 mm² in the X9 floorplan model · node 14A-E locked</p>
+</section>

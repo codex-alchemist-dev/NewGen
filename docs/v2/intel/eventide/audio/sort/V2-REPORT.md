@@ -15,7 +15,7 @@ Sources inside this folder:
 
 ## 0. What changed in rev 3
 
-**Atom, re-done without ZAM or Kache Kore** ([round-9.md](round-9.md)). V1 family pages (which win over SKU pages): Atom 500 (8–24 GB) and Atom Ultra 500 (12–28 GB) have LPDDR6X only and no Kache Kore; Core i500 has conventional DDR6 and no ZAM; every other family has Kache Kore (Francis's Dec 17 card: 4× V1, i500 4–12 GB). Nothing in rev 3 depends on ZAM on any family.
+**Atom, re-done without ZAM or Kache Kore** ([round-9.md](round-9.md)). V1 family pages (which win over SKU pages): Atom 500 (8–24 GB) and Atom Ultra 500 (12–28 GB) have LPDDR6X only and no Kache Kore; Core i500 has conventional DDR6 and no ZAM; every other family has Kache Kore (Francis's Dec 17 card; canonical sizes in caches/kache-kore/README.md, i500 4–12 GB). Nothing in rev 3 depends on ZAM on any family.
 
 | | Rev 2 (rejected) | **Rev 3 (proposed)** |
 |---|---|---|
@@ -215,7 +215,7 @@ S11 on-die wave solver; S12 room capture (superseded by Klangkerne Room Fit); S1
 | Core 500 | 1 | ~800,000 | 6,144 | ZAM on-package; Kache Kore |
 | Core i500, Core Ultra | 2 | ~1.6 M | 12,288 | i500: conventional DDR6, no ZAM, Kache 4–12 GB; Ultra: ZAM + optional DDR6, Kache |
 | Atom 500, Atom Ultra 500 | 2 | ~1.3 M (lane-capped, A1) | 12,288 | LPDDR6X only, 8–24 / 12–28 GB; no Kache Kore, no ZAM; S5 in front of LPDDR6X |
-| Xeon 500 / X9 | 4 (two 2-high stacks, N2) | ~3.2 M | 24,576 | ZAM + DDR6; Kache Kore 16 GB |
+| Xeon 500 / X9 | 4 (two 2-high stacks, N2) | ~3.2 M | 24,576 | ZAM + DDR6; Kache Kore 12–16 GB |
 
 Every die carries the same 36 lanes and the same features. Only quantity scales, so V1's determinism rule holds. HWTD wakes as many lanes as the title and the memory can feed.
 

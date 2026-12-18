@@ -322,12 +322,12 @@ V2 (rejected round 4j, U7, whole laptop): 16" / 70 Wh gives 111 / 106 / 87 h and
 - V1 Supersaver at 0.5 W package gives 140 h, which falls between the V2 browse figures: 111 h for the 70 Wh laptop and 191 h for the 99 Wh one.
 - The V2 whole-laptop figures beat V1's U7 Efficiency hours (~29 h) by 3 to 6.5 times.
 
-### 4b. Arctic Wolf below the V1 Darkmont floor (audit M3): flagged for Francis
+### 4b. Arctic Wolf ~0.15 W vs V1 Darkmont 0.18 W (audit M3): quoted clash, Francis decision stands
 
 - **V1:** Darkmont "Min operating power 0.18W / core" and "System draw (LPE only) 1–5W active" (hub L359-369).
-- **V2:** the CPU lines in section 1 book Arctic Wolf at **0.15 W per running core** (Arctic Wolf v2-notes, PR 399). That is **below V1's own minimum**.
-- Francis decided the name Darkmont → Arctic Wolf. He did not decide a power floor under V1's.
-- Until he rules, the V1 0.18 W stands. At 0.18 W the CPU lines rise by 20%: browse 22.5 → 27 mW, video 12 → 14.4 mW, call 60 → 72 mW.
+- **V2, decided by Francis** (Dec 17, PR 397): Arctic Wolf runs at about **0.15 W per running core**. This supersedes the V1 Darkmont figure, and the CPU lines in section 1 stay at 0.15 W.
+- Francis (Dec 18): "Anything I, Francis, decided on or locked, still stands."
+- The V1 0.18 W is kept here only as a quoted clash. The earlier note that "V1's 0.18 W stands until he rules" is withdrawn.
 
 ### 4c. 5G modem (audit M1)
 

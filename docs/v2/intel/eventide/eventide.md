@@ -36,7 +36,7 @@ Francis's rule (Dec 18): every V2 doc must carry every V1 technology unless V2 s
 | DP Sunset Cove (V1 hub L568) | 04A core | V1, kept |
 | SPE Venusmont (V1 hub L570) | 04A core | V1, kept |
 | UHE Lunar Eclipse (V1 hub L572) | 06E, "Next-Gen Lunar Lake Heir" (V1 hub L320) | V1, kept |
-| LPE Darkmont (V1 hub L357, L574): "0.18W / core", "1–5W active" | 06E E-core | **Superseded by name: Arctic Wolf** (Francis). V1 power figures still apply until replaced. |
+| LPE Darkmont (V1 hub L357, L574): "0.18W / core", "1–5W active" | 06E E-core | **Superseded: Arctic Wolf** (Francis), at about 0.15 W per running core (Francis, Dec 17, PR 397). The V1 0.18 W is kept only as a quoted clash. |
 | V8 HyperBOOST, Ford Mustang 1-4-6-3-8-5-7-2 firing (V1 hub L13, L208, L392, L557) | UHP octet burst firing, effective 10 GHz | V1, kept |
 | TBM 5.0 (V1 hub L212, L557) | Max Turbo, feeds V8 firing windows | V1, kept |
 | Hardware Thread Director tile (V1 hub L193-200, L554-560) | Hardware scheduling; powers tiles down in µs, wakes them below OS visibility | V1, kept. Rule: HWTD gates every feature (Francis). |

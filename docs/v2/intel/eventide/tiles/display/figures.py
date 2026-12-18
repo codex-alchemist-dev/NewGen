@@ -588,3 +588,51 @@ print("16K@1200 link: 60-bit coded to fill x48 = 3.07 Tbps x 4 pJ = %.1f W (2-6 
 print("4.78 Tbps = 2 x 8K@1200 at 60-bit (stereo VR), not 16K")
 for name, rows, hz in (("8K120 oxide 1G1D (SID 2019)", 4320, 120), ("16K@1200 single-ended", 9600, 1200), ("E dual-ended halves", 4800, 1200), ("E' 8 segments", 1200, 1200), ("16 segments", 600, 1200)):
     print("line time %-30s %.3f us" % (name, 1/(rows*hz)*1e6))
+
+# ============================================================
+print("\n=== ROUND 15: link bracket, 16K@120 bit cuts, the 0.833 ms path, hub ledger ===")
+W15, H15 = 15360, 9600
+PX15 = W15 * H15
+# Published energy per bit (sources in README round 15)
+E_SRC = [
+    ("112G DSP PAM-4 transceiver, 5nm, ISSCC 2023 (switch, long reach)", 4.63),
+    ("112G PAM-4/NRZ transceiver, 280 mW, 5nm (low-power IO)", 280e-3 / 112e9 * 1e12),
+    ("UCIe 1.0 standard package target", 0.5),
+    ("UCIe 1.0 advanced package target", 0.25),
+]
+for n, e in E_SRC:
+    print("  %-66s %.2f pJ/bit" % (n, e))
+def tbps(hz, bits, ratio=1.0, frac=1.0):
+    return PX15 * bits * hz * frac / ratio / 1e12
+steps = [
+    ("96-bit raw", tbps(120, 96)),
+    ("iDP-Pack 60-bit", tbps(120, 60)),
+    ("+ DSC-class 3:1 visually lossless", tbps(120, 60, 3.0)),
+    ("+ unchanged blocks held in panel (x0.7, game)", tbps(120, 60, 3.0, 0.7)),
+    ("+ foveated scan-out (gaze panels only, x0.156)", tbps(120, 60, 3.0, 0.7 * 0.156)),
+]
+print("16K@120 link power by cut, at 4.63 / 2.5 / 0.5 / 0.25 pJ/bit:")
+for n, t in steps:
+    print("  %-48s %.3f Tbps -> %5.2f / %5.2f / %5.3f / %5.3f W" % (n, t, t * 4.63, t * 2.5, t * 0.5, t * 0.25))
+print("  foveation fraction: 5%% full + 25%% at 1/4 + 70%% at 1/16 = %.3f (estimate)" % (0.05 + 0.25 / 4 + 0.70 / 16))
+print("  desktop, 5%% of blocks damaged per frame, 3:1: %.4f Tbps -> %.1f mW at 2.5 pJ" % (tbps(120, 60, 3.0, 0.05), tbps(120, 60, 3.0, 0.05) * 2.5e3))
+# Which path makes 0.833 ms (1/1200 s) for a full-change 16K frame
+T = 1 / 1200
+need60 = PX15 * 60 / T / 1e12
+need96 = PX15 * 96 / T / 1e12
+print("0.833 ms needs %.2f Tbps at 60-bit, %.2f Tbps at 96-bit" % (need60, need96))
+for n, cap in [("PCIe 6.0 x48", 3.072), ("PCIe 7.0 x48", 6.144), ("iDP-Light 2 fibres", 28.7)]:
+    print("  %-20s %.2f Tbps: needs %.2f:1 at 60-bit ; at 3:1 full-change scan = %.3f ms" % (n, cap, need60 / cap, PX15 * 60 / 3 / (cap * 1e12) * 1e3))
+print("  PCIe 6.0 at 3:1 makes 0.833 ms when unchanged blocks >= %.0f%%" % ((1 - 3.072 / (need60 / 3)) * 100))
+f_bits = PX15 * 60 / 3.46
+for n, e in [("4.63 pJ", 4.63), ("4 pJ", 4.0), ("2.5 pJ", 2.5)]:
+    print("  PCIe 6.0 path, 3.46:1, %s: %.2f W at 120 fps, burst %.1f W for the 0.833 ms scan" % (n, f_bits * 120 * e * 1e-12, 3.072e12 * e * 1e-12))
+print("  iDP-Light path, raw 96-bit, 0.5 pJ: %.2f W at 120 fps, burst %.1f W during the scan" % (PX15 * 96 * 120 * 0.5e-12, need96 * 1e12 * 0.5e-12))
+# Hub ledger tie-in
+full6 = PX15 * 6 * 15e-12
+full3 = PX15 * 3 * 15e-12
+k4 = 3840 * 2400 * 3 * 15e-12
+print("hub ledger, panel at 0 Hz: TCON Deep 40 uW + keep-alive %.1f uW (<=60 C, 1,000 s) / %.0f uW (85 C, 180 s) / %.0f uW (85 C, coherence 0.2)" % (full6 / 1000 * 1e6, full6 / 180 * 1e6, full6 * 0.2 / 180 * 1e6))
+print("  panel refresh side 53 / 114 / 55 uW vs U7 deep idle 4.6-13.7 mW -> %.1f-%.1f%% at worst" % (0.114 / 13.7 * 100, 0.114 / 4.6 * 100))
+print("  what refresh on demand saves vs 60 Hz self-refresh on a static screen: 16K %.0f mW, 4K (3840x2400) %.1f mW (SDR, 15 pJ)" % (full3 * 60 * 1e3, k4 * 60 * 1e3))
+print("  70 Wh, 16K static screen, light 0.47 W: refresh at 60 Hz would cost %.0f h of %.0f h" % (70 / 0.47 - 70 / (0.47 + full3 * 60), 70 / 0.47))

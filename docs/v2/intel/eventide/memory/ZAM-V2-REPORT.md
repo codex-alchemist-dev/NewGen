@@ -1,10 +1,12 @@
 # Intel Z-Angle Memory (ZAM): the V2 report
 
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches. Replaced by `ZAM-V2-REPORT-2.md` (family audit against the V1 SKU pages). Kept for the record only.
+
 Update Dec 18 2026: Francis adopted the IGZO Access Cell; idle figures below use it.
 
 Status: this is the finished V2 report for the ZAM tile. It is a backing doc for the V2 report deck. Everything that goes beyond V1 and the decided V2 facts is **PROPOSED**. Where Francis has not ruled on a question that is not a node decision, the report takes the best default and marks it **default (proposed)**. Node decisions stay on his list.
 
-Deck (the visual V2 report): https://claude.ai/artifact/9dF2wmPsuSAtbWwMs7rYFW
+Deck (rejected first edition): https://claude.ai/artifact/9dF2wmPsuSAtbWwMs7rYFW
 
 Detail is in rounds 1–11 (`ZAM-V2-ROUND*.md`) and in `ZAM-V2-SUMMARY.md`. Models live in `tools/`.
 

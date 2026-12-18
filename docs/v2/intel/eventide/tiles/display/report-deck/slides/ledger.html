@@ -1,0 +1,17 @@
+<section id="ledger" class="dark">
+<p class="eyebrow">Round 15 · the hub battery ledger</p>
+<h2>The 0 Hz panel is a rounding error in idle</h2>
+<div class="row" style="gap:32px;">
+<div class="card rise" style="flex:1;"><p class="big teal" style="font-size:88px;">53 µW</p><p class="body" style="margin-top:12px;">panel refresh side at 0 Hz, up to 60 °C: TCON Deep 40 µW + keep-alive 13 µW. Replaces the ledger’s “keep-alive &lt;1 mW” line.</p></div>
+<div class="card rise d1" style="flex:1;"><p class="big amber" style="font-size:88px;">114 µW</p><p class="body" style="margin-top:12px;">at 85 °C with the 180 s keep-alive (74 µW). 55 µW with real-image coherence.</p></div>
+<div class="card rise d2" style="flex:1;"><p class="big teal" style="font-size:88px;">0.8–2.5%</p><p class="body" style="margin-top:12px;">of the families’ 4.6–13.7 mW deep idle, worst case.</p></div>
+</div>
+<p class="body" style="margin:48px 0 16px;">What refresh on demand saves against 60 Hz panel self-refresh, static screen</p>
+<div style="display:grid;grid-template-columns:420px 1fr;row-gap:18px;align-items:center;">
+<p class="bl">16K panel</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow" style="width:995px;background:#5FD3E3;"></div><p class="bl">398 mW</p></div>
+<p class="bl">3840 × 2400 panel</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d1" style="width:62px;background:#5FD3E3;"></div><p class="bl">25 mW</p></div>
+<p class="bl">Keep-alive at 85 °C</p><div style="display:flex;align-items:center;gap:16px;"><div class="bar grow d2" style="width:3px;background:#F2A93B;"></div><p class="bl">0.074 mW</p></div>
+</div>
+<p class="lead" style="margin-top:32px;">On 70 Wh with 0.47 W of light, 60 Hz self-refresh would cost a 16K laptop 68 of its 149 static-screen hours.</p>
+<aside>The ledger holds Hot for 2 s after input; Display's default is 0.5 s, which HWTD may stretch to 2 s (8.6 mJ per 2 s window). Both are HWTD choices. SDR basis, 15 pJ per write, 3 writes per pixel for self-refresh. Light stays the panel's dominant cost.</aside>
+</section>

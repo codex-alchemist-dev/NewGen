@@ -1,4 +1,6 @@
-# Eventide V2 new-page pitches (PROPOSED, round 4)
+# Eventide V2 new-page pitches (REJECTED, round 4)
+
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches because many figures assumed Atom SKUs use ZAM. V1 fact: Atom 500 and Atom Ultra 500 have no ZAM and no Kache Kore; they use LPDDR6X. Core i500 has no NPU and no ZAM; it uses DDR6. Every figure below stays for history only until the family audit (FAMILY-AUDIT.md) and the tile threads' corrected figures rebuild it.
 
 Each entry is content only, not a page plan. Status tags: **KEPT** = Francis decision or kept V2 item. **PROPOSED** = awaiting Francis. **V1** = already in V1 Eventide, cited, not new.
 
@@ -276,6 +278,12 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
   - Chip power for browse / video / call: 57 / 143 / 131 mW. The whole laptop draws 0.52–0.80 W, and the panel takes 54–75% of it.
   - Against the phone's ~38 h of video: 2.3–5.0× (computed).
   - MFX M2 cuts 4K60 decode from 93 to 45 mW. Its hours have not been re-run on the round 4h base.
+- **Current figures, rounds 4i–4j (families thread, PR 714, PROPOSED).** These supersede round 4h. Each panel line now names its row in the Display tile's own table (round 10, PR 650): office at 200 nits (0.47 W on 16 in, 0.37 W on 14 in) for browse and calls, full-screen video at 300 nits (0.40 / 0.32 W) for video, with each use's own refresh rate swapped in. Round 4j adopts ZAM M1 (Francis); chip power is unchanged at 57 / 143 / 131 mW.
+  - 16-inch laptop, 70 Wh: browse about 111 h, 4K video about 106 h, video call about 87 h.
+  - 14-inch laptop, 99 Wh: browse about 191 h, 4K video about 174 h, video call about 143 h.
+  - Against the phone's ~38 h of video: 2.3–5.0× (computed).
+  - Brightness decides it: browsing on 16 in / 70 Wh is about 178 h at 100 nits, 112 h at 200 nits and 71 h at 350 nits (Display D44).
+  - Media figures (call path, MFX decode) are pending the new per-tile media reports; Francis rejected the combined media report.
 
 **Battery hours on a 70 Wh laptop battery (computed: capacity ÷ platform power)**
 - 0.8 W (V1 Supersaver, reading): 87.5 h.
@@ -302,7 +310,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 | X9 (2 TB) | 8 | 45.0 mW | 11.5 mW |
 
 - *E3. Event-driven root director.* The Thread Director V2 thread (round 4, PROPOSED) puts the HWTD root at about 0.1–0.3 mW idle, or about 0.04 mW when it runs from the 32 kHz always-on clock between events and accepts a microsecond wake. This replaces the round 1 research estimate of 50–100 mW. V1 HWTD latency is unchanged: a leaf decision stays under 100 ns.
-- *E4. Static-screen ledger (new, round 4).* This shows what the chip draws while a page sits still on screen, for example while reading. Every figure comes from a merged V2 round and is PROPOSED. The bottom line is the families thread's single deep-idle figure (round 3h), which replaces the earlier block sum.
+- *E4. Static-screen ledger (new, round 4).* This shows what the chip draws while a page sits still on screen, for example while reading. Every figure comes from a merged V2 round and is PROPOSED. The bottom line is the families thread's single deep-idle figure (round 3j, with ZAM M1, the IGZO access cell Francis chose), which replaces the earlier block sum.
 
 | Block | Figure | Source |
 |---|---|---|
@@ -310,7 +318,7 @@ Round 3 sources: Display `tiles/display/README.md` D11, D13–D16, D19, D25 and 
 | 2D Kanvas retained state | 0.26 mW | 2D Kanvas round 13 |
 | ZAM, whole pool | 2.2–45 mW by SKU and floor (table above) | ZAM rounds 2–4 |
 | HWTD root director | 0.04–0.3 mW | Thread Director round 4 |
-| **Whole chip, deep idle at 40 °C** | **4.6 mW (Atom 500, Core i500) to 13.7 mW (X9); U7 8.6 mW** | families idle round 3h (PR 704), radios and security included |
+| **Whole chip, deep idle, ZAM M1** | **4.6–13.0 mW at 40 °C, 4.7–13.8 mW at 85 °C (Atom 500 / Core i500 to X9); U7 8.5 / 8.9 mW** | families idle round 3j (PR 714), radios and security included |
 
   - What this says: with the picture still, the chip side draws milliwatts, against V1's 0.8 W Supersaver reading figure. Nearly all of the remaining platform power is panel light, radios and the sensors. Panel watts per SKU are the open input that decides the hours.
   - For activity, Francis's goal for the LPE cores is 0.15 W for browsing, video and meetings (LPE ledger, PR 399: fits, about 1.5–2 GHz estimated).

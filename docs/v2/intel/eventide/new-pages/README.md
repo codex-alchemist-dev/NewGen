@@ -1,4 +1,6 @@
-# Eventide V2: new-page pitches (round 4)
+# Eventide V2: new-page pitches (round 4, REJECTED)
+
+> **REJECTED pitch (Francis, Dec 18 2026).** Francis rejected all current V2 pitches because many figures assumed Atom SKUs use ZAM. V1 fact: Atom 500 and Atom Ultra 500 have no ZAM and no Kache Kore; they use LPDDR6X. Core i500 has no NPU and no ZAM; it uses DDR6. Every figure below stays for history only until the family audit (FAMILY-AUDIT.md) and the tile threads' corrected figures rebuild it.
 
 Status: **PROPOSED** for Francis. Nothing here is decided. Docs only: no page plans, no section layouts. Page planning is Francis's job. Each pitch gives content: what the page is, why it earns its own page, the V2 technologies it features, the new technologies it introduces with figures, and the sources it draws on.
 
@@ -53,6 +55,8 @@ Scope: pages that V1 Eventide never had. Every V1 technology is listed as V1 and
 16. **PRs 676 and 681 merged:** the "PR merges" conditions are dropped from rows 4 and 8 and from the pitches.
 17. **"What has to come true" updated:** the D25 item is replaced by the OS text-input registration that speculative echo needs, and a single-band update within 10–50 µs.
 18. **Hub round 4h (coordinator, PR 704):** row 4 and the efficiency pitch now show 112 / 109 / 88 h (16 in, 70 Wh) and 190 / 178 / 142 h (14 in, 99 Wh), chip power 57 / 143 / 131 mW, and 2.3–5.0× a flagship phone. E4 drops the 2.5–46 mW static-page sum for the families thread's single deep-idle figure, 4.6–13.7 mW at 40 °C. The MFX M2 hours are marked not yet re-run. Row 4's conditions now lead with the panel figures, the 90% conversion path and the board lines.
+19. **Hub rounds 4i–4j (coordinator, PR 714):** row 4 and the efficiency pitch now show 111 / 106 / 87 h (16 in, 70 Wh) and 191 / 174 / 143 h (14 in, 99 Wh), with the panel lines tied to Display round 10's own rows and a brightness range (178 / 112 / 71 h at 100 / 200 / 350 nits). Deep idle with ZAM M1 (Francis): 4.6–13.0 mW at 40 °C, 4.7–13.8 mW at 85 °C. Rows 4, 6 and 8 are flagged: their media or NPU figures are pending the new per-tile reports, because Francis rejected the combined media and NPU reports.
+20. **REJECTED (Francis, Dec 18):** all pitches are rejected because many figures assumed Atom SKUs use ZAM. The family audit is in [FAMILY-AUDIT.md](FAMILY-AUDIT.md): V1 family facts, V1 page conflicts, findings per pitch, and the rebuild order.
 
 ## Round 3 changes
 

@@ -146,3 +146,23 @@ All V2 proposals are rejected, so no V2 item supersedes anything below. Every en
 | T19 | FOveros 2.0 photonic fabric (tile link) | "interconnected by the Lightmatter photonic FOveros 2.0 / fabric" (hub) | V1 |
 
 Family availability (family pages): 88 TOPS on Atom 500, Atom Ultra 500, Core 500 and Core Xeon 500; Core Ultra 500 has an LPNPU with no TOPS stated; none on Core i500.
+
+## 10. Restored to V1 (coordinator, Dec 18)
+
+Each point in §8 was a proposal only, so V1 stands on each one. In particular:
+
+- **Wake-on-voice is on the LPNPU.** "Phoneme extraction & Gaussian Mixture Model keyword detection"; "LPNPU triggers LP E-core cluster"; "Intel® Wake on Voice / Yes (LPNPU-powered; always-on)". GNA does not own keyword detection.
+- **Background noise suppression is on the LPNPU.** It is one of the four "Primary Use Cases".
+- **SONAR processing is on the LPNPU at "<10 mW continuously"** (Killer S1).
+- **The always-on floor is V1's:** "<0.3W Idle", "< 1.4W at full TOPS", "sub-1.5W envelope", and the GNA's microwatt pre-filter keeps prediction running "even when the LPNPU does" sleep. There is no Sentinel core.
+- **Precisions are INT4, INT8, FP8 and BF16.** There is no ternary or INT2 mode.
+- **No V2 additions:** Warm Shelf, Nanowatt Wake Domain, Sleep Bias, Delta Sentinel, Long-Rhythm Forecaster, Learn-in-Place, Thermal Twin, Neuron Cores, the ternary assistant, Approach Sense and Sealed Sentinel are all withdrawn. The V1 roles in §9 (T1–T19) are the LPNPU.
+
+## 11. Where V1 clashes with a decision Francis made himself
+
+These are listed for Francis, without a recommendation.
+
+1. **Wake-on-voice owner.** Francis's pick: he approved the 14A-E roster ("Everything from 04A, 06E, 14A-E, and FOveros 2.0, elementalist, I approve", Dec 15). That roster says: "\"Wake-on-Voice\" maps to GNA 5.0 (\"always-on speech recognition ... wake-word detection\", GNA card)" (`nodes/14A-E/tech-roster.md`). V1 LPNPU page: "Phoneme extraction & Gaussian Mixture Model keyword detection"; SKU pages: "Intel® Wake on Voice / Yes (LPNPU-powered; always-on)".
+2. **The LP E-core the LPNPU wakes.** Francis's pick (Dec 16): "LPE is now Arctic Wolf rebuilt on 06E rather than darkmont ig." V1 LPNPU page: "Darkmont Wakeup / LPNPU triggers LP E-core cluster"; Darkmont page: "Darkmont maintains a dedicated low-latency link to the 88 TOPS always-on LPNPU".
+3. **NPU on Core i500 and LPNPU size on Core Ultra 500.** Francis's pick (Dec 18): the family page wins over SKU pages. Family page: Core i500 "No NPU (AI disabled)". Core i500 SKU pages: "4 TOPS AI (NPU)". Core Ultra SKU pages give 20/24/28/32 TOPS. LPNPU page: "88 TOPS".
+4. **FOveros 2.0 link energy.** Francis's pick (card, Dec 15, D4): "Energy target for the 1 Pbps tier is 10 fJ/bit (0.01 pJ/bit)". V1 Eventide index: "0.08 pJ/bit".

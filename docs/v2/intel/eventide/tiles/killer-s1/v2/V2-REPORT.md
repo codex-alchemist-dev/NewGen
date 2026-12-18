@@ -3,8 +3,8 @@
 Status: every item is PROPOSED. Francis decides. Dec 18 2026, thread "Design Killer S1 V2".
 Scope: the Killer S1 wireless tile only (Intel 14A-E, locked). No page plans, no SKU pages, no headline or tagline proposals.
 Inputs: the V1 reading in [V1-FRAMING.md](V1-FRAMING.md); decided V2 items (Wi-Fi 8 on the S1, Doherty + DPD transmit, 8-chain array-gain uplink: `docs/v2/intel/nodes/14A-E/tech-roster.md` S1, T1, T2); the rejected combined-thread rounds 3–5 (`../NOTES.md`, `../ROUND-3.md` to `../ROUND-5.md`), used here as material only.
-Simulation: [ROUND-6.md](ROUND-6.md) (ns-3.44, real 5.48 ms PPDUs, 8 busy neighbours). Report deck: https://claude.ai/artifact/DvuRKBuYhF1FuGzWNLfvWk (source in `deck/`).
-Figure key: SIM = ns-3 result, reproducible from `round6_ns3_longppdu.py`. CALC = derived here, inputs stated. EST = engineering estimate. Sources are linked where they were read.
+Simulation: [ROUND-6.md](ROUND-6.md) (ns-3.44, real 5.48 ms PPDUs, 8 busy neighbours, client-only levers) and [ROUND-7.md](ROUND-7.md) (Lane Sense simulated; Killer paired with Wi-Fi 8 preemption, restricted TWT and NPCA routers). Report deck: https://claude.ai/artifact/DvuRKBuYhF1FuGzWNLfvWk (source in `deck/`).
+Figure key: SIM = ns-3 result, reproducible from `../round6_ns3_longppdu.py` or `sim7/round7_full_system.py`. CALC = derived here, inputs stated. EST = engineering estimate. Sources are linked where they were read.
 
 Family pages win over the generated SKU pages wherever they disagree (Francis, Dec 18).
 
@@ -22,7 +22,7 @@ A game packet that arrives while a link is busy waits for the rest of that PPDU.
 | 0.7 | 0.57 | 9 (CALC) |
 | 0.5 | 0.41 | 6 (CALC) |
 
-A Killer S1 pair has 8 bands, and a home access point offers 2 to 4 links. So **no client-side trick can hold the hop delay itself to p99 ≤ 1.0 ms once neighbours send full-length PPDUs.** Only the access point can cut the wait (short VO backoff it advertises, restricted TWT, Wi-Fi 8 preemption or NPCA). ns-3 agrees: the client-only rows in ROUND-6 stay at a hop p99 of 6.0 to 13.6 ms, and even the AP's short VO backoff stops at 4.1 ms.
+A Killer S1 pair has 8 bands, and a home access point offers 2 to 4 links. So **no client-side trick can hold the hop delay itself to p99 ≤ 1.0 ms once neighbours send full-length PPDUs.** Only the access point can cut the wait (short VO backoff it advertises, restricted TWT, Wi-Fi 8 preemption or NPCA). ns-3 agrees: the client-only rows in ROUND-6 stay at a hop p99 of 6.0 to 13.6 ms, and even the AP's short VO backoff stops at 4.1 ms. ROUND-7 measures the router side: with the Killer paired with a restricted-TWT router the hop p99 is **0.08 ms**, with Wi-Fi 8 preemption every 0.5 ms **0.86 ms**, and with NPCA plus preemption against a neighbouring network **0.74 ms** (SIM).
 
 What the client *can* control is what the packet carries when it finally goes. That is K1.
 
@@ -40,7 +40,7 @@ What the client *can* control is what the packet carries when it finally goes. T
 
 ### K2. Lane Sense: a medium clock for every link
 - **What it is.** Every PPDU header carries its own length, which every station already decodes for virtual carrier sense. The Killer keeps a per-link "medium free at" time from those headers on all 8 bands and hands it to HWTD and to K1. K1 then latches the snapshot just before the predicted access instead of on a fixed grid, and the link pick sends the first copy on the link that frees first.
-- **Figures.** Prediction resolution is one OFDM symbol, 13.6 µs at Wi-Fi 7 timing (CALC). With the latch tied to the predicted access, the snapshot-cadence floor in K1 drops from ≤0.5 ms toward the symbol and backoff scale, EST ≤0.1 ms.
+- **Figures (SIM, ROUND-7).** The Killer polls its own predicted access every 10 µs (decoded PPDU length, NAV from RTS/CTS, its own AIFS and backoff count) and latches the input when access is ≤30 µs away. Input age at the router p99, client only: **0.21 ms on 2 links, 0.09 ms on 4 links**, against 0.57 ms for K1 on a 0.5 ms grid. The 2-link tail is another station winning the race after the latch. With restricted TWT, preemption or NPCA on the router: **0.07–0.08 ms** in every row. Prediction resolution is one OFDM symbol, 13.6 µs at Wi-Fi 7 timing (CALC).
 - **Must come true.** Header decode on every band at once, which the dual-chip, 8-band layout already gives.
 
 ### K3. Quad-link duplication
@@ -53,9 +53,9 @@ The Killer asks for these when the access point offers them, and never lowers it
 | Lever | Who acts | Effect |
 |---|---|---|
 | AP-advertised short VO backoff (CWmin 0, CWmax 1) | AP | SIM: with duplication, hop p99 5.4 ms on 2 links and 4.1 ms on 4 (ROUND-6 rows H, J), against 13.6 and 7.7 ms without it. Still above 1 ms: it shortens the race after a PPDU, not the PPDU. Collision-aware variant: with N VO gamers on one AP, CWmin of 2N − 1 rounded up to 2^k − 1 (EST), because CWmin 0/1 with 3 gamers gave ~43–53% retries per copy (round 6 smoke test, handoff). |
-| Restricted TWT (Wi-Fi 7) | AP | Reserved service periods keep other stations quiet; worst-case wait bounded by the period (CALC). Not modelled in ns-3.44. |
-| NPCA (Wi-Fi 8) | AP + Killer | When a neighbouring network holds the primary channel, contend on a pre-agreed secondary 20 MHz channel. A published model shows mean channel-access delay falling from 8.72 to 2.95 ms ([Modelling and Performance Analysis of Non-Primary Channel Access](https://arxiv.org/html/2504.15774v2)). Helps against neighbouring networks, not against stations on the same network. |
-| Wi-Fi 8 high-priority EDCA and TXOP preemption | AP + Killer | Cuts the residual wait from up to 5.48 ms to the next preemption point (EST ≤0.25 ms between points). This is the mechanism that would bring the hop delay itself to p99 ≤1 ms. |
+| Restricted TWT (Wi-Fi 7) | AP + neighbours honour it; Killer requests the service period at the game's tick phase | SIM (ROUND-7 row R, emulated): one 0.3 ms period per 128 Hz tick, neighbours end every PPDU before it: hop p99 **0.08 ms**, 0 overruns, neighbour throughput −14%. Without tick alignment the wait grows by up to one tick (7.8 ms). |
+| NPCA (Wi-Fi 8) | AP + Killer | SIM (rows O, N, NP, emulated with a 50 µs switch): against a neighbouring network, hop p50 2.52 → 0.08 ms but p99 only 11.77 → **5.29 ms**, because our own router's 5.48 ms downlink stays on the primary channel. With preemption added: **0.74 ms**. A published model shows mean access delay 8.72 → 2.95 ms ([Modelling and Performance Analysis of Non-Primary Channel Access](https://arxiv.org/html/2504.15774v2)). |
+| Wi-Fi 8 TXOP preemption (preemption opportunity after each PPDU, VO first; [IEEE 802.11-25/0988r1](https://mentor.ieee.org/802.11/dcn/25/11-25-0988-01-00bn-dynamic-channel-access-mechanism-for-txop-preemption.pdf)) | AP + neighbours segment long TXOPs; Killer takes the VO sub-window | SIM (rows P1, P05, emulated): points every 1 ms → hop p99 1.41 ms; every 0.5 ms → **0.86 ms**. Neighbour throughput −18% and −31%. |
 
 ### K5. Twin Path: Wi-Fi and 5G at once for ranked play
 - **What it is.** During a ranked match, HWTD may send each game packet over Wi-Fi and over the S1's own 5G link, using the 3GPP multi-access "redundant" steering mode; the game server keeps the first copy. Off by default; HWTD turns it on only while a Killer-prioritised game runs on a plan that allows it.
@@ -106,3 +106,4 @@ The Killer asks for these when the access point offers them, and never lowers it
 4. Does Core i500 get SONAR, given its family page has no LPNPU?
 5. Twin Path: worth the cellular data and the 0.3–0.6 W while ranked?
 6. V1 dates and wording to correct in V2 copy: Bluetooth 6.2 "approved 2024" (released November 2025), LC3 and "Adaptive Channel Map" as new in 6.2, LPNPU page "WiFi 6 / 6E", "AT&T + T-Mobile" carrier aggregation.
+7. Gaming hop figure: which router does it assume? Measured hop p99 (ROUND-7): restricted TWT 0.08 ms, Wi-Fi 8 preemption every 0.5 ms 0.86 ms, no router feature 13.6 ms. Default meanwhile: state all three with the router named.

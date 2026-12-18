@@ -1,14 +1,15 @@
 <section id="cross" style="background:var(--ink)">
-<p class="eyebrow">K3 · K4 · What crosses the wall</p>
-<h2 style="width:1600px">Only a router that shortens or interrupts the transmission can fix the hop itself</h2>
+<p class="eyebrow">K3 · K4 · What crosses the wall, measured</p>
+<h2 style="width:1600px">Interrupting or fencing off long transmissions fixes the hop; NPCA alone does not</h2>
 <table>
-<tr><th>Lever</th><th style="width:220px">Who acts</th><th style="width:560px">Result</th><th style="width:330px">Cost</th></tr>
-<tr><td>Quad-link duplication (two-chip parts)</td><td>Killer</td><td class="n hot">hop p99 13.6 → 7.7 ms (SIM)</td><td>≈14 mW, 1.6% airtime per extra link</td></tr>
-<tr><td>Laptop asks for 16 KB downlink aggregates</td><td>Killer</td><td class="n hot">hop p99 6.0 ms (SIM)</td><td>Laptop’s own download</td></tr>
-<tr><td>Router advertises short VO backoff</td><td>Router</td><td class="n hot">hop p99 4.1 ms on 4 links (SIM)</td><td>Collisions with several gamers</td></tr>
-<tr><td>NPCA, Wi-Fi 8: use a spare 20 MHz when a neighbour network holds the main channel</td><td>Router + Killer</td><td class="n cool">mean access 8.72 → 2.95 ms (published model)</td><td>Other networks only</td></tr>
-<tr><td>Wi-Fi 8 high-priority access and preemption</td><td>Router + Killer</td><td class="n cool">wait ≤ next preemption point (EST ≤0.25 ms)</td><td>Needs Wi-Fi 8 routers</td></tr>
+<tr><th>Lever</th><th style="width:300px">Who acts</th><th style="width:330px">Hop p99 (SIM)</th><th style="width:430px">Cost (SIM)</th></tr>
+<tr><td>Quad-link duplication</td><td>Killer</td><td class="n hot">13.62 → 7.68 ms</td><td>≈14 mW, 1.6% airtime per extra link</td></tr>
+<tr><td>Router advertises short VO backoff (round 6)</td><td>Router</td><td class="n hot">4.11 ms on 4 links</td><td>Collisions with several gamers</td></tr>
+<tr><td>NPCA: jump to the spare 80 MHz while a neighbour network transmits</td><td>Wi-Fi 8 router + Killer</td><td class="n hot">11.77 → 5.29 ms</td><td>Own router’s long downlink still blocks</td></tr>
+<tr><td>Wi-Fi 8 preemption point every 1 ms</td><td>Wi-Fi 8 router, neighbours</td><td class="n hot">1.41 ms</td><td>neighbours -18% throughput</td></tr>
+<tr><td>Wi-Fi 8 preemption point every 0.5 ms</td><td>Wi-Fi 8 router, neighbours</td><td class="n cool">0.86 ms</td><td>neighbours -31% throughput</td></tr>
+<tr><td>NPCA + preemption, neighbour network</td><td>Wi-Fi 8 router, neighbours</td><td class="n cool">0.74 ms</td><td>neighbours -29% throughput</td></tr>
+<tr><td>Restricted TWT: 0.3 ms slot at each game tick</td><td>Wi-Fi 7 router, neighbours</td><td class="n cool">0.08 ms</td><td>neighbours -14% throughput</td></tr>
 </table>
-<p style="margin-top:28px;font-size:24px;color:var(--mut)">The Killer never lowers its own backoff: stations must use the set their router advertises. With several gamers on one router, a collision-aware CWmin of 2N − 1 replaces 0/1, which gave ~43–53% retries with 3 gamers.</p>
-<aside>NPCA figure: Modelling and Performance Analysis of Non-Primary Channel Access in Wi-Fi Networks, arXiv 2504.15774.</aside>
+<aside>Throughput cost is the neighbours’ delivered uplink against the same setup without the feature. Preemption costs throughput because every long transmission is cut into short ones.</aside>
 </section>

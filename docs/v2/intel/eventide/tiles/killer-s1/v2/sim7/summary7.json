@@ -1,0 +1,200 @@
+{
+ "B": {
+  "name": "Killer alone, 2 links",
+  "who": "Killer",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   2.68,
+   13.62,
+   21.7
+  ],
+  "lane": [
+   0.08,
+   0.21,
+   0.35
+  ],
+  "fresh_p99": 0.57,
+  "mbps": 1128,
+  "ppdu_p90": 5.48,
+  "sp_violations": 0,
+  "npca_jumps": 0
+ },
+ "D": {
+  "name": "Killer alone, 4 links",
+  "who": "Killer",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   1.43,
+   7.68,
+   10.27
+  ],
+  "lane": [
+   0.08,
+   0.09,
+   0.21
+  ],
+  "fresh_p99": 0.57,
+  "mbps": 1859,
+  "ppdu_p90": 5.48,
+  "sp_violations": 0,
+  "npca_jumps": 0
+ },
+ "P1": {
+  "name": "+ Wi-Fi 8 preemption point every 1 ms",
+  "who": "Killer + Wi-Fi 8 AP and neighbours",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   0.46,
+   1.41,
+   1.48
+  ],
+  "lane": [
+   0.08,
+   0.08,
+   0.08
+  ],
+  "fresh_p99": 0.56,
+  "mbps": 922,
+  "ppdu_p90": 1.224,
+  "sp_violations": 0,
+  "npca_jumps": 0
+ },
+ "P05": {
+  "name": "+ Wi-Fi 8 preemption point every 0.5 ms",
+  "who": "Killer + Wi-Fi 8 AP and neighbours",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   0.31,
+   0.86,
+   0.9
+  ],
+  "lane": [
+   0.08,
+   0.08,
+   0.08
+  ],
+  "fresh_p99": 0.56,
+  "mbps": 774,
+  "ppdu_p90": 0.632,
+  "sp_violations": 0,
+  "npca_jumps": 0
+ },
+ "R": {
+  "name": "+ restricted TWT, 0.3 ms slot per game tick",
+  "who": "Killer + Wi-Fi 7 AP and neighbours",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   0.07,
+   0.08,
+   0.08
+  ],
+  "lane": [
+   0.07,
+   0.08,
+   0.08
+  ],
+  "fresh_p99": 0.08,
+  "mbps": 967,
+  "ppdu_p90": 5.48,
+  "sp_violations": 0,
+  "npca_jumps": 0
+ },
+ "O": {
+  "name": "Neighbours on another network, no NPCA",
+  "who": "Killer",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   2.52,
+   11.77,
+   19.52
+  ],
+  "lane": [
+   0.08,
+   0.21,
+   0.34
+  ],
+  "fresh_p99": 0.57,
+  "mbps": 1150,
+  "ppdu_p90": 5.48,
+  "sp_violations": 0,
+  "npca_jumps": 0
+ },
+ "N": {
+  "name": "Neighbours on another network + NPCA",
+  "who": "Killer + Wi-Fi 8 AP",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   0.08,
+   5.29,
+   9.02
+  ],
+  "lane": [
+   0.07,
+   0.08,
+   0.21
+  ],
+  "fresh_p99": 0.55,
+  "mbps": 1168,
+  "ppdu_p90": 5.48,
+  "sp_violations": 0,
+  "npca_jumps": 9958
+ },
+ "OP": {
+  "name": "Neighbours on another network + preemption 0.5 ms",
+  "who": "Killer + Wi-Fi 8 AP and neighbours",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   0.32,
+   0.85,
+   0.96
+  ],
+  "lane": [
+   0.08,
+   0.08,
+   0.08
+  ],
+  "fresh_p99": 0.56,
+  "mbps": 830,
+  "ppdu_p90": 0.632,
+  "sp_violations": 0,
+  "npca_jumps": 0
+ },
+ "NP": {
+  "name": "Neighbours on another network + NPCA + preemption 0.5 ms",
+  "who": "Killer + Wi-Fi 8 AP and neighbours",
+  "seeds": 3,
+  "ticks": 3804,
+  "lost": 0,
+  "hop": [
+   0.08,
+   0.74,
+   0.89
+  ],
+  "lane": [
+   0.07,
+   0.08,
+   0.08
+  ],
+  "fresh_p99": 0.54,
+  "mbps": 814,
+  "ppdu_p90": 0.632,
+  "sp_violations": 0,
+  "npca_jumps": 57213
+ }
+}

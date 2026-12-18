@@ -4,7 +4,7 @@ Status: **every item here is Proposed**, except where marked Francis. This repla
 
 ## 1. Basis
 
-Every family figure below uses the memory, NPUs and LP Island that the V1 family pages list; the per-family V1 table is in [IDLE-LEDGER.md](IDLE-LEDGER.md) round 3l. SKU-page figures the family pages do not give (ZAM capacities, Kache latency) stay as working figures. ZAM bandwidth follows ZAM edition 2 (PR 728, V1 suffix ratios). Francis decisions used: Kache sizes, ZAM M1, Druid cut when there is no 3D.
+Every family figure below uses the memory, NPUs and LP Island that the V1 family pages list; the per-family V1 table is in [IDLE-LEDGER.md](IDLE-LEDGER.md) round 3l. SKU-page ZAM capacities, which the family pages do not give, stay as working figures. ZAM bandwidth is one figure per family (ZAM report ed. 2, PR 790): Core 500 5–6 TB/s (hub, power-capped); stack peaks U3/U5 10.5, U7 21, U9 31.5, X7 31.5, X9 42 TB/s. Kache latency is the tile page's ~8 ns. Francis decisions used: Kache sizes, ZAM M1, Druid cut when there is no 3D.
 
 ## 2. What the audit changed
 
@@ -13,9 +13,9 @@ Every family figure below uses the memory, NPUs and LP Island that the V1 family
 3. **ZAM only where V1 has it.** ZAM sets the memory line on Core 500, Core Ultra and Xeon only.
 4. **Atom ZAM "conflict" withdrawn.** The 8–16 GB read earlier as ZAM was the LPDDR6X capacity. No ZAM on any Atom.
 5. **Family pages settle the old conflicts:** LPNPU 88 TOPS on every family that has one; HNPU up to 256 on Core Ultra, 256 on Xeon, a low-power configuration on Core 500; Atom Ultra P7 7 cores (2 UHE + 5 LPE); Atom LPDDR6X 8–24 GB and Atom Ultra 12–28 GB. These are V1 facts now, not defaults.
-6. **Core i500 has no LP Island**, so its always-on work needs a home: working default, the GNA tile hosts the sensor hub and SONAR check behind the Killer DSP pre-filter (DEFAULTS row 17). The family page disables both NPUs and lists no GNA, so this stays proposed.
+6. **Core i500 has no LP Island**, so its always-on work needs a home: i500 has no NPU and no GNA either (V1 family pages). Working default (proposed, DEFAULTS rows 11 and 17): an always-on microcontroller on the IO tile hosts the sensor hub, and SONAR runs DSP-only on the Killer S1 pre-filter; a confirmed event wakes a Compute Tile core through the HWTD root director.
 
-## 3. Idle, every family, DRAM booked (IDLE-LEDGER rounds 3k–3l)
+## 3. Idle, every family, DRAM booked (IDLE-LEDGER rounds 3k–3m)
 
 Display at 0 Hz, every V1 always-on feature kept, Druid off.
 
@@ -47,7 +47,7 @@ Whole laptop 0.52–0.80 W; panel 54–75% of it. Browse on 16"/70 Wh: 178 / 111
 
 ## 5. For Francis (morning list)
 
-- The open working defaults in [DEFAULTS.md](DEFAULTS.md): rows 2, 5, 6, 8–15 and 17 (i500 always-on home). Rows 1, 3, 4, 18 and 19 are now V1 facts from the family pages.
+- The open working defaults in [DEFAULTS.md](DEFAULTS.md): rows 2, 5, 6, 8–15 and 17 (i500 always-on home, now an IO-tile microcontroller). Rows 1, 3, 4, 18 and 19 are now V1 facts from the family pages.
 - Atom 500 BionzXR: the family page lists it, the hub card says none. Following the family page, the working default is a compact BionzXR present; the BionzXR tile thread sizes it.
 - MFX M2 (V1 8K120 peak 1.0 → 0.48 W): not taken.
 

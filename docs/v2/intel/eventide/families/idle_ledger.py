@@ -210,3 +210,16 @@ LFL_3L[n] = [(c40, DDR_40*I500_GB, c40 + DDR_40*I500_GB, "DDR6 board"), (c85, DD
 print("Round 3l like-for-like deep idle (mW): chip w/o memory + memory = total, 40 C | 85 C")
 for n, ((a, b, c, w), (d, e, g, _)) in LFL_3L.items():
     print(f"   {n:26s} 40C {a:5.1f} + {b:6.1f} = {c:6.1f} | 85C {d:5.1f} + {e:7.1f} = {g:7.1f}  [{w}]")
+
+# Round 3m: Core i500 carries NO GNA (V1 family pages, confirmed by the GNA thread, Dec 18). The 0.1 mW GNA line is
+# removed from i500. New always-on home (DEFAULTS row 17, proposed): an always-on microcontroller on the IO tile hosts
+# the sensor hub (sensors already land on the IO tile over I3C / SPI, IO notes option B); the SONAR check runs DSP-only
+# on the Killer S1 pre-filter (already inside its 0.5-1.5 mW chip-1 figure); a confirmed event wakes a Compute Tile core
+# through the HWTD root director. IO-tile MCU in retention with a slow sensor poll: 0.05 mW (A, small-MCU class).
+IO_MCU = 0.05
+i5 = fam["Core i500 (I9)"]
+def deep_i500(T, killer_mW=1.5):
+    d = deep(i5, T, killer_mW=killer_mW); d["GNA"] = 0.0; d["IOMCU"] = IO_MCU; return d
+c40, c85 = sum(deep_i500(40).values()), sum(deep_i500(85).values())
+print(f"\nRound 3m: Core i500 without GNA, IO-tile MCU sensor hub: chip w/o memory {c40:.2f} / {c85:.2f} mW (40 / 85 C); "
+      f"with 32 GB DDR6 {c40 + DDR_40*I500_GB:.0f} mW / {(c85 + DDR_85*I500_GB)/1000:.2f} W")

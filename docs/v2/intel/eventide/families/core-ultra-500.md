@@ -50,4 +50,4 @@ Full table: [ROUND-2-ROLLUP.md](ROUND-2-ROLLUP.md).
 - AI: HNPU up to 256 TOPS INT2 (about 512 with 2:4 sparsity) at 6–8 W. 8B model decode about 665–745 tok/s (W4A8 with speculation), stretch about 2,000 tok/s (NPU-V2-SUMMARY). LPNPU 88 TOPS (V1).
 - Media: BionzXR 2 / 3 / 4 / 4 cores. Sustained AV2 8K60 about 4.5 W. VRV2 2 ms or less. IPU 64–160 MP.
 - Audio: two SoRT dies, 1.04 M ray paths per block, 758 mW combined peak.
-- Memory: "Z-Angle Memory + optional DDR6 expansion" (V1 family page). Capacity 64–512 GB is a SKU-page figure kept as a working figure (`A`). Kache latency 9 ns (V1).
+- Memory: "Z-Angle Memory + optional DDR6 expansion" (V1 family page). Capacity 64–512 GB is a SKU-page figure kept as a working figure (`A`). Stack peaks U3/U5 10.5, U7 21, U9 31.5 TB/s (ZAM report ed. 2, PR 790). Kache latency ~8 ns (Kache tile page; the SKU pages' 9 ns is dropped).

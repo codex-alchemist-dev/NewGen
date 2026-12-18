@@ -1,5 +1,7 @@
 # Eventide L0 cache, round 4 (speed)
 
+> **Status, Dec 18 2026:** Francis rejected all V2 proposals for now. Only items marked as his decisions stand; every other proposal and every coordinator ruling in this file is **REJECTED**. See [V1-AUDIT.md](V1-AUDIT.md).
+
 Target (Francis): L0 hit latency 0.2 ns at 5 GHz, which is one cycle at 5 GHz. UHP and DP. UHE is exempt unless Francis says otherwise.
 
 Round 4 proposals for L0 speed, from the coordinator's list S1 to S9. Each item: what it does, benefit, cost, precedent, V1 and kept-V2 check, and locked-node flags. Items that help UHE without a power cost are marked. Proposals for the coordinator to card. Product voice.

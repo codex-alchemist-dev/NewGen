@@ -7,7 +7,7 @@ Every Arc E- figure is my estimate (unchecked). Names: E1070 = 176-core cut, E10
 ## Method
 - **FP32 TFLOPS** = Xe5 cores × 512 lanes × 2 × clock.
 - **Raster vs RTX 5090** = (our lanes × clock) / (21,760 × 2.41 GHz) × 2.28 (V1 architecture factor), the same method as headlines.md. The X9 row uses the headlines.md compute-bound figure (~45x; ~30x typical when memory-bound).
-- **RT vs RTX 5090** = 10.45x per E1080 tile at 2.5 GHz (headlines.md: V1 6.7x × BVH8/OBB 1.3 × treelet 1.2), scaled by cores × clock.
+- **RT vs RTX 5090 (effective)** = 10.45x per E1080 tile at 2.5 GHz (headlines.md: V1 6.7x × BVH8/OBB 1.3 × treelet 1.2), scaled by cores × clock.
 - **FP4 dense** = cores × 131.5 TOPS/GHz (123.3 XMX5 + 8.19 packed XeAVX) × clock. E1080 tiles use the 2.65 GHz AI-mode clock; other rows use their base.
 - **GPU power** (sku-pass.md V/f model: 04A α-power law, E1080 anchor 1.53 W/core at 2.5 GHz, P ∝ f·V²):
   - Docked rows: modelled power at the docked base.
@@ -21,6 +21,7 @@ Every Arc E- figure is my estimate (unchecked). Names: E1070 = 176-core cut, E10
     - M5 Pro and M5 are scaled from M5 Max by FP32 (8.3 and 4.15 vs 16.6 TFLOPS).
     - M5 Ultra = 2 × M5 Max (two Max dies; my assumption).
   - Adreno X2-90 = 1.05 × M5 GPU (Notebookcheck: the 1,850 MHz part is "slightly faster" than the M5 GPU).
+- **Qualcomm (V1 rule, coordinator Dec 18):** the Adreno X2-90 is compared "on efficiency/TOPS only". Its cells show PPW only; no raw performance ratio is given.
 - **Perf ratio** = our raster index ÷ theirs.
 - **PPW ratio** = perf ratio × (their power ÷ our power). Shown only where the competitor has a published or measured power figure; otherwise "—".
 - **Competitor power figures:**
@@ -33,34 +34,34 @@ Every Arc E- figure is my estimate (unchecked). Names: E1070 = 176-core cut, E10
 - **Pairing:** each docked row is matched to the closest desktop part from each vendor (Apple: Mac Studio-class chips; Qualcomm has only the X2-90). Each laptop row is matched to the closest laptop part.
 
 ## Docked (Unleashed / dock base)
-| SKU | GHz | FP32 TFLOPS | Raster vs 5090 | RT vs 5090 | FP4 dense PF | GPU power | vs competitors: perf / PPW |
+| SKU | GHz | FP32 TFLOPS | Raster vs 5090 | RT vs 5090 (effective; raw ≈ 0.63×) | FP4 dense PF | GPU power | vs competitors: perf / PPW |
 |---|---|---|---|---|---|---|---|
-| E1080 x4 (X9, docked) | 2.50 | 2,253 | ~45x (~30x memory-bound) | 41.80x | 306.6 | 1,346 W | RTX 5090: 45.0x / 19x · RX 9070 XT: 107.5x / 24x · M5 Ultra: 109.2x / — · X2-90: 832.2x / 15x |
-| E1080 x1 (U9 HX, docked) | 2.50 | 563 | 12.24x | 10.45x | 76.7 | 337 W | RTX 5090: 12.2x / 21x · RX 9070 XT: 29.3x / 26x · M5 Ultra: 29.7x / — · X2-90: 226.4x / 17x |
-| E1070, 176 cores (docked) | 2.70 | 487 | 10.58x | 9.03x | 62.5 | 349 W | RTX 5090: 10.6x / 17x · RX 9070 XT: 25.3x / 22x · M5 Ultra: 25.7x / — · X2-90: 195.6x / 14x |
-| E1060, 150 cores (docked) | 2.80 | 430 | 9.35x | 7.98x | 55.2 | 338 W | RTX 5090: 9.3x / 16x · RX 9070 XT: 22.3x / 20x · M5 Ultra: 22.7x / — · X2-90: 172.9x / 13x |
-| E770 (docked) | 3.30 | 162 | 3.53x | 3.01x | 20.8 | 202 W | RTX 5090: 3.5x / 10x · RX 9070 XT: 8.4x / 13x · M5 Ultra: 8.6x / — · X2-90: 65.2x / 8x |
-| E750 (docked) | 3.20 | 72 | 1.57x | 1.34x | 9.3 | 82 W | RTX 5080: 2.9x / 13x · RX 9070 XT: 3.7x / 14x · M5 Ultra: 3.8x / — · X2-90: 29.0x / 9x |
-| E580 (docked) | 3.10 | 57 | 1.24x | 1.06x | 7.3 | 59 W | RTX 5080: 2.3x / 14x · RX 9070 XT: 3.0x / 15x · M5 Ultra: 3.0x / — · X2-90: 23.0x / 10x |
-| E560 (docked) | 3.00 | 37 | 0.80x | 0.68x | 4.7 | 35 W | RTX 5070 Ti: 1.9x / 16x · RX 9070 XT: 1.9x / 17x · M5 Max: 3.9x / 8x · X2-90: 14.8x / 11x |
-| E390 (docked) | 2.90 | 30 | 0.65x | 0.55x | 3.8 | 26 W | RTX 5070: 2.2x / 21x · RX 9060 XT: 2.9x / 18x · M5 Max: 3.1x / 9x · X2-90: 11.9x / 11x |
-| E380 (docked) | 2.80 | 23 | 0.50x | 0.43x | 2.9 | 18 W | RTX 5060 Ti: 2.2x / 22x · RX 9060 XT: 2.3x / 20x · M5 Max: 2.4x / 10x · X2-90: 9.2x / 13x |
-| E310 (docked) | 2.70 | 17 | 0.36x | 0.31x | 2.1 | 12 W | RTX 5060: 2.0x / 24x · RX 9060 XT: 1.6x / 22x · M5 Pro: 3.6x / 11x · X2-90: 6.7x / 14x |
+| E1080 x4 (X9, docked) | 2.50 | 2,253 | ~45x (~30x memory-bound) | 41.80x | 306.6 | 1,346 W | RTX 5090: 45.0x / 19x · RX 9070 XT: 107.5x / 24x · M5 Ultra: 109.2x / — · X2-90: efficiency only / 15x |
+| E1080 x1 (U9 HX, docked) | 2.50 | 563 | 12.24x | 10.45x | 76.7 | 337 W | RTX 5090: 12.2x / 21x · RX 9070 XT: 29.3x / 26x · M5 Ultra: 29.7x / — · X2-90: efficiency only / 17x |
+| E1070, 176 cores (docked) | 2.70 | 487 | 10.58x | 9.03x | 62.5 | 349 W | RTX 5090: 10.6x / 17x · RX 9070 XT: 25.3x / 22x · M5 Ultra: 25.7x / — · X2-90: efficiency only / 14x |
+| E1060, 150 cores (docked) | 2.80 | 430 | 9.35x | 7.98x | 55.2 | 338 W | RTX 5090: 9.3x / 16x · RX 9070 XT: 22.3x / 20x · M5 Ultra: 22.7x / — · X2-90: efficiency only / 13x |
+| E770 (docked) | 3.30 | 162 | 3.53x | 3.01x | 20.8 | 202 W | RTX 5090: 3.5x / 10x · RX 9070 XT: 8.4x / 13x · M5 Ultra: 8.6x / — · X2-90: efficiency only / 8x |
+| E750 (docked) | 3.20 | 72 | 1.57x | 1.34x | 9.3 | 82 W | RTX 5080: 2.9x / 13x · RX 9070 XT: 3.7x / 14x · M5 Ultra: 3.8x / — · X2-90: efficiency only / 9x |
+| E580 (docked) | 3.10 | 57 | 1.24x | 1.06x | 7.3 | 59 W | RTX 5080: 2.3x / 14x · RX 9070 XT: 3.0x / 15x · M5 Ultra: 3.0x / — · X2-90: efficiency only / 10x |
+| E560 (docked) | 3.00 | 37 | 0.80x | 0.68x | 4.7 | 35 W | RTX 5070 Ti: 1.9x / 16x · RX 9070 XT: 1.9x / 17x · M5 Max: 3.9x / 8x · X2-90: efficiency only / 11x |
+| E390 (docked) | 2.90 | 30 | 0.65x | 0.55x | 3.8 | 26 W | RTX 5070: 2.2x / 21x · RX 9060 XT: 2.9x / 18x · M5 Max: 3.1x / 9x · X2-90: efficiency only / 11x |
+| E380 (docked) | 2.80 | 23 | 0.50x | 0.43x | 2.9 | 18 W | RTX 5060 Ti: 2.2x / 22x · RX 9060 XT: 2.3x / 20x · M5 Max: 2.4x / 10x · X2-90: efficiency only / 13x |
+| E310 (docked) | 2.70 | 17 | 0.36x | 0.31x | 2.1 | 12 W | RTX 5060: 2.0x / 24x · RX 9060 XT: 1.6x / 22x · M5 Pro: 3.6x / 11x · X2-90: efficiency only / 14x |
 
 ## Laptop envelope
-| SKU | GHz | FP32 TFLOPS | Raster vs 5090 | RT vs 5090 | FP4 dense PF | GPU power | vs competitors: perf / PPW |
+| SKU | GHz | FP32 TFLOPS | Raster vs 5090 | RT vs 5090 (effective; raw ≈ 0.63×) | FP4 dense PF | GPU power | vs competitors: perf / PPW |
 |---|---|---|---|---|---|---|---|
-| E1080 x4 (X9, undocked, 100 W GPU assumed) | 0.82 | 739 | 16.06x | 13.71x | 94.9 | 100 W | RTX 5090 Laptop: 37.2x / 56x · Radeon 8060S: 106.8x / 85x · M5 Max: 78.0x / 56x · X2-90: 297.0x / 74x |
-| E1080 x1 (U9 HX laptop) | 0.80 | 180 | 3.92x | 3.34x | 23.1 | 25 W | RTX 5090 Laptop: 9.1x / 54x · Radeon 8060S: 26.1x / 83x · M5 Max: 19.0x / 55x · X2-90: 72.5x / 72x |
-| E1070, 176 cores (laptop) | 0.90 | 162 | 3.53x | 3.01x | 20.8 | 25 W | RTX 5090 Laptop: 8.2x / 49x · Radeon 8060S: 23.4x / 75x · M5 Max: 17.1x / 49x · X2-90: 65.2x / 65x |
-| E1060, 150 cores (laptop) | 1.00 | 154 | 3.34x | 2.85x | 19.7 | 25 W | RTX 5090 Laptop: 7.7x / 46x · Radeon 8060S: 22.2x / 71x · M5 Max: 16.2x / 47x · X2-90: 61.7x / 62x |
-| E770 (laptop) | 1.95 | 96 | 2.08x | 1.78x | 12.3 | 35 W | RTX 5090 Laptop: 4.8x / 21x · Radeon 8060S: 13.9x / 32x · M5 Max: 10.1x / 21x · X2-90: 38.5x / 28x |
-| E750 (laptop) | 2.50 | 56 | 1.22x | 1.04x | 7.2 | 35 W | RTX 5080 Laptop: 3.7x / 16x · Radeon 8060S: 8.1x / 19x · M5 Max: 5.9x / 12x · X2-90: 22.6x / 16x |
-| E580 (laptop) | 2.70 | 50 | 1.08x | 0.92x | 6.4 | 35 W | RTX 5080 Laptop: 3.2x / 14x · Radeon 8060S: 7.2x / 16x · M5 Max: 5.3x / 11x · X2-90: 20.0x / 14x |
-| E560 (laptop) | 3.00 | 37 | 0.80x | 0.68x | 4.7 | 35 W | RTX 5070 Ti Laptop: 3.2x / 11x · Radeon 8060S: 5.3x / 12x · M5 Max: 3.9x / 8x · X2-90: 14.8x / 11x |
-| E390 (laptop) | 2.90 | 30 | 0.65x | 0.55x | 3.8 | 26 W | RTX 5070 Laptop: 3.1x / 12x · Radeon 8060S: 4.3x / 13x · M5 Pro: 6.4x / 10x · X2-90: 11.9x / 12x |
-| E380 (laptop) | 2.80 | 23 | 0.50x | 0.43x | 2.9 | 18 W | RTX 5060 Laptop: 3.2x / 18x · Radeon 8060S: 3.3x / 15x · M5 Pro: 5.0x / 10x · X2-90: 9.2x / 13x |
-| E310 (laptop) | 2.70 | 17 | 0.36x | 0.31x | 2.1 | 12 W | RTX 5050 Laptop: 2.8x / 23x · Radeon 8060S: 2.4x / 16x · M5: 7.0x / — · X2-90: 6.7x / 14x |
+| E1080 x4 (X9, undocked, 100 W GPU assumed) | 0.82 | 739 | 16.06x | 13.71x | 94.9 | 100 W | RTX 5090 Laptop: 37.2x / 56x · Radeon 8060S: 106.8x / 85x · M5 Max: 78.0x / 56x · X2-90: efficiency only / 74x |
+| E1080 x1 (U9 HX laptop) | 0.80 | 180 | 3.92x | 3.34x | 23.1 | 25 W | RTX 5090 Laptop: 9.1x / 54x · Radeon 8060S: 26.1x / 83x · M5 Max: 19.0x / 55x · X2-90: efficiency only / 72x |
+| E1070, 176 cores (laptop) | 0.90 | 162 | 3.53x | 3.01x | 20.8 | 25 W | RTX 5090 Laptop: 8.2x / 49x · Radeon 8060S: 23.4x / 75x · M5 Max: 17.1x / 49x · X2-90: efficiency only / 65x |
+| E1060, 150 cores (laptop) | 1.00 | 154 | 3.34x | 2.85x | 19.7 | 25 W | RTX 5090 Laptop: 7.7x / 46x · Radeon 8060S: 22.2x / 71x · M5 Max: 16.2x / 47x · X2-90: efficiency only / 62x |
+| E770 (laptop) | 1.95 | 96 | 2.08x | 1.78x | 12.3 | 35 W | RTX 5090 Laptop: 4.8x / 21x · Radeon 8060S: 13.9x / 32x · M5 Max: 10.1x / 21x · X2-90: efficiency only / 28x |
+| E750 (laptop) | 2.50 | 56 | 1.22x | 1.04x | 7.2 | 35 W | RTX 5080 Laptop: 3.7x / 16x · Radeon 8060S: 8.1x / 19x · M5 Max: 5.9x / 12x · X2-90: efficiency only / 16x |
+| E580 (laptop) | 2.70 | 50 | 1.08x | 0.92x | 6.4 | 35 W | RTX 5080 Laptop: 3.2x / 14x · Radeon 8060S: 7.2x / 16x · M5 Max: 5.3x / 11x · X2-90: efficiency only / 14x |
+| E560 (laptop) | 3.00 | 37 | 0.80x | 0.68x | 4.7 | 35 W | RTX 5070 Ti Laptop: 3.2x / 11x · Radeon 8060S: 5.3x / 12x · M5 Max: 3.9x / 8x · X2-90: efficiency only / 11x |
+| E390 (laptop) | 2.90 | 30 | 0.65x | 0.55x | 3.8 | 26 W | RTX 5070 Laptop: 3.1x / 12x · Radeon 8060S: 4.3x / 13x · M5 Pro: 6.4x / 10x · X2-90: efficiency only / 12x |
+| E380 (laptop) | 2.80 | 23 | 0.50x | 0.43x | 2.9 | 18 W | RTX 5060 Laptop: 3.2x / 18x · Radeon 8060S: 3.3x / 15x · M5 Pro: 5.0x / 10x · X2-90: efficiency only / 13x |
+| E310 (laptop) | 2.70 | 17 | 0.36x | 0.31x | 2.1 | 12 W | RTX 5050 Laptop: 2.8x / 23x · Radeon 8060S: 2.4x / 16x · M5: 7.0x / — · X2-90: efficiency only / 14x |
 
 ## AI (FP4 dense), where the competitor publishes a figure
 - NVIDIA "AI TOPS" are sparse FP4, so I halved them.

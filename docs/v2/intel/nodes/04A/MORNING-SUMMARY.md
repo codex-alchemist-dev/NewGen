@@ -15,7 +15,7 @@ The node has been locked since Dec 16, 20:48 PH. Nothing below changes a locked 
 - **Reliability:** 30-year design point at ≤0.1% failures (1.2 FIT for 04A). This rests on idle self-healing, ageing monitors and soft-error handling (ECC, scrub, upset counters, DICE latches at choke points only). There are no spare islands. (RELIABILITY.md)
 - **Security:** zero-cost items only: fault detection at 0.25 V, and a side-channel benefit from the regulators. (SECURITY.md)
 
-## 2. Proposed, waiting for Francis (all in ELECTRICAL.md)
+## 2. REJECTED by Francis, Dec 18 (kept for the record in ELECTRICAL.md and SECURITY.md)
 
 1. **V/f transitions:** voltage leads frequency on the way up and frequency drops first on the way down. Slope is about 10 MHz/mV. Droop detectors with clock stretch.
 2. **Unplanned droop ≤5 mV:** 2 µF per core, met by a deep-trench pool of 1.5–4 µF per core, plus on-package capacitors and predictive stretch.

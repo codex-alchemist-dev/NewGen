@@ -1,6 +1,6 @@
 # Intel 04A: technology roster
 
-The 04A node is built from thirty named technologies. Each entry gives what it does, the physical idea behind it, and, where one exists, the work it is based on.
+The 04A node is built from fifty named technologies. Each entry gives what it does, the physical idea behind it, and, where one exists, the work it is based on.
 
 ## Transistors and devices
 

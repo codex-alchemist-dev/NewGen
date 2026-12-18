@@ -126,7 +126,7 @@
 
 ## 2. V1 technology inventory: what V2 must carry
 
-V2 documents must carry every V1 technology unless V2 explicitly replaces it. Status below is for the (rejected) V2 work. "Missing" means the V2 docs did not write it in.
+V2 documents must carry every V1 technology unless V2 explicitly replaces it. Status below is for the (rejected) V2 work. **All of these are now restored to V1 in V1-BASELINE.md** (coordinator, Dec 18), except where V1 clashes with a Francis pick (V1-BASELINE.md §2). "Missing" means the V2 docs did not write it in.
 
 | V1 technology (ref) | Status in the V2 docs | What replaced it, if anything |
 |---|---|---|

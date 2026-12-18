@@ -1,6 +1,6 @@
 # Druid V2 (Xe4E · Intel 06E) — design notes
 
-> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md. **Current baseline: V1-BASELINE.md** (V1 restored wherever V2 was only a proposal; clashes with Francis's own picks listed there for him).
 
 
 Working notes from the "Design Druid V2" thread (started Dec 17 2026). Document only: technologies, research, decisions, sources. No page plans.

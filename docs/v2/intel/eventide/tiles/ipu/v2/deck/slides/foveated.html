@@ -1,0 +1,20 @@
+<section id="foveated" class="light foot">
+<p class="eyebrow">IP-16 · Gaze-foveated, motion-adaptive ISP · new, borrowed from CRT-VR</p>
+<h2>XR spends its pixels where the eye looks</h2>
+<div class="row" style="align-items:center;gap:72px;">
+<div class="rise" style="width:520px;height:400px;border-radius:50%;background:#DCE3EC;display:flex;align-items:center;justify-content:center;flex:none;">
+<div style="width:300px;height:230px;border-radius:50%;background:#8FB8E0;display:flex;align-items:center;justify-content:center;">
+<div style="width:110px;height:84px;border-radius:50%;background:#0B6FC0;"></div></div></div>
+<div class="col" style="flex:1;gap:24px;min-width:0;">
+<p><b style="color:#0B6FC0;">Stage 1, 5% of the frame:</b> full ISP at the gaze point.</p>
+<p><b style="color:#4D84B8;">Stage 2, 25%:</b> alternate rows.</p>
+<p><b style="color:#5D6B80;">Stage 3, 70%:</b> 2×2.</p>
+<div class="bars">
+<div class="bar"><p class="name">XR ISP, full frame</p><div class="track"><div class="fill dim grow" style="width:500px"></div><p class="val">389 mW</p></div></div>
+<div class="bar"><p class="name">Foveated</p><div class="track"><div class="fill alt grow" style="width:175px"></div><p class="val">136 mW, −65%</p></div></div>
+</div>
+</div>
+</div>
+<p class="why">Fast head turns drop the whole frame to stage 3 (CRT-VR’s Motion-Adaptive Foveated Rendering), with Event Fusion as the trigger: 240 Hz passthrough on the same ISP power.</p>
+<p class="source">2 × 9 MP × 120 Hz = 2.16 Gpx/s at 180 pJ/px. Zone split is an estimate. Gaze comes from the headset, as the CRT-VR panel already takes it.</p>
+</section>

@@ -2,6 +2,8 @@
 
 Status: **PROPOSED throughout.** Nothing here is decided. This is the per-tile V2 for the IPU alone. The combined BionzXR/IPU/MFX pitch was rejected by Francis (Dec 18). Its IPU work is the starting point and is carried over in full (§4). The new V2 technologies are in §5. Questions that are not node decisions take a default marked "default (proposed)". Francis's list is in §8, and it never blocks work.
 
+Report deck: https://claude.ai/artifact/TwWXLzLQUNzVEHEaoyHUoj (source in `deck/`).
+
 Every new figure is printed by `ipu_v2_calc.py` (output: `calc-output.txt`). Basis tags: `[S]` sourced, `[D]` derived from sourced figures, `[A]` estimate made here.
 
 ## 1. V1 framing (verbatim)

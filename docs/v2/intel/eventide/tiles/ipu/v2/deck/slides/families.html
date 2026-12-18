@@ -1,0 +1,14 @@
+<section id="families" class="light foot">
+<p class="eyebrow">Family fit, checked against the V1 SKU pages</p>
+<h2>No ZAM on Atom or Core i500</h2>
+<table class="rise">
+<tr><th>Family</th><th>IPU (example SKU)</th><th>Main memory (V1)</th><th>Scene AI</th><th>Encoder after the IPU</th></tr>
+<tr><td>Core i500</td><td>Yes (I3-534HX: 32 MP)</td><td>DDR6 / LPDDR6X off-package + 1 GB Kache Kore, no ZAM</td><td>None: “No NPU (AI disabled)”</td><td>MFX (“No BionzXR”)</td></tr>
+<tr><td>Core Ultra 500</td><td>Yes (U7-575HX: 128 MP)</td><td>ZAM + Kache Kore</td><td>LPNPU</td><td>BionzXR</td></tr>
+<tr><td>Core Xeon 500</td><td>Yes (X9-597HX: 201 MP)</td><td>ZAM + Kache Kore</td><td>LPNPU</td><td>BionzXR</td></tr>
+<tr><td>Atom 500</td><td>Yes</td><td>LPDDR6X, “no ZAM, no Kache Kore on this line”</td><td>LPNPU</td><td>MFX</td></tr>
+<tr><td>Atom Ultra 500</td><td>Yes</td><td>LPDDR6X, no ZAM, no Kache Kore</td><td>LPNPU</td><td>“Single BionzXR core (tiny)” + MFX</td></tr>
+</table>
+<p class="why">Why it matters: AI models live in each family’s own main memory, and “one encoder” means BionzXR where it exists, MFX where it doesn’t.</p>
+<p class="source">Source: V1 hub family cards and SKU pages (A3-535UL, P5-554DX, I3-534HX, U7-575HX, X9-597HX)</p>
+</section>

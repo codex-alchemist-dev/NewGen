@@ -1,0 +1,5 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-18T04:37:11Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"IPU 8.2 V2 report","cover":"cover",
+"order":["cover","framing","point","families","lanes","memory","ingest","latency","events","superres","puretone","foveated","hdr","power","decisions","francis","sources"],
+"sections":{"s1":{"description":"What the IPU is in V1, and what V2 keeps","start":"cover"},"s2":{"description":"Carried-over fixes that make the tile fit and run","start":"lanes"},"s3":{"description":"New V2 technologies","start":"events"},"s4":{"description":"Power, decisions and Francis's list","start":"power"}},
+"faces":{"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"},"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"}},
+"designSystems":[]}

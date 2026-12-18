@@ -63,6 +63,17 @@ Sources: `Intel/Eventide/Technology/Sonoral/index.html`, `Technology/AcoustX/ind
 | Tile catalog | "the Sonoral™ runtime" that programs SoRT |
 | Francis, Dec 18 | "the open sourced model" (software). SoRT is the hardware |
 
-**How this work reads it:** Sonoral is software, as the glossary, the tile catalog and Francis say. The silicon is SoRT. The technical docs here follow that. How the Sonoral page's identity and headline lines are reworded is Francis's to lead; this thread makes no wording proposal.
+**Both sides, quoted, for Francis to decide (no recommendation):**
+- V1 Sonoral page: "Sonoral is Intel's implementation of AcoustX — the silicon, firmware and driver stack behind hardware acoustic ray tracing on Eventide. … AcoustX is the open specification, Sonoral is the vendor implementation."
+- V1 AcoustX page: "The open, royalty-free API for hardware acoustic ray tracing." · "Open Industry Specification · v1.2" · "AcoustX Working Group · Specification v1.2"
+- Francis, Dec 18: "Sonoral and AcoustX can be a combined thread, but that's because they're just the open sourced model and intel-prioprietary (but open sourced) drivers for sound rt"
 
-**AcoustX ownership (proposed):** Francis calls AcoustX "intel-proprietary (but open sourced)". V1 calls it "open, royalty-free" with a "Working Group". Both hold together: Intel owns the name, the spec and the reference driver; the source is published; and it stays royalty-free for titles and for other vendors, so "it will not be the last" still holds. Intel chairs the working group. See open-items.md Q1.
+## Lineage (V1)
+
+- Klangkerne, the tile Sonoral runs on, is "Intel × Bang & Olufsen": "Co-engineered between Intel's silicon teams and Bang & Olufsen's acoustic engineering groups in Copenhagen."
+- B&O Beosonic 2D Sound Space (Warm, Energetic, Bright, Relaxed), B&O's Spatial Audio Engine (crosstalk correction) and B&O acoustic tuning; "The Ford × Bang & Olufsen × Intel Triangle".
+- Driver stack: "Intel × B&O Sound API (native OS)" (hub) and Sonica, "Intel and Bang & Olufsen's hardware-direct audio runtime", which hosts AcoustX natively on Alloy OS.
+- Signed transducer profiles from first-party devices: "Sony, Bang & Olufsen, OPPO, Asus".
+- Framing lineage: "DXR is the spec; RTX is the machine." compat.h follows "the Steam-Audio-era model".
+
+Full verbatim audit: [V1-AUDIT.md](V1-AUDIT.md).

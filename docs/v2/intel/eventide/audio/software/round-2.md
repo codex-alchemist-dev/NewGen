@@ -5,7 +5,7 @@
 
 **Status: Proposed. Francis decides.** No hardware figures appear here. Where a per-tier quantity matters, it comes from SoRT (`../sort/V2-REPORT.md` rev 3).
 
-## 1. Personal HRTF from ear photos (H10, X38), plus Turn-to-Look refinement (new X39)
+## 1. Personal HRTF from ear photos (V1 feature: "Photogrammetry personalization … first-party tier"), plus Turn-to-Look refinement (X39)
 
 **What published studies measure**
 

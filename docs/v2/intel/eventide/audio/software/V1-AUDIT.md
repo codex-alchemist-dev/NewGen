@@ -207,9 +207,11 @@ The four dedicated pages ([S], [A], [K], [H]) agree with each other: **AcoustX i
 
 ## C. Where the V2 work missed V1 or contradicted it
 
+**Fixed in the docs (Dec 18):** C4 (the ear-photo HRTF is now credited as V1's photogrammetry personalization, in the first-party tier), C8/C9 (the invented V1 values were replaced with V1 quotes in sonoral-model.md), C14 (B&O lineage added to README.md and v1-framing.md), C13 (Sonica wording). Bands: V1's 8 octave bands stand. Still open for Francis: C1 roles and C15 Atom.
+
 | # | V2 doc says | V1 says | Kind |
 |---|---|---|---|
-| C1 | Sonoral = "the open-source sound ray-tracing **model**"; AcoustX = "Intel's **driver and API**. Intel owns it" (README, open-items Q1 default "Intel owns the name, the spec and the badge … Intel chairs the working group") | [S] [A] [K] [H]: AcoustX is "the open specification", "Open Industry Specification · v1.2", "AcoustX Working Group", vendor-neutral ("so it will not be the last"). Sonoral is "Intel's implementation … the silicon, firmware and driver stack", "the vendor implementation", "DXR is the spec; RTX is the machine". | **Contradiction (roles inverted).** I followed Francis's chat description plus the glossary, and treated the four dedicated pages as the outlier. The family-wins rule points the other way. This needs Francis's call. |
+| C1 | Sonoral = "the open-source sound ray-tracing **model**"; AcoustX = "Intel's **driver and API**. Intel owns it" (README, open-items Q1 default "Intel owns the name, the spec and the badge … Intel chairs the working group") | [S] [A] [K] [H]: AcoustX is "the open specification", "Open Industry Specification · v1.2", "AcoustX Working Group", vendor-neutral ("so it will not be the last"). Sonoral is "Intel's implementation … the silicon, firmware and driver stack", "the vendor implementation", "DXR is the spec; RTX is the machine". | **Contradiction (roles inverted).** I followed Francis's chat description plus the glossary. This is Francis's call; both sides are quoted in E1, with no recommendation. |
 | C2 | v1-framing: "Docs follow the glossary + Francis" | The glossary [G], the tile catalog [T] and the SKU card [Q] are short or generated; [Q] even calls AcoustX "Intel's … platform brand, covering SoRT hardware and the Sonoral runtime". | **Wrong source ranking.** I chose the generated text over the dedicated pages. |
 | C3 | All hardware was stripped out of the Sonoral docs | [S] *is* the SoRT microarchitecture page: blocks, tiers, memory, benchmarks, debts. | **Missed V1 content.** Francis's new rule says V1 technologies must be written in. Part D now lists every one of them with an owner. |
 | C4 | H10 / X38 "Personal HRTF from ear photos" pitched as a new big idea | [S] debt 03 and [K]: "Photogrammetry personalization (a delta layer over the base set, first-party tier)" · "individualized HRTF slot in the first-party tier" | **Re-proposed V1 content.** heights.md quoted debt 03 but still counted it as new. |
@@ -246,7 +248,7 @@ A V1 technology remains in V2 unless V2 explicitly supersedes it. "Rejected" mea
 | compat.h, source-out shim [A] | Steam-Audio-era semantics | AcoustX | Stands (M18 transmission rejected) |
 | Feature matrix, 8 rows [A] | see B2 | AcoustX | Stands |
 | v1.2 calls [A] | see B2 | AcoustX | Stands (v1.3 additions X1–X39 rejected) |
-| `ACX_BANDS_OCTAVE_8` [A] | 8 octave bands | AcoustX | Stands for the API; the material table is 16 bands under Francis's 8 KB choice (C11 still open) |
+| `ACX_BANDS_OCTAVE_8` [A] | 8 octave bands | AcoustX | **Stands: V1's 8 octave bands hold for `.ablx`, the API and the IR** (coordinator, Dec 18) |
 | Migration cascade [A] | 01 recompile → 02 ship → 03 per feature → 04 full native | AcoustX | Stands |
 | API benchmark [A] | −94% compat; +9% native | AcoustX | Stands |
 | Zero watts by absence [A] [K] | no "AcoustX off"; 1.8 mW leakage | AcoustX / Klangkerne | Stands |
@@ -283,8 +285,11 @@ A V1 technology remains in V2 unless V2 explicitly supersedes it. "Rejected" mea
 | Intel × B&O Sound API, Alloy OS [H] [K] | native OS driver stack; WinAPI / DirectSound headers | Klangkerne | Stands |
 | B&O lineage [K] [H] | Copenhagen co-engineering; Beosonic; Ford × B&O × Intel triangle | Klangkerne | Stands |
 
-## E. Questions this audit raises for Francis (through the coordinator)
+## E. Open for Francis (through the coordinator)
 
-1. **C1:** V1's four dedicated pages say AcoustX is the open, vendor-neutral spec and Sonoral is Intel's implementation (silicon, firmware, driver). Francis's Dec 18 message says Sonoral is the open-source model and AcoustX is Intel's proprietary-but-open-sourced driver. Which one does V2 follow?
+1. **C1, roles (Francis's call, no recommendation).**
+   - V1 Sonoral page: "Sonoral is Intel's implementation of AcoustX — the silicon, firmware and driver stack behind hardware acoustic ray tracing on Eventide. … AcoustX is the open specification, Sonoral is the vendor implementation."
+   - V1 AcoustX page: "Open Industry Specification · v1.2" · "The open, royalty-free API for hardware acoustic ray tracing." · "AcoustX Working Group · Specification v1.2"
+   - Francis, Dec 18: "Sonoral and AcoustX can be a combined thread, but that's because they're just the open sourced model and intel-prioprietary (but open sourced) drivers for sound rt"
 2. **C15:** Does Atom carry SoRT and Klangkerne? Only the generated SKU pages say so (×2 clusters). The family pages and the Sonoral tier table do not.
-3. **C10 / C11:** The LUT is 16 bands, but `.ablx` V1 stores 8 × 8-bit α and the API names `ACX_BANDS_OCTAVE_8`. Should the file and the API move to 16 bands with the LUT, or keep 8 octave bands and widen inside the LUT?
+*(Resolved, coordinator Dec 18: V1's 8 octave bands stand in `.ablx`, the API and the IR.)*

@@ -54,6 +54,8 @@ SoRT's V1 purpose is unchanged: a dedicated sound-ray-tracing die on Intel 04A, 
 | R2 | Destruction as portal toggles | pre-cut breakable walls, τ 0 → 1 when broken, T8 debris volume; answers V1 Design Debt 02 | round-7 §4 |
 | R3 | Motion quantum | refit a mover only after it moves 1 cm; 3× fewer refits, no gain change | round-7 §4 |
 | R4 | Scoped dirty flag | IR Assembler flushes only taps from paths that hit a mover (2.5–29%), not the whole 8-block history | round-7 §4 |
+| T9 | Compressed treelet nodes (round 8) | 48 B 8-wide nodes, 6-bit child planes, reduced-precision box testers: worst of five 120× → 195×, Atom 32× → 60×, ≥139× in every measured case incl. 1,024 unclustered sources | round-8 §1–2, §7 |
+| D1/D2 | Carve boxes; openings | arbitrary destruction bridged in the same block until S9 rebuilds; no per-zone limit on openings; toggle-to-ear ≤5.7 ms | round-8 §6 |
 | — | Horizon Tail hardware (with Sonoral) | portal = reserved Material LUT entry + 64-bit zone mask; ~17 pJ per ended path | round-6 §2 |
 
 Parked as shifting the tile's point: S11 (wave solver), S12 (room capture; superseded by Klangkerne Room Fit), S13 (radio ray tracing).
@@ -64,7 +66,7 @@ Parked as shifting the tile's point: S11 (wave solver), S12 (room capture; super
 2. **T4: all-coarse proxy (changes V1's 250:1).** Measured +8% over config I on R4 in round 3 (102× vs 94×) and lift Atom further. Accuracy is within JND on the hall test, but early-reflection correlation drops to 0.92 (T3: 0.96–0.98).
 3. **Strict T3 (first-order segment on the fine proxy too):** better early pattern (correlation 0.978) for 13–16% of the gain. Proposed: default to config I's T3, with strict mode available to a title through listener.h.
 4. **Atom tier ×1 or ×2** (Q2).
-5. **Headline wording:** "~125× V1 per die" (worst of three scenes, T7) or "~121×" (worst of five, T7 + T8).
+5. **Headline wording:** with T9 (round 8), "~195× V1 per die, worst of five scenes; ~160× at any source count"; Atom ~60×. Without T9: "~121×".
 
 ## 4. V1 conflicts found (all in v1-conflicts.md, 18 items)
 

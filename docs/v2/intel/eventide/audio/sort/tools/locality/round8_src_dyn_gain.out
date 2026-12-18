@@ -1,0 +1,24 @@
+V1 91.1 nJ/path. Config I + T7 SAH + LOD skin, listener-out paths, source spheres r = 0.5 m.
+
+scene      sources |  base R4 base Atom | treelet R4 treelet Atom | src share R4 (base / treelet)
+rooms         none |     150x      116x |       260x         251x | +0% / +0%
+rooms          256 |     114x       93x |       183x         178x | +32% / +42%
+rooms         1024 |      90x       76x |       141x         138x | +66% / +85%
+museum        none |     151x      108x |       257x         232x | +0% / +0%
+museum         256 |     121x       91x |       196x         180x | +25% / +31%
+museum        1024 |     107x       83x |       164x         151x | +41% / +56%
+urban         none |     138x       57x |       255x          95x | +0% / +0%
+urban          256 |     118x       53x |       203x          86x | +18% / +26%
+urban         1024 |     108x       51x |       186x          83x | +29% / +37%
+office        none |     164x       89x |       280x         160x | +0% / +0%
+office         256 |     121x       75x |       194x         128x | +35% / +44%
+office        1024 |     100x       66x |       155x         109x | +64% / +81%
+forest T8     none |     118x       43x |       196x          74x | +0% / +0%
+forest T8      256 |     103x       40x |       164x          69x | +15% / +19%
+forest T8     1024 |      89x       38x |       139x          64x | +33% / +41%
+
+Crowds only (1,024 walking people, refit every block, no doors, no portals), forward paths:
+scene      |  base R4 base Atom | treelet R4 treelet Atom
+rooms      |     109x       55x |       195x         106x
+museum     |     105x       41x |       193x          76x
+urban      |     108x       33x |       186x          58x

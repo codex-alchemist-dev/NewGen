@@ -4,16 +4,16 @@
 
 ## 1. Memory per family (V1 family pages; Francis, Dec 18: where SKU pages conflict, the family page wins)
 
-| Family | Main memory (family page) | Kache Kore (family page) | Where the acoustic BLAS lives |
+| Family | Main memory (family page) | Kache Kore | Where the acoustic BLAS lives |
 |---|---|---|---|
-| Xeon 500 / X9 | ZAM + DDR6 | **yes** ("Built from … Kache Kore") | bLLC, S5 in front |
-| Core Ultra 500 | ZAM + optional DDR6 | not stated | bLLC if present, else ZAM; S5 in front |
-| Core 500 | ZAM, on-package | not stated | bLLC if present, else ZAM; S5 in front |
-| Core i500 | conventional DDR6, **no ZAM** | not stated | bLLC if present, else DDR6; S5 in front |
-| **Atom 500** | **LPDDR6X, 8–24 GB** (hub family card); no ZAM, no DDR6 | **none** (stated) | LPDDR6X, S5 in front |
-| **Atom Ultra 500** | **LPDDR6X, 12–28 GB** (hub card; "higher capacity than Atom 500") | **none** (stated) | LPDDR6X, S5 in front |
+| Xeon 500 / X9 | ZAM + DDR6 | yes (16 GB) | bLLC, S5 in front |
+| Core Ultra 500 | ZAM + optional DDR6 | yes | bLLC, S5 in front |
+| Core 500 | ZAM, on-package | yes | bLLC, S5 in front |
+| Core i500 | conventional DDR6, **no ZAM** | yes (4–12 GB) | bLLC, S5 in front |
+| **Atom 500** | **LPDDR6X, 8–24 GB** (hub family card); no ZAM, no DDR6 | **none** (family page) | LPDDR6X, S5 in front |
+| **Atom Ultra 500** | **LPDDR6X, 12–28 GB** (hub card; "higher capacity than Atom 500") | **none** (family page) | LPDDR6X, S5 in front |
 
-The hub calls Kache Kore "a central cache for all tiles" that masks ZAM latency, and the SKU pages give it to i500 (1–4 GB), but no family page except Xeon names it. Rev 3 therefore no longer assumes Kache on Core 500, Core Ultra or i500: §5b prices those tiers without it. Nothing in rev 3 depends on ZAM on any family.
+Kache Kore per family follows Francis's Dec 17 card (`caches/kache-kore/SIZES-PROPOSAL.md`: every family 4× its V1 size, non-X9 capped at 12 GB, Atom none) and the hub, which calls it the central cache for all tiles. Nothing in rev 3 depends on ZAM on any family.
 
 **SoRT dies per package** (1 on Core 500, 2 on Atom, Atom Ultra, i500 and Ultra, 4 on Xeon) come only from the SKU generator. No family page gives a count. Every figure below is per die; package totals are marked as SKU-generator counts for Francis to confirm.
 
@@ -23,7 +23,7 @@ Both sources re-read Dec 18 (rev 3.1):
 - **MemExplorer** ([arXiv 2604.16007](https://arxiv.org/pdf/2604.16007), Table 1): LPDDR5X, 1 package, **~5 pJ/bit read** (marked as experiment data), ~6.5 write, **~50 ns** I/O latency; LPDDR6 ~3.75 read (computed: "20% to 30% more energy efficient than LPDDR5X"). Its Figure 5 defines e_read as the "end-to-end energy consumed when retrieving data from the memory cells and transferring it to the" compute die. So it is end-to-end, not array-only, though the paper does not split controller and PHY. The same paper cites an NVIDIA slide: LPDDR5X 5 pJ/bit against **DDR5 35 pJ/bit**.
 - **PIM-AI** ([arXiv 2411.17309](https://arxiv.org/html/2411.17309v1), Table 1): phone SoCs on LPDDR5X/LPDDR5T at **10 pJ/bit**, A17 Pro on LPDDR5 at 20. Section 3.2 says these include "both the SoC interface and the corresponding memory-side interface, resulting in a 2x factor". The values cite no source.
 
-**Basis: 5 pJ/bit** (MemExplorer's measured LPDDR5X end-to-end figure; LPDDR6X should sit at or below it). The bracket is 3.75 (MemExplorer LPDDR6) to 10 (PIM-AI, phone LPDDR5X with both interfaces doubled). The PIM-AI 20 is plain LPDDR5 and does not apply to LPDDR6X; it is priced in §5b anyway.
+**Basis: 5 pJ/bit** (MemExplorer's measured LPDDR5X end-to-end figure; LPDDR6X should sit at or below it). The bracket is 3.75 (MemExplorer LPDDR6) to 10 (PIM-AI, phone LPDDR5X with both interfaces doubled). The PIM-AI 20 is plain LPDDR5 and does not apply to LPDDR6X (priced for reference in `tools/atom/atom_rev3.out`: 53×).
 
 ## 3. The finding: Atom already carries 4 MB of S5
 
@@ -71,18 +71,6 @@ Whole-die lines use the itemised model ([`tools/pipeline_model.py`](tools/pipeli
 
 **Throughput.** The 36 lanes cap Atom at **~660k paths per block per die** (37.8 node and leaf visits per path, worst scene), below the 829k energy cap. Per Atom package at the SKU generator's 2 dies: ~1.3 M paths per block, against V1's 12,288.
 
-## 5b. Tiers whose family page does not name Kache Kore
-
-With A1 and the die's own S5, only 0.06–0.59% of fetches leave the die, so a tier without Kache pays its main memory's price on that sliver (same runs, [`tools/atom/atom_rev3.out`](tools/atom/atom_rev3.out)):
-
-| Main memory past S5 | pJ/bit | Worst of five | Whole die, V1 reference scene |
-|---|---|---|---|
-| On-package ZAM (Core 500, Core Ultra) | no published figure; on-package, so assumed ≤10 | ≥89× | ≤4.9 mW |
-| Plain LPDDR5 (PIM-AI A17 row; not an Eventide memory) | 20 | 53× | 6.6 mW |
-| **DDR6 DIMM, i500 without Kache** (DDR5 figure as proxy) | 35 | **33×** | 9.0 mW |
-
-So the i500 result is the only one that moves much if i500 has no Kache Kore: ~33× V1 instead of ~195×. That is the open question for Francis in §10.
-
 ## 6. A3, latency hidden by rays in flight (Little's law)
 
 Francis's point holds: on Atom, latency can be hidden; energy per miss is the cost.
@@ -110,11 +98,8 @@ A zone crossing refills one room's subtree into S5: about 125 KB with T9 nodes (
 ## 9. Must come true
 
 - On-package LPDDR6X at ≤10 pJ/bit end to end (≤5 for the 135× line).
-- Francis confirms which families carry Kache Kore (only Xeon and "not Atom" are on family pages) and how many SoRT dies each family has.
+- Francis confirms how many SoRT dies each family has (SKU generator only).
 
 ## 10. Open for Francis
 
-- **Kache Kore on Core 500, Core Ultra and Core i500.** Family pages don't say. Default (proposed): yes on Core 500 and Ultra (the hub calls it the central cache for all tiles; both have ZAM, which it masks). For i500, the SKU pages say yes but the family page is silent; if i500 has none, it is ~33× V1.
-- **SoRT dies per family** (SKU generator: 1/2/2/2/2/4). Default (proposed): keep them.
-- Zone-clipped traversal is honest only if `.ablx` V2 zones carry tight bounds; museum vaults spanning zones raised the N = 4 museum miss rate at 1–2 MB (0.76%), and 4 MB absorbs it.
-- Scenes are synthetic; caches are clock-replacement models; Atom is modelled with 2 L0s (pessimistic against 36).
+- **SoRT dies per family** (SKU generator: 1 on Core 500, 2 on Atom, Atom Ultra, i500 and Ultra, 4 on Xeon; no family page gives a count). Default (proposed): keep them.

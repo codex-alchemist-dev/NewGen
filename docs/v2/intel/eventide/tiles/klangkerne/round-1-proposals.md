@@ -138,3 +138,5 @@ Klangkerne's V1 point: the in-package audio DSP base die that ended the external
 - **Wave Lane (live low-frequency wave solver).** Overnight dossier 19 S1. It targets SoRT and Tiefton together; listed for the SoRT thread (Q2).
 - **A neural acoustic field replacing Tiefton.** Breaks V1's deterministic, feature-uniform contract and needs per-scene training.
 - **Hardware mic-mute and privacy indicator on Klangkerne.** Costs area; per the zero-cost security rule it is listed as awaiting Francis (Q12), not added.
+
+**Family correction (round 17, Dec 18):** Atom and Atom Ultra have no ZAM and no Kache Kore (LPDDR6X only); Core i500 has no ZAM (DDR6) and no NPU. K8 reads the .ablx proxy from LPDDR6X on Atom, and its fit runs on a Klang Core on every family. K4 and K13 stream from the family's main memory. See round-17.md F4, F6, F11.

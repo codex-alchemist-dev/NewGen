@@ -1,0 +1,24 @@
+<section id="latepose" class="dark" data-transition="fade">
+<p class="eyebrow">Late Pose · round 15</p>
+<h2>Apply the head pose last, not first</h2>
+<div class="flow">
+<p class="lane" style="color:#F0A53C">Pose path ≈0.07 ms: every stage here is on the clock</p>
+<div class="fb pose rise d1"><p class="h">Headset gyro</p><p>32 kHz, sent as sampled</p></div><p class="ar">→</p>
+<div class="fb pose rise d1"><p class="h">Gyro integration</p><p>fixed function, ≈1 µs</p></div><p class="ar">→</p>
+<div class="fb pose rise d2"><p class="h">Late Pose stage</p><p>y = y₀ + Δ·D, at 384 kHz</p></div><p class="ar">→</p>
+<div class="fb pose rise d2"><p class="h">S-Master Drive</p><p>PWM + filter ≈5 µs</p></div><p class="ar">→</p>
+<div class="fb pose rise d3"><p class="h">Eardrum</p><p>1 cm of air ≈0.03 ms</p></div>
+<p class="lane" style="color:#8A95A6;grid-column:1 / span 3;grid-row:3">Content path: its delay is the same for every direction, so the sound does not swim</p>
+<p class="ar" style="grid-column:5;grid-row:3">↑</p>
+<div class="fb content rise d3" style="grid-column:1;grid-row:4"><p class="h">Render y₀</p><p>for the predicted pose</p></div><p class="ar" style="grid-column:2;grid-row:4">→</p>
+<div class="fb content rise d4" style="grid-column:3;grid-row:4"><p class="h">+ 3 derivatives</p><p>yaw, pitch, roll from HOA</p></div><p class="ar" style="grid-column:4;grid-row:4">→</p>
+<div class="fb content rise d4" style="grid-column:5;grid-row:4"><p class="h">Decode, Hallraum, interpolator</p></div>
+</div>
+<div style="display:flex;gap:28px;margin-top:40px">
+<div class="card" style="flex:1;padding:24px 32px"><p class="big" style="font-size:44px">−61 dB</p><p class="lbl">error on a sudden 800 °/s turn, inaudible</p></div>
+<div class="card" style="flex:1;padding:24px 32px"><p class="big" style="font-size:44px">+1.5 mW</p><p class="lbl">while tracking; 0.5 mW yaw only (HWTD picks)</p></div>
+<div class="card" style="flex:1;padding:24px 32px"><p class="big" style="font-size:44px">VR timewarp</p><p class="lbl">precedent: newest pose applied at scan-out</p></div>
+</div>
+<p class="foot"><span>Must come true: headset gyro at 32 kHz with ≤10 µs filter delay (TDK ICM-42688-P lists 32 kHz)</span><span>7</span></p>
+<aside>Waterfall: IMU filter 0.010, sample age 0.016 avg (0.031 worst), integration 0.001, transport 0.005, Late Pose + tick 0.003, PWM + filter 0.005, driver + 1 cm 0.03. Total ≈0.07 ms average, ≈0.09 worst, ≈0.12 over-ear. Derivative fields: yaw swaps each (l,m) channel with (l,−m) scaled by m; pitch and roll via the Ivanic–Ruedenberg recursion K16 already runs.</aside>
+</section>

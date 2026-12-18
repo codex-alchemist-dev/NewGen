@@ -24,6 +24,12 @@ MS = 1000                     # 1 s
 N_EV = 4                      # event types: int ops, vector ops, L2 misses, branches
 
 
+import os
+TRIMMED = os.environ.get("TRIMMED") == "1"   # round 10: gain trimmed at test, rail voltage measured
+GAIN = 0.005 if TRIMMED else 0.03
+VERR = 0.002 if TRIMMED else 0.008
+
+
 def rail_error(true_e, gain, v_err):
     q = 0.92e-3 * 0.25 * 1e-5 * rng.uniform(-0.5, 0.5, size=true_e.shape)  # 0.92 mA step, 10 us sample
     return true_e * (1 + gain) * (1 + v_err) + q
@@ -36,8 +42,8 @@ def trial(smt):
     true_thread = np.zeros(nthreads)
     est_thread = np.zeros(nthreads)
     w_est = base_w.copy()
-    gain = rng.uniform(-0.03, 0.03)          # +-3% IMON (precedent), fixed per part
-    v_err = rng.uniform(-0.008, 0.008)       # 1-2 mV at 0.25 V -> +-0.4-0.8%, fixed
+    gain = rng.uniform(-GAIN, GAIN)          # +-3% IMON (precedent), fixed per part; +-0.5% after test trim
+    v_err = rng.uniform(-VERR, VERR)         # 1-2 mV at 0.25 V -> +-0.4-0.8%; +-0.2% with a measured rail voltage
     tf = np.ones(nthreads)
     for ms in range(MS):
         if ms % 50 == 0:                      # per-thread energy-per-event mismatch, new each 50 ms phase

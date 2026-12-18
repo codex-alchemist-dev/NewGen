@@ -1,3 +1,5 @@
+> **REJECTED pitch (Francis, Dec 18).** Francis rejected this pitch set on Dec 18 because pitches across V2 assumed Atom uses ZAM (V1: Atom and Atom Ultra use on-package LPDDR6X, with no ZAM and no Kache Kore). Kept for the record only. The family-audited replacement is **`REPORT.md`** (round 11, `v2-notes.md` section 3i).
+
 # Thread Director (HWTD) V2: morning summary (Dec 17–18, 2026; refreshed after the round 8 self-audit)
 
 Everything here is PROPOSED. Nothing is decided until Francis rules. Full detail, sources and working are in `v2-notes.md` (sections 1–3f) and the scripts in `sim/`. Every model result is from synthetic traces, not a measurement.

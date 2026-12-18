@@ -197,7 +197,7 @@ def evaluate(th, mode="hybrid", correct=False):
         pr = Hybrid()
         hist = [int(k[0])]
         cur, path = -1, np.empty(N, dtype=int)
-        path[0] = 3 if k[0] == 3 else 3
+        path[0] = po.PARK
         for i in range(1, N):
             f = pr.forecast(hist, max(DEPTHS))
             if mode == "perfect":      # reference: true future kinds
@@ -217,7 +217,7 @@ def evaluate(th, mode="hybrid", correct=False):
             # placement for epoch i using forecasts of i..i+H-1 (actual k[i] known
             # at dispatch is NOT used: the thread's kind this epoch is the forecast)
             if k[i] == 3:
-                path[i] = cur if cur >= 0 else 3
+                path[i] = cur if cur >= 0 else po.PARK
                 cur = path[i]
             else:
                 fh = fp[:H]

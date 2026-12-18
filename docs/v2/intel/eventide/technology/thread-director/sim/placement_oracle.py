@@ -27,6 +27,7 @@ Model
 - Misplacement: policy class differs from the oracle class on a non-sleep
   thread-epoch. Reported per 1,000 decisions (non-sleep thread-epochs).
 """
+import os
 import numpy as np
 from scipy.optimize import milp, LinearConstraint, Bounds
 from scipy.sparse import lil_matrix
@@ -47,6 +48,21 @@ PERF = np.array([
 P_ACT = np.array([6.0, 4.0, 0.6, 1.0, 0.25])
 P_KIND = np.array([1.0, 1.0, 0.6])
 CAP = np.array([32, 48, 288, 16, 16])  # X9 units (DP counted per SMT thread)
+# Round 11 (Dec 18): family audit. FAMILY selects the largest V1 SKU of a family
+# (skus.json core rows; DP counted per SMT thread). Absent classes cost "infinity".
+FAMILIES = {
+    "x9":         [32, 48, 288, 16, 16],  # X9-598HK, Xeon 500
+    "ultra":      [8, 8, 36, 4, 4],       # U9-594H, Core Ultra 500
+    "i500":       [8, 16, 0, 0, 0],       # I9-596F, Core i500 (UHP + DP only)
+    "core500":    [0, 0, 0, 4, 5],        # C9-594H, Core 500 (0 compute tiles)
+    "atom":       [0, 0, 0, 2, 6],        # A7-573U, Atom 500
+    "atom_ultra": [0, 0, 0, 2, 8],        # P7-574DX, Atom Ultra 500
+}
+FAMILY = os.environ.get("FAMILY", "x9")
+CAP = np.array(FAMILIES[FAMILY])
+ABSENT = CAP == 0
+PERF = np.where(ABSENT[:, None], 1e-6, PERF)
+PARK = 3 if CAP[3] else int(np.argmax(CAP > 0))  # where a sleeping thread is parked
 T = 100e-6
 E_MIG, T_MIG = 5e-6, 2e-6       # J, s (refill 1-5 uJ, section 3a)
 E_TILE_WAKE = 10e-6             # J (section 3a)
@@ -203,7 +219,7 @@ def policies(th, mode, rng):
         for t in order:
             k, u = th[t]
             if pred[t] == 3 or k[i] == 3:
-                out[t, i] = cur[t] if cur[t] >= 0 else 3
+                out[t, i] = cur[t] if cur[t] >= 0 else PARK
                 cur[t] = out[t, i]; used[cur[t]] += 1
                 continue
             costs = np.array([epoch_cost(c, pred[t], u[i])[0] for c in range(5)])

@@ -1,5 +1,7 @@
 # SoRT V2 · Summary for review (rounds 1–7, Dec 17 2026)
 
+> **Dec 18 2026:** Francis rejected all current V2 pitches (many assumed Atom uses ZAM). SoRT re-audited against the V1 SKU table: no SoRT figure assumed ZAM on Atom; Atom = LPDDR6X, no Kache Kore; Core i500 = DDR6 + Kache Kore. Atom ≥50× needs LPDDR6X ≤5 pJ/bit. See [V2-REPORT.md](V2-REPORT.md) §0 (rev 2).
+
 Status: **every item here is Proposed.** Nothing is kept until Francis decides.
 - R4 (S5 treelet cache + S4 sound cores + ray sorting) and the Atom 1 MB node store are **favoured by Francis** (card, Dec 17: "Go to ~85×"). Both are still proposed.
 - This file only gathers what the rounds already contain, with figures and where to find them. It is not a page plan.

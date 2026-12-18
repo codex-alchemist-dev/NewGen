@@ -22,7 +22,7 @@ One step = one visit to an 8-wide BVH node (8 child-box tests), plus amortized l
 | Per-core node SRAM ("L0") | None | ~32 KB per sound core for the top of the tree and the current treelet | GPU RT units' private node caches |
 | Per-die treelet cache (S5) | None ("One cache. One exception.") | ~4 MB shared per die | Treelet prefetching (MICRO 2023), kept for RTU5 |
 | Ray coherence sorting | None | Rays binned by origin and direction before traversal, so neighbouring rays reuse the same treelets | RTU5 ray/hit sorting unit (kept); GPU ray reordering (SER) |
-| Rest of the BLAS | bLLC (Kache Kore) | bLLC; ZAM/DRAM on Atom (no Kache Kore) | V1 Sonoral; V2 Kache sizes |
+| Rest of the BLAS | bLLC (Kache Kore) | bLLC; on-package LPDDR6X on Atom (no Kache Kore, no ZAM) | V1 Sonoral; V2 Kache sizes |
 
 Energy per bit used (mid values; ranges in the script): per-core L0 0.02 pJ/bit, S5 0.05, bLLC 0.5 (range 0.1–1.0), DRAM 4. Logic per step: 20 pJ with FP32 boxes, 6 pJ with quantized boxes.
 

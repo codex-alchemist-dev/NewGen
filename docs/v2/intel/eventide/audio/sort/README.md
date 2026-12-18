@@ -21,7 +21,8 @@ Status tags: **Kept** (Francis decided) · **Proposed** (awaiting Francis) · **
 | [round-6.md](round-6.md) | Round 6: T8 foliage accuracy (within forest-to-forest spread), Horizon Tail portal hardware answers for Sonoral |
 | [round-7.md](round-7.md) | Round 7: dynamic scenes. Movers −14–17%, refit vs rebuild on SBP, stale destroyed wall −39 dB, doors and destruction as portal toggles, motion quantum, scoped dirty flag |
 | [round-8.md](round-8.md) | Round 8: review answers. T9 compressed treelet nodes (worst of five 195×, Atom 60×), ≥139× at any source count, lanes 40/48, T8 without the bake, crowds only, carve boxes, openings, toggle latency, refit cost |
-| [V2-REPORT.md](V2-REPORT.md) | The complete V2 report (text form of the slide deck) |
+| [V2-REPORT.md](V2-REPORT.md) | The complete V2 report, rev 2 with the family memory audit (text form of the slide deck) |
+| [V2-REPORT-rejected-2026-12-18.md](V2-REPORT-rejected-2026-12-18.md) | Rev 1, rejected by Francis on Dec 18 |
 | [v2-summary.md](v2-summary.md) | **Summary for Francis: spec sheet V1 vs V2, proposals, his open calls** |
 | [tools/energy_model.py](tools/energy_model.py) | Energy-per-step model behind round 2 |
 

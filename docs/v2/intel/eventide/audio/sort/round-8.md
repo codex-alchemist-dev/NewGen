@@ -1,5 +1,7 @@
 # SoRT V2 round 8: answers to the coordinator's review challenges
 
+> **REJECTED pitch (Francis, Dec 18 2026)** for rev 1 of the report; figures here are unchanged by the family memory audit (see V2-REPORT.md §0).
+
 Status: **Proposed, awaiting Francis.** Dec 18 2026.
 
 The coordinator asked for seven things (Dec 18 04:18 UTC). Each section below answers one, with figures measured in the same simulator and energy model as rounds 3–7, unless marked as an estimate.

@@ -1,4 +1,4 @@
-# SoRT V2 report (complete, Dec 18 2026)
+# SoRT V2 report, rev 2 (Dec 18 2026)
 
 Status: **every V2 item here is Proposed**, awaiting Francis. Where a choice was open, this report takes the best default, marks it "default (proposed)", and lists it in §12 for the morning. Inherited decisions (nodes, N2, N3, standing rules) are listed as decided, with their source. This is a document of the tile's technology, figures and decisions. It is not a page plan.
 
@@ -6,10 +6,29 @@ Sources inside this folder:
 - [v1-framing.md](v1-framing.md): V1 quotes, verbatim.
 - [v1-conflicts.md](v1-conflicts.md): 18 conflicts in V1.
 - [inherited.md](inherited.md): what SoRT inherits from decisions made elsewhere.
-- [round-1-proposals.md](round-1-proposals.md) through [round-7.md](round-7.md): the seven working rounds.
+- [round-1-proposals.md](round-1-proposals.md) through [round-8.md](round-8.md): the eight working rounds.
+- [V2-REPORT-rejected-2026-12-18.md](V2-REPORT-rejected-2026-12-18.md): rev 1, rejected by Francis on Dec 18.
 - `tools/`: every simulator and its raw output.
 
 ---
+
+## 0. Family memory audit (rev 2, after Francis rejected rev 1 on Dec 18)
+
+Francis rejected all current V2 pitches because many assumed Atom SKUs use ZAM. Every family assumption in this report was re-checked against the V1 SKU table (`Intel/Eventide/SKU/skus.json`, all 107 SKUs):
+
+| Family | V1 memory (SKU pages) | Kache Kore (bLLC) | Where SoRT's acoustic BLAS lives | What this report prices |
+|---|---|---|---|---|
+| Core 500 | on-package ZAM, no DDR6 | yes, 0.5–3 GB | bLLC | S5 misses at bLLC 0.4 pJ/bit |
+| **Core i500** | **DDR6, no ZAM** (no NPU) | yes, 1–4 GB | bLLC | same as Core 500; nothing assumes ZAM |
+| Core Ultra 500 | on-package ZAM + DDR6 | yes, 2–4 GB | bLLC | same |
+| Xeon 500 / X9 | on-package ZAM + DDR6 | yes, 3–4 GB | bLLC | same |
+| **Atom 500, Atom Ultra 500** | **on-package LPDDR6X, no ZAM, no DDR6** | **none** | proposed 1 MB node store per die, then LPDDR6X | store misses at 4 pJ/bit (LPDDR6X, estimate) |
+
+**Result of the audit.**
+- **No figure in rounds 2–8 assumed ZAM on Atom.** Since round 2, Atom has been modelled with no Kache Kore and the BLAS in on-package LPDDR at ~4 pJ/bit (round-2-energy.md §Atom; v1-conflicts #10). Two wording slips said "ZAM/DRAM" for Atom (round-1-proposals S5 text, round-2-energy table). Both are fixed to "LPDDR6X".
+- **Core i500 has Kache Kore** (1–4 GB bLLC), so its figures are the Kache-tier figures. Its main memory is DDR6, not ZAM. V1 itself says HRTF sets, transducer profiles and IR history "ride ... ZAM bandwidth"; that V1 line is wrong on i500 and Atom (v1-conflicts #11). V2 wording (proposed): "ride the central memory controller" (ZAM, DDR6 or LPDDR6X by family).
+- Every Kache tier's smallest bLLC (0.5 GB on Core 500) holds the whole acoustic BLAS of every test scene (24–29 MB, ~17 MB with T9), so no Kache-tier figure depends on ZAM or DDR6.
+- **New sensitivity (Atom only).** The Atom figures rest on the 4 pJ/bit LPDDR6X estimate. Worst-of-five Atom with T9: **60× at 4 pJ/bit, ~50× at 5 pJ/bit, ~44× at 6 pJ/bit.** The "Atom ≥50×" claim therefore needs on-package LPDDR6X at ≤5 pJ/bit. Flagged.
 
 ## 1. Identity (V1, kept)
 
@@ -197,10 +216,10 @@ S11 on-die wave solver; S12 room capture (superseded by Klangkerne Room Fit); S1
 
 | Tier | Dies | Paths per block at full rate (Kache tiers) | V1 paths per block | Notes |
 |---|---|---|---|---|
-| Core 500 | 1 | ~800,000 | 6,144 | |
-| Core i500, Core Ultra | 2 | ~1.6 M | 12,288 | |
-| Atom 500, Atom Ultra 500 | 2 | ~740,000 (energy-capped at 60× with T9) | 12,288 | 1 MB store per die |
-| Xeon 500 / X9 | 4 (two 2-high stacks, N2) | ~3.2 M | 24,576 | |
+| Core 500 | 1 | ~800,000 | 6,144 | ZAM |
+| Core i500, Core Ultra | 2 | ~1.6 M | 12,288 | i500: DDR6, no ZAM; Ultra: ZAM + DDR6; both have Kache Kore |
+| Atom 500, Atom Ultra 500 | 2 | ~740,000 (energy-capped at 60× with T9) | 12,288 | LPDDR6X, no Kache Kore, no ZAM; 1 MB store per die |
+| Xeon 500 / X9 | 4 (two 2-high stacks, N2) | ~3.2 M | 24,576 | ZAM + DDR6 |
 
 Every die carries the same 36 lanes and the same features. Only quantity scales, so V1's determinism rule holds. HWTD wakes as many lanes as the title and the memory can feed.
 
@@ -261,6 +280,7 @@ Headphone drive (up to 200 mW at 32 Ω) is stated separately. **Typical game (de
 ## 13. Limits (flagged once)
 
 - Scenes are synthetic, and the caches are clock-replacement models.
+- Atom's LPDDR6X is priced at 4 pJ/bit; Atom ≥50× needs ≤5 pJ/bit.
 - The per-bit energies, the 6 pJ logic figure and T9's 2.5 pJ reduced-precision box test are estimates.
 - Lanes are not synthesized.
 - Accuracy checks are geometric acoustics against geometric acoustics, not a wave reference or a listening test.

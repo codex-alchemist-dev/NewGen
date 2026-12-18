@@ -1,5 +1,8 @@
 # Druid V2 round 15: cold wake, from fully cut to the first rendered frame (proposed, awaiting Francis)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 > **Correction (round 18):** the Atom figures here assumed ZAM. Atom uses LPDDR6X with no Kache. See round-18-family-audit.md §4 (D29).
 
 

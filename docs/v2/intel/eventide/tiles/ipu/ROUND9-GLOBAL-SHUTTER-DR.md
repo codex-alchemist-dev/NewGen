@@ -1,5 +1,7 @@
 # IPU round 9: global shutter under 5 ms, 18-stop sensor figures, call hours on the hub ledger (PROPOSED)
 
+> **REJECTED (Francis, Dec 18 2026, 11:03Z): every unapproved proposal in this file is rejected.** Francis's own decisions still stand (the IPU's move from 14A-E to 06E, Dec 15). No new rounds. See `V1-AUDIT.md` for the verbatim V1 audit and the list of places this work missed or contradicted V1.
+
 Status: PROPOSED. Dec 18 2026. Docs only, product voice, no page plans, no V1 change. `round9_calc.py` (same folder) prints every number here. Tags: `[S]` sourced, `[D]` derived from sourced figures, `[A]` estimate made here.
 
 ## 1. Which sensor the XR 3.39 ms assumes

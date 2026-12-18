@@ -1,5 +1,8 @@
 # Round 20: Atom at 3 W, D390 vs D360, and LPDDR6X (answers to the round 19 challenges)
 
+> **REJECTED (Francis, Dec 18 2026).** Every V2 proposal in this file is rejected. Only Francis's own picks stand (see V1-AUDIT.md §4). V1 is re-audited verbatim in V1-AUDIT.md.
+
+
 Script: `round20/round20.py`, output `round20/results.txt`. Same 06E alpha-power fit and constants as round 13 (D390 V2 22 W anchor, 0.20 V floor = 1.05 GHz, 10% planning leakage) and round 18's DRAM traffic (2.05 GB per Cyberpunk-class frame, Atom has no Kache). New assumption [A]: Druid can use 80% of the LPDDR6X bus. All figures are estimates and proposals.
 
 **The headline finding.** Round 19 treated Atom's 3 W frame as power-bound with a 14.8–18.5 ms render. That is wrong. On LPDDR6X the frame is **memory-bound**. A floor sprint would need 111–138 GB/s against a usable 47–50 GB/s. Fixing this adds **D30, bandwidth-matched width**, and the Atom 3 W figure becomes **21.8–22.1 fps** (was 22.7).

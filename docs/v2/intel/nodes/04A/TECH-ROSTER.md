@@ -95,3 +95,26 @@ The 04A node is built from thirty named technologies. Each entry gives what it d
 **40. Dual-threshold flavours with a dynamic back gate.** Each device runs in one of two threshold flavours. A low-threshold flavour drives hot and critical paths. A high-threshold flavour holds leakage near 1 pA/µm on leakage-critical logic. A gate under each 2D channel, built in the backside layers, moves the threshold in real time: it drives the low-threshold flavour when active and raises the threshold when idle. Hardware Thread Director steers the bias per island through the shared Island Sense Mesh. Based on back-gated 2D transistor practice; the back-gate swing needs a measured quantum-capacitance source before it is final.
 
 **41. On-package regulator per island.** A regulator sits directly under each logic island and converts a higher-voltage, low-current input rail to the island's supply. Power distribution then runs only from regulator to island, which keeps the droop path short. Thick backside rails stay as margin. Based on the Intel foundry power-delivery white paper (Aug 2026) for regulator figures; regulator placement and build are owned by the 14A-E thread.
+
+
+## V1 technologies carried (Dec 18 audit, V1-AUDIT.md)
+
+These V1 lines were missing from the roster. Each is quoted from the V1 page named.
+
+**42. Near-zero tunnelling.** "near-zero tunnelling at sub-0.5nm" (Eventide hub, 04A card). Solar Eclipse gives it as "near-zero quantum tunneling at sub-0.5nm gate lengths".
+
+**43. GaNSi lateral thermal spreading, peak 850 W/m·K.** "GaNSi substrate lateral thermal spreading; peak 850 W/m·K" (Eventide hub). Also "04A substrate achieves 850 W/m·K lateral thermal spreading" (XCD-LED). It is reached through the bonded diamond spreader (#23).
+
+**44. Node figures against 14A.** "+62% Perf/mm² vs 14A", "−48% Active power vs 14A", "+38% Max clock headroom" (Eventide hub, 04A card). Solar Eclipse repeats "Perf / mm² on 04A +62%" and "Active power reduction −48%".
+
+**45. Quiet power delivery.** PowerVia 2.0 removes "the IR drop and inductive noise that historically constrain high-frequency designs" (Solar Eclipse).
+
+**46. Sub-nanosecond clock and power gating.** "The Intel 04A node's clockgate and powergate capability, operating at under 1 ns transition time, enables per-core power states" (Venusmont).
+
+**47. Thermal foundation for V8 HyperBOOST.** The thermal properties of "Intel 04A's GaNSi gate material" make Solar Eclipse's frequency targets achievable (Solar Eclipse). "the thermal burst architecture requires the GaNSi substrate of the 04A node, not available on the 06E LP Island" (Lunar Eclipse).
+
+**48. Upper metal pitch shared with 06E.** "Both nodes share the same metallization pitch in their upper interconnect layers, enabling the LP Island (06E) to bond directly to the Compute Tile (04A) through FOveros 2.0 without impedance-matching bridge logic." (Druid).
+
+**49. Density record.** "Highest transistor density ever achieved in volume silicon manufacturing." (ILCE-0).
+
+**50. Where 04A is used (V1).** Eventide: "Compute, Kache Kore™, iGPU (Arc E1080), HNPU" (hub), the 7.2 mm² SoRT die stacked on Klangkerne by ASSI 2.0 at 0.4 µm (Klangkerne, Sonoral), and Thread Director (Technology/ThreadDirector). Atom carries none: "Atom carries no 04A silicon — efficiency-first 06E only" (SKU generator). Beyond Eventide: the KUROCOAT shutter texture, "Lithographically defined at Intel 04A … Feature pitch tuned below 380nm" (XCD-LED), and the B&O wH105 "Perf DSP node Intel 04A". V2 moves Thread Director to 06E and Kache Kore to stacked SRAM and gain-cell tiers (#21, #22). See V1-AUDIT.md section G for the open conflicts.
